@@ -18,6 +18,9 @@ func _ready():
 
 
 func _on_init_timer_timeout():
+	if RunEnv.is_offline():
+		return
+
 	if Talo.identity_check() == OK:
 		call_deferred("_ensure_all_leaderboards_exist")
 

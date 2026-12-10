@@ -85,6 +85,21 @@ func _load_config() -> void:
 		if (settings.get_value("", "access_key", "").is_empty()) && OS.is_debug_build():
 			print_rich("[color=yellow]Warning: Talo access_key in settings.cfg is empty[/color]")
 
+	_apply_offline_run_override()
+
+# Local addition, not part of upstream Talo: automated runs (TRIALS_OFFLINE=1, see
+# core/run_env.gd) must never reach the live backend. Upstream "offline_mode" still
+# issues the HTTP request, so the URLs are pointed at a closed local port as well.
+func _apply_offline_run_override() -> void:
+	if not RunEnv.is_offline():
+		return
+
+	settings.set_value("", "api_url", "http://127.0.0.1:9")
+	settings.set_value("", "socket_url", "ws://127.0.0.1:9")
+	settings.set_value("", "auto_connect_socket", false)
+	settings.set_value("continuity", "enabled", false)
+	settings.set_value("debug", "offline_mode", true)
+
 func _load_apis() -> void:
 	players = preload("res://addons/talo/apis/players_api.gd").new("/v1/players")
 	events = preload("res://addons/talo/apis/events_api.gd").new("/v1/events")

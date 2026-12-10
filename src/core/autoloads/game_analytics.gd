@@ -14,6 +14,9 @@ func _ready():
 
 
 func _on_init_timer_timeout():
+	if RunEnv.is_offline():
+		return
+
 	var credentials = _load_credentials()
 	
 	if credentials.has("identifier") and credentials.has("password"):
@@ -88,6 +91,8 @@ func _load_credentials() -> Dictionary:
 # === TRACKING METHODS === 
 
 func track_level_completed(level_name: String, time_seconds: float) -> void:
+	if RunEnv.is_offline():
+		return
 	Talo.events.track("level_completed", {
 		"level_name": level_name,
 		"time_seconds": time_seconds
@@ -95,6 +100,8 @@ func track_level_completed(level_name: String, time_seconds: float) -> void:
 
 
 func track_player_death(level_name: String, death_position: Vector2) -> void:
+	if RunEnv.is_offline():
+		return
 	Talo.events.track("player_died", {
 		"level_name": level_name,
 		"position_x": death_position.x,
@@ -104,6 +111,8 @@ func track_player_death(level_name: String, death_position: Vector2) -> void:
 
 
 func track_level_time(level_name: String, time_seconds: float, is_new_best: bool) -> void:
+	if RunEnv.is_offline():
+		return
 	Talo.events.track("level_best_time", {
 		"level_name": level_name,
 		"time_seconds": time_seconds,
@@ -112,6 +121,8 @@ func track_level_time(level_name: String, time_seconds: float, is_new_best: bool
 
 
 func track_game_completed(total_time_seconds: float, is_new_best: bool) -> void:
+	if RunEnv.is_offline():
+		return
 	Talo.events.track("game_completed", {
 		"total_time_seconds": total_time_seconds,
 		"is_new_best": is_new_best
