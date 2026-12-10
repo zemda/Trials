@@ -37,6 +37,7 @@ func _process(delta: float) -> void:
 	if _is_hooked or _is_fading:
 		return
 		
+	var previous_position := global_position
 	var velocity = _direction * speed * delta
 	global_position += velocity
 	_distance_traveled += velocity.length()
@@ -45,9 +46,12 @@ func _process(delta: float) -> void:
 		_on_failed()
 		return
 	
+	# The ray covers everything travelled this frame. A ray around the new
+	# position only would leave gaps at low frame rates, where one step is
+	# longer than the ray, and the anchor would fly through thin walls.
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsRayQueryParameters2D.create(
-		global_position - _direction * 5, 
+		previous_position,
 		global_position + _direction * 10
 	)
 	query.exclude = [self]

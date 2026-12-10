@@ -163,6 +163,12 @@ func can_grapple() -> bool:
 
 
 func _on_hazard_detector_area_entered(_area: Area2D) -> void:
+	die()
+
+
+## Every death goes through here, whatever caused it, so the hook is released,
+## the death effects play and the level restores itself the same way each time.
+func die() -> void:
 	_is_in_knockback = false
 	_knockback_velocity = Vector2.ZERO
 	fsm.change_state_to_default()

@@ -6,7 +6,8 @@ extends Node2D
 const DOT: Texture2D = preload("res://dot.png")
 const MIN_LANDING_SPEED: float = 120.0
 const MIN_JUMP_SPEED: float = 60.0
-const DEATH_COOLDOWN_MS: int = 500
+# Physics ticks, so the pause follows game time and not the wall clock.
+const DEATH_COOLDOWN_TICKS: int = 30
 
 # Counters exist so tests (and curious humans) can see that effects fired.
 var landing_count: int = 0
@@ -16,7 +17,7 @@ var death_count: int = 0
 var _player: CharacterBody2D
 var _was_on_floor: bool = true
 var _air_fall_speed: float = 0.0
-var _last_death_ms: int = -DEATH_COOLDOWN_MS
+var _last_death_tick: int = -DEATH_COOLDOWN_TICKS
 var _landing_dust: CPUParticles2D
 var _jump_puff: CPUParticles2D
 
@@ -54,10 +55,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_player_death() -> void:
-	var now := Time.get_ticks_msec()
-	if now - _last_death_ms < DEATH_COOLDOWN_MS:
+	var now := Engine.get_physics_frames()
+	if now - _last_death_tick < DEATH_COOLDOWN_TICKS:
 		return
-	_last_death_ms = now
+	_last_death_tick = now
 	death_count += 1
 	_spawn_death_burst(_player.global_position + Vector2(0, -14))
 	var camera = _player.get_node_or_null("Camera2D")

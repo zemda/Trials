@@ -50,10 +50,10 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _player and _player.global_position.y > respawn_height:
-		if not _player.death_sound.is_playing():
-			_player.death_sound.play()
-		_on_player_death()
+	# Falling out of the level is a death like any other. Not while the level is
+	# being restored: the player is moved back within that time.
+	if _player and not _is_recreating_nodes and _player.global_position.y > respawn_height:
+		_player.die()
 	
 	if Input.is_action_just_pressed("ui_cancel"): # TODO just for test
 		LeaderboardManager.set_skip_detection(true)
