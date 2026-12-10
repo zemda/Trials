@@ -1,7 +1,8 @@
 #!/bin/sh
 # Runs the headless test suite. Extra arguments go to the test runner, e.g.
 #   tools/test.sh --filter=pathfinding
-# Exit code is 0 when every check passed.
+# Exit code is 0 when every check passed, 1 when a check failed, 2 when the run
+# died before its summary and 3 when the log holds a script error.
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
@@ -11,4 +12,21 @@ if [ ! -d "$ROOT/src/.godot" ]; then
 	"$ROOT/tools/godot.sh" --headless --import >/dev/null 2>&1
 fi
 
-exec "$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@"
+# A script that fails to parse does not stop the engine, and the tests that
+# needed it can still report PASS, so the log is checked as well.
+LOG=$(mktemp)
+"$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@" 2>&1 | tee "$LOG"
+STATUS=$(grep -c "^TEST_SUMMARY" "$LOG")
+FAILED=$(grep -c "^FAIL " "$LOG")
+BROKEN=$(grep -cE "SCRIPT ERROR|Parse Error|Compile Error" "$LOG")
+rm -f "$LOG"
+
+if [ "$BROKEN" -gt 0 ]; then
+	echo "test.sh: $BROKEN script error line(s) in the log" >&2
+	exit 3
+fi
+if [ "$STATUS" -eq 0 ]; then
+	echo "test.sh: the run ended without a TEST_SUMMARY line" >&2
+	exit 2
+fi
+[ "$FAILED" -eq 0 ]
