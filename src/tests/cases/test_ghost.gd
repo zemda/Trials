@@ -1,5 +1,5 @@
 extends TrialsTest
-## Best-run ghost: recording, file format, best-only saving, playback and the
+## Best-run ghost: recording, file format, fastest-only saving, playback and the
 ## on/off setting. Level01 is used because it has a next level, so completing it
 ## does not open the end screen.
 
@@ -26,6 +26,18 @@ func _complete(manager: LevelManager) -> void:
 	manager._complete_level()
 	await SceneChanger.scene_loaded
 	await physics_frames(10)
+
+
+# Effective draw layer: sum z_index up to the first non-relative node.
+func _effective_z(node: CanvasItem) -> int:
+	var z := 0
+	var n: Node = node
+	while n is CanvasItem:
+		z += (n as CanvasItem).z_index
+		if not (n as CanvasItem).z_as_relative:
+			break
+		n = n.get_parent()
+	return z
 
 
 func _make_run(count: int, level_time: float) -> GhostRun:
@@ -81,8 +93,7 @@ func test_recording_matches_player_path() -> void:
 	release_inputs()
 	var run := recorder.run
 	var count := run.sample_count()
-	# Level time can run slower than wall time (the level clock ticks once per
-	# frame at most), so the rate is checked against level time, not frames.
+	# The rate is defined against level time, which is what the ghost replays on.
 	var elapsed := GameManager.get_level_time() - t_before
 	var expected := elapsed * GhostRecorder.SAMPLE_RATE
 	check(elapsed > 0.5 and absf((count - before) - expected) <= 3.0, "expected ~%.1f samples in %.2f s of level time, got %d" % [expected, elapsed, count - before])
@@ -97,7 +108,7 @@ func test_recording_matches_player_path() -> void:
 	_reset_state()
 
 
-func test_best_only_saving() -> void:
+func test_only_the_fastest_recorded_run_is_kept() -> void:
 	_reset_state()
 	var level := await load_level(LEVEL)
 	var manager := _manager()
@@ -109,35 +120,34 @@ func test_best_only_saving() -> void:
 	LeaderboardManager.clear_skip_detection()
 	check(not FileAccess.file_exists(path), "skipped level saved a ghost")
 
-	# A first completion is a new best and is saved.
-	level = await load_level(LEVEL)
-	manager = _manager()
-	await physics_frames(30)
-	await _complete(manager)
-	check(FileAccess.file_exists(path), "new best did not save a ghost")
-	var first := GhostRun.load_from(path)
-	if not check(first != null, "saved ghost does not load"):
-		return
-
-	# A slower run (best time is unbeatable) must not overwrite it.
+	# The first completed run is saved even when an older, faster best time is on
+	# file: that time has no recording, and the player still gets a ghost to race.
 	GameManager._config.set_value("level_times", LEVEL, 0.001)
 	GameManager.save_times()
 	level = await load_level(LEVEL)
 	manager = _manager()
 	await physics_frames(60)
 	await _complete(manager)
+	check(FileAccess.file_exists(path), "first completed run did not save a ghost")
+	var first := GhostRun.load_from(path)
+	if not check(first != null, "saved ghost does not load"):
+		return
+
+	# A slower run must not overwrite it.
+	level = await load_level(LEVEL)
+	manager = _manager()
+	await physics_frames(120)
+	await _complete(manager)
 	var after_slow := GhostRun.load_from(path)
 	check(after_slow != null and is_equal_approx(after_slow.level_time, first.level_time), "slower run overwrote the ghost")
 
-	# A faster run (best time is huge) replaces it.
-	GameManager._config.set_value("level_times", LEVEL, 100000.0)
-	GameManager.save_times()
+	# A faster run replaces it.
 	level = await load_level(LEVEL)
 	manager = _manager()
-	await physics_frames(90)
+	await physics_frames(20)
 	await _complete(manager)
 	var after_fast := GhostRun.load_from(path)
-	check(after_fast != null and not is_equal_approx(after_fast.level_time, first.level_time), "faster run did not replace the ghost")
+	check(after_fast != null and after_fast.level_time < first.level_time - 0.1, "faster run did not replace the ghost")
 	_reset_state()
 
 
@@ -154,7 +164,7 @@ func test_playback_survives_death_and_respects_setting() -> void:
 	check(not sprite.is_in_group("Player") and not playback.is_in_group("Player"), "ghost is in the Player group")
 	check(not sprite.is_in_group("storable") and not playback.is_in_group("storable"), "ghost is in the storable group")
 	check(sprite.modulate.a < 0.5, "ghost is not translucent")
-	check(sprite.z_index <= player().get_node("AnimatedSprite2D").z_index, "ghost is not drawn behind the player")
+	check(_effective_z(sprite) < _effective_z(player().get_node("AnimatedSprite2D")), "ghost is not drawn behind the player")
 
 	playback.set_manual_time(2.0)
 	playback.apply_time(2.0)

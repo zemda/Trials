@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dmr2mqoiknm8e" path="res://nodes/grappling_hook/GrapplingHook.tscn" id="10_wpntg"]
 [ext_resource type="Script" uid="uid://bgw10w860h865" path="res://nodes/player/states/state_knockback.gd" id="11_eiqky"]
 [ext_resource type="AudioStream" uid="uid://c816wcjs7ipo2" path="res://assets/effects_sounds/player/jump_brackeysgamesitch.wav" id="13_j4qgx"]
-[ext_resource type="Script" path="res://nodes/player/player_effects.gd" id="99_fx"]
+[ext_resource type="Script" path="res://nodes/player/player_effects.gd" uid="uid://dvpwuwegtpgh" id="99_fx"]
 [ext_resource type="AudioStream" uid="uid://cd2b00yud1quq" path="res://assets/effects_sounds/player/hurt_brackeysgamesitch.wav" id="14_2xyxk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g3yig"]

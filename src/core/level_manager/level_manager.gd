@@ -97,6 +97,19 @@ func _ghost_level_path() -> String:
 	return scene_file_path if scene_file_path != "" else GameManager.current_level
 
 
+# The ghost is the fastest run that was recorded, which is not always the best
+# time on file: best times saved before ghosts existed have no recording, and the
+# first completed run should still leave something to race against.
+func _save_ghost_if_fastest(level_time: float) -> void:
+	if _ghost_recorder == null:
+		return
+	var path := GhostRun.path_for_level(_ghost_level_path())
+	var saved: GhostRun = GhostRun.load_from(path)
+	if saved != null and saved.level_time <= level_time:
+		return
+	_ghost_recorder.finish(level_time).save_to(path)
+
+
 func get_ghost_recorder() -> GhostRecorder:
 	return _ghost_recorder
 
@@ -253,11 +266,9 @@ func _complete_level() -> void:
 	var level_time = GameManager.get_level_time()
 	
 	if not LeaderboardManager.was_skipped():
-		var is_new_best: bool = GameManager.save_level_time()
+		GameManager.save_level_time()
 		# Must happen before remove_player_from_level() moves the player away.
-		if is_new_best and _ghost_recorder:
-			var run: GhostRun = _ghost_recorder.finish(level_time)
-			run.save_to(GhostRun.path_for_level(_ghost_level_path()))
+		_save_ghost_if_fastest(level_time)
 		GameAnalytics.track_level_completed(level_name, level_time)
 	
 	GameManager.remove_player_from_level()
