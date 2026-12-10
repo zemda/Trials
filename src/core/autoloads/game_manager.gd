@@ -19,7 +19,6 @@ var _is_paused: bool = false
 var _total_game_time: float = 0.0
 var _level_start_time: float = 0.0
 var _timer_paused: bool = false
-var _timer: Timer
 var _completed_levels: Array[String] = []
 
 var _input_disabled: bool = false
@@ -40,20 +39,17 @@ func _ready() -> void:
 	_pause_screen = SceneManager.get_pause_screen_instance()
 	get_tree().root.call_deferred("add_child", _pause_screen)
 	
-	_timer = Timer.new()
-	_timer.process_callback = Timer.TIMER_PROCESS_IDLE
-	_timer.wait_time = 0.01
-	_timer.autostart = true
-	_timer.timeout.connect(_on_timer_tick)
-	add_child(_timer)
-	
 	SceneChanger.scene_loaded.connect(_on_scene_loaded)
 	_initialize_music()
 
 
-func _on_timer_tick() -> void:
+# The clock counts simulated time, one physics tick at a time, so a run takes the
+# same number of seconds on every machine. (A Timer that added 0.01 s per timeout
+# fired at most once per rendered frame, which made the clock run at 60 % speed on
+# a 60 Hz display and in real time only above 100 FPS.)
+func _physics_process(delta: float) -> void:
 	if !_timer_paused and !_is_loading and current_level != "" and is_in_gameplay_level():
-		_total_game_time += _timer.wait_time
+		_total_game_time += delta
 
 
 func _input(event) -> void:
@@ -138,13 +134,11 @@ func update_loading_progress(progress: float) -> void:
 func _pause_timer() -> void:
 	if !_timer_paused:
 		_timer_paused = true
-		_timer.paused = true
 
 
 func _resume_timer() -> void:
 	if _timer_paused:
 		_timer_paused = false
-		_timer.paused = false
 
 
 func get_level_time() -> float:

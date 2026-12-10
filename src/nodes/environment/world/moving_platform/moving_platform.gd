@@ -17,12 +17,17 @@ const RIGHT_EDGE_COORDS = Vector2i(2, 0)
 
 const TILE_SOURCE_ID = 1
 
+# loop_speed is in pixels per frame at this frame rate. Looping platforms used to
+# advance once per rendered frame, so their speed followed the display's refresh
+# rate; 120 Hz is the display the levels were tuned on.
+const LOOP_SPEED_REFERENCE_FPS = 120.0
+
 
 func _ready() -> void:
 	if not loop:
 		_animation_player.play("move")
 		_animation_player.speed_scale = not_loop_speed
-		set_process(false)
+		set_physics_process(false)
 	
 	_path_follow.loop = loop
 	_path_follow.rotates = false
@@ -30,8 +35,8 @@ func _ready() -> void:
 	_create_platform_tiles()
 
 
-func _process(_delta: float) -> void:
-	_path_follow.progress += loop_speed
+func _physics_process(delta: float) -> void:
+	_path_follow.progress += loop_speed * LOOP_SPEED_REFERENCE_FPS * delta
 
 
 func _create_platform_tiles() -> void:
