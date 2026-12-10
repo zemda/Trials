@@ -1,7 +1,7 @@
 name: "Deploy Game"
 
 env:
-  GODOT_VERSION: 4.4
+  GODOT_VERSION: 4.8
   GAME_NAME: Trials
 
 on:
@@ -26,7 +26,7 @@ jobs:
     name: Build Game Exports
     runs-on: ubuntu-latest
     container:
-      image: barichello/godot-ci:4.4
+      image: barichello/godot-ci:4.8
     
     steps:
       - name: Checkout
