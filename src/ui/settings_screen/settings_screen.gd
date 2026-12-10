@@ -11,6 +11,8 @@ signal settings_closed
 @onready var _fullscreen_check = $VBoxContainer/TabContainer/Video/Video/FullscreenButton
 @onready var _vsync_check = $VBoxContainer/TabContainer/Video/Video/VSyncButton
 @onready var _resolution_option = $VBoxContainer/TabContainer/Video/Video/ResolutionOption
+@onready var _ghost_check = $VBoxContainer/TabContainer/Video/Video/GhostButton
+@onready var _shake_check = $VBoxContainer/TabContainer/Video/Video/ShakeButton
 
 @onready var _keybind_container = $VBoxContainer/TabContainer/Controls/Controls2/KeybindContainer
 
@@ -42,6 +44,10 @@ var _default_settings: Dictionary = {
 		"fullscreen": false,
 		"vsync": true,
 		"resolution_index": -1, # -1 means default
+	},
+	"gameplay": {
+		"ghost_enabled": true,
+		"screen_shake_enabled": true,
 	},
 	"controls": {}
 }
@@ -252,6 +258,11 @@ func _load_settings() -> void:
 		if _config.has_section_key("video", "resolution_index"):
 			_current_settings.video.resolution_index = _config.get_value("video", "resolution_index")
 	
+	if _config.has_section("gameplay"):
+		for key in _current_settings.gameplay.keys():
+			if _config.has_section_key("gameplay", key):
+				_current_settings.gameplay[key] = _config.get_value("gameplay", key)
+	
 	if _config.has_section("controls"):
 		for action_name in _action_names.keys():
 			if _config.has_section_key("controls", action_name):
@@ -267,6 +278,9 @@ func _save_settings() -> void:
 	
 	for key in _current_settings.video.keys():
 		_config.set_value("video", key, _current_settings.video[key])
+	
+	for key in _current_settings.gameplay.keys():
+		_config.set_value("gameplay", key, _current_settings.gameplay[key])
 	
 	for action_name in _current_settings.controls.keys():
 		_config.set_value("controls", action_name, _current_settings.controls[action_name])
@@ -369,6 +383,8 @@ func _apply_settings_to_ui() -> void:
 	
 	_fullscreen_check.button_pressed = _current_settings.video.fullscreen
 	_vsync_check.button_pressed = _current_settings.video.vsync
+	_ghost_check.button_pressed = _current_settings.gameplay.ghost_enabled
+	_shake_check.button_pressed = _current_settings.gameplay.screen_shake_enabled
 	
 	if _current_settings.video.resolution_index == -1:
 		_resolution_option.selected = 0
@@ -464,6 +480,8 @@ func _get_settings_from_ui() -> void:
 	_current_settings.video.fullscreen = _fullscreen_check.button_pressed
 	_current_settings.video.vsync = _vsync_check.button_pressed
 	_current_settings.video.resolution_index = _resolution_option.selected
+	_current_settings.gameplay.ghost_enabled = _ghost_check.button_pressed
+	_current_settings.gameplay.screen_shake_enabled = _shake_check.button_pressed
 
 
 func _on_apply_pressed() -> void:
@@ -483,6 +501,7 @@ func _on_reset_pressed() -> void:
 	
 	_current_settings.audio = _default_settings.audio.duplicate(true)
 	_current_settings.video = _default_settings.video.duplicate(true)
+	_current_settings.gameplay = _default_settings.gameplay.duplicate(true)
 	
 	_apply_settings_to_ui()
 	_apply_settings_to_game()

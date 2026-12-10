@@ -23,6 +23,9 @@ var _checkpoint_data: Dictionary = {}
 var _original_nodes_data: Array = [] # stores enemies, TODO will store also one time grappling points, destroyable platforms, ...
 var _is_recreating_nodes: bool = false
 
+var _ghost_recorder: GhostRecorder
+var _ghost_playback: GhostPlayback
+
 
 func _ready() -> void:
 	add_to_group("level_manager")
@@ -39,6 +42,7 @@ func _ready() -> void:
 		_pathfinder_manager.register_existing_characters()
 	
 	_place_player_at_start(true)
+	_setup_ghost()
 	
 	await get_tree().create_timer(0.3).timeout
 	_store_initial_level_state()
@@ -67,6 +71,38 @@ func _place_player_at_start(pvisible: bool = true) -> void:
 			GameManager.place_player_in_level(checkpoint_node.global_position, pvisible)
 		else:
 			GameManager.place_player_in_level(player_start_point.global_position, pvisible)
+
+
+# Records this attempt and, if a best run exists and the option is on, shows it.
+func _setup_ghost() -> void:
+	_ghost_recorder = GhostRecorder.new()
+	_ghost_recorder.name = "GhostRecorder"
+	add_child(_ghost_recorder)
+	_ghost_recorder.setup(_player)
+	
+	if not GameOptions.ghost_enabled():
+		return
+	var best: GhostRun = GhostRun.load_from(GhostRun.path_for_level(_ghost_level_path()))
+	if best == null:
+		return
+	_ghost_playback = GhostPlayback.new()
+	_ghost_playback.name = "GhostPlayback"
+	add_child(_ghost_playback)
+	_ghost_playback.setup(best, _player)
+
+
+# The level root owns this script; its scene path is reliable even while
+# current_scene still points at the previous scene during _ready.
+func _ghost_level_path() -> String:
+	return scene_file_path if scene_file_path != "" else GameManager.current_level
+
+
+func get_ghost_recorder() -> GhostRecorder:
+	return _ghost_recorder
+
+
+func get_ghost_playback() -> GhostPlayback:
+	return _ghost_playback
 
 
 func _store_initial_level_state() -> void:
@@ -217,7 +253,11 @@ func _complete_level() -> void:
 	var level_time = GameManager.get_level_time()
 	
 	if not LeaderboardManager.was_skipped():
-		GameManager.save_level_time()
+		var is_new_best: bool = GameManager.save_level_time()
+		# Must happen before remove_player_from_level() moves the player away.
+		if is_new_best and _ghost_recorder:
+			var run: GhostRun = _ghost_recorder.finish(level_time)
+			run.save_to(GhostRun.path_for_level(_ghost_level_path()))
 		GameAnalytics.track_level_completed(level_name, level_time)
 	
 	GameManager.remove_player_from_level()

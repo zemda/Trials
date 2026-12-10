@@ -36,8 +36,19 @@ func _explode() -> void:
 	var knockback_force = 100.0
 	
 	host._player.knockback(knockback_direction, knockback_force, true)
+	_shake_camera(direction_vector.length())
 	
 	var tween = host.create_tween()
 	tween.tween_property(host, "scale", Vector2(1.8, 1.8), 0.2)
 	tween.tween_property(host, "scale", Vector2(0.1, 0.1), 0.1)
 	tween.tween_callback(host.queue_free)
+
+
+# Closer blasts shake harder; beyond SHAKE_RANGE the player feels nothing.
+func _shake_camera(distance: float) -> void:
+	const SHAKE_RANGE: float = 300.0
+	if distance >= SHAKE_RANGE:
+		return
+	var camera = host._player.get_node_or_null("Camera2D")
+	if camera and camera.has_method("shake"):
+		camera.shake(7.0 * (1.0 - distance / SHAKE_RANGE), 0.3)

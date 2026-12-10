@@ -103,6 +103,24 @@ text = "VSync"
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 
+[node name="GhostLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Best-run ghost"
+
+[node name="GhostButton" type="CheckButton" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="ShakeLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Screen shake"
+
+[node name="ShakeButton" type="CheckButton" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
 [node name="ResolutionLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
