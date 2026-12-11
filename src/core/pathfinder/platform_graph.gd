@@ -13,7 +13,9 @@ extends RefCounted
 ## is accepted only if the body's swept shape touches no blocked cell before it
 ## lands on the target cell. The cells a flight sweeps depend only on its shape
 ## relative to the launch cell, so they are computed once per (dx, dy, speed)
-## "template" and every launch cell just checks those cells in the grid.
+## "template" and every launch cell just checks those cells in the grid. Between
+## two cells the cheapest clear template becomes the edge (shortest flight time;
+## a low jump usually wins, a high one is used when something is in the way).
 ##
 ## Thread safety: build() only reads the snapshot and the profile, so it may run on
 ## a worker thread. Queries (find_edges, reachable_from, ...) are main thread only.

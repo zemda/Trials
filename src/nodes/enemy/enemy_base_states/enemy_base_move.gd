@@ -239,6 +239,10 @@ func _follow_end(delta: float, on_floor: bool) -> void:
 		host.velocity.x = _speed_towards(route.end_position.x, delta)
 		_track_progress(absf(gap), delta)
 		return
+	if _standing_cell() != route.end_cell:
+		# Right x on the wrong floor: something moved the body without it leaving the floor.
+		_request_replan("ended on %s instead of %s" % [_standing_cell(), route.end_cell])
+		return
 	stop_navigation()
 	navigation_finished.emit()
 

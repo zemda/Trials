@@ -266,15 +266,19 @@ func _check_arcs_clear(arena: NavArena, route: NavRoute, label: String) -> void:
 		if not step.is_flight():
 			continue
 		var arc := step.arc(route.profile)
+		# Until a drop leaves the floor the body rolls around the ledge corner,
+		# which the straight chord between two ticks cuts slightly.
+		var rolling_until := 0
+		if step.type == NavStep.Type.DROP:
+			rolling_until = JumpTrajectory.simulate(route.profile, step.launch_velocity, step.ledge_distance,
+					step.ticks, step.target.y - step.launch_position.y).leave_tick
 		for i in range(1, arc.size()):
 			var a := arena.tile_map.to_local(arc[i - 1])
 			var b := arena.tile_map.to_local(arc[i])
 			var samples := maxi(1, ceili(a.distance_to(b) / 0.5))
 			for s in samples + 1:
 				var point := a.lerp(b, float(s) / samples)
-				# Tick positions must be clear; between ticks a body rolling off a
-				# ledge follows the corner, which the straight chord cuts slightly.
-				var tolerance := 0.05 if s == 0 or s == samples else 0.4
+				var tolerance := 0.4 if i <= rolling_until and s > 0 and s < samples else 0.05
 				var hit := _solid_overlap(arena, point, radius - tolerance)
 				if hit != Vector2i(-99999, -99999):
 					check(false, "%s: %s arc %s->%s overlaps solid cell %s at tick %d" % [

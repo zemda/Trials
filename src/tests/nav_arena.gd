@@ -18,11 +18,24 @@ var solid_cells: Array[Vector2i] = []
 
 
 ## Builds the arena under parent. offset moves the tile map like a level may.
+## An isolated arena gets a physics world of its own, so a level that an earlier
+## test left loaded cannot collide with its bodies; the chase tests need the
+## level's player and build a shared one far away from the level instead.
 static func create(parent: Node, rows: Array, origin := Vector2i.ZERO, offset := Vector2.ZERO,
-		background := false) -> NavArena:
+		background := false, isolated := true) -> NavArena:
 	var arena := NavArena.new()
 	arena.name = "NavArena"
-	parent.add_child(arena)
+	if isolated:
+		var world := SubViewport.new()
+		world.name = "NavArenaWorld"
+		world.world_2d = World2D.new()
+		world.disable_3d = true
+		world.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		parent.add_child(world)
+		world.add_child(arena)
+		arena.tree_exiting.connect(world.queue_free)
+	else:
+		parent.add_child(arena)
 
 	arena.tile_map = load(TILE_MAP_SCENE).instantiate()
 	arena.tile_map.clear()
@@ -71,13 +84,29 @@ func center(at: Vector2i) -> Vector2:
 
 
 ## Instances an enemy standing in cell, registered with this arena's pathfinder.
-func spawn(scene_path: String, at: Vector2i) -> Enemy:
+## A radius above zero replaces the radius of its circle collision shape.
+func spawn(scene_path: String, at: Vector2i, radius := 0.0) -> Enemy:
 	var enemy: Enemy = load(scene_path).instantiate()
 	enemy.debug_draw = false
+	if radius > 0.0:
+		set_body_radius(enemy, radius)
 	add_child(enemy)
+	# A level an earlier test left loaded frees every "storable" node when it
+	# resets after a player death; arena enemies are not part of that level.
+	enemy.remove_from_group("storable")
 	enemy.global_position = pathfinder().standing_position(enemy.get_movement_profile(), at)
 	manager.register_character(enemy)
 	return enemy
+
+
+## Gives an enemy that is not in the tree yet a circle of this radius (pixels,
+## after the collision node's scale). The scene's shape resource is shared, so
+## it is duplicated first.
+static func set_body_radius(enemy: Enemy, radius: float) -> void:
+	var collision: CollisionShape2D = enemy.get_node("CollisionShape2D")
+	var shape := collision.shape.duplicate() as CircleShape2D
+	shape.radius = radius / collision.scale.x
+	collision.shape = shape
 
 
 func is_solid(at: Vector2i) -> bool:
