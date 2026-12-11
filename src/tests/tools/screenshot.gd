@@ -19,6 +19,8 @@ func _ready() -> void:
 class Shooter extends Node:
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
+		# The game window is always on top; a screenshot run should not cover other work.
+		get_window().always_on_top = false
 		var args := OS.get_cmdline_user_args()
 		if args.size() < 2:
 			print("usage: res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds]]...")

@@ -1,0 +1,57 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp.gd" id="1_wisp"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_overlay.gd" id="2_overlay"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_hover.gd" id="3_hover"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_aim.gd" id="4_aim"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_dash.gd" id="5_dash"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_recover.gd" id="6_recover"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_return.gd" id="7_return"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="8_fsm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 6.0
+
+[node name="Wisp" type="CharacterBody2D" groups=["storable"]]
+collision_layer = 0
+collision_mask = 1025
+motion_mode = 1
+script = ExtResource("1_wisp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="HitArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+shape = SubResource("CircleShape2D_hit")
+
+[node name="Overlay" type="Node2D" parent="."]
+script = ExtResource("2_overlay")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("8_fsm")
+default_state_path = NodePath("state_hover")
+
+[node name="state_hover" type="Node" parent="FSM"]
+script = ExtResource("3_hover")
+
+[node name="state_aim" type="Node" parent="FSM"]
+script = ExtResource("4_aim")
+
+[node name="state_dash" type="Node" parent="FSM"]
+script = ExtResource("5_dash")
+
+[node name="state_recover" type="Node" parent="FSM"]
+script = ExtResource("6_recover")
+
+[node name="state_return" type="Node" parent="FSM"]
+script = ExtResource("7_return")

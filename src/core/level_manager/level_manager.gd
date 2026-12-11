@@ -144,7 +144,19 @@ func _store_initial_level_state() -> void:
 					data["should_wander"] = node.should_wander
 					data["fuse_time"] = node.fuse_time
 					data["blast_radius"] = node.blast_radius
+			if node is Wisp:
+				data["exports"] = _exported_values(node)
 			_original_nodes_data.append(data)
+
+
+# Everything set on this instance in the editor: its script's exported variables.
+func _exported_values(node: Node) -> Dictionary:
+	var values := {}
+	for property in node.get_property_list():
+		var usage: int = property["usage"]
+		if usage & PROPERTY_USAGE_SCRIPT_VARIABLE and usage & PROPERTY_USAGE_STORAGE:
+			values[property["name"]] = node.get(property["name"])
+	return values
 
 
 func _recreate_nodes() -> void:
@@ -208,6 +220,9 @@ func _recreate_nodes() -> void:
 							instance.should_wander = data["should_wander"]
 							instance.fuse_time = data["fuse_time"]
 							instance.blast_radius = data["blast_radius"]
+					elif instance is Wisp:
+						for property in data["exports"]:
+							instance.set(property, data["exports"][property])
 					var parent = get_node_or_null(data["parent_path"])
 					if parent:
 						parent.add_child(instance)
