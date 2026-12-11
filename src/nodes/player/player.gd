@@ -158,6 +158,11 @@ func _update_wall_state() -> void:
 		wall_jump_timer.start()
 
 
+## True on the frame attach_rope is pressed while the body touches a rope.
+func wants_to_grab_rope() -> bool:
+	return Input.is_action_just_pressed("attach_rope") and Rope.find_in_reach(self) != null
+
+
 func can_grapple() -> bool:
 	return not fsm.current_state.name == "state_swinging"
 

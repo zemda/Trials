@@ -10,13 +10,13 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
+	if host.wants_to_grab_rope():
+		return states.SWINGING
 	var input_axis = Input.get_axis("move_left", "move_right")
 	if input_axis != 0:
 		return states.RUN
 	elif Input.is_action_pressed("move_up"):
 		return states.JUMP
-	elif host.is_attached_to_rope:
-		return states.SWINGING
 	elif host.get_node("GrapplingHook").hooked:
 		return states.GRAPPLING
 	else:

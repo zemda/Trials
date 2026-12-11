@@ -34,7 +34,7 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
-	if host.is_attached_to_rope:
+	if host.wants_to_grab_rope():
 		return states.SWINGING
 	elif host.get_node("GrapplingHook").hooked:
 		return states.GRAPPLING

@@ -31,13 +31,13 @@ func _handle_wall_jump() -> void:
 
 
 func _transition() -> int:
+	if host.wants_to_grab_rope():
+		return states.SWINGING
 	if host.is_on_floor():
 		if not host.velocity.is_zero_approx():
 			return states.RUN
 		else:
 			return states.IDLE
-	elif host.is_attached_to_rope:
-		return states.SWINGING
 	elif host.get_node("GrapplingHook").hooked:
 		return states.GRAPPLING
 	else:

@@ -19,8 +19,6 @@ func _transition() -> int:
 			return states.IDLE
 		else:
 			return states.JUMP
-	elif host.is_attached_to_rope:
-		return states.SWINGING
 	else:
 		return states.NONE
 
