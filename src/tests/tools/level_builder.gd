@@ -1,0 +1,631 @@
+class_name LevelBuilder
+extends RefCounted
+## Builds a level scene from a plain-text description, with the same node layout as the
+## hand-made levels (src/levels/levelNN/LevelNN.tscn), so it plays the same and still
+## opens in the Godot editor. Command line wrapper: tests/tools/build_level.tscn.
+##
+## ---------------------------------------------------------------------------
+## DESCRIPTION FORMAT
+## ---------------------------------------------------------------------------
+## Lines starting with ';' and blank lines (outside the map) are ignored.
+##
+##   name: Level 05                  level name (required), also names the root node
+##   next: final                     'final' ends the game here, or a res:// scene path (required)
+##   origin: -5,-24                  cell coordinates of the map's top-left character
+##                                   (cell (cx,cy) covers pixels cx*16..cx*16+16, cy*16..cy*16+16;
+##                                   the ground the real levels stand on is around y=0)
+##   respawn_height: 300             optional, default: map bottom + 200 px
+##   camera.left / .right / .top / .bottom: 0   optional px, default: the map's edges
+##   background.<property>: value    optional override on the Background node
+##                                   (offset_* default to the map rect +-800/600 px)
+##   map:
+##   <ASCII rows, one character per 16 px cell, to the end or the 'objects:' line>
+##   objects:
+##   @x,y key=value key=value        parameters for the object at WORLD cell x,y
+##
+## Map characters (the dump tool's legend, tests/tools/dump_level.gd):
+##   ' ' or '.' empty        #  solid tile (autotiled with terrain set 0)
+##   ^  spikes: a straight line of at least 4 cells touching solid on one side. The
+##      side decides the direction: solid below = floor spikes, above = ceiling, left or
+##      right (vertical line) = wall spikes. Every 4 cells become one spikes.tscn.
+##      Spikes need 4 free cells above the floor (the sprite is 64 px tall).
+##   S  player start (cell centre, needs a free cell above)       exactly one
+##   C  checkpoint (stands on the cell's bottom edge, free cell above)
+##   F  level end (cell centre)                                    at least one
+##   H  hook point; a horizontal run of H is one hook, x_scale = run length
+##   d  destructible platform; run length = platform_length
+##   m  moving platform; run length = platform_length, needs  path=  (see below)
+##   R  rope, c chain, w seesaw: hang down from the cell's top edge centre
+##   L  lurker, A assassin, P spitter, W wisp (cell centre)
+##   T  teleport entrance (cell centre); needs  happy=<digit> sad=<digit>
+##   1-9 teleport destination markers, referenced by happy= / sad=
+## Slopes are not supported.
+##
+## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an
+## exported property of the object's scene (checked at build time, error with line
+## number otherwise), plus rotation and scale. Values use Godot syntax: 3, 0.4, true,
+## Color(1,0,0,1), "text"; a res:// string is loaded for resource properties.
+## Extra keys: chain: solid=true (SolidSegmentData, goes into SolidChains);
+## T: happy=, sad= (digits); m: path=x,y;x,y;... (world cells to visit after the start
+## cell; loop=true closes the polyline).
+## The rope gets position and segment_count only (when the scene still has it).
+
+const TILE := LevelCells.TILE
+const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
+const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
+const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789"
+
+## Map character -> [scene, container node, node name].
+const KINDS := {
+	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
+	"w": ["res://nodes/environment/world/seesaw/Seesaw.tscn", "SeeSaws", "Seesaw"],
+	"c": ["res://nodes/environment/world/chain/Chain.tscn", "NotsolidChains", "Chain"],
+	"R": ["res://nodes/environment/world/rope/Rope.tscn", "Ropes", "Rope"],
+	"L": ["res://nodes/enemy/lurker/lurker.tscn", "Enemies", "Lurker"],
+	"A": ["res://nodes/enemy/assassin/Assassin.tscn", "Enemies", "Assassin"],
+	"P": ["res://nodes/enemy/spitter/Spitter.tscn", "Enemies", "Spitter"],
+	"W": ["res://nodes/enemy/wisp/Wisp.tscn", "Enemies", "Wisp"],
+	"^": ["res://nodes/environment/traps/spikes.tscn", "Spikes", "Spikes"],
+	"C": ["res://levels/checkpoint/Checkpoint.tscn", "Checkpoints", "Checkpoint"],
+	"T": ["res://levels/teleport_area/TeleportArea.tscn", "Teleports", "TeleportArea"],
+	"d": ["res://nodes/environment/world/destructible_platform/DestructiblePlatform.tscn", "Platforms", "DestructiblePlatform"],
+	"m": ["res://nodes/environment/world/moving_platform/MovingPlatform.tscn", "Platforms", "MovingPlatform"],
+}
+const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
+		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms"]
+## Properties every node accepts besides its script exports.
+const COMMON_PROPERTIES := ["rotation", "scale"]
+## Characters whose object stands on the ground and needs room above it.
+const NEEDS_HEADROOM := "SCAP"
+const SPIKE_CHUNK := 4
+## sprite centre relative to the spikes.tscn origin (measured: 64 px sprite, origin at its bottom-left + (16,-16))
+const SPIKE_CENTRE_OFFSET := Vector2(16, -16)
+
+var errors: PackedStringArray = []
+
+var _header := {}  # key -> [value, line]
+var _origin := Vector2i.ZERO
+var _grid := {}  # Vector2i -> String (one char), only non-empty cells
+var _map_size := Vector2i.ZERO
+var _map_line := 0  # source line of the first map row
+var _objects := {}  # Vector2i -> {"params": Dictionary, "line": int, "used": bool}
+var _entities: Array[Dictionary] = []
+var _counters := {}
+
+
+## Returns {"scene": PackedScene or null, "errors": PackedStringArray}. Never quits and
+## never writes: `script_path` is the already existing levelNN.gd to attach (empty keeps
+## the plain LevelManager script).
+static func build(text: String, script_path: String = "") -> Dictionary:
+	var builder := LevelBuilder.new()
+	var scene := builder._run(text, script_path)
+	return {"scene": scene, "errors": builder.errors}
+
+
+func _run(text: String, script_path: String) -> PackedScene:
+	_parse(text)
+	if not errors.is_empty():
+		return null
+	_check_map()
+	_collect_entities()
+	_attach_object_lines()
+	if not errors.is_empty():
+		return null
+	var root := _construct(script_path)
+	if not errors.is_empty():
+		root.free()
+		return null
+	var packed := PackedScene.new()
+	var result := packed.pack(root)
+	root.free()
+	if result != OK:
+		errors.append("could not pack the scene (error %d)" % result)
+		return null
+	return packed
+
+
+# --- parsing -----------------------------------------------------------------
+
+func _err(line: int, message: String) -> void:
+	errors.append("line %d: %s" % [line, message])
+
+
+func _cell_err(cell: Vector2i, message: String) -> void:
+	var line := _map_line + (cell.y - _origin.y)
+	errors.append("line %d, cell (%d,%d): %s" % [line, cell.x, cell.y, message])
+
+
+func _parse_cell(text: String, line: int) -> Variant:
+	var parts := text.strip_edges().split(",")
+	if parts.size() != 2 or not parts[0].strip_edges().is_valid_int() or not parts[1].strip_edges().is_valid_int():
+		_err(line, "expected a cell as 'x,y', got '%s'" % text)
+		return null
+	return Vector2i(parts[0].strip_edges().to_int(), parts[1].strip_edges().to_int())
+
+
+func _parse(text: String) -> void:
+	var section := "header"
+	var rows: Array[String] = []
+	var lines := text.split("\n")
+	for i in lines.size():
+		var raw := lines[i].trim_suffix("\r")
+		var line := i + 1
+		var stripped := raw.strip_edges()
+		if section == "map":
+			if stripped == "objects:":
+				section = "objects"
+			else:
+				rows.append(raw)
+			continue
+		if stripped.is_empty() or stripped.begins_with(";"):
+			continue
+		if section == "objects":
+			_parse_object_line(stripped, line)
+			continue
+		if stripped == "map:":
+			section = "map"
+			_map_line = line + 1
+			continue
+		if stripped == "objects:":
+			section = "objects"
+			continue
+		var colon := stripped.find(":")
+		if colon < 1:
+			_err(line, "expected 'key: value', got '%s'" % stripped)
+			continue
+		_header[stripped.substr(0, colon).strip_edges().to_lower()] = [stripped.substr(colon + 1).strip_edges(), line]
+
+	for required in ["name", "next"]:
+		if not _header.has(required):
+			errors.append("missing header '%s:'" % required)
+	if section == "header" or rows.is_empty():
+		errors.append("missing 'map:' section")
+	if _header.has("origin"):
+		var origin: Variant = _parse_cell(_header["origin"][0], _header["origin"][1])
+		if origin != null:
+			_origin = origin
+	while not rows.is_empty() and rows[-1].strip_edges().is_empty():
+		rows.pop_back()
+	_read_map(rows)
+
+
+func _read_map(rows: Array[String]) -> void:
+	_map_size.y = rows.size()
+	for y in rows.size():
+		_map_size.x = maxi(_map_size.x, rows[y].length())
+		for x in rows[y].length():
+			var ch := rows[y][x]
+			if ch == " " or ch == ".":
+				continue
+			var cell := _origin + Vector2i(x, y)
+			if ch == "\t" or VALID_CHARS.find(ch) == -1:
+				_cell_err(cell, "unknown map character '%s'" % ch)
+				continue
+			_grid[cell] = ch
+
+
+func _parse_object_line(stripped: String, line: int) -> void:
+	if not stripped.begins_with("@"):
+		_err(line, "object lines start with '@x,y', got '%s'" % stripped)
+		return
+	var tokens := stripped.substr(1).split(" ", false)
+	var cell: Variant = _parse_cell(tokens[0], line)
+	if cell == null:
+		return
+	if _objects.has(cell):
+		_err(line, "cell (%d,%d) already has an object line (line %d)" % [cell.x, cell.y, _objects[cell]["line"]])
+		return
+	var params := {}
+	for t in range(1, tokens.size()):
+		var eq := tokens[t].find("=")
+		if eq < 1:
+			_err(line, "expected key=value, got '%s'" % tokens[t])
+			return
+		params[tokens[t].substr(0, eq)] = tokens[t].substr(eq + 1)
+	_objects[cell] = {"params": params, "line": line, "used": false}
+
+
+# --- map checks and entities --------------------------------------------------
+
+func _is_solid(cell: Vector2i) -> bool:
+	return _grid.get(cell, "") == "#"
+
+
+func _check_map() -> void:
+	var starts: Array[Vector2i] = []
+	var ends := 0
+	for cell: Vector2i in _grid:
+		match _grid[cell]:
+			"S": starts.append(cell)
+			"F": ends += 1
+	if starts.is_empty():
+		errors.append("the map has no player start 'S'")
+	elif starts.size() > 1:
+		_cell_err(starts[1], "second player start 'S' (first at (%d,%d))" % [starts[0].x, starts[0].y])
+	if ends == 0:
+		errors.append("the map has no level end 'F'")
+	for cell: Vector2i in _grid:
+		if NEEDS_HEADROOM.contains(_grid[cell]) and _is_solid(cell + Vector2i.UP):
+			_cell_err(cell, "object '%s' is inside solid tiles (the cell above it is solid)" % _grid[cell])
+
+
+func _sorted_cells() -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	cells.assign(_grid.keys())
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	return cells
+
+
+func _collect_entities() -> void:
+	var spikes: Array[Vector2i] = []
+	for cell in _sorted_cells():
+		var ch: String = _grid[cell]
+		if ch == "#" or ch.is_valid_int():
+			continue
+		if ch == "^":
+			spikes.append(cell)
+		elif "Hdm".contains(ch):
+			if _grid.get(cell + Vector2i.LEFT, "") == ch:
+				continue
+			var length := 1
+			while _grid.get(cell + Vector2i(length, 0), "") == ch:
+				length += 1
+			_entities.append({"char": ch, "cell": cell, "length": length})
+		else:
+			_entities.append({"char": ch, "cell": cell, "length": 1})
+	_collect_spikes(spikes)
+
+
+func _collect_spikes(cells: Array[Vector2i]) -> void:
+	var seen := {}
+	for start in cells:
+		if seen.has(start):
+			continue
+		var group: Array[Vector2i] = [start]
+		seen[start] = true
+		var i := 0
+		while i < group.size():
+			for dir in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+				var next: Vector2i = group[i] + dir
+				if _grid.get(next, "") == "^" and not seen.has(next):
+					seen[next] = true
+					group.append(next)
+			i += 1
+		_add_spike_line(group)
+
+
+func _add_spike_line(group: Array[Vector2i]) -> void:
+	var first := group[0]
+	for cell in group:
+		if cell.y < first.y or (cell.y == first.y and cell.x < first.x):
+			first = cell
+	var horizontal := group.all(func(c: Vector2i) -> bool: return c.y == first.y)
+	var vertical := group.all(func(c: Vector2i) -> bool: return c.x == first.x)
+	if group.size() < SPIKE_CHUNK:
+		_cell_err(first, "spikes need a straight run of at least %d cells, this one has %d" % [SPIKE_CHUNK, group.size()])
+		return
+	if not horizontal and not vertical:
+		_cell_err(first, "spikes must form one straight horizontal or vertical line")
+		return
+	var step := Vector2i.RIGHT if horizontal else Vector2i.DOWN
+	var directions: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT]
+	if horizontal:
+		directions = [Vector2i.DOWN, Vector2i.UP]
+	var facing := Vector2i.ZERO
+	for candidate in directions:
+		if group.all(func(c: Vector2i) -> bool: return _is_solid(c + candidate)):
+			facing = candidate
+			break
+	if facing == Vector2i.ZERO:
+		_cell_err(first, "spikes must touch solid tiles along their whole length (below, above, left or right)")
+		return
+	var count := group.size()
+	for k in ceili(count / float(SPIKE_CHUNK)):
+		var offset := mini(k * SPIKE_CHUNK, count - SPIKE_CHUNK)
+		_entities.append({"char": "^", "cell": first + step * offset, "length": SPIKE_CHUNK,
+				"solid_side": facing, "horizontal": horizontal, "run_start": first, "run_cells": count})
+
+
+func _attach_object_lines() -> void:
+	var by_cell := {}
+	for entity in _entities:
+		if entity["char"] != "^":
+			by_cell[entity["cell"]] = entity
+	for cell: Vector2i in _objects:
+		var info: Dictionary = _objects[cell]
+		if not by_cell.has(cell):
+			var found: String = _grid.get(cell, "")
+			var why := "the cell is empty" if found == "" else "'%s' is not an object (runs are addressed by their left cell)" % found
+			if found == "#":
+				why = "the cell is a solid tile"
+			elif found == "^":
+				why = "spikes take no parameters"
+			_err(info["line"], "no object at cell (%d,%d): %s" % [cell.x, cell.y, why])
+			continue
+		by_cell[cell]["line"] = info["line"]
+		by_cell[cell]["params"] = info["params"]
+
+
+# --- scene construction --------------------------------------------------------
+
+func _construct(script_path: String) -> Node2D:
+	var root := Node2D.new()
+	root.set_script(load(script_path if script_path != "" else LEVEL_SCRIPT))
+	root.add_to_group("gameplay_level", true)
+
+	var bounds := Rect2(Vector2(_origin * TILE), Vector2(_map_size * TILE))
+	_apply_header(root, bounds)
+
+	var timer := CanvasLayer.new()
+	timer.name = "Timer"
+	timer.layer = 0
+	_add(root, timer, root)
+	_add(timer, load("res://ui/timer/TimerUI.tscn").instantiate(), root, "TimerUi")
+
+	var background: Control = load("res://levels/background/background.tscn").instantiate()
+	_add(root, background, root, "Background")
+	background.z_index = -5
+	background.offset_left = bounds.position.x - 800
+	background.offset_top = bounds.position.y - 600
+	background.offset_right = bounds.end.x + 800
+	background.offset_bottom = bounds.end.y + 600
+	for key: String in _header:
+		if key.begins_with("background."):
+			_set_param(background, key.trim_prefix("background."), _header[key][0], _header[key][1], ["offset_left", "offset_top", "offset_right", "offset_bottom"])
+
+	_add(root, load("res://ui/debug/DebugUI.tscn").instantiate(), root, "DebugUi")
+
+	var start := Marker2D.new()
+	_add(root, start, root, "PlayerStartPoint")
+
+	var pathfinder := Node2D.new()
+	pathfinder.set_script(load("res://core/pathfinder/pathfinder_manager.gd"))
+	pathfinder.add_to_group("pathfinder_manager", true)
+	_add(root, pathfinder, root, "Pathfinder")
+
+	var done: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate()
+	var map := Node.new()
+	_add(root, map, root, "Map")
+	var base: TileMapLayer = load(TILE_MAP_SCENE).instantiate()
+	_add(map, base, root, "base")
+	base.add_to_group("Wrappable", true)
+	var solid: Array[Vector2i] = []
+	for cell: Vector2i in _grid:
+		if _grid[cell] == "#":
+			solid.append(cell)
+	base.set_cells_terrain_connect(solid, 0, 0)
+	pathfinder.set("tile_map", base)
+
+	var containers := {}
+	for container_name in CONTAINERS:
+		var container := Node.new()
+		_add(root, container, root, container_name)
+		containers[container_name] = container
+
+	var first_end := true
+	for entity in _entities:
+		var ch: String = entity["char"]
+		var cell: Vector2i = entity["cell"]
+		if ch == "S":
+			start.position = _centre(cell)
+		elif ch == "F":
+			if first_end:
+				first_end = false
+				_add(root, done, root, "LevelDoneArea")
+				done.position = _centre(cell)
+				_style_exit(done)
+				_apply_params(done, entity, [])
+			else:
+				var extra: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate()
+				_add(root, extra, root, "LevelDoneArea")
+				extra.position = _centre(cell)
+				_style_exit(extra)
+				_apply_params(extra, entity, [])
+		elif ch == "^":
+			_place_spikes(root, containers["Spikes"], entity)
+		else:
+			_place_object(root, containers, entity)
+	root.set("player_start_point", start)
+	return root
+
+
+func _apply_header(root: Node2D, bounds: Rect2) -> void:
+	var allowed := ["name", "next", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom"]
+	for key: String in _header:
+		if not allowed.has(key) and not key.begins_with("background."):
+			_err(_header[key][1], "unknown header key '%s'" % key)
+	var level_name: String = _header["name"][0]
+	root.name = level_name.replace(" ", "")
+	root.set("level_name", level_name)
+	var next: String = _header["next"][0]
+	if next != "final" and not next.begins_with("res://"):
+		_err(_header["next"][1], "'next' must be 'final' or a res:// scene path, got '%s'" % next)
+	elif next != "final" and not ResourceLoader.exists(next):
+		_err(_header["next"][1], "next level '%s' does not exist" % next)
+	root.set("next_level_path", "" if next == "final" else next)
+	root.set("camera_limit_left", _number("camera.left", bounds.position.x))
+	root.set("camera_limit_right", _number("camera.right", bounds.end.x))
+	root.set("camera_limit_top", _number("camera.top", bounds.position.y))
+	root.set("camera_limit_bottom", _number("camera.bottom", bounds.end.y))
+	root.set("respawn_height", _number("respawn_height", bounds.end.y + 200.0))
+
+
+func _number(key: String, fallback: float) -> float:
+	if not _header.has(key):
+		return fallback
+	var value: String = _header[key][0]
+	if not value.is_valid_float():
+		_err(_header[key][1], "'%s' must be a number, got '%s'" % [key, value])
+		return fallback
+	return value.to_float()
+
+
+func _add(parent: Node, node: Node, root: Node, node_name: String = "") -> void:
+	if node_name != "":
+		node.name = node_name
+	parent.add_child(node)
+	node.owner = root
+
+
+func _centre(cell: Vector2i) -> Vector2:
+	return Vector2(cell * TILE) + Vector2(TILE, TILE) / 2.0
+
+
+func _unique_name(base_name: String) -> String:
+	var n: int = _counters.get(base_name, 0) + 1
+	_counters[base_name] = n
+	return base_name if n == 1 else "%s%d" % [base_name, n]
+
+
+## The real levels 2-4 shrink the exit to 0.3 and only the last one is marked
+## final (it just changes the colour); defaults here, F parameters can override.
+func _style_exit(area: Area2D) -> void:
+	area.set("scale_factor", 0.3)
+	area.set("is_final_level", _header["next"][0] == "final")
+
+
+func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> void:
+	var ch: String = entity["char"]
+	var cell: Vector2i = entity["cell"]
+	var kind: Array = KINDS[ch]
+	var node: Node2D = load(kind[0]).instantiate()
+	var params: Dictionary = entity.get("params", {})
+	var container: Node = containers[kind[1]]
+	var extra_keys: Array[String] = []
+	var corner := Vector2(cell * TILE)
+
+	match ch:
+		"H":
+			node.set("x_scale", entity["length"])
+			node.position = corner
+		"d", "m":
+			node.set("platform_length", entity["length"])
+			node.position = corner
+		"C":
+			node.position = corner + Vector2(TILE / 2.0, TILE)
+		"R", "c", "w":
+			node.position = corner + Vector2(TILE / 2.0, 0)
+		_:
+			node.position = _centre(cell)
+	if ch in "LAPW" and node.get("debug_draw") != null:
+		node.set("debug_draw", false)
+
+	if ch == "c":
+		extra_keys.append("solid")
+		if str(params.get("solid", "false")) == "true":
+			node.set("segment_settings_resource", load(SOLID_SEGMENT_DATA))
+			container = containers["SolidChains"]
+	if ch == "T":
+		extra_keys.append_array(["happy", "sad"])
+	if ch == "m":
+		extra_keys.append("path")
+
+	var line: int = entity.get("line", 0)
+	_add(container, node, root, _unique_name(kind[2]))
+	_apply_params(node, entity, extra_keys)
+
+	if ch == "T":
+		root.set_editable_instance(node, true)
+		_place_teleport(node, entity, params, line)
+	elif ch == "m":
+		_place_path(node, entity, params, line)
+
+
+func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:
+	var params: Dictionary = entity.get("params", {})
+	for key: String in params:
+		if extra_keys.has(key):
+			continue
+		_set_param(node, key, params[key], entity.get("line", 0), [])
+
+
+## Sets one exported property after checking it exists and the value has the right type.
+func _set_param(node: Node, key: String, text: String, line: int, extra_allowed: Array) -> void:
+	var type := -1
+	var names: Array[String] = []
+	for prop in node.get_property_list():
+		if prop["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and prop["usage"] & PROPERTY_USAGE_STORAGE:
+			names.append(prop["name"])
+			if prop["name"] == key:
+				type = prop["type"]
+	if COMMON_PROPERTIES.has(key) or extra_allowed.has(key):
+		type = typeof(node.get(key))
+	if type == -1:
+		_err(line, "'%s' has no property '%s' (available: %s)" % [node.name, key, ", ".join(names + COMMON_PROPERTIES)])
+		return
+	var value: Variant = str_to_var(text)
+	if value == null and text != "null":
+		value = text
+	if type == TYPE_COLOR and value is String and value.begins_with("#"):
+		value = Color.html(value)
+	if type == TYPE_OBJECT and value is String:
+		if not ResourceLoader.exists(value):
+			_err(line, "'%s': resource '%s' does not exist" % [key, value])
+			return
+		value = load(value)
+	if typeof(value) != type and not (type == TYPE_FLOAT and value is int) and type != TYPE_OBJECT and type != TYPE_NIL:
+		_err(line, "'%s' on '%s' expects %s, got '%s'" % [key, node.name, type_string(type), text])
+		return
+	node.set(key, value)
+
+
+func _place_teleport(node: Node2D, entity: Dictionary, params: Dictionary, line: int) -> void:
+	var cell: Vector2i = entity["cell"]
+	var marker_names := {"happy": "HappyPath", "sad": "SadPath"}
+	for key: String in marker_names:
+		var digit: String = params.get(key, "")
+		var target: Variant = null
+		for c: Vector2i in _grid:
+			if _grid[c] == digit and digit != "":
+				target = c
+		if target == null:
+			var where := "line %d" % line if line > 0 else "no object line"
+			_cell_err(cell, "teleport has no partner: '%s=%s' does not name a destination digit on the map (%s)" % [key, digit, where])
+			return
+		var marker: Node2D = node.get_node(marker_names[key])
+		marker.position = _centre(target) - node.position
+
+
+func _place_path(node: Path2D, entity: Dictionary, params: Dictionary, line: int) -> void:
+	if not params.has("path"):
+		_cell_err(entity["cell"], "moving platform needs a path=x,y;x,y;... object line")
+		return
+	var curve := Curve2D.new()
+	curve.add_point(Vector2.ZERO)
+	for part: String in str(params["path"]).split(";", false):
+		var waypoint: Variant = _parse_cell(part, line)
+		if waypoint == null:
+			return
+		if _is_solid(waypoint):
+			_cell_err(waypoint, "moving platform path goes through a solid tile")
+		curve.add_point(Vector2(waypoint * TILE) - node.position)
+	if str(params.get("loop", "false")) == "true":
+		curve.add_point(Vector2.ZERO)
+	node.curve = curve
+
+
+## One spikes.tscn covers 4x4 cells (64 px), the hazard covers its lower 2.25 cells.
+func _place_spikes(root: Node, container: Node, entity: Dictionary) -> void:
+	var cell: Vector2i = entity["cell"]
+	var facing: Vector2i = entity["solid_side"]
+	var corner := Vector2(cell * TILE)
+	# sprite centre and rotation per orientation (rotation 0 = spikes point up)
+	var centre: Vector2
+	var angle := 0.0
+	match facing:
+		Vector2i.DOWN:  # the run sits on the floor, the 64 px sprite rises 3 cells above it
+			centre = corner + Vector2(2 * TILE, -TILE)
+		Vector2i.UP:
+			angle = PI
+			centre = corner + Vector2(2 * TILE, 2 * TILE)
+		Vector2i.LEFT:
+			angle = PI / 2.0
+			centre = corner + Vector2(2 * TILE, 2 * TILE)
+		_:
+			angle = -PI / 2.0
+			centre = corner + Vector2(-TILE, 2 * TILE)
+	var node: Node2D = load(KINDS["^"][0]).instantiate()
+	_add(container, node, root, _unique_name("Spikes"))
+	node.rotation = angle
+	node.position = centre - SPIKE_CENTRE_OFFSET.rotated(angle)

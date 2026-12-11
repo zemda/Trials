@@ -1,0 +1,47 @@
+; Sample level for the level builder tests: one of every supported object kind.
+; Origin is the world cell of the map's top-left corner, so row r sits at world cell y = r - 24;
+; the floor's top row (23) is cell y -1, and the level's ground line is y = -16 px.
+; Format: header keys (name, next, origin, respawn_height, camera.*, background.*), then 'map:' with
+; one char per cell, then 'objects:' with '@x,y key=value ...' lines in world cells. Full reference:
+; tests/tools/level_builder.gd. next: final marks the last level.
+name: Builder Sample
+next: final
+origin: 0,-24
+respawn_height: 100
+
+map:
+############################################################
+#              R                   c c  ^^^^               #
+#                                            L             #
+#                                                          #
+#                                                          #
+#                                                          #
+#                                                          #
+#                                                          #
+#                               mmm                       ^#
+#                                                         ^#
+#^                       w                      W         ^#
+#^                                                        ^#
+#^                  HHH                                    #
+#^                                                         #
+#         mmm                                              #
+#                                                          #
+#                             ################             #
+#                                                          #
+#                                                 ####     #
+#         T                 ddd                            #
+#       #####                                              #
+#                                                       F  #
+#  S  2       C       ^^^^              A           P  1   #
+############################################################
+############################################################
+objects:
+@20,-12 is_one_time_use=false
+@28,-5 destruction_time=1.0
+@10,-5 happy=1 sad=2 correct_chance=0.4 fade_time=3.0
+@10,-10 path=25,-10 loop_speed=0.5 not_loop_speed=0.5
+@32,-16 path=38,-16;38,-12;32,-12 loop=true loop_speed=3.0
+@15,-23 segment_count=10
+@35,-23 solid=true segment_count=8
+@25,-14 segment_count=7
+@52,-2 _shoot_cooldown=2.5
