@@ -138,8 +138,12 @@ func _store_initial_level_state() -> void:
 				data["destruction_time"] = node.destruction_time
 			if node is Enemy:
 				data["_shoot_cooldown"] = node._shoot_cooldown
+				data["shoot_windup"] = node.shoot_windup
+				data["aim_lead"] = node.aim_lead
 				if node is Assasin:
 					data["should_wander"] = node.should_wander
+					data["fuse_time"] = node.fuse_time
+					data["blast_radius"] = node.blast_radius
 			_original_nodes_data.append(data)
 
 
@@ -148,7 +152,8 @@ func _recreate_nodes() -> void:
 		return
 	_is_recreating_nodes = true
 	
-	GameManager.show_loading_screen()
+	# A respawn is over in a few frames: cover the jump back, but no "LOADING" and no bar.
+	GameManager.show_loading_screen(false)
 	
 	var tween = create_tween()
 	
@@ -197,8 +202,12 @@ func _recreate_nodes() -> void:
 					
 					elif instance is Enemy:
 						instance._shoot_cooldown = data["_shoot_cooldown"]
+						instance.shoot_windup = data["shoot_windup"]
+						instance.aim_lead = data["aim_lead"]
 						if instance is Assasin:
 							instance.should_wander = data["should_wander"]
+							instance.fuse_time = data["fuse_time"]
+							instance.blast_radius = data["blast_radius"]
 					var parent = get_node_or_null(data["parent_path"])
 					if parent:
 						parent.add_child(instance)

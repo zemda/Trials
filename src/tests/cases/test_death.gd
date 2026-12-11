@@ -19,3 +19,40 @@ func test_falling_out_of_the_level_is_one_ordinary_death() -> void:
 			"the player is back at the start (at %s)" % player().global_position)
 	check(not player().is_dead, "the player is alive again")
 	player().player_death.disconnect(count)
+
+
+func test_respawn_shows_the_cover_without_loading_progress() -> void:
+	await load_level("res://levels/level01/Level01.tscn")
+	await physics_frames(40) # let the cover of the level change fade out
+	var screen: CanvasLayer = get_tree().get_first_node_in_group("loading_screen")
+	var progress_box: Control = screen.get_node("Control/CenterContainer")
+
+	player().die()
+	await physics_frames(1)
+	check(screen.visible, "a respawn covers the screen")
+	check(not progress_box.visible, "a respawn shows no loading text or bar")
+	await physics_frames(60)
+	check(not screen.visible, "the cover is gone after the respawn")
+
+	LoadingScreen.show_loading_screen()
+	check(progress_box.visible, "loading a level still shows its progress")
+	LoadingScreen.hide_loading_screen()
+	await physics_frames(40)
+
+
+func test_dust_is_raised_where_the_player_stood() -> void:
+	await load_level("res://levels/level01/Level01.tscn")
+	await physics_frames(30)
+	var fx := player().get_node("PlayerEffects") as PlayerEffects
+	var stood := player().global_position
+	check(player().is_on_floor(), "the player stands on the floor")
+	var jumps := fx.jump_count
+	press("move_up")
+	await physics_frames(8)
+	release("move_up")
+	check(fx.jump_count == jumps + 1, "the jump raised dust")
+	check(player().global_position.y < stood.y - 10.0, "the player is in the air")
+	for puff: CPUParticles2D in fx._jump_puff:
+		check(absf(puff.global_position.y - stood.y) < 3.0, "jump dust starts at the floor, not under the player in the air")
+		check(absf(puff.global_position.x - stood.x) < 10.0, "jump dust starts at the feet")
+	await release_inputs()

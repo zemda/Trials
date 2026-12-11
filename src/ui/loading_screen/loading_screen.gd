@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var _progress_bar := $Control/CenterContainer/VBoxContainer/ProgressBar
 @onready var _loading_text := $Control/CenterContainer/VBoxContainer/LoadingText
 @onready var _control_node := $Control
+@onready var _progress_box := $Control/CenterContainer
 
 var _current_progress: float = 0.0
 var _target_progress: float = 0.0
@@ -30,9 +31,12 @@ func _process(delta: float) -> void:
 		_progress_bar.value = _current_progress
 
 
-func show_loading_screen() -> void:
+## Without progress only the dark cover is shown: a blink for a respawn, which
+## takes a few frames and has nothing to report.
+func show_loading_screen(show_progress: bool = true) -> void:
 	visible = true
 	layer = 128
+	_progress_box.visible = show_progress
 	
 	_current_progress = 0.0
 	_target_progress = 0.0

@@ -6,6 +6,8 @@ extends Node2D
 const DOT: Texture2D = preload("res://dot.png")
 const MIN_LANDING_SPEED: float = 120.0
 const MIN_JUMP_SPEED: float = 60.0
+# Dust is kicked out to the left and to the right.
+const SIDES: Array[float] = [-1.0, 1.0]
 # Physics ticks, so the pause follows game time and not the wall clock.
 const DEATH_COOLDOWN_TICKS: int = 30
 
@@ -17,17 +19,21 @@ var death_count: int = 0
 var _player: CharacterBody2D
 var _was_on_floor: bool = true
 var _air_fall_speed: float = 0.0
+# Where the player last stood: a jump raises its dust there, not under the feet in the air.
+var _floor_position: Vector2 = Vector2.ZERO
 var _last_death_tick: int = -DEATH_COOLDOWN_TICKS
-var _landing_dust: CPUParticles2D
-var _jump_puff: CPUParticles2D
+# One emitter per side, in the order of SIDES.
+var _landing_dust: Array[CPUParticles2D] = []
+var _jump_puff: Array[CPUParticles2D] = []
 
 
 func _ready() -> void:
 	_player = get_parent() as CharacterBody2D
-	_landing_dust = _make_puff(7, 0.35, 28.0, 50.0)
-	_jump_puff = _make_puff(4, 0.25, 20.0, 40.0)
-	add_child(_landing_dust)
-	add_child(_jump_puff)
+	for side in SIDES:
+		_landing_dust.append(_make_puff(side, 5, 0.4, 50.0, 110.0))
+		_jump_puff.append(_make_puff(side, 3, 0.3, 30.0, 60.0))
+	for puff in _landing_dust + _jump_puff:
+		add_child(puff)
 	if _player and _player.has_signal("player_death"):
 		_player.connect("player_death", _on_player_death)
 
@@ -41,17 +47,27 @@ func _physics_process(_delta: float) -> void:
 		# while airborne.
 		if _air_fall_speed > MIN_LANDING_SPEED:
 			landing_count += 1
-			_landing_dust.amount = 5 + int(clampf(_air_fall_speed / 150.0, 0.0, 4.0))
-			_landing_dust.restart()
+			# A harder landing raises more dust.
+			var amount := 3 + int(clampf(_air_fall_speed / 150.0, 0.0, 4.0))
+			for puff in _landing_dust:
+				puff.amount = amount
+			_raise_dust(_landing_dust, _player.global_position)
 	elif not on_floor and _was_on_floor:
 		if _player.velocity.y < -MIN_JUMP_SPEED:
 			jump_count += 1
-			_jump_puff.restart()
+			_raise_dust(_jump_puff, _floor_position)
 	if on_floor:
+		_floor_position = _player.global_position
 		_air_fall_speed = 0.0
 	else:
 		_air_fall_speed = maxf(_air_fall_speed, _player.velocity.y)
 	_was_on_floor = on_floor
+
+
+func _raise_dust(puffs: Array[CPUParticles2D], feet: Vector2) -> void:
+	for i in puffs.size():
+		puffs[i].global_position = feet + Vector2(SIDES[i] * 6.0, -1.0)
+		puffs[i].restart()
 
 
 func _on_player_death() -> void:
@@ -94,24 +110,29 @@ func _spawn_death_burst(world_pos: Vector2) -> void:
 	get_tree().create_timer(burst.lifetime + 0.2).timeout.connect(burst.queue_free)
 
 
-func _make_puff(amount: int, lifetime: float, v_min: float, v_max: float) -> CPUParticles2D:
+# One side of a dust puff: it shoots out low along the floor, slows down quickly
+# and rises a little while it fades.
+func _make_puff(side: float, amount: int, lifetime: float, v_min: float, v_max: float) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.texture = DOT
 	p.one_shot = true
 	p.emitting = false
 	p.amount = amount
 	p.lifetime = lifetime
-	p.explosiveness = 0.9
-	p.local_coords = false # stay where they were spawned while the player moves on
-	p.direction = Vector2(0, -1)
-	p.spread = 70.0
-	p.initial_velocity_min = v_min * 0.4
+	p.explosiveness = 0.95
+	p.top_level = true # placed in the level by _raise_dust, the player moves on
+	p.local_coords = false
+	p.direction = Vector2(side, -0.3)
+	p.spread = 22.0
+	p.initial_velocity_min = v_min
 	p.initial_velocity_max = v_max
-	p.gravity = Vector2(0, -25)
-	p.scale_amount_min = 0.6
-	p.scale_amount_max = 1.2
+	p.damping_min = v_max * 1.6
+	p.damping_max = v_max * 2.4
+	p.gravity = Vector2(0, -30)
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.4
 	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = Vector2(5, 1)
+	p.emission_rect_extents = Vector2(2, 1)
 	p.color = Color(0.85, 0.85, 0.8)
 	p.color_ramp = _fade_ramp(Color(0.85, 0.85, 0.8))
 	p.z_index = 0

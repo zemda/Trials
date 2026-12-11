@@ -1,17 +1,42 @@
 extends FSMState
 
 
+const FUSE_SWELL: float = 0.3
+const FUSE_TINT: Color = Color(1.0, 0.25, 0.15)
+
 var _explosion_animation_started: bool = false
+var _fuse_elapsed: float = 0.0
+var _flash_phase: float = 0.0
+var _sprite_base_scale: Vector2 = Vector2.ONE
 
 
 func _enter() -> void:
 	_explosion_animation_started = false
+	_fuse_elapsed = 0.0
+	_flash_phase = 0.0
+	_sprite_base_scale = host.get_node("Sprite2D").scale
 	host.velocity = Vector2.ZERO
 
 
-func update(_delta: float) -> void:
-	if not _explosion_animation_started:
+func update(delta: float) -> void:
+	if _explosion_animation_started:
+		return
+	_fuse_elapsed += delta
+	if _fuse_elapsed >= host.fuse_time:
 		_explode()
+	else:
+		_burn_fuse(delta)
+
+
+# Flashes faster and faster while swelling, so the moment of the blast can be read.
+# Only the Sprite2D changes; the collision stays put.
+func _burn_fuse(delta: float) -> void:
+	var progress: float = _fuse_elapsed / host.fuse_time
+	_flash_phase += delta * lerpf(8.0, 40.0, progress)
+	var sprite: Node2D = host.get_node("Sprite2D")
+	var flash := 1.0 if fmod(_flash_phase, 1.0) < 0.5 else 0.0
+	sprite.modulate = Color.WHITE.lerp(FUSE_TINT, flash)
+	sprite.scale = _sprite_base_scale * (1.0 + FUSE_SWELL * progress)
 
 
 func _transition() -> int:
@@ -35,7 +60,9 @@ func _explode() -> void:
 	
 	var knockback_force = 100.0
 	
-	host._player.knockback(knockback_direction, knockback_force, true)
+	# Decided now, not when the fuse was lit: getting out in time is the counterplay.
+	if direction_vector.length() <= host.blast_radius:
+		host._player.knockback(knockback_direction, knockback_force, true)
 	_shake_camera(direction_vector.length())
 	
 	var tween = host.create_tween()

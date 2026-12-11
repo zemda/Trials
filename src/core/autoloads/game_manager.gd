@@ -114,10 +114,10 @@ func is_in_ui_screen() -> bool:
 	return false
 
 
-func show_loading_screen() -> void:
+func show_loading_screen(show_progress: bool = true) -> void:
 	disable_player_input()
 	_pause_timer()
-	LoadingScreen.show_loading_screen()
+	LoadingScreen.show_loading_screen(show_progress)
 
 
 func hide_loading_screen() -> void:

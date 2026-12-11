@@ -30,11 +30,11 @@ func _ensure_hidden() -> void:
 		_loading_screen.visible = false
 
 
-func show_loading_screen() -> void:
+func show_loading_screen(show_progress: bool = true) -> void:
 	if _is_visible:
 		return
 	_is_visible = true
-	_loading_screen.show_loading_screen()
+	_loading_screen.show_loading_screen(show_progress)
 	update_progress(0.0)
 
 
