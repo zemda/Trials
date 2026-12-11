@@ -1,387 +1,289 @@
-extends Node2D
 class_name Pathfinder
+extends Node2D
+## Platformer navigation for one TileMapLayer.
+##
+## Public API (used by EnemyMove; new enemy types should go through EnemyMove):
+##   request_graph(profile)            start building the graph for a MovementProfile
+##                                     (PathfinderManager.register_character does this).
+##   is_ready_for(profile) -> bool     the graph is built and queries will answer.
+##   find_route(profile, from, to, allow_partial := false) -> NavRoute
+##       Route from the cell the body at `from` stands on (or falls onto) to the
+##       standable cell at or nearest to `to`. See NavRoute.Status for failures;
+##       with allow_partial an unreachable goal yields a route to the reachable
+##       cell closest to it (status PARTIAL).
+##   goal_cell_for(profile, to) -> Vector2i   the cell find_route would aim for.
+##   standing_cell(profile, position) -> Vector2i   the cell a body there stands in.
+##   show_route(owner, route) / hide_route(owner)   debug overlay (debug builds only).
+##
+## There is one PlatformGraph per distinct MovementProfile.graph_key(), built
+## lazily on first request, on a worker thread unless build_in_background is off.
+## Graphs are built from a snapshot of the tile map taken at the first request;
+## call PathfinderManager.update_pathfinder() after changing the tile map.
+
+signal graph_ready(graph_key: String)
+
+const NO_CELL := Vector2i(-2147483648, -2147483648)
+
+var tile_map: TileMapLayer
+var debug_draw := true
+var build_in_background := true
+
+var _snapshot: TileSnapshot
+var _graphs := {} # graph key -> PlatformGraph, finished
+var _building := {} # graph key -> [PlatformGraph, WorkerThreadPool task id]
+var _debug_routes := {} # owner instance id -> [WeakRef, NavRoute]
 
 
-var _tile_map: TileMapLayer
-var _max_jump_height: int = 4  # Maximum jump height in tiles TODO
-var _jump_distance: int = 7    # Maximum jump distance in tiles TODO
+func _init(map: TileMapLayer = null) -> void:
+	tile_map = map
 
 
-var _debug_draw: bool = true
-var _path_to_draw: Array = []
-var astar = AStar2D.new()
+func _ready() -> void:
+	set_process(not _building.is_empty())
 
 
-var grid_to_id: Dictionary = {}
-var id_to_grid: Dictionary = {}
-var id_counter: int = 0
-var _used_cells_dict: Dictionary = {}
-var _used_cells_vect: Array[Vector2i] = []
+func _process(_delta: float) -> void:
+	for key in _building.keys():
+		var task: int = _building[key][1]
+		if WorkerThreadPool.is_task_completed(task):
+			WorkerThreadPool.wait_for_task_completion(task)
+			var graph: PlatformGraph = _building[key][0]
+			_building.erase(key)
+			_finish_graph(key, graph)
+	if _building.is_empty():
+		set_process(false)
 
 
-# NOTE: Current limitations and future improvements
-#
-# LIMITATIONS:
-# - This pathfinding implementation doesnt account for the width and height of the
-#   enemy entity using it (even tho its partialy prepared to)
-# - May not function correctly for jumps that exceed the default maximum jump height
-#   or distance
-#
-# TODO:
-# - Improve get_max_jump_height_for_distance() to be calculated based on probably init or something, differs for different enemy speed
-#
-# POTENTIAL IMPLEMENTATION APPROACH:
-# - Create a unified pathfinding system with a shared navigation graph containing
-#   all possible connections for maximum jump parameters (e.g., 1-20 blocks distance,
-#   1-8 blocks height).
-# - When calling find_path(), pass specific enemy parameters (max_jump_height,
-#   max_jump_distance, width, height).
-# - During pathfinding, filter available graph edges based on these parameters.
-# - This approach would primarily require:
-#   1. Implementing ideal jump arc calculation to check for obstacles in the trajectory
-#   2. Correctly determining the maximum possible entity size for each jump
-#   3. Custom A* implementation instead of using Godots built in functionality (that is not great cuz doesnt offer weighted edges, but only vertices)
-#
-# This implementation serves as a functional prototype for 2D platformer pathfinding, it should be possible  to easily implmenet the improvements mentioned above
-
-func _init(tile_map: TileMapLayer, max_jump_height: int = 4, jump_distance: int = 7) -> void:
-	_tile_map = tile_map
-	_used_cells_vect = _tile_map.get_used_cells()
-	
-	var max_x: int = 0
-	var min_y: int = 0
-	
-	for c in _used_cells_vect:
-		if c.x > max_x:
-			max_x = c.x
-		if c.y < min_y:
-			min_y = c.y
-		_used_cells_dict[c] = true
-	
-	_max_jump_height = max_jump_height
-	_jump_distance = jump_distance
-	#print("PathFinder initialized")
-	_create_grid(0, max_x, min_y, -1) # NOTE adjust if map might be in all quadrants
-	_create_connections()
+func _exit_tree() -> void:
+	# A running build only touches its own data, but the task must be collected.
+	for key in _building:
+		WorkerThreadPool.wait_for_task_completion(_building[key][1])
+	_building.clear()
 
 
-func find_path(start: Vector2, end: Vector2, character_width: int = 1, character_height: int = 2) -> Array:
-	var start_grid = _tile_map.local_to_map(start)
-	var end_grid = _tile_map.local_to_map(end)
-	
-	#print("Finding path from ", start_grid, " to ", end_grid)
-	
-	end_grid = _find_top_surface_tile(end_grid)
-	if end_grid == Vector2i(-1, -1):
-		#print("No valid surface tile found")
-		return []
-	
-	var path = _generate_path(start_grid, end_grid, character_width, character_height)
-	
-	_path_to_draw = path
+func request_graph(profile: MovementProfile) -> void:
+	var key := profile.graph_key()
+	if _graphs.has(key) or _building.has(key) or tile_map == null:
+		return
+	if _snapshot == null:
+		_snapshot = TileSnapshot.from_tile_map(tile_map)
+	var graph := PlatformGraph.new(profile.graph_profile(), _snapshot)
+	if build_in_background:
+		var task := WorkerThreadPool.add_task(graph.build, false, "Pathfinder graph " + key)
+		_building[key] = [graph, task]
+		set_process(true)
+	else:
+		graph.build()
+		_finish_graph(key, graph)
+
+
+func is_ready_for(profile: MovementProfile) -> bool:
+	return _graphs.has(profile.graph_key())
+
+
+## The finished graph for a profile, or null while it is missing or being built.
+func graph_for(profile: MovementProfile) -> PlatformGraph:
+	return _graphs.get(profile.graph_key())
+
+
+func graphs() -> Array:
+	return _graphs.values()
+
+
+func find_route(profile: MovementProfile, from: Vector2, to: Vector2, allow_partial := false) -> NavRoute:
+	var route := NavRoute.new()
+	route.profile = profile
+	var graph := graph_for(profile)
+	if graph == null:
+		request_graph(profile)
+		graph = graph_for(profile)
+	if graph == null:
+		route.status = NavRoute.Status.NOT_READY
+		return route
+
+	var start := _start_node(graph, profile, from)
+	if start < 0:
+		route.status = NavRoute.Status.NO_START
+		return route
+	route.start_cell = graph.node_cell[start]
+	route.start_position = standing_position(profile, route.start_cell)
+
+	var goal_cell := graph.snap_goal(_cell_at(to))
+	var goal := graph.node_at(goal_cell)
+	if goal < 0:
+		route.status = NavRoute.Status.NO_GOAL
+		return route
+	route.goal_cell = goal_cell
+
+	var end := goal
+	if graph.reachable_from(start)[goal] == 0:
+		if not allow_partial:
+			route.status = NavRoute.Status.UNREACHABLE
+			return route
+		end = graph.closest_reachable(start, goal_cell)
+		route.status = NavRoute.Status.PARTIAL
+	route.end_cell = graph.node_cell[end]
+	route.end_position = standing_position(profile, route.end_cell)
+	_fill_steps(route, graph, graph.find_edges(start, end))
+	return route
+
+
+func goal_cell_for(profile: MovementProfile, to: Vector2) -> Vector2i:
+	var graph := graph_for(profile)
+	if graph == null:
+		return NO_CELL
+	var cell := graph.snap_goal(_cell_at(to))
+	return cell if graph.is_standable(cell) else NO_CELL
+
+
+## The cell a body whose origin is at position stands in: the cell just above
+## the bottom of its collision shape (bodies standing on a slope sink into the
+## slope's cell, so that counts as the cell above it).
+func standing_cell(profile: MovementProfile, position: Vector2) -> Vector2i:
+	var local := tile_map.to_local(position)
+	var cell := tile_map.local_to_map(Vector2(local.x, local.y + profile.origin_to_bottom() - 1.0))
+	if _snapshot != null and _snapshot.is_blocked(cell):
+		cell.y -= 1
+	return cell
+
+
+## Global position of a body's origin standing on the floor of cell, landing_x
+## pixels right of the cell centre.
+func standing_position(profile: MovementProfile, cell: Vector2i, landing_x := 0.0) -> Vector2:
+	var center := tile_map.map_to_local(cell)
+	var floor_y := center.y + tile_map.tile_set.tile_size.y * 0.5
+	return tile_map.to_global(Vector2(center.x + landing_x, floor_y - profile.origin_to_bottom()))
+
+
+func cell_center(cell: Vector2i) -> Vector2:
+	return tile_map.to_global(tile_map.map_to_local(cell))
+
+
+## Deprecated: the pre-graph API, kept so old scripts still compile. Returns the
+## route as dictionaries {position, grid_pos, type}.
+func find_path(start: Vector2, end: Vector2, _character_width: int = 1, _character_height: int = 2) -> Array:
+	var profile := MovementProfile.new()
+	var route := find_route(profile, start, end)
+	var path := []
+	for step in route.steps:
+		path.append({"position": step.target, "grid_pos": step.to_cell,
+				"type": "move" if step.type == NavStep.Type.WALK else "jump"})
+	return path
+
+
+#region Debug overlay
+
+func show_route(owner: Object, route: NavRoute) -> void:
+	if not OS.is_debug_build():
+		return
+	_debug_routes[owner.get_instance_id()] = [weakref(owner), route]
 	queue_redraw()
-	return path
 
 
-func _find_top_surface_tile(pos: Vector2i) -> Vector2i:
-	for y in range(pos.y, pos.y + 12): 
-		for x in 6: # NOTE: this might cause that it wont find our desired path... but on the other hand, when player is in jump, this will find desired path somewhere next to him and not under him...
-			for sgn in [-1,1]:
-				var check_pos = Vector2i(pos.x + x * sgn, y)
-				var above_pos = Vector2i(pos.x + x * sgn, y - 1)
-				
-				if _is_solid(check_pos) and not _is_solid(above_pos):
-					return above_pos
-	
-	return Vector2i(-1, -1)
-
-
-func _create_grid(x_min: int, x_max: int, y_min: int, y_max: int) -> void:
-	astar = AStar2D.new()
-	#print("start grid")
-
-	grid_to_id = {}
-	id_to_grid = {}
-	id_counter = 0
-	
-	for y in range(y_min, y_max + 1):
-		for x in range(x_min, x_max + 1):
-			var pos = Vector2i(x, y)
-			
-			if _is_solid(pos):
-				continue
-			var id = id_counter
-			id_counter += 1
-			
-			astar.add_point(id, Vector2(pos.x, pos.y))
-			grid_to_id[pos] = id
-			id_to_grid[id] = pos
-	#print("end grid")
-
-
-func _create_connections() -> void:
-	#print("start connections")
-	for pos in grid_to_id:
-		var id = grid_to_id[pos]
-		var is_on_surface = _is_on_surface(pos)
-		
-		# left/right horizontal neighbors
-		for dx in [-1, 1]:
-			var neighbor_pos = Vector2i(pos.x + dx, pos.y)
-			
-			if neighbor_pos in grid_to_id:
-				var neighbor_id = grid_to_id[neighbor_pos]
-				var neighbor_on_surface = _is_on_surface(neighbor_pos)
-				
-				if is_on_surface and neighbor_on_surface:
-					astar.connect_points(id, neighbor_id, false)
-					astar.set_point_weight_scale(neighbor_id, 0.1)
-		
-		# up/down vertical neighbors
-		for dy in [-1, 1]:
-			var neighbor_pos = Vector2i(pos.x, pos.y + dy)
-			
-			if neighbor_pos in grid_to_id:
-				var neighbor_id = grid_to_id[neighbor_pos]
-				
-				# fall down
-				if dy == 1:
-					astar.connect_points(id, neighbor_id, false)
-				
-				# jump up
-				if dy == -1 and is_on_surface:
-					if _can_jump_to(pos, neighbor_pos):
-						astar.connect_points(id, neighbor_id, false)
-		
-		# diagonal neighbors
-		for dx in [-1, 1]:
-			for dy in [-1, 1]:
-				var direct_down = Vector2i(pos.x, pos.y + 1)
-				if direct_down in grid_to_id:
-					continue
-				var neighbor_pos = Vector2i(pos.x + dx, pos.y + dy)
-				
-				if neighbor_pos in grid_to_id:
-					var neighbor_id = grid_to_id[neighbor_pos]
-					if _is_diagonal_move_valid(pos, dx, dy):
-						if dy == -1 and is_on_surface:
-								astar.connect_points(id, neighbor_id, false)
-						if dy == 1:
-								astar.connect_points(id, neighbor_id, false)
-		
-		# distant jumps
-		if is_on_surface:
-			for dx in range(2, _jump_distance):
-				for dir_x in [-1, 1]:
-					var max_height = _get_max_jump_height_for_distance(dx)
-					if max_height <= 0:
-						continue
-					
-					for dy in range(1, max_height):
-						var jump_target = Vector2i(pos.x + (dx * dir_x), pos.y - dy)
-						if jump_target in grid_to_id:
-							if not _is_jump_arc_blocked(pos, jump_target):
-								var target_id = grid_to_id[jump_target]
-								astar.connect_points(id, target_id, false)
-								astar.set_point_weight_scale(target_id, 10)
-		
-	#print("end connections")
-
-func _is_diagonal_move_valid(from_pos: Vector2i, dx: int, dy: int) -> bool:
-	if dy == -1:
-		# diagonal up-right, check for solid tile on right or above
-		if dx > 0: 
-			if (_is_solid(Vector2i(from_pos.x + 1, from_pos.y -1)) or 
-				_is_solid(Vector2i(from_pos.x, from_pos.y - 1))):
-				return false
-			
-		# diagonal up-left, check for solid tile on left or above
-		if dx < 0:
-			if (_is_solid(Vector2i(from_pos.x - 1, from_pos.y - 1)) or 
-				_is_solid(Vector2i(from_pos.x, from_pos.y - 1))):
-				return false
-	
-	if dy == 1:
-		# diagonal down-right
-		if dx > 0: 
-			if (_is_solid(Vector2i(from_pos.x + 1, from_pos.y)) or 
-				_is_solid(Vector2i(from_pos.x + 1, from_pos.y + 1))):
-				return false
-		
-		# down left
-		if dx < 0: 
-			if (_is_solid(Vector2i(from_pos.x - 1, from_pos.y)) or 
-				_is_solid(Vector2i(from_pos.x - 1, from_pos.y + 1))):
-				return false
-	
-	return true
-
-
-func _generate_path(start_grid: Vector2i, end_grid: Vector2i, _character_width: int = 1, _character_height: int = 1) -> Array:
-	# TODO: use character_width and height
-	if not start_grid in grid_to_id:
-		#print("Start position not in grid")
-		return []
-	if not end_grid in grid_to_id:
-		#print("end position not in grid")
-		return []
-	
-	var start_id = grid_to_id[start_grid]
-	var end_id = grid_to_id[end_grid]
-	var id_path = astar.get_id_path(start_id, end_id, false) # NOTE: if true, then it might return path ending somewhere in the air... but it might get the enemy closer, soooooooooooooooo
-	
-	if id_path.size() == 0:
-		#print("No path found")
-		return []
-	
-	var path = []
-	var rewrite_last_and_skip_this = false # cuz of jumps that end on same y, otherwise we stop in midair
-	for i in range(id_path.size()):
-		var id = id_path[i]
-		var pos = id_to_grid[id]
-		var is_on_surface = _is_on_surface(pos)
-
-		var node = {
-			"position": _tile_map.map_to_local(pos),
-			"grid_pos": pos,
-			"type": "move"
-		}
-		if rewrite_last_and_skip_this:
-			if not is_on_surface:
-				continue
-			if path.size() > 0:
-				var prev_node = path[-1]
-				prev_node["position"] = _tile_map.map_to_local(pos)
-				prev_node["grid_pos"] = pos
-				rewrite_last_and_skip_this = false
-				#print("rewritten with : ", pos, ", on i: ", i)
-				continue
-		
-		
-		if i > 0:
-			var prev_id = id_path[i-1]
-			var prev_pos = id_to_grid[prev_id]
-			var prev_is_on_surface = _is_on_surface(prev_pos)
-			
-			if prev_is_on_surface and pos.y < prev_pos.y:
-				node["type"] = "jump"
-				
-				var dx = abs(pos.x - prev_pos.x)
-				var dy = prev_pos.y - pos.y
-				
-				node["height"] = dy
-				node["distance"] = dx
-
-				if not is_on_surface:
-					if (i+1) <= id_path.size():
-						rewrite_last_and_skip_this = true
-						#print("rewrite: ", pos, ", on i: ", i)
-			else:
-				if not is_on_surface: # skip points in the middle of the air
-					continue
-		path.append(node)
-	
-	return path
-
-
-func _is_on_surface(pos: Vector2i) -> bool:
-	return not _is_solid(pos) and _is_solid(Vector2i(pos.x, pos.y + 1))
-
-
-func _can_jump_to(from_pos: Vector2i, to_pos: Vector2i) -> bool:
-	var dx = abs(from_pos.x - to_pos.x)
-	var dy = from_pos.y - to_pos.y  # Positive when moving up, cuz eg -1 - -3 == +2
-	
-	if dy <= 0:
-		return false
-		
-	if dx > _jump_distance:
-		return false
-	
-	var max_height = _get_max_jump_height_for_distance(dx)
-	return dy <= max_height
-
-
-func _get_max_jump_height_for_distance(distance: int) -> int: # NOTE "hardcoded", its adjusted to this games enemy speed/jump forces
-	if distance <= 0:
-		return _max_jump_height + 1
-	elif distance >= _jump_distance:
-		return 0
-	
-	var max_height = 0
-	
-	match distance:
-		1, 2, 3, 4, 5: max_height = 4
-		6: max_height = 3
-		7: max_height = 2
-		8: max_height = 1
-		_: max_height = -1
-	
-	return max_height + 1 # +1 as player height TODO
-
-
-func _is_jump_arc_blocked(from_pos: Vector2i, to_pos: Vector2i, character_width: int = 1, character_height: int = 1) -> bool:
-#	by gpt o4, todo impl the character dimension checks properly
-	var dx = abs(to_pos.x - from_pos.x)
-	var sample_count = max(1, dx * 10)
-
-	for i in range(1, sample_count + 1):
-		var t = float(i) / float(sample_count)
-		var arc_point = _calculate_jump_arc_point(from_pos, to_pos, t)
-		var cell_x = int(floor(arc_point.x))
-		var cell_y = int(floor(arc_point.y))
-
-		for w in range(character_width):
-			for h in range(character_height):
-				var check_cell = Vector2i(cell_x + w, cell_y - h)
-				if _is_solid(check_cell):
-					return true
-
-		if i > 1:
-			var prev_arc = _calculate_jump_arc_point(from_pos, to_pos, float(i - 1) / float(sample_count))
-			var prev_x = int(floor(prev_arc.x))
-			var prev_y = int(floor(prev_arc.y))
-			if cell_x != prev_x and cell_y != prev_y:
-				if _is_solid(Vector2i(cell_x, prev_y)) or _is_solid(Vector2i(prev_x, cell_y)):
-					return true
-	return false
-
-
-
-func _calculate_jump_arc_point(from_pos: Vector2i, to_pos: Vector2i, t: float) -> Vector2:
-#	by gpt o4
-	var start = Vector2(from_pos)
-	var finish = Vector2(to_pos)
-	var midpoint = (start + finish) * 0.5
-	var peak = midpoint - Vector2(0, _max_jump_height)
-	var one_minus_t = 1.0 - t
-#	 bezier
-	return one_minus_t * one_minus_t * start + 2.0 * one_minus_t * t * peak + t * t * finish
-
-
-func _is_solid(pos: Vector2i) -> bool:
-	return pos in _used_cells_dict
+func hide_route(owner: Object) -> void:
+	if _debug_routes.erase(owner.get_instance_id()):
+		queue_redraw()
 
 
 func _draw() -> void:
-	if not _debug_draw or _path_to_draw.size() < 2 or not OS.is_debug_build():
+	if not debug_draw or not OS.is_debug_build():
 		return
-	
-	for i in range(1, _path_to_draw.size()):
-		var prev_pos = _path_to_draw[i-1].position
-		var curr_pos = _path_to_draw[i].position
-		
-		var color = Color.BLUE
-		if _path_to_draw[i].has("type"):
-			match _path_to_draw[i].type:
-				"jump":
-					color = Color.RED
-				"waypoint":
-					color = Color.YELLOW
-		
-		draw_line(prev_pos, curr_pos, color, 2.0)
-		
-		draw_circle(curr_pos, 4.0, color)
-		
-		draw_string(ThemeDB.fallback_font, curr_pos + Vector2(5, -5), str(i), 
-					HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	for id in _debug_routes.keys():
+		var entry: Array = _debug_routes[id]
+		if entry[0].get_ref() == null:
+			_debug_routes.erase(id)
+			continue
+		_draw_route(entry[1])
+
+
+func _draw_route(route: NavRoute) -> void:
+	var previous := route.start_position
+	var number := 0
+	for step in route.steps:
+		var color := Color.BLUE
+		if step.is_flight():
+			if not previous.is_equal_approx(step.launch_position):
+				draw_line(to_local(previous), to_local(step.launch_position), Color.BLUE, 2.0)
+			color = Color.RED if step.type == NavStep.Type.JUMP else Color.ORANGE
+			var points := PackedVector2Array()
+			for point in step.arc(route.profile):
+				points.append(to_local(point))
+			if points.size() >= 2:
+				draw_polyline(points, color, 2.0)
+		else:
+			draw_line(to_local(previous), to_local(step.target), color, 2.0)
+		number += 1
+		draw_circle(to_local(step.target), 3.0, color)
+		draw_string(ThemeDB.fallback_font, to_local(step.target) + Vector2(4, -4), str(number),
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+		previous = step.target
+
+#endregion
+
+
+func _finish_graph(key: String, graph: PlatformGraph) -> void:
+	_graphs[key] = graph
+	print_verbose("Pathfinder: graph %s ready, %d nodes, %d edges, %.1f ms" % [
+			key, graph.node_count, graph.edge_count(), graph.build_usec / 1000.0])
+	graph_ready.emit(key)
+
+
+func _cell_at(position: Vector2) -> Vector2i:
+	return tile_map.local_to_map(tile_map.to_local(position))
+
+
+## The node a body at position stands on: its own cell, else a neighbour whose
+## floor its shape still rests on (centre hanging over a ledge), else the first
+## node straight below (it is in the air and will fall there).
+func _start_node(graph: PlatformGraph, profile: MovementProfile, position: Vector2) -> int:
+	var cell := standing_cell(profile, position)
+	var node := graph.node_at(cell)
+	if node >= 0:
+		return node
+	var size := Vector2(tile_map.tile_set.tile_size)
+	var inside := tile_map.to_local(position).x - (tile_map.map_to_local(cell).x - size.x * 0.5)
+	var half_width := profile.body_size.x * 0.5
+	if inside < half_width and graph.node_at(cell + Vector2i.LEFT) >= 0:
+		return graph.node_at(cell + Vector2i.LEFT)
+	if size.x - inside < half_width and graph.node_at(cell + Vector2i.RIGHT) >= 0:
+		return graph.node_at(cell + Vector2i.RIGHT)
+	var below := cell
+	while _snapshot.contains(below) and not _snapshot.is_blocked(below):
+		below.y += 1
+		node = graph.node_at(below)
+		if node >= 0:
+			return node
+	return -1
+
+
+func _fill_steps(route: NavRoute, graph: PlatformGraph, edges: PackedInt32Array) -> void:
+	var profile := route.profile
+	var walk: NavStep = null
+	for edge in edges:
+		var from_cell := graph.node_cell[graph.edge_from[edge]]
+		var to_cell := graph.node_cell[graph.edge_to[edge]]
+		var move := graph.edge_move[edge]
+		if move == PlatformGraph.Move.WALK:
+			if walk == null:
+				walk = NavStep.new()
+				walk.type = NavStep.Type.WALK
+				walk.from_cell = from_cell
+				walk.cells.append(from_cell)
+				route.steps.append(walk)
+			walk.cells.append(to_cell)
+			walk.to_cell = to_cell
+			walk.target = standing_position(profile, to_cell)
+			walk.duration += graph.edge_cost[edge]
+			continue
+		walk = null
+		var step := NavStep.new()
+		step.type = NavStep.Type.JUMP if move == PlatformGraph.Move.JUMP else NavStep.Type.DROP
+		step.from_cell = from_cell
+		step.to_cell = to_cell
+		step.launch_position = standing_position(profile, from_cell)
+		step.launch_velocity = graph.edge_velocity[edge]
+		step.ledge_distance = graph.snapshot.cell_size.x * 0.5
+		step.ticks = graph.edge_ticks[edge]
+		step.duration = step.ticks * profile.delta_time()
+		step.target = standing_position(profile, to_cell, graph.edge_landing_x[edge])
+		route.steps.append(step)

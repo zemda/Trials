@@ -1,11 +1,6 @@
 extends CharacterBody2D
 class_name Enemy
 
-@export_range(1, 100) var max_jump_height: int = 4
-@export_range(1, 100) var max_jump_distance: int = 8
-
-@export_range(1, 10) var player_height: int = 1
-@export_range(1, 10) var player_width: int = 1
 @export var debug_draw: bool = true
 
 @onready var _wall_raycast: RayCast2D = $WallDetection
@@ -15,8 +10,10 @@ class_name Enemy
 var _player: Player
 var _path_finder: Pathfinder
 var _path_finder_manager: PathfinderManager
+# Run speed and jump launch speed; the pathfinder plans with exactly these.
 var _speed: float = 160.0
 var _jump_force: float = 375.0
+var _movement_profile: MovementProfile
 
 
 var _player_visible: bool = false
@@ -86,6 +83,14 @@ func init_references(pf: Pathfinder, player: Player, pfm: PathfinderManager) -> 
 	_path_finder = pf
 	_player = player
 	_path_finder_manager = pfm
+
+
+## How this enemy moves, for the pathfinder. Built once, from _speed, _jump_force,
+## gravity and the collision shape; change those before the first call.
+func get_movement_profile() -> MovementProfile:
+	if _movement_profile == null:
+		_movement_profile = MovementProfile.from_body(self, _speed, _jump_force)
+	return _movement_profile
 
 
 func update_raycasts() -> void:

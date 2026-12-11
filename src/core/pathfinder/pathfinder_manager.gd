@@ -1,10 +1,14 @@
 extends Node2D
 class_name PathfinderManager
+## Per-level owner of the Pathfinder. LevelManager hands it the player and the
+## enemies; registering an enemy gives it the pathfinder and starts building the
+## navigation graph for its movement profile (once per distinct profile).
 
 @export var tile_map: TileMapLayer
 @export var debug_draw_path: bool = true
-@export_range(1, 10) var max_jump_height: int = 4
-@export_range(1, 20) var max_jump_distance: int = 7 # TODO: might do per enemy
+## Build graphs on a worker thread so loading a level does not stall the game.
+## Enemies stay idle until their graph is ready.
+@export var build_in_background: bool = true
 
 var _player: Player
 var _pathfinder: Pathfinder
@@ -12,9 +16,7 @@ var _enemies: Array[Enemy] = []
 
 
 func _ready() -> void:
-	_pathfinder = Pathfinder.new(tile_map, max_jump_height, max_jump_distance)
-	add_child(_pathfinder)
-	_pathfinder._debug_draw = debug_draw_path
+	_create_pathfinder()
 
 
 func set_player(player_ref):
@@ -28,6 +30,7 @@ func set_player(player_ref):
 func register_character(enemy: Enemy) -> void:
 	enemy.init_references(_pathfinder, _player, self)
 	_enemies.append(enemy)
+	_pathfinder.request_graph(enemy.get_movement_profile())
 
 
 func register_existing_characters() -> void:
@@ -40,13 +43,30 @@ func unregister_characters() -> void:
 	_enemies.clear()
 
 
+## Rebuilds navigation from the current tile map, e.g. after editing it at runtime.
 func update_pathfinder() -> void:
 	if _pathfinder:
 		_pathfinder.queue_free()
-	
-	_pathfinder = Pathfinder.new(tile_map, max_jump_height, max_jump_distance)
-	add_child(_pathfinder)
-	_pathfinder._debug_draw = debug_draw_path
-	
+	_create_pathfinder()
+
 	for enemy in _enemies:
-		enemy.init_references(_pathfinder, _player, self)
+		if is_instance_valid(enemy):
+			enemy.init_references(_pathfinder, _player, self)
+			_pathfinder.request_graph(enemy.get_movement_profile())
+
+
+func get_pathfinder() -> Pathfinder:
+	return _pathfinder
+
+
+## True once the graph for this enemy's movement profile is built.
+func is_ready_for(enemy: Enemy) -> bool:
+	return _pathfinder != null and _pathfinder.is_ready_for(enemy.get_movement_profile())
+
+
+func _create_pathfinder() -> void:
+	_pathfinder = Pathfinder.new(tile_map)
+	_pathfinder.name = "Pathfinder"
+	_pathfinder.debug_draw = debug_draw_path
+	_pathfinder.build_in_background = build_in_background
+	add_child(_pathfinder)

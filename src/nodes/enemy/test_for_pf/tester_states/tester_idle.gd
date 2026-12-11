@@ -3,10 +3,8 @@ extends EnemyMove
 
 
 func update(delta: float) -> void:
-	if _current_target != NO_TARGET:
-		_check_if_stuck(delta)
-		_move_towards_target()
-	else:
+	follow_route(delta)
+	if not is_navigating():
 		host.velocity.x = 0
 	_path_recalculation_timer += delta
 

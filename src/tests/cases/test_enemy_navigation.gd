@@ -12,6 +12,10 @@ extends TrialsTest
 ##
 ## Contract with the enemy code: the default FSM state of test_for_pf.tscn has
 ## move_to(destination: Vector2) -> bool, true when a route was found.
+##
+## The navigation graph is built on a worker thread when the first enemy of a
+## movement profile registers; the benchmark waits for it before giving orders
+## (enemies stay idle until then) and reports the build time separately.
 
 const TESTER_SCENE := "res://nodes/enemy/test_for_pf/test_for_pf.tscn"
 const LEVELS := {
@@ -28,6 +32,7 @@ const TIMEOUT_FRAMES := 900 # 15 s of game time
 const ARRIVE_TOLERANCE_X := 10.0
 const ARRIVE_TOLERANCE_Y := 12.0
 const SEED := 20261218
+const GRAPH_TIMEOUT_FRAMES := 3600
 
 
 func test_navigation_level01() -> void:
@@ -56,6 +61,14 @@ func _benchmark(level_key: String) -> void:
 	if not check(manager != null, "level has no Pathfinder node"):
 		return
 
+	# The level's own enemies are not part of the benchmark. Left alone they chase
+	# the player, and when one kills it the level reset frees every enemy,
+	# test enemies included.
+	for enemy in get_tree().get_nodes_in_group("Enemies"):
+		enemy.queue_free()
+	manager.unregister_characters()
+	await physics_frames(1)
+
 	var tile_map: TileMapLayer = manager.tile_map
 	var standable := _standable_cells(tile_map)
 	if not check(standable.size() >= 2, "level has fewer than two standable cells"):
@@ -76,6 +89,13 @@ func _benchmark(level_key: String) -> void:
 
 	# Let every enemy settle on the floor before it is given a destination.
 	await physics_frames(20)
+	var waited := 0
+	while not manager.is_ready_for(runs[0].enemy) and waited < GRAPH_TIMEOUT_FRAMES:
+		await get_tree().physics_frame
+		waited += 1
+	if not check(manager.is_ready_for(runs[0].enemy), "navigation graph not ready after %d frames" % waited):
+		return
+	var graph := manager.get_pathfinder().graph_for(runs[0].enemy.get_movement_profile())
 
 	for run in runs:
 		run.planned = run.enemy.fsm.current_state.move_to(run.goal)
@@ -97,8 +117,13 @@ func _benchmark(level_key: String) -> void:
 	var planned := 0
 	var arrived := 0
 	var frames_total := 0
+	var replans := 0
 	var failed_examples: Array[String] = []
+	var unplanned_examples: Array[String] = []
 	for run in runs:
+		var state = run.enemy.fsm.current_state
+		if "replan_count" in state:
+			replans += state.replan_count
 		if run.planned:
 			planned += 1
 			if run.arrived:
@@ -106,6 +131,8 @@ func _benchmark(level_key: String) -> void:
 				frames_total += run.frames
 			elif failed_examples.size() < 8:
 				failed_examples.append("%s->%s" % [run.cells.start, run.cells.goal])
+		elif unplanned_examples.size() < 12:
+			unplanned_examples.append("%s->%s" % [run.cells.start, run.cells.goal])
 		run.enemy.queue_free()
 	manager.unregister_characters()
 
@@ -116,6 +143,11 @@ func _benchmark(level_key: String) -> void:
 	metric("arrived_of_planned_pct", snappedf(100.0 * arrived / maxi(planned, 1), 0.1))
 	metric("mean_seconds_to_arrive", snappedf(frames_total / 60.0 / maxi(arrived, 1), 0.01))
 	metric("planned_but_not_arrived_examples", ", ".join(failed_examples))
+	metric("not_planned_examples", ", ".join(unplanned_examples))
+	metric("replans", replans)
+	metric("graph_build_ms", snappedf(graph.build_usec / 1000.0, 0.1))
+	metric("graph_nodes", graph.node_count)
+	metric("graph_edges", graph.edge_count())
 
 
 func _is_at(enemy: Enemy, goal: Vector2) -> bool:

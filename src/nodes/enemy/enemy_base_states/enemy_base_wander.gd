@@ -19,13 +19,12 @@ func _enter() -> void:
 		_choose_random_target()
 
 
+func _exit() -> void:
+	stop_navigation()
+
+
 func update(delta: float) -> void:
-	if _current_target != NO_TARGET:
-		_check_if_stuck(delta)
-		_move_towards_target()
-		
-		if host.position.distance_to(_current_target) < _finish_padding and host.is_on_floor():
-			_clear_path()
+	follow_route(delta)
 
 
 func _transition() -> int:
@@ -34,7 +33,7 @@ func _transition() -> int:
 		if distance_to_player <= host._player_chasing_distance and host.is_on_floor():
 			return states.CHASING
 	
-	if _current_target == NO_TARGET and _current_path.size() == 0 and host.is_on_floor():
+	if not is_navigating() and host.is_on_floor():
 		return states.IDLE
 	
 	return states.NONE
