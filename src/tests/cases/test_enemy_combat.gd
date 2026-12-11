@@ -136,6 +136,7 @@ func test_assassin_blast_waits_for_the_fuse() -> void:
 	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
 	var base_scale: Vector2 = sprite.scale
 	player()._is_in_knockback = false
+	assassin.fuse_time = 0.25
 	assassin.fsm.process_mode = Node.PROCESS_MODE_INHERIT
 	assassin.fsm.change_state_to(assassin.fsm.states.EXPLODE)
 	await physics_frames(8)
@@ -153,6 +154,7 @@ func test_assassin_blast_misses_a_player_who_left() -> void:
 	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
 	var base_scale: Vector2 = sprite.scale
 	player()._is_in_knockback = false
+	assassin.fuse_time = 0.25
 	assassin.fsm.process_mode = Node.PROCESS_MODE_INHERIT
 	assassin.fsm.change_state_to(assassin.fsm.states.EXPLODE)
 	await physics_frames(4)

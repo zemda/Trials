@@ -186,6 +186,7 @@ position = Vector2(930, -70)
 
 [node name="Assassin2" parent="Enemies" instance=ExtResource("10_abtce")]
 position = Vector2(-194, -105)
+stay_in_place = true
 should_wander = false
 
 [node name="Lurker" parent="Enemies" instance=ExtResource("10_ehm7g")]

@@ -139,7 +139,10 @@ func _store_initial_level_state() -> void:
 			if node is Enemy:
 				data["_shoot_cooldown"] = node._shoot_cooldown
 				data["shoot_windup"] = node.shoot_windup
+				data["move_speed"] = node.move_speed
+				data["jump_speed"] = node.jump_speed
 				data["aim_lead"] = node.aim_lead
+				data["stay_in_place"] = node.stay_in_place
 				if node is Assasin:
 					data["should_wander"] = node.should_wander
 					data["fuse_time"] = node.fuse_time
@@ -215,7 +218,10 @@ func _recreate_nodes() -> void:
 					elif instance is Enemy:
 						instance._shoot_cooldown = data["_shoot_cooldown"]
 						instance.shoot_windup = data["shoot_windup"]
+						instance.move_speed = data["move_speed"]
+						instance.jump_speed = data["jump_speed"]
 						instance.aim_lead = data["aim_lead"]
+						instance.stay_in_place = data["stay_in_place"]
 						if instance is Assasin:
 							instance.should_wander = data["should_wander"]
 							instance.fuse_time = data["fuse_time"]

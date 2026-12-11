@@ -11,6 +11,7 @@ var _knockback_force: float = 100.0
 var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
 var is_dead: bool = false
+var _coyote_time_left: float = 0.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wall_jump_timer: Timer = $WallJumpTimer
@@ -25,9 +26,10 @@ func _ready() -> void:
 	fsm.set_host(self)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_wall_state()
+	_update_coyote_time(delta)
 
 
 func knockback(direction: Vector2, force: float = _knockback_force, should_push_up: bool = false) -> void:
@@ -124,14 +126,30 @@ func apply_air_resistance(input_axis: float, delta: float) -> void:
 
 
 func handle_jump() -> void:
-	if is_on_floor():
+	if is_on_floor() or can_coyote_jump():
 		if Input.is_action_pressed("move_up"):
 			if not jump_sound.is_playing():
 				jump_sound.play()
 			velocity.y = movement_data.jump_velocity
+			_coyote_time_left = 0.0
 	else:
 		if Input.is_action_just_released("move_up") and velocity.y < movement_data.jump_velocity / 2:
 			velocity.y = movement_data.jump_velocity / 2.0
+
+
+func can_coyote_jump() -> bool:
+	return _coyote_time_left > 0.0
+
+
+# Only walking off an edge grants it, so it never adds a second jump or boost.
+func _update_coyote_time(delta: float) -> void:
+	if is_on_floor():
+		_coyote_time_left = movement_data.coyote_time
+	elif velocity.y < 0.0 or _is_in_knockback or is_dead \
+			or fsm.current_state.state_name in ["GRAPPLING", "SWINGING"]:
+		_coyote_time_left = 0.0
+	else:
+		_coyote_time_left = maxf(_coyote_time_left - delta, 0.0)
 
 
 func update_animations(input_axis: float) -> void:
@@ -174,6 +192,7 @@ func _on_hazard_detector_area_entered(_area: Area2D) -> void:
 ## Every death goes through here, whatever caused it, so the hook is released,
 ## the death effects play and the level restores itself the same way each time.
 func die() -> void:
+	_coyote_time_left = 0.0
 	_is_in_knockback = false
 	_knockback_velocity = Vector2.ZERO
 	fsm.change_state_to_default()

@@ -67,6 +67,9 @@ func is_navigating() -> bool:
 
 
 func move_to(destination: Vector2, allow_partial := false) -> bool:
+	if host.stay_in_place:
+		last_failure = "stay_in_place"
+		return false
 	_destination = destination
 	_allow_partial = allow_partial
 	_replans_left = MAX_REPLANS

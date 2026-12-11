@@ -3,6 +3,25 @@ class_name Enemy
 
 @export var debug_draw: bool = true
 
+## Run speed in px/s. The pathfinder plans this enemy's routes with it.
+@export_range(20.0, 400.0) var move_speed: float = 160.0:
+	set(value):
+		move_speed = value
+		_speed = value
+		_movement_profile = null
+## Upward speed of a full jump in px/s. It decides the whole arc, and so which
+## ledges and gaps this enemy can take. At the usual run speed 250 clears a
+## 2 tile step and a 4 tile gap, 375 clears 4 and 7, 470 clears 6 and 9.
+## Enemies with different values get routes of their own.
+@export_range(100.0, 800.0) var jump_speed: float = 375.0:
+	set(value):
+		jump_speed = value
+		_jump_force = value
+		_movement_profile = null
+
+## Never walks or jumps; it still watches the player and attacks.
+@export var stay_in_place: bool = false
+
 @onready var _wall_raycast: RayCast2D = $WallDetection
 @onready var _player_raycast: RayCast2D = $PlayerDetection
 @onready var fsm: FSM = $FSM
