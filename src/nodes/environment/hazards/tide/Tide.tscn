@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/hazards/tide/tide.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/tide.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tide"]
+shader = ExtResource("2")
+
+[node name="Tide" type="Node2D"]
+z_index = 50
+script = ExtResource("1")
+
+[node name="Visual" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_tide")
+mouse_filter = 2
+offset_top = -90.0
+offset_right = 1000.0
+offset_bottom = 9000.0

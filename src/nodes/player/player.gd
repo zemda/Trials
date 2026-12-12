@@ -12,6 +12,7 @@ var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
 var is_dead: bool = false
 var _coyote_time_left: float = 0.0
+var _launched := false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wall_jump_timer: Timer = $WallJumpTimer
@@ -28,6 +29,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
+	if _launched and velocity.y >= 0.0:
+		_launched = false
 	_update_wall_state()
 	_update_coyote_time(delta)
 
@@ -134,7 +137,22 @@ func apply_air_resistance(input_axis: float, delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, movement_data.air_resistance * delta)
 
 
+func launch(new_velocity: Vector2) -> void:
+	_is_in_knockback = false
+	_knockback_velocity = Vector2.ZERO
+	_coyote_time_left = 0.0
+	var hook := get_node_or_null("GrapplingHook")
+	if hook and hook.hooked:
+		hook.cleanup_current_hook()
+	velocity = new_velocity
+	_launched = true
+	if fsm.current_state.state_name != "JUMP":
+		fsm.change_state_to(fsm.states["JUMP"])
+
+
 func handle_jump() -> void:
+	if _launched:
+		return
 	if is_on_floor() or can_coyote_jump():
 		if Input.is_action_pressed("move_up"):
 			if not jump_sound.is_playing():
@@ -199,6 +217,7 @@ func _on_hazard_detector_area_entered(_area: Area2D) -> void:
 
 ## Every death goes through here so the hook, the effects and the level restore behave the same each time.
 func die() -> void:
+	_launched = false
 	_coyote_time_left = 0.0
 	_is_in_knockback = false
 	_knockback_velocity = Vector2.ZERO
