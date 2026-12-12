@@ -41,6 +41,12 @@ func _transition() -> int:
 	return states.NONE
 
 
+func _break_blocks() -> void:
+	for block in host.get_tree().get_nodes_in_group("cracked_blocks"):
+		if block.breaks_from_blast and block.global_position.distance_to(host.global_position) <= host.blast_radius:
+			block.break_block()
+
+
 func _explode() -> void:
 	if not host.explo_sound.is_playing():
 		host.explo_sound.play()
@@ -61,6 +67,7 @@ func _explode() -> void:
 	# Decided now, not when the fuse was lit: getting out in time is the counterplay.
 	if direction_vector.length() <= host.blast_radius:
 		host._player.knockback(knockback_direction, knockback_force, true)
+	_break_blocks()
 	_shake_camera(direction_vector.length())
 	
 	# The swell is tweened every frame, so it is drawn as it is.

@@ -6,7 +6,7 @@ const TILE := 16
 const SYMBOLS := {
 	"checkpoint": "C", "leveldonearea": "F", "teleportarea": "T",
 	"wisp": "W", "rope": "R", "chain": "c", "seesaw": "w", "hookpoint": "H", "destructibleplatform": "d",
-	"movingplatform": "m", "lurker": "L", "assassin": "A", "spitter": "P",
+	"movingplatform": "m", "lurker": "L", "assassin": "A", "spitter": "P", "crackedblock": "B", "spring": "J",
 }
 
 

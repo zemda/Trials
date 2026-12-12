@@ -21,6 +21,7 @@ extends RefCounted
 ##   H  hook point (a run of H is one hook, x_scale = run length)
 ##   d  destructible platform and m  moving platform (run length = platform_length; m needs path=)
 ##   R  rope, c chain, w seesaw: hang down from the cell's top edge centre
+##   B  cracked block (broken by enemies only)    J  spring standing on the cell's bottom edge, pad up
 ##   L  lurker, A  assassin, P  spitter, W  wisp
 ##   T  teleport entrance (needs happy=<digit> sad=<digit>), 1-9 teleport destinations
 ##
@@ -28,12 +29,13 @@ extends RefCounted
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
 ## Extra keys: chain solid=true; T happy=, sad=; m path=x,y;x,y;... (world cells after the start cell),
 ## loop=true closes the polyline. The rope takes position and segment_count only.
+## A spring with rotation=<radians> tilts about its base and keeps the base on the cell's bottom edge centre.
 
 const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJ"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -49,9 +51,11 @@ const KINDS := {
 	"T": ["res://levels/teleport_area/TeleportArea.tscn", "Teleports", "TeleportArea"],
 	"d": ["res://nodes/environment/world/destructible_platform/DestructiblePlatform.tscn", "Platforms", "DestructiblePlatform"],
 	"m": ["res://nodes/environment/world/moving_platform/MovingPlatform.tscn", "Platforms", "MovingPlatform"],
+	"B": ["res://nodes/environment/world/cracked_block/CrackedBlock.tscn", "Blocks", "CrackedBlock"],
+	"J": ["res://nodes/environment/world/spring/Spring.tscn", "Springs", "Spring"],
 }
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
-		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms"]
+		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs"]
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAP"
 const SPIKE_CHUNK := 4
@@ -467,7 +471,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		"d", "m":
 			node.set("platform_length", entity["length"])
 			node.position = corner
-		"C":
+		"C", "J":
 			node.position = corner + Vector2(TILE / 2.0, TILE)
 		"R", "c", "w":
 			node.position = corner + Vector2(TILE / 2.0, 0)
@@ -489,6 +493,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 	var line: int = entity.get("line", 0)
 	_add(container, node, root, _unique_name(kind[2]))
 	_apply_params(node, entity, extra_keys)
+	if ch == "J":
+		node.position = _centre(cell) - Vector2.UP.rotated(node.rotation) * (TILE / 2.0)
 
 	if ch == "T":
 		root.set_editable_instance(node, true)

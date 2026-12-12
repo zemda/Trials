@@ -27,15 +27,17 @@ map:
 #         mmm                                              #
 #                                                          #
 #                             ################             #
-#                                                          #
+#                                                   BB     #
 #                                                 ####     #
 #         T                 ddd                            #
 #       #####                                              #
 #                                                       F  #
-#  S  2       C       ^^^^              A           P  1   #
+#  S  2       C       ^^^^    J         A           P  1   #
 ############################################################
 ############################################################
 objects:
+@30,-2 launch_speed=700.0
+@52,-7 breaks_from_dash=false
 @20,-12 is_one_time_use=false
 @28,-5 destruction_time=1.0
 @10,-5 happy=1 sad=2 correct_chance=0.4 fade_time=3.0

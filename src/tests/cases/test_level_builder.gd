@@ -57,7 +57,7 @@ func test_sample_builds_the_node_layout_of_a_real_level() -> void:
 	var level := _built_sample()
 	for node_name in ["Timer", "Background", "DebugUi", "PlayerStartPoint", "Pathfinder", "LevelDoneArea", "Map/base",
 			"HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes", "Enemies", "Spikes", "Checkpoints",
-			"Teleports", "Platforms"]:
+			"Teleports", "Platforms", "Blocks", "Springs"]:
 		check(level.has_node(node_name), "level has node " + node_name)
 	check(level is LevelManager, "root uses a LevelManager script")
 	check(level.is_in_group("gameplay_level"), "root is in gameplay_level")
@@ -129,6 +129,20 @@ func test_sample_has_every_object_kind_with_its_parameters() -> void:
 	level.free()
 
 
+func test_sample_has_a_spring_and_cracked_blocks() -> void:
+	var level := _built_sample()
+	var springs := level.get_node("Springs").get_children()
+	check(springs.size() == 1 and is_equal_approx(springs[0].launch_speed, 700.0), "one spring with launch_speed=700")
+	_read_rows()
+	var cell := _cells_of("J")[0]
+	check_near(springs[0].position.y, (cell.y + 1) * 16.0, 0.01, "spring base sits on the bottom edge of its cell")
+	check_near(springs[0].position.x, cell.x * 16.0 + 8.0, 0.01, "spring base is centred in its cell")
+	var blocks := level.get_node("Blocks").get_children()
+	check(blocks.size() == 2, "two cracked blocks (got %d)" % blocks.size())
+	check(blocks.any(func(n: Node) -> bool: return not n.breaks_from_dash), "breaks_from_dash=false applied to one block")
+	level.free()
+
+
 func test_tiles_match_the_map_and_are_autotiled() -> void:
 	_read_rows()
 	var level := _built_sample()
@@ -175,7 +189,7 @@ func test_committed_sample_is_up_to_date() -> void:
 	var fresh := _built_sample()
 	var committed: Node = (load(SAMPLE_SCENE) as PackedScene).instantiate()
 	var same := fresh.get_child_count() == committed.get_child_count()
-	for container in ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes", "Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms"]:
+	for container in ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes", "Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs"]:
 		same = same and fresh.get_node(container).get_child_count() == committed.get_node(container).get_child_count()
 	check(same, "builder_sample.tscn matches what the builder makes from builder_sample.txt (rebuild it with tests/tools/build_level.tscn)")
 	var layer_a: TileMapLayer = fresh.get_node("Map/base")

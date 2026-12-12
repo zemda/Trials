@@ -20,6 +20,8 @@ const GIVE_UP_COOLDOWN := 0.4
 @export var lock_time: float = 0.15
 @export var dash_speed: float = 520.0
 @export var dash_distance: float = 240.0
+## How many cracked blocks a dash breaks.
+@export var breaks_blocks: int = 2
 @export var recover_time: float = 0.7
 @export var return_speed: float = 70.0
 @export var attack_cooldown: float = 1.2

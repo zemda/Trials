@@ -25,8 +25,29 @@ func update(delta: float) -> void:
 
 	if _touches_player(start, host.global_position):
 		_hit()
+	if collision != null and collision.get_collider() is CrackedBlock:
+		_break_blocks(collision.get_collider())
 	if collision != null or _travelled >= host.dash_distance - 0.001:
 		_done = true
+
+
+func _break_blocks(first: CrackedBlock) -> void:
+	if not first.breaks_from_dash:
+		return
+	var remaining: float = host.dash_distance - _travelled
+	var reach := remaining + CrackedBlock.SIZE
+	var candidates: Array = []
+	for block in host.get_tree().get_nodes_in_group("cracked_blocks"):
+		if not block.breaks_from_dash:
+			continue
+		var offset: Vector2 = block.global_position - host.global_position
+		var along: float = offset.dot(host.aim_direction)
+		var across: float = absf(offset.cross(host.aim_direction))
+		if along > 0.0 and along <= reach and across <= CrackedBlock.SIZE / 2.0 + 5.0:
+			candidates.append([along, block])
+	candidates.sort_custom(func(a, b): return a[0] < b[0])
+	for i in mini(candidates.size(), host.breaks_blocks):
+		candidates[i][1].break_block()
 
 
 func _transition() -> int:
