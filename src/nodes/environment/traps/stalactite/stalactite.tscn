@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/traps/stalactite/stalactite.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/stalactite.svg" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="3_hazard"]
+
+[node name="Stalactite" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body"]
+position = Vector2(-8, 0)
+texture = ExtResource("2_tex")
+centered = false
+
+[node name="HazardArea" parent="Body" instance=ExtResource("3_hazard")]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Body/HazardArea"]
+polygon = PackedVector2Array(-5, 2, 5, 2, 0, 29)

@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/crusher.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="2_hazard"]
+
+[node name="Crusher" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Body" type="AnimatableBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+sync_to_physics = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+
+[node name="Art" type="Node2D" parent="Body"]
+
+[node name="Face" parent="Body" instance=ExtResource("2_hazard")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Face"]
