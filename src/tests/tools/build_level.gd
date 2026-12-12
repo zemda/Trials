@@ -14,19 +14,22 @@ func _ready() -> void:
 		printerr("ERROR: description file '%s' not found" % source)
 		get_tree().quit(2)
 		return
-	var script_path := output.get_basename() + ".gd"
-	var script_file := FileAccess.open(script_path, FileAccess.WRITE)
-	if script_file == null:
-		printerr("ERROR: cannot write '%s'" % script_path)
-		get_tree().quit(2)
-		return
-	script_file.store_string("extends LevelManager\n")
-	script_file.close()
+	var script_path := output.get_base_dir().path_join(output.get_file().get_basename().to_lower() + ".gd")
+	var made_script := not FileAccess.file_exists(script_path)
+	if made_script:
+		var script_file := FileAccess.open(script_path, FileAccess.WRITE)
+		if script_file == null:
+			printerr("ERROR: cannot write '%s'" % script_path)
+			get_tree().quit(2)
+			return
+		script_file.store_string("extends LevelManager\n")
+		script_file.close()
 
 	var result := LevelBuilder.build(FileAccess.get_file_as_string(source), _res_path(script_path))
 	var errors: PackedStringArray = result["errors"]
 	if not errors.is_empty():
-		DirAccess.remove_absolute(script_path)
+		if made_script:
+			DirAccess.remove_absolute(script_path)
 		for message in errors:
 			printerr("ERROR: %s: %s" % [source, message])
 		get_tree().quit(1)

@@ -436,3 +436,34 @@ func _link_error() -> float:
 			continue
 		worst = maxf(worst, absf(points[i].distance_to(points[i + 1]) - rope.segment_spacing) / rope.segment_spacing)
 	return worst
+
+
+func test_grabbing_below_the_rope_end_does_not_launch_the_player() -> void:
+	var incoming := 300.0
+	var fastest := 0.0
+	var worst := ""
+	var grabs := 0
+	var tries := 0
+	for below in [8.0, 14.0, 20.0, 26.0]:
+		for frames_held in [0, 1, 2]:
+			await build_arena(SEGMENTS)
+			await spawn_player(anchor_position() + Vector2(0.0, rope.max_held_length() + Rope.GRIP_HEIGHT + below))
+			swinger.velocity = Vector2(0.0, -incoming)
+			await press_for_one_frame("attach_rope")
+			await physics_frames(frames_held)
+			if frames_held > 0:
+				tries += 1
+				if rope.is_held():
+					grabs += 1
+			await press_for_one_frame("jump_off_rope")
+			for frame in 4:
+				if swinger.velocity.length() > fastest:
+					fastest = swinger.velocity.length()
+					worst = "hands %.0f px below the end, held %d frames" % [below, frames_held]
+				await physics_frames(1)
+			free_arena()
+			await physics_frames(2)
+	metric("fastest_speed_after_grab_and_jump_px_s", snappedf(fastest, 0.1))
+	check(grabs == tries, "the rope was grabbed from below its end (%d of %d)" % [grabs, tries])
+	var limit: float = incoming + rope_jump_up_speed() + 30.0
+	check(fastest <= limit, "grab and jump off launched the player at %.0f px/s (%s, limit %.0f)" % [fastest, worst, limit])

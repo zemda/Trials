@@ -1,6 +1,5 @@
 extends Node2D
 
-const WispSprites := preload("res://nodes/enemy/wisp/wisp_sprites.gd")
 
 const TRAIL_LIFE := 0.22
 const MAX_TRAIL := 12
@@ -50,7 +49,7 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	var texture := WispSprites.texture(2)
+	var texture := Wisp.FRAMES[2]
 	var shift := Vector2.ZERO
 	if is_physics_interpolated_and_enabled():
 		shift = global_position - _origin_before_tick.lerp(global_position, Engine.get_physics_interpolation_fraction())

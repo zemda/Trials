@@ -27,7 +27,7 @@ func test_option_switches_interpolation() -> void:
 	GameOptions.set_smooth_motion_enabled(true)
 
 
-func test_camera_and_platforms_follow_the_option() -> void:
+func test_camera_follows_the_option_and_platforms_stay_on_ticks() -> void:
 	GameOptions.set_smooth_motion_enabled(true)
 	var level := await load_level(PLATFORM_LEVEL)
 	var camera: Camera2D = player().get_node("Camera2D")
@@ -44,7 +44,7 @@ func test_camera_and_platforms_follow_the_option() -> void:
 	GameOptions.set_smooth_motion_enabled(false)
 	await physics_frames(2)
 	check(camera.is_transform_notification_enabled(), "camera lost its transform updates without smooth motion")
-	check(animation.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE, "platform does not move every frame without smooth motion")
+	check(animation.callback_mode_process == AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS, "platform timing depends on the option")
 	GameOptions.set_smooth_motion_enabled(true)
 
 

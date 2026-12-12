@@ -272,6 +272,10 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _activate() -> void:
+	_is_active = true
+	_is_latest_checkpoint = true
+	emit_signal("checkpoint_activated", self)
+	
 	if _current_tween and _current_tween.is_valid():
 		_current_tween.kill()
 	
@@ -297,13 +301,6 @@ func _activate() -> void:
 	for particle in [_particles_top, _particles_bottom, _particles_right]:
 		if particle:
 			particle.emitting = true
-	
-	await _current_tween.finished
-	
-	_is_active = true
-	_is_latest_checkpoint = true
-	
-	emit_signal("checkpoint_activated", self)
 
 
 func _update_flag_appearance(color: Color) -> void:

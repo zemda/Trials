@@ -2,7 +2,11 @@ class_name Wisp
 extends CharacterBody2D
 ## Deliberately not an Enemy: it must not join the "Enemies" group, which the pathfinder casts to Enemy.
 
-const WispSprites := preload("res://nodes/enemy/wisp/wisp_sprites.gd")
+const FRAMES: Array[Texture2D] = [
+	preload("res://assets/sprites/enemy/wisp/wisp_wings_up.svg"),
+	preload("res://assets/sprites/enemy/wisp/wisp_wings_down.svg"),
+	preload("res://assets/sprites/enemy/wisp/wisp_dash.svg"),
+]
 
 const WORLD_MASK := 1 | 1024
 const PLAYER_MASK := 2
@@ -40,7 +44,7 @@ var _has_home := false
 
 func _ready() -> void:
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.texture = WispSprites.texture()
+	sprite.texture = FRAMES[0]
 	fsm.set_host(self)
 
 
@@ -79,7 +83,7 @@ func face(direction_x: float) -> void:
 
 
 func set_frame(frame: int) -> void:
-	sprite.texture = WispSprites.texture(frame)
+	sprite.texture = FRAMES[clampi(frame, 0, FRAMES.size() - 1)]
 
 
 func dash_end(direction: Vector2) -> Vector2:

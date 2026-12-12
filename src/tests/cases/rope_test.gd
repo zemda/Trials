@@ -40,6 +40,10 @@ func free_arena() -> void:
 	swinger = null
 
 
+func rope_jump_up_speed() -> float:
+	return (load("res://nodes/environment/world/rope/RopeSettings.tres") as RopeSettings).jump_up_speed
+
+
 func anchor_position() -> Vector2:
 	return rope.global_position
 

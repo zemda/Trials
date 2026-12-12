@@ -54,3 +54,16 @@ func test_dust_is_raised_where_the_player_stood() -> void:
 		check(absf(puff.global_position.y - stood.y) < 3.0, "jump dust starts at the floor, not under the player in the air")
 		check(absf(puff.global_position.x - stood.x) < 10.0, "jump dust starts at the feet")
 	await release_inputs()
+
+
+func test_a_checkpoint_counts_from_the_moment_it_is_touched() -> void:
+	var level: Node = await load_level("res://levels/level01/Level01.tscn")
+	await physics_frames(40)
+	var checkpoint: Node2D = get_tree().get_nodes_in_group("checkpoints")[0]
+	player().global_position = checkpoint.global_position + Vector2(0.0, -4.0)
+	player().velocity = Vector2.ZERO
+	await physics_frames(3)
+	player().die()
+	await physics_frames(90)
+	check(player().global_position.distance_to(checkpoint.global_position) < 60.0,
+			"dying right after touching a checkpoint respawns there (at %s, checkpoint %s)" % [player().global_position.round(), checkpoint.global_position])

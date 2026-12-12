@@ -141,6 +141,9 @@ func _setup_player() -> void:
 
 
 func _open_rickroll_and_minimize() -> void:
+	if RunEnv.is_offline():
+		can_restart = true
+		return
 	OS.shell_open("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
 	await get_tree().create_timer(0.1).timeout
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
