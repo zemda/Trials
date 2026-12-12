@@ -8,11 +8,22 @@ const MAX_TRAIL := 12
 var _wisp: Wisp
 var _trail: Array[Dictionary] = []
 var _trail_timer := 0.0
+var _origin_before_tick := Vector2.ZERO
 
 
 func _ready() -> void:
 	_wisp = get_parent() as Wisp
 	z_index = -1
+	get_tree().physics_frame.connect(_remember_origin)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION:
+		_remember_origin()
+
+
+func _remember_origin() -> void:
+	_origin_before_tick = global_position
 
 
 func add_trail(delta: float) -> void:
@@ -33,11 +44,19 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+func _process(_delta: float) -> void:
+	if not _trail.is_empty() and is_physics_interpolated_and_enabled():
+		queue_redraw()
+
+
 func _draw() -> void:
 	var texture := WispSprites.texture(2)
+	var shift := Vector2.ZERO
+	if is_physics_interpolated_and_enabled():
+		shift = global_position - _origin_before_tick.lerp(global_position, Engine.get_physics_interpolation_fraction())
 	for ghost in _trail:
 		var fade: float = 1.0 - ghost.age / TRAIL_LIFE
-		var at: Vector2 = to_local(ghost.position).round()
+		var at: Vector2 = (to_local(ghost.position) + shift).round()
 		var size := texture.get_size()
 		var rect := Rect2(at - size * 0.5, size)
 		if ghost.flip:

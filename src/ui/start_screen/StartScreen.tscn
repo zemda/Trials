@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://ct53ekv5a3l5i" path="res://assets/effects_sounds/mt-am-itch-io-menu_music.ogg" id="6_cthws"]
 
 [node name="StartScreen" type="CanvasLayer" groups=["ui_screen"]]
+physics_interpolation_mode = 2
 script = ExtResource("1_j518t")
 
 [node name="Control" type="Control" parent="."]

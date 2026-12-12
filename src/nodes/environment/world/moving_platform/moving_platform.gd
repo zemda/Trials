@@ -25,7 +25,6 @@ func _ready() -> void:
 	if not loop:
 		_animation_player.play("move")
 		_animation_player.speed_scale = not_loop_speed
-		set_physics_process(false)
 	
 	_path_follow.loop = loop
 	_path_follow.rotates = false
@@ -34,7 +33,13 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_path_follow.progress += loop_speed * LOOP_SPEED_REFERENCE_FPS * delta
+	if loop:
+		_path_follow.progress += loop_speed * LOOP_SPEED_REFERENCE_FPS * delta
+		return
+	if is_physics_interpolated_and_enabled():
+		_animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	else:
+		_animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 
 
 func _create_platform_tiles() -> void:

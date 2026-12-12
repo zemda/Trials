@@ -16,6 +16,8 @@ const SLEEP_FRAMES := 30
 
 var _points := PackedVector2Array()
 var _previous := PackedVector2Array()
+var _drawn_from := PackedVector2Array()
+var _drawn_from_tick := -1
 var _gravity := Vector2.ZERO
 var _asleep := false
 var _still_frames := 0
@@ -55,15 +57,32 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+func _process(_delta: float) -> void:
+	if is_physics_interpolated_and_enabled() and _drawn_from_tick >= Engine.get_physics_frames() - 1:
+		queue_redraw()
+
+
 func _draw() -> void:
+	var points := _shown_points()
 	var half_size := LINK_TEXTURE.get_size() / 2.0
 	for i in segment_count:
-		var start := to_local(_points[i])
-		var link := to_local(_points[i + 1]) - start
+		var start := to_local(points[i])
+		var link := to_local(points[i + 1]) - start
 		var angle := 0.0 if link.is_zero_approx() else link.angle() - PI / 2.0
 		draw_set_transform(start + LINK_SPRITE_OFFSET.rotated(angle), angle + PI)
 		draw_texture(LINK_TEXTURE, -half_size)
 	draw_set_transform(Vector2.ZERO)
+
+
+func _shown_points() -> PackedVector2Array:
+	if not is_physics_interpolated_and_enabled() or _drawn_from_tick != Engine.get_physics_frames():
+		return _points
+	var fraction := Engine.get_physics_interpolation_fraction()
+	var shown := PackedVector2Array()
+	shown.resize(_points.size())
+	for i in _points.size():
+		shown[i] = _drawn_from[i].lerp(_points[i], fraction)
+	return shown
 
 
 static func find_in_reach(player: Player) -> Rope:
@@ -282,6 +301,9 @@ func _step_points(delta: float) -> void:
 	var anchor := global_position
 	var gravity_step := _gravity * delta * delta
 	var before := _points.duplicate()
+	if _drawn_from_tick != Engine.get_physics_frames():
+		_drawn_from = before
+		_drawn_from_tick = Engine.get_physics_frames()
 	for i in range(1, _points.size()):
 		var current := _points[i]
 		_points[i] = current + (current - _previous[i]) * settings.free_damping + gravity_step

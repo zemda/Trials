@@ -16,6 +16,7 @@ const TRAIL_LIFETIME: float = 0.12
 # Trail points are world positions: a top level Line2D stays where it was drawn.
 var _trail: Line2D
 var _trail_ages: Array[float] = []
+var _trail_head := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -38,6 +39,8 @@ func _ready() -> void:
 
 
 func _extend_trail(delta: float) -> void:
+	if _trail.get_point_count() > 0:
+		_trail.set_point_position(_trail.get_point_count() - 1, _trail_head)
 	for i in _trail_ages.size():
 		_trail_ages[i] += delta
 	while not _trail_ages.is_empty() and _trail_ages[0] > TRAIL_LIFETIME:
@@ -45,6 +48,14 @@ func _extend_trail(delta: float) -> void:
 		_trail.remove_point(0)
 	_trail.add_point(global_position)
 	_trail_ages.append(0.0)
+	_trail_head = global_position
+
+
+func _process(_delta: float) -> void:
+	var count := _trail.get_point_count()
+	if count >= 2 and is_physics_interpolated_and_enabled():
+		var from := _trail.get_point_position(count - 2)
+		_trail.set_point_position(count - 1, from.lerp(_trail_head, Engine.get_physics_interpolation_fraction()))
 
 
 func _burst() -> void:
@@ -73,6 +84,7 @@ func _burst() -> void:
 	sparks.finished.connect(sparks.queue_free)
 	parent.add_child(sparks)
 	sparks.global_position = global_position
+	sparks.reset_physics_interpolation()
 
 
 func _physics_process(delta: float) -> void:

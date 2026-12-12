@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_lgt8l"]
 
 [node name="EndScreen" type="CanvasLayer"]
+physics_interpolation_mode = 2
 script = ExtResource("1_g7leb")
 
 [node name="MainContent" type="Control" parent="."]

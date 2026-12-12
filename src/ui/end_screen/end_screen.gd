@@ -130,6 +130,9 @@ func _setup_player() -> void:
 	
 	player_instance.visible = true
 	player_instance.global_position = Vector2(screen_size.x / 2, screen_size.y / 2)
+	# Moved every frame below; the reset also lets the camera leave its interpolated mode.
+	player_instance.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	player_instance.reset_physics_interpolation()
 	
 	player_instance.set_process(true)
 	player_instance.z_index = 10

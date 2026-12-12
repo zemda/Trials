@@ -57,6 +57,7 @@ func _physics_process(_delta: float) -> void:
 func _raise_dust(puffs: Array[CPUParticles2D], feet: Vector2) -> void:
 	for i in puffs.size():
 		puffs[i].global_position = feet + Vector2(SIDES[i] * 6.0, -1.0)
+		puffs[i].reset_physics_interpolation()
 		puffs[i].restart()
 
 
@@ -95,6 +96,7 @@ func _spawn_death_burst(world_pos: Vector2) -> void:
 		return
 	parent.add_child(burst)
 	burst.global_position = world_pos
+	burst.reset_physics_interpolation()
 	get_tree().create_timer(burst.lifetime + 0.2).timeout.connect(burst.queue_free)
 
 

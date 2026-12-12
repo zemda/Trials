@@ -69,6 +69,13 @@ func _ready() -> void:
 	fsm.set_host(self)
 
 
+func create_motion_tween() -> Tween:
+	var tween := create_tween()
+	if is_physics_interpolated_and_enabled():
+		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	return tween
+
+
 func _physics_process(delta: float) -> void:
 	update_raycasts()
 	update_player_detection(delta)
@@ -178,6 +185,7 @@ func shoot(target_position: Vector2) -> void:
 	
 	projectile.is_shooter_on_ceiling = fsm.current_state.state_name == "LURKING"
 	projectile.global_position = global_position
+	projectile.reset_physics_interpolation()
 	projectile.launch(target_position, global_position)
 	
 	_can_shoot = false

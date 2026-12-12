@@ -28,6 +28,7 @@ var _rope_points: Array = []
 var _rope_visible: bool = false
 var _rope_color: Color = Color(0.9, 0.9, 0.9)
 var _rope_width: float = 4.0
+var _origin_before_tick := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -35,6 +36,16 @@ func _ready() -> void:
 	_parent = get_parent()
 	_parent.player_death.connect(_on_player_death)
 	_rope_visible = false
+	get_tree().physics_frame.connect(_remember_origin)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION:
+		_remember_origin()
+
+
+func _remember_origin() -> void:
+	_origin_before_tick = global_position
 
 
 func _physics_process(_delta: float) -> void:
@@ -42,12 +53,22 @@ func _physics_process(_delta: float) -> void:
 		_create_rope()
 
 
+func _process(_delta: float) -> void:
+	if _rope_visible and is_physics_interpolated_and_enabled():
+		queue_redraw()
+
+
 func _draw() -> void:
 	if not _rope_visible or _rope_points.size() < 2:
 		return
+	# The hook is drawn where the player is shown, between ticks; the far points stay put in the world.
+	var shift := Vector2.ZERO
+	if is_physics_interpolated_and_enabled():
+		shift = global_position - _origin_before_tick.lerp(global_position, Engine.get_physics_interpolation_fraction())
 	var local_points := PackedVector2Array()
 	for point in _rope_points:
-		local_points.append(to_local(point))
+		local_points.append(to_local(point) + shift)
+	local_points[0] -= shift
 	draw_polyline(local_points, _rope_color, _rope_width)
 	for i in range(1, local_points.size() - 1):
 		draw_circle(local_points[i], _rope_width * 0.5, _rope_color)

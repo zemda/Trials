@@ -16,6 +16,7 @@ var _is_fading := false
 
 func _ready() -> void:
 	set_process(false)
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_to_group("grapple_anchor")
 
 

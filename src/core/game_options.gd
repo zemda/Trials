@@ -6,6 +6,7 @@ const SECTION: String = "gameplay"
 const DEFAULTS: Dictionary = {
 	"ghost_enabled": true,
 	"screen_shake_enabled": true,
+	"smooth_motion_enabled": true,
 }
 
 
@@ -17,12 +18,27 @@ static func screen_shake_enabled() -> bool:
 	return _get_flag("screen_shake_enabled")
 
 
+static func smooth_motion_enabled() -> bool:
+	return _get_flag("smooth_motion_enabled")
+
+
 static func set_ghost_enabled(value: bool) -> void:
 	_set_flag("ghost_enabled", value)
 
 
 static func set_screen_shake_enabled(value: bool) -> void:
 	_set_flag("screen_shake_enabled", value)
+
+
+static func set_smooth_motion_enabled(value: bool) -> void:
+	_set_flag("smooth_motion_enabled", value)
+	apply_smooth_motion(Engine.get_main_loop() as SceneTree, value)
+
+
+# What the physics_interpolation project setting does at startup, which also turns the jitter fix off.
+static func apply_smooth_motion(tree: SceneTree, enabled: bool) -> void:
+	tree.physics_interpolation = enabled
+	Engine.physics_jitter_fix = 0.0 if enabled else ProjectSettings.get_setting("physics/common/physics_jitter_fix")
 
 
 static func _get_flag(key: String) -> bool:

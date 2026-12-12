@@ -8,12 +8,16 @@ const MAX_LERP_GAP: float = 0.25
 var run: GhostRun
 var _sprite: AnimatedSprite2D
 var _manual_time: float = -1.0
+var _time_before_tick: float = 0.0
 
 
 func setup(ghost_run: GhostRun, player: Player) -> void:
 	run = ghost_run
 	z_index = 0
 	z_as_relative = false
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	_remember_level_time()
+	get_tree().physics_frame.connect(_remember_level_time)
 	var player_sprite: AnimatedSprite2D = player.get_node_or_null("AnimatedSprite2D")
 	_sprite = AnimatedSprite2D.new()
 	_sprite.name = "BestRunGhost"
@@ -28,8 +32,19 @@ func setup(ghost_run: GhostRun, player: Player) -> void:
 
 
 func _process(_delta: float) -> void:
-	var t := _manual_time if _manual_time >= 0.0 else GameManager.get_level_time()
+	var t := _manual_time if _manual_time >= 0.0 else _shown_level_time()
 	apply_time(t)
+
+
+func _shown_level_time() -> float:
+	var now := GameManager.get_level_time()
+	if not get_tree().physics_interpolation or now < _time_before_tick:
+		return now
+	return lerpf(_time_before_tick, now, Engine.get_physics_interpolation_fraction())
+
+
+func _remember_level_time() -> void:
+	_time_before_tick = GameManager.get_level_time()
 
 
 func set_manual_time(t: float) -> void:

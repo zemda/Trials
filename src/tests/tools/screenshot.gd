@@ -44,6 +44,7 @@ class Shooter extends Node:
 				var parts := shots[i].split(",")
 				camera.global_position = Vector2(float(parts[0]), float(parts[1]))
 				camera.reset_smoothing()
+				camera.reset_physics_interpolation()
 				if parts.size() > 2:
 					var sky := level.get_node_or_null("Background")
 					if sky != null:

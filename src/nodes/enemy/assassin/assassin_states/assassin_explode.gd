@@ -63,6 +63,8 @@ func _explode() -> void:
 		host._player.knockback(knockback_direction, knockback_force, true)
 	_shake_camera(direction_vector.length())
 	
+	# The swell is tweened every frame, so it is drawn as it is.
+	host.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var tween = host.create_tween()
 	tween.tween_property(host, "scale", Vector2(1.8, 1.8), 0.2)
 	tween.tween_property(host, "scale", Vector2(0.1, 0.1), 0.1)

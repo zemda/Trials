@@ -75,7 +75,7 @@ func _process_teleport(player: Player) -> void:
 	tween.parallel().tween_property(dest_circle, "scale", Vector2(1.0, 1.0), 0.1)
 	
 	tween.tween_callback(func():
-		player.global_position = target_pos
+		player.teleport(target_pos)
 		GameManager.enable_player_input()
 	)
 	
@@ -89,6 +89,7 @@ func _process_teleport(player: Player) -> void:
 
 func _create_teleport_circle(pos: Vector2, is_good: bool) -> Node2D:
 	var circle_node = Node2D.new()
+	circle_node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	circle_node.global_position = pos
 	get_tree().root.add_child(circle_node)
 	

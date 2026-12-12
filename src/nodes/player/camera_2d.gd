@@ -49,6 +49,8 @@ func _update_shake(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# With smooth motion the engine would also smooth on every parent move, twice per tick in all.
+	set_notify_transform(not is_physics_interpolated_and_enabled())
 	_update_shake(delta)
 	var current_position = get_parent().global_position
 	

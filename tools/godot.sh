@@ -4,6 +4,7 @@
 # - TRIALS_OFFLINE=1 keeps the game away from the Talo backend (see src/core/run_env.gd).
 # - HOME is redirected so user:// (saved times, settings, Talo credentials) is a
 #   throwaway folder inside the checkout, not the player's real one.
+# - The Dummy audio driver keeps every run silent, windows included.
 #
 # Usage:
 #   tools/godot.sh --headless --import                 # build the .godot cache (once per checkout)
@@ -23,4 +24,4 @@ export TRIALS_OFFLINE=1
 export HOME="$ROOT/.test_home"
 mkdir -p "$HOME"
 
-exec "$GODOT" --path "$ROOT/src" "$@"
+exec "$GODOT" --audio-driver Dummy --path "$ROOT/src" "$@"

@@ -10,7 +10,7 @@ func _enter() -> void:
 	host._gravity_enabled = false
 	host.velocity = Vector2.ZERO
 	
-	var tween = host.create_tween()
+	var tween = host.create_motion_tween()
 	tween.tween_property(host.get_node("Sprite2D"), "rotation_degrees", 180, 0.3)
 
 
@@ -18,7 +18,7 @@ func _exit() -> void:
 	host._gravity_enabled = true
 	host.velocity.y = 10
 	
-	var tween = host.create_tween()
+	var tween = host.create_motion_tween()
 	tween.tween_property(host.get_node("Sprite2D"), "rotation_degrees", 0, 0.3)
 
 

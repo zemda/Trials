@@ -21,7 +21,7 @@ func update(_delta: float) -> void:
 			if abs(host.global_position.x - host._ceiling_position.x) > 5:
 				host.velocity.x = (host._ceiling_position.x - host.global_position.x) * 3
 			
-			var tween = host.create_tween()
+			var tween = host.create_motion_tween()
 			tween.tween_property(host.get_node("Sprite2D"), "rotation_degrees", 180, 0.3)
 
 

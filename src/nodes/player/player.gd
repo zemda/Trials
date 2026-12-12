@@ -32,6 +32,15 @@ func _physics_process(delta: float) -> void:
 	_update_coyote_time(delta)
 
 
+func teleport(to: Vector2) -> void:
+	global_position = to
+	# Reset through the server because the player is often hidden here; the camera keeps panning as before.
+	RenderingServer.canvas_item_reset_physics_interpolation(get_canvas_item())
+	for child in get_children():
+		if not child is Camera2D:
+			child.reset_physics_interpolation()
+
+
 func knockback(direction: Vector2, force: float = _knockback_force, should_push_up: bool = false) -> void:
 	if is_dead:
 		return

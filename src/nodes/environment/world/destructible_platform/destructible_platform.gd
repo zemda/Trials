@@ -32,6 +32,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_create_platform_tiles()
 	$CollisionShape2D.scale.x = platform_length
 	$CollisionShape2D.position = Vector2(platform_length * 8, -5.0)
@@ -135,6 +136,7 @@ func _destroy_tile(tilemap: TileMapLayer, coords: Vector2i, idx: int) -> void:
 	_create_destruction_particles(coords)
 	
 	var sprite = Sprite2D.new()
+	sprite.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	sprite.texture = tilemap.tile_set.get_source(TILE_SOURCE_ID).texture
 	
 	var atlas_coords = _get_atlas_coords_for_index(idx)

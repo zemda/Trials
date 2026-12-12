@@ -227,6 +227,7 @@ func _recreate_nodes() -> void:
 					else:
 						get_tree().current_scene.add_child(instance)
 					instance.global_position = data["position"]
+					instance.reset_physics_interpolation()
 		
 		GameManager.update_loading_progress(0.8)
 	)

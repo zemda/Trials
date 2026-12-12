@@ -36,6 +36,7 @@ var _is_music_initialized: bool = false
 func _ready() -> void:
 	load_times()
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
 	_pause_screen = SceneManager.get_pause_screen_instance()
 	get_tree().root.call_deferred("add_child", _pause_screen)
 	
@@ -225,7 +226,7 @@ func _pause_game() -> void:
 	if !_is_paused and is_in_gameplay_level():
 		_pause_timer()
 		_is_paused = true
-		get_tree().paused = true
+		_stop_player_camera(func(): get_tree().paused = true)
 		_show_pause_menu()
 		emit_signal("game_paused")
 
@@ -317,10 +318,22 @@ func _deferred_player_input_helper(enable: bool) -> void:
 		_player_instance.set_process(true)
 		_player_instance.set_process_input(true)
 	else:
-		_player_instance.process_mode = Node.PROCESS_MODE_DISABLED
+		_stop_player_camera(func(): _player_instance.process_mode = Node.PROCESS_MODE_DISABLED)
 		_player_instance.set_physics_process(false)
 		_player_instance.set_process(false)
 		_player_instance.set_process_input(false)
+
+
+# Stopping resets physics interpolation, and the camera's reset would smooth it one step further than the last tick.
+func _stop_player_camera(stop: Callable) -> void:
+	var camera: Camera2D = _player_instance.get_node_or_null("Camera2D") if is_instance_valid(_player_instance) else null
+	if camera == null:
+		stop.call()
+		return
+	var speed := camera.position_smoothing_speed
+	camera.position_smoothing_speed = 0.0
+	stop.call()
+	camera.position_smoothing_speed = speed
 
 
 func enable_player_input() -> void:
@@ -352,7 +365,7 @@ func get_player() -> Player:
 
 
 func place_player_in_level(position: Vector2, pvisible: bool = true) -> void:
-	_player_instance.global_position = position
+	_player_instance.teleport(position)
 	_player_instance.visible = pvisible and is_in_gameplay_level()
 	
 	if is_in_gameplay_level() and !_input_disabled:
