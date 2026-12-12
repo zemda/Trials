@@ -1,21 +1,5 @@
 class_name JumpTrajectory
 extends RefCounted
-## The flight model shared by the planner, the follower and the debug drawing.
-##
-## It reproduces what Enemy does every physics tick, measured in the engine:
-##   1. if the body was not on the floor after the previous move, velocity += gravity * dt
-##   2. move_and_slide() moves it by velocity * dt
-## A jump therefore gets no gravity on its first tick (the body still stood on the
-## floor), and a walk-off drop gets gravity from the first tick after it left the
-## floor. A circle walking off a ledge rolls over the corner: it stays on the floor,
-## dipping slightly, until the contact normal is steeper than floor_max_angle or
-## the dip per tick exceeds the floor snap length. Positions are offsets of the
-## node origin from the launch point, in pixels, one per tick ([0] is the launch).
-##
-## While rolling, the engine's depenetration (recovery) pushes the body out along
-## the corner normal at the start of every tick, before the move and the floor
-## snap. That nudges it a little further over the edge each tick and lifts it
-## before the snap test, so it is part of the model (see _recovery_push).
 
 ## Upper bound on simulated ticks (10 s at 60 Hz); longer flights are not planned.
 const MAX_TICKS := 600
@@ -23,21 +7,15 @@ const MAX_TICKS := 600
 const FLOOR_ANGLE_THRESHOLD := 0.01
 ## Share of the margin penetration removed by four recovery passes of 40 %.
 const RECOVERY_FRACTION := 1.0 - 0.6 * 0.6 * 0.6 * 0.6
-## The snap still catches a floor this share of the safe margin beyond its
-## length. Measured: 1.041 px below caught, 1.071 px missed (margin 0.08).
+## The floor snap catches a floor this share of the margin beyond its length (measured: 1.041 px caught, 1.071 px missed).
 const SNAP_REACH_MARGIN := 0.7
-## Floor decisions closer than this to their limit are marked borderline.
 const BORDERLINE_PX := 0.02
 const BORDERLINE_ANGLE := 0.005
 
 var launch_velocity := Vector2.ZERO
 var positions := PackedVector2Array()
-## First tick on which the body is in the air (1 for a jump), -1 if it never left.
 var leave_tick := -1
-## Tick on which the body touches down, or -1 when the simulation did not land.
 var landing_tick := -1
-## A walk-off whose floor contact was decided too close to the engine's limits
-## (snap reach, floor angle) to trust either outcome; the planner avoids these.
 var borderline := false
 
 
@@ -45,12 +23,6 @@ func duration(profile: MovementProfile) -> float:
 	return float(maxi(landing_tick, positions.size() - 1)) * profile.delta_time()
 
 
-## Simulates a body standing on a floor and launched with launch_velocity.
-## launch_velocity.y < 0 is a jump; 0 walks off a ledge whose edge lies
-## ledge_distance pixels ahead in the direction of launch_velocity.x.
-## With landing_drop given, the simulation stops on the tick the descending body
-## reaches that height (pixels below the launch floor; negative is higher) and
-## the last position is clamped onto that floor, as move_and_slide does.
 static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance: float,
 		max_ticks: int = MAX_TICKS, landing_drop: float = NAN) -> JumpTrajectory:
 	var flight := JumpTrajectory.new()
@@ -63,7 +35,7 @@ static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance
 
 	var position := Vector2.ZERO
 	var on_floor := true
-	var gap := 0.0 # between the circle and the ledge corner after the last tick
+	var gap := 0.0
 	flight.positions.append(position)
 
 	for tick in range(1, max_ticks + 1):
@@ -95,7 +67,6 @@ static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance
 						var dip := radius - sqrt(radius * radius - past_edge * past_edge)
 						var angle_limit := profile.floor_max_angle + FLOOR_ANGLE_THRESHOLD
 						var angle := asin(past_edge / radius)
-						# The snap casts down from where recovery left the body.
 						var fall := dip - position.y + lift
 						var reach := profile.floor_snap_length + SNAP_REACH_MARGIN * profile.safe_margin
 						if absf(angle - angle_limit) < BORDERLINE_ANGLE \
@@ -104,7 +75,6 @@ static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance
 						if angle > angle_limit or fall > reach:
 							keeps_floor = false
 						elif dip - position.y > profile.safe_margin:
-							# Snapped onto the corner (a snap shorter than the margin is skipped).
 							position.y = dip
 							gap = 0.0
 						else:
@@ -124,21 +94,13 @@ static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance
 	return flight
 
 
-## How far the engine's recovery pushes a circle out of a corner it rests on, gap
-## pixels away. Godot recovers contacts closer than the safe margin, moving
-## 40 % of (depth - 5 % of the margin) per pass, four passes. The floor snap
-## stops up to 1/256 of its length short of contact; half of that on average.
+## How far the engine's recovery (four passes at 40 %) pushes a circle out of a corner it rests on.
 static func _recovery_push(profile: MovementProfile, gap: float) -> float:
 	var resting_gap := maxf(gap, profile.floor_snap_length / 512.0)
 	var depth := profile.safe_margin * 0.95 - resting_gap
 	return maxf(depth, 0.0) * RECOVERY_FRACTION
 
 
-## Finds the launch that lands the body offset pixels from the launch point
-## (offset.y is the height difference of the two floors, positive downwards).
-## launch_speed is the upward launch speed; 0 means walking off a ledge that is
-## ledge_distance pixels ahead. Returns null when no horizontal speed up to the
-## run speed lands there.
 static func solve(profile: MovementProfile, offset: Vector2, launch_speed: float,
 		ledge_distance: float) -> JumpTrajectory:
 	if is_zero_approx(offset.x):
@@ -147,8 +109,6 @@ static func solve(profile: MovementProfile, offset: Vector2, launch_speed: float
 	var direction := signf(offset.x)
 
 	if launch_speed > 0.0:
-		# Vertical motion does not depend on the horizontal speed, so the landing
-		# tick is fixed and the horizontal speed follows from it.
 		var vertical := simulate(profile, Vector2(0.0, -launch_speed), 0.0, MAX_TICKS, offset.y)
 		if vertical.landing_tick <= 0:
 			return null
@@ -159,12 +119,6 @@ static func solve(profile: MovementProfile, offset: Vector2, launch_speed: float
 				vertical.landing_tick + 1, offset.y)
 		return flight if flight.landing_tick == vertical.landing_tick else null
 
-	# Walking off: the time spent on the ledge depends on the speed. The body
-	# covers roughly `lead` pixels before it leaves the floor and the rest during
-	# the fall, which gives an estimate of the landing tick; the ticks around it
-	# are checked exactly (ledge part simulated, free fall solved in closed form
-	# with the same integration rule) and the fastest consistent one wins.
-	# Borderline walk-offs are skipped: the engine may decide them either way.
 	if offset.y <= 0.0 or absf(offset.x) <= ledge_distance:
 		return null
 	var distance := absf(offset.x)
@@ -190,8 +144,6 @@ static func solve(profile: MovementProfile, offset: Vector2, launch_speed: float
 	return null
 
 
-## Ticks a body that just left the floor (zero vertical speed, gravity from the
-## next tick on) needs to fall height pixels.
 static func fall_ticks(profile: MovementProfile, height: float) -> int:
 	if height <= 0.0:
 		return 1

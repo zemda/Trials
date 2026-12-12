@@ -1,6 +1,4 @@
 extends FSMState
-## A straight line along the locked direction. Ends at a wall, at dash_distance,
-## or on the player.
 
 var _travelled := 0.0
 var _done := false
@@ -25,8 +23,6 @@ func update(delta: float) -> void:
 	host.velocity = host.aim_direction * host.dash_speed
 	host.overlay.add_trail(delta)
 
-	# At 30 ticks a step is longer than the player is wide, so the swept line is
-	# checked too and not only where the Wisp ended up.
 	if _touches_player(start, host.global_position):
 		_hit()
 	if collision != null or _travelled >= host.dash_distance - 0.001:
@@ -57,8 +53,6 @@ func _hit() -> void:
 	if target == null or host.hit_player:
 		return
 	host.hit_player = true
-	# A shove along the dash with a little lift, so it is a clean push and can
-	# be used to get somewhere.
 	var push: Vector2 = (host.aim_direction + Vector2(0.0, -0.35)).normalized()
 	target.knockback(push, host.knockback_force)
 	var camera := target.get_node_or_null("Camera2D")

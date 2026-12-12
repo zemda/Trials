@@ -1,7 +1,5 @@
 class_name GhostRecorder
 extends Node
-## Samples the player's pose at a fixed rate of level time while a level runs.
-## Deaths are included: the clock keeps running, so the run stays in sync.
 
 const SAMPLE_RATE: float = 30.0
 
@@ -23,14 +21,12 @@ func _physics_process(_delta: float) -> void:
 		return
 	var t := GameManager.get_level_time()
 	if t < _last_time - 0.0001:
-		# The clock restarted (the level clock is rebased after the scene is
-		# loaded), so anything recorded before that belongs to no attempt.
+		# The clock was rebased after the scene loaded, so anything recorded earlier belongs to no attempt.
 		run = GhostRun.new()
 		_next_time = 0.0
 	_last_time = t
 	if t >= _next_time:
 		_sample(t)
-		# Advance on a fixed grid so the rate does not drift with frame quantisation.
 		_next_time += 1.0 / SAMPLE_RATE
 		if _next_time <= t:
 			_next_time = t + 1.0 / SAMPLE_RATE
@@ -43,7 +39,6 @@ func _sample(t: float) -> void:
 	run.add_sample(t, _player.global_position, anim, flip, shown)
 
 
-## Ends the recording with a final sample at the completion time and returns the run.
 func finish(level_time: float) -> GhostRun:
 	if _recording and _player != null and is_instance_valid(_player):
 		_sample(level_time)

@@ -31,8 +31,6 @@ func _process(delta: float) -> void:
 		_progress_bar.value = _current_progress
 
 
-## Without progress only the dark cover is shown: a blink for a respawn, which
-## takes a few frames and has nothing to report.
 func show_loading_screen(show_progress: bool = true) -> void:
 	visible = true
 	layer = 128

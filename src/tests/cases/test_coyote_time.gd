@@ -16,8 +16,6 @@ func _ledge(level: Node) -> StaticBody2D:
 	return body
 
 
-## Runs off the ledge, presses jump `ticks_late` ticks after leaving it and
-## returns the highest upward speed seen afterwards.
 func _jump_after_leaving(ticks_late: int) -> float:
 	player().global_position = ORIGIN
 	player().velocity = Vector2.ZERO

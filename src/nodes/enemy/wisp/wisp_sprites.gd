@@ -1,7 +1,4 @@
 extends RefCounted
-## The Wisp is drawn from a few rows of characters so no art asset is needed.
-## X is white, o is grey, . is empty. The sprite looks right; Sprite2D.flip_h
-## turns it around.
 
 const BODY := [
 	"..XXXXX..",
@@ -32,7 +29,7 @@ const TAIL_STREAK := [
 	"..X",
 ]
 const SIZE := Vector2i(15, 11)
-const FRAMES := 3 # wings up, wings down, folded back
+const FRAMES := 3
 
 static var _textures: Array[ImageTexture] = []
 
@@ -55,7 +52,6 @@ static func _build(frame: int) -> Image:
 			_stamp(image, WING_DOWN, Vector2i(0, 4))
 			_stamp(image, WING_DOWN, Vector2i(12, 4), true)
 		_:
-			# Wings swept back behind the body, so the shape reads as a streak.
 			_stamp(image, TAIL_STREAK, Vector2i(0, 3))
 			_stamp(image, TAIL_STREAK, Vector2i(0, 6))
 	return image

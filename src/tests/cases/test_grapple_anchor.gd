@@ -1,9 +1,6 @@
 extends TrialsTest
-## The flying grapple anchor must stop at the first thing in its way, however
-## long one frame is.
 
 const ANCHOR_SCENE := preload("res://nodes/grappling_hook/anchor/GrappleAnchor.tscn")
-# Far above every level, where nothing else is in the way.
 const ORIGIN := Vector2(0.0, -6000.0)
 const WALL_DISTANCE := 60.0
 const WALL_THICKNESS := 4.0
@@ -27,7 +24,6 @@ func _shoot_one_long_frame(level: Node) -> Area2D:
 	var anchor: Area2D = ANCHOR_SCENE.instantiate()
 	level.add_child(anchor)
 	anchor.shoot(ORIGIN, ORIGIN + Vector2(300.0, 0.0))
-	# A tenth of a second in one step: 80 px, far past the wall and the old 15 px ray.
 	anchor._process(0.1)
 	return anchor
 

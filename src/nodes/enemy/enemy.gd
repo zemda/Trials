@@ -9,10 +9,7 @@ class_name Enemy
 		move_speed = value
 		_speed = value
 		_movement_profile = null
-## Upward speed of a full jump in px/s. It decides the whole arc, and so which
-## ledges and gaps this enemy can take. At the usual run speed 250 clears a
-## 2 tile step and a 4 tile gap, 375 clears 4 and 7, 470 clears 6 and 9.
-## Enemies with different values get routes of their own.
+## Upward speed of a full jump in px/s; it sets the arc and so which ledges and gaps the enemy can take.
 @export_range(100.0, 800.0) var jump_speed: float = 375.0:
 	set(value):
 		jump_speed = value
@@ -29,7 +26,6 @@ class_name Enemy
 var _player: Player
 var _path_finder: Pathfinder
 var _path_finder_manager: PathfinderManager
-# Run speed and jump launch speed; the pathfinder plans with exactly these.
 var _speed: float = 160.0
 var _jump_force: float = 375.0
 var _movement_profile: MovementProfile
@@ -104,8 +100,6 @@ func init_references(pf: Pathfinder, player: Player, pfm: PathfinderManager) -> 
 	_path_finder_manager = pfm
 
 
-## How this enemy moves, for the pathfinder. Built once, from _speed, _jump_force,
-## gravity and the collision shape; change those before the first call.
 func get_movement_profile() -> MovementProfile:
 	if _movement_profile == null:
 		_movement_profile = MovementProfile.from_body(self, _speed, _jump_force)
@@ -213,8 +207,6 @@ func is_winding_up() -> bool:
 	return _winding_up
 
 
-## Where a shot fired now should land: the player's chest, plus a lead along
-## their running so a moving player is hit where they will be.
 func get_aim_target() -> Vector2:
 	var target := _player.global_position + Vector2(0.0, -16.0)
 	if aim_lead > 0.0 and _projectile_scene:

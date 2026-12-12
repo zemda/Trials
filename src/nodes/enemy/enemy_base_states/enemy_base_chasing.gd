@@ -42,8 +42,6 @@ func _transition() -> int:
 	return states.NONE
 
 
-## Heads for target, replanning on a timer and only when its cell changed.
-## Unreachable targets still give a route to the closest reachable cell.
 func _chase(target: Vector2, mid_air: bool) -> void:
 	if mid_air or _path_recalculation_timer < _path_recalculation_interval:
 		return
@@ -51,8 +49,6 @@ func _chase(target: Vector2, mid_air: bool) -> void:
 	update_destination(target, true)
 
 
-## Walks to where the player was last seen; forgets it once there (or once no
-## route gets any closer).
 func _chase_last_known_position(mid_air: bool) -> void:
 	var last_known: Vector2 = host._player_last_known_position
 	if last_known == NO_TARGET or mid_air:

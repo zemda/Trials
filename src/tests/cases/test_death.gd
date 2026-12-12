@@ -1,5 +1,4 @@
 extends TrialsTest
-## Dying: falling out of the level is handled like any other death.
 
 
 func test_falling_out_of_the_level_is_one_ordinary_death() -> void:
@@ -14,7 +13,6 @@ func test_falling_out_of_the_level_is_one_ordinary_death() -> void:
 	await physics_frames(90)
 
 	check(deaths[0] == 1, "the death is announced exactly once (got %d)" % deaths[0])
-	# The start point hangs a little above the floor the player lands on.
 	check(absf(player().global_position.x - start.x) < 40.0 and absf(player().global_position.y - start.y) < 150.0,
 			"the player is back at the start (at %s)" % player().global_position)
 	check(not player().is_dead, "the player is alive again")
@@ -23,7 +21,7 @@ func test_falling_out_of_the_level_is_one_ordinary_death() -> void:
 
 func test_respawn_shows_the_cover_without_loading_progress() -> void:
 	await load_level("res://levels/level01/Level01.tscn")
-	await physics_frames(40) # let the cover of the level change fade out
+	await physics_frames(40)
 	var screen: CanvasLayer = get_tree().get_first_node_in_group("loading_screen")
 	var progress_box: Control = screen.get_node("Control/CenterContainer")
 

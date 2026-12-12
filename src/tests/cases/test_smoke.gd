@@ -1,5 +1,4 @@
 extends TrialsTest
-## Every level loads, runs for two seconds and leaves the player in the scene.
 
 const LEVELS := [
 	"res://levels/level01/Level01.tscn",

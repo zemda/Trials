@@ -1,16 +1,11 @@
 class_name TileSnapshot
 extends RefCounted
-## A copy of a TileMapLayer's collision, one byte per cell, so the graph can be
-## built off the main thread and looked up without touching the tile map.
-##
-## The grid covers the used rect plus a margin; everything outside is empty.
 
 enum Kind { EMPTY, SOLID, SLOPE_UP_RIGHT, SLOPE_UP_LEFT, PARTIAL }
 
-## Free rows kept above the map so jumps from the top row stay inside the grid.
 const MARGIN := 12
 
-var origin := Vector2i.ZERO # cell coordinates of grid index 0
+var origin := Vector2i.ZERO
 var width := 0
 var height := 0
 var cell_size := Vector2(16.0, 16.0)
@@ -39,7 +34,6 @@ static func from_tile_map(tile_map: TileMapLayer) -> TileSnapshot:
 	return snapshot
 
 
-## Builds a snapshot from a list of solid cells; used by tests.
 static func from_cells(solid_cells: Array[Vector2i], size := Vector2(16.0, 16.0)) -> TileSnapshot:
 	var snapshot := TileSnapshot.new()
 	snapshot.cell_size = size
@@ -73,8 +67,6 @@ func is_blocked(cell: Vector2i) -> bool:
 	return kind_at(cell) != Kind.EMPTY
 
 
-## Full squares are SOLID, 45 degree triangles are slopes, any other collision
-## shape is PARTIAL (treated as solid, but nobody jumps from or onto it).
 static func _classify(data: TileData, alternative: int, size: Vector2) -> int:
 	if data.get_collision_polygons_count(0) == 0:
 		return Kind.EMPTY

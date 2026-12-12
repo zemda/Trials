@@ -50,8 +50,6 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# Falling out of the level is a death like any other. Not while the level is
-	# being restored: the player is moved back within that time.
 	if _player and not _is_recreating_nodes and _player.global_position.y > respawn_height:
 		_player.die()
 	
@@ -73,7 +71,6 @@ func _place_player_at_start(pvisible: bool = true) -> void:
 			GameManager.place_player_in_level(player_start_point.global_position, pvisible)
 
 
-# Records this attempt and, if a best run exists and the option is on, shows it.
 func _setup_ghost() -> void:
 	_ghost_recorder = GhostRecorder.new()
 	_ghost_recorder.name = "GhostRecorder"
@@ -91,15 +88,12 @@ func _setup_ghost() -> void:
 	_ghost_playback.setup(best, _player)
 
 
-# The level root owns this script; its scene path is reliable even while
-# current_scene still points at the previous scene during _ready.
+# The scene path is reliable here; current_scene still points at the previous scene during _ready.
 func _ghost_level_path() -> String:
 	return scene_file_path if scene_file_path != "" else GameManager.current_level
 
 
-# The ghost is the fastest run that was recorded, which is not always the best
-# time on file: best times saved before ghosts existed have no recording, and the
-# first completed run should still leave something to race against.
+# The ghost is the fastest recorded run; best times saved before ghosts existed have no recording.
 func _save_ghost_if_fastest(level_time: float) -> void:
 	if _ghost_recorder == null:
 		return
@@ -152,7 +146,6 @@ func _store_initial_level_state() -> void:
 			_original_nodes_data.append(data)
 
 
-# Everything set on this instance in the editor: its script's exported variables.
 func _exported_values(node: Node) -> Dictionary:
 	var values := {}
 	for property in node.get_property_list():
@@ -167,7 +160,6 @@ func _recreate_nodes() -> void:
 		return
 	_is_recreating_nodes = true
 	
-	# A respawn is over in a few frames: cover the jump back, but no "LOADING" and no bar.
 	GameManager.show_loading_screen(false)
 	
 	var tween = create_tween()

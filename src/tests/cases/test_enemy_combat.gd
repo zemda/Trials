@@ -1,11 +1,8 @@
 extends TrialsTest
-## Telegraphed enemy attacks: a wind-up before a shot, a lead on a moving player,
-## and a fuse before the Assassin's blast.
 
 const LEVEL := "res://levels/level01/Level01.tscn"
 const SPITTER := "res://nodes/enemy/spitter/Spitter.tscn"
 const ASSASSIN := "res://nodes/enemy/assassin/Assassin.tscn"
-# 0.35 s at 60 ticks per second is 21 ticks.
 const WINDUP_TICKS := 21
 
 var _level: Node
@@ -25,7 +22,6 @@ func _stage(scene_path: String, offset: Vector2) -> Enemy:
 	_level.add_child(enemy)
 	enemy.global_position = player().global_position + offset
 	enemy.init_references(null, player(), null)
-	# The cases drive the enemy themselves.
 	enemy.fsm.process_mode = Node.PROCESS_MODE_DISABLED
 	await physics_frames(20)
 	return enemy
@@ -37,7 +33,6 @@ func _on_level_child(child: Node) -> void:
 		_fired += 1
 
 
-## Calls handle_shooting once per physics frame, as the enemy's states do.
 func _shooting_frames(enemy: Enemy, count: int) -> void:
 	for i in count:
 		enemy.velocity = Vector2.ZERO
@@ -77,7 +72,6 @@ func test_windup_is_cancelled_out_of_range_and_out_of_sight() -> void:
 	await physics_frames(WINDUP_TICKS)
 	check(_fired == 0, "no shot after a cancelled wind-up")
 
-	# A wall between them breaks the line of sight.
 	spitter.global_position += Vector2(400, 0)
 	await physics_frames(3)
 	await _shooting_frames(spitter, 8)
@@ -183,7 +177,6 @@ func test_combat_settings_survive_a_respawn() -> void:
 	var assassin: Assasin = await _stage(ASSASSIN, Vector2(-300, 0))
 	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
 	var base_scale: Vector2 = sprite.scale
-	# The level snapshot was taken before staging; take it again with the staged enemy.
 	assassin.fuse_time = 0.6
 	assassin.blast_radius = 90.0
 	assassin.shoot_windup = 0.5
@@ -203,7 +196,6 @@ func test_combat_settings_survive_a_respawn() -> void:
 	check(found, "the re-created Assassin keeps its fuse_time")
 
 
-# The other cases call handle_shooting() by hand; this one lets the real states run.
 func test_running_state_machine_winds_up_before_firing() -> void:
 	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
 	spitter.fsm.process_mode = Node.PROCESS_MODE_INHERIT

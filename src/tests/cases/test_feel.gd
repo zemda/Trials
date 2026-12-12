@@ -1,6 +1,4 @@
 extends TrialsTest
-## Visual-only game feel: camera shake, the player effects node, and the
-## settings that control them.
 
 const LEVEL := "res://levels/level01/Level01.tscn"
 
@@ -9,7 +7,6 @@ func test_settings_round_trip() -> void:
 	GameOptions.set_ghost_enabled(false)
 	GameOptions.set_screen_shake_enabled(false)
 	check(not GameOptions.ghost_enabled() and not GameOptions.screen_shake_enabled(), "helper did not read what it wrote")
-	# The settings screen must carry the values through its own save.
 	var screen: Node = load("res://ui/settings_screen/SettingsScreen.tscn").instantiate()
 	add_child(screen)
 	await physics_frames(2)
@@ -30,7 +27,7 @@ func test_camera_shake() -> void:
 	await physics_frames(5)
 	check(camera.offset != Vector2.ZERO, "camera did not shake")
 	check(camera.offset.length() <= 6.0 * 1.5, "shake exceeded its strength")
-	await physics_frames(40) # 0.67 s > 0.3 s
+	await physics_frames(40)
 	check(camera.offset == Vector2.ZERO, "camera offset not exactly zero after the shake")
 
 	GameOptions.set_screen_shake_enabled(false)

@@ -1,14 +1,9 @@
 extends TrialsTest
-## Rope wrapping of the grappling hook, driven in isolation: a stub player is
-## moved by hand (no input, no FSM, no physics integration) around hand-built
-## tile blocks, and the bends the hook reports are checked after every step.
-## The hook controller itself is the real GrapplingHook scene.
 
 const HOOK_SCENE := "res://nodes/grappling_hook/GrapplingHook.tscn"
 const ANCHOR_SCENE := "res://nodes/grappling_hook/anchor/GrappleAnchor.tscn"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 
-# 4x4 block of cells 10..13, i.e. pixels 160..224 on both axes.
 const BLOCK_TOP_RIGHT := Vector2(224, 160)
 const BLOCK_BOTTOM_RIGHT := Vector2(224, 224)
 const HOOK_POINT := Vector2(170, 100)
@@ -78,7 +73,6 @@ func test_two_bends_in_and_out_in_order() -> void:
 	if check(_hook.get_bend_count() == 2, "two bends around two corners (got %d)" % _hook.get_bend_count()):
 		check(points[1].distance_to(BLOCK_BOTTOM_RIGHT) <= 3.0, "newest bend is the bottom corner (at %s)" % points[1])
 		check(points[2].distance_to(BLOCK_TOP_RIGHT) <= 3.0, "oldest bend is the top corner (at %s)" % points[2])
-	# Back the way we came: the newest bend must go first.
 	var counts: Array[int] = []
 	for step in range(0, 61, 4):
 		_move_to(Vector2(190 + step, 250 - step * 10.0 / 60.0))
@@ -99,7 +93,6 @@ func test_fast_movement_still_bends() -> void:
 	await _setup_block()
 	_start(Vector2(192, 140), HOOK_POINT)
 	var pos := Vector2(192, 140)
-	# 8 px per frame around the block: right, then down past both corners.
 	while pos.x < 250:
 		pos.x += 8
 		_move_to(pos)
@@ -123,17 +116,12 @@ func test_big_jump_wraps_several_corners_in_one_frame() -> void:
 
 func test_flat_wall_and_concave_corner_give_no_bend() -> void:
 	await _setup_wall_on_floor()
-	# Hook on the floor surface (where the real anchor lands) and 3 px inside it,
-	# with a clear line from the player above: no bend either way.
 	for hook_y in [160.0, 163.0]:
 		_start(Vector2(240, 140), Vector2(200, hook_y))
 		_move_to(Vector2(280, 140))
 		check(_hook.get_bend_count() == 0, "hook at y=%s on the floor does not bend (got %d)" % [hook_y, _hook.get_bend_count()])
-		# Sliding along the floor face with the rope grazing it.
 		_move_to(Vector2(260, 159))
 		check(_hook.get_bend_count() == 0, "rope grazing the flat floor at y=%s does not bend (got %d)" % [hook_y, _hook.get_bend_count()])
-	# Over the wall: bends only on the wall's convex top corners, never in the
-	# concave junction between wall and floor at (320..336, 160).
 	_start(Vector2(290, 150), Vector2(350, 150))
 	_move_to(Vector2(290, 150))
 	var concave := [Vector2(320, 160), Vector2(336, 160)]
@@ -195,9 +183,6 @@ func test_wraps_while_running_in_the_physics_loop() -> void:
 	_finish()
 
 
-# --- helpers ---------------------------------------------------------------
-
-
 func _setup_block() -> void:
 	await _build_world(func(layer: TileMapLayer, set_solid: Callable) -> void:
 		for x in range(10, 14):
@@ -213,8 +198,6 @@ func _setup_wall_on_floor() -> void:
 			set_solid.call(Vector2i(20, y)))
 
 
-## Builds an empty scene with a Wrappable tile map filled by `fill` and a stub
-## player carrying a real GrapplingHook.
 func _build_world(fill: Callable) -> void:
 	var template: TileMapLayer = load(TILE_MAP_SCENE).instantiate()
 	_layer = template
@@ -228,11 +211,9 @@ func _build_world(fill: Callable) -> void:
 	add_child(_stub)
 	_hook = load(HOOK_SCENE).instantiate()
 	_stub.add_child(_hook)
-	# The tile map's bodies exist once the physics server has seen them.
 	await physics_frames(3)
 
 
-## Hooks the rope to a point and puts the player at `player_pos`.
 func _start(player_pos: Vector2, hook_pos: Vector2) -> void:
 	if is_instance_valid(_anchor):
 		_anchor.queue_free()
@@ -258,7 +239,6 @@ func _finish() -> void:
 
 
 func _is_deep_in_solid(point: Vector2) -> bool:
-	# Inside by more than the 2 px tolerance: all four diagonal neighbours are solid.
 	for offset in [Vector2(-2, -2), Vector2(2, -2), Vector2(-2, 2), Vector2(2, 2)]:
 		var cell := _layer.local_to_map(_layer.to_local(point + offset))
 		if _layer.get_cell_source_id(cell) == -1:

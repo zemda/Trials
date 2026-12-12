@@ -28,8 +28,6 @@ func update(delta: float) -> void:
 		_burn_fuse(delta)
 
 
-# Flashes faster and faster while swelling, so the moment of the blast can be read.
-# Only the Sprite2D changes; the collision stays put.
 func _burn_fuse(delta: float) -> void:
 	var progress: float = _fuse_elapsed / host.fuse_time
 	_flash_phase += delta * lerpf(8.0, 40.0, progress)
@@ -71,7 +69,6 @@ func _explode() -> void:
 	tween.tween_callback(host.queue_free)
 
 
-# Closer blasts shake harder; beyond SHAKE_RANGE the player feels nothing.
 func _shake_camera(distance: float) -> void:
 	const SHAKE_RANGE: float = 300.0
 	if distance >= SHAKE_RANGE:

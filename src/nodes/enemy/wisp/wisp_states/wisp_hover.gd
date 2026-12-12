@@ -1,5 +1,4 @@
 extends FSMState
-## Waits at home, bobbing, until it sees the player.
 
 var _time := 0.0
 
@@ -15,7 +14,6 @@ func _enter() -> void:
 func update(delta: float) -> void:
 	_time += delta
 	host.global_position = host.home + Vector2(0.0, sin(_time * TAU / host.bob_period) * host.bob_height)
-	# Flap slowly, a calm two-beat.
 	host.set_frame(int(_time / 0.45) % 2)
 	var target: Player = host.get_target()
 	if target != null:

@@ -1,9 +1,4 @@
 extends TrialsTest
-## Timing must not depend on how many frames the machine renders: the level clock
-## feeds the leaderboard and looping platforms set the rhythm of a level.
-##
-## tools/test.sh runs at a fixed 60 FPS. Run this file again at another rate to
-## check that the numbers do not move:
 ##   tools/godot.sh --headless --fixed-fps 144 res://tests/test_runner.tscn -- --filter=frame_rate
 
 const LEVEL := "res://levels/level02/Level02.tscn"

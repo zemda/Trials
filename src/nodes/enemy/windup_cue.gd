@@ -1,13 +1,10 @@
 class_name WindupCue
 extends Node2D
-## The glow that gathers at an enemy's muzzle while it winds up a shot: sparks
-## drawn in from the sides toward a growing dot. Visual only.
 
 const COLOR: Color = Color(1.0, 0.6, 0.2)
 const SPARKS: int = 6
 const START_RADIUS: float = 14.0
 
-## 0 when the wind-up begins, 1 when the shot leaves.
 var progress: float = 0.0:
 	set(value):
 		progress = value

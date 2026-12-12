@@ -1,54 +1,33 @@
 class_name LevelBuilder
 extends RefCounted
-## Builds a level scene from a plain-text description, with the same node layout as the
-## hand-made levels (src/levels/levelNN/LevelNN.tscn), so it plays the same and still
-## opens in the Godot editor. Command line wrapper: tests/tools/build_level.tscn.
+## Builds a level scene from a text description with the node layout of the hand-made levels. Command line: tests/tools/build_level.tscn.
 ##
-## ---------------------------------------------------------------------------
-## DESCRIPTION FORMAT
-## ---------------------------------------------------------------------------
-## Lines starting with ';' and blank lines (outside the map) are ignored.
-##
-##   name: Level 05                  level name (required), also names the root node
-##   next: final                     'final' ends the game here, or a res:// scene path (required)
-##   origin: -5,-24                  cell coordinates of the map's top-left character
-##                                   (cell (cx,cy) covers pixels cx*16..cx*16+16, cy*16..cy*16+16;
-##                                   the ground the real levels stand on is around y=0)
-##   respawn_height: 300             optional, default: map bottom + 200 px
-##   camera.left / .right / .top / .bottom: 0   optional px, default: the map's edges
-##   background.<property>: value    optional override on the Background node
-##                                   (offset_* default to the map rect +-800/600 px)
-##   map:
-##   <ASCII rows, one character per 16 px cell, to the end or the 'objects:' line>
+## Header, one `key: value` per line; lines starting with ';' and blank lines outside the map are ignored:
+##   name: Level 05              level name (required), also names the root node
+##   next: final                 'final' ends the game, or a res:// scene path (required)
+##   origin: -5,-24              cell of the map's top-left character; a cell is 16x16 px
+##   respawn_height: 300         optional, default: map bottom + 200 px
+##   camera.left/.right/.top/.bottom: 0   optional px, default: the map's edges
+##   background.<property>: value         optional override on the Background node
+##   map:                        ASCII rows, one character per cell, up to 'objects:' or the end
 ##   objects:
-##   @x,y key=value key=value        parameters for the object at WORLD cell x,y
+##   @x,y key=value key=value    parameters for the object at WORLD cell x,y
 ##
-## Map characters (the dump tool's legend, tests/tools/dump_level.gd):
-##   ' ' or '.' empty        #  solid tile (autotiled with terrain set 0)
-##   ^  spikes: a straight line of at least 4 cells touching solid on one side. The
-##      side decides the direction: solid below = floor spikes, above = ceiling, left or
-##      right (vertical line) = wall spikes. Every 4 cells become one spikes.tscn.
-##      Spikes need 4 free cells above the floor (the sprite is 64 px tall).
-##   S  player start (cell centre, needs a free cell above)       exactly one
-##   C  checkpoint (stands on the cell's bottom edge, free cell above)
-##   F  level end (cell centre)                                    at least one
-##   H  hook point; a horizontal run of H is one hook, x_scale = run length
-##   d  destructible platform; run length = platform_length
-##   m  moving platform; run length = platform_length, needs  path=  (see below)
+## Map characters:
+##   ' ' or '.' empty    # solid tile
+##   ^  spikes: a straight line of at least 4 cells touching solid on one side; every 4 cells become
+##      one spikes.tscn and need 4 free cells above the floor (the sprite is 64 px tall)
+##   S  player start (exactly one)    C  checkpoint    F  level end (at least one)
+##   H  hook point (a run of H is one hook, x_scale = run length)
+##   d  destructible platform and m  moving platform (run length = platform_length; m needs path=)
 ##   R  rope, c chain, w seesaw: hang down from the cell's top edge centre
-##   L  lurker, A assassin, P spitter, W wisp (cell centre)
-##   T  teleport entrance (cell centre); needs  happy=<digit> sad=<digit>
-##   1-9 teleport destination markers, referenced by happy= / sad=
-## Slopes are not supported.
+##   L  lurker, A  assassin, P  spitter, W  wisp
+##   T  teleport entrance (needs happy=<digit> sad=<digit>), 1-9 teleport destinations
 ##
-## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an
-## exported property of the object's scene (checked at build time, error with line
-## number otherwise), plus rotation and scale. Values use Godot syntax: 3, 0.4, true,
-## Color(1,0,0,1), "text"; a res:// string is loaded for resource properties.
-## Extra keys: chain: solid=true (SolidSegmentData, goes into SolidChains);
-## T: happy=, sad= (digits); m: path=x,y;x,y;... (world cells to visit after the start
-## cell; loop=true closes the polyline).
-## The rope gets position and segment_count only (when the scene still has it).
+## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
+## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
+## Extra keys: chain solid=true; T happy=, sad=; m path=x,y;x,y;... (world cells after the start cell),
+## loop=true closes the polyline. The rope takes position and segment_count only.
 
 const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
@@ -56,7 +35,6 @@ const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
 const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789"
 
-## Map character -> [scene, container node, node name].
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
 	"w": ["res://nodes/environment/world/seesaw/Seesaw.tscn", "SeeSaws", "Seesaw"],
@@ -74,9 +52,7 @@ const KINDS := {
 }
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
 		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms"]
-## Properties every node accepts besides its script exports.
 const COMMON_PROPERTIES := ["rotation", "scale"]
-## Characters whose object stands on the ground and needs room above it.
 const NEEDS_HEADROOM := "SCAP"
 const SPIKE_CHUNK := 4
 ## sprite centre relative to the spikes.tscn origin (measured: 64 px sprite, origin at its bottom-left + (16,-16))
@@ -84,19 +60,16 @@ const SPIKE_CENTRE_OFFSET := Vector2(16, -16)
 
 var errors: PackedStringArray = []
 
-var _header := {}  # key -> [value, line]
+var _header := {}
 var _origin := Vector2i.ZERO
-var _grid := {}  # Vector2i -> String (one char), only non-empty cells
+var _grid := {}
 var _map_size := Vector2i.ZERO
-var _map_line := 0  # source line of the first map row
-var _objects := {}  # Vector2i -> {"params": Dictionary, "line": int, "used": bool}
+var _map_line := 0
+var _objects := {}
 var _entities: Array[Dictionary] = []
 var _counters := {}
 
 
-## Returns {"scene": PackedScene or null, "errors": PackedStringArray}. Never quits and
-## never writes: `script_path` is the already existing levelNN.gd to attach (empty keeps
-## the plain LevelManager script).
 static func build(text: String, script_path: String = "") -> Dictionary:
 	var builder := LevelBuilder.new()
 	var scene := builder._run(text, script_path)
@@ -124,8 +97,6 @@ func _run(text: String, script_path: String) -> PackedScene:
 		return null
 	return packed
 
-
-# --- parsing -----------------------------------------------------------------
 
 func _err(line: int, message: String) -> void:
 	errors.append("line %d: %s" % [line, message])
@@ -225,8 +196,6 @@ func _parse_object_line(stripped: String, line: int) -> void:
 		params[tokens[t].substr(0, eq)] = tokens[t].substr(eq + 1)
 	_objects[cell] = {"params": params, "line": line, "used": false}
 
-
-# --- map checks and entities --------------------------------------------------
 
 func _is_solid(cell: Vector2i) -> bool:
 	return _grid.get(cell, "") == "#"
@@ -347,8 +316,6 @@ func _attach_object_lines() -> void:
 		by_cell[cell]["params"] = info["params"]
 
 
-# --- scene construction --------------------------------------------------------
-
 func _construct(script_path: String) -> Node2D:
 	var root := Node2D.new()
 	root.set_script(load(script_path if script_path != "" else LEVEL_SCRIPT))
@@ -361,9 +328,9 @@ func _construct(script_path: String) -> Node2D:
 	timer.name = "Timer"
 	timer.layer = 0
 	_add(root, timer, root)
-	_add(timer, load("res://ui/timer/TimerUI.tscn").instantiate(), root, "TimerUi")
+	_add(timer, load("res://ui/timer/TimerUI.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), root, "TimerUi")
 
-	var background: Control = load("res://levels/background/background.tscn").instantiate()
+	var background: Control = load("res://levels/background/background.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_add(root, background, root, "Background")
 	background.z_index = -5
 	background.offset_left = bounds.position.x - 800
@@ -374,7 +341,7 @@ func _construct(script_path: String) -> Node2D:
 		if key.begins_with("background."):
 			_set_param(background, key.trim_prefix("background."), _header[key][0], _header[key][1], ["offset_left", "offset_top", "offset_right", "offset_bottom"])
 
-	_add(root, load("res://ui/debug/DebugUI.tscn").instantiate(), root, "DebugUi")
+	_add(root, load("res://ui/debug/DebugUI.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), root, "DebugUi")
 
 	var start := Marker2D.new()
 	_add(root, start, root, "PlayerStartPoint")
@@ -384,10 +351,10 @@ func _construct(script_path: String) -> Node2D:
 	pathfinder.add_to_group("pathfinder_manager", true)
 	_add(root, pathfinder, root, "Pathfinder")
 
-	var done: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate()
+	var done: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	var map := Node.new()
 	_add(root, map, root, "Map")
-	var base: TileMapLayer = load(TILE_MAP_SCENE).instantiate()
+	var base: TileMapLayer = load(TILE_MAP_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_add(map, base, root, "base")
 	base.add_to_group("Wrappable", true)
 	var solid: Array[Vector2i] = []
@@ -417,7 +384,7 @@ func _construct(script_path: String) -> Node2D:
 				_style_exit(done)
 				_apply_params(done, entity, [])
 			else:
-				var extra: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate()
+				var extra: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 				_add(root, extra, root, "LevelDoneArea")
 				extra.position = _centre(cell)
 				_style_exit(extra)
@@ -478,8 +445,6 @@ func _unique_name(base_name: String) -> String:
 	return base_name if n == 1 else "%s%d" % [base_name, n]
 
 
-## The real levels 2-4 shrink the exit to 0.3 and only the last one is marked
-## final (it just changes the colour); defaults here, F parameters can override.
 func _style_exit(area: Area2D) -> void:
 	area.set("scale_factor", 0.3)
 	area.set("is_final_level", _header["next"][0] == "final")
@@ -489,7 +454,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 	var ch: String = entity["char"]
 	var cell: Vector2i = entity["cell"]
 	var kind: Array = KINDS[ch]
-	var node: Node2D = load(kind[0]).instantiate()
+	var node: Node2D = load(kind[0]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	var params: Dictionary = entity.get("params", {})
 	var container: Node = containers[kind[1]]
 	var extra_keys: Array[String] = []
@@ -540,7 +505,6 @@ func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:
 		_set_param(node, key, params[key], entity.get("line", 0), [])
 
 
-## Sets one exported property after checking it exists and the value has the right type.
 func _set_param(node: Node, key: String, text: String, line: int, extra_allowed: Array) -> void:
 	var type := -1
 	var names: Array[String] = []
@@ -605,16 +569,14 @@ func _place_path(node: Path2D, entity: Dictionary, params: Dictionary, line: int
 	node.curve = curve
 
 
-## One spikes.tscn covers 4x4 cells (64 px), the hazard covers its lower 2.25 cells.
 func _place_spikes(root: Node, container: Node, entity: Dictionary) -> void:
 	var cell: Vector2i = entity["cell"]
 	var facing: Vector2i = entity["solid_side"]
 	var corner := Vector2(cell * TILE)
-	# sprite centre and rotation per orientation (rotation 0 = spikes point up)
 	var centre: Vector2
 	var angle := 0.0
 	match facing:
-		Vector2i.DOWN:  # the run sits on the floor, the 64 px sprite rises 3 cells above it
+		Vector2i.DOWN:
 			centre = corner + Vector2(2 * TILE, -TILE)
 		Vector2i.UP:
 			angle = PI
@@ -625,7 +587,7 @@ func _place_spikes(root: Node, container: Node, entity: Dictionary) -> void:
 		_:
 			angle = -PI / 2.0
 			centre = corner + Vector2(-TILE, 2 * TILE)
-	var node: Node2D = load(KINDS["^"][0]).instantiate()
+	var node: Node2D = load(KINDS["^"][0]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_add(container, node, root, _unique_name("Spikes"))
 	node.rotation = angle
 	node.position = centre - SPIKE_CENTRE_OFFSET.rotated(angle)

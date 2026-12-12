@@ -1,11 +1,4 @@
 extends TrialsTest
-## Planner tests on small maps built in code (see NavArena). They check what
-## routes the pathfinder produces, not how an enemy executes them; the follower
-## tests run the same maps with real enemies.
-##
-## The default MovementProfile is the test enemy's: a 14 px circle running at
-## 160 px/s that jumps with 375 px/s under 980 px/s^2 gravity. A full jump rises
-## about 75 px (4.7 cells) and flies 125 px (7.8 cells) to the same height.
 
 const S := "S"
 const G := "G"
@@ -45,8 +38,6 @@ func test_step_up_one_to_four_cells() -> void:
 
 
 func test_gap_just_inside_and_just_outside_jump_range() -> void:
-	# Ledge cell to the first cell across: 8 cells is reachable by aiming at
-	# the near side of the landing cell, 9 cells is not. No floor below.
 	var inside := NavArena.create(self, [
 		"S.........G",
 		"###.......#",
@@ -66,8 +57,6 @@ func test_gap_just_inside_and_just_outside_jump_range() -> void:
 
 
 func test_ceiling_blocks_the_direct_arc() -> void:
-	# The roof keeps any jump under it below the goal; the route has to launch
-	# from beyond the roof's end, and no arc may cut through the roof.
 	var arena := NavArena.create(self, [
 		"...............",
 		"...........G...",
@@ -86,7 +75,6 @@ func test_ceiling_blocks_the_direct_arc() -> void:
 
 
 func test_drop_from_a_ledge() -> void:
-	# The low roof over the ledge rules out jumping, so walking off is the way down.
 	var arena := NavArena.create(self, [
 		"###........",
 		"S..........",
@@ -149,8 +137,6 @@ func test_unreachable_goal_gives_partial_route() -> void:
 
 
 func test_negative_and_positive_coordinates() -> void:
-	# The map straddles the origin and the tile map itself is shifted like
-	# level02's, so cells and positions must go through the tile map transform.
 	var arena := NavArena.create(self, [
 		"...................................",
 		"S.......................G..........",
@@ -168,8 +154,6 @@ func test_negative_and_positive_coordinates() -> void:
 
 
 func test_ramp_is_walked() -> void:
-	# Cells standing on a slope are walk-only: nobody jumps from or onto them,
-	# they are entered along the ramp.
 	var arena := NavArena.create(self, [
 		".....R.....",
 		"...../#\\...",
@@ -258,16 +242,12 @@ func _has(route: NavRoute, type: NavStep.Type) -> bool:
 	return false
 
 
-## Independent check of the sweep: walk every flight in 0.5 px sub-steps and
-## make sure the body's circle never overlaps a solid cell of the arena.
 func _check_arcs_clear(arena: NavArena, route: NavRoute, label: String) -> void:
 	var radius := route.profile.radius()
 	for step in route.steps:
 		if not step.is_flight():
 			continue
 		var arc := step.arc(route.profile)
-		# Until a drop leaves the floor the body rolls around the ledge corner,
-		# which the straight chord between two ticks cuts slightly.
 		var rolling_until := 0
 		if step.type == NavStep.Type.DROP:
 			rolling_until = JumpTrajectory.simulate(route.profile, step.launch_velocity, step.ledge_distance,

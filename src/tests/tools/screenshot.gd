@@ -1,13 +1,5 @@
 extends Node
-## Saves screenshots of a level. This one needs a real window, so it is run
-## without --headless:
-##
 ##   tools/godot.sh res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds]]...
-##
-## Every "x,y" is a camera position in world pixels; without any, the camera
-## stays on the player at the level start. A third number sets the sky clock, to
-## see the sky at another time. Files are named shot_<n>.png. The GPU time of a
-## frame is printed as RENDER_MS.
 
 
 func _ready() -> void:
@@ -19,7 +11,6 @@ func _ready() -> void:
 class Shooter extends Node:
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
-		# The game window is always on top; a screenshot run should not cover other work.
 		get_window().always_on_top = false
 		var args := OS.get_cmdline_user_args()
 		if args.size() < 2:
@@ -61,7 +52,6 @@ class Shooter extends Node:
 				await _save(out_dir.path_join("shot_%d.png" % i))
 		get_tree().quit()
 
-	## Prints how long the GPU needs for one frame of the main viewport.
 	func _report_render_time() -> void:
 		var viewport_rid := get_viewport().get_viewport_rid()
 		RenderingServer.viewport_set_measure_render_time(viewport_rid, true)

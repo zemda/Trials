@@ -1,6 +1,4 @@
 extends TrialsTest
-## Enemies with different jump strength get different arcs, and so different
-## routes: what one can climb or cross, another cannot.
 
 const TESTER_SCENE := "res://nodes/enemy/test_for_pf/test_for_pf.tscn"
 const TIMEOUT_FRAMES := 900
@@ -9,7 +7,6 @@ const NORMAL := 375.0
 const STRONG := 470.0
 
 
-## A floor with a wall `height` cells high on its right; S on the floor, G on top.
 func _step(height: int) -> Array:
 	var rows: Array = ["......G"]
 	for i in height:
@@ -19,7 +16,6 @@ func _step(height: int) -> Array:
 	return rows
 
 
-## Two platforms `width` cells apart; S on the left one, G on the right one.
 func _gap(width: int) -> Array:
 	return ["S" + ".".repeat(width + 3) + "G.", "###" + ".".repeat(width) + "###"]
 
@@ -58,8 +54,6 @@ func _widest_gap(jump: float) -> int:
 	return best
 
 
-## Lets the real body follow the route. Returns how high above its start it got,
-## or -1 if it did not arrive.
 func _follow(rows: Array, jump: float, label: String) -> float:
 	var arena := NavArena.create(self, rows)
 	var enemy := _spawn(arena, jump)
@@ -102,18 +96,15 @@ func test_jump_strength_decides_what_an_enemy_can_reach() -> void:
 
 
 func test_real_bodies_fly_their_own_arcs() -> void:
-	# The same 2 cell step, taken by all three: nobody needs more than a low hop.
 	for jump in [WEAK, NORMAL, STRONG]:
 		var rise := await _follow(_step(2), jump, "step 2 at %d" % int(jump))
 		check(rise >= 32.0, "step 2 at %d: the body got up there (rose %.1f px)" % [int(jump), rise])
 
-	# A 6 cell step: only the strong jumper has an arc that high, and its body flies it.
 	check(not await _can_reach(_step(6), NORMAL), "the usual jump cannot take a 6 cell step")
 	var high := await _follow(_step(6), STRONG, "step 6 at 470")
 	check(high >= 6 * 16.0, "the strong jumper rose 6 cells (rose %.1f px)" % high)
 	metric("strong_jump_rise_px", snappedf(high, 0.1))
 
-	# The widest gap each one can plan is also one its body really crosses.
 	for jump in [WEAK, STRONG]:
 		var width := await _widest_gap(jump)
 		var crossed := await _follow(_gap(width), jump, "gap %d at %d" % [width, int(jump)])

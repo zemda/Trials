@@ -46,9 +46,7 @@ func _process(delta: float) -> void:
 		_on_failed()
 		return
 	
-	# The ray covers everything travelled this frame. A ray around the new
-	# position only would leave gaps at low frame rates, where one step is
-	# longer than the ray, and the anchor would fly through thin walls.
+	# The ray covers the whole step; a ray at the new position only would let the anchor pass thin walls at low frame rates.
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsRayQueryParameters2D.create(
 		previous_position,

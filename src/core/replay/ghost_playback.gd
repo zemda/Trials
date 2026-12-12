@@ -1,11 +1,7 @@
 class_name GhostPlayback
 extends Node2D
-## A translucent copy of the player replaying a saved run. Purely visual: no
-## collision, no groups, no camera, no sound.
 
 const TINT: Color = Color(0.55, 0.8, 1.0, 0.35)
-# Consecutive samples further apart than this are a respawn jump, not movement,
-# so the ghost holds still instead of gliding across the level.
 const MAX_LERP_DISTANCE: float = 160.0
 const MAX_LERP_GAP: float = 0.25
 
@@ -36,7 +32,6 @@ func _process(_delta: float) -> void:
 	apply_time(t)
 
 
-## Pins the ghost to a time, for tests that must not depend on the live clock.
 func set_manual_time(t: float) -> void:
 	_manual_time = t
 	apply_time(t)
@@ -64,7 +59,6 @@ func apply_time(t: float) -> void:
 			_sprite.play(anim)
 
 
-# First index whose time is >= t (binary search; times are increasing).
 func _find_upper(t: float) -> int:
 	var lo := 0
 	var hi := run.sample_count() - 1

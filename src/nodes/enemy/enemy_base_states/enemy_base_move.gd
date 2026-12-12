@@ -1,30 +1,6 @@
 class_name EnemyMove
 extends FSMState
-## Route follower; every enemy state that walks somewhere extends it.
-##
-## API for states (and new enemy types):
-##   move_to(destination, allow_partial := false) -> bool
-##       Plans from where the host stands to the standable cell at (or nearest to)
-##       destination and starts following. True when a route was found; with
-##       allow_partial a route to the reachable cell closest to an unreachable
-##       goal counts too (chasers use it to close in).
-##   update_destination(destination, allow_partial := true) -> bool
-##       For calling on a timer while chasing: keeps the current route when the
-##       goal cell did not change, otherwise behaves like move_to.
-##   follow_route(delta)   call from update() every physics tick.
-##   is_navigating() -> bool, stop_navigation(), route (NavRoute), last_failure.
-##   Signals navigation_finished and navigation_failed.
-##
-## Walk steps run at the host's speed and stop exactly on the target. Jump and
-## drop steps start from the planned cell centre with the planned velocity and
-## hold the horizontal speed until touchdown, so the body flies the arc the
-## planner checked (see JumpTrajectory). Nothing is replanned in the air. On the
-## floor the follower replans when it lands off route, stops making progress or
-## cannot launch, and gives up after MAX_REPLANS replans without finishing a step.
-##
-## This node's update() runs after the host's _physics_process (FSM is a child of
-## the enemy), so it sees the result of this tick's move and sets the velocity
-## the next move will use.
+## update() runs after the host's _physics_process, so it sees this tick's move and sets the velocity for the next one.
 
 signal navigation_finished
 signal navigation_failed
@@ -33,17 +9,13 @@ signal navigation_failed
 
 const NO_TARGET: Vector2 = Vector2(-9999999, -9999999)
 const MAX_REPLANS := 3
-## Walking ends this close to the target x, in pixels.
 const ARRIVE_EPSILON := 0.1
-## Seconds without getting STUCK_PROGRESS pixels closer before replanning.
 const STUCK_TIME := 0.5
 const STUCK_PROGRESS := 1.0
-## Ticks a drop may stay on the floor beyond its plan before it counts as blocked.
 const LEAVE_GRACE_TICKS := 20
 
 var route: NavRoute
 var last_failure := ""
-## Replans since this state was created; for tests and tuning.
 var replan_count := 0
 
 var _step_index := 0
@@ -75,7 +47,6 @@ func move_to(destination: Vector2, allow_partial := false) -> bool:
 	_replans_left = MAX_REPLANS
 	last_failure = ""
 	if _launched:
-		# Mid-flight: finish the jump, then plan from where it lands.
 		_replan_requested = true
 		return true
 	return _plan()
@@ -100,7 +71,6 @@ func stop_navigation() -> void:
 	host.velocity.x = 0.0
 
 
-## Stops navigating; also stops the body when it stands on the floor.
 func _clear_path() -> void:
 	stop_navigation()
 	_destination = NO_TARGET
@@ -115,7 +85,6 @@ func follow_route(delta: float) -> void:
 	if _replan_requested and on_floor and not _launched:
 		if not _plan():
 			return
-	# A step can end and the next one begin in the same tick (land, then launch).
 	for i in 4:
 		if route == null:
 			return
@@ -173,7 +142,6 @@ func _request_replan(reason: String) -> void:
 
 func _follow_walk(step: NavStep, delta: float, on_floor: bool) -> bool:
 	if not on_floor:
-		# Running down a slope or knocked off: keep heading, check on touchdown.
 		_was_airborne = true
 		host.velocity.x = _speed_towards(step.target.x, delta)
 		return false
@@ -217,7 +185,6 @@ func _follow_flight(step: NavStep, delta: float, on_floor: bool) -> bool:
 		_left_floor = true
 		return false
 	if not _left_floor:
-		# A drop is still walking off its ledge; a jump that is still down was blocked.
 		if step.type == NavStep.Type.JUMP or _flight_ticks > step.ticks + LEAVE_GRACE_TICKS:
 			_launched = false
 			_request_replan("could not leave the floor")
@@ -225,14 +192,12 @@ func _follow_flight(step: NavStep, delta: float, on_floor: bool) -> bool:
 
 	_launched = false
 	var cell := _standing_cell()
-	# A neighbour on the same floor is close enough: the next step walks from there.
 	if cell == step.to_cell or (cell.y == step.to_cell.y and absi(cell.x - step.to_cell.x) == 1):
 		return true
 	_request_replan("landed on %s instead of %s" % [cell, step.to_cell])
 	return false
 
 
-## All steps done: settle on the goal cell's centre, then report arrival.
 func _follow_end(delta: float, on_floor: bool) -> void:
 	if not on_floor:
 		host.velocity.x = 0.0
@@ -243,7 +208,6 @@ func _follow_end(delta: float, on_floor: bool) -> void:
 		_track_progress(absf(gap), delta)
 		return
 	if _standing_cell() != route.end_cell:
-		# Right x on the wrong floor: something moved the body without it leaving the floor.
 		_request_replan("ended on %s instead of %s" % [_standing_cell(), route.end_cell])
 		return
 	stop_navigation()
@@ -251,7 +215,6 @@ func _follow_end(delta: float, on_floor: bool) -> void:
 
 
 func _speed_towards(target_x: float, delta: float) -> float:
-	# Full speed, but never past the target: the last tick covers exactly the gap.
 	return clampf((target_x - host.global_position.x) / delta, -host._speed, host._speed)
 
 

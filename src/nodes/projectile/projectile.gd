@@ -110,7 +110,6 @@ func destroy() -> void:
 	queue_free()
 
 
-## Seconds a shot from `from` takes to reach `target`, from the same arc launch() uses.
 func get_flight_time(target: Vector2, from: Vector2) -> float:
 	var arc_height := _arc_height(target, from)
 	return _get_flight_time(target.y - from.y, arc_height, projectile_speed, projectile_speed)

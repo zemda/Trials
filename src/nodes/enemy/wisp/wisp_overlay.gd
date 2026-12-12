@@ -1,6 +1,4 @@
 extends Node2D
-## Draws what is not the creature itself: the aim line, the charge sparks and the
-## afterimages of a dash.
 
 const WispSprites := preload("res://nodes/enemy/wisp/wisp_sprites.gd")
 
@@ -17,8 +15,6 @@ func _ready() -> void:
 	z_index = -1
 
 
-## Called every physics tick of the dash. A fixed spacing in time keeps the trail
-## the same at any frame rate.
 func add_trail(delta: float) -> void:
 	_trail_timer += delta
 	if _trail_timer < 0.02:

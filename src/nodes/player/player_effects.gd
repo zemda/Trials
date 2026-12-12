@@ -1,17 +1,12 @@
 class_name PlayerEffects
 extends Node2D
-## Small visual-only effects for the player: jump puff, landing dust and a death
-## burst. Reads player state, never changes it.
 
 const DOT: Texture2D = preload("res://dot.png")
 const MIN_LANDING_SPEED: float = 120.0
 const MIN_JUMP_SPEED: float = 60.0
-# Dust is kicked out to the left and to the right.
 const SIDES: Array[float] = [-1.0, 1.0]
-# Physics ticks, so the pause follows game time and not the wall clock.
 const DEATH_COOLDOWN_TICKS: int = 30
 
-# Counters exist so tests (and curious humans) can see that effects fired.
 var landing_count: int = 0
 var jump_count: int = 0
 var death_count: int = 0
@@ -19,10 +14,8 @@ var death_count: int = 0
 var _player: CharacterBody2D
 var _was_on_floor: bool = true
 var _air_fall_speed: float = 0.0
-# Where the player last stood: a jump raises its dust there, not under the feet in the air.
 var _floor_position: Vector2 = Vector2.ZERO
 var _last_death_tick: int = -DEATH_COOLDOWN_TICKS
-# One emitter per side, in the order of SIDES.
 var _landing_dust: Array[CPUParticles2D] = []
 var _jump_puff: Array[CPUParticles2D] = []
 
@@ -43,11 +36,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var on_floor := _player.is_on_floor()
 	if on_floor and not _was_on_floor:
-		# The player has already stopped by now, so use the fall speed we saw
-		# while airborne.
 		if _air_fall_speed > MIN_LANDING_SPEED:
 			landing_count += 1
-			# A harder landing raises more dust.
 			var amount := 3 + int(clampf(_air_fall_speed / 150.0, 0.0, 4.0))
 			for puff in _landing_dust:
 				puff.amount = amount
@@ -82,8 +72,6 @@ func _on_player_death() -> void:
 		camera.shake(3.0, 0.25)
 
 
-# The burst lives in the level, not on the player, because the player is moved
-# to the respawn point right after dying and would drag its particles along.
 func _spawn_death_burst(world_pos: Vector2) -> void:
 	var burst := CPUParticles2D.new()
 	burst.texture = DOT
@@ -110,8 +98,6 @@ func _spawn_death_burst(world_pos: Vector2) -> void:
 	get_tree().create_timer(burst.lifetime + 0.2).timeout.connect(burst.queue_free)
 
 
-# One side of a dust puff: it shoots out low along the floor, slows down quickly
-# and rises a little while it fades.
 func _make_puff(side: float, amount: int, lifetime: float, v_min: float, v_max: float) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.texture = DOT
@@ -120,7 +106,7 @@ func _make_puff(side: float, amount: int, lifetime: float, v_min: float, v_max: 
 	p.amount = amount
 	p.lifetime = lifetime
 	p.explosiveness = 0.95
-	p.top_level = true # placed in the level by _raise_dust, the player moves on
+	p.top_level = true
 	p.local_coords = false
 	p.direction = Vector2(side, -0.3)
 	p.spread = 22.0

@@ -1,5 +1,4 @@
 extends TrialsTest
-## Level 2's route needs its first Assassin: its blast carries the player to the first seesaw.
 
 const LEVEL := "res://levels/level02/Level02.tscn"
 const JUMP_FROM_X := -346.0
@@ -11,7 +10,6 @@ func test_first_assassin_keeps_its_spot() -> void:
 	await physics_frames(30)
 	var spot: Vector2 = assassin.global_position
 	var furthest := 0.0
-	# The player waits in sight at the start, a jump the Assassin could make.
 	for i in 600:
 		await get_tree().physics_frame
 		if not is_instance_valid(assassin):

@@ -1,7 +1,4 @@
 extends TrialsTest
-## The level builder (tests/tools/level_builder.gd) turns a text description into a level
-## scene. These tests build the sample in memory for the structural checks and play the
-## committed, built copy of it for the gameplay checks.
 
 const SAMPLE_TEXT := "res://tests/fixtures/builder_sample.txt"
 const SAMPLE_SCENE := "res://tests/fixtures/builder_sample.tscn"
@@ -14,7 +11,6 @@ func _sample_text() -> String:
 	return FileAccess.get_file_as_string(SAMPLE_TEXT)
 
 
-## Map rows of the sample text, so cell checks do not hard-code coordinates.
 func _read_rows() -> void:
 	_map_rows.clear()
 	var in_map := false
@@ -191,7 +187,7 @@ func test_committed_sample_is_up_to_date() -> void:
 
 func test_death_respawns_and_recreates_storable_nodes() -> void:
 	var level := await load_level(SAMPLE_SCENE)
-	await physics_frames(30) # the level stores its initial state shortly after it is ready
+	await physics_frames(30)
 	var start: Vector2 = level.get_node("PlayerStartPoint").global_position
 	var storable_before := get_tree().get_nodes_in_group("storable").size()
 	check(storable_before > 0, "the sample has storable nodes")
@@ -224,7 +220,6 @@ func test_pathfinder_routes_an_enemy_across_the_flat_floor() -> void:
 	var enemy: Enemy = scene.instantiate()
 	enemy.debug_draw = false
 	level.add_child(enemy)
-	# Floor row 23 is world cell y -1; the free cells above it are y -2. x 5..20 is clear floor.
 	enemy.global_position = layer.to_global(layer.map_to_local(Vector2i(5, -2)))
 	manager.register_character(enemy)
 	await physics_frames(20)

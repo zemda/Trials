@@ -1,40 +1,15 @@
 class_name PlatformGraph
 extends RefCounted
-## Navigation graph of one tile map for one movement profile, and A* over it.
-##
-## Nodes are the cells a body can stand in: an empty cell with collision below
-## and room for the body. Edges are moves between them, each with its travel time
-## in seconds as cost:
-##   WALK  horizontally adjacent cells on one floor, or one cell along a 45 degree ramp.
-##   JUMP  a launch from the centre of a cell with an upward speed (one of a few
-##         fractions of the profile's jump speed) and a constant horizontal speed.
-##   DROP  walking off a ledge at a constant horizontal speed.
-## Flights come from JumpTrajectory, the same model the follower executes. A flight
-## is accepted only if the body's swept shape touches no blocked cell before it
-## lands on the target cell. The cells a flight sweeps depend only on its shape
-## relative to the launch cell, so they are computed once per (dx, dy, speed)
-## "template" and every launch cell just checks those cells in the grid. Between
-## two cells the cheapest clear template becomes the edge (shortest flight time;
-## a low jump usually wins, a high one is used when something is in the way).
-##
-## Thread safety: build() only reads the snapshot and the profile, so it may run on
-## a worker thread. Queries (find_edges, reachable_from, ...) are main thread only.
+## Thread safety: build() only reads the snapshot and the profile; queries are main thread only.
 
 enum Move { WALK, JUMP, DROP }
 
-## Upward launch speeds tried, as fractions of the profile's jump speed, lowest first.
 const JUMP_FRACTIONS: Array[float] = [0.5, 0.65, 0.8, 0.9, 1.0]
-## Extra cost of leaving the floor, in seconds, so walking wins ties.
 const JUMP_PENALTY := 0.12
 const DROP_PENALTY := 0.06
-## Clearance the body keeps from blocked cells while in the air, in pixels.
 const FLIGHT_MARGIN := 0.25
-## A second landing spot this many pixels nearer to the launch than the target's
-## centre, used when the centre is out of reach.
 const NEAR_LANDING := 5.0
-## Longest planned drop, in cells. Longer falls are not used for routes.
 const MAX_DROP_CELLS := 20
-## Penetration below which a resting contact is not a collision, in pixels.
 const CONTACT_EPSILON := 0.02
 
 var profile: MovementProfile
@@ -45,25 +20,25 @@ var swept_count := 0
 
 var node_count := 0
 var node_cell: Array[Vector2i] = []
-var node_index := PackedInt32Array() # per snapshot cell: node id or -1
-var node_support := PackedByteArray() # TileSnapshot.Kind below each node
+var node_index := PackedInt32Array()
+var node_support := PackedByteArray()
 
-var edge_first := PackedInt32Array() # CSR: edges of node n are edge_first[n] .. edge_first[n + 1] - 1
+var edge_first := PackedInt32Array()
 var edge_from := PackedInt32Array()
 var edge_to := PackedInt32Array()
 var edge_move := PackedByteArray()
 var edge_cost := PackedFloat32Array()
 var edge_velocity := PackedVector2Array()
 var edge_ticks := PackedInt32Array()
-var edge_landing_x := PackedFloat32Array() # landing point relative to the target cell centre, px
+var edge_landing_x := PackedFloat32Array()
 
-var _row_first := PackedInt32Array() # per grid row: first node id (nodes are sorted by row, then x)
+var _row_first := PackedInt32Array()
 var _row_count := PackedInt32Array()
-var _segment := PackedInt32Array() # id of the walkable run of cells a node belongs to
-var _footprint: Array[Vector2i] = [] # cells a standing body occupies, relative to its cell
-var _templates := {} # (dx, dy) key -> Array of _Template
-var _vertical_ticks := {} # Vector2(speed, dy) -> landing tick of a jump
-var _reach := PackedInt32Array() # per drop (dy + rise offset): widest dx in cells
+var _segment := PackedInt32Array()
+var _footprint: Array[Vector2i] = []
+var _templates := {}
+var _vertical_ticks := {}
+var _reach := PackedInt32Array()
 var _max_rise := 0
 var _reachable_cache := {}
 
@@ -76,10 +51,10 @@ class _Template:
 	var ticks: int
 	var cost: float
 	var landing_x: float
-	var flight: JumpTrajectory # dropped once swept
+	var flight: JumpTrajectory
 	var swept := false
-	var relative: Array[Vector2i] = [] # cells the body passes, relative to the launch cell, in order
-	var cells := PackedInt32Array() # the same as grid index offsets
+	var relative: Array[Vector2i] = []
+	var cells := PackedInt32Array()
 	var min_cell := Vector2i.ZERO
 	var max_cell := Vector2i.ZERO
 
@@ -111,16 +86,10 @@ func is_standable(cell: Vector2i) -> bool:
 	return node_at(cell) >= 0
 
 
-## True when nobody should launch from or land on this node (slopes, odd shapes):
-## the body does not stand at the height the flight model assumes there.
 func is_walk_only(node: int) -> bool:
 	return node_support[node] != TileSnapshot.Kind.SOLID
 
 
-#region Queries
-
-## A* over the graph. Returns the edge ids from start to goal, or an empty
-## array when the goal is unreachable (or equal to start).
 func find_edges(start: int, goal: int) -> PackedInt32Array:
 	var result := PackedInt32Array()
 	if start < 0 or goal < 0 or start == goal:
@@ -172,7 +141,6 @@ func find_edges(start: int, goal: int) -> PackedInt32Array:
 	return result
 
 
-## Marks every node reachable from start (1) in an array indexed by node id.
 func reachable_from(start: int) -> PackedByteArray:
 	if _reachable_cache.has(start):
 		return _reachable_cache[start]
@@ -195,7 +163,6 @@ func reachable_from(start: int) -> PackedByteArray:
 	return seen
 
 
-## The node reachable from start that is closest to cell (straight-line distance).
 func closest_reachable(start: int, cell: Vector2i) -> int:
 	var seen := reachable_from(start)
 	var best_node := start
@@ -211,9 +178,6 @@ func closest_reachable(start: int, cell: Vector2i) -> int:
 	return best_node
 
 
-## The standable cell that best stands in for target: the target itself if a body
-## can stand there, else a nearby one, preferring cells below the target (a
-## player in the air is usually above the floor they will land on).
 func snap_goal(target: Vector2i, max_distance: int = 12) -> Vector2i:
 	if is_standable(target):
 		return target
@@ -270,12 +234,7 @@ static func _heap_pop(scores: PackedFloat32Array, nodes: PackedInt32Array) -> vo
 	scores[parent] = score
 	nodes[parent] = node
 
-#endregion
 
-
-#region Building
-
-## How high a full jump lands and how far a flight can go for each drop height.
 func _compute_reach() -> void:
 	var size := snapshot.cell_size
 	_max_rise = 0
@@ -300,7 +259,6 @@ func _find_nodes() -> void:
 	var width := snapshot.width
 	var size := snapshot.cell_size
 	_footprint.clear()
-	# Cells covered by a body standing on the floor in the middle of cell (0, 0).
 	var half_width := profile.body_size.x * 0.5
 	var first_column := floori((size.x * 0.5 - half_width + CONTACT_EPSILON) / size.x)
 	var last_column := floori((size.x * 0.5 + half_width - CONTACT_EPSILON) / size.x)
@@ -380,8 +338,6 @@ func _add_edge(from: int, to: int, move: int, cost: float, velocity: Vector2, ti
 	edge_landing_x.append(landing_x)
 
 
-## Height of a support tile's top surface at its left (side -1) or right (+1)
-## edge, as a fraction of the cell: 1 is the top, 0 the bottom, -1 unknown.
 static func _surface_height(kind: int, side: int) -> float:
 	match kind:
 		TileSnapshot.Kind.SOLID:
@@ -399,14 +355,12 @@ func _can_walk_between(left: int, right: int) -> bool:
 	return a < 0.0 or b < 0.0 or is_equal_approx(a, b)
 
 
-## The node one cell up a 45 degree ramp that starts right next to node, or -1.
 func _ramp_neighbour(node: int, direction: int) -> int:
 	var cell := node_cell[node]
 	var slope := TileSnapshot.Kind.SLOPE_UP_RIGHT if direction > 0 else TileSnapshot.Kind.SLOPE_UP_LEFT
 	if snapshot.kind_at(cell + Vector2i(direction, 0)) == slope \
 			and _surface_height(node_support[node], direction) == 1.0:
 		return node_at(cell + Vector2i(direction, -1))
-	# Walking down a ramp is the same edge seen from its upper end.
 	var below := cell + Vector2i(0, 1)
 	var down_slope := TileSnapshot.Kind.SLOPE_UP_LEFT if direction > 0 else TileSnapshot.Kind.SLOPE_UP_RIGHT
 	if snapshot.kind_at(below) == down_slope:
@@ -423,7 +377,7 @@ func _add_flights(node: int) -> void:
 	var kinds := snapshot.kinds
 	var width := snapshot.width
 	var can_jump := kinds[base - width] == TileSnapshot.Kind.EMPTY
-	var ledge := [false, false] # walking off to the left, to the right
+	var ledge := [false, false]
 	for side in 2:
 		var direction := -1 if side == 0 else 1
 		ledge[side] = kinds[base + direction] == TileSnapshot.Kind.EMPTY \
@@ -447,7 +401,6 @@ func _add_flights(node: int) -> void:
 				break
 			if dx == 0 or is_walk_only(target):
 				continue
-			# Flights come down onto the target from above.
 			if kinds[base + dy * width + dx - width] != TileSnapshot.Kind.EMPTY:
 				continue
 			if dy == 0 and _segment[target] == _segment[node]:
@@ -493,8 +446,6 @@ func _is_clear(grid: Vector2i, template: _Template) -> bool:
 	return true
 
 
-## Flights from a cell to the cell (dx, dy) away, cheapest first. Only the
-## trajectory is solved here; the swept cells are computed on first use.
 func _templates_for(dx: int, dy: int) -> Array:
 	var key := _template_key(dx, dy)
 	if _templates.has(key):
@@ -522,8 +473,6 @@ func _templates_for(dx: int, dy: int) -> Array:
 				velocity = flight.launch_velocity
 				ticks = flight.landing_tick
 			else:
-				# Same as JumpTrajectory.solve, with the vertical part cached per
-				# (speed, drop); the flight itself is simulated when swept.
 				ticks = _jump_landing_tick(speed, dy)
 				if ticks <= 0:
 					continue
@@ -542,14 +491,13 @@ func _templates_for(dx: int, dy: int) -> Array:
 			template.flight = flight
 			list.append(template)
 		if not list.is_empty():
-			break # the centre of the cell is reachable, no need to aim short
+			break
 	list.sort_custom(func(a: _Template, b: _Template) -> bool: return a.cost < b.cost)
 	_templates[key] = list
 	template_count += list.size()
 	return list
 
 
-## Tick on which a jump with this upward speed lands dy cells lower (-1: never).
 func _jump_landing_tick(speed: float, dy: int) -> int:
 	var key := Vector2(speed, dy)
 	if not _vertical_ticks.has(key):
@@ -563,9 +511,6 @@ static func _template_key(dx: int, dy: int) -> int:
 	return (dy + 512) * 1024 + dx + 512
 
 
-## Records which cells the body's shape passes through during flight, relative
-## to the launch cell. Resting contacts at the start and the end are allowed;
-## in between the body keeps FLIGHT_MARGIN from everything.
 func _sweep(template: _Template) -> void:
 	template.swept = true
 	swept_count += 1
@@ -596,9 +541,6 @@ func _sweep(template: _Template) -> void:
 	for tick in range(1, last + 1):
 		var b := start + flight.positions[tick]
 		var touching := tick <= on_floor_until or tick == last
-		# On the floor a circle rolls around the ledge corner; the straight chord
-		# between two ticks would cut into it, so only the tick positions are
-		# checked there (a tick moves a few pixels, no cell can be skipped).
 		var rolling := circle and tick <= on_floor_until
 		var a := b if rolling else start + flight.positions[tick - 1]
 		var reach := (radius if circle else 0.0) + (-CONTACT_EPSILON if touching else FLIGHT_MARGIN)
@@ -624,7 +566,6 @@ func _sweep(template: _Template) -> void:
 				_add_swept_cell(template, Vector2i(column, row))
 
 
-## The already swept template for the same flight mirrored left to right, if any.
 func _mirror_of(template: _Template) -> _Template:
 	var key := _template_key(-template.dx, template.dy)
 	if not _templates.has(key):
@@ -647,12 +588,10 @@ func _add_swept_cell(template: _Template, cell: Vector2i) -> void:
 	template.max_cell = template.max_cell.max(cell)
 
 
-## Shortest distance between segment a-b and an axis aligned rectangle (0 if they meet).
 static func _segment_rect_distance(a: Vector2, b: Vector2, rect_min: Vector2, rect_max: Vector2) -> float:
 	var best := minf(_point_rect_distance(a, rect_min, rect_max), _point_rect_distance(b, rect_min, rect_max))
 	if best == 0.0:
 		return 0.0
-	# Liang-Barsky clip: does the segment pass through the rectangle?
 	var d := b - a
 	var t0 := 0.0
 	var t1 := 1.0
@@ -692,4 +631,3 @@ static func _point_segment_distance(point: Vector2, a: Vector2, b: Vector2) -> f
 	var t := clampf((point - a).dot(d) / length_squared, 0.0, 1.0)
 	return point.distance_to(a + d * t)
 
-#endregion

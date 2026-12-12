@@ -87,9 +87,7 @@ func _load_config() -> void:
 
 	_apply_offline_run_override()
 
-# Local addition, not part of upstream Talo: automated runs (TRIALS_OFFLINE=1, see
-# core/run_env.gd) must never reach the live backend. Upstream "offline_mode" still
-# issues the HTTP request, so the URLs are pointed at a closed local port as well.
+# Local addition: automated runs must never reach the live backend. Upstream offline_mode still sends the request, so the URLs point at a closed local port.
 func _apply_offline_run_override() -> void:
 	if not RunEnv.is_offline():
 		return

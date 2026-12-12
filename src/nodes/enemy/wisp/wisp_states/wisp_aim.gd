@@ -1,6 +1,4 @@
 extends FSMState
-## The telegraph. The aim follows the player until the last lock_time, then it
-## freezes and the cue changes, so the player learns "it has locked, move now".
 
 var _elapsed := 0.0
 var _gave_up := false
@@ -29,11 +27,9 @@ func update(delta: float) -> void:
 		_aim_at_player()
 	host.face(host.aim_direction.x)
 	if host.aim_locked:
-		# Folded and still: it has committed.
 		host.set_frame(2)
 		host.sprite.position = Vector2.ZERO
 	else:
-		# A fast flap and a one pixel shiver: it is charging.
 		host.set_frame(int(_elapsed / 0.06) % 2)
 		host.sprite.position = Vector2(float(int(_elapsed / 0.04) % 2) - 0.5, 0.0).round()
 	host.overlay.queue_redraw()

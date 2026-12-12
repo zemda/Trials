@@ -1,6 +1,4 @@
 extends TrialsTest
-## The night sky: every shader compiles, and the background script feeds the
-## sky shader a camera position and a clock that never jumps back.
 
 const SHADER_DIR := "res://assets/shaders/"
 
@@ -10,8 +8,7 @@ func _sky(level: Node) -> ColorRect:
 
 
 func test_every_shader_compiles() -> void:
-	# A shader that fails to compile prints SHADER ERROR, which fails the run,
-	# and ends up without any uniforms.
+	# A shader that fails to compile prints SHADER ERROR, which fails the run, and ends up without uniforms.
 	var count := 0
 	for file in DirAccess.get_files_at(SHADER_DIR):
 		if not file.ends_with(".gdshader"):

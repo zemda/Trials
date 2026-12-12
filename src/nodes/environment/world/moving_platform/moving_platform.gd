@@ -17,9 +17,7 @@ const RIGHT_EDGE_COORDS = Vector2i(2, 0)
 
 const TILE_SOURCE_ID = 1
 
-# loop_speed is in pixels per frame at this frame rate. Looping platforms used to
-# advance once per rendered frame, so their speed followed the display's refresh
-# rate; 120 Hz is the display the levels were tuned on.
+# loop_speed is px per frame at 120 Hz; it used to advance per rendered frame and followed the refresh rate.
 const LOOP_SPEED_REFERENCE_FPS = 120.0
 
 

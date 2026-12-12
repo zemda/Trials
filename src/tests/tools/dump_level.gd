@@ -1,9 +1,5 @@
 extends Node
-## Prints an ASCII map of a level scene: tiles and the objects placed on them.
-## The scene is instantiated but never added to the tree, so no gameplay code runs.
-##
 ##   tools/godot.sh --headless res://tests/tools/dump_level.tscn -- res://levels/level01/Level01.tscn
-##
 ## Legend: # solid tile, ^ spikes/hazard, S player start, C checkpoint, F level end,
 ## T teleport, R rope, c chain, w seesaw, H hook point, d destructible platform,
 ## m moving platform, L lurker, A assassin, P spitter, W wisp, E other enemy.

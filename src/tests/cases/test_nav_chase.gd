@@ -1,14 +1,9 @@
 extends TrialsTest
-## Enemy behaviours on top of navigation, with the real enemy scenes: chasing
-## the real player to another platform, and a lurker finding its way back to a
-## ceiling. The chase arena is built far above a loaded level (the player needs
-## a level around it), out of reach of the level's own tiles and enemies.
 
 const ASSASSIN_SCENE := "res://nodes/enemy/assassin/Assassin.tscn"
 const SPITTER_SCENE := "res://nodes/enemy/spitter/Spitter.tscn"
 const LURKER_SCENE := "res://nodes/enemy/lurker/lurker.tscn"
 const LEVEL := "res://levels/level04/Level04.tscn"
-## Has assassins, so its reset path recreates real enemies.
 const RESET_LEVEL := "res://levels/level02/Level02.tscn"
 const ARENA_ORIGIN := Vector2i(-400, -200)
 const LURKER_ORIGIN := Vector2i(-20, -10)
@@ -16,8 +11,6 @@ const S := "S"
 const P := "P"
 const TIMEOUT_SECONDS := 15.0
 
-## The player waits beyond a gap, on a two cell step. Both are in plain sight
-## from the start, about 300 px away (enemies notice the player within 320 px).
 const CHASE := [
 	"................................",
 	"...................P............",
@@ -25,7 +18,6 @@ const CHASE := [
 	"S.................##############",
 	"########.....###################",
 ]
-## A ceiling over a raised floor across a gap; open sky over the start.
 const CEILING := [
 	"............########",
 	"............L.......",
@@ -55,10 +47,9 @@ func test_spitter_closes_in_across_the_gap() -> void:
 	if arena == null:
 		return
 	var enemy := arena.spawn(SPITTER_SCENE, arena.cell(S))
-	enemy._projectile_scene = null # its shots would kill the player and reset the level
+	enemy._projectile_scene = null
 	var state: EnemyMove = enemy.fsm.get_node("state_chasing")
 	var player := player()
-	# Within its chasing threshold of the player, standing past the gap.
 	var seconds := await _wait_for(enemy, func() -> bool:
 		return enemy.is_on_floor() and _cell(arena, enemy).x >= arena.cell(S).x + 13 \
 				and enemy.global_position.distance_to(player.global_position) <= state.chasing_threshold)
@@ -84,8 +75,6 @@ func test_lurker_returns_to_a_ceiling() -> void:
 
 
 func test_level_reset_keeps_navigation_working() -> void:
-	# A player death makes the level free and recreate its enemies; they must be
-	# registered again and plan on the graph built before (no rebuild per death).
 	var level := await load_level(RESET_LEVEL)
 	var manager: PathfinderManager = level.get_node("Pathfinder")
 	var before := get_tree().get_nodes_in_group("Enemies")
@@ -119,8 +108,6 @@ func test_level_reset_keeps_navigation_working() -> void:
 			planned += 1
 	check(planned > 0, "no recreated enemy could plan a route")
 
-	# Leave an inert level behind: its assassins would keep killing the player
-	# and resetting the level while later tests run.
 	for enemy in after:
 		enemy.queue_free()
 	manager.unregister_characters()
@@ -134,8 +121,6 @@ func _any_valid(nodes: Array) -> bool:
 	return false
 
 
-## Loads the level, removes its enemies, builds the chase arena far above it and
-## puts the player on P. Returns null (after a failed check) when that fails.
 func _chase_arena() -> NavArena:
 	var level := await load_level(LEVEL)
 	for enemy in get_tree().get_nodes_in_group("Enemies"):
@@ -154,16 +139,12 @@ func _chase_arena() -> NavArena:
 	return arena
 
 
-## Puts the player back where the level started it (so it does not fall out of
-## the level once the arena is gone) and frees the arena.
 func _finish(arena: NavArena) -> void:
 	GameManager.place_player_in_level(arena.get_meta("player_start"), true)
 	arena.queue_free()
 	await physics_frames(2)
 
 
-## Waits until done() holds; returns the seconds it took, or -1 on timeout or
-## when the watched enemy was freed.
 func _wait_for(watched: Node, done: Callable) -> float:
 	var frames := 0
 	var limit := roundi(TIMEOUT_SECONDS * Engine.physics_ticks_per_second)

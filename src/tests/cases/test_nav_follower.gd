@@ -1,18 +1,10 @@
 extends TrialsTest
-## Follower tests: the test enemy (test_for_pf.tscn) executes routes on the
-## planner test maps and has to end up standing on the goal cell, without a
-## single replan, flying every jump and drop along the arc the planner checked.
-## The first test compares the flight model itself with the engine.
 
 const TESTER_SCENE := "res://nodes/enemy/test_for_pf/test_for_pf.tscn"
 const S := "S"
 const G := "G"
-## Assassin and lurker bodies are about 5 px circles, the tester's is 7 px.
 const SMALL_RADIUS := 5.0
-## The flight model has to match the engine this closely, in pixels.
 const MODEL_TOLERANCE := 0.1
-## A followed flight may differ from its planned arc by this much (the launch
-## point is reached within EnemyMove.ARRIVE_EPSILON).
 const ARC_TOLERANCE := 0.25
 const TIMEOUT_FRAMES := 900
 
@@ -41,6 +33,14 @@ const DROP := [
 	"........G..",
 	"###########",
 ]
+const OPEN_DROP := [
+	"S..........",
+	"###........",
+	"...........",
+	"...........",
+	"........G..",
+	"###########",
+]
 const ORIGIN := [
 	"...................................",
 	"S.......................G..........",
@@ -53,7 +53,6 @@ const RAMP := [
 	"S.../###\\.G",
 	"###########",
 ]
-## Up a staircase of different step heights and back down the far side.
 const STAIRS := [
 	"..............T.........",
 	"............#####.......",
@@ -65,7 +64,6 @@ const STAIRS := [
 
 
 func test_flight_model_matches_the_engine() -> void:
-	# A ledge at row 0 ending at x = 5, a long floor 10 rows lower.
 	var rows: Array = []
 	rows.append("###########..............................")
 	for i in 9:
@@ -129,8 +127,6 @@ func test_climbs_stairs_and_comes_down() -> void:
 
 
 func test_gives_up_against_a_wall_the_graph_does_not_know() -> void:
-	# The wall is placed after the graph was built, so every replan walks into
-	# it again; after MAX_REPLANS the follower has to give up and stand still.
 	var arena := NavArena.create(self, [
 		"..........",
 		"S........G",
@@ -159,8 +155,6 @@ func test_gives_up_against_a_wall_the_graph_does_not_know() -> void:
 
 
 func test_replans_after_being_moved_off_the_route() -> void:
-	# Mid-walk the enemy is put in the air beyond the block it was about to jump
-	# (as a knock-back might); it lands off route, replans and still arrives.
 	var arena := NavArena.create(self, [
 		"..........................",
 		"..........................",
@@ -190,7 +184,6 @@ func test_replans_after_being_moved_off_the_route() -> void:
 	check(cell == arena.cell(G), "stands on %s instead of the goal" % cell)
 
 
-## Spawns a tester on S, sends it to the goal mark and checks how it got there.
 func _follow(rows: Array, label: String, radius := 0.0, origin := Vector2i.ZERO, offset := Vector2.ZERO,
 		goal_mark := G) -> void:
 	var arena := NavArena.create(self, rows, origin, offset)
@@ -206,8 +199,6 @@ func _follow(rows: Array, label: String, radius := 0.0, origin := Vector2i.ZERO,
 	state.navigation_finished.connect(func() -> void: events.finished = true)
 	state.navigation_failed.connect(func() -> void: events.failed = true)
 
-	# Record every flight from its launch tick and compare it with its arc. The
-	# follower's private step state tells when a flight starts and ends.
 	var flight: NavStep = null
 	var flight_index := -1
 	var positions := PackedVector2Array()
@@ -254,8 +245,6 @@ func _check_arc(step: NavStep, profile: MovementProfile, positions: PackedVector
 			return
 
 
-## Launches a tester standing on cell with velocity (holding the horizontal
-## part, as the follower does) and compares every tick with JumpTrajectory.
 func _compare_flight(arena: NavArena, cell: Vector2i, radius: float, velocity: Vector2, landing_drop: float,
 		label: String) -> void:
 	var enemy := arena.spawn(TESTER_SCENE, cell, radius)
@@ -290,3 +279,12 @@ func _compare_flight(arena: NavArena, cell: Vector2i, radius: float, velocity: V
 			label, model.landing_tick])
 	enemy.queue_free()
 	await get_tree().physics_frame
+
+
+func test_bodies_wider_than_a_tile_follow_their_routes() -> void:
+	for radius in [12.0, 15.0]:
+		await _follow(GAP, "gap r%d" % radius, radius)
+		await _follow(OPEN_DROP, "drop r%d" % radius, radius)
+		await _follow(CEILING, "ceiling r%d" % radius, radius)
+		await _follow(STAIRS, "stairs across r%d" % radius, radius)
+		await _follow(STAIRS, "stairs top r%d" % radius, radius, Vector2i.ZERO, Vector2.ZERO, "T")

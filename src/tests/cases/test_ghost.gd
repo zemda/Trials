@@ -1,7 +1,4 @@
 extends TrialsTest
-## Best-run ghost: recording, file format, fastest-only saving, playback and the
-## on/off setting. Level01 is used because it has a next level, so completing it
-## does not open the end screen.
 
 const LEVEL := "res://levels/level01/Level01.tscn"
 
@@ -21,14 +18,12 @@ func _manager() -> LevelManager:
 	return null
 
 
-# Completing a level loads the next one; wait for that so tests stay isolated.
 func _complete(manager: LevelManager) -> void:
 	manager._complete_level()
 	await SceneChanger.scene_loaded
 	await physics_frames(10)
 
 
-# Effective draw layer: sum z_index up to the first non-relative node.
 func _effective_z(node: CanvasItem) -> int:
 	var z := 0
 	var n: Node = node
@@ -89,11 +84,10 @@ func test_recording_matches_player_path() -> void:
 	var before := recorder.run.sample_count()
 	var t_before := GameManager.get_level_time()
 	press(&"move_right")
-	await physics_frames(120) # 2 s
+	await physics_frames(120)
 	release_inputs()
 	var run := recorder.run
 	var count := run.sample_count()
-	# The rate is defined against level time, which is what the ghost replays on.
 	var elapsed := GameManager.get_level_time() - t_before
 	var expected := elapsed * GhostRecorder.SAMPLE_RATE
 	check(elapsed > 0.5 and absf((count - before) - expected) <= 3.0, "expected ~%.1f samples in %.2f s of level time, got %d" % [expected, elapsed, count - before])
@@ -101,7 +95,6 @@ func test_recording_matches_player_path() -> void:
 		if run.times[i] <= run.times[i - 1]:
 			check(false, "times not increasing at %d" % i)
 			break
-	# The last sample must be where the player really is.
 	var last := run.positions[count - 1]
 	check(last.distance_to(player().global_position) < 25.0, "last sample %s far from player %s" % [last, player().global_position])
 	check(run.positions[count - 1].distance_to(run.positions[before]) > 20.0, "path did not move")
@@ -114,14 +107,11 @@ func test_only_the_fastest_recorded_run_is_kept() -> void:
 	var manager := _manager()
 	var path := GhostRun.path_for_level(LEVEL)
 
-	# A skipped level saves nothing.
 	LeaderboardManager.set_skip_detection(true)
 	await _complete(manager)
 	LeaderboardManager.clear_skip_detection()
 	check(not FileAccess.file_exists(path), "skipped level saved a ghost")
 
-	# The first completed run is saved even when an older, faster best time is on
-	# file: that time has no recording, and the player still gets a ghost to race.
 	GameManager._config.set_value("level_times", LEVEL, 0.001)
 	GameManager.save_times()
 	level = await load_level(LEVEL)
@@ -141,7 +131,6 @@ func test_only_the_fastest_recorded_run_is_kept() -> void:
 	var after_slow := GhostRun.load_from(path)
 	check(after_slow != null and is_equal_approx(after_slow.level_time, first.level_time), "slower run overwrote the ghost")
 
-	# A faster run replaces it.
 	level = await load_level(LEVEL)
 	manager = _manager()
 	await physics_frames(20)
@@ -174,17 +163,14 @@ func test_playback_survives_death_and_respects_setting() -> void:
 		check(playback.global_position.distance_to(run.positions[i]) < 1.0,
 			"ghost position at %.1f s is %s, expected near %s" % [t, playback.global_position, run.positions[i]])
 
-	# Death and respawn must not remove the ghost.
 	player().player_death.emit()
 	await physics_frames(120)
 	check(is_instance_valid(playback) and playback.is_inside_tree(), "ghost lost after death/respawn")
 	check(manager.get_ghost_playback() == playback, "ghost replaced after death")
 
-	# Past the end of the recording it hides.
 	playback.apply_time(11.0)
 	check(not playback.visible, "ghost still visible after the recording ended")
 
-	# Setting off: no ghost node at all.
 	GameOptions.set_ghost_enabled(false)
 	level = await load_level(LEVEL)
 	manager = _manager()

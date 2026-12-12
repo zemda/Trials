@@ -6,10 +6,15 @@
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
-if [ ! -d "$ROOT/src/.godot" ]; then
+# A headless run does not refresh the class cache, so scripts that arrived with a
+# merge would fail to parse: import again whenever the set of scripts changed.
+STAMP="$ROOT/src/.godot/.test_scripts"
+SCRIPTS=$(cd "$ROOT/src" && find . -name "*.gd" -not -path "./.godot/*" | sort | cksum)
+if [ "$(cat "$STAMP" 2>/dev/null)" != "$SCRIPTS" ]; then
 	# The first import of a fresh checkout cannot resolve every UID yet; the second one is clean.
 	"$ROOT/tools/godot.sh" --headless --import >/dev/null 2>&1
 	"$ROOT/tools/godot.sh" --headless --import >/dev/null 2>&1
+	echo "$SCRIPTS" > "$STAMP"
 fi
 
 # A script that fails to parse does not stop the engine, and the tests that

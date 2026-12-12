@@ -1,17 +1,13 @@
 extends TrialsTest
-## The Wisp: a flying enemy that telegraphs, locks its aim and dashes in a line.
 
 const WISP_SCENE := preload("res://nodes/enemy/wisp/Wisp.tscn")
 const LEVEL := "res://levels/level01/Level01.tscn"
-# Far above every level, where nothing else is in the way.
 const ORIGIN := Vector2(0.0, -6000.0)
-# The player's origin is at its feet; the Wisp aims at the chest.
 const CHEST := Vector2(0.0, -14.0)
 
 var _level: Node
 var _wisp: Wisp
 var _walls: Array[StaticBody2D] = []
-# Where the player is held while a case runs, as the chest position.
 var _chest := Vector2.ZERO
 
 
@@ -45,7 +41,6 @@ func _wall(x: float) -> void:
 	_walls.append(wall)
 
 
-## Runs physics frames with the player kept at `_chest`; gravity must not take it.
 func _hold(frames: int) -> void:
 	for i in frames:
 		player().global_position = _chest - CHEST
@@ -134,7 +129,6 @@ func test_dash_goes_where_the_player_was_at_the_lock() -> void:
 	check(_wisp.aim_locked, "the aim locked")
 	var locked: Vector2 = _wisp.aim_direction
 	check(locked.dot(Vector2.RIGHT) > 0.99, "it aimed at the player (%s)" % locked)
-	# The player now leaves for the opposite side; the dash must not follow.
 	_chest = ORIGIN + Vector2(0.0, 150.0)
 	await _until(&"DASH", 20)
 	check(_state() == &"DASH", "the dash started (state %s)" % _state())
@@ -188,9 +182,7 @@ func test_hit_knocks_back_once_along_the_dash_and_ends_it() -> void:
 	check(shove.length() > 0.5 * _wisp.knockback_force, "the player was shoved (%s)" % shove)
 	check(shove.normalized().dot(Vector2.RIGHT) > 0.9, "along the dash direction (%s)" % shove.normalized())
 	check(shove.y < 0.0, "with a slight lift")
-	# The dash ended on the player, not 140 px later.
 	check(_wisp.global_position.x < _chest.x, "it stopped at the player (x %.1f)" % _wisp.global_position.x)
-	# Recovering is harmless: another overlap does nothing.
 	var before := shove
 	await _hold(10)
 	check(_wisp.fsm.current_state.state_name != &"DASH", "no second dash")
@@ -257,7 +249,6 @@ func test_settings_made_in_a_level_survive_a_respawn() -> void:
 	level.add_child(wisp)
 	wisp.global_position = Vector2(0.0, -6000.0)
 	await physics_frames(2)
-	# The level took its snapshot before the Wisp was added; take it again.
 	var manager := get_tree().get_first_node_in_group("level_manager")
 	manager._store_initial_level_state()
 	manager._recreate_nodes()

@@ -1,10 +1,4 @@
 extends "res://tests/cases/rope_test.gd"
-## The ropes in the shipped levels: every rope loads with its level, swings on
-## its own without errors, and can be grabbed, pumped and jumped off in place;
-## the Chain and Seesaw obstacles, still rigid-body chains, still settle.
-##
-## Enemies are paused and areas that react to the player (hazards, checkpoints,
-## level end, teleports) are switched off, so only the rope is exercised.
 
 const LEVELS := {
 	"level01": {"path": "res://levels/level01/Level01.tscn", "ropes": 4},
@@ -13,7 +7,6 @@ const LEVELS := {
 }
 const CHAIN_SCRIPT := "res://nodes/environment/world/chain/chain.gd"
 const SEESAW_SCRIPT := "res://nodes/environment/world/seesaw/seesaw.gd"
-## After this long untouched, chain and seesaw bodies should be (nearly) still, px/s.
 const SETTLED_SPEED := 2.0
 
 
@@ -38,7 +31,6 @@ func _check_level(key: String) -> void:
 			ropes.append(node)
 	check(ropes.size() == LEVELS[key].ropes, "%s has %d ropes, expected %d" % [key, ropes.size(), LEVELS[key].ropes])
 
-	# Every rope swings on its own for 5 s after a push.
 	for each in ropes:
 		_push(each, Vector2(4.0, 0.0))
 	var worst_link := 0.0
@@ -55,7 +47,6 @@ func _check_level(key: String) -> void:
 
 	_check_chains_and_seesaws(level)
 
-	# Every rope can be grabbed at its lowest point, pumped and jumped off.
 	var blocked: Array[String] = []
 	var worst_overlap := 0.0
 	for each in ropes:
@@ -105,9 +96,6 @@ func _check_chains_and_seesaws(level: Node) -> void:
 	check(fastest <= SETTLED_SPEED, "a chain or seesaw body still moves at %.2f px/s" % fastest)
 
 
-## Grabs the rope at its lowest point, pumps right then left, jumps off and
-## falls for a second. Reports whether the swing ran into tiles and how deep the
-## player ever got into one.
 func _swing_in_place(target: Rope) -> Dictionary:
 	var hero := player()
 	hero.velocity = Vector2.ZERO
@@ -145,14 +133,12 @@ func _swing_in_place(target: Rope) -> Dictionary:
 	return result
 
 
-## How far the player's box reaches into solid tiles (layer 1), px; 0 when free.
 func _tile_overlap(hero: Player) -> float:
 	var body := hero.get_node("CollisionShape2D") as CollisionShape2D
 	var box := body.shape as RectangleShape2D
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.collision_mask = 1
 	query.transform = body.global_transform
-	# Probe with shrinking boxes; the largest shrink that still hits is the depth.
 	for depth in [2.0, 1.0, 0.5]:
 		var probe := RectangleShape2D.new()
 		probe.size = box.size - Vector2(depth, depth) * 2.0

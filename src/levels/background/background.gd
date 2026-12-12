@@ -1,14 +1,7 @@
 extends ColorRect
-## The night sky behind a level.
-##
-## The exported values are forwarded to night_sky.gdshader. While the game runs
-## the script also tells the shader where the camera is (the sky is far away, so
-## it moves much less than the level) and what time it is.
 
 const SKY_SHADER: Shader = preload("res://assets/shaders/night_sky.gdshader")
 
-## Seconds of sky animation. Shared by every level, so the sky carries on where
-## it was after a restart or a level change, and it never wraps around.
 static var _sky_clock: float = 0.0
 static var _sky_clock_frame: int = -1
 
@@ -36,8 +29,7 @@ static var _sky_clock_frame: int = -1
 		scale_factor = value
 		_set_param("scale_factor", value)
 
-## Arrangement of the aurora, the Milky Way and the shooting stars.
-## Negative: derived from the level, so every level has its own sky.
+## Arrangement of the aurora, the Milky Way and the shooting stars; negative derives it from the level.
 @export var sky_seed: float = -1.0:
 	set(value):
 		sky_seed = value
@@ -136,18 +128,14 @@ var _own_material: ShaderMaterial
 
 
 func _ready() -> void:
-	# The sky keeps moving behind the pause menu.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Processed after the camera, which has then settled on this frame's position.
 	process_priority = 1000
-	# The material saved in the scene is shared by every level that uses this
-	# scene, so one level's settings would leak into the next. Each sky gets its own.
+	# The material saved in the scene is shared by every level, so each sky gets its own copy.
 	_own_material = ShaderMaterial.new()
 	_own_material.shader = SKY_SHADER
 	material = _own_material
 	_apply_all_settings()
 	_push_view()
-	# Once more right before drawing, in case something moved the camera later in the frame.
 	RenderingServer.frame_pre_draw.connect(_push_view)
 
 
@@ -159,7 +147,6 @@ func _process(delta: float) -> void:
 	_push_view()
 
 
-## Seconds of sky animation so far.
 static func get_sky_time() -> float:
 	return _sky_clock
 

@@ -1,21 +1,4 @@
 extends TrialsTest
-## Benchmark of enemy navigation: can an enemy plan a route between two places
-## it can stand on, and does it then actually get there?
-##
-## For every level a fixed, seeded set of start/goal pairs is drawn from the
-## standable cells of the tile map. One pathfinding test enemy per pair is
-## spawned at the start and told to walk to the goal; all of them run at once.
-## The numbers are reported as metrics so two implementations can be compared
-## on identical pairs. Some pairs are truly unreachable (walls, gaps too wide),
-## so "planned" below 100 % is expected; "arrived of planned" is the figure that
-## shows whether routes the planner promised can be executed.
-##
-## Contract with the enemy code: the default FSM state of test_for_pf.tscn has
-## move_to(destination: Vector2) -> bool, true when a route was found.
-##
-## The navigation graph is built on a worker thread when the first enemy of a
-## movement profile registers; the benchmark waits for it before giving orders
-## (enemies stay idle until then) and reports the build time separately.
 
 const TESTER_SCENE := "res://nodes/enemy/test_for_pf/test_for_pf.tscn"
 const LEVELS := {
@@ -28,7 +11,7 @@ const LEVELS := {
 const PAIRS_PER_LEVEL := 60
 const MAX_DX_CELLS := 22
 const MAX_DY_CELLS := 9
-const TIMEOUT_FRAMES := 900 # 15 s of game time
+const TIMEOUT_FRAMES := 900
 const ARRIVE_TOLERANCE_X := 10.0
 const ARRIVE_TOLERANCE_Y := 12.0
 const SEED := 20261218
@@ -61,9 +44,6 @@ func _benchmark(level_key: String) -> void:
 	if not check(manager != null, "level has no Pathfinder node"):
 		return
 
-	# The level's own enemies are not part of the benchmark. Left alone they chase
-	# the player, and when one kills it the level reset frees every enemy,
-	# test enemies included.
 	for enemy in get_tree().get_nodes_in_group("Enemies"):
 		enemy.queue_free()
 	manager.unregister_characters()
@@ -160,7 +140,6 @@ func _cell_center(tile_map: TileMapLayer, cell: Vector2i) -> Vector2:
 	return tile_map.to_global(tile_map.map_to_local(cell))
 
 
-## Free cells with a solid cell below and a free cell above.
 func _standable_cells(tile_map: TileMapLayer) -> Array[Vector2i]:
 	var solid := {}
 	for cell in tile_map.get_used_cells():

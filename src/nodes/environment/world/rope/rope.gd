@@ -1,33 +1,11 @@
 class_name Rope
 extends Node2D
-## A rope hanging from this node's position that the player can grab, swing
-## on, climb and jump off. The player's SWINGING state reads the input and
-## calls grab(), swing(), jump_impulse() and let_go().
-##
-## The rope itself is a chain of points joined by distance constraints,
-## integrated with verlet and solved several times per physics frame, pinned
-## at the anchor. A held rope carries the player as the heavy end of a
-## pendulum: while the rope is taut the player moves on the circle around the
-## anchor (angle and angular velocity are integrated directly, so the swing
-## neither gains nor loses energy by itself), the rope above the hands follows
-## the straight line and the part below trails freely. The rope pulls but
-## never pushes: closer to the anchor than the held length it goes slack and
-## the player falls freely until it is taut again. The player moves through
-## its own move_and_slide, so tiles stop the swing.
 
 const GROUP := &"ropes"
-## Height of the player's hands above its origin (the feet), px.
 const GRIP_HEIGHT := 15.0
 const LINK_TEXTURE := preload("res://assets/sprites/player/hook/link.png")
-## Centre of a link sprite seen from the link's upper point, in the link's
-## frame (+y runs down the rope); the sprite is drawn upside down. This is how
-## the old rigid-body segments drew their links. Plain, untinted links are what
-## tells a rope apart from the tinted chains, which cannot be grabbed.
 const LINK_SPRITE_OFFSET := Vector2(-0.5, 4.0)
-## Closer to the held length than this, the rope counts as taut, px.
 const TAUT_TOLERANCE := 0.5
-## A free rope whose points all move less than this per frame (px) for
-## SLEEP_FRAMES frames stops simulating until it is grabbed again.
 const SLEEP_DISTANCE := 0.01
 const SLEEP_FRAMES := 30
 
@@ -44,12 +22,8 @@ var _still_frames := 0
 var _ray_query := PhysicsRayQueryParameters2D.new()
 
 var _holder: Player = null
-## Rope length between the anchor and the hands, px.
 var _held_length := 0.0
 var _taut := false
-## While taut: angle of the hands from straight below the anchor (positive to
-## the right) where they are now, its rate, and the pendulum radius of the
-## last step. While slack: the free velocity of the hands.
 var _angle := 0.0
 var _angular_velocity := 0.0
 var _radius := 0.0
@@ -73,8 +47,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _holder != null and not is_instance_valid(_holder):
 		_holder = null
-	# A held rope is stepped by swing(), after the player has moved this frame,
-	# so the rope and the hands never drift a frame apart.
+	# Stepped by swing() after the player has moved, so the rope and the hands stay in the same frame.
 	if _holder != null or _asleep:
 		return
 	_step_points(delta)
@@ -93,8 +66,6 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## The rope whose grab zone the player's body touches, nearest to its hands,
-## or null when none is in reach.
 static func find_in_reach(player: Player) -> Rope:
 	var nearest: Rope = null
 	var nearest_distance := INF
@@ -113,8 +84,6 @@ static func hands_of(player: Player) -> Vector2:
 	return player.global_position + Vector2(0.0, -GRIP_HEIGHT)
 
 
-## True when the player's collision box overlaps the grab circle of a link,
-## the same zone the old segments' Area2D covered.
 func is_in_reach(player: Player) -> bool:
 	if min_held_length() > max_held_length():
 		return false
@@ -149,19 +118,14 @@ func min_held_length() -> float:
 	return settings.top_grip_link * segment_spacing
 
 
-## The hands may hold the top of the last link, as on the old rope.
 func max_held_length() -> float:
 	return (segment_count - 1) * segment_spacing
 
 
-## Effective gravity of the swing for the given player, px/s^2.
 func swing_gravity(player: Player) -> Vector2:
 	return player.get_gravity() * player.movement_data.gravity_scale * settings.gravity_scale
 
 
-## Starts holding the rope at the point nearest to the player's hands. The
-## player keeps its velocity: the rope takes away only the part that would
-## stretch it.
 func grab(player: Player) -> void:
 	_holder = player
 	_asleep = false
@@ -178,9 +142,6 @@ func grab(player: Player) -> void:
 		_slack_velocity = player.velocity
 
 
-## One physics frame of holding the rope, called after the player moved.
-## input_axis pumps (-1 left .. 1 right), climb_axis climbs (-1 up .. 1 down).
-## Returns the velocity the player should move with next.
 func swing(input_axis: float, climb_axis: float, delta: float) -> Vector2:
 	var anchor := global_position
 	var hands := hands_of(_holder)
@@ -200,37 +161,28 @@ func swing(input_axis: float, climb_axis: float, delta: float) -> Vector2:
 	_step_points(delta)
 	queue_redraw()
 	var velocity := (target - hands) / delta
-	# A tile the body ran into this frame takes away the speed into it, so the
-	# next frame does not push into it again (the swing state already learnt
-	# from the motion that got blocked).
 	for i in _holder.get_slide_collision_count():
 		var normal := _holder.get_slide_collision(i).get_normal()
 		velocity -= normal * minf(velocity.dot(normal), 0.0)
 	return velocity
 
 
-## The velocity added on jumping off: up, plus a push along the horizontal
-## swing direction that grows with the swing speed.
 func jump_impulse(swing_velocity: Vector2) -> Vector2:
 	var forward := clampf(swing_velocity.x * settings.jump_forward_gain,
 			-settings.jump_forward_max, settings.jump_forward_max)
 	return Vector2(forward, -settings.jump_up_speed)
 
 
-## Releases the player. The rope keeps swinging on its own.
 func let_go() -> void:
 	_holder = null
 	_taut = false
 	_still_frames = 0
 
 
-## Positions of the rope points from the anchor to the free end, global.
 func point_positions() -> PackedVector2Array:
 	return _points.duplicate()
 
 
-## Largest difference between a link's length and its rest length, as a share
-## of segment_spacing. While held, the hands split the held link in two.
 func max_link_error() -> float:
 	var worst := 0.0
 	var links := _links()
@@ -242,9 +194,6 @@ func max_link_error() -> float:
 	return worst
 
 
-## Switches to the pendulum. offset is where the hands are now, radius the
-## pendulum radius they are moving to; only the velocity along the circle is
-## kept.
 func _set_taut(offset: Vector2, velocity: Vector2, radius: float) -> void:
 	_taut = true
 	_angle = atan2(offset.x, offset.y)
@@ -252,8 +201,6 @@ func _set_taut(offset: Vector2, velocity: Vector2, radius: float) -> void:
 	_angular_velocity = velocity.dot(_tangent(_angle)) / maxf(offset.length(), 0.001)
 
 
-## Turns the motion the player actually made (it may have been stopped by a
-## tile) back into the swing state, so blocked motion is lost.
 func _read_back_motion(hands: Vector2, anchor: Vector2, delta: float) -> void:
 	var offset := hands - anchor
 	if _taut:
@@ -268,17 +215,11 @@ func _read_back_motion(hands: Vector2, anchor: Vector2, delta: float) -> void:
 		_slack_velocity = (hands - _last_hands) / delta
 
 
-## Pendulum step while the rope is taut. Returns the hands' target offset from
-## the anchor.
 func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: float) -> Vector2:
 	var distance := offset.length()
-	# Hands further out than the held length (just grabbed off-centre) are
-	# pulled in at a limited speed instead of snapping.
 	var radius := _held_length
 	if distance > _held_length:
 		radius = maxf(_held_length, distance - settings.grab_pull_speed * delta)
-	# The rope pulls along itself, so climbing keeps the angular momentum about
-	# the anchor: a shorter rope swings faster.
 	_angular_velocity *= pow(_radius / radius, 2.0)
 	_radius = radius
 
@@ -286,7 +227,6 @@ func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: fl
 	var acceleration := gravity.dot(tangent)
 	if input_axis != 0.0:
 		var push := input_axis * settings.pump_acceleration * tangent.x
-		# Pumping builds the swing only up to max_swing_angle; braking always works.
 		var brakes := push * _angular_velocity <= 0.0
 		if brakes or _swing_energy(radius, gravity) < _energy_cap(radius, gravity):
 			acceleration += push
@@ -294,8 +234,6 @@ func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: fl
 	_angular_velocity *= 1.0 - settings.swing_damping * delta
 	_bleed_overswing(radius, gravity, delta)
 
-	# Gravity plus centripetal force: below zero the rope cannot hold the player
-	# on the circle any more and goes slack.
 	var outward := Vector2(sin(_angle), cos(_angle))
 	if radius * _angular_velocity * _angular_velocity + gravity.dot(outward) < 0.0:
 		_taut = false
@@ -307,8 +245,6 @@ func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: fl
 	return Vector2(sin(next_angle), cos(next_angle)) * radius
 
 
-## Free fall while the rope is slack; it catches the player again (taking away
-## the outward speed) once the hands reach the held length.
 func _fall_slack(hands: Vector2, anchor: Vector2, gravity: Vector2, delta: float) -> Vector2:
 	_slack_velocity += gravity * delta
 	_slack_velocity *= 1.0 - settings.swing_damping * delta
@@ -320,7 +256,6 @@ func _fall_slack(hands: Vector2, anchor: Vector2, gravity: Vector2, delta: float
 	return target
 
 
-## Kinetic plus potential energy per unit mass, zero at rest below the anchor.
 func _swing_energy(radius: float, gravity: Vector2) -> float:
 	var speed := radius * _angular_velocity
 	return 0.5 * speed * speed + gravity.length() * radius * (1.0 - cos(_angle))
@@ -339,15 +274,10 @@ func _bleed_overswing(radius: float, gravity: Vector2, delta: float) -> void:
 	_angular_velocity *= sqrt(remaining / kinetic)
 
 
-## Direction of increasing angle at the given angle.
 func _tangent(angle: float) -> Vector2:
 	return Vector2(cos(angle), -sin(angle))
 
 
-# --- Rope points ---
-
-## Advances the rope points one physics frame: verlet, world collision for the
-## free points, constraint passes, then exact lengths down the free end.
 func _step_points(delta: float) -> void:
 	var anchor := global_position
 	var gravity_step := _gravity * delta * delta
@@ -361,8 +291,6 @@ func _step_points(delta: float) -> void:
 
 	var held_links := _held_links()
 	if _holder != null and _taut:
-		# The taut part lies on the straight line; _previous keeps last frame's
-		# positions, so after a release it carries on with the swing's velocity.
 		var direction := (hands_of(_holder) - anchor).normalized()
 		for i in range(1, held_links + 1):
 			_points[i] = anchor + direction * (i * segment_spacing)
@@ -374,14 +302,12 @@ func _step_points(delta: float) -> void:
 	_straighten_free_end(held_links)
 
 
-## Number of whole links between the anchor and the hands (0 when not held).
 func _held_links() -> int:
 	if _holder == null:
 		return 0
 	return mini(int(floor(_held_length / segment_spacing)), segment_count)
 
 
-## Pins the rope to the hands while held.
 func _grip_position() -> Vector2:
 	var anchor := global_position
 	var hands := hands_of(_holder)
@@ -390,8 +316,6 @@ func _grip_position() -> Vector2:
 	return hands
 
 
-## Constraint list as Vector3(node a, node b, rest length). Nodes are point
-## indices; while held, node -1 is the grip, which splits the held link.
 func _links() -> Array[Vector3]:
 	var links: Array[Vector3] = []
 	var held := _holder != null
@@ -410,8 +334,6 @@ func _node_position(node: int) -> Vector2:
 	return _grip_position() if node < 0 else _points[node]
 
 
-## Whether the solver may move a node: the anchor, the grip and the taut part
-## are fixed.
 func _is_free(node: int) -> bool:
 	if node <= 0:
 		return false
@@ -444,9 +366,6 @@ func _solve_links(links: Array[Vector3]) -> void:
 			_points[b] -= correction
 
 
-## Sets every link below the fixed part to its exact length, walking down from
-## the anchor (free rope) or from the grip (held rope), so the free end never
-## stretches. A slack span between anchor and grip is left to the solver.
 func _straighten_free_end(held_links: int) -> void:
 	var previous := _points[0]
 	var start := 1
@@ -463,8 +382,6 @@ func _straighten_free_end(held_links: int) -> void:
 		previous = _points[i]
 
 
-## Keeps free points from passing through tiles: a point whose move this frame
-## crossed a solid stops on its surface and loses the speed into it.
 func _collide_with_world(before: PackedVector2Array, held_links: int) -> void:
 	var space := get_world_2d().direct_space_state
 	for i in range(1, _points.size()):
@@ -500,7 +417,6 @@ func _link_centre(link: int) -> Vector2:
 	return _points[link] + LINK_SPRITE_OFFSET.rotated(angle)
 
 
-## Length along the rope from the anchor to the point nearest to the given one.
 func _nearest_length(point: Vector2) -> float:
 	var best_length := 0.0
 	var best_distance := INF

@@ -10,19 +10,15 @@ const MAX_BEND_CHANGES_PER_FRAME := 8
 const MAX_EDGE_WALK := 64
 const MAX_CHAIN_LENGTH := 6
 const PARTIAL_PENALTY := 100000.0
-## How far a bend is moved off the tile corner so later rays do not start inside the tile.
 const CORNER_PUSH := 1.5
 ## Hits closer than this to a ray end are the ray's own surface, not an obstruction.
 const HOOK_SURFACE_REACH := 12.0
 const MIN_WRAP_DISTANCE := 1.0
 
-# Bend points between the player and the hook, oldest first, with the winding
-# (sign of the cross product at the time of wrapping) that keeps each one on.
 var _bends: Array[Vector2] = []
 var _bend_windings: Array[int] = []
 var _hook_offset := Vector2.ZERO
 var _hook_position: Vector2
-# Point the player is pulled toward: the newest bend, or the hook itself.
 var _anchor
 var hooked: bool = false
 var _parent: CharacterBody2D
@@ -53,7 +49,6 @@ func _draw() -> void:
 	for point in _rope_points:
 		local_points.append(to_local(point))
 	draw_polyline(local_points, _rope_color, _rope_width)
-	# draw_polyline has no joins, so cap every bend to avoid notches in the corner.
 	for i in range(1, local_points.size() - 1):
 		draw_circle(local_points[i], _rope_width * 0.5, _rope_color)
 
@@ -63,7 +58,6 @@ func _on_player_death() -> void:
 	fsm.change_state_to_default()
 
 
-## Rope points in world space, ordered player, newest bend ... oldest bend, hook anchor.
 func get_rope_points() -> PackedVector2Array:
 	return PackedVector2Array(_rope_points)
 
@@ -85,8 +79,6 @@ func _create_rope() -> void:
 	queue_redraw()
 
 
-## Adds and removes bends until the rope is taut around the geometry. The loop
-## handles several wraps or unwraps in a frame (fast movement) and is capped.
 func _update_bends() -> void:
 	for i in MAX_BEND_CHANGES_PER_FRAME:
 		if not (_try_unwrap() or _try_wrap()):
@@ -101,8 +93,6 @@ func _winding(previous: Vector2, corner: Vector2, player_pos: Vector2) -> int:
 	return signi(int(signf((corner - previous).cross(player_pos - corner))))
 
 
-# The newest bend comes off once the player is back on the other side of the
-# line previous -> bend and the straight line to previous is free.
 func _try_unwrap() -> bool:
 	if _bends.is_empty():
 		return false
@@ -118,10 +108,6 @@ func _try_unwrap() -> bool:
 	return true
 
 
-# Wraps the rope around whatever blocks the line player -> newest point. One
-# frame can need several corners (a wall top and its far edge, say), and a bend
-# can only be appended on the player's side, so the corners are found from the
-# player toward the target and then stored from the target side.
 func _try_wrap() -> bool:
 	var target := _bends[-1] if not _bends.is_empty() else _hook_position
 	var chain: Array[Vector2] = []
@@ -131,7 +117,6 @@ func _try_wrap() -> bool:
 		if hit.is_empty():
 			break
 		var hit_point: Vector2 = hit.position
-		# The ends sit next to a surface; touching it is not an obstruction.
 		if hit_point.distance_to(target) < MIN_WRAP_DISTANCE or hit_point.distance_to(from) < MIN_WRAP_DISTANCE:
 			break
 		var collider: Object = hit.collider
@@ -158,7 +143,6 @@ func _try_wrap() -> bool:
 	return true
 
 
-## First Wrappable hit from `from` to `to`, or an empty dictionary.
 func _cast(from: Vector2, to: Vector2) -> Dictionary:
 	var query := PhysicsRayQueryParameters2D.create(from, to, hook_target_ray.collision_mask)
 	return get_world_2d().direct_space_state.intersect_ray(query)
@@ -171,8 +155,6 @@ func _segment_blocked(from: Vector2, to: Vector2) -> bool:
 	return (hit.position as Vector2).distance_to(to) >= MIN_WRAP_DISTANCE and (hit.position as Vector2).distance_to(from) >= MIN_WRAP_DISTANCE
 
 
-## Convex corner of the tile map the rope has to go around, already pushed out
-## of the tile. Returns {position} or an empty dictionary when nothing fits.
 func _find_tile_corner(layer: TileMapLayer, hit: Dictionary, from: Vector2, to: Vector2) -> Dictionary:
 	var hit_point: Vector2 = hit.position
 	var normal: Vector2 = hit.normal
@@ -180,7 +162,6 @@ func _find_tile_corner(layer: TileMapLayer, hit: Dictionary, from: Vector2, to: 
 	if layer.get_cell_source_id(cell) == -1:
 		return {}
 
-	# Vertices are grid corners: vertex (x, y) touches cells (x-1..x, y-1..y).
 	var candidates := {}
 	for corner in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
 		var vertex: Vector2i = cell + corner
@@ -195,8 +176,6 @@ func _find_tile_corner(layer: TileMapLayer, hit: Dictionary, from: Vector2, to: 
 		if _segment_blocked(from, corner_pos):
 			continue
 		var score := from.distance_to(corner_pos) + corner_pos.distance_to(to)
-		# A corner that does not see the target yet still helps: the next link of
-		# the chain continues from it. Fully visible corners always win.
 		if _segment_blocked(corner_pos, to):
 			score += PARTIAL_PENALTY
 		if score < best_score:
@@ -205,9 +184,6 @@ func _find_tile_corner(layer: TileMapLayer, hit: Dictionary, from: Vector2, to: 
 	return best
 
 
-## Adds the convex corner reached from `vertex` to `candidates` (vertex ->
-## outward direction in tile map space). A vertex on a flat face is walked along
-## the face in both directions until the face ends.
 func _collect_corners(layer: TileMapLayer, vertex: Vector2i, candidates: Dictionary) -> void:
 	var solid_count := _solid_around(layer, vertex)
 	if solid_count == 1:
@@ -242,8 +218,6 @@ func _solid_around(layer: TileMapLayer, vertex: Vector2i) -> int:
 	return count
 
 
-## Grid direction of the straight face through a vertex with two solid cells,
-## or ZERO when the two cells are diagonal.
 func _face_axis(layer: TileMapLayer, vertex: Vector2i) -> Vector2i:
 	var top_left := _is_solid(layer, vertex + Vector2i(-1, -1))
 	var top_right := _is_solid(layer, vertex + Vector2i(0, -1))
@@ -256,11 +230,9 @@ func _face_axis(layer: TileMapLayer, vertex: Vector2i) -> Vector2i:
 	return Vector2i.ZERO
 
 
-## Diagonal pointing from the single solid cell around a vertex away from it.
 func _outward_direction(layer: TileMapLayer, vertex: Vector2i) -> Vector2i:
 	for offset in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
 		if _is_solid(layer, vertex + offset):
-			# A cell at offset (-1,-1) lies up-left of the vertex, so out is down-right.
 			return -offset * 2 - Vector2i(1, 1)
 	return Vector2i.ZERO
 
@@ -332,10 +304,7 @@ func _on_hit_hookable(_position: Vector2, _collider: Node2D) -> void:
 	_anchor = _hook_position
 
 
-# The anchor can stop a few px inside the surface it hit. Measured once at
-# landing: the first surface met on the way from the player is where the rope
-# really ends, as long as it is within reach of the anchor. Without this the
-# rope's last segment would be "blocked" by the very face it is attached to.
+# The anchor can stop a few px inside the surface; the first surface met from the player is where the rope really ends.
 func _surface_offset(anchor_pos: Vector2) -> Vector2:
 	var direction := (anchor_pos - global_position).normalized()
 	var hit := _cast(global_position, anchor_pos + direction * HOOK_SURFACE_REACH)

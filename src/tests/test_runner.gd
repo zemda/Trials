@@ -1,8 +1,5 @@
 extends Node
-## Entry scene of the headless test suite. Run it through tools/test.sh.
-##
-## The session node is parked on the root so it survives the scene changes the
-## test cases trigger when they load levels.
+## Entry scene of the headless test suite; run it through tools/test.sh.
 
 
 func _ready() -> void:

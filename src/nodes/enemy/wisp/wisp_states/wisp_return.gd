@@ -1,5 +1,4 @@
 extends FSMState
-## Flies home, dim and harmless, then hovers again.
 
 var _elapsed := 0.0
 
@@ -7,8 +6,6 @@ var _elapsed := 0.0
 func _enter() -> void:
 	_elapsed = 0.0
 	host.sprite.modulate = Color(0.55, 0.55, 0.6)
-	# Passes through tiles on the way: a Wisp that was pushed into a corner or
-	# lost its straight way home must not get stuck. It cannot hurt anyone now.
 	host.collision_mask = 0
 
 

@@ -1,5 +1,4 @@
 extends FSMState
-## Spent after a dash: drifts to a stop, dim, harmless.
 
 var _elapsed := 0.0
 var _start_velocity := Vector2.ZERO

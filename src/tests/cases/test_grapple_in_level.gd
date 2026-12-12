@@ -1,7 +1,4 @@
 extends TrialsTest
-## The grapple pipeline in a real level: hold the grapple button, the anchor
-## flies, hooks a HookPoint and the player is pulled toward it. Guards the wiring
-## around the rope wrapping code.
 
 const LEVEL := "res://levels/level03/Level03.tscn"
 
@@ -16,8 +13,6 @@ func test_player_hooks_a_point_and_is_pulled() -> void:
 	for node in level.find_children("*", "Area2D", true, false):
 		if not node is HookPoint:
 			continue
-		# A hook point is a thin strip on a tile face; its local +y points away from
-		# the face. Stand off along that direction, slightly to the side.
 		var shape: CollisionShape2D = node.get_node("CollisionShape2D")
 		var away: Vector2 = node.global_transform.basis_xform(Vector2.DOWN).normalized()
 		var candidate: Vector2 = shape.global_position + away * 90.0 + away.orthogonal() * 24.0
@@ -34,9 +29,6 @@ func test_player_hooks_a_point_and_is_pulled() -> void:
 	player().velocity = Vector2.ZERO
 	await physics_frames(2)
 
-	# A headless run has no mouse to aim with: holding the button fires at wherever
-	# the pointer is reported, so that shot is replaced by one aimed at the point.
-	# The button stays held, which is what keeps the hook attached afterwards.
 	press("grapple")
 	await physics_frames(2)
 	hook.cleanup_current_hook()
@@ -51,8 +43,6 @@ func test_player_hooks_a_point_and_is_pulled() -> void:
 	if not check(hooked_after >= 0, "the anchor did not hook the point within a second"):
 		return
 
-	# The pull is a soft acceleration (see apply_grapple_physics): a player who was
-	# falling when the hook landed keeps sinking for a moment before being drawn in.
 	var distance_when_hooked := player().global_position.distance_to(target)
 	await physics_frames(90)
 	check(player().fsm.current_state.state_name == &"GRAPPLING", "player is not in the GRAPPLING state while hooked")

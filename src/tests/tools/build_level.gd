@@ -1,7 +1,5 @@
 extends Node
-## Command line wrapper around LevelBuilder.
 ## tools/godot.sh --headless res://tests/tools/build_level.tscn -- <description.txt> <output.tscn>
-## Also writes <output dir>/<output name>.gd (extends LevelManager) next to the scene.
 
 
 func _ready() -> void:

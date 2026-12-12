@@ -1,7 +1,5 @@
 class_name LevelCells
 extends RefCounted
-## Reads a level scene back into a grid of ASCII symbols, one per 16 px cell.
-## Shared by the dump tool and the level-builder tests so both agree on what a cell holds.
 
 const TILE := 16
 
@@ -24,7 +22,7 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 			grid[cell] = symbol
 		if symbol != "^":
 			objects.append("%s %-26s cell %-12s px %s%s" % [symbol, node.name, cell, Vector2i(xform.origin), details(node)])
-		return # do not descend into gameplay objects
+		return
 
 	if node is TileMapLayer:
 		var layer := node as TileMapLayer

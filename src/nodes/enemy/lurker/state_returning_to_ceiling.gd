@@ -11,7 +11,6 @@ func _enter() -> void:
 			var target_pos = host._original_ceiling_position + Vector2(0, y)
 			if move_to(target_pos):
 				return
-		# The spot under the ceiling is out of reach: get as close as possible.
 		move_to(host._original_ceiling_position, true)
 
 

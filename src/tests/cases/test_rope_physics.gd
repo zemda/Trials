@@ -1,9 +1,6 @@
 extends "res://tests/cases/rope_test.gd"
-## Behaviour of the swinging rope in an empty arena: pendulum period, energy,
-## link lengths, pumping, climbing, release, walls, grabbing and letting go.
 
 const SEGMENTS := 10
-## The rope may not change a link's length by more than this share of its rest length.
 const LINK_TOLERANCE := 0.05
 
 
@@ -12,7 +9,6 @@ func test_free_swing_period_matches_a_pendulum() -> void:
 		await build_arena(SEGMENTS)
 		await attach_at_bottom()
 		await _climb_to(target_length)
-		# A short push gives a small swing, where the pendulum formula holds best.
 		_hold_direction(1)
 		await physics_frames(5)
 		stop_pumping()
@@ -53,7 +49,6 @@ func test_free_swing_never_gains_energy() -> void:
 		await physics_frames(1)
 	stop_pumping()
 
-	# Height of every turning point for 15 s without input.
 	var peaks: Array[float] = []
 	var last_sign := 0
 	var highest := 0.0
@@ -165,14 +160,11 @@ func test_climbing_is_smooth_at_the_set_speed() -> void:
 	await attach_at_bottom()
 	await physics_frames(10)
 	var speed: float = rope.settings.climb_speed
-	# Up from the bottom, then part of the way back, staying clear of both ends.
 	var held_frames := {&"climb_rope_up": 24, &"climb_rope_down": 16}
 	for action in held_frames:
 		var start_length := rope.held_length()
 		var largest_step := 0.0
 		var largest_move := 0.0
-		# Input reaches the player a frame or two after the press and the release,
-		# so the rate counts only the frames in which the grip moved.
 		var moving_frames := 0
 		var last_position := swinger.global_position
 		press(action)
@@ -199,7 +191,6 @@ func test_climbing_is_smooth_at_the_set_speed() -> void:
 		check(largest_step <= speed / 60.0 + 0.001, "%s moved %.2f px along the rope in one frame" % [name, largest_step])
 		check(largest_move <= speed / 60.0 + 0.5, "%s moved the player %.2f px in one frame" % [name, largest_move])
 
-	# Holding on reaches the limits and stops there.
 	press(&"climb_rope_up")
 	await physics_frames(60)
 	check_near(rope.held_length(), rope.min_held_length(), 0.001, "top limit")
@@ -217,9 +208,6 @@ func test_shortening_the_rope_speeds_the_swing_up() -> void:
 	_hold_direction(1)
 	await physics_frames(20)
 	stop_pumping()
-	# Climb while passing the bottom: angular momentum about the anchor stays,
-	# so the hands pass the bottom faster on the shorter rope (pulling in does
-	# work against the swing's centrifugal force).
 	var speed_before := await _speed_at_next_bottom()
 	var length_before := rope.held_length()
 	press(&"climb_rope_up")
@@ -228,7 +216,6 @@ func test_shortening_the_rope_speeds_the_swing_up() -> void:
 	await physics_frames(3)
 	var length_after := rope.held_length()
 	var speed_after := await _speed_at_next_bottom()
-	# An instant climb at the very bottom would give speed * old / new length.
 	var ideal := speed_before * length_before / length_after
 	metric("bottom_speed_before_px_s", snappedf(speed_before, 0.1))
 	metric("bottom_speed_after_px_s", snappedf(speed_after, 0.1))
@@ -250,7 +237,6 @@ func test_jump_off_adds_the_jump_to_the_swing_velocity() -> void:
 			await physics_frames(1)
 		stop_pumping()
 		var release_angle: float = cases[case_name]
-		# Wait for the release point on a swing to the right.
 		var previous := hands_angle()
 		for frame in 300:
 			await physics_frames(1)
@@ -258,7 +244,6 @@ func test_jump_off_adds_the_jump_to_the_swing_velocity() -> void:
 			var moving_right := grip_velocity().x > 0.0
 			if release_angle >= 0.0 and moving_right and previous < release_angle and angle >= release_angle:
 				break
-			# Just before the turn: still rising, almost stopped.
 			if release_angle < 0.0 and angle > 30.0 and grip_velocity().y < 0.0 and grip_velocity().length() < 60.0:
 				break
 			previous = angle
@@ -288,7 +273,6 @@ func test_jump_off_adds_the_jump_to_the_swing_velocity() -> void:
 
 func test_wall_stops_the_swing() -> void:
 	await build_arena(SEGMENTS)
-	# A wall 40 px right of the anchor, inside the swing's reach (54 px + half the body).
 	var wall_x := anchor_position().x + 40.0
 	add_wall(Rect2(wall_x, anchor_position().y - 100.0, 64.0, 300.0))
 	await attach_at_bottom()
@@ -303,8 +287,6 @@ func test_wall_stops_the_swing() -> void:
 		var box := player_box(swinger)
 		deepest = maxf(deepest, box.end.x - wall_x)
 		if swinger.is_on_wall():
-			# The velocity set after the contact (for the next frame) must not keep
-			# the speed the wall took away; pumping may push a little.
 			contacts += 1
 			speed_before_contact = maxf(speed_before_contact, speed_now)
 			fastest_into_wall = maxf(fastest_into_wall, swinger.velocity.x)
@@ -322,7 +304,6 @@ func test_wall_stops_the_swing() -> void:
 
 func test_grab_keeps_the_incoming_velocity() -> void:
 	await build_arena(SEGMENTS)
-	# Fly in from the left at running speed and fall past the lower end of the rope.
 	await spawn_player(anchor_position() + Vector2(-40.0, rope.max_held_length() + Rope.GRIP_HEIGHT))
 	swinger.velocity = Vector2(220.0, 0.0)
 	_hold_direction(1)
@@ -343,8 +324,6 @@ func test_grab_keeps_the_incoming_velocity() -> void:
 	if not check(rope.is_held(), "the player did not grab the rope"):
 		free_arena()
 		return
-	# Only the part of the velocity along the swing circle can stay; the part
-	# that would stretch the rope is taken away.
 	var radial := (hands - anchor_position()).normalized()
 	var tangential_in := absf(incoming.dot(Vector2(radial.y, -radial.x)))
 	await physics_frames(2)
@@ -371,7 +350,6 @@ func test_death_lets_go_of_the_rope() -> void:
 	await physics_frames(2)
 	check(not rope.is_held(), "the rope still holds a dead player")
 	check(swinger.fsm.current_state.state_name != &"SWINGING", "the dead player is still swinging")
-	# A respawn far away must not be pulled back to the rope.
 	swinger.is_dead = false
 	swinger.global_position = anchor_position() + Vector2(400.0, 0.0)
 	swinger.velocity = Vector2.ZERO
@@ -397,7 +375,6 @@ func test_attach_key_jumps_off_without_grabbing_again() -> void:
 	free_arena()
 
 
-## Climbs (holding climb up or down) until the hands hold the given length.
 func _climb_to(length: float) -> void:
 	await _wait_for_grab()
 	var action := &"climb_rope_up" if length < rope.held_length() else &"climb_rope_down"
@@ -408,7 +385,6 @@ func _climb_to(length: float) -> void:
 	await physics_frames(30)
 
 
-## Waits until the hands pass straight below the anchor and returns their speed there.
 func _speed_at_next_bottom() -> float:
 	var previous := hands_angle()
 	for frame in 120:
@@ -420,7 +396,6 @@ func _speed_at_next_bottom() -> float:
 	return 0.0
 
 
-## The grab lands a frame or two after the attach press.
 func _wait_for_grab() -> void:
 	for frame in 5:
 		if rope.is_held():
@@ -428,7 +403,6 @@ func _wait_for_grab() -> void:
 		await physics_frames(1)
 
 
-## Pumps for the given number of half swings and returns the largest angle of each.
 func _amplitudes_while(half_swings: int, against: bool) -> Array[float]:
 	var amplitudes: Array[float] = []
 	var last_sign := 0
@@ -453,9 +427,6 @@ func _amplitudes_while(half_swings: int, against: bool) -> Array[float]:
 	return amplitudes
 
 
-## Largest link length error of the rope: its own figure (the hands split the
-## held link) and, independently, every link between neighbouring points that
-## does not contain the hands.
 func _link_error() -> float:
 	var worst := rope.max_link_error()
 	var points := rope.point_positions()

@@ -1,18 +1,7 @@
 class_name TestSession
 extends Node
-## Discovers and runs the test cases in res://tests/cases.
-##
-## A case is a script that extends TrialsTest; every method whose name starts
-## with "test_" is one test and may be a coroutine. Command line (after "--"):
-##   --filter=<text>   run only tests whose "<file>.<method>" contains <text>
-##
-## Output protocol, one line each, for scripts that parse the log:
-##   RUN <test>, PASS <test>, FAIL <test>: <message>, METRIC <test> <key>=<value>
-##   TEST_SUMMARY {json}
-## The process exits with 0 when no check failed, 1 otherwise, 2 on a hang.
 
 const CASES_DIR := "res://tests/cases"
-## A single test may simulate at most this many physics frames (20 minutes at 60 Hz).
 const WATCHDOG_FRAMES := 72000
 
 var _filter := ""
@@ -76,7 +65,6 @@ func _run() -> void:
 
 
 func _run_test(script: GDScript, case_name: String, method_name: String, test_name: String) -> void:
-	# A fresh case node per test keeps state from leaking between tests.
 	var case: TrialsTest = script.new()
 	case.name = case_name
 	case.session = self

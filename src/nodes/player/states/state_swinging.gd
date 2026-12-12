@@ -1,8 +1,4 @@
 extends FSMState
-## Holding a Rope. move_left/move_right pump the swing, climb_rope_up and
-## climb_rope_down move along the rope and jump_off_rope lets go with the
-## swing's velocity plus a jump. The Rope computes the motion; this state feeds
-## it the input and hands its velocity to the player's move_and_slide.
 
 var _rope: Rope = null
 
@@ -16,7 +12,6 @@ func _enter() -> void:
 
 
 func _exit() -> void:
-	# Leaving without jumping (death, respawn) just lets go of the rope.
 	if _rope:
 		_rope.let_go()
 		_rope = null
@@ -44,7 +39,6 @@ func _transition() -> int:
 	return states.NONE
 
 
-## The player leaves with the velocity it is moving with plus the jump.
 func _jump_off() -> void:
 	host.velocity += _rope.jump_impulse(host.velocity)
 	_rope.let_go()

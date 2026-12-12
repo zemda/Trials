@@ -25,8 +25,6 @@ func _ready() -> void:
 	first_frame = true
 
 
-## Adds a decaying random offset. Only `offset` is touched, so smoothing and
-## limits keep working; a stronger shake in progress is not weakened.
 func shake(strength: float, duration: float) -> void:
 	if strength <= 0.0 or duration <= 0.0 or not GameOptions.screen_shake_enabled():
 		return
@@ -44,7 +42,7 @@ func _update_shake(delta: float) -> void:
 	_shake_left -= delta
 	if _shake_left <= 0.0:
 		_shake_left = 0.0
-		offset = Vector2.ZERO # exactly zero so the camera never drifts
+		offset = Vector2.ZERO
 		return
 	var amount := _shake_strength * (_shake_left / _shake_duration)
 	offset = Vector2(_shake_rng.randf_range(-1.0, 1.0), _shake_rng.randf_range(-1.0, 1.0)) * amount

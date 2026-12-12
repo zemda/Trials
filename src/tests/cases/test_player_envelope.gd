@@ -1,9 +1,6 @@
 extends TrialsTest
-## How far and how high the player jumps. Levels are built on these numbers and
-## the thesis fixes the movement tuning, so a change here must be deliberate.
 
 const TILE := 16.0
-# Far above every level, where nothing else is in the way.
 const ORIGIN := Vector2(0.0, -7000.0)
 
 
@@ -19,8 +16,6 @@ func _floor(level: Node, length: float) -> StaticBody2D:
 	return body
 
 
-## Runs right at full speed, jumps, and returns the flight as offsets from the
-## take-off point, one per physics tick, until the player is back on the floor.
 func _running_jump() -> PackedVector2Array:
 	player().global_position = ORIGIN
 	player().velocity = Vector2.ZERO
@@ -46,8 +41,6 @@ func _apex(arc: PackedVector2Array) -> float:
 	return highest
 
 
-## Horizontal distance at which the falling player passes a floor `rise` px
-## above the take-off floor. -1 if the jump never gets there.
 func _reach_at(arc: PackedVector2Array, rise: float) -> float:
 	var passed_apex := false
 	for i in range(1, arc.size()):
@@ -70,7 +63,6 @@ func test_jump_height_and_reach_are_what_levels_are_built_on() -> void:
 	for rise_tiles in [4, 3, 2, 1]:
 		metric("full_jump_reach_px_at_rise_%d_tiles" % rise_tiles, snappedf(_reach_at(full, rise_tiles * TILE), 0.1))
 
-	# 370 px/s up against 980 px/s^2 at 220 px/s; the first tick of a jump has no gravity.
 	check_near(_apex(full), 73.0, 2.0, "full jump height")
 	check_near(full[full.size() - 1].x, 179.7, 6.0, "full running jump length on flat ground")
 	check_near(_reach_at(full, 4.0 * TILE), 121.0, 8.0, "running jump length onto a floor 4 tiles up")

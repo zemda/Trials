@@ -1,15 +1,7 @@
 class_name GhostRun
 extends RefCounted
-## A recorded run: samples of the player's pose over level time, plus a compact
-## binary file format.
-##
-## Layout (little endian):
-##   u32 magic "TGH1" | u16 version | f32 level_time | u32 sample_count | u8 anim_count
-##   anim_count x (u8 length, utf8 bytes)
-##   sample_count x (f32 time, f32 x, f32 y, u8 anim_index, u8 flags)   = 14 bytes each
-## flags: bit0 = flip_h, bit1 = visible.
 
-const MAGIC: int = 0x31484754 # "TGH1"
+const MAGIC: int = 0x31484754
 const VERSION: int = 1
 const SAMPLE_SIZE: int = 14
 const HEADER_SIZE: int = 15
@@ -76,8 +68,6 @@ func to_bytes() -> PackedByteArray:
 	return buf.data_array
 
 
-## Returns null for anything that is not a complete, current-version ghost.
-## All lengths are checked up front so a truncated file never reads past the end.
 static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 	if bytes.size() < HEADER_SIZE:
 		return null

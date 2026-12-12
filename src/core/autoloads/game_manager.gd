@@ -43,10 +43,7 @@ func _ready() -> void:
 	_initialize_music()
 
 
-# The clock counts simulated time, one physics tick at a time, so a run takes the
-# same number of seconds on every machine. (A Timer that added 0.01 s per timeout
-# fired at most once per rendered frame, which made the clock run at 60 % speed on
-# a 60 Hz display and in real time only above 100 FPS.)
+# Counts physics ticks; a Timer ran at 60 % speed on a 60 Hz display.
 func _physics_process(delta: float) -> void:
 	if !_timer_paused and !_is_loading and current_level != "" and is_in_gameplay_level():
 		_total_game_time += delta

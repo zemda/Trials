@@ -176,7 +176,6 @@ func _update_wall_state() -> void:
 		wall_jump_timer.start()
 
 
-## True on the frame attach_rope is pressed while the body touches a rope.
 func wants_to_grab_rope() -> bool:
 	return Input.is_action_just_pressed("attach_rope") and Rope.find_in_reach(self) != null
 
@@ -189,8 +188,7 @@ func _on_hazard_detector_area_entered(_area: Area2D) -> void:
 	die()
 
 
-## Every death goes through here, whatever caused it, so the hook is released,
-## the death effects play and the level restores itself the same way each time.
+## Every death goes through here so the hook, the effects and the level restore behave the same each time.
 func die() -> void:
 	_coyote_time_left = 0.0
 	_is_in_knockback = false

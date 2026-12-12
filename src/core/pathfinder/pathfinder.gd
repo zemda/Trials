@@ -1,24 +1,5 @@
 class_name Pathfinder
 extends Node2D
-## Platformer navigation for one TileMapLayer.
-##
-## Public API (used by EnemyMove; new enemy types should go through EnemyMove):
-##   request_graph(profile)            start building the graph for a MovementProfile
-##                                     (PathfinderManager.register_character does this).
-##   is_ready_for(profile) -> bool     the graph is built and queries will answer.
-##   find_route(profile, from, to, allow_partial := false) -> NavRoute
-##       Route from the cell the body at `from` stands on (or falls onto) to the
-##       standable cell at or nearest to `to`. See NavRoute.Status for failures;
-##       with allow_partial an unreachable goal yields a route to the reachable
-##       cell closest to it (status PARTIAL).
-##   goal_cell_for(profile, to) -> Vector2i   the cell find_route would aim for.
-##   standing_cell(profile, position) -> Vector2i   the cell a body there stands in.
-##   show_route(owner, route) / hide_route(owner)   debug overlay (debug builds only).
-##
-## There is one PlatformGraph per distinct MovementProfile.graph_key(), built
-## lazily on first request, on a worker thread unless build_in_background is off.
-## Graphs are built from a snapshot of the tile map taken at the first request;
-## call PathfinderManager.update_pathfinder() after changing the tile map.
 
 signal graph_ready(graph_key: String)
 
@@ -29,9 +10,9 @@ var debug_draw := true
 var build_in_background := true
 
 var _snapshot: TileSnapshot
-var _graphs := {} # graph key -> PlatformGraph, finished
-var _building := {} # graph key -> [PlatformGraph, WorkerThreadPool task id]
-var _debug_routes := {} # owner instance id -> [WeakRef, NavRoute]
+var _graphs := {}
+var _building := {}
+var _debug_routes := {}
 
 
 func _init(map: TileMapLayer = null) -> void:
@@ -81,7 +62,6 @@ func is_ready_for(profile: MovementProfile) -> bool:
 	return _graphs.has(profile.graph_key())
 
 
-## The finished graph for a profile, or null while it is missing or being built.
 func graph_for(profile: MovementProfile) -> PlatformGraph:
 	return _graphs.get(profile.graph_key())
 
@@ -136,9 +116,6 @@ func goal_cell_for(profile: MovementProfile, to: Vector2) -> Vector2i:
 	return cell if graph.is_standable(cell) else NO_CELL
 
 
-## The cell a body whose origin is at position stands in: the cell just above
-## the bottom of its collision shape (bodies standing on a slope sink into the
-## slope's cell, so that counts as the cell above it).
 func standing_cell(profile: MovementProfile, position: Vector2) -> Vector2i:
 	var local := tile_map.to_local(position)
 	var cell := tile_map.local_to_map(Vector2(local.x, local.y + profile.origin_to_bottom() - 1.0))
@@ -147,8 +124,6 @@ func standing_cell(profile: MovementProfile, position: Vector2) -> Vector2i:
 	return cell
 
 
-## Global position of a body's origin standing on the floor of cell, landing_x
-## pixels right of the cell centre.
 func standing_position(profile: MovementProfile, cell: Vector2i, landing_x := 0.0) -> Vector2:
 	var center := tile_map.map_to_local(cell)
 	var floor_y := center.y + tile_map.tile_set.tile_size.y * 0.5
@@ -159,8 +134,6 @@ func cell_center(cell: Vector2i) -> Vector2:
 	return tile_map.to_global(tile_map.map_to_local(cell))
 
 
-## Deprecated: the pre-graph API, kept so old scripts still compile. Returns the
-## route as dictionaries {position, grid_pos, type}.
 func find_path(start: Vector2, end: Vector2, _character_width: int = 1, _character_height: int = 2) -> Array:
 	var profile := MovementProfile.new()
 	var route := find_route(profile, start, end)
@@ -170,8 +143,6 @@ func find_path(start: Vector2, end: Vector2, _character_width: int = 1, _charact
 				"type": "move" if step.type == NavStep.Type.WALK else "jump"})
 	return path
 
-
-#region Debug overlay
 
 func show_route(owner: Object, route: NavRoute) -> void:
 	if not OS.is_debug_build():
@@ -218,8 +189,6 @@ func _draw_route(route: NavRoute) -> void:
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
 		previous = step.target
 
-#endregion
-
 
 func _finish_graph(key: String, graph: PlatformGraph) -> void:
 	_graphs[key] = graph
@@ -232,9 +201,6 @@ func _cell_at(position: Vector2) -> Vector2i:
 	return tile_map.local_to_map(tile_map.to_local(position))
 
 
-## The node a body at position stands on: its own cell, else a neighbour whose
-## floor its shape still rests on (centre hanging over a ledge), else the first
-## node straight below (it is in the air and will fall there).
 func _start_node(graph: PlatformGraph, profile: MovementProfile, position: Vector2) -> int:
 	var cell := standing_cell(profile, position)
 	var node := graph.node_at(cell)
