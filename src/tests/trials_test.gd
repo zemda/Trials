@@ -33,6 +33,8 @@ func load_level(path: String) -> Node:
 	GameManager.prepare_for_new_game()
 	GameManager.load_level(path)
 	await SceneChanger.scene_loaded
+	if player():
+		player().get_node("HazardDetector").set_deferred("monitoring", true)
 	await physics_frames(30)
 	return get_tree().current_scene
 

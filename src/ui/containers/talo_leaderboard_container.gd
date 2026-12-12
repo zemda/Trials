@@ -177,7 +177,7 @@ func _populate_leaderboard_entries(entries: Array, player_position: int, player_
 		rank_label.custom_minimum_size = Vector2(50, 0)
 		
 		var player_label = Label.new()
-		player_label.text = entry.player_alias.identifier
+		player_label.text = Nickname.from_id(entry.player_alias.identifier)
 		player_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		
 		var time_label = Label.new()
@@ -211,7 +211,7 @@ func _populate_leaderboard_entries(entries: Array, player_position: int, player_
 		rank_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
 		
 		var player_label = Label.new()
-		player_label.text = current_player_id + " (You)"
+		player_label.text = Nickname.from_id(current_player_id) + " (You)"
 		player_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		player_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
 		
