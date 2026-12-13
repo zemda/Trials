@@ -108,7 +108,12 @@ func test_fast_hands_catch_a_peg_between_ticks() -> void:
 
 
 func test_no_tunnelling_at_top_speed() -> void:
-	await build_arena(60)
+	for count in [60, 100]:
+		await _slam_into_a_wall(count)
+
+
+func _slam_into_a_wall(count: int) -> void:
+	await build_arena(count)
 	await attach_at_bottom()
 	var top_speed := 0.0
 	for tick in 480:
@@ -131,19 +136,56 @@ func test_no_tunnelling_at_top_speed() -> void:
 	var speed_at_wall := swinger.velocity.length()
 	var wall_left := arena.global_position.x + wall_x * TILE_SIZE
 	var furthest := -INF
-	for tick in 60:
+	var rebound := 0.0
+	var worst_link := 0.0
+	for tick in 300:
 		await physics_frames(1)
 		furthest = maxf(furthest, player_box(swinger).end.x)
+		worst_link = maxf(worst_link, _free_link_error())
+		if tick >= 10:
+			rebound = maxf(rebound, swinger.velocity.length())
 		_check_clear()
 		_clear = _clear and swinger.global_position.is_finite()
-	metric("top_speed_px_s", snappedf(top_speed, 0.1))
-	metric("speed_into_wall_px_s", snappedf(speed_at_wall, 0.1))
-	metric("deepest_into_wall_px", snappedf(furthest - wall_left, 0.01))
-	check(top_speed >= 900.0, "the swing only reached %.1f px/s" % top_speed)
-	check(speed_at_wall >= 900.0, "the swing hit the wall at only %.1f px/s" % speed_at_wall)
-	check(furthest <= wall_left + 0.5, "the player went %.2f px into a one-tile wall" % (furthest - wall_left))
-	check(_clear, "the rope or the player went through the wall")
-	check(rope.is_held(), "the player lost the rope at the wall")
+	var key := "links_%d_" % count
+	metric(key + "top_speed_px_s", snappedf(top_speed, 0.1))
+	metric(key + "speed_into_wall_px_s", snappedf(speed_at_wall, 0.1))
+	metric(key + "deepest_into_wall_px", snappedf(furthest - wall_left, 0.01))
+	metric(key + "fastest_after_the_wall_px_s", snappedf(rebound, 0.1))
+	metric(key + "max_link_error_after_the_wall_pct", snappedf(worst_link * 100.0, 0.001))
+	check(top_speed >= 900.0, "%d links: the swing only reached %.1f px/s" % [count, top_speed])
+	check(speed_at_wall >= 900.0, "%d links: the swing hit the wall at only %.1f px/s" % [count, speed_at_wall])
+	check(furthest <= wall_left + 0.5, "%d links: the player went %.2f px into a one-tile wall" % [count, furthest - wall_left])
+	check(rebound < speed_at_wall * 0.5, "%d links: the wall threw the player back at %.1f px/s" % [count, rebound])
+	check(worst_link <= 0.1, "%d links: slamming into the wall stretched a link by %.1f %%" % [count, worst_link * 100.0])
+	check(_clear, "%d links: the rope or the player went through the wall" % count)
+	check(rope.is_held(), "%d links: the player lost the rope at the wall" % count)
+	free_arena()
+
+
+func test_bends_ride_a_moving_layer_and_go_with_its_tiles() -> void:
+	await build_arena(60)
+	await _add_tiles(_block(Vector2i(2, 6), Vector2i(5, 9)))
+	await _hold_still()
+	var hands := _drag(Vector2(0, 354), Vector2(100, 200))
+	if not check(rope.bend_points().size() == 1, "set up: one bend (got %d)" % rope.bend_points().size()):
+		free_arena()
+		return
+	var before := rope.bend_points()[0]
+	var wrapped_before := rope._wrapped
+	_layer.position += Vector2(0.0, 8.0)
+	_hold_at(hands)
+	var bends := rope.bend_points()
+	if check(bends.size() == 1, "the bend stays while its layer moves (got %d)" % bends.size()):
+		check(bends[0].distance_to(before + Vector2(0.0, 8.0)) <= 0.01, "the bend moved with the layer (by %s)" % (bends[0] - before))
+		check(absf(rope._wrapped - anchor_position().distance_to(bends[0])) <= 0.01, "the wrapped length follows the moved bend")
+		check(rope._wrapped > wrapped_before, "the wrapped length grew as the corner moved away")
+	_check_clear()
+	for cell in _layer.get_used_cells():
+		_layer.set_cell(cell, -1)
+	_hold_at(hands)
+	check(rope.bend_points().is_empty(), "the bend goes when its tiles are gone")
+	check(is_zero_approx(rope._wrapped), "nothing stays wrapped")
+	check(_clear, "the held rope passed through the moved block")
 	free_arena()
 
 

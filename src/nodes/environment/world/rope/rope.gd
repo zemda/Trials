@@ -56,6 +56,7 @@ var _bend_windings: Array[int] = []
 var _bend_layers: Array[TileMapLayer] = []
 var _bend_locals: Array[Vector2] = []
 var _wrapped := 0.0
+var _held_was_taut := false
 
 
 func _ready() -> void:
@@ -644,6 +645,9 @@ func _step_long(delta: float) -> void:
 			targets[i] = _along(path, i * segment_spacing) - _origin
 	var grip_to := _grip_position() - _origin if held else Vector2.ZERO
 	var grip_from := _last_grip - _origin if held else Vector2.ZERO
+	if held and not _taut and _held_was_taut:
+		_follow_the_grip((grip_to - grip_from) / _substeps)
+	_held_was_taut = held and _taut
 
 	var positions := PackedVector2Array()
 	positions.resize(chain.size())
@@ -686,6 +690,14 @@ func _step_long(delta: float) -> void:
 		_previous[i] = _origin + _local_previous[i]
 	if held:
 		_last_grip = grip_to + _origin
+
+
+## A held part that goes slack moves on with the grip: a straight run between two fixed ends cannot absorb the swing.
+func _follow_the_grip(grip_step: Vector2) -> void:
+	var free_length := maxf(_free_length(), 0.001)
+	for i in range(1, mini(_held_links(), segment_count) + 1):
+		var share := clampf((i * segment_spacing - _wrapped) / free_length, 0.0, 1.0)
+		_local_previous[i] = _local[i] - grip_step * share
 
 
 func _solve_chain(positions: PackedVector2Array, free: PackedByteArray, rests: PackedFloat32Array) -> void:

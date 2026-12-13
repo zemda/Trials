@@ -84,6 +84,42 @@ func test_long_rope_tail_below_the_hands_holds_together() -> void:
 	free_arena()
 
 
+func test_long_ropes_pump_up_like_short_ones_and_stay_under_the_cap() -> void:
+	for count in [10, 20, 40, 60]:
+		await build_arena(count)
+		await attach_at_bottom()
+		var gravity := rope.swing_gravity(swinger).length()
+		var cap := rope.settings.max_swing_angle
+		var cap_speed := sqrt(2.0 * gravity * rope.max_held_length() * (1.0 - cos(deg_to_rad(cap))))
+		var amplitudes: Array[float] = []
+		var largest := 0.0
+		var last_sign := 0
+		var top_speed := 0.0
+		var reached_at := -1
+		for tick in 900:
+			pump()
+			await physics_frames(1)
+			top_speed = maxf(top_speed, swinger.velocity.length())
+			largest = maxf(largest, absf(hands_angle()))
+			if reached_at < 0 and largest >= cap - 2.0:
+				reached_at = tick
+			var motion_sign := 0 if absf(grip_velocity().x) < TURN_DEADBAND else int(signf(grip_velocity().x))
+			if motion_sign != 0 and motion_sign != last_sign:
+				if last_sign != 0:
+					amplitudes.append(largest)
+					largest = 0.0
+				last_sign = motion_sign
+		stop_pumping()
+		var key := "links_%d_" % count
+		metric(key + "seconds_to_full_swing", snappedf(reached_at / 60.0, 0.01))
+		metric(key + "top_speed_px_s", snappedf(top_speed, 0.1))
+		metric(key + "first_half_swings_deg", ", ".join(amplitudes.slice(0, 4).map(func(a): return "%.1f" % a)))
+		check(amplitudes.size() >= 3 and amplitudes[2] >= cap - 2.0, "%d links: three pumped half swings did not reach the cap: %s" % [count, amplitudes])
+		check(amplitudes.max() <= cap + 2.0, "%d links: pumping went past the cap: %s" % [count, amplitudes])
+		check(top_speed <= cap_speed * 1.02, "%d links: top speed %.1f px/s is over the cap's %.1f px/s" % [count, top_speed, cap_speed])
+	free_arena()
+
+
 func test_link_error_and_cost_at_60_links() -> void:
 	await build_arena(60)
 	rope.process_mode = Node.PROCESS_MODE_DISABLED
