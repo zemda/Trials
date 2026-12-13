@@ -1,0 +1,133 @@
+extends "res://tests/cases/rope_test.gd"
+
+const LONG_COUNTS := [20, 40, 60]
+const LINK_LIMIT := 0.005
+const SETTLE_TICKS := 1800
+
+
+func test_long_free_rope_settles_and_sleeps() -> void:
+	for count in LONG_COUNTS:
+		await build_arena(count)
+		_nudge(4.0)
+		var worst := 0.0
+		var lowest_tail := INF
+		var asleep_at := -1
+		var finite := true
+		for tick in SETTLE_TICKS:
+			await physics_frames(1)
+			worst = maxf(worst, _link_error())
+			var points := rope.point_positions()
+			lowest_tail = minf(lowest_tail, points[-1].y - anchor_position().y)
+			for point in points:
+				finite = finite and point.is_finite()
+			if rope._asleep:
+				asleep_at = tick
+				break
+		var key := "links_%d_" % count
+		metric(key + "max_link_error_pct", snappedf(worst * 100.0, 0.001))
+		metric(key + "highest_tail_below_anchor_px", snappedf(lowest_tail, 0.1))
+		metric(key + "asleep_after_s", snappedf(asleep_at / 60.0, 0.01))
+		check(finite, "%d links: a point became infinite or NaN" % count)
+		check(worst <= LINK_LIMIT, "%d links: a link changed length by %.2f %%" % [count, worst * 100.0])
+		check(lowest_tail > 0.8 * count * rope.segment_spacing, "%d links: a light push threw the tail up to %.1f px below the anchor" % [count, lowest_tail])
+		check(asleep_at >= 0, "%d links: the rope never came to rest" % count)
+	free_arena()
+
+
+func test_long_rope_tail_after_a_jump_off() -> void:
+	await build_arena(60)
+	await attach_at_bottom()
+	for tick in 420:
+		pump()
+		await physics_frames(1)
+	stop_pumping()
+	await press_for_one_frame("jump_off_rope")
+	var lowest_tail := INF
+	var worst := 0.0
+	var asleep_at := -1
+	for tick in SETTLE_TICKS:
+		await physics_frames(1)
+		worst = maxf(worst, _link_error())
+		lowest_tail = minf(lowest_tail, rope.point_positions()[-1].y - anchor_position().y)
+		if rope._asleep:
+			asleep_at = tick
+			break
+	metric("highest_tail_below_anchor_px", snappedf(lowest_tail, 0.1))
+	metric("max_link_error_pct", snappedf(worst * 100.0, 0.001))
+	metric("asleep_after_s", snappedf(asleep_at / 60.0, 0.01))
+	check(lowest_tail > 0.0, "the released tail flew %.1f px above the anchor" % -lowest_tail)
+	check(worst <= LINK_LIMIT, "a link changed length by %.2f %%" % (worst * 100.0))
+	check(asleep_at >= 0, "the released rope never came to rest")
+	free_arena()
+
+
+func test_long_rope_tail_below_the_hands_holds_together() -> void:
+	await build_arena(60)
+	await spawn_player(anchor_position() + Vector2(0.0, 60.0 + Rope.GRIP_HEIGHT))
+	await press_for_one_frame("attach_rope")
+	await physics_frames(2)
+	if not check(rope.is_held(), "the player did not grab near the top"):
+		free_arena()
+		return
+	var worst := 0.0
+	var finite := true
+	for tick in 600:
+		pump()
+		await physics_frames(1)
+		worst = maxf(worst, _link_error())
+		for point in rope.point_positions():
+			finite = finite and point.is_finite()
+	stop_pumping()
+	metric("max_link_error_pct", snappedf(worst * 100.0, 0.001))
+	check(finite, "a point became infinite or NaN")
+	check(worst <= LINK_LIMIT, "a link of the tail changed length by %.2f %%" % (worst * 100.0))
+	free_arena()
+
+
+func test_link_error_and_cost_at_60_links() -> void:
+	await build_arena(60)
+	rope.process_mode = Node.PROCESS_MODE_DISABLED
+	_nudge(4.0)
+	var free_cost := 0
+	var free_worst := 0.0
+	for tick in 300:
+		await physics_frames(1)
+		var start := Time.get_ticks_usec()
+		rope._physics_process(1.0 / 60.0)
+		free_cost += Time.get_ticks_usec() - start
+		free_worst = maxf(free_worst, _link_error())
+	rope.process_mode = Node.PROCESS_MODE_INHERIT
+	await build_arena(60)
+	await attach_at_bottom()
+	var held_worst := 0.0
+	for tick in 300:
+		pump()
+		await physics_frames(1)
+		held_worst = maxf(held_worst, _link_error())
+	stop_pumping()
+	var usec := float(free_cost) / 300.0
+	metric("free_usec_per_tick", snappedf(usec, 0.1))
+	metric("free_max_link_error_pct", snappedf(free_worst * 100.0, 0.001))
+	metric("held_max_link_error_pct", snappedf(held_worst * 100.0, 0.001))
+	check(free_worst <= LINK_LIMIT, "a free link changed length by %.2f %%" % (free_worst * 100.0))
+	check(held_worst <= LINK_LIMIT, "a held rope link changed length by %.2f %%" % (held_worst * 100.0))
+	check(usec < 2000.0, "a free 60-link rope costs %.0f us per tick" % usec)
+	free_arena()
+
+
+func _nudge(bottom_speed_per_tick: float) -> void:
+	rope._asleep = false
+	rope._still_frames = 0
+	for i in rope._local_previous.size():
+		rope._local_previous[i] -= Vector2(bottom_speed_per_tick, 0.0) * float(i) / rope.segment_count / rope._substeps
+
+
+func _link_error() -> float:
+	var worst := rope.max_link_error()
+	var points := rope.point_positions()
+	var held_link := int(floor(rope.held_length() / rope.segment_spacing)) if rope.is_held() else -1
+	for i in points.size() - 1:
+		if i == held_link:
+			continue
+		worst = maxf(worst, absf(points[i].distance_to(points[i + 1]) - rope.segment_spacing) / rope.segment_spacing)
+	return worst

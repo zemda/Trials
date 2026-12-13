@@ -7,13 +7,9 @@ extends Node2D
 @onready var hook_target_ray: RayCast2D = $TargetRay
 
 const MAX_BEND_CHANGES_PER_FRAME := 8
-const MAX_EDGE_WALK := 64
 const MAX_CHAIN_LENGTH := 6
-const PARTIAL_PENALTY := 100000.0
-const CORNER_PUSH := 1.5
 ## Hits closer than this to a ray end are the ray's own surface, not an obstruction.
 const HOOK_SURFACE_REACH := 12.0
-const MIN_WRAP_DISTANCE := 1.0
 
 var _bends: Array[Vector2] = []
 var _bend_windings: Array[int] = []
@@ -138,12 +134,12 @@ func _try_wrap() -> bool:
 		if hit.is_empty():
 			break
 		var hit_point: Vector2 = hit.position
-		if hit_point.distance_to(target) < MIN_WRAP_DISTANCE or hit_point.distance_to(from) < MIN_WRAP_DISTANCE:
+		if hit_point.distance_to(target) < TileCorners.MIN_WRAP_DISTANCE or hit_point.distance_to(from) < TileCorners.MIN_WRAP_DISTANCE:
 			break
 		var collider: Object = hit.collider
 		if not (collider is Node and (collider as Node).is_in_group("Wrappable")):
 			break
-		var corner := hit_point + (hit.normal as Vector2) * CORNER_PUSH
+		var corner := hit_point + (hit.normal as Vector2) * TileCorners.CORNER_PUSH
 		if collider is TileMapLayer:
 			var found := _find_tile_corner(collider as TileMapLayer, hit, from, target)
 			if not found.is_empty():
@@ -165,104 +161,15 @@ func _try_wrap() -> bool:
 
 
 func _cast(from: Vector2, to: Vector2) -> Dictionary:
-	var query := PhysicsRayQueryParameters2D.create(from, to, hook_target_ray.collision_mask)
-	return get_world_2d().direct_space_state.intersect_ray(query)
+	return TileCorners.cast(get_world_2d().direct_space_state, hook_target_ray.collision_mask, from, to)
 
 
 func _segment_blocked(from: Vector2, to: Vector2) -> bool:
-	var hit := _cast(from, to)
-	if hit.is_empty():
-		return false
-	return (hit.position as Vector2).distance_to(to) >= MIN_WRAP_DISTANCE and (hit.position as Vector2).distance_to(from) >= MIN_WRAP_DISTANCE
+	return TileCorners.segment_blocked(get_world_2d().direct_space_state, hook_target_ray.collision_mask, from, to)
 
 
 func _find_tile_corner(layer: TileMapLayer, hit: Dictionary, from: Vector2, to: Vector2) -> Dictionary:
-	var hit_point: Vector2 = hit.position
-	var normal: Vector2 = hit.normal
-	var cell := layer.local_to_map(layer.to_local(hit_point - normal))
-	if layer.get_cell_source_id(cell) == -1:
-		return {}
-
-	var candidates := {}
-	for corner in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
-		var vertex: Vector2i = cell + corner
-		_collect_corners(layer, vertex, candidates)
-
-	var best := {}
-	var best_score := INF
-	for vertex in candidates:
-		var corner_pos := _vertex_position(layer, vertex, candidates[vertex])
-		if corner_pos.distance_to(from) < 1.0 or corner_pos.distance_to(to) < 1.0:
-			continue
-		if _segment_blocked(from, corner_pos):
-			continue
-		var score := from.distance_to(corner_pos) + corner_pos.distance_to(to)
-		if _segment_blocked(corner_pos, to):
-			score += PARTIAL_PENALTY
-		if score < best_score:
-			best_score = score
-			best = {"position": corner_pos}
-	return best
-
-
-func _collect_corners(layer: TileMapLayer, vertex: Vector2i, candidates: Dictionary) -> void:
-	var solid_count := _solid_around(layer, vertex)
-	if solid_count == 1:
-		candidates[vertex] = _outward_direction(layer, vertex)
-		return
-	if solid_count != 2:
-		return
-	var axis := _face_axis(layer, vertex)
-	if axis == Vector2i.ZERO:
-		return
-	for direction in [axis, -axis]:
-		var walker: Vector2i = vertex
-		for step in MAX_EDGE_WALK:
-			walker += direction
-			var count := _solid_around(layer, walker)
-			if count == 1:
-				candidates[walker] = _outward_direction(layer, walker)
-				break
-			if count != 2 or _face_axis(layer, walker) != axis:
-				break
-
-
-func _is_solid(layer: TileMapLayer, cell: Vector2i) -> bool:
-	return layer.get_cell_source_id(cell) != -1
-
-
-func _solid_around(layer: TileMapLayer, vertex: Vector2i) -> int:
-	var count := 0
-	for offset in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
-		if _is_solid(layer, vertex + offset):
-			count += 1
-	return count
-
-
-func _face_axis(layer: TileMapLayer, vertex: Vector2i) -> Vector2i:
-	var top_left := _is_solid(layer, vertex + Vector2i(-1, -1))
-	var top_right := _is_solid(layer, vertex + Vector2i(0, -1))
-	var bottom_left := _is_solid(layer, vertex + Vector2i(-1, 0))
-	var bottom_right := _is_solid(layer, vertex)
-	if top_left == top_right and bottom_left == bottom_right:
-		return Vector2i(1, 0)
-	if top_left == bottom_left and top_right == bottom_right:
-		return Vector2i(0, 1)
-	return Vector2i.ZERO
-
-
-func _outward_direction(layer: TileMapLayer, vertex: Vector2i) -> Vector2i:
-	for offset in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
-		if _is_solid(layer, vertex + offset):
-			return -offset * 2 - Vector2i(1, 1)
-	return Vector2i.ZERO
-
-
-func _vertex_position(layer: TileMapLayer, vertex: Vector2i, outward: Vector2i) -> Vector2:
-	var half := Vector2(layer.tile_set.tile_size) * 0.5
-	var local := layer.map_to_local(vertex) - half
-	var push := Vector2(outward).normalized() * CORNER_PUSH
-	return layer.to_global(local) + layer.global_transform.basis_xform(push)
+	return TileCorners.find(get_world_2d().direct_space_state, hook_target_ray.collision_mask, layer, hit, from, to)
 
 
 func apply_grapple_physics(delta: float) -> void:
