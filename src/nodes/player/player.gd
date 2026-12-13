@@ -58,7 +58,7 @@ func knockback(direction: Vector2, force: float = _knockback_force, should_push_
 		knockback_dir = knockback_dir.normalized()
 	
 	_knockback_velocity = knockback_dir * force
-	var knockback_tween = create_tween()
+	var knockback_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	knockback_tween.tween_property(self, "_knockback_velocity", Vector2.ZERO, 0.2)
 	knockback_tween.tween_callback(func(): _is_in_knockback = false)
 

@@ -58,7 +58,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		_is_teleporting = true
 		GameManager.disable_player_input()
+		_let_go(body)
 		_process_teleport(body)
+
+
+func _let_go(player: Player) -> void:
+	player.get_node("GrapplingHook").cleanup_current_hook()
+	if player.fsm.current_state.state_name == &"SWINGING":
+		player.fsm.change_state_to(player.fsm.states["JUMP"])
 
 
 func _process_teleport(player: Player) -> void:

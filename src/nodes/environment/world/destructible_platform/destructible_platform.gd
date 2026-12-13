@@ -76,7 +76,7 @@ func _on_body_entered(body: Node2D) -> void:
 		var first_coords = _tile_instances[first_tile_idx]
 		_create_warning_particles(first_coords)
 		
-		var timer = get_tree().create_timer(destruction_time)
+		var timer = get_tree().create_timer(destruction_time, false, true)
 		timer.timeout.connect(_start_destruction)
 
 
@@ -104,7 +104,7 @@ func _create_warning_particles(coords: Vector2i) -> void:
 	particles.global_position = particle_pos + Vector2(8, 0)
 	get_parent().add_child(particles)
 	
-	var timer = get_tree().create_timer(destruction_time)
+	var timer = get_tree().create_timer(destruction_time, false, true)
 	var particles_ref = weakref(particles)
 	timer.timeout.connect(func(): 
 		var p = particles_ref.get_ref()
@@ -124,7 +124,7 @@ func _start_destruction() -> void:
 		var tile_idx = tile_indexes[idx]
 		var coords = _tile_instances[tile_idx]
 		
-		var delay_timer = get_tree().create_timer(idx * tile_fall_delay)
+		var delay_timer = get_tree().create_timer(idx * tile_fall_delay, false, true)
 		delay_timer.timeout.connect(func(): _destroy_tile(tile_layer, coords, tile_idx))
 
 
