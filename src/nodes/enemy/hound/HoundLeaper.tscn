@@ -1,0 +1,129 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/enemy/hound/Hound.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_torso.svg" id="2_leaper_torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_tail.svg" id="3_leaper_tail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_head.svg" id="4_leaper_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_jaw.svg" id="5_leaper_jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_ear.svg" id="6_leaper_ear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_ear_inner.svg" id="7_leaper_ear_inner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_thigh_hind.svg" id="8_leaper_thigh_hind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_thigh_front.svg" id="9_leaper_thigh_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_shin_hind.svg" id="10_leaper_shin_hind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/leaper_shin_front.svg" id="11_leaper_shin_front"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_houndleaper"]
+radius = 7.0
+
+[node name="HoundLeaper" instance=ExtResource("1_base")]
+move_speed = 140.0
+jump_speed = 470.0
+accent = Color(0.78, 0.5, 1, 1)
+
+[node name="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_houndleaper")
+
+[node name="Rig" parent="."]
+reach = 4.0
+step_height = 4.0
+bob = 2.5
+rock = 0.12
+bound = true
+
+[node name="Body" parent="Rig"]
+position = Vector2(0, -6)
+
+[node name="Tail" parent="Rig/Body"]
+position = Vector2(-7, -1)
+rotation = 0.0
+texture = ExtResource("3_leaper_tail")
+offset = Vector2(-4, -2)
+
+[node name="Torso" parent="Rig/Body"]
+texture = ExtResource("2_leaper_torso")
+offset = Vector2(-8, -4)
+
+[node name="Neck" parent="Rig/Body"]
+position = Vector2(6, -3)
+
+[node name="Head" parent="Rig/Body/Neck"]
+texture = ExtResource("4_leaper_head")
+offset = Vector2(-1, -4)
+
+[node name="Jaw" parent="Rig/Body/Neck/Head"]
+position = Vector2(3, 1)
+texture = ExtResource("5_leaper_jaw")
+
+[node name="Ear" parent="Rig/Body/Neck/Head"]
+position = Vector2(1, -4)
+rotation = -0.2
+texture = ExtResource("6_leaper_ear")
+offset = Vector2(-1, -7)
+
+[node name="Eye" parent="Rig/Body/Neck/Head"]
+position = Vector2(3, -2)
+
+[node name="Glow" parent="Rig/Body/Neck/Head"]
+position = Vector2(4, -1.5)
+
+[node name="Hip" parent="Rig/Body"]
+position = Vector2(-5, 2)
+
+[node name="Shoulder" parent="Rig/Body"]
+position = Vector2(5, 3)
+
+[node name="NearHind" parent="Rig"]
+z_index = 1
+
+[node name="FarHind" parent="Rig"]
+texture = ExtResource("8_leaper_thigh_hind")
+offset = Vector2(-3, -1)
+
+[node name="Shin" parent="Rig/FarHind"]
+position = Vector2(0, 5)
+texture = ExtResource("10_leaper_shin_hind")
+offset = Vector2(-1, 0)
+
+[node name="Paw" parent="Rig/FarHind/Shin"]
+position = Vector2(0, 7)
+
+[node name="FarFront" parent="Rig"]
+texture = ExtResource("9_leaper_thigh_front")
+offset = Vector2(-1, 0)
+
+[node name="Shin" parent="Rig/FarFront"]
+position = Vector2(0, 4)
+texture = ExtResource("11_leaper_shin_front")
+offset = Vector2(-1, 0)
+
+[node name="Paw" parent="Rig/FarFront/Shin"]
+position = Vector2(0, 7)
+
+[node name="NearHind" parent="Rig"]
+texture = ExtResource("8_leaper_thigh_hind")
+offset = Vector2(-3, -1)
+
+[node name="Shin" parent="Rig/NearHind"]
+position = Vector2(0, 5)
+texture = ExtResource("10_leaper_shin_hind")
+offset = Vector2(-1, 0)
+
+[node name="Paw" parent="Rig/NearHind/Shin"]
+position = Vector2(0, 7)
+
+[node name="NearFront" parent="Rig"]
+texture = ExtResource("9_leaper_thigh_front")
+offset = Vector2(-1, 0)
+
+[node name="Shin" parent="Rig/NearFront"]
+position = Vector2(0, 4)
+texture = ExtResource("11_leaper_shin_front")
+offset = Vector2(-1, 0)
+
+[node name="Paw" parent="Rig/NearFront/Shin"]
+position = Vector2(0, 7)
+
+[node name="AccentEarInner" type="Sprite2D" parent="Rig/Body/Neck/Head/Ear"]
+position = Vector2(0, -6)
+texture = ExtResource("7_leaper_ear_inner")
+centered = false

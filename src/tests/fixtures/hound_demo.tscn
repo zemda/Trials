@@ -1,0 +1,85 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://tests/fixtures/hound_demo.gd" id="1_00vut"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_u24ni"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_b52bd"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="4_0dygt"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="5_jflsy"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_dd8x7"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="7_3qds4"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/hound/Hound.tscn" id="20_hound"]
+
+[node name="HoundDemo" type="Node2D" unique_id=518562986 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_00vut")
+camera_limit_left = -32.0
+camera_limit_right = 672.0
+camera_limit_top = -224.0
+level_name = "Hound Demo"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 200.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=973952631]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1928029409 instance=ExtResource("2_u24ni")]
+
+[node name="Background" parent="." unique_id=637072010 instance=ExtResource("3_b52bd")]
+z_index = -5
+offset_left = -832.0
+offset_top = -824.0
+offset_right = 1472.0
+offset_bottom = 600.0
+
+[node name="DebugUi" parent="." unique_id=296301336 instance=ExtResource("4_0dygt")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=794536854]
+position = Vector2(328, -88)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=766786918 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("5_jflsy")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=1440393731]
+
+[node name="base" parent="Map" unique_id=1470259649 groups=["Wrappable"] instance=ExtResource("6_dd8x7")]
+tile_map_data = PackedByteArray("AAApAP//AQACAAIAAAAoAP//AQABAAIAAAAnAP//AQABAAIAAAAmAP//AQABAAIAAAAlAP//AQABAAIAAAAkAP//AQABAAIAAAAjAP//AQABAAIAAAAiAP//AQABAAIAAAAhAP//AQABAAIAAAAgAP//AQABAAIAAAAfAP//AQABAAIAAAAeAP//AQABAAIAAAAdAP//AQABAAIAAAAcAP//AQABAAIAAAAbAP//AQABAAIAAAAaAP//AQABAAIAAAAZAP//AQABAAIAAAAYAP//AQABAAIAAAAXAP//AQABAAIAAAAWAP//AQABAAIAAAAVAP//AQABAAIAAAAUAP//AQABAAIAAAATAP//AQABAAIAAAASAP//AQABAAIAAAARAP//AQABAAIAAAAQAP//AQABAAIAAAAPAP//AQABAAIAAAAOAP//AQABAAIAAAANAP//AQABAAIAAAAMAP//AQABAAIAAAALAP//AQABAAIAAAAKAP//AQABAAIAAAAJAP//AQABAAIAAAAIAP//AQABAAIAAAAHAP//AQABAAIAAAAGAP//AQABAAIAAAAFAP//AQABAAIAAAAEAP//AQABAAIAAAADAP//AQABAAIAAAACAP//AQABAAIAAAABAP//AQABAAIAAAAAAP//AQABAAIAAAD/////AQABAAIAAAD+////AQAAAAIAAAApAP7/AQAHAAIAAAAoAP7/AQABAAAAAAAnAP7/AQABAAAAAAAmAP7/AQABAAAAAAAlAP7/AQABAAAAAAAkAP7/AQABAAAAAAAjAP7/AQABAAAAAAAiAP7/AQABAAAAAAAhAP7/AQABAAAAAAAgAP7/AQABAAAAAAAfAP7/AQABAAAAAAAeAP7/AQABAAAAAAAdAP7/AQABAAAAAAAcAP7/AQABAAAAAAAbAP7/AQABAAAAAAAaAP7/AQABAAAAAAAZAP7/AQABAAAAAAAYAP7/AQABAAAAAAAXAP7/AQABAAAAAAAWAP7/AQABAAAAAAAVAP7/AQABAAAAAAAUAP7/AQABAAAAAAATAP7/AQABAAAAAAASAP7/AQABAAAAAAARAP7/AQABAAAAAAAQAP7/AQABAAAAAAAPAP7/AQABAAAAAAAOAP7/AQABAAAAAAANAP7/AQABAAAAAAAMAP7/AQABAAAAAAALAP7/AQABAAAAAAAKAP7/AQABAAAAAAAJAP7/AQABAAAAAAAIAP7/AQABAAAAAAAHAP7/AQABAAAAAAAGAP7/AQABAAAAAAAFAP7/AQABAAAAAAAEAP7/AQABAAAAAAADAP7/AQABAAAAAAACAP7/AQABAAAAAAABAP7/AQABAAAAAAAAAP7/AQABAAAAAAD///7/AQABAAAAAAD+//7/AQAEAAIAAAApAP3/AQADAAEAAAD+//3/AQADAAEAAAApAPz/AQADAAEAAAD+//z/AQADAAEAAAApAPv/AQADAAEAAAAcAPv/AQACAAMAAAAbAPv/AQABAAMAAAAaAPv/AQABAAMAAAAZAPv/AQABAAMAAAAYAPv/AQABAAMAAAAXAPv/AQABAAMAAAAWAPv/AQABAAMAAAAVAPv/AQABAAMAAAAUAPv/AQABAAMAAAATAPv/AQABAAMAAAASAPv/AQABAAMAAAARAPv/AQABAAMAAAAQAPv/AQABAAMAAAAPAPv/AQABAAMAAAAOAPv/AQABAAMAAAANAPv/AQABAAMAAAAMAPv/AQABAAMAAAALAPv/AQAAAAMAAAD+//v/AQADAAEAAAApAPr/AQADAAEAAAD+//r/AQADAAEAAAApAPn/AQADAAEAAAD+//n/AQADAAEAAAApAPj/AQADAAEAAAD+//j/AQADAAEAAAApAPf/AQADAAEAAAD+//f/AQADAAEAAAApAPb/AQADAAEAAAD+//b/AQADAAEAAAApAPX/AQADAAEAAAD+//X/AQADAAEAAAApAPT/AQADAAEAAAD+//T/AQADAAEAAAApAPP/AQADAAEAAAD+//P/AQADAAEAAAApAPL/AQAHAAAAAAAoAPL/AQABAAMAAAAnAPL/AQABAAMAAAAmAPL/AQABAAMAAAAlAPL/AQABAAMAAAAkAPL/AQABAAMAAAAjAPL/AQABAAMAAAAiAPL/AQABAAMAAAAhAPL/AQABAAMAAAAgAPL/AQABAAMAAAAfAPL/AQABAAMAAAAeAPL/AQABAAMAAAAdAPL/AQABAAMAAAAcAPL/AQABAAMAAAAbAPL/AQABAAMAAAAaAPL/AQABAAMAAAAZAPL/AQABAAMAAAAYAPL/AQABAAMAAAAXAPL/AQABAAMAAAAWAPL/AQABAAMAAAAVAPL/AQABAAMAAAAUAPL/AQABAAMAAAATAPL/AQABAAMAAAASAPL/AQABAAMAAAARAPL/AQABAAMAAAAQAPL/AQABAAMAAAAPAPL/AQABAAMAAAAOAPL/AQABAAMAAAANAPL/AQABAAMAAAAMAPL/AQABAAMAAAALAPL/AQABAAMAAAAKAPL/AQABAAMAAAAJAPL/AQABAAMAAAAIAPL/AQABAAMAAAAHAPL/AQABAAMAAAAGAPL/AQABAAMAAAAFAPL/AQABAAMAAAAEAPL/AQABAAMAAAADAPL/AQABAAMAAAACAPL/AQABAAMAAAABAPL/AQABAAMAAAAAAPL/AQABAAMAAAD///L/AQABAAMAAAD+//L/AQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=1558090821]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=1771220781]
+
+[node name="SolidChains" type="Node" parent="." unique_id=179580788]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=1974728982]
+
+[node name="Ropes" type="Node" parent="." unique_id=669463023]
+
+[node name="Enemies" type="Node" parent="." unique_id=957961158]
+
+[node name="Hound" parent="Enemies" instance=ExtResource("20_hound")]
+position = Vector2(8, -39)
+pack = &"demo"
+
+[node name="Hound2" parent="Enemies" instance=ExtResource("20_hound")]
+position = Vector2(40, -39)
+pack = &"demo"
+
+[node name="Hound3" parent="Enemies" instance=ExtResource("20_hound")]
+position = Vector2(72, -39)
+pack = &"demo"
+
+[node name="Spikes" type="Node" parent="." unique_id=2142988517]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1436063827]
+
+[node name="Teleports" type="Node" parent="." unique_id=1624411684]
+
+[node name="Platforms" type="Node" parent="." unique_id=2049882750]
+
+[node name="LevelDoneArea" parent="." unique_id=1609714311 instance=ExtResource("7_3qds4")]
+position = Vector2(616, -40)
+is_final_level = true
+scale_factor = 0.3
+
+[node name="CameraSpot" type="Marker2D" parent="."]
+position = Vector2(320, -104)

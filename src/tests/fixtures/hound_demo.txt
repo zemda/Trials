@@ -1,0 +1,22 @@
+; Hound demo: a pack sleeps on the left; the player waits on the raised platform.
+; The lead jumps onto the near end, the flankers run underneath and come up at the far end.
+name: Hound Demo
+next: final
+origin: -2,-14
+respawn_height: 200
+
+map:
+############################################
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                     S                    #
+#            ##################            #
+#                                          #
+#                                       F  #
+############################################
+############################################
