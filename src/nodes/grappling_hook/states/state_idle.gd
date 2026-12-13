@@ -13,7 +13,7 @@ func update(_delta: float) -> void:
 			_shoot_grapple()
 	else:
 		if _was_button_held:
-			if not host.is_hooked():
+			if not host.is_hooked() or not host.get_parent().can_grapple():
 				host.cleanup_current_hook()
 
 

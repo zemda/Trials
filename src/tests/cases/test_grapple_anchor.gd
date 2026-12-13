@@ -24,7 +24,7 @@ func _shoot_one_long_frame(level: Node) -> Area2D:
 	var anchor: Area2D = ANCHOR_SCENE.instantiate()
 	level.add_child(anchor)
 	anchor.shoot(ORIGIN, ORIGIN + Vector2(300.0, 0.0))
-	anchor._process(0.1)
+	anchor._physics_process(0.1)
 	return anchor
 
 
@@ -50,7 +50,7 @@ func test_anchor_hooks_a_thin_hookable_surface_on_a_long_frame() -> void:
 	level.add_child(anchor)
 	anchor.hit_hookable.connect(func(hit_position: Vector2, _collider: Object) -> void: hits.append(hit_position))
 	anchor.shoot(ORIGIN, ORIGIN + Vector2(300.0, 0.0))
-	anchor._process(0.1)
+	anchor._physics_process(0.1)
 
 	check(hits.size() == 1, "the surface was hooked (hits: %d)" % hits.size())
 	if hits.size() == 1:

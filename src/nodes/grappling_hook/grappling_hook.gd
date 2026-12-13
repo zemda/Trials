@@ -25,6 +25,7 @@ var _rope_visible: bool = false
 var _rope_color: Color = Color(0.9, 0.9, 0.9)
 var _rope_width: float = 4.0
 var _origin_before_tick := Vector2.ZERO
+var _swing_kick_blocked := false
 
 
 func _ready() -> void:
@@ -173,13 +174,15 @@ func _find_tile_corner(layer: TileMapLayer, hit: Dictionary, from: Vector2, to: 
 
 
 func apply_grapple_physics(delta: float) -> void:
-	# claude help slop
 	const DESIRED_RADIAL_SPEED = 400
 	const RADIAL_ACCEL_FACTOR = 0.9
 	const INITIAL_SWING_SPEED = 100
 	const SWING_FORCE_MULTIPLIER = 70
 	const MAX_VELOCITY = Vector2(200, 200)
 
+	if not is_instance_valid(_current_anchor):
+		cleanup_current_hook()
+		return
 	var to_center = _anchor - _parent.global_position
 	var distance = to_center.length()
 	if distance < 1:
@@ -190,8 +193,12 @@ func apply_grapple_physics(delta: float) -> void:
 	var radial_vel = _parent.velocity.dot(dir)
 	var tangential_vel = _parent.velocity - dir * radial_vel
 
-	if tangential_vel == Vector2.ZERO:
+	var kicked := false
+	if tangential_vel != Vector2.ZERO:
+		_swing_kick_blocked = false
+	elif not _swing_kick_blocked:
 		tangential_vel = Vector2(dir.x, -dir.y) * INITIAL_SWING_SPEED
+		kicked = true
 	var input_axis = Input.get_axis("move_left", "move_right")
 	if input_axis == 0:
 		input_axis = sign(dir.x)
@@ -199,7 +206,11 @@ func apply_grapple_physics(delta: float) -> void:
 	var radial_accel = (DESIRED_RADIAL_SPEED - radial_vel) * RADIAL_ACCEL_FACTOR * delta
 	_parent.velocity = dir * radial_vel + tangential_vel + dir * radial_accel
 	_parent.velocity = _parent.velocity.clamp(-MAX_VELOCITY,MAX_VELOCITY)
+	var position_before: Vector2 = _parent.global_position
 	_parent.move_and_slide()
+	if kicked:
+		# A kick that terrain stops would repeat every tick; let the pull alone move the player instead.
+		_swing_kick_blocked = _parent.global_position.distance_to(position_before) < INITIAL_SWING_SPEED * delta * 0.1
 
 
 func create_hook(start_pos: Vector2, target_pos: Vector2) -> void:	
@@ -263,6 +274,7 @@ func cleanup_current_hook() -> void:
 	_bend_windings.clear()
 	_hook_offset = Vector2.ZERO
 	_anchor = null
+	_swing_kick_blocked = false
 	hooked = false
 
 

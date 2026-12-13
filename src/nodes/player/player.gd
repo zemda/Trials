@@ -208,7 +208,7 @@ func wants_to_grab_rope() -> bool:
 
 
 func can_grapple() -> bool:
-	return not fsm.current_state.name == "state_swinging"
+	return not is_dead and fsm.current_state.state_name != &"SWINGING"
 
 
 func _on_hazard_detector_area_entered(_area: Area2D) -> void:

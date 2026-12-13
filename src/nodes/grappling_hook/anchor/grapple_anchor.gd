@@ -15,26 +15,31 @@ var _is_fading := false
 
 
 func _ready() -> void:
-	set_process(false)
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	set_physics_process(false)
+	# Flies before the player each tick, so the hook lands on the tick it did when it flew in _process at 60 fps.
+	process_physics_priority = -1
 	add_to_group("grapple_anchor")
 
 
 func shoot(start_pos: Vector2, target_pos: Vector2) -> void:
 	global_position = start_pos
+	reset_physics_interpolation()
 	_target_position = target_pos
 	_direction = (target_pos - start_pos).normalized()
 	_distance_traveled = 0.0
 	_is_hooked = false
 	_is_fading = false
-	set_process(true)
+	set_physics_process(true)
 	visible = true
+	var level := get_tree().current_scene
+	if level and not level.tree_exiting.is_connected(queue_free):
+		level.tree_exiting.connect(queue_free)
 	
 	var tween = create_tween().set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "scale", Vector2(3.0, 3.0), 0.4).from(Vector2(1.0, 1.0))
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _is_hooked or _is_fading:
 		return
 		
@@ -59,7 +64,7 @@ func _process(delta: float) -> void:
 	
 	if result:
 		global_position = result.position
-		set_process(false)
+		set_physics_process(false)
 		if result.collider.is_in_group("Hookable"):
 			_is_hooked = true
 			hit_hookable.emit(result.position, result.collider)
@@ -72,7 +77,7 @@ func _on_failed() -> void:
 		return
 		
 	_is_fading = true
-	set_process(false)
+	set_physics_process(false)
 	
 	var tween = create_tween().set_ease(Tween.EASE_IN)
 	tween.tween_property(sprite, "scale", Vector2.ZERO, 0.2)
