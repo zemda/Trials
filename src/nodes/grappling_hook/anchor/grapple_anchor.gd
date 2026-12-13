@@ -16,7 +16,7 @@ var _is_fading := false
 
 func _ready() -> void:
 	set_physics_process(false)
-	# Flies before the player each tick, so the hook lands on the tick it did when it flew in _process at 60 fps.
+	# Flies before the player each tick.
 	process_physics_priority = -1
 	add_to_group("grapple_anchor")
 
