@@ -1,0 +1,34 @@
+; Demo of the spider: a cave room it circles from the inside, a floating block it walks around,
+; an L-shaped block, a floor patrol that turns before spikes and an overhang it drops from.
+; Built with tests/tools/build_level.tscn; the spiders are added to the built scene by hand.
+name: Spider Demo
+next: final
+origin: -2,-26
+respawn_height: 400
+
+map:
+################################################################
+#                                                              #
+#  ###############                                             #
+#  #             #                                             #
+#  #             #         #######                             #
+#  #             #         #######                             #
+#  #             #                                             #
+#  #             #                                             #
+#  ###############                                             #
+#                                                              #
+#                                                              #
+#                                                              #
+#                                                              #
+#                                                              #
+#        ####                             ##############       #
+#        ####                             ##############       #
+#        ##                               ##############       #
+#        ##                                                    #
+#                                                              #
+#                                                              #
+#                                                              #
+#                                                              #
+#  S                      ^^^^                            F    #
+################################################################
+################################################################

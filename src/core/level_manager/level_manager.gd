@@ -141,8 +141,10 @@ func _store_initial_level_state() -> void:
 					data["should_wander"] = node.should_wander
 					data["fuse_time"] = node.fuse_time
 					data["blast_radius"] = node.blast_radius
-			if node is Wisp or node is CrackedBlock:
+			if node is Wisp or node is CrackedBlock or node is Spider:
 				data["exports"] = _exported_values(node)
+			if node is Spider:
+				data["position"] = node.home
 			_original_nodes_data.append(data)
 
 
@@ -218,7 +220,7 @@ func _recreate_nodes() -> void:
 							instance.should_wander = data["should_wander"]
 							instance.fuse_time = data["fuse_time"]
 							instance.blast_radius = data["blast_radius"]
-					elif instance is Wisp or instance is CrackedBlock:
+					elif instance is Wisp or instance is CrackedBlock or instance is Spider:
 						for property in data["exports"]:
 							instance.set(property, data["exports"][property])
 					var parent = get_node_or_null(data["parent_path"])

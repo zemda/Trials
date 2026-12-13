@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://nodes/enemy/spider/spider.gd" id="1_spider"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/spider_visual.gd" id="2_visual"]
+
+[node name="Spider" type="Node2D" groups=["storable"]]
+script = ExtResource("1_spider")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visual")
