@@ -7,6 +7,8 @@ const SYMBOLS := {
 	"checkpoint": "C", "leveldonearea": "F", "teleportarea": "T",
 	"wisp": "W", "rope": "R", "chain": "c", "seesaw": "w", "hookpoint": "H", "destructibleplatform": "d",
 	"movingplatform": "m", "lurker": "L", "assassin": "A", "spitter": "P", "crackedblock": "B", "spring": "J",
+	"stalactite": "v", "crusher": "K", "pendulum": "O", "rail_saw": "*", "spider": "X", "hound": "D",
+	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g",
 }
 
 
@@ -18,6 +20,8 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 	var symbol := symbol_for(node, level)
 	if symbol != "":
 		var cell := to_cell(xform.origin)
+		if symbol == "K":
+			cell = to_cell(xform.origin - Vector2(node.get("size")) * TILE / 2.0)
 		if grid.get(cell, " ") != "#":
 			grid[cell] = symbol
 		if symbol != "^":
@@ -54,7 +58,8 @@ static func symbol_for(node: Node, level: Node) -> String:
 static func details(node: Node) -> String:
 	var parts: PackedStringArray = []
 	for property in ["segment_count", "platform_length", "x_scale", "is_one_time_use", "can_stop_lurking",
-			"should_wander", "loop", "destruction_time"]:
+			"should_wander", "loop", "destruction_time", "launch_speed", "pack", "patrol_distance", "lethal",
+			"size", "mode", "length", "phase", "speed", "start_height", "stop_height"]:
 		if property in node:
 			parts.append("%s=%s" % [property, node.get(property)])
 	return "" if parts.is_empty() else "  " + " ".join(parts)

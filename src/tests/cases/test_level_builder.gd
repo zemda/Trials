@@ -143,6 +143,65 @@ func test_sample_has_a_spring_and_cracked_blocks() -> void:
 	level.free()
 
 
+func test_sample_has_traps_a_spider_a_hound_and_the_tide() -> void:
+	_read_rows()
+	var level := _built_sample()
+	var traps := level.get_node("Traps").get_children()
+	var stalactite: Node2D = traps.filter(func(n: Node) -> bool: return n is Stalactite)[0]
+	var cell := _cells_of("v")[0]
+	check(stalactite.position.is_equal_approx(Vector2(cell.x * 16.0 + 8.0, cell.y * 16.0)), "stalactite hangs from the top edge centre of its cell (%s)" % stalactite.position)
+	check(is_equal_approx(stalactite.trigger_depth, 100.0), "stalactite trigger_depth=100")
+
+	var crusher: Node2D = traps.filter(func(n: Node) -> bool: return n is Crusher)[0]
+	cell = _cells_of("K")[0]
+	check(crusher.position.is_equal_approx(Vector2(cell * 16) + Vector2(16.0, 16.0)), "a 2x2 crusher is centred on the block whose top-left is its cell (%s)" % crusher.position)
+	check(is_equal_approx(crusher.max_travel, 96.0), "crusher max_travel=96")
+
+	var pendulum: Node2D = traps.filter(func(n: Node) -> bool: return n is Pendulum)[0]
+	cell = _cells_of("O")[0]
+	check(pendulum.position.is_equal_approx(Vector2(cell.x * 16.0 + 8.0, cell.y * 16.0)), "pendulum pivots at the top edge centre of its cell")
+	check(is_equal_approx(pendulum.length, 48.0) and is_equal_approx(pendulum.max_angle, 45.0), "pendulum length and max_angle")
+
+	var saw: Node2D = traps.filter(func(n: Node) -> bool: return n is RailSaw)[0]
+	check(saw.points == PackedVector2Array([Vector2.ZERO, Vector2(80.0, 0.0)]), "rail saw path=55,-20 runs 5 cells right of its cell (%s)" % saw.points)
+	check(is_equal_approx(saw.speed, 80.0), "rail saw speed=80")
+
+	var enemies := level.get_node("Enemies").get_children()
+	var spider: Node2D = enemies.filter(func(n: Node) -> bool: return n is Spider)[0]
+	cell = _cells_of("X")[0]
+	check(spider.position.is_equal_approx(Vector2(cell * 16) + Vector2(8.0, 8.0)), "spider sits at its cell centre")
+	check(spider.lethal and is_equal_approx(spider.patrol_distance, 32.0), "spider lethal=true patrol_distance=32")
+
+	var hound: Node2D = enemies.filter(func(n: Node) -> bool: return n is Hound)[0]
+	cell = _cells_of("D")[0]
+	check(hound.scene_file_path.ends_with("HoundRunner.tscn"), "preset=runner picks the runner (%s)" % hound.scene_file_path)
+	check(hound.pack == &"alpha" and is_equal_approx(hound.wake_range, 0.0), "hound pack=alpha wake_range=0")
+	check_near(hound.position.y, (cell.y + 1) * 16.0 - 7.0, 0.01, "hound stands on the bottom edge of its cell")
+
+	var tide: Node2D = level.get_node_or_null("Tide")
+	check(tide != null and tide.get_parent() == level, "the tide is a direct child of the root")
+	if tide != null:
+		check_near(tide.position.y, _cells_of("~")[0].y * 16.0, 0.01, "the tide's surface starts at the top edge of its cell")
+		check_near(tide.start_height, -30 * 16.0, 0.01, "start_row=-30 sets start_height")
+		check_near(tide.stop_height, -20 * 16.0, 0.01, "stop_row=-20 sets stop_height")
+		check(is_equal_approx(tide.speed, 30.0), "tide speed=30")
+	var gate: Node = level.get_node("TideGates").get_child(0)
+	check(gate is TideGate and gate.mode == TideGate.Mode.PAUSE and is_equal_approx(gate.value, 2.0), "tide gate mode=1 value=2")
+	level.free()
+
+
+func test_level_cells_names_the_new_kinds() -> void:
+	_read_rows()
+	var level := _built_sample()
+	var grid := {}
+	var objects: Array[String] = []
+	LevelCells.collect(level, level, Transform2D.IDENTITY, grid, objects)
+	level.free()
+	for symbol in ["v", "K", "O", "*", "X", "D", "~", "g"]:
+		var cell := _cells_of(symbol)[0]
+		check(grid.get(cell) == symbol, "LevelCells shows '%s' at %s (got '%s')" % [symbol, cell, grid.get(cell, " ")])
+
+
 func test_tiles_match_the_map_and_are_autotiled() -> void:
 	_read_rows()
 	var level := _built_sample()
@@ -189,7 +248,7 @@ func test_committed_sample_is_up_to_date() -> void:
 	var fresh := _built_sample()
 	var committed: Node = (load(SAMPLE_SCENE) as PackedScene).instantiate()
 	var same := fresh.get_child_count() == committed.get_child_count()
-	for container in ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes", "Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs"]:
+	for container in ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes", "Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates"]:
 		same = same and fresh.get_node(container).get_child_count() == committed.get_node(container).get_child_count()
 	check(same, "builder_sample.tscn matches what the builder makes from builder_sample.txt (rebuild it with tests/tools/build_level.tscn)")
 	var layer_a: TileMapLayer = fresh.get_node("Map/base")
@@ -279,3 +338,11 @@ func test_object_in_solid_is_an_error() -> void:
 func test_unpaired_teleport_is_an_error() -> void:
 	var text := "name: T\nnext: final\norigin: 0,0\nmap:\n#######\n#     #\n#S T F#\n#######\nobjects:\n@3,2 happy=1 sad=2\n"
 	_fails(text, "partner")
+
+
+func test_hazard_mistakes_are_errors() -> void:
+	_fails(WRAP % "######\n#~  ~#\n#S  F#\n######", "second tide")
+	_fails(WRAP % "######\n#    #\n#Sv F#\n######", "stalactite")
+	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#    #\n#SD F#\n######\nobjects:\n@2,2 preset=wolf\n", "preset")
+	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#K   #\n#S  F#\n######\nobjects:\n@1,1 size=Vector2i(2,3)\n", "overlaps")
+	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#*   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")

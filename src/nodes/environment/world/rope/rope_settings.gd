@@ -26,7 +26,7 @@ extends Resource
 
 @export_group("Grab")
 ## Radius around each link in which the player's body can grab the rope, px.
-@export_range(1.0, 32.0) var grab_radius: float = 5.0
+@export_range(1.0, 32.0) var grab_radius: float = 12.0
 ## Topmost link the hands can hold, counted from the anchor (link 0).
 @export_range(0, 20) var top_grip_link: int = 2
 

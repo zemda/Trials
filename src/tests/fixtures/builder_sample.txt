@@ -11,10 +11,10 @@ respawn_height: 100
 
 map:
 ############################################################
-#              R                   c c  ^^^^               #
-#                                            L             #
+#       O      R                   c c  ^^^^               #
+#                   K                        L             #
 #                                                          #
-#                                                          #
+#                                                 *        #
 #                                                          #
 #                                                          #
 #                                                          #
@@ -27,12 +27,12 @@ map:
 #         mmm                                              #
 #                                                          #
 #                             ################             #
-#                                                   BB     #
+#                                  v    X           BB     #
 #                                                 ####     #
 #         T                 ddd                            #
 #       #####                                              #
-#                                                       F  #
-#  S  2       C       ^^^^    J         A           P  1   #
+#                   g                                   F  #
+#~ S  2       C       ^^^^    J         A           P  1 D #
 ############################################################
 ############################################################
 objects:
@@ -47,3 +47,11 @@ objects:
 @35,-23 solid=true segment_count=8
 @25,-14 segment_count=7
 @52,-2 _shoot_cooldown=2.5
+@35,-7 trigger_depth=100.0
+@20,-22 size=Vector2i(2,2) max_travel=96.0
+@8,-23 length=48.0 max_angle=45.0
+@50,-20 path=55,-20 speed=80.0
+@40,-7 patrol_distance=32.0 lethal=true
+@57,-2 preset=runner pack=alpha wake_range=0.0
+@1,-2 start_row=-30 stop_row=-20 speed=30.0
+@20,-3 mode=1 value=2.0

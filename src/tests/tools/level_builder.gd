@@ -24,18 +24,28 @@ extends RefCounted
 ##   B  cracked block (broken by enemies only)    J  spring standing on the cell's bottom edge, pad up
 ##   L  lurker, A  assassin, P  spitter, W  wisp
 ##   T  teleport entrance (needs happy=<digit> sad=<digit>), 1-9 teleport destinations
+##   v  stalactite hanging from the cell's top edge centre (the cell above must be solid)
+##   K  crusher; the cell is the top-left of its size (default 2x2 tiles), which must be free of tiles
+##   O  pendulum pivoting at the cell's top edge centre
+##   *  rail saw starting at the cell centre (path= like m; a single cell is a blade standing still)
+##   X  spider at the cell centre; it walks the nearest tile surface within 24 px
+##   D  hound standing on the cell's bottom edge (preset=hound|runner|leaper, default hound)
+##   ~  the tide (at most one): its surface starts at the cell's top edge, the column does not matter
+##   g  tide gate centred in the cell (size= in px, mode=0 sets the speed, 1 pauses)
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
-## Extra keys: chain solid=true; T happy=, sad=; m path=x,y;x,y;... (world cells after the start cell),
+## Extra keys: chain solid=true; T happy=, sad=; m and * path=x,y;x,y;... (world cells after the start cell),
 ## loop=true closes the polyline. The rope takes position and segment_count only.
+## D preset=; ~ start_row=<cell y> and stop_row=<cell y> set start_height and stop_height to that row's top edge.
+## StringName properties such as the hound's pack take a bare word (pack=alpha).
 ## A spring with rotation=<radians> tilts about its base and keeps the base on the cell's bottom edge centre.
 
 const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJ"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -53,9 +63,23 @@ const KINDS := {
 	"m": ["res://nodes/environment/world/moving_platform/MovingPlatform.tscn", "Platforms", "MovingPlatform"],
 	"B": ["res://nodes/environment/world/cracked_block/CrackedBlock.tscn", "Blocks", "CrackedBlock"],
 	"J": ["res://nodes/environment/world/spring/Spring.tscn", "Springs", "Spring"],
+	"v": ["res://nodes/environment/traps/stalactite/stalactite.tscn", "Traps", "Stalactite"],
+	"K": ["res://nodes/environment/traps/crusher/crusher.tscn", "Traps", "Crusher"],
+	"O": ["res://nodes/environment/traps/pendulum/pendulum.tscn", "Traps", "Pendulum"],
+	"*": ["res://nodes/environment/traps/rail_saw/rail_saw.tscn", "Traps", "RailSaw"],
+	"X": ["res://nodes/enemy/spider/Spider.tscn", "Enemies", "Spider"],
+	"D": ["res://nodes/enemy/hound/Hound.tscn", "Enemies", "Hound"],
+	"~": ["res://nodes/environment/hazards/tide/Tide.tscn", "", "Tide"],
+	"g": ["res://nodes/environment/hazards/tide/TideGate.tscn", "TideGates", "TideGate"],
 }
+const HOUND_PRESETS := {
+	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
+	"runner": ["res://nodes/enemy/hound/HoundRunner.tscn", "HoundRunner"],
+	"leaper": ["res://nodes/enemy/hound/HoundLeaper.tscn", "HoundLeaper"],
+}
+const HOUND_RADIUS := 7.0
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
-		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs"]
+		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates"]
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAP"
 const SPIKE_CHUNK := 4
@@ -218,9 +242,16 @@ func _check_map() -> void:
 		_cell_err(starts[1], "second player start 'S' (first at (%d,%d))" % [starts[0].x, starts[0].y])
 	if ends == 0:
 		errors.append("the map has no level end 'F'")
+	var tides: Array[Vector2i] = []
 	for cell: Vector2i in _grid:
 		if NEEDS_HEADROOM.contains(_grid[cell]) and _is_solid(cell + Vector2i.UP):
 			_cell_err(cell, "object '%s' is inside solid tiles (the cell above it is solid)" % _grid[cell])
+		if _grid[cell] == "v" and not _is_solid(cell + Vector2i.UP):
+			_cell_err(cell, "a stalactite needs a solid tile above it to hang from")
+		if _grid[cell] == "~":
+			tides.append(cell)
+	if tides.size() > 1:
+		_cell_err(tides[1], "second tide '~' (a level has at most one)")
 
 
 func _sorted_cells() -> Array[Vector2i]:
@@ -458,9 +489,19 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 	var ch: String = entity["char"]
 	var cell: Vector2i = entity["cell"]
 	var kind: Array = KINDS[ch]
-	var node: Node2D = load(kind[0]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	var params: Dictionary = entity.get("params", {})
-	var container: Node = containers[kind[1]]
+	var line: int = entity.get("line", 0)
+	var scene_path: String = kind[0]
+	var base_name: String = kind[2]
+	if ch == "D":
+		var preset := str(params.get("preset", "hound"))
+		if not HOUND_PRESETS.has(preset):
+			_err(line, "unknown hound preset '%s' (hound, runner or leaper)" % preset)
+			return
+		scene_path = HOUND_PRESETS[preset][0]
+		base_name = HOUND_PRESETS[preset][1]
+	var node: Node2D = load(scene_path).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	var container: Node = root if kind[1] == "" else containers[kind[1]]
 	var extra_keys: Array[String] = []
 	var corner := Vector2(cell * TILE)
 
@@ -473,11 +514,15 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			node.position = corner
 		"C", "J":
 			node.position = corner + Vector2(TILE / 2.0, TILE)
-		"R", "c", "w":
+		"R", "c", "w", "v", "O":
 			node.position = corner + Vector2(TILE / 2.0, 0)
+		"D":
+			node.position = corner + Vector2(TILE / 2.0, TILE - HOUND_RADIUS)
+		"~":
+			node.position = corner
 		_:
 			node.position = _centre(cell)
-	if ch in "LAPW" and node.get("debug_draw") != null:
+	if ch in "LAPWD" and node.get("debug_draw") != null:
 		node.set("debug_draw", false)
 
 	if ch == "c":
@@ -487,11 +532,14 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			container = containers["SolidChains"]
 	if ch == "T":
 		extra_keys.append_array(["happy", "sad"])
-	if ch == "m":
+	if ch == "m" or ch == "*":
 		extra_keys.append("path")
+	if ch == "D":
+		extra_keys.append("preset")
+	if ch == "~":
+		extra_keys.append_array(["start_row", "stop_row"])
 
-	var line: int = entity.get("line", 0)
-	_add(container, node, root, _unique_name(kind[2]))
+	_add(container, node, root, _unique_name(base_name))
 	_apply_params(node, entity, extra_keys)
 	if ch == "J":
 		node.position = _centre(cell) - Vector2.UP.rotated(node.rotation) * (TILE / 2.0)
@@ -501,6 +549,12 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		_place_teleport(node, entity, params, line)
 	elif ch == "m":
 		_place_path(node, entity, params, line)
+	elif ch == "*":
+		_place_rail(node, entity, params, line)
+	elif ch == "K":
+		_place_crusher(node, entity)
+	elif ch == "~":
+		_place_tide(node, params, line)
 
 
 func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:
@@ -529,6 +583,8 @@ func _set_param(node: Node, key: String, text: String, line: int, extra_allowed:
 		value = text
 	if type == TYPE_COLOR and value is String and value.begins_with("#"):
 		value = Color.html(value)
+	if type == TYPE_STRING_NAME and value is String:
+		value = StringName(value)
 	if type == TYPE_OBJECT and value is String:
 		if not ResourceLoader.exists(value):
 			_err(line, "'%s': resource '%s' does not exist" % [key, value])
@@ -563,16 +619,55 @@ func _place_path(node: Path2D, entity: Dictionary, params: Dictionary, line: int
 		return
 	var curve := Curve2D.new()
 	curve.add_point(Vector2.ZERO)
-	for part: String in str(params["path"]).split(";", false):
-		var waypoint: Variant = _parse_cell(part, line)
-		if waypoint == null:
-			return
-		if _is_solid(waypoint):
-			_cell_err(waypoint, "moving platform path goes through a solid tile")
+	for waypoint in _waypoints(params, line, "moving platform"):
 		curve.add_point(Vector2(waypoint * TILE) - node.position)
 	if str(params.get("loop", "false")) == "true":
 		curve.add_point(Vector2.ZERO)
 	node.curve = curve
+
+
+func _waypoints(params: Dictionary, line: int, what: String) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for part: String in str(params.get("path", "")).split(";", false):
+		var waypoint: Variant = _parse_cell(part, line)
+		if waypoint == null:
+			return []
+		if _is_solid(waypoint):
+			_cell_err(waypoint, "%s path goes through a solid tile" % what)
+		cells.append(waypoint)
+	return cells
+
+
+func _place_rail(node: Node2D, entity: Dictionary, params: Dictionary, line: int) -> void:
+	var points := PackedVector2Array([Vector2.ZERO])
+	for waypoint in _waypoints(params, line, "rail saw"):
+		points.append(_centre(waypoint) - node.position)
+	if points.size() == 1:
+		points.append(Vector2.ZERO)
+	node.set("points", points)
+
+
+func _place_crusher(node: Node2D, entity: Dictionary) -> void:
+	var cell: Vector2i = entity["cell"]
+	var size: Vector2i = node.get("size")
+	for x in size.x:
+		for y in size.y:
+			if _is_solid(cell + Vector2i(x, y)):
+				_cell_err(cell, "the crusher's %dx%d block overlaps a solid tile at (%d,%d)" % [size.x, size.y, cell.x + x, cell.y + y])
+				return
+	node.position = Vector2(cell * TILE) + Vector2(size * TILE) / 2.0
+
+
+func _place_tide(node: Node2D, params: Dictionary, line: int) -> void:
+	var rows := {"start_row": "start_height", "stop_row": "stop_height"}
+	for key: String in rows:
+		if not params.has(key):
+			continue
+		var row := str(params[key])
+		if not row.is_valid_int():
+			_err(line, "'%s' must be a cell row, got '%s'" % [key, row])
+			continue
+		node.set(rows[key], float(row.to_int() * TILE))
 
 
 func _place_spikes(root: Node, container: Node, entity: Dictionary) -> void:

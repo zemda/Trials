@@ -12,6 +12,7 @@ var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
 var is_dead: bool = false
 var _coyote_time_left: float = 0.0
+var _rope_grab_time_left: float = 0.0
 var _launched := false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -33,6 +34,7 @@ func _physics_process(delta: float) -> void:
 		_launched = false
 	_update_wall_state()
 	_update_coyote_time(delta)
+	_update_rope_grab_buffer(delta)
 
 
 func teleport(to: Vector2) -> void:
@@ -204,7 +206,18 @@ func _update_wall_state() -> void:
 
 
 func wants_to_grab_rope() -> bool:
-	return Input.is_action_just_pressed("attach_rope") and Rope.find_in_reach(self) != null
+	if not Input.is_action_just_pressed("attach_rope") and _rope_grab_time_left <= 0.0:
+		return false
+	return Rope.find_in_reach(self) != null
+
+
+func _update_rope_grab_buffer(delta: float) -> void:
+	if is_attached_to_rope or is_dead:
+		_rope_grab_time_left = 0.0
+	elif Input.is_action_just_pressed("attach_rope"):
+		_rope_grab_time_left = movement_data.rope_grab_buffer
+	else:
+		_rope_grab_time_left = maxf(_rope_grab_time_left - delta, 0.0)
 
 
 func can_grapple() -> bool:

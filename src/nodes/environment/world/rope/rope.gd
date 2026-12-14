@@ -23,6 +23,9 @@ const MAX_BEND_CHAIN := 6
 ## Fast hands are checked for corners every this many px along their path in one tick.
 const BEND_SAMPLE_SPACING := 8.0
 const MAX_BEND_SAMPLES := 8
+const REACH_GLOW := Color(0.55, 1.0, 0.8)
+const REACH_GLOW_TIME := 0.1
+const REACH_GLOW_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
 
 @export_range(1, 100) var segment_count: int = 5
 ## Rest length of one link, px.
@@ -57,6 +60,7 @@ var _bend_layers: Array[TileMapLayer] = []
 var _bend_locals: Array[Vector2] = []
 var _wrapped := 0.0
 var _held_was_taut := false
+var _reach_glow := 0.0
 
 
 func _ready() -> void:
@@ -79,6 +83,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _holder != null and not is_instance_valid(_holder):
 		_holder = null
+	_update_reach_glow(delta)
 	# Stepped by swing() after the player has moved, so the rope and the hands stay in the same frame.
 	if _holder != null or _asleep:
 		return
@@ -94,14 +99,40 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var points := _shown_points()
+	if _reach_glow > 0.0:
+		var glow := Color(REACH_GLOW, 0.7 * _reach_glow)
+		for shift in REACH_GLOW_OFFSETS:
+			_draw_links(points, shift, glow)
+	_draw_links(points, Vector2.ZERO, Color.WHITE)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _draw_links(points: PackedVector2Array, shift: Vector2, colour: Color) -> void:
 	var half_size := LINK_TEXTURE.get_size() / 2.0
 	for i in segment_count:
 		var start := to_local(points[i])
 		var link := to_local(points[i + 1]) - start
 		var angle := 0.0 if link.is_zero_approx() else link.angle() - PI / 2.0
 		draw_set_transform(start + LINK_SPRITE_OFFSET.rotated(angle), angle + PI)
-		draw_texture(LINK_TEXTURE, -half_size)
-	draw_set_transform(Vector2.ZERO)
+		draw_texture(LINK_TEXTURE, -half_size + shift, colour)
+
+
+func _update_reach_glow(delta: float) -> void:
+	var target := 1.0 if _holder == null and _player_in_reach() else 0.0
+	if is_equal_approx(_reach_glow, target):
+		return
+	_reach_glow = move_toward(_reach_glow, target, delta / REACH_GLOW_TIME)
+	queue_redraw()
+
+
+func _player_in_reach() -> bool:
+	var player := get_tree().get_first_node_in_group(&"Player") as Player
+	if player == null or player.is_dead:
+		return false
+	var reach := segment_count * segment_spacing + 64.0
+	if player.global_position.distance_squared_to(_points[0]) > reach * reach:
+		return false
+	return is_in_reach(player)
 
 
 func _shown_points() -> PackedVector2Array:
