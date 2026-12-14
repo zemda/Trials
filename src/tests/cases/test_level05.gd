@@ -1,13 +1,18 @@
 extends TrialsTest
-## Level 5 has its parts in place and every section can be played with the real input actions.
+## Level 5 "Breach": each set piece played from its checkpoint with the real input actions, then the whole run.
 
 const LEVEL := "res://levels/level05/Level05.tscn"
 const LAUNCHER := "res://levels/level05/level05_launcher.tscn"
 const T := 16.0
-const START_TO_EXIT_FRAMES := 6000
+const AIR_ACCEL := 300.0
+const START_TICKS := 420
+const CHECKPOINT_CELLS := [Vector2(40.5, -12), Vector2(119.5, -3), Vector2(163.5, 16), Vector2(230.5, 16),
+		Vector2(268.5, 16), Vector2(316.5, -18), Vector2(300.5, -45)]
 
-var level: Node
+var level: LevelManager
 var deaths := 0
+var loaded_at := 0
+var trace := false
 
 
 func _count_death() -> void:
@@ -16,8 +21,11 @@ func _count_death() -> void:
 
 func _begin() -> void:
 	level = await load_level(LEVEL)
+	loaded_at = Engine.get_physics_frames()
 	deaths = 0
-	player().player_death.connect(_count_death)
+	if not player().player_death.is_connected(_count_death):
+		player().player_death.connect(_count_death)
+	await _graphs_ready()
 
 
 func _finish() -> void:
@@ -26,56 +34,96 @@ func _finish() -> void:
 		player().player_death.disconnect(_count_death)
 
 
-## The player's origin when standing on a floor whose top is `height` tiles above y = 0.
-func _spot(cell_x: float, height: float) -> Vector2:
-	return Vector2(cell_x * T, -height * T - 3.0)
+func _graphs_ready() -> void:
+	var manager: PathfinderManager = level.get_node("Pathfinder")
+	for i in 3600:
+		var ready := true
+		for enemy in get_tree().get_nodes_in_group("Enemies"):
+			if enemy is Enemy and not manager.is_ready_for(enemy):
+				ready = false
+		if ready:
+			return
+		await get_tree().physics_frame
 
 
-func _place(cell_x: float, height: float) -> void:
-	player().global_position = _spot(cell_x, height)
-	player().velocity = Vector2.ZERO
-	await physics_frames(20)
+func _seconds(ticks: int) -> float:
+	return float(ticks) / Engine.physics_ticks_per_second
 
 
-func _sorted_by_x(nodes: Array) -> Array:
-	nodes.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.global_position.x < b.global_position.x)
-	return nodes
+func _ticks(seconds: float) -> int:
+	return roundi(seconds * Engine.physics_ticks_per_second)
 
 
-func _ropes() -> Array:
-	return _sorted_by_x(level.get_node("Ropes").get_children().filter(func(n: Node) -> bool: return n is Rope))
-
-
-func _wisps() -> Array:
-	return _sorted_by_x(level.get_node("Enemies").get_children().filter(func(n: Node) -> bool: return n is Wisp))
-
-
-func _assassins() -> Array:
-	return _sorted_by_x(level.get_node("Enemies").get_children().filter(func(n: Node) -> bool: return n is Assasin))
-
-
+## Checkpoints in the order the route reaches them.
 func _checkpoints() -> Array:
-	return _sorted_by_x(level.get_node("Checkpoints").get_children())
+	var found: Array = []
+	for cell: Vector2 in CHECKPOINT_CELLS:
+		var best: Node2D = null
+		for checkpoint: Node2D in level.get_node("Checkpoints").get_children():
+			if best == null or checkpoint.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T):
+				best = checkpoint
+		found.append(best)
+	return found
 
 
-func _cell_x() -> float:
-	return player().global_position.x / T
+## Touches checkpoint `index` (1-based), dies and waits for the respawn, so every object is back as a player retrying finds it.
+func _respawn_at(index: int) -> void:
+	await release_inputs()
+	var checkpoint: Node2D = _checkpoints()[index - 1]
+	for i in 120:
+		player().teleport(checkpoint.global_position)
+		player().velocity = Vector2.ZERO
+		await physics_frames(1)
+		if i >= 4 and level._current_checkpoint == checkpoint.get_path():
+			break
+	if level._current_checkpoint != checkpoint.get_path() and checkpoint._is_active:
+		level._on_checkpoint_activated(checkpoint)
+	check(level._current_checkpoint == checkpoint.get_path(), "checkpoint %d is taken" % index)
+	player().die()
+	await _wait_alive()
+	await _graphs_ready()
+	deaths = 0
 
 
-func _height() -> float:
-	return -(player().global_position.y + 3.0) / T
+func _wait_alive() -> void:
+	for i in 600:
+		await get_tree().physics_frame
+		if not player().is_dead and not level._is_recreating_nodes:
+			break
+	await physics_frames(2)
 
 
-func _standing_on(height: float) -> bool:
-	return player().is_on_floor() and absf(_height() - height) < 0.2
+func _trace() -> void:
+	if not trace or Engine.get_physics_frames() % 4 != 0:
+		return
+	var parts := ["f%d p%s v%s %s" % [Engine.get_physics_frames(), _where(), player().velocity.round(), player().fsm.current_state.state_name]]
+	for wisp: Wisp in _wisps():
+		if wisp.global_position.distance_to(player().global_position) < 400.0:
+			parts.append("wisp %s %s" % [(wisp.global_position / T).snapped(Vector2(0.1, 0.1)), _wisp_state(wisp)])
+	for enemy in level.get_node("Enemies").get_children():
+		if enemy is Assasin and enemy.global_position.distance_to(player().global_position) < 400.0:
+			parts.append("assassin %s %s" % [(enemy.global_position / T).snapped(Vector2(0.1, 0.1)), enemy.fsm.current_state.state_name])
+	for trap in level.get_node("Traps").get_children():
+		if absf(trap.global_position.x - player().global_position.x) > 120.0:
+			continue
+		if trap is Crusher:
+			parts.append("K%.0f %d %.0f" % [trap.global_position.x / T, trap.state, trap.travel])
+		elif trap is Pendulum:
+			parts.append("O%.0f %s" % [trap.global_position.x / T, (trap.ball_position() / T).snapped(Vector2(0.1, 0.1))])
+	if level.has_node("Tide") and _tide().is_running():
+		parts.append("tide %.1f" % (_tide().surface_y() / T))
+	for hound: Hound in _hounds():
+		if hound.global_position.distance_to(player().global_position) < 600.0 and not hound.is_asleep():
+			parts.append("%s %s %s" % [hound.name, (hound.global_position / T).snapped(Vector2(0.1, 0.1)), hound.state_name()])
+	print("TRACE ", " | ".join(parts))
 
 
-func _state(wisp: Wisp) -> StringName:
-	return wisp.fsm.current_state.state_name
+func _cell() -> Vector2:
+	return Vector2(player().global_position.x / T, (player().global_position.y + 3.0) / T)
 
 
-func _spent(wisp: Wisp) -> bool:
-	return _state(wisp) in [&"RECOVER", &"RETURN"]
+func _where() -> String:
+	return "(%.1f, %.1f)" % [_cell().x, _cell().y]
 
 
 func _hold(direction: int) -> void:
@@ -92,61 +140,98 @@ func _hold(direction: int) -> void:
 
 func _jump() -> void:
 	press("move_up")
-	for i in 5:
+	for i in 6:
 		await physics_frames(1)
 		if player().velocity.y < 0.0:
-			return
+			break
 
 
-func _run_and_jump_at(cell_x: float, max_frames := 400) -> bool:
-	_hold(1)
-	for i in max_frames:
-		if _cell_x() > cell_x:
-			await _jump()
-			return true
-		if deaths > 0:
-			return false
-		await physics_frames(1)
-	return false
-
-
-## Lets go of up once the jump peaks, as holding it would jump again on landing.
 func _release_jump_after_the_peak() -> void:
 	if player().velocity.y > 0.0:
 		release("move_up")
 
 
-func _until_landed(height: float, min_cell_x: float, max_frames := 300) -> bool:
+## Holds `direction` until `done` returns true; false on death or timeout.
+func _until(done: Callable, max_frames := 600) -> bool:
 	for i in max_frames:
+		if done.call():
+			return true
 		await physics_frames(1)
+		_trace()
 		_release_jump_after_the_peak()
 		if deaths > 0:
 			return false
-		if not player()._is_in_knockback and _standing_on(height) and _cell_x() >= min_cell_x:
-			return true
-	return false
+	return done.call()
 
 
-func _until_past(cell_x: float, max_frames := 600) -> bool:
-	_hold(1)
-	for i in max_frames:
-		await physics_frames(1)
-		if deaths > 0:
-			return false
-		if _cell_x() >= cell_x:
-			return true
-	return false
+func _run_to(cell_x: float, direction := 1, max_frames := 600) -> bool:
+	_hold(direction)
+	return await _until(func() -> bool: return (_cell().x - cell_x) * direction >= 0.0, max_frames)
+
+
+func _run_and_jump_at(cell_x: float, direction := 1, max_frames := 600) -> bool:
+	if not await _run_to(cell_x, direction, max_frames):
+		return false
+	await _jump()
+	return deaths == 0
+
+
+func _landed_on(row: float, min_x := -INF, max_x := INF) -> bool:
+	return player().is_on_floor() and absf(_cell().y - row) < 0.25 and _cell().x >= min_x and _cell().x <= max_x \
+			and not player()._is_in_knockback
+
+
+func _until_landed(row: float, min_x := -INF, max_x := INF, max_frames := 400) -> bool:
+	return await _until(func() -> bool: return _landed_on(row, min_x, max_x), max_frames)
+
+
+func _stop(frames := 1) -> void:
+	_hold(0)
+	await physics_frames(frames)
+
+
+func _wisps() -> Array:
+	return level.get_node("Enemies").get_children().filter(func(n: Node) -> bool: return n is Wisp)
+
+
+func _wisp_near(cell: Vector2) -> Wisp:
+	var best: Wisp = null
+	for wisp: Wisp in _wisps():
+		if best == null or wisp.home.distance_to(cell * T) < best.home.distance_to(cell * T):
+			best = wisp
+	return best
+
+
+func _wisp_state(wisp: Wisp) -> StringName:
+	return wisp.fsm.current_state.state_name if is_instance_valid(wisp) else &""
+
+
+func _hounds() -> Array:
+	return get_tree().get_nodes_in_group(Hound.GROUP).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
+
+
+func _ropes() -> Array:
+	return level.get_node("Ropes").get_children()
+
+
+func _rope_near(cell: Vector2) -> Rope:
+	var best: Rope = null
+	for rope: Rope in _ropes():
+		if best == null or rope.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T):
+			best = rope
+	return best
 
 
 ## Attach reacts to a fresh press, so it is pressed on every other frame near the rope.
-func _grab(rope: Rope, max_frames := 200) -> bool:
+func _grab(rope: Rope, max_frames := 120) -> bool:
 	for i in max_frames:
-		var near := absf(player().global_position.x - rope.global_position.x) < 24.0
-		if near and i % 2 == 0:
+		if i % 2 == 0:
 			press("attach_rope")
 		else:
 			release("attach_rope")
 		await physics_frames(1)
+		_trace()
+		_release_jump_after_the_peak()
 		if rope.is_held():
 			release("attach_rope")
 			release("move_up")
@@ -162,370 +247,596 @@ func _swing_angle(rope: Rope) -> float:
 	return rad_to_deg(atan2(offset.x, offset.y))
 
 
-## Pumps with the swing and lets go rising past release_deg, after `turns` reversals and once `wisp` is spent.
-func _pump_and_let_go(rope: Rope, turns: int, release_deg: float, wisp: Wisp = null, max_frames := 900) -> bool:
+## Pumps with the swing and jumps off moving `direction` past release_deg, after `turns` reversals.
+func _pump_and_let_go(rope: Rope, turns: int, release_deg: float, direction := 1, max_frames := 900, clear := func() -> bool: return true) -> bool:
 	var turned := 0
 	var last_sign := 0
 	var previous := INF
 	for i in max_frames:
-		var velocity_x: float = player().velocity.x
-		var moving := 0
-		if velocity_x > 5.0:
-			moving = 1
-		elif velocity_x < -5.0:
-			moving = -1
+		var moving := signi(roundi(player().velocity.x / 5.0))
 		if moving != 0:
 			if last_sign != 0 and moving != last_sign:
 				turned += 1
 			last_sign = moving
-		_hold(moving if moving != 0 else 1)
-		var angle := _swing_angle(rope)
-		var ready := turned >= turns and (wisp == null or _spent(wisp))
-		var below_the_anchor := absf(angle) < 90.0 and absf(previous) < 90.0
-		if ready and moving == 1 and below_the_anchor and previous < release_deg and angle >= release_deg:
+		_hold(moving if moving != 0 else direction)
+		var angle := _swing_angle(rope) * direction
+		var below := absf(angle) < 90.0 and absf(previous) < 90.0
+		if turned >= turns and moving == direction and below and previous < release_deg and angle >= release_deg and clear.call():
 			press("jump_off_rope")
-			_hold(1)
+			_hold(direction)
 			await physics_frames(1)
 			release("jump_off_rope")
 			return true
 		previous = angle
 		await physics_frames(1)
+		_trace()
 		if deaths > 0:
 			return false
 	return false
 
 
-## 1: one Wisp over a flat floor; its dash only pushes the player back.
-func _play_section_1() -> Dictionary:
-	var wisp: Wisp = _wisps()[0]
-	var result := {"dashed": false, "pushed": false}
+func _blocks_left(cells: Array) -> int:
+	var left := 0
+	for block in get_tree().get_nodes_in_group("cracked_blocks"):
+		if not block.is_queued_for_deletion() and Vector2i((block.global_position / T).floor()) in cells:
+			left += 1
+	return left
+
+
+## SP1: jump pit A, hop over the Wisp's first dash on the middle floor, cross pit B, wait at the door and hop when its aim locks.
+func _play_lockout() -> bool:
+	var wisp := _wisp_near(Vector2(27, -14))
+	if not await _run_and_jump_at(8.4):
+		return check(false, "lockout: jump pit A %s" % _where())
+	if not await _until_landed(-12, 13.0, 21.9):
+		return check(false, "lockout: land on the middle floor %s" % _where())
+	await _stop()
+	if not await _until(func() -> bool: return wisp.aim_locked, 120):
+		return check(false, "lockout: the Wisp aims at the player on the middle floor (%s)" % _wisp_state(wisp))
+	await _jump()
+	if not await _until(func() -> bool: return _wisp_state(wisp) in [&"RECOVER", &"RETURN"], 120):
+		return check(false, "lockout: the first dash is spent (%s)" % _wisp_state(wisp))
+	if not await _until_landed(-12, 13.0, 21.9, 120):
+		return check(false, "lockout: land back on the middle floor %s" % _where())
+	if not await _run_and_jump_at(21.4):
+		return check(false, "lockout: jump pit B %s" % _where())
+	if not await _until_landed(-12, 27.0):
+		return check(false, "lockout: land on the door ledge %s" % _where())
+	if not await _run_to(36.3):
+		return check(false, "lockout: reach the door %s" % _where())
+	await _stop()
+	if not await _until(func() -> bool: return wisp.aim_locked, 600):
+		return check(false, "lockout: the Wisp aims at the player at the door (%s)" % _wisp_state(wisp))
+	await _jump()
+	var door := [Vector2i(37, -13), Vector2i(37, -14)]
+	if not await _until(func() -> bool: return _blocks_left(door) == 0, 120):
+		return check(false, "lockout: the dash breaks both door blocks (%d left)" % _blocks_left(door))
+	await _until_landed(-12, 35.0, 38.0, 120)
+	return await _run_to(39.0)
+
+
+## SP2: drop past the den, take the high road over two spike pits, down the steps before the runner leaves its tunnel, rope over the chasm.
+func _play_kennel() -> bool:
 	_hold(1)
-	var jumped := false
-	for i in 900:
+	if not await _until_landed(0, 56.0, 60.0, 300):
+		return check(false, "kennel: drop to the hunting ground %s" % _where())
+	await _jump()
+	if not await _until_landed(-3, 60.0, 62.9, 120):
+		return check(false, "kennel: up the first step %s" % _where())
+	if not await _run_and_jump_at(61.0):
+		return check(false, "kennel: jump to the high road %s" % _where())
+	if not await _until_landed(-6, 63.0, 67.9, 120):
+		return check(false, "kennel: land on the high road %s" % _where())
+	if not await _run_and_jump_at(66.3):
+		return check(false, "kennel: jump the first spike pit %s" % _where())
+	if not await _until_landed(-6, 72.0, 78.9, 120):
+		return check(false, "kennel: clear the first spike pit %s" % _where())
+	if not await _run_and_jump_at(78.3):
+		return check(false, "kennel: jump the second spike pit %s" % _where())
+	if not await _until_landed(-6, 84.0, 91.9, 120):
+		return check(false, "kennel: clear the second spike pit %s" % _where())
+	if not await _until_landed(0, 95.0, 103.9, 200):
+		return check(false, "kennel: down to the open ground %s" % _where())
+	if not await _run_and_jump_at(102.7):
+		return check(false, "kennel: jump at the rope %s" % _where())
+	var rope := _rope_near(Vector2(108, -14))
+	if not check(await _grab(rope), "kennel: the player catches the rope over the chasm %s" % _where()):
+		return false
+	if not await _pump_and_let_go(rope, 0, 30.0):
+		return check(false, "kennel: let go of the rope %s" % _where())
+	return await _until_landed(-3, 116.0, 130.0, 200)
+
+
+## SP3: jump the spikes onto the cracked plate, wait for the Assassin, steer back over the hole it blows open.
+func _play_demolition() -> bool:
+	var floor_blocks := []
+	for x in range(157, 163):
+		floor_blocks.append(Vector2i(x, -3))
+	if not await _run_and_jump_at(143.8):
+		return check(false, "demolition: jump the spikes %s" % _where())
+	if not await _until_landed(-3, 149.0, 169.0, 120):
+		return check(false, "demolition: land past the spikes %s" % _where())
+	if not await _run_to(162.3, signi(roundi(162.3 - _cell().x)) if absf(162.3 - _cell().x) > 0.2 else 1, 120):
+		return false
+	await _stop()
+	if not await _until(func() -> bool: return _blocks_left(floor_blocks) < floor_blocks.size(), 600):
+		return check(false, "demolition: the Assassin blows the floor open %s" % _where())
+	var hole_x := []
+	for cell: Vector2i in floor_blocks:
+		if _blocks_left([cell]) == 0:
+			hole_x.append(cell.x + 0.5)
+	var centre: float = (hole_x.min() + hole_x.max()) / 2.0
+	if not await _until(func() -> bool: return player().is_on_floor() and not player()._is_in_knockback, 120):
+		return check(false, "demolition: land after the blast %s" % _where())
+	var steer := func() -> bool:
+		_hold(1 if _cell().x < centre - 0.3 else (-1 if _cell().x > centre + 0.3 else 0))
+		return _landed_on(16, 150.0, 169.0)
+	return check(await _until(steer, 300), "demolition: fall through the hole into the gallery %s" % _where())
+
+
+func _crusher_near(cell: Vector2) -> Crusher:
+	var best: Crusher = null
+	for trap in level.get_node("Traps").get_children():
+		if trap is Crusher and (best == null or trap.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T)):
+			best = trap
+	return best
+
+
+## Waits at wait_x until the crusher is lifting again with head room left, then runs under it to beyond_x.
+func _pass_under(crusher: Crusher, wait_x: float, beyond_x: float) -> bool:
+	if not await _run_to(wait_x):
+		return false
+	await _stop()
+	var open := func() -> bool: return crusher.state == Crusher.State.RETURN and crusher.travel < 44.0
+	if not await _until(open, 400):
+		return check(false, "the crusher at %.0f lifts (%d)" % [crusher.global_position.x / T, crusher.state])
+	return await _run_to(beyond_x)
+
+
+## SP4 low road: two spike pits under the stalactites, then wait out both crushers.
+func _play_gallery_low() -> bool:
+	if not await _run_and_jump_at(165.8):
+		return check(false, "gallery: jump the first pit %s" % _where())
+	if not await _until_landed(16, 172.0, 182.0, 120):
+		return check(false, "gallery: clear the first pit %s" % _where())
+	if not await _run_and_jump_at(181.6):
+		return check(false, "gallery: jump the spring and its pit %s" % _where())
+	if not await _until_landed(16, 190.0, 197.0, 120):
+		return check(false, "gallery: clear the spring pit %s" % _where())
+	if not await _pass_under(_crusher_near(Vector2(200, 10)), 196.0, 203.0):
+		return check(false, "gallery: under the first crusher %s" % _where())
+	if not await _pass_under(_crusher_near(Vector2(211, 10)), 207.0, 214.0):
+		return check(false, "gallery: under the second crusher %s" % _where())
+	return await _run_to(229.0)
+
+
+## SP4 fast route: walk off the pit edge onto the spring, up to the shelf, past the spiders, drop beyond the crushers.
+func _play_gallery_high() -> bool:
+	if not await _run_and_jump_at(165.8):
+		return check(false, "gallery: jump the first pit %s" % _where())
+	if not await _until_landed(16, 172.0, 182.0, 120):
+		return check(false, "gallery: clear the first pit %s" % _where())
+	_hold(1)
+	if not await _until(func() -> bool: return player().velocity.y < -400.0, 120):
+		return check(false, "gallery: the spring launches the player %s" % _where())
+	if not await _until_landed(5, 187.0, 195.9, 120):
+		return check(false, "gallery: land on the shelf %s" % _where())
+	if not await _run_and_jump_at(194.8):
+		return check(false, "gallery: jump the first shelf trench %s" % _where())
+	if not await _until_landed(5, 201.0, 208.9, 120):
+		return check(false, "gallery: clear the first shelf trench %s" % _where())
+	if not await _run_and_jump_at(207.8):
+		return check(false, "gallery: jump the second shelf trench %s" % _where())
+	if not await _until_landed(5, 214.0, 224.9, 120):
+		return check(false, "gallery: clear the second shelf trench %s" % _where())
+	if not await _until_landed(16, 225.0, 232.0, 200):
+		return check(false, "gallery: drop back to the low road %s" % _where())
+	return await _run_to(229.0)
+
+
+func _crushers_between(min_x: float, max_x: float) -> Array:
+	var found: Array = level.get_node("Traps").get_children().filter(func(n: Node) -> bool:
+		return n is Crusher and n.global_position.x / T >= min_x and n.global_position.x / T <= max_x)
+	found.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.global_position.x < b.global_position.x)
+	return found
+
+
+func _crusher_top(crusher: Crusher) -> float:
+	return crusher.global_position.y + crusher.travel - crusher.pixel_size().y / 2.0
+
+
+## Jumps and steers toward target_x until the player stands again.
+func _hop_to(target_x: float, max_frames := 120) -> bool:
+	await _jump()
+	for i in max_frames:
+		var dx := (target_x - _cell().x) * T
+		var vx := player().velocity.x
+		var braking := vx * absf(vx) / (2.0 * AIR_ACCEL)
+		_hold(1 if dx - braking > 2.0 else (-1 if dx - braking < -2.0 else 0))
 		await physics_frames(1)
-		result.dashed = result.dashed or _state(wisp) == &"DASH"
-		result.pushed = result.pushed or wisp.hit_player
-		if not jumped and _cell_x() > 35.5:
-			press("move_up")
-			jumped = true
+		_trace()
 		_release_jump_after_the_peak()
-		if jumped and _standing_on(2) and _cell_x() >= 38.5:
-			result.done = true
-			return result
 		if deaths > 0:
-			break
-	result.done = false
-	return result
-
-
-## 2: stop when the Wisp aims, let it dash on safe ground, cross the pit while it is spent.
-func _play_section_2() -> bool:
-	var wisps := _wisps()
-	for step in [[wisps[1], 59.5, 68.0], [wisps[2], 87.5, 96.0]]:
-		var wisp: Wisp = step[0]
-		_hold(1)
-		var aimed := false
-		for i in 600:
-			await physics_frames(1)
-			if _state(wisp) == &"AIM":
-				aimed = true
-				break
-			if deaths > 0:
-				return false
-		if not check(aimed, "section 2: the Wisp at %s noticed the player" % wisp.global_position.round()):
 			return false
-		_hold(0)
-		for i in 300:
-			await physics_frames(1)
-			if _spent(wisp):
-				break
-		if not check(_spent(wisp), "section 2: the baited Wisp dashed and is spent"):
-			return false
-		if not await _run_and_jump_at(step[1]):
-			return false
-		if not await _until_landed(2, step[2]):
-			return false
-	if not await _run_and_jump_at(103.5):
-		return false
-	return await _until_landed(4, 105.0) and await _until_past(111.0)
+		if i > 3 and player().is_on_floor():
+			_hold(0)
+			return true
+	return false
 
 
-## 3: jump at the Assassin from the ledge edge; its blast throws the player over the pit.
-func _play_section_3(jump_cell := 117.5) -> bool:
-	if not await _run_and_jump_at(jump_cell):
+## SP5: hop from crusher to crusher while each one is resting or lifting and its back is not above reach.
+func _play_press() -> bool:
+	if not await _run_to(236.0):
 		return false
-	return await _until_landed(7, 135.0, 400)
+	await _stop(20)
+	var edge := 236.3
+	for crusher: Crusher in _crushers_between(236.0, 266.0):
+		var x: float = crusher.global_position.x / T
+		var ready := func() -> bool:
+			return crusher.state in [Crusher.State.REST, Crusher.State.RETURN, Crusher.State.IDLE] \
+					and crusher.state_ticks() > 2 and _crusher_top(crusher) >= player().global_position.y + 3.0 - 48.0 \
+					and player().is_on_floor()
+		if not await _until(ready, 600):
+			return check(false, "press: the crusher at %.0f comes within reach %s" % [x, _where()])
+		if not await _run_to(edge, 1, 60) or not await _hop_to(x):
+			return check(false, "press: hop onto the crusher at %.0f %s" % [x, _where()])
+		edge = x + crusher.size.x / 2.0 - 0.4
+	var ledge_ready := func() -> bool: return player().global_position.y + 3.0 - 256.0 > -44.0 and player().is_on_floor()
+	if not await _until(ledge_ready, 600):
+		return false
+	if not await _run_to(edge, 1, 60) or not await _hop_to(268.0):
+		return check(false, "press: hop to the far ledge %s" % _where())
+	return check(_landed_on(16, 266.0, 271.0), "press: stand on the far ledge %s" % _where())
 
 
-## 4: run, jump into the first rope, let go on the first swing forward.
-func _play_section_4() -> bool:
-	var rope: Rope = _ropes()[0]
-	if not await _run_and_jump_at(150.5):
-		return false
-	if not check(await _grab(rope), "section 4: the player grabs the first rope"):
-		return false
-	if not await _pump_and_let_go(rope, 0, 15.0):
-		return false
-	return await _until_landed(6, 167.0) and await _until_past(173.0)
+func _pendulum_near(cell: Vector2) -> Pendulum:
+	var best: Pendulum = null
+	for trap in level.get_node("Traps").get_children():
+		if trap is Pendulum and (best == null or trap.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T)):
+			best = trap
+	return best
 
 
-## 5: pump one swing back and forth, fly to the second rope, on to the ledge.
-func _play_section_5(turns := 2) -> bool:
-	var ropes := _ropes()
-	if not await _run_and_jump_at(185.5):
-		return false
-	if not check(await _grab(ropes[1]), "section 5: the player grabs the first rope"):
-		return false
-	if not await _pump_and_let_go(ropes[1], turns, 30.0):
-		return false
-	if not await _grab(ropes[2]):
-		return false
-	if not await _pump_and_let_go(ropes[2], 0, 15.0):
-		return false
-	return await _until_landed(6, 210.0)
+## The blade is on the far half of its gap and swinging back, so it passes under the jump.
+func _blade_coming(pendulum: Pendulum) -> bool:
+	var ball := pendulum.ball_position()
+	var later := pendulum.global_position + Vector2(sin(pendulum.angle_at(pendulum._tick + 6.0)), cos(pendulum.angle_at(pendulum._tick + 6.0))) * pendulum.length
+	return ball.x > pendulum.global_position.x + 30.0 and later.x < ball.x
 
 
-## 6: jump to the rope from the floor, climb to the top, hop off onto the wall.
-func _play_section_6(climb := true) -> bool:
-	var rope: Rope = _ropes()[3]
+## SP6: from ledge to pillar to pillar, jumping each gap as its blade swings back toward the player.
+func _play_clockwork() -> bool:
+	var stops := [[268.0, 270.4, 278.5, 273], [276.8, 281.4, 289.5, 284], [287.8, 292.4, 301.0, 295]]
+	for hop in stops:
+		if not await _run_to(hop[0], signi(roundi(hop[0] - _cell().x)) if absf(hop[0] - _cell().x) > 0.2 else 1, 120):
+			return check(false, "clockwork: get set at %.1f %s" % [hop[0], _where()])
+		await _stop(4)
+		var blade := _pendulum_near(Vector2(hop[3], 10))
+		if not await _until(func() -> bool: return _blade_coming(blade), 400):
+			return check(false, "clockwork: the blade at %d swings back %s" % [hop[3], _where()])
+		if not await _run_to(hop[1], 1, 60) or not await _hop_to(hop[2]):
+			return check(false, "clockwork: jump the gap at %d %s" % [hop[3], _where()])
+	if not check(_landed_on(16, 298.0, 312.0), "clockwork: land on the far ledge %s" % _where()):
+		return false
+	if not await _run_to(309.0):
+		return false
+	await _stop(4)
+	var saw := _saw_near(Vector2(309, -1))
+	var saw_clear := func() -> bool: return saw.blade_position().x < 306.9 * T and _saw_heading(saw) < 0.0
+	if not await _until(saw_clear, 400):
+		return check(false, "tower: the saw sweeps away %s" % _where())
 	_hold(1)
-	for i in 600:
-		await physics_frames(1)
-		if player().global_position.x >= rope.global_position.x - 6.0:
-			break
+	if not await _until(func() -> bool: return player().velocity.y < -600.0, 60):
+		return check(false, "tower: the long spring launches %s" % _where())
+	if not await _until(func() -> bool: return player().global_position.y + 3.0 < -18.0 * T - 4.0, 120):
+		return check(false, "tower: rise above the flood ledge %s" % _where())
 	_hold(0)
-	await physics_frames(20)
-	press("move_up")
-	if not check(await _grab(rope, 60), "section 6: the player grabs the rope from the floor"):
-		return false
-	if climb:
-		press("climb_rope_up")
-		for i in 120:
-			await physics_frames(1)
-			if rope.held_length() <= rope.min_held_length() + 0.01:
-				break
-		release("climb_rope_up")
-	else:
-		await physics_frames(20)
-	_hold(1)
-	press("jump_off_rope")
-	await physics_frames(1)
-	release("jump_off_rope")
-	return await _until_landed(13, 230.0, 120) and await _until_past(237.0)
+	return check(await _until_landed(-18, 312.5, 318.4, 200), "tower: land at the flood checkpoint %s" % _where())
 
 
-## 7: the section 5 chain, but hang on the second rope until the Wisp has dashed.
-func _play_section_7(wait_for_the_wisp := true) -> bool:
-	var ropes := _ropes()
-	var wisp: Wisp = _wisps()[3]
-	if not await _run_and_jump_at(245.5):
-		return false
-	if not check(await _grab(ropes[4]), "section 7: the player grabs the first rope"):
-		return false
-	if not await _pump_and_let_go(ropes[4], 2, 30.0):
-		return false
-	if not await _grab(ropes[5]):
-		return false
-	if not await _pump_and_let_go(ropes[5], 0, 15.0, wisp if wait_for_the_wisp else null):
-		return false
-	return await _until_landed(13, 270.0) and await _until_past(286.0)
+func _saw_near(cell: Vector2) -> RailSaw:
+	var best: RailSaw = null
+	for trap in level.get_node("Traps").get_children():
+		if trap is RailSaw and (best == null or trap.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T)):
+			best = trap
+	return best
 
 
-## 8: jump at the Assassin, catch the rope at the top of the throw, swing to the exit ledge.
-func _play_section_8(jump_cell := 292.0) -> bool:
-	var rope: Rope = _ropes()[6]
-	if not await _run_and_jump_at(jump_cell):
-		return false
-	if not check(await _grab(rope), "section 8: the throw carries the player to the rope (jump at %.1f)" % jump_cell):
-		return false
-	if not await _pump_and_let_go(rope, 0, 25.0):
-		return false
-	return await _until_landed(18, 317.0)
+func _saw_heading(saw: RailSaw) -> float:
+	return saw.point_at_distance(saw.distance_at(saw._tick + 4.0)).x - saw.point_at_distance(saw.distance_at(float(saw._tick))).x
+
+
+func _tide() -> Tide:
+	return level.get_node("Tide")
+
+
+## Walks onto the spring at spring_x, then steers the flight onto row target_row near target_x.
+func _spring_hop(spring_x: float, target_x: float, target_row: float, max_frames := 200) -> bool:
+	_hold(signi(roundi((spring_x + 0.5 - _cell().x) * 4.0)))
+	if not await _until(func() -> bool: return player().velocity.y < -400.0, 120):
+		return check(false, "the spring at %.0f launches the player %s" % [spring_x, _where()])
+	for i in max_frames:
+		var dx := (target_x - _cell().x) * T
+		var vx := player().velocity.x
+		var braking := vx * absf(vx) / (2.0 * AIR_ACCEL)
+		_hold(1 if dx - braking > 3.0 else (-1 if dx - braking < -3.0 else 0))
+		await physics_frames(1)
+		_trace()
+		if deaths > 0:
+			return false
+		if i > 5 and player().is_on_floor():
+			_hold(0)
+			return check(_landed_on(target_row, target_x - 5.0, target_x + 5.0), "land on row %.0f near %.0f %s" % [target_row, target_x, _where()])
+	return false
+
+
+## SP7: three tilted springs up the shaft (the first one timed past the saw), then left along the corridor to CP7.
+func _play_rising() -> bool:
+	var saw := _saw_near(Vector2(320, -30))
+	if not await _until(func() -> bool: return saw.blade_position().x < 317.0 * T and _saw_heading(saw) < 0.0, 400):
+		return check(false, "rising: the saw sweeps away %s" % _where())
+	if not await _spring_hop(319.0, 330.5, -27):
+		return check(false, "rising: first spring %s" % _where())
+	if not await _spring_hop(333.0, 321.5, -36):
+		return check(false, "rising: second spring %s" % _where())
+	if not await _spring_hop(318.0, 331.0, -45):
+		return check(false, "rising: third spring %s" % _where())
+	if not await _run_and_jump_at(325.6, -1):
+		return check(false, "rising: jump the gap %s" % _where())
+	if not await _until_landed(-45, 312.0, 317.9, 120):
+		return check(false, "rising: clear the gap %s" % _where())
+	if not await _run_and_jump_at(312.6, -1):
+		return check(false, "rising: jump the spikes %s" % _where())
+	if not await _until_landed(-45, 296.0, 307.9, 120):
+		return check(false, "rising: clear the spikes %s" % _where())
+	return await _run_to(300.5, -1)
 
 
 ## The exit's handlers are cut off: the end screen opens a web page and breaks the shared player.
-func _walk_into_the_exit() -> bool:
+func _arm_the_exit() -> Array:
 	var exit: Area2D = level.get_node("LevelDoneArea")
 	for connection in exit.body_entered.get_connections():
 		exit.body_entered.disconnect(connection.callable)
 	var reached := [false]
 	exit.body_entered.connect(func(body: Node2D) -> void: reached[0] = reached[0] or body == player())
+	return reached
+
+
+## SP8 up to the top corridor: four tilted springs past the Wisp.
+func _play_breach_climb() -> bool:
+	var hops := [[298.0, 308.5, -54], [311.0, 299.5, -63], [297.0, 308.5, -72], [311.0, 300.0, -81]]
+	for hop in hops:
+		if not await _spring_hop(hop[0], hop[1], hop[2]):
+			return check(false, "breach: spring at %.0f %s" % [hop[0], _where()])
+	return true
+
+
+## SP8 safe ending: jump the hole, bait the crusher, hop on its back and ride it up to the exit ledge.
+func _play_breach_crusher(reached: Array) -> bool:
+	if not await _run_and_jump_at(304.6):
+		return check(false, "breach: jump the hole %s" % _where())
+	if not await _until_landed(-81, 313.0, 315.7, 120):
+		return check(false, "breach: clear the hole %s" % _where())
+	if not await _run_to(315.6) or not await _hop_to(322.0):
+		return check(false, "breach: hop over the tilted spring %s" % _where())
+	if not await _until_landed(-81, 319.5, 325.5, 120):
+		return check(false, "breach: land past the tilted spring %s" % _where())
+	var crusher := _crusher_near(Vector2(327, -92))
+	if not await _run_to(326.0):
+		return false
+	_hold(-1)
+	if not await _until(func() -> bool: return _cell().x < 324.6, 60):
+		return false
+	await _stop()
+	if not await _until(func() -> bool: return crusher.state == Crusher.State.REST, 120):
+		return check(false, "breach: the crusher slams down (%d)" % crusher.state)
+	if not await _hop_to(327.5):
+		return check(false, "breach: hop onto the crusher %s" % _where())
+	if not await _until(func() -> bool: return crusher.state == Crusher.State.IDLE and crusher.state_ticks() > 2, 400):
+		return check(false, "breach: ride the crusher to the top (%d) %s" % [crusher.state, _where()])
 	_hold(1)
-	for i in 300:
-		await physics_frames(1)
-		if reached[0]:
-			return true
-	return false
+	return check(await _until(func() -> bool: return reached[0], 120), "breach: walk into the exit %s" % _where())
+
+
+## SP8 fast ending: run into the long tilted spring and fly over the crusher onto the exit ledge.
+func _play_breach_spring(reached: Array) -> bool:
+	if not await _run_and_jump_at(304.6):
+		return check(false, "breach: jump the hole %s" % _where())
+	if not await _until_landed(-81, 313.0, 317.9, 120):
+		return check(false, "breach: clear the hole before the spring %s" % _where())
+	_hold(1)
+	if not await _until(func() -> bool: return player().velocity.y < -400.0, 60):
+		return check(false, "breach: the tilted spring launches %s" % _where())
+	return check(await _until(func() -> bool: return reached[0], 200), "breach: fly into the exit %s" % _where())
+
+
+func test_breach_crusher_ride_and_the_spring_shortcut() -> void:
+	await _begin()
+	await _respawn_at(7)
+	var reached := _arm_the_exit()
+	var started := Engine.get_physics_frames()
+	var climbed := await _play_breach_climb()
+	check(climbed and await _play_breach_crusher(reached), "the breach is played through on the crusher %s" % _where())
+	check(deaths == 0, "no deaths on the crusher route (%d)" % deaths)
+	var safe := _seconds(Engine.get_physics_frames() - started)
+	await release_inputs()
+	await _begin()
+	await _respawn_at(7)
+	reached = _arm_the_exit()
+	started = Engine.get_physics_frames()
+	climbed = await _play_breach_climb()
+	check(climbed and await _play_breach_spring(reached), "the breach is played through on the tilted spring %s" % _where())
+	check(deaths == 0, "no deaths on the spring route (%d)" % deaths)
+	var fast := _seconds(Engine.get_physics_frames() - started)
+	check(fast < safe - 1.0, "the tilted spring is faster than the crusher (%.2f vs %.2f s)" % [fast, safe])
+	metric("breach_crusher_seconds", snappedf(safe, 0.01))
+	metric("breach_spring_seconds", snappedf(fast, 0.01))
+	await _finish()
+
+
+func test_rising_spring_up_ahead_of_the_tide() -> void:
+	await _begin()
+	await _respawn_at(6)
+	var started := Engine.get_physics_frames()
+	check(await _play_rising(), "the rising is played through %s" % _where())
+	check(deaths == 0, "no deaths in the rising (%d)" % deaths)
+	check(_tide().is_running(), "the tide is rising")
+	metric("rising_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func test_clockwork_jump_the_blades() -> void:
+	await _begin()
+	await _respawn_at(5)
+	var started := Engine.get_physics_frames()
+	check(await _play_clockwork(), "the clockwork is played through %s" % _where())
+	check(deaths == 0, "no deaths in the clockwork (%d)" % deaths)
+	metric("clockwork_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func test_press_ride_the_crushers() -> void:
+	await _begin()
+	await _respawn_at(4)
+	var started := Engine.get_physics_frames()
+	check(await _play_press(), "the press is played through %s" % _where())
+	check(deaths == 0, "no deaths in the press (%d)" % deaths)
+	metric("press_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func test_gallery_low_road_and_the_spring_shortcut() -> void:
+	await _begin()
+	await _respawn_at(3)
+	var started := Engine.get_physics_frames()
+	check(await _play_gallery_low(), "the gallery low road is played through %s" % _where())
+	check(deaths == 0, "no deaths on the low road (%d)" % deaths)
+	var low := _seconds(Engine.get_physics_frames() - started)
+	await release_inputs()
+	await _begin()
+	await _respawn_at(3)
+	started = Engine.get_physics_frames()
+	check(await _play_gallery_high(), "the gallery shelf is played through %s" % _where())
+	check(deaths == 0, "no deaths on the shelf (%d)" % deaths)
+	var high := _seconds(Engine.get_physics_frames() - started)
+	check(high < low - 1.0, "the shelf is faster than the low road (%.2f vs %.2f s)" % [high, low])
+	metric("gallery_low_seconds", snappedf(low, 0.01))
+	metric("gallery_high_seconds", snappedf(high, 0.01))
+	await _finish()
+
+
+func test_demolition_the_assassin_opens_the_floor() -> void:
+	await _begin()
+	await _respawn_at(2)
+	var started := Engine.get_physics_frames()
+	check(await _play_demolition(), "the demolition is played through %s" % _where())
+	check(deaths == 0, "no deaths in the demolition (%d)" % deaths)
+	metric("demolition_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func test_kennel_outrun_the_pack() -> void:
+	await _begin()
+	await _respawn_at(1)
+	var started := Engine.get_physics_frames()
+	check(await _play_kennel(), "the kennel is played through %s" % _where())
+	check(deaths == 0, "no deaths in the kennel (%d)" % deaths)
+	metric("kennel_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func test_lockout_the_wisp_rams_the_door_open() -> void:
+	await _begin()
+	var started := Engine.get_physics_frames()
+	check(await _play_lockout(), "the lockout is played through %s" % _where())
+	check(deaths == 0, "no deaths in the lockout (%d)" % deaths)
+	metric("lockout_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func _count(type_check: Callable) -> int:
+	var found := 0
+	var stack: Array[Node] = [level]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if type_check.call(node):
+			found += 1
+		stack.append_array(node.get_children())
+	return found
 
 
 func test_structure() -> void:
 	await _begin()
 	check(level is LevelManager, "the root is a LevelManager")
 	check(level.level_name == "Level 05", "level name (got '%s')" % level.level_name)
-	check(level.next_level_path == "", "Level 5 is the last level (next_level_path is empty)")
-	check(level.get_node_or_null("PlayerStartPoint") != null, "has a start point")
+	check(level.next_level_path == "", "Level 5 is the last level")
 	var exit: Node = level.get_node_or_null("LevelDoneArea")
 	check(exit != null and exit.is_final_level, "has an exit marked final")
-	check(_checkpoints().size() == 4, "4 checkpoints (got %d)" % _checkpoints().size())
-	check(_wisps().size() == 4, "4 Wisps (got %d)" % _wisps().size())
-	check(level.get_node("Spikes").get_child_count() > 0, "has spikes")
-	var ropes := _ropes()
-	check(ropes.size() == 7, "7 ropes (got %d)" % ropes.size())
-	for rope: Rope in ropes:
-		check(rope.segment_count == 10, "%s has 10 segments" % rope.name)
-	var assassins := _assassins()
-	check(assassins.size() == 2, "2 Assassins (got %d)" % assassins.size())
-	for assassin: Assasin in assassins:
-		check(assassin.stay_in_place, "%s stays in place" % assassin.name)
-
-	var spots: Array[Vector2] = [level.get_node("PlayerStartPoint").global_position]
-	for checkpoint: Node2D in _checkpoints():
-		spots.append(checkpoint.global_position)
-	for wisp: Wisp in _wisps():
-		for spot in spots:
-			check(wisp.home.distance_to(spot + Vector2(0, -14)) > wisp.sight_range,
-					"the Wisp at %s cannot see the respawn point %s" % [wisp.home.round(), spot.round()])
+	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
+	for i in CHECKPOINT_CELLS.size():
+		check(_checkpoints()[i].global_position.distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
+	check(level.get_node_or_null("Tide") is Tide, "the tide is a direct child of the level")
+	var kinds := {
+		"cracked blocks": func(n: Node) -> bool: return n is CrackedBlock,
+		"springs": func(n: Node) -> bool: return n is Spring,
+		"stalactites": func(n: Node) -> bool: return n is Stalactite,
+		"crushers": func(n: Node) -> bool: return n is Crusher,
+		"pendulums": func(n: Node) -> bool: return n is Pendulum,
+		"rail saws": func(n: Node) -> bool: return n is RailSaw,
+		"spiders": func(n: Node) -> bool: return n is Spider,
+		"hounds": func(n: Node) -> bool: return n is Hound,
+		"wisps": func(n: Node) -> bool: return n is Wisp,
+		"assassins": func(n: Node) -> bool: return n is Assasin,
+		"ropes": func(n: Node) -> bool: return n is Rope,
+		"tide gates": func(n: Node) -> bool: return n is TideGate,
+	}
+	for kind: String in kinds:
+		check(_count(kinds[kind]) > 0, "the level has %s" % kind)
 	await _finish()
 
 
-func test_dying_respawns_at_the_last_checkpoint() -> void:
+func test_every_checkpoint_is_a_safe_respawn() -> void:
 	await _begin()
-	var checkpoint: Node2D = _checkpoints()[1]
-	player().global_position = checkpoint.global_position
-	await physics_frames(60)
-	player().global_position = Vector2(checkpoint.global_position.x + 300.0, level.respawn_height + 50.0)
-	await physics_frames(120)
-	check(deaths == 1, "falling out of the level is one death (got %d)" % deaths)
-	check(player().global_position.distance_to(checkpoint.global_position) < 24.0,
-			"the player is back at the second checkpoint (at %s)" % player().global_position.round())
-	var wisps_after := _wisps().size()
-	check(wisps_after == 4, "the Wisps are back after the respawn (%d)" % wisps_after)
+	for i in range(1, CHECKPOINT_CELLS.size() + 1):
+		await _respawn_at(i)
+		var spot := player().global_position
+		await physics_frames(_ticks(4.0))
+		check(deaths == 0, "standing 4 s after respawning at checkpoint %d is safe (%d deaths)" % [i, deaths])
+		check(player().global_position.distance_to(spot) < 8.0, "nothing moves the player off checkpoint %d" % i)
+		if i == CHECKPOINT_CELLS.size():
+			check(_tide().is_running(), "the tide rises again after a death at the last checkpoint")
 	await _finish()
 
 
-func test_section_1_meet_the_wisp() -> void:
+func test_objects_come_back_after_a_death() -> void:
 	await _begin()
-	var result := await _play_section_1()
-	check(result.dashed and result.pushed, "the Wisp dashed and hit the player (dashed %s, hit %s)" % [result.dashed, result.pushed])
-	check(result.done, "the player walks on to the step at the end of section 1")
-	check(deaths == 0, "no deaths in section 1 (%d)" % deaths)
+	var door := [Vector2i(37, -13), Vector2i(37, -14)]
+	check(await _play_lockout(), "the lockout is played through %s" % _where())
+	check(_blocks_left(door) == 0, "the Wisp broke the door")
+	var dens: Array = _hounds().map(func(h: Hound) -> Vector2: return h.global_position)
+	player().die()
+	await _wait_alive()
+	check(_blocks_left(door) == 2, "the door is whole again after a death (%d)" % _blocks_left(door))
+	await _respawn_at(1)
+	check(await _play_kennel(), "the kennel is played through %s" % _where())
+	var awake := _hounds().filter(func(h: Hound) -> bool: return not h.is_asleep()).size()
+	check(awake == dens.size(), "the whole pack woke up (%d of %d)" % [awake, dens.size()])
+	player().die()
+	await _wait_alive()
+	check(_hounds().size() == dens.size(), "the pack is complete again (%d)" % _hounds().size())
+	for hound: Hound in _hounds():
+		var home: bool = dens.any(func(den: Vector2) -> bool: return hound.global_position.distance_to(den) < 8.0)
+		check(hound.is_asleep() and home, "a hound sleeps in its den again after a death (at %s)" % (hound.global_position / T).round())
+	await _respawn_at(2)
+	check(await _play_demolition(), "the demolition is played through %s" % _where())
+	var floor_blocks := []
+	for x in range(157, 163):
+		floor_blocks.append(Vector2i(x, -3))
+	player().die()
+	await _wait_alive()
+	check(_blocks_left(floor_blocks) == floor_blocks.size(), "the cracked floor is whole again (%d)" % _blocks_left(floor_blocks))
+	check(_count(func(n: Node) -> bool: return n is Assasin) == 1, "the Assassin is back")
 	await _finish()
-
-
-func test_section_2_bait_the_wisps() -> void:
-	await _begin()
-	await _place(40.0, 2)
-	check(await _play_section_2(), "section 2: both pits crossed, the player is past the first checkpoint (at %.1f, %.1f)" % [_cell_x(), _height()])
-	check(deaths == 0, "no deaths in section 2 (%d)" % deaths)
-	await _finish()
-
-
-func test_section_2_rushing_the_wisp_is_deadly() -> void:
-	await _begin()
-	await _place(50.0, 2)
-	await _run_and_jump_at(59.5)
-	for i in 120:
-		await physics_frames(1)
-		if deaths > 0:
-			break
-	check(deaths == 1, "jumping the first pit while the Wisp aims ends in the spikes")
-	await _finish()
-
-
-func test_section_3_assassin_launch() -> void:
-	for jump_cell in [116.5, 117.5, 117.9]:
-		await _begin()
-		await _place(110.5, 4)
-		check(await _play_section_3(jump_cell), "jumping at the Assassin from cell %.1f lands on the far ledge (at %.1f, %.1f)" % [jump_cell, _cell_x(), _height()])
-		check(deaths == 0, "no deaths in section 3 (jump at %.1f)" % jump_cell)
-		metric("landing_cell_jump_%.1f" % jump_cell, snappedf(_cell_x(), 0.1))
-		await _finish()
-
-
-func test_section_3_coyote_jump_past_the_edge() -> void:
-	for jump_cell in [118.6, 118.9]:
-		await _begin()
-		await _place(110.5, 4)
-		_hold(1)
-		for i in 300:
-			await physics_frames(1)
-			if _cell_x() > jump_cell:
-				break
-		check(not player().is_on_floor(), "the player has run off the ledge (at %.2f)" % _cell_x())
-		await _jump()
-		check(await _until_landed(7, 135.0, 400), "a late jump from cell %.1f still reaches the far ledge (at %.1f, %.1f)" % [jump_cell, _cell_x(), _height()])
-		check(deaths == 0, "no deaths in section 3 (late jump at %.1f)" % jump_cell)
-		await _finish()
-
-
-func test_section_3_walking_off_the_ledge_is_deadly() -> void:
-	await _begin()
-	await _place(110.5, 4)
-	_hold(1)
-	for i in 300:
-		await physics_frames(1)
-		if deaths > 0:
-			break
-	check(deaths == 1, "walking off the ledge without jumping ends in the spikes")
-	await _finish()
-
-
-func test_section_4_first_rope() -> void:
-	await _begin()
-	await _place(146.0, 7)
-	check(await _play_section_4(), "section 4: the rope carries the player over the ditch to the second checkpoint")
-	check(deaths == 0, "no deaths in section 4 (%d)" % deaths)
-	await _finish()
-
-
-func test_section_5_rope_chain() -> void:
-	await _begin()
-	await _place(172.5, 6)
-	check(await _play_section_5(), "section 5: rope, rope, ledge (at %.1f, %.1f)" % [_cell_x(), _height()])
-	check(deaths == 0, "no deaths in section 5 (%d)" % deaths)
-	await _finish()
-
-
-func test_section_5_needs_a_pumped_swing() -> void:
-	await _begin()
-	await _place(172.5, 6)
-	var ropes := _ropes()
-	await _run_and_jump_at(185.5)
-	await _grab(ropes[1])
-	await _pump_and_let_go(ropes[1], 0, 30.0)
-	check(not await _grab(ropes[2]), "letting go on the first swing does not reach the second rope")
-	await _finish()
-
-
-func test_section_6_climb() -> void:
-	await _begin()
-	await _place(222.0, 6)
-	check(await _play_section_6(), "section 6: climbing the rope gets the player onto the wall (at %.1f, %.1f)" % [_cell_x(), _height()])
-	check(deaths == 0, "no deaths in section 6 (%d)" % deaths)
-	await _finish()
-
-	await _begin()
-	await _place(222.0, 6)
-	await _play_section_6(false)
-	check(_height() < 12.0, "hanging without climbing and hopping off does not reach the wall top (at %.1f, %.1f)" % [_cell_x(), _height()])
-	await _finish()
-
-
-func test_section_7_wait_out_the_wisp_on_the_rope() -> void:
-	await _begin()
-	await _place(236.5, 13)
-	check(await _play_section_7(), "section 7: rope, rope after the Wisp's dash, ledge, fourth checkpoint (at %.1f, %.1f)" % [_cell_x(), _height()])
-	check(deaths == 0, "no deaths in section 7 (%d)" % deaths)
-	await _finish()
-
-
-func test_section_8_finale() -> void:
-	for jump_cell in [291.0, 292.0]:
-		await _begin()
-		await _place(285.5, 13)
-		check(await _play_section_8(jump_cell), "section 8: blast, rope, exit ledge (jump at %.1f, at %.1f, %.1f)" % [jump_cell, _cell_x(), _height()])
-		check(deaths == 0, "no deaths in section 8 (jump at %.1f)" % jump_cell)
-		await _finish()
 
 
 func test_launcher_opens_level_5_without_recording_times() -> void:
@@ -541,19 +852,20 @@ func test_launcher_opens_level_5_without_recording_times() -> void:
 
 func test_full_run() -> void:
 	await _begin()
-	var frames_at_start := Engine.get_physics_frames()
-	var s1 := await _play_section_1()
-	var done := check(s1.done, "full run: section 1")
-	done = done and check(await _play_section_2(), "full run: section 2")
-	done = done and check(await _play_section_3(), "full run: section 3")
-	done = done and check(await _play_section_4(), "full run: section 4")
-	done = done and check(await _play_section_5(), "full run: section 5")
-	done = done and check(await _play_section_6(), "full run: section 6")
-	done = done and check(await _play_section_7(), "full run: section 7")
-	done = done and check(await _play_section_8(), "full run: section 8")
-	done = done and check(await _walk_into_the_exit(), "full run: the player walks into the exit")
+	while Engine.get_physics_frames() - loaded_at < START_TICKS:
+		await get_tree().physics_frame
+	var reached := _arm_the_exit()
+	var started := Engine.get_physics_frames()
+	var done := check(await _play_lockout(), "full run: lockout")
+	done = done and check(await _play_kennel(), "full run: kennel")
+	done = done and check(await _play_demolition(), "full run: demolition")
+	done = done and check(await _play_gallery_low(), "full run: gallery")
+	done = done and check(await _play_press(), "full run: press")
+	done = done and check(await _play_clockwork(), "full run: clockwork and tower")
+	done = done and check(await _play_rising(), "full run: rising")
+	done = done and check(await _play_breach_climb(), "full run: breach climb")
+	done = done and check(await _play_breach_crusher(reached), "full run: crusher ride into the exit")
 	check(deaths == 0, "full run without a death (%d)" % deaths)
-	var frames := Engine.get_physics_frames() - frames_at_start
-	metric("full_run_seconds", snappedf(frames / 60.0, 0.01))
-	check(frames < START_TO_EXIT_FRAMES, "the scripted run takes %d frames" % frames)
+	check(level._current_checkpoint == _checkpoints()[-1].get_path(), "the run took the last checkpoint on the way")
+	metric("full_run_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
 	await _finish()
