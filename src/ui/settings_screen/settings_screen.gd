@@ -196,6 +196,7 @@ func _cancel_keybind_change() -> void:
 
 
 func show_settings() -> void:
+	_reload_saved_values()
 	_refresh_keybinds_display()
 	
 	_apply_settings_to_ui()
@@ -206,6 +207,15 @@ func show_settings() -> void:
 	tween.tween_property(self, "modulate:a", 1.0, 0.2)
 	
 	_tabs_container.grab_focus()
+
+
+# The pause menu and the main menu each have a settings screen; the other one may have saved since.
+func _reload_saved_values() -> void:
+	var config := ConfigFile.new()
+	config.load(_config_path)
+	for section in ["audio", "video", "gameplay"]:
+		for key in _default_settings[section]:
+			_current_settings[section][key] = config.get_value(section, key, _default_settings[section][key])
 
 
 func _refresh_keybinds_display() -> void:

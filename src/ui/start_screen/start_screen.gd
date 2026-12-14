@@ -183,6 +183,7 @@ func hide_all_screens() -> void:
 func _on_new_game_pressed() -> void:
 	hide_all_screens()
 	
+	LeaderboardManager.clear_skip_detection()
 	GameManager.prepare_for_new_game()
 	GameManager.load_level(SceneManager.Level01Path)
 

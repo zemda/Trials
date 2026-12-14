@@ -75,7 +75,7 @@ func _process_teleport(player: Player) -> void:
 	var dest_circle = _create_teleport_circle(target_pos, go_to_correct)
 	dest_circle.scale = Vector2(0.2, 0.2)
 	
-	var tween = create_tween()
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	
 	var portal_center_y = global_position.y
 	

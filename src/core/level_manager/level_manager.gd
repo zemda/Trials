@@ -53,7 +53,7 @@ func _process(_delta: float) -> void:
 	if _player and not _is_recreating_nodes and _player.global_position.y > respawn_height:
 		_player.die()
 	
-	if Input.is_action_just_pressed("ui_cancel"): # TODO just for test
+	if OS.is_debug_build() and Input.is_action_just_pressed("ui_cancel"): # TODO just for test
 		LeaderboardManager.set_skip_detection(true)
 		_complete_level()
 

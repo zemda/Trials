@@ -32,7 +32,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if can_restart and event is InputEventKey and event.pressed:
+	if can_restart and event is InputEventKey and event.pressed and not event.echo:
+		can_restart = false
 		GameManager.restart_game()
 
 
