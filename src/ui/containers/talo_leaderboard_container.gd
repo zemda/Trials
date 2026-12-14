@@ -8,6 +8,8 @@ extends Control
 
 signal back_pressed
 
+var _fetch_count: int = 0
+
 
 func _ready() -> void:
 	refresh_button.pressed.connect(_on_refresh_pressed)
@@ -97,17 +99,27 @@ func _on_level_selected(index: int) -> void:
 
 
 func _fetch_leaderboard_entries(leaderboard_name: String) -> void:
+	_fetch_count += 1
+	var fetch := _fetch_count
 	var entries = []
 	
 	if Talo.identity_check() == OK:
 		var res = await Talo.leaderboards.get_entries(leaderboard_name, 0)
+		if fetch != _fetch_count:
+			return
+		if res == null:
+			_add_leaderboard_message("Could not load the leaderboard. Try Refresh.")
+			loading_label.visible = false
+			return
 		entries = res.entries
 		
 		var player_res = await Talo.leaderboards.get_entries_for_current_player(leaderboard_name, 0)
+		if fetch != _fetch_count:
+			return
 		var player_position = -1
 		var player_score = 0.0
 		
-		if player_res.entries.size() > 0:
+		if player_res and player_res.entries.size() > 0:
 			player_position = player_res.entries[0].position
 			player_score = player_res.entries[0].score
 		

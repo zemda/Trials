@@ -38,6 +38,12 @@ func _ready() -> void:
 	$CollisionShape2D.position = Vector2(platform_length * 8, -5.0)
 	_original_position = position
 	body_entered.connect(_on_body_entered)
+	process_physics_priority = -1
+
+
+func _physics_process(_delta: float) -> void:
+	position = _original_position
+	$base.force_update_transform()
 
 
 func _process(_delta: float) -> void:

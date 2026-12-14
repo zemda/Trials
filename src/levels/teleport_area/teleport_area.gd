@@ -74,6 +74,7 @@ func _process_teleport(player: Player) -> void:
 	
 	var dest_circle = _create_teleport_circle(target_pos, go_to_correct)
 	dest_circle.scale = Vector2(0.2, 0.2)
+	dest_circle.reset_physics_interpolation()
 	
 	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	
@@ -96,7 +97,6 @@ func _process_teleport(player: Player) -> void:
 
 func _create_teleport_circle(pos: Vector2, is_good: bool) -> Node2D:
 	var circle_node = Node2D.new()
-	circle_node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	circle_node.global_position = pos
 	get_tree().root.add_child(circle_node)
 	

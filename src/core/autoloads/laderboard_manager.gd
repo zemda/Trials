@@ -58,7 +58,7 @@ func submit_level_time(level_name: String, time_seconds: float) -> void:
 	if _skip_detection:
 		return
 		
-	if Talo.identity_check() != OK:
+	if Talo.identity_check(false) != OK:
 		return
 	
 	var simple_level_name = level_name.get_file().get_basename()
@@ -76,7 +76,7 @@ func submit_game_time(time_seconds: float) -> void:
 	if _skip_detection:
 		return
 		
-	if Talo.identity_check() != OK:
+	if Talo.identity_check(false) != OK:
 		return
 	
 	var _res = await Talo.leaderboards.add_entry(GAME_COMPLETION_LEADERBOARD, time_seconds)

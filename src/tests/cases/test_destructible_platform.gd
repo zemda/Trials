@@ -49,3 +49,19 @@ func test_a_paused_game_does_not_crumble() -> void:
 	GameManager.resume_game()
 	await physics_frames(120)
 	check(_tiles_left(tiles) == 0, "the platform did not finish crumbling after the pause")
+
+
+func test_the_shake_does_not_move_the_floor_under_the_player() -> void:
+	var tiles = await _crumbling_platform(3.0)
+	await physics_frames(5)
+	var start_y := player().global_position.y
+	var off_floor := 0
+	var widest_bob := 0.0
+	for tick in 90:
+		await get_tree().physics_frame
+		if not player().is_on_floor():
+			off_floor += 1
+		widest_bob = maxf(widest_bob, absf(player().global_position.y - start_y))
+	check(_tiles_left(tiles) == LENGTH, "the platform crumbled before the check ended")
+	check(off_floor == 0, "the player lost the floor on %d of 90 ticks standing still on a shaking platform" % off_floor)
+	check(widest_bob < 0.01, "the player bobbed %.2f px standing still on a shaking platform" % widest_bob)

@@ -206,7 +206,7 @@ func show_settings() -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, 0.2)
 	
-	_tabs_container.grab_focus()
+	_tabs_container.get_tab_bar().grab_focus()
 
 
 # The pause menu and the main menu each have a settings screen; the other one may have saved since.

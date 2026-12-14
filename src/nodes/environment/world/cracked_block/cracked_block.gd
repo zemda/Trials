@@ -62,10 +62,7 @@ func _spawn_debris() -> void:
 	parent.add_child(burst)
 	burst.global_position = global_position
 	burst.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	var timer := get_tree().create_timer(burst.lifetime * 1.2)
-	timer.timeout.connect(func():
-		if is_instance_valid(burst):
-			burst.queue_free())
+	burst.finished.connect(burst.queue_free)
 
 
 func _shake_camera() -> void:

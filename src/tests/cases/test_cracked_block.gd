@@ -167,7 +167,9 @@ func _blast(offsets: Array, switches: Array) -> Array:
 
 func test_blast_breaks_blocks_inside_the_radius_only() -> void:
 	await _begin()
-	var radius: float = (load(ASSASSIN).instantiate() as Assasin).blast_radius
+	var sample := load(ASSASSIN).instantiate() as Assasin
+	var radius: float = sample.blast_radius
+	sample.free()
 	var result := await _blast([Vector2(radius - 0.5, 0.0), Vector2(-radius - 0.5, 0.0), Vector2(0.0, -radius + 0.5), Vector2(0.0, radius + 20.0)], [true, true, true, true])
 	var blocks: Array = result[1]
 	check(_gone(blocks[0]), "a block just inside the radius breaks")

@@ -31,7 +31,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _is_paused:
+	if _is_paused and not _settings_container.visible:
 		if event.is_action_pressed("ui_up"):
 			_navigate_up()
 		if event.is_action_pressed("ui_down"):
