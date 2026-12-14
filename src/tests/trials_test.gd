@@ -43,6 +43,11 @@ func player() -> Player:
 	return GameManager.get_player()
 
 
+## A press made inside a physics tick reads as held one tick before it reads as just pressed; real keys arrive between ticks.
+func between_ticks() -> void:
+	await get_tree().process_frame
+
+
 func press(action: StringName) -> void:
 	Input.action_press(action)
 	if not _pressed_actions.has(action):

@@ -13,6 +13,7 @@ var _is_in_knockback: bool = false
 var is_dead: bool = false
 var _coyote_time_left: float = 0.0
 var _rope_grab_time_left: float = 0.0
+var _was_on_wall := false
 var _launched := false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -197,12 +198,17 @@ func update_sprite_flip(input_axis: float) -> void:
 
 
 func _update_wall_state() -> void:
-	var was_on_wall = is_on_wall_only()
-	if was_on_wall:
+	var on_wall := is_on_wall_only()
+	if on_wall:
 		last_wall_normal = get_wall_normal()
-	var just_left_wall = was_on_wall and not is_on_wall()
-	if just_left_wall:
+	elif _was_on_wall and not is_on_floor():
 		wall_jump_timer.start()
+	_was_on_wall = on_wall
+
+
+func end_wall_jump_grace() -> void:
+	_was_on_wall = false
+	wall_jump_timer.stop()
 
 
 func wants_to_grab_rope() -> bool:

@@ -13,21 +13,30 @@ func update(delta: float) -> void:
 
 
 func _handle_wall_jump() -> void:
-	if not host.is_on_wall_only() and host.wall_jump_timer.time_left <= 0.0:
+	var in_grace: bool = host.wall_jump_timer.time_left > 0.0
+	if not host.is_on_wall_only() and not in_grace:
 		return
 	
 	var wall_normal = host.get_wall_normal()
-	if host.wall_jump_timer.time_left > 0:
+	if in_grace:
 		wall_normal = host.last_wall_normal
 	
-	if Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right"):
-		host.velocity.x = wall_normal.x * host.movement_data.speed / 1.7 # tweak this rng nums for better wall-jumps
-		if Input.is_action_pressed("move_up"):
-			host.velocity.y = host.movement_data.jump_velocity * 0.7
-			if not host.jump_sound.is_playing():
-				host.jump_sound.play()
-		elif Input.is_action_pressed("move_down"):
-			host.velocity.y = host.movement_data.jump_velocity * 0.35
+	var pressed := 0.0
+	if Input.is_action_just_pressed("move_left"):
+		pressed = -1.0
+	elif Input.is_action_just_pressed("move_right"):
+		pressed = 1.0
+	if pressed == 0.0 or (in_grace and pressed != signf(wall_normal.x)):
+		return
+	
+	host.end_wall_jump_grace()
+	host.velocity.x = wall_normal.x * host.movement_data.speed / 1.7 # tweak this rng nums for better wall-jumps
+	if Input.is_action_pressed("move_up"):
+		host.velocity.y = host.movement_data.jump_velocity * 0.7
+		if not host.jump_sound.is_playing():
+			host.jump_sound.play()
+	elif Input.is_action_pressed("move_down"):
+		host.velocity.y = host.movement_data.jump_velocity * 0.35
 
 
 func _transition() -> int:

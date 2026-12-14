@@ -272,6 +272,8 @@ func _find_and_register_checkpoints():
 	for checkpoint in _checkpoints:
 		checkpoint.checkpoint_activated.connect(_on_checkpoint_activated)
 		_register_checkpoint(checkpoint)
+		if checkpoint.is_latest():
+			_on_checkpoint_activated(checkpoint)
 
 
 func _register_checkpoint(checkpoint_node, data = {}):

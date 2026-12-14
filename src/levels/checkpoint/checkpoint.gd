@@ -3,6 +3,8 @@ class_name Checkpoint
 
 signal checkpoint_activated(checkpoint)
 
+const REACH := Vector2(48.0, 64.0)
+
 #region Vars
 @export_category("Checkpoint Settings")
 @export var checkpoint_id: String = ""
@@ -166,6 +168,10 @@ func _ready() -> void:
 	_update_flag_appearance(inactive_color)
 
 
+func is_latest() -> bool:
+	return _is_latest_checkpoint
+
+
 func _create_flag_rect() -> void:
 	_flag_rect = ColorRect.new()
 	_flag_rect.name = "FlagRect"
@@ -266,8 +272,12 @@ func _update_particles_color(color: Color) -> void:
 			particle.color = color
 
 
+# A player moved on load is still reported at the old spot for a few physics ticks.
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player and !_is_active:
+	if not body is Player or _is_active:
+		return
+	var offset := body.global_position - global_position
+	if absf(offset.x) <= REACH.x and absf(offset.y) <= REACH.y:
 		_activate()
 
 
