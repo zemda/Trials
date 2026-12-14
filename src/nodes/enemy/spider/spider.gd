@@ -97,7 +97,6 @@ var _crouch := 0.0
 var _visual_hub := Vector2.ZERO
 var _visual_angle := 0.0
 var _look := Vector2.ZERO
-var _glow := 0.6
 var _poles := PackedVector2Array()
 var _targets := PackedVector2Array()
 var _probe := PhysicsPointQueryParameters2D.new()
@@ -414,7 +413,6 @@ func _thread(delta: float) -> void:
 				_enter(State.HANG)
 				_sway = _sway_room()
 		State.HANG:
-			var hang_length := maxf(_drop_length + BODY_HEIGHT, 8.0)
 			sway = sin(state_time * TAU / 1.6) * _sway * (1.0 - 0.4 * state_time / maxf(hang_time, 0.01))
 			if state_time >= hang_time:
 				_enter(State.CLIMB)

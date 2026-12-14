@@ -449,7 +449,7 @@ func _apply_resolution_and_fullscreen() -> void:
 	
 	if not _current_settings.video.fullscreen:
 		DisplayServer.window_set_position(DisplayServer.screen_get_position() + 
-			(DisplayServer.screen_get_size() - DisplayServer.window_get_size()) / 2)
+			Vector2i(Vector2(DisplayServer.screen_get_size() - DisplayServer.window_get_size()) / 2.0))
 
 
 func _apply_keybinds(action_name: String, key_data_array) -> void:

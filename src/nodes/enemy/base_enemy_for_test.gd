@@ -158,7 +158,7 @@ func _handle_shooting() -> void:
 
 
 #region State processing
-func _process_idle_state(delta: float) -> void:
+func _process_idle_state(_delta: float) -> void:
 	velocity.x = 0
 	
 	if _control_mode == ControlMode.AUTO_CHASE and (_player_visible or _player_behind_wall) and _player != null:
@@ -520,8 +520,6 @@ func _next_point() -> void:
 		
 	if next_node.get("type", "move") == "jump":
 		if is_on_floor():
-			var height = next_node.get("height", 1)
-			var distance = next_node.get("distance", 1)
 			var jump_force = next_node.get("jump_force", 380)
 			velocity.y = -jump_force
 	

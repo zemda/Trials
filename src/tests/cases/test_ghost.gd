@@ -77,7 +77,7 @@ func test_invalid_files_are_rejected() -> void:
 
 func test_recording_matches_player_path() -> void:
 	_reset_state()
-	var level := await load_level(LEVEL)
+	await load_level(LEVEL)
 	var recorder := _manager().get_ghost_recorder()
 	if not check(recorder != null, "level has no ghost recorder"):
 		return
@@ -103,7 +103,7 @@ func test_recording_matches_player_path() -> void:
 
 func test_only_the_fastest_recorded_run_is_kept() -> void:
 	_reset_state()
-	var level := await load_level(LEVEL)
+	await load_level(LEVEL)
 	var manager := _manager()
 	var path := GhostRun.path_for_level(LEVEL)
 
@@ -114,7 +114,7 @@ func test_only_the_fastest_recorded_run_is_kept() -> void:
 
 	GameManager._config.set_value("level_times", LEVEL, 0.001)
 	GameManager.save_times()
-	level = await load_level(LEVEL)
+	await load_level(LEVEL)
 	manager = _manager()
 	await physics_frames(60)
 	await _complete(manager)
@@ -124,14 +124,14 @@ func test_only_the_fastest_recorded_run_is_kept() -> void:
 		return
 
 	# A slower run must not overwrite it.
-	level = await load_level(LEVEL)
+	await load_level(LEVEL)
 	manager = _manager()
 	await physics_frames(120)
 	await _complete(manager)
 	var after_slow := GhostRun.load_from(path)
 	check(after_slow != null and is_equal_approx(after_slow.level_time, first.level_time), "slower run overwrote the ghost")
 
-	level = await load_level(LEVEL)
+	await load_level(LEVEL)
 	manager = _manager()
 	await physics_frames(20)
 	await _complete(manager)
@@ -144,7 +144,7 @@ func test_playback_survives_death_and_respects_setting() -> void:
 	_reset_state()
 	var run := _make_run(300, 10.0)
 	run.save_to(GhostRun.path_for_level(LEVEL))
-	var level := await load_level(LEVEL)
+	await load_level(LEVEL)
 	var manager := _manager()
 	var playback := manager.get_ghost_playback()
 	if not check(playback != null, "no ghost playback although a ghost file exists"):
@@ -172,7 +172,7 @@ func test_playback_survives_death_and_respects_setting() -> void:
 	check(not playback.visible, "ghost still visible after the recording ended")
 
 	GameOptions.set_ghost_enabled(false)
-	level = await load_level(LEVEL)
+	await load_level(LEVEL)
 	manager = _manager()
 	check(manager.get_ghost_playback() == null, "ghost created although the setting is off")
 	_reset_state()

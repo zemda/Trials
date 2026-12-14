@@ -23,8 +23,8 @@ var _was_on_floor := true
 var _fall_speed := 0.0
 
 
-func setup(owner: Hound) -> void:
-	hound = owner
+func setup(parent_hound: Hound) -> void:
+	hound = parent_hound
 	top_level = true
 	global_position = Vector2.ZERO
 	for i in POOL:

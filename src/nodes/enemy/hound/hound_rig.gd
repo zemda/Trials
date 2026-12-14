@@ -98,8 +98,8 @@ class Leg:
 	var foot := Vector2.ZERO
 
 
-func setup(owner: Hound, radius: float) -> void:
-	hound = owner
+func setup(parent_hound: Hound, radius: float) -> void:
+	hound = parent_hound
 	ground = radius
 	_body_rest = body.position
 	_rest_neck = neck.rotation
@@ -121,7 +121,7 @@ func setup(owner: Hound, radius: float) -> void:
 		_legs.append(leg)
 	for node in find_children("Accent*", "CanvasItem"):
 		_accented.append(node)
-	_facing = float(owner.facing)
+	_facing = float(parent_hound.facing)
 	scale.x = _facing
 	_apply()
 
@@ -271,7 +271,7 @@ func _pose_crouch(progress: float, lunge: bool) -> void:
 		_t_tail = 0.35 * e
 		_t_glow = GLOW_REST + (1.0 - GLOW_REST) * e * (0.8 + 0.2 * sin(_clock * 45.0))
 		if progress > 0.2:
-			_shiver = 0.6 if (_ticks / 2) % 2 == 0 else -0.6
+			_shiver = 0.6 if int(_ticks / 2.0) % 2 == 0 else -0.6
 	else:
 		_t_ear = -0.2 * e
 		_t_tail = 0.2 * e

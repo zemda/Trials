@@ -92,8 +92,6 @@ func test_windup_is_cancelled_out_of_range_and_out_of_sight() -> void:
 
 func test_zero_windup_fires_at_once() -> void:
 	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
-	var sprite: AnimatedSprite2D = spitter.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	spitter.shoot_windup = 0.0
 	spitter.handle_shooting()
 	check(_fired == 1, "a shot without wind-up leaves immediately")
@@ -102,8 +100,6 @@ func test_zero_windup_fires_at_once() -> void:
 
 func test_shot_leads_a_moving_player() -> void:
 	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
-	var sprite: AnimatedSprite2D = spitter.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	var chest: Vector2 = player().global_position + Vector2(0, -16)
 
 	player().velocity.x = 40.0
@@ -145,8 +141,6 @@ func test_assassin_blast_waits_for_the_fuse() -> void:
 
 func test_assassin_blast_misses_a_player_who_left() -> void:
 	var assassin: Assasin = await _stage(ASSASSIN, Vector2(-20, 0))
-	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	player()._is_in_knockback = false
 	assassin.fuse_time = 0.25
 	assassin.fsm.process_mode = Node.PROCESS_MODE_INHERIT
@@ -161,8 +155,6 @@ func test_assassin_blast_misses_a_player_who_left() -> void:
 
 func test_assassin_without_fuse_blasts_in_the_first_frame() -> void:
 	var assassin: Assasin = await _stage(ASSASSIN, Vector2(-20, 0))
-	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	player()._is_in_knockback = false
 	assassin.fuse_time = 0.0
 	assassin.fsm.process_mode = Node.PROCESS_MODE_INHERIT
@@ -175,8 +167,6 @@ func test_assassin_without_fuse_blasts_in_the_first_frame() -> void:
 
 func test_combat_settings_survive_a_respawn() -> void:
 	var assassin: Assasin = await _stage(ASSASSIN, Vector2(-300, 0))
-	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	assassin.fuse_time = 0.6
 	assassin.blast_radius = 90.0
 	assassin.shoot_windup = 0.5

@@ -166,11 +166,11 @@ func test_unreachable_player_is_watched_then_chased_at_once() -> void:
 		await get_tree().physics_frame
 		low = minf(low, hound.global_position.x)
 		high = maxf(high, hound.global_position.x)
-		var sign := signi(roundi(hound.velocity.x))
-		if sign != 0:
-			if last_sign != 0 and sign != last_sign:
+		var heading := signi(roundi(hound.velocity.x))
+		if heading != 0:
+			if last_sign != 0 and heading != last_sign:
 				reversals += 1
-			last_sign = sign
+			last_sign = heading
 	check(high - low <= 2.0, "it holds still while the player is out of reach (moved %.1f px)" % (high - low))
 	check(reversals == 0, "no back and forth while holding (%d reversals)" % reversals)
 	metric("hold_jitter_px", snappedf(high - low, 0.01))

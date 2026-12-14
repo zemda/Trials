@@ -27,8 +27,8 @@ var _lunge_arc := PackedVector2Array()
 var _length := 0.0
 
 
-func setup(owner: Hound) -> void:
-	hound = owner
+func setup(parent_hound: Hound) -> void:
+	hound = parent_hound
 	top_level = true
 	global_position = Vector2.ZERO
 	z_index = -1

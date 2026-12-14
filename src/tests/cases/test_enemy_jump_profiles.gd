@@ -112,7 +112,7 @@ func test_real_bodies_fly_their_own_arcs() -> void:
 
 
 func test_jump_and_speed_survive_a_respawn() -> void:
-	var level: Node = await load_level("res://levels/level02/Level02.tscn")
+	await load_level("res://levels/level02/Level02.tscn")
 	var enemy: Enemy = null
 	for node in get_tree().get_nodes_in_group("Enemies"):
 		if node is Enemy and node.is_in_group("storable"):

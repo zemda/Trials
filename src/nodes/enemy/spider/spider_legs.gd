@@ -68,18 +68,18 @@ func _init() -> void:
 	_bend.fill(1.0)
 
 
-static func knee(from: Vector2, to: Vector2, bend: float) -> Vector2:
+static func knee(from: Vector2, to: Vector2, bend_side: float) -> Vector2:
 	var reach := to - from
 	var distance := reach.length()
 	var direction := reach / distance if distance > 0.0001 else Vector2.DOWN
 	distance = clampf(distance, absf(UPPER - LOWER) + 0.01, UPPER + LOWER - 0.001)
 	var along := (UPPER * UPPER - LOWER * LOWER + distance * distance) / (2.0 * distance)
 	var across := sqrt(maxf(UPPER * UPPER - along * along, 0.0))
-	return from + direction * along + Vector2(-direction.y, direction.x) * across * bend
+	return from + direction * along + Vector2(-direction.y, direction.x) * across * bend_side
 
 
-static func reached_foot(from: Vector2, to: Vector2, bend: float) -> Vector2:
-	var joint := knee(from, to, bend)
+static func reached_foot(from: Vector2, to: Vector2, bend_side: float) -> Vector2:
+	var joint := knee(from, to, bend_side)
 	var lower := to - joint
 	return joint + lower.limit_length(LOWER)
 

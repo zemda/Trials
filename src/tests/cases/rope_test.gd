@@ -121,8 +121,8 @@ func add_wall(rect: Rect2) -> StaticBody2D:
 	return wall
 
 
-func player_box(player: Player) -> Rect2:
-	var body := player.get_node("CollisionShape2D") as CollisionShape2D
+func player_box(swinger_body: Player) -> Rect2:
+	var body := swinger_body.get_node("CollisionShape2D") as CollisionShape2D
 	var size := (body.shape as RectangleShape2D).size
 	return Rect2(body.global_position - size / 2.0, size)
 

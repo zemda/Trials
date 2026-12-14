@@ -181,15 +181,15 @@ func test_climbing_is_smooth_at_the_set_speed() -> void:
 			last_position = swinger.global_position
 		var climbed := absf(rope.held_length() - start_length)
 		var rate := climbed / maxf(moving_frames, 1) * 60.0
-		var name := String(action)
-		metric(name + "_px_per_s", snappedf(rate, 0.01))
-		metric(name + "_moving_frames", "%d of %d held" % [moving_frames, held_frames[action]])
-		metric(name + "_largest_player_step_px", snappedf(largest_move, 0.001))
+		var action_name := String(action)
+		metric(action_name + "_px_per_s", snappedf(rate, 0.01))
+		metric(action_name + "_moving_frames", "%d of %d held" % [moving_frames, held_frames[action]])
+		metric(action_name + "_largest_player_step_px", snappedf(largest_move, 0.001))
 		check(absi(moving_frames - held_frames[action]) <= 2,
-				"%s moved the grip on %d frames for %d held" % [name, moving_frames, held_frames[action]])
-		check_near(rate, speed, speed * 0.02, name + " speed")
-		check(largest_step <= speed / 60.0 + 0.001, "%s moved %.2f px along the rope in one frame" % [name, largest_step])
-		check(largest_move <= speed / 60.0 + 0.5, "%s moved the player %.2f px in one frame" % [name, largest_move])
+				"%s moved the grip on %d frames for %d held" % [action_name, moving_frames, held_frames[action]])
+		check_near(rate, speed, speed * 0.02, action_name + " speed")
+		check(largest_step <= speed / 60.0 + 0.001, "%s moved %.2f px along the rope in one frame" % [action_name, largest_step])
+		check(largest_move <= speed / 60.0 + 0.5, "%s moved the player %.2f px in one frame" % [action_name, largest_move])
 
 	press(&"climb_rope_up")
 	await physics_frames(60)

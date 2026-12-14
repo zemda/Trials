@@ -94,7 +94,7 @@ func _on_refresh_pressed() -> void:
 	_refresh_leaderboard()
 
 
-func _on_level_selected(index: int) -> void:
+func _on_level_selected(_index: int) -> void:
 	_refresh_leaderboard()
 
 
@@ -135,8 +135,6 @@ func _populate_leaderboard_entries(entries: Array, player_position: int, player_
 		_add_leaderboard_message("No entries found. Be the first to complete!")
 		return
 	
-	var selected_id = level_select_option.get_selected_id()
-	var level_name = level_select_option.get_item_text(selected_id)
 	
 	var header = HBoxContainer.new()
 	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -57,7 +57,7 @@ func test_dust_is_raised_where_the_player_stood() -> void:
 
 
 func test_a_checkpoint_counts_from_the_moment_it_is_touched() -> void:
-	var level: Node = await load_level("res://levels/level01/Level01.tscn")
+	await load_level("res://levels/level01/Level01.tscn")
 	await physics_frames(40)
 	var checkpoint: Node2D = get_tree().get_nodes_in_group("checkpoints")[0]
 	player().global_position = checkpoint.global_position + Vector2(0.0, -4.0)

@@ -106,7 +106,7 @@ func test_it_kills_exactly_when_the_surface_reaches_the_feet() -> void:
 	lethal.queue_free()
 
 
-func _die_and_respawn(level: Node, tide: Tide) -> void:
+func _die_and_respawn(_level: Node, _tide_node: Tide) -> void:
 	player().die()
 	await _wait_alive()
 	await physics_frames(1)

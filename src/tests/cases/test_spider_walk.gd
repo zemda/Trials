@@ -118,20 +118,20 @@ func _crossings(arena: Arena, from: Vector2, to: Vector2) -> int:
 	return 0
 
 
-func _check_lap(stats: Dictionary, name: String, height: float) -> void:
+func _check_lap(stats: Dictionary, lap_name: String, height: float) -> void:
 	check(stats.distance_low >= height - 0.6 and stats.distance_high <= height + 5.0,
-			"%s: the body stays %.1f-%.1f px from the surface (got %.2f-%.2f)" % [name, height - 0.6, height + 5.0, stats.distance_low, stats.distance_high])
-	check(stats.turn <= 0.12, "%s: the body turns at most 0.12 rad per tick (got %.3f)" % [name, stats.turn])
-	check(stats.shown_turn <= 0.15, "%s: the drawn body turns at most 0.15 rad per tick (got %.3f)" % [name, stats.shown_turn])
-	check(stats.foot_off <= 1.5, "%s: planted feet are on the surface (worst %.2f px)" % [name, stats.foot_off])
-	check(stats.slide <= 0.001, "%s: planted feet do not slide (worst %.3f px)" % [name, stats.slide])
-	check(stats.foot_jump <= Legs.LEAD * 2.0, "%s: no foot moves more than a step (%.0f px) in a tick (got %.2f)" % [name, Legs.LEAD * 2.0, stats.foot_jump])
-	check(stats.knee_jump <= KNEE_JUMP, "%s: no knee pops across, none moves more than %.0f px in a tick (got %.2f at %s)" % [name, KNEE_JUMP, stats.knee_jump, stats.knee_where])
-	check(stats.crossings == 0, "%s: no leg segment passes through a tile (%d): %s" % [name, stats.crossings, "; ".join(stats.where)])
-	check(stats.neighbours_up == 0, "%s: neighbouring legs never step together (%d)" % [name, stats.neighbours_up])
-	check(stats.steps > 20, "%s: the legs step (%d steps)" % [name, stats.steps])
+			"%s: the body stays %.1f-%.1f px from the surface (got %.2f-%.2f)" % [lap_name, height - 0.6, height + 5.0, stats.distance_low, stats.distance_high])
+	check(stats.turn <= 0.12, "%s: the body turns at most 0.12 rad per tick (got %.3f)" % [lap_name, stats.turn])
+	check(stats.shown_turn <= 0.15, "%s: the drawn body turns at most 0.15 rad per tick (got %.3f)" % [lap_name, stats.shown_turn])
+	check(stats.foot_off <= 1.5, "%s: planted feet are on the surface (worst %.2f px)" % [lap_name, stats.foot_off])
+	check(stats.slide <= 0.001, "%s: planted feet do not slide (worst %.3f px)" % [lap_name, stats.slide])
+	check(stats.foot_jump <= Legs.LEAD * 2.0, "%s: no foot moves more than a step (%.0f px) in a tick (got %.2f)" % [lap_name, Legs.LEAD * 2.0, stats.foot_jump])
+	check(stats.knee_jump <= KNEE_JUMP, "%s: no knee pops across, none moves more than %.0f px in a tick (got %.2f at %s)" % [lap_name, KNEE_JUMP, stats.knee_jump, stats.knee_where])
+	check(stats.crossings == 0, "%s: no leg segment passes through a tile (%d): %s" % [lap_name, stats.crossings, "; ".join(stats.where)])
+	check(stats.neighbours_up == 0, "%s: neighbouring legs never step together (%d)" % [lap_name, stats.neighbours_up])
+	check(stats.steps > 20, "%s: the legs step (%d steps)" % [lap_name, stats.steps])
 	for key in ["distance_low", "distance_high", "turn", "shown_turn", "foot_off", "foot_jump", "knee_jump", "flips", "crossings"]:
-		metric("%s_%s" % [name, key], snappedf(stats[key], 0.001))
+		metric("%s_%s" % [lap_name, key], snappedf(stats[key], 0.001))
 
 
 func _full_lap(spider: Spider) -> int:
@@ -357,5 +357,5 @@ class DrawProbe extends Node2D:
 		for repeat in 10:
 			for spider in spiders:
 				spider.visual.paint(self, 0.5)
-		used_usec += (Time.get_ticks_usec() - started) / 10
+		used_usec += int((Time.get_ticks_usec() - started) / 10.0)
 		frames += 1

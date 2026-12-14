@@ -65,8 +65,8 @@ func test_normal_grapples_follow_the_recorded_trajectories() -> void:
 					release("move_up")
 				else:
 					await physics_frames(10 if start == "ground" else 12)
-				var name := "%d_%d_%s_%s" % [target.x, target.y, start, input]
-				_compare(name, await _grapple(ARENA_ORIGIN + Vector2(target.x, hook_y + 2.5), input, floor_feet))
+				var case_name := "%d_%d_%s_%s" % [target.x, target.y, start, input]
+				_compare(case_name, await _grapple(ARENA_ORIGIN + Vector2(target.x, hook_y + 2.5), input, floor_feet))
 				compared += 1
 		point.queue_free()
 		await physics_frames(2)
@@ -93,9 +93,9 @@ func _grapple(aim: Vector2, input: String, origin: Vector2) -> Dictionary:
 	return {"hook_tick": hook_tick, "positions": positions, "release_velocity": release_velocity}
 
 
-func _compare(name: String, run: Dictionary) -> void:
-	var expected: Array = PINNED[name]
-	if not check(run.hook_tick == expected[0], "%s hooked on tick %d, recorded %d" % [name, run.hook_tick, expected[0]]):
+func _compare(grapple_name: String, run: Dictionary) -> void:
+	var expected: Array = PINNED[grapple_name]
+	if not check(run.hook_tick == expected[0], "%s hooked on tick %d, recorded %d" % [grapple_name, run.hook_tick, expected[0]]):
 		return
 	var positions: Array[Vector2] = run.positions
 	for i in 3:
@@ -103,6 +103,6 @@ func _compare(name: String, run: Dictionary) -> void:
 		var tolerance: float = 0.01 if i < 2 else 1.0
 		var actual := positions[tick]
 		check(actual.distance_to(expected[i + 1]) <= tolerance,
-				"%s at hook + %d ticks: %s, recorded %s" % [name, tick - run.hook_tick, actual, expected[i + 1]])
+				"%s at hook + %d ticks: %s, recorded %s" % [grapple_name, tick - run.hook_tick, actual, expected[i + 1]])
 	check(run.release_velocity.distance_to(expected[4]) <= 1.0,
-			"%s velocity after release: %s, recorded %s" % [name, run.release_velocity, expected[4]])
+			"%s velocity after release: %s, recorded %s" % [grapple_name, run.release_velocity, expected[4]])

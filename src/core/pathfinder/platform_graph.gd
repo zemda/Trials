@@ -183,7 +183,7 @@ func snap_goal(target: Vector2i, max_distance: int = 12) -> Vector2i:
 		return target
 	var best := Vector2i(-1, -1)
 	var best_score := INF
-	for dy in range(-max_distance / 2, max_distance + 1):
+	for dy in range(int(-max_distance / 2.0), max_distance + 1):
 		for dx in range(-max_distance, max_distance + 1):
 			var cell := target + Vector2i(dx, dy)
 			if not is_standable(cell):

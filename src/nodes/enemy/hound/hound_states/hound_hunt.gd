@@ -171,7 +171,7 @@ func _closest_route(finder: Pathfinder, profile: MovementProfile, spot: Vector2)
 	return finder.find_route(profile, host.global_position, finder.standing_position(profile, closest), false)
 
 
-func _consider(hound: Hound, finder: Pathfinder, profile: MovementProfile, chosen: NavRoute, goal: Vector2,
+func _consider(_hound: Hound, finder: Pathfinder, profile: MovementProfile, chosen: NavRoute, goal: Vector2,
 		reachable: bool) -> void:
 	var here := _standing_cell()
 	if not reachable:
@@ -282,7 +282,7 @@ func _flank_cell(hound: Hound, finder: Pathfinder, profile: MovementProfile, pla
 	var primary := moving
 	if primary == 0:
 		primary = -lead_side if lead_side != 0 else (-my_side if my_side != 0 else 1)
-	var side := primary if (index / 2) % 2 == 0 else -primary
+	var side := primary if int(index / 2.0) % 2 == 0 else -primary
 	return _free_cell(graph, mates, _along(graph, player_cell, side, FLANK_DISTANCES[index % FLANK_DISTANCES.size()],
 			true), player_cell, side)
 

@@ -116,8 +116,8 @@ func goal_cell_for(profile: MovementProfile, to: Vector2) -> Vector2i:
 	return cell if graph.is_standable(cell) else NO_CELL
 
 
-func standing_cell(profile: MovementProfile, position: Vector2) -> Vector2i:
-	var local := tile_map.to_local(position)
+func standing_cell(profile: MovementProfile, world_position: Vector2) -> Vector2i:
+	var local := tile_map.to_local(world_position)
 	var cell := tile_map.local_to_map(Vector2(local.x, local.y + profile.origin_to_bottom() - 1.0))
 	if _snapshot != null and _snapshot.is_blocked(cell):
 		cell.y -= 1
@@ -144,15 +144,15 @@ func find_path(start: Vector2, end: Vector2, _character_width: int = 1, _charact
 	return path
 
 
-func show_route(owner: Object, route: NavRoute) -> void:
+func show_route(requester: Object, route: NavRoute) -> void:
 	if not OS.is_debug_build():
 		return
-	_debug_routes[owner.get_instance_id()] = [weakref(owner), route]
+	_debug_routes[requester.get_instance_id()] = [weakref(requester), route]
 	queue_redraw()
 
 
-func hide_route(owner: Object) -> void:
-	if _debug_routes.erase(owner.get_instance_id()):
+func hide_route(requester: Object) -> void:
+	if _debug_routes.erase(requester.get_instance_id()):
 		queue_redraw()
 
 
@@ -197,17 +197,17 @@ func _finish_graph(key: String, graph: PlatformGraph) -> void:
 	graph_ready.emit(key)
 
 
-func _cell_at(position: Vector2) -> Vector2i:
-	return tile_map.local_to_map(tile_map.to_local(position))
+func _cell_at(world_position: Vector2) -> Vector2i:
+	return tile_map.local_to_map(tile_map.to_local(world_position))
 
 
-func _start_node(graph: PlatformGraph, profile: MovementProfile, position: Vector2) -> int:
-	var cell := standing_cell(profile, position)
+func _start_node(graph: PlatformGraph, profile: MovementProfile, world_position: Vector2) -> int:
+	var cell := standing_cell(profile, world_position)
 	var node := graph.node_at(cell)
 	if node >= 0:
 		return node
 	var size := Vector2(tile_map.tile_set.tile_size)
-	var inside := tile_map.to_local(position).x - (tile_map.map_to_local(cell).x - size.x * 0.5)
+	var inside := tile_map.to_local(world_position).x - (tile_map.map_to_local(cell).x - size.x * 0.5)
 	var half_width := profile.body_size.x * 0.5
 	if inside < half_width and graph.node_at(cell + Vector2i.LEFT) >= 0:
 		return graph.node_at(cell + Vector2i.LEFT)

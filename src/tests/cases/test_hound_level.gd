@@ -153,7 +153,7 @@ func test_five_hounds_cost_little() -> void:
 
 
 func test_back_asleep_at_its_post_after_the_player_dies() -> void:
-	var level: Node = await load_level(LEVEL)
+	var current_level: Node = await load_level(LEVEL)
 	_clear_enemies()
 	await _hazards(false)
 	var hound: Hound = load(HOUND).instantiate()
@@ -161,9 +161,9 @@ func test_back_asleep_at_its_post_after_the_player_dies() -> void:
 	hound.lethal = false
 	hound.lunge_range = 0.0
 	hound.accent = Color(1.0, 0.4, 0.2)
-	level.add_child(hound)
+	current_level.add_child(hound)
 	var speed := hound.move_speed
-	manager = level.get_node("Pathfinder")
+	manager = current_level.get_node("Pathfinder")
 	var finder := manager.get_pathfinder()
 	var post := finder.standing_position(hound.get_movement_profile(), PLAYER_CELL + Vector2i(12, 0))
 	hound.global_position = post
@@ -196,9 +196,9 @@ func test_back_asleep_at_its_post_after_the_player_dies() -> void:
 
 
 func _setup(entries: Array, exports: Dictionary) -> Array[Hound]:
-	var level: Node = await load_level(LEVEL)
+	var current_level: Node = await load_level(LEVEL)
 	_clear_enemies()
-	manager = level.get_node("Pathfinder")
+	manager = current_level.get_node("Pathfinder")
 	manager.unregister_characters()
 	var finder := manager.get_pathfinder()
 	await _hazards(false)
@@ -210,7 +210,7 @@ func _setup(entries: Array, exports: Dictionary) -> Array[Hound]:
 		hound.lethal = false
 		for key in exports:
 			hound.set(key, exports[key])
-		level.add_child(hound)
+		current_level.add_child(hound)
 		hound.remove_from_group("storable")
 		hound.global_position = finder.standing_position(hound.get_movement_profile(), entry[1])
 		hound.reset_physics_interpolation()

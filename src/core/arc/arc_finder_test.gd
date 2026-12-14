@@ -33,14 +33,14 @@ func find_valid_trajectory(target_position: Vector2) -> Dictionary:
 		var arc_height = target_position.y - global_position.y - arc
 		arc_height = min(-arc, arc_height)
 		
-		var velocity = _get_arc_velocity(global_position, target_position, arc_height, gravity, gravity)
+		var arc_velocity = _get_arc_velocity(global_position, target_position, arc_height, gravity, gravity)
 		
-		if velocity == Vector2.ZERO:
+		if arc_velocity == Vector2.ZERO:
 			continue
 		
 		var points = []
 		var pos = global_position
-		var current_velocity = velocity
+		var current_velocity = arc_velocity
 		var time_step = 0.001
 		var max_steps = 100000
 		var hit_obstacle = false
@@ -87,14 +87,14 @@ func _draw():
 
 func _get_arc_velocity(point_a: Vector2, point_b: Vector2, arc_height: float, up_gravity: float, down_gravity: float) -> Vector2:
 	
-	var velocity := Vector2.ZERO
+	var arc_velocity := Vector2.ZERO
 	var displacement = point_b - point_a
 	
 	if displacement.y > arc_height:
 		var time_up = sqrt(-2 * arc_height / float(up_gravity))
 		var time_down = sqrt(2 * (displacement.y - arc_height) / float(down_gravity))
 		
-		velocity.y = -sqrt(-2 * up_gravity * arc_height)
-		velocity.x = displacement.x / float(time_up + time_down)
+		arc_velocity.y = -sqrt(-2 * up_gravity * arc_height)
+		arc_velocity.x = displacement.x / float(time_up + time_down)
 	
-	return velocity
+	return arc_velocity

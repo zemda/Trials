@@ -34,22 +34,22 @@ static func create(parent: Node, rows: Array, origin := Vector2i.ZERO, offset :=
 	for y in rows.size():
 		var row: String = rows[y]
 		for x in row.length():
-			var cell := origin + Vector2i(x, y)
+			var grid_cell := origin + Vector2i(x, y)
 			var character := row[x]
 			match character:
 				"#":
-					arena.tile_map.set_cell(cell, 1, Vector2i(1, 1))
-					arena.solid_cells.append(cell)
+					arena.tile_map.set_cell(grid_cell, 1, Vector2i(1, 1))
+					arena.solid_cells.append(grid_cell)
 				"/":
-					arena.tile_map.set_cell(cell, SLOPE_UP_RIGHT[0], SLOPE_UP_RIGHT[1])
-					arena.solid_cells.append(cell)
+					arena.tile_map.set_cell(grid_cell, SLOPE_UP_RIGHT[0], SLOPE_UP_RIGHT[1])
+					arena.solid_cells.append(grid_cell)
 				"\\":
-					arena.tile_map.set_cell(cell, SLOPE_UP_LEFT[0], SLOPE_UP_LEFT[1])
-					arena.solid_cells.append(cell)
+					arena.tile_map.set_cell(grid_cell, SLOPE_UP_LEFT[0], SLOPE_UP_LEFT[1])
+					arena.solid_cells.append(grid_cell)
 				".", " ":
 					pass
 				_:
-					arena.marks[character] = cell
+					arena.marks[character] = grid_cell
 	arena.add_child(arena.tile_map)
 
 	arena.manager = PathfinderManager.new()

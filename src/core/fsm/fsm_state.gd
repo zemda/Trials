@@ -2,6 +2,7 @@ class_name FSMState
 extends Node
 
 signal transition_to
+@warning_ignore("unused_signal")
 signal transition_to_default
 signal transition_to_last
 signal state_exiting_tree(state: FSMState)
@@ -20,7 +21,7 @@ func enter() -> void:
 	assert(states.size() > 2, 
 		"State Error in " + name + 
 		".gd: states has no states")
-	await _enter()
+	_enter()
 	is_entering = false
 	state_active = true
 
@@ -31,7 +32,7 @@ func _enter() -> void:
 
 func exit() -> void:
 	is_exiting = true
-	await _exit()
+	_exit()
 	is_exiting = false
 	state_active = false
 

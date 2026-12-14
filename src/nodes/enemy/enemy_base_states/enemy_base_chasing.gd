@@ -3,7 +3,7 @@ extends EnemyMove
 
 
 func _enter() -> void:
-	_path_recalculation_timer = _path_recalculation_interval
+	path_recalculation_timer = path_recalculation_interval
 
 
 func _exit() -> void:
@@ -15,7 +15,7 @@ func update(delta: float) -> void:
 
 	host.handle_shooting()
 
-	_path_recalculation_timer += delta
+	path_recalculation_timer += delta
 	var mid_air: bool = not host.is_on_floor()
 
 	if host._player_visible:
@@ -43,9 +43,9 @@ func _transition() -> int:
 
 
 func _chase(target: Vector2, mid_air: bool) -> void:
-	if mid_air or _path_recalculation_timer < _path_recalculation_interval:
+	if mid_air or path_recalculation_timer < path_recalculation_interval:
 		return
-	_path_recalculation_timer = 0.0
+	path_recalculation_timer = 0.0
 	update_destination(target, true)
 
 

@@ -49,10 +49,10 @@ func test_spitter_closes_in_across_the_gap() -> void:
 	var enemy := arena.spawn(SPITTER_SCENE, arena.cell(S))
 	enemy._projectile_scene = null
 	var state: EnemyMove = enemy.fsm.get_node("state_chasing")
-	var player := player()
+	var target := player()
 	var seconds := await _wait_for(enemy, func() -> bool:
 		return enemy.is_on_floor() and _cell(arena, enemy).x >= arena.cell(S).x + 13 \
-				and enemy.global_position.distance_to(player.global_position) <= state.chasing_threshold)
+				and enemy.global_position.distance_to(target.global_position) <= state.chasing_threshold)
 	check(seconds >= 0.0, "the spitter did not get within %.0f px of the player in %.0f s (%s)" % [
 			state.chasing_threshold, TIMEOUT_SECONDS, _describe(arena, enemy)])
 	metric("spitter_seconds_to_close_in", snappedf(seconds, 0.01))

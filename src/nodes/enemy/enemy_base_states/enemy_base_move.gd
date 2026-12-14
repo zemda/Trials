@@ -30,8 +30,8 @@ var _replan_requested := false
 var _stuck_time := 0.0
 var _best_gap := INF
 
-var _path_recalculation_timer: float = 0.0
-var _path_recalculation_interval: float = 0.5
+var path_recalculation_timer: float = 0.0
+var path_recalculation_interval: float = 0.5
 
 
 func is_navigating() -> bool:

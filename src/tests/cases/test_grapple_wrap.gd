@@ -20,7 +20,6 @@ var _layer: TileMapLayer
 var _stub: StubPlayer
 var _hook: Node2D
 var _anchor: Node2D
-var _max_depth_violations := 0
 
 
 func test_single_bend_at_corner() -> void:
@@ -184,14 +183,14 @@ func test_wraps_while_running_in_the_physics_loop() -> void:
 
 
 func _setup_block() -> void:
-	await _build_world(func(layer: TileMapLayer, set_solid: Callable) -> void:
+	await _build_world(func(_grid: TileMapLayer, set_solid: Callable) -> void:
 		for x in range(10, 14):
 			for y in range(10, 14):
 				set_solid.call(Vector2i(x, y)))
 
 
 func _setup_wall_on_floor() -> void:
-	await _build_world(func(layer: TileMapLayer, set_solid: Callable) -> void:
+	await _build_world(func(_grid: TileMapLayer, set_solid: Callable) -> void:
 		for x in range(0, 31):
 			set_solid.call(Vector2i(x, 10))
 		for y in range(5, 10):

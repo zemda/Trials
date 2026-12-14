@@ -241,7 +241,10 @@ func resume_game() -> void:
 
 
 func _toggle_pause() -> void:
-	resume_game() if _is_paused else _pause_game()
+	if _is_paused:
+		resume_game()
+	else:
+		_pause_game()
 
 
 func _show_pause_menu() -> void:

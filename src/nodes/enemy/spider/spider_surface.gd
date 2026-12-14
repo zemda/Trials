@@ -664,7 +664,7 @@ func s_at_u(u: float) -> float:
 	var low := 0
 	var high := count - 1
 	while high - low > 1:
-		var middle := (low + high) / 2
+		var middle := int((low + high) / 2.0)
 		if body_u[middle] <= target:
 			low = middle
 		else:

@@ -51,14 +51,14 @@ func test_corners_never_pin_the_player_and_lower_hooks_draw_them_out() -> void:
 		var data: Dictionary = LAYOUTS[layout]
 		for label in data.hooks:
 			for input in ["none", "left", "right"]:
-				var name := "%s/%s/%s" % [layout, label, input]
+				var case_name := "%s/%s/%s" % [layout, label, input]
 				var result := await _hold_in_corner(data.feet, data.velocity, data.hooks[label], input)
 				if result.pinned_at >= 0:
-					pinned.append("%s from tick %d" % [name, result.pinned_at])
+					pinned.append("%s from tick %d" % [case_name, result.pinned_at])
 				if label in data.reach:
 					slowest = maxi(slowest, result.reached_at if result.reached_at >= 0 else MATRIX_TICKS)
 					if result.reached_at < 0 or result.reached_at > REACH_TICKS:
-						slow.append("%s (%d)" % [name, result.reached_at])
+						slow.append("%s (%d)" % [case_name, result.reached_at])
 	metric("slowest_ticks_to_reach_a_lower_hook", slowest)
 	check(pinned.is_empty(), "the hook pinned the player in a corner: " + ", ".join(pinned))
 	check(slow.is_empty(), "not within %d px of a lower hook after %d ticks: %s" % [NEAR_HOOK, REACH_TICKS, ", ".join(slow)])

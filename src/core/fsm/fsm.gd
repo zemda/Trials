@@ -86,10 +86,10 @@ func change_state(new_state: FSMState) -> void:
 	var old_state: FSMState = current_state
 	if old_state:
 		_track_state(old_state)
-		await old_state.exit()
+		old_state.exit()
 	current_state = new_state
 	
-	await current_state.enter()
+	current_state.enter()
 
 
 func _physics_process(delta: float) -> void:

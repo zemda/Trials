@@ -223,26 +223,26 @@ func predicted_player_spot() -> Vector2:
 	var feet := body.end.y - at.y
 	var head := body.position.y - at.y
 	var half := body.size.x * 0.5 - 1.0
-	var velocity := player.velocity
+	var predicted_velocity := player.velocity
 	var gravity := player.get_gravity().y
 	var data = player.get("movement_data")
 	if data != null:
 		gravity *= data.gravity_scale
 	var dt := 1.0 / Engine.physics_ticks_per_second
 	for tick in PREDICT_TICKS:
-		velocity.y += gravity * dt
-		var next := at + velocity * dt
-		if velocity.x != 0.0:
-			var side := signf(velocity.x) * (half + 1.0)
+		predicted_velocity.y += gravity * dt
+		var next := at + predicted_velocity * dt
+		if predicted_velocity.x != 0.0:
+			var side := signf(predicted_velocity.x) * (half + 1.0)
 			if _blocked(tiles, map, Vector2(next.x + side, next.y + feet - 2.0)) \
 					or _blocked(tiles, map, Vector2(next.x + side, next.y + head + 2.0)):
 				next.x = at.x
-				velocity.x = 0.0
-		if velocity.y < 0.0 and (_blocked(tiles, map, Vector2(next.x - half, next.y + head)) \
+				predicted_velocity.x = 0.0
+		if predicted_velocity.y < 0.0 and (_blocked(tiles, map, Vector2(next.x - half, next.y + head)) \
 				or _blocked(tiles, map, Vector2(next.x + half, next.y + head))):
 			next.y = at.y
-			velocity.y = 0.0
-		if velocity.y > 0.0:
+			predicted_velocity.y = 0.0
+		if predicted_velocity.y > 0.0:
 			for side in [-half, half]:
 				var below := Vector2(next.x + side, next.y + feet)
 				if _blocked(tiles, map, below) and not _blocked(tiles, map, Vector2(at.x + side, at.y + feet)):

@@ -45,7 +45,7 @@ func _stand_player(at: Vector2) -> void:
 
 ## Watches a spider tick by tick through its attack, holding the player with `hold` (null: free), and checks it stays out of the tiles.
 func _watch(spider: Spider, arena: Arena, ticks: int, hold: Callable = Callable()) -> Dictionary:
-	var log := {"states": [], "centers": [], "hubs": [], "touches": [], "lengths": [], "crossings": 0, "overlaps": 0, "inside": 0, "where": []}
+	var watch_log := {"states": [], "centers": [], "hubs": [], "touches": [], "lengths": [], "crossings": 0, "overlaps": 0, "inside": 0, "where": []}
 	var query := PhysicsShapeQueryParameters2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = Spider.HIT_RADIUS - 0.5
@@ -58,27 +58,27 @@ func _watch(spider: Spider, arena: Arena, ticks: int, hold: Callable = Callable(
 		if not is_instance_valid(spider):
 			break
 		var state := spider.state_name()
-		log.states.append(state)
-		log.centers.append(spider.body_center)
-		log.hubs.append(spider._visual_hub)
-		log.touches.append(spider.touches)
-		log.lengths.append(spider.thread_length())
+		watch_log.states.append(state)
+		watch_log.centers.append(spider.body_center)
+		watch_log.hubs.append(spider._visual_hub)
+		watch_log.touches.append(spider.touches)
+		watch_log.lengths.append(spider.thread_length())
 		if state in [&"TENSE", &"DROP", &"HANG", &"CLIMB"]:
 			var joints: Array[PackedVector2Array] = spider.leg_joints()
 			for leg in Legs.COUNT:
 				var crossed := _crossings(arena, joints[0][leg], joints[1][leg]) + _crossings(arena, joints[1][leg], joints[2][leg])
-				if crossed > 0 and log.where.size() < 4:
-					log.where.append("%s leg %d hip %s knee %s foot %s" % [state, leg, joints[0][leg].round(), joints[1][leg].round(), joints[2][leg].round()])
-				log.crossings += crossed
+				if crossed > 0 and watch_log.where.size() < 4:
+					watch_log.where.append("%s leg %d hip %s knee %s foot %s" % [state, leg, joints[0][leg].round(), joints[1][leg].round(), joints[2][leg].round()])
+				watch_log.crossings += crossed
 			if spider._drop_travel > 1.0:
 				query.transform = Transform2D(0.0, spider.body_center)
 				if not spider.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
-					log.overlaps += 1
+					watch_log.overlaps += 1
 				var drawn := spider.body_transform()
 				for point in BODY_POINTS:
 					if arena.is_solid(drawn * point):
-						log.inside += 1
-	return log
+						watch_log.inside += 1
+	return watch_log
 
 
 func _crossings(arena: Arena, from: Vector2, to: Vector2) -> int:
@@ -97,10 +97,10 @@ func _first(states: Array, state: StringName, from := 0) -> int:
 	return -1
 
 
-func _check_clear(log: Dictionary, name: String) -> void:
-	check(log.crossings == 0, "%s: no leg passes through a tile while attacking (%d): %s" % [name, log.crossings, "; ".join(log.where)])
-	check(log.overlaps == 0, "%s: the body never overlaps the terrain on the thread (%d ticks)" % [name, log.overlaps])
-	check(log.inside == 0, "%s: no drawn part of the body is inside a tile (%d)" % [name, log.inside])
+func _check_clear(watch_log: Dictionary, case_name: String) -> void:
+	check(watch_log.crossings == 0, "%s: no leg passes through a tile while attacking (%d): %s" % [case_name, watch_log.crossings, "; ".join(watch_log.where)])
+	check(watch_log.overlaps == 0, "%s: the body never overlaps the terrain on the thread (%d ticks)" % [case_name, watch_log.overlaps])
+	check(watch_log.inside == 0, "%s: no drawn part of the body is inside a tile (%d)" % [case_name, watch_log.inside])
 
 
 func test_warns_then_drops_to_the_players_chest() -> void:
@@ -115,8 +115,8 @@ func test_warns_then_drops_to_the_players_chest() -> void:
 
 	_stand_player(Vector2(top.x + 6.0, player().global_position.y))
 	var chest_y := player().global_position.y + Spider.PLAYER_CHEST.y
-	var log := await _watch(spider, arena, 200)
-	var states: Array = log.states
+	var watch_log := await _watch(spider, arena, 200)
+	var states: Array = watch_log.states
 	var tense := _first(states, &"TENSE")
 	var drop := _first(states, &"DROP")
 	var hang := _first(states, &"HANG")
@@ -128,24 +128,24 @@ func test_warns_then_drops_to_the_players_chest() -> void:
 	var no_touch := true
 	var deepest_crouch := 0.0
 	for i in range(tense, drop):
-		still = still and log.centers[i].distance_to(top) < 0.001
-		no_touch = no_touch and log.touches[i] == 0
-		deepest_crouch = maxf(deepest_crouch, (log.hubs[i] - top).dot(Vector2.UP))
+		still = still and watch_log.centers[i].distance_to(top) < 0.001
+		no_touch = no_touch and watch_log.touches[i] == 0
+		deepest_crouch = maxf(deepest_crouch, (watch_log.hubs[i] - top).dot(Vector2.UP))
 	check(still, "the body holds its place while it warns")
 	check(no_touch, "nothing touches the player before the drop")
 	check(deepest_crouch >= 2.5, "it visibly crouches into the ceiling while it warns (%.2f px)" % deepest_crouch)
 	check(hang > drop and climb > hang, "it drops, hangs, then climbs (%d %d %d)" % [drop, hang, climb])
-	var bottom: Vector2 = log.centers[hang]
+	var bottom: Vector2 = watch_log.centers[hang]
 	check(absf(bottom.y - chest_y) <= 1.0, "it stops at the player's chest height from when it dropped (%.1f vs %.1f)" % [bottom.y, chest_y])
 	check(absf(bottom.x - top.x) < 0.5, "it drops straight down")
-	var fall_speed: float = (log.centers[drop + 2].y - log.centers[drop + 1].y) * 60.0
+	var fall_speed: float = (watch_log.centers[drop + 2].y - watch_log.centers[drop + 1].y) * 60.0
 	check_near(fall_speed, spider.drop_speed, 1.0, "it falls at drop_speed")
 	check_near(spider.thread_anchor().y, _ceiling_y(), 0.01, "the thread hangs from the ceiling")
-	check(log.lengths[hang] > bottom.y - _ceiling_y() - 20.0, "the thread reaches down to the spider (%.1f)" % log.lengths[hang])
+	check(watch_log.lengths[hang] > bottom.y - _ceiling_y() - 20.0, "the thread reaches down to the spider (%.1f)" % watch_log.lengths[hang])
 	var hang_ticks := climb - hang
 	check(absi(hang_ticks - roundi(spider.hang_time * 60.0)) <= 1, "it hangs for hang_time (%d ticks)" % hang_ticks)
-	check(log.touches[climb] >= 1, "it reached the player")
-	_check_clear(log, "chest")
+	check(watch_log.touches[climb] >= 1, "it reached the player")
+	_check_clear(watch_log, "chest")
 	metric("warn_ticks", warn_ticks)
 	metric("hang_y_error", snappedf(bottom.y - chest_y, 0.01))
 
@@ -170,12 +170,12 @@ func test_drop_stops_at_its_range() -> void:
 		if watched.state == Spider.State.TENSE:
 			hover[0] = top + Vector2(5.0, 110.0 - Spider.PLAYER_CHEST.y)
 		_stand_player(hover[0])
-	var log := await _watch(spider, arena, 80, hold)
-	var hang := _first(log.states, &"HANG")
+	var watch_log := await _watch(spider, arena, 80, hold)
+	var hang := _first(watch_log.states, &"HANG")
 	check(hang > 0, "it dropped")
 	if hang > 0:
-		check(absf(log.centers[hang].y - (top.y + 60.0)) <= 1.0, "it stops at drop_range below its place (%.1f below)" % (log.centers[hang].y - top.y))
-	_check_clear(log, "range")
+		check(absf(watch_log.centers[hang].y - (top.y + 60.0)) <= 1.0, "it stops at drop_range below its place (%.1f below)" % (watch_log.centers[hang].y - top.y))
+	_check_clear(watch_log, "range")
 	arena.dispose()
 
 
@@ -189,16 +189,16 @@ func test_drop_stops_above_a_block() -> void:
 	_stand_player(Vector2(top.x + 60.0, _floor_y() - 1.0))
 	await physics_frames(20)
 	_stand_player(Vector2(top.x + 18.0, player().global_position.y))
-	var log := await _watch(spider, arena, 120)
-	var hang := _first(log.states, &"HANG")
+	var watch_log := await _watch(spider, arena, 120)
+	var hang := _first(watch_log.states, &"HANG")
 	check(hang > 0, "it dropped past the block's side")
 	if hang > 0:
 		var corner := Vector2((ORIGIN.x + 10) * TILE_SIZE, (ORIGIN.y + 5) * TILE_SIZE)
-		var gap: float = log.centers[hang].distance_to(corner) - Spider.HIT_RADIUS
-		check(log.centers[hang].y < corner.y and gap >= 0.0 and gap <= 1.0,
+		var gap: float = watch_log.centers[hang].distance_to(corner) - Spider.HIT_RADIUS
+		check(watch_log.centers[hang].y < corner.y and gap >= 0.0 and gap <= 1.0,
 				"it stops on the thread just above the block's corner (%.2f px clear)" % gap)
 		metric("block_gap", snappedf(gap, 0.01))
-	_check_clear(log, "block")
+	_check_clear(watch_log, "block")
 	arena.dispose()
 
 
@@ -215,12 +215,12 @@ func test_returns_to_the_same_patrol() -> void:
 	var s := spider.s
 	var direction := spider.direction
 	_stand_player(Vector2(spider.home.x + 100.0, player().global_position.y))
-	var log := await _watch(spider, arena, 240)
-	var walking := _first(log.states, &"WALK", _first(log.states, &"CLIMB"))
+	var watch_log := await _watch(spider, arena, 240)
+	var walking := _first(watch_log.states, &"WALK", _first(watch_log.states, &"CLIMB"))
 	check(walking > 0, "it walks again after climbing back")
-	check(absf(spider.surface.s_delta(s, spider.s)) <= spider.walk_speed / 60.0 * (log.states.size() - walking) + 0.01,
+	check(absf(spider.surface.s_delta(s, spider.s)) <= spider.walk_speed / 60.0 * (watch_log.states.size() - walking) + 0.01,
 			"it carries on from where it dropped")
-	check(spider.direction == direction or log.states.has(&"PAUSE"), "it keeps its direction")
+	check(spider.direction == direction or watch_log.states.has(&"PAUSE"), "it keeps its direction")
 	check(spider.s_min == bounds[0] and spider.s_max == bounds[1], "its patrol range is unchanged")
 	var low := INF
 	var high := -INF
@@ -229,7 +229,7 @@ func test_returns_to_the_same_patrol() -> void:
 		low = minf(low, spider.body_center.x - spider.home.x)
 		high = maxf(high, spider.body_center.x - spider.home.x)
 	check(low >= -48.5 and high <= 48.5 and high - low > 80.0, "it patrols the same range as before (%.1f..%.1f)" % [low, high])
-	_check_clear(log, "patrol")
+	_check_clear(watch_log, "patrol")
 	arena.dispose()
 
 
