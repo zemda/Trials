@@ -6,8 +6,18 @@ const LAUNCHER := "res://levels/level05/level05_launcher.tscn"
 const T := 16.0
 const AIR_ACCEL := 300.0
 const START_TICKS := 420
+const A_TURNS := 2
+const A_DEG := 35.0
+const B_TURNS := 1
+const B_DEG := 35.0
+const FLIGHT_ROW := -111.0
+const SAW_LEAD := 18
+const SAW_MARGIN := 3.5
+const ISLANDS := [[411.0, -110.0], [421.0, -107.0], [431.0, -104.0]]
+const SPIDER_DROP := 6.0
 const CHECKPOINT_CELLS := [Vector2(40.5, -12), Vector2(119.5, -3), Vector2(163.5, 16), Vector2(230.5, 16),
-		Vector2(268.5, 16), Vector2(316.5, -18), Vector2(300.5, -45)]
+		Vector2(268.5, 16), Vector2(316.5, -18), Vector2(300.5, -45), Vector2(331.5, -92),
+		Vector2(400.5, -112)]
 
 var level: LevelManager
 var deaths := 0
@@ -70,6 +80,7 @@ func _checkpoints() -> Array:
 func _respawn_at(index: int) -> void:
 	await release_inputs()
 	var checkpoint: Node2D = _checkpoints()[index - 1]
+	await _until(func() -> bool: return checkpoint.checkpoint_activated.is_connected(level._on_checkpoint_activated), 120)
 	for i in 120:
 		player().teleport(checkpoint.global_position)
 		player().velocity = Vector2.ZERO
@@ -110,8 +121,13 @@ func _trace() -> void:
 			parts.append("K%.0f %d %.0f" % [trap.global_position.x / T, trap.state, trap.travel])
 		elif trap is Pendulum:
 			parts.append("O%.0f %s" % [trap.global_position.x / T, (trap.ball_position() / T).snapped(Vector2(0.1, 0.1))])
+		elif trap is RailSaw:
+			parts.append("saw %s" % (trap.blade_position() / T).snapped(Vector2(0.1, 0.1)))
 	if level.has_node("Tide") and _tide().is_running():
 		parts.append("tide %.1f" % (_tide().surface_y() / T))
+	for spider in level.get_node("Enemies").get_children():
+		if spider is Spider and spider.global_position.distance_to(player().global_position) < 300.0:
+			parts.append("spider %s %d" % [(spider.global_position / T).snapped(Vector2(0.1, 0.1)), spider.state])
 	for hound: Hound in _hounds():
 		if hound.global_position.distance_to(player().global_position) < 600.0 and not hound.is_asleep():
 			parts.append("%s %s %s" % [hound.name, (hound.global_position / T).snapped(Vector2(0.1, 0.1)), hound.state_name()])
@@ -534,6 +550,14 @@ func _play_clockwork() -> bool:
 	return check(await _until_landed(-18, 312.5, 318.4, 200), "tower: land at the flood checkpoint %s" % _where())
 
 
+func _stalactite_near(cell: Vector2) -> Stalactite:
+	var best: Stalactite = null
+	for trap in level.get_node("Traps").get_children():
+		if trap is Stalactite and (best == null or trap.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T)):
+			best = trap
+	return best
+
+
 func _saw_near(cell: Vector2) -> RailSaw:
 	var best: RailSaw = null
 	for trap in level.get_node("Traps").get_children():
@@ -611,61 +635,153 @@ func _play_breach_climb() -> bool:
 	return true
 
 
-## SP8 safe ending: jump the hole, bait the crusher, hop on its back and ride it up to the exit ledge.
-func _play_breach_crusher(reached: Array) -> bool:
+## SP8: jump the hole, pass under the crusher so it slams, back off and wait until it rests on the floor.
+func _bait_the_crusher() -> Crusher:
 	if not await _run_and_jump_at(304.6):
-		return check(false, "breach: jump the hole %s" % _where())
+		check(false, "breach: jump the hole %s" % _where())
+		return null
 	if not await _until_landed(-81, 313.0, 315.7, 120):
-		return check(false, "breach: clear the hole %s" % _where())
+		check(false, "breach: clear the hole %s" % _where())
+		return null
 	if not await _run_to(315.6) or not await _hop_to(322.0):
-		return check(false, "breach: hop over the tilted spring %s" % _where())
+		check(false, "breach: hop over the tilted spring %s" % _where())
+		return null
 	if not await _until_landed(-81, 319.5, 325.5, 120):
-		return check(false, "breach: land past the tilted spring %s" % _where())
+		check(false, "breach: land past the tilted spring %s" % _where())
+		return null
 	var crusher := _crusher_near(Vector2(327, -92))
 	if not await _run_to(326.0):
-		return false
+		return null
 	_hold(-1)
 	if not await _until(func() -> bool: return _cell().x < 324.6, 60):
-		return false
+		return null
 	await _stop()
 	if not await _until(func() -> bool: return crusher.state == Crusher.State.REST, 120):
-		return check(false, "breach: the crusher slams down (%d)" % crusher.state)
+		check(false, "breach: the crusher slams down (%d)" % crusher.state)
+		return null
+	return crusher
+
+
+## SP8 safe ending: hop on the resting crusher's back and ride it up to the CP8 ledge.
+func _play_breach_crusher() -> bool:
+	var crusher := await _bait_the_crusher()
+	if crusher == null:
+		return false
 	if not await _hop_to(327.5):
 		return check(false, "breach: hop onto the crusher %s" % _where())
 	if not await _until(func() -> bool: return crusher.state == Crusher.State.IDLE and crusher.state_ticks() > 2, 400):
 		return check(false, "breach: ride the crusher to the top (%d) %s" % [crusher.state, _where()])
 	_hold(1)
-	return check(await _until(func() -> bool: return reached[0], 120), "breach: walk into the exit %s" % _where())
+	if not check(await _until(func() -> bool: return _landed_on(-92, 330.0, 334.0), 120), "breach: step onto the CP8 ledge %s" % _where()):
+		return false
+	await _stop()
+	return true
 
 
-## SP8 fast ending: run into the long tilted spring and fly over the crusher onto the exit ledge.
-func _play_breach_spring(reached: Array) -> bool:
+## SP8 fast ending: run into the long tilted spring, fly over the crusher and brake onto the CP8 ledge.
+func _play_breach_spring() -> bool:
 	if not await _run_and_jump_at(304.6):
 		return check(false, "breach: jump the hole %s" % _where())
 	if not await _until_landed(-81, 313.0, 317.9, 120):
 		return check(false, "breach: clear the hole before the spring %s" % _where())
+	return await _spring_hop(318.0, 332.0, -92)
+
+
+func _saw_clear(saw: RailSaw) -> bool:
+	var later := saw.point_at_distance(saw.distance_at(saw._tick + SAW_LEAD)) / T
+	return absf(later.y - FLIGHT_ROW) > SAW_MARGIN
+
+
+## SP9: jump off the ledge onto the long rope, pump, let go when the saw is out of the flight, catch the second rope, swing onto the landing.
+func _play_skyhooks() -> bool:
+	var rope_a := _rope_near(Vector2(343, -115))
+	var rope_b := _rope_near(Vector2(372, -125))
+	var saw := _saw_near(Vector2(364, -107))
+	if not await _run_and_jump_at(334.4):
+		return check(false, "skyhooks: jump at the first rope %s" % _where())
+	if not check(await _grab(rope_a), "skyhooks: catch the first rope %s" % _where()):
+		return false
+	if not await _pump_and_let_go(rope_a, A_TURNS, A_DEG, 1, 900, _saw_clear.bind(saw)):
+		return check(false, "skyhooks: let go of the first rope %s" % _where())
+	if not await _until(func() -> bool: return not rope_a.is_in_reach(player()), 60):
+		return check(false, "skyhooks: leave the first rope %s" % _where())
+	if not check(await _grab(rope_b), "skyhooks: catch the second rope %s" % _where()):
+		return false
+	if not await _pump_and_let_go(rope_b, B_TURNS, B_DEG):
+		return check(false, "skyhooks: let go of the second rope %s" % _where())
+	if not await _until_landed(-112, 395.0, 406.9, 200):
+		return check(false, "skyhooks: land on the CP9 platform %s" % _where())
+	_hold(-1)
+	await _until(func() -> bool: return absf(player().velocity.x) < 1.0 or _cell().x < 401.0, 60)
+	await _stop()
+	return true
+
+
+func _spider_near(cell: Vector2) -> Spider:
+	var best: Spider = null
+	for enemy in level.get_node("Enemies").get_children():
+		if enemy is Spider and (best == null or enemy.global_position.distance_to(cell * T) < best.global_position.distance_to(cell * T)):
+			best = enemy
+	return best
+
+
+func _gone_over_the_edge(spider: Spider, island: Array) -> bool:
+	return spider.global_position.x > (island[0] + 5.0) * T and spider.global_position.y > island[1] * T + SPIDER_DROP
+
+
+## SP10: leap island to island right after the next island's spider has gone over its far edge.
+func _play_spider_islands() -> bool:
+	var edge := 406.4
+	for island: Array in ISLANDS:
+		var spider := _spider_near(Vector2(island[0] + 2.0, island[1] + 1.0))
+		if not await _until(_gone_over_the_edge.bind(spider, island), 400):
+			return check(false, "spider islands: the spider at %.0f goes under %s" % [island[0], _where()])
+		if not await _run_to(edge) or not await _hop_to(island[0] + 1.5):
+			return check(false, "spider islands: leap to %.0f %s" % [island[0], _where()])
+		if not check(_landed_on(island[1], island[0], island[0] + 4.9), "spider islands: land on the island at %.0f %s" % [island[0], _where()]):
+			return false
+		edge = island[0] + 4.4
+	if not await _run_to(edge) or not await _hop_to(444.0):
+		return check(false, "spider islands: leap to the exit platform %s" % _where())
 	_hold(1)
-	if not await _until(func() -> bool: return player().velocity.y < -400.0, 60):
-		return check(false, "breach: the tilted spring launches %s" % _where())
-	return check(await _until(func() -> bool: return reached[0], 200), "breach: fly into the exit %s" % _where())
+	return check(_landed_on(-101, 441.0, 452.9), "spider islands: land on the exit platform %s" % _where())
+
+
+func test_skyhooks_long_ropes_over_the_flood() -> void:
+	await _begin()
+	await _respawn_at(8)
+	var started := Engine.get_physics_frames()
+	check(await _play_skyhooks(), "the skyhooks are played through %s" % _where())
+	check(deaths == 0, "no deaths on the skyhooks (%d)" % deaths)
+	metric("skyhooks_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
+
+
+func test_spider_islands_into_the_exit() -> void:
+	await _begin()
+	await _respawn_at(9)
+	var reached := _arm_the_exit()
+	var started := Engine.get_physics_frames()
+	check(await _play_spider_islands() and await _until(func() -> bool: return reached[0], 200), "the spider islands are played through into the exit %s" % _where())
+	check(deaths == 0, "no deaths on the spider islands (%d)" % deaths)
+	metric("spider_islands_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	await _finish()
 
 
 func test_breach_crusher_ride_and_the_spring_shortcut() -> void:
 	await _begin()
 	await _respawn_at(7)
-	var reached := _arm_the_exit()
 	var started := Engine.get_physics_frames()
 	var climbed := await _play_breach_climb()
-	check(climbed and await _play_breach_crusher(reached), "the breach is played through on the crusher %s" % _where())
+	check(climbed and await _play_breach_crusher(), "the breach is played through on the crusher %s" % _where())
 	check(deaths == 0, "no deaths on the crusher route (%d)" % deaths)
 	var safe := _seconds(Engine.get_physics_frames() - started)
 	await release_inputs()
 	await _begin()
 	await _respawn_at(7)
-	reached = _arm_the_exit()
 	started = Engine.get_physics_frames()
 	climbed = await _play_breach_climb()
-	check(climbed and await _play_breach_spring(reached), "the breach is played through on the tilted spring %s" % _where())
+	check(climbed and await _play_breach_spring(), "the breach is played through on the tilted spring %s" % _where())
 	check(deaths == 0, "no deaths on the spring route (%d)" % deaths)
 	var fast := _seconds(Engine.get_physics_frames() - started)
 	check(fast < safe - 1.0, "the tilted spring is faster than the crusher (%.2f vs %.2f s)" % [fast, safe])
@@ -836,6 +952,21 @@ func test_objects_come_back_after_a_death() -> void:
 	await _wait_alive()
 	check(_blocks_left(floor_blocks) == floor_blocks.size(), "the cracked floor is whole again (%d)" % _blocks_left(floor_blocks))
 	check(_count(func(n: Node) -> bool: return n is Assasin) == 1, "the Assassin is back")
+	await _respawn_at(3)
+	var drop := _stalactite_near(Vector2(172, 9))
+	await _run_and_jump_at(165.8)
+	check(await _until(func() -> bool: return drop.state != Stalactite.State.HANGING, 120), "the first gallery stalactite drops")
+	await _until(func() -> bool: return drop.state == Stalactite.State.BROKEN, 120)
+	player().die()
+	await _wait_alive()
+	check(drop.state == Stalactite.State.HANGING and drop.tip().distance_to(drop.global_position + Vector2(0.0, Stalactite.SPRITE_SIZE.y)) < 1.0, "the stalactite hangs again after a death")
+	await _respawn_at(7)
+	check(await _play_breach_climb(), "the breach climb is played through %s" % _where())
+	var crusher := await _bait_the_crusher()
+	check(crusher != null, "the breach crusher slams")
+	player().die()
+	await _wait_alive()
+	check(crusher != null and crusher.state == Crusher.State.IDLE and crusher.travel == 0.0, "the breach crusher waits at the top again after a death")
 	await _finish()
 
 
@@ -852,6 +983,7 @@ func test_launcher_opens_level_5_without_recording_times() -> void:
 
 func test_full_run() -> void:
 	await _begin()
+	check(Engine.get_physics_frames() - loaded_at < START_TICKS, "the graphs are ready before the run starts (%d ticks)" % (Engine.get_physics_frames() - loaded_at))
 	while Engine.get_physics_frames() - loaded_at < START_TICKS:
 		await get_tree().physics_frame
 	var reached := _arm_the_exit()
@@ -864,7 +996,10 @@ func test_full_run() -> void:
 	done = done and check(await _play_clockwork(), "full run: clockwork and tower")
 	done = done and check(await _play_rising(), "full run: rising")
 	done = done and check(await _play_breach_climb(), "full run: breach climb")
-	done = done and check(await _play_breach_crusher(reached), "full run: crusher ride into the exit")
+	done = done and check(await _play_breach_crusher(), "full run: crusher ride")
+	done = done and check(await _play_skyhooks(), "full run: skyhooks")
+	done = done and check(await _play_spider_islands(), "full run: spider islands")
+	done = done and check(await _until(func() -> bool: return reached[0], 200), "full run: into the exit")
 	check(deaths == 0, "full run without a death (%d)" % deaths)
 	check(level._current_checkpoint == _checkpoints()[-1].get_path(), "the run took the last checkpoint on the way")
 	metric("full_run_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))

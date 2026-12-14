@@ -129,7 +129,7 @@ func _finish_reset(feet: float) -> void:
 		visible = false
 		_apply_surface(true)
 		return
-	_surface = maxf(_respawn_y(), feet) + reset_gap
+	_surface = maxf(maxf(_respawn_y(), feet) + reset_gap, stop_height)
 	_timer = restart_delay
 	_state = State.DELAY
 	visible = true

@@ -133,6 +133,19 @@ func test_after_a_death_it_drops_to_the_gap_waits_and_rises() -> void:
 	check_near(seconds, 1.0, 0.1, "the tide waits restart_delay before rising")
 
 
+func test_a_respawn_above_the_stop_line_brings_the_water_back_only_to_it() -> void:
+	var level: Node = await load_level(LEVEL)
+	var start: Vector2 = level.get_node("PlayerStartPoint").global_position
+	var tide := await _tide(level, start.y + 800.0, {"start_on_ready": true, "reset_gap": 300.0, "stop_height": start.y + 400.0})
+	await physics_frames(30)
+	await _die_and_respawn(level, tide)
+	var highest := tide.surface_y()
+	for tick in 120:
+		await get_tree().physics_frame
+		highest = minf(highest, tide.surface_y())
+	check(highest >= tide.stop_height - 0.01, "the water never comes back above its stop line (%.1f, stop %.1f)" % [highest, tide.stop_height])
+
+
 func _survival_seconds(level: Node, props: Dictionary) -> float:
 	var start: Vector2 = level.get_node("PlayerStartPoint").global_position
 	var tide := await _tide(level, start.y + 800.0, props)
