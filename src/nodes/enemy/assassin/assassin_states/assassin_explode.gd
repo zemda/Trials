@@ -45,6 +45,9 @@ func _break_blocks() -> void:
 	for block in host.get_tree().get_nodes_in_group("cracked_blocks"):
 		if block.breaks_from_blast and block.global_position.distance_to(host.global_position) <= host.blast_radius:
 			block.break_block()
+	for target in host.get_tree().get_nodes_in_group("switch_targets"):
+		if target.global_position.distance_to(host.global_position) <= host.blast_radius:
+			target.hit(&"blast")
 
 
 func _explode() -> void:

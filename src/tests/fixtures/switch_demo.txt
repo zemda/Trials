@@ -1,0 +1,33 @@
+; Switch demo: the player is not the only thing that can press a plate or hit a target.
+; Rooms, left to right: a hound runs over a plate, a spitter shoots a target for you, a wisp dashes through a target,
+; an assassin blasts a target, and a hook-timed bridge race. Built with tests/tools/build_level.tscn.
+name: Switch Demo
+next: final
+origin: 0,-12
+respawn_height: 300
+
+map:
+##############################################################################################################################
+#                        #                        #                        #                        #                        #
+#                        #                        #                        #                        #                        #
+#                        #                        #                        #                        #                        #
+#                        #                        #                   W    #                        #                        #
+#                        #                        #                        #                        #                        #
+#                        #                        #           t            #                        #     t                  #
+#                        G                        G                        G                        G                        #
+#                                                                                                                            #
+# S     p     D            C         t         P    C                        C     t           A      C                   F  #
+############################################################################################################b     ############
+############################################################################################################      ############
+
+objects:
+@25,-5 channel=hound tiles=3
+@50,-5 channel=spit tiles=3
+@75,-5 channel=wisp tiles=3
+@100,-5 channel=blast tiles=3
+@8,-3 channel=hound latch=true
+@37,-3 channel=spit mode=1 by_dash=false by_blast=false by_hook=false by_stalactite=false
+@62,-6 channel=wisp mode=1 by_projectile=false by_blast=false by_hook=false by_stalactite=false
+@83,-3 channel=blast mode=1 by_projectile=false by_dash=false by_hook=false by_stalactite=false
+@106,-6 channel=race mode=2 duration=4.0 by_projectile=false by_dash=false by_blast=false by_stalactite=false
+@108,-2 channel=race tiles=6

@@ -1,0 +1,192 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://tests/fixtures/switch_demo.gd" id="1_6s7hq"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_hptx5"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_ipuo2"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="4_8amx3"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="5_6pbfg"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_1rtxh"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/wisp/Wisp.tscn" id="7_su7e5"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/hound/Hound.tscn" id="8_7focy"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/spitter/Spitter.tscn" id="9_60p35"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/assassin/Assassin.tscn" id="10_joxyc"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="11_j5rii"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchTarget.tscn" id="12_cigpr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="13_w4e8c"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="14_t5rq3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchBridge.tscn" id="15_57onb"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="16_5rbed"]
+
+[node name="SwitchDemo" type="Node2D" unique_id=951713665 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_6s7hq")
+camera_limit_right = 2016.0
+camera_limit_top = -192.0
+level_name = "Switch Demo"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 300.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2141944627]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=45737241 instance=ExtResource("2_hptx5")]
+
+[node name="Background" parent="." unique_id=476232754 instance=ExtResource("3_ipuo2")]
+z_index = -5
+offset_left = -800.0
+offset_top = -792.0
+offset_right = 2816.0
+offset_bottom = 600.0
+
+[node name="DebugUi" parent="." unique_id=1568333671 instance=ExtResource("4_8amx3")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1698309596]
+position = Vector2(40, -40)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=1220739417 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("5_6pbfg")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=551169016]
+
+[node name="base" parent="Map" unique_id=1844004819 groups=["Wrappable"] instance=ExtResource("6_1rtxh")]
+tile_map_data = PackedByteArray("AAB9AP//AQACAAIAAAB8AP//AQABAAIAAAB7AP//AQABAAIAAAB6AP//AQABAAIAAAB5AP//AQABAAIAAAB4AP//AQABAAIAAAB3AP//AQABAAIAAAB2AP//AQABAAIAAAB1AP//AQABAAIAAAB0AP//AQABAAIAAABzAP//AQABAAIAAAByAP//AQAAAAIAAABrAP//AQACAAIAAABqAP//AQABAAIAAABpAP//AQABAAIAAABoAP//AQABAAIAAABnAP//AQABAAIAAABmAP//AQABAAIAAABlAP//AQABAAIAAABkAP//AQABAAIAAABjAP//AQABAAIAAABiAP//AQABAAIAAABhAP//AQABAAIAAABgAP//AQABAAIAAABfAP//AQABAAIAAABeAP//AQABAAIAAABdAP//AQABAAIAAABcAP//AQABAAIAAABbAP//AQABAAIAAABaAP//AQABAAIAAABZAP//AQABAAIAAABYAP//AQABAAIAAABXAP//AQABAAIAAABWAP//AQABAAIAAABVAP//AQABAAIAAABUAP//AQABAAIAAABTAP//AQABAAIAAABSAP//AQABAAIAAABRAP//AQABAAIAAABQAP//AQABAAIAAABPAP//AQABAAIAAABOAP//AQABAAIAAABNAP//AQABAAIAAABMAP//AQABAAIAAABLAP//AQABAAIAAABKAP//AQABAAIAAABJAP//AQABAAIAAABIAP//AQABAAIAAABHAP//AQABAAIAAABGAP//AQABAAIAAABFAP//AQABAAIAAABEAP//AQABAAIAAABDAP//AQABAAIAAABCAP//AQABAAIAAABBAP//AQABAAIAAABAAP//AQABAAIAAAA/AP//AQABAAIAAAA+AP//AQABAAIAAAA9AP//AQABAAIAAAA8AP//AQABAAIAAAA7AP//AQABAAIAAAA6AP//AQABAAIAAAA5AP//AQABAAIAAAA4AP//AQABAAIAAAA3AP//AQABAAIAAAA2AP//AQABAAIAAAA1AP//AQABAAIAAAA0AP//AQABAAIAAAAzAP//AQABAAIAAAAyAP//AQABAAIAAAAxAP//AQABAAIAAAAwAP//AQABAAIAAAAvAP//AQABAAIAAAAuAP//AQABAAIAAAAtAP//AQABAAIAAAAsAP//AQABAAIAAAArAP//AQABAAIAAAAqAP//AQABAAIAAAApAP//AQABAAIAAAAoAP//AQABAAIAAAAnAP//AQABAAIAAAAmAP//AQABAAIAAAAlAP//AQABAAIAAAAkAP//AQABAAIAAAAjAP//AQABAAIAAAAiAP//AQABAAIAAAAhAP//AQABAAIAAAAgAP//AQABAAIAAAAfAP//AQABAAIAAAAeAP//AQABAAIAAAAdAP//AQABAAIAAAAcAP//AQABAAIAAAAbAP//AQABAAIAAAAaAP//AQABAAIAAAAZAP//AQABAAIAAAAYAP//AQABAAIAAAAXAP//AQABAAIAAAAWAP//AQABAAIAAAAVAP//AQABAAIAAAAUAP//AQABAAIAAAATAP//AQABAAIAAAASAP//AQABAAIAAAARAP//AQABAAIAAAAQAP//AQABAAIAAAAPAP//AQABAAIAAAAOAP//AQABAAIAAAANAP//AQABAAIAAAAMAP//AQABAAIAAAALAP//AQABAAIAAAAKAP//AQABAAIAAAAJAP//AQABAAIAAAAIAP//AQABAAIAAAAHAP//AQABAAIAAAAGAP//AQABAAIAAAAFAP//AQABAAIAAAAEAP//AQABAAIAAAADAP//AQABAAIAAAACAP//AQABAAIAAAABAP//AQABAAIAAAAAAP//AQAAAAIAAAB9AP7/AQAHAAIAAAB8AP7/AQABAAAAAAB7AP7/AQABAAAAAAB6AP7/AQABAAAAAAB5AP7/AQABAAAAAAB4AP7/AQABAAAAAAB3AP7/AQABAAAAAAB2AP7/AQABAAAAAAB1AP7/AQABAAAAAAB0AP7/AQABAAAAAABzAP7/AQABAAAAAAByAP7/AQAAAAAAAABrAP7/AQACAAAAAABqAP7/AQABAAAAAABpAP7/AQABAAAAAABoAP7/AQABAAAAAABnAP7/AQABAAAAAABmAP7/AQABAAAAAABlAP7/AQABAAAAAABkAP7/AQABAAAAAABjAP7/AQABAAAAAABiAP7/AQABAAAAAABhAP7/AQABAAAAAABgAP7/AQABAAAAAABfAP7/AQABAAAAAABeAP7/AQABAAAAAABdAP7/AQABAAAAAABcAP7/AQABAAAAAABbAP7/AQABAAAAAABaAP7/AQABAAAAAABZAP7/AQABAAAAAABYAP7/AQABAAAAAABXAP7/AQABAAAAAABWAP7/AQABAAAAAABVAP7/AQABAAAAAABUAP7/AQABAAAAAABTAP7/AQABAAAAAABSAP7/AQABAAAAAABRAP7/AQABAAAAAABQAP7/AQABAAAAAABPAP7/AQABAAAAAABOAP7/AQABAAAAAABNAP7/AQABAAAAAABMAP7/AQABAAAAAABLAP7/AQABAAAAAABKAP7/AQABAAAAAABJAP7/AQABAAAAAABIAP7/AQABAAAAAABHAP7/AQABAAAAAABGAP7/AQABAAAAAABFAP7/AQABAAAAAABEAP7/AQABAAAAAABDAP7/AQABAAAAAABCAP7/AQABAAAAAABBAP7/AQABAAAAAABAAP7/AQABAAAAAAA/AP7/AQABAAAAAAA+AP7/AQABAAAAAAA9AP7/AQABAAAAAAA8AP7/AQABAAAAAAA7AP7/AQABAAAAAAA6AP7/AQABAAAAAAA5AP7/AQABAAAAAAA4AP7/AQABAAAAAAA3AP7/AQABAAAAAAA2AP7/AQABAAAAAAA1AP7/AQABAAAAAAA0AP7/AQABAAAAAAAzAP7/AQABAAAAAAAyAP7/AQABAAAAAAAxAP7/AQABAAAAAAAwAP7/AQABAAAAAAAvAP7/AQABAAAAAAAuAP7/AQABAAAAAAAtAP7/AQABAAAAAAAsAP7/AQABAAAAAAArAP7/AQABAAAAAAAqAP7/AQABAAAAAAApAP7/AQABAAAAAAAoAP7/AQABAAAAAAAnAP7/AQABAAAAAAAmAP7/AQABAAAAAAAlAP7/AQABAAAAAAAkAP7/AQABAAAAAAAjAP7/AQABAAAAAAAiAP7/AQABAAAAAAAhAP7/AQABAAAAAAAgAP7/AQABAAAAAAAfAP7/AQABAAAAAAAeAP7/AQABAAAAAAAdAP7/AQABAAAAAAAcAP7/AQABAAAAAAAbAP7/AQABAAAAAAAaAP7/AQABAAAAAAAZAP7/AQABAAAAAAAYAP7/AQABAAAAAAAXAP7/AQABAAAAAAAWAP7/AQABAAAAAAAVAP7/AQABAAAAAAAUAP7/AQABAAAAAAATAP7/AQABAAAAAAASAP7/AQABAAAAAAARAP7/AQABAAAAAAAQAP7/AQABAAAAAAAPAP7/AQABAAAAAAAOAP7/AQABAAAAAAANAP7/AQABAAAAAAAMAP7/AQABAAAAAAALAP7/AQABAAAAAAAKAP7/AQABAAAAAAAJAP7/AQABAAAAAAAIAP7/AQABAAAAAAAHAP7/AQABAAAAAAAGAP7/AQABAAAAAAAFAP7/AQABAAAAAAAEAP7/AQABAAAAAAADAP7/AQABAAAAAAACAP7/AQABAAAAAAABAP7/AQABAAAAAAAAAP7/AQAEAAIAAAB9AP3/AQADAAEAAAAAAP3/AQADAAEAAAB9APz/AQADAAEAAAAAAPz/AQADAAEAAAB9APv/AQADAAEAAAAAAPv/AQADAAEAAAB9APr/AQADAAEAAABkAPr/AQADAAIAAABLAPr/AQADAAIAAAAyAPr/AQADAAIAAAAZAPr/AQADAAIAAAAAAPr/AQADAAEAAAB9APn/AQADAAEAAABkAPn/AQADAAEAAABLAPn/AQADAAEAAAAyAPn/AQADAAEAAAAZAPn/AQADAAEAAAAAAPn/AQADAAEAAAB9APj/AQADAAEAAABkAPj/AQADAAEAAABLAPj/AQADAAEAAAAyAPj/AQADAAEAAAAZAPj/AQADAAEAAAAAAPj/AQADAAEAAAB9APf/AQADAAEAAABkAPf/AQADAAEAAABLAPf/AQADAAEAAAAyAPf/AQADAAEAAAAZAPf/AQADAAEAAAAAAPf/AQADAAEAAAB9APb/AQADAAEAAABkAPb/AQADAAEAAABLAPb/AQADAAEAAAAyAPb/AQADAAEAAAAZAPb/AQADAAEAAAAAAPb/AQADAAEAAAB9APX/AQADAAEAAABkAPX/AQADAAEAAABLAPX/AQADAAEAAAAyAPX/AQADAAEAAAAZAPX/AQADAAEAAAAAAPX/AQADAAEAAAB9APT/AQAHAAAAAAB8APT/AQABAAMAAAB7APT/AQABAAMAAAB6APT/AQABAAMAAAB5APT/AQABAAMAAAB4APT/AQABAAMAAAB3APT/AQABAAMAAAB2APT/AQABAAMAAAB1APT/AQABAAMAAAB0APT/AQABAAMAAABzAPT/AQABAAMAAAByAPT/AQABAAMAAABxAPT/AQABAAMAAABwAPT/AQABAAMAAABvAPT/AQABAAMAAABuAPT/AQABAAMAAABtAPT/AQABAAMAAABsAPT/AQABAAMAAABrAPT/AQABAAMAAABqAPT/AQABAAMAAABpAPT/AQABAAMAAABoAPT/AQABAAMAAABnAPT/AQABAAMAAABmAPT/AQABAAMAAABlAPT/AQABAAMAAABkAPT/AQAIAAAAAABjAPT/AQABAAMAAABiAPT/AQABAAMAAABhAPT/AQABAAMAAABgAPT/AQABAAMAAABfAPT/AQABAAMAAABeAPT/AQABAAMAAABdAPT/AQABAAMAAABcAPT/AQABAAMAAABbAPT/AQABAAMAAABaAPT/AQABAAMAAABZAPT/AQABAAMAAABYAPT/AQABAAMAAABXAPT/AQABAAMAAABWAPT/AQABAAMAAABVAPT/AQABAAMAAABUAPT/AQABAAMAAABTAPT/AQABAAMAAABSAPT/AQABAAMAAABRAPT/AQABAAMAAABQAPT/AQABAAMAAABPAPT/AQABAAMAAABOAPT/AQABAAMAAABNAPT/AQABAAMAAABMAPT/AQABAAMAAABLAPT/AQAIAAAAAABKAPT/AQABAAMAAABJAPT/AQABAAMAAABIAPT/AQABAAMAAABHAPT/AQABAAMAAABGAPT/AQABAAMAAABFAPT/AQABAAMAAABEAPT/AQABAAMAAABDAPT/AQABAAMAAABCAPT/AQABAAMAAABBAPT/AQABAAMAAABAAPT/AQABAAMAAAA/APT/AQABAAMAAAA+APT/AQABAAMAAAA9APT/AQABAAMAAAA8APT/AQABAAMAAAA7APT/AQABAAMAAAA6APT/AQABAAMAAAA5APT/AQABAAMAAAA4APT/AQABAAMAAAA3APT/AQABAAMAAAA2APT/AQABAAMAAAA1APT/AQABAAMAAAA0APT/AQABAAMAAAAzAPT/AQABAAMAAAAyAPT/AQAIAAAAAAAxAPT/AQABAAMAAAAwAPT/AQABAAMAAAAvAPT/AQABAAMAAAAuAPT/AQABAAMAAAAtAPT/AQABAAMAAAAsAPT/AQABAAMAAAArAPT/AQABAAMAAAAqAPT/AQABAAMAAAApAPT/AQABAAMAAAAoAPT/AQABAAMAAAAnAPT/AQABAAMAAAAmAPT/AQABAAMAAAAlAPT/AQABAAMAAAAkAPT/AQABAAMAAAAjAPT/AQABAAMAAAAiAPT/AQABAAMAAAAhAPT/AQABAAMAAAAgAPT/AQABAAMAAAAfAPT/AQABAAMAAAAeAPT/AQABAAMAAAAdAPT/AQABAAMAAAAcAPT/AQABAAMAAAAbAPT/AQABAAMAAAAaAPT/AQABAAMAAAAZAPT/AQAIAAAAAAAYAPT/AQABAAMAAAAXAPT/AQABAAMAAAAWAPT/AQABAAMAAAAVAPT/AQABAAMAAAAUAPT/AQABAAMAAAATAPT/AQABAAMAAAASAPT/AQABAAMAAAARAPT/AQABAAMAAAAQAPT/AQABAAMAAAAPAPT/AQABAAMAAAAOAPT/AQABAAMAAAANAPT/AQABAAMAAAAMAPT/AQABAAMAAAALAPT/AQABAAMAAAAKAPT/AQABAAMAAAAJAPT/AQABAAMAAAAIAPT/AQABAAMAAAAHAPT/AQABAAMAAAAGAPT/AQABAAMAAAAFAPT/AQABAAMAAAAEAPT/AQABAAMAAAADAPT/AQABAAMAAAACAPT/AQABAAMAAAABAPT/AQABAAMAAAAAAPT/AQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=133055490]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=1865507229]
+
+[node name="SolidChains" type="Node" parent="." unique_id=329614135]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=500953168]
+
+[node name="Ropes" type="Node" parent="." unique_id=1374753871]
+
+[node name="Enemies" type="Node" parent="." unique_id=130963293]
+
+[node name="Wisp" parent="Enemies" unique_id=1875005353 instance=ExtResource("7_su7e5")]
+position = Vector2(1128, -120)
+
+[node name="Hound" parent="Enemies" unique_id=1715549312 instance=ExtResource("8_7focy")]
+position = Vector2(232, -39)
+
+[node name="Spitter" parent="Enemies" unique_id=1837040869 instance=ExtResource("9_60p35")]
+position = Vector2(760, -40)
+
+[node name="Assassin" parent="Enemies" unique_id=412013207 instance=ExtResource("10_joxyc")]
+position = Vector2(1528, -40)
+
+[node name="Spikes" type="Node" parent="." unique_id=1031352880]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=427410864]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1694955479 instance=ExtResource("11_j5rii")]
+position = Vector2(440, -32)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=1060727240 instance=ExtResource("11_j5rii")]
+position = Vector2(840, -32)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=1930458495 instance=ExtResource("11_j5rii")]
+position = Vector2(1240, -32)
+
+[node name="Checkpoint4" parent="Checkpoints" unique_id=1975375085 instance=ExtResource("11_j5rii")]
+position = Vector2(1640, -32)
+
+[node name="Teleports" type="Node" parent="." unique_id=1167416416]
+
+[node name="Platforms" type="Node" parent="." unique_id=1927659895]
+
+[node name="Blocks" type="Node" parent="." unique_id=978828408]
+
+[node name="Springs" type="Node" parent="." unique_id=1519013082]
+
+[node name="Traps" type="Node" parent="." unique_id=795819322]
+
+[node name="TideGates" type="Node" parent="." unique_id=81126403]
+
+[node name="Switches" type="Node" parent="." unique_id=1932457569]
+
+[node name="SwitchTarget" parent="Switches" unique_id=300722557 instance=ExtResource("12_cigpr")]
+process_physics_priority = -10
+position = Vector2(1000, -88)
+collision_mask = 0
+channel = "wisp"
+mode = 1
+by_projectile = false
+by_blast = false
+by_hook = false
+by_stalactite = false
+
+[node name="SwitchTarget2" parent="Switches" unique_id=1799399159 instance=ExtResource("12_cigpr")]
+process_physics_priority = -10
+position = Vector2(1704, -88)
+collision_mask = 0
+channel = "race"
+mode = 2
+by_projectile = false
+by_dash = false
+by_blast = false
+by_stalactite = false
+
+[node name="SwitchGate" parent="Switches" unique_id=1032917835 instance=ExtResource("13_w4e8c")]
+process_physics_priority = 10
+position = Vector2(400, -80)
+collision_mask = 0
+channel = "hound"
+
+[node name="SwitchGate2" parent="Switches" unique_id=198839784 instance=ExtResource("13_w4e8c")]
+process_physics_priority = 10
+position = Vector2(800, -80)
+collision_mask = 0
+channel = "spit"
+
+[node name="SwitchGate3" parent="Switches" unique_id=76892144 instance=ExtResource("13_w4e8c")]
+process_physics_priority = 10
+position = Vector2(1200, -80)
+collision_mask = 0
+channel = "wisp"
+
+[node name="SwitchGate4" parent="Switches" unique_id=1516790729 instance=ExtResource("13_w4e8c")]
+process_physics_priority = 10
+position = Vector2(1600, -80)
+collision_mask = 0
+channel = "blast"
+
+[node name="SwitchPlate" parent="Switches" unique_id=1023930409 instance=ExtResource("14_t5rq3")]
+process_physics_priority = -10
+position = Vector2(136, -32)
+channel = "hound"
+latch = true
+
+[node name="SwitchTarget3" parent="Switches" unique_id=738664059 instance=ExtResource("12_cigpr")]
+process_physics_priority = -10
+position = Vector2(600, -40)
+collision_mask = 0
+channel = "spit"
+mode = 1
+by_dash = false
+by_blast = false
+by_hook = false
+by_stalactite = false
+
+[node name="SwitchTarget4" parent="Switches" unique_id=334161872 instance=ExtResource("12_cigpr")]
+process_physics_priority = -10
+position = Vector2(1336, -40)
+collision_mask = 0
+channel = "blast"
+mode = 1
+by_projectile = false
+by_dash = false
+by_hook = false
+by_stalactite = false
+
+[node name="SwitchBridge" parent="Switches" unique_id=603006900 instance=ExtResource("15_57onb")]
+process_physics_priority = 10
+position = Vector2(1728, -32)
+collision_mask = 0
+channel = "race"
+tiles = 6
+
+[node name="LevelDoneArea" parent="." unique_id=871329634 instance=ExtResource("16_5rbed")]
+position = Vector2(1960, -40)
+is_final_level = true
+scale_factor = 0.3

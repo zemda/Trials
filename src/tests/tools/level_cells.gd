@@ -9,6 +9,7 @@ const SYMBOLS := {
 	"movingplatform": "m", "lurker": "L", "assassin": "A", "spitter": "P", "crackedblock": "B", "spring": "J",
 	"stalactite": "v", "crusher": "K", "pendulum": "O", "rail_saw": "*", "spider": "X", "hound": "D",
 	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g", "wind_zone": "%",
+	"switchplate": "p", "switchtarget": "t", "switchgate": "G", "switchbridge": "b",
 }
 
 
@@ -59,7 +60,7 @@ static func details(node: Node) -> String:
 	var parts: PackedStringArray = []
 	for property in ["segment_count", "platform_length", "x_scale", "is_one_time_use", "can_stop_lurking",
 			"should_wander", "loop", "destruction_time", "launch_speed", "pack", "patrol_distance", "lethal",
-			"size", "mode", "length", "phase", "speed", "start_height", "stop_height"]:
+			"size", "mode", "channel", "length", "phase", "speed", "start_height", "stop_height"]:
 		if property in node:
 			parts.append("%s=%s" % [property, node.get(property)])
 	return "" if parts.is_empty() else "  " + " ".join(parts)

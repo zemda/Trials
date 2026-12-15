@@ -161,6 +161,9 @@ func _fall() -> void:
 
 func _shatter() -> void:
 	var at := tip()
+	for target in get_tree().get_nodes_in_group("switch_targets"):
+		if target.global_position.distance_to(at) <= 16.0:
+			target.hit(&"stalactite")
 	_sprite.visible = false
 	_set_state(State.BROKEN)
 	_fall_speed = 0.0

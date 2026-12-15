@@ -18,6 +18,8 @@ func update(delta: float) -> void:
 	var motion: Vector2 = host.aim_direction * step
 	var start: Vector2 = host.global_position
 	var collision: KinematicCollision2D = host.move_and_collide(motion)
+	if collision != null and collision.get_collider().is_in_group("switch_targets"):
+		collision.get_collider().hit(&"dash")
 	var moved: float = start.distance_to(host.global_position)
 	_travelled += moved
 	host.velocity = host.aim_direction * host.dash_speed

@@ -79,6 +79,8 @@ func _physics_process(delta: float) -> void:
 			_is_hooked = true
 			hit_hookable.emit(result.position, result.collider)
 		else:
+			if result.collider.is_in_group("switch_targets"):
+				result.collider.hit(&"hook")
 			_on_failed(result.normal)
 
 

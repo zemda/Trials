@@ -33,6 +33,8 @@ extends RefCounted
 ##   ~  the tide (at most one): its surface starts at the cell's top edge, the column does not matter
 ##   g  tide gate centred in the cell (size= in px, mode=0 sets the speed, 1 pauses)
 ##   %  wind zone; the cell is the top-left of its size (size=Vector2i(w,h) in tiles, direction=, strength=, pattern=0|1|2)
+##   p  pressure plate standing on the cell's bottom edge    t  target centred in the cell
+##   G  gate and b bridge, growing from the cell's top-left corner (tiles=, direction=); all four take channel=name
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -46,7 +48,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGb"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -73,6 +75,10 @@ const KINDS := {
 	"~": ["res://nodes/environment/hazards/tide/Tide.tscn", "", "Tide"],
 	"g": ["res://nodes/environment/hazards/tide/TideGate.tscn", "TideGates", "TideGate"],
 	"%": ["res://nodes/environment/world/wind/wind_zone.tscn", "", "WindZone"],
+	"p": ["res://nodes/environment/world/switch/SwitchPlate.tscn", "Switches", "SwitchPlate"],
+	"t": ["res://nodes/environment/world/switch/SwitchTarget.tscn", "Switches", "SwitchTarget"],
+	"G": ["res://nodes/environment/world/switch/SwitchGate.tscn", "Switches", "SwitchGate"],
+	"b": ["res://nodes/environment/world/switch/SwitchBridge.tscn", "Switches", "SwitchBridge"],
 }
 const HOUND_PRESETS := {
 	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
@@ -81,7 +87,7 @@ const HOUND_PRESETS := {
 }
 const HOUND_RADIUS := 7.0
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
-		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates"]
+		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches"]
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAP"
 const SPIKE_CHUNK := 4
@@ -403,6 +409,8 @@ func _construct(script_path: String) -> Node2D:
 
 	var containers := {}
 	for container_name in CONTAINERS:
+		if container_name == "Switches" and not _entities.any(func(e: Dictionary) -> bool: return "ptGb".contains(e["char"])):
+			continue
 		var container := Node.new()
 		_add(root, container, root, container_name)
 		containers[container_name] = container
@@ -514,8 +522,10 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		"d", "m":
 			node.set("platform_length", entity["length"])
 			node.position = corner
-		"C", "J":
+		"C", "J", "p":
 			node.position = corner + Vector2(TILE / 2.0, TILE)
+		"G", "b":
+			node.position = corner
 		"R", "c", "w", "v", "O":
 			node.position = corner + Vector2(TILE / 2.0, 0)
 		"D":

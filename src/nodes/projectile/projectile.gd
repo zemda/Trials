@@ -101,6 +101,8 @@ func _physics_process(delta: float) -> void:
 		var collider = collision.get_collider()
 		if collider is CrackedBlock and collider.breaks_from_projectile:
 			collider.break_block()
+		if collider.is_in_group("switch_targets"):
+			collider.hit(&"projectile")
 		if collider is Player:
 			var base_direction = (collider.global_position - shooter_position).normalized()
 			var knockback_direction = base_direction

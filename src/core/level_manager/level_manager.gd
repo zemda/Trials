@@ -292,6 +292,7 @@ func _on_checkpoint_activated(checkpoint) -> void:
 			cp.set_as_completed()
 	
 	_current_checkpoint = checkpoint.get_path()
+	SwitchLink.take_snapshot(get_tree())
 	print("LevelManager: Activated checkpoint at ", _current_checkpoint)
 
 

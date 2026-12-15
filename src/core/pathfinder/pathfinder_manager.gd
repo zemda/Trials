@@ -12,6 +12,7 @@ var _enemies: Array[Enemy] = []
 
 
 func _ready() -> void:
+	add_to_group("pathfinder_managers")
 	_create_pathfinder()
 
 

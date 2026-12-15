@@ -48,6 +48,7 @@ func request_graph(profile: MovementProfile) -> void:
 		return
 	if _snapshot == null:
 		_snapshot = TileSnapshot.from_tile_map(tile_map)
+		_apply_blockers()
 	var graph := PlatformGraph.new(profile.graph_profile(), _snapshot)
 	if build_in_background:
 		var task := WorkerThreadPool.add_task(graph.build, false, "Pathfinder graph " + key)
@@ -253,3 +254,15 @@ func _fill_steps(route: NavRoute, graph: PlatformGraph, edges: PackedInt32Array)
 		step.duration = step.ticks * profile.delta_time()
 		step.target = standing_position(profile, to_cell, graph.edge_landing_x[edge])
 		route.steps.append(step)
+
+
+func _apply_blockers() -> void:
+	if not is_inside_tree():
+		return
+	var world := tile_map.get_world_2d()
+	for node in get_tree().get_nodes_in_group("nav_blockers"):
+		if node.get_world_2d() != world:
+			continue
+		for cell in node.nav_cells(tile_map):
+			if _snapshot.contains(cell):
+				_snapshot.kinds[_snapshot.index(cell)] = TileSnapshot.Kind.SOLID
