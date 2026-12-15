@@ -59,8 +59,6 @@ func _configure_layout() -> void:
 	loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	loading_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	loading_label.custom_minimum_size = Vector2(0, 20)
-	
-	size = get_viewport().get_visible_rect().size
 
 
 func _populate_level_select() -> void:

@@ -67,3 +67,20 @@ func test_a_checkpoint_counts_from_the_moment_it_is_touched() -> void:
 	await physics_frames(90)
 	check(player().global_position.distance_to(checkpoint.global_position) < 60.0,
 			"dying right after touching a checkpoint respawns there (at %s, checkpoint %s)" % [player().global_position.round(), checkpoint.global_position])
+
+
+func test_two_killers_in_one_tick_are_one_death() -> void:
+	await load_level("res://levels/level01/Level01.tscn")
+	await physics_frames(40)
+	var deaths := [0]
+	var count := func() -> void: deaths[0] += 1
+	player().player_death.connect(count)
+	player().die()
+	player().die()
+	await physics_frames(90)
+	check(deaths[0] == 1, "a player killed twice at once dies once (got %d)" % deaths[0])
+	check(not player().is_dead, "the player is alive again")
+	player().die()
+	await physics_frames(90)
+	check(deaths[0] == 2, "the next death counts again (got %d)" % deaths[0])
+	player().player_death.disconnect(count)

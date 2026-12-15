@@ -22,6 +22,7 @@ var _checkpoint_data: Dictionary = {}
 
 var _original_nodes_data: Array = [] # stores enemies, TODO will store also one time grappling points, destroyable platforms, ...
 var _is_recreating_nodes: bool = false
+var _is_completed: bool = false
 
 var _ghost_recorder: GhostRecorder
 var _ghost_playback: GhostPlayback
@@ -293,6 +294,9 @@ func _on_checkpoint_activated(checkpoint) -> void:
 
 
 func _complete_level() -> void:
+	if _is_completed:
+		return
+	_is_completed = true
 	var level_time = GameManager.get_level_time()
 	
 	if not LeaderboardManager.was_skipped():

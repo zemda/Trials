@@ -236,6 +236,8 @@ func _on_hazard_detector_area_entered(_area: Area2D) -> void:
 
 ## Every death goes through here so the hook, the effects and the level restore behave the same each time.
 func die() -> void:
+	if is_dead:
+		return
 	_launched = false
 	_coyote_time_left = 0.0
 	_is_in_knockback = false

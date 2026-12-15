@@ -63,4 +63,4 @@ func flush() -> void:
 	match res.status:
 		200:
 			if _has_errors(res.body.errors):
-				push_error("Failed to flush events: %s" % res.body.errors)
+				push_error("Failed to flush events: %s" % [res.body.errors])
