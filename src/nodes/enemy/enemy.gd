@@ -33,7 +33,7 @@ var _movement_profile: MovementProfile
 
 var _player_visible: bool = false
 var _player_behind_wall: bool = false
-var _player_chasing_distance: float = 320.0 # TODO use this var, test the distances etc
+var player_chasing_distance: float = 320.0 # TODO use this var, test the distances etc
 var _player_last_known_position: Vector2 = Vector2(-9999999, -9999999)  # NO_TARGET constant
 
 
@@ -57,6 +57,8 @@ const WINDUP_CANCEL_RANGE: float = 1.25
 const PLAN_RETRY_SECONDS: float = 0.1
 const LEAD_PASSES: int = 3
 const LEAD_STEPS: int = 6
+const BODY_SKIN: float = 1.0
+const FLOOR_PROBE: float = 3.0
 const CHEST_OFFSET: Vector2 = Vector2(0.0, -16.0)
 const WINDUP_TINT: Color = Color(1.0, 0.35, 0.12)
 const WINDUP_SWELL: float = 0.25
@@ -287,32 +289,34 @@ func _player_travel(seconds: float, space: PhysicsDirectSpaceState2D) -> Vector2
 	var body: CollisionShape2D = _player.get_node("CollisionShape2D")
 	_body_query.shape_rid = body.shape.get_rid()
 	_body_query.collision_mask = _shot_mask
-	var start := body.global_position + Vector2.UP
-	var velocity := _player.velocity
+	# The body is kept a little off every surface: a cast ignores what the shape already touches.
+	var start := body.global_position + Vector2.UP * BODY_SKIN
+	var travel_velocity := _player.velocity
 	var gravity: float = _player.get_gravity().y * _player.movement_data.gravity_scale
-	if _player.is_on_floor():
-		velocity.y = 0.0
+	var grounded := _player.is_on_floor()
 	var travelled := Vector2.ZERO
 	var step_seconds := seconds / LEAD_STEPS
 	for i in LEAD_STEPS:
-		var step := velocity * step_seconds + Vector2(0.0, 0.5 * gravity * step_seconds * step_seconds)
-		velocity.y += gravity * step_seconds
+		if grounded:
+			var along := Vector2(travel_velocity.x * step_seconds, 0.0)
+			travelled += along * _cast_body(space, start + travelled, along)
+			if _cast_body(space, start + travelled, Vector2.DOWN * FLOOR_PROBE) == 1.0:
+				grounded = false
+				travel_velocity.y = 0.0
+			continue
+		var step := travel_velocity * step_seconds + Vector2(0.0, 0.5 * gravity * step_seconds * step_seconds)
+		travel_velocity.y += gravity * step_seconds
 		var moved := _cast_body(space, start + travelled, step)
 		travelled += step * moved
 		if moved == 1.0:
 			continue
-		var rest := step * (1.0 - moved)
-		var sideways := _cast_body(space, start + travelled, Vector2(rest.x, 0.0))
-		if sideways > 0.0:
-			travelled.x += rest.x * sideways
-			velocity.y = 0.0
-			continue
-		velocity.x = 0.0
-		var down := _cast_body(space, start + travelled, Vector2(0.0, rest.y))
-		travelled.y += rest.y * down
-		if down < 1.0:
-			velocity.y = 0.0
-	travelled.y -= clampf(travelled.y, 0.0, 1.0)
+		travelled -= step.limit_length(BODY_SKIN)
+		if _cast_body(space, start + travelled, Vector2.DOWN * FLOOR_PROBE) < 1.0:
+			grounded = true
+		elif _cast_body(space, start + travelled, Vector2(signf(travel_velocity.x) * FLOOR_PROBE, 0.0)) < 1.0:
+			travel_velocity.x = 0.0
+		else:
+			travel_velocity.y = maxf(travel_velocity.y, 0.0)
 	return travelled.limit_length(MAX_AIM_LEAD)
 
 

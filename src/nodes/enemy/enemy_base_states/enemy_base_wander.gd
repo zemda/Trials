@@ -30,7 +30,7 @@ func update(delta: float) -> void:
 func _transition() -> int:
 	if (host._player_visible or host._player_behind_wall) and host._player != null:
 		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player <= host._player_chasing_distance and host.is_on_floor():
+		if distance_to_player <= host.player_chasing_distance and host.is_on_floor():
 			return states.CHASING
 	
 	if not is_navigating() and host.is_on_floor():

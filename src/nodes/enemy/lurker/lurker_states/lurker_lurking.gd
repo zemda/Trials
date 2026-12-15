@@ -17,7 +17,7 @@ func _transition() -> int:
 	if (host._player_visible or host._player_behind_wall) and host._player != null:
 		var distance_to_player = host.global_position.distance_to(host._player.global_position)
 		
-		if distance_to_player <= host._player_chasing_distance:
+		if distance_to_player <= host.player_chasing_distance:
 			var drop_chance = chase_chance
 			if abs(host._player.global_position.x - host.global_position.x) < detection_distance_bonus and host._player.global_position.y > host.global_position.y:
 				drop_chance *= 2

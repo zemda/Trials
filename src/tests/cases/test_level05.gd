@@ -47,11 +47,11 @@ func _finish() -> void:
 func _graphs_ready() -> void:
 	var manager: PathfinderManager = level.get_node("Pathfinder")
 	for i in 3600:
-		var ready := true
+		var all_ready := true
 		for enemy in get_tree().get_nodes_in_group("Enemies"):
 			if enemy is Enemy and not manager.is_ready_for(enemy):
-				ready = false
-		if ready:
+				all_ready = false
+		if all_ready:
 			return
 		await get_tree().physics_frame
 
@@ -488,11 +488,11 @@ func _play_press() -> bool:
 	var edge := 236.3
 	for crusher: Crusher in _crushers_between(236.0, 266.0):
 		var x: float = crusher.global_position.x / T
-		var ready := func() -> bool:
+		var all_ready := func() -> bool:
 			return crusher.state in [Crusher.State.REST, Crusher.State.RETURN, Crusher.State.IDLE] \
 					and crusher.state_ticks() > 2 and _crusher_top(crusher) >= player().global_position.y + 3.0 - 48.0 \
 					and player().is_on_floor()
-		if not await _until(ready, 600):
+		if not await _until(all_ready, 600):
 			return check(false, "press: the crusher at %.0f comes within reach %s" % [x, _where()])
 		if not await _run_to(edge, 1, 60) or not await _hop_to(x):
 			return check(false, "press: hop onto the crusher at %.0f %s" % [x, _where()])

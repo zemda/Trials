@@ -638,7 +638,7 @@ func _waypoints(params: Dictionary, line: int, what: String) -> Array[Vector2i]:
 	return cells
 
 
-func _place_rail(node: Node2D, entity: Dictionary, params: Dictionary, line: int) -> void:
+func _place_rail(node: Node2D, _entity: Dictionary, params: Dictionary, line: int) -> void:
 	var points := PackedVector2Array([Vector2.ZERO])
 	for waypoint in _waypoints(params, line, "rail saw"):
 		points.append(_centre(waypoint) - node.position)

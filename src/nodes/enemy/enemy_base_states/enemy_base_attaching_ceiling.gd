@@ -32,7 +32,7 @@ func _exit() -> void:
 func _transition() -> int:
 	if host._player_visible and host._player != null:
 		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player <= host._player_chasing_distance:
+		if distance_to_player <= host.player_chasing_distance:
 			return states.CHASING
 	
 	return states.NONE

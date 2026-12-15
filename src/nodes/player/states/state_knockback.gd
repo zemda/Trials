@@ -7,7 +7,7 @@ func _enter() -> void:
 
 func update(delta: float) -> void:
 	if host.is_dead:
-		emit_signal("transition_to_default")
+		transition_to_default.emit()
 		return
 	if host._knockback_velocity != Vector2.ZERO:
 		if host.velocity.y > 0:

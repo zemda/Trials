@@ -31,7 +31,7 @@ func update(delta: float) -> void:
 func _transition() -> int:
 	if (host._player_visible or host._player_behind_wall) and host._player != null:
 		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player < host._player_chasing_distance * 0.5:
+		if distance_to_player < host.player_chasing_distance * 0.5:
 			if randf() < 0.01:
 				return states.CHASING
 	

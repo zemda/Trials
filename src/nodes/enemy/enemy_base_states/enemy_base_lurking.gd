@@ -39,7 +39,7 @@ func _transition() -> int:
 		
 	if (host._player_behind_wall or host._player_visible):
 		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player <= host._player_chasing_distance:
+		if distance_to_player <= host.player_chasing_distance:
 			if randf() < 0.05 * _player_detection_interval:
 				return states.CHASING
 	

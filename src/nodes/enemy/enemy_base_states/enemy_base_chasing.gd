@@ -26,7 +26,7 @@ func update(delta: float) -> void:
 			_clear_path()
 	elif host._player_behind_wall:
 		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player <= host._player_chasing_distance:
+		if distance_to_player <= host.player_chasing_distance:
 			_chase(host._player.global_position, mid_air)
 		else:
 			_chase_last_known_position(mid_air)
