@@ -1,17 +1,82 @@
-[gd_scene load_steps=3 format=3 uid="uid://co8xhttk2y34t"]
+[gd_scene load_steps=10 format=3 uid="uid://co8xhttk2y34t"]
 
 [ext_resource type="Script" uid="uid://4uretueo0vg7" path="res://nodes/environment/world/hook_point/hook_point.gd" id="1_4jjex"]
+[ext_resource type="Shader" uid="uid://bq3ok1yvvtwoj" path="res://assets/shaders/hook_point.gdshader" id="2_glow"]
+[ext_resource type="Texture2D" uid="uid://dgb3lgsoeo0q1" path="res://assets/sprites/world/hook_point/hook_point_rail.svg" id="3_rail"]
+[ext_resource type="Texture2D" uid="uid://bnyokb0e2ul1w" path="res://assets/sprites/world/hook_point/hook_point_cap.svg" id="4_cap"]
+[ext_resource type="Texture2D" uid="uid://bp3o14rvrtls8" path="res://assets/sprites/world/hook_point/hook_point_lock.svg" id="5_lock"]
+[ext_resource type="Texture2D" uid="uid://d0if2gsmeasuk" path="res://assets/sprites/world/hook_point/hook_point_glint.svg" id="6_glint"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xtir"]
 size = Vector2(14, 5)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
+resource_local_to_scene = true
+shader = ExtResource("2_glow")
+
 [node name="HookPoint" type="Area2D" groups=["Hookable", "storable"]]
-modulate = Color(0.47451, 0.498039, 0.537255, 1)
 z_index = 1
 collision_mask = 512
 script = ExtResource("1_4jjex")
-base_color = Color(0, 0, 1, 0.576471)
+base_color = Color(0.56, 0.74, 1, 1)
+glow_color = Color(0.3, 0.48, 1, 1)
+glow_intensity = 0.8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Hookable"]]
 position = Vector2(8, 2.5)
 shape = SubResource("RectangleShape2D_6xtir")
+
+[node name="Art" type="Node2D" parent="."]
+position = Vector2(1, 0)
+
+[node name="Rail" type="Sprite2D" parent="Art"]
+texture_repeat = 2
+texture = ExtResource("3_rail")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 5)
+
+[node name="LeftCap" type="Sprite2D" parent="Art"]
+texture = ExtResource("4_cap")
+centered = false
+
+[node name="RightCap" type="Sprite2D" parent="Art"]
+position = Vector2(11, 0)
+texture = ExtResource("4_cap")
+centered = false
+flip_h = true
+
+[node name="Glow" type="ColorRect" parent="Art"]
+material = SubResource("ShaderMaterial_glow")
+offset_top = 4.0
+offset_right = 14.0
+offset_bottom = 9.0
+mouse_filter = 2
+
+[node name="Lock" type="Node2D" parent="Art"]
+visible = false
+
+[node name="TopLeft" type="Sprite2D" parent="Art/Lock"]
+texture = ExtResource("5_lock")
+centered = false
+
+[node name="TopRight" type="Sprite2D" parent="Art/Lock"]
+texture = ExtResource("5_lock")
+centered = false
+flip_h = true
+
+[node name="BottomLeft" type="Sprite2D" parent="Art/Lock"]
+texture = ExtResource("5_lock")
+centered = false
+flip_v = true
+
+[node name="BottomRight" type="Sprite2D" parent="Art/Lock"]
+texture = ExtResource("5_lock")
+centered = false
+flip_h = true
+flip_v = true
+
+[node name="Glint" type="Sprite2D" parent="Art"]
+visible = false
+texture = ExtResource("6_glint")
+centered = false

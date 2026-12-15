@@ -5,6 +5,7 @@ extends Node2D
 
 @onready var fsm: FSM = $States
 @onready var hook_target_ray: RayCast2D = $TargetRay
+@onready var _line: HookLine = $HookLine
 
 const MAX_BEND_CHANGES_PER_FRAME := 8
 const MAX_CHAIN_LENGTH := 6
@@ -21,9 +22,6 @@ var _parent: CharacterBody2D
 var _current_anchor = null
 
 var _rope_points: Array = []
-var _rope_visible: bool = false
-var _rope_color: Color = Color(0.9, 0.9, 0.9)
-var _rope_width: float = 4.0
 var _origin_before_tick := Vector2.ZERO
 var _swing_kick_blocked := false
 
@@ -32,13 +30,14 @@ func _ready() -> void:
 	fsm.set_host(self)
 	_parent = get_parent()
 	_parent.player_death.connect(_on_player_death)
-	_rope_visible = false
 	get_tree().physics_frame.connect(_remember_origin)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION:
 		_remember_origin()
+		if is_node_ready():
+			_line.drop_leftovers()
 
 
 func _remember_origin() -> void:
@@ -50,29 +49,9 @@ func _physics_process(_delta: float) -> void:
 		_create_rope()
 
 
-func _process(_delta: float) -> void:
-	if _rope_visible and is_physics_interpolated_and_enabled():
-		queue_redraw()
-
-
-func _draw() -> void:
-	if not _rope_visible or _rope_points.size() < 2:
-		return
-	# The hook is drawn where the player is shown, between ticks; the far points stay put in the world.
-	var shift := Vector2.ZERO
-	if is_physics_interpolated_and_enabled():
-		shift = global_position - _origin_before_tick.lerp(global_position, Engine.get_physics_interpolation_fraction())
-	var local_points := PackedVector2Array()
-	for point in _rope_points:
-		local_points.append(to_local(point) + shift)
-	local_points[0] -= shift
-	draw_polyline(local_points, _rope_color, _rope_width)
-	for i in range(1, local_points.size() - 1):
-		draw_circle(local_points[i], _rope_width * 0.5, _rope_color)
-
-
 func _on_player_death() -> void:
 	cleanup_current_hook()
+	_line.clear()
 	fsm.change_state_to_default()
 
 
@@ -231,13 +210,15 @@ func create_hook(start_pos: Vector2, target_pos: Vector2) -> void:
 	
 	_current_anchor.hit_hookable.connect(_on_hit_hookable)
 	_current_anchor.failed.connect(_on_hook_failed)
+	_current_anchor.missed.connect(_line.missed)
 	
 	_current_anchor.shoot(start_pos, final_target_pos)
+	_line.shot(_current_anchor, _current_anchor.get_direction())
 
 
 func _on_hit_hookable(_position: Vector2, _collider: Node2D) -> void:
 	hooked = true
-	_rope_visible = true
+	_line.attached()
 	_hook_offset = _surface_offset(_current_anchor.global_position)
 	_hook_position = _current_anchor.global_position + _hook_offset
 	_anchor = _hook_position
@@ -258,17 +239,22 @@ func _on_hook_failed() -> void:
 
 
 func cleanup_current_hook() -> void:
+	if is_instance_valid(_current_anchor):
+		_line.retract()
+	else:
+		_line.anchor_lost()
 	if _current_anchor:
 		if is_instance_valid(_current_anchor):
 			if _current_anchor.hit_hookable.is_connected(_on_hit_hookable):
 				_current_anchor.hit_hookable.disconnect(_on_hit_hookable)
 			if _current_anchor.failed.is_connected(_on_hook_failed):
 				_current_anchor.failed.disconnect(_on_hook_failed)
+			if _current_anchor.missed.is_connected(_line.missed):
+				_current_anchor.missed.disconnect(_line.missed)
 			
 			_current_anchor.queue_free()
 		
 	_current_anchor = null
-	_rope_visible = false
 	_rope_points.clear()
 	_bends.clear()
 	_bend_windings.clear()
