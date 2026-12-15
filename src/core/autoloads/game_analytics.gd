@@ -2,6 +2,10 @@ extends Node
 
 const SAVE_FILE: String = "user://talo_player.cfg"
 const ENCRYPTION_KEY: String = "VeLiCeTaJnE_analytic$ h3sl0, n1k0mu h0 nerik3jte pls..."
+const REPEAT_WINDOW_MSEC: int = 1000
+
+var _last_event: Dictionary = {}
+var _last_event_msec: int = 0
 
 
 func _ready():
@@ -91,18 +95,14 @@ func _load_credentials() -> Dictionary:
 # === TRACKING METHODS === 
 
 func track_level_completed(level_name: String, time_seconds: float) -> void:
-	if RunEnv.is_offline():
-		return
-	Talo.events.track("level_completed", {
+	_track("level_completed", {
 		"level_name": level_name,
 		"time_seconds": time_seconds
 	})
 
 
 func track_player_death(level_name: String, death_position: Vector2) -> void:
-	if RunEnv.is_offline():
-		return
-	Talo.events.track("player_died", {
+	_track("player_died", {
 		"level_name": level_name,
 		"position_x": death_position.x,
 		"position_y": death_position.y,
@@ -111,9 +111,7 @@ func track_player_death(level_name: String, death_position: Vector2) -> void:
 
 
 func track_level_time(level_name: String, time_seconds: float, is_new_best: bool) -> void:
-	if RunEnv.is_offline():
-		return
-	Talo.events.track("level_best_time", {
+	_track("level_best_time", {
 		"level_name": level_name,
 		"time_seconds": time_seconds,
 		"is_new_best": is_new_best
@@ -121,9 +119,22 @@ func track_level_time(level_name: String, time_seconds: float, is_new_best: bool
 
 
 func track_game_completed(total_time_seconds: float, is_new_best: bool) -> void:
-	if RunEnv.is_offline():
-		return
-	Talo.events.track("game_completed", {
+	_track("game_completed", {
 		"total_time_seconds": total_time_seconds,
 		"is_new_best": is_new_best
 	})
+
+
+func _track(event: String, props: Dictionary) -> void:
+	if RunEnv.is_offline() or is_repeat(event, props, Time.get_ticks_msec()):
+		return
+	Talo.events.track(event, props)
+
+
+## Talo rejects an event that equals another one sent within the same second.
+func is_repeat(event: String, props: Dictionary, now_msec: int) -> bool:
+	var sent := {"name": event, "props": props}
+	var repeated: bool = sent == _last_event and now_msec - _last_event_msec < REPEAT_WINDOW_MSEC
+	_last_event = sent
+	_last_event_msec = now_msec
+	return repeated

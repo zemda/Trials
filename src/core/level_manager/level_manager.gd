@@ -255,6 +255,8 @@ func _recreate_nodes() -> void:
 
 
 func _on_player_death() -> void:
+	if _is_completed:
+		return
 	GameAnalytics.track_player_death(level_name, _player.global_position)
 	_recreate_nodes()
 
@@ -329,6 +331,6 @@ func _apply_camera_limits() -> void:
 
 func register_level_completed(area: Area2D) -> void:
 	area.body_entered.connect(func(body):
-		if body is Player:
+		if body is Player and not body.is_dead:
 			_complete_level()
 	)
