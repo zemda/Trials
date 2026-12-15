@@ -273,7 +273,18 @@ func _update_nav() -> void:
 		_rebuild_nav()
 
 
+static var _rebuild_tick := -1
+
+
 func _rebuild_nav() -> void:
+	var tick := Engine.get_physics_frames()
+	if not is_inside_tree() or _rebuild_tick == tick:
+		return
+	_rebuild_tick = tick
+	_rebuild_now.call_deferred()
+
+
+func _rebuild_now() -> void:
 	if not is_inside_tree():
 		return
 	var world := get_world_2d()
