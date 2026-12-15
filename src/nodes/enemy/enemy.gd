@@ -49,11 +49,15 @@ var _shoot_timer: float = 0.0
 var _shoot_range: float = 200.0
 ## Seconds the enemy telegraphs a shot before it leaves; 0 fires at once.
 @export_range(0.0, 3.0) var shoot_windup: float = 0.35
-## How much of the player's running is aimed ahead of: 0 = where they are now, 1 = full lead.
-@export_range(0.0, 1.0) var aim_lead: float = 0.75
+## How much of the player's coming movement is aimed ahead of: 0 = where they are now, 1 = where they will be.
+@export_range(0.0, 1.0) var aim_lead: float = 1.0
 
-const MAX_AIM_LEAD: float = 48.0
+const MAX_AIM_LEAD: float = 120.0
 const WINDUP_CANCEL_RANGE: float = 1.25
+const PLAN_RETRY_SECONDS: float = 0.1
+const LEAD_PASSES: int = 3
+const LEAD_STEPS: int = 6
+const CHEST_OFFSET: Vector2 = Vector2(0.0, -16.0)
 const WINDUP_TINT: Color = Color(1.0, 0.35, 0.12)
 const WINDUP_SWELL: float = 0.25
 
@@ -61,6 +65,12 @@ var _windup_left: float = 0.0
 var _winding_up: bool = false
 var _sprite_base_scale: Vector2 = Vector2.ONE
 var _windup_cue: WindupCue
+var _shot_shape: Shape2D
+var _shot_mask: int = 0
+var _shot_gravity: float = 0.0
+var _shot_arc: float = 0.0
+var _next_plan_frame: int = 0
+var _body_query := PhysicsShapeQueryParameters2D.new()
 
 
 func _ready() -> void:
@@ -172,7 +182,7 @@ func can_shoot_at_player() -> bool:
 	return true
 
 
-func shoot(target_position: Vector2) -> void:
+func shoot(target_position: Vector2, arc_override: float = -1.0) -> void:
 	if not _can_shoot or not _projectile_scene:
 		return
 	
@@ -183,10 +193,10 @@ func shoot(target_position: Vector2) -> void:
 	else:
 		get_parent().add_child(projectile)
 	
-	projectile.is_shooter_on_ceiling = fsm.current_state.state_name == "LURKING"
+	projectile.is_shooter_on_ceiling = _is_on_ceiling()
 	projectile.global_position = global_position
 	projectile.reset_physics_interpolation()
-	projectile.launch(target_position, global_position)
+	projectile.launch(target_position, global_position, arc_override)
 	
 	_can_shoot = false
 	_shoot_timer = 0.0
@@ -205,8 +215,13 @@ func update_shooting(delta: float) -> void:
 func handle_shooting() -> void:
 	if _winding_up or not can_shoot_at_player():
 		return
-	if shoot_windup <= 0.0:
-		_fire_at_player()
+	if Engine.get_physics_frames() < _next_plan_frame:
+		return
+	var plan := plan_shot()
+	if plan.is_empty():
+		_hold_fire()
+	elif shoot_windup <= 0.0:
+		shoot(plan.target, plan.arc)
 	else:
 		_start_windup()
 
@@ -215,19 +230,103 @@ func is_winding_up() -> bool:
 	return _winding_up
 
 
+## The target and arc of a shot that reaches the player along the projectile's own flight path, or an empty dictionary.
+func plan_shot() -> Dictionary:
+	if _projectile_scene == null or _player == null:
+		return {}
+	if _shot_shape == null:
+		_load_shot_traits()
+	var ceiling := _is_on_ceiling()
+	var space := get_world_2d().direct_space_state
+	var tick := 1.0 / Engine.physics_ticks_per_second
+	for arc_ in ShotPlanner.arcs(1.0 if ceiling else _shot_arc, ceiling):
+		var target := _lead_target(arc_, space, tick)
+		var ticks := Projectile.flight_ticks(global_position, target, arc_, _shot_gravity, tick)
+		if ticks > ShotPlanner.MAX_TICKS:
+			continue
+		var launch_velocity := Projectile.launch_velocity(global_position, target, arc_, _shot_gravity, tick)
+		var points := ShotPlanner.path(space, _shot_shape, _shot_mask, global_position, launch_velocity, ticks, _shot_gravity, tick)
+		if ShotPlanner.arrives(points, ticks, target):
+			return {"target": target, "arc": arc_}
+	return {}
+
+
 func get_aim_target() -> Vector2:
-	var target := _player.global_position + Vector2(0.0, -16.0)
-	if aim_lead > 0.0 and _projectile_scene:
-		var probe: Node = _projectile_scene.instantiate()
-		probe.is_shooter_on_ceiling = fsm.current_state.state_name == "LURKING"
-		var flight_time: float = probe.get_flight_time(target, global_position)
-		probe.free()
-		target.x += clampf(_player.velocity.x * flight_time * aim_lead, -MAX_AIM_LEAD, MAX_AIM_LEAD)
+	if _shot_shape == null:
+		_load_shot_traits()
+	var arc_ := 1.0 if _is_on_ceiling() else _shot_arc
+	return _lead_target(arc_, get_world_2d().direct_space_state, 1.0 / Engine.physics_ticks_per_second)
+
+
+func _is_on_ceiling() -> bool:
+	return fsm.current_state.state_name == "LURKING"
+
+
+func _load_shot_traits() -> void:
+	var probe: Projectile = _projectile_scene.instantiate()
+	_shot_shape = probe.get_node("CollisionShape2D").shape
+	_shot_mask = probe.collision_mask & ~_player.collision_layer
+	_shot_gravity = probe.projectile_speed
+	_shot_arc = probe.arc
+	probe.free()
+
+
+func _lead_target(arc_: float, space: PhysicsDirectSpaceState2D, tick: float) -> Vector2:
+	var chest := _player.global_position + CHEST_OFFSET
+	if aim_lead <= 0.0:
+		return chest
+	var target := chest
+	for i in LEAD_PASSES:
+		var seconds := Projectile.flight_ticks(global_position, target, arc_, _shot_gravity, tick) * tick
+		target = chest + _player_travel(seconds, space) * aim_lead
 	return target
 
 
-func _fire_at_player() -> void:
-	shoot(get_aim_target())
+## Where the player's body gets to in the given time if they keep going, stopped by walls and floors.
+func _player_travel(seconds: float, space: PhysicsDirectSpaceState2D) -> Vector2:
+	var body: CollisionShape2D = _player.get_node("CollisionShape2D")
+	_body_query.shape_rid = body.shape.get_rid()
+	_body_query.collision_mask = _shot_mask
+	var start := body.global_position + Vector2.UP
+	var velocity := _player.velocity
+	var gravity: float = _player.get_gravity().y * _player.movement_data.gravity_scale
+	if _player.is_on_floor():
+		velocity.y = 0.0
+	var travelled := Vector2.ZERO
+	var step_seconds := seconds / LEAD_STEPS
+	for i in LEAD_STEPS:
+		var step := velocity * step_seconds + Vector2(0.0, 0.5 * gravity * step_seconds * step_seconds)
+		velocity.y += gravity * step_seconds
+		var moved := _cast_body(space, start + travelled, step)
+		travelled += step * moved
+		if moved == 1.0:
+			continue
+		var rest := step * (1.0 - moved)
+		var sideways := _cast_body(space, start + travelled, Vector2(rest.x, 0.0))
+		if sideways > 0.0:
+			travelled.x += rest.x * sideways
+			velocity.y = 0.0
+			continue
+		velocity.x = 0.0
+		var down := _cast_body(space, start + travelled, Vector2(0.0, rest.y))
+		travelled.y += rest.y * down
+		if down < 1.0:
+			velocity.y = 0.0
+	travelled.y -= clampf(travelled.y, 0.0, 1.0)
+	return travelled.limit_length(MAX_AIM_LEAD)
+
+
+func _cast_body(space: PhysicsDirectSpaceState2D, from: Vector2, motion: Vector2) -> float:
+	if motion.is_zero_approx():
+		return 0.0
+	_body_query.transform = Transform2D(0.0, from)
+	_body_query.motion = motion
+	var fractions := space.cast_motion(_body_query)
+	return fractions[0] if fractions.size() == 2 else 0.0
+
+
+func _hold_fire() -> void:
+	_next_plan_frame = Engine.get_physics_frames() + ceili(PLAN_RETRY_SECONDS * Engine.physics_ticks_per_second)
 
 
 func _start_windup() -> void:
@@ -253,7 +352,11 @@ func _update_windup(delta: float) -> void:
 		_apply_windup_look(1.0 - _windup_left / shoot_windup)
 		return
 	_end_windup()
-	_fire_at_player()
+	var plan := plan_shot()
+	if plan.is_empty():
+		_hold_fire()
+	else:
+		shoot(plan.target, plan.arc)
 
 
 func _end_windup() -> void:

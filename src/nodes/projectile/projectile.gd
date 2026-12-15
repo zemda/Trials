@@ -1,3 +1,4 @@
+class_name Projectile
 extends CharacterBody2D
 
 
@@ -112,10 +113,10 @@ func _physics_process(delta: float) -> void:
 		destroy()
 
 
-func launch(target_position: Vector2, shooter_pos: Vector2) -> void:
+func launch(target_position: Vector2, shooter_pos: Vector2, arc_override := -1.0) -> void:
 	shooter_position = shooter_pos
-	var arc_height = _arc_height(target_position, global_position)
-	velocity = _get_arc_velocity(global_position, target_position, arc_height, projectile_speed, projectile_speed)
+	var arc_ := arc_override if arc_override > 0.0 else (1.0 if is_shooter_on_ceiling else arc)
+	velocity = launch_velocity(global_position, target_position, arc_, projectile_speed, _tick())
 	$Area2D.monitoring = true
 
 
@@ -125,28 +126,24 @@ func destroy() -> void:
 
 
 func get_flight_time(target: Vector2, from: Vector2) -> float:
-	var arc_height := _arc_height(target, from)
-	return _get_flight_time(target.y - from.y, arc_height, projectile_speed, projectile_speed)
+	var arc_ := 1.0 if is_shooter_on_ceiling else arc
+	return flight_ticks(from, target, arc_, projectile_speed, _tick()) * _tick()
 
 
-func _arc_height(target: Vector2, from: Vector2) -> float:
-	var arc_ = arc if not is_shooter_on_ceiling else 1
-	return min(-arc_, target.y - from.y - arc_)
+static func _tick() -> float:
+	return 1.0 / Engine.physics_ticks_per_second
 
 
-func _get_flight_time(displacement_y: float, arc_height: float, up_gravity: float, down_gravity: float) -> float:
-	if displacement_y <= arc_height:
-		return 0.0
-	return sqrt(-2 * arc_height / float(up_gravity)) + sqrt(2 * (displacement_y - arc_height) / float(down_gravity))
+static func flight_ticks(from: Vector2, target: Vector2, arc_: float, gravity: float, tick: float) -> int:
+	var dy := target.y - from.y
+	var height := minf(-arc_, dy - arc_)
+	var seconds := sqrt(-2.0 * height / gravity) + sqrt(2.0 * (dy - height) / gravity)
+	return maxi(1, roundi(seconds / tick))
 
 
-func _get_arc_velocity(point_a: Vector2, point_b: Vector2, arc_height: float, up_gravity: float, down_gravity: float) -> Vector2:
-	
-	var _velocity := Vector2.ZERO
-	var displacement = point_b - point_a
-	
-	if displacement.y > arc_height:
-		_velocity.y = -sqrt(-2 * up_gravity * arc_height)
-		_velocity.x = displacement.x / _get_flight_time(displacement.y, arc_height, up_gravity, down_gravity)
-	
-	return _velocity
+## Velocity that makes the per tick integration of _physics_process land on target after flight_ticks.
+static func launch_velocity(from: Vector2, target: Vector2, arc_: float, gravity: float, tick: float) -> Vector2:
+	var ticks := flight_ticks(from, target, arc_, gravity, tick)
+	var seconds := ticks * tick
+	var drop := gravity * tick * tick * ticks * (ticks + 1) * 0.5
+	return Vector2((target.x - from.x) / seconds, (target.y - from.y - drop) / seconds)

@@ -107,17 +107,19 @@ func test_shot_leads_a_moving_player() -> void:
 	check_near(spitter.get_aim_target().x, chest.x, 0.01, "no lead when aim_lead is 0")
 
 	spitter.aim_lead = 1.0
-	var probe: Node = load("res://nodes/projectile/Projectile.tscn").instantiate()
-	var time: float = probe.get_flight_time(chest, spitter.global_position)
-	probe.free()
+	var target: Vector2 = spitter.get_aim_target()
+	var tick := 1.0 / Engine.physics_ticks_per_second
+	var time := Projectile.flight_ticks(spitter.global_position, target, 10.0, 2000.0, tick) * tick
 	check(time > 0.0, "the flight time is positive")
-	check_near(spitter.get_aim_target().x - chest.x, 40.0 * time, 0.01, "the lead is speed times flight time")
-	check_near(spitter.get_aim_target().y, chest.y, 0.01, "no vertical lead")
+	check_near(target.x - chest.x, 40.0 * time, 0.5, "the lead is speed times the flight time to the led target")
+	check_near(spitter.get_aim_target().y, chest.y, 0.1, "no vertical lead")
 
 	player().velocity.x = 5000.0
-	check_near(spitter.get_aim_target().x - chest.x, 48.0, 0.01, "the lead is clamped to 48 px")
+	var right: float = spitter.get_aim_target().x - chest.x
+	check(right > 48.0 and right <= Enemy.MAX_AIM_LEAD + 0.01, "the lead to the right is limited (%.1f px)" % right)
 	player().velocity.x = -5000.0
-	check_near(spitter.get_aim_target().x - chest.x, -48.0, 0.01, "the lead is clamped to 48 px to the left too")
+	var left: float = spitter.get_aim_target().x - chest.x
+	check(left <= -30.0 and left >= -Enemy.MAX_AIM_LEAD - 0.01, "the lead to the left is limited and stops at a wall (%.1f px)" % left)
 	player().velocity.x = 0.0
 
 
