@@ -35,6 +35,9 @@ extends RefCounted
 ##   %  wind zone; the cell is the top-left of its size (size=Vector2i(w,h) in tiles, direction=, strength=, pattern=0|1|2)
 ##   p  pressure plate standing on the cell's bottom edge    t  target centred in the cell
 ##   G  gate and b bridge, growing from the cell's top-left corner (tiles=, direction=); all four take channel=name
+##   y  phase block of group A and z of group B; touching cells of one group merge into rectangles. Only one
+##      group is solid at a time and they swap per the header keys phase.mode (0 every jump, 1 beat, 2 manual),
+##      phase.beat and phase.warn (ticks), phase.start (0 or 1, the solid group at the start), phase.active
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -48,7 +51,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGb"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyz"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -90,6 +93,7 @@ const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "Nots
 		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches"]
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAP"
+const PHASE_KEYS := {"phase.beat": "beat_ticks", "phase.warn": "warn_ticks", "phase.start": "start_group"}
 const SPIKE_CHUNK := 4
 ## sprite centre relative to the spikes.tscn origin (measured: 64 px sprite, origin at its bottom-left + (16,-16))
 const SPIKE_CENTRE_OFFSET := Vector2(16, -16)
@@ -273,7 +277,7 @@ func _collect_entities() -> void:
 	var spikes: Array[Vector2i] = []
 	for cell in _sorted_cells():
 		var ch: String = _grid[cell]
-		if ch == "#" or ch.is_valid_int():
+		if ch == "#" or ch.is_valid_int() or ch == "y" or ch == "z":
 			continue
 		if ch == "^":
 			spikes.append(cell)
@@ -415,6 +419,8 @@ func _construct(script_path: String) -> Node2D:
 		_add(root, container, root, container_name)
 		containers[container_name] = container
 
+	_place_phase_blocks(root)
+
 	var first_end := true
 	for entity in _entities:
 		var ch: String = entity["char"]
@@ -445,7 +451,7 @@ func _construct(script_path: String) -> Node2D:
 func _apply_header(root: Node2D, bounds: Rect2) -> void:
 	var allowed := ["name", "next", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom"]
 	for key: String in _header:
-		if not allowed.has(key) and not key.begins_with("background."):
+		if not allowed.has(key) and not key.begins_with("background.") and not key.begins_with("phase."):
 			_err(_header[key][1], "unknown header key '%s'" % key)
 	var level_name: String = _header["name"][0]
 	root.name = level_name.replace(" ", "")
@@ -461,6 +467,42 @@ func _apply_header(root: Node2D, bounds: Rect2) -> void:
 	root.set("camera_limit_top", _number("camera.top", bounds.position.y))
 	root.set("camera_limit_bottom", _number("camera.bottom", bounds.end.y))
 	root.set("respawn_height", _number("respawn_height", bounds.end.y + 200.0))
+
+
+func _place_phase_blocks(root: Node) -> void:
+	var rects: Array[Dictionary] = []
+	for cell in _sorted_cells():
+		var ch: String = _grid[cell]
+		if ch != "y" and ch != "z" or _grid.get(cell + Vector2i.LEFT, "") == ch:
+			continue
+		var length := 1
+		while _grid.get(cell + Vector2i(length, 0), "") == ch:
+			length += 1
+		var merged := false
+		for rect in rects:
+			if rect["char"] == ch and rect["cell"].x == cell.x and rect["size"].x == length and rect["cell"].y + rect["size"].y == cell.y:
+				rect["size"].y += 1
+				merged = true
+				break
+		if not merged:
+			rects.append({"char": ch, "cell": cell, "size": Vector2i(length, 1)})
+	if rects.is_empty():
+		return
+	var container := Node.new()
+	_add(root, container, root, "PhaseBlocks")
+	var controller := PhaseController.new()
+	_add(root, controller, root, "PhaseController")
+	for key: String in _header:
+		if key.begins_with("phase."):
+			_set_param(controller, PHASE_KEYS.get(key, key.trim_prefix("phase.")), _header[key][0], _header[key][1], [])
+	for rect in rects:
+		var block := PhaseBlock.new()
+		var cell: Vector2i = rect["cell"]
+		var size: Vector2i = rect["size"]
+		block.group = 0 if rect["char"] == "y" else 1
+		block.cells = size
+		_add(container, block, root, _unique_name("PhaseBlock"))
+		block.position = Vector2(cell * TILE) + Vector2(size * TILE) / 2.0
 
 
 func _number(key: String, fallback: float) -> float:

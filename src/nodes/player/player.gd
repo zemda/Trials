@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 signal player_death
+signal jumped
 
 @export var movement_data: PlayerMovementData
 
@@ -199,6 +200,7 @@ func handle_jump() -> void:
 				jump_sound.play()
 			velocity.y = movement_data.jump_velocity
 			_coyote_time_left = 0.0
+			jumped.emit()
 	else:
 		if Input.is_action_just_released("move_up") and velocity.y < movement_data.jump_velocity / 2:
 			velocity.y = movement_data.jump_velocity / 2.0
