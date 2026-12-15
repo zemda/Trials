@@ -1,0 +1,42 @@
+; Wind demo: a gap only a gust carries you over, a climb against a downdraught,
+; a rope swinging in a crosswind and a Spitter shooting through wind.
+; Built with tests/tools/build_level.tscn.
+name: Wind Demo
+next: final
+origin: 0,0
+respawn_height: 600
+
+map:
+########################################################################################################
+#                                                                    R                                 #
+#                                                           %                                          #
+#                                                                                                      #
+#                                   #                                                                  #
+#                                   #%                                                                 #
+#                                   #                                                                  #
+#                                   #                                                                  #
+#                                   #             ###########                 #########                #
+#                                   #             #                                                    #
+#                                   #             #                                                    #
+#                                   #        #### #                                                    #
+#                                   #             #                                     %              #
+#                                   #             #                                                    #
+#                                   # ####        #                                                    #
+#           %                       #             #                                                    #
+#                                   #             #                                                    #
+#                                   #        #### #                                                    #
+#                                   #             #                                                    #
+#                                   #             #                                                    #
+#                                   # ####        #                                        #           #
+#                                   #             #                                        #           #
+#                                                 #                                        #  #        #
+#  S                          C                   #                                        #  #    F P #
+#############^^^^^^^^^^^^###########################^^^^^^^^^^^^^^^^^^^^^^^^^^##########################
+########################################################################################################
+
+objects:
+@12,15 size=Vector2i(15,8) direction=Vector2(1,0) strength=1.2 pattern=1 on_time=2.5 off_time=2.0 ramp=0.5
+@37,5 size=Vector2i(13,19) direction=Vector2(0,1) strength=0.8
+@60,2 size=Vector2i(19,15) direction=Vector2(-1,0) strength=0.7
+@69,1 segment_count=12
+@88,12 size=Vector2i(12,12) direction=Vector2(0,-1) strength=0.5 pattern=1 on_time=1.5 off_time=1.5 ramp=0.4

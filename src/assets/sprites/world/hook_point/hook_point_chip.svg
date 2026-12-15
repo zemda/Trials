@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2" height="2" viewBox="0 0 2 2" shape-rendering="crispEdges">
-<rect x="0" y="0" width="2" height="1" fill="#ffffff"/>
-<rect x="0" y="1" width="1" height="1" fill="#ffffff"/>
-<rect x="1" y="1" width="1" height="1" fill="#000000"/>
+<rect x="0" y="0" width="1" height="1" fill="#9fc0ff"/>
+<rect x="1" y="0" width="1" height="1" fill="#4a7dff"/>
+<rect x="0" y="1" width="1" height="1" fill="#4a7dff"/>
+<rect x="1" y="1" width="1" height="1" fill="#2b4fc0"/>
 </svg>

@@ -15,6 +15,8 @@ var _coyote_time_left: float = 0.0
 var _rope_grab_time_left: float = 0.0
 var _was_on_wall := false
 var _launched := false
+var _wind_vx := 0.0
+var _wind_leaning := false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wall_jump_timer: Timer = $WallJumpTimer
@@ -30,12 +32,47 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var wind_push := _apply_wind(delta)
 	move_and_slide()
+	if wind_push != 0.0:
+		if is_on_wall():
+			_wind_vx = 0.0
+		else:
+			velocity.x -= wind_push
 	if _launched and velocity.y >= 0.0:
 		_launched = false
 	_update_wall_state()
 	_update_coyote_time(delta)
 	_update_rope_grab_buffer(delta)
+
+
+func _apply_wind(delta: float) -> float:
+	if not WindZone.any():
+		if _wind_leaning:
+			_wind_leaning = false
+			animated_sprite_2d.rotation = 0.0
+		_wind_vx = 0.0
+		return 0.0
+	var point := global_position + Vector2(0.0, -13.0)
+	var accel := WindZone.wind_at(point)
+	_wind_leaning = accel.x != 0.0 or animated_sprite_2d.rotation != 0.0
+	animated_sprite_2d.rotation = move_toward(animated_sprite_2d.rotation, clampf(accel.x / 2400.0, -0.2, 0.2), 0.02)
+	var state := fsm.current_state.state_name
+	if is_attached_to_rope or state == &"SWINGING" or state == &"GRAPPLING":
+		_wind_vx = 0.0
+		return 0.0
+	if is_on_floor():
+		_wind_vx = 0.0
+		var drift := WindZone.ground_drift(point, Input.get_axis("move_left", "move_right") != 0.0)
+		velocity.x += drift
+		return drift
+	velocity.y += accel.y * delta
+	if accel.x == 0.0:
+		_wind_vx = move_toward(_wind_vx, 0.0, movement_data.air_resistance * delta)
+	else:
+		_wind_vx += accel.x * delta
+	velocity.x += _wind_vx
+	return _wind_vx
 
 
 func teleport(to: Vector2) -> void:

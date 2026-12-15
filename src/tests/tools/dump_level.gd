@@ -3,7 +3,7 @@ extends Node
 ## Legend: # solid tile, ^ spikes/hazard, S player start, C checkpoint, F level end,
 ## T teleport, R rope, c chain, w seesaw, H hook point, d destructible platform,
 ## m moving platform, L lurker, A assassin, P spitter, W wisp, B cracked block, J spring,
-## v stalactite, K crusher (top-left cell), O pendulum, * rail saw, X spider, D hound, ~ tide, g tide gate,
+## v stalactite, K crusher (top-left cell), O pendulum, * rail saw, X spider, D hound, ~ tide, g tide gate, % wind zone (top-left cell),
 ## E other enemy.
 
 const TILE := LevelCells.TILE

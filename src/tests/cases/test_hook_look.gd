@@ -324,7 +324,7 @@ func _check_points_look(label: String) -> Vector2i:
 			continue
 		var point: HookPoint = node
 		var rail: Sprite2D = point.get_node("Art/Rail")
-		var glow: ShaderMaterial = point.get_node("Art/Glow").material
+		var glow: ShaderMaterial = rail.material
 		var looks_fragile: bool = rail.texture == FRAGILE_RAIL and glow.get_shader_parameter("fragile") == 1.0
 		check(looks_fragile == point.is_fragile(), "%s %s: fragile %s but looks fragile %s"
 				% [label, point.name, point.is_fragile(), looks_fragile])

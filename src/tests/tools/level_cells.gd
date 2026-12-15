@@ -8,7 +8,7 @@ const SYMBOLS := {
 	"wisp": "W", "rope": "R", "chain": "c", "seesaw": "w", "hookpoint": "H", "destructibleplatform": "d",
 	"movingplatform": "m", "lurker": "L", "assassin": "A", "spitter": "P", "crackedblock": "B", "spring": "J",
 	"stalactite": "v", "crusher": "K", "pendulum": "O", "rail_saw": "*", "spider": "X", "hound": "D",
-	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g",
+	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g", "wind_zone": "%",
 }
 
 
@@ -20,7 +20,7 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 	var symbol := symbol_for(node, level)
 	if symbol != "":
 		var cell := to_cell(xform.origin)
-		if symbol == "K":
+		if symbol == "K" or symbol == "%":
 			cell = to_cell(xform.origin - Vector2(node.get("size")) * TILE / 2.0)
 		if grid.get(cell, " ") != "#":
 			grid[cell] = symbol

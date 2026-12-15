@@ -184,6 +184,7 @@ func apply_grapple_physics(delta: float) -> void:
 	tangential_vel += Vector2(dir.x, -dir.y) * input_axis * SWING_FORCE_MULTIPLIER * delta
 	var radial_accel = (DESIRED_RADIAL_SPEED - radial_vel) * RADIAL_ACCEL_FACTOR * delta
 	_parent.velocity = dir * radial_vel + tangential_vel + dir * radial_accel
+	_parent.velocity += WindZone.wind_at(_parent.global_position) * delta
 	_parent.velocity = _parent.velocity.clamp(-MAX_VELOCITY,MAX_VELOCITY)
 	var position_before: Vector2 = _parent.global_position
 	_parent.move_and_slide()

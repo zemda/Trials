@@ -5,6 +5,7 @@ enum State { HANGING, WARNING, FALLING, BROKEN, GROWING }
 
 const SPRITE_SIZE: Vector2 = Vector2(16.0, 32.0)
 const GROW_TICKS: int = 30
+const WIND_WEIGHT: float = 0.6
 const SOLID_MASK: int = 1 | 1024
 const TRIGGER_CLEARANCE: float = 8.0
 
@@ -28,6 +29,7 @@ var fall_ticks: int = 0
 
 var _state_tick: int = 0
 var _fall_speed: float = 0.0
+var _drift_speed: float = 0.0
 var _body: Node2D
 var _sprite: Sprite2D
 var _dust: CPUParticles2D
@@ -54,6 +56,7 @@ func tip() -> Vector2:
 func _reset_state() -> void:
 	_set_state(State.HANGING)
 	_fall_speed = 0.0
+	_drift_speed = 0.0
 	fall_ticks = 0
 	_body.position = Vector2.ZERO
 	_body.reset_physics_interpolation()
@@ -90,6 +93,7 @@ func _step() -> void:
 			if _state_tick >= int(round(warn_time * Engine.physics_ticks_per_second)):
 				_set_state(State.FALLING)
 				_fall_speed = 0.0
+				_drift_speed = 0.0
 				fall_ticks = 0
 		State.FALLING:
 			_fall()
@@ -137,8 +141,10 @@ func _fall() -> void:
 	fall_ticks += 1
 	var dt := 1.0 / Engine.physics_ticks_per_second
 	var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
-	_fall_speed = minf(_fall_speed + gravity * dt, max_fall_speed)
-	var motion := Vector2(0.0, _fall_speed * dt)
+	var pull := WindZone.wind_at(_body.global_position + Vector2(0.0, SPRITE_SIZE.y * 0.5)) * WIND_WEIGHT if WindZone.any() else Vector2.ZERO
+	_drift_speed += pull.x * dt
+	_fall_speed = clampf(_fall_speed + (gravity + pull.y) * dt, 0.0, max_fall_speed)
+	var motion := Vector2(_drift_speed * dt, _fall_speed * dt)
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = _cast_shape
 	query.transform = _body.global_transform
@@ -158,6 +164,7 @@ func _shatter() -> void:
 	_sprite.visible = false
 	_set_state(State.BROKEN)
 	_fall_speed = 0.0
+	_drift_speed = 0.0
 	_spawn_debris(at)
 	_shake_near(at, 3.0, 0.25)
 

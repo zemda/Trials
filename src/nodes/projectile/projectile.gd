@@ -13,11 +13,14 @@ const DOT: Texture2D = preload("res://dot.png")
 const COLOR: Color = Color(1.0, 0.55, 0.2)
 # Seconds a trail point lives; time based so the trail looks the same at any frame rate.
 const TRAIL_LIFETIME: float = 0.12
+const WIND_AIM_PASSES: int = 3
 
 # Trail points are world positions: a top level Line2D stays where it was drawn.
 var _trail: Line2D
 var _trail_ages: Array[float] = []
 var _trail_head := Vector2.ZERO
+var _launch_frame: int = 0
+var _steps: int = 0
 
 
 func _ready() -> void:
@@ -89,7 +92,8 @@ func _burst() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	velocity.y += projectile_speed * delta
+	velocity = step_velocity(velocity, global_position, projectile_speed, delta, _launch_frame + _steps)
+	_steps += 1
 	var collision = move_and_collide(velocity * delta)
 	_extend_trail(delta)
 	
@@ -116,7 +120,9 @@ func _physics_process(delta: float) -> void:
 func launch(target_position: Vector2, shooter_pos: Vector2, arc_override := -1.0) -> void:
 	shooter_position = shooter_pos
 	var arc_ := arc_override if arc_override > 0.0 else (1.0 if is_shooter_on_ceiling else arc)
-	velocity = launch_velocity(global_position, target_position, arc_, projectile_speed, _tick())
+	_launch_frame = Engine.get_physics_frames()
+	_steps = 0
+	velocity = launch_velocity(global_position, target_position, arc_, projectile_speed, _tick(), _launch_frame)
 	$Area2D.monitoring = true
 
 
@@ -134,6 +140,13 @@ static func _tick() -> float:
 	return 1.0 / Engine.physics_ticks_per_second
 
 
+static func step_velocity(vel: Vector2, point: Vector2, gravity: float, tick: float, frame: int) -> Vector2:
+	vel.y += gravity * tick
+	if WindZone.any():
+		vel += WindZone.wind_at(point, frame) * tick
+	return vel
+
+
 static func flight_ticks(from: Vector2, target: Vector2, arc_: float, gravity: float, tick: float) -> int:
 	var dy := target.y - from.y
 	var height := minf(-arc_, dy - arc_)
@@ -142,8 +155,24 @@ static func flight_ticks(from: Vector2, target: Vector2, arc_: float, gravity: f
 
 
 ## Velocity that makes the per tick integration of _physics_process land on target after flight_ticks.
-static func launch_velocity(from: Vector2, target: Vector2, arc_: float, gravity: float, tick: float) -> Vector2:
+static func launch_velocity(from: Vector2, target: Vector2, arc_: float, gravity: float, tick: float, frame: int = -1) -> Vector2:
 	var ticks := flight_ticks(from, target, arc_, gravity, tick)
 	var seconds := ticks * tick
 	var drop := gravity * tick * tick * ticks * (ticks + 1) * 0.5
-	return Vector2((target.x - from.x) / seconds, (target.y - from.y - drop) / seconds)
+	var launch := Vector2((target.x - from.x) / seconds, (target.y - from.y - drop) / seconds)
+	if not WindZone.any():
+		return launch
+	if frame < 0:
+		frame = Engine.get_physics_frames()
+	for i in WIND_AIM_PASSES:
+		launch += (target - _drift_landing(from, launch, ticks, gravity, tick, frame)) / seconds
+	return launch
+
+
+static func _drift_landing(from: Vector2, launch: Vector2, ticks: int, gravity: float, tick: float, frame: int) -> Vector2:
+	var point := from
+	var vel := launch
+	for i in ticks:
+		vel = step_velocity(vel, point, gravity, tick, frame + i)
+		point += vel * tick
+	return point

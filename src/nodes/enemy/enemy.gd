@@ -296,7 +296,11 @@ func _player_travel(seconds: float, space: PhysicsDirectSpaceState2D) -> Vector2
 	var grounded := _player.is_on_floor()
 	var travelled := Vector2.ZERO
 	var step_seconds := seconds / LEAD_STEPS
+	var windy := WindZone.any()
 	for i in LEAD_STEPS:
+		if windy and not grounded:
+			var accel := WindZone.wind_at(start + travelled, Engine.get_physics_frames() + roundi(i * step_seconds * Engine.physics_ticks_per_second))
+			travel_velocity += accel * step_seconds
 		if grounded:
 			var along := Vector2(travel_velocity.x * step_seconds, 0.0)
 			travelled += along * _cast_body(space, start + travelled, along)

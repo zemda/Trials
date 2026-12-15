@@ -32,6 +32,7 @@ extends RefCounted
 ##   D  hound standing on the cell's bottom edge (preset=hound|runner|leaper, default hound)
 ##   ~  the tide (at most one): its surface starts at the cell's top edge, the column does not matter
 ##   g  tide gate centred in the cell (size= in px, mode=0 sets the speed, 1 pauses)
+##   %  wind zone; the cell is the top-left of its size (size=Vector2i(w,h) in tiles, direction=, strength=, pattern=0|1|2)
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -45,7 +46,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -71,6 +72,7 @@ const KINDS := {
 	"D": ["res://nodes/enemy/hound/Hound.tscn", "Enemies", "Hound"],
 	"~": ["res://nodes/environment/hazards/tide/Tide.tscn", "", "Tide"],
 	"g": ["res://nodes/environment/hazards/tide/TideGate.tscn", "TideGates", "TideGate"],
+	"%": ["res://nodes/environment/world/wind/wind_zone.tscn", "", "WindZone"],
 }
 const HOUND_PRESETS := {
 	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
@@ -555,6 +557,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		_place_crusher(node, entity)
 	elif ch == "~":
 		_place_tide(node, params, line)
+	elif ch == "%":
+		node.position = corner + Vector2(Vector2i(node.get("size")) * TILE) / 2.0
 
 
 func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:

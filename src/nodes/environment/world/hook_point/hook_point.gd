@@ -4,7 +4,6 @@ class_name HookPoint
 enum Aim { NONE, LOCKED, UNREACHABLE }
 
 const MODULE_WIDTH := 14
-const HEIGHT := 5
 const CAP_WIDTH := 3
 const FRAGILE_RAIL := preload("res://assets/sprites/world/hook_point/hook_point_rail_fragile.svg")
 const FRAGILE_CAP := preload("res://assets/sprites/world/hook_point/hook_point_cap_fragile.svg")
@@ -13,6 +12,8 @@ const LOCK_COLOR := Color(0.75, 0.88, 1.0)
 const UNREACHABLE_COLOR := Color(0.6, 0.6, 0.68, 0.55)
 const LOCK_TIME := 0.14
 const LOCK_GAP := 1.0
+const LOCK_SIZE := 4.0
+const LOCK_TOP := 4.0
 const LOCK_SWING := 3.0
 const FLASH_TIME := 0.22
 const JOLT_TIME := 0.12
@@ -56,6 +57,7 @@ var _current_anchor: Area2D = null
 var _marked_for_removal: bool = false
 var _shader_material: ShaderMaterial = null
 var _width := MODULE_WIDTH
+var _height := 0
 var _aim := Aim.NONE
 var _aim_time := 0.0
 var _spot_x := 0.0
@@ -65,8 +67,8 @@ var _shiver_time := 0.0
 
 @onready var _art: Node2D = $Art
 @onready var _rail: Sprite2D = $Art/Rail
+@onready var _left_cap: Sprite2D = $Art/LeftCap
 @onready var _right_cap: Sprite2D = $Art/RightCap
-@onready var _glow: ColorRect = $Art/Glow
 @onready var _lock: Node2D = $Art/Lock
 @onready var _glint: Sprite2D = $Art/Glint
 
@@ -112,14 +114,14 @@ func set_aim(state: Aim, world_spot := Vector2.ZERO) -> void:
 func _build_art() -> void:
 	_width = MODULE_WIDTH * x_scale
 	_art.scale.x = 1.0 / x_scale
-	_rail.region_rect = Rect2(0, 0, _width, HEIGHT)
-	_right_cap.position.x = _width - CAP_WIDTH
-	_glow.size.x = _width
 	if is_fragile():
 		_rail.texture = FRAGILE_RAIL
-		$Art/LeftCap.texture = FRAGILE_CAP
+		_left_cap.texture = FRAGILE_CAP
 		_right_cap.texture = FRAGILE_CAP
-	_shader_material = _glow.material
+	_height = _rail.texture.get_height()
+	_rail.region_rect = Rect2(0, 0, _width, _height)
+	_right_cap.offset.x = _width - CAP_WIDTH
+	_shader_material = _rail.material
 	_place_lock(LOCK_GAP)
 
 
@@ -138,7 +140,6 @@ func _update_shader_parameters() -> void:
 			"glow_width": glow_width,
 			"pulse_speed": pulse_speed,
 			"shimmer_speed": shimmer_speed,
-			"rect_size": _glow.size,
 			"fragile": 1.0 if is_fragile() else 0.0,
 		}
 
@@ -147,12 +148,13 @@ func _update_shader_parameters() -> void:
 
 
 func _place_lock(gap: float) -> void:
-	var corner := 3.0 + gap
+	var side := LOCK_SIZE + gap
+	var bottom := _height + gap + 2.0 - LOCK_SIZE
 	var corners := _lock.get_children()
-	corners[0].position = Vector2(-corner, -corner)
-	corners[1].position = Vector2(_width + gap, -corner)
-	corners[2].position = Vector2(-corner, HEIGHT + gap)
-	corners[3].position = Vector2(_width + gap, HEIGHT + gap)
+	corners[0].position = Vector2(-side, LOCK_TOP)
+	corners[1].position = Vector2(_width + gap, LOCK_TOP)
+	corners[2].position = Vector2(-side, bottom)
+	corners[3].position = Vector2(_width + gap, bottom)
 
 
 func _process(delta: float) -> void:
@@ -169,7 +171,7 @@ func _process(delta: float) -> void:
 		var swing := LOCK_SWING * (1.0 - settle) * (1.0 - settle) if locked else 1.0
 		_place_lock(roundf(LOCK_GAP + swing))
 		_lock.modulate = LOCK_COLOR if locked else UNREACHABLE_COLOR
-		_glint.position = Vector2(roundf(_spot_x) - 2.0, HEIGHT + 1.0)
+		_glint.position = Vector2(roundf(_spot_x) - 3.0, _height + 1.0)
 	_set_glow("highlight", minf(_aim_time / LOCK_TIME, 1.0) if locked else (1.0 if _current_anchor != null else 0.0))
 	_set_glow("spot_x", _spot_x if locked else -100.0)
 	_set_glow("flash", _flash)
@@ -226,4 +228,4 @@ func _create_break_effect() -> void:
 	var effect: Node2D = BREAK_EFFECT.new()
 	level.add_child(effect)
 	effect.global_transform = _art.global_transform.orthonormalized()
-	effect.setup(_rail.texture, $Art/LeftCap.texture, _width, _glow.material.duplicate())
+	effect.setup(_rail.texture, _left_cap.texture, _width, _shader_material.duplicate())

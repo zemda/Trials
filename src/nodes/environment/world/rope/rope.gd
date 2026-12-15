@@ -38,6 +38,8 @@ var _drawn_from := PackedVector2Array()
 var _drawn_from_tick := -1
 var _gravity := Vector2.ZERO
 var _asleep := false
+var _sleep_wind := Vector2.ZERO
+var _wind := Vector2.ZERO
 var _still_frames := 0
 var _ray_query := PhysicsRayQueryParameters2D.new()
 
@@ -85,6 +87,9 @@ func _physics_process(delta: float) -> void:
 		_holder = null
 	_update_reach_glow(delta)
 	# Stepped by swing() after the player has moved, so the rope and the hands stay in the same frame.
+	if _asleep and WindZone.any() and WindZone.wind_at(_points[-1]) != _sleep_wind:
+		_asleep = false
+		_still_frames = 0
 	if _holder != null or _asleep:
 		return
 	_step_points(delta)
@@ -228,6 +233,7 @@ func swing(input_axis: float, climb_axis: float, delta: float) -> Vector2:
 	var pivot := _pivot()
 	var hands := hands_of(_holder)
 	var gravity := swing_gravity(_holder)
+	_wind = WindZone.wind_at(hands) if WindZone.any() else Vector2.ZERO
 	_read_back_motion(hands, pivot, delta)
 	var hands_before := _last_hands
 	_last_hands = hands
@@ -316,7 +322,7 @@ func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: fl
 	_radius = radius
 
 	var tangent := _tangent(_angle)
-	var acceleration := gravity.dot(tangent)
+	var acceleration := (gravity + _wind).dot(tangent)
 	if input_axis != 0.0:
 		var push := input_axis * settings.pump_acceleration * tangent.x
 		var brakes := push * _angular_velocity <= 0.0
@@ -328,7 +334,7 @@ func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: fl
 		_bleed_overswing(radius, gravity, delta)
 
 	var outward := Vector2(sin(_angle), cos(_angle))
-	if radius * _angular_velocity * _angular_velocity + gravity.dot(outward) < 0.0:
+	if radius * _angular_velocity * _angular_velocity + (gravity + _wind).dot(outward) < 0.0:
 		_taut = false
 		_slack_velocity = tangent * radius * _angular_velocity
 		return offset + _slack_velocity * delta
@@ -339,7 +345,7 @@ func _swing_taut(offset: Vector2, input_axis: float, gravity: Vector2, delta: fl
 
 
 func _fall_slack(hands: Vector2, pivot: Vector2, gravity: Vector2, delta: float) -> Vector2:
-	_slack_velocity += gravity * delta
+	_slack_velocity += (gravity + _wind) * delta
 	_slack_velocity *= 1.0 - settings.swing_damping * delta
 	var target := hands + _slack_velocity * delta
 	var offset := target - pivot
@@ -523,6 +529,7 @@ func _step_points(delta: float) -> void:
 		return
 	var anchor := global_position
 	var gravity_step := _gravity * delta * delta
+	var windy := WindZone.any()
 	var before := _points.duplicate()
 	if _drawn_from_tick != Engine.get_physics_frames():
 		_drawn_from = before
@@ -530,6 +537,8 @@ func _step_points(delta: float) -> void:
 	for i in range(1, _points.size()):
 		var current := _points[i]
 		_points[i] = current + (current - _previous[i]) * settings.free_damping + gravity_step
+		if windy:
+			_points[i] += WindZone.wind_at(current) * delta * delta
 		_previous[i] = current
 	_points[0] = anchor
 	_previous[0] = anchor
@@ -655,6 +664,7 @@ func _step_long(delta: float) -> void:
 	_substeps = maxi(1, ceili(sqrt(stiffness / STEP_STIFFNESS)))
 	var step := delta / _substeps
 	var gravity_step := _gravity * step * step
+	var windy := WindZone.any()
 	var damping := pow(settings.free_damping, 1.0 / _substeps)
 
 	var links := _links()
@@ -691,6 +701,8 @@ func _step_long(delta: float) -> void:
 			var current := _local[i]
 			if _is_free(i):
 				_local[i] = current + (current - _local_previous[i]) * damping + gravity_step
+				if windy:
+					_local[i] += WindZone.wind_at(_origin + current) * step * step
 			else:
 				_local[i] = start[i].lerp(targets[i], share)
 			_local_previous[i] = current
@@ -831,6 +843,7 @@ func _update_sleep() -> void:
 	_still_frames = _still_frames + 1 if moved < SLEEP_DISTANCE else 0
 	if _still_frames >= SLEEP_FRAMES:
 		_asleep = true
+		_sleep_wind = WindZone.wind_at(_points[-1]) if WindZone.any() else Vector2.ZERO
 		_previous = _points.duplicate()
 		_local_previous = _local.duplicate()
 
