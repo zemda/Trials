@@ -1,0 +1,174 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram.gd" id="1_ram"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_effects.gd" id="3_effects"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="4_fsm"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_idle.gd" id="5_idle"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_return.gd" id="6_return"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_windup.gd" id="7_windup"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_charge.gd" id="8_charge"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_skid.gd" id="9_skid"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_stun.gd" id="10_stun"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_wake.gd" id="11_wake"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_dead.gd" id="12_dead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_leg.svg" id="13_leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_torso.svg" id="14_torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_tail.svg" id="15_tail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_head.svg" id="16_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_horn.svg" id="17_horn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_eye.svg" id="18_eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/glow.svg" id="19_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/stun_star.svg" id="20_star"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(34, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(34, 6)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+
+[node name="Ram" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+floor_constant_speed = true
+floor_snap_length = 6.0
+script = ExtResource("1_ram")
+debug_draw = false
+move_speed = 60.0
+jump_speed = 230.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Back" type="AnimatableBody2D" parent="."]
+position = Vector2(0, -40)
+collision_layer = 1024
+collision_mask = 0
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Back"]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_back")
+one_way_collision = true
+
+[node name="Rig" type="Node2D" parent="."]
+script = ExtResource("2_rig")
+
+[node name="FarHind" type="Sprite2D" parent="Rig"]
+modulate = Color(0.55, 0.55, 0.62, 1)
+position = Vector2(-8, -11)
+texture = ExtResource("13_leg")
+centered = false
+offset = Vector2(-2, -1)
+
+[node name="FarFront" type="Sprite2D" parent="Rig"]
+modulate = Color(0.55, 0.55, 0.62, 1)
+position = Vector2(16, -11)
+texture = ExtResource("13_leg")
+centered = false
+offset = Vector2(-2, -1)
+
+[node name="NearHind" type="Sprite2D" parent="Rig"]
+position = Vector2(-13, -11)
+texture = ExtResource("13_leg")
+centered = false
+offset = Vector2(-2, -1)
+
+[node name="NearFront" type="Sprite2D" parent="Rig"]
+position = Vector2(11, -11)
+texture = ExtResource("13_leg")
+centered = false
+offset = Vector2(-2, -1)
+
+[node name="Body" type="Node2D" parent="Rig"]
+position = Vector2(0, -25)
+
+[node name="Tail" type="Sprite2D" parent="Rig/Body"]
+position = Vector2(-20, -10)
+texture = ExtResource("15_tail")
+centered = false
+offset = Vector2(-4, -2)
+
+[node name="Torso" type="Sprite2D" parent="Rig/Body"]
+texture = ExtResource("14_torso")
+centered = false
+offset = Vector2(-21, -15)
+
+[node name="Neck" type="Node2D" parent="Rig/Body"]
+position = Vector2(16, -8)
+
+[node name="Head" type="Sprite2D" parent="Rig/Body/Neck"]
+texture = ExtResource("16_head")
+centered = false
+offset = Vector2(-2, -5)
+
+[node name="Horn" type="Sprite2D" parent="Rig/Body/Neck/Head"]
+position = Vector2(3, -1)
+texture = ExtResource("17_horn")
+centered = false
+offset = Vector2(-7, -7)
+
+[node name="Eye" type="Sprite2D" parent="Rig/Body/Neck/Head"]
+position = Vector2(9, -2)
+texture = ExtResource("18_eye")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Rig/Body/Neck/Head"]
+visible = false
+material = SubResource("CanvasItemMaterial_glow")
+position = Vector2(10, -1)
+scale = Vector2(3, 3)
+texture = ExtResource("19_glow")
+
+[node name="Stars" type="Node2D" parent="Rig"]
+
+[node name="Star1" type="Sprite2D" parent="Rig/Stars"]
+texture = ExtResource("20_star")
+
+[node name="Star2" type="Sprite2D" parent="Rig/Stars"]
+texture = ExtResource("20_star")
+
+[node name="Star3" type="Sprite2D" parent="Rig/Stars"]
+texture = ExtResource("20_star")
+
+[node name="Effects" type="Node2D" parent="."]
+script = ExtResource("3_effects")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("4_fsm")
+default_state_path = NodePath("state_idle")
+
+[node name="state_idle" type="Node" parent="FSM"]
+script = ExtResource("5_idle")
+
+[node name="state_return" type="Node" parent="FSM"]
+script = ExtResource("6_return")
+
+[node name="state_windup" type="Node" parent="FSM"]
+script = ExtResource("7_windup")
+
+[node name="state_charge" type="Node" parent="FSM"]
+script = ExtResource("8_charge")
+
+[node name="state_skid" type="Node" parent="FSM"]
+script = ExtResource("9_skid")
+
+[node name="state_stun" type="Node" parent="FSM"]
+script = ExtResource("10_stun")
+
+[node name="state_wake" type="Node" parent="FSM"]
+script = ExtResource("11_wake")
+
+[node name="state_dead" type="Node" parent="FSM"]
+script = ExtResource("12_dead")
+
+[node name="PlayerDetection" type="RayCast2D" parent="."]
+enabled = false
+collision_mask = 2
+
+[node name="WallDetection" type="RayCast2D" parent="."]
+enabled = false

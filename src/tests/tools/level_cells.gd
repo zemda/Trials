@@ -10,6 +10,7 @@ const SYMBOLS := {
 	"stalactite": "v", "crusher": "K", "pendulum": "O", "rail_saw": "*", "spider": "X", "hound": "D",
 	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g", "wind_zone": "%",
 	"switchplate": "p", "switchtarget": "t", "switchgate": "G", "switchbridge": "b",
+	"ram": "M",
 }
 
 

@@ -30,6 +30,7 @@ extends RefCounted
 ##   *  rail saw starting at the cell centre (path= like m; a single cell is a blade standing still)
 ##   X  spider at the cell centre; it walks the nearest tile surface within 24 px (thread=ambush|yoyo|abseil|swing)
 ##   D  hound standing on the cell's bottom edge (preset=hound|runner|leaper, default hound)
+##   M  ram standing on the cell's bottom edge
 ##   ~  the tide (at most one): its surface starts at the cell's top edge, the column does not matter
 ##   g  tide gate centred in the cell (size= in px, mode=0 sets the speed, 1 pauses)
 ##   %  wind zone; the cell is the top-left of its size (size=Vector2i(w,h) in tiles, direction=, strength=, pattern=0|1|2)
@@ -51,7 +52,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyz"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzM"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -75,6 +76,7 @@ const KINDS := {
 	"*": ["res://nodes/environment/traps/rail_saw/rail_saw.tscn", "Traps", "RailSaw"],
 	"X": ["res://nodes/enemy/spider/Spider.tscn", "Enemies", "Spider"],
 	"D": ["res://nodes/enemy/hound/Hound.tscn", "Enemies", "Hound"],
+	"M": ["res://nodes/enemy/ram/Ram.tscn", "Enemies", "Ram"],
 	"~": ["res://nodes/environment/hazards/tide/Tide.tscn", "", "Tide"],
 	"g": ["res://nodes/environment/hazards/tide/TideGate.tscn", "TideGates", "TideGate"],
 	"%": ["res://nodes/environment/world/wind/wind_zone.tscn", "", "WindZone"],
@@ -92,7 +94,7 @@ const HOUND_RADIUS := 7.0
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
 		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches"]
 const COMMON_PROPERTIES := ["rotation", "scale"]
-const NEEDS_HEADROOM := "SCAP"
+const NEEDS_HEADROOM := "SCAPM"
 const PHASE_KEYS := {"phase.beat": "beat_ticks", "phase.warn": "warn_ticks", "phase.start": "start_group"}
 const SPIKE_CHUNK := 4
 ## sprite centre relative to the spikes.tscn origin (measured: 64 px sprite, origin at its bottom-left + (16,-16))
@@ -258,6 +260,8 @@ func _check_map() -> void:
 	for cell: Vector2i in _grid:
 		if NEEDS_HEADROOM.contains(_grid[cell]) and _is_solid(cell + Vector2i.UP):
 			_cell_err(cell, "object '%s' is inside solid tiles (the cell above it is solid)" % _grid[cell])
+		if _grid[cell] == "M" and _is_solid(cell + Vector2i(0, -2)):
+			_cell_err(cell, "a ram is 40 px tall and needs the two cells above it free")
 		if _grid[cell] == "v" and not _is_solid(cell + Vector2i.UP):
 			_cell_err(cell, "a stalactite needs a solid tile above it to hang from")
 		if _grid[cell] == "~":
@@ -564,7 +568,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		"d", "m":
 			node.set("platform_length", entity["length"])
 			node.position = corner
-		"C", "J", "p":
+		"C", "J", "p", "M":
 			node.position = corner + Vector2(TILE / 2.0, TILE)
 		"G", "b":
 			node.position = corner
@@ -576,7 +580,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			node.position = corner
 		_:
 			node.position = _centre(cell)
-	if ch in "LAPWD" and node.get("debug_draw") != null:
+	if ch in "LAPWDM" and node.get("debug_draw") != null:
 		node.set("debug_draw", false)
 
 	if ch == "c":
