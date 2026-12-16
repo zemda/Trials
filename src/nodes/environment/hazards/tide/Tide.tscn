@@ -2,9 +2,23 @@
 
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/tide.gd" id="1"]
 [ext_resource type="Shader" path="res://assets/shaders/tide.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://bj2lsqgr6wv73" path="res://assets/sprites/world/tide/tide_crest.svg" id="3_crest"]
+[ext_resource type="Texture2D" uid="uid://b4t8eg4ii8gpy" path="res://assets/sprites/world/tide/tide_depth.svg" id="4_depth"]
+[ext_resource type="Texture2D" uid="uid://bsvelvpujfxct" path="res://assets/sprites/world/tide/tide_glints.svg" id="5_glints"]
+[ext_resource type="Texture2D" uid="uid://c50xnmaeeu5ff" path="res://assets/sprites/world/tide/tide_bubbles.svg" id="6_bubbles"]
+[ext_resource type="Texture2D" uid="uid://cn44ib00gqnd7" path="res://assets/sprites/world/tide/tide_spray.svg" id="7_spray"]
+[ext_resource type="Texture2D" uid="uid://b44l3ntjd2vum" path="res://assets/sprites/world/tide/tide_splash.svg" id="8_splash"]
+[ext_resource type="Texture2D" uid="uid://b0okvkdcycird" path="res://assets/sprites/world/tide/tide_seep.svg" id="9_seep"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tide"]
 shader = ExtResource("2")
+shader_parameter/crest_tex = ExtResource("3_crest")
+shader_parameter/depth_tex = ExtResource("4_depth")
+shader_parameter/glint_tex = ExtResource("5_glints")
+shader_parameter/bubble_tex = ExtResource("6_bubbles")
+shader_parameter/spray_tex = ExtResource("7_spray")
+shader_parameter/splash_tex = ExtResource("8_splash")
+shader_parameter/seep_tex = ExtResource("9_seep")
 
 [node name="Tide" type="Node2D"]
 z_index = 50

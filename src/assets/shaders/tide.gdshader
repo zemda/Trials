@@ -1,36 +1,112 @@
 shader_type canvas_item;
 
-uniform vec4 edge_color_a : source_color = vec4(0.1, 0.9, 0.5, 1.0);
-uniform vec4 edge_color_b : source_color = vec4(0.6, 0.35, 1.0, 1.0);
-uniform vec4 fill_top : source_color = vec4(0.08, 0.04, 0.22, 1.0);
-uniform vec4 fill_deep : source_color = vec4(0.01, 0.01, 0.06, 1.0);
-uniform float fill_alpha_top : hint_range(0.0, 1.0) = 0.8;
-uniform float fill_alpha_deep : hint_range(0.0, 1.0) = 0.94;
-uniform float wave_height = 3.0;
+uniform sampler2D crest_tex : filter_nearest, repeat_enable;
+uniform int crest_frames = 5;
+uniform int crest_rows = 8;
+uniform int swell_rows = 3;
+uniform sampler2D depth_tex : filter_nearest, repeat_enable;
+uniform sampler2D glint_tex : filter_nearest, repeat_enable;
+uniform sampler2D bubble_tex : filter_nearest, repeat_enable;
+uniform sampler2D spray_tex : filter_nearest;
+uniform int spray_frames = 8;
+uniform sampler2D splash_tex : filter_nearest;
+uniform int splash_frames = 8;
+uniform sampler2D seep_tex : filter_nearest, repeat_enable;
+uniform sampler2D solid_mask : filter_nearest;
+uniform vec2 mask_origin = vec2(0.0);
+uniform float cell_size = 16.0;
+
+uniform vec4 crest_color : source_color = vec4(1.0);
+uniform vec4 calm_color : source_color = vec4(0.7, 0.66, 0.95, 1.0);
+uniform vec4 foam_color : source_color = vec4(0.7, 0.8, 0.95, 1.0);
+uniform vec4 alert_color : source_color = vec4(1.0, 0.5, 0.62, 1.0);
+uniform vec4 glint_a : source_color = vec4(0.1, 0.9, 0.55, 0.32);
+uniform vec4 glint_b : source_color = vec4(0.6, 0.42, 1.0, 0.32);
+uniform vec4 bubble_color : source_color = vec4(0.55, 0.62, 0.9, 0.22);
+uniform vec4 rock_shade : source_color = vec4(0.0, 0.0, 0.03, 0.7);
+uniform float seep_alpha : hint_range(0.0, 1.0) = 0.4;
+uniform float body_alpha : hint_range(0.0, 1.0) = 0.94;
 uniform float edge_offset = 90.0;
+uniform float spray_spacing = 40.0;
+
+uniform float clock = 0.0;
+uniform vec3 scroll = vec3(0.0);
+uniform vec2 rise = vec2(0.0);
+uniform float crest_frame = 0.0;
+uniform float splash_frame = 0.0;
+uniform float alert : hint_range(0.0, 1.0) = 0.0;
+uniform float calm : hint_range(0.0, 1.0) = 0.0;
+uniform float surge : hint_range(0.0, 1.0) = 0.0;
+uniform float spray_chance : hint_range(0.0, 1.0) = 0.15;
 
 varying vec2 local;
 varying vec2 world;
 
 float hash(float n) {
-	return fract(sin(n * 127.1) * 43758.5453);
+	return fract(sin(n * 127.1 + 311.7) * 43758.5453);
 }
 
-float wave(float x) {
-	return sin(x * 0.045 + TIME * 1.3) * wave_height + sin(x * 0.11 - TIME * 0.9) * wave_height * 0.5;
+vec4 tiled(sampler2D tex, vec2 p) {
+	vec2 size = vec2(textureSize(tex, 0));
+	return texelFetch(tex, ivec2(mod(p, size)), 0);
 }
 
-float sparks(float x, float d, float spacing, float seed) {
-	float cell = floor(x / spacing);
-	float h = hash(cell + seed);
-	if (h < 0.5) {
-		return 0.0;
+bool solid_at(vec2 p) {
+	ivec2 size = textureSize(solid_mask, 0);
+	ivec2 cell = ivec2(floor((p - mask_origin) / cell_size));
+	if (cell.x < 0 || cell.y < 0 || cell.x >= size.x || cell.y >= size.y) {
+		return false;
 	}
-	float phase = fract(TIME * (0.18 + 0.2 * hash(cell * 3.1 + seed)) + hash(cell + seed * 7.0));
-	float sx = (cell + 0.2 + 0.6 * hash(cell + seed * 2.0)) * spacing + sin(phase * 6.0 + h * 9.0) * 4.0;
-	float sy = -phase * 70.0 - 3.0;
-	float dist = length(vec2(x - sx, d - sy));
-	return smoothstep(1.7, 0.4, dist) * (1.0 - phase);
+	return texelFetch(solid_mask, cell, 0).r > 0.5;
+}
+
+vec4 splash(vec2 px, int row, float surface) {
+	float edge = mask_origin.x + floor((px.x - mask_origin.x) / cell_size) * cell_size;
+	ivec2 size = textureSize(splash_tex, 0);
+	int width = size.x / splash_frames;
+	int srow = row + size.y - 2;
+	if (srow < 0 || srow >= size.y) {
+		return vec4(0.0);
+	}
+	float left = px.x - edge;
+	float right = edge + cell_size - 1.0 - px.x;
+	float side = left < right ? -1.0 : 1.0;
+	float dist = min(left, right);
+	if (dist >= float(width)) {
+		return vec4(0.0);
+	}
+	float wall_x = side < 0.0 ? edge - 1.0 : edge + cell_size;
+	if (!solid_at(vec2(wall_x, surface + 0.5)) || !solid_at(vec2(wall_x, px.y + 0.5))) {
+		return vec4(0.0);
+	}
+	float seed = hash(floor(wall_x / cell_size) * 3.7 + floor(surface / cell_size) * 1.3);
+	int frame = int(mod(splash_frame + floor(seed * float(splash_frames)), float(splash_frames)));
+	return texelFetch(splash_tex, ivec2(frame * width + int(dist), srow), 0);
+}
+
+vec4 spray(vec2 px, int row) {
+	ivec2 size = textureSize(spray_tex, 0);
+	int width = size.x / spray_frames;
+	int srow = row + size.y;
+	if (srow < 0) {
+		return vec4(0.0);
+	}
+	float column = floor(px.x / spray_spacing);
+	float phase = clock / 1.3 + hash(column);
+	float cycle = floor(phase);
+	if (hash(column * 13.1 + cycle * 7.7) >= spray_chance) {
+		return vec4(0.0);
+	}
+	int frame = int(fract(phase) * float(spray_frames) * 2.0);
+	if (frame >= spray_frames) {
+		return vec4(0.0);
+	}
+	float x0 = column * spray_spacing + floor(hash(column * 3.3 + cycle) * (spray_spacing - float(width)));
+	int sx = int(px.x - x0);
+	if (sx < 0 || sx >= width) {
+		return vec4(0.0);
+	}
+	return texelFetch(spray_tex, ivec2(frame * width + sx, srow), 0);
 }
 
 void vertex() {
@@ -39,26 +115,60 @@ void vertex() {
 }
 
 void fragment() {
-	float d = local.y - edge_offset - wave(world.x);
-	float depth = max(d, 0.0);
-	float mixv = 0.5 + 0.5 * sin(world.x * 0.006 + TIME * 0.4);
-	vec3 edge = mix(edge_color_a.rgb, edge_color_b.rgb, mixv);
-
-	float line = smoothstep(2.2, 0.3, abs(d));
-	float glow = exp(-abs(d) / 12.0) * (d < 0.0 ? 0.55 : 0.4);
-	float g_a = clamp(line + glow, 0.0, 1.0);
-	vec3 g_rgb = mix(edge, vec3(1.0), line * 0.6);
-
-	float f_a = d > 0.0 ? mix(fill_alpha_top, fill_alpha_deep, clamp(depth / 220.0, 0.0, 1.0)) : 0.0;
-	vec3 f_rgb = mix(fill_top.rgb, fill_deep.rgb, clamp(depth / 160.0, 0.0, 1.0));
-	f_rgb += edge * 0.12 * exp(-depth / 40.0);
-	f_rgb += edge * 0.03 * (0.5 + 0.5 * sin(depth * 0.08 - TIME * 1.5 + world.x * 0.02));
-
-	float s = clamp(sparks(world.x, d, 22.0, 1.0) + sparks(world.x, d, 37.0, 5.0), 0.0, 1.0);
-	g_a = clamp(g_a + s, 0.0, 1.0);
-	g_rgb = mix(g_rgb, mix(edge, vec3(1.0), 0.7), s);
-
-	float a = f_a + g_a - f_a * g_a;
-	vec3 rgb = a > 0.0 ? (f_rgb * f_a * (1.0 - g_a) + g_rgb * g_a) / a : vec3(0.0);
-	COLOR = vec4(rgb, a);
+	float d = local.y - edge_offset;
+	vec4 result = vec4(0.0);
+	vec2 px = floor(world);
+	float surface = world.y - d;
+	int row = int(floor(d));
+	bool rock = d >= -16.0 && solid_at(world);
+	vec3 crest = mix(mix(crest_color.rgb, calm_color.rgb, calm), vec3(1.0), surge);
+	if (d < -16.0) {
+		result = vec4(0.0);
+	} else if (rock) {
+		if (row == 0 && tiled(seep_tex, vec2(px.x + scroll.x, 0.0)).a > 0.5) {
+			result = vec4(crest, mix(seep_alpha, 1.0, alert * alert));
+		} else if (d >= 0.0) {
+			result = rock_shade;
+		}
+	} else if (d < 0.0) {
+		if (!solid_at(vec2(px.x + 0.5, surface + 0.5))) {
+			vec4 s = splash(px, row, surface);
+			vec4 p = spray(px, row);
+			result = vec4(crest, max(s.a, p.a) * (1.0 - calm));
+		}
+	} else {
+		vec3 rgb = tiled(depth_tex, vec2(px.x, float(min(row, textureSize(depth_tex, 0).y - 1)))).rgb;
+		if (row >= 6) {
+			float b = max(tiled(bubble_tex, vec2(px.x, px.y + rise.x)).a, tiled(bubble_tex, vec2(px.x + 37.0, px.y + rise.y + 51.0)).a * 0.6);
+			rgb = mix(rgb, bubble_color.rgb, b * bubble_color.a);
+		}
+		int glint_row = row - 3;
+		if (glint_row >= 0 && glint_row < textureSize(glint_tex, 0).y) {
+			float g = tiled(glint_tex, vec2(px.x + scroll.z, float(glint_row))).a;
+			vec4 tint = mix(glint_a, glint_b, 0.5 + 0.5 * sin(px.x * 0.0045 + clock * 0.25));
+			rgb = mix(rgb, tint.rgb, g * tint.a * (1.0 - 0.5 * calm));
+		}
+		float a = body_alpha;
+		if (row < crest_rows) {
+			float offset = row < swell_rows ? scroll.x : scroll.y;
+			int frame = int(crest_frame);
+			vec4 t = tiled(crest_tex, vec2(px.x + offset, float(frame * crest_rows + row)));
+			vec4 s = splash(px, row, surface);
+			if (s.a > 0.5) {
+				t = s;
+			}
+			if (t.a > 0.5) {
+				bool core = t.r > 0.9;
+				vec3 foam = mix(foam_color.rgb, alert_color.rgb, alert * alert);
+				foam = mix(foam, vec3(1.0), surge);
+				float foam_a = mix(0.4, 1.0, max(alert, surge)) * (1.0 - 0.6 * calm);
+				vec3 c = core ? crest : foam;
+				float k = core ? 1.0 : foam_a;
+				rgb = mix(rgb, c, k);
+				a = max(a, k);
+			}
+		}
+		result = vec4(rgb, a);
+	}
+	COLOR = result;
 }
