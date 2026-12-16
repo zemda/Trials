@@ -1,34 +1,50 @@
 ; Demo of the spider: a cave room it circles from the inside, a floating block it walks around,
-; an L-shaped block, a floor patrol that turns before spikes and an overhang it drops from.
-; Built with tests/tools/build_level.tscn; the spiders are added to the built scene by hand.
+; an L-shaped block, a floor patrol that turns before spikes, an overhang it ambushes from,
+; a yo-yo gate of three (the middle one lethal), an abseil room (one starts on the ceiling, a lethal
+; one on the floor) and two swings (the short one lethal).
+; Built with tests/tools/build_level.tscn.
 name: Spider Demo
 next: final
 origin: -2,-26
 respawn_height: 400
 
 map:
-################################################################
-#                                                              #
-#  ###############                                             #
-#  #             #                                             #
-#  #             #         #######                             #
-#  #             #         #######                             #
-#  #             #                                             #
-#  #             #                                             #
-#  ###############                                             #
-#                                                              #
-#                                                              #
-#                                                              #
-#                                                              #
-#                                                              #
-#        ####                             ##############       #
-#        ####                             ##############       #
-#        ##                               ##############       #
-#        ##                                                    #
-#                                                              #
-#                                                              #
-#                                                              #
-#                                                              #
-#  S                      ^^^^                            F    #
-################################################################
-################################################################
+##################################################################################################################################################
+#                                                                                                                       X                X       #
+#  ###############                                                                                                                               #
+#  #             #            X                                                                                                                  #
+#  #             #         #######                                                                                                               #
+#  #             #         #######                                                                                                               #
+#  #             #                                                                                                                               #
+#  #    X        #                                                                                                                               #
+#  ###############                                                                                                                               #
+#                                                                 #####################                                                          #
+#                                                                 #####################                                                          #
+#                                                                     X     X     X                                                              #
+#                                                                                           #################                                    #
+#         X                                                                                 #################                                    #
+#        ####                                 ##############                                     X                                               #
+#        ####                                 ##############                                                                                     #
+#        ##                                   ##############                                                                                     #
+#                                               X                                                                                                #
+#                                                                                                                                                #
+#                                                                                                                                                #
+#                                                                                                                                                #
+#                                                                                                                                                #
+#  S                X     ^^^^                                                                          X                                     F  #
+##################################################################################################################################################
+##################################################################################################################################################
+
+objects:
+@6,-19 patrol_distance=300.0
+@8,-13 patrol_distance=400.0 clockwise=false
+@18,-4 patrol_distance=140.0
+@28,-23 patrol_distance=400.0
+@46,-9 patrol_distance=48.0
+@68,-15 thread=yoyo yoyo_depth=150.0 yoyo_phase=0.0
+@74,-15 thread=yoyo yoyo_depth=150.0 yoyo_phase=0.33 lethal=true
+@80,-15 thread=yoyo yoyo_depth=150.0 yoyo_phase=0.67
+@95,-12 thread=abseil patrol_distance=40.0 abseil_wait=1.5 drop_range=200.0
+@102,-4 thread=abseil patrol_distance=24.0 abseil_wait=2.5 drop_range=200.0 lethal=true
+@118,-25 thread=swing swing_length=200.0 swing_angle=40.0
+@135,-25 thread=swing swing_length=110.0 swing_angle=40.0 swing_phase=0.5 lethal=true

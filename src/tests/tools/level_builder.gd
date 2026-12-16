@@ -28,7 +28,7 @@ extends RefCounted
 ##   K  crusher; the cell is the top-left of its size (default 2x2 tiles), which must be free of tiles
 ##   O  pendulum pivoting at the cell's top edge centre
 ##   *  rail saw starting at the cell centre (path= like m; a single cell is a blade standing still)
-##   X  spider at the cell centre; it walks the nearest tile surface within 24 px
+##   X  spider at the cell centre; it walks the nearest tile surface within 24 px (thread=ambush|yoyo|abseil|swing)
 ##   D  hound standing on the cell's bottom edge (preset=hound|runner|leaper, default hound)
 ##   ~  the tide (at most one): its surface starts at the cell's top edge, the column does not matter
 ##   g  tide gate centred in the cell (size= in px, mode=0 sets the speed, 1 pauses)
@@ -595,6 +595,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 
 	_add(container, node, root, _unique_name(base_name))
 	_apply_params(node, entity, extra_keys)
+	if ch == "X" and not Spider.MODES.has(str(node.get("thread"))):
+		_err(line, "unknown spider thread '%s' (%s)" % [node.get("thread"), ", ".join(Spider.MODES)])
 	if ch == "J":
 		node.position = _centre(cell) - Vector2.UP.rotated(node.rotation) * (TILE / 2.0)
 

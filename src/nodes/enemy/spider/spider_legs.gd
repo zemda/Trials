@@ -19,6 +19,7 @@ const CLEAR := 3.0
 const HIDDEN := 3.0
 const BEND_RATE := 16.0
 const FOLDS: Array[float] = [0.75, 0.5, 0.25]
+const SHORTEST := 6.0
 
 var surface: RefCounted
 var mode := PackedInt32Array()
@@ -219,6 +220,9 @@ func update_free(targets: PackedVector2Array, anchor: Vector2, rate: float, delt
 					break
 				target = target.move_toward(anchor, 2.0)
 		foot[i] = foot[i].lerp(target, follow)
+		var out := foot[i] - hip[i]
+		if out.length_squared() < SHORTEST * SHORTEST:
+			foot[i] = hip[i] + (out if out.length_squared() > 0.01 else hip[i] - anchor).normalized() * SHORTEST
 		if near_tiles:
 			for n in 6:
 				if not _crosses(hip[i], foot[i], side[i]):
