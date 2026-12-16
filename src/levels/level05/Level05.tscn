@@ -51,6 +51,7 @@ star_twinkle_speed = 1.403
 aurora_enabled = true
 aurora_speed = 4.0
 aurora_color1 = Color(0.25, 0.7, 1, 1)
+zone_below = -1175.0
 
 [node name="DebugUi" parent="." unique_id=941898566 instance=ExtResource("4_4v0nj")]
 

@@ -1,9 +1,21 @@
 extends ColorRect
 
 const SKY_SHADER: Shader = preload("res://assets/shaders/night_sky.gdshader")
+const SCENERY_SHADER: Shader = preload("res://assets/shaders/background_scenery.gdshader")
+const CAVE_WALL: Texture2D = preload("res://assets/sprites/world/background/cave_wall.svg")
+const CAVE_ROCK_FAR: Texture2D = preload("res://assets/sprites/world/background/cave_rock_far.svg")
+const CAVE_ROCK_NEAR: Texture2D = preload("res://assets/sprites/world/background/cave_rock_near.svg")
+const CAVE_MOUTH: Texture2D = preload("res://assets/sprites/world/background/cave_mouth.svg")
+const SKY := 0
+const CAVE := 1
+const MAX_ZONES := 4
+const FAR_AWAY := 1.0e6
+const LAYERS: Array[Vector2] = [Vector2(0.4, 150.0), Vector2(0.55, 40.0), Vector2(0.72, -60.0)]
+const VIEW_MARGIN := 32.0
 
 static var _sky_clock: float = 0.0
 static var _sky_clock_frame: int = -1
+static var _mouth_rows := Vector2i(-1, -1)
 
 @export_group("Material Settings")
 ## Both looks use the same shader; they differ in the Milky Way.
@@ -124,7 +136,45 @@ static var _sky_clock_frame: int = -1
 		shooting_star_speed = value
 		_set_param("shooting_star_speed", value)
 
+@export_group("Scenery")
+## What lies behind the level outside the zones.
+@export_enum("Sky", "Cave") var scenery: int = SKY:
+	set(value):
+		scenery = value
+		_update_scenery()
+
+## What lies behind the level inside the zones.
+@export_enum("Sky", "Cave") var zone_scenery: int = CAVE:
+	set(value):
+		zone_scenery = value
+		_update_scenery()
+
+## The zone covers everything below this height in world pixels; INF leaves it out.
+@export var zone_below: float = INF:
+	set(value):
+		zone_below = value
+		_update_scenery()
+
+## Another zone as a world rectangle; an empty one is left out.
+@export var zone_rect: Rect2 = Rect2():
+	set(value):
+		zone_rect = value
+		_update_scenery()
+
+## Shifts the rock patterns sideways; negative derives it from the level.
+@export var scenery_seed: float = -1.0:
+	set(value):
+		scenery_seed = value
+		_update_scenery()
+
 var _own_material: ShaderMaterial
+var _scenery: SceneryQuad
+var _scenery_material: ShaderMaterial
+
+
+class SceneryQuad extends Node2D:
+	func _draw() -> void:
+		draw_rect(Rect2(0.0, 0.0, 1.0, 1.0), Color.WHITE)
 
 
 func _ready() -> void:
@@ -135,6 +185,7 @@ func _ready() -> void:
 	_own_material.shader = SKY_SHADER
 	material = _own_material
 	_apply_all_settings()
+	_update_scenery()
 	_push_view()
 	RenderingServer.frame_pre_draw.connect(_push_view)
 
@@ -162,6 +213,96 @@ func _push_view() -> void:
 	_own_material.set_shader_parameter("view_center", view_center)
 	_own_material.set_shader_parameter("sky_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
 	_own_material.set_shader_parameter("sky_time", _sky_clock)
+	if _scenery != null:
+		_scenery_material.set_shader_parameter("scenery_time", _sky_clock)
+		_fit_scenery()
+
+
+func has_scenery() -> bool:
+	return _scenery != null
+
+
+func zones() -> Array[Rect2]:
+	var list: Array[Rect2] = []
+	if is_finite(zone_below):
+		list.append(Rect2(-FAR_AWAY, zone_below, 2.0 * FAR_AWAY, FAR_AWAY))
+	if zone_rect.has_area():
+		list.append(zone_rect)
+	return list
+
+
+func _needs_scenery() -> bool:
+	if scenery == CAVE:
+		return true
+	return zone_scenery == CAVE and not zones().is_empty()
+
+
+func _update_scenery() -> void:
+	if not is_node_ready():
+		return
+	if not _needs_scenery():
+		if _scenery != null:
+			_scenery.queue_free()
+			_scenery = null
+			_scenery_material = null
+			material = _own_material
+		return
+	if _scenery == null:
+		_scenery = SceneryQuad.new()
+		_scenery.name = "Scenery"
+		_scenery.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		_scenery_material = ShaderMaterial.new()
+		_scenery_material.shader = SCENERY_SHADER
+		_scenery_material.set_shader_parameter("wall_tex", CAVE_WALL)
+		_scenery_material.set_shader_parameter("far_tex", CAVE_ROCK_FAR)
+		_scenery_material.set_shader_parameter("near_tex", CAVE_ROCK_NEAR)
+		_scenery_material.set_shader_parameter("mouth_tex", CAVE_MOUTH)
+		_scenery_material.set_shader_parameter("layers", PackedVector2Array(LAYERS))
+		_scenery.material = _scenery_material
+		add_child(_scenery, false, Node.INTERNAL_MODE_FRONT)
+		RenderingServer.canvas_item_set_custom_rect(_scenery.get_canvas_item(), true, Rect2(-FAR_AWAY, -FAR_AWAY, 2.0 * FAR_AWAY, 2.0 * FAR_AWAY))
+	var list := zones() if scenery != zone_scenery else ([] as Array[Rect2])
+	var packed := PackedVector4Array()
+	packed.resize(MAX_ZONES)
+	for i in mini(list.size(), MAX_ZONES):
+		packed[i] = Vector4(list[i].position.x, list[i].position.y, list[i].end.x, list[i].end.y)
+	_scenery_material.set_shader_parameter("zones", packed)
+	_scenery_material.set_shader_parameter("zone_count", mini(list.size(), MAX_ZONES))
+	_scenery_material.set_shader_parameter("cave_outside", scenery == CAVE)
+	_scenery_material.set_shader_parameter("pattern_shift", fmod(_resolved_scenery_seed() * 613.0, 4096.0))
+	_scenery_material.set_shader_parameter("scenery_time", _sky_clock)
+
+
+func _fit_scenery() -> void:
+	if _mouth_rows.x < 0:
+		_mouth_rows = Vector2i(CAVE_MOUTH.get_image().get_used_rect().position.y, CAVE_MOUTH.get_height())
+	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
+	var full := _depth_range(view, LAYERS[0]).x >= _mouth_rows.y and get_global_rect().encloses(view.grow(VIEW_MARGIN))
+	var empty := true
+	for layer in LAYERS:
+		empty = empty and _depth_range(view, layer).y < _mouth_rows.x
+	_scenery.visible = not full and not empty
+	var wanted: ShaderMaterial = _scenery_material if full else _own_material
+	if material != wanted:
+		material = wanted
+
+
+func _depth_range(view: Rect2, layer: Vector2) -> Vector2:
+	var q := Rect2(view.position + view.get_center() * (layer.x - 1.0), view.size).grow(VIEW_MARGIN)
+	var low := -1.0e7
+	var high := -1.0e7
+	var list := zones() if scenery != zone_scenery else ([] as Array[Rect2])
+	for i in mini(list.size(), MAX_ZONES):
+		var z := Rect2(list[i].position * layer.x, list[i].size * layer.x)
+		low = maxf(low, minf(minf(q.position.x - z.position.x, z.end.x - q.end.x), minf(q.position.y - z.position.y, z.end.y - q.end.y)))
+		high = maxf(high, minf(minf(q.end.x - z.position.x, z.end.x - q.position.x), minf(q.end.y - z.position.y, z.end.y - q.position.y)))
+	if scenery == CAVE:
+		return Vector2(-high, -low) + Vector2.ONE * layer.y
+	return Vector2(low, high) + Vector2.ONE * layer.y
+
+
+func _resolved_scenery_seed() -> float:
+	return scenery_seed if scenery_seed >= 0.0 else _resolved_seed()
 
 
 func _apply_all_settings() -> void:
@@ -186,8 +327,9 @@ func _apply_all_settings() -> void:
 
 
 func _set_param(param: StringName, value: Variant) -> void:
-	if material is ShaderMaterial:
-		material.set_shader_parameter(param, value)
+	var target: Material = _own_material if _own_material != null else material
+	if target is ShaderMaterial:
+		target.set_shader_parameter(param, value)
 
 
 func _shown_aurora_intensity() -> float:
