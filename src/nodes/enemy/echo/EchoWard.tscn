@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://nodes/enemy/echo/echo_ward.gd" id="1_ward"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/echo/echo_ward.svg" id="2_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/echo/echo_ward_rune.svg" id="3_rune"]
+
+[node name="EchoWard" type="Node2D"]
+z_index = -1
+script = ExtResource("1_ward")
+
+[node name="Stone" type="Sprite2D" parent="."]
+position = Vector2(0, -22)
+texture = ExtResource("2_stone")
+
+[node name="Rune" type="Sprite2D" parent="."]
+position = Vector2(0, -35)
+texture = ExtResource("3_rune")

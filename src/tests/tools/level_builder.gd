@@ -39,6 +39,7 @@ extends RefCounted
 ##   y  phase block of group A and z of group B; touching cells of one group merge into rectangles. Only one
 ##      group is solid at a time and they swap per the header keys phase.mode (0 every jump, 1 beat, 2 manual),
 ##      phase.beat and phase.warn (ticks), phase.start (0 or 1, the solid group at the start), phase.active
+##   E  echo shrine and  e  echo ward, standing on the cell's bottom edge (delay=, count=, spacing=, tag=, ...)
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -52,7 +53,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzM"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -84,6 +85,8 @@ const KINDS := {
 	"t": ["res://nodes/environment/world/switch/SwitchTarget.tscn", "Switches", "SwitchTarget"],
 	"G": ["res://nodes/environment/world/switch/SwitchGate.tscn", "Switches", "SwitchGate"],
 	"b": ["res://nodes/environment/world/switch/SwitchBridge.tscn", "Switches", "SwitchBridge"],
+	"E": ["res://nodes/enemy/echo/EchoShrine.tscn", "", "EchoShrine"],
+	"e": ["res://nodes/enemy/echo/EchoWard.tscn", "", "EchoWard"],
 }
 const HOUND_PRESETS := {
 	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
@@ -578,6 +581,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			node.position = corner + Vector2(TILE / 2.0, TILE - HOUND_RADIUS)
 		"~":
 			node.position = corner
+		"E", "e":
+			node.position = corner + Vector2(TILE / 2.0, TILE)
 		_:
 			node.position = _centre(cell)
 	if ch in "LAPWDM" and node.get("debug_draw") != null:

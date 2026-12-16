@@ -11,6 +11,7 @@ const SYMBOLS := {
 	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g", "wind_zone": "%",
 	"switchplate": "p", "switchtarget": "t", "switchgate": "G", "switchbridge": "b",
 	"ram": "M",
+	"echoshrine": "E", "echoward": "e",
 }
 
 
