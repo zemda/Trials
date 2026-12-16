@@ -51,6 +51,11 @@ func update_pathfinder() -> void:
 			_pathfinder.request_graph(enemy.get_movement_profile())
 
 
+func refresh_blockers() -> void:
+	if _pathfinder:
+		_pathfinder.refresh_blockers()
+
+
 func get_pathfinder() -> Pathfinder:
 	return _pathfinder
 

@@ -70,7 +70,7 @@ func _exit_tree() -> void:
 		_player.player_death.disconnect(restore)
 	if _nav_last:
 		_nav_last = false
-		_rebuild_nav.call_deferred()
+		_refresh_nav()
 
 
 func _ready() -> void:
@@ -101,6 +101,8 @@ func _ready() -> void:
 	add_child(_glyph)
 	_len = 0 if extends_when_on else _max
 	_apply_length()
+	_nav_last = not extends_when_on
+	_refresh_nav()
 	_player = GameManager.get_player()
 	if _player != null:
 		_player.player_death.connect(restore)
@@ -270,24 +272,8 @@ func _update_nav() -> void:
 	var blocked := not extends_when_on and _len > 0
 	if blocked != _nav_last:
 		_nav_last = blocked
-		_rebuild_nav()
+		_refresh_nav()
 
 
-static var _rebuild_tick := -1
-
-
-func _rebuild_nav() -> void:
-	var tick := Engine.get_physics_frames()
-	if not is_inside_tree() or _rebuild_tick == tick:
-		return
-	_rebuild_tick = tick
-	_rebuild_now.call_deferred()
-
-
-func _rebuild_now() -> void:
-	if not is_inside_tree():
-		return
-	var world := get_world_2d()
-	for manager in get_tree().get_nodes_in_group("pathfinder_managers"):
-		if manager.tile_map != null and manager.tile_map.get_world_2d() == world:
-			manager.update_pathfinder()
+func _refresh_nav() -> void:
+	get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED | SceneTree.GROUP_CALL_UNIQUE, "pathfinder_managers", "refresh_blockers")

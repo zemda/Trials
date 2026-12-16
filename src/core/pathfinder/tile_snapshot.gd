@@ -49,6 +49,16 @@ static func from_cells(solid_cells: Array[Vector2i], size := Vector2(16.0, 16.0)
 	return snapshot
 
 
+func duplicate_snapshot() -> TileSnapshot:
+	var copy := TileSnapshot.new()
+	copy.origin = origin
+	copy.width = width
+	copy.height = height
+	copy.cell_size = cell_size
+	copy.kinds = kinds.duplicate()
+	return copy
+
+
 func index(cell: Vector2i) -> int:
 	return (cell.y - origin.y) * width + (cell.x - origin.x)
 

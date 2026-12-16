@@ -1,22 +1,17 @@
 class_name PhaseBlock
 extends StaticBody2D
 
-enum Look { SOLID, GHOST, WAITING, HOLLOW, FLASH }
+enum Look { SOLID, GHOST, WAITING, HOLLOW, FLASH, RISE }
 
 const TILE := 16.0
 const BODY_MASK := 10
 const OVERLAP_INSET := 1.0
 const COLLAPSE_TICKS := 3
 const SNAP_TICKS := 2
-const ACCENT := [Color("ffb000"), Color("00d0ff")]
-const ART := {
-	"solid": ["res://assets/sprites/world/phase_block/solid_a.svg", "res://assets/sprites/world/phase_block/solid_b.svg"],
-	"ghost": ["res://assets/sprites/world/phase_block/ghost_a.svg", "res://assets/sprites/world/phase_block/ghost_b.svg"],
-	"waiting": ["res://assets/sprites/world/phase_block/waiting_a.svg", "res://assets/sprites/world/phase_block/waiting_b.svg"],
-	"hollow": ["res://assets/sprites/world/phase_block/hollow.svg", "res://assets/sprites/world/phase_block/hollow.svg"],
-	"flash": ["res://assets/sprites/world/phase_block/flash.svg", "res://assets/sprites/world/phase_block/flash.svg"],
-}
-const LOOK_KEYS := ["solid", "ghost", "waiting", "hollow", "flash"]
+const ACCENT := [Color("ffb000"), Color("18d4ff")]
+const ART := "res://assets/sprites/world/phase_block/%s_%s.svg"
+const LOOK_KEYS := ["solid", "ghost", "waiting", "hollow", "flash", "rise"]
+const GROUP_KEYS := ["a", "b"]
 const PATCH := 8
 
 ## 0 is group A, 1 is group B.
@@ -30,6 +25,7 @@ var is_waiting := false
 var _anim_left := 0
 var _warn := false
 var _art: NinePatchRect
+var _skin: Array[Texture2D] = []
 var _query: PhysicsShapeQueryParameters2D
 var _particles: CPUParticles2D
 
@@ -56,6 +52,11 @@ func _ready() -> void:
 	_art.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	_art.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	add_child(_art)
+	var variant: String = GROUP_KEYS[group]
+	if group == 1 and cells.y > cells.x:
+		variant += "_v"
+	for key: String in LOOK_KEYS:
+		_skin.append(load(ART % [key, variant]))
 	var inner := RectangleShape2D.new()
 	inner.size = size - Vector2.ONE * OVERLAP_INSET * 2.0
 	_query = PhysicsShapeQueryParameters2D.new()
@@ -148,10 +149,10 @@ func _refresh() -> void:
 	elif is_waiting:
 		look = Look.WAITING
 	elif _warn:
-		look = Look.HOLLOW
+		look = Look.HOLLOW if is_solid else Look.RISE
 	elif is_solid:
 		look = Look.SOLID
-	_art.texture = load(ART[LOOK_KEYS[look]][group])
+	_art.texture = _skin[look]
 
 
 func _make_particles() -> CPUParticles2D:

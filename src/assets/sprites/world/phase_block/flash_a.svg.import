@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4pd8p23wssuc"
-path="res://.godot/imported/flash.svg-2e09f4298e7215bb4a618505a5e53e38.ctex"
+uid="uid://b5suwkyrhb8to"
+path="res://.godot/imported/flash_a.svg-ee82b22887209eab47f0fe490f225aa7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/world/phase_block/flash.svg"
-dest_files=["res://.godot/imported/flash.svg-2e09f4298e7215bb4a618505a5e53e38.ctex"]
+source_file="res://assets/sprites/world/phase_block/flash_a.svg"
+dest_files=["res://.godot/imported/flash_a.svg-ee82b22887209eab47f0fe490f225aa7.ctex"]
 
 [params]
 

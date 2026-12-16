@@ -9,7 +9,13 @@ var tile_map: TileMapLayer
 var debug_draw := true
 var build_in_background := true
 
+var update_usec := 0
+
+var _tiles: TileSnapshot
 var _snapshot: TileSnapshot
+var _blocked := {}
+var _pending := {}
+var _stale := {}
 var _graphs := {}
 var _building := {}
 var _debug_routes := {}
@@ -21,6 +27,21 @@ func _init(map: TileMapLayer = null) -> void:
 
 func _ready() -> void:
 	set_process(not _building.is_empty())
+	set_physics_process(false)
+
+
+func _physics_process(_delta: float) -> void:
+	var keys := _stale.keys()
+	if keys.is_empty():
+		set_physics_process(false)
+		return
+	keys.sort()
+	var cells: Array[Vector2i] = []
+	cells.assign(_stale[keys[0]].keys())
+	_stale.erase(keys[0])
+	var graph: PlatformGraph = _graphs[keys[0]]
+	graph.update(cells)
+	update_usec = graph.update_usec
 
 
 func _process(_delta: float) -> void:
@@ -33,6 +54,7 @@ func _process(_delta: float) -> void:
 			_finish_graph(key, graph)
 	if _building.is_empty():
 		set_process(false)
+		_apply_pending()
 
 
 func _exit_tree() -> void:
@@ -47,8 +69,11 @@ func request_graph(profile: MovementProfile) -> void:
 	if _graphs.has(key) or _building.has(key) or tile_map == null:
 		return
 	if _snapshot == null:
-		_snapshot = TileSnapshot.from_tile_map(tile_map)
-		_apply_blockers()
+		_tiles = TileSnapshot.from_tile_map(tile_map)
+		_snapshot = _tiles.duplicate_snapshot()
+		_blocked = _blocker_cells()
+		for cell in _blocked:
+			_snapshot.kinds[_snapshot.index(cell)] = TileSnapshot.Kind.SOLID
 	var graph := PlatformGraph.new(profile.graph_profile(), _snapshot)
 	if build_in_background:
 		var task := WorkerThreadPool.add_task(graph.build, false, "Pathfinder graph " + key)
@@ -256,13 +281,51 @@ func _fill_steps(route: NavRoute, graph: PlatformGraph, edges: PackedInt32Array)
 		route.steps.append(step)
 
 
-func _apply_blockers() -> void:
-	if not is_inside_tree():
+func is_settled() -> bool:
+	return _pending.is_empty() and _stale.is_empty()
+
+
+## Re-reads the cells of every node in the nav_blockers group; each graph is then updated where they changed, one graph per tick.
+func refresh_blockers() -> void:
+	if _snapshot == null:
 		return
+	var wanted := _blocker_cells()
+	for cell in _blocked:
+		if not wanted.has(cell):
+			_pending[cell] = true
+	for cell in wanted:
+		if not _blocked.has(cell):
+			_pending[cell] = true
+	_blocked = wanted
+	_apply_pending()
+
+
+func _apply_pending() -> void:
+	if _pending.is_empty() or not _building.is_empty():
+		return
+	for cell: Vector2i in _pending:
+		var kind := TileSnapshot.Kind.SOLID if _blocked.has(cell) else _tiles.kind_at(cell)
+		var index := _snapshot.index(cell)
+		if _snapshot.kinds[index] == kind:
+			continue
+		_snapshot.kinds[index] = kind
+		for key in _graphs:
+			if not _stale.has(key):
+				_stale[key] = {}
+			_stale[key][cell] = true
+	_pending.clear()
+	set_physics_process(not _stale.is_empty())
+
+
+func _blocker_cells() -> Dictionary:
+	var cells := {}
+	if not is_inside_tree():
+		return cells
 	var world := tile_map.get_world_2d()
 	for node in get_tree().get_nodes_in_group("nav_blockers"):
 		if node.get_world_2d() != world:
 			continue
 		for cell in node.nav_cells(tile_map):
 			if _snapshot.contains(cell):
-				_snapshot.kinds[_snapshot.index(cell)] = TileSnapshot.Kind.SOLID
+				cells[cell] = true
+	return cells

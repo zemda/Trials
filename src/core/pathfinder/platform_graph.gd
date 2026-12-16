@@ -15,6 +15,7 @@ const CONTACT_EPSILON := 0.02
 var profile: MovementProfile
 var snapshot: TileSnapshot
 var build_usec := 0
+var update_usec := 0
 var template_count := 0
 var swept_count := 0
 
@@ -32,10 +33,11 @@ var edge_velocity := PackedVector2Array()
 var edge_ticks := PackedInt32Array()
 var edge_landing_x := PackedFloat32Array()
 
-var _row_first := PackedInt32Array()
-var _row_count := PackedInt32Array()
+var _row_nodes: Array[PackedInt32Array] = []
 var _segment := PackedInt32Array()
+var _next_segment := 0
 var _footprint: Array[Vector2i] = []
+var _influence := Rect2i()
 var _templates := {}
 var _vertical_ticks := {}
 var _reach := PackedInt32Array()
@@ -79,7 +81,7 @@ func edge_count() -> int:
 func node_at(cell: Vector2i) -> int:
 	if not snapshot.contains(cell):
 		return -1
-	return node_index[snapshot.index(cell)]
+	return maxi(node_index[snapshot.index(cell)], -1)
 
 
 func is_standable(cell: Vector2i) -> bool:
@@ -252,6 +254,12 @@ func _compute_reach() -> void:
 		var ticks := maxi(flight.landing_tick, 0)
 		var distance := profile.run_speed * ticks * profile.delta_time() + NEAR_LANDING
 		_reach[i] = ceili(distance / size.x)
+	var across := ceili(profile.body_size.x / size.x) + 2
+	var tall := ceili(profile.body_size.y / size.y) + 1
+	var far := 0
+	for cells in _reach:
+		far = maxi(far, cells)
+	_influence = Rect2i(-far - across, -_max_rise - tall - 2, (far + across) * 2 + 1, _max_rise + tall + MAX_DROP_CELLS + 5)
 
 
 func _find_nodes() -> void:
@@ -269,62 +277,199 @@ func _find_nodes() -> void:
 
 	node_index.resize(kinds.size())
 	node_index.fill(-1)
-	_row_first.resize(snapshot.height)
-	_row_count.resize(snapshot.height)
+	_row_nodes.resize(snapshot.height)
 	node_cell.clear()
 	node_support.clear()
 
 	for y in range(1, snapshot.height - 1):
-		_row_first[y] = node_cell.size()
+		var row := PackedInt32Array()
 		for x in range(1, width - 1):
 			var index := y * width + x
 			var below: int = kinds[index + width]
-			if kinds[index] != TileSnapshot.Kind.EMPTY or below == TileSnapshot.Kind.EMPTY:
-				continue
-			var fits := true
-			for offset in _footprint:
-				var fx := x + offset.x
-				var fy := y + offset.y
-				if fx < 0 or fy < 0 or fx >= width or kinds[fy * width + fx] != TileSnapshot.Kind.EMPTY:
-					fits = false
-					break
-			if not fits:
+			if kinds[index] != TileSnapshot.Kind.EMPTY or below == TileSnapshot.Kind.EMPTY or not _fits(x, y):
 				continue
 			node_index[index] = node_cell.size()
+			row.append(node_cell.size())
 			node_cell.append(Vector2i(x, y) + snapshot.origin)
 			node_support.append(below)
-		_row_count[y] = node_cell.size() - _row_first[y]
+		_row_nodes[y] = row
 	node_count = node_cell.size()
+
+
+func _fits(x: int, y: int) -> bool:
+	var kinds := snapshot.kinds
+	var width := snapshot.width
+	for offset in _footprint:
+		var fx := x + offset.x
+		var fy := y + offset.y
+		if fx < 0 or fy < 0 or fx >= width or kinds[fy * width + fx] != TileSnapshot.Kind.EMPTY:
+			return false
+	return true
+
+
+func _support_at(x: int, y: int) -> int:
+	if x < 1 or y < 1 or x >= snapshot.width - 1 or y >= snapshot.height - 1:
+		return -1
+	var index := y * snapshot.width + x
+	var below: int = snapshot.kinds[index + snapshot.width]
+	if snapshot.kinds[index] != TileSnapshot.Kind.EMPTY or below == TileSnapshot.Kind.EMPTY or not _fits(x, y):
+		return -1
+	return below
 
 
 func _build_edges() -> void:
 	_segment.resize(node_count)
-	var segment_id := -1
+	_next_segment = 0
+	for row in _row_nodes.size():
+		_segment_row(row)
+	edge_first.resize(node_count + 1)
 	for node in node_count:
-		var cell := node_cell[node]
-		var left := node_at(cell + Vector2i.LEFT)
+		edge_first[node] = edge_to.size()
+		_node_edges(node)
+	edge_first[node_count] = edge_to.size()
+
+
+func _segment_row(row: int) -> void:
+	for node in _row_nodes[row]:
+		var left := node_at(node_cell[node] + Vector2i.LEFT)
 		if left >= 0 and _can_walk_between(left, node):
 			_segment[node] = _segment[left]
 		else:
-			segment_id += 1
-			_segment[node] = segment_id
+			_segment[node] = _next_segment
+			_next_segment += 1
 
+
+func _node_edges(node: int) -> void:
+	var cell := node_cell[node]
+	for direction in [-1, 1]:
+		var side := node_at(cell + Vector2i(direction, 0))
+		if side >= 0 and (_can_walk_between(side, node) if direction < 0 else _can_walk_between(node, side)):
+			_add_edge(node, side, Move.WALK, snapshot.cell_size.x / profile.run_speed, Vector2.ZERO, 0, 0.0)
+		var ramp := _ramp_neighbour(node, direction)
+		if ramp >= 0:
+			_add_edge(node, ramp, Move.WALK, snapshot.cell_size.length() / profile.run_speed, Vector2.ZERO, 0, 0.0)
+	if not is_walk_only(node):
+		_add_flights(node)
+
+
+## Re-reads the given cells of the snapshot, which changed since the graph was built, and rebuilds only the nodes and edges they can affect.
+func update(changed: Array[Vector2i]) -> void:
+	var started := Time.get_ticks_usec()
+	_reachable_cache.clear()
+	var old_count := node_count
+	var touched: Array[int] = []
+	var rows := {}
+	var candidates: Array[Vector2i] = [Vector2i.ZERO, Vector2i.UP]
+	for offset in _footprint:
+		if not candidates.has(-offset):
+			candidates.append(-offset)
+	var seen := {}
+	for cell in changed:
+		for offset in candidates:
+			var grid := cell + offset - snapshot.origin
+			if not seen.has(grid):
+				seen[grid] = true
+				_refresh_node(grid, touched, rows)
+	_segment.resize(node_count)
+	for row in rows:
+		_segment_row(row)
+	var affected := PackedByteArray()
+	affected.resize(node_count)
+	for node in touched:
+		affected[node] = 1
+	for cell in changed:
+		_mark_sources(cell, affected)
+	_rebuild_edges(affected, old_count)
+	update_usec = Time.get_ticks_usec() - started
+
+
+func _refresh_node(grid: Vector2i, touched: Array[int], rows: Dictionary) -> void:
+	if grid.x < 1 or grid.y < 1 or grid.x >= snapshot.width - 1 or grid.y >= snapshot.height - 1:
+		return
+	var index := grid.y * snapshot.width + grid.x
+	var support := _support_at(grid.x, grid.y)
+	var node := node_index[index]
+	if node >= 0:
+		if support < 0:
+			node_index[index] = -node - 2
+			var row := _row_nodes[grid.y]
+			row.remove_at(row.find(node))
+			_row_nodes[grid.y] = row
+		elif support != node_support[node]:
+			node_support[node] = support
+		else:
+			return
+	elif support >= 0:
+		if node <= -2:
+			node = -node - 2
+			node_support[node] = support
+		else:
+			node = node_count
+			node_cell.append(grid + snapshot.origin)
+			node_support.append(support)
+			node_count += 1
+		node_index[index] = node
+		var row := _row_nodes[grid.y]
+		row.insert(_lower_bound(row, grid.x + snapshot.origin.x), node)
+		_row_nodes[grid.y] = row
+	else:
+		return
+	touched.append(node)
+	rows[grid.y] = true
+
+
+func _mark_sources(cell: Vector2i, affected: PackedByteArray) -> void:
+	var low := cell.y - _influence.end.y + 1 - snapshot.origin.y
+	var high := cell.y - _influence.position.y - snapshot.origin.y
+	for row in range(maxi(low, 1), mini(high, snapshot.height - 2) + 1):
+		var ids := _row_nodes[row]
+		for k in range(_lower_bound(ids, cell.x - _influence.end.x + 1), ids.size()):
+			var node := ids[k]
+			if node_cell[node].x > cell.x - _influence.position.x:
+				break
+			affected[node] = 1
+
+
+func _rebuild_edges(affected: PackedByteArray, old_count: int) -> void:
+	var old := [edge_first, edge_from, edge_to, edge_move, edge_cost, edge_velocity, edge_ticks, edge_landing_x]
+	edge_first = PackedInt32Array()
 	edge_first.resize(node_count + 1)
-	var walk_cost := snapshot.cell_size.x / profile.run_speed
-	var ramp_cost := snapshot.cell_size.length() / profile.run_speed
+	edge_from = PackedInt32Array()
+	edge_to = PackedInt32Array()
+	edge_move = PackedByteArray()
+	edge_cost = PackedFloat32Array()
+	edge_velocity = PackedVector2Array()
+	edge_ticks = PackedInt32Array()
+	edge_landing_x = PackedFloat32Array()
+	var run := 0
 	for node in node_count:
+		if node < old_count and affected[node] == 0:
+			continue
+		_copy_edges(old, run, mini(node, old_count))
 		edge_first[node] = edge_to.size()
-		var cell := node_cell[node]
-		for direction in [-1, 1]:
-			var side := node_at(cell + Vector2i(direction, 0))
-			if side >= 0 and _can_walk_between(mini(node, side), maxi(node, side)):
-				_add_edge(node, side, Move.WALK, walk_cost, Vector2.ZERO, 0, 0.0)
-			var ramp := _ramp_neighbour(node, direction)
-			if ramp >= 0:
-				_add_edge(node, ramp, Move.WALK, ramp_cost, Vector2.ZERO, 0, 0.0)
-		if not is_walk_only(node):
-			_add_flights(node)
+		if node_index[snapshot.index(node_cell[node])] == node:
+			_node_edges(node)
+		run = node + 1
+	_copy_edges(old, run, old_count)
 	edge_first[node_count] = edge_to.size()
+
+
+func _copy_edges(old: Array, from_node: int, to_node: int) -> void:
+	if from_node >= to_node:
+		return
+	var first: PackedInt32Array = old[0]
+	var begin := first[from_node]
+	var end := first[to_node]
+	var shift := edge_to.size() - begin
+	for node in range(from_node, to_node):
+		edge_first[node] = first[node] + shift
+	edge_from.append_array(old[1].slice(begin, end))
+	edge_to.append_array(old[2].slice(begin, end))
+	edge_move.append_array(old[3].slice(begin, end))
+	edge_cost.append_array(old[4].slice(begin, end))
+	edge_velocity.append_array(old[5].slice(begin, end))
+	edge_ticks.append_array(old[6].slice(begin, end))
+	edge_landing_x.append_array(old[7].slice(begin, end))
 
 
 func _add_edge(from: int, to: int, move: int, cost: float, velocity: Vector2, ticks: int,
@@ -387,14 +532,14 @@ func _add_flights(node: int) -> void:
 
 	for dy in range(-_max_rise, MAX_DROP_CELLS + 1):
 		var row := grid.y + dy
-		if row < 1 or row >= snapshot.height - 1 or _row_count[row] == 0:
+		if row < 1 or row >= snapshot.height - 1 or _row_nodes[row].is_empty():
 			continue
 		var reach := _reach[dy + _max_rise]
 		if reach <= 0:
 			continue
-		var first := _lower_bound(row, cell.x - reach)
-		var last := _row_first[row] + _row_count[row]
-		for target in range(first, last):
+		var ids := _row_nodes[row]
+		for k in range(_lower_bound(ids, cell.x - reach), ids.size()):
+			var target := ids[k]
 			var target_cell := node_cell[target]
 			var dx := target_cell.x - cell.x
 			if dx > reach:
@@ -420,12 +565,12 @@ func _add_flights(node: int) -> void:
 					break
 
 
-func _lower_bound(row: int, x: int) -> int:
-	var low := _row_first[row]
-	var high := low + _row_count[row]
+func _lower_bound(ids: PackedInt32Array, x: int) -> int:
+	var low := 0
+	var high := ids.size()
 	while low < high:
 		var middle := (low + high) >> 1
-		if node_cell[middle].x < x:
+		if node_cell[ids[middle]].x < x:
 			low = middle + 1
 		else:
 			high = middle
