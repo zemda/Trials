@@ -12,6 +12,7 @@ var worst_error := 0.0
 var compared := 0
 var deaths := 0
 var death_clock := -1
+var death_spot := Vector2.INF
 
 
 func open(text: String, label: String) -> Node:
@@ -22,12 +23,17 @@ func open(text: String, label: String) -> Node:
 	DirAccess.make_dir_recursive_absolute(LEVEL_DIR)
 	var path := LEVEL_DIR.path_join(label + ".tscn")
 	ResourceSaver.save(result["scene"], path)
+	return await open_scene(path)
+
+
+func open_scene(path: String) -> Node:
 	level = await load_level(path)
 	past.clear()
 	worst_error = 0.0
 	compared = 0
 	deaths = 0
 	death_clock = -1
+	death_spot = Vector2.INF
 	if not player().player_death.is_connected(_on_death):
 		player().player_death.connect(_on_death)
 	return level
@@ -36,6 +42,7 @@ func open(text: String, label: String) -> Node:
 func _on_death() -> void:
 	deaths += 1
 	death_clock = director().clock if director() != null else -1
+	death_spot = player().global_position
 
 
 func director() -> EchoDirector:

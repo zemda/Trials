@@ -30,6 +30,9 @@ func physics_frames(count: int) -> void:
 
 func load_level(path: String) -> Node:
 	LeaderboardManager.clear_skip_detection()
+	if get_tree().current_scene is EndScreen:
+		GameManager._delete_player()
+		await get_tree().process_frame
 	GameManager.prepare_for_new_game()
 	GameManager.load_level(path)
 	await SceneChanger.scene_loaded

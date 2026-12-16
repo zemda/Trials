@@ -101,6 +101,34 @@ func test_ward_ends_the_echo_where_the_player_crossed_it() -> void:
 	check(director().tape.last_tick == last, "nothing is recorded after the section ends")
 
 
+func test_the_next_shrine_lets_the_last_echo_reach_its_ward() -> void:
+	await open(_map("delay=1.0", {WARD_X + 3: "E"}), "rules_chain")
+	var first := _shrine()
+	var second := shrines()[1]
+	await _run_to(_x(WARD_X + 3) + 10.0)
+	check(first.phase == EchoShrine.Phase.ENDING and second.phase == EchoShrine.Phase.AWAKE,
+			"the ward ended the first section and the next shrine woke")
+	var old: Echo = null
+	for echo in echoes():
+		if echo.shrine == first:
+			old = echo
+	if not check(old != null, "the first echo is still walking to the ward"):
+		return
+	var thread := director().get_node("Thread") as Line2D
+	var to_player := player().global_position + Vector2(0.0, EchoDirector.THREAD_HEIGHT)
+	check(thread.points.size() > 2 and thread.points[thread.points.size() - 1].distance_to(to_player) < 20.0,
+			"the thread still runs to the player while the last echo walks to its ward")
+	var dissolved: Array[Vector2] = []
+	var tracked := [old]
+	await run_until(func() -> bool:
+		if is_instance_valid(tracked[0]) and tracked[0].state == Echo.State.DISSOLVING and dissolved.is_empty():
+			dissolved.append(tracked[0].global_position)
+		return first.phase == EchoShrine.Phase.ENDED, 120, [&"move_right"])
+	check(first.phase == EchoShrine.Phase.ENDED, "the first echo finished while the next section records")
+	check(dissolved.size() == 1 and absf(dissolved[0].x - _x(WARD_X)) < 24.0, "it dissolved at its ward (%s)" % [dissolved])
+	check(deaths == 0 and echoes().size() == 1 and echoes()[0].shrine == second, "only the next echo is left")
+
+
 func test_checkpoint_can_end_the_echo() -> void:
 	await open(_map("delay=1.0 end_at_checkpoint=true"), "rules_checkpoint_end")
 	var shrine := _shrine()
@@ -135,7 +163,7 @@ func test_respawn_inside_wakes_at_the_checkpoint_after_grace() -> void:
 	await open(_map("delay=1.0 respawn_grace=0.75 grace=0.5"), "rules_inside")
 	var shrine := _shrine()
 	await _run_to(_x(INSIDE_X) + 200.0)
-	var death_spot := player().global_position
+	var last_spot := player().global_position
 	await _die_and_respawn()
 	var made := director()
 	var back := made.clock
@@ -165,7 +193,7 @@ func test_respawn_inside_wakes_at_the_checkpoint_after_grace() -> void:
 	check(shown_at - back == appear, "the echo forms %d ticks after the respawn (expected %d)" % [shown_at - back, appear])
 	check(first_spot.distance_to(at) < 1.0, "it forms at the checkpoint (%s, checkpoint %s)" % [first_spot, at])
 	check(deadly_at - shown_at == roundi(0.5 * Engine.physics_ticks_per_second), "it gets the normal grace after forming")
-	check(not ahead, "the echo never goes where the player has not been since the respawn (died at %s)" % death_spot)
+	check(not ahead, "the echo never goes where the player has not been since the respawn (died at %s)" % last_spot)
 	check(compared > 60 and worst_error < 0.001, "after the respawn it is exactly delay ticks behind (%d ticks, %.3f px)" % [compared, worst_error])
 
 
@@ -184,7 +212,7 @@ func test_respawn_after_the_ward_keeps_it_over() -> void:
 func test_teleport_is_not_replayed() -> void:
 	await open(_map("delay=1.0"), "rules_teleport")
 	await _run_to(_x(INSIDE_X) + 150.0)
-	var death_spot := player().global_position
+	var last_spot := player().global_position
 	await _die_and_respawn()
 	var made := director()
 	var back := made.clock
@@ -200,7 +228,7 @@ func test_teleport_is_not_replayed() -> void:
 				jumped = true
 			previous = echo.global_position
 			check(echo.tick >= back, "the echo shows a tick from before the respawn")
-	check(not jumped, "the echo never jumps from the death spot %s to the checkpoint" % death_spot)
+	check(not jumped, "the echo never jumps from the death spot %s to the checkpoint" % last_spot)
 
 
 func test_several_echoes_keep_their_own_delay() -> void:
@@ -251,6 +279,32 @@ func test_an_area_feels_the_echo_where_the_player_stood() -> void:
 	if felt.size() == 1:
 		check(felt[0].is_in_group(&"echo") and felt[0].is_in_group(&"enemies") and not felt[0].is_in_group(&"Enemies"),
 				"the echo is in the echo and enemies groups, not in Enemies")
+	plate.queue_free()
+
+
+func test_a_pressure_plate_is_held_by_the_echo() -> void:
+	await open(_map("delay=1.0"), "rules_plate")
+	var plate: SwitchPlate = load("res://nodes/environment/world/switch/SwitchPlate.tscn").instantiate()
+	plate.channel = "echo_plate"
+	plate.by_player = false
+	plate.cable = false
+	level.add_child(plate)
+	await _run_to(_x(20))
+	plate.global_position = Vector2(player().global_position.x, FLOOR_Y + 3.0)
+	var by_player := false
+	for i in 30:
+		await hold([], 1)
+		by_player = by_player or plate.is_on()
+	var held := 0
+	var away := 0.0
+	for i in 100:
+		await hold([&"move_right"], 1)
+		if plate.is_on():
+			held += 1
+			away = maxf(away, player().global_position.x - plate.global_position.x)
+	check(not by_player, "a plate that ignores the player stays up under the player")
+	check(held >= 25, "the echo holds the plate about as long as the player stood there (%d ticks)" % held)
+	check(away > 100.0, "the player is far away while the echo holds it (%.0f px)" % away)
 	plate.queue_free()
 
 

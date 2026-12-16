@@ -314,15 +314,14 @@ func _update_thread() -> void:
 	for echo in _echoes:
 		if echo.state != Echo.State.HIDDEN:
 			from = mini(from, echo.tick)
-			if echo.shrine.end_tick >= 0:
-				to = mini(to, echo.shrine.end_tick)
 	from = maxi(from, tape.oldest())
 	var points := PackedVector2Array()
 	var t := from
 	while t <= to:
-		points.append(tape.position_at(t) + Vector2(0.0, THREAD_HEIGHT))
+		if tape.has(t):
+			points.append(tape.position_at(t) + Vector2(0.0, THREAD_HEIGHT))
 		t += THREAD_STEP
-	if to >= from and (to - from) % THREAD_STEP != 0:
+	if to >= from and (to - from) % THREAD_STEP != 0 and tape.has(to):
 		points.append(tape.position_at(to) + Vector2(0.0, THREAD_HEIGHT))
 	_thread.points = points
 

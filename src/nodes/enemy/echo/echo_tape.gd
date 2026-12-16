@@ -6,6 +6,7 @@ extends RefCounted
 const MAX_LINE := 10
 const JUMP := 40.0
 const FLAG_CUT := 4
+const FLAG_GAP := 8
 
 var size: int
 var first_tick := 0
@@ -36,7 +37,8 @@ func clear() -> void:
 
 
 func has(tick: int) -> bool:
-	return last_tick >= 0 and tick >= first_tick and tick <= last_tick and last_tick - tick < size
+	return last_tick >= 0 and tick >= first_tick and tick <= last_tick and last_tick - tick < size \
+			and (_flags[tick % size] & FLAG_GAP) == 0
 
 
 func oldest() -> int:
@@ -48,7 +50,10 @@ func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown
 	var flags := (GhostRun.FLAG_FLIP if flip else 0) | (GhostRun.FLAG_VISIBLE if shown else 0)
 	if follows and _positions[last_tick % size].distance_to(pos) > JUMP:
 		flags |= FLAG_CUT
-	if not follows:
+	if last_tick >= 0 and tick > last_tick + 1 and tick - last_tick < size:
+		for skipped in range(last_tick + 1, tick):
+			_flags[skipped % size] = FLAG_GAP
+	elif not follows:
 		first_tick = tick
 	var i := tick % size
 	_positions[i] = pos
