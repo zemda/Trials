@@ -103,7 +103,7 @@ func _ready() -> void:
 	add_child(_glyph)
 	_len = 0 if extends_when_on else _max
 	_apply_length()
-	_nav_last = not extends_when_on
+	_nav_last = is_nav_solid()
 	_refresh_nav()
 	_player = GameManager.get_player()
 	if _player != null:
@@ -160,9 +160,14 @@ func cable_keep_out() -> Rect2:
 	return Rect2(to_global(rect.position), rect.size).grow(-1.0)
 
 
+## A gate is solid for navigation unless fully open, a bridge only while fully out.
+func is_nav_solid() -> bool:
+	return _len == _max if extends_when_on else _len > 0
+
+
 func nav_cells(tile_map: TileMapLayer) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	if extends_when_on or _len == 0:
+	if not is_nav_solid():
 		return out
 	for i in tiles:
 		for j in maxi(1, width):
@@ -279,11 +284,11 @@ func _urgent() -> bool:
 
 
 func _update_nav() -> void:
-	var blocked := not extends_when_on and _len > 0
-	if blocked != _nav_last:
-		_nav_last = blocked
+	var solid := is_nav_solid()
+	if solid != _nav_last:
+		_nav_last = solid
 		_refresh_nav()
 
 
 func _refresh_nav() -> void:
-	get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED | SceneTree.GROUP_CALL_UNIQUE, "pathfinder_managers", "refresh_blockers")
+	Pathfinder.refresh_world(self)

@@ -4,17 +4,23 @@ extends Node2D
 signal graph_ready(graph_key: String)
 
 const NO_CELL := Vector2i(-2147483648, -2147483648)
+const SETTLE_TICKS := 8
+const HOLD_LIMIT_TICKS := 20
+const CELL_INSET := 0.5
 
 var tile_map: TileMapLayer
 var debug_draw := true
 var build_in_background := true
 
 var update_usec := 0
+var update_count := 0
 
 var _tiles: TileSnapshot
 var _snapshot: TileSnapshot
 var _blocked := {}
 var _pending := {}
+var _first_change := 0
+var _last_change := 0
 var _stale := {}
 var _graphs := {}
 var _building := {}
@@ -31,17 +37,30 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var keys := _stale.keys()
-	if keys.is_empty():
-		set_physics_process(false)
+	if not _pending.is_empty() and _building.is_empty():
+		var now := Engine.get_physics_frames()
+		if now - _last_change >= SETTLE_TICKS or now - _first_change >= HOLD_LIMIT_TICKS:
+			_apply_pending()
+	if _stale.is_empty():
+		if _pending.is_empty():
+			set_physics_process(false)
 		return
-	keys.sort()
+	var key: String = _stale.keys()[0]
 	var cells: Array[Vector2i] = []
-	cells.assign(_stale[keys[0]].keys())
-	_stale.erase(keys[0])
-	var graph: PlatformGraph = _graphs[keys[0]]
+	cells.assign(_stale[key].keys())
+	cells.sort()
+	_stale.erase(key)
+	var graph: PlatformGraph = _graphs[key]
+	var count := graph.cluster_size(cells)
+	if count < cells.size():
+		var rest := {}
+		for cell in cells.slice(count):
+			rest[cell] = true
+		_stale[key] = rest
+		cells.resize(count)
 	graph.update(cells)
 	update_usec = graph.update_usec
+	update_count += 1
 
 
 func _process(_delta: float) -> void:
@@ -54,7 +73,6 @@ func _process(_delta: float) -> void:
 			_finish_graph(key, graph)
 	if _building.is_empty():
 		set_process(false)
-		_apply_pending()
 
 
 func _exit_tree() -> void:
@@ -107,6 +125,8 @@ func find_route(profile: MovementProfile, from: Vector2, to: Vector2, allow_part
 		route.status = NavRoute.Status.NOT_READY
 		return route
 
+	route.graph_version = graph.version
+	route.checked_version = graph.version
 	var start := _start_node(graph, profile, from)
 	if start < 0:
 		route.status = NavRoute.Status.NO_START
@@ -132,6 +152,39 @@ func find_route(profile: MovementProfile, from: Vector2, to: Vector2, allow_part
 	route.end_position = standing_position(profile, route.end_cell)
 	_fill_steps(route, graph, graph.find_edges(start, end))
 	return route
+
+
+## False once the graph changed under the route so that a step from from_step on is gone, or a partial route might now get further.
+func route_holds(route: NavRoute, from_step := 0) -> bool:
+	var graph := graph_for(route.profile)
+	if graph == null or route.checked_version == graph.version:
+		return true
+	if route.is_partial():
+		return false
+	for index in range(from_step, route.steps.size()):
+		var step := route.steps[index]
+		if step.type == NavStep.Type.WALK:
+			for k in range(1, step.cells.size()):
+				if not graph.has_edge(step.cells[k - 1], step.cells[k], PlatformGraph.Move.WALK):
+					return false
+		else:
+			var move := PlatformGraph.Move.JUMP if step.type == NavStep.Type.JUMP else PlatformGraph.Move.DROP
+			if not graph.has_edge(step.from_cell, step.to_cell, move, step.launch_velocity):
+				return false
+	if not graph.is_standable(route.end_cell):
+		return false
+	route.checked_version = graph.version
+	return true
+
+
+func graph_changed_since(route: NavRoute) -> bool:
+	var graph := graph_for(route.profile)
+	return graph != null and graph.version != route.graph_version
+
+
+func graph_version(profile: MovementProfile) -> int:
+	var graph := graph_for(profile)
+	return graph.version if graph != null else -1
 
 
 func goal_cell_for(profile: MovementProfile, to: Vector2) -> Vector2i:
@@ -285,11 +338,32 @@ func is_settled() -> bool:
 	return _pending.is_empty() and _stale.is_empty()
 
 
-## Re-reads the cells of every node in the nav_blockers group; each graph is then updated where they changed, one graph per tick.
+
+## Asks every pathfinder to re-read the nav_blockers group once at the end of this tick, however many nodes ask.
+static func refresh_world(asker: Node) -> void:
+	if asker.is_inside_tree():
+		asker.get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED | SceneTree.GROUP_CALL_UNIQUE,
+				"pathfinder_managers", "refresh_blockers")
+
+
+## The map cells a rectangle in global coordinates overlaps.
+static func cells_in_rect(map: TileMapLayer, rect: Rect2) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var inner := rect.grow(-CELL_INSET)
+	var first := map.local_to_map(map.to_local(inner.position))
+	var last := map.local_to_map(map.to_local(inner.end))
+	for y in range(mini(first.y, last.y), maxi(first.y, last.y) + 1):
+		for x in range(mini(first.x, last.x), maxi(first.x, last.x) + 1):
+			out.append(Vector2i(x, y))
+	return out
+
+
+## Re-reads nav_cells(tile_map) of every node in the nav_blockers group: solid cells that bodies cannot pass and can stand on. Changes wait until the world has been still for SETTLE_TICKS, then each graph is updated once per cluster of nearby cells, one update per tick.
 func refresh_blockers() -> void:
 	if _snapshot == null:
 		return
 	var wanted := _blocker_cells()
+	var was_empty := _pending.is_empty()
 	for cell in _blocked:
 		if not wanted.has(cell):
 			_pending[cell] = true
@@ -297,24 +371,29 @@ func refresh_blockers() -> void:
 		if not _blocked.has(cell):
 			_pending[cell] = true
 	_blocked = wanted
-	_apply_pending()
+	if _pending.is_empty():
+		return
+	var now := Engine.get_physics_frames()
+	if was_empty:
+		_first_change = now
+	_last_change = now
+	set_physics_process(true)
 
 
 func _apply_pending() -> void:
-	if _pending.is_empty() or not _building.is_empty():
-		return
+	var keys := _graphs.keys()
+	keys.sort()
 	for cell: Vector2i in _pending:
 		var kind := TileSnapshot.Kind.SOLID if _blocked.has(cell) else _tiles.kind_at(cell)
 		var index := _snapshot.index(cell)
 		if _snapshot.kinds[index] == kind:
 			continue
 		_snapshot.kinds[index] = kind
-		for key in _graphs:
+		for key in keys:
 			if not _stale.has(key):
 				_stale[key] = {}
 			_stale[key][cell] = true
 	_pending.clear()
-	set_physics_process(not _stale.is_empty())
 
 
 func _blocker_cells() -> Dictionary:
@@ -323,7 +402,7 @@ func _blocker_cells() -> Dictionary:
 		return cells
 	var world := tile_map.get_world_2d()
 	for node in get_tree().get_nodes_in_group("nav_blockers"):
-		if node.get_world_2d() != world:
+		if node.is_queued_for_deletion() or node.get_world_2d() != world:
 			continue
 		for cell in node.nav_cells(tile_map):
 			if _snapshot.contains(cell):

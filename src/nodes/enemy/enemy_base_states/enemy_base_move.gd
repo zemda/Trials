@@ -17,6 +17,7 @@ const LEAVE_GRACE_TICKS := 20
 var route: NavRoute
 var last_failure := ""
 var replan_count := 0
+var cut_count := 0
 
 var _step_index := 0
 var _launched := false
@@ -53,7 +54,8 @@ func move_to(destination: Vector2, allow_partial := false) -> bool:
 
 
 func update_destination(destination: Vector2, allow_partial := true) -> bool:
-	if route != null and allow_partial == _allow_partial and host._path_finder != null:
+	if route != null and allow_partial == _allow_partial and host._path_finder != null \
+			and not host._path_finder.graph_changed_since(route):
 		var goal: Vector2i = host._path_finder.goal_cell_for(host.get_movement_profile(), destination)
 		if goal == route.goal_cell:
 			_destination = destination
@@ -82,6 +84,9 @@ func follow_route(delta: float) -> void:
 	if route == null:
 		return
 	var on_floor: bool = host.is_on_floor()
+	if not _replan_requested and not route_holds():
+		cut_count += 1
+		_replan_requested = true
 	if _replan_requested and on_floor and not _launched:
 		if not _plan():
 			return
@@ -99,6 +104,11 @@ func follow_route(delta: float) -> void:
 		_step_index += 1
 		_replans_left = MAX_REPLANS
 		_reset_progress()
+
+
+## False once the world changed under the rest of the route.
+func route_holds() -> bool:
+	return route == null or host._path_finder == null or host._path_finder.route_holds(route, _step_index)
 
 
 func _plan() -> bool:

@@ -16,6 +16,7 @@ var profile: MovementProfile
 var snapshot: TileSnapshot
 var build_usec := 0
 var update_usec := 0
+var version := 0
 var template_count := 0
 var swept_count := 0
 
@@ -90,6 +91,17 @@ func is_standable(cell: Vector2i) -> bool:
 
 func is_walk_only(node: int) -> bool:
 	return node_support[node] != TileSnapshot.Kind.SOLID
+
+
+func has_edge(from_cell: Vector2i, to_cell: Vector2i, move: int, velocity := Vector2.ZERO) -> bool:
+	var from := node_at(from_cell)
+	var to := node_at(to_cell)
+	if from < 0 or to < 0:
+		return false
+	for edge in range(edge_first[from], edge_first[from + 1]):
+		if edge_to[edge] == to and edge_move[edge] == move and (move == Move.WALK or edge_velocity[edge] == velocity):
+			return true
+	return false
 
 
 func find_edges(start: int, goal: int) -> PackedInt32Array:
@@ -380,7 +392,17 @@ func update(changed: Array[Vector2i]) -> void:
 	for cell in changed:
 		_mark_sources(cell, affected)
 	_rebuild_edges(affected, old_count)
+	version += 1
 	update_usec = Time.get_ticks_usec() - started
+
+
+## How many of the sorted changed cells lie close enough to the first one to share most of the nodes an update redoes; the rest can be updated apart.
+func cluster_size(sorted: Array[Vector2i]) -> int:
+	var limit := sorted[0].x + (_influence.size.x >> 1)
+	var count := 1
+	while count < sorted.size() and sorted[count].x <= limit:
+		count += 1
+	return count
 
 
 func _refresh_node(grid: Vector2i, touched: Array[int], rows: Dictionary) -> void:

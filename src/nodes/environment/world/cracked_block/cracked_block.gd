@@ -20,6 +20,15 @@ func _init() -> void:
 	collision_mask = 0
 	add_to_group("storable")
 	add_to_group("cracked_blocks")
+	add_to_group("nav_blockers")
+
+
+func _enter_tree() -> void:
+	Pathfinder.refresh_world(self)
+
+
+func _exit_tree() -> void:
+	Pathfinder.refresh_world(self)
 
 
 func _ready() -> void:
@@ -34,9 +43,17 @@ func break_block() -> void:
 	if _broken:
 		return
 	_broken = true
+	Pathfinder.refresh_world(self)
 	_spawn_debris()
 	_shake_camera()
 	queue_free()
+
+
+func nav_cells(tile_map: TileMapLayer) -> Array[Vector2i]:
+	if _broken:
+		var none: Array[Vector2i] = []
+		return none
+	return Pathfinder.cells_in_rect(tile_map, Rect2(global_position - Vector2(SIZE, SIZE) * 0.5, Vector2(SIZE, SIZE)))
 
 
 func _spawn_debris() -> void:

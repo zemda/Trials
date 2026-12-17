@@ -29,6 +29,7 @@ var _windup_ticks := 0
 var _player_was_on_floor := true
 var _released := false
 var _release_side := 1
+var _graph_version := -1
 
 
 func _ready() -> void:
@@ -101,6 +102,8 @@ func _on_route_done() -> void:
 func _plan_due() -> bool:
 	if route == null and not _holding:
 		return _tick - _last_plan_tick >= URGENT_TICKS
+	if host._path_finder.graph_version(host.get_movement_profile()) != _graph_version:
+		return true
 	return _tick >= _next_plan_tick
 
 
@@ -110,6 +113,10 @@ func _replan(hound: Hound, player: Player) -> void:
 	_next_plan_tick = _tick + REPLAN_TICKS
 	var finder: Pathfinder = hound._path_finder
 	var profile := hound.get_movement_profile()
+	_graph_version = finder.graph_version(profile)
+	if not route_holds():
+		cut_count += 1
+		stop_navigation()
 	var spot := hound.predicted_player_spot()
 	var direct := finder.find_route(profile, hound.global_position, spot, true)
 	var reachable := direct.status == NavRoute.Status.OK

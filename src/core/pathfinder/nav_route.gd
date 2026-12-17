@@ -18,6 +18,8 @@ var start_position := Vector2.ZERO
 var goal_cell := Vector2i.ZERO
 var end_cell := Vector2i.ZERO
 var end_position := Vector2.ZERO
+var graph_version := -1
+var checked_version := -1
 
 
 func found() -> bool:
