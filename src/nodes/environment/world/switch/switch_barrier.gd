@@ -11,7 +11,8 @@ const LIP_H: Texture2D = preload("res://assets/sprites/switch/gate_lip.svg")
 const LIP_V: Texture2D = preload("res://assets/sprites/switch/gate_lip_v.svg")
 const HOUSING: Texture2D = preload("res://assets/sprites/switch/gate_housing.svg")
 const BODY_MASK := 2 | 8
-const GLYPH_OFFSETS: Array[Vector2] = [Vector2(6, -1), Vector2(-1, 6), Vector2(6, 13), Vector2(13, 6)]
+const GLYPH_OFFSETS: Array[Vector2] = [Vector2(5, -8), Vector2(-8, 5), Vector2(5, 18), Vector2(18, 5)]
+const HOUSING_OFFSETS: Array[Vector2] = [Vector2(0, -5), Vector2(-5, 0), Vector2(0, 21), Vector2(21, 0)]
 
 ## Channel name(s) that drive this barrier, comma separated.
 @export var channel: String = ""
@@ -46,6 +47,7 @@ var _collision: CollisionShape2D
 var _body := Sprite2D.new()
 var _lip := Sprite2D.new()
 var _glyph := Sprite2D.new()
+var _look: int = -1
 var _query := PhysicsShapeQueryParameters2D.new()
 var _query_shape := RectangleShape2D.new()
 
@@ -95,9 +97,9 @@ func _ready() -> void:
 	_lip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	add_child(_lip)
 	_add_housing()
-	_glyph.texture = SwitchLink.glyph(symbol, channel)
 	_glyph.centered = false
 	_glyph.position = GLYPH_OFFSETS[direction]
+	_glyph.z_index = 1
 	add_child(_glyph)
 	_len = 0 if extends_when_on else _max
 	_apply_length()
@@ -150,7 +152,12 @@ func restore() -> void:
 
 
 func cable_anchor() -> Vector2:
-	return to_global(Vector2(8, 8))
+	return to_global([Vector2(8, -8), Vector2(-8, 8), Vector2(8, 24), Vector2(24, 8)][direction])
+
+
+func cable_keep_out() -> Rect2:
+	var rect := _rect(_max)
+	return Rect2(to_global(rect.position), rect.size).grow(-1.0)
 
 
 func nav_cells(tile_map: TileMapLayer) -> Array[Vector2i]:
@@ -237,35 +244,38 @@ func _apply_length() -> void:
 
 
 func _add_housing() -> void:
-	if extends_when_on:
-		return
+	var offset: Vector2 = HOUSING_OFFSETS[direction]
 	for i in maxi(1, width):
 		var sprite := Sprite2D.new()
 		sprite.texture = HOUSING
+		sprite.rotation = [0.0, -PI / 2.0, PI, PI / 2.0][direction]
 		var a := i * 16 + 8.0
-		match direction:
-			Dir.DOWN:
-				sprite.position = Vector2(a, 0.5)
-			Dir.RIGHT:
-				sprite.position = Vector2(0.5, a)
-				sprite.rotation = -PI / 2.0
-			Dir.UP:
-				sprite.position = Vector2(a, 15.5)
-				sprite.rotation = PI
-			Dir.LEFT:
-				sprite.position = Vector2(15.5, a)
-				sprite.rotation = PI / 2.0
+		sprite.position = offset + (Vector2(a, 0) if direction % 2 == 0 else Vector2(0, a))
+		sprite.z_index = 1
 		add_child(sprite)
 
 
 func _paint(want: bool) -> void:
-	var colour := SwitchLink.accent(symbol, channel)
+	if _look != SwitchLink.version:
+		_look = SwitchLink.version
+		_glyph.texture = SwitchLink.glyph(self, symbol, channel)
+	var colour := SwitchLink.accent(self, symbol, channel)
 	var goal_len := _max if want == extends_when_on else 0
+	var lit := want
+	var urgent := want and _urgent()
 	if _len != goal_len:
-		var blink := (Engine.get_physics_frames() >> 3) % 2 == 0
-		_glyph.modulate = colour if blink else colour.darkened(0.6)
-	else:
-		_glyph.modulate = colour if want else colour.darkened(0.6)
+		lit = (Engine.get_physics_frames() >> 3) % 2 == 0
+	elif urgent:
+		lit = (Engine.get_physics_frames() >> 2) % 2 == 0
+	_glyph.modulate = colour if lit else Color.WHITE
+	_body.self_modulate.a = 0.45 if urgent and not lit else 1.0
+
+
+func _urgent() -> bool:
+	for source in _input.sources():
+		if source.has_method("is_urgent") and source.is_urgent():
+			return true
+	return false
 
 
 func _update_nav() -> void:

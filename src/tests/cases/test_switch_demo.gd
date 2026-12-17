@@ -32,11 +32,11 @@ func _begin(col: int) -> void:
 		GameManager.place_player_in_level(Vector2(col * 16 + 8, FLOOR_Y - 4.0), true)
 	var manager: PathfinderManager = level.get_node("Pathfinder")
 	for i in 3600:
-		var ready := true
+		var all_ready := true
 		for enemy in get_tree().get_nodes_in_group("Enemies"):
 			if enemy is Enemy and not manager.is_ready_for(enemy):
-				ready = false
-		if ready:
+				all_ready = false
+		if all_ready:
 			break
 		await get_tree().physics_frame
 	await physics_frames(10)
@@ -101,7 +101,7 @@ func _report(room: String, runs: Array) -> void:
 		metric("%s_run%d" % [room, i], runs[i])
 
 
-func _kennel() -> Dictionary:
+func _kennel(walk_through := true) -> Dictionary:
 	await _begin(-1)
 	var gate := _barrier(&"hound")
 	var plate: SwitchPlate = _trigger(&"hound")
@@ -119,6 +119,8 @@ func _kennel() -> Dictionary:
 	release(&"move_right")
 	result.opened = await _until(func() -> bool: return gate.is_open(), 600)
 	result.held_by_hound = plate.is_on() and absf(hound.global_position.x - plate.global_position.x) < 10.0
+	if not walk_through:
+		return result
 	await _walk_to(31 * 16 + 40.0, 240)
 	result.through = _x() > 31 * 16 + 16.0
 	result.deaths = deaths
@@ -136,6 +138,28 @@ func test_the_hound_holds_the_plate_while_the_player_waits_at_the_gate() -> void
 		check(result.held_by_hound, "run %d: it is the hound that holds the plate %s" % [run, result])
 		check(result.through and result.deaths == 0, "run %d: the player walks through alive %s" % [run, result])
 	_report("kennel", runs)
+
+
+func test_a_hound_recreated_on_respawn_lets_go_of_the_plate() -> void:
+	var result := await _kennel(false)
+	check(result.held_by_hound and result.opened >= 0, "the hound holds the plate open %s" % result)
+	var old := get_tree().get_first_node_in_group(Hound.GROUP).get_instance_id()
+	var plate: SwitchPlate = _trigger(&"hound")
+	var gate := _barrier(&"hound")
+	var kennel := Vector2(7 * 16 + 8, 32.0)
+	player().die()
+	var back := await _until(func() -> bool: return not is_instance_id_valid(old) and get_tree().get_first_node_in_group(Hound.GROUP) != null, 300)
+	check(back >= 0, "the hound is recreated")
+	var hound: Hound = get_tree().get_first_node_in_group(Hound.GROUP)
+	var flicker := 0
+	for i in 120:
+		await get_tree().physics_frame
+		if plate.is_on() or gate.is_open() or gate.is_moving():
+			flicker += 1
+	check(hound != null and hound.global_position.distance_to(kennel) < 48.0, "the new hound starts in the kennel, not on the plate")
+	check(flicker == 0 and not plate.is_on() and not gate.is_open(), "the plate lets go and the gate stays shut (%d ticks on)" % flicker)
+	metric("respawn", {"recreated_after": back, "flicker": flicker})
+	await _end()
 
 
 func test_the_kennel_does_not_solve_itself() -> void:

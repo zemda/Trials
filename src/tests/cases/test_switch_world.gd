@@ -186,7 +186,7 @@ func test_the_same_run_gives_the_same_ticks() -> void:
 	var first := await _open_tick()
 	var second := await _open_tick()
 	check(first == second, "identical runs agree (%d vs %d)" % [first, second])
-	check(first / 1000 > 0, "the gate did open")
+	check(first >= 1000, "the gate did open")
 
 
 func _usec_per_tick(ticks: int) -> float:

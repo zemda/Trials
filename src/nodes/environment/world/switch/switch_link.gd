@@ -4,16 +4,20 @@ extends RefCounted
 enum Logic { ANY, ALL }
 
 const PALETTE: Array[Color] = [
-	Color("4de3ff"), Color("ff9a3c"), Color("ff5fd0"), Color("9cff4d"), Color("ffe14d"), Color("9f7dff"),
+	Color("4de3ff"), Color("ff9a3c"), Color("a98bff"), Color("ffe14d"), Color("ff5fd0"), Color("9cff4d"),
 ]
 const GLYPHS: Array[Texture2D] = [
 	preload("res://assets/sprites/switch/glyph_0.svg"),
 	preload("res://assets/sprites/switch/glyph_1.svg"),
 	preload("res://assets/sprites/switch/glyph_2.svg"),
 	preload("res://assets/sprites/switch/glyph_3.svg"),
+	preload("res://assets/sprites/switch/glyph_4.svg"),
+	preload("res://assets/sprites/switch/glyph_5.svg"),
 ]
 
 static var version: int = 0
+static var _order: Dictionary = {}
+static var _order_version: int = -1
 
 
 static func bump() -> void:
@@ -61,14 +65,55 @@ static func evaluate(sources: Array, all: bool, invert: bool, use_snapshot: bool
 	return on != invert
 
 
-static func accent(symbol: int, channel: String) -> Color:
-	var index := symbol if symbol >= 0 else absi(channel.hash())
-	return PALETTE[index % PALETTE.size()]
+## A channel takes the symbol set on any of its switches; the others are numbered left to right by their leftmost switch, skipping taken looks, so neighbours never share one.
+static func index(node: Node, symbol: int, channel: String) -> int:
+	if symbol >= 0:
+		return symbol % GLYPHS.size()
+	var names := channels(channel)
+	if names.is_empty() or not node.is_inside_tree():
+		return 0
+	if _order_version != version:
+		_order_version = version
+		_order = _number(node.get_tree())
+	return _order.get(names[0], absi(names[0].hash()) % GLYPHS.size())
 
 
-static func glyph(symbol: int, channel: String) -> Texture2D:
-	var index := symbol if symbol >= 0 else absi(channel.hash())
-	return GLYPHS[floori(float(index) / PALETTE.size()) % GLYPHS.size()]
+static func accent(node: Node, symbol: int, channel: String) -> Color:
+	return PALETTE[index(node, symbol, channel)]
+
+
+static func glyph(node: Node, symbol: int, channel: String) -> Texture2D:
+	return GLYPHS[index(node, symbol, channel)]
+
+
+static func _number(tree: SceneTree) -> Dictionary:
+	var left := {}
+	var out := {}
+	for group in ["switch_triggers", "switch_driven"]:
+		for node in tree.get_nodes_in_group(group):
+			var names := channels(node.channel)
+			if names.is_empty():
+				continue
+			if node.symbol >= 0:
+				out[names[0]] = node.symbol % GLYPHS.size()
+			var x: float = node.global_position.x
+			if not left.has(names[0]) or x < left[names[0]]:
+				left[names[0]] = x
+	var keys := left.keys().filter(func(name: String) -> bool: return not out.has(name))
+	keys.sort_custom(func(a: String, b: String) -> bool: return left[a] < left[b] or (left[a] == left[b] and a < b))
+	var taken := out.values()
+	var next := 0
+	for name: String in keys:
+		for i in GLYPHS.size():
+			if not taken.has((next + i) % GLYPHS.size()):
+				next = (next + i) % GLYPHS.size()
+				break
+		out[name] = next
+		taken.append(next)
+		if taken.size() >= GLYPHS.size():
+			taken.clear()
+		next = (next + 1) % GLYPHS.size()
+	return out
 
 
 static func take_snapshot(tree: SceneTree) -> void:

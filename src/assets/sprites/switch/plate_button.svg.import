@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2y3e1arq80qc"
-path="res://.godot/imported/target_frame.svg-065a5e031b009f9d15f53727ec9d00c8.ctex"
+uid="uid://cgq0hatd5yr0i"
+path="res://.godot/imported/plate_button.svg-3c42bf3222572abcce900cb1612b2157.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/switch/target_frame.svg"
-dest_files=["res://.godot/imported/target_frame.svg-065a5e031b009f9d15f53727ec9d00c8.ctex"]
+source_file="res://assets/sprites/switch/plate_button.svg"
+dest_files=["res://.godot/imported/plate_button.svg-3c42bf3222572abcce900cb1612b2157.ctex"]
 
 [params]
 

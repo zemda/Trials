@@ -40,7 +40,7 @@ func _ready() -> void:
 	_input.channel = channel
 	_input.all = logic == 1
 	_input.invert = invert
-	_glyph.texture = SwitchLink.glyph(symbol, channel)
+	_glyph.texture = SwitchLink.glyph(self, symbol, channel)
 	_glyph.centered = true
 	add_child(_glyph)
 	_player = GameManager.get_player()
@@ -74,7 +74,7 @@ func cable_anchor() -> Vector2:
 
 
 func _apply(on: bool, force: bool) -> void:
-	_glyph.modulate = SwitchLink.accent(symbol, channel) if on else Color(1, 1, 1, 0.4)
+	_glyph.modulate = SwitchLink.accent(self, symbol, channel) if on else Color.WHITE
 	match mode:
 		Mode.ACTIVE:
 			if force or _last != int(on):

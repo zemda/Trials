@@ -5,10 +5,14 @@ signal changed(on: bool)
 
 enum Mode { TOGGLE, LATCH, TIMED }
 
-const FRAME: Texture2D = preload("res://assets/sprites/switch/target_frame.svg")
-const PIP: Texture2D = preload("res://assets/sprites/switch/pip.svg")
-const IDLE_GRAY := Color(0.55, 0.55, 0.55)
+const RING: Texture2D = preload("res://assets/sprites/switch/target_ring.svg")
+const STRUCK: Texture2D = preload("res://assets/sprites/switch/target_struck.svg")
+const RAYS: Texture2D = preload("res://assets/sprites/switch/target_rays.svg")
+const TIMER: Texture2D = preload("res://assets/sprites/switch/target_timer.svg")
+const TIMER_STEPS := 12
 const DEBOUNCE_TICKS := 15
+const STRUCK_TICKS := 8
+const URGENT_TICKS := 60
 
 ## Channel name(s) this target drives, comma separated.
 @export var channel: String = ""
@@ -35,11 +39,13 @@ var _snap: bool = false
 var _left: int = 0
 var _total: int = 1
 var _cool: int = 0
+var _struck: int = 0
 var _player: Player = null
-var _frame: Sprite2D
+var _ring: Sprite2D
 var _glyph: Sprite2D
-var _pips: Array[Sprite2D] = []
+var _halo: Sprite2D
 var _cables: SwitchCables
+var _look: int = -1
 
 
 func _init() -> void:
@@ -68,22 +74,21 @@ func _ready() -> void:
 	rect.size = Vector2(14, 14)
 	shape.shape = rect
 	add_child(shape)
-	_frame = Sprite2D.new()
-	_frame.texture = FRAME
-	_frame.position = Vector2.ZERO
-	add_child(_frame)
-	_glyph = Sprite2D.new()
-	_glyph.texture = SwitchLink.glyph(symbol, channel)
-	_glyph.position = Vector2(0, -1)
-	add_child(_glyph)
+	_halo = Sprite2D.new()
 	if mode == Mode.TIMED:
-		var count := clampi(roundi(duration), 3, 5)
-		for i in count:
-			var pip := Sprite2D.new()
-			pip.texture = PIP
-			pip.position = Vector2((i - (count - 1) * 0.5) * 3.0, 5)
-			_pips.append(pip)
-			add_child(pip)
+		_halo.texture = TIMER
+		_halo.hframes = TIMER_STEPS + 1
+	else:
+		_halo.texture = RAYS
+	_halo.z_index = 1
+	add_child(_halo)
+	_ring = Sprite2D.new()
+	_ring.texture = RING
+	_ring.z_index = 1
+	add_child(_ring)
+	_glyph = Sprite2D.new()
+	_glyph.z_index = 1
+	add_child(_glyph)
 	_player = GameManager.get_player()
 	if _player != null:
 		_player.player_death.connect(restore)
@@ -91,14 +96,19 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _look != SwitchLink.version:
+		_paint()
 	if _cool > 0:
 		_cool -= 1
+	if _struck > 0:
+		_struck -= 1
+		_paint_struck()
 	if _left > 0:
 		_left -= 1
 		if _left == 0:
 			_set_on(false)
 		else:
-			_paint_pips()
+			_paint_halo()
 	_cables.refresh(_on, cable)
 
 
@@ -121,6 +131,8 @@ func hit(source: StringName) -> bool:
 				return false
 		_:
 			return false
+	_struck = STRUCK_TICKS
+	_paint_struck()
 	match mode:
 		Mode.LATCH:
 			if not _on:
@@ -129,7 +141,7 @@ func hit(source: StringName) -> bool:
 			_left = _total
 			if not _on:
 				_set_on(true)
-			_paint_pips()
+			_paint_halo()
 		_:
 			if _cool > 0:
 				return true
@@ -153,6 +165,15 @@ func is_on() -> bool:
 	return _on
 
 
+## True in the last second of a timed target, so what it drives can warn.
+func is_urgent() -> bool:
+	return mode == Mode.TIMED and _on and _left <= URGENT_TICKS
+
+
+func cable_start() -> Vector2:
+	return global_position
+
+
 func snapshot_on() -> bool:
 	return _snap
 
@@ -164,6 +185,8 @@ func take_snapshot() -> void:
 func restore() -> void:
 	_left = 0
 	_cool = 0
+	_struck = 0
+	_paint_struck()
 	if _on != _snap:
 		_set_on(_snap)
 	else:
@@ -178,16 +201,24 @@ func _set_on(value: bool) -> void:
 
 
 func _paint() -> void:
-	var colour := SwitchLink.accent(symbol, channel)
-	_frame.modulate = colour if _on else IDLE_GRAY
-	_glyph.modulate = colour if _on else colour.darkened(0.6)
-	_paint_pips()
+	_look = SwitchLink.version
+	_glyph.texture = SwitchLink.glyph(self, symbol, channel)
+	_glyph.modulate = SwitchLink.accent(self, symbol, channel) if _on else Color.WHITE
+	_paint_halo()
 
 
-func _paint_pips() -> void:
-	if _pips.is_empty():
-		return
-	var colour := SwitchLink.accent(symbol, channel)
-	var lit := ceili(float(_left) / _total * _pips.size()) if _on else 0
-	for i in _pips.size():
-		_pips[i].modulate = colour if i < lit else Color(1, 1, 1, 0.25)
+func _paint_halo() -> void:
+	_halo.modulate = SwitchLink.accent(self, symbol, channel)
+	if mode == Mode.TIMED:
+		_halo.frame = ceili(float(_left) / _total * TIMER_STEPS) if _on else 0
+		_cables.paint(_on, float(_left) / _total if _left > 0 else 1.0)
+	else:
+		_halo.visible = _on
+
+
+func _paint_struck() -> void:
+	_ring.texture = STRUCK if _struck > 0 else RING
+	var jolt := Vector2(1, 0) if _struck > STRUCK_TICKS / 2.0 else Vector2.ZERO
+	_ring.position = jolt
+	_glyph.position = jolt
+	_glyph.self_modulate = Color.BLACK if _struck > 0 else Color.WHITE

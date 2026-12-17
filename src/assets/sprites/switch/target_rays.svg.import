@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://44vy644vc4id"
-path="res://.godot/imported/plate_base.svg-aaabe8943612a891ffef4fc6330a947d.ctex"
+uid="uid://cyveutj0162kg"
+path="res://.godot/imported/target_rays.svg-74051c08c3a4f3664db9dbc1ce8e28ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/switch/plate_base.svg"
-dest_files=["res://.godot/imported/plate_base.svg-aaabe8943612a891ffef4fc6330a947d.ctex"]
+source_file="res://assets/sprites/switch/target_rays.svg"
+dest_files=["res://.godot/imported/target_rays.svg-74051c08c3a4f3664db9dbc1ce8e28ca.ctex"]
 
 [params]
 

@@ -3,11 +3,11 @@ extends Node2D
 
 signal changed(on: bool)
 
-const BASE: Texture2D = preload("res://assets/sprites/switch/plate_base.svg")
-const TOP: Texture2D = preload("res://assets/sprites/switch/plate_top.svg")
+const HOUSING: Texture2D = preload("res://assets/sprites/switch/plate_housing.svg")
+const BUTTON: Texture2D = preload("res://assets/sprites/switch/plate_button.svg")
+const BUTTON_DOWN: Texture2D = preload("res://assets/sprites/switch/plate_button_down.svg")
 const SENSOR := Vector2(12.0, 5.0)
 const SENSOR_OFFSET := Vector2(0.0, -1.5)
-const IDLE_GRAY := Color(0.55, 0.55, 0.55)
 
 ## Channel name(s) this plate drives, comma separated.
 @export var channel: String = ""
@@ -29,9 +29,10 @@ var _snap: bool = false
 var _player: Player = null
 var _shape := RectangleShape2D.new()
 var _query := PhysicsShapeQueryParameters2D.new()
-var _top: Sprite2D
+var _button: Sprite2D
 var _glyph: Sprite2D
 var _cables: SwitchCables
+var _look: int = -1
 
 
 func _init() -> void:
@@ -54,19 +55,19 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	_cables = SwitchCables.new(self)
-	var base := Sprite2D.new()
-	base.texture = BASE
-	base.centered = false
-	base.position = Vector2(-8, -3)
-	add_child(base)
-	_top = Sprite2D.new()
-	_top.texture = TOP
-	_top.centered = false
-	add_child(_top)
+	var housing := Sprite2D.new()
+	housing.texture = HOUSING
+	housing.centered = false
+	housing.position = Vector2(-8, 0)
+	housing.z_index = 1
+	add_child(housing)
+	_button = Sprite2D.new()
+	_button.centered = false
+	add_child(_button)
 	_glyph = Sprite2D.new()
-	_glyph.texture = SwitchLink.glyph(symbol, channel)
 	_glyph.centered = false
-	_glyph.position = Vector2(-2, -12)
+	_glyph.position = Vector2(-3, 2)
+	_glyph.z_index = 1
 	add_child(_glyph)
 	_player = GameManager.get_player()
 	if _player != null:
@@ -75,6 +76,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _look != SwitchLink.version:
+		_paint()
 	var pressed := _is_pressed()
 	if latch:
 		pressed = pressed or _on
@@ -120,8 +123,13 @@ func _set_on(value: bool) -> void:
 	changed.emit(_on)
 
 
+func cable_start() -> Vector2:
+	return global_position + Vector2(0, 8)
+
+
 func _paint() -> void:
-	var colour := SwitchLink.accent(symbol, channel)
-	_top.position = Vector2(-6, -3 if not _on else -1)
-	_top.modulate = colour if _on else IDLE_GRAY
-	_glyph.modulate = colour if _on else colour.darkened(0.6)
+	_look = SwitchLink.version
+	_glyph.texture = SwitchLink.glyph(self, symbol, channel)
+	_glyph.modulate = SwitchLink.accent(self, symbol, channel) if _on else Color.WHITE
+	_button.texture = BUTTON_DOWN if _on else BUTTON
+	_button.position = Vector2(-6, -1 if _on else -4)
