@@ -75,7 +75,7 @@ func target_point(target: Player) -> Vector2:
 
 
 func can_see(target: Player) -> bool:
-	var query := PhysicsRayQueryParameters2D.create(global_position, target_point(target), 1)
+	var query := PhysicsRayQueryParameters2D.create(global_position, target_point(target), 1, SwitchTarget.see_through_bodies(get_tree()))
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 

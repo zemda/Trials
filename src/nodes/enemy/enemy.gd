@@ -73,6 +73,7 @@ var _shot_gravity: float = 0.0
 var _shot_arc: float = 0.0
 var _next_plan_frame: int = 0
 var _body_query := PhysicsShapeQueryParameters2D.new()
+var _sight_version: int = -1
 
 
 func _ready() -> void:
@@ -131,6 +132,11 @@ func update_raycasts() -> void:
 		_player_raycast.target_position = target_pos * 25 * 16
 		_wall_raycast.target_position = target_pos * 25 * 16
 	
+	if _sight_version != SwitchLink.version:
+		_sight_version = SwitchLink.version
+		_wall_raycast.clear_exceptions()
+		for body in SwitchTarget.see_through_bodies(get_tree()):
+			_wall_raycast.add_exception_rid(body)
 	_player_raycast.force_raycast_update()
 	_wall_raycast.force_raycast_update()
 	
@@ -247,7 +253,7 @@ func plan_shot() -> Dictionary:
 		if ticks > ShotPlanner.MAX_TICKS:
 			continue
 		var launch_velocity := Projectile.launch_velocity(global_position, target, arc_, _shot_gravity, tick)
-		var points := ShotPlanner.path(space, _shot_shape, _shot_mask, global_position, launch_velocity, ticks, _shot_gravity, tick)
+		var points := ShotPlanner.path(space, _shot_shape, _shot_mask, global_position, launch_velocity, ticks, _shot_gravity, tick, -1, SwitchTarget.see_through_bodies(get_tree()))
 		if ShotPlanner.arrives(points, ticks, target):
 			return {"target": target, "arc": arc_}
 	return {}

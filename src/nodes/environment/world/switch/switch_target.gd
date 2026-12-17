@@ -20,10 +20,15 @@ const DEBOUNCE_TICKS := 15
 @export var by_blast: bool = true
 @export var by_hook: bool = true
 @export var by_stalactite: bool = true
+## Enemies see and aim through it, so their shots and dashes can be lured into it; off, they treat it as a wall.
+@export var see_through: bool = true
 ## Colour and glyph index, -1 derives them from the channel.
 @export var symbol: int = -1
 ## Draw the cable to the things it drives.
 @export var cable: bool = true
+
+static var _clear: Array[RID] = []
+static var _clear_version := -1
 
 var _on: bool = false
 var _snap: bool = false
@@ -131,6 +136,17 @@ func hit(source: StringName) -> bool:
 			_cool = DEBOUNCE_TICKS
 			_set_on(not _on)
 	return true
+
+
+## Bodies of the targets that enemy sight and shot planning look through.
+static func see_through_bodies(tree: SceneTree) -> Array[RID]:
+	if _clear_version != SwitchLink.version:
+		_clear_version = SwitchLink.version
+		_clear.clear()
+		for target in tree.get_nodes_in_group("switch_targets"):
+			if target.see_through:
+				_clear.append(target.get_rid())
+	return _clear
 
 
 func is_on() -> bool:

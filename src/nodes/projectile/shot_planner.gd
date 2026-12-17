@@ -22,10 +22,11 @@ static func arcs(base: float, fixed: bool) -> Array[float]:
 
 
 ## Positions after every tick of the projectile's own integration; the last one is the contact point if the shot hits the world.
-static func path(space: PhysicsDirectSpaceState2D, shape: Shape2D, mask: int, from: Vector2, velocity: Vector2, ticks: int, gravity: float, tick: float, frame0: int = -1) -> PackedVector2Array:
+static func path(space: PhysicsDirectSpaceState2D, shape: Shape2D, mask: int, from: Vector2, velocity: Vector2, ticks: int, gravity: float, tick: float, frame0: int = -1, exclude: Array[RID] = []) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	_query.shape_rid = shape.get_rid()
 	_query.collision_mask = mask
+	_query.exclude = exclude
 	var position := from
 	if frame0 < 0:
 		frame0 = Engine.get_physics_frames()
