@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/hook_crate/hook_crate.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/hook_crate/hook_crate.svg" id="2_crate"]
+[ext_resource type="Texture2D" uid="uid://bp3o14rvrtls8" path="res://assets/sprites/world/hook_point/hook_point_lock.svg" id="3_lock"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(32, 32)
+
+[node name="HookCrate" type="CharacterBody2D"]
+collision_layer = 9
+collision_mask = 1035
+floor_constant_speed = true
+platform_on_leave = 2
+platform_floor_layers = 1025
+script = ExtResource("1_script")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_crate")
+
+[node name="Lock" type="Node2D" parent="."]
+visible = false
+z_index = 2
+
+[node name="TopLeft" type="Sprite2D" parent="Lock"]
+texture = ExtResource("3_lock")
+centered = false
+
+[node name="TopRight" type="Sprite2D" parent="Lock"]
+texture = ExtResource("3_lock")
+centered = false
+flip_h = true
+
+[node name="BottomLeft" type="Sprite2D" parent="Lock"]
+texture = ExtResource("3_lock")
+centered = false
+flip_v = true
+
+[node name="BottomRight" type="Sprite2D" parent="Lock"]
+texture = ExtResource("3_lock")
+centered = false
+flip_h = true
+flip_v = true

@@ -12,4 +12,4 @@ func _transition() -> int:
 
 
 func _exit() -> void:
-	host.cleanup_current_hook()
+	host.let_go()

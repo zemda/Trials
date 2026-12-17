@@ -7,6 +7,7 @@ const SKIPPED_AREAS := 4
 
 var _reach := 0.0
 var _target: HookPoint = null
+var _other: Node2D = null
 
 @onready var _hook: Node2D = get_parent()
 
@@ -31,6 +32,7 @@ func _physics_process(_delta: float) -> void:
 		aim_from(_hook.global_position, player.get_global_mouse_position())
 	elif not is_flying():
 		_aim_at(null, HookPoint.Aim.NONE)
+		_light(null)
 
 
 ## A shot in the air keeps the point it was aimed at lit until it lands.
@@ -50,8 +52,10 @@ func aim_from(from: Vector2, target: Vector2) -> void:
 	var hit := predict(from, target)
 	if not hit.is_empty() and hit.collider.is_in_group("Hookable"):
 		_aim_at(hit.collider as HookPoint, HookPoint.Aim.LOCKED, hit.position)
+		_light(hit.collider if not hit.collider is HookPoint and hit.collider.has_method("set_aim") else null)
 	else:
 		_aim_at(_aimed_point(from, target), HookPoint.Aim.UNREACHABLE)
+		_light(null)
 
 
 ## The first thing a shot from `from` toward `target` meets, found the way the anchor's flight finds it.
@@ -90,3 +94,12 @@ func _aim_at(point: HookPoint, state: HookPoint.Aim, spot := Vector2.ZERO) -> vo
 	_target = point
 	if point != null:
 		point.set_aim(state, spot)
+
+
+## Lights a hookable thing that is not a hook point, such as a crate.
+func _light(node: Node2D) -> void:
+	if is_instance_valid(_other) and _other != node:
+		_other.set_aim(HookPoint.Aim.NONE)
+	_other = node
+	if node != null:
+		node.set_aim(HookPoint.Aim.LOCKED)

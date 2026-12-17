@@ -179,6 +179,8 @@ func _attached() -> PackedVector2Array:
 	var path := PackedVector2Array([Vector2.ZERO])
 	for i in range(1, world.size()):
 		path.append(_shown(world[i]))
+	if is_instance_valid(_anchor) and _anchor_before_tick != _anchor.global_position:
+		path[-1] += _anchor_before_tick.lerp(_anchor.global_position, _fraction) - _anchor.global_position
 	var along := (path[-1] - path[-2]).normalized()
 	if _flight_direction == Vector2.ZERO:
 		_flight_direction = along

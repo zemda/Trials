@@ -3,6 +3,7 @@ extends Area2D
 signal hit_hookable(position, collider)
 signal failed
 signal missed(position: Vector2, normal: Vector2)
+signal carried(motion: Vector2)
 
 const MAX_DISTANCE := 500.0
 const LOOKAHEAD := 10.0
@@ -15,6 +16,9 @@ var _distance_traveled := 0.0
 var _target_position := Vector2.ZERO
 var _is_hooked := false
 var _is_fading := false
+var _carrier: Node2D = null
+var _carrier_at := Vector2.ZERO
+var _carrier_offset := Vector2.ZERO
 
 
 ## How far from its start a shot can still hit something.
@@ -50,7 +54,10 @@ func get_direction() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
-	if _is_hooked or _is_fading:
+	if _is_hooked:
+		_follow_carrier()
+		return
+	if _is_fading:
 		return
 
 	var previous_position := global_position
@@ -74,14 +81,32 @@ func _physics_process(delta: float) -> void:
 
 	if result:
 		global_position = result.position
-		set_physics_process(false)
 		if result.collider.is_in_group("Hookable"):
 			_is_hooked = true
+			if result.collider is Node2D:
+				_carrier = result.collider
+				_carrier_at = _carrier.global_position
+				_carrier_offset = global_position - _carrier_at
 			hit_hookable.emit(result.position, result.collider)
 		else:
+			set_physics_process(false)
 			if result.collider.is_in_group("switch_targets"):
 				result.collider.hit(&"hook")
 			_on_failed(result.normal)
+
+
+## Moves with whatever it bit, once per tick, before the player moves.
+func _follow_carrier() -> void:
+	if not is_instance_valid(_carrier):
+		return
+	var now := _carrier.global_position
+	if now == _carrier_at:
+		carried.emit(Vector2.ZERO)
+		return
+	_carrier_at = now
+	var before := global_position
+	global_position = now + _carrier_offset
+	carried.emit(global_position - before)
 
 
 func _on_failed(normal := Vector2.ZERO) -> void:

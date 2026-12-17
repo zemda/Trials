@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/rail_hook/rail_hook.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://co8xhttk2y34t" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="2_point"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/rail_hook/rail_hook_body.svg" id="3_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/rail_hook/rail_hook_wheel.svg" id="4_wheel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 10)
+
+[node name="RailHook" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Carriage" type="AnimatableBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape2D" parent="Carriage"]
+position = Vector2(0, 9)
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_body")
+one_way_collision = true
+
+[node name="Body" type="Sprite2D" parent="Carriage"]
+texture = ExtResource("3_body")
+centered = false
+offset = Vector2(-16, -6)
+
+[node name="WheelLeft" type="Sprite2D" parent="Carriage"]
+position = Vector2(-9, -6)
+texture = ExtResource("4_wheel")
+hframes = 2
+
+[node name="WheelRight" type="Sprite2D" parent="Carriage"]
+position = Vector2(9, -6)
+texture = ExtResource("4_wheel")
+hframes = 2
+
+[node name="HookPoint" parent="Carriage" instance=ExtResource("2_point")]
+position = Vector2(-14, 14)
+is_one_time_use = false
+x_scale = 2

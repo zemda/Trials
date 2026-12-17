@@ -11,6 +11,10 @@ const MAX_BEND_CHANGES_PER_FRAME := 8
 const MAX_CHAIN_LENGTH := 6
 ## Hits closer than this to a ray end are the ray's own surface, not an obstruction.
 const HOOK_SURFACE_REACH := 12.0
+## Ticks off the floor after which a pull from the ground becomes a hang from the pulled thing.
+const PULL_FLOOR_GRACE := 6
+## Share of the sideways swing kept each tick on a ride hook, so the rider hangs under it instead of circling it.
+const RIDE_SWING_KEEP := 0.8
 
 var _bends: Array[Vector2] = []
 var _bend_windings: Array[int] = []
@@ -24,6 +28,11 @@ var _current_anchor = null
 var _rope_points: Array = []
 var _origin_before_tick := Vector2.ZERO
 var _swing_kick_blocked := false
+var _carry_velocity := Vector2.ZERO
+var _holder: Node2D = null
+var _pulling := false
+var _off_floor_ticks := 0
+var _riding := false
 
 
 func _ready() -> void:
@@ -162,6 +171,12 @@ func apply_grapple_physics(delta: float) -> void:
 	if not is_instance_valid(_current_anchor):
 		cleanup_current_hook()
 		return
+	if _pulling:
+		_off_floor_ticks = 0 if _parent.is_on_floor() else _off_floor_ticks + 1
+		_pulling = _off_floor_ticks <= PULL_FLOOR_GRACE
+		if _pulling:
+			_stand_and_pull(delta)
+			return
 	var to_center = _anchor - _parent.global_position
 	var distance = to_center.length()
 	if distance < 1:
@@ -171,11 +186,13 @@ func apply_grapple_physics(delta: float) -> void:
 	var dir = to_center / distance
 	var radial_vel = _parent.velocity.dot(dir)
 	var tangential_vel = _parent.velocity - dir * radial_vel
+	if _riding:
+		tangential_vel *= RIDE_SWING_KEEP
 
 	var kicked := false
 	if tangential_vel != Vector2.ZERO:
 		_swing_kick_blocked = false
-	elif not _swing_kick_blocked:
+	elif not _swing_kick_blocked and not _riding:
 		tangential_vel = Vector2(dir.x, -dir.y) * INITIAL_SWING_SPEED
 		kicked = true
 	var input_axis = Input.get_axis("move_left", "move_right")
@@ -191,6 +208,42 @@ func apply_grapple_physics(delta: float) -> void:
 	if kicked:
 		# A kick that terrain stops would repeat every tick; let the pull alone move the player instead.
 		_swing_kick_blocked = _parent.global_position.distance_to(position_before) < INITIAL_SWING_SPEED * delta * 0.1
+
+
+func _stand_and_pull(delta: float) -> void:
+	_parent.velocity.x = move_toward(_parent.velocity.x, 0.0, _parent.movement_data.friction * delta)
+	_parent.velocity += _parent.get_gravity() * delta * _parent.movement_data.gravity_scale
+	var side := signf(_hook_position.x - _parent.global_position.x)
+	if side != 0.0:
+		_parent.update_sprite_flip(side)
+	_parent.move_and_slide()
+
+
+## True while the player stands and reels in what the hook bit, instead of being pulled to it.
+func is_pulling() -> bool:
+	return hooked and _pulling
+
+
+## Where the rope leaves what the hook bit: the first corner it wraps, or the hand.
+func pull_point() -> Vector2:
+	return _bends[0] if not _bends.is_empty() else global_position
+
+
+func _on_anchor_carried(motion: Vector2) -> void:
+	if motion == Vector2.ZERO or not hooked or _pulling:
+		_carry_velocity = Vector2.ZERO
+		return
+	var hit := _parent.move_and_collide(motion)
+	if hit:
+		_parent.move_and_collide(hit.get_remainder().slide(hit.get_normal()))
+	_carry_velocity = motion * Engine.physics_ticks_per_second
+
+
+## A release by the player keeps the speed of a moving point it rode.
+func let_go() -> void:
+	if hooked and not _parent.is_dead:
+		_parent.velocity += _carry_velocity
+	cleanup_current_hook()
 
 
 func create_hook(start_pos: Vector2, target_pos: Vector2) -> void:	
@@ -212,17 +265,24 @@ func create_hook(start_pos: Vector2, target_pos: Vector2) -> void:
 	_current_anchor.hit_hookable.connect(_on_hit_hookable)
 	_current_anchor.failed.connect(_on_hook_failed)
 	_current_anchor.missed.connect(_line.missed)
+	_current_anchor.carried.connect(_on_anchor_carried)
 	
 	_current_anchor.shoot(start_pos, final_target_pos)
 	_line.shot(_current_anchor, _current_anchor.get_direction())
 
 
-func _on_hit_hookable(_position: Vector2, _collider: Node2D) -> void:
+func _on_hit_hookable(_position: Vector2, collider: Node2D) -> void:
 	hooked = true
 	_line.attached()
 	_hook_offset = _surface_offset(_current_anchor.global_position)
 	_hook_position = _current_anchor.global_position + _hook_offset
 	_anchor = _hook_position
+	_riding = collider != null and collider.is_in_group("ride_hook")
+	if collider != null and collider.has_method("hook_attached"):
+		_holder = collider
+		_pulling = collider.is_in_group("hook_pullable") and _parent.is_on_floor()
+		_off_floor_ticks = 0
+		_holder.hook_attached(self)
 
 
 # The anchor can stop a few px inside the surface; the first surface met from the player is where the rope really ends.
@@ -252,9 +312,18 @@ func cleanup_current_hook() -> void:
 				_current_anchor.failed.disconnect(_on_hook_failed)
 			if _current_anchor.missed.is_connected(_line.missed):
 				_current_anchor.missed.disconnect(_line.missed)
+			if _current_anchor.carried.is_connected(_on_anchor_carried):
+				_current_anchor.carried.disconnect(_on_anchor_carried)
 			
 			_current_anchor.queue_free()
 		
+	var holder := _holder
+	_holder = null
+	_pulling = false
+	_riding = false
+	_carry_velocity = Vector2.ZERO
+	if is_instance_valid(holder):
+		holder.hook_released(self)
 	_current_anchor = null
 	_rope_points.clear()
 	_bends.clear()
