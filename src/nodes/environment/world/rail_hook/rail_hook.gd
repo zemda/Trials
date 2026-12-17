@@ -12,6 +12,7 @@ const RAIL_CORE_WIDTH := 2.0
 const RIDE_ACCEL := 360.0
 const WHEEL_STEP := 5.0
 const IDLE_TINT := Color(0.55, 0.55, 0.55)
+const CARRIAGE_HALF := 16.0
 
 ## Corners of the rail relative to this node; the carriage starts on the first one.
 @export var points: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2(160.0, 0.0)])
@@ -33,6 +34,10 @@ const IDLE_TINT := Color(0.55, 0.55, 0.55)
 		active = value
 		if is_node_ready():
 			_tint()
+## Switch channel(s) that run it, comma separated; empty leaves it to `active`.
+@export var channel: String = ""
+## Colour and glyph index of its channel, -1 derives them from the channel.
+@export var symbol: int = -1
 
 var _route := PackedVector2Array()
 var _lengths := PackedFloat64Array()
@@ -42,8 +47,10 @@ var _distance := 0.0
 var _ride_speed := 0.0
 var _anchors: Array[Area2D] = []
 var _player: Player = null
+var _input: SwitchInput = null
 
 @onready var _carriage: AnimatableBody2D = $Carriage
+@onready var _underside: CollisionShape2D = $Carriage/Shape
 @onready var _point: HookPoint = $Carriage/HookPoint
 @onready var _body: Sprite2D = $Carriage/Body
 @onready var _wheels: Array[Sprite2D] = [$Carriage/WheelLeft, $Carriage/WheelRight]
@@ -60,12 +67,20 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	if _player != null:
 		_player.player_death.connect(reset)
+	if channel != "":
+		_input = SwitchInput.new(self)
+		_input.channel = channel
+		add_to_group("switch_driven")
+		SwitchLink.bump()
+		active = _input.wanted()
 	reset()
 	_tint()
 	queue_redraw()
 
 
 func _exit_tree() -> void:
+	if _input != null:
+		SwitchLink.bump()
 	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(reset):
 		_player.player_death.disconnect(reset)
 
@@ -74,10 +89,19 @@ func set_active(value: bool) -> void:
 	active = value
 
 
+func take_snapshot() -> void:
+	pass
+
+
+func cable_anchor() -> Vector2:
+	return to_global(_route[0])
+
+
 func reset() -> void:
 	_tick = 0
 	_ride_speed = 0.0
 	_anchors.clear()
+	_underside.disabled = true
 	_distance = distance_at(0) if mode == Mode.CYCLE else 0.0
 	_place()
 	_carriage.reset_physics_interpolation()
@@ -132,6 +156,11 @@ func point_at(distance: float) -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	if _input != null and _input.wanted() != active:
+		active = not active
+	var ridden := is_ridden()
+	if _underside.disabled == ridden:
+		_underside.disabled = not ridden
 	if _player == null or _player.is_dead or not active:
 		return
 	if mode == Mode.RIDE:
@@ -194,7 +223,18 @@ func _draw() -> void:
 	var corners := _route.duplicate()
 	if not loop:
 		corners = corners.slice(1, corners.size() - 1)
-		for end in [_route[0], _route[-1]]:
-			draw_texture(STOP_TEXTURE, (end - STOP_TEXTURE.get_size() / 2.0).round())
+		for end in [[_route[0], _route[1]], [_route[-1], _route[-2]]]:
+			_draw_stop(end[0], end[1])
 	for corner in corners:
 		draw_texture(JOINT_TEXTURE, (corner - JOINT_TEXTURE.get_size() / 2.0).round())
+
+
+## A bumper just past where the carriage turns, so the carriage never hides it.
+func _draw_stop(end: Vector2, inner: Vector2) -> void:
+	var out := (end - inner).normalized() if end != inner else Vector2.RIGHT
+	var stop := (end + out * (CARRIAGE_HALF + STOP_TEXTURE.get_width() / 2.0)).round()
+	draw_line(end, stop, RAIL_EDGE, RAIL_WIDTH)
+	draw_line(end, stop, RAIL_CORE, RAIL_CORE_WIDTH)
+	draw_set_transform(stop, out.angle())
+	draw_texture(STOP_TEXTURE, -(STOP_TEXTURE.get_size() / 2.0).round())
+	draw_set_transform(Vector2.ZERO)

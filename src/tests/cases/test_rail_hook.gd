@@ -6,8 +6,8 @@ const FEET_Y := 189.0
 const SPAN := 240.0
 const SPEED := 120.0
 ## Recorded at 60 fps: hook tick; carriage and hand offset 30 and 60 ticks after the bite; launch velocity; flight in 30 ticks; carriage 100 ticks later.
-const PINNED_RIDE := [9, Vector2(46.5, 0.0), Vector2(-12.47461, 70.85059), Vector2(146.1001, 0.0), Vector2(3.154297, 29.06641),
-		Vector2(199.1894, 0.0), Vector2(65.76123, 106.8584), Vector2(82.6665, 0.0)]
+const PINNED_RIDE := [9, Vector2(46.5, 0.0), Vector2(-12.47461, 70.85059), Vector2(146.1001, 0.0), Vector2(0.67041, 46.06641),
+		Vector2(201.5642, 0.0), Vector2(66.36523, 89.85742), Vector2(82.6665, 0.0)]
 const COST_COUNT := 10
 const COST_TICKS := 120
 
@@ -49,7 +49,8 @@ func test_riding_keeps_the_rope_on_the_strap_for_several_cycles() -> void:
 	var worst_end := 0.0
 	var bends := 0
 	var hands: Array[Vector2] = []
-	for tick in 60 + cycle * 3:
+	var settle := 0.0
+	for tick in 60 + cycle * 4:
 		await get_tree().physics_frame
 		worst_anchor = maxf(worst_anchor, anchor_offset(rail).distance_to(bite))
 		var points: PackedVector2Array = hook.get_rope_points()
@@ -57,6 +58,9 @@ func test_riding_keeps_the_rope_on_the_strap_for_several_cycles() -> void:
 		bends = maxi(bends, hook.get_bend_count())
 		if tick >= 60:
 			hands.append(hand_offset(rail))
+	for i in cycle:
+		settle = maxf(settle, hands[i].distance_to(hands[i + cycle]))
+	hands = hands.slice(cycle)
 	var drift := 0.0
 	var spread := 0.0
 	for i in hands.size():
@@ -65,13 +69,15 @@ func test_riding_keeps_the_rope_on_the_strap_for_several_cycles() -> void:
 			drift = maxf(drift, hands[i].distance_to(hands[i - cycle]))
 	metric("anchor_off_strap_px", snappedf(worst_anchor, 0.0001))
 	metric("rope_end_off_anchor_px", snappedf(worst_end, 0.0001))
-	metric("hand_drift_per_cycle_px", snappedf(drift, 0.001))
+	metric("hand_settle_in_first_cycle_px", snappedf(settle, 0.001))
+	metric("hand_drift_per_cycle_px", snappedf(drift, 0.0001))
 	metric("hand_spread_px", snappedf(spread, 0.001))
 	check(hook.is_hooked(), "the hook let go during the ride")
 	check(worst_anchor < 0.001, "the anchor left the strap by %.4f px" % worst_anchor)
 	check(worst_end < 0.001, "the rope end left the anchor by %.4f px" % worst_end)
 	check(bends == 0, "the rope wrapped in open air (%d bends)" % bends)
-	check(drift < 0.25, "the hand drifts %.3f px from one cycle to the next" % drift)
+	check(settle < 1.0, "the rider takes more than a cycle to settle (%.3f px)" % settle)
+	check(drift < 0.01, "the hand drifts %.4f px from one cycle to the next" % drift)
 	check(spread < 1.0, "the rider swings %.3f px under the carriage" % spread)
 
 
@@ -177,7 +183,7 @@ func test_ride_mode_waits_runs_and_rolls_back() -> void:
 		top = maxf(top, absf(hook._carry_velocity.x))
 	check(rail.carriage_position().distance_to(home + Vector2(SPAN, 0)) < 0.01, "the ride did not reach the end of the rail")
 	check(absf(top - 160.0) < 0.5, "the ride topped out at %.1f px/s, not its speed" % top)
-	check(hand_offset(rail).distance_to(Vector2(rail.hook_point().get_node("CollisionShape2D").global_position.x - rail.carriage_position().x, 29.07)) < 2.0,
+	check(hand_offset(rail).distance_to(Vector2(rail.hook_point().get_node("CollisionShape2D").global_position.x - rail.carriage_position().x, 46.07)) < 2.0,
 			"the rider is not hanging under the carriage at the end (%s)" % hand_offset(rail))
 	release("grapple")
 	await physics_frames(2)

@@ -40,10 +40,13 @@ extends RefCounted
 ##      group is solid at a time and they swap per the header keys phase.mode (0 every jump, 1 beat, 2 manual),
 ##      phase.beat and phase.warn (ticks), phase.start (0 or 1, the solid group at the start), phase.active
 ##   E  echo shrine and  e  echo ward, standing on the cell's bottom edge (delay=, count=, spacing=, tag=, ...)
+##   =  rail hook: a hook point on a carriage that rides a rail from the cell centre (path= and loop= like *;
+##      mode=1 waits and runs only while hooked; channel= runs it only while that switch channel is on)
+##   x  hook crate, a 2x2 block whose bottom-left is the cell; a shot from the ground reels it in
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
-## Extra keys: chain solid=true; T happy=, sad=; m and * path=x,y;x,y;... (world cells after the start cell),
+## Extra keys: chain solid=true; T happy=, sad=; m, * and = path=x,y;x,y;... (world cells after the start cell),
 ## loop=true closes the polyline. The rope takes position and segment_count only.
 ## D preset=; ~ start_row=<cell y> and stop_row=<cell y> set start_height and stop_height to that row's top edge.
 ## StringName properties such as the hound's pack take a bare word (pack=alpha).
@@ -53,7 +56,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe=x"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -87,6 +90,8 @@ const KINDS := {
 	"b": ["res://nodes/environment/world/switch/SwitchBridge.tscn", "Switches", "SwitchBridge"],
 	"E": ["res://nodes/enemy/echo/EchoShrine.tscn", "", "EchoShrine"],
 	"e": ["res://nodes/enemy/echo/EchoWard.tscn", "", "EchoWard"],
+	"=": ["res://nodes/environment/world/rail_hook/RailHook.tscn", "HookPoints", "RailHook"],
+	"x": ["res://nodes/environment/world/hook_crate/HookCrate.tscn", "Crates", "HookCrate"],
 }
 const HOUND_PRESETS := {
 	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
@@ -95,7 +100,7 @@ const HOUND_PRESETS := {
 }
 const HOUND_RADIUS := 7.0
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
-		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches"]
+		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches", "Crates"]
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAPM"
 const PHASE_KEYS := {"phase.beat": "beat_ticks", "phase.warn": "warn_ticks", "phase.start": "start_group"}
@@ -422,6 +427,8 @@ func _construct(script_path: String) -> Node2D:
 	for container_name in CONTAINERS:
 		if container_name == "Switches" and not _entities.any(func(e: Dictionary) -> bool: return "ptGb".contains(e["char"])):
 			continue
+		if container_name == "Crates" and not _entities.any(func(e: Dictionary) -> bool: return e["char"] == "x"):
+			continue
 		var container := Node.new()
 		_add(root, container, root, container_name)
 		containers[container_name] = container
@@ -583,6 +590,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			node.position = corner
 		"E", "e":
 			node.position = corner + Vector2(TILE / 2.0, TILE)
+		"x":
+			node.position = corner + Vector2(TILE, 0)
 		_:
 			node.position = _centre(cell)
 	if ch in "LAPWDM" and node.get("debug_draw") != null:
@@ -595,7 +604,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			container = containers["SolidChains"]
 	if ch == "T":
 		extra_keys.append_array(["happy", "sad"])
-	if ch == "m" or ch == "*":
+	if ch == "m" or ch == "*" or ch == "=":
 		extra_keys.append("path")
 	if ch == "D":
 		extra_keys.append("preset")
@@ -614,8 +623,10 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		_place_teleport(node, entity, params, line)
 	elif ch == "m":
 		_place_path(node, entity, params, line)
-	elif ch == "*":
+	elif ch == "*" or ch == "=":
 		_place_rail(node, entity, params, line)
+	elif ch == "x":
+		_place_crate(entity)
 	elif ch == "K":
 		_place_crusher(node, entity)
 	elif ch == "~":
@@ -705,13 +716,21 @@ func _waypoints(params: Dictionary, line: int, what: String) -> Array[Vector2i]:
 	return cells
 
 
-func _place_rail(node: Node2D, _entity: Dictionary, params: Dictionary, line: int) -> void:
+func _place_rail(node: Node2D, entity: Dictionary, params: Dictionary, line: int) -> void:
 	var points := PackedVector2Array([Vector2.ZERO])
-	for waypoint in _waypoints(params, line, "rail saw"):
+	for waypoint in _waypoints(params, line, "rail hook" if entity["char"] == "=" else "rail saw"):
 		points.append(_centre(waypoint) - node.position)
 	if points.size() == 1:
 		points.append(Vector2.ZERO)
 	node.set("points", points)
+
+
+func _place_crate(entity: Dictionary) -> void:
+	var cell: Vector2i = entity["cell"]
+	for offset in [Vector2i(1, 0), Vector2i(0, -1), Vector2i(1, -1)]:
+		if _is_solid(cell + offset):
+			_cell_err(cell, "the hook crate's 2x2 block overlaps a solid tile at (%d,%d)" % [cell.x + offset.x, cell.y + offset.y])
+			return
 
 
 func _place_crusher(node: Node2D, entity: Dictionary) -> void:

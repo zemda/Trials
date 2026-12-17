@@ -202,7 +202,7 @@ func test_a_crate_is_a_step_up() -> void:
 
 func test_a_crate_stops_a_shot() -> void:
 	await _arena()
-	var crate := add_crate(ARENA_ORIGIN.x + 80, _floor_y())
+	add_crate(ARENA_ORIGIN.x + 80, _floor_y())
 	await physics_frames(10)
 	await _stand(0)
 	var shot: Projectile = PROJECTILE_SCENE.instantiate()

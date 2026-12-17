@@ -346,3 +346,33 @@ func test_hazard_mistakes_are_errors() -> void:
 	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#    #\n#SD F#\n######\nobjects:\n@2,2 preset=wolf\n", "preset")
 	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#K   #\n#S  F#\n######\nobjects:\n@1,1 size=Vector2i(2,3)\n", "overlaps")
 	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#*   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")
+
+
+func test_rail_hooks_and_hook_crates_build_from_their_characters() -> void:
+	var text := "name: T\nnext: final\norigin: 0,0\nmap:\n##########\n#        #\n# =      #\n#        #\n#S  x   F#\n##########\nobjects:\n@2,2 path=6,2;6,3 loop=true mode=1 speed=90 channel=lift\n"
+	var result := _build(text)
+	if not check(result.errors.is_empty() and result.scene != null, "rail hook and crate level builds: %s" % ", ".join(result.errors)):
+		return
+	var level: Node = (result.scene as PackedScene).instantiate()
+	var rail: Node2D = level.get_node("HookPoints").get_child(0)
+	check(rail is RailHook, "= makes a RailHook in HookPoints (%s)" % rail)
+	check(rail.position == Vector2(40, 40), "the rail starts at its cell centre (%s)" % rail.position)
+	check(rail.points == PackedVector2Array([Vector2.ZERO, Vector2(64, 0), Vector2(64, 16)]), "path= gives the rail's corners (%s)" % rail.points)
+	check(rail.loop and rail.mode == RailHook.Mode.RIDE and is_equal_approx(rail.speed, 90.0) and rail.channel == "lift", "loop, mode, speed and channel are applied")
+	var crate: Node2D = level.get_node("Crates").get_child(0)
+	check(crate is HookCrate, "x makes a HookCrate in Crates (%s)" % crate)
+	check(crate.position == Vector2(80, 64), "the crate's bottom-left cell is its map cell (%s)" % crate.position)
+	var grid := {}
+	var objects: Array[String] = []
+	LevelCells.collect(level, level, Transform2D.IDENTITY, grid, objects)
+	check(grid.get(Vector2i(2, 2)) == "=" and grid.get(Vector2i(4, 4)) == "x", "LevelCells reads = and x back at their cells (%s, %s)" % [grid.get(Vector2i(2, 2)), grid.get(Vector2i(4, 4))])
+	level.free()
+	var plain := _build(WRAP % OK_ROWS)
+	var bare: Node = (plain.scene as PackedScene).instantiate()
+	check(not bare.has_node("Crates"), "a level without crates gets no Crates node")
+	bare.free()
+
+
+func test_rail_hook_and_crate_mistakes_are_errors() -> void:
+	_fails(WRAP % "######\n#   ##\n#S x#F\n######", "overlaps")
+	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#=   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")

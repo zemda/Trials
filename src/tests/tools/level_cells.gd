@@ -12,6 +12,7 @@ const SYMBOLS := {
 	"switchplate": "p", "switchtarget": "t", "switchgate": "G", "switchbridge": "b",
 	"ram": "M",
 	"echoshrine": "E", "echoward": "e",
+	"railhook": "=", "hookcrate": "x",
 }
 
 
@@ -25,6 +26,8 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 		var cell := to_cell(xform.origin)
 		if symbol == "K" or symbol == "%":
 			cell = to_cell(xform.origin - Vector2(node.get("size")) * TILE / 2.0)
+		elif symbol == "x":
+			cell = to_cell(xform.origin + Vector2(-TILE, TILE) / 2.0)
 		if grid.get(cell, " ") != "#":
 			grid[cell] = symbol
 		if symbol != "^":
