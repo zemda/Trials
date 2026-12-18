@@ -270,6 +270,7 @@ func _pose_stars(state: StringName) -> void:
 	var shown := clampi(ceili(left * 3.0 - 0.001), 0, 3)
 	var period := maxi(2, roundi(2.0 + 10.0 * left * 3.0))
 	var blink_on := shown > 1 or floori(stun.ticks / float(period)) % 2 == 0
+	var appearing := not stars.visible
 	stars.visible = true
 	stars.position = Vector2(STARS_X, -46.0 + _slump)
 	for i in stars.get_child_count():
@@ -278,3 +279,5 @@ func _pose_stars(state: StringName) -> void:
 		star.position = Vector2(cos(angle) * STAR_RADIUS.x, sin(angle) * STAR_RADIUS.y)
 		star.visible = i < shown and blink_on
 		star.modulate.v = 1.0 if sin(angle) > 0.0 else 0.6
+	if appearing:
+		stars.reset_physics_interpolation()

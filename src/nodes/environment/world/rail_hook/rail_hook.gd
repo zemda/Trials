@@ -101,7 +101,7 @@ func reset() -> void:
 	_tick = 0
 	_ride_speed = 0.0
 	_anchors.clear()
-	_underside.disabled = true
+	_underside.set_deferred("disabled", true)
 	_distance = distance_at(0) if mode == Mode.CYCLE else 0.0
 	_place()
 	_carriage.reset_physics_interpolation()

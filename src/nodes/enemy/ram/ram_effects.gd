@@ -65,6 +65,7 @@ func step(delta: float) -> void:
 				var foot := ram.rig.front_foot_point() + Vector2(0.0, -1.0)
 				_spawn(DUST, foot, Vector2(-direction * 45.0, -16.0), DUST_LIFE, false)
 				_spawn(DUST, foot + Vector2(-direction * 3.0, 0.0), Vector2(-direction * 70.0, -26.0), DUST_LIFE * 0.8, false)
+				_spawn(DUST, ram.rig.snout_point(), Vector2(direction * 24.0, 10.0), DUST_LIFE * 0.7, false)
 		&"CHARGE":
 			if on_floor and _ticks % 3 == 0:
 				_spawn(DUST, ram.rig.hind_foot_point() + Vector2(0.0, -1.0), Vector2(-direction * 30.0, -14.0), DUST_LIFE, false)

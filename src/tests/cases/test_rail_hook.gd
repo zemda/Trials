@@ -134,6 +134,35 @@ func test_death_while_riding_restarts_the_rail() -> void:
 	check(await _hook_on(rail) >= 0, "the strap cannot be caught after a respawn")
 
 
+func test_a_hazard_death_while_riding_leaves_no_solid_carriage_behind() -> void:
+	await _arena()
+	var rail := _open_rail()
+	await physics_frames(3)
+	await _stand_under(rail, 20.0)
+	check(await _hook_on(rail) >= 0, "set up: the strap was caught")
+	await physics_frames(30)
+	check(not rail._underside.disabled, "set up: the underside holds the rider")
+	var hazard := Area2D.new()
+	hazard.collision_layer = 4
+	hazard.collision_mask = 0
+	var box := CollisionShape2D.new()
+	box.shape = RectangleShape2D.new()
+	box.shape.size = Vector2(48.0, 48.0)
+	hazard.add_child(box)
+	level.add_child(hazard)
+	hazard.global_position = player().global_position + Vector2(0.0, -12.0)
+	await wait_until_alive()
+	hazard.queue_free()
+	await physics_frames(2)
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = rail._underside.shape
+	query.transform = rail._underside.global_transform
+	query.collision_mask = rail.get_node("Carriage").collision_layer
+	var hits := player().get_world_2d().direct_space_state.intersect_shape(query)
+	check(hits.filter(func(hit: Dictionary) -> bool: return hit.collider == rail.get_node("Carriage")).is_empty(),
+			"after the respawn the carriage still blocks like a ridden one")
+
+
 func wait_until_alive() -> void:
 	for tick in 120:
 		await get_tree().physics_frame
