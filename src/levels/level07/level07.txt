@@ -4,7 +4,7 @@ next: final
 origin: 0,-8
 background.scenery: 1
 background.zone_scenery: 0
-background.zone_rect: Rect2(2976, -2000, 1024, 2064)
+background.zone_rect: Rect2(2976, -2000, 496, 2064)
 
 map:
 ##########################################################################################################################################################################################                                                                
@@ -77,7 +77,7 @@ map:
 ##########################################################################################################################################################################################################################################################
 objects:
 ; R1 step: the ram charges whoever lands in its pen; jump the charge, let it daze itself on the ledge, climb it
-@8,15 start_facing=1
+@8,15 start_facing=1 stun_time=4.0
 ; R2 weigh-in: the plate is bricked up; only the ram reaches it, and it holds the door at the top of the stairs while it is dazed
 @90,21 channel=weigh symbol=0
 @51,13 channel=weigh tiles=3 symbol=0

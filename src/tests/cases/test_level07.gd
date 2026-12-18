@@ -11,6 +11,8 @@ var deaths := 0
 var loaded_at := 0
 var trace := false
 var ferry_margin := -1
+var step_slack := -1
+var echo_gap := INF
 var room := 0
 var frame_costs := {}
 var physics_started := -1
@@ -338,8 +340,10 @@ func _play_step() -> bool:
 		return false
 	if not await _until(func() -> bool: return ram.is_stunned(), 180):
 		return check(false, "step: the ram dazes itself on the ledge (%s)" % ram.state_name())
+	var crashed_at := Engine.get_physics_frames()
 	if not await _climb_the_ram(ram, 1, 11, 37.0, 46.0):
 		return check(false, "step: climb the ram onto the ledge %s" % _where())
+	step_slack = crashed_at + ram.stun_ticks() + 27 - Engine.get_physics_frames()
 	return await _run_to(50.0)
 
 
@@ -703,6 +707,20 @@ func _leap(direction: int, takeoff_x: float, row: float, min_x: float, max_x: fl
 	return landed
 
 
+## Keeps the smallest gap in pixels between the player and a deadly echo.
+func _watch_echo_gap() -> void:
+	var director: EchoDirector = level.get_meta(EchoDirector.META) if level.has_meta(EchoDirector.META) else null
+	if director == null:
+		return
+	var body: Rect2 = director._player_rect()
+	for echo in director.echoes():
+		if echo.is_deadly():
+			var kill := echo.kill_rect()
+			var dx := maxf(0.0, maxf(kill.position.x - body.end.x, body.position.x - kill.end.x))
+			var dy := maxf(0.0, maxf(kill.position.y - body.end.y, body.position.y - kill.end.y))
+			echo_gap = minf(echo_gap, Vector2(dx, dy).length())
+
+
 ## The zigzag of ledges up the shaft from R7's door to the pen's entry ledge.
 func _climb_the_shaft() -> bool:
 	var hops := [[1, 244.3, 39, 246.0, 248.0], [-1, 246.2, 36, 242.0, 244.5], [1, 243.8, 33, 246.0, 248.0],
@@ -844,6 +862,7 @@ func test_r1_step_the_dazed_ram_is_a_step() -> void:
 	check(await _play_step(), "the step room is played through %s" % _where())
 	check(deaths == 0, "no deaths in the step room (%d)" % deaths)
 	metric("r1_step_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
+	metric("r1_stun_slack_ticks", step_slack)
 	await _finish()
 
 
@@ -927,12 +946,17 @@ func test_r8_surface_get_the_ram_off_the_switch_and_climb_out() -> void:
 	check(await _climb_the_shaft(), "the shaft is climbed %s" % _where())
 	var pen := await _play_pen()
 	check(pen["done"], "the pen is played through %s" % _where())
+	echo_gap = INF
+	get_tree().physics_frame.connect(_watch_echo_gap)
 	check(await _climb_to_the_surface(), "the climb out is made ahead of the echo %s" % _where())
 	_hold(1)
 	check(await _until(func() -> bool: return reached[0], 200), "the exit is reached %s" % _where())
+	get_tree().physics_frame.disconnect(_watch_echo_gap)
+	check(is_finite(echo_gap), "the echo was live behind the player on the climb")
 	check(deaths == 0, "no deaths on the way out (%d)" % deaths)
 	metric("r8_surface_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
 	metric("r8_stun_slack_ticks", pen["stun_slack"])
+	metric("r8_echo_gap_px", snappedf(echo_gap, 0.1))
 	await _finish()
 
 
@@ -1129,14 +1153,18 @@ func test_full_run() -> void:
 	var busiest := -1
 	var busiest_mean := 0.0
 	var worst := 0.0
+	var worst_room := -1
 	for key: int in frame_costs:
 		var costs: Array = frame_costs[key]
 		var mean: float = costs.reduce(func(a: float, b: float) -> float: return a + b, 0.0) / maxi(costs.size(), 1)
-		worst = maxf(worst, costs.max())
+		if costs.max() > worst:
+			worst = costs.max()
+			worst_room = key
 		if mean > busiest_mean:
 			busiest_mean = mean
 			busiest = key
 	metric("busiest_room", names[busiest] if busiest >= 0 else "none")
 	metric("busiest_room_mean_physics_usec", roundi(busiest_mean))
 	metric("worst_physics_frame_usec", roundi(worst))
+	metric("worst_physics_frame_room", names[worst_room] if worst_room >= 0 else "none")
 	await _finish()
