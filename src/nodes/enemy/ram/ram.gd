@@ -36,7 +36,11 @@ const FALL_LIMIT := 4000.0
 ## It notices the player on its own level within this many pixels to either side.
 @export_range(32.0, 800.0) var sight_range: float = 224.0
 ## Off, it only notices the player ahead of its middle and keeps its facing while it waits.
-@export var sees_behind: bool = true
+@export var sees_behind: bool = true:
+	set(value):
+		sees_behind = value
+		if is_node_ready():
+			rig.show_blinkers(not value)
 ## How many pixels the player's feet may be above or below its own and still count as its level.
 @export_range(0.0, 32.0) var level_band: float = 12.0
 ## Seconds it paws and lowers its head before it charges; always the same.
@@ -106,6 +110,7 @@ func _ready() -> void:
 		_fall_limit = float(level.get("respawn_height"))
 	rig.setup(self)
 	rig.apply_look(lethal)
+	rig.show_blinkers(not sees_behind)
 	effects.setup(self)
 	var late := LateTick.new()
 	late.ram = self

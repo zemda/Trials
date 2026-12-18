@@ -4,6 +4,12 @@ extends Node2D
 
 const HORN := preload("res://assets/sprites/enemy/ram/ram_horn.svg")
 const HORN_LETHAL := preload("res://assets/sprites/enemy/ram/ram_horn_lethal.svg")
+const HEADS: Array[Texture2D] = [preload("res://assets/sprites/enemy/ram/ram_head.svg"), preload("res://assets/sprites/enemy/ram/ram_head_down.svg")]
+const HORNS: Array[Texture2D] = [HORN, preload("res://assets/sprites/enemy/ram/ram_horn_down.svg")]
+const HORNS_LETHAL: Array[Texture2D] = [HORN_LETHAL, preload("res://assets/sprites/enemy/ram/ram_horn_lethal_down.svg")]
+const BLINKERS: Array[Texture2D] = [preload("res://assets/sprites/enemy/ram/ram_blinker.svg"), preload("res://assets/sprites/enemy/ram/ram_blinker_down.svg")]
+const EYES: Array[Vector2] = [Vector2(11.0, -1.0), Vector2(9.0, 6.0)]
+const SNOUTS: Array[Vector2] = [Vector2(17.0, 6.0), Vector2(10.0, 15.0)]
 const LETHAL_EYE := Color(1.0, 0.35, 0.21)
 const CALM_EYE := Color(0.85, 0.88, 1.0)
 const LEG_NAMES: Array[String] = ["NearHind", "NearFront", "FarHind", "FarFront"]
@@ -21,6 +27,7 @@ const HEAD_DROP := Vector2(2.0, 6.0)
 const LEG_LENGTH := 11.0
 const GLOW_LETHAL := 0.35
 const STAR_RADIUS := Vector2(11.0, 3.0)
+const STARS_X := 8.0
 
 var ram: Ram
 
@@ -36,6 +43,7 @@ var _last_state := &""
 var _paw_scrapes := 0
 var _lethal := false
 var _neck_rest := Vector2.ZERO
+var _pose := 0
 
 var _body := Vector2.ZERO
 var _pitch := 0.0
@@ -43,7 +51,6 @@ var _head := 0.0
 var _slump := 0.0
 var _spread := 0.0
 var _drop := 0.0
-var _sway := 0.0
 var _glow := 0.0
 
 @onready var body: Node2D = $Body
@@ -52,6 +59,7 @@ var _glow := 0.0
 @onready var neck: Node2D = $Body/Neck
 @onready var head: Sprite2D = $Body/Neck/Head
 @onready var horn: Sprite2D = $Body/Neck/Head/Horn
+@onready var blinker: Sprite2D = $Body/Neck/Head/Blinker
 @onready var eye: Sprite2D = $Body/Neck/Head/Eye
 @onready var glow: Sprite2D = $Body/Neck/Head/Glow
 @onready var stars: Node2D = $Stars
@@ -72,10 +80,14 @@ func setup(parent: Ram) -> void:
 
 func apply_look(lethal: bool) -> void:
 	_lethal = lethal
-	horn.texture = HORN_LETHAL if lethal else HORN
+	horn.texture = (HORNS_LETHAL if lethal else HORNS)[_pose]
 	eye.modulate = LETHAL_EYE if lethal else CALM_EYE
 	glow.modulate = Color(eye.modulate, GLOW_LETHAL if lethal else 0.0)
 	glow.visible = lethal
+
+
+func show_blinkers(shown: bool) -> void:
+	blinker.visible = shown
 
 
 func head_point() -> Vector2:
@@ -83,7 +95,7 @@ func head_point() -> Vector2:
 
 
 func snout_point() -> Vector2:
-	return head.to_global(Vector2(13.0, 4.0))
+	return head.to_global(SNOUTS[_pose])
 
 
 func front_foot_point() -> Vector2:
@@ -118,12 +130,12 @@ func step(_delta: float) -> void:
 	var t_slump := 0.0
 	var t_spread := 0.0
 	var t_drop := 0.0
-	var t_sway := 0.0
 	var t_glow := GLOW_LETHAL if _lethal else 0.0
 	var swing := 0.0
 	var offsets := WALK_OFFSETS
 	var paw := INF
 	var shiver := 0.0
+	var nod := 0.0
 	var head_shake := 0.0
 
 	match state:
@@ -174,10 +186,10 @@ func step(_delta: float) -> void:
 			var stun := ram.fsm.current_state as RamStun
 			t_slump = 0.0 if ridden else 4.0
 			t_spread = 0.7
-			t_head = 0.75 + 0.18 * sin(stun.ticks * 0.11)
+			t_head = HEAD_DOWN
 			t_drop = 0.6
-			t_sway = 0.05 * sin(stun.ticks * 0.11)
-			t_pitch = 0.03
+			shiver = roundf(sin(stun.ticks * 0.11))
+			nod = roundf(1.4 * cos(stun.ticks * 0.11))
 		&"WAKE":
 			var wake := ram.fsm.current_state as RamWake
 			var w := wake.progress()
@@ -198,16 +210,18 @@ func step(_delta: float) -> void:
 	_slump = lerpf(_slump, t_slump, EASE)
 	_spread = lerpf(_spread, t_spread, EASE)
 	_drop = lerpf(_drop, t_drop, EASE)
-	_sway = lerpf(_sway, t_sway, EASE)
 	_glow = lerpf(_glow, t_glow, EASE)
 	_squash = move_toward(_squash, 0.0, 0.08)
 	_recoil = move_toward(_recoil, 0.0, 0.6)
 
 	body.position = Vector2(_recoil + shiver, -25.0 + _body.y + _slump)
-	body.rotation = _pitch + _sway
+	body.rotation = _pitch
 	body.scale = Vector2(1.0 - 0.22 * _squash, 1.0 + 0.16 * _squash)
-	neck.rotation = _head + head_shake
-	neck.position = _neck_rest + HEAD_DROP * _drop
+	var pose := 1 if _head > HEAD_DOWN * 0.5 else 0
+	neck.rotation = _head - HEAD_DOWN * pose + head_shake
+	neck.position = _neck_rest + HEAD_DROP * _drop + Vector2(0.0, nod)
+	if pose != _pose:
+		_set_pose(pose)
 	glow.visible = _glow > 0.02
 	glow.modulate.a = _glow
 	tail.rotation = -0.2 - 0.5 * _spread if state == &"CHARGE" else -0.2 + 0.15 * sin(_clock * 0.09)
@@ -225,6 +239,16 @@ func step(_delta: float) -> void:
 		leg.position = _leg_rest[i] + Vector2(_recoil * 0.5, lift)
 		leg.scale.y = 1.0 - 0.18 * maxf(-sin(TAU * (_phase + offsets[i])), 0.0) * (1.0 if swing > 0.0 else 0.0)
 	_pose_stars(state)
+
+
+func _set_pose(pose: int) -> void:
+	_pose = pose
+	head.texture = HEADS[pose]
+	horn.texture = (HORNS_LETHAL if _lethal else HORNS)[pose]
+	blinker.texture = BLINKERS[pose]
+	eye.position = EYES[pose]
+	glow.position = EYES[pose] + Vector2.ONE
+	neck.reset_physics_interpolation()
 
 
 func _enter(state: StringName) -> void:
@@ -247,7 +271,7 @@ func _pose_stars(state: StringName) -> void:
 	var period := maxi(2, roundi(2.0 + 10.0 * left * 3.0))
 	var blink_on := shown > 1 or floori(stun.ticks / float(period)) % 2 == 0
 	stars.visible = true
-	stars.position = Vector2(19.0, -46.0 + _slump)
+	stars.position = Vector2(STARS_X, -46.0 + _slump)
 	for i in stars.get_child_count():
 		var star := stars.get_child(i) as Sprite2D
 		var angle := stun.ticks * 0.12 + TAU * i / 3.0
