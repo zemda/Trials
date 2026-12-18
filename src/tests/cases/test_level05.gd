@@ -363,31 +363,34 @@ func _play_kennel() -> bool:
 	return await _until_landed(-3, 116.0, 130.0, 200)
 
 
-## SP3: jump the spikes onto the cracked plate, wait for the Assassin, steer back over the hole it blows open.
+func _demolition_floor() -> Array:
+	var cells := []
+	for row in [3, 4]:
+		for x in range(150, 158):
+			cells.append(Vector2i(x, row))
+	return cells
+
+
+## SP3: drop into the pit, let the Assassin blow the cracked floor open, steer over the hole.
 func _play_demolition() -> bool:
-	var floor_blocks := []
-	for x in range(157, 163):
-		floor_blocks.append(Vector2i(x, -3))
-	if not await _run_and_jump_at(143.8):
-		return check(false, "demolition: jump the spikes %s" % _where())
-	if not await _until_landed(-3, 149.0, 169.0, 120):
-		return check(false, "demolition: land past the spikes %s" % _where())
-	if not await _run_to(162.3, signi(roundi(162.3 - _cell().x)) if absf(162.3 - _cell().x) > 0.2 else 1, 120):
-		return false
+	var floor_blocks := _demolition_floor()
+	if not await _run_to(149.5, 1, 300):
+		return check(false, "demolition: run to the pit %s" % _where())
+	if not await _until_landed(3, 150.0, 162.0, 120):
+		return check(false, "demolition: drop onto the cracked floor %s" % _where())
 	await _stop()
 	if not await _until(func() -> bool: return _blocks_left(floor_blocks) < floor_blocks.size(), 600):
 		return check(false, "demolition: the Assassin blows the floor open %s" % _where())
 	var hole_x := []
 	for cell: Vector2i in floor_blocks:
-		if _blocks_left([cell]) == 0:
+		if cell.y == 3 and _blocks_left([cell]) == 0:
 			hole_x.append(cell.x + 0.5)
 	var centre: float = (hole_x.min() + hole_x.max()) / 2.0
-	if not await _until(func() -> bool: return player().is_on_floor() and not player()._is_in_knockback, 120):
-		return check(false, "demolition: land after the blast %s" % _where())
 	var steer := func() -> bool:
-		_hold(1 if _cell().x < centre - 0.3 else (-1 if _cell().x > centre + 0.3 else 0))
-		return _landed_on(16, 150.0, 169.0)
-	return check(await _until(steer, 300), "demolition: fall through the hole into the gallery %s" % _where())
+		if player().is_on_floor() and not player()._is_in_knockback:
+			_hold(1 if _cell().x < centre - 0.3 else (-1 if _cell().x > centre + 0.3 else 0))
+		return _landed_on(16, 149.0, 164.0)
+	return check(await _until(steer, 400), "demolition: fall through the hole into the gallery %s" % _where())
 
 
 func _crusher_near(cell: Vector2) -> Crusher:
@@ -851,6 +854,94 @@ func test_demolition_the_assassin_opens_the_floor() -> void:
 	await _finish()
 
 
+func _demolition_holes(row: int) -> Array:
+	var holes := []
+	for cell: Vector2i in _demolition_floor():
+		if cell.y == row and _blocks_left([cell]) == 0:
+			holes.append(cell.x)
+	return holes
+
+
+func _demolition_from(spot: float, jump_in := false) -> void:
+	await _begin()
+	await _respawn_at(2)
+	if jump_in:
+		await _run_and_jump_at(149.4, 1, 300)
+	else:
+		await _run_to(149.5, 1, 300)
+	check(await _until_landed(3, 150.0, 162.0, 120), "drops onto the cracked floor %s" % _where())
+	if not jump_in:
+		await _run_to(spot, 1 if spot > _cell().x else -1, 120)
+	await _stop()
+	var floor_blocks := _demolition_floor()
+	check(await _until(func() -> bool: return _blocks_left(floor_blocks) < floor_blocks.size(), 600), "the Assassin blows the floor open (player at %s)" % _where())
+	var top := _demolition_holes(3)
+	var bottom := _demolition_holes(4)
+	check(top.size() >= 4 and bottom.size() >= 2, "the hole is wide enough to fall through (rows 3/4: %s / %s)" % [top, bottom])
+	if bottom.is_empty():
+		await _finish()
+		return
+	var centre: float = (bottom.min() + bottom.max() + 1) / 2.0
+	var steer := func() -> bool:
+		if player().is_on_floor() and not player()._is_in_knockback:
+			_hold(1 if _cell().x < centre - 0.3 else (-1 if _cell().x > centre + 0.3 else 0))
+		return _landed_on(16, 149.0, 164.0)
+	check(await _until(steer, 400), "falls through into the gallery %s" % _where())
+	check(deaths == 0, "nobody dies in the demolition (%d)" % deaths)
+	await _finish()
+
+
+func test_demolition_opens_from_the_left_wall() -> void:
+	await _demolition_from(150.4)
+
+
+func test_demolition_opens_from_the_middle() -> void:
+	await _demolition_from(154.0)
+
+
+func test_demolition_opens_from_the_ledge() -> void:
+	await _demolition_from(161.3, true)
+
+
+func test_demolition_the_assassin_cannot_leave_the_pit() -> void:
+	await _begin()
+	await _respawn_at(2)
+	await _run_to(149.3, 1, 300)
+	await _stop()
+	await physics_frames(_ticks(8.0))
+	var assassins: Array = level.get_node("Enemies").get_children().filter(func(n: Node) -> bool: return n is Assasin)
+	var floor_blocks := _demolition_floor()
+	check(assassins.size() == 1 or _blocks_left(floor_blocks) < floor_blocks.size(), "the Assassin never blows up with the floor still whole")
+	if assassins.size() == 1:
+		var cell: Vector2 = assassins[0].global_position / T
+		check(cell.x > 150.0 and cell.x < 162.0 and cell.y > 0.0, "the Assassin is still in the pit (at %s)" % cell.snapped(Vector2(0.1, 0.1)))
+	check(deaths == 0, "waiting at the edge is safe (%d)" % deaths)
+	await _finish()
+
+
+func test_demolition_the_pit_has_no_way_back_up() -> void:
+	await _begin()
+	await _respawn_at(2)
+	for enemy in level.get_node("Enemies").get_children():
+		if enemy is Assasin and enemy.global_position.x > 150.0 * T and enemy.global_position.x < 162.0 * T:
+			enemy.free()
+	await _run_to(149.5, 1, 300)
+	await _until_landed(3, 150.0, 162.0, 120)
+	var best := 99.0
+	for i in 8:
+		_hold(-1)
+		press("move_up")
+		await physics_frames(20)
+		release("move_up")
+		_hold(1)
+		await physics_frames(2)
+		_hold(-1)
+		await physics_frames(20)
+		best = minf(best, _cell().y)
+	check(best > -2.0, "jumping off the pit wall never reaches the corridor (highest row %.2f, corridor -3)" % best)
+	await _finish()
+
+
 func test_kennel_outrun_the_pack() -> void:
 	await _begin()
 	await _respawn_at(1)
@@ -945,9 +1036,7 @@ func test_objects_come_back_after_a_death() -> void:
 		check(hound.is_asleep() and home, "a hound sleeps in its den again after a death (at %s)" % (hound.global_position / T).round())
 	await _respawn_at(2)
 	check(await _play_demolition(), "the demolition is played through %s" % _where())
-	var floor_blocks := []
-	for x in range(157, 163):
-		floor_blocks.append(Vector2i(x, -3))
+	var floor_blocks := _demolition_floor()
 	player().die()
 	await _wait_alive()
 	check(_blocks_left(floor_blocks) == floor_blocks.size(), "the cracked floor is whole again (%d)" % _blocks_left(floor_blocks))
