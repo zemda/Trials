@@ -169,5 +169,8 @@ position = Vector2(2752, -896)
 [node name="Checkpoint" parent="Checkpoints" instance=ExtResource("12_uxcem")]
 position = Vector2(1688, -867)
 
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("12_uxcem")]
+position = Vector2(2360, -947)
+
 [node name="LevelDoneArea" parent="." instance=ExtResource("13_fiyq6")]
 position = Vector2(2536, -1200)

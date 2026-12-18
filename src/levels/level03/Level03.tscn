@@ -351,6 +351,9 @@ position = Vector2(2721, -1008)
 [node name="Checkpoint" parent="Checkpoints" instance=ExtResource("16_tut4n")]
 position = Vector2(1944, -1012)
 
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("16_tut4n")]
+position = Vector2(2712, -595)
+
 [node name="Teleports" type="Node" parent="."]
 
 [node name="TeleportArea" parent="Teleports" instance=ExtResource("12_7kc47")]
