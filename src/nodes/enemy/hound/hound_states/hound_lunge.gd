@@ -31,3 +31,7 @@ func _transition() -> int:
 	if (_left_floor and host.is_on_floor()) or _ticks >= host.lunge_ticks():
 		return states.RECOVER
 	return states.NONE
+
+
+func pose(rig: HoundRig, _moved: float, _accel: float) -> void:
+	rig.pose_air(true)

@@ -84,3 +84,19 @@ func test_two_killers_in_one_tick_are_one_death() -> void:
 	await physics_frames(90)
 	check(deaths[0] == 2, "the next death counts again (got %d)" % deaths[0])
 	player().player_death.disconnect(count)
+
+
+func test_nothing_from_before_a_death_carries_over_to_the_respawn() -> void:
+	await load_level("res://levels/level01/Level01.tscn")
+	await physics_frames(40)
+	player().knockback(Vector2(1, -0.3), 100.0, false)
+	player().wind.air_speed = 80.0
+	await physics_frames(3)
+	player().die()
+	check(player().velocity == Vector2.ZERO and player().wind.air_speed == 0.0, "a death leaves the body moving (%s)" % player().velocity)
+	var pushed := false
+	for tick in 90:
+		await get_tree().physics_frame
+		pushed = pushed or player()._knockback_velocity != Vector2.ZERO or player()._is_in_knockback
+	check(not player().is_dead, "the player is alive again")
+	check(not pushed, "the knockback from before the death went on after the respawn")

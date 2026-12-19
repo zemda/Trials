@@ -193,7 +193,7 @@ func _predict_landing(input: int, row: float, frame_offset := 0) -> float:
 	var vy := player().velocity.y
 	if player().is_on_floor():
 		vy = JUMP
-	var wind_vx: float = player()._wind_vx
+	var wind_vx: float = player().wind.air_speed
 	var floor_y := row * T - 3.0
 	var dt := 1.0 / Engine.physics_ticks_per_second
 	var frame := Engine.get_physics_frames() + frame_offset

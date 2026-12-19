@@ -116,6 +116,4 @@ func _burst(at: Vector2, tint: Color, amount: int) -> void:
 
 
 func _shake(strength: float, duration: float) -> void:
-	var camera := _player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(strength, duration)
+	_player.camera.shake(strength, duration)

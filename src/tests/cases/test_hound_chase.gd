@@ -124,7 +124,7 @@ func test_airborne_player_is_met_where_they_land() -> void:
 			if apex == Vector2.INF and player().velocity.y >= 0.0:
 				apex = hound.predicted_player_spot()
 			if goal_at_apex == Vector2.INF and apex != Vector2.INF and frame >= 1:
-				goal_at_apex = hound.hunt._destination if hound.hunt.route != null else Vector2.INF
+				goal_at_apex = hound.hunt.destination() if hound.hunt.route != null else Vector2.INF
 			await get_tree().physics_frame
 			if player().is_on_floor():
 				landed = player().global_position

@@ -16,6 +16,7 @@ var route: NavRoute
 var last_failure := ""
 var replan_count := 0
 var cut_count := 0
+var speed_scale := 1.0
 
 var _step_index := 0
 var _launched := false
@@ -104,6 +105,19 @@ func follow_route(delta: float) -> void:
 ## False once the world changed under the rest of the route.
 func route_holds() -> bool:
 	return route == null or host._path_finder == null or host._path_finder.route_holds(route, _step_index)
+
+
+func adopt_route(chosen: NavRoute, goal: Vector2, partial: bool) -> void:
+	route = chosen
+	_destination = goal
+	_allow_partial = partial
+	_step_index = 0
+	_launched = false
+	_was_airborne = false
+	_replan_requested = false
+	_replans_left = MAX_REPLANS
+	last_failure = ""
+	_reset_progress()
 
 
 func _plan() -> bool:
@@ -220,7 +234,7 @@ func _follow_end(delta: float, on_floor: bool) -> void:
 
 
 func _speed_towards(target_x: float, delta: float) -> float:
-	return clampf((target_x - host.global_position.x) / delta, -host._speed, host._speed)
+	return clampf((target_x - host.global_position.x) / delta, -host._speed * speed_scale, host._speed * speed_scale)
 
 
 func _standing_cell() -> Vector2i:

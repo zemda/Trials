@@ -9,7 +9,7 @@ func _enter() -> void:
 	super()
 	_over = false
 	# a pause right after a landing has already turned
-	_turned = (get_parent() as FSM).state_history.back() is SpiderDrop
+	_turned = (get_parent() as FSM).previous_state() is SpiderDrop
 	if _turned:
 		spider.state_time = maxf(spider.pause_time - SpiderBody.TURN_TIME * 1.25, 0.0)
 

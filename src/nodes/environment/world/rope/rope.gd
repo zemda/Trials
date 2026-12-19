@@ -121,9 +121,7 @@ static func hands_of(player: Player) -> Vector2:
 func is_in_reach(player: Player) -> bool:
 	if min_held_length() > max_held_length():
 		return false
-	var body := _body_rect(player)
-	if not body.has_area():
-		return false
+	var body := player.body_rect()
 	var radius_squared := settings.grab_radius * settings.grab_radius
 	for i in segment_count:
 		var centre := _link_centre(i)
@@ -222,15 +220,6 @@ func _step(delta: float) -> void:
 		_drawn_from = _solver.points.duplicate()
 		_drawn_from_tick = Engine.get_physics_frames()
 	_solver.step(delta)
-
-
-# swap for a body rect on Player once it has one
-static func _body_rect(player: Player) -> Rect2:
-	var body := player.get_node("CollisionShape2D") as CollisionShape2D
-	var box := body.shape as RectangleShape2D
-	if box == null:
-		return Rect2()
-	return Rect2(body.global_position - box.size / 2.0, box.size)
 
 
 func _link_centre(link: int) -> Vector2:

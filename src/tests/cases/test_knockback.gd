@@ -26,3 +26,24 @@ func test_a_knockback_pushes_the_same_at_any_frame_rate() -> void:
 			ended_at = tick
 	check(ended_at == KNOCKBACK_ENDS_AT_TICK, "the knockback ended on tick %d, at 60 fps on tick %d" % [ended_at, KNOCKBACK_ENDS_AT_TICK])
 	metric("process_frames_per_second", roundi(1.0 / get_process_delta_time()))
+
+
+func test_a_second_knockback_runs_its_full_course_and_a_launch_ends_it() -> void:
+	await build_arena()
+	fill(-40, 12, 40, 14)
+	await physics_frames(3)
+	await reset_player(ARENA_ORIGIN + Vector2(0, 189), 20)
+	player().knockback(Vector2(1, -0.3), 100.0, true)
+	await physics_frames(5)
+	player().knockback(Vector2(-1, -0.3), 100.0, false)
+	await physics_frames(KNOCKBACK_ENDS_AT_TICK - 2)
+	check(player()._is_in_knockback, "the first knockback's end cut the second one short")
+	await physics_frames(6)
+	check(not player()._is_in_knockback, "the second knockback never ended")
+
+	player().knockback(Vector2(1, -0.3), 100.0, false)
+	await physics_frames(2)
+	player().launch(Vector2(0, -300))
+	for tick in 15:
+		await get_tree().physics_frame
+		check(player()._knockback_velocity == Vector2.ZERO, "tick %d after a launch: the old knockback pushes again (%s)" % [tick, player()._knockback_velocity])

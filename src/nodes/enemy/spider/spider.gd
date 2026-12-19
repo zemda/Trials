@@ -127,7 +127,10 @@ func _init() -> void:
 func _ready() -> void:
 	home = global_position
 	fsm.set_host(self)
-	fsm.set_physics_process(false)
+
+
+func respawn_position() -> Vector2:
+	return home
 
 
 func _physics_process(delta: float) -> void:
@@ -139,7 +142,7 @@ func _physics_process(delta: float) -> void:
 	_touch_cooldown = maxf(_touch_cooldown - delta, 0.0)
 	state_time += delta
 	player = senses.find_player()
-	fsm._physics_process(delta)
+	fsm.step(delta)
 	_update_silk(delta)
 	_touch_player()
 	visual.capture(self)

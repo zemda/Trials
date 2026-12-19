@@ -114,7 +114,7 @@ func use_slam() -> void:
 
 
 func wants_glide() -> bool:
-	return has(Ability.GLIDE) and not _player.is_on_floor() and not _player.can_coyote_jump() \
+	return has(Ability.GLIDE) and not _player.is_on_floor() and not _player.jump.can_coyote() \
 			and _player.velocity.y >= 0.0 and Input.is_action_pressed("move_up")
 
 

@@ -1,6 +1,5 @@
 class_name HoundRouteLine
 extends Node2D
-## Dots sit on fixed world spots (floor x grid, arc length from each launch), so a replan that keeps the same steps draws the same dots.
 
 const SPACING := 6.0
 const LUNGE_SPACING := 4.0
@@ -20,7 +19,7 @@ var last_draw_usec := 0
 var draw_count := 0
 
 var _alphas := PackedFloat32Array()
-var _hold := 0
+var hold := 0
 var _lunge_from := Vector2.INF
 var _lunge_launch := Vector2.ZERO
 var _lunge_arc := PackedVector2Array()
@@ -42,23 +41,23 @@ func refresh() -> void:
 			shown_points.clear()
 		return
 	visible = true
-	var state := hound.state_name()
+	var current := hound.fsm.current_state
 	var fresh_dots := PackedVector2Array()
 	var fresh_alphas := PackedFloat32Array()
 	var fresh_points := PackedVector2Array()
 	_length = 0.0
-	if state == &"CROUCH":
+	if current is HoundCrouch:
 		_lunge_dots(fresh_dots, fresh_alphas, fresh_points)
-	elif state == &"HUNT" and hound.hunt.route != null:
+	elif current is HoundHunt and hound.hunt.route != null:
 		_route_dots(hound.hunt, fresh_dots, fresh_alphas, fresh_points)
-	if fresh_dots.is_empty() and state == &"HUNT" and not dots.is_empty() and _hold < HOLD_TICKS:
-		_hold += 1
+	if fresh_dots.is_empty() and current is HoundHunt and not dots.is_empty() and hold < HOLD_TICKS:
+		hold += 1
 		shown_points = PackedVector2Array()
 		for i in _alphas.size():
 			_alphas[i] *= 0.8
 		queue_redraw()
 		return
-	_hold = 0
+	hold = 0
 	shown_points = fresh_points
 	if fresh_dots == dots and fresh_alphas == _alphas:
 		return
@@ -82,19 +81,19 @@ func _route_dots(hunt: HoundHunt, out: PackedVector2Array, alphas: PackedFloat32
 	var at := hound.global_position
 	points.append(at)
 	var shown := 0
-	for index in range(hunt._step_index, route.steps.size()):
+	for index in range(hunt.step_index(), route.steps.size()):
 		if shown >= SHOW_STEPS or _length >= SHOW_LENGTH:
 			return
 		var step := route.steps[index]
-		var current := index == hunt._step_index
+		var current := index == hunt.step_index()
 		if step.type == NavStep.Type.WALK:
 			_floor_dots(at, step.target, out, alphas, points)
 			at = step.target
 		else:
-			if not (current and hunt._launched):
+			if not (current and hunt.is_launched()):
 				_floor_dots(at, step.launch_position, out, alphas, points)
 			var arc := step.arc(route.profile)
-			var skip := hunt._flight_ticks if current and hunt._launched else 0
+			var skip := hunt.flight_ticks() if current and hunt.is_launched() else 0
 			_arc_dots(arc, skip, SPACING, out, alphas, points)
 			at = step.target
 		shown += 1
@@ -167,7 +166,7 @@ func lunge_arc() -> PackedVector2Array:
 	var profile := hound.get_movement_profile()
 	var flight := JumpTrajectory.simulate(profile, hound.lunge_velocity(), 8.0, hound.lunge_ticks(), 0.0)
 	var arc := PackedVector2Array()
-	var finder := hound._path_finder
+	var finder := hound.path_finder()
 	var graph := finder.graph_for(profile) if finder != null else null
 	var reach := Vector2(hound.lunge_direction * hound.radius(), 0.0)
 	for offset in flight.positions:

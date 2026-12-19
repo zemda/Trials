@@ -65,3 +65,25 @@ func test_death_burst_and_light_shake() -> void:
 	check(camera.offset != Vector2.ZERO, "no light shake on death")
 	await physics_frames(60)
 	check(camera.offset == Vector2.ZERO, "death shake left an offset")
+
+
+func test_dust_after_a_respawn_is_sized_by_the_respawn_drop_alone() -> void:
+	await load_level(LEVEL)
+	var fx := player().get_node("PlayerEffects") as PlayerEffects
+	player().global_position += Vector2(0, -400)
+	await physics_frames(30)
+	check(player().velocity.y > 450.0, "the player falls fast before the death")
+	player().die()
+	var landings := fx.landing_count
+	var fastest := 0.0
+	for tick in 120:
+		await get_tree().physics_frame
+		if player().is_dead:
+			continue
+		fastest = maxf(fastest, player().velocity.y)
+		if fx.landing_count > landings:
+			break
+	if check(fx.landing_count == landings + 1, "the respawn drop raised no dust"):
+		var expected := 3 + int(clampf(fastest / 150.0, 0.0, 4.0))
+		check(fx._landing_dust[0].amount == expected,
+				"the respawn dust has %d puffs, the drop alone makes %d" % [fx._landing_dust[0].amount, expected])

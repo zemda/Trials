@@ -24,6 +24,7 @@ script = ExtResource("2_visual")
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("3_fsm")
 default_state_path = NodePath("state_stand")
+steps_itself = false
 
 [node name="state_stand" type="Node" parent="FSM"]
 script = ExtResource("4_stand")

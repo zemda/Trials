@@ -1,35 +1,23 @@
-extends FSMState
+extends PlayerState
+
 
 func _enter() -> void:
-	_switch_collisions()
-	host.abilities.refill_dash()
+	player.velocity.y += -2
+	player.use_grapple_shape(true)
+	player.abilities.refill_dash()
 
 
 func update(_delta: float) -> void:
-	host.update_animations(0)
-	host.handle_downward_cast()
+	player.update_animations(0)
+	player.props.push()
 
 
 func _exit() -> void:
-	_switch_collisions()
+	player.velocity.y += -2
+	player.use_grapple_shape(false)
 
 
 func _transition() -> int:
-	if not host.get_node("GrapplingHook").hooked:
-		if host.is_on_floor():
-			return states.IDLE
-		else:
-			return states.JUMP
-	else:
+	if player.is_hooked():
 		return states.NONE
-
-
-func _switch_collisions() -> void:
-	host.velocity.y += -2
-	
-	var coll = host.find_child("CollisionShape2D")
-	coll.set_deferred("disabled", !coll.is_disabled())
-	
-	var grapp_coll = host.find_child("grappleCollision")
-	grapp_coll.set_deferred("disabled", !grapp_coll.is_disabled())
-	
+	return states.IDLE if player.is_on_floor() else states.JUMP

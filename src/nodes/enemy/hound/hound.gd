@@ -1,11 +1,8 @@
 class_name Hound
 extends Enemy
 
-signal caught_player
-
 const GROUP := &"hounds"
 const WORLD_MASK := 1
-const PREDICT_TICKS := 150
 const PLANS_PER_TICK := 1
 const LUNGE_ABOVE := 22.0
 const LUNGE_BELOW := 10.0
@@ -14,31 +11,18 @@ const JAW_RADIUS := 5.0
 const WAKE_RIPPLE_SPEED := 700.0
 const WAKE_RIPPLE_BASE := 0.12
 const LUNGE_TIME := 1.5
-const LUNGE_MIN_AIM := 6.0
-const LUNGE_MIN_FLIGHT := 0.15
 const IMPACT_KEEP := 0.35
 
-## Hounds with the same pack name wake together and share out the chase.
 @export var pack: StringName = &""
-## The player wakes it within this many pixels; 0 = only wake() does.
 @export_range(0.0, 1000.0) var wake_range: float = 176.0
-## A lunge that connects kills the player; off, it knocks them back.
 @export var lethal: bool = true
-## Draws the next steps of its route as a dotted line.
 @export var show_route: bool = true
-## It lunges when the player will be this close (px) by the time it lands, if they keep moving the same way; 0 = it never lunges.
 @export_range(0.0, 160.0) var lunge_range: float = 48.0
-## Seconds it crouches, aimed and readable, before the lunge leaves.
 @export_range(0.05, 1.0) var lunge_warning: float = 0.25
-## Horizontal speed of the lunge in px/s.
 @export_range(100.0, 600.0) var lunge_speed: float = 220.0
-## Seconds it stands winded after a lunge once its skid has stopped.
 @export_range(0.0, 3.0) var recover_time: float = 0.45
-## How hard a lunge throws the player when it is not lethal.
 @export_range(0.0, 1000.0) var knockback_force: float = 240.0
-## Seconds it crouches before each jump.
 @export_range(0.0, 0.5) var jump_windup: float = 0.08
-## Colour of the eyes, the glow, the markings and the route line.
 @export var accent: Color = Color(0.36, 1.0, 0.62):
 	set(value):
 		accent = value
@@ -65,9 +49,7 @@ var alerted := false
 
 var _has_home := false
 var _tick_started := 0
-var _lunge_key := Vector4.INF
-var _lunge_safe := false
-var _lunge_launch := Vector2.ZERO
+var _lunge := HoundLungeSolver.new(self)
 var _wake_in := -1.0
 var _radius := 7.0
 
@@ -88,9 +70,6 @@ func _ready() -> void:
 	rig.apply_accent(accent)
 	route_line.setup(self)
 	effects.setup(self)
-	var late := LateTick.new()
-	late.hound = self
-	add_child(late)
 
 
 func _physics_process(delta: float) -> void:
@@ -106,7 +85,7 @@ func _physics_process(delta: float) -> void:
 	_update_facing()
 
 
-func _late_physics(delta: float) -> void:
+func late_step(delta: float) -> void:
 	rig.step(delta)
 	effects.step(delta)
 	route_line.refresh()
@@ -122,11 +101,7 @@ func state_name() -> StringName:
 
 
 func is_asleep() -> bool:
-	return state_name() == &"SLEEP"
-
-
-func is_hunting() -> bool:
-	return state_name() == &"HUNT"
+	return fsm != null and fsm.current_state is HoundSleep
 
 
 func stagger(push: Vector2) -> void:
@@ -208,54 +183,21 @@ func player_body(player: Player) -> Rect2:
 	return collision.global_transform * rect
 
 
+
 func predicted_player_spot() -> Vector2:
-	var player := target()
-	if player == null:
-		return global_position
-	var at := player.global_position
-	if player_on_floor(player) or player_hanging(player) or _path_finder == null:
-		return at
-	var graph := _path_finder.graph_for(get_movement_profile())
-	if graph == null:
-		return at
-	var tiles := graph.snapshot
-	var map := _path_finder.tile_map
-	var body := player_body(player)
-	var feet := body.end.y - at.y
-	var head := body.position.y - at.y
-	var half := body.size.x * 0.5 - 1.0
-	var predicted_velocity := player.velocity
-	var gravity := player.get_gravity().y
-	var data = player.get("movement_data")
-	if data != null:
-		gravity *= data.gravity_scale
-	var dt := 1.0 / Engine.physics_ticks_per_second
-	for tick in PREDICT_TICKS:
-		predicted_velocity.y += gravity * dt
-		var next := at + predicted_velocity * dt
-		if predicted_velocity.x != 0.0:
-			var side := signf(predicted_velocity.x) * (half + 1.0)
-			if _blocked(tiles, map, Vector2(next.x + side, next.y + feet - 2.0)) \
-					or _blocked(tiles, map, Vector2(next.x + side, next.y + head + 2.0)):
-				next.x = at.x
-				predicted_velocity.x = 0.0
-		if predicted_velocity.y < 0.0 and (_blocked(tiles, map, Vector2(next.x - half, next.y + head)) \
-				or _blocked(tiles, map, Vector2(next.x + half, next.y + head))):
-			next.y = at.y
-			predicted_velocity.y = 0.0
-		if predicted_velocity.y > 0.0:
-			for side in [-half, half]:
-				var below := Vector2(next.x + side, next.y + feet)
-				if _blocked(tiles, map, below) and not _blocked(tiles, map, Vector2(at.x + side, at.y + feet)):
-					var cell := map.local_to_map(map.to_local(below))
-					var top := map.to_global(map.map_to_local(cell)).y - map.tile_set.tile_size.y * 0.5
-					return Vector2(next.x, top - feet)
-		at = next
-	return at
+	return _lunge.predicted_spot()
 
 
-func _blocked(tiles: TileSnapshot, map: TileMapLayer, point: Vector2) -> bool:
-	return tiles.is_blocked(map.local_to_map(map.to_local(point)))
+func aim_lunge(player: Player, direction: int) -> Vector2:
+	return _lunge.aim_for(player, direction)
+
+
+func lock_lunge(player: Player) -> void:
+	_lunge.lock(player)
+
+
+func lunge_lands(launch: Vector2, player: Player) -> bool:
+	return _lunge.lands(launch, player)
 
 
 func can_lunge() -> bool:
@@ -266,7 +208,7 @@ func can_lunge() -> bool:
 		return false
 	var dx := player.global_position.x - global_position.x
 	var direction := 1 if dx > 0.0 else -1
-	var launch := aim_lunge(player, direction)
+	var launch := _lunge.aim_for(player, direction)
 	if not launch.is_finite():
 		return false
 	var rise := (global_position.y + _radius) - player_body(player).end.y
@@ -276,86 +218,31 @@ func can_lunge() -> bool:
 			player_body(player).get_center(), WORLD_MASK)
 	if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
 		return false
-	return lunge_lands(launch, player)
+	return _lunge.lands(launch, player)
 
 
 func lunge_ticks() -> int:
 	return roundi(LUNGE_TIME * Engine.physics_ticks_per_second)
 
 
-func aim_lunge(player: Player, direction: int) -> Vector2:
-	var along := (player.global_position.x - global_position.x) * direction
-	var drift := player.velocity.x * direction
-	var aim := along + drift * (lunge_warning + LUNGE_MIN_FLIGHT)
-	if aim > lunge_speed * LUNGE_MIN_FLIGHT:
-		if drift >= lunge_speed * 0.9:
-			return Vector2.INF
-		aim = (along + drift * lunge_warning) / (1.0 - drift / lunge_speed)
-	if aim > lunge_range:
-		return Vector2.INF
-	aim = maxf(aim, LUNGE_MIN_AIM)
-	var flight := maxf(aim / lunge_speed, LUNGE_MIN_FLIGHT)
-	return Vector2(direction * aim / flight, -get_movement_profile().gravity * flight * 0.5)
-
-
-func lock_lunge(player: Player) -> void:
-	var launch := aim_lunge(player, lunge_direction) if player != null else Vector2.INF
-	if not launch.is_finite():
-		launch = Vector2(lunge_direction * lunge_speed, -get_movement_profile().gravity * LUNGE_MIN_FLIGHT * 0.5)
-	_lunge_launch = launch
-
-
-func lunge_lands(launch: Vector2, player: Player) -> bool:
-	var key := Vector4(global_position.x, global_position.y, launch.x, launch.y)
-	if key == _lunge_key:
-		return _lunge_safe
-	_lunge_key = key
-	_lunge_safe = _lunge_flight_lands(launch, player_body(player))
-	return _lunge_safe
-
-
-func _lunge_flight_lands(launch: Vector2, body: Rect2) -> bool:
-	if _path_finder == null:
-		return true
-	var profile := get_movement_profile()
-	var graph := _path_finder.graph_for(profile)
-	if graph == null:
-		return true
-	var map := _path_finder.tile_map
-	var flight := JumpTrajectory.simulate(profile, launch, 8.0, lunge_ticks())
-	var ahead := Vector2(signf(launch.x) * _radius, 0.0)
-	var above := Vector2(0.0, -_radius - 1.0)
-	var below := Vector2(0.0, _radius + 1.0)
-	var points := flight.positions
-	for i in range(1, points.size()):
-		var point := global_position + points[i]
-		if _blocked(graph.snapshot, map, point + above):
-			return false
-		if _circle_hits(point, _radius, body) or _blocked(graph.snapshot, map, point + ahead):
-			return true
-		if points[i].y > points[i - 1].y and _blocked(graph.snapshot, map, point + below):
-			return true
-	return false
-
 
 func lunge_velocity() -> Vector2:
-	return _lunge_launch
+	return _lunge.locked()
 
 
 func touches_player(player: Player) -> bool:
 	var body := player_body(player)
 	var jaw := global_position + Vector2(JAW_REACH.x * lunge_direction, JAW_REACH.y)
-	return _circle_hits(global_position, _radius, body) or _circle_hits(jaw, JAW_RADIUS, body)
+	return circle_hits(global_position, _radius, body) or circle_hits(jaw, JAW_RADIUS, body)
 
 
-static func _circle_hits(center: Vector2, circle_radius: float, rect: Rect2) -> bool:
+static func circle_hits(center: Vector2, circle_radius: float, rect: Rect2) -> bool:
 	var closest := center.clamp(rect.position, rect.end)
 	return center.distance_squared_to(closest) <= circle_radius * circle_radius
 
 
 func catch_player(player: Player) -> void:
 	catches += 1
-	caught_player.emit()
 	var camera := player.get_node_or_null("Camera2D")
 	if camera != null and camera.has_method("shake"):
 		camera.shake(3.0, 0.2)
@@ -376,23 +263,21 @@ static func claim_plan_slot() -> bool:
 	return true
 
 
+func path_finder() -> Pathfinder:
+	return _path_finder
+
+
 func _update_facing() -> void:
-	var state := state_name()
-	if state == &"CROUCH" or state == &"LUNGE":
+	var current := fsm.current_state
+	if current is HoundCrouch or current is HoundLunge:
 		facing = lunge_direction
 		return
 	if absf(velocity.x) > 1.0:
 		facing = 1 if velocity.x > 0.0 else -1
 		return
-	if state == &"SLEEP":
+	if current is HoundSleep:
 		return
 	var player := target()
 	if player != null and absf(player.global_position.x - global_position.x) > 6.0:
 		facing = 1 if player.global_position.x > global_position.x else -1
 
-
-class LateTick extends Node:
-	var hound: Hound
-
-	func _physics_process(delta: float) -> void:
-		hound._late_physics(delta)

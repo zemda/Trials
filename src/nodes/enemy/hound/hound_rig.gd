@@ -1,6 +1,5 @@
 class_name HoundRig
 extends Node2D
-## Poses the cut-out pieces on physics ticks; physics interpolation smooths them between ticks.
 
 const EYE_CLOSED := preload("res://assets/sprites/enemy/hound/eye_closed.svg")
 const LEG_NAMES: Array[String] = ["NearHind", "NearFront", "FarHind", "FarFront"]
@@ -15,17 +14,11 @@ const TURN_RATE := 0.67
 const SETTLE := 0.35
 const GLOW_REST := 0.3
 
-## How far a foot reaches ahead of and behind its hip in a stride (px); the stride follows from it.
 @export var reach := 5.0
-## How high a swinging foot lifts (px).
 @export var step_height := 3.0
-## How far the body rises in each suspension of the gallop (px).
 @export var bob := 1.5
-## How much the body rocks in a gallop (radians).
 @export var rock := 0.07
-## How much the body leans into a change of speed (radians per 1000 px/s²).
 @export var lean := 0.1
-## Fast gait moves the hind legs together, like a hare, instead of a rotary gallop.
 @export var bound := false
 
 var hound: Hound
@@ -133,6 +126,10 @@ func apply_accent(color: Color) -> void:
 	glow.modulate = Color(color, _glow)
 
 
+func moving() -> bool:
+	return _speed > 4.0
+
+
 func head_point() -> Vector2:
 	return head.global_position
 
@@ -142,6 +139,8 @@ func front_foot_point() -> Vector2:
 
 
 func step(delta: float) -> void:
+	if delta <= 0.0:
+		return
 	_clock += delta
 	_ticks += 1
 	var on_floor := hound.is_on_floor()
@@ -161,34 +160,9 @@ func step(delta: float) -> void:
 	_turn()
 
 	_reset_targets()
-	match hound.state_name():
-		&"SLEEP":
-			_pose_sleep()
-		&"WAKE":
-			_pose_wake((hound.fsm.current_state as HoundWake).progress())
-		&"CROUCH":
-			_pose_crouch((hound.fsm.current_state as HoundCrouch).progress(), true)
-		&"LUNGE":
-			_pose_air(true)
-		&"RECOVER":
-			if on_floor and absf(hound.velocity.x) > 10.0:
-				_pose_skid()
-			elif on_floor:
-				_pose_pant()
-			else:
-				_pose_air(false)
-		_:
-			var hunt := hound.hunt
-			if not on_floor:
-				_pose_air(false)
-			elif hunt.skidding:
-				_pose_skid()
-			elif hunt.windup_progress() > 0.0:
-				_pose_crouch(hunt.windup_progress(), false)
-			elif _speed > 4.0:
-				_pose_run(moved, accel)
-			else:
-				_pose_stand(hunt.unreachable and not hunt.is_navigating())
+	var state = hound.fsm.current_state
+	if state != null:
+		state.pose(self, moved, accel)
 	_settle()
 	_apply()
 
@@ -218,7 +192,7 @@ func _reset_targets() -> void:
 		_t_feet[i] = Vector2(_legs[i].rest_x, ground)
 
 
-func _pose_run(moved: float, accel: float) -> void:
+func pose_run(moved: float, accel: float) -> void:
 	var gallop := clampf((_speed - WALK_SPEED) / (GALLOP_SPEED - WALK_SPEED), 0.0, 1.0)
 	var stance := lerpf(WALK_STANCE, GALLOP_STANCE, gallop)
 	var stride := 2.0 * reach / stance
@@ -243,7 +217,7 @@ func _pose_run(moved: float, accel: float) -> void:
 	_t_jaw = 0.12 * gallop
 
 
-func _pose_stand(prowl: bool) -> void:
+func pose_stand(prowl: bool) -> void:
 	_t_head = _look_angle()
 	if prowl:
 		_t_body.y = 2.0
@@ -257,7 +231,7 @@ func _pose_stand(prowl: bool) -> void:
 		_t_tail = 0.05 * sin(_clock * 2.0)
 
 
-func _pose_crouch(progress: float, lunge: bool) -> void:
+func pose_crouch(progress: float, lunge: bool) -> void:
 	var e := 1.0 - pow(1.0 - progress, 3.0)
 	_t_body = Vector2(-e if lunge else 0.0, (3.0 if lunge else 2.5) * e)
 	_t_pitch = 0.1 * e
@@ -271,13 +245,13 @@ func _pose_crouch(progress: float, lunge: bool) -> void:
 		_t_tail = 0.35 * e
 		_t_glow = GLOW_REST + (1.0 - GLOW_REST) * e * (0.8 + 0.2 * sin(_clock * 45.0))
 		if progress > 0.2:
-			_shiver = 0.6 if int(_ticks / 2.0) % 2 == 0 else -0.6
+			_shiver = 0.6 if (_ticks >> 1) & 1 == 0 else -0.6
 	else:
 		_t_ear = -0.2 * e
 		_t_tail = 0.2 * e
 
 
-func _pose_air(lunge: bool) -> void:
+func pose_air(lunge: bool) -> void:
 	var vy := hound.velocity.y
 	var vx := absf(hound.velocity.x)
 	var rising := clampf(-vy / 300.0, -1.0, 1.0)
@@ -302,7 +276,7 @@ func _pose_air(lunge: bool) -> void:
 		_t_ear = -1.0
 
 
-func _pose_skid() -> void:
+func pose_skid() -> void:
 	for i in _legs.size():
 		_t_feet[i].x += reach * (1.3 if _legs[i].front else 0.4)
 	_t_body.y = 1.5
@@ -312,7 +286,7 @@ func _pose_skid() -> void:
 	_t_tail = 0.25
 
 
-func _pose_pant() -> void:
+func pose_pant() -> void:
 	var breath := sin(_clock * 14.0)
 	_t_body.y = 1.0 + 0.5 * breath
 	_t_head = 0.18
@@ -321,7 +295,7 @@ func _pose_pant() -> void:
 	_t_tail = -0.15
 
 
-func _pose_sleep() -> void:
+func pose_sleep() -> void:
 	var lie := maxf(ground - (_body_rest.y + _torso_bottom) - 1.0, 0.0)
 	_t_body.y = lie + 0.5 * sin(_clock * 2.4)
 	_t_head = 0.55
@@ -333,11 +307,11 @@ func _pose_sleep() -> void:
 		_t_feet[i].x += 10.0 if _legs[i].front else 6.0
 
 
-func _pose_wake(progress: float) -> void:
-	_pose_sleep()
+func pose_wake(progress: float) -> void:
+	pose_sleep()
 	var asleep := [_t_body, _t_pitch, _t_head, _t_jaw, _t_ear, _t_tail, _t_feet.duplicate()]
 	_reset_targets()
-	_pose_stand(false)
+	pose_stand(false)
 	var t := smoothstep(0.15, 0.75, progress)
 	_t_body = (asleep[0] as Vector2).lerp(_t_body, t)
 	_t_head = lerpf(asleep[2], _t_head, t)
@@ -400,14 +374,6 @@ func _place(leg: Leg) -> void:
 	var anchor := shoulder if leg.front else hip
 	var joint := body.transform * anchor.position
 	leg.thigh.position = joint
-	var to := leg.foot - joint
-	var reach_max := leg.upper + leg.lower - 0.01
-	var distance := clampf(to.length(), absf(leg.upper - leg.lower) + 0.01, reach_max)
-	var aim := atan2(-to.x, to.y)
-	var cosine := (leg.upper * leg.upper + distance * distance - leg.lower * leg.lower) / (2.0 * leg.upper * distance)
-	var bend := acos(clampf(cosine, -1.0, 1.0))
-	var thigh_angle := aim - bend if leg.front else aim + bend
-	leg.thigh.rotation = thigh_angle
-	var knee := joint + Vector2(-sin(thigh_angle), cos(thigh_angle)) * leg.upper
-	var below := leg.foot - knee
-	leg.shin.rotation = atan2(-below.x, below.y) - thigh_angle
+	var angles := TwoBoneIK.solve(joint, leg.foot, leg.upper, leg.lower, leg.front)
+	leg.thigh.rotation = angles.x
+	leg.shin.rotation = angles.y

@@ -1,3 +1,4 @@
+class_name HoundRecover
 extends FSMState
 
 const SKID_DECEL := 900.0
@@ -11,10 +12,7 @@ func _enter() -> void:
 
 func update(delta: float) -> void:
 	if host.is_on_floor():
-		var speed := move_toward(host.velocity.x, 0.0, SKID_DECEL * delta)
-		if speed != 0.0 and host.hunt.edge_ahead(host, signf(speed), absf(speed) * delta):
-			speed = 0.0
-		host.velocity.x = speed
+		host.velocity.x = HoundSkid.slow(host, SKID_DECEL, delta)
 	if host.velocity.x == 0.0:
 		_winded += delta
 
@@ -25,3 +23,12 @@ func is_skidding() -> bool:
 
 func _transition() -> int:
 	return states.HUNT if _winded >= host.recover_time else states.NONE
+
+
+func pose(rig: HoundRig, _moved: float, _accel: float) -> void:
+	if not host.is_on_floor():
+		rig.pose_air(false)
+	elif absf(host.velocity.x) > 10.0:
+		rig.pose_skid()
+	else:
+		rig.pose_pant()

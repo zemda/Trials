@@ -5,13 +5,6 @@ const REPLAN_TICKS := 12
 const URGENT_TICKS := 3
 const SWITCH_MARGIN := 0.3
 const PROWL_DEADBAND := 3
-const LEAD_STICKINESS := 0.35
-const FLANK_RELEASE := 88.0
-const FLANK_LEVEL := 24.0
-const FLANK_REGROUP := 220.0
-const DETOUR_REACH := Vector2i(3, 3)
-const FLANK_DISTANCES: Array[int] = [5, 10, 4, 8, 3, 7]
-const MOVING_SPEED := 40.0
 const HEADING_SLACK := 4.0
 const SKID_SPEED := 90.0
 const SKID_DECEL := 1500.0
@@ -27,8 +20,7 @@ var _last_plan_tick := -1000
 var _holding := false
 var _windup_ticks := 0
 var _player_was_on_floor := true
-var _released := false
-var _release_side := 1
+var _planner := HoundPackPlanner.new()
 var _graph_version := -1
 
 
@@ -38,7 +30,7 @@ func _ready() -> void:
 
 
 func _enter() -> void:
-	_released = false
+	_planner.reset()
 	_last_plan_tick = -1000
 	_next_plan_tick = _tick
 	_holding = false
@@ -77,7 +69,7 @@ func update(delta: float) -> void:
 		if on_floor and not _launched and _plan_due() and Hound.claim_plan_slot():
 			_replan(hound, player)
 		_follow(hound, delta, on_floor)
-		_start_skid(hound, moving_before, on_floor)
+		_start_skid(hound, moving_before, on_floor, delta)
 
 
 func _transition() -> int:
@@ -121,25 +113,20 @@ func _replan(hound: Hound, player: Player) -> void:
 	var direct := finder.find_route(profile, hound.global_position, spot, true)
 	var reachable := direct.status == NavRoute.Status.OK
 	if direct.status == NavRoute.Status.NO_GOAL:
-		direct = _closest_route(finder, profile, spot)
+		direct = _planner.closest_route(hound, finder, profile, spot)
 	hound.pack_eta = direct.duration() if reachable else INF
 	hound.pack_eta_frame = Engine.get_physics_frames()
 	var chosen := direct
 	var goal := spot
 	if reachable:
-		var flank := _flank_cell(hound, finder, profile, direct.goal_cell, player)
-		if flank != Pathfinder.NO_CELL and flank != direct.goal_cell:
-			var flank_goal := finder.standing_position(profile, flank)
-			var flank_route := finder.find_route(profile, hound.global_position, flank_goal, false)
-			if flank_route.found() and _passes(hound, flank_route, player):
-				flank_route = _detour(hound, finder, profile, flank, direct.goal_cell, player)
-			if flank_route != null and flank_route.found():
-				chosen = flank_route
-				goal = flank_route.end_position
+		var flank := _planner.flank_route(hound, finder, profile, direct, player)
+		if flank != null:
+			chosen = flank
+			goal = flank.end_position
 	else:
 		hound.pack_rank = 0
 		if chosen.found():
-			chosen = _spread(hound, finder, profile, chosen, spot)
+			chosen = _planner.spread(hound, finder, profile, chosen, spot)
 			goal = chosen.end_position
 	if chosen.found():
 		_consider(hound, finder, profile, chosen, goal, reachable)
@@ -148,34 +135,6 @@ func _replan(hound: Hound, player: Player) -> void:
 	hound.plan_count += 1
 	hound.plan_usec += spent
 	hound.plan_worst_usec = maxi(hound.plan_worst_usec, spent)
-
-
-func _spread(hound: Hound, finder: Pathfinder, profile: MovementProfile, chosen: NavRoute, spot: Vector2) -> NavRoute:
-	var mates := hound.pack_mates()
-	if mates.is_empty():
-		return chosen
-	var graph := finder.graph_for(profile)
-	var player_cell := finder.tile_map.local_to_map(finder.tile_map.to_local(spot))
-	var fallback := _sign(hound.global_position.x - spot.x)
-	var cell := _free_cell(graph, mates, chosen.end_cell, player_cell, fallback if fallback != 0 else 1)
-	if cell == chosen.end_cell:
-		return chosen
-	var spread := finder.find_route(profile, hound.global_position, finder.standing_position(profile, cell), false)
-	return spread if spread.found() else chosen
-
-
-func _closest_route(finder: Pathfinder, profile: MovementProfile, spot: Vector2) -> NavRoute:
-	var none := NavRoute.new()
-	none.status = NavRoute.Status.NO_GOAL
-	var graph := finder.graph_for(profile)
-	if graph == null:
-		return none
-	var start := graph.node_at(finder.standing_cell(profile, host.global_position))
-	if start < 0:
-		return none
-	var cell := finder.tile_map.local_to_map(finder.tile_map.to_local(spot))
-	var closest := graph.node_cell[graph.closest_reachable(start, cell)]
-	return finder.find_route(profile, host.global_position, finder.standing_position(profile, closest), false)
 
 
 func _consider(_hound: Hound, finder: Pathfinder, profile: MovementProfile, chosen: NavRoute, goal: Vector2,
@@ -200,19 +159,10 @@ func _consider(_hound: Hound, finder: Pathfinder, profile: MovementProfile, chos
 
 
 func _adopt(chosen: NavRoute, goal: Vector2, partial: bool) -> void:
-	route = chosen
-	_destination = goal
-	_allow_partial = partial
+	adopt_route(chosen, goal, partial)
 	unreachable = partial
-	_step_index = 0
-	_launched = false
-	_was_airborne = false
-	_replan_requested = false
-	_replans_left = MAX_REPLANS
 	_holding = false
 	_windup_ticks = 0
-	last_failure = ""
-	_reset_progress()
 
 
 func _near(a: Vector2i, b: Vector2i, cells: int) -> bool:
@@ -256,133 +206,6 @@ func _keep_cost(finder: Pathfinder, profile: MovementProfile, goal: Vector2) -> 
 	return remaining + extension.duration() if extension.found() else INF
 
 
-func _flank_cell(hound: Hound, finder: Pathfinder, profile: MovementProfile, player_cell: Vector2i,
-		player: Player) -> Vector2i:
-	var mates := hound.pack_mates()
-	if mates.is_empty():
-		hound.pack_rank = 0
-		return Pathfinder.NO_CELL
-	var rank := _rank(hound, mates)
-	hound.pack_rank = rank
-	if rank == 0:
-		return Pathfinder.NO_CELL
-	var graph := finder.graph_for(profile)
-	var player_x := player.global_position.x
-	var my_side := _sign(hound.global_position.x - player_x)
-	var index := rank - 1
-	var fallback := my_side if my_side != 0 else 1
-	var offset := hound.global_position - player.global_position
-	if _released and offset.length() > FLANK_REGROUP:
-		_released = false
-	if not _released and ((absf(offset.y) < FLANK_LEVEL and offset.length() <= FLANK_RELEASE)
-			or _standing_cell() == hound.pack_goal):
-		_released = true
-		_release_side = fallback
-	if _released:
-		return _free_cell(graph, mates, _along(graph, player_cell, _release_side, 1 + 2 * index, true), player_cell,
-				_release_side)
-	var lead := _lead(mates)
-	var lead_side := _sign(lead.global_position.x - player_x) if lead != null else 0
-	if lead_side == 0 and lead != null:
-		lead_side = -lead.facing
-	var moving := _sign(player.velocity.x) if absf(player.velocity.x) > MOVING_SPEED else 0
-	var primary := moving
-	if primary == 0:
-		primary = -lead_side if lead_side != 0 else (-my_side if my_side != 0 else 1)
-	var side := primary if int(index / 2.0) % 2 == 0 else -primary
-	return _free_cell(graph, mates, _along(graph, player_cell, side, FLANK_DISTANCES[index % FLANK_DISTANCES.size()],
-			true), player_cell, side)
-
-
-func _rank(hound: Hound, mates: Array[Hound]) -> int:
-	var mine := _score(hound)
-	var rank := 0
-	for mate in mates:
-		var theirs := _score(mate)
-		if theirs < mine or (theirs == mine and mate.comes_before(hound)):
-			rank += 1
-	return rank
-
-
-func _score(hound: Hound) -> float:
-	var age := (Engine.get_physics_frames() - hound.pack_eta_frame) / float(Engine.physics_ticks_per_second)
-	return maxf(hound.pack_eta - age, 0.0) - (LEAD_STICKINESS if hound.pack_rank == 0 else 0.0)
-
-
-func _lead(mates: Array[Hound]) -> Hound:
-	var best: Hound = null
-	for mate in mates:
-		if best == null or _score(mate) < _score(best) or (_score(mate) == _score(best) and mate.comes_before(best)):
-			best = mate
-	return best
-
-
-func _passes(hound: Hound, chosen: NavRoute, player: Player) -> bool:
-	var body := hound.player_body(player).grow(4.0)
-	var at := hound.global_position
-	for step in chosen.steps:
-		if step.type == NavStep.Type.WALK:
-			var low := minf(at.x, step.target.x)
-			var high := maxf(at.x, step.target.x)
-			if at.y >= body.position.y and at.y <= body.end.y and high >= body.position.x and low <= body.end.x:
-				return true
-		else:
-			for point in step.arc(chosen.profile):
-				if body.has_point(point):
-					return true
-		at = step.target
-	return false
-
-
-func _detour(hound: Hound, finder: Pathfinder, profile: MovementProfile, flank: Vector2i, player_cell: Vector2i,
-		player: Player) -> NavRoute:
-	var graph := finder.graph_for(profile)
-	var start := graph.node_at(_standing_cell())
-	var side := _sign(flank.x - player_cell.x)
-	if start < 0 or side == 0:
-		return null
-	var node := graph.closest_reachable(start, flank + Vector2i(side * DETOUR_REACH.x, DETOUR_REACH.y))
-	if node < 0:
-		return null
-	var cell := graph.node_cell[node]
-	if (cell.x - player_cell.x) * side <= 0:
-		return null
-	var detour := finder.find_route(profile, hound.global_position, finder.standing_position(profile, cell), false)
-	return null if not detour.found() or _passes(hound, detour, player) else detour
-
-
-func _along(graph: PlatformGraph, from: Vector2i, side: int, distance: int, either_way: bool) -> Vector2i:
-	var cell := from
-	for i in distance:
-		if not graph.is_standable(cell + Vector2i(side, 0)):
-			break
-		cell += Vector2i(side, 0)
-	if cell == from and either_way:
-		return _along(graph, from, -side, distance, false)
-	return cell
-
-
-func _free_cell(graph: PlatformGraph, mates: Array[Hound], cell: Vector2i, player_cell: Vector2i,
-		fallback: int) -> Vector2i:
-	var side := _sign(cell.x - player_cell.x)
-	if side == 0:
-		side = fallback
-	for attempt in 3:
-		var taken := false
-		for mate in mates:
-			if mate.pack_goal == cell:
-				taken = true
-				break
-		if not taken or side == 0 or not graph.is_standable(cell + Vector2i(side, 0)):
-			return cell
-		cell += Vector2i(side, 0)
-	return cell
-
-
-func _sign(value: float) -> int:
-	return 1 if value > 0.0 else (-1 if value < 0.0 else 0)
-
-
 func _follow(hound: Hound, delta: float, on_floor: bool) -> void:
 	if route == null:
 		if on_floor:
@@ -395,10 +218,8 @@ func _follow(hound: Hound, delta: float, on_floor: bool) -> void:
 			return
 	else:
 		_windup_ticks = 0
-	var speed := hound._speed
-	hound._speed = speed * _spacing(hound)
+	speed_scale = _spacing(hound)
 	follow_route(delta)
-	hound._speed = speed
 	if _launched:
 		_windup_ticks = 0
 
@@ -431,32 +252,53 @@ func _spacing(hound: Hound) -> float:
 	return 1.0
 
 
-func _start_skid(hound: Hound, before: float, on_floor: bool) -> void:
+func _start_skid(hound: Hound, before: float, on_floor: bool, delta: float) -> void:
 	if not on_floor or _launched or absf(before) < SKID_SPEED:
 		return
 	if signf(hound.velocity.x) != -signf(before):
 		return
 	skidding = true
 	hound.velocity.x = before
-	_skid(get_physics_process_delta_time(), on_floor)
+	_skid(delta, on_floor)
 
 
 func _skid(delta: float, on_floor: bool) -> void:
 	var hound := host as Hound
-	var speed := move_toward(hound.velocity.x, 0.0, SKID_DECEL * delta)
-	if not on_floor or edge_ahead(hound, signf(hound.velocity.x), absf(speed) * delta):
-		speed = 0.0
+	var speed := HoundSkid.slow(hound, SKID_DECEL, delta) if on_floor else 0.0
 	hound.velocity.x = speed
 	if speed == 0.0:
 		skidding = false
 		_next_plan_tick = mini(_next_plan_tick, _tick + 1)
 
 
-func edge_ahead(hound: Hound, direction: float, step: float) -> bool:
-	var finder: Pathfinder = hound._path_finder
-	var profile := hound.get_movement_profile()
-	var graph := finder.graph_for(profile)
-	if graph == null:
-		return true
-	var probe := hound.global_position + Vector2(direction * (step + 1.0), 0.0)
-	return not graph.is_standable(finder.standing_cell(profile, probe))
+func step_index() -> int:
+	return _step_index
+
+
+func is_launched() -> bool:
+	return _launched
+
+
+func flight_ticks() -> int:
+	return _flight_ticks
+
+
+func is_holding() -> bool:
+	return _holding
+
+
+func destination() -> Vector2:
+	return _destination
+
+
+func pose(rig: HoundRig, moved: float, accel: float) -> void:
+	if not host.is_on_floor():
+		rig.pose_air(false)
+	elif skidding:
+		rig.pose_skid()
+	elif windup_progress() > 0.0:
+		rig.pose_crouch(windup_progress(), false)
+	elif rig.moving():
+		rig.pose_run(moved, accel)
+	else:
+		rig.pose_stand(unreachable and not is_navigating())

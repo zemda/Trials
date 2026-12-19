@@ -72,9 +72,6 @@ position = Vector2(-5, 2)
 [node name="Shoulder" parent="Rig/Body"]
 position = Vector2(5, 3)
 
-[node name="NearHind" parent="Rig"]
-z_index = 1
-
 [node name="FarHind" parent="Rig"]
 texture = ExtResource("8_leaper_thigh_hind")
 offset = Vector2(-3, -1)
@@ -100,6 +97,7 @@ offset = Vector2(-1, 0)
 position = Vector2(0, 7)
 
 [node name="NearHind" parent="Rig"]
+z_index = 1
 texture = ExtResource("8_leaper_thigh_hind")
 offset = Vector2(-3, -1)
 

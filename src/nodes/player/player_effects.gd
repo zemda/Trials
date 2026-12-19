@@ -11,7 +11,7 @@ var landing_count: int = 0
 var jump_count: int = 0
 var death_count: int = 0
 
-var _player: CharacterBody2D
+var _player: Player
 var _was_on_floor: bool = true
 var _air_fall_speed: float = 0.0
 var _floor_position: Vector2 = Vector2.ZERO
@@ -21,19 +21,16 @@ var _jump_puff: Array[CPUParticles2D] = []
 
 
 func _ready() -> void:
-	_player = get_parent() as CharacterBody2D
+	_player = get_parent() as Player
 	for side in SIDES:
 		_landing_dust.append(_make_puff(side, 5, 0.4, 50.0, 110.0))
 		_jump_puff.append(_make_puff(side, 3, 0.3, 30.0, 60.0))
 	for puff in _landing_dust + _jump_puff:
 		add_child(puff)
-	if _player and _player.has_signal("player_death"):
-		_player.connect("player_death", _on_player_death)
+	_player.player_death.connect(_on_player_death)
 
 
 func _physics_process(_delta: float) -> void:
-	if _player == null:
-		return
 	var on_floor := _player.is_on_floor()
 	if on_floor and not _was_on_floor:
 		if _air_fall_speed > MIN_LANDING_SPEED:
@@ -62,15 +59,15 @@ func _raise_dust(puffs: Array[CPUParticles2D], feet: Vector2) -> void:
 
 
 func _on_player_death() -> void:
+	_was_on_floor = false
+	_air_fall_speed = 0.0
 	var now := Engine.get_physics_frames()
 	if now - _last_death_tick < DEATH_COOLDOWN_TICKS:
 		return
 	_last_death_tick = now
 	death_count += 1
 	_spawn_death_burst(_player.global_position + Vector2(0, -14))
-	var camera = _player.get_node_or_null("Camera2D")
-	if camera and camera.has_method("shake"):
-		camera.shake(3.0, 0.25)
+	_player.camera.shake(3.0, 0.25)
 
 
 func _spawn_death_burst(world_pos: Vector2) -> void:

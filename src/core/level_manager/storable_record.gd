@@ -38,9 +38,6 @@ func rebuild(level: Node) -> Node2D:
 static func _respawn_position(node: Node2D) -> Vector2:
 	if node.has_method(&"respawn_position"):
 		return node.call(&"respawn_position")
-	# the spider walks its own node off the spot it was placed on
-	if node is Spider:
-		return (node as Spider).home
 	return node.global_position
 
 

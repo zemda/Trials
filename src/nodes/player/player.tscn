@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://cftmvn5pjp8ac"]
+[gd_scene load_steps=41 format=3 uid="uid://cftmvn5pjp8ac"]
 
 [ext_resource type="Script" uid="uid://em7hrgt21xi1" path="res://nodes/player/player.gd" id="1_8qk58"]
 [ext_resource type="Texture2D" uid="uid://dsqxdfviphsn" path="res://assets/sprites/player/playerT.png" id="2_ekgkp"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://nodes/player/states/state_slam.gd" id="24_slam"]
 [ext_resource type="Script" path="res://nodes/player/states/state_slam_land.gd" id="25_land"]
 [ext_resource type="Script" path="res://nodes/player/ability_visuals.gd" id="26_visuals"]
+[ext_resource type="Script" path="res://nodes/player/prop_pusher.gd" id="30_props"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_glide.svg" id="27_glide"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_slam.svg" id="28_slam"]
 [ext_resource type="PackedScene" path="res://ui/ability_hud/AbilityHud.tscn" id="29_hud"]
@@ -179,14 +180,6 @@ collision_mask = 4
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_rk5ob")
 
-[node name="WallJumpTimer" type="Timer" parent="."]
-process_callback = 0
-wait_time = 0.1
-one_shot = true
-
-[node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(0, -13)
-
 [node name="Abilities" type="Node" parent="."]
 script = ExtResource("20_abil")
 
@@ -236,6 +229,7 @@ scale = Vector2(1.2, 1.2)
 shape = SubResource("CapsuleShape2D_t62km")
 target_position = Vector2(0, 5)
 collision_mask = 112
+script = ExtResource("30_props")
 
 [node name="Sounds" type="Node" parent="."]
 

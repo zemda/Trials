@@ -197,3 +197,16 @@ func test_a_hook_point_vanishing_under_the_hook_lets_go() -> void:
 	await physics_frames(3)
 	check(not hook.is_hooked(), "the hook still holds a hook point that is gone")
 	check(player().fsm.current_state.state_name != &"GRAPPLING", "the player still grapples a hook point that is gone")
+
+
+func test_entering_and_leaving_the_grapple_in_one_tick_keeps_the_standing_body() -> void:
+	await build_arena()
+	fill(-40, 12, 40, 14)
+	await physics_frames(3)
+	await reset_player(ARENA_ORIGIN + Vector2(0, 189), 10)
+	player().fsm.change_state_to(player().fsm.states["GRAPPLING"])
+	player().fsm.change_state_to(player().fsm.states["JUMP"])
+	await physics_frames(2)
+	var body: CollisionShape2D = player().get_node("CollisionShape2D")
+	var capsule: CollisionShape2D = player().get_node("grappleCollision")
+	check(not body.disabled and capsule.disabled, "the grapple capsule stayed on (body disabled %s, capsule disabled %s)" % [body.disabled, capsule.disabled])

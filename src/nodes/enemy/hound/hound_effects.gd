@@ -49,9 +49,9 @@ func step(delta: float) -> void:
 		var fade := 1.0 - _age[i] / _life[i]
 		_sprites[i].global_position += _drift[i] * delta
 		_sprites[i].modulate.a = fade
-	var state := hound.state_name()
+	var current := hound.fsm.current_state
 	var on_floor := hound.is_on_floor()
-	if state == &"SLEEP":
+	if current is HoundSleep:
 		_z_clock += delta
 		if _z_clock >= Z_EVERY:
 			_z_clock = 0.0
@@ -60,7 +60,7 @@ func step(delta: float) -> void:
 	else:
 		_z_clock = Z_EVERY * 0.6
 	var skidding := on_floor and absf(hound.velocity.x) > SKID_DUST_SPEED \
-			and (state == &"RECOVER" or (state == &"HUNT" and hound.hunt.skidding))
+			and (current is HoundRecover or (current is HoundHunt and hound.hunt.skidding))
 	if skidding and _ticks % DUST_EVERY == 0:
 		var direction := signf(hound.velocity.x)
 		_spawn(DUST, hound.rig.front_foot_point(), Vector2(-direction * 25.0, -12.0), DUST_LIFE, Color.WHITE)

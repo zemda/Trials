@@ -35,9 +35,9 @@ func test_the_drawn_route_is_the_path_it_runs() -> void:
 				hunting += 1
 				if hound.route_line.dots.is_empty():
 					blank += 1
-				if frame % SAMPLE_EVERY == 0 and hound.route_line._hold == 0 and hound.route_line.dots.size() > 1:
+				if frame % SAMPLE_EVERY == 0 and hound.route_line.hold == 0 and hound.route_line.dots.size() > 1:
 					shots.append([flown.size() - 1, hound.route_line.dots.duplicate()])
-			if hound.hunt._holding and not hound.hunt.is_navigating():
+			if hound.hunt.is_holding() and not hound.hunt.is_navigating():
 				break
 		var worst := 0.0
 		var total := 0.0
@@ -49,7 +49,7 @@ func test_the_drawn_route_is_the_path_it_runs() -> void:
 				worst = maxf(worst, gap)
 				total += gap
 				count += 1
-		check(hound.hunt._holding, "%s reaches the player" % label)
+		check(hound.hunt.is_holding(), "%s reaches the player" % label)
 		check(shots.size() > 10, "%s: route samples taken (%d)" % [label, shots.size()])
 		check(worst <= MATCH_PX, "%s: every drawn dot lies on the path it then runs (worst %.2f px)" % [label, worst])
 		check(blank == 0, "%s: the line never blinks out while it runs a route (%d of %d ticks)" % [label, blank, hunting])
@@ -70,7 +70,7 @@ func test_show_route_off_draws_nothing() -> void:
 		await get_tree().physics_frame
 		if hound.route_line.visible or not hound.route_line.dots.is_empty():
 			drawn += 1
-	check(hound.hunt.is_navigating() or hound.hunt._holding, "it still hunts")
+	check(hound.hunt.is_navigating() or hound.hunt.is_holding(), "it still hunts")
 	check(drawn == 0, "no dots with show_route off (%d ticks)" % drawn)
 	await finish(made)
 

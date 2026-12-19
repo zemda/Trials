@@ -1,28 +1,26 @@
-extends FSMState
+extends PlayerState
 
 
 func update(delta: float) -> void:
-	host.apply_gravity(delta)
-	var input_axis = Input.get_axis("move_left", "move_right")
-	host.apply_friction(input_axis, delta)
-	host.update_animations(input_axis)
-	host.handle_downward_cast()
+	apply_gravity(delta)
+	var axis := input_axis()
+	apply_friction(axis, delta)
+	player.update_animations(axis)
+	player.props.push()
 
 
 func _transition() -> int:
-	if host.wants_to_grab_rope():
+	if player.wants_to_grab_rope():
 		return states.SWINGING
-	var ability: int = host.abilities.pressed_state(states)
+	var ability: int = player.abilities.pressed_state(states)
 	if ability != states.NONE:
 		return ability
-	var input_axis = Input.get_axis("move_left", "move_right")
-	if input_axis != 0:
+	if input_axis() != 0.0:
 		return states.RUN
-	elif host.wants_to_jump():
+	if player.jump.wants():
 		return states.JUMP
-	elif host.get_node("GrapplingHook").hooked:
+	if player.is_hooked():
 		return states.GRAPPLING
-	elif host.abilities.wants_glide():
+	if player.abilities.wants_glide():
 		return states.GLIDE
-	else:
-		return states.NONE
+	return states.NONE
