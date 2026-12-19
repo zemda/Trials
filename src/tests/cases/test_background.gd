@@ -51,3 +51,18 @@ func test_sky_follows_the_camera_and_keeps_its_clock() -> void:
 	check(second_material.get_shader_parameter("milkyway_style") == 1, "level 4 uses the second look")
 	check(second_material.get_shader_parameter("sky_seed") != material.get_shader_parameter("sky_seed"), "levels have different skies")
 	check_near(second_material.get_shader_parameter("aurora_speed"), 5.0, 0.001, "aurora speed of level 4")
+
+
+func test_pinned_layer_scrolls_with_the_stars() -> void:
+	var theme := load("res://levels/background/themes/night.tres") as BackgroundTheme
+	check(theme.layers[0].pinned_to_sky, "the moon is pinned to the sky")
+	var painter := LayerPainter.new()
+	add_child(painter)
+	for parallax: float in [0.96, 0.85]:
+		painter.paint(theme, parallax)
+		var rates: PackedVector2Array = painter.shader_material().get_shader_parameter("rates")
+		var camera_move := Vector2(500.0, -300.0)
+		var sky_shift := camera_move * (1.0 - parallax)
+		check((rates[0] * camera_move).distance_to(sky_shift) < 0.001, "the moon moves with the stars at parallax %s" % parallax)
+		check(rates[1] != rates[0], "the other layers keep their own rate")
+	painter.queue_free()

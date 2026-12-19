@@ -9,7 +9,7 @@ func _init() -> void:
 	super(SHADER)
 
 
-func paint(theme: BackgroundTheme) -> void:
+func paint(theme: BackgroundTheme, sky_parallax: float) -> void:
 	var painted := shader_material()
 	var count := mini(theme.layers.size(), MAX_LAYERS)
 	var rates := PackedVector2Array()
@@ -20,7 +20,7 @@ func paint(theme: BackgroundTheme) -> void:
 	for i in MAX_LAYERS:
 		var layer: BackgroundLayer = theme.layers[i] if i < count else BackgroundLayer.new()
 		painted.set_shader_parameter(StringName("layer_%d" % i), layer.texture)
-		rates.append(layer.scroll)
+		rates.append(Vector2.ONE * (1.0 - sky_parallax) if layer.pinned_to_sky else layer.scroll)
 		offsets.append(layer.offset)
 		drifts.append(layer.drift)
 		repeats.append(1.0 if layer.repeat else 0.0)

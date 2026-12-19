@@ -36,7 +36,7 @@ func use_sky(theme: BackgroundTheme, overrides: Dictionary[StringName, Variant],
 		sky_material.set_shader_parameter(param, overrides[param])
 	sky_material.set_shader_parameter(&"sky_seed", sky_seed)
 	_host.material = sky_material
-	_use_layers(theme)
+	_use_layers(theme, sky_material.get_shader_parameter(&"parallax_strength"))
 
 
 func use_height(height: float) -> void:
@@ -90,7 +90,7 @@ func show(view_center: Vector2, seconds: float) -> void:
 		_tint.color = _tints[0].lerp(_tints[1], smoothstep(-TINT_BLEND, TINT_BLEND, _depth_in_zones(view_center)))
 
 
-func _use_layers(theme: BackgroundTheme) -> void:
+func _use_layers(theme: BackgroundTheme, sky_parallax: float) -> void:
 	if not theme.has_layers():
 		if _layers != null:
 			_drop(_layers)
@@ -101,7 +101,7 @@ func _use_layers(theme: BackgroundTheme) -> void:
 		_layers.name = "Layers"
 		_host.add_child(_layers, false, Node.INTERNAL_MODE_FRONT)
 		_host.move_child(_layers, 0)
-	_layers.paint(theme)
+	_layers.paint(theme, sky_parallax)
 
 
 # whatever walls hide the whole view get drawn by the host alone, so the view is filled once
