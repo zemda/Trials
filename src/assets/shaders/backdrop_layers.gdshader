@@ -14,6 +14,7 @@ uniform float drifts[6];
 uniform float repeats[6];
 uniform float flash_light[6];
 uniform float now = 0.0;
+uniform float backdrop_height = 0.0;
 
 uniform vec4 rain : source_color = vec4(0.0);
 uniform vec4 lightning : source_color = vec4(0.0);
@@ -40,7 +41,7 @@ float hash(vec2 p) {
 }
 
 vec2 scrolled(vec2 o, vec2 rate, vec2 step_size) {
-	return o + floor(cam * rate / step_size + 0.5) * step_size;
+	return o + floor((cam - vec2(0.0, backdrop_height)) * rate / step_size + 0.5) * step_size;
 }
 
 vec4 silhouette(sampler2D tex, int i, vec2 o, vec2 step_size) {

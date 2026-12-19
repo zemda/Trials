@@ -1,28 +1,53 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" uid="uid://cuocm8kwm1sid" path="res://assets/sprites/background/sky_dawn/glow.svg" id="3_glow"]
+[ext_resource type="Texture2D" uid="uid://c46tc6lv3fk5k" path="res://assets/sprites/background/sky_dawn/streaks_far.svg" id="4_streaks_far"]
+[ext_resource type="Texture2D" uid="uid://b1xap2lyj6e6u" path="res://assets/sprites/background/sky_dawn/streaks_near.svg" id="5_streaks_near"]
+[ext_resource type="Texture2D" uid="uid://bfljlpn73pk23" path="res://assets/sprites/background/sky_dawn/hills.svg" id="6_hills"]
+
+[sub_resource type="Resource" id="Resource_glow"]
+script = ExtResource("2_layer")
+texture = ExtResource("3_glow")
+scroll = Vector2(0.012, 0.06)
+offset = Vector2(0, -50)
+repeat = false
+
+[sub_resource type="Resource" id="Resource_streaks_far"]
+script = ExtResource("2_layer")
+texture = ExtResource("4_streaks_far")
+scroll = Vector2(0.02, 0.06)
+offset = Vector2(0, -200)
+drift = 2.0
+
+[sub_resource type="Resource" id="Resource_streaks_near"]
+script = ExtResource("2_layer")
+texture = ExtResource("5_streaks_near")
+scroll = Vector2(0.05, 0.08)
+offset = Vector2(0, -120)
+drift = 5.0
+
+[sub_resource type="Resource" id="Resource_hills"]
+script = ExtResource("2_layer")
+texture = ExtResource("6_hills")
+scroll = Vector2(0.04, 0.06)
+offset = Vector2(0, -10)
 
 [resource]
 script = ExtResource("1_theme")
 params = Dictionary[StringName, Variant]({
-&"aurora_color1": Color(0.1, 0.5, 0.8, 1),
-&"aurora_color2": Color(0.1, 0.8, 0.4, 1),
-&"aurora_frequency": 0.379,
 &"aurora_intensity": 0.0,
-&"aurora_speed": 2.0,
-&"milkyway_color": Color(0.5, 0.5, 0.8, 0.2),
+&"horizon_color": Color(0.13, 0.09, 0.17, 1),
+&"horizon_depth": 350.0,
+&"horizon_glow": Color(0.62, 0.34, 0.22, 0.5),
+&"horizon_top": -300.0,
 &"milkyway_intensity": 0.0,
-&"milkyway_scale_factor": 1.0,
-&"milkyway_style": 0,
-&"parallax_strength": 0.85,
-&"scale_factor": 600.0,
-&"shooting_star_chance": 0.15,
-&"shooting_star_speed": 1.31,
-&"star_color": Color(1, 1, 1, 1),
-&"star_density": 0.012,
+&"parallax_strength": 0.94,
+&"shooting_star_chance": 0.05,
+&"star_density": 0.006,
 &"star_twinkle_speed": 1.6,
 &"time_scale": 0.3,
-&"horizon_color": Color(0.06, 0.08, 0.16, 1),
-&"horizon_glow": Color(0.68, 0.4, 0.24, 0.55),
-&"zenith_color": Color(0.01, 0.025, 0.08, 1)
+&"zenith_color": Color(0.012, 0.022, 0.07, 1)
 })
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_glow"), SubResource("Resource_streaks_far"), SubResource("Resource_streaks_near"), SubResource("Resource_hills")])

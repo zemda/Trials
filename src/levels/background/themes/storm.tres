@@ -3,31 +3,49 @@
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
 [ext_resource type="Texture2D" uid="uid://e5l0pq8x5fka" path="res://assets/sprites/background/storm/overcast.svg" id="3_overcast"]
-[ext_resource type="Texture2D" uid="uid://lea174sr3xe5" path="res://assets/sprites/background/storm/ridge.svg" id="4_ridge"]
-[ext_resource type="Texture2D" uid="uid://b2md4g3d2spgh" path="res://assets/sprites/background/storm/scud.svg" id="5_scud"]
+[ext_resource type="Texture2D" uid="uid://b47a8d3t6kbpx" path="res://assets/sprites/background/storm/towers.svg" id="4_towers"]
+[ext_resource type="Texture2D" uid="uid://lea174sr3xe5" path="res://assets/sprites/background/storm/ridge.svg" id="5_ridge"]
+[ext_resource type="Texture2D" uid="uid://bo4th0py2vm6v" path="res://assets/sprites/background/storm/band.svg" id="6_band"]
+[ext_resource type="Texture2D" uid="uid://b2md4g3d2spgh" path="res://assets/sprites/background/storm/scud.svg" id="7_scud"]
 
 [sub_resource type="Resource" id="Resource_overcast"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_overcast")
-scroll = Vector2(0.03, 0.02)
-offset = Vector2(0, -262)
-drift = 2.0
-lit_by_flash = 0.6
+scroll = Vector2(0.02, 0.03)
+offset = Vector2(0, -240)
+drift = 3.0
+lit_by_flash = 0.5
+
+[sub_resource type="Resource" id="Resource_towers"]
+script = ExtResource("2_layer")
+texture = ExtResource("4_towers")
+scroll = Vector2(0.04, 0.04)
+offset = Vector2(0, -100)
+drift = 0.5
+lit_by_flash = 0.9
 
 [sub_resource type="Resource" id="Resource_ridge"]
 script = ExtResource("2_layer")
-texture = ExtResource("4_ridge")
-scroll = Vector2(0.1, 0.07)
-offset = Vector2(0, 10)
-lit_by_flash = 0.1
+texture = ExtResource("5_ridge")
+scroll = Vector2(0.08, 0.1)
+offset = Vector2(0, 90)
+lit_by_flash = 0.15
+
+[sub_resource type="Resource" id="Resource_band"]
+script = ExtResource("2_layer")
+texture = ExtResource("6_band")
+scroll = Vector2(0.12, 0.06)
+offset = Vector2(0, -100)
+drift = 10.0
+lit_by_flash = 0.4
 
 [sub_resource type="Resource" id="Resource_scud"]
 script = ExtResource("2_layer")
-texture = ExtResource("5_scud")
-scroll = Vector2(0.16, 0.08)
-offset = Vector2(0, -110)
-drift = 7.0
-lit_by_flash = 0.3
+texture = ExtResource("7_scud")
+scroll = Vector2(0.25, 0.08)
+offset = Vector2(0, 15)
+drift = 28.0
+lit_by_flash = 0.2
 
 [resource]
 script = ExtResource("1_theme")
@@ -43,6 +61,6 @@ params = Dictionary[StringName, Variant]({
 &"time_scale": 0.3,
 &"zenith_color": Color(0.03, 0.035, 0.05, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("Resource_overcast"), SubResource("Resource_ridge"), SubResource("Resource_scud")])
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_overcast"), SubResource("Resource_towers"), SubResource("Resource_ridge"), SubResource("Resource_band"), SubResource("Resource_scud")])
 rain = Color(0.35, 0.42, 0.55, 0.35)
 lightning = Color(0.5, 0.55, 0.7, 0.55)

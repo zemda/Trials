@@ -951,7 +951,7 @@ func test_structure() -> void:
 	var gamble := _count(func(n: Node) -> bool: return n is HookPoint and n.is_fragile() and n.one_time_use_chance < 1.0)
 	check(gamble == 0, "no hook point breaks by chance (%d do)" % gamble)
 	var background: Node = level.get_node("Background")
-	check(background.scenery == 0 and background.zone_scenery == 1 and is_finite(background.zone_below), "cave scenery below the surface, sky above")
+	check(background.scenery == background.Scenery.SKY_DAWN and background.zone_scenery == background.Scenery.CAVE and is_finite(background.zone_below), "cave scenery below the surface, dawn sky above")
 	await _finish()
 
 

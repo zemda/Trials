@@ -114,6 +114,16 @@ func test_layers_cover_the_view_far_away() -> void:
 	background.queue_free()
 
 
+func test_backdrop_height_reaches_the_sky_and_its_layers() -> void:
+	var background := _spawn(Background.Scenery.NIGHT)
+	await get_tree().process_frame
+	background.backdrop_height = -700.0
+	var layers := _painter(background, &"Layers").material as ShaderMaterial
+	check_near((background.material as ShaderMaterial).get_shader_parameter(&"backdrop_height"), -700.0, 0.01, "the sky ignores the backdrop height")
+	check_near(layers.get_shader_parameter(&"backdrop_height"), -700.0, 0.01, "the layers ignore the backdrop height")
+	background.queue_free()
+
+
 func test_a_zone_picks_its_theme_on_each_side() -> void:
 	var background := _spawn(Background.Scenery.SUMMIT)
 	background.zone_scenery = Background.Scenery.CAVE

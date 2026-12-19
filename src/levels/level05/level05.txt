@@ -1,12 +1,7 @@
 ; Level 05 "Breach". Built with tests/tools/level_builder.gd from this file.
 name: Level 05
 origin: -2,-135
-background.shader_choice: 1
-background.scale_factor: 600.0
-background.star_twinkle_speed: 1.403
-background.aurora_enabled: true
-background.aurora_speed: 4.0
-background.aurora_color1: Color(0.25, 0.7, 1, 1)
+background.scenery: night
 background.zone_below: -1175
 
 map:

@@ -37,7 +37,8 @@ offset_left = -800.0
 offset_top = -4472.0
 offset_right = 1664.0
 offset_bottom = 664.0
-shader_choice = 1
+scenery = 5
+backdrop_height = -300.0
 
 [node name="DebugUi" parent="." unique_id=1740874343 instance=ExtResource("4_83ibk")]
 

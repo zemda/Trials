@@ -44,10 +44,10 @@ func test_sky_follows_the_camera_and_keeps_its_clock() -> void:
 	check_near(after - before, 0.5, 0.1, "the sky clock runs in real seconds")
 
 	# A restart or a level change must not rewind the sky.
-	var second: Node = await load_level("res://levels/level02/Level02.tscn")
+	var second: Node = await load_level("res://levels/level04/Level04.tscn")
 	var second_material := _sky(second).material as ShaderMaterial
 	check(second_material != material, "every level has its own sky material")
 	check(second_material.get_shader_parameter("sky_time") >= after, "the clock carries over to the next level")
-	check(second_material.get_shader_parameter("milkyway_style") == 1, "level 2 uses the second look")
+	check(second_material.get_shader_parameter("milkyway_style") == 1, "level 4 uses the second look")
 	check(second_material.get_shader_parameter("sky_seed") != material.get_shader_parameter("sky_seed"), "levels have different skies")
-	check_near(second_material.get_shader_parameter("aurora_speed"), 3.234, 0.001, "aurora speed of level 2")
+	check_near(second_material.get_shader_parameter("aurora_speed"), 5.0, 0.001, "aurora speed of level 4")

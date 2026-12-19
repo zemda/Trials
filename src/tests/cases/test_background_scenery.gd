@@ -24,6 +24,14 @@ func _scenery(level: Node) -> Node2D:
 	return null
 
 
+func _painter_names(background: Background) -> PackedStringArray:
+	var names := PackedStringArray()
+	for child in background.get_children(true):
+		names.append(child.name)
+	names.sort()
+	return names
+
+
 func _scenery_count(node: Node) -> int:
 	var count := 1 if node.name == &"Scenery" and node.get_parent() is Control else 0
 	for child in node.get_children(true):
@@ -62,7 +70,8 @@ func test_sky_levels_keep_only_their_sky() -> void:
 		var level := await load_level(path)
 		var background := _background(level)
 		check(not background.has_scenery(), "%s got rock layers" % path.get_file())
-		check(background.get_children(true).is_empty(), "%s background has extra nodes" % path.get_file())
+		var expected := PackedStringArray(["Layers"]) if Background.theme_of(background.scenery).has_layers() else PackedStringArray()
+		check(_painter_names(background) == expected, "%s background holds %s" % [path.get_file(), _painter_names(background)])
 		check((background.material as ShaderMaterial).shader.resource_path == SKY_SHADER, "%s lost its night sky" % path.get_file())
 
 
@@ -210,16 +219,28 @@ func test_reloading_leaves_no_layers_behind() -> void:
 	await physics_frames(5)
 	check(old.get_ref() == null, "the old level's rock layers were not freed")
 	check(_scenery_count(get_tree().root) == 1, "rock layers left behind (%d in the tree)" % _scenery_count(get_tree().root))
-	check(_background(level).get_children(true).size() == 1, "the background holds more than its rock layers")
+	check(_painter_names(_background(level)) == PackedStringArray(["Layers", "Scenery"]), "the background holds %s, not one set of rock and sky layers" % _painter_names(_background(level)))
 
 
-func test_level_text_opens_the_cave_where_the_scene_does() -> void:
-	var result := LevelBuilder.build(FileAccess.get_file_as_string("res://levels/level05/level05.txt"))
-	if not check(result.errors.is_empty() and result.scene != null, "level 5 text builds: %s" % ", ".join(result.errors)):
-		return
-	var built := (result.scene as PackedScene).instantiate()
-	var committed := (load(CAVE_LEVEL) as PackedScene).instantiate()
-	check(is_finite(built.get_node("Background").zone_below), "the background.zone_below line reaches the background")
-	check_near(built.get_node("Background").zone_below, committed.get_node("Background").zone_below, 0.01, "Level05.tscn opens the cave where level05.txt says")
-	built.free()
-	committed.free()
+func _background_lines(text: String) -> String:
+	var lines := PackedStringArray()
+	for line in text.split("\n"):
+		if line.begins_with("background."):
+			lines.append(line)
+	return "\n".join(lines)
+
+
+func test_level_text_sets_the_background_the_scene_has() -> void:
+	for n: String in ["05", "06", "07", "08"]:
+		var header := _background_lines(FileAccess.get_file_as_string("res://levels/level%s/level%s.txt" % [n, n]))
+		var result := LevelBuilder.build("name: T\norigin: 0,0\n%s\nmap:\n######\n#    #\n# S F#\n######\n" % header)
+		if not check(result.errors.is_empty() and result.scene != null, "level %s background lines build: %s" % [n, ", ".join(result.errors)]):
+			continue
+		var built := (result.scene as PackedScene).instantiate()
+		var committed := (load("res://levels/level%s/Level%s.tscn" % [n, n]) as PackedScene).instantiate()
+		for property: StringName in [&"scenery", &"zone_scenery", &"zone_below", &"zone_rect", &"backdrop_height"]:
+			var said: Variant = built.get_node("Background").get(property)
+			var has: Variant = committed.get_node("Background").get(property)
+			check(said == has, "level%s.txt says %s is %s, Level%s.tscn has %s" % [n, property, said, n, has])
+		built.free()
+		committed.free()

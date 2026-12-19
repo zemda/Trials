@@ -26,6 +26,7 @@ uniform float sky_seed = 0.0;
 uniform float sky_time = -1.0;
 uniform vec4 sky_rect = vec4(-808.0, -2675.0, 6392.0, 3282.0);
 uniform vec2 view_center = vec2(0.0);
+uniform float backdrop_height = 0.0;
 uniform float parallax_strength : hint_range(0.0, 1.0) = 0.0;
 
 uniform vec3 zenith_color : source_color = vec3(0.0, 0.0, 0.045);
@@ -208,6 +209,7 @@ void fragment() {
 
 	vec2 world = sky_rect.xy + UV * sky_rect.zw;
 	vec2 sky = world - view_center * parallax_strength;
+	sky.y -= backdrop_height * (1.0 - parallax_strength);
 
 	float horizon = clamp((sky.y - horizon_top) / horizon_depth, 0.0, 1.0);
 	vec3 color = mix(zenith_color, horizon_color, horizon);

@@ -971,8 +971,8 @@ func test_structure() -> void:
 		var flag: Checkpoint = _checkpoints()[i]
 		check((flag.global_position + flag.pole_base_offset()).distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
 	var background: Node = level.get_node("Background")
-	check(background.scenery == 1, "a cave lies behind the level")
-	check(background.zone_scenery == 0 and background.zone_rect.has_area(), "a window of sky lies over the exit")
+	check(background.scenery == background.Scenery.FOUNDRY, "a foundry lies behind the level")
+	check(background.zone_scenery == background.Scenery.NIGHT and background.zone_rect.has_area(), "a window of night sky lies over the exit")
 	check(background.zone_rect.has_point(exit.global_position + Vector2(0.0, -4.0 * T)), "the sky window opens just above the exit")
 	check(not background.zone_rect.has_point(_checkpoints()[7].global_position), "the pen below the surface keeps the cave")
 	check(_rams().size() == 5, "five rams (%d)" % _rams().size())

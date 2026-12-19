@@ -39,6 +39,12 @@ func use_sky(theme: BackgroundTheme, overrides: Dictionary[StringName, Variant],
 	_use_layers(theme)
 
 
+func use_height(height: float) -> void:
+	sky_material.set_shader_parameter(&"backdrop_height", height)
+	if _layers != null:
+		_layers.shader_material().set_shader_parameter(&"backdrop_height", height)
+
+
 func use_walls(outer: BackgroundTheme, inner: BackgroundTheme, zones: Array[Rect2], pattern_shift: float) -> void:
 	_zones = zones
 	var count := int(outer != null) + int(inner != null)

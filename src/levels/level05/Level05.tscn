@@ -46,11 +46,7 @@ offset_left = -832.0
 offset_top = -2760.0
 offset_right = 8112.0
 offset_bottom = 1096.0
-shader_choice = 1
-star_twinkle_speed = 1.403
-aurora_enabled = true
-aurora_speed = 4.0
-aurora_color1 = Color(0.25, 0.7, 1, 1)
+scenery = 4
 zone_below = -1175.0
 
 [node name="DebugUi" parent="." unique_id=391271726 instance=ExtResource("4_5khmk")]

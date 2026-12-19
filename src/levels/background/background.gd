@@ -152,6 +152,12 @@ static var _sky_clock_frame: int = -1
 		zone_rect = value
 		_update_scenery()
 
+## camera height the sky and its layers are laid out around, set it to where the level is played
+@export var backdrop_height: float = 0.0:
+	set(value):
+		backdrop_height = value
+		_update_scenery()
+
 ## Shifts the rock patterns sideways; negative derives it from the level.
 @export var scenery_seed: float = -1.0:
 	set(value):
@@ -221,6 +227,7 @@ func _update_scenery() -> void:
 	elif inner == null and not list.is_empty():
 		push_warning("two skies do not mix, %s is left out" % Scenery.keys()[zone_scenery])
 	_painters.use_sky(sky, _sky_overrides, _resolved_seed())
+	_painters.use_height(backdrop_height)
 	_painters.use_walls(outer, inner, list, fmod(_resolved_scenery_seed() * 613.0, 4096.0))
 	_painters.use_tint(outside.light_tint, inside.light_tint if not list.is_empty() else outside.light_tint)
 

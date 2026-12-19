@@ -4,7 +4,8 @@ name: Level 06
 origin: 0,-242
 phase.mode: 0
 phase.start: 0
-background.shader_choice: 1
+background.scenery: storm
+background.backdrop_height: -300
 
 map:
 ##                                                  ##

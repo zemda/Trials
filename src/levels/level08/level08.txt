@@ -2,10 +2,10 @@
 ; A mine machine of rails that carry, lift and throw you, from the pit floor up into the sky.
 name: Level 08
 origin: 0,-70
-background.shader_choice: 1
-background.scenery: 0
-background.zone_scenery: 1
+background.scenery: sky_dawn
+background.zone_scenery: cave
 background.zone_below: -520
+background.backdrop_height: -700
 
 map:
 
