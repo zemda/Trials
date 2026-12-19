@@ -121,7 +121,7 @@ func _respawn_at(index: int) -> void:
 func _die_and_return() -> void:
 	player().die()
 	await _wait_alive()
-	await _until(func() -> bool: return not GameManager._input_disabled, 300)
+	await _until(func() -> bool: return GameManager.is_player_input_enabled(), 300)
 	await _graphs_ready()
 	deaths = 0
 

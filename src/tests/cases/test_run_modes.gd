@@ -112,8 +112,7 @@ func test_the_level_select_plays_one_ranked_level_and_comes_back() -> void:
 
 func test_a_level_started_on_its_own_is_an_unranked_editor_run_that_still_plays() -> void:
 	var path := LevelCatalog.first()
-	if GameManager._player_initialized:
-		GameManager._delete_player()
+	GameManager.delete_player()
 	get_tree().change_scene_to_file(path)
 	for frame in 10:
 		await get_tree().process_frame

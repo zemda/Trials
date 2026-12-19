@@ -42,7 +42,7 @@ func test_tiles_fall_on_the_same_ticks_at_any_frame_rate() -> void:
 
 func test_a_paused_game_does_not_crumble() -> void:
 	var tiles = await _crumbling_platform(0.5)
-	GameManager._pause_game()
+	GameManager.pause_game()
 	for frame in 180:
 		await get_tree().process_frame
 	check(_tiles_left(tiles) == LENGTH, "%d of %d tiles fell while the game was paused" % [LENGTH - _tiles_left(tiles), LENGTH])

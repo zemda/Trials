@@ -5,8 +5,7 @@ const LEVEL := "res://levels/level01/Level01.tscn"
 
 func _reset_state() -> void:
 	GameOptions.set_ghost_enabled(true)
-	GameManager._config.set_value("level_times", LEVEL, 0.0)
-	GameManager.save_times()
+	GameManager.reset_best_times()
 	DirAccess.remove_absolute(GhostRun.path_for_level(LEVEL))
 
 
@@ -110,8 +109,8 @@ func test_only_the_fastest_recorded_run_is_kept() -> void:
 	await _complete(manager)
 	check(not FileAccess.file_exists(path), "skipped level saved a ghost")
 
-	GameManager._config.set_value("level_times", LEVEL, 0.001)
-	GameManager.save_times()
+	BestTimes.new().offer_level(LEVEL, 0.001)
+	GameManager.load_times()
 	await load_level(LEVEL)
 	manager = _manager()
 	await physics_frames(60)

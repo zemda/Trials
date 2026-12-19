@@ -17,12 +17,12 @@ func _process(_delta: float) -> void:
 	text += "FPS: " + str(Performance.get_monitor(Performance.TIME_FPS)) + "\n\n"
 	text += "GameManager Info:\n"
 	text += "- Current Level: " + GameManager.current_level + "\n"
-	text += "- Total Game Time: " + str(snapped(GameManager._total_game_time, 0.01)) + "\n"
+	text += "- Total Game Time: " + str(snapped(GameManager.get_current_run_time(), 0.01)) + "\n"
 	text += "- Level Time: " + str(snapped(GameManager.get_level_time(), 0.01)) + "\n"
 	text += "- Best Level Time: " + str(snapped(GameManager.get_best_time_for_level(GameManager.current_level), 0.01)) + "\n"
 	text += "- Best Run Time: " + str(snapped(GameManager.get_best_run_time(), 0.01)) + "\n"
-	text += "- Timer Paused: " + str(GameManager._timer_paused) + "\n"
-	text += "- Is Loading: " + str(GameManager._is_loading) + "\n"
+	text += "- Timer Paused: " + str(not GameManager.is_clock_running()) + "\n"
+	text += "- Is Loading: " + str(GameManager.is_loading()) + "\n"
 	text += "- Session: " + str(GameManager.session) + "\n"
 	
 	

@@ -19,17 +19,15 @@ func update_stats() -> void:
 	
 	best_run_label.text = "Best Run Time: " + format_time(GameManager.get_best_run_time())
 	
-	if GameManager._config.has_section("level_times"):
-		for key in GameManager._config.get_section_keys("level_times"):
-			if key != "initialized":
-				var level_name = key.get_file().get_basename()
-				if level_name.is_empty():
-					var path = key
-					var file = path.get_file()
-					level_name = file.get_basename()
-				
-				var best_time = GameManager.get_best_time_for_level(key)
-				_add_stats_entry(level_name, best_time)
+	var times := GameManager.get_all_level_times()
+	for key in times:
+		var level_name = key.get_file().get_basename()
+		if level_name.is_empty():
+			var path = key
+			var file = path.get_file()
+			level_name = file.get_basename()
+
+		_add_stats_entry(level_name, times[key])
 
 
 func _add_stats_entry(level_name: String, time: float) -> void:

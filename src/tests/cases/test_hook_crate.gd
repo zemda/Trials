@@ -375,6 +375,6 @@ func test_ten_crates_cost_little() -> void:
 func _alive() -> void:
 	for tick in 300:
 		await get_tree().physics_frame
-		if not player().is_dead and player().is_physics_processing() and not GameManager._input_disabled:
+		if not player().is_dead and player().is_physics_processing() and GameManager.is_player_input_enabled():
 			break
 	await physics_frames(5)
