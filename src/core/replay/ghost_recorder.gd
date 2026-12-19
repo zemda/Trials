@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var t := GameManager.get_level_time()
 	if t < _last_time - 0.0001:
-		# The clock was rebased after the scene loaded, so anything recorded earlier belongs to no attempt.
+		# the clock was rebased after the scene loaded, so anything recorded earlier belongs to no attempt
 		run = GhostRun.new()
 		_next_time = 0.0
 	_last_time = t

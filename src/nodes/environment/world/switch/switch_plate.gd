@@ -10,21 +10,19 @@ const BUTTON_HEAVY: Texture2D = preload("res://assets/sprites/switch/plate_butto
 const SENSOR := Vector2(12.0, 5.0)
 const SENSOR_OFFSET := Vector2(0.0, -1.5)
 
-## Channel name(s) this plate drives, comma separated.
+## Channel name(s) this plate drives, comma separated
 @export var channel: String = ""
-## Whether the player can press it.
 @export var by_player: bool = true
-## Whether hounds, assassins, spitters and other enemies can press it.
+## Whether hounds, assassins, spitters and other enemies can press it
 @export var by_enemies: bool = true
-## Extra physics layer bits that also press it.
+## Extra physics layer bits that also press it
 @export var extra_mask: int = 0
-## Stays pressed after the weight leaves.
+## Stays pressed after the weight leaves
 @export var latch: bool = false
-## Only a slam presses it, standing on it keeps it down.
+## Only a slam presses it, standing on it keeps it down
 @export var heavy: bool = false
-## Colour and glyph index, -1 derives them from the channel.
+## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
-## Draw the cable to the things it drives.
 @export var cable: bool = true
 
 var _on: bool = false

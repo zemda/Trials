@@ -88,7 +88,7 @@ func _ready() -> void:
 	set_process(false)
 
 
-## True when this point may break after a hook lets go of it.
+## True when this point may break after a hook lets go of it
 func is_fragile() -> bool:
 	return is_one_time_use and one_time_use_chance > 0.0
 

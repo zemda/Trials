@@ -3,11 +3,11 @@ extends Node2D
 
 enum Mode { ACTIVE, TIDE_RUN, TIDE_PAUSE }
 
-## Channel name(s) that drive this adapter, comma separated.
+## Channel name(s) that drive this adapter, comma separated
 @export var channel: String = ""
 @export_enum("ANY", "ALL") var logic: int = 0
 @export var invert: bool = false
-## Node that gets driven: anything with set_active(bool), or a Tide.
+## Node that gets driven: anything with set_active(bool), or a Tide
 @export var target: NodePath
 @export var mode: Mode = Mode.ACTIVE
 @export var symbol: int = -1

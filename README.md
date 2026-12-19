@@ -1,5 +1,7 @@
 # Trials
 
+![Swinging on a rope under the aurora](docs/images/hero.png)
+
 ## Gameplay Mechanics
 Navigate through intricate levels using these mechanics:
 
@@ -14,12 +16,24 @@ Navigate through intricate levels using these mechanics:
 ### Portals
 - There's a chance, that they will either move you forward or not...
 
+![A spider coming down on its silk](docs/images/spider.png)
+
+![Spiders on the islands](docs/images/islands.png)
+
 ## Controls
-- **Move using WASD or Arrow Keys**
-- **Grappling Hook**: Left Mouse Button
-- **Rope Attachment**: E Key
-- **Skip Level**: ESC Key (temporary until full version)
-- *All controls can be modified in the settings*
+
+| Action | Keys |
+| --- | --- |
+| Move | A / D or Left / Right |
+| Jump | W, Up or Space |
+| Grappling hook | Left mouse button |
+| Grab rope | E |
+| Leave rope | E, Space or Up |
+| Climb a rope | Shift up, S or Down down |
+| Pause | P |
+| Skip level | ESC (debug builds only) |
+
+*All controls can be modified in the settings*
 
 ## Leaderboard System
 - Powered by Talo
@@ -31,6 +45,35 @@ Navigate through intricate levels using these mechanics:
 - Clearing cache resets your account (pls don't)
 - Only the best times are saved into leaderboard (online leaderboard UI might be buggy)
 - It is meant to be hard
+
+## Development
+
+Godot 4.8. The project is in `src/`.
+
+```
+tools/godot.sh --headless --import   # first run only
+tools/godot.sh                       # run the game, offline
+tools/test.sh                # whole test suite
+tools/test.sh --changed      # only tests affected by your changes
+```
+
+`tools/godot.sh` runs offline with a throwaway profile, so it never touches the live leaderboard.
+
+Layout of `src/`:
+
+- `core/` autoloads, run session, level catalog, replay and ghosts, state machine, level manager.
+- `nodes/` player, grappling hook, enemies, projectiles, world objects and traps.
+- `levels/` one folder per level plus shared pieces (checkpoint, fade area, level done area, teleport area).
+- `ui/` start screen, pause menu, settings, stats, leaderboard, end screen.
+- `assets/` sprites, tilesets, sounds, shaders, fonts.
+- `tests/` test cases, routes, fixtures and tools.
+
+Adding a level, in short:
+
+1. Write `src/levels/levelNN/levelNN.txt`: a header (`name:`, `origin:`), a `map:` of characters and an `objects:` list.
+2. Build the scene: `tools/godot.sh --headless res://tests/tools/build_level.tscn -- levelNN.txt LevelNN.tscn`
+3. Add a `Level.new(...)` line for it in `src/core/run/level_catalog.gd`.
+4. Check it with `res://tests/tools/dump_level.tscn` and add a route test if it has to stay beatable.
 
 ## Assets
 - Tileset from [uheartbeast](https://github.com/uheartbeast)

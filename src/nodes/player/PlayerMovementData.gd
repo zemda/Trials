@@ -10,9 +10,9 @@ extends Resource
 @export_range(1.0, 10000.0) var air_acceleration: float = 300.0
 ## Seconds after walking off an edge in which a jump still works. 0 turns it off.
 @export_range(0.0, 0.5, 0.01) var coyote_time: float = 0.1
-## Seconds a press of the rope key is remembered, so a press just before reaching a rope still grabs it.
+## Seconds a press of the rope key is remembered, so a press just before reaching a rope still grabs it
 @export_range(0.0, 0.5, 0.01) var rope_grab_buffer: float = 0.15
-## Seconds after sliding off a wall in which a wall jump still works.
+## Seconds after sliding off a wall in which a wall jump still works
 @export_range(0.0, 0.5, 0.01) var wall_jump_grace: float = 0.1
 
 @export_group("Dash")

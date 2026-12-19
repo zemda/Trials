@@ -65,7 +65,7 @@ static func evaluate(sources: Array, all: bool, invert: bool, use_snapshot: bool
 	return on != invert
 
 
-## A channel takes the symbol set on any of its switches; the others are numbered left to right by their leftmost switch, skipping taken looks, so neighbours never share one.
+## A channel takes the symbol set on any of its switches, the others are numbered left to right by their leftmost switch, skipping taken looks, so neighbours never share one
 static func index(node: Node, symbol: int, channel: String) -> int:
 	if symbol >= 0:
 		return symbol % GLYPHS.size()

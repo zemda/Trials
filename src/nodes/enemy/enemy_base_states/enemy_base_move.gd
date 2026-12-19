@@ -102,7 +102,7 @@ func follow_route(delta: float) -> void:
 		_reset_progress()
 
 
-## False once the world changed under the rest of the route.
+## False once the world changed under the rest of the route
 func route_holds() -> bool:
 	return route == null or host._path_finder == null or host._path_finder.route_holds(route, _step_index)
 

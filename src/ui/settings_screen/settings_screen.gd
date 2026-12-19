@@ -212,7 +212,7 @@ func show_settings() -> void:
 	_tabs_container.get_tab_bar().grab_focus()
 
 
-# The pause menu and the main menu each have a settings screen; the other one may have saved since.
+# The pause menu and the main menu each have a settings screen, the other one may have saved since
 func _reload_saved_values() -> void:
 	var config := ConfigFile.new()
 	config.load(_config_path)

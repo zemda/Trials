@@ -16,13 +16,13 @@ const LOCK_SIZE := 4.0
 const FALL_MARGIN := 400.0
 const PLAYER_GAP := 1.0
 
-## Top speed when the hook reels it in, px/s.
+## Top speed when the hook reels it in, px/s
 @export_range(20.0, 400.0) var pull_speed: float = 150.0
-## How fast it gets up to pull_speed, px/s².
+## How fast it gets up to pull_speed, px/s²
 @export_range(100.0, 5000.0) var pull_accel: float = 900.0
-## How fast it stops sliding on the ground once nothing pulls, px/s².
+## How fast it stops sliding on the ground once nothing pulls, px/s²
 @export_range(100.0, 10000.0) var friction: float = 1600.0
-## Gap it keeps to the player it is pulled to, px.
+## Gap it keeps to the player it is pulled to, px
 @export_range(0.0, 32.0) var stop_gap: float = 3.0
 
 var home := Vector2.ZERO
@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 		return_home()
 
 
-## Rests a hair above a player instead of on them, so they can always walk out.
+## Rests a hair above a player instead of on them, so they can always walk out
 func _lift_off_player() -> void:
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
@@ -144,7 +144,7 @@ func _pull_direction() -> float:
 	return _last_pull
 
 
-## Top speed that still lets friction stop it at the gap next to the player.
+## Top speed that still lets friction stop it at the gap next to the player
 func _pull_limit() -> float:
 	if _hook.get_bend_count() > 0:
 		return pull_speed

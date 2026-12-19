@@ -14,24 +14,23 @@ const BODY_MASK := 2 | 8
 const GLYPH_OFFSETS: Array[Vector2] = [Vector2(5, -8), Vector2(-8, 5), Vector2(5, 18), Vector2(18, 5)]
 const HOUSING_OFFSETS: Array[Vector2] = [Vector2(0, -5), Vector2(-5, 0), Vector2(0, 21), Vector2(21, 0)]
 
-## Channel name(s) that drive this barrier, comma separated.
+## Channel name(s) that drive this barrier, comma separated
 @export var channel: String = ""
-## ANY opens when one source is on, ALL needs every source on.
+## ANY opens when one source is on, ALL needs every source on
 @export_enum("ANY", "ALL") var logic: int = 0
-## Flip the result of the sources.
 @export var invert: bool = false
-## Length in tiles along the direction.
+## Length in tiles along the direction
 @export var tiles: int = 3
-## Size across, in tiles.
+## Size across, in tiles
 @export var width: int = 1
-## Size across in pixels, 0 uses width * 16.
+## Size across in pixels, 0 uses width * 16
 @export var thickness: int = 0
 @export_enum("DOWN", "RIGHT", "UP", "LEFT") var direction: int = 0
-## Ticks per tile of motion.
+## Ticks per tile of motion
 @export var step_ticks: int = 8
-## False is a gate that is closed when off, true is a bridge that is extended when on.
+## False is a gate that is closed when off, true is a bridge that is extended when on
 @export var extends_when_on: bool = false
-## Colour and glyph index, -1 derives them from the channel.
+## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
 
 var _input: SwitchInput
@@ -160,7 +159,7 @@ func cable_keep_out() -> Rect2:
 	return Rect2(to_global(rect.position), rect.size).grow(-1.0)
 
 
-## A gate is solid for navigation unless fully open, a bridge only while fully out.
+## A gate is solid for navigation unless fully open, a bridge only while fully out
 func is_nav_solid() -> bool:
 	return _len == _max if extends_when_on else _len > 0
 

@@ -44,7 +44,6 @@ func level_times() -> Dictionary[String, float]:
 	return times
 
 
-## keeps the time only when it beats the saved one
 func offer_level(path: String, time: float) -> bool:
 	return _offer(LEVELS, path, time)
 

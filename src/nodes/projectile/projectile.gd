@@ -7,7 +7,7 @@ const TRAIL_LIFETIME: float = 0.12
 const WIND_AIM_PASSES: int = 3
 const MAX_FLIGHT_SECONDS: float = 4.0
 
-## Downward pull in px/s².
+## Downward pull in px/s²
 @export_range(1.0, 50000.0) var gravity: float = 2000.0
 @export_range(1.0, 100.0) var knockback_force: float = 20.0
 @export_range(1.0, 1000.0) var arc: float = 10.0

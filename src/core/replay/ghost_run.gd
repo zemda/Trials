@@ -90,7 +90,7 @@ static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 			return null
 		var chunk := buf.get_data(length)
 		run.anim_names.append((chunk[1] as PackedByteArray).get_string_from_utf8())
-	# Compare as 64-bit so a huge bogus count cannot overflow the check.
+	# compare as 64-bit so a huge bogus count cannot overflow the check
 	if bytes.size() - buf.get_position() < count * SAMPLE_SIZE:
 		return null
 	for i in count:

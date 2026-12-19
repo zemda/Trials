@@ -13,22 +13,22 @@ const BUILD_UP_LEVEL: float = 0.3
 
 static var _zones: Array[WindZone] = []
 
-## Size in tiles.
+## Size in tiles
 @export var size: Vector2i = Vector2i(8, 6)
 ## Direction the wind blows. Length is ignored.
 @export var direction: Vector2 = Vector2.RIGHT
 ## 1.0 is 400 px/s2. About 2.45 cancels gravity when blowing up.
 @export var strength: float = 1.0
 @export var pattern: Pattern = Pattern.CONSTANT
-## Seconds the gust blows, ramps included.
+## Seconds the gust blows, ramps included
 @export var on_time: float = 2.0
-## Seconds of calm between gusts.
+## Seconds of calm between gusts
 @export var off_time: float = 2.0
-## Shifts the cycle in seconds.
+## Shifts the cycle in seconds
 @export var phase: float = 0.0
-## Seconds to swell in and die down inside the on time.
+## Seconds to swell in and die down inside the on time
 @export var ramp: float = 0.4
-## Lets strong wind creep a standing player along the ground.
+## Lets strong wind creep a standing player along the ground
 @export var push_idle: bool = false
 
 var rect: Rect2 = Rect2()

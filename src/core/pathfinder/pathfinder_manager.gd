@@ -5,7 +5,7 @@ const GROUP := &"pathfinder_manager"
 
 @export var tile_map: TileMapLayer
 @export var debug_draw_path: bool = true
-## Build graphs on a worker thread so loading a level does not stall the game.
+## Build graphs on a worker thread so loading a level does not stall the game
 @export var build_in_background: bool = true
 
 var _player: Player

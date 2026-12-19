@@ -21,7 +21,7 @@ const SWING_FORCE := 70.0
 const MAX_VELOCITY := Vector2(200, 200)
 
 @export var anchor_scene: PackedScene
-## What the rope wraps around and what the hook settles on.
+## What the rope wraps around and what the hook settles on
 @export_flags_2d_physics var wrap_mask: int = 1
 
 var hooked: bool:

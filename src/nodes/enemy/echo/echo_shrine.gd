@@ -7,18 +7,18 @@ const TRIGGER := Rect2(-8.0, -96.0, 16.0, 96.0)
 const PIP_SPACING := 3.0
 const PULSE_RATE := 1.0 / 0.3
 
-## Seconds the first echo stays behind the player.
+## Seconds the first echo stays behind the player
 @export_range(0.25, 10.0, 0.05) var delay: float = 1.5
-## Echoes that wake here, each one spacing seconds further behind.
+## Echoes that wake here, each one spacing seconds further behind
 @export_range(1, 6) var count: int = 1
 @export_range(0.1, 5.0, 0.05) var spacing: float = 0.75
-## Seconds of the tear-out after waking in which an echo cannot kill.
+## Seconds of the tear-out after waking in which an echo cannot kill
 @export_range(0.0, 2.0, 0.05) var grace: float = 0.5
-## Seconds after a respawn inside the section before the echoes form again at the checkpoint.
+## Seconds after a respawn inside the section before the echoes form again at the checkpoint
 @export_range(0.0, 5.0, 0.05) var respawn_grace: float = 0.75
-## The first checkpoint taken after waking ends the echoes like a ward.
+## The first checkpoint taken after waking ends the echoes like a ward
 @export var end_at_checkpoint: bool = false
-## Wards with the same tag end these echoes.
+## Wards with the same tag end these echoes
 @export var tag: String = ""
 
 var phase := Phase.ARMED

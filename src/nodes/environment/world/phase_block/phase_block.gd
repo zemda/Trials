@@ -15,9 +15,9 @@ const LOOK_KEYS := ["solid", "ghost", "waiting", "hollow", "flash", "rise"]
 const GROUP_KEYS := ["a", "b"]
 const PATCH := 8
 
-## 0 is group A, 1 is group B.
+## 0 is group A, 1 is group B
 @export_range(0, 1) var group: int = 0
-## Size in tiles.
+## Size in tiles
 @export var cells: Vector2i = Vector2i.ONE
 
 var _state := State.GHOST

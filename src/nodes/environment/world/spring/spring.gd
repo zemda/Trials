@@ -7,9 +7,9 @@ const COIL_REST := 6.0
 const PLAYER_HALF_EXTENTS := Vector2(7.0, 15.5)
 const DEBRIS := preload("res://assets/sprites/world/cracked_block_debris.svg")
 
-## Speed along the launch direction in px/s; about 13 tiles of height at 620.
+## Speed along the launch direction in px/s, about 13 tiles of height at 620
 @export var launch_speed: float = 620.0
-## Keep the speed that is perpendicular to the launch direction.
+## Keep the speed that is perpendicular to the launch direction
 @export var keep_sideways_speed: bool = true
 
 var _squash := 0.0: set = _set_squash

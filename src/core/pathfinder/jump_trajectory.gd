@@ -3,11 +3,11 @@ extends RefCounted
 
 ## 10 s at 60 Hz, longer flights are not planned
 const MAX_TICKS := 600
-## Godot's tolerance when comparing a contact normal with floor_max_angle.
+## Godot's tolerance when comparing a contact normal with floor_max_angle
 const FLOOR_ANGLE_THRESHOLD := 0.01
-## Share of the margin penetration removed by four recovery passes of 40 %.
+## Share of the margin penetration removed by four recovery passes of 40 %
 const RECOVERY_FRACTION := 1.0 - 0.6 * 0.6 * 0.6 * 0.6
-## The floor snap catches a floor this share of the margin beyond its length (measured: 1.041 px caught, 1.071 px missed).
+## The floor snap catches a floor this share of the margin beyond its length (measured: 1.041 px caught, 1.071 px missed)
 const SNAP_REACH_MARGIN := 0.7
 const BORDERLINE_PX := 0.02
 const BORDERLINE_ANGLE := 0.005
@@ -90,7 +90,7 @@ static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance
 	return flight
 
 
-## How far the engine's recovery (four passes at 40 %) pushes a circle out of a corner it rests on.
+## How far the engine's recovery (four passes at 40 %) pushes a circle out of a corner it rests on
 static func _recovery_push(profile: MovementProfile, gap: float) -> float:
 	var resting_gap := maxf(gap, profile.floor_snap_length / 512.0)
 	var depth := profile.safe_margin * 0.95 - resting_gap

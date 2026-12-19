@@ -14,29 +14,29 @@ const WHEEL_STEP := 5.0
 const IDLE_TINT := Color(0.55, 0.55, 0.55)
 const CARRIAGE_HALF := 16.0
 
-## Corners of the rail relative to this node; the carriage starts on the first one.
+## Corners of the rail relative to this node, the carriage starts on the first one
 @export var points: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2(160.0, 0.0)])
-## Join the last corner back to the first and keep going the same way round (CYCLE only).
+## Join the last corner back to the first and keep going the same way round (CYCLE only)
 @export var loop: bool = false
-## CYCLE runs by itself; RIDE waits at the first corner, runs to the last while hooked and rolls back when let go.
+## CYCLE runs by itself, RIDE waits at the first corner, runs to the last while hooked and rolls back when let go
 @export var mode: Mode = Mode.CYCLE
-## Average speed along the rail in CYCLE, top speed in RIDE, px/s.
+## Average speed along the rail in CYCLE, top speed in RIDE, px/s
 @export_range(20.0, 600.0) var speed: float = 120.0
-## Where in the cycle it is after a respawn, 0 to 1 (CYCLE only).
+## Where in the cycle it is after a respawn, 0 to 1 (CYCLE only)
 @export_range(0.0, 1.0) var phase: float = 0.0
-## Slow into the ends of an open rail instead of turning at full speed.
+## Slow into the ends of an open rail instead of turning at full speed
 @export var ease_ends: bool = true
-## Speed rolling back to the first corner in RIDE, px/s.
+## Speed rolling back to the first corner in RIDE, px/s
 @export_range(10.0, 600.0) var return_speed: float = 80.0
-## Stopped while false; a switch channel can drive it through set_active.
+## Stopped while false, a switch channel can drive it through set_active
 @export var active: bool = true:
 	set(value):
 		active = value
 		if is_node_ready():
 			_tint()
-## Switch channel(s) that run it, comma separated; empty leaves it to `active`.
+## Switch channel(s) that run it, comma separated, empty leaves it to `active`
 @export var channel: String = ""
-## Colour and glyph index of its channel, -1 derives them from the channel.
+## Colour and glyph index of its channel, -1 derives them from the channel
 @export var symbol: int = -1
 
 var _route := PackedVector2Array()
@@ -132,7 +132,7 @@ func hook_point() -> HookPoint:
 	return _point
 
 
-## Distance along the rail after `ticks` physics ticks of a CYCLE rail.
+## Distance along the rail after `ticks` physics ticks of a CYCLE rail
 func distance_at(ticks: int) -> float:
 	var cycle := cycle_seconds() * Engine.physics_ticks_per_second
 	if cycle <= 0.0:
@@ -229,7 +229,7 @@ func _draw() -> void:
 		draw_texture(JOINT_TEXTURE, (corner - JOINT_TEXTURE.get_size() / 2.0).round())
 
 
-## A bumper just past where the carriage turns, so the carriage never hides it.
+## A bumper just past where the carriage turns, so the carriage never hides it
 func _draw_stop(end: Vector2, inner: Vector2) -> void:
 	var out := (end - inner).normalized() if end != inner else Vector2.RIGHT
 	var stop := (end + out * (CARRIAGE_HALF + STOP_TEXTURE.get_width() / 2.0)).round()

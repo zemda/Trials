@@ -35,7 +35,7 @@ static func set_smooth_motion_enabled(value: bool) -> void:
 	apply_smooth_motion(Engine.get_main_loop() as SceneTree, value)
 
 
-# What the physics_interpolation project setting does at startup, which also turns the jitter fix off.
+# what the physics_interpolation project setting does at startup, which also turns the jitter fix off
 static func apply_smooth_motion(tree: SceneTree, enabled: bool) -> void:
 	tree.physics_interpolation = enabled
 	Engine.physics_jitter_fix = 0.0 if enabled else ProjectSettings.get_setting("physics/common/physics_jitter_fix")

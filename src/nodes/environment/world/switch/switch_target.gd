@@ -14,21 +14,20 @@ const DEBOUNCE_TICKS := 15
 const STRUCK_TICKS := 8
 const URGENT_TICKS := 60
 
-## Channel name(s) this target drives, comma separated.
+## Channel name(s) this target drives, comma separated
 @export var channel: String = ""
 @export_enum("TOGGLE", "LATCH", "TIMED") var mode: int = 0
-## Seconds a timed target stays on.
+## Seconds a timed target stays on
 @export var duration: float = 4.0
 @export var by_projectile: bool = true
 @export var by_dash: bool = true
 @export var by_blast: bool = true
 @export var by_hook: bool = true
 @export var by_stalactite: bool = true
-## Enemies see and aim through it, so their shots and dashes can be lured into it; off, they treat it as a wall.
+## Enemies see and aim through it, so their shots and dashes can be lured into it, off, they treat it as a wall
 @export var see_through: bool = true
-## Colour and glyph index, -1 derives them from the channel.
+## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
-## Draw the cable to the things it drives.
 @export var cable: bool = true
 
 static var _clear: Array[RID] = []
@@ -150,7 +149,7 @@ func hit(source: StringName) -> bool:
 	return true
 
 
-## Bodies of the targets that enemy sight and shot planning look through.
+## Bodies of the targets that enemy sight and shot planning look through
 static func see_through_bodies(tree: SceneTree) -> Array[RID]:
 	if _clear_version != SwitchLink.version:
 		_clear_version = SwitchLink.version
@@ -165,7 +164,7 @@ func is_on() -> bool:
 	return _on
 
 
-## True in the last second of a timed target, so what it drives can warn.
+## True in the last second of a timed target, so what it drives can warn
 func is_urgent() -> bool:
 	return mode == Mode.TIMED and _on and _left <= URGENT_TICKS
 

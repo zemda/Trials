@@ -30,7 +30,7 @@ func refresh(on: bool, enabled: bool) -> void:
 	paint(on)
 
 
-## Lights the cables; with less than all of left, only that share next to the driven end stays lit, like a burning fuse.
+## Lights the cables, with less than all of left, only that share next to the driven end stays lit, like a burning fuse
 func paint(on: bool, left: float = 1.0) -> void:
 	var colour := SwitchLink.accent(_host, _host.symbol, _host.channel) if on else OFF
 	var cut := clampf(1.0 - left, 0.0, 1.0) if on else 0.0
@@ -60,7 +60,7 @@ func _make(node: Node) -> Line2D:
 	return line
 
 
-## An L or a dogleg along the side of what it drives, never through the opening it guards.
+## An L or a dogleg along the side of what it drives, never through the opening it guards
 static func route(from: Vector2, to: Vector2, keep_out: Rect2, low: bool) -> PackedVector2Array:
 	var side := to.x - 16.0 if from.x < to.x else to.x + 16.0
 	var across := PackedVector2Array([from, Vector2(to.x, from.y), to])

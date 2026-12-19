@@ -8,14 +8,14 @@ static var _sky_clock: float = 0.0
 static var _sky_clock_frame: int = -1
 
 @export_group("Material Settings")
-## Both looks use the same shader; they differ in the Milky Way.
+## Both looks use the same shader, they differ in the Milky Way
 @export_enum("v1", "v2") var shader_choice: int = 0:
 	set(value):
 		shader_choice = value
 		_override(&"milkyway_style", value)
 
 @export_group("Background Settings")
-## How far away the sky is: 0 moves with the level, 1 stays on the screen.
+## How far away the sky is: 0 moves with the level, 1 stays on the screen
 @export_range(0.0, 1.0) var bg_parallax_strength: float = 0.85:
 	set(value):
 		bg_parallax_strength = value
@@ -31,7 +31,7 @@ static var _sky_clock_frame: int = -1
 		scale_factor = value
 		_override(&"scale_factor", value)
 
-## Arrangement of the aurora, the Milky Way and the shooting stars; negative derives it from the level.
+## Arrangement of the aurora, the Milky Way and the shooting stars, negative derives it from the level
 @export var sky_seed: float = -1.0:
 	set(value):
 		sky_seed = value
@@ -65,25 +65,21 @@ static var _sky_clock_frame: int = -1
 		aurora_intensity = value
 		_override(&"aurora_intensity", aurora_intensity if aurora_enabled else 0.0)
 
-## How fast the curtains wander and the rays slide.
 @export_range(0.0, 5.0) var aurora_speed: float = 2.0:
 	set(value):
 		aurora_speed = value
 		_override(&"aurora_speed", value)
 
-## Colour of the top of the rays.
 @export var aurora_color1: Color = Color(0.1, 0.5, 0.8, 1.0):
 	set(value):
 		aurora_color1 = value
 		_override(&"aurora_color1", value)
 
-## Colour of the bright lower edge.
 @export var aurora_color2: Color = Color(0.1, 0.8, 0.4, 1.0):
 	set(value):
 		aurora_color2 = value
 		_override(&"aurora_color2", value)
 
-## How wavy the lower edge of the curtains is.
 @export_range(0.0, 3.0) var aurora_frequency: float = 0.379:
 	set(value):
 		aurora_frequency = value
@@ -100,7 +96,7 @@ static var _sky_clock_frame: int = -1
 		milkyway_intensity = value
 		_override(&"milkyway_intensity", milkyway_intensity if milkyway_enabled else 0.0)
 
-## Larger values give a narrower band.
+## Larger values give a narrower band
 @export_range(0.1, 10.0) var milkyway_scale_factor: float = 1.0:
 	set(value):
 		milkyway_scale_factor = value
@@ -140,13 +136,13 @@ static var _sky_clock_frame: int = -1
 		zone_scenery = value
 		_update_scenery()
 
-## The zone covers everything below this height in world pixels; INF leaves it out.
+## The zone covers everything below this height in world pixels, INF leaves it out
 @export var zone_below: float = INF:
 	set(value):
 		zone_below = value
 		_update_scenery()
 
-## Another zone as a world rectangle; an empty one is left out.
+## Another zone as a world rectangle, an empty one is left out
 @export var zone_rect: Rect2 = Rect2():
 	set(value):
 		zone_rect = value
@@ -158,7 +154,7 @@ static var _sky_clock_frame: int = -1
 		backdrop_height = value
 		_update_scenery()
 
-## Shifts the rock patterns sideways; negative derives it from the level.
+## Shifts the rock patterns sideways, negative derives it from the level
 @export var scenery_seed: float = -1.0:
 	set(value):
 		scenery_seed = value

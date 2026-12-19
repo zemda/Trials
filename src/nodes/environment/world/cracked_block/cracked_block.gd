@@ -5,13 +5,10 @@ const SIZE := 16.0
 const DEBRIS := preload("res://assets/sprites/world/cracked_block_debris.svg")
 const SHAKE_RANGE := 260.0
 
-## An Assassin blast within its blast radius of the block centre breaks it.
+## An Assassin blast within its blast radius of the block centre breaks it
 @export var breaks_from_blast: bool = true
-## A dashing Wisp breaks it.
 @export var breaks_from_dash: bool = true
-## A projectile breaks it.
 @export var breaks_from_projectile: bool = true
-## A player slam breaks it.
 @export var breaks_from_slam: bool = true
 
 var _broken := false

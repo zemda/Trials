@@ -9,15 +9,15 @@ const BURST_RANGE := 520.0
 
 signal swapped(group: int)
 
-## JUMP swaps on every player jump, BEAT on a fixed beat, MANUAL only through swap() and set_state().
+## JUMP swaps on every player jump, BEAT on a fixed beat, MANUAL only through swap() and set_state()
 @export var mode: Mode = Mode.JUMP
-## Length of one beat in physics ticks (BEAT mode).
+## Length of one beat in physics ticks (BEAT mode)
 @export_range(10, 3600) var beat_ticks: int = 120
-## Ticks before each beat swap during which the blocks blink.
+## Ticks before each beat swap during which the blocks blink
 @export_range(0, 600) var warn_ticks: int = 30
-## The group that is solid at level start and after a respawn without a checkpoint.
+## The group that is solid at level start and after a respawn without a checkpoint
 @export_range(0, 1) var start_group: int = 0
-## Switches the automatic triggers on or off; swap() and set_state() still work.
+## Switches the automatic triggers on or off, swap() and set_state() still work
 @export var active: bool = true
 
 var group := 0

@@ -1,27 +1,27 @@
 class_name Enemy
 extends CharacterBody2D
 
-## Run speed in px/s, the pathfinder plans this enemy's routes with it.
+## Run speed in px/s, the pathfinder plans this enemy's routes with it
 @export_range(20.0, 400.0) var move_speed: float = 160.0:
 	set(value):
 		move_speed = value
 		_speed = value
 		_movement_profile = null
-## Upward speed of a full jump in px/s, it decides which ledges and gaps the enemy can take.
+## Upward speed of a full jump in px/s, it decides which ledges and gaps the enemy can take
 @export_range(100.0, 800.0) var jump_speed: float = 375.0:
 	set(value):
 		jump_speed = value
 		_movement_profile = null
-## Never walks or jumps, it still watches the player and attacks.
+## Never walks or jumps, it still watches the player and attacks
 @export var stay_in_place: bool = false
 @export var debug_draw: bool = false
 
 @export_group("Shooting")
 @export var projectile_scene: PackedScene
 @export_range(0.1, 100.0) var _shoot_cooldown: float = 1.5
-## Seconds a shot is telegraphed before it leaves, 0 fires at once.
+## Seconds a shot is telegraphed before it leaves, 0 fires at once
 @export_range(0.0, 3.0) var shoot_windup: float = 0.35
-## How far ahead of the player it aims: 0 where they are, 1 where they will be.
+## How far ahead of the player it aims: 0 where they are, 1 where they will be
 @export_range(0.0, 1.0) var aim_lead: float = 1.0
 
 var weapon: ProjectileWeapon
@@ -79,7 +79,7 @@ func get_player() -> Player:
 	return _player if is_instance_valid(_player) else null
 
 
-## True while it shoots down from a ceiling with a fixed arc.
+## True while it shoots down from a ceiling with a fixed arc
 func is_hanging() -> bool:
 	return false
 
