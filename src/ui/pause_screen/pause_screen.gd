@@ -2,13 +2,17 @@ extends CanvasLayer
 
 @onready var _control_node = $Control
 @onready var _continue_button = $Control/CenterContainer/VBoxContainer/ContinueButton
+@onready var _guide_button = $Control/CenterContainer/VBoxContainer/GuideButton
 @onready var _settings_button = $Control/CenterContainer/VBoxContainer/SettingsButton
 @onready var _restart_button = $Control/CenterContainer/VBoxContainer/RestartButton
 @onready var _mainmenu_button = $Control/CenterContainer/VBoxContainer/MainButton
 @onready var _quit_button = $Control/CenterContainer/VBoxContainer/QuitButton
 @onready var _settings_container = $SettingsScreen
 
+const GUIDE_VIEWER := preload("res://ui/pause_screen/guide/GuideViewer.tscn")
+
 var _buttons: Array = []
+var _guide: GuideLeg
 var _current_button_index: int = 0
 var _is_paused: bool = false
 var _in_pause_screen_context: bool = false
@@ -21,12 +25,12 @@ func _ready() -> void:
 	_control_node.visible = false
 	
 	_continue_button.pressed.connect(_on_continue_pressed)
+	_guide_button.pressed.connect(_on_guide_pressed)
 	_settings_button.pressed.connect(_on_settings_pressed)
 	_restart_button.pressed.connect(_on_restart_pressed)
 	_mainmenu_button.pressed.connect(_on_mainmenu_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	
-	_buttons = [_continue_button, _settings_button, _restart_button, _mainmenu_button, _quit_button]
 	
 
 
@@ -71,6 +75,10 @@ func show_pause_screen() -> void:
 	$Panel.visible = true
 	_is_paused = true
 	_control_node.visible = true
+	_guide = _guide_here()
+	_guide_button.visible = _guide != null
+	_buttons = [_continue_button, _guide_button, _settings_button, _restart_button, _mainmenu_button, _quit_button].filter(
+			func(button: Button) -> bool: return button.visible)
 	
 	_control_node.modulate.a = 0
 	var tween = create_tween()
@@ -99,6 +107,18 @@ func _on_continue_pressed() -> void:
 	GameManager.resume_game()
 
 
+func _guide_here() -> GuideLeg:
+	var level := get_tree().get_first_node_in_group("level_manager") as LevelManager
+	return Guide.leg_for(level) if level else null
+
+
+func _on_guide_pressed() -> void:
+	hide_pause_screen(false)
+	var viewer: GuideViewer = GUIDE_VIEWER.instantiate()
+	get_tree().root.add_child(viewer)
+	viewer.watch(_guide, get_tree().get_first_node_in_group("level_manager"), GameManager.get_player())
+
+
 func _on_settings_pressed() -> void:
 	_control_node.visible = false
 	_settings_container.show_settings()
@@ -108,7 +128,7 @@ func _on_settings_pressed() -> void:
 func _on_settings_closed() -> void:
 	if _in_pause_screen_context:
 		_control_node.visible = true
-		_current_button_index = 1
+		_current_button_index = _buttons.find(_settings_button)
 		_update_button_focus()
 		_control_node.visible = true
 	

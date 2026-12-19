@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/pause_screen/guide/guide_prompt.gd" id="1_prompt"]
+[ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_theme"]
+
+[node name="GuidePrompt" type="Label"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 12
+text = "Stuck? Pause and pick Show me the way"
+horizontal_alignment = 1
+script = ExtResource("1_prompt")

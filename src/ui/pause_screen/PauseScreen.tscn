@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dx4pgl8kj0t1k"]
+[gd_scene load_steps=6 format=3 uid="uid://dx4pgl8kj0t1k"]
 
 [ext_resource type="Script" uid="uid://cmrctjp1l2gch" path="res://ui/pause_screen/pause_screen.gd" id="1_cag2w"]
 [ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_gfy2w"]
 [ext_resource type="PackedScene" uid="uid://di5pg5ab0mckm" path="res://ui/settings_screen/SettingsScreen.tscn" id="3_6l4r2"]
+[ext_resource type="PackedScene" path="res://ui/pause_screen/guide/GuidePrompt.tscn" id="4_guide"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cag2w"]
 bg_color = Color(0, 0, 0, 0.560784)
@@ -54,6 +55,10 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Continue"
 
+[node name="GuideButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Show me the way"
+
 [node name="SettingsButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "Settings"
@@ -76,3 +81,5 @@ text = "Quit"
 visible = false
 
 [connection signal="settings_closed" from="SettingsScreen" to="." method="_on_settings_closed"]
+
+[node name="GuidePrompt" parent="." instance=ExtResource("4_guide")]

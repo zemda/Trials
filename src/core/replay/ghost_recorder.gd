@@ -26,13 +26,13 @@ func _physics_process(_delta: float) -> void:
 		_next_time = 0.0
 	_last_time = t
 	if t >= _next_time:
-		_sample(t)
+		sample(t)
 		_next_time += 1.0 / SAMPLE_RATE
 		if _next_time <= t:
 			_next_time = t + 1.0 / SAMPLE_RATE
 
 
-func _sample(t: float) -> void:
+func sample(t: float) -> void:
 	var anim := _sprite.animation as String if _sprite else ""
 	var flip := _sprite.flip_h if _sprite else false
 	var shown := _player.visible and not _player.is_dead
@@ -41,7 +41,7 @@ func _sample(t: float) -> void:
 
 func finish(level_time: float) -> GhostRun:
 	if _recording and _player != null and is_instance_valid(_player):
-		_sample(level_time)
+		sample(level_time)
 	_recording = false
 	run.level_time = level_time
 	return run
