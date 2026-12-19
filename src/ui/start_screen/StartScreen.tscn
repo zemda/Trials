@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b0hjee3bw5mrw"]
+[gd_scene load_steps=8 format=3 uid="uid://b0hjee3bw5mrw"]
 
 [ext_resource type="Theme" uid="uid://dblqbcjvfvwwx" path="res://assets/font,themes/ui_theme_16.tres" id="1_a2roq"]
 [ext_resource type="Script" uid="uid://cyjixqy1wirm7" path="res://ui/start_screen/start_screen.gd" id="1_j518t"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://xmvrvw8swdhe" path="res://ui/containers/stats_container.tscn" id="4_73eb4"]
 [ext_resource type="PackedScene" uid="uid://dy7ev3lgjvve1" path="res://ui/containers/talo_leaderboard_container.tscn" id="5_cthws"]
 [ext_resource type="AudioStream" uid="uid://ct53ekv5a3l5i" path="res://assets/effects_sounds/mt-am-itch-io-menu_music.ogg" id="6_cthws"]
+[ext_resource type="PackedScene" path="res://ui/start_screen/level_select/LevelSelect.tscn" id="7_lvsel"]
 
 [node name="StartScreen" type="CanvasLayer" groups=["ui_screen"]]
 physics_interpolation_mode = 2
@@ -45,6 +46,10 @@ text = "Trials"
 layout_mode = 2
 text = "New Game"
 
+[node name="LevelSelectButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Level Select"
+
 [node name="SettingsButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "Settings"
@@ -65,6 +70,9 @@ text = "Quit"
 layout_mode = 1
 
 [node name="TaloLeaderboardContainer" parent="Control" instance=ExtResource("5_cthws")]
+layout_mode = 1
+
+[node name="LevelSelect" parent="Control" instance=ExtResource("7_lvsel")]
 layout_mode = 1
 
 [node name="VersionLabel" type="Label" parent="Control"]

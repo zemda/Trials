@@ -31,3 +31,11 @@ theme_override_font_sizes/font_size = 16
 [node name="BestRunTimeLabel" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
+
+[node name="UnrankedLabel" type="Label" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.32, 1)
+theme_override_font_sizes/font_size = 8
+text = "unranked"
+horizontal_alignment = 2

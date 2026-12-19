@@ -22,8 +22,7 @@ class Shooter extends Node:
 	func _run(args: PackedStringArray) -> void:
 		var out_dir := args[1]
 		DirAccess.make_dir_recursive_absolute(out_dir)
-		GameManager.prepare_for_new_game()
-		GameManager.load_level(args[0])
+		GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(args[0])))
 		await SceneChanger.scene_loaded
 		await _frames(40)
 
