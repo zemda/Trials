@@ -33,7 +33,7 @@ extends Resource
 @export_group("Simulation")
 ## Constraint solver passes per physics frame.
 @export_range(1, 64) var solver_iterations: int = 12
-## Share of its velocity a free rope point keeps each physics frame.
+## Share of its velocity a free rope point keeps every 1/60 s.
 @export_range(0.5, 1.0) var free_damping: float = 0.99
 ## Tiles the free part of the rope cannot pass through.
 @export_flags_2d_physics var world_collision_mask: int = 1

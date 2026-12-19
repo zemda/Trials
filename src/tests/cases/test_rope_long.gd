@@ -20,7 +20,7 @@ func test_long_free_rope_settles_and_sleeps() -> void:
 			lowest_tail = minf(lowest_tail, points[-1].y - anchor_position().y)
 			for point in points:
 				finite = finite and point.is_finite()
-			if rope._asleep:
+			if rope.is_asleep():
 				asleep_at = tick
 				break
 		var key := "links_%d_" % count
@@ -49,7 +49,7 @@ func test_long_rope_tail_after_a_jump_off() -> void:
 		await physics_frames(1)
 		worst = maxf(worst, _link_error())
 		lowest_tail = minf(lowest_tail, rope.point_positions()[-1].y - anchor_position().y)
-		if rope._asleep:
+		if rope.is_asleep():
 			asleep_at = tick
 			break
 	metric("highest_tail_below_anchor_px", snappedf(lowest_tail, 0.1))
@@ -151,11 +151,30 @@ func test_link_error_and_cost_at_60_links() -> void:
 	free_arena()
 
 
+func test_a_pushed_long_rope_settles_the_same_at_120_ticks() -> void:
+	var seconds := {}
+	for ticks in [60, 120]:
+		Engine.physics_ticks_per_second = ticks
+		await build_arena(20)
+		_nudge(240.0 / ticks)
+		var frames := 0
+		while not rope.is_asleep() and frames < 30 * ticks:
+			await physics_frames(1)
+			frames += 1
+		seconds[ticks] = float(frames) / ticks
+		free_arena()
+	Engine.physics_ticks_per_second = 60
+	metric("asleep_after_s_at_60", snappedf(seconds[60], 0.01))
+	metric("asleep_after_s_at_120", snappedf(seconds[120], 0.01))
+	check(absf(seconds[120] - seconds[60]) <= 0.1 * seconds[60],
+			"a rope pushed at 120 ticks/s slept after %.2f s, at 60 after %.2f s" % [seconds[120], seconds[60]])
+
+
 func _nudge(bottom_speed_per_tick: float) -> void:
-	rope._asleep = false
-	rope._still_frames = 0
-	for i in rope._local_previous.size():
-		rope._local_previous[i] -= Vector2(bottom_speed_per_tick, 0.0) * float(i) / rope.segment_count / rope._substeps
+	var per_tick := PackedVector2Array()
+	for i in rope.segment_count + 1:
+		per_tick.append(Vector2(bottom_speed_per_tick, 0.0) * float(i) / rope.segment_count)
+	rope.nudge(per_tick)
 
 
 func _link_error() -> float:

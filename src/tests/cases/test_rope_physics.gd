@@ -128,7 +128,7 @@ func test_free_rope_hangs_still_and_sleeps() -> void:
 		drift = maxf(drift, before[i].distance_to(after[i]))
 	metric("rest_drift_px", snappedf(drift, 0.0001))
 	check(drift < 0.01, "a rope at rest drifted %.4f px" % drift)
-	check(rope._asleep, "a rope at rest keeps simulating")
+	check(rope.is_asleep(), "a rope at rest keeps simulating")
 
 
 func test_pumping_in_rhythm_builds_the_swing() -> void:
@@ -199,6 +199,24 @@ func test_climbing_is_smooth_at_the_set_speed() -> void:
 	await physics_frames(60)
 	check_near(rope.held_length(), rope.max_held_length(), 0.001, "bottom limit")
 	release(&"climb_rope_down")
+	free_arena()
+
+
+func test_climbing_up_to_the_anchor_keeps_the_swing_finite() -> void:
+	await build_arena(SEGMENTS)
+	rope.settings = rope.settings.duplicate()
+	rope.settings.top_grip_link = 0
+	await attach_at_bottom()
+	press(&"climb_rope_up")
+	var finite := true
+	for frame in 90:
+		pump()
+		await physics_frames(1)
+		finite = finite and swinger.velocity.is_finite() and swinger.global_position.is_finite()
+	release(&"climb_rope_up")
+	stop_pumping()
+	check(is_zero_approx(rope.held_length()), "climbed to the anchor (held %.2f)" % rope.held_length())
+	check(finite, "holding the rope at its anchor sent the player to %s" % swinger.global_position)
 	free_arena()
 
 

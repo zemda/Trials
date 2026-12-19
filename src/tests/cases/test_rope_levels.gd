@@ -72,10 +72,11 @@ func _quiet_level(level: Node) -> void:
 
 
 func _push(target: Rope, velocity_per_frame: Vector2) -> void:
-	target._asleep = false
-	target._still_frames = 0
-	for i in target._previous.size():
-		target._previous[i] -= velocity_per_frame * float(i) / target._previous.size()
+	var count := target.point_positions().size()
+	var per_tick := PackedVector2Array()
+	for i in count:
+		per_tick.append(velocity_per_frame * float(i) / count)
+	target.nudge(per_tick)
 
 
 func _check_chains_and_seesaws(level: Node) -> void:

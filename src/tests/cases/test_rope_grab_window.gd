@@ -62,7 +62,7 @@ func test_rope_glows_only_while_it_can_be_grabbed() -> void:
 
 
 func _glow() -> float:
-	return rope.get("_reach_glow")
+	return rope.reach_glow()
 
 
 func _floor_point() -> Vector2:

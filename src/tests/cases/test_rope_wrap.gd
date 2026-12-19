@@ -75,8 +75,8 @@ func test_two_corners_wind_and_unwind_in_order() -> void:
 		check(bends[0].distance_to(bottom_left) <= 3.0, "first bend is the bottom-left corner (at %s)" % (bends[0] - arena.global_position))
 		check(bends[1].distance_to(bottom_right) <= 3.0, "second bend is the bottom-right corner (at %s)" % (bends[1] - arena.global_position))
 		var wrapped := anchor_position().distance_to(bends[0]) + bends[0].distance_to(bends[1])
-		check(absf(rope._wrapped - wrapped) <= 0.01, "wrapped length is the path through the bends (%.2f, expected %.2f)" % [rope._wrapped, wrapped])
-		check(absf(rope._wrapped - (Vector2(32, 160).length() + 64.0)) <= 6.0, "wrapped length matches the corners (%.1f)" % rope._wrapped)
+		check(absf(rope.wrapped_length() - wrapped) <= 0.01, "wrapped length is the path through the bends (%.2f, expected %.2f)" % [rope.wrapped_length(), wrapped])
+		check(absf(rope.wrapped_length() - (Vector2(32, 160).length() + 64.0)) <= 6.0, "wrapped length matches the corners (%.1f)" % rope.wrapped_length())
 	_bend_counts.clear()
 	for waypoint in [Vector2(140, 150), Vector2(100, 200), Vector2(0, 354)]:
 		hands = _drag(hands, waypoint)
@@ -171,21 +171,46 @@ func test_bends_ride_a_moving_layer_and_go_with_its_tiles() -> void:
 		free_arena()
 		return
 	var before := rope.bend_points()[0]
-	var wrapped_before := rope._wrapped
+	var wrapped_before := rope.wrapped_length()
 	_layer.position += Vector2(0.0, 8.0)
 	_hold_at(hands)
 	var bends := rope.bend_points()
 	if check(bends.size() == 1, "the bend stays while its layer moves (got %d)" % bends.size()):
 		check(bends[0].distance_to(before + Vector2(0.0, 8.0)) <= 0.01, "the bend moved with the layer (by %s)" % (bends[0] - before))
-		check(absf(rope._wrapped - anchor_position().distance_to(bends[0])) <= 0.01, "the wrapped length follows the moved bend")
-		check(rope._wrapped > wrapped_before, "the wrapped length grew as the corner moved away")
+		check(absf(rope.wrapped_length() - anchor_position().distance_to(bends[0])) <= 0.01, "the wrapped length follows the moved bend")
+		check(rope.wrapped_length() > wrapped_before, "the wrapped length grew as the corner moved away")
 	_check_clear()
 	for cell in _layer.get_used_cells():
 		_layer.set_cell(cell, -1)
 	_hold_at(hands)
 	check(rope.bend_points().is_empty(), "the bend goes when its tiles are gone")
-	check(is_zero_approx(rope._wrapped), "nothing stays wrapped")
+	check(is_zero_approx(rope.wrapped_length()), "nothing stays wrapped")
 	check(_clear, "the held rope passed through the moved block")
+	free_arena()
+
+
+func test_wrapped_length_follows_a_first_bend_on_another_moving_layer() -> void:
+	await build_arena(60)
+	await _add_tiles(_block(Vector2i(4, 6), Vector2i(5, 9)))
+	var first := _new_layer(_block(Vector2i(2, 6), Vector2i(3, 9)))
+	await physics_frames(2)
+	await _hold_still()
+	var hands := Vector2(0, 354)
+	for waypoint in [Vector2(100, 200), Vector2(140, 150)]:
+		hands = _drag(hands, waypoint)
+	if not check(rope.bend_points().size() == 2, "set up: a bend on each block (got %d)" % rope.bend_points().size()):
+		free_arena()
+		return
+	first.position += Vector2(-8.0, 0.0)
+	_hold_at(hands)
+	var bends := rope.bend_points()
+	var path := 0.0
+	var previous := anchor_position()
+	for bend in bends:
+		path += previous.distance_to(bend)
+		previous = bend
+	check(bends.size() == 2, "both bends stay when only the first block moves (got %d)" % bends.size())
+	check(absf(rope.wrapped_length() - path) <= 0.01, "the wrapped length is the path through the moved bend (%.2f, path %.2f)" % [rope.wrapped_length(), path])
 	free_arena()
 
 
@@ -205,13 +230,18 @@ func _add_tiles(cells: Array[Vector2i]) -> void:
 func _place_tiles(cells: Array[Vector2i]) -> void:
 	_clear = true
 	_kinematic = false
-	_layer = load(TILE_MAP_SCENE).instantiate()
-	_layer.clear()
-	_layer.add_to_group("Wrappable")
+	_layer = _new_layer(cells)
+
+
+func _new_layer(cells: Array[Vector2i]) -> TileMapLayer:
+	var layer: TileMapLayer = load(TILE_MAP_SCENE).instantiate()
+	layer.clear()
+	layer.add_to_group("Wrappable")
 	for cell in cells:
-		_layer.set_cell(cell, 1, Vector2i(0, 0))
-	arena.add_child(_layer)
-	_layer.update_internals()
+		layer.set_cell(cell, 1, Vector2i(0, 0))
+	arena.add_child(layer)
+	layer.update_internals()
+	return layer
 
 
 func _at(local: Vector2) -> Vector2:
@@ -244,7 +274,7 @@ func _drag(from: Vector2, to: Vector2) -> Vector2:
 func _check_clear() -> void:
 	if not _clear or not is_instance_valid(_layer):
 		return
-	var path := rope._held_path() if rope.is_held() else PackedVector2Array()
+	var path := rope.held_path() if rope.is_held() else PackedVector2Array()
 	for i in range(path.size() - 1):
 		if _segment_deep(path[i], path[i + 1]):
 			_clear = false
@@ -256,22 +286,16 @@ func _check_clear() -> void:
 
 
 func _free_link_error() -> float:
-	var worst := 0.0
-	for link in rope._links():
-		var a := int(link.x)
-		var b := int(link.y)
-		if rope._is_free(a) or rope._is_free(b):
-			var length := rope._node_position(a).distance_to(rope._node_position(b))
-			worst = maxf(worst, absf(length - link.z) / rope.segment_spacing)
-	return worst
+	return rope.max_link_error(true)
 
 
 func _held_off_path() -> float:
 	if not rope.is_held() or not rope.is_taut():
 		return 0.0
-	var path := rope._held_path()
+	var path := rope.held_path()
 	var worst := 0.0
-	for i in range(1, rope._held_links() + 1):
+	var held_links := mini(int(floor(rope.held_length() / rope.segment_spacing)), rope.segment_count)
+	for i in range(1, held_links + 1):
 		var point := rope.point_positions()[i]
 		var nearest := INF
 		for k in path.size() - 1:

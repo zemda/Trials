@@ -6,8 +6,10 @@ const GRIP_HEIGHT := 15.0
 const LINK_TEXTURE := preload("res://assets/sprites/player/hook/link.png")
 const LINK_SPRITE_OFFSET := Vector2(-0.5, 4.0)
 const TAUT_TOLERANCE := 0.5
-const SLEEP_DISTANCE := 0.01
-const SLEEP_FRAMES := 30
+const MIN_FREE_LENGTH := 1.0
+const SLEEP_SPEED := 0.6
+const SLEEP_TIME := 0.5
+const DAMPING_STEP := 1.0 / 60.0
 ## Ropes with more links use the long-rope model; shorter ones keep the original solver untouched.
 const LONG_ROPE_LINKS := 10
 ## Verlet with stiff links stays stable while 2 * links * g * step^2 / spacing is below 4; substeps keep it under this.
@@ -93,7 +95,7 @@ func _physics_process(delta: float) -> void:
 	if _holder != null or _asleep:
 		return
 	_step_points(delta)
-	_update_sleep()
+	_update_sleep(delta)
 	queue_redraw()
 
 
@@ -281,15 +283,42 @@ func point_positions() -> PackedVector2Array:
 	return _points.duplicate()
 
 
-func max_link_error() -> float:
+func max_link_error(free_only := false) -> float:
 	var worst := 0.0
-	var links := _links()
-	for i in links.size():
-		var link: Vector3 = links[i]
-		var a := _node_position(int(link.x))
-		var b := _node_position(int(link.y))
-		worst = maxf(worst, absf(a.distance_to(b) - link.z) / segment_spacing)
+	for link in _links():
+		var a := int(link.x)
+		var b := int(link.y)
+		if free_only and not (_is_free(a) or _is_free(b)):
+			continue
+		worst = maxf(worst, absf(_node_position(a).distance_to(_node_position(b)) - link.z) / segment_spacing)
 	return worst
+
+
+func held_path() -> PackedVector2Array:
+	return _held_path()
+
+
+func wrapped_length() -> float:
+	return _wrapped
+
+
+func is_asleep() -> bool:
+	return _asleep
+
+
+func reach_glow() -> float:
+	return _reach_glow
+
+
+func nudge(per_tick: PackedVector2Array) -> void:
+	_asleep = false
+	_still_frames = 0
+	if is_long():
+		for i in _local_previous.size():
+			_local_previous[i] -= per_tick[i] / _substeps
+	else:
+		for i in _previous.size():
+			_previous[i] -= per_tick[i]
 
 
 func _set_taut(offset: Vector2, velocity: Vector2, radius: float) -> void:
@@ -363,7 +392,7 @@ func _pivot() -> Vector2:
 
 
 func _free_length() -> float:
-	return _held_length - _wrapped
+	return maxf(_held_length - _wrapped, MIN_FREE_LENGTH)
 
 
 func _shortest_grip() -> float:
@@ -393,11 +422,6 @@ func _update_bends(from: Vector2, hands: Vector2) -> void:
 				break
 	if _pivot().is_equal_approx(before):
 		return
-	_wrapped = 0.0
-	var previous := global_position
-	for bend in _bends:
-		_wrapped += previous.distance_to(bend)
-		previous = bend
 	if _taut:
 		var offset := hands - _pivot()
 		_angle = atan2(offset.x, offset.y)
@@ -415,8 +439,17 @@ func _follow_bend_layers() -> void:
 			_bend_windings.resize(i)
 			_bend_layers.resize(i)
 			_bend_locals.resize(i)
-			return
+			break
 		_bends[i] = bend
+	_measure_wrapped()
+
+
+func _measure_wrapped() -> void:
+	_wrapped = 0.0
+	var previous := global_position
+	for bend in _bends:
+		_wrapped += previous.distance_to(bend)
+		previous = bend
 
 
 func _try_unwrap(hands: Vector2, space: PhysicsDirectSpaceState2D) -> bool:
@@ -433,6 +466,7 @@ func _try_unwrap(hands: Vector2, space: PhysicsDirectSpaceState2D) -> bool:
 	_bend_windings.remove_at(last)
 	_bend_layers.remove_at(last)
 	_bend_locals.remove_at(last)
+	_measure_wrapped()
 	return true
 
 
@@ -449,7 +483,7 @@ func _try_wrap(hands: Vector2, space: PhysicsDirectSpaceState2D) -> bool:
 		if hit_point.distance_to(target) < TileCorners.MIN_WRAP_DISTANCE or hit_point.distance_to(from) < TileCorners.MIN_WRAP_DISTANCE:
 			break
 		var layer := hit.collider as TileMapLayer
-		if layer == null or not layer.is_in_group("Wrappable"):
+		if layer == null or not layer.is_in_group("Wrappable") or not TileCorners.is_solid_near(layer, hit_point, TileCorners.CORNER_PUSH + 1.0):
 			break
 		var corner := hit_point + (hit.normal as Vector2) * TileCorners.CORNER_PUSH
 		var found := TileCorners.find(space, settings.world_collision_mask, layer, hit, from, target)
@@ -478,6 +512,7 @@ func _try_wrap(hands: Vector2, space: PhysicsDirectSpaceState2D) -> bool:
 		_bend_windings.append(winding if winding != 0 else 1)
 		_bend_layers.append(layers[i])
 		_bend_locals.append(layers[i].to_local(corners[i]))
+	_measure_wrapped()
 	return true
 
 
@@ -529,6 +564,7 @@ func _step_points(delta: float) -> void:
 		return
 	var anchor := global_position
 	var gravity_step := _gravity * delta * delta
+	var damping := _tick_damping(delta)
 	var windy := WindZone.any()
 	var before := _points.duplicate()
 	if _drawn_from_tick != Engine.get_physics_frames():
@@ -536,7 +572,7 @@ func _step_points(delta: float) -> void:
 		_drawn_from_tick = Engine.get_physics_frames()
 	for i in range(1, _points.size()):
 		var current := _points[i]
-		_points[i] = current + (current - _previous[i]) * settings.free_damping + gravity_step
+		_points[i] = current + (current - _previous[i]) * damping + gravity_step
 		if windy:
 			_points[i] += WindZone.wind_at(current) * delta * delta
 		_previous[i] = current
@@ -665,7 +701,7 @@ func _step_long(delta: float) -> void:
 	var step := delta / _substeps
 	var gravity_step := _gravity * step * step
 	var windy := WindZone.any()
-	var damping := pow(settings.free_damping, 1.0 / _substeps)
+	var damping := pow(_tick_damping(delta), 1.0 / _substeps)
 
 	var links := _links()
 	var chain := PackedInt32Array([0])
@@ -737,7 +773,7 @@ func _step_long(delta: float) -> void:
 
 ## A held part that goes slack moves on with the grip: a straight run between two fixed ends cannot absorb the swing.
 func _follow_the_grip(grip_step: Vector2) -> void:
-	var free_length := maxf(_free_length(), 0.001)
+	var free_length := _free_length()
 	for i in range(1, mini(_held_links(), segment_count) + 1):
 		var share := clampf((i * segment_spacing - _wrapped) / free_length, 0.0, 1.0)
 		_local_previous[i] = _local[i] - grip_step * share
@@ -832,7 +868,11 @@ func _collide_local(from: PackedVector2Array) -> void:
 		_local_previous[i] = _local[i] - velocity
 
 
-func _update_sleep() -> void:
+func _tick_damping(delta: float) -> float:
+	return pow(settings.free_damping, delta / DAMPING_STEP)
+
+
+func _update_sleep(delta: float) -> void:
 	var moved := 0.0
 	if is_long():
 		for i in _local.size():
@@ -840,8 +880,8 @@ func _update_sleep() -> void:
 	else:
 		for i in _points.size():
 			moved = maxf(moved, _points[i].distance_to(_previous[i]))
-	_still_frames = _still_frames + 1 if moved < SLEEP_DISTANCE else 0
-	if _still_frames >= SLEEP_FRAMES:
+	_still_frames = _still_frames + 1 if moved < SLEEP_SPEED * delta else 0
+	if _still_frames >= roundi(SLEEP_TIME * Engine.physics_ticks_per_second):
 		_asleep = true
 		_sleep_wind = WindZone.wind_at(_points[-1]) if WindZone.any() else Vector2.ZERO
 		_previous = _points.duplicate()
