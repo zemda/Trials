@@ -237,7 +237,6 @@ value = 2.0
 
 [node name="LevelDoneArea" parent="." unique_id=1006313246 instance=ExtResource("30_v082n")]
 position = Vector2(904, -40)
-is_final_level = true
 scale_factor = 0.3
 
 [node name="Tide" parent="." unique_id=639954078 instance=ExtResource("31_558g5")]

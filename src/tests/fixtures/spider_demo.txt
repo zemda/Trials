@@ -4,7 +4,6 @@
 ; one on the floor) and two swings (the short one lethal).
 ; Built with tests/tools/build_level.tscn.
 name: Spider Demo
-next: final
 origin: -2,-26
 respawn_height: 400
 

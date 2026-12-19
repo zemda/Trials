@@ -2,7 +2,6 @@
 ; shaft with group A on the left wall and group B on the right, room 3 a spring that gains height without spending
 ; a swap, so the ledge it reaches must already be solid when the spring is stepped on.
 name: Phase Demo
-next: final
 origin: -2,-30
 respawn_height: 400
 phase.mode: 0

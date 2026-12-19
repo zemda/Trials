@@ -2,7 +2,6 @@ extends TrialsTest
 ## Level 7 "Works": every room played from its checkpoint with the real input actions and real enemies, then the whole run.
 
 const LEVEL := "res://levels/level07/Level07.tscn"
-const LAUNCHER := "res://levels/level07/level07_launcher.tscn"
 const T := 16.0
 const CHECKPOINT_CELLS := [Vector2(60.5, 11), Vector2(48.5, 44), Vector2(102.5, 42), Vector2(131.5, 42), Vector2(155.5, 42), Vector2(204.5, 42), Vector2(243.5, 42), Vector2(236.5, 26)]
 
@@ -964,9 +963,8 @@ func test_structure() -> void:
 	await _begin()
 	check(level is LevelManager, "the root is a LevelManager")
 	check(level.level_name == "Level 07", "level name (got '%s')" % level.level_name)
-	check(level.next_level_path == "res://levels/level08/Level08.tscn", "Level 7 leads to %s" % level.next_level_path)
 	var exit: Node = level.get_node_or_null("LevelDoneArea")
-	check(exit != null and not exit.is_final_level, "its exit leads on")
+	check(exit != null, "it has an exit")
 	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
 	for i in CHECKPOINT_CELLS.size():
 		check(_checkpoints()[i].global_position.distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
@@ -1118,17 +1116,6 @@ func test_every_room_plays_from_a_late_start() -> void:
 			least = names[i]
 	metric("least_reliable_room", "%s %d/%d" % ["every room" if least_passed == offsets.size() else least, least_passed, offsets.size()])
 	await _finish()
-
-
-func test_launcher_opens_level_7_without_recording_times() -> void:
-	var launcher: Node = load(LAUNCHER).instantiate()
-	get_tree().root.add_child(launcher)
-	await SceneChanger.scene_loaded
-	check(get_tree().current_scene.scene_file_path == LEVEL, "the launcher opens Level 7 (got %s)" % get_tree().current_scene.scene_file_path)
-	check(LeaderboardManager.was_skipped(), "a run started from the launcher records no times")
-	await physics_frames(30)
-	launcher.queue_free()
-	LeaderboardManager.clear_skip_detection()
 
 
 func test_full_run() -> void:

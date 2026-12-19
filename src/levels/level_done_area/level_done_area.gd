@@ -2,7 +2,6 @@ extends Area2D
 
 signal area_level_completed
 
-@export var is_final_level: bool = false
 @export_range(0.5, 10.0) var scale_factor: float = 1.0
 @export var normal_color: Color = Color(0.3, 0.7, 1.0, 1.0)
 @export var final_color: Color = Color(0.3, 1.0, 0.3, 1.0)
@@ -19,10 +18,10 @@ func _ready() -> void:
 	var lm = get_parent()
 	lm.register_level_completed(self)
 	
-	_create_visuals()
+	_create_visuals(LevelCatalog.next_after(lm.scene_file_path) == "")
 
 
-func _create_visuals() -> void:
+func _create_visuals(is_final_level: bool) -> void:
 	_clear_visuals()
 	
 	var area_color = final_color if is_final_level else normal_color

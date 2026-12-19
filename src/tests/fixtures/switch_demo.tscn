@@ -192,5 +192,4 @@ by_player = false
 
 [node name="LevelDoneArea" parent="." unique_id=637496618 instance=ExtResource("16_5jmwn")]
 position = Vector2(2456, -56)
-is_final_level = true
 scale_factor = 0.3

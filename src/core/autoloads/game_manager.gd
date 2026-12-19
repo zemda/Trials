@@ -12,14 +12,14 @@ var _config: ConfigFile = ConfigFile.new()
 const _veri_secret: String = "VeLiCeTaJne h3sl0, n1k0mu h0 nerik3jte pls..."
 
 var current_level: String = ""
-var _next_level: String = ""
+var session: RunSession
+var progress := LevelProgress.new()
 var _is_loading: bool = false
 var _is_paused: bool = false
 
 var _total_game_time: float = 0.0
 var _level_start_time: float = 0.0
 var _timer_paused: bool = false
-var _completed_levels: Array[String] = []
 
 var _input_disabled: bool = false
 
@@ -42,6 +42,8 @@ func _ready() -> void:
 	
 	SceneChanger.scene_loaded.connect(_on_scene_loaded)
 	_initialize_music()
+	if DebugTools.enabled():
+		add_child(DebugTools.new())
 
 
 # Counts physics ticks; a Timer ran at 60 % speed on a 60 Hz display.
@@ -70,12 +72,47 @@ func _initialize_music():
 	_is_music_initialized = true
 
 
+func start_full_run() -> void:
+	start_session(RunSession.full_run())
+
+
+func start_single_level(path: String) -> void:
+	start_session(RunSession.single_level(path))
+
+
+func start_session(new_session: RunSession) -> void:
+	prepare_for_new_game()
+	session = new_session
+	load_level(session.first_level())
+
+
 func load_level(level_path: String) -> void:
 	print("GameManager: Loading level: ", level_path)
-	_next_level = level_path
 	_is_loading = true
 	
 	SceneChanger.goto_scene(level_path)
+
+
+## a level that shows up without load_level was started on its own, F6 in the editor
+func enter_level(path: String) -> void:
+	if not _is_loading:
+		prepare_for_new_game()
+		enable_player_input()
+	if session == null:
+		session = RunSession.editor_run(path)
+	current_level = path
+	if session.unlocks_levels():
+		progress.mark_reached(path)
+
+
+func finish_level() -> void:
+	var next := session.next_level_after(current_level)
+	if next != "":
+		load_level(next)
+	elif session.has_run_time():
+		complete_game()
+	else:
+		go_to_main_menu()
 
 
 func _on_scene_loaded() -> void:
@@ -85,14 +122,10 @@ func _on_scene_loaded() -> void:
 		return
 
 	load_times()
-	current_level = _next_level
 	_level_start_time = _total_game_time
 	enable_player_input()
 	_player_instance.visible = true
 	_resume_timer()
-	
-	if not _completed_levels.has(current_level):
-		_completed_levels.append(current_level)
 	
 	emit_signal("level_loaded")
 	emit_signal("level_started")
@@ -206,7 +239,7 @@ func load_times() -> void:
 
 func complete_game() -> void:
 	_pause_timer()
-	if not LeaderboardManager.was_skipped():
+	if session.ranks_run_time():
 		var is_new_best = save_run_time()
 		GameAnalytics.track_game_completed(_total_game_time, is_new_best)
 		call_deferred("_submit_game_time_to_leaderboard", _total_game_time)
@@ -214,8 +247,8 @@ func complete_game() -> void:
 	SceneChanger.goto_scene(SceneManager.EndScreenPath)
 
 
-func _submit_level_time_to_leaderboard(level_name: String, time_seconds: float) -> void:
-	await LeaderboardManager.submit_level_time(level_name, time_seconds)
+func _submit_level_time_to_leaderboard(level_path: String, time_seconds: float) -> void:
+	await LeaderboardManager.submit_level_time(level_path, time_seconds)
 
 
 func _submit_game_time_to_leaderboard(time_seconds: float) -> void:
@@ -261,12 +294,7 @@ func restart_game() -> void:
 		_is_paused = false
 		get_tree().paused = false
 	_delete_player()
-	current_level = ""
-	_total_game_time = 0.0
-	_completed_levels.clear()
-	LeaderboardManager.clear_skip_detection()
-	_play_level_music()
-	load_level(SceneManager.Level01Path)
+	start_session(session.restarted())
 
 
 func _delete_player() -> void:
@@ -275,9 +303,10 @@ func _delete_player() -> void:
 
 
 func prepare_for_new_game() -> void:
+	session = null
 	current_level = ""
 	_total_game_time = 0.0
-	_completed_levels.clear()
+	_level_start_time = 0.0
 	
 	if not _player_initialized:
 		initialize_player()

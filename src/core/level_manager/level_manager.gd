@@ -8,7 +8,6 @@ class_name LevelManager
 @export var camera_limit_bottom: float = 0
 
 @export var level_name: String = ""
-@export var next_level_path: String = ""
 
 @export var player_start_point: Marker2D
 @export var respawn_height: float = 2000
@@ -31,8 +30,8 @@ var _ghost_playback: GhostPlayback
 func _ready() -> void:
 	add_to_group("level_manager")
 	
-	GameManager.current_level = get_tree().current_scene.scene_file_path
-	print("LevelManager: Initialized ", get_tree().current_scene.scene_file_path)
+	GameManager.enter_level(scene_file_path)
+	print("LevelManager: Initialized ", scene_file_path)
 	
 	_player = GameManager.get_player()
 	_player.player_death.connect(_on_player_death)
@@ -53,10 +52,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _player and not _is_recreating_nodes and _player.global_position.y > respawn_height:
 		_player.die()
-	
-	if OS.is_debug_build() and Input.is_action_just_pressed("ui_cancel"): # TODO just for test
-		LeaderboardManager.set_skip_detection(true)
-		_complete_level()
 
 
 func _place_player_at_start(pvisible: bool = true) -> void:
@@ -296,24 +291,24 @@ func _on_checkpoint_activated(checkpoint) -> void:
 	print("LevelManager: Activated checkpoint at ", _current_checkpoint)
 
 
-func _complete_level() -> void:
+func is_completed() -> bool:
+	return _is_completed
+
+
+func complete() -> void:
 	if _is_completed:
 		return
 	_is_completed = true
 	var level_time = GameManager.get_level_time()
 	
-	if not LeaderboardManager.was_skipped():
+	if GameManager.session.is_ranked():
 		GameManager.save_level_time()
 		# Must happen before remove_player_from_level() moves the player away.
 		_save_ghost_if_fastest(level_time)
 		GameAnalytics.track_level_completed(level_name, level_time)
 	
 	GameManager.remove_player_from_level()
-	
-	if next_level_path != "":
-		GameManager.load_level(next_level_path)
-	else:
-		GameManager.complete_game()
+	GameManager.finish_level()
 
 
 func _on_level_exit() -> void:
@@ -333,5 +328,5 @@ func _apply_camera_limits() -> void:
 func register_level_completed(area: Area2D) -> void:
 	area.body_entered.connect(func(body):
 		if body is Player and not body.is_dead:
-			_complete_level()
+			complete()
 	)

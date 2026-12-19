@@ -3,7 +3,6 @@
 ; bring the assassin to the target, and hook the timed target to race the bridge.
 ; Built with tests/tools/build_level.tscn.
 name: Switch Demo
-next: final
 origin: 0,-12
 respawn_height: 300
 

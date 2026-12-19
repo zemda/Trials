@@ -128,5 +128,4 @@ spacing = 0.6
 
 [node name="LevelDoneArea" parent="." unique_id=1185090120 instance=ExtResource("13_lqst4")]
 position = Vector2(1160, 360)
-is_final_level = true
 scale_factor = 0.3

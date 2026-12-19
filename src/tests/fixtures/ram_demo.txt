@@ -8,7 +8,6 @@
 ; D  stalactite: the lethal ram guards the low tunnel; jump over its charge so it crashes under the stalactite,
 ;    then walk under the stalactite beside it so it falls on the ram, and walk through the tunnel.
 name: Ram Demo
-next: final
 origin: 0,0
 respawn_height: 600
 

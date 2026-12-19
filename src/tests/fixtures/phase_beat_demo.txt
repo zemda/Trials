@@ -1,6 +1,5 @@
 ; Phase block demo, beat mode: the groups swap every 90 ticks and blink for the last 30 before each swap.
 name: Phase Beat Demo
-next: final
 origin: -2,-12
 phase.mode: 1
 phase.beat: 90

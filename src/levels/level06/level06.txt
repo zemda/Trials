@@ -1,7 +1,6 @@
 ; Level 06 "Updraft": a climb up the sky tower through wind, phase blocks and spider threads.
 ; Built with tests/tools/level_builder.gd from this file.
 name: Level 06
-next: res://levels/level07/Level07.tscn
 origin: 0,-242
 phase.mode: 0
 phase.start: 0

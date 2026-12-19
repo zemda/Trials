@@ -597,7 +597,7 @@ func move_to(destination: Vector2) -> void:
 
 
 func _draw() -> void:
-	if not debug_draw or not OS.is_debug_build():
+	if not debug_draw or not DebugTools.enabled():
 		return
 	
 	var last_pos = global_position

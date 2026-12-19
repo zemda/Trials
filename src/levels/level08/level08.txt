@@ -1,7 +1,6 @@
 ; Level 08 "Hoist". Built with tests/tools/level_builder.gd from this file.
 ; A mine machine of rails that carry, lift and throw you, from the pit floor up into the sky.
 name: Level 08
-next: final
 origin: 0,-70
 background.shader_choice: 1
 background.scenery: 0

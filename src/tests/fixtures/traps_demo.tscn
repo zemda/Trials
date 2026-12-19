@@ -69,7 +69,6 @@ tile_map_data = PackedByteArray("AAA/AP//AQACAAIAAAA+AP//AQABAAIAAAA9AP//AQABAAI
 
 [node name="LevelDoneArea" parent="." unique_id=2068121987 instance=ExtResource("7_hhuj5")]
 position = Vector2(984, -40)
-is_final_level = true
 scale_factor = 0.3
 
 [node name="Traps" type="Node" parent="."]

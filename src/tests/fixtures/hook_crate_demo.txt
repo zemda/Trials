@@ -4,7 +4,6 @@
 ;    hook the crate off its shelf from beside the plate: it falls, slides on and stops on the plate.
 ; Built with tests/tools/build_level.tscn.
 name: Hook Crate Demo
-next: final
 origin: 0,0
 respawn_height: 400
 

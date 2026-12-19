@@ -23,7 +23,6 @@ camera_limit_right = 864.0
 camera_limit_top = -3872.0
 camera_limit_bottom = 64.0
 level_name = "Level 06"
-next_level_path = "res://levels/level07/Level07.tscn"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 264.0
 

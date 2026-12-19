@@ -2,7 +2,6 @@ extends "res://tests/hook_toy_test.gd"
 ## Level 8 "Hoist": each set piece played from its checkpoint with the real input actions and real hook shots, then the whole run.
 
 const LEVEL := "res://levels/level08/Level08.tscn"
-const LAUNCHER := "res://levels/level08/level08_launcher.tscn"
 const T := 16.0
 const FEET := 3.0
 const AIR_ACCEL := 300.0
@@ -925,9 +924,8 @@ func test_structure() -> void:
 	await _begin()
 	check(level is LevelManager, "the root is a LevelManager")
 	check(level.level_name == "Level 08", "level name (got '%s')" % level.level_name)
-	check(level.next_level_path == "", "Level 8 is the last level")
 	var exit: Node = level.get_node_or_null("LevelDoneArea")
-	check(exit != null and exit.is_final_level, "has an exit marked final")
+	check(exit != null, "it has an exit")
 	check(exit.global_position.distance_to(EXIT_CELL * T) < 24.0, "the exit stands on the last platform")
 	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
 	for i in CHECKPOINT_CELLS.size():
@@ -1108,17 +1106,6 @@ func test_softlock_breakout_hook_needs_the_throw() -> void:
 	off_screen_shots = 0
 	check(hooked == 0, "the point over the cliff was hooked from the top ledge %d times" % hooked)
 	await _finish()
-
-
-func test_launcher_opens_level_8_without_recording_times() -> void:
-	var launcher: Node = load(LAUNCHER).instantiate()
-	get_tree().root.add_child(launcher)
-	await SceneChanger.scene_loaded
-	check(get_tree().current_scene.scene_file_path == LEVEL, "the launcher opens Level 8 (got %s)" % get_tree().current_scene.scene_file_path)
-	check(LeaderboardManager.was_skipped(), "a run started from the launcher records no times")
-	await physics_frames(30)
-	launcher.queue_free()
-	LeaderboardManager.clear_skip_detection()
 
 
 ## The relay screen (three carriages, two saws, a Spitter, a spike floor) is the busiest: wall time per headless frame while it is played.

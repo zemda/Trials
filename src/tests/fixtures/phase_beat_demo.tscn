@@ -135,5 +135,4 @@ beat_ticks = 90
 
 [node name="LevelDoneArea" parent="." unique_id=1190875758 instance=ExtResource("9_gvisx")]
 position = Vector2(856, 120)
-is_final_level = true
 scale_factor = 0.3

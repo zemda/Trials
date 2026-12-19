@@ -61,7 +61,6 @@ func test_sample_builds_the_node_layout_of_a_real_level() -> void:
 		check(level.has_node(node_name), "level has node " + node_name)
 	check(level is LevelManager, "root uses a LevelManager script")
 	check(level.is_in_group("gameplay_level"), "root is in gameplay_level")
-	check(level.next_level_path == "", "next: final leaves next_level_path empty")
 	check(level.level_name == "Builder Sample", "level name is read from the description")
 	check(is_equal_approx(level.respawn_height, 100.0), "respawn_height comes from the header")
 	level.free()
@@ -124,7 +123,6 @@ func test_sample_has_every_object_kind_with_its_parameters() -> void:
 	check(happy.is_equal_approx((Vector2(one) + Vector2(0.5, 0.5)) * 16.0), "HappyPath marks destination 1 (%s)" % happy)
 	check(sad.is_equal_approx((Vector2(two) + Vector2(0.5, 0.5)) * 16.0), "SadPath marks destination 2 (%s)" % sad)
 	check(level.get_node("LevelDoneArea").get_parent() == level, "LevelDoneArea is a direct child of the root")
-	check(level.get_node("LevelDoneArea").is_final_level, "next: final marks the exit as final like Level04")
 	check_near(level.get_node("LevelDoneArea").scale_factor, 0.3, 0.001, "exit scale_factor matches levels 2-4")
 	level.free()
 
@@ -313,7 +311,7 @@ func _fails(text: String, expected: String) -> void:
 	check(joined.to_lower().contains(expected.to_lower()), "error mentions '%s', got: %s" % [expected, joined])
 
 
-const WRAP := "name: T\nnext: final\norigin: 0,0\nmap:\n%s\n"
+const WRAP := "name: T\norigin: 0,0\nmap:\n%s\n"
 const OK_ROWS := "######\n#    #\n# S F#\n######"
 
 
@@ -336,20 +334,20 @@ func test_object_in_solid_is_an_error() -> void:
 
 
 func test_unpaired_teleport_is_an_error() -> void:
-	var text := "name: T\nnext: final\norigin: 0,0\nmap:\n#######\n#     #\n#S T F#\n#######\nobjects:\n@3,2 happy=1 sad=2\n"
+	var text := "name: T\norigin: 0,0\nmap:\n#######\n#     #\n#S T F#\n#######\nobjects:\n@3,2 happy=1 sad=2\n"
 	_fails(text, "partner")
 
 
 func test_hazard_mistakes_are_errors() -> void:
 	_fails(WRAP % "######\n#~  ~#\n#S  F#\n######", "second tide")
 	_fails(WRAP % "######\n#    #\n#Sv F#\n######", "stalactite")
-	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#    #\n#SD F#\n######\nobjects:\n@2,2 preset=wolf\n", "preset")
-	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#K   #\n#S  F#\n######\nobjects:\n@1,1 size=Vector2i(2,3)\n", "overlaps")
-	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#*   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")
+	_fails("name: T\norigin: 0,0\nmap:\n######\n#    #\n#SD F#\n######\nobjects:\n@2,2 preset=wolf\n", "preset")
+	_fails("name: T\norigin: 0,0\nmap:\n######\n#K   #\n#S  F#\n######\nobjects:\n@1,1 size=Vector2i(2,3)\n", "overlaps")
+	_fails("name: T\norigin: 0,0\nmap:\n######\n#*   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")
 
 
 func test_rail_hooks_and_hook_crates_build_from_their_characters() -> void:
-	var text := "name: T\nnext: final\norigin: 0,0\nmap:\n##########\n#        #\n# =      #\n#        #\n#S  x   F#\n##########\nobjects:\n@2,2 path=6,2;6,3 loop=true mode=1 speed=90 channel=lift\n"
+	var text := "name: T\norigin: 0,0\nmap:\n##########\n#        #\n# =      #\n#        #\n#S  x   F#\n##########\nobjects:\n@2,2 path=6,2;6,3 loop=true mode=1 speed=90 channel=lift\n"
 	var result := _build(text)
 	if not check(result.errors.is_empty() and result.scene != null, "rail hook and crate level builds: %s" % ", ".join(result.errors)):
 		return
@@ -375,4 +373,4 @@ func test_rail_hooks_and_hook_crates_build_from_their_characters() -> void:
 
 func test_rail_hook_and_crate_mistakes_are_errors() -> void:
 	_fails(WRAP % "######\n#   ##\n#S x#F\n######", "overlaps")
-	_fails("name: T\nnext: final\norigin: 0,0\nmap:\n######\n#=   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")
+	_fails("name: T\norigin: 0,0\nmap:\n######\n#=   #\n#S  F#\n######\nobjects:\n@1,1 path=0,1\n", "solid")

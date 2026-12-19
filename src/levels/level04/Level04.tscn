@@ -32,7 +32,6 @@ script = ExtResource("1_dwst5")
 camera_limit_right = 5500.0
 camera_limit_top = -2500.0
 level_name = "Level 04"
-next_level_path = "res://levels/level05/Level05.tscn"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 200.0
 

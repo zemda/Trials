@@ -170,5 +170,4 @@ script = ExtResource("10_1ffdr")
 
 [node name="LevelDoneArea" parent="." unique_id=136325533 instance=ExtResource("11_uu43s")]
 position = Vector2(1336, -376)
-is_final_level = true
 scale_factor = 0.3

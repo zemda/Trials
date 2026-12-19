@@ -4,7 +4,6 @@ const LEVEL := "res://levels/level01/Level01.tscn"
 
 
 func _reset_state() -> void:
-	LeaderboardManager.clear_skip_detection()
 	GameOptions.set_ghost_enabled(true)
 	GameManager._config.set_value("level_times", LEVEL, 0.0)
 	GameManager.save_times()
@@ -19,7 +18,7 @@ func _manager() -> LevelManager:
 
 
 func _complete(manager: LevelManager) -> void:
-	manager._complete_level()
+	manager.complete()
 	await SceneChanger.scene_loaded
 	await physics_frames(10)
 
@@ -107,9 +106,8 @@ func test_only_the_fastest_recorded_run_is_kept() -> void:
 	var manager := _manager()
 	var path := GhostRun.path_for_level(LEVEL)
 
-	LeaderboardManager.set_skip_detection(true)
+	GameManager.session.mark_unranked(DebugTools.LEVEL_SKIP)
 	await _complete(manager)
-	LeaderboardManager.clear_skip_detection()
 	check(not FileAccess.file_exists(path), "skipped level saved a ghost")
 
 	GameManager._config.set_value("level_times", LEVEL, 0.001)

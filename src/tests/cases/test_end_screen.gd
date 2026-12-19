@@ -13,7 +13,7 @@ func _key(pressed: bool, echo := false) -> void:
 
 func test_mashing_keys_on_the_end_screen_restarts_once() -> void:
 	await load_level("res://levels/level05/Level05.tscn")
-	LeaderboardManager.set_skip_detection(true)
+	GameManager.session.mark_unranked("test")
 	GameManager.complete_game()
 	await SceneChanger.scene_loaded
 	var end_screen := get_tree().current_scene
@@ -29,7 +29,7 @@ func test_mashing_keys_on_the_end_screen_restarts_once() -> void:
 	await _key(false)
 	await _key(true)
 	await SceneChanger.scene_loaded
-	check(get_tree().current_scene.scene_file_path == SceneManager.Level01Path,
+	check(get_tree().current_scene.scene_file_path == "res://levels/level05/Level05.tscn",
 			"the restart went to %s" % get_tree().current_scene.scene_file_path)
 	check(is_instance_valid(player()) and player().is_inside_tree(), "the restarted run has no player")
 	await physics_frames(30)
@@ -37,7 +37,7 @@ func test_mashing_keys_on_the_end_screen_restarts_once() -> void:
 
 func test_a_level_loaded_after_the_end_screen_gets_a_fresh_player() -> void:
 	await load_level("res://levels/level01/Level01.tscn")
-	LeaderboardManager.set_skip_detection(true)
+	GameManager.session.mark_unranked("test")
 	GameManager.complete_game()
 	await SceneChanger.scene_loaded
 	if not check(get_tree().current_scene is EndScreen, "the run did not end on the end screen"):

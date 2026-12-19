@@ -224,7 +224,7 @@ func find_path(start: Vector2, end: Vector2, _character_width: int = 1, _charact
 
 
 func show_route(requester: Object, route: NavRoute) -> void:
-	if not OS.is_debug_build():
+	if not DebugTools.enabled():
 		return
 	_debug_routes[requester.get_instance_id()] = [weakref(requester), route]
 	queue_redraw()
@@ -236,7 +236,7 @@ func hide_route(requester: Object) -> void:
 
 
 func _draw() -> void:
-	if not debug_draw or not OS.is_debug_build():
+	if not debug_draw or not DebugTools.enabled():
 		return
 	for id in _debug_routes.keys():
 		var entry: Array = _debug_routes[id]

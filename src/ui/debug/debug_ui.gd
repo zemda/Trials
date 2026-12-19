@@ -3,10 +3,7 @@ extends CanvasLayer
 @onready var debug_label = $DebugLabel
 
 func _ready() -> void:
-	if OS.is_debug_build():
-		show()
-	else:
-		hide()
+	visible = DebugTools.enabled()
 
 
 func _process(_delta: float) -> void:
@@ -26,7 +23,7 @@ func _process(_delta: float) -> void:
 	text += "- Best Run Time: " + str(snapped(GameManager.get_best_run_time(), 0.01)) + "\n"
 	text += "- Timer Paused: " + str(GameManager._timer_paused) + "\n"
 	text += "- Is Loading: " + str(GameManager._is_loading) + "\n"
-	text += "- Completed Levels: " + str(GameManager._completed_levels) + "\n"
+	text += "- Session: " + str(GameManager.session) + "\n"
 	
 	
 	text += "\nLevelManager Info:\n"

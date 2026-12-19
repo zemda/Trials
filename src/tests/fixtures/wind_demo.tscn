@@ -147,5 +147,4 @@ ramp = 0.5
 
 [node name="LevelDoneArea" parent="." unique_id=787226181 instance=ExtResource("12_6tps4")]
 position = Vector2(1592, 376)
-is_final_level = true
 scale_factor = 0.3

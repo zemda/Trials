@@ -192,7 +192,7 @@ func test_room_three_two_echoes_hold_the_plate() -> void:
 	await run_until(func() -> bool: return body.global_position.x >= PLATE.x - 6.0, 200, [&"move_right"])
 	await wait(36)
 	check(shrine.phase == EchoShrine.Phase.AWAKE and echoes().size() == 2, "the shrine woke two echoes")
-	level.next_level_path = AFTER
+	GameManager.session = RunSession.new(RunSession.Mode.FULL_RUN, PackedStringArray([DEMO, AFTER]))
 	var both := [0, 0.0]
 	var held_at_gate := [false]
 	var made := director()

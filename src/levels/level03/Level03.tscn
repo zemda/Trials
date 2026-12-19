@@ -20,7 +20,6 @@
 script = ExtResource("1_i8jwu")
 camera_limit_top = -3000.0
 level_name = "Level 03"
-next_level_path = "res://levels/level04/Level04.tscn"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 200.0
 

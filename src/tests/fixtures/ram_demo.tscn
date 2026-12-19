@@ -161,5 +161,4 @@ trigger_width = 30.0
 
 [node name="LevelDoneArea" parent="." unique_id=2183914 instance=ExtResource("12_4okwm")]
 position = Vector2(2376, 184)
-is_final_level = true
 scale_factor = 0.3

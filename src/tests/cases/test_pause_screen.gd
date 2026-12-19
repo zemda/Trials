@@ -12,7 +12,7 @@ func _key(keycode: Key) -> void:
 
 
 func test_keys_in_the_pause_settings_do_not_press_the_hidden_pause_buttons() -> void:
-	await load_level(SceneManager.Level01Path)
+	await load_level(LevelCatalog.first())
 	var level := get_tree().current_scene
 	var pause_screen := get_tree().get_first_node_in_group("pause_screen")
 	var settings: Control = pause_screen.get_node("SettingsScreen")
@@ -35,7 +35,7 @@ func test_keys_in_the_pause_settings_do_not_press_the_hidden_pause_buttons() -> 
 
 
 func test_opening_the_pause_settings_puts_keyboard_focus_in_them() -> void:
-	await load_level(SceneManager.Level01Path)
+	await load_level(LevelCatalog.first())
 	var pause_screen := get_tree().get_first_node_in_group("pause_screen")
 	var settings: Control = pause_screen.get_node("SettingsScreen")
 	GameManager._pause_game()

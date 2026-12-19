@@ -69,7 +69,7 @@ func test_leaving_the_level_while_hooked_drops_the_hook() -> void:
 	await physics_frames(10)
 	if not check(hook.is_hooked(), "the hook point was not hooked"):
 		return
-	level._complete_level()
+	level.complete()
 	await SceneChanger.scene_loaded
 	var hooked_ticks := 0
 	for tick in 30:

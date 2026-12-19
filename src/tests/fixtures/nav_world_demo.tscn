@@ -160,5 +160,4 @@ step_ticks = 2
 
 [node name="LevelDoneArea" parent="." unique_id=1559671726 instance=ExtResource("13_euojv")]
 position = Vector2(1720, 184)
-is_final_level = true
 scale_factor = 0.3

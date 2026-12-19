@@ -4,7 +4,6 @@ extends RefCounted
 ##
 ## Header, one `key: value` per line; lines starting with ';' and blank lines outside the map are ignored:
 ##   name: Level 05              level name (required), also names the root node
-##   next: final                 'final' ends the game, or a res:// scene path (required)
 ##   origin: -5,-24              cell of the map's top-left character; a cell is 16x16 px
 ##   respawn_height: 300         optional, default: map bottom + 200 px
 ##   camera.left/.right/.top/.bottom: 0   optional px, default: the map's edges
@@ -197,9 +196,8 @@ func _parse(text: String) -> void:
 			continue
 		_header[stripped.substr(0, colon).strip_edges().to_lower()] = [stripped.substr(colon + 1).strip_edges(), line]
 
-	for required in ["name", "next"]:
-		if not _header.has(required):
-			errors.append("missing header '%s:'" % required)
+	if not _header.has("name"):
+		errors.append("missing header 'name:'")
 	if section == "header" or rows.is_empty():
 		errors.append("missing 'map:' section")
 	if _header.has("origin"):
@@ -463,19 +461,13 @@ func _construct(script_path: String) -> Node2D:
 
 
 func _apply_header(root: Node2D, bounds: Rect2) -> void:
-	var allowed := ["name", "next", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom"]
+	var allowed := ["name", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom"]
 	for key: String in _header:
 		if not allowed.has(key) and not key.begins_with("background.") and not key.begins_with("phase."):
 			_err(_header[key][1], "unknown header key '%s'" % key)
 	var level_name: String = _header["name"][0]
 	root.name = level_name.replace(" ", "")
 	root.set("level_name", level_name)
-	var next: String = _header["next"][0]
-	if next != "final" and not next.begins_with("res://"):
-		_err(_header["next"][1], "'next' must be 'final' or a res:// scene path, got '%s'" % next)
-	elif next != "final" and not ResourceLoader.exists(next):
-		_err(_header["next"][1], "next level '%s' does not exist" % next)
-	root.set("next_level_path", "" if next == "final" else next)
 	root.set("camera_limit_left", _number("camera.left", bounds.position.x))
 	root.set("camera_limit_right", _number("camera.right", bounds.end.x))
 	root.set("camera_limit_top", _number("camera.top", bounds.position.y))
@@ -548,7 +540,6 @@ func _unique_name(base_name: String) -> String:
 
 func _style_exit(area: Area2D) -> void:
 	area.set("scale_factor", 0.3)
-	area.set("is_final_level", _header["next"][0] == "final")
 
 
 func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> void:

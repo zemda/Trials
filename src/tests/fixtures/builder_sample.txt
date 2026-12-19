@@ -1,11 +1,10 @@
 ; Sample level for the level builder tests: one of every supported object kind.
 ; Origin is the world cell of the map's top-left corner, so row r sits at world cell y = r - 24;
 ; the floor's top row (23) is cell y -1, and the level's ground line is y = -16 px.
-; Format: header keys (name, next, origin, respawn_height, camera.*, background.*), then 'map:' with
+; Format: header keys (name, origin, respawn_height, camera.*, background.*), then 'map:' with
 ; one char per cell, then 'objects:' with '@x,y key=value ...' lines in world cells. Full reference:
-; tests/tools/level_builder.gd. next: final marks the last level.
+; tests/tools/level_builder.gd.
 name: Builder Sample
-next: final
 origin: 0,-24
 respawn_height: 100
 

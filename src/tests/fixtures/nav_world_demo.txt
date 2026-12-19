@@ -5,7 +5,6 @@
 ; B  bridge: hook the target to run the bridge out, step onto it until the hound wakes and run back. The hound
 ;    takes the bridge; hook the target while it is on it and it drops into the pit and climbs out on your side.
 name: Nav World Demo
-next: final
 origin: 0,0
 respawn_height: 600
 

@@ -8,7 +8,6 @@
 ; Room 3, the plate: a pressure plate goes on cell 52,22 and its gate on cell 62; stand on the plate,
 ; then run, and your echoes hold the plate while you pass. Two echoes, 0.6 s apart.
 name: Echo Demo
-next: final
 origin: 0,0
 map:
 ############################################################################

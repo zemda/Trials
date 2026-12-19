@@ -28,13 +28,12 @@ func physics_frames(count: int) -> void:
 		await get_tree().physics_frame
 
 
+## a fresh ranked run from path on through the catalog, like a full run
 func load_level(path: String) -> Node:
-	LeaderboardManager.clear_skip_detection()
 	if get_tree().current_scene is EndScreen:
 		GameManager._delete_player()
 		await get_tree().process_frame
-	GameManager.prepare_for_new_game()
-	GameManager.load_level(path)
+	GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(path)))
 	await SceneChanger.scene_loaded
 	if player():
 		player().get_node("HazardDetector").set_deferred("monitoring", true)

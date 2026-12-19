@@ -78,7 +78,6 @@ pack = &"demo"
 
 [node name="LevelDoneArea" parent="." unique_id=1609714311 instance=ExtResource("7_3qds4")]
 position = Vector2(616, -40)
-is_final_level = true
 scale_factor = 0.3
 
 [node name="CameraSpot" type="Marker2D" parent="."]
