@@ -10,3 +10,5 @@ extends Resource
 @export var repeat := true
 ## px per second
 @export var drift := 0.0
+## 0 to 1, how much a lightning flash lights it
+@export_range(0.0, 1.0) var lit_by_flash := 0.0

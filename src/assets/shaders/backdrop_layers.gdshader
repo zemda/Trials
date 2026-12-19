@@ -12,6 +12,7 @@ uniform vec2 rates[6];
 uniform vec2 offsets[6];
 uniform float drifts[6];
 uniform float repeats[6];
+uniform float flash_light[6];
 uniform float now = 0.0;
 
 uniform vec4 rain : source_color = vec4(0.0);
@@ -66,7 +67,7 @@ vec4 layer(vec4 back, sampler2D tex, int i, vec2 o, vec2 step_size, float flash)
 		return back;
 	}
 	vec4 c = silhouette(tex, i, o, step_size);
-	c.rgb += lightning.rgb * flash * c.a * (1.0 - rates[i].y * 4.0);
+	c.rgb += lightning.rgb * flash * c.a * flash_light[i];
 	return over(back, c);
 }
 

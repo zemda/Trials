@@ -16,6 +16,7 @@ func paint(theme: BackgroundTheme) -> void:
 	var offsets := PackedVector2Array()
 	var drifts := PackedFloat32Array()
 	var repeats := PackedFloat32Array()
+	var flash_light := PackedFloat32Array()
 	for i in MAX_LAYERS:
 		var layer: BackgroundLayer = theme.layers[i] if i < count else BackgroundLayer.new()
 		painted.set_shader_parameter(StringName("layer_%d" % i), layer.texture)
@@ -23,11 +24,13 @@ func paint(theme: BackgroundTheme) -> void:
 		offsets.append(layer.offset)
 		drifts.append(layer.drift)
 		repeats.append(1.0 if layer.repeat else 0.0)
+		flash_light.append(layer.lit_by_flash)
 	painted.set_shader_parameter(&"layer_count", count)
 	painted.set_shader_parameter(&"rates", rates)
 	painted.set_shader_parameter(&"offsets", offsets)
 	painted.set_shader_parameter(&"drifts", drifts)
 	painted.set_shader_parameter(&"repeats", repeats)
+	painted.set_shader_parameter(&"flash_light", flash_light)
 	painted.set_shader_parameter(&"rain", theme.rain)
 	painted.set_shader_parameter(&"lightning", theme.lightning)
 
