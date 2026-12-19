@@ -206,12 +206,12 @@ func test_room_b_the_hound_takes_the_bridge_falls_when_it_goes_and_climbs_out() 
 	var on_bridge := -1
 	for tick in ticks_for(5.0):
 		await get_tree().physics_frame
-		var feet := hound.global_position.y + hound.get_movement_profile().origin_to_bottom()
-		if hound.is_on_floor() and feet > deck_feet + 4.0:
+		var foot_y := hound.global_position.y + hound.get_movement_profile().origin_to_bottom()
+		if hound.is_on_floor() and foot_y > deck_feet + 4.0:
 			left_deck = true
 		if _route_dips(hound, 11):
 			dips += 1
-		if hound.is_on_floor() and absf(feet - deck_feet) < 2.0 and hound.global_position.x > 84 * T:
+		if hound.is_on_floor() and absf(foot_y - deck_feet) < 2.0 and hound.global_position.x > 84 * T:
 			on_bridge = tick
 			break
 	metric("ticks_to_reach_the_bridge", on_bridge)
@@ -233,8 +233,8 @@ func test_room_b_the_hound_takes_the_bridge_falls_when_it_goes_and_climbs_out() 
 			longest_still = maxi(longest_still, still)
 		else:
 			still = 0
-		var feet := hound.global_position.y + hound.get_movement_profile().origin_to_bottom()
-		if hound.is_on_floor() and absf(feet - deck_feet) < 2.0 and hound.global_position.x >= 95 * T:
+		var foot_y := hound.global_position.y + hound.get_movement_profile().origin_to_bottom()
+		if hound.is_on_floor() and absf(foot_y - deck_feet) < 2.0 and hound.global_position.x >= 95 * T:
 			out = tick
 			break
 	metric("ticks_to_climb_out", out)

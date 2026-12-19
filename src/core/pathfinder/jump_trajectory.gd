@@ -1,7 +1,7 @@
 class_name JumpTrajectory
 extends RefCounted
 
-## Upper bound on simulated ticks (10 s at 60 Hz); longer flights are not planned.
+## 10 s at 60 Hz, longer flights are not planned
 const MAX_TICKS := 600
 ## Godot's tolerance when comparing a contact normal with floor_max_angle.
 const FLOOR_ANGLE_THRESHOLD := 0.01

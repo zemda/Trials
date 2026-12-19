@@ -72,7 +72,7 @@ static func _classify(data: TileData, alternative: int, size: Vector2) -> int:
 			-1 if (alternative & TileSetAtlasSource.TRANSFORM_FLIP_V) != 0 else 1)
 	var points := data.get_collision_polygon_points(0, 0)
 	var half := size * 0.5
-	var corners := {}
+	var corners: Dictionary[Vector2i, bool] = {}
 	for point in points:
 		var corner := Vector2i(roundi(point.x / half.x), roundi(point.y / half.y))
 		if not point.is_equal_approx(Vector2(corner) * half) or absi(corner.x) != 1 or absi(corner.y) != 1:

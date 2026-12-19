@@ -100,4 +100,5 @@ func duplicate_profile() -> MovementProfile:
 
 
 static func _round_up_half(value: float) -> float:
+	# sizes up to 0.05 px past a half step keep that step and share its graph
 	return ceilf(value * 2.0 - 0.1) * 0.5

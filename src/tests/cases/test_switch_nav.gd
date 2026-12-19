@@ -345,7 +345,7 @@ func _blocks_parent(manager: PathfinderManager) -> Node:
 
 
 func _graph_updates(manager: PathfinderManager) -> int:
-	return int(manager.get_pathfinder().get("update_count") if manager.get_pathfinder().get("update_count") != null else 0)
+	return manager.get_pathfinder().update_count
 
 
 func _measure(label: String, manager: PathfinderManager, quiet: int, ticks: int, blind: Array[int]) -> void:
