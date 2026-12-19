@@ -1,11 +1,10 @@
 class_name EchoWard
 extends Node2D
-## Passing it ends the echoes of shrines with the same tag: each one walks on to this spot and dissolves here.
 
 const TRIGGER := Rect2(-8.0, -96.0, 16.0, 96.0)
 const GLOW_TIME := 0.5
 
-## Ends the echoes of shrines with this tag.
+## Ends the echoes of shrines with this tag
 @export var tag: String = ""
 
 var _glow := 0.0

@@ -7,6 +7,7 @@ const EDITOR_REASON := "editor run"
 
 var mode: Mode
 var route: PackedStringArray
+var record := RunRecord.new()
 var _unranked_reason := ""
 
 

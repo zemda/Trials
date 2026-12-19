@@ -255,6 +255,7 @@ func _on_player_death() -> void:
 	if _is_completed:
 		return
 	GameAnalytics.track_player_death(level_name, _player.global_position)
+	GameManager.session.record.add_death()
 	_recreate_nodes()
 
 
@@ -302,7 +303,9 @@ func complete() -> void:
 		return
 	_is_completed = true
 	var level_time = GameManager.get_level_time()
-	
+	GameManager.session.record.add_level(scene_file_path, level_time, GameManager.get_best_time_for_level(scene_file_path))
+	GameManager.session.record.set_run_time(GameManager.get_current_run_time(), GameManager.get_best_run_time())
+
 	if GameManager.session.is_ranked():
 		GameManager.save_level_time()
 		# Must happen before remove_player_from_level() moves the player away.

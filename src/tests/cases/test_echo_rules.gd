@@ -18,7 +18,7 @@ func _map(shrine: String = "delay=1.0", marks: Dictionary = {}) -> String:
 		floor_row += str(all.get(x, " "))
 	floor_row += "#"
 	var rows := [wall, "#F" + " ".repeat(WIDTH - 3) + "#", air, air, air, air, air, floor_row, wall, wall]
-	return "name: Echo Rules\nnext: final\norigin: 0,-%d\nmap:\n%s\nobjects:\n@%d,-3 %s\n" % [rows.size(),
+	return "name: Echo Rules\norigin: 0,-%d\nmap:\n%s\nobjects:\n@%d,-3 %s\n" % [rows.size(),
 			"\n".join(rows), SHRINE_X, shrine]
 
 
@@ -114,9 +114,9 @@ func test_the_next_shrine_lets_the_last_echo_reach_its_ward() -> void:
 			old = echo
 	if not check(old != null, "the first echo is still walking to the ward"):
 		return
-	var thread := director().get_node("Thread") as Line2D
+	var thread := director().thread_points()
 	var to_player := player().global_position + Vector2(0.0, EchoDirector.THREAD_HEIGHT)
-	check(thread.points.size() > 2 and thread.points[thread.points.size() - 1].distance_to(to_player) < 20.0,
+	check(thread.size() > 2 and thread[thread.size() - 1].distance_to(to_player) < 20.0,
 			"the thread still runs to the player while the last echo walks to its ward")
 	var dissolved: Array[Vector2] = []
 	var tracked := [old]
@@ -326,3 +326,32 @@ func test_still_zone_stops_the_echoes() -> void:
 	await _run_to(_x(45))
 	check(not made.paused and deaths == 0, "the clock runs again after the zone")
 	check(compared > 100 and worst_error < 0.001, "the delay is the same after the zone (%.3f px)" % worst_error)
+
+
+func test_shrine_only_animates_while_armed() -> void:
+	await open(_map("delay=1.0"), "rules_pulse")
+	var shrine := _shrine()
+	check(shrine.is_processing(), "an armed shrine pulses")
+	await run_until(func() -> bool: return shrine.phase == EchoShrine.Phase.AWAKE, 200, [&"move_right"])
+	check(not shrine.is_processing(), "an awake shrine does not run per frame")
+
+
+func test_markers_only_redraw_while_an_echo_lives() -> void:
+	await open(_map("delay=1.0"), "rules_markers")
+	var overlay := director().get_node("Overlay")
+	check(not overlay.is_processing(), "no redraw before an echo exists")
+	await run_until(func() -> bool: return not echoes().is_empty(), 200, [&"move_right"])
+	check(overlay.is_processing(), "redraws while an echo exists")
+	await _run_to(_x(WARD_X) + 10.0)
+	await run_until(func() -> bool: return echoes().is_empty(), 600)
+	await wait(0.2)
+	check(echoes().is_empty() and not overlay.is_processing(), "stops redrawing once the echoes are gone")
+
+
+func test_a_freed_ward_does_not_break_the_section() -> void:
+	await open(_map("delay=1.0"), "rules_freed_ward")
+	var shrine := _shrine()
+	wards()[0].free()
+	await run_until(func() -> bool: return shrine.phase == EchoShrine.Phase.AWAKE, 200, [&"move_right"])
+	await _run_to(_x(WARD_X) + 10.0)
+	check(shrine.phase == EchoShrine.Phase.AWAKE and deaths == 0, "the section runs on without the ward")

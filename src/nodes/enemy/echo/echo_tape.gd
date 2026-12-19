@@ -1,10 +1,10 @@
 class_name EchoTape
 extends RefCounted
-## The player's last moments, one sample per tick, in a ring as long as the longest echo delay.
-## A sample holds what the ghost recorder takes (position, animation, facing, shown) plus the frame and the hook or rope line.
 
 const MAX_LINE := 10
 const JUMP := 40.0
+const FLAG_FLIP := 1
+const FLAG_SHOWN := 2
 const FLAG_CUT := 4
 const FLAG_GAP := 8
 
@@ -47,7 +47,7 @@ func oldest() -> int:
 
 func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown: bool, line: PackedVector2Array) -> void:
 	var follows := last_tick >= 0 and tick == last_tick + 1
-	var flags := (GhostRun.FLAG_FLIP if flip else 0) | (GhostRun.FLAG_VISIBLE if shown else 0)
+	var flags := (FLAG_FLIP if flip else 0) | (FLAG_SHOWN if shown else 0)
 	if follows and _positions[last_tick % size].distance_to(pos) > JUMP:
 		flags |= FLAG_CUT
 	if last_tick >= 0 and tick > last_tick + 1 and tick - last_tick < size:
@@ -80,14 +80,13 @@ func frame_at(tick: int) -> int:
 
 
 func flip_at(tick: int) -> bool:
-	return (_flags[tick % size] & GhostRun.FLAG_FLIP) != 0
+	return (_flags[tick % size] & FLAG_FLIP) != 0
 
 
 func shown_at(tick: int) -> bool:
-	return (_flags[tick % size] & GhostRun.FLAG_VISIBLE) != 0
+	return (_flags[tick % size] & FLAG_SHOWN) != 0
 
 
-## The sample was taken after a jump the player did not walk, such as a portal.
 func cut_at(tick: int) -> bool:
 	return (_flags[tick % size] & FLAG_CUT) != 0
 
@@ -100,7 +99,6 @@ func line_at(tick: int) -> PackedVector2Array:
 	return _lines.slice(i * MAX_LINE, i * MAX_LINE + count)
 
 
-## A longer tape with the same samples.
 func grown(ticks: int) -> EchoTape:
 	var bigger := EchoTape.new(maxi(ticks, size))
 	bigger.anim_names = anim_names

@@ -712,7 +712,7 @@ func _watch_echo_gap() -> void:
 	var director: EchoDirector = level.get_meta(EchoDirector.META) if level.has_meta(EchoDirector.META) else null
 	if director == null:
 		return
-	var body: Rect2 = director._player_rect()
+	var body: Rect2 = director.player_rect()
 	for echo in director.echoes():
 		if echo.is_deadly():
 			var kill := echo.kill_rect()

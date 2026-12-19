@@ -1,6 +1,5 @@
 class_name Echo
 extends AnimatableBody2D
-## A copy of the player that repeats the tape a fixed number of ticks late. Touching it kills; plates feel its body.
 
 enum State { HIDDEN, FORMING, LIVE, DISSOLVING, GONE }
 
@@ -12,8 +11,6 @@ const TRAIL_TINT := Color(1.0, 0.35, 0.4)
 const TRAIL_MIN_GAP := 3.0
 const DISSOLVE_TICKS := 24
 const KILL_INSET := Vector2(2.0, 3.0)
-const SPRITE_OFFSET := Vector2(0.0, -18.0)
-const SPRITE_SCALE := 2.1
 const FORM_SHAKE := 2.0
 const DISSOLVE_RISE := 8.0
 const HELD_TINT := Color(0.55, 0.55, 0.6)
@@ -39,6 +36,8 @@ var _first_clock := -1
 var _dissolving := 0.0
 var _shown_ticks := PackedInt32Array()
 var _held := false
+var _sprite_offset := Vector2.ZERO
+var _sprite_scale := Vector2.ONE
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _view: Node2D = $View
@@ -51,6 +50,8 @@ func _ready() -> void:
 	add_to_group(&"echo")
 	add_to_group(&"enemies")
 	_sprite.material = _sprite.material.duplicate()
+	_sprite_offset = _sprite.position
+	_sprite_scale = _sprite.scale
 	_trail.draw.connect(_draw_trail)
 	_shown_ticks.resize(TRAIL * TRAIL_STEP + 1)
 	collision_layer = 0
@@ -123,7 +124,6 @@ func step(clock: int, tape: EchoTape) -> void:
 	_apply_pose(tape, target)
 
 
-## The clock stopped in a still zone: the echo stands dimmed without a trail.
 func hold() -> void:
 	if _held or state == State.GONE:
 		return
@@ -179,9 +179,12 @@ func _process(_delta: float) -> void:
 		shake.y = -DISSOLVE_RISE * _dissolving
 	_view.global_position = shown + shake
 	if _line.visible:
-		var points := _line_points.duplicate()
-		points[0] = shown + (_line_points[0] - _to)
-		_line.points = points
+		if shown.is_equal_approx(_to):
+			_line.points = _line_points
+		else:
+			var points := _line_points.duplicate()
+			points[0] = shown + (_line_points[0] - _to)
+			_line.points = points
 
 
 func _draw_trail() -> void:
@@ -202,6 +205,6 @@ func _draw_trail() -> void:
 			continue
 		var texture := _frames.get_frame_texture(anim, mini(_tape.frame_at(past), _frames.get_frame_count(anim) - 1))
 		var flip := -1.0 if _tape.flip_at(past) else 1.0
-		_trail.draw_set_transform(pos + SPRITE_OFFSET, 0.0, Vector2(SPRITE_SCALE * flip, SPRITE_SCALE))
+		_trail.draw_set_transform(pos + _sprite_offset, 0.0, Vector2(_sprite_scale.x * flip, _sprite_scale.y))
 		_trail.draw_texture(texture, -texture.get_size() / 2.0, Color(TRAIL_TINT, TRAIL_ALPHA[j]))
 	_trail.draw_set_transform(Vector2.ZERO)

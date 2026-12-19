@@ -1,51 +1,360 @@
-[gd_scene load_steps=3 format=3 uid="uid://cyo0aqvbrd3nf"]
+[gd_scene load_steps=17 format=3 uid="uid://cyo0aqvbrd3nf"]
 
-[ext_resource type="Script" uid="uid://5th8fyaskt32" path="res://ui/end_screen/end_screen.gd" id="1_g7leb"]
-[ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_lgt8l"]
+[ext_resource type="Script" uid="uid://5th8fyaskt32" path="res://ui/end_screen/end_screen.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dy7ev3lgjvve1" path="res://ui/containers/talo_leaderboard_container.tscn" id="2_board"]
+[ext_resource type="PackedScene" path="res://ui/end_screen/vignette/Vignette.tscn" id="3_vignette"]
+[ext_resource type="Theme" uid="uid://dblqbcjvfvwwx" path="res://assets/font,themes/ui_theme_16.tres" id="4_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/summary_panel.svg" id="5_panel"]
+[ext_resource type="Script" path="res://ui/end_screen/summary/run_summary.gd" id="6_summary"]
+[ext_resource type="PackedScene" path="res://ui/end_screen/summary/SummaryRow.tscn" id="7_row"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/death_icon.svg" id="8_death"]
+[ext_resource type="Script" path="res://ui/end_screen/end_menu.gd" id="9_menu"]
+[ext_resource type="PackedScene" path="res://ui/start_screen/level_select/LevelSelect.tscn" id="10_select"]
+[ext_resource type="Script" path="res://ui/end_screen/rick_roll.gd" id="11_rick"]
 
-[node name="EndScreen" type="CanvasLayer"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("5_panel")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+content_margin_left = 7.0
+content_margin_top = 6.0
+content_margin_right = 7.0
+content_margin_bottom = 6.0
+
+[sub_resource type="Animation" id="Animation_reveal"]
+resource_name = "reveal"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UILayer/UI/Title:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UILayer/UI/Title:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [Vector2(12, -2), Vector2(12, -2), Vector2(12, 4)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UILayer/UI/Subtitle:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UILayer/UI/SummaryPanel:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.3, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("UILayer/UI/SummaryPanel/Summary:reveal")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("UILayer/UI/Menu:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("UILayer/UI/Credits:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_twist"]
+resource_name = "twist"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UILayer/UI/Title:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["CONGRATULATIONS!", "CONGRATULATIONS?"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UILayer/UI/Title:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.35, 0.5, 0.65, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.08, 0.06, -0.03, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UILayer/UI/Subtitle:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.25, 1.4, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["the victory was a lie", "the cake was a lie", "your freedom was a lie"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_staging"]
+_data = {
+&"reveal": SubResource("Animation_reveal"),
+&"twist": SubResource("Animation_twist")
+}
+
+[node name="EndScreen" type="Node" groups=["ui_screen"]]
 physics_interpolation_mode = 2
-script = ExtResource("1_g7leb")
+script = ExtResource("1_script")
+leaderboard_scene = ExtResource("2_board")
 
-[node name="MainContent" type="Control" parent="."]
+[node name="Vignette" parent="." instance=ExtResource("3_vignette")]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="UILayer"]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_lgt8l")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainContent"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TitleLabel" type="Label" parent="MainContent/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 69
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MessageLabel" type="Label" parent="MainContent/VBoxContainer"]
-layout_mode = 2
-
-[node name="GameTimeLabel" type="Label" parent="MainContent/VBoxContainer"]
-layout_mode = 2
-
-[node name="RestartLabel" type="Label" parent="MainContent/VBoxContainer"]
-layout_mode = 2
-
-[node name="Background" type="CanvasLayer" parent="."]
-layer = 5
-
-[node name="ColorRect" type="ColorRect" parent="Background"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("4_theme")
+
+[node name="Title" type="Label" parent="UILayer/UI"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 12.0
+offset_top = -2.0
+offset_right = 196.0
+offset_bottom = 24.0
+pivot_offset = Vector2(92, 13)
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "CONGRATULATIONS!"
+
+[node name="Subtitle" type="Label" parent="UILayer/UI"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 29.0
+offset_right = 230.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.78, 0.76, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
+theme_override_constants/outline_size = 2
+text = "you made it out"
+
+[node name="SummaryPanel" type="PanelContainer" parent="UILayer/UI"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 46.0
+offset_right = 218.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="Summary" type="VBoxContainer" parent="UILayer/UI/SummaryPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+script = ExtResource("6_summary")
+reveal = 0.0
+
+[node name="TotalRow" type="HBoxContainer" parent="UILayer/UI/SummaryPanel/Summary"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Total" type="Label" parent="UILayer/UI/SummaryPanel/Summary/TotalRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 32
+text = "00:00.00"
+
+[node name="Caption" type="Label" parent="UILayer/UI/SummaryPanel/Summary/TotalRow"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.6, 0.6, 0.65, 1)
+text = "total"
+
+[node name="RunBest" type="Label" parent="UILayer/UI/SummaryPanel/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.36, 1)
+text = "best run --:--.--"
+
+[node name="Gap" type="Control" parent="UILayer/UI/SummaryPanel/Summary"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Header" parent="UILayer/UI/SummaryPanel/Summary" instance=ExtResource("7_row")]
+modulate = Color(0.6, 0.6, 0.7, 1)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="UILayer/UI/SummaryPanel/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = -2
+
+[node name="Footer" type="VBoxContainer" parent="UILayer/UI/SummaryPanel/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = -2
+
+[node name="DeathsRow" type="HBoxContainer" parent="UILayer/UI/SummaryPanel/Summary/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="UILayer/UI/SummaryPanel/Summary/Footer/DeathsRow"]
+layout_mode = 2
+texture = ExtResource("8_death")
+stretch_mode = 3
+
+[node name="Deaths" type="Label" parent="UILayer/UI/SummaryPanel/Summary/Footer/DeathsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "deaths 0"
+
+[node name="Note" type="Label" parent="UILayer/UI/SummaryPanel/Summary/Footer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(194, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.65, 1)
+theme_override_constants/line_spacing = -3
+autowrap_mode = 2
+
+[node name="Menu" type="HBoxContainer" parent="UILayer/UI"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 262.0
+offset_right = 290.0
+offset_bottom = 282.0
+theme_override_constants/separation = 4
+script = ExtResource("9_menu")
+
+[node name="PlayAgain" type="Button" parent="UILayer/UI/Menu"]
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Play again"
+
+[node name="LevelSelect" type="Button" parent="UILayer/UI/Menu"]
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Level select"
+
+[node name="MainMenu" type="Button" parent="UILayer/UI/Menu"]
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Main menu"
+
+[node name="Leaderboard" type="Button" parent="UILayer/UI/Menu"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Leaderboard"
+
+[node name="Credits" type="Label" parent="UILayer/UI"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0.55)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -48.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/line_spacing = -3
+text = "a game by zemda
+tiles by uheartbeast
+music by suno and mt-am
+made with godot and talo"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="LevelSelect" parent="UILayer/UI" instance=ExtResource("10_select")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Staging" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_staging")
+}
+autoplay = &"reveal"
+
+[node name="RickRoll" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("11_rick")

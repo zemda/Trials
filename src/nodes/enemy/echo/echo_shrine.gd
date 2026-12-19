@@ -1,11 +1,11 @@
 class_name EchoShrine
 extends Node2D
-## A gate that wakes echoes of the player when the player passes it; they end at a ward with the same tag.
 
 enum Phase { ARMED, AWAKE, ENDING, ENDED }
 
 const TRIGGER := Rect2(-8.0, -96.0, 16.0, 96.0)
 const PIP_SPACING := 3.0
+const PULSE_RATE := 1.0 / 0.3
 
 ## Seconds the first echo stays behind the player.
 @export_range(0.25, 10.0, 0.05) var delay: float = 1.5
@@ -26,7 +26,7 @@ var start_tick := -1
 var end_tick := -1
 var _inside := {}
 var _after := {}
-var _director: EchoDirector
+var _pulse := 0.0
 
 @onready var _eye: Sprite2D = $Eye
 @onready var _pips: Node2D = $Pips
@@ -34,21 +34,24 @@ var _director: EchoDirector
 
 func _ready() -> void:
 	add_to_group(&"echo_shrines")
-	_director = EchoDirector.of(self)
-	_director.add_shrine(self)
-	var pip_texture: Texture2D = (_pips.get_child(0) as Sprite2D).texture
-	for i in range(1, count):
+	EchoDirector.of(self).add_shrine(self)
+	var first := _pips.get_child(0) as Sprite2D
+	for _i in range(1, count):
 		var pip := Sprite2D.new()
-		pip.texture = pip_texture
+		pip.texture = first.texture
 		_pips.add_child(pip)
 	for i in _pips.get_child_count():
 		(_pips.get_child(i) as Sprite2D).position.x = (i - (count - 1) / 2.0) * PIP_SPACING
 	_show_phase()
 
 
-func _process(_delta: float) -> void:
-	if phase == Phase.ARMED:
-		_eye.modulate.a = 0.6 + 0.4 * sin(Time.get_ticks_msec() / 300.0)
+func _process(delta: float) -> void:
+	_pulse += delta * PULSE_RATE
+	_eye.modulate.a = 0.6 + 0.4 * sin(_pulse)
+
+
+func is_armed() -> bool:
+	return phase == Phase.ARMED
 
 
 func delay_ticks(index: int) -> int:
@@ -115,3 +118,4 @@ func _show_phase() -> void:
 	_eye.modulate = Color.WHITE if phase != Phase.ENDED else Color(0.35, 0.35, 0.4)
 	_eye.visible = phase != Phase.ENDED
 	_pips.visible = phase == Phase.ARMED
+	set_process(phase == Phase.ARMED)

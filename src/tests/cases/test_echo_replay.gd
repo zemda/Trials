@@ -2,7 +2,6 @@ extends EchoTest
 
 const MAP := """
 name: Echo Replay
-next: final
 origin: 0,-16
 map:
 ################################################################################
@@ -79,7 +78,7 @@ func _long_map(shrine: String) -> String:
 	rows.append("#   S  E" + " ".repeat(231) + "#")
 	rows.append(wall)
 	rows.append(wall)
-	return "name: Echo Cost\nnext: final\norigin: 0,-11\nmap:\n%s\nobjects:\n@7,-3 %s\n" % ["\n".join(rows), shrine]
+	return "name: Echo Cost\norigin: 0,-11\nmap:\n%s\nobjects:\n@7,-3 %s\n" % ["\n".join(rows), shrine]
 
 
 func _measure() -> float:
