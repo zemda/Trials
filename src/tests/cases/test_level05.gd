@@ -14,7 +14,7 @@ const SAW_LEAD := 18
 const SAW_MARGIN := 3.5
 const ISLANDS := [[411.0, -110.0], [421.0, -107.0], [431.0, -104.0]]
 const SPIDER_DROP := 6.0
-const CHECKPOINT_CELLS := [Vector2(40.5, -12), Vector2(119.5, -3), Vector2(163.5, 16), Vector2(230.5, 16),
+const CHECKPOINT_CELLS := [Vector2(40.5, -12), Vector2(140.5, -3), Vector2(163.5, 16), Vector2(230.5, 16),
 		Vector2(268.5, 16), Vector2(316.5, -18), Vector2(300.5, -45), Vector2(331.5, -92),
 		Vector2(400.5, -112)]
 
@@ -1120,6 +1120,9 @@ func test_full_run() -> void:
 	while Engine.get_physics_frames() - loaded_at < START_TICKS:
 		await get_tree().physics_frame
 	var reached := _arm_the_exit()
+	var taken: Array[int] = []
+	for i in _checkpoints().size():
+		(_checkpoints()[i] as Checkpoint).checkpoint_activated.connect(func(_checkpoint: Node) -> void: taken.append(i + 1))
 	var started := Engine.get_physics_frames()
 	var done := check(await _play_lockout(), "full run: lockout")
 	done = done and check(await _play_kennel(), "full run: kennel")
@@ -1134,6 +1137,6 @@ func test_full_run() -> void:
 	done = done and check(await _play_spider_islands(), "full run: spider islands")
 	done = done and check(await _until(func() -> bool: return reached[0], 200), "full run: into the exit")
 	check(deaths == 0, "full run without a death (%d)" % deaths)
-	check(level._current_checkpoint == _checkpoints()[-1].get_path(), "the run took the last checkpoint on the way")
+	check(taken == range(1, _checkpoints().size() + 1), "the run takes every checkpoint in order %s" % [taken])
 	metric("full_run_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
 	await _finish()

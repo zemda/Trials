@@ -257,7 +257,7 @@ position = Vector2(1872, 880)
 position = Vector2(5016, -612)
 
 [node name="Checkpoint2" parent="Checkpoints" unique_id=448866738 instance=ExtResource("11_020bb")]
-position = Vector2(3704, -548)
+position = Vector2(4008, -548)
 
 [node name="Checkpoint3" parent="Checkpoints" unique_id=1459781763 instance=ExtResource("11_020bb")]
 position = Vector2(3480, 236)

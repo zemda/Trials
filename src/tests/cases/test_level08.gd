@@ -20,7 +20,7 @@ const LAST_LINE_TICKS := 45
 const EXIT_CELL := Vector2(360.5, -57)
 const SPREAD_RUNS := 6
 const COST_TICKS := 240
-const CHECKPOINT_CELLS := [Vector2(40.5, 60), Vector2(76.5, 57), Vector2(131.5, 47), Vector2(152.5, 30), Vector2(203.5, 30), Vector2(217.5, 16), Vector2(231.5, -33), Vector2(313.5, -37)]
+const CHECKPOINT_CELLS := [Vector2(40.5, 60), Vector2(76.5, 57), Vector2(131.5, 47), Vector2(152.5, 30), Vector2(203.5, 30), Vector2(217.5, 16), Vector2(250.5, -33), Vector2(313.5, -37)]
 
 var deaths := 0
 var loaded_at := 0
@@ -1165,6 +1165,9 @@ func test_full_run() -> void:
 	while Engine.get_physics_frames() - loaded_at < START_TICKS:
 		await get_tree().physics_frame
 	var reached := _arm_the_exit()
+	var taken: Array[int] = []
+	for i in _checkpoints().size():
+		(_checkpoints()[i] as Checkpoint).checkpoint_activated.connect(func(_checkpoint: Node) -> void: taken.append(i + 1))
 	var started := Engine.get_physics_frames()
 	var splits := {}
 	var pieces := [
@@ -1181,7 +1184,7 @@ func test_full_run() -> void:
 		if not done:
 			break
 	check(deaths == 0, "full run without a death (%d)" % deaths)
-	check(level._current_checkpoint == _checkpoints()[-1].get_path(), "the run took the last checkpoint on the way")
+	check(taken == range(1, _checkpoints().size() + 1), "the run takes every checkpoint in order %s" % [taken])
 	metric("full_run_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
 	metric("full_run_splits", str(splits))
 	await _finish()

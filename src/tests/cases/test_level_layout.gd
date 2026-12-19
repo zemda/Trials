@@ -1,15 +1,5 @@
 extends TrialsTest
 
-const LEVELS: Array[String] = [
-	"res://levels/level01/Level01.tscn",
-	"res://levels/level02/Level02.tscn",
-	"res://levels/level03/Level03.tscn",
-	"res://levels/level04/Level04.tscn",
-	"res://levels/level05/Level05.tscn",
-	"res://levels/level06/Level06.tscn",
-	"res://levels/level07/Level07.tscn",
-	"res://levels/level08/Level08.tscn",
-]
 const PLAYER_BOX := Rect2(-7.0, -28.0, 14.0, 31.0)
 ## How far a flag's pole may end above or below the top of the tile it stands on.
 const FLAG_REST := 4.0
@@ -19,8 +9,8 @@ static var _read: Array[LevelLayout] = []
 
 func _layouts() -> Array[LevelLayout]:
 	if _read.is_empty():
-		for path in LEVELS:
-			_read.append(LevelLayout.read(path))
+		for level in LevelCatalog.levels:
+			_read.append(LevelLayout.read(level.path))
 	return _read
 
 

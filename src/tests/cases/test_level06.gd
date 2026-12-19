@@ -711,6 +711,9 @@ func _play_summit() -> bool:
 func test_full_run() -> void:
 	await _begin()
 	var reached := _arm_the_exit()
+	var taken: Array[int] = []
+	for i in _checkpoints().size():
+		(_checkpoints()[i] as Checkpoint).checkpoint_activated.connect(func(_checkpoint: Node) -> void: taken.append(i + 1))
 	var started := Engine.get_physics_frames()
 	var pieces := [
 		["breath", _play_breath], ["two_colours", _play_two_colours], ["silk_gate", _play_silk_gate],
@@ -728,7 +731,7 @@ func test_full_run() -> void:
 	if done:
 		check(await _until(func() -> bool: return reached[0], 200), "full run: into the exit %s" % _where())
 	check(deaths == 0, "full run without a death (%d)" % deaths)
-	check(level._current_checkpoint == _checkpoints()[-1].get_path(), "the run took the last checkpoint on the way")
+	check(taken == range(1, _checkpoints().size() + 1), "the run takes every checkpoint in order %s" % [taken])
 	metric("full_run_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
 	await _finish()
 

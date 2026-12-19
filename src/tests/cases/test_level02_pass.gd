@@ -46,43 +46,38 @@ func _climb_the_chimney() -> bool:
 	return false
 
 
-func test_the_floor_spring_throws_you_onto_the_chimney_platform() -> void:
-	await begin(LEVEL)
-	check(_spring() != null and is_equal_approx(_spring().launch_speed, 560.0) and not _spring().keep_sideways_speed, "a straight-up spring stands on the floor left of the low platform")
-	await place(Vector2(191.0 * T, FLOOR_ROW * T - 3.0))
-	await until(func() -> bool: return player().is_on_floor(), 60)
-	check(landed_on(FLOOR_ROW, 189.5, 197.0), "the player stands on the floor between the spikes and the spring %s" % where())
-	hold(1)
-	var rose := await until(func() -> bool: return cell().y < PLATFORM_ROW - 1.0, 120)
-	check(rose, "the spring throws the player above the low platform %s" % where())
-	var landed := await until_landed(PLATFORM_ROW, 198.0, 212.9, 180)
-	await stop()
-	check(landed, "the player lands on the low platform %s" % where())
-	check(deaths == 0, "nobody dies on the way up (%d)" % deaths)
-	await finish()
-
-
-## Most fallers land under the platform and walk left into the spring; it throws them straight up, so steering right still lands.
-func test_walking_into_the_spring_from_the_right_still_reaches_the_platform() -> void:
-	await begin(LEVEL)
-	await place(Vector2(205.0 * T, FLOOR_ROW * T - 3.0))
+func _walk_off_the_low_platform_into_the_spring() -> bool:
+	await place(Vector2(212.4 * T, PLATFORM_ROW * T - 3.0))
 	await until(func() -> bool: return player().is_on_floor(), 60)
 	hold(-1)
-	check(await until(func() -> bool: return player().velocity.y < -300.0, 120), "walking left reaches the spring %s" % where())
+	await until(func() -> bool: return cell().y > PLATFORM_ROW + 0.5, 90)
+	hold(0)
+	var down := await until(func() -> bool: return landed_on(FLOOR_ROW, 189.5, 199.0), 180)
+	check(down, "walking left off the low platform drops the player beside the spring %s" % where())
+	hold(1 if SPRING.x / T > cell().x else -1)
+	return down and await until(func() -> bool: return player().velocity.y < -300.0, 120)
+
+
+func test_a_player_who_walks_off_the_low_platform_is_thrown_back_and_climbs_the_chimney() -> void:
+	await begin(LEVEL)
+	check(_spring() != null and is_equal_approx(_spring().launch_speed, 560.0) and not _spring().keep_sideways_speed, "a straight-up spring stands on the floor left of the low platform")
+	var start := Engine.get_physics_frames()
+	check(await _walk_off_the_low_platform_into_the_spring(), "walking on to the spring launches the player %s" % where())
 	hold(1)
 	var landed := await until_landed(PLATFORM_ROW, 198.0, 212.9, 180)
 	await stop()
-	check(landed, "steering right after the launch lands on the low platform %s" % where())
-	check(deaths == 0, "nobody dies on the way up (%d)" % deaths)
+	check(landed, "steering right after the launch lands back on the low platform %s" % where())
+	await run_to(211.8, 1, 120)
+	await stop(20)
+	check(await _climb_the_chimney(), "wall jumps up the chimney reach the block under the seesaw %s" % where())
+	metric("recovery_seconds", snappedf(seconds_since(start), 0.01))
+	check(deaths == 0, "nobody dies on the way back up (%d)" % deaths)
 	await finish()
 
 
 func test_letting_go_over_the_spring_bounces_again() -> void:
 	await begin(LEVEL)
-	await place(Vector2(205.0 * T, FLOOR_ROW * T - 3.0))
-	await until(func() -> bool: return player().is_on_floor(), 60)
-	hold(-1)
-	await until(func() -> bool: return player().velocity.y < -300.0, 120)
+	check(await _walk_off_the_low_platform_into_the_spring(), "walking left reaches the spring %s" % where())
 	await stop()
 	var launches := 0
 	var rising := true
@@ -92,15 +87,6 @@ func test_letting_go_over_the_spring_bounces_again() -> void:
 			launches += 1
 		rising = player().velocity.y < 0.0
 	check(launches >= 1 and deaths == 0, "with no input the player falls back onto the spring and is thrown up again (%d relaunches, %d deaths)" % [launches, deaths])
-	await finish()
-
-
-func test_the_chimney_leads_back_up_to_the_seesaw() -> void:
-	await begin(LEVEL)
-	await place(Vector2(212.4 * T, PLATFORM_ROW * T - 3.0))
-	await until(func() -> bool: return player().is_on_floor(), 60)
-	check(await _climb_the_chimney(), "wall jumps up the chimney reach the block under the seesaw %s" % where())
-	check(deaths == 0, "nobody dies in the chimney (%d)" % deaths)
 	await finish()
 
 
@@ -172,7 +158,20 @@ func _stand_on_floor(x: float) -> void:
 	await until(func() -> bool: return player().is_on_floor(), 60)
 
 
-## A short hop toward it from right in front, as a player who drops down next to it does while it paws.
+## falls off the left of the first steps like a missed rope and walks back along the floor
+func _walk_up_to(ram: Ram) -> bool:
+	await place(Vector2(151.5 * T, -43.0 * T - 3.0))
+	await until(func() -> bool: return player().is_on_floor(), 60)
+	hold(-1)
+	await until(func() -> bool: return not player().is_on_floor(), 60)
+	hold(0)
+	check(await until(func() -> bool: return player().is_on_floor(), 180) and cell().y > FLOOR_ROW - 0.5, "the fall from the steps lands on the floor %s" % where())
+	hold(1)
+	var paws := await until(func() -> bool: return ram.state_name() == &"WINDUP", 240)
+	hold(0)
+	return paws
+
+
 func _hop_onto(ram: Ram) -> bool:
 	await between_ticks()
 	press("move_up")
@@ -205,8 +204,7 @@ func test_the_floor_ram_carries_a_rider_who_hops_on_while_it_paws() -> void:
 	await begin(LEVEL)
 	var ram := _ram()
 	check(ram != null and ram.global_position.distance_to(RAM_HOME) < 1.0 and ram.facing == -1 and not ram.lethal, "a harmless ram stands on the floor under the first steps, facing the cactus")
-	await _stand_on_floor(ram.global_position.x / T - (Ram.HALF_WIDTH + 9.0) / T)
-	check(await until(func() -> bool: return ram.state_name() == &"WINDUP", 30), "it paws at a player who lands right in front of it")
+	check(await _walk_up_to(ram), "it paws at a player who walks up to it along the floor")
 	var start := Engine.get_physics_frames()
 	check(await _hop_onto(ram) and ram.state_name() == &"WINDUP", "a short hop lands on its back before it charges %s" % where())
 	await until(func() -> bool: return ram.is_charging(), 60)
@@ -235,8 +233,7 @@ func test_the_floor_ram_carries_a_rider_who_hops_on_while_it_paws() -> void:
 func test_the_floor_ram_throws_a_player_who_stays_in_front_toward_the_cactus() -> void:
 	await begin(LEVEL)
 	var ram := _ram()
-	await _stand_on_floor(147.6)
-	check(await until(func() -> bool: return ram.state_name() == &"WINDUP", 30), "it paws at a player in front of it")
+	check(await _walk_up_to(ram), "it paws at a player who walks up to it along the floor")
 	check(await until(func() -> bool: return ram.hits > 0, 120), "standing still, the charge connects")
 	await physics_frames(2)
 	await until(func() -> bool: return player().is_on_floor(), 240)

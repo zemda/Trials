@@ -1123,6 +1123,9 @@ func test_every_room_plays_from_a_late_start() -> void:
 func test_full_run() -> void:
 	await _begin()
 	var reached := _arm_the_exit()
+	var taken: Array[int] = []
+	for i in _checkpoints().size():
+		(_checkpoints()[i] as Checkpoint).checkpoint_activated.connect(func(_checkpoint: Node) -> void: taken.append(i + 1))
 	frame_costs.clear()
 	get_tree().physics_frame.connect(_start_frame_cost)
 	get_tree().process_frame.connect(_sample_frame_cost)
@@ -1137,7 +1140,7 @@ func test_full_run() -> void:
 	get_tree().physics_frame.disconnect(_start_frame_cost)
 	get_tree().process_frame.disconnect(_sample_frame_cost)
 	check(deaths == 0, "full run without a death (%d)" % deaths)
-	check(level._current_checkpoint == _checkpoints()[-1].get_path(), "the run took the last checkpoint on the way")
+	check(taken == range(1, _checkpoints().size() + 1), "the run takes every checkpoint in order %s" % [taken])
 	metric("full_run_seconds", snappedf(_seconds(Engine.get_physics_frames() - started), 0.01))
 	var busiest := -1
 	var busiest_mean := 0.0
