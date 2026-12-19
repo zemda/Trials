@@ -14,40 +14,34 @@ const WHEEL_STEP := 5.0
 const IDLE_TINT := Color(0.55, 0.55, 0.55)
 const CARRIAGE_HALF := 16.0
 
-## Corners of the rail relative to this node, the carriage starts on the first one
 @export var points: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2(160.0, 0.0)])
-## Join the last corner back to the first and keep going the same way round (CYCLE only)
 @export var loop: bool = false
 ## CYCLE runs by itself, RIDE waits at the first corner, runs to the last while hooked and rolls back when let go
 @export var mode: Mode = Mode.CYCLE
-## Average speed along the rail in CYCLE, top speed in RIDE, px/s
+## Average speed in CYCLE, top speed in RIDE, px/s
 @export_range(20.0, 600.0) var speed: float = 120.0
-## Where in the cycle it is after a respawn, 0 to 1 (CYCLE only)
+## Where in the cycle it starts, 0 to 1 (CYCLE only)
 @export_range(0.0, 1.0) var phase: float = 0.0
-## Slow into the ends of an open rail instead of turning at full speed
 @export var ease_ends: bool = true
-## Speed rolling back to the first corner in RIDE, px/s
 @export_range(10.0, 600.0) var return_speed: float = 80.0
-## Stopped while false, a switch channel can drive it through set_active
 @export var active: bool = true:
 	set(value):
 		active = value
 		if is_node_ready():
 			_tint()
-## Switch channel(s) that run it, comma separated, empty leaves it to `active`
+## Comma separated, empty leaves it to `active`
 @export var channel: String = ""
-## Colour and glyph index of its channel, -1 derives them from the channel
+## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
 
-var _route := PackedVector2Array()
-var _lengths := PackedFloat64Array()
-var _total := 0.0
+var _path: RoutePath
 var _tick := 0
 var _distance := 0.0
 var _ride_speed := 0.0
 var _anchors: Array[Area2D] = []
 var _player: Player = null
 var _input: SwitchInput = null
+var _snap_active := false
 
 @onready var _carriage: AnimatableBody2D = $Carriage
 @onready var _underside: CollisionShape2D = $Carriage/Shape
@@ -58,21 +52,20 @@ var _input: SwitchInput = null
 
 func _ready() -> void:
 	process_physics_priority = -20
-	_point.remove_from_group("storable")
 	_point.add_to_group("ride_hook")
 	_point.area_entered.connect(_on_area_entered)
 	_point.area_exited.connect(_on_area_exited)
-	_route = points if points.size() >= 2 else PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
-	_measure()
+	_path = RoutePath.new(points if points.size() >= 2 else PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), loop)
 	_player = GameManager.get_player()
 	if _player != null:
-		_player.player_death.connect(reset)
+		_player.player_death.connect(restore)
 	if channel != "":
 		_input = SwitchInput.new(self)
 		_input.channel = channel
 		add_to_group("switch_driven")
 		SwitchLink.bump()
 		active = _input.wanted()
+		_snap_active = _input.snapshot()
 	reset()
 	_tint()
 	queue_redraw()
@@ -81,8 +74,8 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if _input != null:
 		SwitchLink.bump()
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(reset):
-		_player.player_death.disconnect(reset)
+	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(restore):
+		_player.player_death.disconnect(restore)
 
 
 func set_active(value: bool) -> void:
@@ -90,11 +83,18 @@ func set_active(value: bool) -> void:
 
 
 func take_snapshot() -> void:
-	pass
+	if _input != null:
+		_snap_active = _input.snapshot()
+
+
+func restore() -> void:
+	if _input != null:
+		active = _snap_active
+	reset()
 
 
 func cable_anchor() -> Vector2:
-	return to_global(_route[0])
+	return to_global(_path.corners[0])
 
 
 func reset() -> void:
@@ -108,13 +108,25 @@ func reset() -> void:
 
 
 func route_length() -> float:
-	return _total
+	return _path.total
+
+
+func tick() -> int:
+	return _tick
+
+
+func travelled() -> float:
+	return _distance
+
+
+func ride_speed() -> float:
+	return _ride_speed
 
 
 func cycle_seconds() -> float:
-	if speed <= 0.0 or _total <= 0.0:
+	if speed <= 0.0 or _path.total <= 0.0:
 		return 0.0
-	return _total / speed if loop else 2.0 * _total / speed
+	return _path.cycle_length() / speed
 
 
 func is_ridden() -> bool:
@@ -132,36 +144,30 @@ func hook_point() -> HookPoint:
 	return _point
 
 
-## Distance along the rail after `ticks` physics ticks of a CYCLE rail
 func distance_at(ticks: int) -> float:
 	var cycle := cycle_seconds() * Engine.physics_ticks_per_second
 	if cycle <= 0.0:
 		return 0.0
 	var c := fposmod(phase + ticks / cycle, 1.0)
 	if loop:
-		return c * _total
+		return c * _path.total
 	var u := c * 2.0 if c < 0.5 else 2.0 - c * 2.0
-	return _total * (0.5 - 0.5 * cos(PI * u)) if ease_ends else _total * u
+	return _path.total * (0.5 - 0.5 * cos(PI * u)) if ease_ends else _path.total * u
 
 
 func point_at(distance: float) -> Vector2:
-	for i in _lengths.size():
-		if distance <= _lengths[i] or i == _lengths.size() - 1:
-			var start := _route[i]
-			var end := _route[(i + 1) % _route.size()]
-			var before := _lengths[i - 1] if i > 0 else 0.0
-			var span := _lengths[i] - before
-			return start.lerp(end, 0.0 if span <= 0.0 else clampf((distance - before) / span, 0.0, 1.0))
-	return _route[0]
+	return _path.point_at(distance)
 
 
 func _physics_process(delta: float) -> void:
+	if _player == null or _player.is_dead:
+		return
 	if _input != null and _input.wanted() != active:
 		active = not active
 	var ridden := is_ridden()
 	if _underside.disabled == ridden:
 		_underside.disabled = not ridden
-	if _player == null or _player.is_dead or not active:
+	if not active:
 		return
 	if mode == Mode.RIDE:
 		_ride(delta)
@@ -173,13 +179,13 @@ func _physics_process(delta: float) -> void:
 
 func _ride(delta: float) -> void:
 	var ridden := is_ridden()
-	var target := _total if ridden else 0.0
+	var target := _path.total if ridden else 0.0
 	var top := speed if ridden else return_speed
 	var left := target - _distance
 	var limit := minf(top, sqrt(2.0 * RIDE_ACCEL * absf(left)))
 	_ride_speed = move_toward(_ride_speed, signf(left) * limit, RIDE_ACCEL * delta)
-	_distance = clampf(_distance + _ride_speed * delta, 0.0, _total)
-	if (_distance == 0.0 and _ride_speed < 0.0) or (_distance == _total and _ride_speed > 0.0):
+	_distance = clampf(_distance + _ride_speed * delta, 0.0, _path.total)
+	if (_distance == 0.0 and _ride_speed < 0.0) or (_distance == _path.total and _ride_speed > 0.0):
 		_ride_speed = 0.0
 
 
@@ -188,15 +194,6 @@ func _place() -> void:
 	var frame := posmod(floori(_distance / WHEEL_STEP), 2)
 	for wheel in _wheels:
 		wheel.frame = frame
-
-
-func _measure() -> void:
-	_lengths = PackedFloat64Array()
-	_total = 0.0
-	var count := _route.size() if loop else _route.size() - 1
-	for i in count:
-		_total += _route[i].distance_to(_route[(i + 1) % _route.size()])
-		_lengths.append(_total)
 
 
 func _tint() -> void:
@@ -213,23 +210,24 @@ func _on_area_exited(area: Area2D) -> void:
 
 
 func _draw() -> void:
-	if _route.size() < 2:
+	var route := _path.corners
+	if route.size() < 2:
 		return
-	var line := _route.duplicate()
+	var line := route.duplicate()
 	if loop:
-		line.append(_route[0])
+		line.append(route[0])
 	draw_polyline(line, RAIL_EDGE, RAIL_WIDTH)
 	draw_polyline(line, RAIL_CORE, RAIL_CORE_WIDTH)
-	var corners := _route.duplicate()
+	var corners := route.duplicate()
 	if not loop:
 		corners = corners.slice(1, corners.size() - 1)
-		for end in [[_route[0], _route[1]], [_route[-1], _route[-2]]]:
+		for end in [[route[0], route[1]], [route[-1], route[-2]]]:
 			_draw_stop(end[0], end[1])
 	for corner in corners:
 		draw_texture(JOINT_TEXTURE, (corner - JOINT_TEXTURE.get_size() / 2.0).round())
 
 
-## A bumper just past where the carriage turns, so the carriage never hides it
+# bumper sits past the turn so the carriage never hides it
 func _draw_stop(end: Vector2, inner: Vector2) -> void:
 	var out := (end - inner).normalized() if end != inner else Vector2.RIGHT
 	var stop := (end + out * (CARRIAGE_HALF + STOP_TEXTURE.get_width() / 2.0)).round()

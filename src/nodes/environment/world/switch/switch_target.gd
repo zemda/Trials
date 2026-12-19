@@ -12,39 +12,33 @@ const TIMER: Texture2D = preload("res://assets/sprites/switch/target_timer.svg")
 const TIMER_STEPS := 12
 const DEBOUNCE_TICKS := 15
 const STRUCK_TICKS := 8
-const URGENT_TICKS := 60
 
-## Channel name(s) this target drives, comma separated
+## Comma separated
 @export var channel: String = ""
 @export_enum("TOGGLE", "LATCH", "TIMED") var mode: int = 0
-## Seconds a timed target stays on
 @export var duration: float = 4.0
 @export var by_projectile: bool = true
 @export var by_dash: bool = true
 @export var by_blast: bool = true
 @export var by_hook: bool = true
 @export var by_stalactite: bool = true
-## Enemies see and aim through it, so their shots and dashes can be lured into it, off, they treat it as a wall
+## Enemies see and aim through it, so their shots and dashes can be lured into it
 @export var see_through: bool = true
 ## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
 @export var cable: bool = true
 
-static var _clear: Array[RID] = []
+static var _clear_by_world: Dictionary = {}
 static var _clear_version := -1
 
-var _on: bool = false
-var _snap: bool = false
 var _left: int = 0
 var _total: int = 1
 var _cool: int = 0
 var _struck: int = 0
-var _player: Player = null
 var _ring: Sprite2D
 var _glyph: Sprite2D
 var _halo: Sprite2D
-var _cables: SwitchCables
-var _look: int = -1
+var _trigger: SwitchTrigger
 
 
 func _init() -> void:
@@ -60,14 +54,14 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
-	SwitchLink.bump()
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(restore):
-		_player.player_death.disconnect(restore)
+	if _trigger != null:
+		_trigger.unbind()
+	else:
+		SwitchLink.bump()
 
 
 func _ready() -> void:
-	_cables = SwitchCables.new(self)
-	_total = maxi(1, roundi(duration * 60.0))
+	_total = maxi(1, roundi(duration * Engine.physics_ticks_per_second))
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(14, 14)
@@ -88,15 +82,14 @@ func _ready() -> void:
 	_glyph = Sprite2D.new()
 	_glyph.z_index = 1
 	add_child(_glyph)
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(restore)
-	_paint()
+	_trigger = SwitchTrigger.new(self, _paint, restore, changed.emit)
+	_trigger.bind(_glyph)
 
 
 func _physics_process(_delta: float) -> void:
-	if _look != SwitchLink.version:
-		_paint()
+	if _trigger.is_player_dead():
+		return
+	_trigger.refresh_look()
 	if _cool > 0:
 		_cool -= 1
 	if _struck > 0:
@@ -105,10 +98,10 @@ func _physics_process(_delta: float) -> void:
 	if _left > 0:
 		_left -= 1
 		if _left == 0:
-			_set_on(false)
+			_trigger.set_on(false)
 		else:
 			_paint_halo()
-	_cables.refresh(_on, cable)
+	_trigger.refresh_cables(cable)
 
 
 func hit(source: StringName) -> bool:
@@ -134,39 +127,49 @@ func hit(source: StringName) -> bool:
 	_paint_struck()
 	match mode:
 		Mode.LATCH:
-			if not _on:
-				_set_on(true)
+			if not _trigger.on:
+				_trigger.set_on(true)
 		Mode.TIMED:
 			_left = _total
-			if not _on:
-				_set_on(true)
+			if not _trigger.on:
+				_trigger.set_on(true)
 			_paint_halo()
 		_:
 			if _cool > 0:
 				return true
 			_cool = DEBOUNCE_TICKS
-			_set_on(not _on)
+			_trigger.set_on(not _trigger.on)
 	return true
 
 
-## Bodies of the targets that enemy sight and shot planning look through
-static func see_through_bodies(tree: SceneTree) -> Array[RID]:
+static func see_through_bodies(tree: SceneTree, world: World2D = null) -> Array[RID]:
 	if _clear_version != SwitchLink.version:
 		_clear_version = SwitchLink.version
-		_clear.clear()
+		_clear_by_world.clear()
+	if not _clear_by_world.has(world):
+		var bodies: Array[RID] = []
 		for target in tree.get_nodes_in_group("switch_targets"):
-			if target.see_through:
-				_clear.append(target.get_rid())
-	return _clear
+			if target.see_through and (world == null or target.get_world_2d() == world):
+				bodies.append(target.get_rid())
+		_clear_by_world[world] = bodies
+	var cached: Array[RID] = _clear_by_world[world]
+	return cached
 
 
 func is_on() -> bool:
-	return _on
+	return _trigger.on if _trigger != null else false
 
 
-## True in the last second of a timed target, so what it drives can warn
 func is_urgent() -> bool:
-	return mode == Mode.TIMED and _on and _left <= URGENT_TICKS
+	return mode == Mode.TIMED and is_on() and _left <= Engine.physics_ticks_per_second
+
+
+func ring_texture() -> Texture2D:
+	return _ring.texture
+
+
+func is_halo_visible() -> bool:
+	return _halo.visible
 
 
 func cable_start() -> Vector2:
@@ -174,11 +177,11 @@ func cable_start() -> Vector2:
 
 
 func snapshot_on() -> bool:
-	return _snap
+	return _trigger.snap if _trigger != null else false
 
 
 func take_snapshot() -> void:
-	_snap = _on and mode != Mode.TIMED
+	_trigger.take_snapshot(mode != Mode.TIMED)
 
 
 func restore() -> void:
@@ -186,33 +189,24 @@ func restore() -> void:
 	_cool = 0
 	_struck = 0
 	_paint_struck()
-	if _on != _snap:
-		_set_on(_snap)
+	if _trigger.on != _trigger.snap:
+		_trigger.set_on(_trigger.snap)
 	else:
 		_paint()
 
 
-func _set_on(value: bool) -> void:
-	_on = value
-	_paint()
-	_cables.paint(_on)
-	changed.emit(_on)
-
-
 func _paint() -> void:
-	_look = SwitchLink.version
-	_glyph.texture = SwitchLink.glyph(self, symbol, channel)
-	_glyph.modulate = SwitchLink.accent(self, symbol, channel) if _on else Color.WHITE
+	_trigger.paint_glyph()
 	_paint_halo()
 
 
 func _paint_halo() -> void:
 	_halo.modulate = SwitchLink.accent(self, symbol, channel)
 	if mode == Mode.TIMED:
-		_halo.frame = ceili(float(_left) / _total * TIMER_STEPS) if _on else 0
-		_cables.paint(_on, float(_left) / _total if _left > 0 else 1.0)
+		_halo.frame = ceili(float(_left) / _total * TIMER_STEPS) if _trigger.on else 0
+		_trigger.cables.paint(_trigger.on, float(_left) / _total if _left > 0 else 1.0)
 	else:
-		_halo.visible = _on
+		_halo.visible = _trigger.on
 
 
 func _paint_struck() -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://co8xhttk2y34t"]
+[gd_scene load_steps=11 format=3 uid="uid://co8xhttk2y34t"]
 
 [ext_resource type="Script" uid="uid://4uretueo0vg7" path="res://nodes/environment/world/hook_point/hook_point.gd" id="1_4jjex"]
 [ext_resource type="Shader" uid="uid://bq3ok1yvvtwoj" path="res://assets/shaders/hook_point.gdshader" id="2_art"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bnyokb0e2ul1w" path="res://assets/sprites/world/hook_point/hook_point_cap.svg" id="4_cap"]
 [ext_resource type="Texture2D" uid="uid://bp3o14rvrtls8" path="res://assets/sprites/world/hook_point/hook_point_lock.svg" id="5_lock"]
 [ext_resource type="Texture2D" uid="uid://d0if2gsmeasuk" path="res://assets/sprites/world/hook_point/hook_point_glint.svg" id="6_glint"]
+[ext_resource type="Script" path="res://nodes/environment/shared/aim_lock_reticle.gd" id="7_reticle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xtir"]
 size = Vector2(14, 5)
@@ -14,7 +15,7 @@ size = Vector2(14, 5)
 resource_local_to_scene = true
 shader = ExtResource("2_art")
 
-[node name="HookPoint" type="Area2D" groups=["Hookable", "storable"]]
+[node name="HookPoint" type="Area2D" groups=["Hookable"]]
 z_index = 1
 collision_mask = 512
 script = ExtResource("1_4jjex")
@@ -51,6 +52,7 @@ flip_h = true
 
 [node name="Lock" type="Node2D" parent="Art"]
 visible = false
+script = ExtResource("7_reticle")
 
 [node name="TopLeft" type="Sprite2D" parent="Art/Lock"]
 texture = ExtResource("5_lock")

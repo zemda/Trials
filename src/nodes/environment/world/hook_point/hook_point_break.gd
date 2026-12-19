@@ -20,7 +20,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_to_group("debris")
 	z_index = 1
 
 
@@ -43,11 +43,12 @@ func setup(rail: Texture2D, cap: Texture2D, width: int, art_material: ShaderMate
 		var piece := _add_piece(cap, Rect2(0, 0, CAP_WIDTH, height), Vector2(0 if side == 0 else width - CAP_WIDTH, 0))
 		piece.flip_h = side == 1
 		_launch(piece, -1.0 if side == 0 else 1.0)
-	for i in CHIPS:
+	for _chip in CHIPS:
 		var chip := _add_piece(CHIP_TEXTURE, Rect2(0, 0, 2, 2), Vector2(_rng.randf_range(0, width), height - 3))
 		_velocities[-1] = Vector2(_rng.randf_range(-70, 70), _rng.randf_range(10, 90))
 		_spins[-1] = 0.0
 		chip.modulate = Color(1, 1, 1, 0.9)
+	reset_physics_interpolation()
 
 
 func _add_piece(texture: Texture2D, region: Rect2, at: Vector2) -> Sprite2D:
@@ -73,7 +74,7 @@ func _launch(piece: Sprite2D, side: float) -> void:
 	_spins[index] = side * _rng.randf_range(4.0, 9.0)
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_time += delta
 	if _time >= LIFETIME:
 		queue_free()

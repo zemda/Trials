@@ -14,16 +14,13 @@ const BODY_MASK := 2 | 8
 const GLYPH_OFFSETS: Array[Vector2] = [Vector2(5, -8), Vector2(-8, 5), Vector2(5, 18), Vector2(18, 5)]
 const HOUSING_OFFSETS: Array[Vector2] = [Vector2(0, -5), Vector2(-5, 0), Vector2(0, 21), Vector2(21, 0)]
 
-## Channel name(s) that drive this barrier, comma separated
+## Comma separated
 @export var channel: String = ""
-## ANY opens when one source is on, ALL needs every source on
-@export_enum("ANY", "ALL") var logic: int = 0
+@export var logic: SwitchLink.Logic = SwitchLink.Logic.ANY
 @export var invert: bool = false
-## Length in tiles along the direction
 @export var tiles: int = 3
-## Size across, in tiles
 @export var width: int = 1
-## Size across in pixels, 0 uses width * 16
+## Across, in pixels, 0 uses width * 16
 @export var thickness: int = 0
 @export_enum("DOWN", "RIGHT", "UP", "LEFT") var direction: int = 0
 ## Ticks per tile of motion
@@ -77,7 +74,7 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	_input = SwitchInput.new(self)
 	_input.channel = channel
-	_input.all = logic == 1
+	_input.all = logic == SwitchLink.Logic.ALL
 	_input.invert = invert
 	_max = maxi(1, tiles) * maxi(1, step_ticks)
 	_across = thickness if thickness > 0 else maxi(1, width) * 16
@@ -110,6 +107,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _player != null and _player.is_dead:
+		return
 	var want := _input.wanted()
 	var goal := _max if want == extends_when_on else 0
 	if _first:
@@ -137,6 +136,14 @@ func length_px() -> float:
 	return _len * 16.0 / maxi(1, step_ticks)
 
 
+func glyph_texture() -> Texture2D:
+	return _glyph.texture
+
+
+func body_alpha() -> float:
+	return _body.self_modulate.a
+
+
 func take_snapshot() -> void:
 	if _input != null:
 		_snap_wanted = _input.snapshot()
@@ -159,7 +166,6 @@ func cable_keep_out() -> Rect2:
 	return Rect2(to_global(rect.position), rect.size).grow(-1.0)
 
 
-## A gate is solid for navigation unless fully open, a bridge only while fully out
 func is_nav_solid() -> bool:
 	return _len == _max if extends_when_on else _len > 0
 
@@ -222,14 +228,14 @@ func _set_length(value: int) -> void:
 
 
 func _apply_length() -> void:
-	var rect := _rect(_len)
 	_collision.set_deferred("disabled", _len == 0)
-	_shape.size = rect.size if _len > 0 else Vector2.ONE
-	_collision.position = rect.get_center()
 	_body.visible = _len > 0
 	_lip.visible = _len > 0 and not extends_when_on
 	if _len == 0:
 		return
+	var rect := _rect(_len)
+	_shape.size = rect.size
+	_collision.position = rect.get_center()
 	var phase := Vector2.ZERO
 	if direction == Dir.UP:
 		phase.y = fposmod(-rect.size.y, 16.0)

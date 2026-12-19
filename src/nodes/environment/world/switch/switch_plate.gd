@@ -10,12 +10,11 @@ const BUTTON_HEAVY: Texture2D = preload("res://assets/sprites/switch/plate_butto
 const SENSOR := Vector2(12.0, 5.0)
 const SENSOR_OFFSET := Vector2(0.0, -1.5)
 
-## Channel name(s) this plate drives, comma separated
+## Comma separated
 @export var channel: String = ""
 @export var by_player: bool = true
-## Whether hounds, assassins, spitters and other enemies can press it
 @export var by_enemies: bool = true
-## Extra physics layer bits that also press it
+## Physics layer bits that also press it
 @export var extra_mask: int = 0
 ## Stays pressed after the weight leaves
 @export var latch: bool = false
@@ -25,16 +24,12 @@ const SENSOR_OFFSET := Vector2(0.0, -1.5)
 @export var symbol: int = -1
 @export var cable: bool = true
 
-var _on: bool = false
-var _snap: bool = false
 var _slammed: bool = false
-var _player: Player = null
 var _shape := RectangleShape2D.new()
 var _query := PhysicsShapeQueryParameters2D.new()
 var _button: Sprite2D
 var _glyph: Sprite2D
-var _cables: SwitchCables
-var _look: int = -1
+var _trigger: SwitchTrigger
 
 
 func _init() -> void:
@@ -50,13 +45,13 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
-	SwitchLink.bump()
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(restore):
-		_player.player_death.disconnect(restore)
+	if _trigger != null:
+		_trigger.unbind()
+	else:
+		SwitchLink.bump()
 
 
 func _ready() -> void:
-	_cables = SwitchCables.new(self)
 	var housing := Sprite2D.new()
 	housing.texture = HOUSING
 	housing.centered = false
@@ -71,36 +66,35 @@ func _ready() -> void:
 	_glyph.position = Vector2(-3, 2)
 	_glyph.z_index = 1
 	add_child(_glyph)
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(restore)
-	_paint()
+	_trigger = SwitchTrigger.new(self, _paint, restore, changed.emit)
+	_trigger.bind(_glyph)
 
 
 func _physics_process(_delta: float) -> void:
-	if _look != SwitchLink.version:
-		_paint()
+	if _trigger.is_player_dead():
+		return
+	_trigger.refresh_look()
 	var pressed := _is_pressed()
 	if heavy:
 		_slammed = _slammed and pressed
 		pressed = _slammed
 	if latch:
-		pressed = pressed or _on
-	if pressed != _on:
-		_set_on(pressed)
-	_cables.refresh(_on, cable)
+		pressed = pressed or _trigger.on
+	if pressed != _trigger.on:
+		_trigger.set_on(pressed)
+	_trigger.refresh_cables(cable)
 
 
 func is_on() -> bool:
-	return _on
+	return _trigger.on if _trigger != null else false
 
 
 func snapshot_on() -> bool:
-	return _snap
+	return _trigger.snap if _trigger != null else false
 
 
 func take_snapshot() -> void:
-	_snap = _on and latch
+	_trigger.take_snapshot(latch)
 
 
 func heavy_press() -> void:
@@ -109,13 +103,29 @@ func heavy_press() -> void:
 
 func restore() -> void:
 	_slammed = false
-	if _on != _snap:
-		_set_on(_snap)
+	if _trigger.on != _trigger.snap:
+		_trigger.set_on(_trigger.snap)
+
+
+func glyph_texture() -> Texture2D:
+	return _glyph.texture
+
+
+func glyph_modulate() -> Color:
+	return _glyph.modulate
+
+
+func button_texture() -> Texture2D:
+	return _button.texture
+
+
+func cable_start() -> Vector2:
+	return global_position + Vector2(0, 8)
 
 
 func _is_pressed() -> bool:
 	var mask := extra_mask
-	if by_player and _player != null and not _player.is_dead:
+	if by_player and _trigger.has_player():
 		mask |= 2
 	if by_enemies:
 		mask |= 8
@@ -126,20 +136,7 @@ func _is_pressed() -> bool:
 	return not get_world_2d().direct_space_state.intersect_shape(_query, 1).is_empty()
 
 
-func _set_on(value: bool) -> void:
-	_on = value
-	_paint()
-	_cables.paint(_on)
-	changed.emit(_on)
-
-
-func cable_start() -> Vector2:
-	return global_position + Vector2(0, 8)
-
-
 func _paint() -> void:
-	_look = SwitchLink.version
-	_glyph.texture = SwitchLink.glyph(self, symbol, channel)
-	_glyph.modulate = SwitchLink.accent(self, symbol, channel) if _on else Color.WHITE
-	_button.texture = BUTTON_DOWN if _on else (BUTTON_HEAVY if heavy else BUTTON)
-	_button.position = Vector2(-6, -1 if _on else -4)
+	_trigger.paint_glyph()
+	_button.texture = BUTTON_DOWN if _trigger.on else (BUTTON_HEAVY if heavy else BUTTON)
+	_button.position = Vector2(-6, -1 if _trigger.on else -4)

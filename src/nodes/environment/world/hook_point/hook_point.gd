@@ -8,13 +8,7 @@ const CAP_WIDTH := 3
 const FRAGILE_RAIL := preload("res://assets/sprites/world/hook_point/hook_point_rail_fragile.svg")
 const FRAGILE_CAP := preload("res://assets/sprites/world/hook_point/hook_point_cap_fragile.svg")
 const BREAK_EFFECT := preload("res://nodes/environment/world/hook_point/hook_point_break.gd")
-const LOCK_COLOR := Color(0.75, 0.88, 1.0)
-const UNREACHABLE_COLOR := Color(0.6, 0.6, 0.68, 0.55)
-const LOCK_TIME := 0.14
-const LOCK_GAP := 1.0
-const LOCK_SIZE := 4.0
 const LOCK_TOP := 4.0
-const LOCK_SWING := 3.0
 const FLASH_TIME := 0.22
 const JOLT_TIME := 0.12
 const SHIVER_RATE := 16.0
@@ -59,7 +53,6 @@ var _shader_material: ShaderMaterial = null
 var _width := MODULE_WIDTH
 var _height := 0
 var _aim := Aim.NONE
-var _aim_time := 0.0
 var _spot_x := 0.0
 var _flash := 0.0
 var _jolt := 0.0
@@ -69,17 +62,18 @@ var _shiver_time := 0.0
 @onready var _rail: Sprite2D = $Art/Rail
 @onready var _left_cap: Sprite2D = $Art/LeftCap
 @onready var _right_cap: Sprite2D = $Art/RightCap
-@onready var _lock: Node2D = $Art/Lock
+@onready var _reticle: AimLockReticle = $Art/Lock
 @onready var _glint: Sprite2D = $Art/Glint
 
 
 func _init() -> void:
 	add_to_group("Hookable")
-	if is_one_time_use:
-		add_to_group("storable")
 
 
 func _ready() -> void:
+	if is_fragile():
+		add_to_group("storable")
+	_reticle.layout = _place_lock
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
 	scale.x = x_scale
@@ -88,7 +82,6 @@ func _ready() -> void:
 	set_process(false)
 
 
-## True when this point may break after a hook lets go of it
 func is_fragile() -> bool:
 	return is_one_time_use and one_time_use_chance > 0.0
 
@@ -102,12 +95,12 @@ func get_aim() -> Aim:
 
 
 func set_aim(state: Aim, world_spot := Vector2.ZERO) -> void:
-	if state == Aim.LOCKED:
-		_spot_x = clampf(_art.to_local(world_spot).x, 0.0, _width)
-	if state == _aim:
+	var spot := clampf(_art.to_local(world_spot).x, 0.0, _width) if state == Aim.LOCKED else _spot_x
+	if state == _aim and spot == _spot_x:
 		return
+	_spot_x = spot
 	_aim = state
-	_aim_time = 0.0
+	_reticle.set_aim(state)
 	set_process(true)
 
 
@@ -122,7 +115,6 @@ func _build_art() -> void:
 	_rail.region_rect = Rect2(0, 0, _width, _height)
 	_right_cap.offset.x = _width - CAP_WIDTH
 	_shader_material = _rail.material
-	_place_lock(LOCK_GAP)
 
 
 func _set_glow(parameter: String, value: Variant) -> void:
@@ -132,7 +124,7 @@ func _set_glow(parameter: String, value: Variant) -> void:
 
 func _update_shader_parameters() -> void:
 	if _shader_material:
-		var params = {
+		var params: Dictionary = {
 			"base_color": base_color,
 			"glow_color": glow_color,
 			"line_height": line_height,
@@ -148,9 +140,9 @@ func _update_shader_parameters() -> void:
 
 
 func _place_lock(gap: float) -> void:
-	var side := LOCK_SIZE + gap
-	var bottom := _height + gap + 2.0 - LOCK_SIZE
-	var corners := _lock.get_children()
+	var side := AimLockReticle.SIZE + gap
+	var bottom := _height + gap + 2.0 - AimLockReticle.SIZE
+	var corners := _reticle.get_children()
 	corners[0].position = Vector2(-side, LOCK_TOP)
 	corners[1].position = Vector2(_width + gap, LOCK_TOP)
 	corners[2].position = Vector2(-side, bottom)
@@ -158,32 +150,26 @@ func _place_lock(gap: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_aim_time += delta
 	_flash = maxf(_flash - delta / FLASH_TIME, 0.0)
 	_jolt = maxf(_jolt - delta / JOLT_TIME, 0.0)
-
-	var locked := _aim == Aim.LOCKED and _current_anchor == null
-	var shown := _aim != Aim.NONE and _current_anchor == null
-	_lock.visible = shown
+	var held := _current_anchor != null
+	var locked := _aim == Aim.LOCKED and not held
+	_reticle.advance(delta, held)
 	_glint.visible = locked
-	if shown:
-		var settle := clampf(_aim_time / LOCK_TIME, 0.0, 1.0)
-		var swing := LOCK_SWING * (1.0 - settle) * (1.0 - settle) if locked else 1.0
-		_place_lock(roundf(LOCK_GAP + swing))
-		_lock.modulate = LOCK_COLOR if locked else UNREACHABLE_COLOR
+	if locked:
 		_glint.position = Vector2(roundf(_spot_x) - 3.0, _height + 1.0)
-	_set_glow("highlight", minf(_aim_time / LOCK_TIME, 1.0) if locked else (1.0 if _current_anchor != null else 0.0))
+	_set_glow("highlight", _reticle.progress() if locked else (1.0 if held else 0.0))
 	_set_glow("spot_x", _spot_x if locked else -100.0)
 	_set_glow("flash", _flash)
 
 	var offset := Vector2(0.0, -roundf(_jolt))
-	if _marked_for_removal and _current_anchor != null:
+	var shivering := _marked_for_removal and held
+	if shivering:
 		_shiver_time += delta
 		offset.y += 1.0 if fmod(_shiver_time * SHIVER_RATE, 1.0) < 0.5 and fmod(_shiver_time, 0.5) < 0.2 else 0.0
 	_art.position = Vector2(1, 0) + offset
 
-	var animating := _flash > 0.0 or _jolt > 0.0 or _aim_time < LOCK_TIME
-	if not animating and _aim == Aim.NONE and _current_anchor == null:
+	if not (shivering or _flash > 0.0 or _jolt > 0.0 or not _reticle.is_settled()):
 		set_process(false)
 
 
@@ -192,7 +178,7 @@ func _on_area_entered(area: Area2D) -> void:
 		_handle_anchor_entered(area)
 
 
-func _handle_anchor_entered(anchor: Node2D) -> void:
+func _handle_anchor_entered(anchor: Area2D) -> void:
 	_current_anchor = anchor
 	_flash = 1.0
 	_jolt = 1.0
@@ -219,6 +205,7 @@ func _handle_anchor_exited() -> void:
 
 	_current_anchor = null
 	_marked_for_removal = false
+	set_process(true)
 
 
 func _create_break_effect() -> void:

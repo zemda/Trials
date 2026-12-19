@@ -156,7 +156,7 @@ func test_a_crate_holds_a_plate_down_and_keeps_a_gate_open() -> void:
 	await physics_frames(30)
 	metric("crate_x_over_plate", snappedf(crate.global_position.x - plate.global_position.x, 0.1))
 	check(plate.is_on(), "the crate does not hold the plate down (crate at %.1f, plate at %.1f)" % [crate.global_position.x, plate.global_position.x])
-	check(gate._len == 0, "the gate did not open for the crate (closed length %d)" % gate._len)
+	check(gate.length_px() == 0.0, "the gate did not open for the crate (closed length %.1f)" % gate.length_px())
 	player().die()
 	await _alive()
 	await physics_frames(40)
@@ -262,9 +262,9 @@ func test_a_checkpoint_keeps_a_resting_crate_where_it_is() -> void:
 func test_a_crate_lost_below_the_level_comes_home() -> void:
 	await _arena()
 	fill(-2, 12, 2, 14, false)
-	var crate := add_crate(ARENA_ORIGIN.x + 120, _floor_y())
 	level.respawn_height = ARENA_ORIGIN.y + 400.0
-	crate._fall_limit = level.respawn_height + HookCrate.FALL_MARGIN
+	var crate := add_crate(ARENA_ORIGIN.x + 120, _floor_y())
+	check_near(crate.fall_limit(), level.respawn_height + HookCrate.FALL_MARGIN, 0.01, "the crate did not take the fall limit of its own level")
 	await physics_frames(10)
 	var home := crate.home
 	crate.global_position = ARENA_ORIGIN + Vector2(0, 230)
@@ -326,6 +326,7 @@ func test_the_aim_lights_a_crate() -> void:
 	check(crate.get_aim() == HookPoint.Aim.LOCKED, "aiming at the crate does not light it")
 	await physics_frames(10)
 	check(crate.get_node("Lock").visible, "the lock corners are not shown on the crate")
+	check(not crate.is_processing(), "the crate reticle kept processing after settling")
 	aim.aim_from(hook.global_position, hook.global_position + Vector2(0, -300))
 	check(crate.get_aim() == HookPoint.Aim.NONE, "the crate stays lit after aiming away")
 	aim.set_physics_process(true)

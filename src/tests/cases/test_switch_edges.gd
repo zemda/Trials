@@ -135,7 +135,57 @@ func test_a_symbol_set_on_one_end_is_used_by_the_whole_channel() -> void:
 	var other_gate := _gate(240.0, {channel = "o"})
 	await step(2)
 	check(SwitchLink.index(gate, gate.symbol, gate.channel) == 2, "the gate takes the plate's symbol")
-	check(gate._glyph.texture == plate._glyph.texture, "same glyph at both ends")
+	check(gate.glyph_texture() == plate.glyph_texture(), "same glyph at both ends")
 	check(SwitchLink.index(other, -1, "o") != 2 and SwitchLink.index(other_gate, -1, "o") == SwitchLink.index(other, -1, "o"), "an unset channel avoids the taken look")
 	await arena_end()
 
+
+func test_a_gate_that_opens_keeps_its_collider_size() -> void:
+	await _arena()
+	var plate := _plate(100.0, {channel = "c"})
+	var gate := _gate(300.0, {channel = "c"})
+	var presser := _body(CharacterBody2D, Vector2(100.0, 0.0))
+	await step(30)
+	var shape: CollisionShape2D = gate.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)[0]
+	check(plate.is_on() and gate.is_open(), "set up: the gate is open")
+	check(shape.shape.size.x > 1.0 and shape.shape.size.y > 1.0, "an open gate turns its collider into a %s stub" % shape.shape.size)
+	presser.queue_free()
+	await arena_end()
+
+
+func test_plates_and_gates_wait_while_the_player_is_dead() -> void:
+	await _arena()
+	var plate := _plate(100.0, {channel = "d"})
+	var gate := _gate(300.0, {channel = "d", step_ticks = 2})
+	await step(3)
+	player().is_dead = true
+	var weight := _body(StaticBody2D, Vector2(100.0, 0.0))
+	await step(15)
+	check(not plate.is_on() and not gate.is_open(), "a plate pressed by an enemy opened a gate while the player was dead")
+	player().is_dead = false
+	await step(15)
+	check(plate.is_on() and gate.is_open(), "the plate and the gate did not carry on after the respawn")
+	weight.queue_free()
+	await arena_end()
+
+
+func test_looks_are_numbered_per_world() -> void:
+	await _arena()
+	var other := SubViewport.new()
+	other.world_2d = World2D.new()
+	add_child(other)
+	var elsewhere: SwitchPlate = PLATE.instantiate()
+	elsewhere.channel = "w0"
+	elsewhere.position = Vector2(-5000.0, 0.0)
+	other.add_child(elsewhere)
+	var elsewhere_target: SwitchTarget = TARGET.instantiate()
+	elsewhere_target.channel = "wt"
+	other.add_child(elsewhere_target)
+	var here := _plate(-100.0, {channel = "w1"})
+	var here_target: SwitchTarget = add_trap(TARGET, Vector2(140.0, -40.0), {channel = "wt"})
+	await step(2)
+	check(SwitchLink.index(here, -1, "w1") == 0, "a switch in another world took the first look")
+	var scoped := SwitchTarget.see_through_bodies(get_tree(), here_target.get_world_2d())
+	check(scoped.has(here_target.get_rid()) and not scoped.has(elsewhere_target.get_rid()), "see_through_bodies mixed worlds")
+	other.queue_free()
+	await arena_end()

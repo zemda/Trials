@@ -7,36 +7,24 @@ const PLAYER_HALF := 7.0
 const GRAVITY := 980.0
 const MAX_FALL := 600.0
 const AIR_DRAG := 200.0
-const LOCK_COLOR := Color(0.75, 0.88, 1.0)
-const UNREACHABLE_COLOR := Color(0.6, 0.6, 0.68, 0.55)
-const LOCK_TIME := 0.14
-const LOCK_GAP := 1.0
-const LOCK_SWING := 3.0
-const LOCK_SIZE := 4.0
 const FALL_MARGIN := 400.0
 const PLAYER_GAP := 1.0
 
-## Top speed when the hook reels it in, px/s
 @export_range(20.0, 400.0) var pull_speed: float = 150.0
-## How fast it gets up to pull_speed, px/s²
 @export_range(100.0, 5000.0) var pull_accel: float = 900.0
-## How fast it stops sliding on the ground once nothing pulls, px/s²
 @export_range(100.0, 10000.0) var friction: float = 1600.0
-## Gap it keeps to the player it is pulled to, px
 @export_range(0.0, 32.0) var stop_gap: float = 3.0
 
 var home := Vector2.ZERO
-var pulls := 0
 
 var _hook: Node2D = null
 var _player: Player = null
 var _aim := HookPoint.Aim.NONE
-var _aim_time := 0.0
 var _last_pull := 0.0
 var _fall_limit := INF
 var _on_player := false
 
-@onready var _lock: Node2D = $Lock
+@onready var _reticle: AimLockReticle = $Lock
 
 
 func _init() -> void:
@@ -51,9 +39,10 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	if _player != null:
 		_player.player_death.connect(_on_player_death)
-	var level := get_tree().current_scene
-	if level != null and level.get("respawn_height") != null:
-		_fall_limit = float(level.get("respawn_height")) + FALL_MARGIN
+	var level := _level()
+	if level != null:
+		_fall_limit = level.respawn_height + FALL_MARGIN
+	_reticle.layout = _place_lock
 	_bind_checkpoints.call_deferred()
 	set_process(false)
 
@@ -67,23 +56,28 @@ func is_pulled() -> bool:
 	return _hook != null and is_instance_valid(_hook) and _hook.is_pulling()
 
 
+func fall_limit() -> float:
+	return _fall_limit
+
+
 func is_resting() -> bool:
 	return is_on_floor() and velocity.length() < 1.0 and _hook == null
 
 
 func hook_attached(hook: Node2D) -> void:
 	_hook = hook
-	if hook.is_pulling():
-		pulls += 1
+	set_process(true)
 
 
 func hook_released(hook: Node2D) -> void:
 	if _hook == hook:
 		_hook = null
+		set_process(true)
 
 
 func return_home() -> void:
 	_hook = null
+	set_process(true)
 	_last_pull = 0.0
 	_on_player = false
 	velocity = Vector2.ZERO
@@ -115,7 +109,7 @@ func _physics_process(delta: float) -> void:
 		return_home()
 
 
-## Rests a hair above a player instead of on them, so they can always walk out
+# rest a hair above a player so they can walk out
 func _lift_off_player() -> void:
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
@@ -144,7 +138,7 @@ func _pull_direction() -> float:
 	return _last_pull
 
 
-## Top speed that still lets friction stop it at the gap next to the player
+# cap speed so friction stops at stop_gap
 func _pull_limit() -> float:
 	if _hook.get_bend_count() > 0:
 		return pull_speed
@@ -176,29 +170,27 @@ func set_aim(state: HookPoint.Aim, _world_spot := Vector2.ZERO) -> void:
 	if state == _aim:
 		return
 	_aim = state
-	_aim_time = 0.0
+	_reticle.set_aim(state)
 	set_process(true)
 
 
 func _process(delta: float) -> void:
-	_aim_time += delta
-	var shown := _aim != HookPoint.Aim.NONE and _hook == null
-	_lock.visible = shown
-	if shown:
-		var locked := _aim == HookPoint.Aim.LOCKED
-		var settle := clampf(_aim_time / LOCK_TIME, 0.0, 1.0)
-		var swing := LOCK_SWING * (1.0 - settle) * (1.0 - settle) if locked else 1.0
-		_place_lock(roundf(LOCK_GAP + swing))
-		_lock.modulate = LOCK_COLOR if locked else UNREACHABLE_COLOR
-	elif _aim == HookPoint.Aim.NONE:
-		set_process(false)
+	_reticle.advance(delta, _hook != null)
+	set_process(not _reticle.is_settled())
 
 
 func _place_lock(gap: float) -> void:
-	var near := -HALF - gap - LOCK_SIZE
+	var near := -HALF - gap - AimLockReticle.SIZE
 	var far := HALF + gap
-	var corners := _lock.get_children()
+	var corners := _reticle.get_children()
 	corners[0].position = Vector2(near, near)
 	corners[1].position = Vector2(far, near)
 	corners[2].position = Vector2(near, far)
 	corners[3].position = Vector2(far, far)
+
+
+func _level() -> LevelManager:
+	var node := get_parent()
+	while node != null and not node is LevelManager:
+		node = node.get_parent()
+	return node as LevelManager

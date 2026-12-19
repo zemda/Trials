@@ -8,6 +8,7 @@ const SPEED := 120.0
 ## Recorded at 60 fps: hook tick; carriage and hand offset 30 and 60 ticks after the bite; launch velocity; flight in 30 ticks; carriage 100 ticks later.
 const PINNED_RIDE := [9, Vector2(46.5, 0.0), Vector2(-12.47461, 70.85059), Vector2(146.1001, 0.0), Vector2(0.67041, 46.06641),
 		Vector2(201.5642, 0.0), Vector2(66.36523, 89.85742), Vector2(82.6665, 0.0)]
+const TARGET := preload("res://nodes/environment/world/switch/SwitchTarget.tscn")
 const COST_COUNT := 10
 const COST_TICKS := 120
 
@@ -93,7 +94,7 @@ func test_letting_go_keeps_the_speed_of_the_point() -> void:
 		if not check(await _hook_on(rail) >= 0, "the shot did not catch the strap for a release at %.2f" % fraction):
 			continue
 		var release_tick := cycle + roundi(fraction * cycle)
-		while rail._tick < release_tick - 1:
+		while rail.tick() < release_tick - 1:
 			await get_tree().physics_frame
 		release("grapple")
 		var expected := _carriage_velocity(rail, release_tick)
@@ -115,7 +116,7 @@ func test_death_while_riding_restarts_the_rail() -> void:
 	var first_run: Array[Vector2] = []
 	player().die()
 	check(not hook.is_hooked(), "the hook stayed on after death")
-	check(rail._tick == 0 and rail.carriage_position() == start, "the rail did not restart on death (tick %d)" % rail._tick)
+	check(rail.tick() == 0 and rail.carriage_position() == start, "the rail did not restart on death (tick %d)" % rail.tick())
 	check(not rail.is_ridden(), "the rail still counts a rider after death")
 	await wait_until_alive()
 	for tick in 90:
@@ -134,6 +135,22 @@ func test_death_while_riding_restarts_the_rail() -> void:
 	check(await _hook_on(rail) >= 0, "the strap cannot be caught after a respawn")
 
 
+func test_death_returns_a_switch_driven_rail_to_what_the_checkpoint_had() -> void:
+	await _arena()
+	var target: SwitchTarget = TARGET.instantiate()
+	target.channel = "r"
+	level.add_child(target)
+	target.global_position = ARENA_ORIGIN + Vector2(0.0, -100.0)
+	var rail := _open_rail({"channel": "r"})
+	await physics_frames(3)
+	check(not rail.active, "set up: the rail runs with its switch off")
+	target.hit(&"hook")
+	await physics_frames(3)
+	check(rail.active, "set up: the switch did not start the rail")
+	player().die()
+	check(not rail.active, "the rail kept running after a death put its switch back")
+
+
 func test_a_hazard_death_while_riding_leaves_no_solid_carriage_behind() -> void:
 	await _arena()
 	var rail := _open_rail()
@@ -141,7 +158,8 @@ func test_a_hazard_death_while_riding_leaves_no_solid_carriage_behind() -> void:
 	await _stand_under(rail, 20.0)
 	check(await _hook_on(rail) >= 0, "set up: the strap was caught")
 	await physics_frames(30)
-	check(not rail._underside.disabled, "set up: the underside holds the rider")
+	var underside: CollisionShape2D = rail.get_node("Carriage/Shape")
+	check(not underside.disabled, "set up: the underside holds the rider")
 	var hazard := Area2D.new()
 	hazard.collision_layer = 4
 	hazard.collision_mask = 0
@@ -155,8 +173,8 @@ func test_a_hazard_death_while_riding_leaves_no_solid_carriage_behind() -> void:
 	hazard.queue_free()
 	await physics_frames(2)
 	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = rail._underside.shape
-	query.transform = rail._underside.global_transform
+	query.shape = underside.shape
+	query.transform = underside.global_transform
 	query.collision_mask = rail.get_node("Carriage").collision_layer
 	var hits := player().get_world_2d().direct_space_state.intersect_shape(query)
 	check(hits.filter(func(hit: Dictionary) -> bool: return hit.collider == rail.get_node("Carriage")).is_empty(),

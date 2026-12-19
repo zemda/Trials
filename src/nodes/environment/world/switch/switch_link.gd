@@ -16,8 +16,8 @@ const GLYPHS: Array[Texture2D] = [
 ]
 
 static var version: int = 0
-static var _order: Dictionary = {}
-static var _order_version: int = -1
+static var _orders: Dictionary = {}
+static var _orders_version: int = -1
 
 
 static func bump() -> void:
@@ -65,17 +65,20 @@ static func evaluate(sources: Array, all: bool, invert: bool, use_snapshot: bool
 	return on != invert
 
 
-## A channel takes the symbol set on any of its switches, the others are numbered left to right by their leftmost switch, skipping taken looks, so neighbours never share one
+# a channel takes the symbol set on any of its switches, the rest are numbered left to right skipping taken looks
 static func index(node: Node, symbol: int, channel: String) -> int:
 	if symbol >= 0:
 		return symbol % GLYPHS.size()
 	var names := channels(channel)
 	if names.is_empty() or not node.is_inside_tree():
 		return 0
-	if _order_version != version:
-		_order_version = version
-		_order = _number(node.get_tree())
-	return _order.get(names[0], absi(names[0].hash()) % GLYPHS.size())
+	if _orders_version != version:
+		_orders_version = version
+		_orders.clear()
+	var world: World2D = node.get_world_2d()
+	if not _orders.has(world):
+		_orders[world] = _number(node.get_tree(), world)
+	return _orders[world].get(names[0], absi(names[0].hash()) % GLYPHS.size())
 
 
 static func accent(node: Node, symbol: int, channel: String) -> Color:
@@ -86,13 +89,13 @@ static func glyph(node: Node, symbol: int, channel: String) -> Texture2D:
 	return GLYPHS[index(node, symbol, channel)]
 
 
-static func _number(tree: SceneTree) -> Dictionary:
+static func _number(tree: SceneTree, world: World2D) -> Dictionary:
 	var left := {}
 	var out := {}
 	for group in ["switch_triggers", "switch_driven"]:
 		for node in tree.get_nodes_in_group(group):
 			var names := channels(node.channel)
-			if names.is_empty():
+			if names.is_empty() or node.get_world_2d() != world:
 				continue
 			if node.symbol >= 0:
 				out[names[0]] = node.symbol % GLYPHS.size()

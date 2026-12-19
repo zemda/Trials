@@ -133,7 +133,7 @@ func test_fragile_points_look_fragile_before_use_and_after_a_respawn() -> void:
 		var before := _check_points_look(path.get_file())
 		var old_point: Node = null
 		for node in level.find_children("*", "Area2D", true, false):
-			if node is HookPoint:
+			if node is HookPoint and node.is_fragile():
 				old_point = node
 				break
 		player().die()
@@ -248,7 +248,6 @@ func test_aim_and_rope_cost_little() -> void:
 	point.set_aim(HookPoint.Aim.LOCKED, point.global_position)
 	started = Time.get_ticks_usec()
 	for i in COST_RUNS:
-		point._aim_time = 0.0
 		point._process(1.0 / 120.0)
 	var point_usec := float(Time.get_ticks_usec() - started) / COST_RUNS
 	point.set_aim(HookPoint.Aim.NONE)

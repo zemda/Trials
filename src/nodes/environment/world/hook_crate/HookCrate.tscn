@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/hook_crate/hook_crate.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/hook_crate/hook_crate.svg" id="2_crate"]
 [ext_resource type="Texture2D" uid="uid://bp3o14rvrtls8" path="res://assets/sprites/world/hook_point/hook_point_lock.svg" id="3_lock"]
+[ext_resource type="Script" path="res://nodes/environment/shared/aim_lock_reticle.gd" id="4_reticle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
 size = Vector2(32, 32)
@@ -24,6 +25,7 @@ texture = ExtResource("2_crate")
 [node name="Lock" type="Node2D" parent="."]
 visible = false
 z_index = 2
+script = ExtResource("4_reticle")
 
 [node name="TopLeft" type="Sprite2D" parent="Lock"]
 texture = ExtResource("3_lock")
