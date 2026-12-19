@@ -92,6 +92,7 @@ func _respawn_at(index: int) -> void:
 	player().die()
 	await _wait_alive()
 	deaths = 0
+	await _until(func() -> bool: return player().is_on_floor(), 60)
 
 
 func _wait_alive() -> void:
@@ -851,7 +852,8 @@ func test_structure() -> void:
 	check(exit != null, "it has an exit")
 	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
 	for i in CHECKPOINT_CELLS.size():
-		check(_checkpoints()[i].global_position.distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
+		var flag: Checkpoint = _checkpoints()[i]
+		check((flag.global_position + flag.pole_base_offset()).distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
 	check(ctl != null and ctl.get_parent() == level, "the phase controller is a direct child of the level")
 	var threads := [[Vector2(19, -54), "yoyo"], [Vector2(27, -56), "yoyo"], [Vector2(35, -58), "yoyo"], [Vector2(19, -78), "abseil"], [Vector2(10, -213), "swing"]]
 	check(_spiders().size() == threads.size(), "%d spiders (got %d)" % [threads.size(), _spiders().size()])

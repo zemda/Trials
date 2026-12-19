@@ -420,8 +420,8 @@ platform_length = 2
 destruction_time = 2.0
 
 [node name="RailHook" parent="Platforms" instance=ExtResource("19_lp3rh")]
-position = Vector2(2128, -928)
-points = PackedVector2Array(0, 0, 816, 288)
+position = Vector2(2000, -1000)
+points = PackedVector2Array(0, 0, 944, 360)
 mode = 1
 speed = 300.0
 

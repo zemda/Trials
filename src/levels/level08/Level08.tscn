@@ -254,28 +254,28 @@ position = Vector2(1872, 880)
 [node name="Checkpoints" type="Node" parent="." unique_id=1657521900]
 
 [node name="Checkpoint" parent="Checkpoints" unique_id=855893155 instance=ExtResource("11_020bb")]
-position = Vector2(5016, -592)
+position = Vector2(5016, -612)
 
 [node name="Checkpoint2" parent="Checkpoints" unique_id=448866738 instance=ExtResource("11_020bb")]
-position = Vector2(3704, -528)
+position = Vector2(3704, -548)
 
 [node name="Checkpoint3" parent="Checkpoints" unique_id=1459781763 instance=ExtResource("11_020bb")]
-position = Vector2(3480, 256)
+position = Vector2(3480, 236)
 
 [node name="Checkpoint4" parent="Checkpoints" unique_id=1540883479 instance=ExtResource("11_020bb")]
-position = Vector2(2440, 480)
+position = Vector2(2440, 460)
 
 [node name="Checkpoint5" parent="Checkpoints" unique_id=43505232 instance=ExtResource("11_020bb")]
-position = Vector2(3256, 480)
+position = Vector2(3256, 460)
 
 [node name="Checkpoint6" parent="Checkpoints" unique_id=434134605 instance=ExtResource("11_020bb")]
-position = Vector2(2104, 752)
+position = Vector2(2104, 732)
 
 [node name="Checkpoint7" parent="Checkpoints" unique_id=822598069 instance=ExtResource("11_020bb")]
-position = Vector2(1224, 912)
+position = Vector2(1224, 892)
 
 [node name="Checkpoint8" parent="Checkpoints" unique_id=1274786898 instance=ExtResource("11_020bb")]
-position = Vector2(648, 960)
+position = Vector2(648, 940)
 
 [node name="Teleports" type="Node" parent="." unique_id=1411829854]
 

@@ -115,6 +115,7 @@ func _respawn_at(index: int) -> void:
 	await _wait_alive()
 	await _graphs_ready()
 	deaths = 0
+	await _until(func() -> bool: return player().is_on_floor(), 60)
 
 
 func _die_and_return() -> void:
@@ -330,10 +331,13 @@ func _crate_near(cell: Vector2) -> HookCrate:
 	return best
 
 
-## Waits until the carriage is near `end` (0 the first corner, 1 the last), then shoots where the strap is now.
+## Waits until the carriage is near `end` (0 the first corner, 1 the last) and not leaving it, then shoots where the strap is now.
 func _catch_at_end(rail: RailHook, end: int, within := 20.0, max_frames := 900) -> bool:
 	var target_distance := 0.0 if end == 0 else rail.route_length()
-	var near := func() -> bool: return absf(rail._distance - target_distance) < within
+	var gap := func(distance: float) -> float: return absf(distance - target_distance)
+	var near := func() -> bool:
+		var leaving: bool = rail.mode == RailHook.Mode.CYCLE and gap.call(rail.distance_at(rail._tick + 1)) > gap.call(rail._distance)
+		return gap.call(rail._distance) < within and not leaving
 	if not await _until(near, max_frames):
 		return _ok(false, "the carriage at %s never came near its %s end" % [(rail.global_position / T).round(), "first" if end == 0 else "last"])
 	await _shoot(strap_bite(rail))
@@ -929,7 +933,8 @@ func test_structure() -> void:
 	check(exit.global_position.distance_to(EXIT_CELL * T) < 24.0, "the exit stands on the last platform")
 	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
 	for i in CHECKPOINT_CELLS.size():
-		check(_checkpoints()[i].global_position.distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
+		var flag: Checkpoint = _checkpoints()[i]
+		check((flag.global_position + flag.pole_base_offset()).distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
 	var kinds := {
 		"rail hooks": func(n: Node) -> bool: return n is RailHook,
 		"waiting rail hooks": func(n: Node) -> bool: return n is RailHook and n.mode == RailHook.Mode.RIDE,

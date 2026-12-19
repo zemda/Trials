@@ -109,6 +109,10 @@ const REACH := Vector2(48.0, 64.0)
 			_shader_material.set_shader_parameter("pulse_max", value)
 
 const SHADER_PATH = "res://assets/shaders/checkpoint_flag.gdshader"
+const FLAG_RECT_SIZE := Vector2(80, 80)
+const FLAG_RECT_OFFSET := Vector2(-15, -60)
+const POLE_X_UV := 0.15
+const POLE_TOP_UV := 0.25
 
 var _flag_rect: ColorRect = null
 var _particles_top: CPUParticles2D = null
@@ -172,11 +176,15 @@ func is_latest() -> bool:
 	return _is_latest_checkpoint
 
 
+func pole_base_offset() -> Vector2:
+	return FLAG_RECT_OFFSET + Vector2(POLE_X_UV, POLE_TOP_UV + pole_height) * FLAG_RECT_SIZE
+
+
 func _create_flag_rect() -> void:
 	_flag_rect = ColorRect.new()
 	_flag_rect.name = "FlagRect"
-	_flag_rect.size = Vector2(80, 80)
-	_flag_rect.position = Vector2(-15, -60)
+	_flag_rect.size = FLAG_RECT_SIZE
+	_flag_rect.position = FLAG_RECT_OFFSET
 	_flag_rect.color = Color(0, 0, 0, 0)
 	add_child(_flag_rect)
 
@@ -220,12 +228,9 @@ func _create_particles() -> void:
 	if !_flag_rect:
 		return
 		
-	var flag_top_y = 0.25
-	var flag_start_x = 0.15
-	
-	var top_right_x = (flag_start_x + flag_width) * 80 - 15
-	var top_right_y = flag_top_y * 80 - 60
-	var bottom_right_y = (flag_top_y + flag_height) * 80 - 60
+	var top_right_x = (POLE_X_UV + flag_width) * FLAG_RECT_SIZE.x + FLAG_RECT_OFFSET.x
+	var top_right_y = POLE_TOP_UV * FLAG_RECT_SIZE.y + FLAG_RECT_OFFSET.y
+	var bottom_right_y = (POLE_TOP_UV + flag_height) * FLAG_RECT_SIZE.y + FLAG_RECT_OFFSET.y
 	
 	_cleanup_particles()
 	

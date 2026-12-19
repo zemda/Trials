@@ -569,7 +569,9 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		"d", "m":
 			node.set("platform_length", entity["length"])
 			node.position = corner
-		"C", "J", "p", "M":
+		"C":
+			node.position = corner + Vector2(TILE / 2.0, TILE - roundf((node as Checkpoint).pole_base_offset().y))
+		"J", "p", "M":
 			node.position = corner + Vector2(TILE / 2.0, TILE)
 		"G", "b":
 			node.position = corner

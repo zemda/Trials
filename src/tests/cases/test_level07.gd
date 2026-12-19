@@ -89,6 +89,7 @@ func _respawn_at(index: int) -> void:
 	await _wait_alive()
 	await _graphs_ready()
 	deaths = 0
+	await _until(func() -> bool: return player().is_on_floor(), 60)
 
 
 func _wait_alive() -> void:
@@ -967,7 +968,8 @@ func test_structure() -> void:
 	check(exit != null, "it has an exit")
 	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
 	for i in CHECKPOINT_CELLS.size():
-		check(_checkpoints()[i].global_position.distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
+		var flag: Checkpoint = _checkpoints()[i]
+		check((flag.global_position + flag.pole_base_offset()).distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))
 	var background: Node = level.get_node("Background")
 	check(background.scenery == 1, "a cave lies behind the level")
 	check(background.zone_scenery == 0 and background.zone_rect.has_area(), "a window of sky lies over the exit")

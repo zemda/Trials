@@ -170,25 +170,25 @@ position = Vector2(496, -2928)
 [node name="Checkpoints" type="Node" parent="." unique_id=1062576397]
 
 [node name="Checkpoint" parent="Checkpoints" unique_id=2023604500 instance=ExtResource("11_4bfol")]
-position = Vector2(280, -3216)
+position = Vector2(280, -3236)
 
 [node name="Checkpoint2" parent="Checkpoints" unique_id=679391430 instance=ExtResource("11_4bfol")]
-position = Vector2(648, -2912)
+position = Vector2(648, -2932)
 
 [node name="Checkpoint3" parent="Checkpoints" unique_id=314910783 instance=ExtResource("11_4bfol")]
-position = Vector2(488, -1888)
+position = Vector2(488, -1908)
 
 [node name="Checkpoint4" parent="Checkpoints" unique_id=1004665012 instance=ExtResource("11_4bfol")]
-position = Vector2(776, -1360)
+position = Vector2(776, -1380)
 
 [node name="Checkpoint5" parent="Checkpoints" unique_id=1641728680 instance=ExtResource("11_4bfol")]
-position = Vector2(648, -1024)
+position = Vector2(648, -1044)
 
 [node name="Checkpoint6" parent="Checkpoints" unique_id=1717829251 instance=ExtResource("11_4bfol")]
-position = Vector2(104, -496)
+position = Vector2(104, -516)
 
 [node name="Checkpoint7" parent="Checkpoints" unique_id=132625357 instance=ExtResource("11_4bfol")]
-position = Vector2(680, -256)
+position = Vector2(680, -276)
 
 [node name="Teleports" type="Node" parent="." unique_id=1965946693]
 
