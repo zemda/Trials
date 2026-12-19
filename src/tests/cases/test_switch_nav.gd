@@ -256,7 +256,7 @@ func test_an_updated_level_five_graph_equals_a_fresh_build() -> void:
 		block.break_block()
 	await physics_frames(2)
 	await _matches_fresh_build(manager, "one door block broken")
-	for block in _level_blocks(DOOR_CELLS + PLATE_CELLS.slice(0, 6)):
+	for block in _level_blocks(DOOR_CELLS + PLATE_CELLS.slice(0, PLATE_TOP)):
 		block.break_block()
 	await physics_frames(2)
 	await _matches_fresh_build(manager, "the door and the top of the plate broken")
@@ -273,7 +273,7 @@ func test_an_updated_level_five_graph_equals_a_fresh_build() -> void:
 	deck_key.hit(&"hook")
 	await physics_frames(30)
 	check(bridge.is_open() and bridge.nav_cells(manager.tile_map).size() == 4, "staging: the bridge is out")
-	await _matches_fresh_build(manager, "a bridge out over the spikes")
+	await _matches_fresh_build(manager, "a bridge out over the demolition pit")
 	deck_key.hit(&"hook")
 	await physics_frames(30)
 	check(bridge.length_px() == 0.0, "staging: the bridge is in")
@@ -311,10 +311,11 @@ func test_an_updated_level_five_graph_equals_a_fresh_build() -> void:
 
 
 const DOOR_CELLS: Array[Vector2i] = [Vector2i(37, -14), Vector2i(37, -13)]
-const PLATE_CELLS: Array[Vector2i] = [Vector2i(157, -3), Vector2i(158, -3), Vector2i(159, -3), Vector2i(160, -3),
-		Vector2i(161, -3), Vector2i(162, -3), Vector2i(157, -2), Vector2i(158, -2), Vector2i(159, -2), Vector2i(160, -2),
-		Vector2i(161, -2), Vector2i(162, -2)]
-const DECK := Vector2i(145, -3)
+const PLATE_CELLS: Array[Vector2i] = [Vector2i(150, 3), Vector2i(151, 3), Vector2i(152, 3), Vector2i(153, 3),
+		Vector2i(154, 3), Vector2i(155, 3), Vector2i(156, 3), Vector2i(157, 3), Vector2i(150, 4), Vector2i(151, 4),
+		Vector2i(152, 4), Vector2i(153, 4), Vector2i(154, 4), Vector2i(155, 4), Vector2i(156, 4), Vector2i(157, 4)]
+const PLATE_TOP := 8
+const DECK := Vector2i(150, -3)
 const RAM_HOME := Vector2i(120, -4)
 const RAM_WALL_COLUMN := 130
 const UPDATE_LIMIT_US := 6000
@@ -413,7 +414,7 @@ func test_cracked_blocks_on_level_five_have_no_slow_tick() -> void:
 	await _times(120, manager, blind)
 	player().die()
 	await _measure("respawn_all_back", manager, quiet, 240, blind)
-	check(_level_blocks(DOOR_CELLS + PLATE_CELLS).size() == 14, "staging: all fourteen blocks of the level are back (%d)" % _level_blocks(DOOR_CELLS + PLATE_CELLS).size())
+	check(_level_blocks(DOOR_CELLS + PLATE_CELLS).size() == 18, "staging: all eighteen blocks of the level are back (%d)" % _level_blocks(DOOR_CELLS + PLATE_CELLS).size())
 	await _times(60, manager, blind)
 	player().die()
 	await _measure("respawn_none_broken", manager, quiet, 240, blind)

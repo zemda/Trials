@@ -190,8 +190,8 @@ objects:
 ; CP2
 ; CP3
 ; SP4 gallery: stalactites drop on whoever stops; the crushers make the low road wait
-; SP3 demolition: a one-way drop into a pit with a cracked floor; the Assassin waits inside and blows it open under you
-@160,2 should_wander=false blast_radius=128.0
+; SP3 demolition: a one-way drop into a pit with a cracked floor; the Assassin crosses it to you, lights its fuse and blows it open under you
+@160,2 should_wander=false blast_radius=128.0 fuse_time=0.5
 ; fast route: run into the spring before the pit, it throws you up to the spider shelf
 @183,15 launch_speed=700.0
 @199,9 mode=1 period=3.0 phase=0.0 max_travel=80.0

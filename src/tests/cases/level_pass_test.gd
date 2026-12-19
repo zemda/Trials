@@ -100,6 +100,46 @@ func stop(frames := 1) -> void:
 	await physics_frames(frames)
 
 
+## Holds toward target_x and brakes with the weak air control so the jump comes down on it; cut releases the jump after that many ticks for a lower arc.
+func steer_to(target_x: float) -> void:
+	var dx := (target_x - cell().x) * T
+	var vx := player().velocity.x
+	var braking := vx * absf(vx) / (2.0 * 300.0)
+	hold(1 if dx - braking > 2.0 else (-1 if dx - braking < -2.0 else 0))
+
+
+func hop_to(target_x: float, max_frames := 160, cut := -1) -> bool:
+	await jump()
+	for i in max_frames:
+		if i == cut:
+			release("move_up")
+		steer_to(target_x)
+		await physics_frames(1)
+		if player().velocity.y > 0.0:
+			release("move_up")
+		if deaths > 0:
+			return false
+		if i > 3 and player().is_on_floor():
+			hold(0)
+			return true
+	return false
+
+
+## Walks to from_x, runs toward the target and jumps at jump_x.
+func hop(from_x: float, jump_x: float, target_x: float, cut := -1) -> bool:
+	var direction := 1 if target_x > jump_x else -1
+	if absf(cell().x - from_x) > 0.15:
+		hold(1 if from_x > cell().x else -1)
+		await until(func() -> bool: return absf(cell().x - from_x) < 0.15, 90)
+		await stop(4)
+	await run_to(jump_x, direction, 90)
+	return await hop_to(target_x, 160, cut)
+
+
+func seconds_since(tick: int) -> float:
+	return (Engine.get_physics_frames() - tick) / float(Engine.physics_ticks_per_second)
+
+
 func landed_on(row: float, min_x := -INF, max_x := INF) -> bool:
 	return player().is_on_floor() and absf(cell().y - row) < 0.25 and cell().x >= min_x and cell().x <= max_x
 

@@ -381,16 +381,29 @@ func _play_demolition() -> bool:
 	await _stop()
 	if not await _until(func() -> bool: return _blocks_left(floor_blocks) < floor_blocks.size(), 600):
 		return check(false, "demolition: the Assassin blows the floor open %s" % _where())
-	var hole_x := []
-	for cell: Vector2i in floor_blocks:
-		if cell.y == 3 and _blocks_left([cell]) == 0:
-			hole_x.append(cell.x + 0.5)
-	var centre: float = (hole_x.min() + hole_x.max()) / 2.0
+	return check(await _fall_through_the_hole(), "demolition: fall through the hole into the gallery %s" % _where())
+
+
+func _pit_assassin() -> Assasin:
+	for enemy in level.get_node("Enemies").get_children():
+		if enemy is Assasin and enemy.global_position.x > 149.0 * T and enemy.global_position.x < 163.0 * T:
+			return enemy
+	return null
+
+
+## Walks toward the middle of the hole whenever the player stands, until the gallery floor below.
+func _fall_through_the_hole(max_frames := 400) -> bool:
+	var holes := _demolition_holes(4)
+	if holes.is_empty():
+		holes = _demolition_holes(3)
+	if holes.is_empty():
+		return false
+	var centre: float = (holes.min() + holes.max() + 1) / 2.0
 	var steer := func() -> bool:
 		if player().is_on_floor() and not player()._is_in_knockback:
 			_hold(1 if _cell().x < centre - 0.3 else (-1 if _cell().x > centre + 0.3 else 0))
 		return _landed_on(16, 149.0, 164.0)
-	return check(await _until(steer, 400), "demolition: fall through the hole into the gallery %s" % _where())
+	return await _until(steer, max_frames)
 
 
 func _crusher_near(cell: Vector2) -> Crusher:
@@ -862,31 +875,36 @@ func _demolition_holes(row: int) -> Array:
 	return holes
 
 
-func _demolition_from(spot: float, jump_in := false) -> void:
+## Waits at the edge until the Assassin has crossed the cracked floor below.
+func _wait_for_the_assassin_below() -> bool:
+	if not await _run_to(149.3, 1, 300):
+		return false
+	await _stop()
+	return await _until(func() -> bool: return _pit_assassin() != null and _pit_assassin().global_position.x < 151.5 * T, 300)
+
+
+func _demolition_from(spot: float) -> void:
 	await _begin()
 	await _respawn_at(2)
-	if jump_in:
+	if spot > 158.0:
 		await _run_and_jump_at(149.4, 1, 300)
 	else:
-		await _run_to(149.5, 1, 300)
+		check(await _wait_for_the_assassin_below(), "the Assassin crosses the cracked floor to the edge %s" % _where())
+		await _hop_to(maxf(spot, 150.9))
 	check(await _until_landed(3, 150.0, 162.0, 120), "drops onto the cracked floor %s" % _where())
-	if not jump_in:
-		await _run_to(spot, 1 if spot > _cell().x else -1, 120)
 	await _stop()
 	var floor_blocks := _demolition_floor()
-	check(await _until(func() -> bool: return _blocks_left(floor_blocks) < floor_blocks.size(), 600), "the Assassin blows the floor open (player at %s)" % _where())
+	var blast_x := [0.0]
+	var opened := func() -> bool:
+		if _pit_assassin() != null:
+			blast_x[0] = _pit_assassin().global_position.x / T
+		return _blocks_left(floor_blocks) < floor_blocks.size()
+	check(await _until(opened, 600), "the Assassin blows the floor open (player at %s)" % _where())
+	check(absf(blast_x[0] - spot) < 2.5, "the blast is where the player stands (at %.1f, player went to %.1f)" % [blast_x[0], spot])
 	var top := _demolition_holes(3)
 	var bottom := _demolition_holes(4)
 	check(top.size() >= 4 and bottom.size() >= 2, "the hole is wide enough to fall through (rows 3/4: %s / %s)" % [top, bottom])
-	if bottom.is_empty():
-		await _finish()
-		return
-	var centre: float = (bottom.min() + bottom.max() + 1) / 2.0
-	var steer := func() -> bool:
-		if player().is_on_floor() and not player()._is_in_knockback:
-			_hold(1 if _cell().x < centre - 0.3 else (-1 if _cell().x > centre + 0.3 else 0))
-		return _landed_on(16, 149.0, 164.0)
-	check(await _until(steer, 400), "falls through into the gallery %s" % _where())
+	check(await _fall_through_the_hole(), "falls through into the gallery %s" % _where())
 	check(deaths == 0, "nobody dies in the demolition (%d)" % deaths)
 	await _finish()
 
@@ -900,7 +918,44 @@ func test_demolition_opens_from_the_middle() -> void:
 
 
 func test_demolition_opens_from_the_ledge() -> void:
-	await _demolition_from(161.3, true)
+	await _demolition_from(161.3)
+
+
+func test_demolition_a_hop_at_the_blast_throws_you_out_and_back_down() -> void:
+	await _begin()
+	await _respawn_at(2)
+	await _run_and_jump_at(149.4, 1, 300)
+	var floor_blocks := _demolition_floor()
+	var highest := 99.0
+	var thrown := false
+	for i in 600:
+		await physics_frames(1)
+		highest = minf(highest, _cell().y)
+		thrown = _blocks_left(floor_blocks) < floor_blocks.size() and not player()._is_in_knockback and player().velocity.y > 0.0
+		if thrown or deaths > 0:
+			break
+	release("move_up")
+	check(thrown, "the Assassin blows the floor open while the player keeps hopping %s" % _where())
+	check(highest < -3.0, "staging: the blast throws the hopping player above the rim of the pit (highest row %.2f)" % highest)
+	check(await _fall_through_the_hole(), "walks back over the hole and falls into the gallery %s" % _where())
+	check(deaths == 0, "nobody dies (%d)" % deaths)
+	await _finish()
+
+
+func test_demolition_the_rims_above_the_pit_lead_back_down() -> void:
+	await _begin()
+	await _respawn_at(2)
+	check(await _play_demolition(), "the demolition is played through %s" % _where())
+	for spot: Vector2 in [Vector2(164.5, -3.0), Vector2(171.5, -8.0)]:
+		_hold(0)
+		for i in 6:
+			player().teleport(Vector2(spot.x * T, spot.y * T - 3.0))
+			player().velocity = Vector2.ZERO
+			await physics_frames(1)
+		check(await _until_landed(spot.y, spot.x - 1.0, spot.x + 1.0, 60), "stands on the rim at %s" % spot)
+		check(await _fall_through_the_hole(), "from the rim at %s back down through the hole %s" % [spot, _where()])
+	check(deaths == 0, "nobody dies (%d)" % deaths)
+	await _finish()
 
 
 func test_demolition_the_assassin_cannot_leave_the_pit() -> void:

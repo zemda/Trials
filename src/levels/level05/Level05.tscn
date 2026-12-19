@@ -146,6 +146,7 @@ lethal = true
 position = Vector2(2568, 40)
 should_wander = false
 blast_radius = 128.0
+fuse_time = 0.5
 
 [node name="Spikes" type="Node" parent="." unique_id=1641662412]
 

@@ -85,3 +85,60 @@ func test_the_first_checkpoint_still_works() -> void:
 	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 60)
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
+
+
+const LUCKY_PLATFORM_ROW := -134
+
+
+## Sends the player through the lucky third teleport moving at the given velocity; true once it stands again.
+func _arrive_lucky(velocity: Vector2) -> bool:
+	var teleport := _teleport("TeleportArea3")
+	teleport.correct_chance = 1.0
+	for i in 600:
+		if not teleport._is_teleporting:
+			break
+		await physics_frames(1)
+	teleport._teleport_cooldown_timer = 0.0
+	await release_inputs()
+	player().teleport(teleport.global_position + Vector2(-20.0, 0.0))
+	player().velocity = velocity
+	for i in 400:
+		await physics_frames(1)
+		if player().global_position.distance_to(teleport.global_position) < 200.0:
+			player().velocity.x = velocity.x
+		if deaths > 0:
+			return false
+		if player().is_on_floor() and player().global_position.distance_to(teleport.global_position) > 400.0:
+			return true
+	return false
+
+
+func _arm_the_exit() -> Array:
+	var exit: Area2D = level.get_node("LevelDoneArea")
+	for connection in exit.body_entered.get_connections():
+		exit.body_entered.disconnect(connection.callable)
+	var reached := [false]
+	exit.body_entered.connect(func(body: Node2D) -> void: reached[0] = reached[0] or body == player())
+	return reached
+
+
+func test_the_lucky_third_teleport_lands_on_its_platform_at_any_arrival_speed() -> void:
+	await begin(LEVEL)
+	for velocity: Vector2 in [Vector2(0, 0), Vector2(60, 0), Vector2(120, 0), Vector2(180, 0), Vector2(220, 0),
+			Vector2(120, -200), Vector2(200, -200)]:
+		var stood: bool = await _arrive_lucky(velocity)
+		check(stood and landed_on(LUCKY_PLATFORM_ROW, 236.5, 243.5), "arriving at %s lands on the platform under the exit %s" % [velocity, where()])
+		if deaths > 0:
+			await wait_alive()
+			deaths = 0
+	await finish()
+
+
+func test_the_exit_is_one_jump_from_the_lucky_platform() -> void:
+	await begin(LEVEL)
+	var reached := _arm_the_exit()
+	check(await _arrive_lucky(Vector2.ZERO), "the lucky third teleport lands %s" % where())
+	await stop(10)
+	check(await run_and_jump_at(240.5, 1, 120), "jump from the platform %s" % where())
+	check(await until(func() -> bool: return reached[0], 120), "the jump reaches the exit %s" % where())
+	await finish()
