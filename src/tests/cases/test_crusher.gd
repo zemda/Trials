@@ -170,7 +170,7 @@ func test_a_rotated_crusher_slams_sideways() -> void:
 	crusher.rotation_degrees = 90.0
 	_park_player()
 	await step_until(func() -> bool: return crusher.state == Crusher.State.REST, 300)
-	var x := crusher._body.global_position.x - ORIGIN.x
+	var x := crusher.body.global_position.x - ORIGIN.x
 	check_near(x, -84.0, 1.0, "it stopped against the wall on its left (x %.2f)" % x)
 	await arena_end()
 

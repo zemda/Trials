@@ -18,7 +18,7 @@ func test_it_waits_out_the_warning_before_falling() -> void:
 	var warn_ticks := int(round(rock.warn_time * 60.0))
 	await step(warn_ticks - 8)
 	check(rock.state == Stalactite.State.WARNING, "still warning just before the end")
-	check_near(rock._body.position.y, 0.0, 0.001, "it has not moved yet")
+	check_near(rock.body.position.y, 0.0, 0.001, "it has not moved yet")
 	await step(12)
 	check(rock.state == Stalactite.State.FALLING or deaths > 0, "it lets go after the warning")
 	await arena_end()
@@ -93,7 +93,7 @@ func test_it_shatters_into_debris_on_the_floor() -> void:
 	await step_until(func() -> bool: return rock.state == Stalactite.State.BROKEN, 150)
 	await step(2)
 	check(get_tree().get_nodes_in_group("debris").size() > before, "debris was spawned")
-	check(not rock._sprite.visible, "the stalactite itself is gone")
+	check(not rock.sprite.visible, "the stalactite itself is gone")
 	await arena_end()
 
 
@@ -117,8 +117,8 @@ func test_it_hangs_again_after_the_player_dies() -> void:
 	await wait_for_respawn()
 	await place_player(Vector2(180.0, 150.0))
 	check(rock.state == Stalactite.State.HANGING, "hanging again (state %d)" % rock.state)
-	check_near(rock._body.position.y, 0.0, 0.001, "back at the ceiling")
-	check(rock._sprite.visible, "visible again")
+	check_near(rock.body.position.y, 0.0, 0.001, "back at the ceiling")
+	check(rock.sprite.visible, "visible again")
 	await arena_end()
 
 
@@ -133,14 +133,13 @@ func test_it_stays_broken_without_regrow_and_regrows_with_it() -> void:
 	await step(240)
 	check(rock.state == Stalactite.State.BROKEN, "with regrow_time 0 it stays broken")
 	rock.regrow_time = 1.0
-	rock._state_tick = 0
 	var states := {}
 	for i in 120:
 		await step(1)
 		states[rock.state] = true
 	check(states.has(Stalactite.State.GROWING), "it grows back")
 	check(rock.state == Stalactite.State.HANGING, "and hangs again")
-	check(rock._sprite.visible, "visible")
+	check(rock.sprite.visible, "visible")
 	await arena_end()
 
 

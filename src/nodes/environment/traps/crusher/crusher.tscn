@@ -1,10 +1,37 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/crusher.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="2_hazard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/crusher_body.svg" id="3_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/crusher_face.svg" id="4_face"]
+[ext_resource type="Script" path="res://nodes/environment/traps/trap_fsm.gd" id="5_fsm"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_idle.gd" id="6_idle"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_warn.gd" id="7_warn"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_slam.gd" id="8_slam"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_rest.gd" id="9_rest"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_return.gd" id="10_return"]
 
 [node name="Crusher" type="Node2D"]
 script = ExtResource("1_script")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("5_fsm")
+default_state_path = NodePath("state_idle")
+
+[node name="state_idle" type="Node" parent="FSM"]
+script = ExtResource("6_idle")
+
+[node name="state_warn" type="Node" parent="FSM"]
+script = ExtResource("7_warn")
+
+[node name="state_slam" type="Node" parent="FSM"]
+script = ExtResource("8_slam")
+
+[node name="state_rest" type="Node" parent="FSM"]
+script = ExtResource("9_rest")
+
+[node name="state_return" type="Node" parent="FSM"]
+script = ExtResource("10_return")
 
 [node name="Body" type="AnimatableBody2D" parent="."]
 collision_layer = 1
@@ -14,6 +41,18 @@ sync_to_physics = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
 
 [node name="Art" type="Node2D" parent="Body"]
+
+[node name="Shell" type="NinePatchRect" parent="Body/Art"]
+texture = ExtResource("3_body")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Teeth" type="TextureRect" parent="Body/Art"]
+texture = ExtResource("4_face")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Face" parent="Body" instance=ExtResource("2_hazard")]
 

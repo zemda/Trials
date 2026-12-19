@@ -240,7 +240,7 @@ func test_a_gate_changes_the_speed_once_and_a_death_restores_it() -> void:
 	check_near(rate, 10.0, 0.1, "the gate sets the speed")
 	player().die()
 	await _wait_alive()
-	check_near(tide._speed, 40.0, 0.0001, "a death restores the speed")
+	check_near(tide.current_speed, 40.0, 0.0001, "a death restores the speed")
 
 	gate.mode = TideGate.Mode.PAUSE
 	gate.value = 2.0
@@ -260,3 +260,24 @@ func test_a_freed_gate_leaves_nothing_connected_to_the_player() -> void:
 	check(player().player_death.get_connections().size() == before + 1, "the gate listens for deaths")
 	gate.free()
 	check(player().player_death.get_connections().size() == before, "a freed gate stops listening")
+
+
+func test_a_freed_tide_leaves_nothing_connected_to_the_player() -> void:
+	var level: Node = await load_level(LEVEL)
+	var before := player().player_death.get_connections().size()
+	var tide := await _tide(level, LEDGE.y + 300.0)
+	check(player().player_death.get_connections().size() == before + 1, "the tide listens for deaths")
+	tide.free()
+	check(player().player_death.get_connections().size() == before, "freeing the tide disconnects it")
+
+
+func test_a_tide_freed_before_its_level_is_ready_does_not_start() -> void:
+	var level: Node = await load_level(LEVEL)
+	var before := player().player_death.get_connections().size()
+	var fresh := Node2D.new()
+	var tide: Tide = load("res://nodes/environment/hazards/tide/Tide.tscn").instantiate()
+	fresh.add_child(tide)
+	level.add_child(fresh)
+	fresh.free()
+	await physics_frames(2)
+	check(player().player_death.get_connections().size() == before, "a tide freed while waiting never connects")

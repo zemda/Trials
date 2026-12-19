@@ -9,7 +9,6 @@ const SPENT := Color(0.32, 0.32, 0.4)
 const FILL_TOP := -32.0
 
 @export var mode: Mode = Mode.SET_SPEED
-## New speed in px/s, or seconds of pause.
 @export var value: float = 20.0
 @export var size: Vector2 = Vector2(32, 64)
 
@@ -47,6 +46,10 @@ func _rearm() -> void:
 	_used = false
 	_drain = 0.0
 	_flash = 0.0
+
+
+func is_used() -> bool:
+	return _used
 
 
 func _on_body_entered(body: Node2D) -> void:

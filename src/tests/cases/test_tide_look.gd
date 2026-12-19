@@ -105,7 +105,7 @@ func test_the_water_is_drawn_only_in_open_cells() -> void:
 	check(solid > 500, "and the shaft walls are in it (%d solid cells)" % solid)
 	var started := Time.get_ticks_usec()
 	for i in 3:
-		tide._build_mask()
+		TideMask.bake(level, _material(tide))
 	var msec := (Time.get_ticks_usec() - started) / 3000.0
 	metric("tide_mask_build_ms", snappedf(msec, 0.01))
 	check(msec < MASK_LIMIT_MSEC, "building Level 5's mask stays cheap (%.1f ms)" % msec)
@@ -119,15 +119,15 @@ func test_the_crest_warns_pauses_and_surges() -> void:
 	var tide := await _tide(level, feet + 420.0, {"start_on_ready": true, "speed": 120.0, "stop_height": feet + 20.0})
 	await physics_frames(20)
 	check(tide.surface_y() - feet > 300.0, "the surface starts far below")
-	check(tide._alert < 0.05, "far below, the crest is quiet (%.2f)" % tide._alert)
-	check(tide._calm < 0.05, "and it is not held while rising (%.2f)" % tide._calm)
+	check(tide.visual.alert < 0.05, "far below, the crest is quiet (%.2f)" % tide.visual.alert)
+	check(tide.visual.calm < 0.05, "and it is not held while rising (%.2f)" % tide.visual.calm)
 	for tick in 300:
 		await get_tree().physics_frame
 		if tide.surface_y() - feet < 40.0:
 			break
-	check(tide._alert > 0.6, "close under the feet, the crest churns (%.2f at %.0f px)" % [tide._alert, tide.surface_y() - feet])
+	check(tide.visual.alert > 0.6, "close under the feet, the crest churns (%.2f at %.0f px)" % [tide.visual.alert, tide.surface_y() - feet])
 	await _seconds(0.6)
-	check(tide._calm > 0.9, "resting at its stop line, the crest is held (%.2f)" % tide._calm)
+	check(tide.visual.calm > 0.9, "resting at its stop line, the crest is held (%.2f)" % tide.visual.calm)
 	check(not player().is_dead, "and the player is still alive")
 	tide.queue_free()
 	await physics_frames(2)
@@ -135,15 +135,15 @@ func test_the_crest_warns_pauses_and_surges() -> void:
 	var paused := await _tide(level, feet + 300.0, {"start_on_ready": true, "speed": 40.0})
 	paused.pause_for(1.0)
 	await _seconds(0.5)
-	check(paused._calm > 0.9, "a pause holds the crest (%.2f)" % paused._calm)
-	check(float(_material(paused).get_shader_parameter("crest_frame")) == float(Tide.CHURN_FRAMES), "with the calm crest frame")
+	check(paused.visual.calm > 0.9, "a pause holds the crest (%.2f)" % paused.visual.calm)
+	check(float(_material(paused).get_shader_parameter("crest_frame")) == float(TideVisual.CHURN_FRAMES), "with the calm crest frame")
 	var surged := 0.0
 	for tick in 60:
 		await get_tree().physics_frame
-		surged = maxf(surged, paused._surge)
+		surged = maxf(surged, paused.visual.surge)
 	check(surged > 0.8, "the restart surges (%.2f)" % surged)
 	await _seconds(1.0)
-	check(paused._calm < 0.05 and paused._surge < 0.05, "then the crest churns again (calm %.2f, surge %.2f)" % [paused._calm, paused._surge])
+	check(paused.visual.calm < 0.05 and paused.visual.surge < 0.05, "then the crest churns again (calm %.2f, surge %.2f)" % [paused.visual.calm, paused.visual.surge])
 
 
 func test_a_catch_splashes_and_leaves_nothing_behind() -> void:
@@ -162,11 +162,11 @@ func test_a_catch_splashes_and_leaves_nothing_behind() -> void:
 			break
 	check(died[0], "the tide catches the player")
 	await get_tree().process_frame
-	check(tide._catch_time >= 0.0, "a catch starts the splash")
-	check(absf(tide._catch_at.y + Tide.CATCH_TEXTURE.get_height() - 1.0 - floorf(feet)) <= 1.0, "the splash stands on the caught feet (%.1f vs %.1f)" % [tide._catch_at.y, feet])
+	check(tide.visual.catch_time >= 0.0, "a catch starts the splash")
+	check(absf(tide.visual.catch_sprite.global_position.y + tide.visual.catch_sprite.texture.get_height() - 1.0 - floorf(feet)) <= 1.0, "the splash stands on the caught feet (%.1f vs %.1f)" % [tide.visual.catch_sprite.global_position.y, feet])
 	await _wait_alive()
 	await _seconds(1.5)
-	check(tide._catch_time < 0.0, "the splash has finished")
+	check(tide.visual.catch_time < 0.0, "the splash has finished")
 	check(get_tree().get_node_count() == nodes, "no nodes are left behind (%d vs %d)" % [get_tree().get_node_count(), nodes])
 	check(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT) == orphans, "and no orphans")
 	await load_level(LEVEL)
@@ -191,7 +191,7 @@ func test_a_gate_shows_armed_draining_and_spent() -> void:
 	await _to_ledge()
 	player().global_position = gate.global_position + Vector2(0.0, 31.0)
 	await physics_frames(3)
-	check(gate._used and tide._pause_left > 0.0, "walking through the gate pauses the tide")
+	check(gate.is_used() and tide.pause_left > 0.0, "walking through the gate pauses the tide")
 	await _seconds(0.5)
 	var half := int(fill.region_rect.size.y)
 	check(half > full * 0.3 and half < full * 0.7, "the gauge drains with the pause (%d of %d)" % [half, full])
@@ -210,27 +210,23 @@ func test_drawing_costs_little_per_frame() -> void:
 	await physics_frames(5)
 	var started := Time.get_ticks_usec()
 	for i in 300:
-		tide._process(1.0 / 60.0)
+		tide.visual.advance(1.0 / 60.0)
 	var usec := (Time.get_ticks_usec() - started) / 300.0
 	metric("tide_visual_update_usec", snappedf(usec, 0.1))
 	check(usec < FRAME_LIMIT_USEC, "updating the water's look each frame is cheap (%.1f us)" % usec)
 
 
 func _look_after(tide: Tide, rate: int, seconds: float) -> Dictionary:
-	for field in ["_clock", "_crest_frame", "_splash_frame", "_alert", "_calm", "_surge"]:
-		tide.set(field, 0.0)
-	tide._scroll = Vector3.ZERO
-	tide._bubbles = Vector2.ZERO
-	tide._held = false
+	tide.visual.reset()
 	for frame in roundi(seconds * rate):
-		tide._process(1.0 / rate)
+		tide.visual.advance(1.0 / rate)
 	var material := _material(tide)
 	return {
 		"scroll": material.get_shader_parameter("scroll"),
 		"rise": material.get_shader_parameter("rise"),
 		"crest_frame": material.get_shader_parameter("crest_frame"),
-		"alert": tide._alert,
-		"calm": tide._calm,
+		"alert": tide.visual.alert,
+		"calm": tide.visual.calm,
 	}
 
 
@@ -240,7 +236,7 @@ func test_the_water_moves_the_same_at_every_refresh_rate() -> void:
 	await _to_ledge()
 	var feet := player().global_position.y
 	var tide := await _tide(level, feet + 90.0, {"start_on_ready": true, "speed": 0.001})
-	tide.set_process(false)
+	tide.visual.set_process(false)
 	var reference := _look_after(tide, 60, 2.5)
 	for rate in [120, 144, 240]:
 		var look := _look_after(tide, rate, 2.5)

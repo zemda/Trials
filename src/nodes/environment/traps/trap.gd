@@ -18,12 +18,16 @@ var _player: Player = null
 var _lethal: bool = false
 var _hazards: Array[Area2D] = []
 
+@onready var fsm: TrapFSM = get_node_or_null("FSM")
+
 
 func _ready() -> void:
 	_player = GameManager.get_player()
 	_player.player_death.connect(_on_player_death)
 	_collect_hazards(self)
 	_setup()
+	if fsm != null:
+		fsm.host = self
 	_apply_pose()
 	if not active:
 		_on_active_changed()
@@ -61,8 +65,16 @@ func tick_count() -> int:
 	return _tick
 
 
+func state_ticks() -> int:
+	return _state().ticks
+
+
 func seek_tick(value: int) -> void:
 	_tick = value
+
+
+func _state() -> TrapState:
+	return fsm.current_state as TrapState
 
 
 func _setup() -> void:
@@ -70,7 +82,8 @@ func _setup() -> void:
 
 
 func _step() -> void:
-	pass
+	if fsm != null:
+		fsm.tick(get_physics_process_delta_time())
 
 
 func _apply_pose() -> void:
@@ -78,7 +91,8 @@ func _apply_pose() -> void:
 
 
 func _reset_state() -> void:
-	pass
+	if fsm != null:
+		fsm.change_state_to_default()
 
 
 func _is_lethal() -> bool:
