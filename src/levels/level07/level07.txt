@@ -1,6 +1,6 @@
 ; Level 07 "Works". Built with tests/tools/level_builder.gd from this file.
 name: Level 07
-next: final
+next: res://levels/level08/Level08.tscn
 origin: 0,-8
 background.scenery: 1
 background.zone_scenery: 0

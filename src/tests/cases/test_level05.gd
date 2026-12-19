@@ -1031,9 +1031,9 @@ func test_structure() -> void:
 	await _begin()
 	check(level is LevelManager, "the root is a LevelManager")
 	check(level.level_name == "Level 05", "level name (got '%s')" % level.level_name)
-	check(level.next_level_path == "", "Level 5 is the last level")
+	check(level.next_level_path == "res://levels/level06/Level06.tscn", "Level 5 leads to %s" % level.next_level_path)
 	var exit: Node = level.get_node_or_null("LevelDoneArea")
-	check(exit != null and exit.is_final_level, "has an exit marked final")
+	check(exit != null and not exit.is_final_level, "its exit leads on")
 	check(level.get_node("Checkpoints").get_child_count() == CHECKPOINT_CELLS.size(), "%d checkpoints" % CHECKPOINT_CELLS.size())
 	for i in CHECKPOINT_CELLS.size():
 		check(_checkpoints()[i].global_position.distance_to(CHECKPOINT_CELLS[i] * T) < 12.0, "checkpoint %d is where the route expects it" % (i + 1))

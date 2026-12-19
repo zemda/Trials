@@ -25,6 +25,7 @@ camera_limit_right = 4000.0
 camera_limit_top = -128.0
 camera_limit_bottom = 960.0
 level_name = "Level 07"
+next_level_path = "res://levels/level08/Level08.tscn"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 1160.0
 
@@ -344,7 +345,6 @@ tag = "climb"
 
 [node name="LevelDoneArea" parent="." unique_id=993677386 instance=ExtResource("17_vl3rs")]
 position = Vector2(3400, 120)
-is_final_level = true
 scale_factor = 0.3
 
 [node name="EchoShrine" parent="." unique_id=976739927 instance=ExtResource("18_fxmce")]

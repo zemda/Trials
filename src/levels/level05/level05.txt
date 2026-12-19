@@ -1,6 +1,6 @@
 ; Level 05 "Breach". Built with tests/tools/level_builder.gd from this file.
 name: Level 05
-next: final
+next: res://levels/level06/Level06.tscn
 origin: -2,-135
 background.shader_choice: 1
 background.scale_factor: 600.0

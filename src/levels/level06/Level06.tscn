@@ -23,6 +23,7 @@ camera_limit_right = 864.0
 camera_limit_top = -3872.0
 camera_limit_bottom = 64.0
 level_name = "Level 06"
+next_level_path = "res://levels/level07/Level07.tscn"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 264.0
 
@@ -413,7 +414,6 @@ off_time = 2.6
 
 [node name="LevelDoneArea" parent="." unique_id=1099979319 instance=ExtResource("16_cf6cx")]
 position = Vector2(776, -3576)
-is_final_level = true
 scale_factor = 0.3
 
 [node name="WindZone2" parent="." unique_id=1355112080 instance=ExtResource("15_5muam")]

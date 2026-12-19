@@ -32,6 +32,7 @@ camera_limit_right = 7312.0
 camera_limit_top = -2160.0
 camera_limit_bottom = 496.0
 level_name = "Level 05"
+next_level_path = "res://levels/level06/Level06.tscn"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 696.0
 
@@ -631,7 +632,6 @@ size = Vector2(32, 80)
 
 [node name="LevelDoneArea" parent="." unique_id=853904360 instance=ExtResource("23_xk226")]
 position = Vector2(7208, -1624)
-is_final_level = true
 scale_factor = 0.3
 
 [node name="Tide" parent="." unique_id=456780242 instance=ExtResource("24_40ujp")]

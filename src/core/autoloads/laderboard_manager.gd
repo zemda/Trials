@@ -33,6 +33,9 @@ func _ensure_all_leaderboards_exist() -> void:
 	_create_leaderboard_if_not_exists(LEVEL_TIME_LEADERBOARD_PREFIX + "Level03")
 	_create_leaderboard_if_not_exists(LEVEL_TIME_LEADERBOARD_PREFIX + "Level04")
 	_create_leaderboard_if_not_exists(LEVEL_TIME_LEADERBOARD_PREFIX + "Level05")
+	_create_leaderboard_if_not_exists(LEVEL_TIME_LEADERBOARD_PREFIX + "Level06")
+	_create_leaderboard_if_not_exists(LEVEL_TIME_LEADERBOARD_PREFIX + "Level07")
+	_create_leaderboard_if_not_exists(LEVEL_TIME_LEADERBOARD_PREFIX + "Level08")
 
 
 func _create_leaderboard_if_not_exists(leaderboard_name: String) -> void:
@@ -115,6 +118,21 @@ func get_all_leaderboards() -> Array:
 	leaderboards.append({
 		"name": "Level05",
 		"id": LEVEL_TIME_LEADERBOARD_PREFIX + "Level05"
+	})
+	
+	leaderboards.append({
+		"name": "Level06",
+		"id": LEVEL_TIME_LEADERBOARD_PREFIX + "Level06"
+	})
+	
+	leaderboards.append({
+		"name": "Level07",
+		"id": LEVEL_TIME_LEADERBOARD_PREFIX + "Level07"
+	})
+	
+	leaderboards.append({
+		"name": "Level08",
+		"id": LEVEL_TIME_LEADERBOARD_PREFIX + "Level08"
 	})
 	
 	return leaderboards

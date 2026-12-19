@@ -925,7 +925,7 @@ func test_structure() -> void:
 	await _begin()
 	check(level is LevelManager, "the root is a LevelManager")
 	check(level.level_name == "Level 08", "level name (got '%s')" % level.level_name)
-	check(level.next_level_path == "", "Level 8 ends the game until the levels are chained")
+	check(level.next_level_path == "", "Level 8 is the last level")
 	var exit: Node = level.get_node_or_null("LevelDoneArea")
 	check(exit != null and exit.is_final_level, "has an exit marked final")
 	check(exit.global_position.distance_to(EXIT_CELL * T) < 24.0, "the exit stands on the last platform")
