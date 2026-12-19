@@ -156,3 +156,50 @@ func test_a_player_who_lets_go_on_the_spring_bounces_and_can_still_steer_off() -
 	check(await until(back, 300), "steering left from a bounce still lands on the long platform %s" % where())
 	check(deaths == 0, "nobody dies (%d)" % deaths)
 	await finish()
+
+
+func _spider() -> Spider:
+	for node in level.get_node("Enemies").get_children():
+		if node is Spider:
+			return node
+	return null
+
+
+func test_the_yoyo_spider_shoves_a_player_who_waits_under_it_down_to_the_ground() -> void:
+	await begin(LEVEL)
+	var spider := _spider()
+	check(spider != null and spider.mode_name() == "yoyo", "a yo-yo spider hangs over the first climb")
+	await _stand(Vector2(61.6, -12))
+	check(await until(func() -> bool: return spider.touches > 0, ticks(5.0)), "the spider comes down on a player who waits on the block under it")
+	check(await until(func() -> bool: return player().is_on_floor() and player().velocity.length() < 1.0 and cell().y > -9.0, ticks(3.0)), "the shove drops the player %s" % where())
+	check(deaths == 0 and cell().x > 50.0 and cell().x < 66.0, "onto the ground at the foot of the climb, alive %s" % where())
+	await die_and_respawn()
+	check(_spider() != null and _spider().touches == 0, "the spider is back, unstartled, after a respawn")
+	await finish()
+
+
+func test_a_hop_timed_to_the_spider_passes_untouched() -> void:
+	await begin(LEVEL)
+	var spider := _spider()
+	await _stand(Vector2(57.2, -9))
+	var top_y := -18.5 * T
+	check(await until(func() -> bool: return spider.body_center.y > top_y + 90.0, ticks(6.0)), "staging: the spider comes down")
+	check(await until(func() -> bool: return spider.body_center.y < top_y + 60.0, ticks(6.0)), "staging: the spider climbs back")
+	check(await hop(57.2, 58.6, 61.6) and landed_on(-12, 60.5, 63.4), "a hop onto the block as the spider climbs %s" % where())
+	check(await hop(61.6, 62.6, 68.8) and player().is_on_floor() and cell().y <= -13.9 and cell().x > 65.5, "and straight on to the tall block %s" % where())
+	check(spider.touches == 0 and deaths == 0, "never touched (%d touches)" % spider.touches)
+	await finish()
+
+
+func test_the_yoyo_spider_never_reaches_the_climb_above_it() -> void:
+	await begin(LEVEL)
+	var spider := _spider()
+	await _stand(Vector2(61.6, -20))
+	await physics_frames(ticks(4.5))
+	check(spider.touches == 0, "a player standing on the block the spider hangs from is never touched")
+	for wait in [0.0, 2.0]:
+		await _stand(Vector2(67.3, -18))
+		await physics_frames(ticks(wait))
+		check(await hop(67.35, 65.65, 61.9) and landed_on(-20, 60.5, 63.4), "the hop from the single block onto it still lands %s" % where())
+	check(spider.touches == 0 and deaths == 0, "never touched (%d touches)" % spider.touches)
+	await finish()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://d1ascia0wibrl"]
+[gd_scene load_steps=17 format=4 uid="uid://d1ascia0wibrl"]
 
 [ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="1_e8mw7"]
 [ext_resource type="PackedScene" uid="uid://bfrn1j42vjp1b" path="res://ui/debug/DebugUI.tscn" id="2_n24nw"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://wigr318n272o" path="res://levels/checkpoint/Checkpoint.tscn" id="12_uxcem"]
 [ext_resource type="PackedScene" uid="uid://njiev7n6mnue" path="res://levels/level_done_area/LevelDoneArea.tscn" id="13_fiyq6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/spring/Spring.tscn" id="14_lp1sp"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/spider/Spider.tscn" id="15_lp1sd"]
 
 [node name="Level01" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("3_2rky8")
@@ -108,6 +109,14 @@ segment_count = 10
 
 [node name="Lurker" parent="Enemies" instance=ExtResource("10_w0r21")]
 position = Vector2(2376, -1083)
+
+[node name="Spider" parent="Enemies" instance=ExtResource("15_lp1sd")]
+position = Vector2(984, -304)
+patrol_distance = 0.0
+thread = "yoyo"
+yoyo_period = 4.0
+yoyo_depth = 100.0
+yoyo_hold = 0.5
 
 [node name="Spikes" type="Node" parent="."]
 

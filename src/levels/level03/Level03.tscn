@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://cvrhcm2nyokga"]
+[gd_scene load_steps=16 format=4 uid="uid://cvrhcm2nyokga"]
 
 [ext_resource type="Script" uid="uid://ds1tb8yarnjfj" path="res://levels/level03/level03.gd" id="1_i8jwu"]
 [ext_resource type="PackedScene" uid="uid://cwadt7p0ll77h" path="res://ui/timer/TimerUI.tscn" id="2_gipkp"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://5rx7v1h7s0wm" path="res://nodes/environment/traps/spikes.tscn" id="15_dgsuc"]
 [ext_resource type="PackedScene" uid="uid://wigr318n272o" path="res://levels/checkpoint/Checkpoint.tscn" id="16_tut4n"]
 [ext_resource type="PackedScene" uid="uid://dhyq7gfu318op" path="res://nodes/environment/world/destructible_platform/DestructiblePlatform.tscn" id="18_ohgjf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="19_lp3rh"]
 
 [node name="Level03" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_i8jwu")
@@ -418,5 +419,11 @@ destruction_time = 2.0
 position = Vector2(2413, -550)
 platform_length = 2
 destruction_time = 2.0
+
+[node name="RailHook" parent="Platforms" instance=ExtResource("19_lp3rh")]
+position = Vector2(2128, -928)
+points = PackedVector2Array(0, 0, 816, 288)
+mode = 1
+speed = 300.0
 
 [editable path="Teleports/TeleportArea"]

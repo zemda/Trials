@@ -7,6 +7,9 @@ const SPRING := Vector2(3144, -352)
 const FLOOR_ROW := -22
 const PLATFORM_ROW := -28
 const CHIMNEY_TOP_ROW := -51
+const RAM_HOME := Vector2(2400, -352)
+const SPIKE_STRIP_LEFT := 171.2
+const SPIKE_STRIP_RIGHT := 187.2
 
 
 func _spring() -> Spring:
@@ -155,4 +158,162 @@ func test_the_first_checkpoint_still_works() -> void:
 	await place(FIRST_CHECKPOINT)
 	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 60)
 	await check_checkpoint_respawn(checkpoint)
+	await finish()
+
+
+func _ram() -> Ram:
+	for node in get_tree().get_nodes_in_group(Ram.GROUP):
+		if not node.is_queued_for_deletion():
+			return node
+	return null
+
+
+func _stand_on_floor(x: float) -> void:
+	await place(Vector2(x * T, FLOOR_ROW * T - 3.0))
+	await until(func() -> bool: return player().is_on_floor(), 60)
+
+
+## A short hop toward it from right in front, as a player who drops down next to it does while it paws.
+func _hop_onto(ram: Ram) -> bool:
+	await between_ticks()
+	press("move_up")
+	hold(1 if ram.global_position.x > player().global_position.x else -1)
+	for tick in 60:
+		await physics_frames(1)
+		if tick == 6:
+			release("move_up")
+		if tick == 10:
+			hold(0)
+		if ram.carries(player()):
+			hold(0)
+			return true
+	hold(0)
+	return false
+
+
+func _settled(ram: Ram) -> bool:
+	return ram.state_name() == &"IDLE" or ram.state_name() == &"RETURN"
+
+
+func _home_facing_right(ram: Ram) -> bool:
+	await _stand_on_floor(147.6)
+	await until(func() -> bool: return ram.hits > 0, 120)
+	await _stand_on_floor(124.0)
+	await until(func() -> bool: return ram.state_name() == &"IDLE" and not ram.away_from_home() and ram.is_on_floor(), 600)
+	return check(ram.facing == 1 and ram.global_position.distance_to(RAM_HOME) < 8.0, "after a charge toward the cactus it walks home and faces the spikes (facing %d at %.1f)" % [ram.facing, ram.global_position.x / T])
+
+
+func test_the_floor_ram_carries_a_rider_who_hops_on_while_it_paws() -> void:
+	await begin(LEVEL)
+	var ram := _ram()
+	check(ram != null and ram.global_position.distance_to(RAM_HOME) < 1.0 and ram.facing == -1 and not ram.lethal, "a harmless ram stands on the floor under the first steps, facing the cactus")
+	await _stand_on_floor(ram.global_position.x / T - (Ram.HALF_WIDTH + 9.0) / T)
+	check(await until(func() -> bool: return ram.state_name() == &"WINDUP", 30), "it paws at a player who lands right in front of it")
+	var start := Engine.get_physics_frames()
+	check(await _hop_onto(ram) and ram.state_name() == &"WINDUP", "a short hop lands on its back before it charges %s" % where())
+	await until(func() -> bool: return ram.is_charging(), 60)
+	var carried := 0
+	var charge_ticks := 0
+	while not _settled(ram) and charge_ticks < 300:
+		await physics_frames(1)
+		charge_ticks += 1
+		carried += 1 if ram.carries(player()) else 0
+	metric("ram_ride_seconds", snappedf(seconds_since(start), 0.01))
+	metric("ram_ride_cells", snappedf(RAM_HOME.x / T - ram.global_position.x / T, 0.01))
+	check(carried >= charge_ticks - 2, "the rider stays on its back for the whole charge (%d of %d ticks)" % [carried, charge_ticks])
+	check(ram.global_position.x / T < 136.0 and ram.global_position.x / T > 124.0, "the ride runs toward the cactus and stops well short of it, under the ropes (%.1f)" % (ram.global_position.x / T))
+	check(ram.hits == 0 and deaths == 0, "the rider is never hit (%d hits, %d deaths)" % [ram.hits, deaths])
+	await finish()
+
+
+func test_the_floor_ram_throws_a_player_who_stays_in_front_toward_the_cactus() -> void:
+	await begin(LEVEL)
+	var ram := _ram()
+	await _stand_on_floor(147.6)
+	check(await until(func() -> bool: return ram.state_name() == &"WINDUP", 30), "it paws at a player in front of it")
+	check(await until(func() -> bool: return ram.hits > 0, 120), "standing still, the charge connects")
+	await physics_frames(2)
+	await until(func() -> bool: return player().is_on_floor(), 240)
+	var scooped := ram.carries(player())
+	check(scooped or cell().x < 140.0, "the throw lands the player at least eight tiles nearer the cactus or on its back %s" % where())
+	check(deaths == 0 and not player().is_dead, "nobody dies (%d)" % deaths)
+	await finish()
+
+
+func test_the_floor_ram_leaves_the_climb_to_the_ropes_alone() -> void:
+	await begin(LEVEL)
+	var ram := _ram()
+	for spot: Vector2 in [Vector2(112.5, -26.0), Vector2(116.0, FLOOR_ROW), Vector2(130.0, FLOOR_ROW), Vector2(143.0, FLOOR_ROW), Vector2(157.5, FLOOR_ROW)]:
+		await place(Vector2(spot.x * T, spot.y * T - 3.0))
+		await until(func() -> bool: return player().is_on_floor(), 60)
+		var calm := true
+		for i in ticks(2.0):
+			await physics_frames(1)
+			calm = calm and ram.state_name() == &"IDLE"
+		check(calm and ram.global_position.distance_to(RAM_HOME) < 1.0, "it never stirs for a player at %s, on the cactus, where rope fallers land or behind it" % spot)
+	check(deaths == 0, "nobody dies (%d)" % deaths)
+	await finish()
+
+
+func test_a_charge_toward_the_spikes_ends_at_their_edge_and_throws_short() -> void:
+	await begin(LEVEL)
+	var ram := _ram()
+	if not await _home_facing_right(ram):
+		await finish()
+		return
+	await _stand_on_floor(ram.global_position.x / T + ram.sight_range / T - 0.2)
+	check(await until(func() -> bool: return ram.state_name() == &"WINDUP", 30), "it paws at a player at the far end of its sight, toward the spikes")
+	await until(func() -> bool: return ram.hits > 0, 120)
+	var farthest := cell().x
+	for i in ticks(3.0):
+		await physics_frames(1)
+		farthest = maxf(farthest, cell().x)
+		if _settled(ram) and player().is_on_floor():
+			break
+	check(farthest < SPIKE_STRIP_LEFT - 1.0 and deaths == 0, "the throw comes down short of the spike strip (farthest %.1f, %d deaths)" % [farthest, deaths])
+	check(ram.global_position.x / T < SPIKE_STRIP_LEFT + 1.0, "the charge ends at the near edge of the spike strip (%.1f)" % (ram.global_position.x / T))
+	await finish()
+
+
+func test_a_rider_cannot_jump_the_spike_strip_off_a_charge() -> void:
+	await begin(LEVEL)
+	var ram := _ram()
+	if not await _home_facing_right(ram):
+		await finish()
+		return
+	for late in [0, 4]:
+		await _stand_on_floor(ram.global_position.x / T + (Ram.HALF_WIDTH + 9.0) / T)
+		await until(func() -> bool: return ram.state_name() == &"WINDUP", 30)
+		check(await _hop_onto(ram), "it boards")
+		await until(func() -> bool: return ram.is_charging(), 60)
+		await until(func() -> bool: return ram.state_name() == &"SKID", 120)
+		await physics_frames(late)
+		await between_ticks()
+		hold(1)
+		press("move_up")
+		var farthest := cell().x
+		for i in ticks(2.0):
+			await physics_frames(1)
+			farthest = maxf(farthest, cell().x)
+			if player().is_dead or (i > 6 and player().is_on_floor()):
+				break
+		await release_inputs()
+		check(farthest < SPIKE_STRIP_RIGHT - 2.0, "a full-speed leap off its back %d ticks into the braking never clears the strip (farthest %.1f)" % [late, farthest])
+		await die_and_respawn()
+		ram = _ram()
+		if not await _home_facing_right(ram):
+			break
+	await finish()
+
+
+func test_a_death_puts_the_floor_ram_back_home() -> void:
+	await begin(LEVEL)
+	var ram := _ram()
+	await _stand_on_floor(147.6)
+	await until(func() -> bool: return ram.is_charging(), 120)
+	await die_and_respawn()
+	var again := _ram()
+	check(again != null and again.global_position.distance_to(RAM_HOME) < 1.0, "the ram is back at its spot (%s)" % (again.global_position / T if again != null else Vector2.INF))
+	check(again != null and again.facing == -1 and again.state_name() == &"IDLE", "facing the cactus and calm")
+	check(again != null and is_equal_approx(again.sight_range, 96.0) and is_equal_approx(again.charge_distance, 280.0) and not again.sees_behind, "with its short sight and short charge")
 	await finish()

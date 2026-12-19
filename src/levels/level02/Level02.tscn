@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://mrwdpiv136xo"]
+[gd_scene load_steps=26 format=4 uid="uid://mrwdpiv136xo"]
 
 [ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="1_482am"]
 [ext_resource type="PackedScene" uid="uid://bfrn1j42vjp1b" path="res://ui/debug/DebugUI.tscn" id="2_8pjc3"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://c8e0sshjlgr22" path="res://levels/teleport_area/TeleportArea.tscn" id="15_b84rr"]
 [ext_resource type="PackedScene" uid="uid://ddwmjl0fmc1x2" path="res://nodes/environment/world/moving_platform/MovingPlatform.tscn" id="18_0d0xr"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/spring/Spring.tscn" id="19_lp2sp"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/ram/Ram.tscn" id="20_lp2rm"]
 
 [sub_resource type="Curve2D" id="Curve2D_bbonq"]
 _data = {
@@ -192,6 +193,13 @@ should_wander = false
 
 [node name="Lurker" parent="Enemies" instance=ExtResource("10_ehm7g")]
 position = Vector2(2500, -763)
+
+[node name="Ram" parent="Enemies" instance=ExtResource("20_lp2rm")]
+position = Vector2(2400, -352)
+start_facing = -1
+sight_range = 96.0
+sees_behind = false
+charge_distance = 280.0
 
 [node name="Spikes" type="Node" parent="."]
 
