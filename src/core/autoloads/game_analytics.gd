@@ -3,96 +3,80 @@ extends Node
 const SAVE_FILE: String = "user://talo_player.cfg"
 const ENCRYPTION_KEY: String = "VeLiCeTaJnE_analytic$ h3sl0, n1k0mu h0 nerik3jte pls..."
 const REPEAT_WINDOW_MSEC: int = 1000
+const SIGN_IN_DELAY: float = 0.5
+const PASSWORD_CHARS: String = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+"
 
 var _last_event: Dictionary = {}
 var _last_event_msec: int = 0
 
 
-func _ready():
-	var init_timer = Timer.new()
-	init_timer.wait_time = 0.5
-	init_timer.one_shot = true
-	init_timer.timeout.connect(_on_init_timer_timeout)
-	add_child(init_timer)
-	init_timer.start()
+func _ready() -> void:
+	if not RunEnv.is_offline():
+		get_tree().create_timer(SIGN_IN_DELAY).timeout.connect(_sign_in)
 
 
-func _on_init_timer_timeout():
-	if RunEnv.is_offline():
+func _sign_in() -> void:
+	var saved := _load_credentials()
+	if saved.is_empty():
+		await _register()
+	else:
+		await log_in(saved.identifier, saved.password)
+
+
+## only a login talo rejects replaces the saved player, a failed request keeps it
+func log_in(identifier: String, password: String) -> void:
+	var result: PlayerAuthAPI.LoginResult = await Talo.player_auth.login(identifier, password)
+	if result == PlayerAuthAPI.LoginResult.OK:
+		_ensure_socket_connected()
+	elif result == PlayerAuthAPI.LoginResult.FAILED and _credentials_rejected():
+		await _register()
+	else:
+		push_error("Talo login failed, keeping the saved player")
+
+
+func _credentials_rejected() -> bool:
+	return Talo.player_auth.last_error.get_code() == TaloAuthError.ErrorCode.INVALID_CREDENTIALS
+
+
+func _register() -> void:
+	var identifier := "anon_" + str(Time.get_unix_time_from_system()) + "_" + str(randi() % 1000000)
+	var password := _random_password(12)
+	if await Talo.player_auth.register(identifier, password) != OK:
+		push_error("Failed to register a Talo player: " + Talo.player_auth.last_error.get_string())
 		return
-
-	var credentials = _load_credentials()
-	
-	if credentials.has("identifier") and credentials.has("password"):
-		_login_player(credentials.identifier, credentials.password)
-	else:
-		_register_new_player()
+	_save_credentials(identifier, password)
+	_ensure_socket_connected()
 
 
-func _register_new_player():
-	var timestamp = Time.get_unix_time_from_system()
-	var random_part = randi() % 1000000
-	var identifier = "anon_" + str(timestamp) + "_" + str(random_part)
-	var password = _generate_random_password(12)
-	
-	var error = await Talo.player_auth.register(identifier, password)
-	
-	if error == OK:
-		print("Talo player registered successfully")
-		_save_credentials(identifier, password)
-		_ensure_socket_connected()
-	else:
-		push_error("Failed to register Talo player: " + str(Talo.player_auth.last_error))
-
-
-func _login_player(identifier: String, password: String):
-	var result = await Talo.player_auth.login(identifier, password)
-	
-	if result == Talo.player_auth.LoginResult.OK:
-		print("Talo player logged in successfully")
-		_ensure_socket_connected()
-	else:
-		push_error("Failed to login Talo player")
-		_register_new_player()
-
-
-func _ensure_socket_connected():
+# talo keeps the socket state private
+func _ensure_socket_connected() -> void:
 	if Talo.socket._socket.get_ready_state() == WebSocketPeer.STATE_CLOSED:
-		print("Opening socket connection for player presence")
 		Talo.socket.open_connection()
 
 
-func _generate_random_password(length: int) -> String:
-	var chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+"
-	var password = ""
-	for i in range(length):
-		password += chars[randi() % chars.length()]
+func _random_password(length: int) -> String:
+	var password := ""
+	for _i in length:
+		password += PASSWORD_CHARS[randi() % PASSWORD_CHARS.length()]
 	return password
 
 
-func _save_credentials(identifier: String, password: String):
-	var config = ConfigFile.new()
+func _save_credentials(identifier: String, password: String) -> void:
+	var config := ConfigFile.new()
 	config.set_value("player", "identifier", identifier)
 	config.set_value("player", "password", password)
-	
 	config.save_encrypted_pass(SAVE_FILE, ENCRYPTION_KEY)
 
 
 func _load_credentials() -> Dictionary:
-	var config = ConfigFile.new()
-	
-	if FileAccess.file_exists(SAVE_FILE):
-		var error = config.load_encrypted_pass(SAVE_FILE, ENCRYPTION_KEY)
-		
-		if error == OK:
-			return {
-				"identifier": config.get_value("player", "identifier", ""),
-				"password": config.get_value("player", "password", "")
-			}
-	
-	return {}
+	var config := ConfigFile.new()
+	if not FileAccess.file_exists(SAVE_FILE) or config.load_encrypted_pass(SAVE_FILE, ENCRYPTION_KEY) != OK:
+		return {}
+	return {
+		"identifier": config.get_value("player", "identifier", ""),
+		"password": config.get_value("player", "password", ""),
+	}
 
-# === TRACKING METHODS === 
 
 func track_level_completed(level_name: String, time_seconds: float) -> void:
 	_track("level_completed", {
@@ -131,10 +115,11 @@ func _track(event: String, props: Dictionary) -> void:
 	Talo.events.track(event, props)
 
 
-## Talo rejects an event that equals another one sent within the same second.
+## talo rejects an event equal to one sent less than a second ago
 func is_repeat(event: String, props: Dictionary, now_msec: int) -> bool:
 	var sent := {"name": event, "props": props}
-	var repeated: bool = sent == _last_event and now_msec - _last_event_msec < REPEAT_WINDOW_MSEC
+	if sent == _last_event and now_msec - _last_event_msec < REPEAT_WINDOW_MSEC:
+		return true
 	_last_event = sent
 	_last_event_msec = now_msec
-	return repeated
+	return false

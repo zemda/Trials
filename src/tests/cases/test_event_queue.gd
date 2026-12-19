@@ -97,6 +97,8 @@ func test_the_same_event_twice_within_a_second_is_tracked_once() -> void:
 	check(not GameAnalytics.is_repeat("level_completed", props, 5040), "another event with the same props is new")
 	GameAnalytics.is_repeat("player_died", props, 6000)
 	check(not GameAnalytics.is_repeat("player_died", props, 7200), "the same event after a second is new")
+	check(GameAnalytics.is_repeat("player_died", props, 7800), "a repeat within the second is dropped")
+	check(not GameAnalytics.is_repeat("player_died", props, 8400), "a second after the one sent, the event is new again")
 
 
 func test_a_death_after_the_finish_does_not_restart_the_level() -> void:

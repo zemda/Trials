@@ -37,8 +37,10 @@ const ANIMALS: PackedStringArray = [
 static func from_id(player_id: String) -> String:
 	var value := _hash(player_id)
 	var adjective := ADJECTIVES[value % ADJECTIVES.size()]
+	@warning_ignore("integer_division")
 	value /= ADJECTIVES.size()
 	var animal := ANIMALS[value % ANIMALS.size()]
+	@warning_ignore("integer_division")
 	value /= ANIMALS.size()
 	return "%s%s%02d" % [adjective, animal, value % 100]
 
