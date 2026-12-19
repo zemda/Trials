@@ -1,7 +1,6 @@
 ; Background gallery: any theme behind the tileset, the theme comes from BACKGROUND_SCENERY,
 ; BACKGROUND_ZONE_SCENERY and BACKGROUND_ZONE_BELOW. Built with tests/tools/build_level.tscn.
 name: Background Gallery
-next: final
 origin: 0,-36
 respawn_height: 400
 

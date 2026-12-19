@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/sunset_coast/sun.svg" id="3_sun"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/sunset_coast/cliffs.svg" id="4_cliffs"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/sunset_coast/sea.svg" id="5_sea"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/sunset_coast/glitter.svg" id="6_glitter"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/sunset_coast/shore.svg" id="7_shore"]
+[ext_resource type="Texture2D" uid="uid://bco6u4ktttglq" path="res://assets/sprites/background/sunset_coast/sun.svg" id="3_sun"]
+[ext_resource type="Texture2D" uid="uid://c4dvnl3kcjtxb" path="res://assets/sprites/background/sunset_coast/cliffs.svg" id="4_cliffs"]
+[ext_resource type="Texture2D" uid="uid://egea7j5xkolb" path="res://assets/sprites/background/sunset_coast/sea.svg" id="5_sea"]
+[ext_resource type="Texture2D" uid="uid://b7jhcd3pp0e0n" path="res://assets/sprites/background/sunset_coast/glitter.svg" id="6_glitter"]
+[ext_resource type="Texture2D" uid="uid://0k7mlcu025xd" path="res://assets/sprites/background/sunset_coast/shore.svg" id="7_shore"]
 
 [sub_resource type="Resource" id="Resource_sun"]
 script = ExtResource("2_layer")

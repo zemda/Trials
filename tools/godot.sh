@@ -29,4 +29,25 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
 mkdir -p "$HOME" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
 
-exec "$GODOT" --audio-driver Dummy --path "$ROOT/src" "$@"
+case " $* " in
+	*" --headless "*) exec "$GODOT" --audio-driver Dummy --path "$ROOT/src" "$@" ;;
+esac
+if [ "$(uname)" != Darwin ] || ! command -v lsappinfo >/dev/null 2>&1; then
+	exec "$GODOT" --audio-driver Dummy --path "$ROOT/src" "$@"
+fi
+
+# a windowed run opens off screen and gives focus back, godot activates itself on launch
+front_pid() { lsappinfo info -only pid "$(lsappinfo front)" | grep -o '[0-9][0-9]*' | head -1; }
+PREV=$(lsappinfo info -only bundlepath "$(lsappinfo front)" | grep -o '/.*\.app' | head -1)
+"$GODOT" --audio-driver Dummy --path "$ROOT/src" --position 6000,4000 "$@" &
+PID=$!
+trap 'kill $PID 2>/dev/null' INT TERM
+i=0
+while [ $i -lt 120 ] && kill -0 $PID 2>/dev/null; do
+	if [ -n "$PREV" ] && [ "$(front_pid)" = "$PID" ]; then
+		open -a "$PREV"
+	fi
+	sleep 0.05
+	i=$((i + 1))
+done
+wait $PID

@@ -43,7 +43,7 @@ func use_walls(outer: BackgroundTheme, inner: BackgroundTheme, zones: Array[Rect
 	_zones = zones
 	var count := int(outer != null) + int(inner != null)
 	while _walls.size() > count:
-		_walls.pop_back().queue_free()
+		_drop(_walls.pop_back())
 		_host.material = sky_material
 	while _walls.size() < count:
 		var walls := WallPainter.new()
@@ -60,7 +60,7 @@ func use_tint(outside: Color, inside: Color) -> void:
 	_tints = PackedColorArray([outside, inside])
 	if outside == Color.WHITE and inside == Color.WHITE:
 		if _tint != null:
-			_tint.queue_free()
+			_drop(_tint)
 			_tint = null
 		return
 	if _tint == null:
@@ -87,7 +87,7 @@ func show(view_center: Vector2, seconds: float) -> void:
 func _use_layers(theme: BackgroundTheme) -> void:
 	if not theme.has_layers():
 		if _layers != null:
-			_layers.queue_free()
+			_drop(_layers)
 			_layers = null
 		return
 	if _layers == null:
@@ -114,6 +114,12 @@ func _fit_walls(rect: Rect2) -> void:
 	var wanted: Material = _walls[top].material if top >= 0 else sky_material
 	if _host.material != wanted:
 		_host.material = wanted
+
+
+# out of the tree at once, so a new painter can take the name
+func _drop(painter: Node) -> void:
+	_host.remove_child(painter)
+	painter.queue_free()
 
 
 func _depth_in_zones(point: Vector2) -> float:

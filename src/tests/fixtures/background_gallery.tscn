@@ -97,5 +97,4 @@ position = Vector2(424, -80)
 
 [node name="LevelDoneArea" parent="." unique_id=326501748 instance=ExtResource("10_x6nml")]
 position = Vector2(1672, -88)
-is_final_level = true
 scale_factor = 0.3

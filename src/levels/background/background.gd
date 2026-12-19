@@ -128,13 +128,13 @@ static var _sky_clock_frame: int = -1
 		_override(&"shooting_star_speed", value)
 
 @export_group("Scenery")
-## What lies behind the level outside the zones. The sky settings above change only the skies.
+## theme behind the level outside the zones, the sky settings above only touch skies
 @export var scenery := Scenery.SKY:
 	set(value):
 		scenery = value
 		_update_scenery()
 
-## What lies behind the level inside the zones. Walls can stand in front of a sky, two skies do not mix.
+## theme inside the zones, walls can open onto a sky but two skies do not mix
 @export var zone_scenery := Scenery.CAVE:
 	set(value):
 		zone_scenery = value
