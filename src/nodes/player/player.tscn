@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://cftmvn5pjp8ac"]
+[gd_scene load_steps=40 format=3 uid="uid://cftmvn5pjp8ac"]
 
 [ext_resource type="Script" uid="uid://em7hrgt21xi1" path="res://nodes/player/player.gd" id="1_8qk58"]
 [ext_resource type="Texture2D" uid="uid://dsqxdfviphsn" path="res://assets/sprites/player/playerT.png" id="2_ekgkp"]
@@ -12,6 +12,16 @@
 [ext_resource type="Script" uid="uid://dvph8ijhe7u05" path="res://nodes/player/states/state_swinging.gd" id="10_bcgbv"]
 [ext_resource type="PackedScene" uid="uid://dmr2mqoiknm8e" path="res://nodes/grappling_hook/GrapplingHook.tscn" id="10_wpntg"]
 [ext_resource type="Script" uid="uid://bgw10w860h865" path="res://nodes/player/states/state_knockback.gd" id="11_eiqky"]
+[ext_resource type="Script" path="res://nodes/player/player_abilities.gd" id="20_abil"]
+[ext_resource type="Script" path="res://nodes/player/states/state_dash.gd" id="21_dash"]
+[ext_resource type="Script" path="res://nodes/player/states/state_glide.gd" id="22_glide"]
+[ext_resource type="Script" path="res://nodes/player/states/state_slam_windup.gd" id="23_windup"]
+[ext_resource type="Script" path="res://nodes/player/states/state_slam.gd" id="24_slam"]
+[ext_resource type="Script" path="res://nodes/player/states/state_slam_land.gd" id="25_land"]
+[ext_resource type="Script" path="res://nodes/player/ability_visuals.gd" id="26_visuals"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_glide.svg" id="27_glide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_slam.svg" id="28_slam"]
+[ext_resource type="PackedScene" path="res://ui/ability_hud/AbilityHud.tscn" id="29_hud"]
 [ext_resource type="AudioStream" uid="uid://c816wcjs7ipo2" path="res://assets/effects_sounds/player/jump_brackeysgamesitch.wav" id="13_j4qgx"]
 [ext_resource type="Script" path="res://nodes/player/player_effects.gd" uid="uid://dvpwuwegtpgh" id="99_fx"]
 [ext_resource type="AudioStream" uid="uid://cd2b00yud1quq" path="res://assets/effects_sounds/player/hurt_brackeysgamesitch.wav" id="14_2xyxk"]
@@ -52,6 +62,22 @@ region = Rect2(0, 0, 24, 20)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_bd10p")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_glide")
+}],
+"loop": true,
+"name": &"glide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_g3yig")
 }],
 "loop": true,
@@ -88,6 +114,14 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_slam")
+}],
+"loop": true,
+"name": &"slam",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qwfek"]
@@ -153,6 +187,9 @@ one_shot = true
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(0, -13)
 
+[node name="Abilities" type="Node" parent="."]
+script = ExtResource("20_abil")
+
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("5_v7uqt")
 default_state_path = NodePath("state_idle")
@@ -174,6 +211,21 @@ script = ExtResource("10_bcgbv")
 
 [node name="state_knockback" type="Node" parent="FSM"]
 script = ExtResource("11_eiqky")
+
+[node name="state_dash" type="Node" parent="FSM"]
+script = ExtResource("21_dash")
+
+[node name="state_glide" type="Node" parent="FSM"]
+script = ExtResource("22_glide")
+
+[node name="state_slam_windup" type="Node" parent="FSM"]
+script = ExtResource("23_windup")
+
+[node name="state_slam" type="Node" parent="FSM"]
+script = ExtResource("24_slam")
+
+[node name="state_slam_land" type="Node" parent="FSM"]
+script = ExtResource("25_land")
 
 [node name="GrapplingHook" parent="." instance=ExtResource("10_wpntg")]
 position = Vector2(0, -13)
@@ -200,5 +252,10 @@ bus = &"SFX"
 
 [node name="PlayerEffects" type="Node2D" parent="."]
 script = ExtResource("99_fx")
+
+[node name="AbilityVisuals" type="Node2D" parent="."]
+script = ExtResource("26_visuals")
+
+[node name="AbilityHud" parent="." instance=ExtResource("29_hud")]
 
 [connection signal="area_entered" from="HazardDetector" to="." method="_on_hazard_detector_area_entered"]

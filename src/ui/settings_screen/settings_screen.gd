@@ -70,6 +70,8 @@ var _action_names: Dictionary = {
 	"jump_off_rope": "Jump off rope",
 	"climb_rope_up": "Climb up rope",
 	"climb_rope_down": "Climb down rope",
+	"dash": "Dash",
+	"slam": "Slam",
 }
 
 func _ready() -> void:
@@ -82,6 +84,7 @@ func _ready() -> void:
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	
 	_setup_resolution_dropdown()
+	AbilityInputs.register()
 	_store_editor_defaults()
 	_initialize_current_settings_from_defaults()
 

@@ -11,6 +11,7 @@ class_name LevelManager
 
 @export var player_start_point: Marker2D
 @export var respawn_height: float = 2000
+@export_flags("Dash", "Glide", "Slam") var abilities: int = 0
 
 var _player: Player
 var _checkpoints: Array = []
@@ -35,6 +36,7 @@ func _ready() -> void:
 	
 	_player = GameManager.get_player()
 	_player.player_death.connect(_on_player_death)
+	_player.abilities.set_all(abilities)
 	
 	_pathfinder_manager = get_node("Pathfinder")
 	if _pathfinder_manager:

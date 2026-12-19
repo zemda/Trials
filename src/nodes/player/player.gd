@@ -4,6 +4,9 @@ class_name Player
 signal player_death
 signal jumped
 
+const WIND_SHELTERED: Array[StringName] = [&"SWINGING", &"GRAPPLING", &"DASH", &"SLAM_WINDUP", &"SLAM", &"SLAM_LAND"]
+const NO_COYOTE: Array[StringName] = [&"GRAPPLING", &"SWINGING", &"DASH", &"SLAM_WINDUP", &"SLAM"]
+
 @export var movement_data: PlayerMovementData
 
 var last_wall_normal := Vector2.ZERO
@@ -22,6 +25,8 @@ var _wind_leaning := false
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wall_jump_timer: Timer = $WallJumpTimer
 @onready var fsm: FSM = $FSM
+@onready var abilities: PlayerAbilities = $Abilities
+@onready var ability_visuals: AbilityVisuals = $AbilityVisuals
 @onready var downward_cast: ShapeCast2D = $DownwardCast
 @onready var jump_sound: AudioStreamPlayer2D = $Sounds/JumpSound
 @onready var death_sound: AudioStreamPlayer2D = $Sounds/DeathSound
@@ -59,7 +64,7 @@ func _apply_wind(delta: float) -> float:
 	_wind_leaning = accel.x != 0.0 or animated_sprite_2d.rotation != 0.0
 	animated_sprite_2d.rotation = move_toward(animated_sprite_2d.rotation, clampf(accel.x / 2400.0, -0.2, 0.2), 0.02)
 	var state := fsm.current_state.state_name
-	if is_attached_to_rope or state == &"SWINGING" or state == &"GRAPPLING":
+	if is_attached_to_rope or state in WIND_SHELTERED:
 		_wind_vx = 0.0
 		return 0.0
 	if is_on_floor():
@@ -67,11 +72,16 @@ func _apply_wind(delta: float) -> float:
 		var drift := WindZone.ground_drift(point, Input.get_axis("move_left", "move_right") != 0.0)
 		velocity.x += drift
 		return drift
+	var gliding := state == &"GLIDE"
+	if gliding:
+		accel *= movement_data.glide_wind_scale
 	velocity.y += accel.y * delta
 	if accel.x == 0.0:
 		_wind_vx = move_toward(_wind_vx, 0.0, movement_data.air_resistance * delta)
 	else:
 		_wind_vx += accel.x * delta
+	if gliding:
+		_wind_vx = clampf(_wind_vx, -movement_data.glide_wind_speed, movement_data.glide_wind_speed)
 	velocity.x += _wind_vx
 	return _wind_vx
 
@@ -89,7 +99,7 @@ func knockback(direction: Vector2, force: float = _knockback_force, should_push_
 	if is_dead:
 		return
 	if fsm.current_state.state_name not in ["GRAPPLING", "SWINGING"]:
-		fsm.change_state_to(5)
+		fsm.change_state_to(fsm.states["KNOCKBACK"])
 	
 	_is_in_knockback = true
 	var knockback_dir = direction.normalized()
@@ -185,6 +195,8 @@ func launch(new_velocity: Vector2) -> void:
 	var hook := get_node_or_null("GrapplingHook")
 	if hook and hook.hooked:
 		hook.cleanup_current_hook()
+	if fsm.current_state.state_name in [&"SLAM", &"SLAM_LAND"]:
+		new_velocity *= movement_data.slam_spring_boost
 	velocity = new_velocity
 	_launched = true
 	if fsm.current_state.state_name != "JUMP":
@@ -195,7 +207,7 @@ func handle_jump() -> void:
 	if _launched:
 		return
 	if is_on_floor() or can_coyote_jump():
-		if Input.is_action_pressed("move_up"):
+		if wants_to_jump():
 			if not jump_sound.is_playing():
 				jump_sound.play()
 			velocity.y = movement_data.jump_velocity
@@ -204,6 +216,10 @@ func handle_jump() -> void:
 	else:
 		if Input.is_action_just_released("move_up") and velocity.y < movement_data.jump_velocity / 2:
 			velocity.y = movement_data.jump_velocity / 2.0
+
+
+func wants_to_jump() -> bool:
+	return Input.is_action_pressed("move_up") and not abilities.is_jump_locked()
 
 
 func can_coyote_jump() -> bool:
@@ -215,7 +231,7 @@ func _update_coyote_time(delta: float) -> void:
 	if is_on_floor():
 		_coyote_time_left = movement_data.coyote_time
 	elif velocity.y < 0.0 or _is_in_knockback or is_dead \
-			or fsm.current_state.state_name in ["GRAPPLING", "SWINGING"]:
+			or fsm.current_state.state_name in NO_COYOTE:
 		_coyote_time_left = 0.0
 	else:
 		_coyote_time_left = maxf(_coyote_time_left - delta, 0.0)

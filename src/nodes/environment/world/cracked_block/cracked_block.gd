@@ -11,6 +11,8 @@ const SHAKE_RANGE := 260.0
 @export var breaks_from_dash: bool = true
 ## A projectile breaks it.
 @export var breaks_from_projectile: bool = true
+## A player slam breaks it.
+@export var breaks_from_slam: bool = true
 
 var _broken := false
 

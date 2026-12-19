@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/ability_hud/ability_hud.gd" id="1_hud"]
+[ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_theme"]
+
+[node name="AbilityHud" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_hud")
+
+[node name="Icons" type="HBoxContainer" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Card" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 60.0
+offset_right = 120.0
+offset_bottom = 110.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+alignment = 1
+
+[node name="Title" type="Label" parent="Card"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Card"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1

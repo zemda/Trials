@@ -8,6 +8,7 @@ func _enter() -> void:
 	_rope = Rope.find_in_reach(host)
 	if _rope:
 		_rope.grab(host)
+		host.abilities.refill_dash()
 	host.is_attached_to_rope = _rope != null
 
 

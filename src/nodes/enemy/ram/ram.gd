@@ -158,6 +158,11 @@ func is_stunned() -> bool:
 	return state_name() == &"STUN"
 
 
+func stagger(_push: Vector2) -> void:
+	if not is_dead():
+		fsm.change_state(fsm.get_node("state_stun"))
+
+
 func is_dead() -> bool:
 	return state_name() == &"DEAD"
 

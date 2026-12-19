@@ -133,6 +133,11 @@ func is_hunting() -> bool:
 	return state_name() == &"HUNT"
 
 
+func stagger(push: Vector2) -> void:
+	velocity = push
+	fsm.change_state(fsm.get_node("state_recover"))
+
+
 func wake() -> void:
 	wake_after(0.0)
 

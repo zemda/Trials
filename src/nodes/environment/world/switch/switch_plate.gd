@@ -6,6 +6,7 @@ signal changed(on: bool)
 const HOUSING: Texture2D = preload("res://assets/sprites/switch/plate_housing.svg")
 const BUTTON: Texture2D = preload("res://assets/sprites/switch/plate_button.svg")
 const BUTTON_DOWN: Texture2D = preload("res://assets/sprites/switch/plate_button_down.svg")
+const BUTTON_HEAVY: Texture2D = preload("res://assets/sprites/switch/plate_button_heavy.svg")
 const SENSOR := Vector2(12.0, 5.0)
 const SENSOR_OFFSET := Vector2(0.0, -1.5)
 
@@ -19,6 +20,8 @@ const SENSOR_OFFSET := Vector2(0.0, -1.5)
 @export var extra_mask: int = 0
 ## Stays pressed after the weight leaves.
 @export var latch: bool = false
+## Only a slam presses it, standing on it keeps it down.
+@export var heavy: bool = false
 ## Colour and glyph index, -1 derives them from the channel.
 @export var symbol: int = -1
 ## Draw the cable to the things it drives.
@@ -26,6 +29,7 @@ const SENSOR_OFFSET := Vector2(0.0, -1.5)
 
 var _on: bool = false
 var _snap: bool = false
+var _slammed: bool = false
 var _player: Player = null
 var _shape := RectangleShape2D.new()
 var _query := PhysicsShapeQueryParameters2D.new()
@@ -79,6 +83,9 @@ func _physics_process(_delta: float) -> void:
 	if _look != SwitchLink.version:
 		_paint()
 	var pressed := _is_pressed()
+	if heavy:
+		_slammed = _slammed and pressed
+		pressed = _slammed
 	if latch:
 		pressed = pressed or _on
 	if pressed != _on:
@@ -98,7 +105,12 @@ func take_snapshot() -> void:
 	_snap = _on and latch
 
 
+func heavy_press() -> void:
+	_slammed = true
+
+
 func restore() -> void:
+	_slammed = false
 	if _on != _snap:
 		_set_on(_snap)
 
@@ -131,5 +143,5 @@ func _paint() -> void:
 	_look = SwitchLink.version
 	_glyph.texture = SwitchLink.glyph(self, symbol, channel)
 	_glyph.modulate = SwitchLink.accent(self, symbol, channel) if _on else Color.WHITE
-	_button.texture = BUTTON_DOWN if _on else BUTTON
+	_button.texture = BUTTON_DOWN if _on else (BUTTON_HEAVY if heavy else BUTTON)
 	_button.position = Vector2(-6, -1 if _on else -4)

@@ -2,6 +2,7 @@ extends FSMState
 
 func _enter() -> void:
 	_switch_collisions()
+	host.abilities.refill_dash()
 
 
 func update(_delta: float) -> void:

@@ -43,6 +43,9 @@ func _handle_wall_jump() -> void:
 func _transition() -> int:
 	if host.wants_to_grab_rope():
 		return states.SWINGING
+	var ability: int = host.abilities.pressed_state(states)
+	if ability != states.NONE:
+		return ability
 	if host.is_on_floor():
 		if not host.velocity.is_zero_approx():
 			return states.RUN
@@ -50,5 +53,7 @@ func _transition() -> int:
 			return states.IDLE
 	elif host.get_node("GrapplingHook").hooked:
 		return states.GRAPPLING
+	elif host.abilities.wants_glide():
+		return states.GLIDE
 	else:
 		return states.NONE

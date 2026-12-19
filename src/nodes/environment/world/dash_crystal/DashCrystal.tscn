@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/dash_crystal/dash_crystal.gd" id="1_crystal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/abilities/dash_crystal.svg" id="2_full"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_touch"]
+radius = 9.0
+
+[node name="DashCrystal" type="Area2D"]
+script = ExtResource("1_crystal")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
+texture = ExtResource("2_full")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_touch")

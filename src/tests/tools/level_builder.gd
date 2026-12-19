@@ -7,6 +7,7 @@ extends RefCounted
 ##   origin: -5,-24              cell of the map's top-left character; a cell is 16x16 px
 ##   respawn_height: 300         optional, default: map bottom + 200 px
 ##   camera.left/.right/.top/.bottom: 0   optional px, default: the map's edges
+##   abilities: dash, glide      optional, what the player starts the level with (dash, glide, slam)
 ##   background.<property>: value         optional override on the Background node
 ##   background.scenery: night            theme by name (Background.Scenery), zone_scenery too
 ##   map:                        ASCII rows, one character per cell, up to 'objects:' or the end
@@ -43,6 +44,7 @@ extends RefCounted
 ##   =  rail hook: a hook point on a carriage that rides a rail from the cell centre (path= and loop= like *;
 ##      mode=1 waits and runs only while hooked; channel= runs it only while that switch channel is on)
 ##   x  hook crate, a 2x2 block whose bottom-left is the cell; a shot from the ground reels it in
+##   a  ability shrine standing in the cell (ability=dash|glide|slam)    o  dash crystal centred in the cell
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -56,7 +58,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe=x"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe=xao"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -92,6 +94,8 @@ const KINDS := {
 	"e": ["res://nodes/enemy/echo/EchoWard.tscn", "", "EchoWard"],
 	"=": ["res://nodes/environment/world/rail_hook/RailHook.tscn", "HookPoints", "RailHook"],
 	"x": ["res://nodes/environment/world/hook_crate/HookCrate.tscn", "Crates", "HookCrate"],
+	"a": ["res://nodes/environment/world/ability_shrine/AbilityShrine.tscn", "", "AbilityShrine"],
+	"o": ["res://nodes/environment/world/dash_crystal/DashCrystal.tscn", "", "DashCrystal"],
 }
 const HOUND_PRESETS := {
 	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
@@ -380,6 +384,7 @@ func _construct(script_path: String) -> Node2D:
 	root.add_to_group("gameplay_level", true)
 
 	var bounds := Rect2(Vector2(_origin * TILE), Vector2(_map_size * TILE))
+	_apply_abilities(root)
 	_apply_header(root, bounds)
 
 	var timer := CanvasLayer.new()
@@ -517,6 +522,27 @@ func _place_phase_blocks(root: Node) -> void:
 		block.position = Vector2(cell * TILE) + Vector2(size * TILE) / 2.0
 
 
+# read before the header check, which would call the key unknown
+func _apply_abilities(root: Node2D) -> void:
+	if not _header.has("abilities"):
+		return
+	var entry: Array = _header["abilities"]
+	_header.erase("abilities")
+	var flags := PlayerAbilities.flags_from(entry[0])
+	if flags < 0:
+		_err(entry[1], "'abilities' takes dash, glide and slam separated by commas, got '%s'" % entry[0])
+		return
+	root.set("abilities", flags)
+
+
+func _place_shrine(node: Node2D, params: Dictionary, line: int) -> void:
+	var flags := PlayerAbilities.flags_from(str(params.get("ability", "dash")))
+	if flags not in PlayerAbilities.Ability.values():
+		_err(line, "a shrine grants one ability (ability=dash, glide or slam), got '%s'" % params.get("ability"))
+		return
+	node.set("ability", flags)
+
+
 func _number(key: String, fallback: float) -> float:
 	if not _header.has(key):
 		return fallback
@@ -609,6 +635,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		extra_keys.append("preset")
 	if ch == "~":
 		extra_keys.append_array(["start_row", "stop_row"])
+	if ch == "a":
+		extra_keys.append("ability")
 
 	_add(container, node, root, _unique_name(base_name))
 	_apply_params(node, entity, extra_keys)
@@ -632,6 +660,8 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		_place_tide(node, params, line)
 	elif ch == "%":
 		node.position = corner + Vector2(Vector2i(node.get("size")) * TILE) / 2.0
+	elif ch == "a":
+		_place_shrine(node, params, line)
 
 
 func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:
