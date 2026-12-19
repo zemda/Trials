@@ -1,6 +1,6 @@
 extends ColorRect
 
-enum Scenery { SKY, CAVE, SKY_DAWN, SKY_DUSK, NIGHT, STORM, FOUNDRY, ICE_CAVERN, SUNSET_COAST, SUMMIT }
+enum Scenery { SKY, CAVE, SKY_DAWN, SKY_DUSK, NIGHT, STORM, FOUNDRY, ICE_CAVERN, SUNSET_COAST, SUMMIT, CRYSTAL_GROTTO, CANYON }
 
 const THEMES_DIR := "res://levels/background/themes/"
 

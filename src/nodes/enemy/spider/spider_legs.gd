@@ -1,33 +1,14 @@
-extends RefCounted
-## Eight legs, 0-3 near and 4-7 far, each from the +s end: where the feet plant, when they step and how the knees bend.
+class_name SpiderLegs
+extends SpiderLegRig
+## Where the feet plant and when they step.
 
-enum Mode { PLANTED, STEPPING, FREE }
-
-const COUNT := 8
-const UPPER := 14.0
-const LOWER := 17.0
-const REST: Array[float] = [22.0, 12.0, -12.0, -22.0, 18.0, 9.0, -9.0, -18.0]
-const HIP_ALONG: Array[float] = [3.0, 1.5, -1.5, -3.0, 2.5, 1.0, -1.0, -2.5]
-const HIP_UP: Array[float] = [-1.0, -1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
 const GROUP: Array[int] = [0, 1, 0, 1, 1, 0, 1, 0]
 const LEAD := 6.0
 const SETTLE := 0.75
 const LIFT_BLEND := 6.0
-const SIDE_HYSTERESIS := 0.2
-const SIDE_MARGIN := 1.0
-const CLEAR := 3.0
 const HIDDEN := 3.0
-const BEND_RATE := 16.0
-const FOLDS: Array[float] = [0.75, 0.5, 0.25]
 const SHORTEST := 6.0
 
-var surface: RefCounted
-var mode := PackedInt32Array()
-var foot := PackedVector2Array()
-var hip := PackedVector2Array()
-var side := PackedFloat32Array()
-var _open := PackedFloat32Array()
-var _bend := PackedFloat32Array()
 var planted_u := PackedFloat64Array()
 var from_u := PackedFloat64Array()
 var to_u := PackedFloat64Array()
@@ -38,17 +19,12 @@ var _bend_point := PackedVector2Array()
 var step_time := PackedFloat32Array()
 var step_duration := PackedFloat32Array()
 var step_height := PackedFloat32Array()
-var hint := PackedInt32Array()
-var foot_u := PackedFloat64Array()
 var _rest := PackedFloat64Array()
 var turn := 0
 
 
 func _init() -> void:
-	mode.resize(COUNT)
-	foot.resize(COUNT)
-	hip.resize(COUNT)
-	side.resize(COUNT)
+	super()
 	planted_u.resize(COUNT)
 	from_u.resize(COUNT)
 	to_u.resize(COUNT)
@@ -59,30 +35,7 @@ func _init() -> void:
 	step_time.resize(COUNT)
 	step_duration.resize(COUNT)
 	step_height.resize(COUNT)
-	hint.resize(COUNT)
-	foot_u.resize(COUNT)
 	_rest.resize(COUNT)
-	side.fill(1.0)
-	_open.resize(COUNT)
-	_open.fill(1.0)
-	_bend.resize(COUNT)
-	_bend.fill(1.0)
-
-
-static func knee(from: Vector2, to: Vector2, bend_side: float) -> Vector2:
-	var reach := to - from
-	var distance := reach.length()
-	var direction := reach / distance if distance > 0.0001 else Vector2.DOWN
-	distance = clampf(distance, absf(UPPER - LOWER) + 0.01, UPPER + LOWER - 0.001)
-	var along := (UPPER * UPPER - LOWER * LOWER + distance * distance) / (2.0 * distance)
-	var across := sqrt(maxf(UPPER * UPPER - along * along, 0.0))
-	return from + direction * along + Vector2(-direction.y, direction.x) * across * bend_side
-
-
-static func reached_foot(from: Vector2, to: Vector2, bend_side: float) -> Vector2:
-	var joint := knee(from, to, bend_side)
-	var lower := to - joint
-	return joint + lower.limit_length(LOWER)
 
 
 func plant_all(s_body: float) -> void:
@@ -116,7 +69,6 @@ func update_surface(body: Vector2, s_body: float, s_ahead: float, direction: int
 func _plant(i: int, u: float) -> void:
 	mode[i] = Mode.PLANTED
 	planted_u[i] = u
-	foot_u[i] = u
 	hint[i] = surface.edge_at(u, hint[i])
 	foot[i] = surface.point_at(u, hint[i])
 
@@ -177,29 +129,42 @@ func _step_position(i: int) -> Vector2:
 	var lift := sin(t * PI) * step_height[i]
 	if cut[i] == 1:
 		var along: float = surface.wrap_u(from_u[i] + surface.u_delta(from_u[i], to_u[i]) * eased)
-		foot_u[i] = along
 		hint[i] = surface.edge_at(along, hint[i])
 		var end: Vector2 = surface.point_at(to_u[i], surface.edge_at(to_u[i], hint[i]))
 		var curve := from_point[i].lerp(_bend_point[i], eased).lerp(_bend_point[i].lerp(end, eased), eased)
 		return curve + surface.lift_normal_at(along, hint[i], LIFT_BLEND) * lift
 	if from_air[i] == 1:
-		foot_u[i] = to_u[i]
 		hint[i] = surface.edge_at(to_u[i], hint[i])
 		var landing: Vector2 = surface.point_at(to_u[i], hint[i])
 		return from_point[i].lerp(landing, eased) + surface.lift_normal_at(to_u[i], hint[i], LIFT_BLEND) * lift
 	var u: float = surface.wrap_u(from_u[i] + surface.u_delta(from_u[i], to_u[i]) * eased)
-	foot_u[i] = u
 	hint[i] = surface.edge_at(u, hint[i])
 	return surface.point_at(u, hint[i]) + surface.lift_normal_at(u, hint[i], LIFT_BLEND) * lift
 
 
-## The outline's outward normal under a foot that is on or stepping along it, rounded at corners.
-func ground_normal(i: int) -> Vector2:
-	return surface.lift_normal_at(foot_u[i], hint[i], LIFT_BLEND)
+## The rear pair on the side it walks to leads the next step.
+func lead(direction: int) -> void:
+	turn = GROUP[3 if direction > 0 else 0]
+
+
+## How far the stepping feet lift the body.
+func bob() -> float:
+	var lift := 0.0
+	for i in COUNT:
+		if mode[i] == Mode.STEPPING:
+			lift += sin(PI * step_time[i] / step_duration[i]) * 0.22
+	return lift
 
 
 func release(i: int) -> void:
 	mode[i] = Mode.FREE
+
+
+## Lifts the front pair off the ground.
+func raise_front(forward: bool) -> void:
+	var front := 0 if forward else 3
+	release(front)
+	release(front + 4)
 
 
 func release_all() -> void:
@@ -252,83 +217,3 @@ func settled() -> bool:
 		if mode[i] != Mode.PLANTED:
 			return false
 	return true
-
-
-func place_hips(hub: Vector2, along: Vector2, up: Vector2) -> void:
-	for i in COUNT:
-		hip[i] = hub + along * HIP_ALONG[i] + up * HIP_UP[i]
-
-
-## Bends front knees forward and rear ones back unless that nears the ground or a tile; a leg that fits neither way folds out of the screen.
-func choose_surface_sides(ground: Vector2, up: Vector2, force: bool) -> void:
-	var forward := Vector2(-up.y, up.x)
-	for i in COUNT:
-		if mode[i] == Mode.FREE:
-			_open[i] = 1.0
-			continue
-		var normal: Vector2 = surface.normals[hint[i]]
-		var reach := foot[i] - hip[i]
-		var distance := clampf(reach.length(), absf(UPPER - LOWER) + 0.01, UPPER + LOWER - 0.001)
-		var direction := reach.normalized() if reach.length_squared() > 0.0001 else -up
-		var along := (UPPER * UPPER - LOWER * LOWER + distance * distance) / (2.0 * distance)
-		var middle := hip[i] + direction * along
-		var across := Vector2(-direction.y, direction.x) * sqrt(maxf(UPPER * UPPER - along * along, 0.0))
-		var natural := 1.0 if across.dot(forward) * REST[i] >= 0.0 else -1.0
-		var outside := (foot[i] - ground).dot(up) < -0.5
-		var natural_clearance := _clearance(middle + across * natural, ground, up, foot[i], normal, outside)
-		var other_clearance := _clearance(middle - across * natural, ground, up, foot[i], normal, outside)
-		var needed := CLEAR + (SIDE_MARGIN if side[i] != natural and not force else 0.0)
-		var wanted := natural if natural_clearance >= needed or natural_clearance >= other_clearance else -natural
-		var open := 1.0
-		if surface.is_solid(middle + across * wanted):
-			if not surface.is_solid(middle - across * wanted):
-				wanted = -wanted
-			else:
-				open = _open_fold(i, wanted)
-		side[i] = wanted
-		_open[i] = open
-
-
-static func _clearance(joint: Vector2, ground: Vector2, up: Vector2, at: Vector2, normal: Vector2, outside: bool) -> float:
-	var above_body := (joint - ground).dot(up)
-	var above_foot := (joint - at).dot(normal)
-	return maxf(above_body, above_foot) if outside else minf(above_body, above_foot)
-
-
-func _open_fold(i: int, toward: float) -> float:
-	for scale in FOLDS:
-		if not surface.is_solid(knee(hip[i], foot[i], toward * scale)):
-			return scale
-	return 0.0
-
-
-## Swings each knee to its side through the hip-foot line instead of popping across, unless the swing would pass through a tile.
-func update_bends(force: bool, delta: float) -> void:
-	for i in COUNT:
-		var target := side[i] * _open[i]
-		if force:
-			_bend[i] = target
-			continue
-		_bend[i] = move_toward(_bend[i], target, delta * BEND_RATE)
-		if _bend[i] != target and surface != null and surface.is_solid(knee(hip[i], foot[i], _bend[i])):
-			_bend[i] = target
-
-
-## How far the knee bends out from the hip-foot line and to which side, -1 to 1.
-func bend(i: int) -> float:
-	return _bend[i]
-
-
-## Bends each free knee towards `poles[i]`, keeping the old side near the switch line.
-func choose_sides(poles: PackedVector2Array) -> void:
-	for i in COUNT:
-		if mode[i] != Mode.FREE:
-			continue
-		var reach := foot[i] - hip[i]
-		if reach.length_squared() < 0.0001:
-			continue
-		var lean := reach.normalized().cross(poles[i].normalized())
-		if absf(lean) > SIDE_HYSTERESIS or signf(lean) == side[i] or side[i] == 0.0:
-			side[i] = 1.0 if lean > 0.0 else -1.0
-		if surface != null and surface.is_solid(knee(hip[i], foot[i], side[i])) and not surface.is_solid(knee(hip[i], foot[i], -side[i])):
-			side[i] = -side[i]

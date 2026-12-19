@@ -1,5 +1,6 @@
 #!/bin/sh
-# usage: tools/test.sh [--changed[=ref]] [--list] [--jobs=N] [--cases=a,b] [--filter=substr]
+# usage: tools/test.sh [--changed[=ref]] [--list] [--jobs=N] [--cases=a,b] [--filter=substr] [--metrics] [--verbose]
+# prints failures and one result line, the whole run is kept in src/.godot/test_logs/last.log
 # exit: 0 pass, 1 check failed, 2 no summary, 3 script or shader error
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -8,6 +9,8 @@ CHANGED=0
 CHANGED_REF=""
 LIST_ONLY=0
 JOBS=1
+METRICS=0
+VERBOSE=0
 
 n=$#
 while [ "$n" -gt 0 ]; do
@@ -24,6 +27,12 @@ while [ "$n" -gt 0 ]; do
 			;;
 		--list)
 			LIST_ONLY=1
+			;;
+		--metrics)
+			METRICS=1
+			;;
+		--verbose)
+			VERBOSE=1
 			;;
 		--jobs=*)
 			JOBS=${arg#--jobs=}
@@ -111,93 +120,75 @@ if [ "$(cat "$STAMP" 2>/dev/null)" != "$SCRIPTS" ]; then
 	printf '%s\n' "$SCRIPTS" >"$STAMP"
 fi
 
-if [ "$JOBS" -eq 1 ]; then
-	LOG="$WORK/shard_1.log"
-	"$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@" 2>&1 | tee "$LOG"
-	STATUS=$(grep -c "^TEST_SUMMARY " "$LOG" || true)
-	FAILED=$(grep -c "^FAIL " "$LOG" || true)
-	BROKEN=$(grep -cE "SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error" "$LOG" || true)
+KEPT="$ROOT/src/.godot/test_logs/last.log"
+mkdir -p "$(dirname "$KEPT")"
+STARTED=$(date +%s)
 
-	if [ "$BROKEN" -gt 0 ]; then
-		echo "test.sh: $BROKEN script or shader error line(s) in the log" >&2
-		exit 3
-	fi
-	if [ "$STATUS" -eq 0 ]; then
-		echo "test.sh: the run ended without a TEST_SUMMARY line" >&2
-		exit 2
-	fi
-	[ "$FAILED" -eq 0 ]
-	exit $?
+if [ "$JOBS" -eq 1 ]; then
+	"$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@" \
+		>"$WORK/shard_1.log" 2>&1 &
+	PIDS="$!"
+else
+	i=1
+	while [ "$i" -le "$JOBS" ]; do
+		TRIALS_TEST_HOME="$WORK/home_$i" \
+			"$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@" "--shard=$i/$JOBS" \
+			>"$WORK/shard_$i.log" 2>&1 &
+		PIDS="$PIDS $!"
+		i=$((i + 1))
+	done
 fi
 
-i=1
-while [ "$i" -le "$JOBS" ]; do
-	TRIALS_TEST_HOME="$WORK/home_$i" \
-		"$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@" "--shard=$i/$JOBS" \
-		>"$WORK/shard_$i.log" 2>&1 &
-	PIDS="$PIDS $!"
-	i=$((i + 1))
-done
-
+TAIL=""
+if [ "$VERBOSE" -eq 1 ] && [ "$JOBS" -eq 1 ]; then
+	tail -f "$WORK/shard_1.log" &
+	TAIL=$!
+fi
 for pid in $PIDS; do
 	wait "$pid" || true
 done
 PIDS=""
+if [ -n "$TAIL" ]; then
+	sleep 0.2
+	kill "$TAIL" 2>/dev/null
+fi
 
-TOTAL_BROKEN=0
+: >"$KEPT"
 MISSING_SUMMARY=0
-TOTAL_FAILED=0
-
+TESTS=0
 i=1
 while [ "$i" -le "$JOBS" ]; do
 	LOG="$WORK/shard_$i.log"
-	grep -v "^TEST_SUMMARY " "$LOG" || true
-	STATUS=$(grep -c "^TEST_SUMMARY " "$LOG" || true)
-	FAILED=$(grep -c "^FAIL " "$LOG" || true)
-	BROKEN=$(grep -cE "SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error" "$LOG" || true)
-	TOTAL_BROKEN=$((TOTAL_BROKEN + BROKEN))
-	TOTAL_FAILED=$((TOTAL_FAILED + FAILED))
-	if [ "$STATUS" -eq 0 ]; then
+	cat "$LOG" >>"$KEPT"
+	COUNT=$(sed -n 's/^TEST_SUMMARY .*"tests":\([0-9]*\)}$/\1/p' "$LOG" | tail -1)
+	if [ -z "$COUNT" ]; then
 		MISSING_SUMMARY=$((MISSING_SUMMARY + 1))
+	else
+		TESTS=$((TESTS + COUNT))
 	fi
 	i=$((i + 1))
 done
 
-if [ "$MISSING_SUMMARY" -eq 0 ] && command -v python3 >/dev/null 2>&1; then
-	python3 - "$WORK" "$JOBS" <<'PY'
-import json, sys
-from pathlib import Path
+FAILED=$(grep -c "^FAIL " "$KEPT" || true)
+BROKEN=$(grep -cE "SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error" "$KEPT" || true)
 
-work = Path(sys.argv[1])
-jobs = int(sys.argv[2])
-merged = {
-	"tests": 0,
-	"failed": 0,
-	"failures": [],
-	"metrics": {},
-	"durations_ms": {},
-	"case_durations_ms": {},
-}
-for i in range(1, jobs + 1):
-	for line in (work / f"shard_{i}.log").read_text(encoding="utf-8", errors="replace").splitlines():
-		if line.startswith("TEST_SUMMARY "):
-			data = json.loads(line[len("TEST_SUMMARY "):])
-			merged["tests"] += int(data.get("tests", 0))
-			merged["failed"] += int(data.get("failed", 0))
-			merged["failures"].extend(data.get("failures", []))
-			merged["metrics"].update(data.get("metrics", {}))
-			merged["durations_ms"].update(data.get("durations_ms", {}))
-			merged["case_durations_ms"].update(data.get("case_durations_ms", {}))
-print("TEST_SUMMARY " + json.dumps(merged, sort_keys=True, separators=(",", ":")))
-PY
+if [ "$VERBOSE" -eq 1 ] && [ "$JOBS" -gt 1 ]; then
+	cat "$KEPT"
 fi
+if [ "$VERBOSE" -eq 0 ]; then
+	grep -E "^FAIL |SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error" "$KEPT" | head -40
+fi
+if [ "$METRICS" -eq 1 ]; then
+	grep "^METRIC " "$KEPT"
+fi
+echo "test.sh: $TESTS tests, $FAILED failed, $(($(date +%s) - STARTED)) s, log in ${KEPT#"$ROOT/"}"
 
-if [ "$TOTAL_BROKEN" -gt 0 ]; then
-	echo "test.sh: $TOTAL_BROKEN script or shader error line(s) in the log" >&2
+if [ "$BROKEN" -gt 0 ]; then
+	echo "test.sh: $BROKEN script or shader error line(s) in the log" >&2
 	exit 3
 fi
 if [ "$MISSING_SUMMARY" -gt 0 ]; then
-	echo "test.sh: $MISSING_SUMMARY shard(s) ended without a TEST_SUMMARY line" >&2
+	echo "test.sh: $MISSING_SUMMARY run(s) ended without a TEST_SUMMARY line" >&2
 	exit 2
 fi
-[ "$TOTAL_FAILED" -eq 0 ]
+[ "$FAILED" -eq 0 ]

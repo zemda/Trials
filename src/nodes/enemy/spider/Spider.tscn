@@ -1,7 +1,18 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://nodes/enemy/spider/spider.gd" id="1_spider"]
 [ext_resource type="Script" path="res://nodes/enemy/spider/spider_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_stand.gd" id="4_stand"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_walk.gd" id="5_walk"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_pause.gd" id="6_pause"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_tense.gd" id="7_tense"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_drop.gd" id="8_drop"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_hang.gd" id="9_hang"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_climb.gd" id="10_climb"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_lost.gd" id="11_lost"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_rear.gd" id="12_rear"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_swing.gd" id="13_swing"]
 
 [node name="Spider" type="Node2D" groups=["storable"]]
 script = ExtResource("1_spider")
@@ -9,3 +20,37 @@ script = ExtResource("1_spider")
 [node name="Visual" type="Node2D" parent="."]
 z_index = 2
 script = ExtResource("2_visual")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("3_fsm")
+default_state_path = NodePath("state_stand")
+
+[node name="state_stand" type="Node" parent="FSM"]
+script = ExtResource("4_stand")
+
+[node name="state_walk" type="Node" parent="FSM"]
+script = ExtResource("5_walk")
+
+[node name="state_pause" type="Node" parent="FSM"]
+script = ExtResource("6_pause")
+
+[node name="state_tense" type="Node" parent="FSM"]
+script = ExtResource("7_tense")
+
+[node name="state_drop" type="Node" parent="FSM"]
+script = ExtResource("8_drop")
+
+[node name="state_hang" type="Node" parent="FSM"]
+script = ExtResource("9_hang")
+
+[node name="state_climb" type="Node" parent="FSM"]
+script = ExtResource("10_climb")
+
+[node name="state_lost" type="Node" parent="FSM"]
+script = ExtResource("11_lost")
+
+[node name="state_rear" type="Node" parent="FSM"]
+script = ExtResource("12_rear")
+
+[node name="state_swing" type="Node" parent="FSM"]
+script = ExtResource("13_swing")

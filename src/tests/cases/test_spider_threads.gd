@@ -151,7 +151,7 @@ func test_yoyo_keeps_its_rhythm_for_a_minute() -> void:
 		shown = shown and end >= 80.0 - 1.0
 	check(shown, "a strand has fallen to the full depth before every descent: %s" % str(probe_ends.slice(0, 4)))
 	watch.report(self, "yo-yo")
-	metric("yoyo_climb_speed", snappedf(spider._climb_speed, 0.1))
+	metric("yoyo_climb_speed", snappedf(spider.descent.climb_speed, 0.1))
 	arena.dispose()
 
 
@@ -181,7 +181,7 @@ func test_yoyo_stops_above_a_block_and_fits_a_short_period() -> void:
 	var steady := drops.size() >= 9
 	for i in range(1, drops.size()):
 		steady = steady and drops[i] - drops[i - 1] == TPS
-	check(steady, "a 1 s period still holds by climbing faster (%d descents, climb %.0f px/s)" % [drops.size(), spider._climb_speed])
+	check(steady, "a 1 s period still holds by climbing faster (%d descents, climb %.0f px/s)" % [drops.size(), spider.descent.climb_speed])
 	watch.report(self, "yo-yo over a block")
 	arena.dispose()
 
@@ -323,7 +323,7 @@ func test_swing_holds_its_amplitude_for_a_minute() -> void:
 		else:
 			second_half += turns[i] / (turns.size() - half)
 	check(rad_to_deg(absf(second_half - first_half)) < 0.2, "the amplitude does not drift (%.3f then %.3f degrees)" % [rad_to_deg(first_half), rad_to_deg(second_half)])
-	var expected := 4.0 * sqrt(length / Spider.GRAVITY) * _elliptic_k(sin(amplitude * 0.5))
+	var expected := 4.0 * sqrt(length / SpiderSwing.GRAVITY) * _elliptic_k(sin(amplitude * 0.5))
 	var measured := float(crossings[-1] - crossings[0]) / (crossings.size() - 1) / TPS
 	check(absf(measured - expected) / expected < 0.02, "it swings with a real pendulum's period (%.3f s, a pendulum this long: %.3f s)" % [measured, expected])
 	check(worst_length < 0.01, "the body stays swing_length from its anchor (%.3f px off)" % worst_length)
@@ -431,23 +431,23 @@ func test_every_mode_respawns_in_its_start_state() -> void:
 		check(spider.home.distance_to(starts[kind]) < 0.01, "%s starts from its original place" % kind)
 	if again.size() == 3:
 		check(not again["yoyo"].on_thread and again["yoyo"].body_center.distance_to(starts["yoyo"] + Vector2(0.0, Spider.BODY_HEIGHT)) < 0.5, "the yo-yo is back at the top")
-		check(not again["abseil"].on_thread and again["abseil"].surface_normal.dot(Vector2.DOWN) > 0.99 and again["abseil"]._perch == 0, "the abseil is back on its ceiling")
+		check(not again["abseil"].on_thread and again["abseil"].surface_normal.dot(Vector2.DOWN) > 0.99 and again["abseil"].perch_index == 0, "the abseil is back on its ceiling")
 		var swing: Spider = again["swing"]
 		check(swing.state_name() == &"SWING" and swing.thread_anchor().distance_to(starts["swing"]) < 0.5, "the swing hangs from its place again")
 		check(absf(swing.swing_angle_now - swing.swing_amplitude) < 0.1, "the swing starts again from its phase (%.2f of %.2f)" % [swing.swing_angle_now, swing.swing_amplitude])
 		var abseil: Spider = again["abseil"]
 		for tick in 6 * TPS:
 			await get_tree().physics_frame
-			if abseil._perch == 1 and not abseil.on_thread:
+			if abseil.perch_index == 1 and not abseil.on_thread:
 				break
-		check(abseil._perch == 1 and not abseil.on_thread, "the abseil gets down to the floor (%s)" % abseil.state_name())
+		check(abseil.perch_index == 1 and not abseil.on_thread, "the abseil gets down to the floor (%s)" % abseil.state_name())
 		player().die()
 		await physics_frames(10)
 		var back: Spider = null
 		for node in arena.holder.get_children():
 			if node is Spider and node.thread == "abseil" and not node.is_queued_for_deletion():
 				back = node
-		check(back != null and back._perch == 0 and back.surface_normal.dot(Vector2.DOWN) > 0.99 and back.home.distance_to(starts["abseil"]) < 0.01, "a respawn takes the abseil from the floor back to its ceiling place")
+		check(back != null and back.perch_index == 0 and back.surface_normal.dot(Vector2.DOWN) > 0.99 and back.home.distance_to(starts["abseil"]) < 0.01, "a respawn takes the abseil from the floor back to its ceiling place")
 	arena.dispose()
 
 
@@ -465,7 +465,7 @@ func test_same_threads_on_the_same_ticks() -> void:
 			await physics_frames(1)
 		for tick in 600:
 			for spider in spiders:
-				trace.append(spider._visual_hub)
+				trace.append(spider.body.hub)
 				trace.append_array(spider.legs.foot)
 				trace.append_array(spider.silk.mid)
 				trace.append_array(spider.silk.to)
@@ -530,7 +530,7 @@ class DrawProbe extends Node2D:
 
 
 func test_level_text_chooses_the_thread() -> void:
-	var text := "name: T\nnext: final\nmap:\n######\n#  X #\n#S  F#\n######\nobjects:\n@3,1 thread=yoyo yoyo_depth=64.0 yoyo_phase=0.5\n"
+	var text := "name: T\nmap:\n######\n#  X #\n#S  F#\n######\nobjects:\n@3,1 thread=yoyo yoyo_depth=64.0 yoyo_phase=0.5\n"
 	var result := LevelBuilder.build(text)
 	check(result.errors.is_empty(), "a yo-yo spider builds: %s" % ", ".join(result.errors))
 	if result.errors.is_empty():

@@ -1,8 +1,7 @@
+class_name SpiderVisual
 extends Node2D
 ## Draws the spider from its last two physics ticks, blended by the interpolation fraction, so planted feet stay put between ticks.
 
-const Legs := preload("res://nodes/enemy/spider/spider_legs.gd")
-const Silk := preload("res://nodes/enemy/spider/spider_thread.gd")
 const HEAD := preload("res://assets/sprites/enemy/spider/spider_head.svg")
 const ABDOMEN := preload("res://assets/sprites/enemy/spider/spider_abdomen.svg")
 const ABDOMEN_TENSE := preload("res://assets/sprites/enemy/spider/spider_abdomen_tense.svg")
@@ -43,13 +42,13 @@ class Pose:
 	var silk_alpha := PackedFloat32Array()
 
 	func _init() -> void:
-		hips.resize(Legs.COUNT)
-		feet.resize(Legs.COUNT)
-		sides.resize(Legs.COUNT)
-		silk_from.resize(Silk.COUNT)
-		silk_to.resize(Silk.COUNT)
-		silk_mid.resize(Silk.COUNT)
-		silk_alpha.resize(Silk.COUNT)
+		hips.resize(SpiderLegs.COUNT)
+		feet.resize(SpiderLegs.COUNT)
+		sides.resize(SpiderLegs.COUNT)
+		silk_from.resize(SpiderSilk.COUNT)
+		silk_to.resize(SpiderSilk.COUNT)
+		silk_mid.resize(SpiderSilk.COUNT)
+		silk_alpha.resize(SpiderSilk.COUNT)
 
 
 var shown := false
@@ -68,8 +67,8 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	global_transform = Transform2D.IDENTITY
-	_silk_bead.resize(Silk.COUNT)
-	_silk_blob.resize(Silk.COUNT)
+	_silk_bead.resize(SpiderSilk.COUNT)
+	_silk_blob.resize(SpiderSilk.COUNT)
 	_points.resize(SILK_POINTS)
 
 
@@ -84,18 +83,20 @@ func capture(spider: Spider) -> void:
 	_current = swap
 	var pose := _current
 	_lethal = spider.lethal
-	pose.hub = spider._visual_hub
-	pose.angle = spider._visual_angle
-	pose.facing = spider._face()
-	pose.tense = spider.state == Spider.State.TENSE or spider.state == Spider.State.REAR
+	var body := spider.body
+	pose.hub = body.hub
+	pose.angle = body.angle
+	pose.facing = body.face()
+	pose.tense = spider.bracing()
 	pose.glow = (0.85 + 0.15 * sin(spider.state_time * TAU * 8.0)) if pose.tense else 0.6
-	pose.look = spider._look
-	for i in Legs.COUNT:
-		pose.hips[i] = spider.legs.hip[i]
-		pose.feet[i] = spider.legs.foot[i]
-		pose.sides[i] = spider.legs.bend(i)
-	var silk = spider.silk
-	for k in Silk.COUNT:
+	pose.look = body.look
+	var legs := spider.legs
+	for i in SpiderLegs.COUNT:
+		pose.hips[i] = legs.hip[i]
+		pose.feet[i] = legs.foot[i]
+		pose.sides[i] = legs.bend(i)
+	var silk := spider.silk
+	for k in SpiderSilk.COUNT:
 		pose.silk_from[k] = silk.from[k]
 		pose.silk_to[k] = silk.to[k]
 		pose.silk_mid[k] = silk.mid[k]
@@ -144,10 +145,10 @@ func paint(canvas: CanvasItem, fraction: float) -> void:
 	var body := Transform2D(angle, Vector2(b.facing, 1.0), 0.0, hub)
 
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
-	for k in Silk.COUNT:
+	for k in SpiderSilk.COUNT:
 		if b.silk_alpha[k] > 0.0:
 			_strand(canvas, k, fraction)
-	for i in range(4, Legs.COUNT):
+	for i in range(4, SpiderLegs.COUNT):
 		_leg(canvas, a.hips[i].lerp(b.hips[i], fraction), a.feet[i].lerp(b.feet[i], fraction), lerpf(a.sides[i], b.sides[i], fraction), FAR_COLOR)
 	for i in 4:
 		_leg(canvas, a.hips[i].lerp(b.hips[i], fraction), a.feet[i].lerp(b.feet[i], fraction), lerpf(a.sides[i], b.sides[i], fraction), Color.WHITE)
@@ -175,7 +176,7 @@ func _strand(canvas: CanvasItem, k: int, fraction: float) -> void:
 		middle = a.silk_mid[k].lerp(middle, fraction)
 		end = a.silk_to[k].lerp(end, fraction)
 	var alpha := b.silk_alpha[k]
-	Silk.curve(start, middle, end, _points)
+	SpiderSilk.curve(start, middle, end, _points)
 	var color := SILK_COLOR
 	color.a *= alpha
 	canvas.draw_polyline(_points, color, -1.0)
@@ -190,9 +191,9 @@ func _strand(canvas: CanvasItem, k: int, fraction: float) -> void:
 
 
 func _leg(canvas: CanvasItem, hip: Vector2, foot: Vector2, bend: float, color: Color) -> void:
-	var knee := Legs.knee(hip, foot, bend)
+	var knee := SpiderLegs.knee(hip, foot, bend)
 	var lower := foot - knee
-	canvas.draw_set_transform(knee, lower.angle(), Vector2(minf(lower.length() / Legs.LOWER, 1.0), 1.0))
+	canvas.draw_set_transform(knee, lower.angle(), Vector2(minf(lower.length() / SpiderLegs.LOWER, 1.0), 1.0))
 	canvas.draw_texture(TIBIA, BONE_AT, color)
-	canvas.draw_set_transform(hip, (knee - hip).angle(), Vector2(minf(hip.distance_to(knee) / Legs.UPPER, 1.0), 1.0))
+	canvas.draw_set_transform(hip, (knee - hip).angle(), Vector2(minf(hip.distance_to(knee) / SpiderLegs.UPPER, 1.0), 1.0))
 	canvas.draw_texture(FEMUR, BONE_AT, color)

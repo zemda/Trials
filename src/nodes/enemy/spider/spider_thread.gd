@@ -1,3 +1,4 @@
+class_name SpiderSilk
 extends RefCounted
 ## The spider's silk: the line it hangs on, the strand it lets fall or shoots up first, and a line it has let go of; each bows and sags like a light elastic line.
 
@@ -65,10 +66,6 @@ func hold(k: int, start: Vector2, end: Vector2) -> void:
 
 func cut(k: int) -> void:
 	alpha[k] = 0.0
-
-
-func clear() -> void:
-	alpha.fill(0.0)
 
 
 ## The spider lets go of the line it hung on: the line springs back towards its anchor and hangs there until it fades.

@@ -180,7 +180,7 @@ func test_room_d_stalactite() -> void:
 
 
 func test_builder_places_a_ram_with_its_settings() -> void:
-	var text := "name: T\nnext: final\norigin: 0,0\nmap:\n##########\n#        #\n#        #\n#S  M   F#\n##########\nobjects:\n@4,3 lethal=true patrol_distance=32.0 sees_behind=false\n"
+	var text := "name: T\norigin: 0,0\nmap:\n##########\n#        #\n#        #\n#S  M   F#\n##########\nobjects:\n@4,3 lethal=true patrol_distance=32.0 sees_behind=false\n"
 	var result := LevelBuilder.build(text)
 	check(result.errors.is_empty(), "the map builds: %s" % ", ".join(result.errors))
 	if result.scene == null:
@@ -196,7 +196,7 @@ func test_builder_places_a_ram_with_its_settings() -> void:
 		check(found.lethal and found.patrol_distance == 32.0 and not found.sees_behind, "with its settings from objects:")
 		check(found.get_parent().name == &"Enemies", "under Enemies")
 	root.free()
-	var low := LevelBuilder.build("name: T\nnext: final\norigin: 0,0\nmap:\n##########\n#        #\n#   ##   #\n#S  M   F#\n##########\n")
+	var low := LevelBuilder.build("name: T\norigin: 0,0\nmap:\n##########\n#        #\n#   ##   #\n#S  M   F#\n##########\n")
 	check(not low.errors.is_empty(), "a ram right under a tile is an error")
-	var tunnel := LevelBuilder.build("name: T\nnext: final\norigin: 0,0\nmap:\n##########\n#   ##   #\n#        #\n#S  M   F#\n##########\n")
+	var tunnel := LevelBuilder.build("name: T\norigin: 0,0\nmap:\n##########\n#   ##   #\n#        #\n#S  M   F#\n##########\n")
 	check(not tunnel.errors.is_empty(), "a ram in a two-tile tunnel is an error")

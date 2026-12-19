@@ -60,7 +60,7 @@ func _watch(spider: Spider, arena: Arena, ticks: int, hold: Callable = Callable(
 		var state := spider.state_name()
 		watch_log.states.append(state)
 		watch_log.centers.append(spider.body_center)
-		watch_log.hubs.append(spider._visual_hub)
+		watch_log.hubs.append(spider.body.hub)
 		watch_log.touches.append(spider.touches)
 		watch_log.lengths.append(spider.thread_length())
 		if state in [&"TENSE", &"DROP", &"HANG", &"CLIMB"]:
@@ -70,7 +70,7 @@ func _watch(spider: Spider, arena: Arena, ticks: int, hold: Callable = Callable(
 				if crossed > 0 and watch_log.where.size() < 4:
 					watch_log.where.append("%s leg %d hip %s knee %s foot %s" % [state, leg, joints[0][leg].round(), joints[1][leg].round(), joints[2][leg].round()])
 				watch_log.crossings += crossed
-			if spider._drop_travel > 1.0:
+			if spider.descent.travel > 1.0:
 				query.transform = Transform2D(0.0, spider.body_center)
 				if not spider.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
 					watch_log.overlaps += 1

@@ -65,7 +65,7 @@ jobs:
           TEST_JOBS: ${{ inputs.jobs }}
         run: |
           set -o pipefail
-          args=("--jobs=${TEST_JOBS:-2}")
+          args=("--jobs=${TEST_JOBS:-2}" "--verbose")
           if [ "$TEST_SCOPE" = "changed" ]; then
             if [ -n "$BASE_REF" ]; then
               args+=("--changed=${BASE_REF}")

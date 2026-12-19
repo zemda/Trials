@@ -427,17 +427,9 @@ func _check_hazards() -> void:
 		if area == null:
 			continue
 		var trap := area.get_parent().get_parent() as Trap
-		if trap != null and trap.active and _deadly(trap):
+		if trap != null and trap.active and trap.is_deadly_to_enemies():
 			die()
 			return
-
-
-func _deadly(trap: Trap) -> bool:
-	if trap is Stalactite:
-		return trap.state == Stalactite.State.FALLING
-	if trap is Crusher:
-		return trap.state == Crusher.State.SLAM
-	return trap is RailSaw or trap is Pendulum
 
 
 class LateTick extends Node:

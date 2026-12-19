@@ -146,9 +146,17 @@ func _kill_if_overlapping() -> void:
 			return
 
 
+# an enemy's own solid parts, like a ram's back, do not hide the player
 func _world_ray_clear(from: Vector2, to: Vector2, mask: int = 1) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(from, to, mask)
-	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+	var space := get_world_2d().direct_space_state
+	var skipped: Array[RID] = []
+	var hit := space.intersect_ray(query)
+	while not hit.is_empty() and (hit["collider"] as Node).get_parent() is Enemy:
+		skipped.append(hit["rid"])
+		query.exclude = skipped
+		hit = space.intersect_ray(query)
+	return hit.is_empty()
 
 
 func _shake_near(point: Vector2, strength: float, duration: float) -> void:

@@ -54,7 +54,7 @@ func _lap(spider: Spider, arena: Arena, ticks: int) -> Dictionary:
 		"where": [], "knee_where": "",
 	}
 	var last_angle := spider.body_angle
-	var last_shown := spider._visual_angle
+	var last_shown := spider.body.angle
 	var last_feet := spider.legs.foot.duplicate()
 	var last_modes := spider.legs.mode.duplicate()
 	var last_position := spider.global_position
@@ -68,7 +68,7 @@ func _lap(spider: Spider, arena: Arena, ticks: int) -> Dictionary:
 		stats.distance_low = minf(stats.distance_low, distance)
 		stats.distance_high = maxf(stats.distance_high, distance)
 		stats.turn = maxf(stats.turn, absf(wrapf(spider.body_angle - last_angle, -PI, PI)))
-		stats.shown_turn = maxf(stats.shown_turn, absf(wrapf(spider._visual_angle - last_shown, -PI, PI)))
+		stats.shown_turn = maxf(stats.shown_turn, absf(wrapf(spider.body.angle - last_shown, -PI, PI)))
 		stats.travel += spider.global_position.distance_to(last_position)
 		var joints: Array[PackedVector2Array] = spider.leg_joints()
 		for leg in Legs.COUNT:
@@ -98,7 +98,7 @@ func _lap(spider: Spider, arena: Arena, ticks: int) -> Dictionary:
 			if spider.legs.mode[pair[0]] == Legs.Mode.STEPPING and spider.legs.mode[pair[1]] == Legs.Mode.STEPPING:
 				stats.neighbours_up += 1
 		last_angle = spider.body_angle
-		last_shown = spider._visual_angle
+		last_shown = spider.body.angle
 		last_feet = spider.legs.foot.duplicate()
 		last_modes = spider.legs.mode.duplicate()
 		last_position = spider.global_position
@@ -283,7 +283,7 @@ func test_same_positions_on_the_same_ticks() -> void:
 		for tick in 300:
 			check(spider._tick == tick + 1, "run %d records tick %d (spider at %d)" % [run, tick + 1, spider._tick])
 			trace.append(spider.global_position)
-			trace.append(spider._visual_hub)
+			trace.append(spider.body.hub)
 			trace.append_array(spider.legs.foot)
 			await physics_frames(1)
 		runs.append(trace)

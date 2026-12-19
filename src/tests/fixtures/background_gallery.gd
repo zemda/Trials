@@ -1,6 +1,6 @@
 extends LevelManager
 ## BACKGROUND_SCENERY=night tools/godot.sh res://tests/fixtures/background_gallery.tscn
-## also BACKGROUND_ZONE_SCENERY and BACKGROUND_ZONE_BELOW, and [ ] switch the scenery while it runs
+## also BACKGROUND_ZONE_SCENERY, BACKGROUND_ZONE_BELOW and BACKGROUND_HEIGHT, and [ ] switch the scenery while it runs
 
 const Background := preload("res://levels/background/background.gd")
 
@@ -19,6 +19,9 @@ func _ready() -> void:
 	var below := OS.get_environment("BACKGROUND_ZONE_BELOW")
 	if below.is_valid_float():
 		_background.zone_below = below.to_float()
+	var height := OS.get_environment("BACKGROUND_HEIGHT")
+	if height.is_valid_float():
+		_background.backdrop_height = height.to_float()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
