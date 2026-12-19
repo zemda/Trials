@@ -22,10 +22,14 @@ var _launched := false
 var _wind_vx := 0.0
 var _wind_leaning := false
 
+# a level sets these before the player is in the tree
+var abilities: PlayerAbilities:
+	get:
+		return $Abilities
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wall_jump_timer: Timer = $WallJumpTimer
 @onready var fsm: FSM = $FSM
-@onready var abilities: PlayerAbilities = $Abilities
 @onready var ability_visuals: AbilityVisuals = $AbilityVisuals
 @onready var downward_cast: ShapeCast2D = $DownwardCast
 @onready var jump_sound: AudioStreamPlayer2D = $Sounds/JumpSound

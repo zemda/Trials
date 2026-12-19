@@ -46,7 +46,7 @@ func _enemy_below(reach: float) -> Enemy:
 	_probe_box.size = Vector2(SlamShockwave.HALF_WIDTH * 2.0, reach + PROBE_ABOVE)
 	_probe.transform = Transform2D(0.0, feet + Vector2(0.0, (reach - PROBE_ABOVE) / 2.0))
 	for hit in host.get_world_2d().direct_space_state.intersect_shape(_probe, 4):
-		if hit.collider is Enemy:
+		if hit.collider is Enemy and hit.collider.has_method("stagger"):
 			return hit.collider
 	return null
 
@@ -54,6 +54,5 @@ func _enemy_below(reach: float) -> Enemy:
 func _bounce_off(enemy: Enemy) -> void:
 	_bounced = true
 	host.velocity = Vector2(0.0, -host.movement_data.slam_bounce_speed)
-	if enemy.has_method("stagger"):
-		enemy.stagger(Vector2.ZERO)
+	enemy.stagger(Vector2.ZERO)
 	host.ability_visuals.bounce(host.global_position + SlamShockwave.FEET)

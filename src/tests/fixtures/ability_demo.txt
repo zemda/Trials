@@ -1,0 +1,40 @@
+; Ability demo, one room per ability. Dash is there from the start, it clears the first pit and the
+; crystal recharges it over the second. Glide: a shrine, a pit to glide over and an updraft up to the ledge.
+; Slam: a shrine, cracked floor, a heavy plate that opens the gate, a spring that throws a slam up to the
+; exit, and a penned ram to bounce off.
+; Built with tests/tools/build_level.tscn.
+name: Ability Demo
+origin: 0,-16
+respawn_height: 300
+abilities: dash
+
+map:
+################################################################################################################################################
+#                                                                                                                      #                       #
+#                                                                                                                      #                       #
+#                                                                                                                      #                       #
+#                                                                                                                      #                       #
+#                                                                               %                                      #           F           #
+#                                                                                                                      #     #########         #
+#                                                                                                                      #                #      #
+#                                                                                       #########                      #                #      #
+#                                    o                                                  #########                      #                #      #
+#                                                                                       #########                      G                #      #
+#                                                                                       #########                                       #      #
+#                                                                                       #########                                       #      #
+# S                                               a    C                                ######### a  C           p          J           #  M   #
+##########             #####                    ##########                              #################BBB####################################
+##########             #####                    ##########                              ################     ###################################
+##########             #####                    ##########                    ##########################     ###################################
+##########             #####                    ##########                    ##########################     ###################################
+##########             #####                    ##########                    ##################################################################
+##########             #####                    ##########                    ##################################################################
+
+objects:
+@50,-3 ability=glide
+@98,-3 ability=slam
+@80,-11 size=Vector2i(6,11) direction=Vector2(0,-1) strength=0.8
+@113,-3 channel=slam heavy=true latch=true
+@119,-6 channel=slam tiles=4
+@124,-3 launch_speed=420.0
+@139,-3 start_facing=-1
