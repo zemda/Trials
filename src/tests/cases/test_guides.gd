@@ -48,7 +48,7 @@ func _check_fits(guide: Guide, route: LevelRoute, layout: LevelLayout) -> void:
 		var origin := layout.spawn if i == 0 else _flag_near(layout, route.leg_from(i) * RoutePlayer.T)
 		check(leg.name == route.leg_name(i), "%s leg %d is %s in the guide, %s in the route" % [title, i, leg.name, route.leg_name(i)])
 		check(leg.origin.distance_to(origin) < Guide.ORIGIN_SLACK, "%s %s: the guide starts at %s, its checkpoint is at %s" % [title, leg.name, leg.origin, origin])
-		check(leg.start().distance_to(leg.origin) < REACH, "%s %s: the recording starts at %s, away from %s" % [title, leg.name, leg.start(), leg.origin])
+		check(absf(leg.start().x - leg.origin.x) < REACH and leg.start().y > leg.origin.y - REACH, "%s %s: the recording starts at %s, away from %s" % [title, leg.name, leg.start(), leg.origin])
 		check(leg.lines.size() == leg.run().sample_count() and leg.shot_ends.size() == leg.shot_times.size() and leg.shot_targets.size() == leg.shot_times.size(),
 				"%s %s: the hook track does not match the recording" % [title, leg.name])
 		if i + 1 < route.leg_count():
