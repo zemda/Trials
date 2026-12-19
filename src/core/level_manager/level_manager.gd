@@ -78,12 +78,13 @@ func _place_player_at_start(shown: bool) -> void:
 
 
 func _setup_ghost() -> void:
+	var enabled := GameOptions.ghost_enabled()
 	_ghost_recorder = GhostRecorder.new()
 	_ghost_recorder.name = "GhostRecorder"
 	add_child(_ghost_recorder)
-	_ghost_recorder.setup(_player)
+	_ghost_recorder.setup(_player, self if enabled else null)
 	
-	if not GameOptions.ghost_enabled():
+	if not enabled:
 		return
 	var best: GhostRun = GhostRun.load_from(GhostRun.path_for_level(_ghost_level_path()))
 	if best == null:
@@ -91,7 +92,7 @@ func _setup_ghost() -> void:
 	_ghost_playback = GhostPlayback.new()
 	_ghost_playback.name = "GhostPlayback"
 	add_child(_ghost_playback)
-	_ghost_playback.setup(best, _player)
+	_ghost_playback.setup(best, _player, self)
 
 
 func _ghost_level_path() -> String:

@@ -1,12 +1,14 @@
 extends TrialsTest
 
 const LEVEL := "res://levels/level01/Level01.tscn"
+const LEVEL8 := "res://levels/level08/Level08.tscn"
 
 
 func _reset_state() -> void:
 	GameOptions.set_ghost_enabled(true)
 	GameManager.reset_best_times()
 	DirAccess.remove_absolute(GhostRun.path_for_level(LEVEL))
+	DirAccess.remove_absolute(GhostRun.path_for_level(LEVEL8))
 
 
 func _manager() -> LevelManager:
@@ -172,4 +174,180 @@ func test_playback_survives_death_and_respects_setting() -> void:
 	await load_level(LEVEL)
 	manager = _manager()
 	check(manager.get_ghost_playback() == null, "ghost created although the setting is off")
+	check(not manager.get_ghost_recorder().has_world_recorder(), "world recorder active although the setting is off")
+	_reset_state()
+
+
+func _make_v1_bytes(run: GhostRun) -> PackedByteArray:
+	var buf := StreamPeerBuffer.new()
+	buf.big_endian = false
+	buf.put_u32(GhostRun.MAGIC)
+	buf.put_u16(GhostRun.VERSION_V1)
+	buf.put_float(run.level_time)
+	buf.put_u32(run.times.size())
+	buf.put_u8(run.anim_names.size())
+	for anim_name in run.anim_names:
+		var utf8 := anim_name.to_utf8_buffer()
+		buf.put_u8(mini(utf8.size(), 255))
+		buf.put_data(utf8.slice(0, 255))
+	for i in run.times.size():
+		buf.put_float(run.times[i])
+		buf.put_float(run.positions[i].x)
+		buf.put_float(run.positions[i].y)
+		buf.put_u8(run.anim_ids[i])
+		buf.put_u8(run.flags[i])
+	return buf.data_array
+
+
+func _check_visual_only(node: Node, label: String) -> bool:
+	if node.get_script() != null:
+		return check(false, "%s has a script attached (%s)" % [label, node.name])
+	if not node.get_groups().is_empty():
+		return check(false, "%s has groups %s" % [label, node.get_groups()])
+	if node is CollisionObject2D or node is CollisionShape2D or node is CollisionPolygon2D:
+		return check(false, "%s contains physics node %s" % [label, node.get_class()])
+	if node.is_processing() or node.is_physics_processing():
+		return check(false, "%s has processing enabled on %s" % [label, node.name])
+	for child in node.get_children():
+		if not _check_visual_only(child, label):
+			return false
+	return true
+
+
+func test_old_v1_ghost_without_world_track_still_plays() -> void:
+	_reset_state()
+	var run := _make_run(60, 2.0)
+	var v1_bytes := _make_v1_bytes(run)
+	var loaded := GhostRun.from_bytes(v1_bytes)
+	if not check(loaded != null and loaded.world == null, "v1 ghost did not load without a world track"):
+		return
+	check(loaded.sample_count() == 60, "v1 sample count mismatch")
+	var path := GhostRun.path_for_level(LEVEL)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_buffer(v1_bytes)
+	file.close()
+	await load_level(LEVEL)
+	var playback := _manager().get_ghost_playback()
+	if not check(playback != null, "v1 ghost did not start playback"):
+		_reset_state()
+		return
+	check(playback.get_world_playback() == null, "v1 ghost unexpectedly created world playback")
+	playback.set_manual_time(1.0)
+	check(playback.global_position.distance_to(run.positions[30]) < 1.0, "v1 ghost did not play player path")
+	var with_world := _make_run(10, 0.3)
+	var wt := WorldTrack.new()
+	wt.sample_count = 10
+	var tr := WorldTrack.Track.new()
+	tr.path = "Crates/HookCrate"
+	tr.channels = WorldTrack.CH_POS
+	for i in 10:
+		tr.positions.append(Vector2(float(i) * 8.0, 0.0))
+	tr.rotations = PackedFloat32Array([0.0])
+	tr.flags = PackedByteArray([WorldTrack.FLAG_VISIBLE])
+	wt.tracks.append(tr)
+	with_world.world = wt
+	var v2_bytes := with_world.to_bytes()
+	var rt := GhostRun.from_bytes(v2_bytes)
+	check(rt != null and rt.world != null and rt.world.tracks.size() == 1, "v2 ghost with world track did not round-trip")
+	check(GhostRun.from_bytes(v2_bytes.slice(0, v2_bytes.size() - 3)) == null, "truncated world track accepted")
+	_reset_state()
+
+
+func test_ghost_world_follows_pulled_crate_and_stays_fast() -> void:
+	_reset_state()
+	var route := LevelRoute.for_level(LEVEL8)
+	if not check(route != null, "level 8 route missing"):
+		return
+	add_child(route)
+	await route.begin()
+	await route.respawn_at(2)
+	var pulled: bool = await route.call("play_crane_step")
+	if not check(pulled, "level 8 crane step did not pull the crate"):
+		route.queue_free()
+		_reset_state()
+		return
+	var recorder := _manager().get_ghost_recorder()
+	var best := recorder.finish(GameManager.get_level_time())
+	route.queue_free()
+	await get_tree().process_frame
+	if not check(best.world != null and not best.world.tracks.is_empty(), "best run recorded no world tracks"):
+		_reset_state()
+		return
+	var crate_track: WorldTrack.Track = null
+	var max_span := 0.0
+	for track in best.world.tracks:
+		if track.path.contains("HookCrate"):
+			var p0 := track.pos_at(0)
+			for i in range(1, best.world.sample_count):
+				var d := p0.distance_to(track.pos_at(i))
+				if d > max_span:
+					max_span = d
+					crate_track = track
+	if not check(crate_track != null and max_span > 32.0, "no moving HookCrate track recorded (max span %.1f)" % max_span):
+		_reset_state()
+		return
+	best.save_to(GhostRun.path_for_level(LEVEL8))
+
+	await load_level(LEVEL8)
+	var manager := _manager()
+	var playback := manager.get_ghost_playback()
+	var world_pb := playback.get_world_playback() if playback != null else null
+	if not check(world_pb != null and world_pb.copy_count() > 0, "ghost playback built no world copies"):
+		_reset_state()
+		return
+	var real_crate := manager.get_node_or_null(crate_track.path) as Node2D
+	var crate_copy := world_pb.copy_for(crate_track.path)
+	if not check(real_crate != null and crate_copy != null, "crate copy missing for %s" % crate_track.path):
+		_reset_state()
+		return
+	_check_visual_only(crate_copy, "crate copy")
+	check(crate_copy.modulate.a < 0.5, "crate copy is not translucent")
+	check(_effective_z(crate_copy) < _effective_z(real_crate), "crate copy is not drawn behind real crate")
+
+	var home := real_crate.global_position
+	var i_same := -1
+	var i_moved := -1
+	for i in best.sample_count():
+		var dist := crate_track.pos_at(i).distance_to(home)
+		if i_same == -1 and dist < 1.0:
+			i_same = i
+		if dist > 32.0:
+			i_moved = i
+	check(i_same >= 0 and i_moved >= 0, "crate track missing stationary or moved samples")
+	if i_same >= 0:
+		playback.set_manual_time(best.times[i_same])
+		check(not crate_copy.visible, "crate copy visible while matching real crate within 2 px")
+	if i_moved >= 0:
+		playback.set_manual_time(best.times[i_moved])
+		check(crate_copy.visible, "crate copy hidden while away from real crate")
+		check(crate_copy.global_position.distance_to(crate_track.pos_at(i_moved)) < 1.0,
+				"crate copy at %s, expected %s" % [crate_copy.global_position, crate_track.pos_at(i_moved)])
+		check(real_crate.global_position.distance_to(home) < 1.0, "real crate moved during ghost playback")
+
+	var bench_rec := WorldTrackRecorder.new()
+	bench_rec.setup(manager)
+	for _w in 4:
+		bench_rec.sample()
+	var t0 := Time.get_ticks_usec()
+	for _s in 60:
+		bench_rec.sample()
+	var rec_us_per_tick := float(Time.get_ticks_usec() - t0) / 240.0
+	metric("ghost_world_record_us_per_tick", rec_us_per_tick)
+	check(rec_us_per_tick < 200.0, "world recording cost %.1f us/tick exceeds 200 us" % rec_us_per_tick)
+
+	var duration := best.times[best.sample_count() - 1]
+	for _w in 4:
+		playback.apply_time(duration * 0.5)
+	var t1 := Time.get_ticks_usec()
+	for k in 240:
+		playback.apply_time(duration * float(k) / 240.0)
+	var play_us_per_tick := float(Time.get_ticks_usec() - t1) / 240.0
+	metric("ghost_world_play_us_per_tick", play_us_per_tick)
+	check(play_us_per_tick < 200.0, "world playback cost %.1f us/tick exceeds 200 us" % play_us_per_tick)
+
+	playback.set_manual_time(duration + 1.0)
+	check(not playback.visible, "ghost still visible after ending")
+	check(world_pb.copy_count() == 0 and world_pb.container() == null, "world copies not freed after ghost ended")
+	check(playback.get_node_or_null("GhostWorld") == null, "GhostWorld container still attached after ghost ended")
 	_reset_state()

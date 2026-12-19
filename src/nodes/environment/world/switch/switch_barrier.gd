@@ -297,3 +297,8 @@ func _update_nav() -> void:
 
 func _refresh_nav() -> void:
 	Pathfinder.refresh_world(self)
+
+
+func pose_length(px: float) -> void:
+	_len = clampi(roundi(px * maxi(1, step_ticks) / 16.0), 0, _max)
+	_apply_length()

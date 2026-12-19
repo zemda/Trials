@@ -8,6 +8,7 @@ const SHOT_GRACE := 0.05
 var _route: LevelRoute
 var _leg: GuideLeg
 var _ghost: GhostRecorder
+var _world: WorldTrackRecorder
 var _ropes: Array[Node] = []
 var _started := 0
 var _next := 0.0
@@ -53,9 +54,11 @@ func _record_leg(route: LevelRoute, index: int) -> GuideLeg:
 		var leg := _leg
 		_leg = null
 		leg.ghost = _ghost.run.to_bytes()
+		leg.world = _world.finish().to_bytes()
 		_close_shot(leg, leg.duration())
 		leg.ends_in_exit = cleared and index == route.leg_count() - 1
 		_ghost.free()
+		_world = null
 		if cleared:
 			return leg
 	return null
@@ -69,6 +72,8 @@ func _start(route: LevelRoute, index: int) -> void:
 	_leg.origin = from.global_position if from else route.level.player_start_point.global_position
 	_ghost = GhostRecorder.new()
 	_ghost.setup(route.player())
+	_world = WorldTrackRecorder.new()
+	_world.setup(route.level)
 	_ropes = route.all_of("Rope")
 	_started = Engine.get_physics_frames()
 	_next = 0.0
@@ -89,6 +94,7 @@ func _physics_process(_delta: float) -> void:
 		_close_shot(_leg, t)
 	if t >= _next:
 		_ghost.sample(t)
+		_world.sample()
 		_leg.lines.append(line)
 		_next += 1.0 / GhostRecorder.SAMPLE_RATE
 

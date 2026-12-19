@@ -44,7 +44,7 @@ func test_rebuilt_objects_are_ready_where_they_were_placed() -> void:
 	var ceilings: Array[Vector2] = []
 	for node in _storables():
 		if node is LurkingEnemy:
-			ceilings.append(node._original_ceiling_position)
+			ceilings.append(node.home)
 	ceilings.sort()
 	check(not ceilings.is_empty(), "the level has lurkers")
 	var before := _paths()
@@ -53,7 +53,7 @@ func test_rebuilt_objects_are_ready_where_they_were_placed() -> void:
 	var again: Array[Vector2] = []
 	for node in _storables():
 		if node is LurkingEnemy:
-			again.append(node._original_ceiling_position)
+			again.append(node.home)
 	again.sort()
 	check(again == ceilings, "rebuilt lurkers took their ceiling at %s, not %s" % [again, ceilings])
 	check(_paths() == before, "rebuilt objects keep their names and parents")

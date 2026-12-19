@@ -11,14 +11,22 @@ extends Resource
 @export var shot_times := PackedFloat32Array()
 @export var shot_targets := PackedVector2Array()
 @export var shot_ends := PackedFloat32Array()
+@export var world := PackedByteArray()
 
 var _run: GhostRun
+var _world: WorldTrack
 
 
 func run() -> GhostRun:
 	if _run == null:
 		_run = GhostRun.from_bytes(ghost)
 	return _run
+
+
+func world_track() -> WorldTrack:
+	if _world == null and not world.is_empty():
+		_world = WorldTrack.from_bytes(world)
+	return _world
 
 
 func duration() -> float:

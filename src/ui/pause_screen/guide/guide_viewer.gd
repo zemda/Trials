@@ -13,7 +13,7 @@ func watch(leg: GuideLeg, level: LevelManager, player: Player) -> void:
 	_playback = GuidePlayback.new()
 	_playback.process_mode = Node.PROCESS_MODE_ALWAYS
 	level.add_child(_playback)
-	_playback.play(leg, player)
+	_playback.play(leg, player, level)
 	_playback.finished.connect(_close)
 	var camera := Camera2D.new()
 	camera.limit_left = _player_camera.limit_left
@@ -43,12 +43,21 @@ func _input(event: InputEvent) -> void:
 		_close()
 
 
+func _exit_tree() -> void:
+	if is_instance_valid(_player_camera):
+		_player_camera.make_current()
+	if is_instance_valid(_playback):
+		_playback.restore_world()
+		_playback.queue_free()
+
+
 func _close() -> void:
 	if is_queued_for_deletion():
 		return
 	if is_instance_valid(_player_camera):
 		_player_camera.make_current()
 	if is_instance_valid(_playback):
+		_playback.restore_world()
 		_playback.queue_free()
 	queue_free()
 	GameManager.resume_game()

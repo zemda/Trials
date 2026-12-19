@@ -2,7 +2,8 @@ class_name GhostRun
 extends RefCounted
 
 const MAGIC: int = 0x31484754
-const VERSION: int = 1
+const VERSION_V1: int = 1
+const VERSION: int = 2
 const SAMPLE_SIZE: int = 14
 const HEADER_SIZE: int = 15
 const GHOST_DIR: String = "user://ghosts"
@@ -15,6 +16,7 @@ var positions: PackedVector2Array = PackedVector2Array()
 var anim_ids: PackedByteArray = PackedByteArray()
 var flags: PackedByteArray = PackedByteArray()
 var anim_names: PackedStringArray = PackedStringArray()
+var world: WorldTrack = null
 
 
 func sample_count() -> int:
@@ -65,6 +67,12 @@ func to_bytes() -> PackedByteArray:
 		buf.put_float(positions[i].y)
 		buf.put_u8(anim_ids[i])
 		buf.put_u8(flags[i])
+	if world != null and not world.tracks.is_empty():
+		var world_bytes := world.to_bytes()
+		buf.put_u32(world_bytes.size())
+		buf.put_data(world_bytes)
+	else:
+		buf.put_u32(0)
 	return buf.data_array
 
 
@@ -76,7 +84,8 @@ static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 	buf.data_array = bytes
 	if buf.get_u32() != MAGIC:
 		return null
-	if buf.get_u16() != VERSION:
+	var ver := buf.get_u16()
+	if ver != VERSION_V1 and ver != VERSION:
 		return null
 	var run := GhostRun.new()
 	run.level_time = buf.get_float()
@@ -103,6 +112,17 @@ static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 		run.positions.append(Vector2(x, y))
 		run.anim_ids.append(anim_idx)
 		run.flags.append(fl)
+	if ver == VERSION:
+		if buf.get_position() + 4 > bytes.size():
+			return null
+		var world_len := buf.get_u32()
+		if buf.get_position() + world_len > bytes.size():
+			return null
+		if world_len > 0:
+			var chunk := buf.get_data(world_len)
+			run.world = WorldTrack.from_bytes(chunk[1] as PackedByteArray)
+			if run.world == null:
+				return null
 	return run
 
 

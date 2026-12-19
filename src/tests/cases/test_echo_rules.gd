@@ -17,7 +17,7 @@ func _map(shrine: String = "delay=1.0", marks: Dictionary = {}) -> String:
 	for x in range(1, WIDTH - 1):
 		floor_row += str(all.get(x, " "))
 	floor_row += "#"
-	var rows := [wall, "#F" + " ".repeat(WIDTH - 3) + "#", air, air, air, air, air, floor_row, wall, wall]
+	var rows := [wall, "#" + " ".repeat(WIDTH - 3) + "F#", air, air, air, air, air, floor_row, wall, wall]
 	return "name: Echo Rules\norigin: 0,-%d\nmap:\n%s\nobjects:\n@%d,-3 %s\n" % [rows.size(),
 			"\n".join(rows), SHRINE_X, shrine]
 

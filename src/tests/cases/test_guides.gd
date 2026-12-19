@@ -4,6 +4,8 @@ extends TrialsTest
 const REACH := 64.0
 const EXIT_REACH := 48.0
 const GUIDED := "res://levels/level05/Level05.tscn"
+const CRATE_LEVEL := "res://levels/level08/Level08.tscn"
+const PLATFORM_LEVEL := "res://levels/level02/Level02.tscn"
 const BUTTONS := "Control/CenterContainer/VBoxContainer/"
 
 
@@ -51,6 +53,9 @@ func _check_fits(guide: Guide, route: LevelRoute, layout: LevelLayout) -> void:
 		check(absf(leg.start().x - leg.origin.x) < REACH and leg.start().y > leg.origin.y - REACH, "%s %s: the recording starts at %s, away from %s" % [title, leg.name, leg.start(), leg.origin])
 		check(leg.lines.size() == leg.run().sample_count() and leg.shot_ends.size() == leg.shot_times.size() and leg.shot_targets.size() == leg.shot_times.size(),
 				"%s %s: the hook track does not match the recording" % [title, leg.name])
+		var world := leg.world_track()
+		check(world != null and world.sample_count == leg.run().sample_count(),
+				"%s %s: the world track does not match the recording" % [title, leg.name])
 		if i + 1 < route.leg_count():
 			check(leg.end().distance_to(guide.legs[i + 1].origin) < REACH, "%s %s: ends at %s, away from the next checkpoint" % [title, leg.name, leg.end()])
 		else:
@@ -121,3 +126,110 @@ func test_three_deaths_at_one_checkpoint_offer_the_guide() -> void:
 				break
 	await physics_frames(20)
 	check(prompt.modulate.a > 0.5, "the third death offers the guide")
+
+
+func _track_span(track: WorldTrack.Track) -> float:
+	var best := 0.0
+	var p0 := track.pos_at(0)
+	for i in range(1, track.positions.size()):
+		best = maxf(best, p0.distance_to(track.positions[i]))
+	return best
+
+
+func _has_moving_track(guide: Guide, fragment: String, min_move: float) -> bool:
+	for leg in guide.legs:
+		var world := leg.world_track()
+		if world == null:
+			continue
+		for track in world.tracks:
+			if track.path.contains(fragment) and _track_span(track) >= min_move:
+				return true
+	return false
+
+
+func test_guides_record_moving_world_tracks() -> void:
+	var crate_guide := Guide.load_for(CRATE_LEVEL)
+	if check(crate_guide != null, "level 8 has a guide"):
+		check(_has_moving_track(crate_guide, "HookCrate", 32.0), "level 8 guide records a moving hook crate")
+		check(_has_moving_track(crate_guide, "Carriage", 32.0), "level 8 guide records a moving rail carriage")
+	var platform_guide := Guide.load_for(PLATFORM_LEVEL)
+	if check(platform_guide != null, "level 2 has a guide"):
+		check(_has_moving_track(platform_guide, "MovingPlatform", 32.0), "level 2 guide records a moving platform")
+
+
+func _snapshot_world(level: LevelManager, world: WorldTrack) -> Dictionary:
+	var snap := {}
+	for track in world.tracks:
+		var node := level.get_node_or_null(track.path) as Node2D
+		if node == null or not is_instance_valid(node):
+			continue
+		snap[track.path] = {
+			"node": node,
+			"transform": node.global_transform,
+			"visible": node.visible,
+		}
+	return snap
+
+
+func test_guide_playback_poses_and_restores_world() -> void:
+	var level: LevelManager = await load_level(CRATE_LEVEL)
+	var leg := Guide.leg_for(level)
+	var world := leg.world_track() if leg else null
+	if not check(world != null and not world.tracks.is_empty(), "level 8 start leg has world tracks"):
+		return
+	var pause_screen := await _pause()
+	var button: Button = pause_screen.get_node(BUTTONS + "GuideButton")
+	if not check(get_tree().paused and button.visible, "the pause menu offers the guide on level 8"):
+		GameManager.resume_game()
+		return
+	var before := _snapshot_world(level, world)
+	var player_before := player().global_transform
+	button.pressed.emit()
+	await _frames(45)
+	var moved_any := false
+	for path: String in before:
+		var node: Node2D = before[path]["node"]
+		var orig: Transform2D = before[path]["transform"]
+		if node.global_position.distance_to(orig.origin) > 4.0:
+			moved_any = true
+			break
+	check(moved_any, "tracked world nodes move while the guide plays")
+	check(player().global_transform == player_before, "the real player does not move during guide playback")
+	var press_event := InputEventKey.new()
+	press_event.keycode = KEY_X
+	press_event.physical_keycode = KEY_X
+	press_event.pressed = true
+	Input.parse_input_event(press_event)
+	Input.flush_buffered_events()
+	check(not get_tree().paused, "pressing a key resumes the game")
+	var all_restored := true
+	for path: String in before:
+		var node: Node2D = before[path]["node"]
+		if node.global_transform != before[path]["transform"] or node.visible != before[path]["visible"]:
+			all_restored = false
+			break
+	check(all_restored, "every tracked node returns to its exact transform and visibility on hand-back")
+	var release_event := InputEventKey.new()
+	release_event.keycode = KEY_X
+	release_event.physical_keycode = KEY_X
+	release_event.pressed = false
+	Input.parse_input_event(release_event)
+	Input.flush_buffered_events()
+	await _frames(2)
+	check(GameManager.session.is_ranked(), "watching the guide with moving world keeps the run ranked")
+	var viewer_scene := load("res://ui/pause_screen/guide/GuideViewer.tscn") as PackedScene
+	get_tree().paused = true
+	var snap_before_exit := _snapshot_world(level, world)
+	var viewer: GuideViewer = viewer_scene.instantiate()
+	get_tree().root.add_child(viewer)
+	viewer.watch(leg, level, player())
+	await _frames(30)
+	viewer.free()
+	var exit_restored := true
+	for path: String in snap_before_exit:
+		var node: Node2D = snap_before_exit[path]["node"]
+		if node.global_transform != snap_before_exit[path]["transform"] or node.visible != snap_before_exit[path]["visible"]:
+			exit_restored = false
+			break
+	check(exit_restored, "removing the viewer from the tree restores every tracked node")
+	get_tree().paused = false

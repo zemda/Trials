@@ -181,3 +181,11 @@ func _make_particles() -> CPUParticles2D:
 	burst_particles.color = ACCENT[group]
 	burst_particles.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	return burst_particles
+
+
+func pose_solid(solid: bool) -> void:
+	_art.texture = _skin[Look.SOLID if solid else Look.GHOST]
+
+
+func restore_visual() -> void:
+	_refresh()
