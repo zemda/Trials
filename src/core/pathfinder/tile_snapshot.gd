@@ -34,21 +34,6 @@ static func from_tile_map(tile_map: TileMapLayer) -> TileSnapshot:
 	return snapshot
 
 
-static func from_cells(solid_cells: Array[Vector2i], size := Vector2(16.0, 16.0)) -> TileSnapshot:
-	var snapshot := TileSnapshot.new()
-	snapshot.cell_size = size
-	var rect := Rect2i(solid_cells[0], Vector2i.ONE) if not solid_cells.is_empty() else Rect2i()
-	for cell in solid_cells:
-		rect = rect.expand(cell).expand(cell + Vector2i.ONE)
-	snapshot.origin = rect.position - Vector2i(MARGIN, MARGIN)
-	snapshot.width = rect.size.x + MARGIN * 2
-	snapshot.height = rect.size.y + MARGIN * 2
-	snapshot.kinds.resize(snapshot.width * snapshot.height)
-	for cell in solid_cells:
-		snapshot.kinds[snapshot.index(cell)] = Kind.SOLID
-	return snapshot
-
-
 func duplicate_snapshot() -> TileSnapshot:
 	var copy := TileSnapshot.new()
 	copy.origin = origin
@@ -82,6 +67,9 @@ static func _classify(data: TileData, alternative: int, size: Vector2) -> int:
 		return Kind.EMPTY
 	if data.get_collision_polygons_count(0) > 1:
 		return Kind.PARTIAL
+	var transpose := (alternative & TileSetAtlasSource.TRANSFORM_TRANSPOSE) != 0
+	var flip := Vector2i(-1 if (alternative & TileSetAtlasSource.TRANSFORM_FLIP_H) != 0 else 1,
+			-1 if (alternative & TileSetAtlasSource.TRANSFORM_FLIP_V) != 0 else 1)
 	var points := data.get_collision_polygon_points(0, 0)
 	var half := size * 0.5
 	var corners := {}
@@ -89,10 +77,12 @@ static func _classify(data: TileData, alternative: int, size: Vector2) -> int:
 		var corner := Vector2i(roundi(point.x / half.x), roundi(point.y / half.y))
 		if not point.is_equal_approx(Vector2(corner) * half) or absi(corner.x) != 1 or absi(corner.y) != 1:
 			return Kind.PARTIAL
-		corners[corner] = true
+		if transpose:
+			corner = Vector2i(corner.y, corner.x)
+		corners[corner * flip] = true
 	if corners.size() == 4:
 		return Kind.SOLID
-	if corners.size() != 3 or alternative != 0:
+	if corners.size() != 3:
 		return Kind.PARTIAL
 	var bottom_left := corners.has(Vector2i(-1, 1))
 	var bottom_right := corners.has(Vector2i(1, 1))

@@ -167,9 +167,9 @@ func test_ramp_is_walked() -> void:
 	var last := route.steps[route.steps.size() - 1]
 	check(last.type == NavStep.Type.WALK, "a slope cell is reached by walking: " + str(route))
 	var graph := arena.pathfinder().graph_for(profile)
-	check(_edge_move(graph, Vector2i(3, 2), Vector2i(4, 1)) == PlatformGraph.Move.WALK, "ramp foot walks up")
-	check(_edge_move(graph, Vector2i(4, 1), Vector2i(3, 2)) == PlatformGraph.Move.WALK, "ramp foot walks down")
-	check(_edge_move(graph, Vector2i(7, 0), Vector2i(8, 1)) == PlatformGraph.Move.WALK, "far side walks down")
+	check(_edge_move(graph, Vector2i(3, 2), Vector2i(4, 1)) == NavStep.Type.WALK, "ramp foot walks up")
+	check(_edge_move(graph, Vector2i(4, 1), Vector2i(3, 2)) == NavStep.Type.WALK, "ramp foot walks down")
+	check(_edge_move(graph, Vector2i(7, 0), Vector2i(8, 1)) == NavStep.Type.WALK, "far side walks down")
 	check(_route(arena, profile, S, G).status == NavRoute.Status.OK, "no route over the hill")
 
 
@@ -200,6 +200,41 @@ func test_goal_in_the_air_snaps_to_floor_below() -> void:
 	var route := _route(arena, profile, S, "P")
 	check(route.status == NavRoute.Status.OK and route.goal_cell == Vector2i(9, 3),
 			"a goal in the air snaps to the floor under it: " + str(route))
+
+
+func test_goal_with_no_floor_near_it_is_not_snapped_to_cell_minus_one() -> void:
+	var arena := NavArena.create(self, [
+		"......",
+		".S....",
+		"######",
+	], Vector2i(-2, -2))
+	var profile := MovementProfile.new()
+	var far := arena.center(arena.cell(S) + Vector2i(40, -20))
+	var route := _route(arena, profile, S, S)
+	check(route.status == NavRoute.Status.OK and route.start_cell == Vector2i(-1, -1), "staging: S is a floor cell at (-1, -1)")
+	route = arena.pathfinder().find_route(profile, arena.pathfinder().standing_position(profile, arena.cell(S)), far)
+	check(route.status == NavRoute.Status.NO_GOAL, "nothing to stand on near the goal: " + str(route))
+	check(arena.pathfinder().goal_cell_for(profile, far) == Pathfinder.NO_CELL, "and no goal cell for it")
+
+
+func test_flipped_slope_tiles_keep_their_slope() -> void:
+	var tile_map: TileMapLayer = load(NavArena.TILE_MAP_SCENE).instantiate()
+	tile_map.clear()
+	tile_map.set_cell(Vector2i(0, 0), NavArena.SLOPE_UP_RIGHT[0], NavArena.SLOPE_UP_RIGHT[1], TileSetAtlasSource.TRANSFORM_FLIP_H)
+	tile_map.set_cell(Vector2i(2, 0), NavArena.SLOPE_UP_LEFT[0], NavArena.SLOPE_UP_LEFT[1], TileSetAtlasSource.TRANSFORM_FLIP_H)
+	tile_map.set_cell(Vector2i(4, 0), NavArena.SLOPE_UP_RIGHT[0], NavArena.SLOPE_UP_RIGHT[1], TileSetAtlasSource.TRANSFORM_FLIP_V)
+	var snapshot := TileSnapshot.from_tile_map(tile_map)
+	check(snapshot.kind_at(Vector2i(0, 0)) == TileSnapshot.Kind.SLOPE_UP_LEFT, "a mirrored right ramp rises left")
+	check(snapshot.kind_at(Vector2i(2, 0)) == TileSnapshot.Kind.SLOPE_UP_RIGHT, "a mirrored left ramp rises right")
+	check(snapshot.kind_at(Vector2i(4, 0)) == TileSnapshot.Kind.PARTIAL, "an upside down ramp is no floor")
+	tile_map.free()
+
+
+func test_weightless_profile_does_not_hang_the_fall_model() -> void:
+	var profile := MovementProfile.new()
+	profile.gravity = 0.0
+	check(JumpTrajectory.fall_ticks(profile, 32.0) >= JumpTrajectory.MAX_TICKS, "without gravity nothing falls in time")
+	check(JumpTrajectory.solve(profile, Vector2(48.0, 32.0), 8.0) == null, "and no drop is planned")
 
 
 func test_graph_built_in_background() -> void:

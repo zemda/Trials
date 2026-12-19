@@ -1,6 +1,8 @@
 extends Node2D
 class_name PathfinderManager
 
+const GROUP := &"pathfinder_manager"
+
 @export var tile_map: TileMapLayer
 @export var debug_draw_path: bool = true
 ## Build graphs on a worker thread so loading a level does not stall the game.
@@ -12,16 +14,13 @@ var _enemies: Array[Enemy] = []
 
 
 func _ready() -> void:
-	add_to_group("pathfinder_managers")
+	add_to_group(GROUP)
 	_create_pathfinder()
 
 
-func set_player(player_ref):
-	if is_instance_valid(player_ref):
-		_player = player_ref
-		return true
-	else:
-		return false
+func set_player(player: Player) -> void:
+	if is_instance_valid(player):
+		_player = player
 
 
 func register_character(enemy: Enemy) -> void:
@@ -31,9 +30,10 @@ func register_character(enemy: Enemy) -> void:
 
 
 func register_existing_characters() -> void:
-	var all_characters = get_tree().get_nodes_in_group("Enemies")
-	for character in all_characters:
-		register_character(character)
+	for node in get_tree().get_nodes_in_group("Enemies"):
+		var enemy := node as Enemy
+		if enemy != null and not enemy.is_queued_for_deletion():
+			register_character(enemy)
 
 
 func unregister_characters() -> void:

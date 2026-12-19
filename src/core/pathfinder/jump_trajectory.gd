@@ -19,10 +19,6 @@ var landing_tick := -1
 var borderline := false
 
 
-func duration(profile: MovementProfile) -> float:
-	return float(maxi(landing_tick, positions.size() - 1)) * profile.delta_time()
-
-
 static func simulate(profile: MovementProfile, velocity: Vector2, ledge_distance: float,
 		max_ticks: int = MAX_TICKS, landing_drop: float = NAN) -> JumpTrajectory:
 	var flight := JumpTrajectory.new()
@@ -101,26 +97,11 @@ static func _recovery_push(profile: MovementProfile, gap: float) -> float:
 	return maxf(depth, 0.0) * RECOVERY_FRACTION
 
 
-static func solve(profile: MovementProfile, offset: Vector2, launch_speed: float,
-		ledge_distance: float) -> JumpTrajectory:
-	if is_zero_approx(offset.x):
+static func solve(profile: MovementProfile, offset: Vector2, ledge_distance: float) -> JumpTrajectory:
+	if is_zero_approx(offset.x) or offset.y <= 0.0 or absf(offset.x) <= ledge_distance:
 		return null
 	var dt := profile.delta_time()
 	var direction := signf(offset.x)
-
-	if launch_speed > 0.0:
-		var vertical := simulate(profile, Vector2(0.0, -launch_speed), 0.0, MAX_TICKS, offset.y)
-		if vertical.landing_tick <= 0:
-			return null
-		var speed := absf(offset.x) / (vertical.landing_tick * dt)
-		if speed > profile.run_speed + 0.001:
-			return null
-		var flight := simulate(profile, Vector2(direction * speed, -launch_speed), 0.0,
-				vertical.landing_tick + 1, offset.y)
-		return flight if flight.landing_tick == vertical.landing_tick else null
-
-	if offset.y <= 0.0 or absf(offset.x) <= ledge_distance:
-		return null
 	var distance := absf(offset.x)
 	var lead := ledge_distance + (profile.radius() * sin(profile.floor_max_angle)
 			if profile.shape == MovementProfile.Shape.CIRCLE else profile.body_size.x * 0.5)
@@ -148,6 +129,8 @@ static func fall_ticks(profile: MovementProfile, height: float) -> int:
 	if height <= 0.0:
 		return 1
 	var step := profile.gravity * profile.delta_time() * profile.delta_time()
+	if step <= 0.0:
+		return MAX_TICKS
 	var ticks := maxi(1, ceili((-1.0 + sqrt(1.0 + 8.0 * height / step)) * 0.5))
 	while ticks > 1 and step * (ticks - 1) * ticks * 0.5 >= height:
 		ticks -= 1

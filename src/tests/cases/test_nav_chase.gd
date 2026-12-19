@@ -114,6 +114,26 @@ func test_level_reset_keeps_navigation_working() -> void:
 	await physics_frames(1)
 
 
+func test_registering_skips_dying_enemies_and_strangers_in_the_group() -> void:
+	for enemy in get_tree().get_nodes_in_group("Enemies"):
+		enemy.queue_free()
+	var arena := NavArena.create(self, [
+		"S........",
+		"#########",
+	])
+	var dying: Enemy = load(SPITTER_SCENE).instantiate()
+	NavArena.set_body_radius(dying, 5.0)
+	arena.add_child(dying)
+	var stranger := Node2D.new()
+	arena.add_child(stranger)
+	stranger.add_to_group("Enemies")
+	dying.queue_free()
+	arena.manager.register_existing_characters()
+	check(not arena.pathfinder().is_ready_for(dying.get_movement_profile()), "a dying enemy is not registered again")
+	arena.queue_free()
+	await physics_frames(1)
+
+
 func _any_valid(nodes: Array) -> bool:
 	for node in nodes:
 		if is_instance_valid(node):

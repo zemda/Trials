@@ -1,8 +1,6 @@
 class_name Pathfinder
 extends Node2D
 
-signal graph_ready(graph_key: String)
-
 const NO_CELL := Vector2i(-2147483648, -2147483648)
 const SETTLE_TICKS := 8
 const HOLD_LIMIT_TICKS := 20
@@ -32,17 +30,17 @@ func _init(map: TileMapLayer = null) -> void:
 
 
 func _ready() -> void:
-	set_process(not _building.is_empty())
-	set_physics_process(false)
+	set_physics_process(not _building.is_empty())
 
 
 func _physics_process(_delta: float) -> void:
+	_collect_builds()
 	if not _pending.is_empty() and _building.is_empty():
 		var now := Engine.get_physics_frames()
 		if now - _last_change >= SETTLE_TICKS or now - _first_change >= HOLD_LIMIT_TICKS:
 			_apply_pending()
 	if _stale.is_empty():
-		if _pending.is_empty():
+		if _pending.is_empty() and _building.is_empty():
 			set_physics_process(false)
 		return
 	var key: String = _stale.keys()[0]
@@ -63,7 +61,7 @@ func _physics_process(_delta: float) -> void:
 	update_count += 1
 
 
-func _process(_delta: float) -> void:
+func _collect_builds() -> void:
 	for key in _building.keys():
 		var task: int = _building[key][1]
 		if WorkerThreadPool.is_task_completed(task):
@@ -71,8 +69,6 @@ func _process(_delta: float) -> void:
 			var graph: PlatformGraph = _building[key][0]
 			_building.erase(key)
 			_finish_graph(key, graph)
-	if _building.is_empty():
-		set_process(false)
 
 
 func _exit_tree() -> void:
@@ -96,7 +92,7 @@ func request_graph(profile: MovementProfile) -> void:
 	if build_in_background:
 		var task := WorkerThreadPool.add_task(graph.build, false, "Pathfinder graph " + key)
 		_building[key] = [graph, task]
-		set_process(true)
+		set_physics_process(true)
 	else:
 		graph.build()
 		_finish_graph(key, graph)
@@ -165,12 +161,10 @@ func route_holds(route: NavRoute, from_step := 0) -> bool:
 		var step := route.steps[index]
 		if step.type == NavStep.Type.WALK:
 			for k in range(1, step.cells.size()):
-				if not graph.has_edge(step.cells[k - 1], step.cells[k], PlatformGraph.Move.WALK):
+				if not graph.has_edge(step.cells[k - 1], step.cells[k], NavStep.Type.WALK):
 					return false
-		else:
-			var move := PlatformGraph.Move.JUMP if step.type == NavStep.Type.JUMP else PlatformGraph.Move.DROP
-			if not graph.has_edge(step.from_cell, step.to_cell, move, step.launch_velocity):
-				return false
+		elif not graph.has_edge(step.from_cell, step.to_cell, step.type, step.launch_velocity):
+			return false
 	if not graph.is_standable(route.end_cell):
 		return false
 	route.checked_version = graph.version
@@ -191,8 +185,7 @@ func goal_cell_for(profile: MovementProfile, to: Vector2) -> Vector2i:
 	var graph := graph_for(profile)
 	if graph == null:
 		return NO_CELL
-	var cell := graph.snap_goal(_cell_at(to))
-	return cell if graph.is_standable(cell) else NO_CELL
+	return graph.snap_goal(_cell_at(to))
 
 
 func standing_cell(profile: MovementProfile, world_position: Vector2) -> Vector2i:
@@ -211,16 +204,6 @@ func standing_position(profile: MovementProfile, cell: Vector2i, landing_x := 0.
 
 func cell_center(cell: Vector2i) -> Vector2:
 	return tile_map.to_global(tile_map.map_to_local(cell))
-
-
-func find_path(start: Vector2, end: Vector2, _character_width: int = 1, _character_height: int = 2) -> Array:
-	var profile := MovementProfile.new()
-	var route := find_route(profile, start, end)
-	var path := []
-	for step in route.steps:
-		path.append({"position": step.target, "grid_pos": step.to_cell,
-				"type": "move" if step.type == NavStep.Type.WALK else "jump"})
-	return path
 
 
 func show_route(requester: Object, route: NavRoute) -> void:
@@ -273,7 +256,6 @@ func _finish_graph(key: String, graph: PlatformGraph) -> void:
 	_graphs[key] = graph
 	print_verbose("Pathfinder: graph %s ready, %d nodes, %d edges, %.1f ms" % [
 			key, graph.node_count, graph.edge_count(), graph.build_usec / 1000.0])
-	graph_ready.emit(key)
 
 
 func _cell_at(world_position: Vector2) -> Vector2i:
@@ -307,8 +289,8 @@ func _fill_steps(route: NavRoute, graph: PlatformGraph, edges: PackedInt32Array)
 	for edge in edges:
 		var from_cell := graph.node_cell[graph.edge_from[edge]]
 		var to_cell := graph.node_cell[graph.edge_to[edge]]
-		var move := graph.edge_move[edge]
-		if move == PlatformGraph.Move.WALK:
+		var move := graph.edge_move[edge] as NavStep.Type
+		if move == NavStep.Type.WALK:
 			if walk == null:
 				walk = NavStep.new()
 				walk.type = NavStep.Type.WALK
@@ -322,7 +304,7 @@ func _fill_steps(route: NavRoute, graph: PlatformGraph, edges: PackedInt32Array)
 			continue
 		walk = null
 		var step := NavStep.new()
-		step.type = NavStep.Type.JUMP if move == PlatformGraph.Move.JUMP else NavStep.Type.DROP
+		step.type = move
 		step.from_cell = from_cell
 		step.to_cell = to_cell
 		step.launch_position = standing_position(profile, from_cell)
@@ -343,7 +325,7 @@ func is_settled() -> bool:
 static func refresh_world(asker: Node) -> void:
 	if asker.is_inside_tree():
 		asker.get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED | SceneTree.GROUP_CALL_UNIQUE,
-				"pathfinder_managers", "refresh_blockers")
+				PathfinderManager.GROUP, "refresh_blockers")
 
 
 ## The map cells a rectangle in global coordinates overlaps.

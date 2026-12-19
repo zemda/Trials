@@ -2,8 +2,6 @@ class_name PlatformGraph
 extends RefCounted
 ## Thread safety: build() only reads the snapshot and the profile; queries are main thread only.
 
-enum Move { WALK, JUMP, DROP }
-
 const JUMP_FRACTIONS: Array[float] = [0.5, 0.65, 0.8, 0.9, 1.0]
 const JUMP_PENALTY := 0.12
 const DROP_PENALTY := 0.06
@@ -17,8 +15,6 @@ var snapshot: TileSnapshot
 var build_usec := 0
 var update_usec := 0
 var version := 0
-var template_count := 0
-var swept_count := 0
 
 var node_count := 0
 var node_cell: Array[Vector2i] = []
@@ -49,7 +45,7 @@ var _reachable_cache := {}
 class _Template:
 	var dx: int
 	var dy: int
-	var move: int
+	var move: NavStep.Type
 	var velocity: Vector2
 	var ticks: int
 	var cost: float
@@ -93,13 +89,13 @@ func is_walk_only(node: int) -> bool:
 	return node_support[node] != TileSnapshot.Kind.SOLID
 
 
-func has_edge(from_cell: Vector2i, to_cell: Vector2i, move: int, velocity := Vector2.ZERO) -> bool:
+func has_edge(from_cell: Vector2i, to_cell: Vector2i, move: NavStep.Type, velocity := Vector2.ZERO) -> bool:
 	var from := node_at(from_cell)
 	var to := node_at(to_cell)
 	if from < 0 or to < 0:
 		return false
 	for edge in range(edge_first[from], edge_first[from + 1]):
-		if edge_to[edge] == to and edge_move[edge] == move and (move == Move.WALK or edge_velocity[edge] == velocity):
+		if edge_to[edge] == to and edge_move[edge] == move and (move == NavStep.Type.WALK or edge_velocity[edge] == velocity):
 			return true
 	return false
 
@@ -195,7 +191,7 @@ func closest_reachable(start: int, cell: Vector2i) -> int:
 func snap_goal(target: Vector2i, max_distance: int = 12) -> Vector2i:
 	if is_standable(target):
 		return target
-	var best := Vector2i(-1, -1)
+	var best := Pathfinder.NO_CELL
 	var best_score := INF
 	for dy in range(int(-max_distance / 2.0), max_distance + 1):
 		for dx in range(-max_distance, max_distance + 1):
@@ -356,10 +352,10 @@ func _node_edges(node: int) -> void:
 	for direction in [-1, 1]:
 		var side := node_at(cell + Vector2i(direction, 0))
 		if side >= 0 and (_can_walk_between(side, node) if direction < 0 else _can_walk_between(node, side)):
-			_add_edge(node, side, Move.WALK, snapshot.cell_size.x / profile.run_speed, Vector2.ZERO, 0, 0.0)
+			_add_edge(node, side, NavStep.Type.WALK, snapshot.cell_size.x / profile.run_speed, Vector2.ZERO, 0, 0.0)
 		var ramp := _ramp_neighbour(node, direction)
 		if ramp >= 0:
-			_add_edge(node, ramp, Move.WALK, snapshot.cell_size.length() / profile.run_speed, Vector2.ZERO, 0, 0.0)
+			_add_edge(node, ramp, NavStep.Type.WALK, snapshot.cell_size.length() / profile.run_speed, Vector2.ZERO, 0, 0.0)
 	if not is_walk_only(node):
 		_add_flights(node)
 
@@ -494,7 +490,7 @@ func _copy_edges(old: Array, from_node: int, to_node: int) -> void:
 	edge_landing_x.append_array(old[7].slice(begin, end))
 
 
-func _add_edge(from: int, to: int, move: int, cost: float, velocity: Vector2, ticks: int,
+func _add_edge(from: int, to: int, move: NavStep.Type, cost: float, velocity: Vector2, ticks: int,
 		landing_x: float) -> void:
 	edge_from.append(from)
 	edge_to.append(to)
@@ -576,7 +572,7 @@ func _add_flights(node: int) -> void:
 			if not can_jump and not (dy > 0 and ledge[side]):
 				continue
 			for template: _Template in _templates_for(dx, dy):
-				if template.move == Move.DROP:
+				if template.move == NavStep.Type.DROP:
 					if not ledge[side]:
 						continue
 				elif not can_jump:
@@ -634,7 +630,7 @@ func _templates_for(dx: int, dy: int) -> Array:
 			var velocity: Vector2
 			var ticks: int
 			if speed == 0.0:
-				flight = JumpTrajectory.solve(profile, offset, 0.0, size.x * 0.5)
+				flight = JumpTrajectory.solve(profile, offset, size.x * 0.5)
 				if flight == null:
 					continue
 				velocity = flight.launch_velocity
@@ -650,7 +646,7 @@ func _templates_for(dx: int, dy: int) -> Array:
 			var template := _Template.new()
 			template.dx = dx
 			template.dy = dy
-			template.move = Move.DROP if speed == 0.0 else Move.JUMP
+			template.move = NavStep.Type.DROP if speed == 0.0 else NavStep.Type.JUMP
 			template.velocity = velocity
 			template.ticks = ticks
 			template.cost = ticks * dt + (DROP_PENALTY if speed == 0.0 else JUMP_PENALTY)
@@ -661,7 +657,6 @@ func _templates_for(dx: int, dy: int) -> Array:
 			break
 	list.sort_custom(func(a: _Template, b: _Template) -> bool: return a.cost < b.cost)
 	_templates[key] = list
-	template_count += list.size()
 	return list
 
 
@@ -680,7 +675,6 @@ static func _template_key(dx: int, dy: int) -> int:
 
 func _sweep(template: _Template) -> void:
 	template.swept = true
-	swept_count += 1
 	var mirror := _mirror_of(template)
 	if mirror != null:
 		for cell in mirror.relative:
