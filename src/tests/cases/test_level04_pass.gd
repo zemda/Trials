@@ -4,6 +4,18 @@ const LEVEL := "res://levels/level04/Level04.tscn"
 const FIRST_CHECKPOINT := Vector2(2377, -1056)
 const TOP_CHECKPOINT := Vector2(2600, -2051)
 const TOP_PLATFORM_ROW := -127
+const PAD_ROW := -27
+const RAIL_START := Vector2(3424, -672)
+const FIFTH_ROPE_X := 262.3
+const GOOD_RELEASE_X := 258.3
+
+
+class Shooter extends Node:
+	var target: Vector2
+
+	func _physics_process(_delta: float) -> void:
+		get_parent().create_hook(get_parent().global_position, target)
+		queue_free()
 
 
 func _teleport(teleport_name: String) -> Area2D:
@@ -141,4 +153,156 @@ func test_the_exit_is_one_jump_from_the_lucky_platform() -> void:
 	await stop(10)
 	check(await run_and_jump_at(240.5, 1, 120), "jump from the platform %s" % where())
 	check(await until(func() -> bool: return reached[0], 120), "the jump reaches the exit %s" % where())
+	await place(FIRST_CHECKPOINT)
+	await finish()
+
+
+func _rail() -> RailHook:
+	return level.get_node("Platforms/RailHook") as RailHook
+
+
+func _hook() -> Node2D:
+	return player().get_node("GrapplingHook")
+
+
+func _held_rope_x() -> float:
+	for node in get_tree().get_nodes_in_group(Rope.GROUP):
+		if (node as Rope).is_held():
+			return (node as Rope).global_position.x / T
+	return NAN
+
+
+func _land_on_the_pad_after_an_unlucky_second_teleport() -> bool:
+	await place(FIRST_CHECKPOINT)
+	await until(func() -> bool: return level._current_checkpoint == checkpoint_near(FIRST_CHECKPOINT).get_path(), 60)
+	await _take("TeleportArea2", 0.0)
+	return await until_landed(PAD_ROW, 212.5, 215.5, 300)
+
+
+## Where to aim from the hand so a shot fired now meets the carriage.
+func _lead() -> Vector2:
+	var rail := _rail()
+	var bite: Vector2 = rail.hook_point().get_node("CollisionShape2D").global_position + Vector2(0, 2.5)
+	var offset := bite - rail.carriage_position()
+	var target := bite
+	for i in 6:
+		var flight := ceili(_hook().global_position.distance_to(target) / (800.0 / Engine.physics_ticks_per_second)) + 1
+		target = rail.global_position + rail.point_at(rail.distance_at(rail._tick + flight)) + offset
+	return target
+
+
+## Waits on the pad for the carriage to leave its left end and hooks it.
+func _catch_the_carriage() -> bool:
+	var rail := _rail()
+	var leaving := func() -> bool: return rail.distance_at(rail._tick) < 30.0 and rail.distance_at(rail._tick + 1) > rail.distance_at(rail._tick)
+	if not await until(leaving, ceili(rail.cycle_seconds() * Engine.physics_ticks_per_second) + 30):
+		return false
+	var hook := _hook()
+	hook.fsm.current_state._is_button_held = true
+	press("grapple")
+	var shooter := Shooter.new()
+	shooter.target = _lead()
+	hook.add_child(shooter)
+	return await until(func() -> bool: return hook.is_hooked(), 60)
+
+
+func _grab_a_rope_ahead(from_x: float, max_frames := 150) -> bool:
+	for i in max_frames:
+		var ahead := Rope.find_in_reach(player())
+		if ahead != null and ahead.global_position.x / T > from_x + 1.0 and not player().is_attached_to_rope:
+			press("attach_rope")
+		else:
+			release("attach_rope")
+		await physics_frames(1)
+		if player().is_attached_to_rope and _held_rope_x() > from_x + 1.0:
+			release("attach_rope")
+			return true
+		if deaths > 0:
+			break
+	release("attach_rope")
+	return false
+
+
+## Rides the carriage and lets go once past release_x, then grabs whatever rope comes into reach.
+func _ride_and_let_go(release_x: float) -> bool:
+	if not await until(func() -> bool: return cell().x >= release_x, 600):
+		return false
+	release("grapple")
+	return await _grab_a_rope_ahead(release_x - 30.0)
+
+
+## Pumps on the held rope, jumps off on an upswing and grabs the next rope.
+func _swing_to_the_next_rope() -> bool:
+	var from_x := _held_rope_x()
+	for i in 400:
+		await physics_frames(1)
+		var vx := player().velocity.x
+		hold(1 if vx >= 0.0 else -1)
+		if i > 20 and vx > 100.0 and player().velocity.y < -20.0:
+			break
+	hold(1)
+	await between_ticks()
+	press("jump_off_rope")
+	await physics_frames(1)
+	release("jump_off_rope")
+	var grabbed := await _grab_a_rope_ahead(from_x)
+	hold(0)
+	return grabbed
+
+
+func test_the_rope_chain_under_the_rail_still_leads_from_the_pad_to_the_fifth_rope() -> void:
+	await begin(LEVEL)
+	check(await _land_on_the_pad_after_an_unlucky_second_teleport(), "the unlucky second teleport lands on the pad under the ropes %s" % where())
+	var start := Engine.get_physics_frames()
+	await run_and_jump_at(214.4, 1, 60)
+	var holding := await _grab_a_rope_ahead(214.0, 90)
+	var hops := 0
+	while holding and _held_rope_x() < FIFTH_ROPE_X - 0.5 and hops < 6:
+		hops += 1
+		holding = await _swing_to_the_next_rope()
+	check(holding and is_equal_approx(snappedf(_held_rope_x(), 0.1), FIFTH_ROPE_X), "rope by rope the chain still reaches the fifth rope (holding %.1f after %d swings)" % [_held_rope_x(), hops])
+	metric("rope_chain_seconds", snappedf(seconds_since(start), 0.01))
+	check(deaths == 0 and not _rail().is_ridden(), "nobody dies and the rail is never touched (%d deaths)" % deaths)
+	await finish()
+
+
+func test_the_rail_over_the_bottom_ropes_drops_a_good_release_onto_the_fifth_rope() -> void:
+	await begin(LEVEL)
+	var rail := _rail()
+	check(rail != null and rail.mode == RailHook.Mode.CYCLE, "a cycling rail runs over the bottom ropes")
+	check(await _land_on_the_pad_after_an_unlucky_second_teleport(), "the unlucky second teleport lands on the pad under the rail %s" % where())
+	var waited := Engine.get_physics_frames()
+	check(await _catch_the_carriage(), "a shot from the pad hooks the carriage as it leaves its left end")
+	var start := Engine.get_physics_frames()
+	var grabbed := await _ride_and_let_go(GOOD_RELEASE_X)
+	check(grabbed and is_equal_approx(snappedf(_held_rope_x(), 0.1), FIFTH_ROPE_X), "letting go just before the fifth rope catches it, past four ropes (holding %.1f) %s" % [_held_rope_x(), where()])
+	metric("rail_wait_seconds", snappedf((start - waited) / float(Engine.physics_ticks_per_second), 0.01))
+	metric("rail_ride_seconds", snappedf(seconds_since(start), 0.01))
+	check(deaths == 0, "nobody dies (%d)" % deaths)
+	await finish()
+
+
+func test_letting_go_of_the_bottom_rail_late_falls_like_a_missed_rope() -> void:
+	await begin(LEVEL)
+	check(await _land_on_the_pad_after_an_unlucky_second_teleport(), "on the pad %s" % where())
+	check(await _catch_the_carriage(), "it hooks the carriage")
+	check(not await _ride_and_let_go(FIFTH_ROPE_X - 1.0) and deaths > 0, "a late release misses the fifth rope and falls to a death %s" % where())
+	await wait_alive()
+	deaths = 0
+	check(player().global_position.distance_to(checkpoint_near(FIRST_CHECKPOINT).global_position) < 24.0, "the respawn is on the first checkpoint, as after any missed rope %s" % where())
+	await physics_frames(2)
+	check(_rail().carriage_position().distance_to(RAIL_START) < 1.0 and not _rail().is_ridden(), "the carriage is back at the left end of its rail")
+	await finish()
+
+
+func test_holding_on_to_the_bottom_rail_brings_you_back_over_the_pad() -> void:
+	await begin(LEVEL)
+	check(await _land_on_the_pad_after_an_unlucky_second_teleport(), "on the pad %s" % where())
+	check(await _catch_the_carriage(), "it hooks the carriage")
+	var rail := _rail()
+	await until(func() -> bool: return rail.distance_at(rail._tick) > rail.route_length() * 0.9, 600)
+	check(await until(func() -> bool: return rail.distance_at(rail._tick) < 2.0, 600), "held on, the carriage turns and comes back to its left end")
+	release("grapple")
+	check(await until_landed(PAD_ROW, 212.5, 215.5, 120), "letting go there drops the player back on the pad %s" % where())
+	check(deaths == 0, "nobody dies (%d)" % deaths)
 	await finish()

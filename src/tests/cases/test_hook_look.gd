@@ -53,6 +53,9 @@ func test_the_lit_point_is_the_point_the_shot_catches() -> void:
 		player().get_node("HazardDetector").set_deferred("monitoring", false)
 		player().player_death.connect(func() -> void: deaths[0] += 1)
 		hook.get_node("Aim").set_physics_process(false)
+		for node in level.find_children("*", "Node2D", true, false):
+			if node is RailHook:
+				node.active = false
 		var holder := Holder.new()
 		holder.player = player()
 		level.add_child(holder)

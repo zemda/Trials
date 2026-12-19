@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://dvfkkxwn5xu4l"]
+[gd_scene load_steps=22 format=4 uid="uid://dvfkkxwn5xu4l"]
 
 [ext_resource type="Script" uid="uid://duivrgu0wfqo3" path="res://levels/level04/level04.gd" id="1_dwst5"]
 [ext_resource type="PackedScene" uid="uid://cwadt7p0ll77h" path="res://ui/timer/TimerUI.tscn" id="2_qs7xl"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://j1qyxufyybl8" path="res://nodes/environment/traps/spike.tscn" id="15_b7fnj"]
 [ext_resource type="PackedScene" uid="uid://c7511mr2mem34" path="res://nodes/enemy/spitter/Spitter.tscn" id="16_ydco1"]
 [ext_resource type="PackedScene" uid="uid://ddwmjl0fmc1x2" path="res://nodes/environment/world/moving_platform/MovingPlatform.tscn" id="19_46hnb"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="20_lp4rh"]
 
 [sub_resource type="Curve2D" id="Curve2D_sawks"]
 _data = {
@@ -325,6 +326,11 @@ position = Vector2(2917, -1029)
 curve = SubResource("Curve2D_sawks")
 loop_speed = 3.0
 loop = true
+
+[node name="RailHook" parent="Platforms" instance=ExtResource("20_lp4rh")]
+position = Vector2(3424, -672)
+points = PackedVector2Array(0, 0, 832, 16)
+speed = 200.0
 
 [editable path="Teleports/TeleportArea"]
 [editable path="Teleports/TeleportArea2"]
