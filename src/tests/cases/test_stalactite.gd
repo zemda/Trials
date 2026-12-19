@@ -97,6 +97,17 @@ func test_it_shatters_into_debris_on_the_floor() -> void:
 	await arena_end()
 
 
+func test_the_debris_frees_itself() -> void:
+	await arena_begin()
+	var rock := _arena(160.0, {"trigger_width": 60.0})
+	var before := get_tree().get_nodes_in_group("debris").size()
+	hold_at(Vector2(30.0, 150.0))
+	await step_until(func() -> bool: return rock.state == Stalactite.State.BROKEN, 150)
+	await step(150)
+	check(get_tree().get_nodes_in_group("debris").size() == before, "the debris is gone again")
+	await arena_end()
+
+
 func test_it_hangs_again_after_the_player_dies() -> void:
 	await arena_begin()
 	var rock := _arena()
@@ -130,6 +141,30 @@ func test_it_stays_broken_without_regrow_and_regrows_with_it() -> void:
 	check(states.has(Stalactite.State.GROWING), "it grows back")
 	check(rock.state == Stalactite.State.HANGING, "and hangs again")
 	check(rock._sprite.visible, "visible")
+	await arena_end()
+
+
+func test_a_regrown_stalactite_hangs_at_the_ceiling() -> void:
+	await arena_begin()
+	var rock := _arena(160.0, {"trigger_width": 60.0, "regrow_time": 1.0})
+	hold_at(Vector2(30.0, 150.0))
+	await step_until(func() -> bool: return rock.state == Stalactite.State.BROKEN, 200)
+	hold_at(Vector2(190.0, 150.0))
+	rock.trigger_width = 1.0
+	await step_until(func() -> bool: return rock.state == Stalactite.State.GROWING, 120)
+	check_near(rock.tip().y, ORIGIN.y + Stalactite.SPRITE_SIZE.y, 0.001, "it grows back at the ceiling and not on the floor")
+	await arena_end()
+
+
+func test_a_moving_platform_blocks_the_view() -> void:
+	await arena_begin()
+	var rock := _arena()
+	var platform := box(Rect2(-30.0, 60.0, 60.0, 8.0))
+	platform.collision_layer = 1024
+	await physics_frames(2)
+	hold_at(Vector2(0.0, 150.0))
+	await step(90)
+	check(rock.state == Stalactite.State.HANGING, "a platform in between blocks the view")
 	await arena_end()
 
 

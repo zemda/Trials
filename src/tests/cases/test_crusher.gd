@@ -35,6 +35,17 @@ func test_the_cycle_keeps_its_timing_for_thirty_seconds() -> void:
 	await arena_end()
 
 
+func test_the_slam_history_stays_bounded() -> void:
+	await arena_begin()
+	box(Rect2(-100.0, 116.0, 200.0, 20.0))
+	var crusher := _cycle({"period": 0.5, "warn_time": 0.05, "max_travel": 4.0, "rest_time": 0.0})
+	_park_player()
+	await step(60 * 60)
+	check(crusher.slam_count > Crusher.SLAM_HISTORY, "it slammed more than the history holds (%d)" % crusher.slam_count)
+	check(crusher.slam_started_ticks.size() <= Crusher.SLAM_HISTORY, "the history is capped (%d)" % crusher.slam_started_ticks.size())
+	await arena_end()
+
+
 func test_the_triggered_mode_repeats_identical_slams() -> void:
 	await arena_begin()
 	box(Rect2(-100.0, 116.0, 200.0, 20.0))

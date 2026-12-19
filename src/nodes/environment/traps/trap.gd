@@ -5,7 +5,6 @@ const DOT: Texture2D = preload("res://dot.png")
 const SHAKE_RANGE: float = 320.0
 const PLAYER_CHEST: Vector2 = Vector2(0.0, -13.0)
 
-## Switches the hazard on or off. Off means harmless and standing still.
 @export var active: bool = true:
 	set(value):
 		if value == active:
@@ -26,6 +25,8 @@ func _ready() -> void:
 	_collect_hazards(self)
 	_setup()
 	_apply_pose()
+	if not active:
+		_on_active_changed()
 	_sync_lethal(true)
 
 
@@ -56,12 +57,12 @@ func reset() -> void:
 	_sync_lethal(true)
 
 
-func seconds() -> float:
-	return float(_tick) / float(Engine.physics_ticks_per_second)
-
-
 func tick_count() -> int:
 	return _tick
+
+
+func seek_tick(value: int) -> void:
+	_tick = value
 
 
 func _setup() -> void:
@@ -82,6 +83,10 @@ func _reset_state() -> void:
 
 func _is_lethal() -> bool:
 	return true
+
+
+func is_deadly_to_enemies() -> bool:
+	return false
 
 
 func _on_active_changed() -> void:
@@ -118,9 +123,11 @@ func _sync_lethal(force: bool) -> void:
 func _kill_if_overlapping() -> void:
 	if not _lethal or _player.is_dead:
 		return
-	var detector: Area2D = _player.get_node("HazardDetector")
+	var detector := _player.get_node_or_null("HazardDetector") as Area2D
+	if detector == null:
+		return
 	for hazard in _hazards:
-		if hazard.monitorable and detector.overlaps_area(hazard):
+		if detector.overlaps_area(hazard):
 			_player.die()
 			return
 

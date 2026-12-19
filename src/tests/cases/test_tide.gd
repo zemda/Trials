@@ -249,3 +249,14 @@ func test_a_gate_changes_the_speed_once_and_a_death_restores_it() -> void:
 	var held := tide.surface_y()
 	await physics_frames(30)
 	check_near(tide.surface_y(), held, 0.0001, "the pause gate holds the surface")
+
+
+func test_a_freed_gate_leaves_nothing_connected_to_the_player() -> void:
+	var level: Node = await load_level(LEVEL)
+	var before := player().player_death.get_connections().size()
+	var gate: TideGate = load("res://nodes/environment/hazards/tide/TideGate.tscn").instantiate()
+	level.add_child(gate)
+	await physics_frames(2)
+	check(player().player_death.get_connections().size() == before + 1, "the gate listens for deaths")
+	gate.free()
+	check(player().player_death.get_connections().size() == before, "a freed gate stops listening")

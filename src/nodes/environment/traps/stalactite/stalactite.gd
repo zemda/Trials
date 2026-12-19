@@ -100,6 +100,8 @@ func _step() -> void:
 		State.BROKEN:
 			if regrow_time > 0.0 and _state_tick >= int(round(regrow_time * Engine.physics_ticks_per_second)):
 				_set_state(State.GROWING)
+				_body.position = Vector2.ZERO
+				_body.reset_physics_interpolation()
 				_sprite.visible = true
 		State.GROWING:
 			if _state_tick >= GROW_TICKS:
@@ -134,7 +136,7 @@ func _sees_player() -> bool:
 	var below := chest.y - (from.y + SPRITE_SIZE.y)
 	if below < -SPRITE_SIZE.y + TRIGGER_CLEARANCE or below > trigger_depth:
 		return false
-	return _world_ray_clear(from + Vector2(0.0, SPRITE_SIZE.y + 2.0), chest)
+	return _world_ray_clear(from + Vector2(0.0, SPRITE_SIZE.y + 2.0), chest, SOLID_MASK)
 
 
 func _fall() -> void:
@@ -186,4 +188,4 @@ func _spawn_debris(at: Vector2) -> void:
 		particles.add_to_group("debris")
 		host.add_child(particles)
 		_burst(particles, at)
-		get_tree().create_timer(1.5).timeout.connect(particles.queue_free)
+		particles.finished.connect(particles.queue_free)

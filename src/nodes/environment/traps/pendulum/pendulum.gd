@@ -11,17 +11,11 @@ const ARC_STEPS: int = 32
 const GRAVITY: float = 980.0
 const TRAIL_COLOR: Color = Color(0.62, 0.42, 1.0)
 
-## Distance from the pivot to the centre of the ball, px.
 @export_range(24.0, 400.0) var length: float = 96.0
-## Radius of the ball, px. The hit circle is a little smaller.
 @export_range(6.0, 32.0) var ball_radius: float = 10.0
-## Swing amplitude either side of straight down, degrees.
 @export_range(10.0, 170.0) var max_angle: float = 60.0
-## Multiplier of the natural period of a pendulum this long. Above 1 is slower.
 @export_range(0.4, 3.0) var speed_scale: float = 1.0
-## Where in the cycle it starts after a respawn, 0 to 1.
 @export_range(0.0, 1.0) var phase: float = 0.0
-## Spin all the way round at a constant rate instead of swinging.
 @export var full_circle: bool = false
 
 var _ball: Node2D
@@ -73,6 +67,24 @@ func _reset_state() -> void:
 	_ball.reset_physics_interpolation()
 
 
+func _on_active_changed() -> void:
+	super()
+	set_process(active)
+
+
+func _on_deactivated() -> void:
+	_previous_tip = _ball.position
+	queue_redraw()
+
+
+func is_deadly_to_enemies() -> bool:
+	return true
+
+
+func drawn_tip() -> Vector2:
+	return _previous_tip.lerp(_ball.position, Engine.get_physics_interpolation_fraction())
+
+
 func _process(_delta: float) -> void:
 	queue_redraw()
 
@@ -80,7 +92,7 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if _ball == null:
 		return
-	var tip := _previous_tip.lerp(_ball.position, Engine.get_physics_interpolation_fraction())
+	var tip := drawn_tip()
 	if not full_circle:
 		_draw_arc_guide()
 	_draw_trail(tip)

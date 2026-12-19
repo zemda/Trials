@@ -12,6 +12,7 @@ const WINDUP: float = 3.0
 const RETURN_EASE_TICKS: int = 18
 const SQUASH_TICKS: int = 36
 const LETHAL_GRACE_TICKS: int = 4
+const SLAM_HISTORY: int = 64
 const TRIGGER_MARGIN: float = 4.0
 const PLAYER_SQUEEZE_SIZE := Vector2(10.0, 33.0)
 const PLAYER_SQUEEZE_CENTER := Vector2(0.0, -12.5)
@@ -192,6 +193,8 @@ func _begin_slam() -> void:
 	slam_ticks = 0
 	slam_count += 1
 	slam_started_ticks.append(_tick)
+	if slam_started_ticks.size() > SLAM_HISTORY:
+		slam_started_ticks.pop_front()
 
 
 func _slam() -> void:

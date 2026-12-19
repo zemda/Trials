@@ -78,7 +78,7 @@ func test_it_does_not_drift_after_ten_minutes() -> void:
 	var pendulum := add_trap(SCENE, Vector2.ZERO, {"length": 120.0, "max_angle": 50.0, "phase": 0.25}) as Pendulum
 	_park_player()
 	await step(2)
-	pendulum._tick = 35999
+	pendulum.seek_tick(35999)
 	await step(1)
 	var seconds := float(pendulum.tick_count()) / 60.0
 	var period := TAU * sqrt(120.0 / 980.0)
@@ -168,4 +168,29 @@ func test_the_period_follows_the_length() -> void:
 	var middle := await _measure_period(96.0)
 	var long := await _measure_period(160.0)
 	check(short < middle and middle < long, "longer chains swing slower (%d, %d, %d)" % [short, middle, long])
+	await arena_end()
+
+
+func test_a_pendulum_stopped_mid_swing_stops_redrawing() -> void:
+	await arena_begin()
+	var pendulum := add_trap(SCENE, Vector2.ZERO, {}) as Pendulum
+	_park_player()
+	await step(70)
+	pendulum.set_active(false)
+	await step(3)
+	check(not pendulum.is_processing(), "an inactive pendulum does not redraw every frame")
+	check(pendulum.drawn_tip().is_equal_approx(_local(pendulum)), "and it is drawn where it hangs, not between two old poses")
+	pendulum.set_active(true)
+	await step(1)
+	check(pendulum.is_processing(), "it redraws again once switched back on")
+	await arena_end()
+
+
+func test_a_pendulum_that_starts_inactive_looks_inactive() -> void:
+	await arena_begin()
+	var pendulum := add_trap(SCENE, Vector2.ZERO, {"active": false}) as Pendulum
+	_hold_chest_at(Vector2(0.0, pendulum.length))
+	await step(60)
+	check(pendulum.modulate.a < 1.0, "it is drawn faded from the first frame")
+	check(not pendulum.is_processing() and deaths == 0, "and is harmless and idle")
 	await arena_end()

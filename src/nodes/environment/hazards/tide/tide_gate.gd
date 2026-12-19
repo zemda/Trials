@@ -30,11 +30,23 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	var player := GameManager.get_player()
 	if player:
-		player.player_death.connect(func(): _used = false)
+		player.player_death.connect(_rearm)
 	if mode == Mode.SET_SPEED:
 		_glyph.texture = SPEED_GLYPH
 	_post.position = Vector2(0.0, size.y * 0.5)
 	_stand_on_floor()
+
+
+func _exit_tree() -> void:
+	var player := GameManager.get_player()
+	if player and player.player_death.is_connected(_rearm):
+		player.player_death.disconnect(_rearm)
+
+
+func _rearm() -> void:
+	_used = false
+	_drain = 0.0
+	_flash = 0.0
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -52,11 +64,14 @@ func _on_body_entered(body: Node2D) -> void:
 		tide.pause_for(value)
 
 
-func _process(delta: float) -> void:
-	_clock += delta
+func _physics_process(delta: float) -> void:
 	_flash = maxf(_flash - delta * 3.0, 0.0)
 	if _used:
 		_drain = maxf(_drain - delta / value, 0.0) if mode == Mode.PAUSE and value > 0.0 else 0.0
+
+
+func _process(delta: float) -> void:
+	_clock += delta
 	var level := _drain if _used else 1.0
 	var height := _fill.texture.get_height()
 	var rows := roundi(height * level)
