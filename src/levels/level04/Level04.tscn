@@ -330,7 +330,9 @@ loop = true
 [node name="RailHook" parent="Platforms" instance=ExtResource("20_lp4rh")]
 position = Vector2(3424, -672)
 points = PackedVector2Array(0, 0, 832, 16)
+mode = 1
 speed = 200.0
+return_speed = 160.0
 
 [editable path="Teleports/TeleportArea"]
 [editable path="Teleports/TeleportArea2"]

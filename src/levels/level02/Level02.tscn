@@ -199,6 +199,7 @@ position = Vector2(2400, -352)
 start_facing = -1
 sight_range = 96.0
 sees_behind = false
+one_way = true
 charge_distance = 280.0
 
 [node name="Spikes" type="Node" parent="."]

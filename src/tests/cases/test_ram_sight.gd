@@ -112,3 +112,27 @@ func test_blind_behind_unless_told_otherwise() -> void:
 	check(ticks >= 0, "it notices a player behind it")
 	check(ram.charge_direction == -1 and ram.facing == -1, "it turns to face the player (direction %d)" % ram.charge_direction)
 	await finish(made)
+
+
+func test_a_one_way_ram_only_charges_the_way_it_first_faced() -> void:
+	await host_level()
+	var made := arena(FLAT)
+	var ram := spawn(made, made.cell("R"), {"sees_behind": false, "one_way": true, "charge_distance": 160.0})
+	var ground := floor_y(made, 7)
+	await stand(ram.global_position.x + 600.0, ground, 2)
+	force_charge(ram, 1)
+	check(await wait_for(state_is(ram, &"RETURN"), 4.0) >= 0, "after a charge it walks home (state %s)" % ram.state_name())
+	await stand(ram.home.x - 96.0, ground, 0)
+	var stirred := false
+	for frame in ticks_for(6.0):
+		await physics_frames(1)
+		stirred = stirred or ram.state_name() == &"WINDUP" or ram.is_charging()
+		if ram.state_name() == &"IDLE" and not ram.away_from_home():
+			break
+	check(not stirred, "it walks home toward a player without charging the other way")
+	check(not ram.away_from_home() and ram.facing == 1, "home, it turns back the way it first faced (facing %d)" % ram.facing)
+	await physics_frames(30)
+	check(ram.state_name() == &"IDLE", "a player behind it stays safe (state %s)" % ram.state_name())
+	await stand(ram.global_position.x + 120.0, ground, 0)
+	check(await wait_for(state_is(ram, &"WINDUP"), 0.5) >= 0, "it still winds up at a player ahead")
+	await finish(made)

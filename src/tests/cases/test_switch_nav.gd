@@ -391,9 +391,13 @@ func test_cracked_blocks_on_level_five_have_no_slow_tick() -> void:
 	var quiet := _worst(await _times(240, manager, blind))
 	metric("quiet_worst_tick_us", quiet)
 
-	for block in _level_blocks([PLATE_CELLS[0]]):
+	for block in _level_blocks([DOOR_CELLS[0]]):
 		block.break_block()
 	await _measure("one_block", manager, quiet, 90, blind)
+
+	for block in _level_blocks(PLATE_CELLS):
+		block.break_block()
+	await _measure("plate_blast", manager, quiet, 90, blind)
 
 	var breaks: Array[int] = []
 	ram.smashed_block.connect(func(_block: CrackedBlock) -> void: breaks.append(Engine.get_physics_frames()))

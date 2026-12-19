@@ -41,6 +41,8 @@ const FALL_LIMIT := 4000.0
 		sees_behind = value
 		if is_node_ready():
 			rig.show_blinkers(not value)
+## On, it only charges the way it first faced and turns back that way once it is home.
+@export var one_way: bool = false
 ## How many pixels the player's feet may be above or below its own and still count as its level.
 @export_range(0.0, 32.0) var level_band: float = 12.0
 ## Seconds it paws and lowers its head before it charges; always the same.
@@ -203,6 +205,8 @@ func sees(player: Player) -> bool:
 	if absf(dx) > sight_range:
 		return false
 	if not sees_behind and dx * facing < 0.0:
+		return false
+	if one_way and dx * start_facing < 0.0:
 		return false
 	var space := get_world_2d().direct_space_state
 	if _hits_world(space, global_position + SIGHT_EYE, player.global_position + PLAYER_CHEST):

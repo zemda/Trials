@@ -10,6 +10,8 @@ var _retry := 0
 
 func _enter() -> void:
 	host.velocity.x = 0.0
+	if host.one_way and not host.away_from_home():
+		host.facing = host.start_facing
 	_patrol_direction = host.facing
 
 
