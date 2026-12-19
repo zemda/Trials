@@ -107,4 +107,4 @@ func test_a_death_after_the_finish_does_not_restart_the_level() -> void:
 	level._is_completed = true
 	player().die()
 	await physics_frames(5)
-	check(not level._is_recreating_nodes, "a finished level is not rebuilt")
+	check(not level.is_respawning(), "a finished level is not rebuilt")

@@ -203,10 +203,18 @@ func test_softlock_a_wasted_bomb_is_undone_by_the_spikes() -> void:
 	check(await play_fuse(), "the fuse is played after the reset: %s" % failure)
 
 
+func ready_ram(near: Vector2) -> Ram:
+	for i in 300:
+		if not level.is_respawning() and ram_near(near) != null:
+			break
+		await physics_frames(1)
+	return ram_near(near)
+
+
 func test_softlock_a_missed_daze_in_the_pen_comes_round_again() -> void:
 	await begin()
 	await respawn_at(8)
-	var ram := ram_near(Vector2(222, 30))
+	var ram := await ready_ram(Vector2(222, 30))
 	var door := gate_of("sun")
 	await settle_at(231.95)
 	await inch(func() -> bool: return not player().is_on_floor(), 160, -1)
@@ -235,7 +243,7 @@ func test_softlock_a_missed_daze_in_the_pen_comes_round_again() -> void:
 func test_softlock_a_rider_stranded_at_the_closed_relay_gate_is_caught_by_the_echo() -> void:
 	await begin()
 	await respawn_at(5)
-	var ram := ram_near(Vector2(166, 43))
+	var ram := await ready_ram(Vector2(166, 43))
 	await run_to(159.3)
 	hold(0)
 	check(await until_landed(44, 159.0, 165.0, 90), "into the hall %s" % where())
@@ -250,7 +258,7 @@ func test_softlock_a_rider_stranded_at_the_closed_relay_gate_is_caught_by_the_ec
 	await wait_for_the_respawn()
 	deaths = 0
 	check(start_of(5).is_latest(), "the respawn is at the relay checkpoint")
-	var home_ram := ram_near(Vector2(166, 43))
+	var home_ram := await ready_ram(Vector2(166, 43))
 	check(home_ram.state_name() == "IDLE" and home_ram.global_position.distance_to(home_ram.home) < 4.0, "the ram is back at home")
 	check(await play_relay(), "the relay is played after the reset: %s" % failure)
 

@@ -128,6 +128,8 @@ func _run_test(script: GDScript, case_name: String, method_name: String, test_na
 	case.session = self
 	add_child(case)
 
+	get_tree().paused = false
+	Engine.time_scale = 1.0
 	_current_test = test_name
 	_frames_in_test = 0
 	var failures_before := _failures.size()

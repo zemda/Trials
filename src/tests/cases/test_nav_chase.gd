@@ -90,7 +90,7 @@ func test_level_reset_keeps_navigation_working() -> void:
 
 	level._on_player_death()
 	frames = 0
-	while (level._is_recreating_nodes or _any_valid(before)) and frames < 300:
+	while (level.is_respawning() or _any_valid(before)) and frames < 300:
 		await get_tree().physics_frame
 		frames += 1
 	await physics_frames(2)

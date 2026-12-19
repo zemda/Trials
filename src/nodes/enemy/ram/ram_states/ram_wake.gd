@@ -10,7 +10,8 @@ func _enter() -> void:
 	ticks = 0
 
 
-func update(_delta: float) -> void:
+func update(delta: float) -> void:
+	host.advance(delta)
 	ticks += 1
 	if host.is_on_floor():
 		host.velocity.x = 0.0

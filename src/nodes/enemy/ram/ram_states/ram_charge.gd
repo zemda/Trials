@@ -35,7 +35,7 @@ func _exit() -> void:
 	host.clear_exceptions()
 
 
-func move(delta: float) -> void:
+func update(delta: float) -> void:
 	ticks += 1
 	var direction: int = host.charge_direction
 	var on_floor: bool = host.is_on_floor()
@@ -61,9 +61,8 @@ func move(delta: float) -> void:
 		_top_speed *= kept
 	_last_column = smashed.y
 	host.velocity.x = direction * speed
-	host.apply_gravity(delta)
 	var before: float = host.global_position.x
-	host.move_and_slide()
+	host.advance(delta)
 	travelled += absf(host.global_position.x - before)
 	if host.wall_ahead(direction):
 		ending = Ending.WALL

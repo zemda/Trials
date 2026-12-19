@@ -45,7 +45,6 @@ func break_block() -> void:
 	if _broken:
 		return
 	_broken = true
-	Pathfinder.refresh_world(self)
 	_spawn_debris()
 	_shake_camera()
 	queue_free()

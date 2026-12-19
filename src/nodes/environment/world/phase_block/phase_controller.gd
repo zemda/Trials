@@ -39,10 +39,17 @@ static func attach(block: PhaseBlock) -> void:
 	if tree.has_meta(PENDING_META) or block.get_parent() == null:
 		return
 	tree.set_meta(PENDING_META, true)
-	var parent := block.get_parent()
+	_create_for.call_deferred(tree, weakref(block.get_parent()))
+
+
+static func _create_for(tree: SceneTree, parent_ref: WeakRef) -> void:
+	tree.remove_meta(PENDING_META)
+	var parent := parent_ref.get_ref() as Node
+	if parent == null or not parent.is_inside_tree():
+		return
 	var created := PhaseController.new()
 	created.name = "PhaseController"
-	parent.add_child.call_deferred(created)
+	parent.add_child(created)
 
 
 func _init() -> void:
@@ -51,8 +58,6 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	if get_tree().has_meta(PENDING_META):
-		get_tree().remove_meta(PENDING_META)
 	group = start_group
 	_checkpoint_group = start_group
 	for node in get_tree().get_nodes_in_group("phase_blocks"):

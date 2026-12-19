@@ -242,14 +242,14 @@ func yoyo_quiet_ticks(spider: Spider) -> int:
 func gust_left(zone: WindZone, direction: float, share := 0.95, horizon := 240) -> int:
 	var now := Engine.get_physics_frames()
 	for k in horizon:
-		if zone._signed_envelope(now + k) * direction < share:
+		if zone.signed_envelope(now + k) * direction < share:
 			return k
 	return horizon
 
 
 func lull_starts(zone: WindZone) -> bool:
 	var now := Engine.get_physics_frames()
-	return zone._signed_envelope(now) < 0.05 and zone._signed_envelope(now - 2) >= 0.05
+	return zone.signed_envelope(now) < 0.05 and zone.signed_envelope(now - 2) >= 0.05
 
 
 func abseiler_clear(spider: Spider) -> bool:
@@ -347,7 +347,7 @@ func play_breath() -> bool:
 	var gust := wind_near(Vector2(48, -17))
 	var blowing := func() -> bool:
 		var now := Engine.get_physics_frames()
-		return gust._signed_envelope(now) > 0.95 and gust._signed_envelope(now + 40) > 0.95
+		return gust.signed_envelope(now) > 0.95 and gust.signed_envelope(now + 40) > 0.95
 	if not await until(blowing, 400):
 		return fail("breath: the gust never comes")
 	return await leap(42.5, -16, 8.0, 45.0, 200, -16.6) or fail("breath: onto the first flag %s" % where())

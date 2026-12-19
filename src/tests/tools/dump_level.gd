@@ -33,7 +33,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 
-	var bounds := Rect2i(grid.keys()[0], Vector2i.ONE)
+	var bounds := Rect2i(grid.keys()[0], Vector2i.ZERO)
 	for cell: Vector2i in grid:
 		bounds = bounds.expand(cell)
 

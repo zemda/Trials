@@ -1,6 +1,7 @@
 class_name PhaseBlock
 extends StaticBody2D
 
+enum State { GHOST, WAITING, SOLID }
 enum Look { SOLID, GHOST, WAITING, HOLLOW, FLASH, RISE }
 
 const TILE := 16.0
@@ -19,9 +20,7 @@ const PATCH := 8
 ## Size in tiles.
 @export var cells: Vector2i = Vector2i.ONE
 
-var is_solid := false
-var is_waiting := false
-
+var _state := State.GHOST
 var _anim_left := 0
 var _warn := false
 var _art: NinePatchRect
@@ -68,6 +67,14 @@ func _ready() -> void:
 	PhaseController.attach(self)
 
 
+func is_solid() -> bool:
+	return _state == State.SOLID
+
+
+func is_waiting() -> bool:
+	return _state == State.WAITING
+
+
 func apply(solid_group: int, instant: bool = false) -> void:
 	if solid_group == group:
 		_want_solid(instant)
@@ -95,10 +102,10 @@ func overlaps_body() -> bool:
 
 
 func _want_solid(instant: bool) -> void:
-	if is_solid:
+	if is_solid():
 		return
 	if overlaps_body():
-		is_waiting = true
+		_state = State.WAITING
 		set_physics_process(true)
 		_refresh()
 		return
@@ -106,14 +113,14 @@ func _want_solid(instant: bool) -> void:
 
 
 func _want_ghost(instant: bool) -> void:
-	is_waiting = false
+	var was_solid := is_solid()
+	_state = State.GHOST
 	_warn = false
-	if not is_solid:
+	if not was_solid:
 		if _anim_left == 0:
 			set_physics_process(false)
 		_refresh()
 		return
-	is_solid = false
 	collision_layer = 0
 	_anim_left = 0 if instant else COLLAPSE_TICKS
 	set_physics_process(_anim_left > 0)
@@ -121,9 +128,8 @@ func _want_ghost(instant: bool) -> void:
 
 
 func _make_solid(instant: bool) -> void:
-	is_waiting = false
+	_state = State.SOLID
 	_warn = false
-	is_solid = true
 	collision_layer = 1
 	_anim_left = 0 if instant else SNAP_TICKS
 	set_physics_process(_anim_left > 0)
@@ -131,7 +137,7 @@ func _make_solid(instant: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if is_waiting:
+	if is_waiting():
 		if not overlaps_body():
 			_make_solid(false)
 		return
@@ -145,12 +151,12 @@ func _physics_process(_delta: float) -> void:
 func _refresh() -> void:
 	var look := Look.GHOST
 	if _anim_left > 0:
-		look = Look.FLASH if is_solid else Look.HOLLOW
-	elif is_waiting:
+		look = Look.FLASH if is_solid() else Look.HOLLOW
+	elif is_waiting():
 		look = Look.WAITING
 	elif _warn:
-		look = Look.HOLLOW if is_solid else Look.RISE
-	elif is_solid:
+		look = Look.HOLLOW if is_solid() else Look.RISE
+	elif is_solid():
 		look = Look.SOLID
 	_art.texture = _skin[look]
 

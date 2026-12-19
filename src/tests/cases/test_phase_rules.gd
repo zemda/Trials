@@ -6,9 +6,9 @@ func test_a_block_over_the_player_waits_and_never_ejects() -> void:
 	var block: PhaseBlock = get_tree().get_nodes_in_group("phase_blocks").filter(func(b: PhaseBlock) -> bool: return b.group == 1)[0]
 	put_player(Vector2(0.0, -1.0))
 	await physics_frames(2)
-	check(not block.is_solid and block.collision_layer == 0, "the other group starts as a ghost")
+	check(not block.is_solid() and block.collision_layer == 0, "the other group starts as a ghost")
 	await jump_once(3)
-	check(block.is_waiting and not block.is_solid, "a block that would swallow the player waits")
+	check(block.is_waiting() and not block.is_solid(), "a block that would swallow the player waits")
 	check(block.collision_layer == 0, "a waiting block has no collision")
 	var lag := 0
 	var worst := 0
@@ -16,14 +16,14 @@ func test_a_block_over_the_player_waits_and_never_ejects() -> void:
 	for tick in 90:
 		await physics_frames(1)
 		dead = dead or player().is_dead
-		if block.is_waiting and not block.overlaps_body():
+		if block.is_waiting() and not block.overlaps_body():
 			lag += 1
 			worst = maxi(worst, lag)
 		else:
 			lag = 0
 	check(not dead, "the player was not killed")
 	check(worst <= 1, "the block turned solid within one tick of the player leaving (%d)" % worst)
-	check(block.is_solid and not block.is_waiting, "the block ends solid")
+	check(block.is_solid() and not block.is_waiting(), "the block ends solid")
 	await settle(60)
 	check_near(player().global_position.y - ORIGIN.y, -35.0, 1.0, "the player lands on top of the block it was inside")
 
@@ -44,10 +44,10 @@ func test_an_enemy_inside_a_block_keeps_it_waiting() -> void:
 	await physics_frames(2)
 	controller.swap()
 	await physics_frames(5)
-	check(block.is_waiting and not block.is_solid, "an enemy inside keeps the block waiting")
+	check(block.is_waiting() and not block.is_solid(), "an enemy inside keeps the block waiting")
 	enemy.global_position += Vector2(0.0, -200.0)
 	await physics_frames(3)
-	check(block.is_solid and not block.is_waiting, "the block turns solid after the enemy leaves")
+	check(block.is_solid() and not block.is_waiting(), "the block turns solid after the enemy leaves")
 	enemy.queue_free()
 
 
@@ -55,15 +55,15 @@ func test_a_ghost_block_never_collides_and_a_solid_one_does() -> void:
 	await stage([[1, 6, -3, 2, 3], [0, 10, -3, 2, 3]])
 	var solid := get_tree().get_nodes_in_group("phase_blocks").filter(func(b: PhaseBlock) -> bool: return b.group == 0 and b.position.x > ORIGIN.x + 100.0 and b.position.x < ORIGIN.x + 300.0)[0] as PhaseBlock
 	var ghost := get_tree().get_nodes_in_group("phase_blocks").filter(func(b: PhaseBlock) -> bool: return b.group == 1)[0] as PhaseBlock
-	check(solid.collision_layer == 1 and solid.is_solid, "group A is solid at start")
-	check(ghost.collision_layer == 0 and not ghost.is_solid, "group B is a ghost at start")
+	check(solid.collision_layer == 1 and solid.is_solid(), "group A is solid at start")
+	check(ghost.collision_layer == 0 and not ghost.is_solid(), "group B is a ghost at start")
 
 
 func test_the_swap_collapses_and_snaps_in_within_a_few_ticks() -> void:
 	await stage([[1, 6, -3, 2, 3]])
 	var block := get_tree().get_nodes_in_group("phase_blocks").filter(func(b: PhaseBlock) -> bool: return b.group == 1)[0] as PhaseBlock
 	controller.swap()
-	check(block.is_solid and block.collision_layer == 1, "the incoming block is solid on the swap tick")
+	check(block.is_solid() and block.collision_layer == 1, "the incoming block is solid on the swap tick")
 	await physics_frames(4)
 	check(block._anim_left == 0, "the animation is over in four ticks")
 
@@ -153,3 +153,17 @@ func test_the_beat_restarts_from_zero_after_death() -> void:
 	await physics_frames(150)
 	check(controller.group == 0, "the beat group is back at the start group")
 	check(controller.beat_phase < 150, "the beat phase restarted (%d)" % controller.beat_phase)
+
+
+func test_a_block_freed_before_its_controller_exists_does_not_block_later_ones() -> void:
+	level = await load_level(LEVEL)
+	var holder := Node2D.new()
+	level.add_child(holder)
+	var lost := PhaseBlock.new()
+	holder.add_child(lost)
+	holder.free()
+	await physics_frames(2)
+	add_block(0, Vector2i(500, -40), Vector2i.ONE)
+	await physics_frames(3)
+	var controllers := get_tree().get_nodes_in_group("phase_controller").filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
+	check(controllers.size() == 1, "a later block got no controller")

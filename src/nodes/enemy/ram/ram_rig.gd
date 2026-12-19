@@ -1,6 +1,5 @@
 class_name RamRig
 extends Node2D
-## Poses the cut-out pieces on physics ticks; physics interpolation smooths them between ticks.
 
 const HORN := preload("res://assets/sprites/enemy/ram/ram_horn.svg")
 const HORN_LETHAL := preload("res://assets/sprites/enemy/ram/ram_horn_lethal.svg")
@@ -88,10 +87,6 @@ func apply_look(lethal: bool) -> void:
 
 func show_blinkers(shown: bool) -> void:
 	blinker.visible = shown
-
-
-func head_point() -> Vector2:
-	return head.global_position
 
 
 func snout_point() -> Vector2:

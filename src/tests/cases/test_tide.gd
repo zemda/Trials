@@ -49,7 +49,7 @@ func _frames_until_death(deaths: Array, limit: int) -> int:
 func _wait_alive() -> void:
 	for tick in 200:
 		await get_tree().physics_frame
-		if not player().is_dead and not get_tree().current_scene._is_recreating_nodes:
+		if not player().is_dead and not get_tree().current_scene.is_respawning():
 			break
 
 

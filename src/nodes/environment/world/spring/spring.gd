@@ -13,6 +13,7 @@ const DEBRIS := preload("res://assets/sprites/world/cracked_block_debris.svg")
 @export var keep_sideways_speed: bool = true
 
 var _squash := 0.0: set = _set_squash
+var _squash_tween: Tween = null
 
 @onready var _coil: Sprite2D = $Coil
 @onready var _pad: Sprite2D = $Pad
@@ -50,13 +51,16 @@ func _on_body_entered(body: Node2D) -> void:
 	var velocity: Vector2 = body.velocity
 	var along := dir * launch_speed
 	body.launch(along + (velocity - dir * velocity.dot(dir)) if keep_sideways_speed else along)
+	body.reset_physics_interpolation()
 	_play_feedback(dir)
 
 
 func _play_feedback(dir: Vector2) -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "_squash", 1.0, 0.04)
-	tween.tween_property(self, "_squash", 0.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _squash_tween != null:
+		_squash_tween.kill()
+	_squash_tween = create_tween()
+	_squash_tween.tween_property(self, "_squash", 1.0, 0.04)
+	_squash_tween.tween_property(self, "_squash", 0.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var burst := CPUParticles2D.new()
 	burst.one_shot = true
 	burst.emitting = true

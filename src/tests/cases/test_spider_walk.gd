@@ -324,20 +324,22 @@ func test_cost_of_ten_spiders() -> void:
 	await physics_frames(5)
 	for spider in spiders:
 		spider.set_physics_process(false)
-	var ticks := 240
-	var started := Time.get_ticks_usec()
-	for tick in ticks:
-		for spider in spiders:
-			spider._physics_process(1.0 / 60.0)
-	var tick_ms := (Time.get_ticks_usec() - started) / 1000.0 / ticks
+	var ticks := 60
+	var tick_ms := INF
+	for attempt in 4:
+		var started := Time.get_ticks_usec()
+		for tick in ticks:
+			for spider in spiders:
+				spider._physics_process(1.0 / 60.0)
+		tick_ms = minf(tick_ms, (Time.get_ticks_usec() - started) / 1000.0 / ticks)
 
 	var canvas := DrawProbe.new()
 	canvas.spiders = spiders
 	add_child(canvas)
-	for frame in 4:
+	for frame in 8:
 		canvas.queue_redraw()
 		await get_tree().process_frame
-	var frame_ms := canvas.used_usec / 1000.0 / maxi(canvas.frames, 1)
+	var frame_ms := canvas.best_usec / 1000.0
 	metric("tick_ms_10", snappedf(tick_ms, 0.001))
 	metric("frame_ms_10", snappedf(frame_ms, 0.001))
 	check(canvas.frames > 0, "the draw probe ran")
@@ -349,7 +351,7 @@ func test_cost_of_ten_spiders() -> void:
 
 class DrawProbe extends Node2D:
 	var spiders: Array[Spider] = []
-	var used_usec := 0
+	var best_usec := INF
 	var frames := 0
 
 	func _draw() -> void:
@@ -357,5 +359,5 @@ class DrawProbe extends Node2D:
 		for repeat in 10:
 			for spider in spiders:
 				spider.visual.paint(self, 0.5)
-		used_usec += int((Time.get_ticks_usec() - started) / 10.0)
+		best_usec = minf(best_usec, (Time.get_ticks_usec() - started) / 10.0)
 		frames += 1

@@ -17,7 +17,7 @@ func _enter() -> void:
 	at_ledge = host.brake_x < INF
 
 
-func move(delta: float) -> void:
+func update(delta: float) -> void:
 	var direction: int = host.charge_direction
 	if host.is_on_floor() and speed > 0.0:
 		speed = maxf(speed - Ram.SKID_DECEL * delta, 0.0)
@@ -31,8 +31,7 @@ func move(delta: float) -> void:
 				var remaining := maxf((host.brake_x - host.global_position.x) * direction, 0.0)
 				speed = minf(speed, minf(sqrt(2.0 * Ram.SKID_DECEL * remaining), remaining / delta))
 	host.velocity.x = direction * speed
-	host.apply_gravity(delta)
-	host.move_and_slide()
+	host.advance(delta)
 	if host.wall_ahead(direction):
 		if speed > CRASH_SPEED:
 			crashed = true

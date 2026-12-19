@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/wind/wind_zone.gd" id="1"]
 
-[node name="WindZone" type="Area2D"]
+[node name="WindZone" type="Node2D"]
 z_index = -1
-monitoring = false
-monitorable = false
 script = ExtResource("1")

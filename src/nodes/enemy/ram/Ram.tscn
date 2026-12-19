@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_head.svg" id="16_head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_horn.svg" id="17_horn"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_eye.svg" id="18_eye"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/glow.svg" id="19_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/glow.svg" id="19_glow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/stun_star.svg" id="20_star"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_blinker.svg" id="21_blinker"]
 
@@ -146,6 +146,7 @@ script = ExtResource("3_effects")
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("4_fsm")
+steps_itself = false
 default_state_path = NodePath("state_idle")
 
 [node name="state_idle" type="Node" parent="FSM"]
@@ -171,10 +172,3 @@ script = ExtResource("11_wake")
 
 [node name="state_dead" type="Node" parent="FSM"]
 script = ExtResource("12_dead")
-
-[node name="PlayerDetection" type="RayCast2D" parent="."]
-enabled = false
-collision_mask = 2
-
-[node name="WallDetection" type="RayCast2D" parent="."]
-enabled = false

@@ -13,13 +13,9 @@ func _enter() -> void:
 	host.remove_from_group(Ram.GROUP)
 
 
-func move(delta: float) -> void:
+func update(delta: float) -> void:
 	host.velocity.x = 0.0
-	host.apply_gravity(delta)
-	host.move_and_slide()
-
-
-func update(_delta: float) -> void:
+	host.advance(delta)
 	ticks += 1
 	if ticks == SOLID_TICKS:
 		host.set_back_solid(false)

@@ -100,10 +100,10 @@ func test_room_one_first_step_waits_for_the_jump() -> void:
 	for block in get_tree().get_nodes_in_group("phase_blocks"):
 		if block.global_position.x < 10.0 * T and block.group == 1:
 			first = block
-	check(first != null and not first.is_solid, "the first step is solid before the first jump")
+	check(first != null and not first.is_solid(), "the first step is solid before the first jump")
 	await _walk(&"move_right", 8)
 	await _leap_to(7.0, 2.0)
-	check(first.is_solid, "the first step did not turn solid on the jump")
+	check(first.is_solid(), "the first step did not turn solid on the jump")
 
 
 func test_room_two_shaft() -> void:

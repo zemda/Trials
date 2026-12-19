@@ -1,7 +1,7 @@
 class_name RamEffects
 extends Node2D
 
-const DUST := preload("res://assets/sprites/enemy/hound/dust.svg")
+const DUST := preload("res://assets/sprites/enemy/ram/dust.svg")
 const DEBRIS := preload("res://assets/sprites/world/cracked_block_debris.svg")
 const POOL := 24
 const DUST_LIFE := 0.35
@@ -27,7 +27,7 @@ func setup(parent: Ram) -> void:
 	top_level = true
 	global_position = Vector2.ZERO
 	_rng.seed = 7
-	for i in POOL:
+	for _i in POOL:
 		var sprite := Sprite2D.new()
 		sprite.visible = false
 		add_child(sprite)
@@ -92,16 +92,16 @@ func _on_charge_started(direction: int) -> void:
 func _on_hit_wall() -> void:
 	var direction := float(ram.charge_direction)
 	var impact := ram.global_position + Vector2(direction * (Ram.HALF_WIDTH + 6.0), -Ram.BACK_HEIGHT * 0.45)
-	for i in 6:
+	for _i in 6:
 		var spread := Vector2(-direction * _rng.randf_range(40.0, 110.0), -_rng.randf_range(60.0, 160.0))
 		_spawn(DEBRIS, impact + Vector2(0.0, _rng.randf_range(-10.0, 10.0)), spread, DEBRIS_LIFE, true)
-	for i in 3:
+	for _i in 3:
 		_spawn(DUST, impact + Vector2(-direction * 4.0, _rng.randf_range(-12.0, 12.0)), Vector2(-direction * 35.0, -12.0), DUST_LIFE, false)
 
 
 func _on_died() -> void:
 	var center := ram.global_position + Vector2(0.0, -Ram.BACK_HEIGHT * 0.5)
-	for i in 8:
+	for _i in 8:
 		_spawn(DUST, center + Vector2(_rng.randf_range(-16.0, 16.0), _rng.randf_range(-14.0, 14.0)),
 				Vector2(_rng.randf_range(-50.0, 50.0), _rng.randf_range(-50.0, 0.0)), DUST_LIFE * 1.6, false)
 

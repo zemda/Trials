@@ -16,6 +16,7 @@ func _enter() -> void:
 
 
 func update(delta: float) -> void:
+	host.advance(delta)
 	if _retry > 0:
 		_retry -= 1
 	if not host.is_on_floor():

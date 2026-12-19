@@ -20,6 +20,7 @@ func _exit() -> void:
 
 
 func update(delta: float) -> void:
+	host.advance(delta)
 	follow_route(delta)
 	if absf(host.velocity.x) > 1.0:
 		host.facing = 1 if host.velocity.x > 0.0 else -1

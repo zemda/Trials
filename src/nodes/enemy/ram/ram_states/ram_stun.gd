@@ -7,10 +7,10 @@ var ticks := 0
 func _enter() -> void:
 	ticks = 0
 	host.velocity.x = 0.0
-	host.announce_stun()
 
 
-func update(_delta: float) -> void:
+func update(delta: float) -> void:
+	host.advance(delta)
 	ticks += 1
 	if host.is_on_floor():
 		host.velocity.x = 0.0

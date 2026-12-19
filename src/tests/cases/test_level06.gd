@@ -205,7 +205,7 @@ func test_the_wind_is_needed() -> void:
 	if ctl.group != 1:
 		ctl.set_state(1)
 	await physics_frames(3)
-	check(await until(func() -> bool: return zone._signed_envelope(Engine.get_physics_frames()) == 0.0 and zone._signed_envelope(Engine.get_physics_frames() + 60) == 0.0, 400), "thermal: a lull comes")
+	check(await until(func() -> bool: return zone.signed_envelope(Engine.get_physics_frames()) == 0.0 and zone.signed_envelope(Engine.get_physics_frames() + 60) == 0.0, 400), "thermal: a lull comes")
 	press("move_up")
 	hold(-1)
 	await until(func() -> bool: return player().velocity.y > 0.0, 120)
@@ -221,8 +221,8 @@ func test_the_wind_is_needed() -> void:
 		var wanted := func() -> bool:
 			var now := Engine.get_physics_frames()
 			if blowing:
-				return gust._signed_envelope(now) > 0.99 and gust._signed_envelope(now + 40) > 0.5
-			return gust._signed_envelope(now) < 0.01 and gust._signed_envelope(now + 90) < 0.01
+				return gust.signed_envelope(now) > 0.99 and gust.signed_envelope(now + 40) > 0.5
+			return gust.signed_envelope(now) < 0.01 and gust.signed_envelope(now + 90) < 0.01
 		check(await until(wanted, 400), "summit: %s" % ("a gust" if blowing else "a lull"))
 		await shoot(hook_point_body())
 		var furthest := -INF
@@ -327,6 +327,6 @@ func _sample_world(zones: Array) -> Dictionary:
 	for zone: WindZone in zones:
 		var envelope := PackedFloat32Array()
 		for k in range(0, 600, 5):
-			envelope.append(snappedf(zone._signed_envelope(zone._base + k), 0.001))
+			envelope.append(snappedf(zone.signed_envelope(zone._base + k), 0.001))
 		sample["wind %s" % (zone.global_position / T)] = envelope
 	return sample

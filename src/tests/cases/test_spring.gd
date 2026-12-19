@@ -212,3 +212,16 @@ func test_run_speed_carries_the_player_past_the_spring() -> void:
 	metric("spring_run_distance_px", distance)
 	check(distance > 100.0, "running into a spring carries the player forward (%.0f)" % distance)
 	await _clear()
+
+
+func test_a_second_hit_replaces_the_squash_tween() -> void:
+	var level: Node = await load_level("res://levels/level01/Level01.tscn")
+	var spring := _spring(level, ORIGIN)
+	player().global_position = ORIGIN + Vector2(0.0, -20.0)
+	spring.body_entered.emit(player())
+	var tweens := get_tree().get_processed_tweens().size()
+	await physics_frames(2)
+	spring.body_entered.emit(player())
+	await physics_frames(1)
+	check(get_tree().get_processed_tweens().size() == tweens, "squash tweens piled up")
+	await _clear()
