@@ -1,20 +1,21 @@
-[gd_scene load_steps=26 format=3 uid="uid://c7511mr2mem34"]
+[gd_scene load_steps=27 format=3 uid="uid://c7511mr2mem34"]
 
 [ext_resource type="Script" uid="uid://d4jg8sn0rf427" path="res://nodes/enemy/spitter/spitter.gd" id="1_34f1d"]
 [ext_resource type="PackedScene" uid="uid://v1oqu883jhhh" path="res://nodes/projectile/Projectile.tscn" id="2_bkymu"]
 [ext_resource type="Texture2D" uid="uid://b1y3pu13nms0v" path="res://assets/sprites/enemy/Skeleton/idle/skelet_idle_anim_f1.png" id="3_bkymu"]
 [ext_resource type="Texture2D" uid="uid://qnbo52ifsnri" path="res://assets/sprites/enemy/Skeleton/idle/skelet_idle_anim_f0.png" id="3_e4b7d"]
 [ext_resource type="Texture2D" uid="uid://bixmymvhmrso1" path="res://assets/sprites/enemy/Skeleton/idle/skelet_idle_anim_f2.png" id="4_kiq7x"]
-[ext_resource type="Script" uid="uid://cto2o0nncekv7" path="res://nodes/enemy/enemy_base_states/enemy_states.gd" id="4_x4ddd"]
-[ext_resource type="Script" uid="uid://b3vs6u4fkrxds" path="res://nodes/enemy/spitter/spitter_states/spitter_idle.gd" id="5_e4b7d"]
+[ext_resource type="Script" uid="uid://bg6ks6vg5kck1" path="res://core/fsm/fsm.gd" id="4_x4ddd"]
+[ext_resource type="Script" uid="uid://qq0ij00uh1bn" path="res://nodes/enemy/enemy_base_states/enemy_base_idle.gd" id="5_e4b7d"]
 [ext_resource type="Texture2D" uid="uid://bunflrktvmdw3" path="res://assets/sprites/enemy/Skeleton/idle/skelet_idle_anim_f3.png" id="5_wu4f5"]
-[ext_resource type="Script" uid="uid://bbbaegfxj5vwa" path="res://nodes/enemy/spitter/spitter_states/spitter_chasing.gd" id="6_2oiiv"]
+[ext_resource type="Script" uid="uid://ejuko3p0anxu" path="res://nodes/enemy/enemy_base_states/enemy_base_chasing.gd" id="6_2oiiv"]
 [ext_resource type="Texture2D" uid="uid://cixfw1266vs4x" path="res://assets/sprites/enemy/Skeleton2/idle/Skeleton_idle.png" id="6_qpun6"]
 [ext_resource type="Texture2D" uid="uid://cp08s0ug3n2tt" path="res://assets/sprites/enemy/Skeleton/run/skelet_run_anim_f0.png" id="7_h53n4"]
 [ext_resource type="Texture2D" uid="uid://bxx7cxmu0xbor" path="res://assets/sprites/enemy/Skeleton/run/skelet_run_anim_f1.png" id="8_sbrvi"]
 [ext_resource type="Texture2D" uid="uid://b1p4t5whfwym2" path="res://assets/sprites/enemy/Skeleton/run/skelet_run_anim_f2.png" id="9_5ojhf"]
 [ext_resource type="Texture2D" uid="uid://b1ost686qsw1g" path="res://assets/sprites/enemy/Skeleton/run/skelet_run_anim_f3.png" id="10_0sdoa"]
 [ext_resource type="Texture2D" uid="uid://cylrsjjmkseqc" path="res://assets/sprites/enemy/Skeleton2/run/Skeleton_run.png" id="11_otoat"]
+[ext_resource type="Script" path="res://nodes/enemy/components/player_vision.gd" id="vision"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_853h1"]
 atlas = ExtResource("6_qpun6")
@@ -127,7 +128,7 @@ collision_layer = 8
 script = ExtResource("1_34f1d")
 white_sprite = false
 debug_draw = false
-_projectile_scene = ExtResource("2_bkymu")
+projectile_scene = ExtResource("2_bkymu")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -8)
@@ -150,9 +151,12 @@ script = ExtResource("5_e4b7d")
 [node name="state_chasing" type="Node" parent="FSM"]
 script = ExtResource("6_2oiiv")
 
-[node name="PlayerDetection" type="RayCast2D" parent="."]
+[node name="Vision" type="Node2D" parent="."]
+script = ExtResource("vision")
+
+[node name="PlayerDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -25)
 collision_mask = 2
 
-[node name="WallDetection" type="RayCast2D" parent="."]
+[node name="WallDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -25)

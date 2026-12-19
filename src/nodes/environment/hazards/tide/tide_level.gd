@@ -13,7 +13,8 @@ func node() -> Node:
 
 
 func busy() -> bool:
-	return _level != null and _level.get("_is_recreating_nodes") == true
+	var manager := _level as LevelManager
+	return manager != null and manager.is_respawning()
 
 
 func span() -> Vector2:
@@ -23,10 +24,5 @@ func span() -> Vector2:
 
 
 func respawn_y(fallback: float) -> float:
-	var checkpoint = _level.get("_current_checkpoint")
-	if checkpoint != null:
-		var node := _level.get_node_or_null(checkpoint) as Node2D
-		if node:
-			return node.global_position.y
-	var start_point = _level.get("player_start_point")
-	return start_point.global_position.y if start_point else fallback
+	var manager := _level as LevelManager
+	return manager.respawn_position().y if manager else fallback

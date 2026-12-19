@@ -167,7 +167,7 @@ func checkpoint_near(at: Vector2) -> Checkpoint:
 func wait_alive() -> void:
 	for i in 600:
 		await get_tree().physics_frame
-		if not player().is_dead and not level._is_recreating_nodes:
+		if not player().is_dead and not level.is_respawning():
 			break
 	await physics_frames(2)
 
@@ -182,7 +182,7 @@ func die_and_respawn() -> void:
 
 ## A checkpoint is a fair respawn when it activates where a player passes and nothing hurts or moves a player waiting on it.
 func check_checkpoint_respawn(checkpoint: Checkpoint, wait_seconds := 4.0) -> void:
-	check(level._current_checkpoint == checkpoint.get_path(), "the checkpoint at %s is the current one" % (checkpoint.global_position / T).round())
+	check(level.current_checkpoint() == checkpoint, "the checkpoint at %s is the current one" % (checkpoint.global_position / T).round())
 	await die_and_respawn()
 	check(player().global_position.distance_to(checkpoint.global_position) < 24.0, "the respawn is at the checkpoint (%s)" % where())
 	await until(func() -> bool: return player().is_on_floor(), 60)

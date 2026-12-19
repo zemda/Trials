@@ -35,7 +35,7 @@ func test_anchor_does_not_fly_through_a_thin_wall_on_a_long_frame() -> void:
 
 	var anchor := _shoot_one_long_frame(level)
 	check_near(anchor.global_position.x, ORIGIN.x + WALL_DISTANCE, 1.0, "the anchor stopped at the wall")
-	check(anchor._is_fading, "a wall that cannot be hooked ends the shot")
+	check(anchor.is_fading(), "a wall that cannot be hooked ends the shot")
 	await physics_frames(20)
 	wall.queue_free()
 

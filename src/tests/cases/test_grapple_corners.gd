@@ -148,7 +148,7 @@ func _hold_in_corner(feet_offset: Vector2, velocity: Vector2, hook_offset: Vecto
 		player().teleport(feet)
 		player().velocity = Vector2.ZERO
 		await get_tree().physics_frame
-		if hook.fsm.current_state.state_name == &"GRAPPLE" and player().fsm.current_state.state_name == &"GRAPPLING":
+		if hook.fsm.current_state.state_name == &"SWING" and player().fsm.current_state.state_name == &"GRAPPLING":
 			break
 	player().teleport(feet)
 	player().velocity = velocity

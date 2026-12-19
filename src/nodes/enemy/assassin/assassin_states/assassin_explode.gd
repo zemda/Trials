@@ -1,29 +1,30 @@
 extends FSMState
 
-
 const FUSE_SWELL: float = 0.3
 const FUSE_TINT: Color = Color(1.0, 0.25, 0.15)
+const KNOCKBACK_FORCE: float = 100.0
+const SHAKE_RANGE: float = 300.0
 
-var _explosion_animation_started: bool = false
+var _detonated: bool = false
 var _fuse_elapsed: float = 0.0
 var _flash_phase: float = 0.0
 var _sprite_base_scale: Vector2 = Vector2.ONE
 
 
 func _enter() -> void:
-	_explosion_animation_started = false
+	_detonated = false
 	_fuse_elapsed = 0.0
 	_flash_phase = 0.0
-	_sprite_base_scale = host.get_node("Sprite2D").scale
+	_sprite_base_scale = host.sprite.scale
 	host.velocity = Vector2.ZERO
 
 
 func update(delta: float) -> void:
-	if _explosion_animation_started:
+	if _detonated:
 		return
 	_fuse_elapsed += delta
 	if _fuse_elapsed >= host.fuse_time:
-		_explode()
+		_detonate()
 	else:
 		_burn_fuse(delta)
 
@@ -31,14 +32,37 @@ func update(delta: float) -> void:
 func _burn_fuse(delta: float) -> void:
 	var progress: float = _fuse_elapsed / host.fuse_time
 	_flash_phase += delta * lerpf(8.0, 40.0, progress)
-	var sprite: Node2D = host.get_node("Sprite2D")
 	var flash := 1.0 if fmod(_flash_phase, 1.0) < 0.5 else 0.0
-	sprite.modulate = Color.WHITE.lerp(FUSE_TINT, flash)
-	sprite.scale = _sprite_base_scale * (1.0 + FUSE_SWELL * progress)
+	host.sprite.modulate = Color.WHITE.lerp(FUSE_TINT, flash)
+	host.sprite.scale = _sprite_base_scale * (1.0 + FUSE_SWELL * progress)
 
 
-func _transition() -> int:
-	return states.NONE
+func _detonate() -> void:
+	_detonated = true
+	if not host.explo_sound.is_playing():
+		host.explo_sound.play()
+	var player: Player = host.get_player()
+	var offset := Vector2.INF
+	# who is thrown is decided now, getting out during the fuse is the counterplay
+	if player != null:
+		offset = player.global_position - host.global_position
+		if offset.length() <= host.blast_radius:
+			player.knockback(_knockback_direction(offset), KNOCKBACK_FORCE, true)
+	_break_blocks()
+	if player != null:
+		_shake_camera(player, offset.length())
+	# the swell is tweened per frame, so it is drawn as is
+	host.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var tween: Tween = host.create_tween()
+	tween.tween_property(host, "scale", Vector2(1.8, 1.8), 0.2)
+	tween.tween_property(host, "scale", Vector2(0.1, 0.1), 0.1)
+	tween.tween_callback(host.queue_free)
+
+
+func _knockback_direction(offset: Vector2) -> Vector2:
+	if offset.length_squared() < 0.001:
+		return Vector2.UP
+	return (offset.normalized() + Vector2(0.0, -0.5)).normalized()
 
 
 func _break_blocks() -> void:
@@ -50,41 +74,9 @@ func _break_blocks() -> void:
 			target.hit(&"blast")
 
 
-func _explode() -> void:
-	if not host.explo_sound.is_playing():
-		host.explo_sound.play()
-	_explosion_animation_started = true
-	
-	var direction_vector = host._player.global_position - host.global_position
-	var knockback_direction: Vector2
-	
-	if direction_vector.length_squared() < 0.001:
-		knockback_direction = Vector2(0, -1) 
-	else:
-		knockback_direction = direction_vector.normalized()
-		knockback_direction.y -= 0.5
-		knockback_direction = knockback_direction.normalized()
-	
-	var knockback_force = 100.0
-	
-	# Decided now, not when the fuse was lit: getting out in time is the counterplay.
-	if direction_vector.length() <= host.blast_radius:
-		host._player.knockback(knockback_direction, knockback_force, true)
-	_break_blocks()
-	_shake_camera(direction_vector.length())
-	
-	# The swell is tweened every frame, so it is drawn as it is.
-	host.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	var tween = host.create_tween()
-	tween.tween_property(host, "scale", Vector2(1.8, 1.8), 0.2)
-	tween.tween_property(host, "scale", Vector2(0.1, 0.1), 0.1)
-	tween.tween_callback(host.queue_free)
-
-
-func _shake_camera(distance: float) -> void:
-	const SHAKE_RANGE: float = 300.0
+func _shake_camera(player: Player, distance: float) -> void:
 	if distance >= SHAKE_RANGE:
 		return
-	var camera = host._player.get_node_or_null("Camera2D")
-	if camera and camera.has_method("shake"):
+	var camera := player.get_node_or_null("Camera2D")
+	if camera != null and camera.has_method("shake"):
 		camera.shake(7.0 * (1.0 - distance / SHAKE_RANGE), 0.3)

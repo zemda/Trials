@@ -1,9 +1,30 @@
-[gd_scene load_steps=3 format=3 uid="uid://wigr318n272o"]
+[gd_scene load_steps=6 format=3 uid="uid://wigr318n272o"]
 
 [ext_resource type="Script" uid="uid://d3er3vyncdadc" path="res://levels/checkpoint/checkpoint.gd" id="1_rw7ui"]
+[ext_resource type="Script" path="res://levels/checkpoint/checkpoint_flag.gd" id="2_flag"]
+[ext_resource type="Shader" uid="uid://cgcwc0rl7bxm3" path="res://assets/shaders/checkpoint_flag.gdshader" id="3_shader"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i2kyq"]
 size = Vector2(26, 36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flag"]
+shader = ExtResource("3_shader")
+shader_parameter/glow_color = Color(1, 0, 0, 1)
+shader_parameter/glow_intensity = 0.963
+shader_parameter/pole_outer_width = 0.001
+shader_parameter/pole_inner_width = 0.001
+shader_parameter/pole_height = 0.745
+shader_parameter/flag_width = 0.33
+shader_parameter/flag_height = 0.2
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 3.0
+shader_parameter/wave_amplitude = 0.076
+shader_parameter/pulse_speed = 1.2
+shader_parameter/pulse_min = 1.299
+shader_parameter/pulse_max = 2.049
+shader_parameter/glow_radius = 0.006
+shader_parameter/outer_glow_radius = 0.059
+shader_parameter/glow_falloff = 4.887
 
 [node name="Checkpoint" type="Area2D"]
 collision_layer = 0
@@ -13,3 +34,57 @@ script = ExtResource("1_rw7ui")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -17)
 shape = SubResource("RectangleShape2D_i2kyq")
+
+[node name="Flag" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_flag")
+offset_left = -15.0
+offset_top = -60.0
+offset_right = 65.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 0)
+script = ExtResource("2_flag")
+
+[node name="SparkTop" type="CPUParticles2D" parent="Flag"]
+position = Vector2(38.4, 20)
+emitting = false
+amount = 8
+lifetime = 0.8
+randomness = 0.5
+direction = Vector2(1, -0.2)
+spread = 25.0
+gravity = Vector2(0, 5)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(1, 0, 0, 1)
+
+[node name="SparkMiddle" type="CPUParticles2D" parent="Flag"]
+position = Vector2(38.4, 28)
+emitting = false
+amount = 8
+lifetime = 0.8
+randomness = 0.5
+direction = Vector2(1, -0.2)
+spread = 25.0
+gravity = Vector2(0, 5)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(1, 0, 0, 1)
+
+[node name="SparkBottom" type="CPUParticles2D" parent="Flag"]
+position = Vector2(38.4, 36)
+emitting = false
+amount = 8
+lifetime = 0.8
+randomness = 0.5
+direction = Vector2(1, -0.2)
+spread = 25.0
+gravity = Vector2(0, 5)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(1, 0, 0, 1)

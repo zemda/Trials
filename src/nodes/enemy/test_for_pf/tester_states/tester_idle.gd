@@ -6,7 +6,6 @@ func update(delta: float) -> void:
 	follow_route(delta)
 	if not is_navigating():
 		host.velocity.x = 0
-	path_recalculation_timer += delta
 
 
 func _input(event: InputEvent) -> void:

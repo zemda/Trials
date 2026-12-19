@@ -47,8 +47,8 @@ func test_spitter_closes_in_across_the_gap() -> void:
 	if arena == null:
 		return
 	var enemy := arena.spawn(SPITTER_SCENE, arena.cell(S))
-	enemy._projectile_scene = null
-	var state: EnemyMove = enemy.fsm.get_node("state_chasing")
+	enemy.projectile_scene = null
+	var state: EnemyChasing = enemy.fsm.get_node("state_chasing")
 	var target := player()
 	var seconds := await _wait_for(enemy, func() -> bool:
 		return enemy.is_on_floor() and _cell(arena, enemy).x >= arena.cell(S).x + 13 \
@@ -62,7 +62,7 @@ func test_spitter_closes_in_across_the_gap() -> void:
 func test_lurker_returns_to_a_ceiling() -> void:
 	var arena := NavArena.create(self, CEILING, LURKER_ORIGIN)
 	var enemy := arena.spawn(LURKER_SCENE, arena.cell(S))
-	(enemy as LurkingEnemy)._original_ceiling_position = arena.center(arena.cell("L"))
+	(enemy as LurkingEnemy).home = arena.center(arena.cell("L"))
 	await physics_frames(2)
 	enemy.fsm.change_state_to(enemy.fsm.states["RETURNING_TO_CEILING"])
 	var below_ceiling := arena.center(LURKER_ORIGIN + Vector2i(0, 2)).y

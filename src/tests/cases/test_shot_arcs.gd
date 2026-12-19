@@ -48,20 +48,20 @@ func test_a_ledge_lip_is_cleared_with_a_higher_arc() -> void:
 	await stage(LEDGE)
 	var spitter: Enemy = await shooter(SPITTER, "S")
 	await put_player("P")
-	var plan := spitter.plan_shot()
+	var plan := spitter.weapon.plan_shot()
 	check(not plan.is_empty(), "a plan exists")
-	var base: float = spitter._shot_arc
+	var base: float = spitter.weapon.base_arc
 	check(plan.arc > base, "the default arc is replaced by a higher lob (arc %s)" % plan.get("arc", -1))
 	var tick := 1.0 / Engine.physics_ticks_per_second
-	var target := spitter._lead_target(base, spitter.get_world_2d().direct_space_state, tick)
+	var target := spitter.weapon.lead_target(player(), base)
 	var ticks := Projectile.flight_ticks(spitter.global_position, target, base, 2000.0, tick)
 	var velocity := Projectile.launch_velocity(spitter.global_position, target, base, 2000.0, tick)
-	var path := ShotPlanner.path(spitter.get_world_2d().direct_space_state, spitter._shot_shape, spitter._shot_mask, spitter.global_position, velocity, ticks, 2000.0, tick)
-	check(not ShotPlanner.arrives(path, ticks, target), "the default arc runs into the ledge")
+	var path := ShotPlanner.path(spitter.get_world_2d().direct_space_state, spitter.weapon.shot_shape, spitter.weapon.shot_mask, spitter.global_position, velocity, ticks, 2000.0, tick)
+	check(not ShotPlanner.arrives(path, target), "the default arc runs into the ledge")
 	if plan.is_empty():
 		await finish()
 		return
-	spitter.shoot(plan.target, plan.arc)
+	spitter.weapon.fire(plan.target, plan.arc)
 	var closest := await closest_approach(80)
 	check(closest <= HIT_PX, "the lob reaches the player (%.1f px)" % closest)
 	metric("ledge_closest_px", snappedf(closest, 0.1))
@@ -74,10 +74,10 @@ func test_a_low_ceiling_gets_a_flatter_arc() -> void:
 	await put_player("P")
 	var slab := _block(spitter.global_position + Vector2(80, -26), Vector2(400, 20))
 	await physics_frames(2)
-	check(spitter.can_shoot_at_player(), "staging: the spitter sees the player")
-	var plan := spitter.plan_shot()
+	check(spitter.weapon.can_fire(), "staging: the spitter sees the player")
+	var plan := spitter.weapon.plan_shot()
 	check(not plan.is_empty(), "a plan exists")
-	check(plan.arc < spitter._shot_arc, "a flatter arc is chosen (arc %s)" % plan.get("arc", -1))
+	check(plan.arc < spitter.weapon.base_arc, "a flatter arc is chosen (arc %s)" % plan.get("arc", -1))
 	var at := await run_until_shot(spitter, 120)
 	check(at >= 0, "the spitter fires")
 	var closest := await closest_approach(60)
@@ -93,13 +93,13 @@ func test_an_unreachable_player_draws_no_shot_and_no_windup() -> void:
 	await put_player("P")
 	var wall := _block(spitter.global_position + Vector2(60, 0), Vector2(8, 800))
 	await physics_frames(2)
-	check(spitter.plan_shot().is_empty(), "no arc gets past the wall")
+	check(spitter.weapon.plan_shot().is_empty(), "no arc gets past the wall")
 	var winding := false
 	var before := shots.size()
 	for i in 90:
 		spitter.velocity = Vector2.ZERO
-		spitter.handle_shooting()
-		winding = winding or spitter.is_winding_up()
+		spitter.weapon.try_fire()
+		winding = winding or spitter.weapon.is_winding_up()
 		await get_tree().physics_frame
 	check(not winding, "no wind-up while no arc exists")
 	check(shots.size() == before, "no projectile while no arc exists")
@@ -116,13 +116,13 @@ func test_a_wall_that_rises_during_the_windup_cancels_the_shot() -> void:
 	await put_player("P")
 	var before := shots.size()
 	for i in 8:
-		spitter.handle_shooting()
+		spitter.weapon.try_fire()
 		await get_tree().physics_frame
-	check(spitter.is_winding_up(), "staging: winding up")
+	check(spitter.weapon.is_winding_up(), "staging: winding up")
 	var wall := _block(spitter.global_position + Vector2(60, 0), Vector2(8, 800))
 	await physics_frames(wind_up_ticks(spitter) + 6)
 	check(shots.size() == before, "the shot is dropped when the arc is blocked during the wind-up")
-	check(not spitter.is_winding_up(), "the wind-up has ended")
+	check(not spitter.weapon.is_winding_up(), "the wind-up has ended")
 	wall.queue_free()
 	await finish()
 
@@ -162,8 +162,8 @@ func test_the_lead_helps_against_a_running_player() -> void:
 			press(&"move_right")
 			await physics_frames(25 + i * 10)
 			rearm(spitter)
-			var plan := spitter.plan_shot()
-			spitter.shoot(plan.get("target", player().global_position), plan.get("arc", 10.0))
+			var plan := spitter.weapon.plan_shot()
+			spitter.weapon.fire(plan.get("target", player().global_position), plan.get("arc", 10.0))
 			total += await closest_approach(60)
 			count += 1
 			await release_inputs()
@@ -187,11 +187,11 @@ func test_the_lead_follows_a_jumping_player() -> void:
 			press(&"move_up")
 			await physics_frames(4 + i * 3)
 			rearm(spitter)
-			var plan := spitter.plan_shot()
+			var plan := spitter.weapon.plan_shot()
 			if plan.is_empty():
 				await release_inputs()
 				continue
-			spitter.shoot(plan.target, plan.arc)
+			spitter.weapon.fire(plan.target, plan.arc)
 			total += await closest_approach(60)
 			count += 1
 			await release_inputs()
@@ -206,9 +206,9 @@ func test_a_lurker_fires_from_the_ceiling() -> void:
 	await stage(LURK)
 	var lurker: Enemy = await shooter(LURKER, "L")
 	await put_player("P")
-	check(lurker._is_on_ceiling(), "staging: the lurker counts as on the ceiling")
-	check(lurker.can_shoot_at_player(), "staging: the lurker sees the player")
-	var plan := lurker.plan_shot()
+	check(lurker.is_hanging(), "staging: the lurker counts as on the ceiling")
+	check(lurker.weapon.can_fire(), "staging: the lurker sees the player")
+	var plan := lurker.weapon.plan_shot()
 	check(not plan.is_empty(), "a plan exists from the ceiling")
 	check(is_equal_approx(plan.get("arc", 0.0), 1.0), "the ceiling shooter keeps its fixed arc")
 	var at := await run_until_shot(lurker, 120)

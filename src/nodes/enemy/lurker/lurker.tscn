@@ -1,16 +1,17 @@
-[gd_scene load_steps=26 format=3 uid="uid://ch2058mukqhnb"]
+[gd_scene load_steps=27 format=3 uid="uid://ch2058mukqhnb"]
 
 [ext_resource type="Script" uid="uid://d0od5pvgcquf1" path="res://nodes/enemy/lurker/lurker.gd" id="1_fo7qf"]
 [ext_resource type="PackedScene" uid="uid://v1oqu883jhhh" path="res://nodes/projectile/Projectile.tscn" id="2_c8vxq"]
 [ext_resource type="Texture2D" uid="uid://jxviqlqd7oou" path="res://assets/sprites/enemy/slime/slime_idle_spritesheet_monochrome.png" id="3_2c6nf"]
 [ext_resource type="Texture2D" uid="uid://b2yqinnl0w3ae" path="res://assets/sprites/enemy/slime/slime_run_spritesheet_monochrome.png" id="4_2c6nf"]
-[ext_resource type="Script" uid="uid://cto2o0nncekv7" path="res://nodes/enemy/enemy_base_states/enemy_states.gd" id="4_sweu0"]
+[ext_resource type="Script" uid="uid://bg6ks6vg5kck1" path="res://core/fsm/fsm.gd" id="4_sweu0"]
 [ext_resource type="Script" uid="uid://cadvrt35xxxbr" path="res://nodes/enemy/lurker/lurker_states/lurker_lurking.gd" id="5_0nlyp"]
-[ext_resource type="Script" uid="uid://ch2l0smyijwuk" path="res://nodes/enemy/lurker/lurker_idle.gd" id="7_1ag4h"]
-[ext_resource type="Script" uid="uid://8jsp1321b2iq" path="res://nodes/enemy/lurker/lurker_chasing.gd" id="7_u88lk"]
-[ext_resource type="Script" uid="uid://btvw0qq7ppg35" path="res://nodes/enemy/lurker/lurker_attaching_ceiling.gd" id="8_1ag4h"]
-[ext_resource type="Script" uid="uid://du1ap7cx13uke" path="res://nodes/enemy/lurker/state_returning_to_ceiling.gd" id="9_1ag4h"]
-[ext_resource type="Script" uid="uid://chr82pnq6m6ix" path="res://nodes/enemy/lurker/lurker_states/lurker_wander.gd" id="11_sweu0"]
+[ext_resource type="Script" uid="uid://ch2l0smyijwuk" path="res://nodes/enemy/lurker/lurker_states/lurker_idle.gd" id="7_1ag4h"]
+[ext_resource type="Script" uid="uid://8jsp1321b2iq" path="res://nodes/enemy/lurker/lurker_states/lurker_chasing.gd" id="7_u88lk"]
+[ext_resource type="Script" uid="uid://plx12f5ffh0e" path="res://nodes/enemy/lurker/lurker_states/lurker_attaching_ceiling.gd" id="8_1ag4h"]
+[ext_resource type="Script" uid="uid://du1ap7cx13uke" path="res://nodes/enemy/lurker/lurker_states/lurker_returning_to_ceiling.gd" id="9_1ag4h"]
+[ext_resource type="Script" uid="uid://cyn5ci3sxdmjc" path="res://nodes/enemy/enemy_base_states/enemy_base_wander.gd" id="11_sweu0"]
+[ext_resource type="Script" path="res://nodes/enemy/components/player_vision.gd" id="vision"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u88lk"]
 atlas = ExtResource("3_2c6nf")
@@ -116,7 +117,7 @@ radius = 6.28117
 collision_layer = 8
 script = ExtResource("1_fo7qf")
 debug_draw = false
-_projectile_scene = ExtResource("2_c8vxq")
+projectile_scene = ExtResource("2_c8vxq")
 _shoot_cooldown = 3.0
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
@@ -150,8 +151,11 @@ script = ExtResource("8_1ag4h")
 [node name="state_wander" type="Node" parent="FSM"]
 script = ExtResource("11_sweu0")
 
-[node name="PlayerDetection" type="RayCast2D" parent="."]
+[node name="Vision" type="Node2D" parent="."]
+script = ExtResource("vision")
+
+[node name="PlayerDetection" type="RayCast2D" parent="Vision"]
 collision_mask = 2
 
-[node name="WallDetection" type="RayCast2D" parent="."]
+[node name="WallDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -1)

@@ -15,7 +15,7 @@ func _enter() -> void:
 
 func update(delta: float) -> void:
 	_elapsed += delta
-	var left := clampf(1.0 - _elapsed / host.recover_time, 0.0, 1.0)
+	var left := clampf(1.0 - _elapsed / maxf(host.recover_time, 0.01), 0.0, 1.0)
 	host.velocity = _start_velocity * left * left
 	host.move_and_collide(host.velocity * delta)
 	host.set_frame(1)

@@ -116,8 +116,8 @@ func test_the_tower_entrance_holds_a_checkpoint() -> void:
 	var checkpoint := checkpoint_near(TOWER_CHECKPOINT)
 	check(checkpoint.global_position.distance_to(TOWER_CHECKPOINT) < 1.0, "the second checkpoint stands inside the tower entrance")
 	if await _walk_into_the_tower():
-		await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
-		check(level._current_checkpoint == checkpoint.get_path(), "stepping onto the mound inside the tower takes the checkpoint")
+		await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
+		check(level.current_checkpoint() == checkpoint, "stepping onto the mound inside the tower takes the checkpoint")
 		await check_checkpoint_respawn(checkpoint)
 	await finish()
 
@@ -128,7 +128,7 @@ func test_a_death_on_the_tower_spikes_restarts_the_tower() -> void:
 	if not await _walk_into_the_tower():
 		await finish()
 		return
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
 	await run_to(280.5, 1, 400)
 	await until(func() -> bool: return deaths > 0, 120)
 	check(deaths > 0, "the floor spikes under the moving platforms kill")
@@ -141,7 +141,7 @@ func test_the_first_checkpoint_still_works() -> void:
 	await begin(LEVEL)
 	var checkpoint := checkpoint_near(FIRST_CHECKPOINT)
 	await place(FIRST_CHECKPOINT)
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 60)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 60)
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
 

@@ -1,7 +1,7 @@
 class_name FSMState
 extends Node
 
-signal transition_to
+signal transition_to(state_index: int)
 @warning_ignore("unused_signal")
 signal transition_to_default
 signal transition_to_last
@@ -18,9 +18,7 @@ var host: Node
 
 func enter() -> void:
 	is_entering = true
-	assert(states.size() > 2, 
-		"State Error in " + name + 
-		".gd: states has no states")
+	assert(states.size() > 2, "%s entered a machine without states" % name)
 	_enter()
 	is_entering = false
 	state_active = true
@@ -46,14 +44,11 @@ func update(_delta: float) -> void:
 
 
 func handle_transition() -> void:
-	var trans = _transition()
-	match trans:
-		states.NONE:
-			pass
-		states.LAST:
-			emit_signal("transition_to_last")
-		_:
-			emit_signal("transition_to", trans)
+	var next := _transition()
+	if next == states.LAST:
+		transition_to_last.emit()
+	elif next != states.NONE:
+		transition_to.emit(next)
 
 
 func _transition() -> int:
@@ -65,4 +60,4 @@ func is_busy() -> bool:
 
 
 func _exit_tree() -> void:
-	emit_signal("state_exiting_tree", self)
+	state_exiting_tree.emit(self)

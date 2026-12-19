@@ -16,25 +16,13 @@ func _enter() -> void:
 
 func update(delta: float) -> void:
 	super.update(delta)
-	
 	_chase_timer += delta
-	
-	if not host._player_visible and not host._player_behind_wall:
-		_no_player_timer += delta
-	else:
-		_no_player_timer = 0.0
+	_no_player_timer = 0.0 if host.vision.notices_player() else _no_player_timer + delta
 
 
 func _transition() -> int:
-	if _chase_timer >= max_chase_time:
+	if _chase_timer >= max_chase_time or _no_player_timer >= return_after_no_player_time:
 		return states.RETURNING_TO_CEILING
-	
-	if host._original_ceiling_position != Vector2.ZERO:
-		var distance_from_spawn = host.global_position.distance_to(host._original_ceiling_position)
-		if distance_from_spawn > max_chase_distance:
-			return states.RETURNING_TO_CEILING
-	
-	if _no_player_timer >= return_after_no_player_time:
+	if host.global_position.distance_to(host.home) > max_chase_distance:
 		return states.RETURNING_TO_CEILING
-	
 	return super._transition()

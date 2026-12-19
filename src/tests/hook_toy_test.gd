@@ -32,9 +32,7 @@ func strap_bite(rail: RailHook) -> Vector2:
 ## Where to aim from `hand` so a shot fired on the next tick meets a CYCLE carriage.
 func lead_aim(rail: RailHook, hand: Vector2) -> Vector2:
 	var offset := strap_bite(rail) - rail.carriage_position()
-	var anchor: Node = ANCHOR_SCENE.instantiate()
-	var speed: float = anchor.speed
-	anchor.free()
+	var speed := GrappleAnchor.SPEED
 	var target := strap_bite(rail)
 	for i in 6:
 		var ticks := ceili(hand.distance_to(target) / (speed / Engine.physics_ticks_per_second)) + 1
@@ -51,7 +49,7 @@ func hooked_tick(limit: int) -> int:
 
 
 func anchor_offset(rail: RailHook) -> Vector2:
-	return hook._current_anchor.global_position - rail.carriage_position()
+	return hook.get_anchor().global_position - rail.carriage_position()
 
 
 func hand_offset(rail: RailHook) -> Vector2:
@@ -59,4 +57,4 @@ func hand_offset(rail: RailHook) -> Vector2:
 
 
 func grip() -> Node2D:
-	return hook._current_anchor
+	return hook.get_anchor()

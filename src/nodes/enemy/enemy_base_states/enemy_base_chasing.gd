@@ -1,9 +1,15 @@
 class_name EnemyChasing
 extends EnemyMove
 
+const REPLAN_INTERVAL := 0.5
+
+@export_range(1.00, 1000.0) var chasing_threshold: float = 130
+
+var _replan_timer: float = 0.0
+
 
 func _enter() -> void:
-	path_recalculation_timer = path_recalculation_interval
+	_replan_timer = REPLAN_INTERVAL
 
 
 func _exit() -> void:
@@ -12,50 +18,42 @@ func _exit() -> void:
 
 func update(delta: float) -> void:
 	follow_route(delta)
-
-	host.handle_shooting()
-
-	path_recalculation_timer += delta
+	if host.weapon != null:
+		host.weapon.try_fire()
+	_replan_timer += delta
 	var mid_air: bool = not host.is_on_floor()
-
-	if host._player_visible:
-		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player > chasing_threshold:
-			_chase(host._player.global_position, mid_air)
+	var vision: PlayerVision = host.vision
+	if vision.sees_player:
+		if vision.player_distance() > chasing_threshold:
+			_chase(vision.player_position, mid_air)
 		elif not mid_air:
 			_clear_path()
-	elif host._player_behind_wall:
-		var distance_to_player = host.global_position.distance_to(host._player.global_position)
-		if distance_to_player <= host.player_chasing_distance:
-			_chase(host._player.global_position, mid_air)
-		else:
-			_chase_last_known_position(mid_air)
+	elif vision.player_behind_wall:
+		_chase(vision.player_position, mid_air)
 	else:
-		_chase_last_known_position(mid_air)
+		_chase_last_known(mid_air)
 
 
 func _transition() -> int:
-	if not host._player_visible and not host._player_behind_wall and \
-	   not is_navigating() and host.is_on_floor():
+	if not host.vision.notices_player() and not is_navigating() and host.is_on_floor():
 		return states.IDLE
-
 	return states.NONE
 
 
 func _chase(target: Vector2, mid_air: bool) -> void:
-	if mid_air or path_recalculation_timer < path_recalculation_interval:
+	if mid_air or _replan_timer < REPLAN_INTERVAL:
 		return
-	path_recalculation_timer = 0.0
+	_replan_timer = 0.0
 	update_destination(target, true)
 
 
-func _chase_last_known_position(mid_air: bool) -> void:
-	var last_known: Vector2 = host._player_last_known_position
-	if last_known == NO_TARGET or mid_air:
+func _chase_last_known(mid_air: bool) -> void:
+	var vision: PlayerVision = host.vision
+	if not vision.has_last_known or mid_air:
 		return
-	if _destination == last_known:
+	if _destination == vision.last_known:
 		if not is_navigating():
-			host._player_last_known_position = NO_TARGET
+			vision.forget_last_known()
 		return
-	if not move_to(last_known, true):
-		host._player_last_known_position = NO_TARGET
+	if not move_to(vision.last_known, true):
+		vision.forget_last_known()

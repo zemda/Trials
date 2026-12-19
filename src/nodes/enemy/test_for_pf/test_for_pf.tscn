@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b1p4t5whfwym2" path="res://assets/sprites/enemy/Skeleton/run/skelet_run_anim_f2.png" id="10_ix88r"]
 [ext_resource type="Texture2D" uid="uid://b1ost686qsw1g" path="res://assets/sprites/enemy/Skeleton/run/skelet_run_anim_f3.png" id="11_itm3x"]
 [ext_resource type="Texture2D" uid="uid://cylrsjjmkseqc" path="res://assets/sprites/enemy/Skeleton2/run/Skeleton_run.png" id="12_4nk4a"]
-[ext_resource type="Script" uid="uid://cto2o0nncekv7" path="res://nodes/enemy/enemy_base_states/enemy_states.gd" id="13_aes56"]
+[ext_resource type="Script" uid="uid://bg6ks6vg5kck1" path="res://core/fsm/fsm.gd" id="13_aes56"]
 [ext_resource type="Script" uid="uid://bf86tos2iger6" path="res://nodes/enemy/test_for_pf/tester_states/tester_idle.gd" id="13_xhikd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_853h1"]

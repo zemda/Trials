@@ -1,5 +1,5 @@
 class_name TileCorners
-## Finds the convex tile corner a straight line bends around; shared by the grappling hook and held ropes.
+# convex tile corners a straight line bends around, used by the hook and held ropes
 
 const MAX_EDGE_WALK := 64
 const PARTIAL_PENALTY := 100000.0

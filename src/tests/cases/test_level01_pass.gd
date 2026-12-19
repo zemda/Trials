@@ -21,8 +21,8 @@ func test_the_raised_block_between_the_pits_holds_a_checkpoint() -> void:
 	if await _jump_onto_the_raised_block():
 		await run_to(147.5, 1, 120)
 		await stop()
-		await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
-		check(level._current_checkpoint == checkpoint.get_path(), "landing on the raised block takes the checkpoint")
+		await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
+		check(level.current_checkpoint() == checkpoint, "landing on the raised block takes the checkpoint")
 	await finish()
 
 
@@ -34,7 +34,7 @@ func test_a_death_in_the_second_pit_does_not_replay_the_first() -> void:
 		return
 	await run_to(147.5, 1, 120)
 	await stop()
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
 	await run_to(152.0, 1, 120)
 	check(await until(func() -> bool: return deaths > 0, 240) or deaths > 0, "running into the second pit kills")
 	await wait_alive()
@@ -47,7 +47,7 @@ func test_a_death_in_the_second_pit_does_not_replay_the_first() -> void:
 
 ## The Lurker under the arch shoots knockback at anyone on the raised block, so a waiting player is nudged but never killed within a few seconds.
 func check_checkpoint_respawn_under_fire(checkpoint: Checkpoint) -> void:
-	check(level._current_checkpoint == checkpoint.get_path(), "the checkpoint between the pits is the current one")
+	check(level.current_checkpoint() == checkpoint, "the checkpoint between the pits is the current one")
 	await die_and_respawn()
 	check(player().global_position.distance_to(checkpoint.global_position) < 24.0, "the respawn is at the checkpoint (%s)" % where())
 	await physics_frames(ticks(5.0))
@@ -59,7 +59,7 @@ func test_the_first_checkpoint_still_works() -> void:
 	await begin(LEVEL)
 	var checkpoint := checkpoint_near(FIRST_CHECKPOINT)
 	await place(FIRST_CHECKPOINT)
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 60)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 60)
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
 

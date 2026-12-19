@@ -1,8 +1,6 @@
 class_name HookLine
 extends Node2D
 
-enum Phase { NONE, FLYING, ATTACHED, RETRACTING }
-
 const HEAD_TEXTURE := preload("res://assets/sprites/player/grapple/hook_head.svg")
 const PUFF_TEXTURE := preload("res://assets/sprites/player/grapple/hook_puff.svg")
 const HEAD_SIZE := Vector2(13, 11)
@@ -14,9 +12,6 @@ const BITING := 2
 const PUFF_SIZE := Vector2(13, 11)
 const PUFF_FRAMES := 4
 const PUFF_TIME := 0.24
-const SEGMENT := 6.0
-const WAVE_LENGTH := 34.0
-const WAVE_SPEED := 28.0
 const THROW_WAVE := 3.0
 const THROW_DECAY := 0.11
 const RECOIL_WAVE := 2.0
@@ -30,10 +25,12 @@ const RETRACT_TIME := 0.15
 const WHIP_WAVE := 2.5
 const FRONT := 2
 
-var _phase := Phase.NONE
+# _flying, _attached or _retracting while the rope is shown
+var _shape := Callable()
 var _time := 0.0
 var _anchor: Node2D = null
 var _anchor_before_tick := Vector2.ZERO
+var _origin_before_tick := Vector2.ZERO
 var _flight_direction := Vector2.ZERO
 var _path: Array[Vector2] = []
 var _head_visible := false
@@ -46,31 +43,48 @@ var _puff_time := -1.0
 var _shift := Vector2.ZERO
 var _fraction := 1.0
 
-@onready var _hook: Node2D = get_parent()
+@onready var _hook: GrapplingHook = get_parent()
 @onready var _rope: Line2D = $Rope
 
 
+func _enter_tree() -> void:
+	get_tree().physics_frame.connect(_remember_tick)
+
+
+func _exit_tree() -> void:
+	get_tree().physics_frame.disconnect(_remember_tick)
+
+
 func _ready() -> void:
-	get_tree().physics_frame.connect(_remember_anchor)
 	set_process(false)
 	_rope.visible = false
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION:
+		_origin_before_tick = global_position
+		drop_leftovers()
+
+
 func is_drawing() -> bool:
-	return _phase != Phase.NONE or _puff_time >= 0.0
+	return _shape.is_valid() or _puff_time >= 0.0
+
+
+func origin_before_tick() -> Vector2:
+	return _origin_before_tick
 
 
 func shot(anchor: Node2D, direction: Vector2) -> void:
 	_anchor = anchor
 	_anchor_before_tick = anchor.global_position
 	_flight_direction = direction
-	_begin(Phase.FLYING)
+	_begin(_flying)
 
 
 func attached() -> void:
-	if _phase != Phase.FLYING:
+	if _shape != _flying:
 		_flight_direction = Vector2.ZERO
-	_begin(Phase.ATTACHED)
+	_begin(_attached)
 
 
 func missed(at: Vector2, normal: Vector2) -> void:
@@ -82,23 +96,23 @@ func missed(at: Vector2, normal: Vector2) -> void:
 
 
 func retract() -> void:
-	if _phase == Phase.FLYING and is_instance_valid(_anchor):
-		_path = [_hook.global_position, _anchor.global_position]
-	elif _phase == Phase.ATTACHED and _hook.get_rope_points().size() >= 2:
+	if _shape == _flying and is_instance_valid(_anchor):
+		_path = [global_position, _anchor.global_position]
+	elif _shape == _attached and _hook.get_rope_points().size() >= 2:
 		_path.assign(_hook.get_rope_points())
 	else:
 		return
 	_anchor = null
-	_begin(Phase.RETRACTING)
+	_begin(_retracting)
 
 
 func anchor_lost() -> void:
-	if _phase == Phase.FLYING or _phase == Phase.ATTACHED:
+	if _shape == _flying or _shape == _attached:
 		clear()
 
 
 func clear() -> void:
-	_phase = Phase.NONE
+	_shape = Callable()
 	_anchor = null
 	_puff_time = -1.0
 	_head_visible = false
@@ -106,22 +120,22 @@ func clear() -> void:
 	queue_redraw()
 
 
-## The player was moved: what is left in the old place is not drawn from the new one.
 func drop_leftovers() -> void:
-	if _phase == Phase.RETRACTING:
-		_phase = Phase.NONE
+	if _shape == _retracting:
+		_shape = Callable()
 	_puff_time = -1.0
 
 
-func _begin(phase: Phase) -> void:
-	_phase = phase
+func _begin(shape: Callable) -> void:
+	_shape = shape
 	_time = 0.0
-	z_index = FRONT if phase == Phase.ATTACHED else 0
+	z_index = FRONT if shape == _attached else 0
 	_rope.z_index = -z_index
 	set_process(true)
 
 
-func _remember_anchor() -> void:
+func _remember_tick() -> void:
+	_origin_before_tick = global_position
 	if is_instance_valid(_anchor):
 		_anchor_before_tick = _anchor.global_position
 
@@ -134,14 +148,7 @@ func _process(delta: float) -> void:
 			_puff_time = -1.0
 	_update_view()
 	_head_visible = false
-	var points := PackedVector2Array()
-	match _phase:
-		Phase.FLYING:
-			points = _flying()
-		Phase.ATTACHED:
-			points = _attached()
-		Phase.RETRACTING:
-			points = _retracting()
+	var points: PackedVector2Array = _shape.call() if _shape.is_valid() else PackedVector2Array()
 	_rope.points = points
 	_rope.visible = points.size() >= 2
 	queue_redraw()
@@ -150,21 +157,21 @@ func _process(delta: float) -> void:
 
 
 func _update_view() -> void:
-	var interpolated := _hook.is_physics_interpolated_and_enabled()
+	var interpolated := is_physics_interpolated_and_enabled()
 	_fraction = Engine.get_physics_interpolation_fraction() if interpolated else 1.0
 	_shift = Vector2.ZERO
 	if interpolated:
-		_shift = _hook.global_position - _hook._origin_before_tick.lerp(_hook.global_position, _fraction)
+		_shift = global_position - _origin_before_tick.lerp(global_position, _fraction)
 
 
-## Where a point fixed in the world is drawn, in this node's space, while the player is drawn between ticks.
+# a world point in this node's space, shifted like the interpolated player
 func _shown(world: Vector2) -> Vector2:
 	return to_local(world) + _shift
 
 
 func _flying() -> PackedVector2Array:
 	if not is_instance_valid(_anchor):
-		_phase = Phase.NONE
+		_shape = Callable()
 		return PackedVector2Array()
 	var tip := _shown(_anchor_before_tick.lerp(_anchor.global_position, _fraction))
 	_show_head(tip, _flight_direction.angle(), OPEN)
@@ -173,7 +180,7 @@ func _flying() -> PackedVector2Array:
 
 
 func _attached() -> PackedVector2Array:
-	var world: PackedVector2Array = _hook.get_rope_points()
+	var world := _hook.get_rope_points()
 	if world.size() < 2:
 		return PackedVector2Array()
 	var path := PackedVector2Array([Vector2.ZERO])
@@ -196,13 +203,13 @@ func _attached() -> PackedVector2Array:
 func _retracting() -> PackedVector2Array:
 	var progress := _time / RETRACT_TIME
 	if progress >= 1.0:
-		_phase = Phase.NONE
+		_shape = Callable()
 		return PackedVector2Array()
 	var path := PackedVector2Array([Vector2.ZERO])
 	for i in range(1, _path.size()):
 		path.append(_shown(_path[i]))
-	var keep := _length(path) * (1.0 - progress * progress)
-	path = _cut(path, keep)
+	var keep := HookLinePath.length_of(path) * (1.0 - progress * progress)
+	path = HookLinePath.cut(path, keep)
 	if path.size() < 2:
 		return PackedVector2Array()
 	_show_head(path[-1], (path[-1] - path[-2]).angle(), OPEN)
@@ -217,49 +224,15 @@ func _show_head(tip: Vector2, angle: float, frame: int) -> void:
 	_head_frame = frame
 
 
-## Rope points from the hook's eye back to the hand, so the texture stays put at the hook while the hand reels in.
+# from the hook's eye back to the hand so the texture stays put at the hook while reeling
 func _rope_from_head(path: PackedVector2Array, amplitude: float, travelling: bool) -> PackedVector2Array:
 	var last := path.size() - 1
 	var forward := Vector2.from_angle(_head_angle)
 	var room := path[last].distance_to(path[last - 1])
 	path[last] -= forward * minf(HEAD_EYE, room)
 	var points := PackedVector2Array()
-	points.append_array(_wavy(path[last], path[last - 1], amplitude, travelling))
+	points.append_array(HookLinePath.wavy(path[last], path[last - 1], amplitude, _time, travelling))
 	for i in range(last - 2, -1, -1):
-		points.append(path[i])
-	return points
-
-
-func _wavy(from: Vector2, to: Vector2, amplitude: float, travelling: bool) -> PackedVector2Array:
-	var length := from.distance_to(to)
-	var points := PackedVector2Array([from])
-	if absf(amplitude) >= 0.05 and length > SEGMENT:
-		var across := (to - from).orthogonal() / length
-		var steps := ceili(length / SEGMENT)
-		for i in range(1, steps):
-			var u := float(i) / steps
-			var wave := sin(TAU * (1.0 - u) * length / WAVE_LENGTH - _time * WAVE_SPEED) if travelling else 1.0
-			points.append(from.lerp(to, u) + across * amplitude * sin(PI * u) * wave)
-	points.append(to)
-	return points
-
-
-func _length(path: PackedVector2Array) -> float:
-	var total := 0.0
-	for i in range(1, path.size()):
-		total += path[i - 1].distance_to(path[i])
-	return total
-
-
-func _cut(path: PackedVector2Array, keep: float) -> PackedVector2Array:
-	var points := PackedVector2Array([path[0]])
-	for i in range(1, path.size()):
-		var piece := path[i - 1].distance_to(path[i])
-		if piece >= keep:
-			if keep > 0.0:
-				points.append(path[i - 1].move_toward(path[i], keep))
-			return points
-		keep -= piece
 		points.append(path[i])
 	return points
 

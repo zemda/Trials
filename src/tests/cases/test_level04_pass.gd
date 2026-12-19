@@ -43,8 +43,8 @@ func test_the_lucky_second_teleport_lands_on_the_top_checkpoint() -> void:
 	check(checkpoint.global_position.distance_to(TOP_CHECKPOINT) < 1.0, "the second checkpoint stands on the top platform")
 	await _take("TeleportArea2", 1.0)
 	check(await _lands_on_the_top_platform(), "the lucky second teleport drops the player on the top platform %s" % where())
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
-	check(level._current_checkpoint == checkpoint.get_path(), "landing there takes the checkpoint")
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
+	check(level.current_checkpoint() == checkpoint, "landing there takes the checkpoint")
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
 
@@ -54,8 +54,8 @@ func test_the_unlucky_third_teleport_also_lands_on_the_top_checkpoint() -> void:
 	var checkpoint := checkpoint_near(TOP_CHECKPOINT)
 	await _take("TeleportArea3", 0.0)
 	check(await _lands_on_the_top_platform(), "the unlucky third teleport drops the player on the top platform %s" % where())
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
-	check(level._current_checkpoint == checkpoint.get_path(), "landing there takes the checkpoint")
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
+	check(level.current_checkpoint() == checkpoint, "landing there takes the checkpoint")
 	await finish()
 
 
@@ -64,7 +64,7 @@ func test_a_fall_after_the_top_checkpoint_does_not_replay_the_gambles() -> void:
 	var checkpoint := checkpoint_near(TOP_CHECKPOINT)
 	await _take("TeleportArea2", 1.0)
 	await _lands_on_the_top_platform()
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
 	await run_to(166.0, 1, 120)
 	await until(func() -> bool: return deaths > 0, 600)
 	check(deaths > 0, "running off the top platform is a fall to death")
@@ -95,7 +95,7 @@ func test_the_first_checkpoint_still_works() -> void:
 	await begin(LEVEL)
 	var checkpoint := checkpoint_near(FIRST_CHECKPOINT)
 	await place(FIRST_CHECKPOINT)
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 60)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 60)
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
 
@@ -141,7 +141,7 @@ func _held_rope_x() -> float:
 
 func _land_on_the_pad_after_an_unlucky_second_teleport() -> bool:
 	await place(FIRST_CHECKPOINT)
-	await until(func() -> bool: return level._current_checkpoint == checkpoint_near(FIRST_CHECKPOINT).get_path(), 60)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint_near(FIRST_CHECKPOINT), 60)
 	await _take("TeleportArea2", 0.0)
 	return await until_landed(PAD_ROW, 212.5, 215.5, 300)
 

@@ -113,10 +113,6 @@ func _late_physics(delta: float) -> void:
 	tick_usec = Time.get_ticks_usec() - _tick_started
 
 
-func _draw() -> void:
-	pass
-
-
 func radius() -> float:
 	return _radius
 

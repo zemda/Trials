@@ -19,7 +19,7 @@ var _flying: Node
 
 
 func _on_level_child(child: Node) -> void:
-	if child.has_method("get_flight_time"):
+	if child is Projectile:
 		_fired += 1
 		_flying = child
 
@@ -27,7 +27,7 @@ func _on_level_child(child: Node) -> void:
 func _shooters() -> Array[Enemy]:
 	var found: Array[Enemy] = []
 	for node in get_tree().get_nodes_in_group("Enemies"):
-		if node is Enemy and node._projectile_scene != null:
+		if node is Enemy and node.projectile_scene != null:
 			found.append(node)
 	return found
 
@@ -67,7 +67,7 @@ func _stage(path: String) -> void:
 	_flying = null
 	_level.child_entered_tree.connect(_on_level_child)
 	for node in get_tree().get_nodes_in_group("Enemies"):
-		if node is Enemy and node._projectile_scene == null:
+		if node is Enemy and node.projectile_scene == null:
 			node.queue_free()
 	for shooter in _shooters():
 		shooter._gravity_enabled = false
@@ -89,7 +89,7 @@ func _place(at: Vector2) -> void:
 # 0 = no shot, 1 = hit, 2 = world, 3 = timeout
 func _trial(shooter: Enemy, mode: String) -> Array:
 	var p := player()
-	shooter._can_shoot = true
+	shooter.weapon.rearm()
 	_fired = 0
 	_flying = null
 	p._is_in_knockback = false
@@ -105,7 +105,7 @@ func _trial(shooter: Enemy, mode: String) -> Array:
 		if not is_instance_valid(shooter):
 			return [-1, 0.0]
 		shooter.velocity = Vector2.ZERO
-		shooter.handle_shooting()
+		shooter.weapon.try_fire()
 		await get_tree().physics_frame
 		frames += 1
 	if _fired == 0:
@@ -145,7 +145,7 @@ func _measure(path: String, tag: String) -> void:
 					break
 				if mode != "stand" and not player().is_on_floor():
 					continue
-				shooter._winding_up = false
+				shooter.weapon.cancel_windup()
 				var result: Array = await _trial(shooter, mode)
 				if result[0] < 0:
 					await _stage(path)

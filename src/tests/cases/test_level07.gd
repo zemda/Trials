@@ -666,7 +666,7 @@ func _play_fuse() -> Dictionary:
 		return result
 	if not await _run_to(212.5, 1, 120):
 		return result
-	if not await _until(func() -> bool: return bomber._player_visible, 120):
+	if not await _until(func() -> bool: return bomber.vision.sees_player, 120):
 		check(false, "fuse: the bomber sees the player %s" % _where())
 		return result
 	if not await _settle_at(208.6):

@@ -241,6 +241,30 @@ func test_dash_distance_is_speed_times_time() -> void:
 	await _end()
 
 
+func test_zero_timings_do_not_break_the_hover() -> void:
+	await _begin()
+	_chest = ORIGIN + Vector2(5000.0, 0.0)
+	_wisp.bob_period = 0.0
+	_wisp.recover_time = 0.0
+	await _hold(30)
+	check(_wisp.global_position.is_finite(), "the hover stays put (at %s)" % _wisp.global_position)
+	for property in _wisp.get_property_list():
+		if property["name"] in ["bob_period", "recover_time", "telegraph_time", "dash_speed", "return_speed"]:
+			var low := float(String(property["hint_string"]).get_slice(",", 0))
+			check(property["hint"] == PROPERTY_HINT_RANGE and low > 0.0, "%s cannot be set to 0 in the editor" % property["name"])
+	await _end()
+
+
+func test_a_wisp_out_of_the_tree_stops_listening_to_physics_frames() -> void:
+	await _begin()
+	var before := get_tree().physics_frame.get_connections().size()
+	_level.remove_child(_wisp)
+	check(get_tree().physics_frame.get_connections().size() == before - 1, "the overlay let go of physics_frame")
+	_wisp.free()
+	_wisp = WISP_SCENE.instantiate()
+	await _end()
+
+
 func test_settings_made_in_a_level_survive_a_respawn() -> void:
 	var level: Node = await load_level("res://levels/level01/Level01.tscn")
 	var wisp: Wisp = preload("res://nodes/enemy/wisp/Wisp.tscn").instantiate()

@@ -1,8 +1,8 @@
-[gd_scene load_steps=18 format=3 uid="uid://cvnue72u1abtj"]
+[gd_scene load_steps=19 format=3 uid="uid://cvnue72u1abtj"]
 
 [ext_resource type="Script" uid="uid://0o5o22u55i65" path="res://nodes/enemy/assassin/assassin.gd" id="1_a1hb5"]
 [ext_resource type="Texture2D" uid="uid://cpopuh33exisv" path="res://assets/sprites/enemy/necro/idle/necromancer_idle_anim_f0.png" id="2_a1hb5"]
-[ext_resource type="Script" uid="uid://cto2o0nncekv7" path="res://nodes/enemy/enemy_base_states/enemy_states.gd" id="3_d6trr"]
+[ext_resource type="Script" uid="uid://bg6ks6vg5kck1" path="res://core/fsm/fsm.gd" id="3_d6trr"]
 [ext_resource type="Texture2D" uid="uid://caboqsnworure" path="res://assets/sprites/enemy/necro/idle/necromancer_idle_anim_f1.png" id="3_kscjl"]
 [ext_resource type="Texture2D" uid="uid://gs310xy6cvir" path="res://assets/sprites/enemy/necro/idle/necromancer_idle_anim_f2.png" id="4_vmlx8"]
 [ext_resource type="Script" uid="uid://cb5ha3avi3ue5" path="res://nodes/enemy/assassin/assassin_states/assassin_idle.gd" id="4_yp53w"]
@@ -11,10 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://jjp72ix5k5j7" path="res://assets/sprites/enemy/necro/run/necromancer_run_anim_f0.png" id="6_1tpyy"]
 [ext_resource type="Script" uid="uid://451ch51ixn4w" path="res://nodes/enemy/assassin/assassin_states/assassin_explode.gd" id="6_itfck"]
 [ext_resource type="Texture2D" uid="uid://dab4a2cq8gpv7" path="res://assets/sprites/enemy/necro/run/necromancer_run_anim_f1.png" id="7_0a855"]
-[ext_resource type="Script" uid="uid://crttgkiygb2un" path="res://nodes/enemy/assassin/assassin_states/assassin_wander.gd" id="7_mqojr"]
+[ext_resource type="Script" uid="uid://cyn5ci3sxdmjc" path="res://nodes/enemy/enemy_base_states/enemy_base_wander.gd" id="7_mqojr"]
 [ext_resource type="Texture2D" uid="uid://d1d7xl2edlp4t" path="res://assets/sprites/enemy/necro/run/necromancer_run_anim_f2.png" id="8_omeni"]
 [ext_resource type="Texture2D" uid="uid://cr86gr3f5qsal" path="res://assets/sprites/enemy/necro/run/necromancer_run_anim_f3.png" id="9_yhimi"]
 [ext_resource type="AudioStream" uid="uid://n8k12fj88hwo" path="res://assets/effects_sounds/enemy/explosion.wav" id="15_kscjl"]
+[ext_resource type="Script" path="res://nodes/enemy/components/player_vision.gd" id="vision"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r1uoc"]
 animations = [{
@@ -89,11 +90,14 @@ script = ExtResource("6_itfck")
 [node name="state_wander" type="Node" parent="FSM"]
 script = ExtResource("7_mqojr")
 
-[node name="PlayerDetection" type="RayCast2D" parent="."]
+[node name="Vision" type="Node2D" parent="."]
+script = ExtResource("vision")
+
+[node name="PlayerDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -22)
 collision_mask = 2
 
-[node name="WallDetection" type="RayCast2D" parent="."]
+[node name="WallDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -22)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]

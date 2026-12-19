@@ -19,7 +19,7 @@ class StubPlayer extends CharacterBody2D:
 var _layer: TileMapLayer
 var _stub: StubPlayer
 var _hook: Node2D
-var _anchor: Node2D
+var _anchor: GrappleAnchor
 
 
 func test_single_bend_at_corner() -> void:
@@ -33,7 +33,7 @@ func test_single_bend_at_corner() -> void:
 		check(bend.distance_to(BLOCK_TOP_RIGHT) <= 3.0, "bend is at the tile corner, not on a face (at %s)" % bend)
 		check(_hook.get_rope_points().size() == 3, "polyline is player, bend, hook")
 		check(_hook.get_rope_points()[2].is_equal_approx(HOOK_POINT), "polyline ends at the hook")
-		check(_hook._anchor.is_equal_approx(bend), "the pull target is the bend")
+		check(_hook.pivot().is_equal_approx(bend), "the pull target is the bend")
 	_finish()
 
 
@@ -182,6 +182,30 @@ func test_wraps_while_running_in_the_physics_loop() -> void:
 	_finish()
 
 
+func test_a_bend_on_a_layer_that_left_is_dropped() -> void:
+	await _setup_block()
+	_start(Vector2(192, 140), HOOK_POINT)
+	_move_to(Vector2(250, 240))
+	check(_hook.get_bend_count() == 1, "set up: one bend")
+	remove_child(_layer)
+	_move_to(Vector2(250, 240))
+	check(_hook.get_bend_count() == 0, "a bend stays where the layer was (got %d)" % _hook.get_bend_count())
+	add_child(_layer)
+	_finish()
+
+
+func test_freeing_the_hook_mid_shot_frees_its_anchor() -> void:
+	var connections := get_tree().physics_frame.get_connections().size()
+	await _setup_block()
+	_stub.global_position = Vector2(192, 140)
+	_hook.create_hook(_hook.global_position, HOOK_POINT)
+	_stub.free()
+	_layer.queue_free()
+	await physics_frames(2)
+	check(get_tree().get_nodes_in_group("grapple_anchor").is_empty(), "the anchor outlived its hook")
+	check(get_tree().physics_frame.get_connections().size() == connections, "the hook left a physics_frame connection behind")
+
+
 func _setup_block() -> void:
 	await _build_world(func(_grid: TileMapLayer, set_solid: Callable) -> void:
 		for x in range(10, 14):
@@ -220,14 +244,13 @@ func _start(player_pos: Vector2, hook_pos: Vector2) -> void:
 	_anchor = load(ANCHOR_SCENE).instantiate()
 	add_child(_anchor)
 	_anchor.global_position = hook_pos
-	_hook._current_anchor = _anchor
-	_hook._on_hit_hookable(hook_pos, _anchor)
-	_hook._create_rope()
+	_hook.hang_on(_anchor)
+	_hook.update_rope()
 
 
 func _move_to(pos: Vector2) -> void:
 	_stub.global_position = pos
-	_hook._create_rope()
+	_hook.update_rope()
 
 
 func _finish() -> void:

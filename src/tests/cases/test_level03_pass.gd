@@ -32,9 +32,9 @@ func _teleport() -> Area2D:
 
 func _respawn_on_the_first_checkpoint() -> void:
 	var first := checkpoint_near(FIRST_CHECKPOINT)
-	if level._current_checkpoint != first.get_path():
+	if level.current_checkpoint() != first:
 		await place(FIRST_CHECKPOINT)
-		await until(func() -> bool: return level._current_checkpoint == first.get_path(), 60)
+		await until(func() -> bool: return level.current_checkpoint() == first, 60)
 	await die_and_respawn()
 	await until(func() -> bool: return player().is_on_floor(), 60)
 
@@ -96,7 +96,7 @@ func test_the_first_checkpoint_still_works() -> void:
 	check(level.get_node("Checkpoints").get_child_count() == 2, "Level 3 has two checkpoints")
 	var checkpoint := checkpoint_near(FIRST_CHECKPOINT)
 	await place(FIRST_CHECKPOINT)
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 60)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 60)
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
 
@@ -111,8 +111,8 @@ func test_a_lucky_jump_into_the_teleport_lands_on_the_second_checkpoint() -> voi
 	check(await _lands_on_the_meeting_block(), "the lucky teleport drops the player on the stepped block %s" % where())
 	metric("lucky_teleport_seconds", snappedf(seconds_since(start), 0.01))
 	check(not _rail().is_ridden() and _rail().carriage_position().distance_to(RAIL_START) < 1.0, "the rail stays put")
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
-	check(level._current_checkpoint == checkpoint.get_path(), "landing there takes the checkpoint")
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
+	check(level.current_checkpoint() == checkpoint, "landing there takes the checkpoint")
 	await check_checkpoint_respawn(checkpoint)
 	await finish()
 
@@ -124,7 +124,7 @@ func test_an_unlucky_jump_into_the_teleport_lands_short_of_the_second_checkpoint
 	check(await _jump_into_the_teleport(0.0), "a running jump off the checkpoint block reaches the teleport %s" % where())
 	check(await until(func() -> bool: return player().is_on_floor() and cell().x < 135.0, 240), "the unlucky teleport drops the player on the low crumbling platforms %s" % where())
 	await physics_frames(30)
-	check(level._current_checkpoint != checkpoint.get_path(), "the unlucky landing does not take the second checkpoint")
+	check(level.current_checkpoint() != checkpoint, "the unlucky landing does not take the second checkpoint")
 	await finish()
 
 
@@ -134,7 +134,7 @@ func test_a_fall_after_the_second_checkpoint_skips_the_gamble() -> void:
 	await _respawn_on_the_first_checkpoint()
 	await _jump_into_the_teleport(1.0)
 	await _lands_on_the_meeting_block()
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
 	await run_to(175.0, 1, 120)
 	await until(func() -> bool: return deaths > 0, 600)
 	check(deaths > 0, "running off the stepped block ends in a death")
@@ -185,8 +185,8 @@ func test_the_rail_lands_a_good_release_on_the_second_checkpoint() -> void:
 	var took := await _ride(GOOD_RELEASE_X, touched)
 	check(took > 0 and _on_the_meeting_block(), "letting go over the drop before the block lands on it %s" % where())
 	check(not touched[0], "the ride never touches the teleport")
-	await until(func() -> bool: return level._current_checkpoint == checkpoint.get_path(), 30)
-	check(level._current_checkpoint == checkpoint.get_path(), "the landing takes the second checkpoint")
+	await until(func() -> bool: return level.current_checkpoint() == checkpoint, 30)
+	check(level.current_checkpoint() == checkpoint, "the landing takes the second checkpoint")
 	metric("rail_seconds", snappedf(took / float(Engine.physics_ticks_per_second), 0.01))
 	check(deaths == 0, "nobody dies (%d)" % deaths)
 	await finish()

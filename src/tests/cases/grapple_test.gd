@@ -57,11 +57,10 @@ func add_hook_point(at: Vector2, rotation: float, one_time_chance := -1.0) -> Ho
 
 
 func hook_without_a_shot(at: Vector2) -> void:
-	var anchor: Node2D = ANCHOR_SCENE.instantiate()
+	var anchor: GrappleAnchor = ANCHOR_SCENE.instantiate()
 	get_tree().root.add_child(anchor)
 	anchor.global_position = at
-	hook._current_anchor = anchor
-	hook._on_hit_hookable(at, anchor)
+	hook.hang_on(anchor)
 
 
 func shoot_at(target: Vector2) -> void:

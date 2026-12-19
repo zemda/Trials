@@ -43,7 +43,7 @@ func _path_error(spitter: Enemy, spot: Array) -> float:
 	GameManager.place_player_in_level(base + Vector2(spot[1] * 16, 0), true)
 	await physics_frames(20)
 	rearm(spitter)
-	var plan := spitter.plan_shot()
+	var plan := spitter.weapon.plan_shot()
 	if not check(not plan.is_empty(), "spot %s has a plan" % [spot]):
 		return 0.0
 	var tick := 1.0 / Engine.physics_ticks_per_second
@@ -51,8 +51,8 @@ func _path_error(spitter: Enemy, spot: Array) -> float:
 	var frame := Engine.get_physics_frames()
 	var ticks := Projectile.flight_ticks(from, plan.target, plan.arc, 2000.0, tick)
 	var launch := Projectile.launch_velocity(from, plan.target, plan.arc, 2000.0, tick, frame)
-	var predicted := ShotPlanner.path(spitter.get_world_2d().direct_space_state, spitter._shot_shape, spitter._shot_mask, from, launch, ticks, 2000.0, tick, frame)
-	spitter.shoot(plan.target, plan.arc)
+	var predicted := ShotPlanner.path(spitter.get_world_2d().direct_space_state, spitter.weapon.shot_shape, spitter.weapon.shot_mask, from, launch, ticks, 2000.0, tick, frame)
+	spitter.weapon.fire(plan.target, plan.arc)
 	var shot := shots[shots.size() - 1]
 	var flown: Array[Vector2] = []
 	for i in ticks:

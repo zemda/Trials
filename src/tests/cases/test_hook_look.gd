@@ -36,7 +36,7 @@ class AimShooter extends Node:
 			aimed = point
 		blocked = not aim.predict(hook.global_position, target).is_empty()
 		hook.create_hook(hook.global_position, target)
-		hook._current_anchor.hit_hookable.connect(func(_at: Vector2, collider: Node) -> void: caught = collider)
+		hook.get_anchor().hit_hookable.connect(func(_at: Vector2, collider: Node) -> void: caught = collider)
 		done = true
 		set_physics_process(false)
 
@@ -277,8 +277,8 @@ func _aim_and_shoot(holder: Holder, feet: Vector2, target: Vector2) -> AimShoote
 		await get_tree().physics_frame
 		if not shot.done:
 			continue
-		var anchor: Node = hook._current_anchor
-		if shot.caught != null or not is_instance_valid(anchor) or anchor._is_fading:
+		var anchor: GrappleAnchor = hook.get_anchor()
+		if shot.caught != null or anchor == null or anchor.is_fading():
 			break
 	release("grapple")
 	hook.cleanup_current_hook()

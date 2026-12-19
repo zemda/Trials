@@ -1,11 +1,9 @@
 class_name EnemyMove
 extends FSMState
-## update() runs after the host's _physics_process, so it sees this tick's move and sets the velocity for the next one.
+# update() runs after the host moved this tick and sets the velocity for its next move
 
 signal navigation_finished
 signal navigation_failed
-
-@export_range(1.00, 1000.0) var chasing_threshold: float = 130
 
 const NO_TARGET: Vector2 = Vector2(-9999999, -9999999)
 const MAX_REPLANS := 3
@@ -30,9 +28,6 @@ var _replans_left := MAX_REPLANS
 var _replan_requested := false
 var _stuck_time := 0.0
 var _best_gap := INF
-
-var path_recalculation_timer: float = 0.0
-var path_recalculation_interval: float = 0.5
 
 
 func is_navigating() -> bool:

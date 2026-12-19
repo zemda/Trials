@@ -13,7 +13,7 @@ func _enter() -> void:
 
 func update(delta: float) -> void:
 	_time += delta
-	host.global_position = host.home + Vector2(0.0, sin(_time * TAU / host.bob_period) * host.bob_height)
+	host.global_position = host.home + Vector2(0.0, sin(_time * TAU / maxf(host.bob_period, 0.01)) * host.bob_height)
 	host.set_frame(int(_time / 0.45) % 2)
 	var target: Player = host.get_target()
 	if target != null:

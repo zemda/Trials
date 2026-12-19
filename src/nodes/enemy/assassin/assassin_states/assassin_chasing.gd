@@ -1,21 +1,17 @@
 extends EnemyChasing
 
-
-var _explosion_distance: float = 32.0
+const BLAST_REACH := 32.0
 
 
 func _transition() -> int:
-	if _should_transition_to_explode():
+	if _close_enough():
 		return states.EXPLODE
-	
 	return super._transition()
 
 
-func _should_transition_to_explode() -> bool:
-	if host._player == null or not host._player_visible:
+func _close_enough() -> bool:
+	var vision: PlayerVision = host.vision
+	if not vision.sees_player:
 		return false
-	
-	var distance_x = abs(host.global_position.x - host._player.global_position.x)
-	var distance_y = abs(host.global_position.y - host._player.global_position.y)
-	
-	return distance_x <= _explosion_distance and distance_y <= _explosion_distance
+	var gap: Vector2 = (host.global_position - vision.player_position).abs()
+	return gap.x <= BLAST_REACH and gap.y <= BLAST_REACH

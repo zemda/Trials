@@ -47,7 +47,7 @@ func _break_blocks(first: CrackedBlock) -> void:
 		var across: float = absf(offset.cross(host.aim_direction))
 		if along > 0.0 and along <= reach and across <= CrackedBlock.SIZE / 2.0 + 5.0:
 			candidates.append([along, block])
-	candidates.sort_custom(func(a, b): return a[0] < b[0])
+	candidates.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for i in mini(candidates.size(), host.breaks_blocks):
 		candidates[i][1].break_block()
 

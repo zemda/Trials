@@ -13,7 +13,14 @@ var _origin_before_tick := Vector2.ZERO
 func _ready() -> void:
 	_wisp = get_parent() as Wisp
 	z_index = -1
+
+
+func _enter_tree() -> void:
 	get_tree().physics_frame.connect(_remember_origin)
+
+
+func _exit_tree() -> void:
+	get_tree().physics_frame.disconnect(_remember_origin)
 
 
 func _notification(what: int) -> void:
@@ -36,6 +43,8 @@ func add_trail(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _trail.is_empty():
+		return
 	for ghost in _trail:
 		ghost.age += delta
 	while not _trail.is_empty() and _trail[0].age > TRAIL_LIFE:

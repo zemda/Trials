@@ -1,9 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://dmr2mqoiknm8e"]
+[gd_scene load_steps=11 format=3 uid="uid://dmr2mqoiknm8e"]
 
 [ext_resource type="Script" uid="uid://diyjx6rl8l8w5" path="res://nodes/grappling_hook/grappling_hook.gd" id="1_d2kjb"]
-[ext_resource type="Script" uid="uid://dg6hk8upaeft7" path="res://nodes/grappling_hook/states/states.gd" id="2_ngy56"]
+[ext_resource type="Script" uid="uid://bg6ks6vg5kck1" path="res://core/fsm/fsm.gd" id="2_ngy56"]
 [ext_resource type="Script" uid="uid://cv3ju1d81vvb7" path="res://nodes/grappling_hook/states/state_idle.gd" id="3_6dl2x"]
-[ext_resource type="Script" uid="uid://ctq1tgkpt63p8" path="res://nodes/grappling_hook/states/state_grapple.gd" id="4_68sbm"]
+[ext_resource type="Script" uid="uid://mt4jkyejhmxu" path="res://nodes/grappling_hook/states/state_flying.gd" id="4_fly"]
+[ext_resource type="Script" uid="uid://ctq1tgkpt63p8" path="res://nodes/grappling_hook/states/state_swing.gd" id="4_68sbm"]
+[ext_resource type="Script" uid="uid://ccwu7kyotbpc6" path="res://nodes/grappling_hook/states/state_pull.gd" id="4_pull"]
 [ext_resource type="PackedScene" uid="uid://dypphkblg1bwo" path="res://nodes/grappling_hook/anchor/GrappleAnchor.tscn" id="4_670dg"]
 [ext_resource type="Script" uid="uid://d0h4y34kt2yf0" path="res://nodes/grappling_hook/hook_line.gd" id="5_line"]
 [ext_resource type="Texture2D" uid="uid://46tts5076mla" path="res://assets/sprites/player/grapple/hook_rope.svg" id="6_rope"]
@@ -13,8 +15,6 @@
 script = ExtResource("1_d2kjb")
 anchor_scene = ExtResource("4_670dg")
 
-[node name="TargetRay" type="RayCast2D" parent="."]
-
 [node name="States" type="Node" parent="."]
 script = ExtResource("2_ngy56")
 default_state_path = NodePath("State_idle")
@@ -22,8 +22,14 @@ default_state_path = NodePath("State_idle")
 [node name="State_idle" type="Node" parent="States"]
 script = ExtResource("3_6dl2x")
 
-[node name="State_grapple" type="Node" parent="States"]
+[node name="State_flying" type="Node" parent="States"]
+script = ExtResource("4_fly")
+
+[node name="State_swing" type="Node" parent="States"]
 script = ExtResource("4_68sbm")
+
+[node name="State_pull" type="Node" parent="States"]
+script = ExtResource("4_pull")
 
 [node name="HookLine" type="Node2D" parent="."]
 z_index = 2

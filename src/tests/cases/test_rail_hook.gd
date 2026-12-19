@@ -54,7 +54,7 @@ func test_riding_keeps_the_rope_on_the_strap_for_several_cycles() -> void:
 		await get_tree().physics_frame
 		worst_anchor = maxf(worst_anchor, anchor_offset(rail).distance_to(bite))
 		var points: PackedVector2Array = hook.get_rope_points()
-		worst_end = maxf(worst_end, points[-1].distance_to(grip().global_position + hook._hook_offset))
+		worst_end = maxf(worst_end, points[-1].distance_to(grip().global_position + hook.bite_offset()))
 		bends = maxi(bends, hook.get_bend_count())
 		if tick >= 60:
 			hands.append(hand_offset(rail))
@@ -209,7 +209,7 @@ func test_ride_mode_waits_runs_and_rolls_back() -> void:
 	var top := 0.0
 	for tick in 150:
 		await get_tree().physics_frame
-		top = maxf(top, absf(hook._carry_velocity.x))
+		top = maxf(top, absf(hook.carry_velocity().x))
 	check(rail.carriage_position().distance_to(home + Vector2(SPAN, 0)) < 0.01, "the ride did not reach the end of the rail")
 	check(absf(top - 160.0) < 0.5, "the ride topped out at %.1f px/s, not its speed" % top)
 	check(hand_offset(rail).distance_to(Vector2(rail.hook_point().get_node("CollisionShape2D").global_position.x - rail.carriage_position().x, 46.07)) < 2.0,
@@ -307,7 +307,7 @@ func test_the_rope_head_stays_on_the_strap_between_ticks() -> void:
 	watch.rail = rail
 	watch.hook = hook
 	watch.line = hook.get_node("HookLine")
-	watch.offset = anchor_offset(rail) + hook._hook_offset
+	watch.offset = anchor_offset(rail) + hook.bite_offset()
 	add_child(watch)
 	await physics_frames(70)
 	var gaps := watch.gaps

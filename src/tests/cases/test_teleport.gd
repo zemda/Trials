@@ -93,3 +93,18 @@ func test_the_teleport_holds_the_player_for_the_same_ticks_at_any_frame_rate() -
 		check(arrived_at == ARRIVES_AT_TICK and moved_at == MOVES_AT_TICK,
 				"arrived on tick %d and moved on from tick %d, at 60 fps on %d and %d" % [arrived_at, moved_at, ARRIVES_AT_TICK, MOVES_AT_TICK])
 	metric("process_frames_per_second", roundi(1.0 / get_process_delta_time()))
+
+
+func test_the_portal_keeps_its_markers_and_takes_its_flash_with_it() -> void:
+	await build_arena()
+	fill(-80, 12, 80, 14)
+	await physics_frames(3)
+	await reset_player(ARENA_ORIGIN + Vector2(100, 189), 10)
+	var root_children := get_tree().root.get_child_count()
+	var teleport := _teleport_under_player(JUMP)
+	await physics_frames(3)
+	check(teleport.has_node("HappyPath") and teleport.has_node("SadPath"), "the portal deleted its own destination markers")
+	teleport.free()
+	GameManager.enable_player_input()
+	await physics_frames(30)
+	check(get_tree().root.get_child_count() == root_children, "a portal freed mid-jump left its flash behind")

@@ -50,21 +50,19 @@ func shooter(scene: String, mark: String) -> Enemy:
 
 
 func rearm(enemy: Enemy) -> void:
-	enemy._can_shoot = true
-	enemy._shoot_timer = 0.0
-	enemy._next_plan_frame = 0
+	enemy.weapon.rearm()
 
 
 func wind_up_ticks(enemy: Enemy) -> int:
 	return ceili(enemy.shoot_windup * Engine.physics_ticks_per_second)
 
 
-## Calls handle_shooting every tick and returns the tick of the first projectile, or -1.
+## fires whenever it can every tick and returns the tick of the first projectile, or -1
 func run_until_shot(enemy: Enemy, limit: int) -> int:
 	var before := shots.size()
 	for i in limit:
 		enemy.velocity = Vector2.ZERO
-		enemy.handle_shooting()
+		enemy.weapon.try_fire()
 		await get_tree().physics_frame
 		if shots.size() > before:
 			return i

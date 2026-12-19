@@ -204,7 +204,7 @@ func test_a_blast_trips_targets_inside_the_radius_only() -> void:
 
 
 func _on_child(child: Node) -> void:
-	if child.has_method("get_flight_time"):
+	if child is Projectile:
 		_fired += 1
 
 
@@ -225,7 +225,7 @@ func _spitter() -> Enemy:
 func _shoot_and_dodge(spitter: Enemy) -> void:
 	for i in 60:
 		spitter.velocity = Vector2.ZERO
-		spitter.handle_shooting()
+		spitter.weapon.try_fire()
 		await _hold(1)
 		if _fired > 0:
 			break
@@ -237,7 +237,7 @@ func test_a_spitter_shot_that_misses_the_player_trips_a_target_behind_them() -> 
 	await _yard_begin()
 	var target := _target(SKY + Vector2(-45.0, -2.0))
 	var spitter := await _spitter()
-	check(spitter.can_shoot_at_player(), "staging: the spitter sees the player")
+	check(spitter.weapon.can_fire(), "staging: the spitter sees the player")
 	await _shoot_and_dodge(spitter)
 	check(_fired >= 1, "the spitter fired")
 	check(target.is_on(), "the shot that missed the player struck the target")

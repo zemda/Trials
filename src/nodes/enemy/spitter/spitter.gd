@@ -5,16 +5,8 @@ extends Enemy
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	
+	var moving := velocity != Vector2.ZERO
 	if white_sprite:
-		if velocity != Vector2.ZERO:
-			$Sprite2D.play("run1")  
-		else: 
-			$Sprite2D.play("idle1")
-		
+		sprite.play(&"run1" if moving else &"idle1")
 	else:
-		if velocity != Vector2.ZERO:
-			$Sprite2D.play("run2")
-		else:
-			$Sprite2D.play("idle2")
-	
+		sprite.play(&"run2" if moving else &"idle2")

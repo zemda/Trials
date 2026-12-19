@@ -40,7 +40,7 @@ func test_no_hook_is_shot_while_dead() -> void:
 	player().die()
 	press("grapple")
 	await get_tree().physics_frame
-	check(hook._current_anchor == null, "a hook was shot on the tick the player died")
+	check(hook.get_anchor() == null, "a hook was shot on the tick the player died")
 	var hooked := false
 	for tick in 240:
 		await get_tree().physics_frame
@@ -151,9 +151,49 @@ func test_freeing_the_anchor_while_hooked_releases_the_hook() -> void:
 	await physics_frames(30)
 	if not check(hook.is_hooked(), "the hook point was not hooked"):
 		return
-	hook._current_anchor.queue_free()
+	hook.get_anchor().queue_free()
 	await physics_frames(3)
 	check(not hook.is_hooked(), "the hook stayed attached to a freed anchor")
 	check(hook.fsm.current_state.state_name == &"IDLE", "the hook is still in %s" % hook.fsm.current_state.state_name)
 	check(player().fsm.current_state.state_name != &"GRAPPLING", "the player is still grappling")
 	point.queue_free()
+
+
+func test_a_second_shot_during_a_miss_keeps_its_own_anchor() -> void:
+	await build_arena()
+	fill(-60, 12, 60, 14)
+	fill(3, 9, 3, 11)
+	await reset_player(ARENA_ORIGIN + Vector2(0, 189), 20)
+	var hand := hook.global_position
+	var point := add_hook_point(hand + Vector2(-16, -300), 0.0)
+	await physics_frames(3)
+	shoot_at(hand + Vector2(100, 0))
+	await physics_frames(2)
+	var second := Shooter.new()
+	second.target = hand + Vector2(0, -297.5)
+	hook.add_child(second)
+	var hooked := false
+	for tick in 60:
+		await get_tree().physics_frame
+		if hook.is_hooked():
+			hooked = true
+			break
+	check(hooked, "the fading first shot dropped the second one")
+	point.queue_free()
+
+
+func test_a_hook_point_vanishing_under_the_hook_lets_go() -> void:
+	await build_arena()
+	fill(-60, 12, 60, 14)
+	fill(2, 3, 5, 3)
+	var point := add_hook_point(ARENA_ORIGIN + Vector2(48, 64), 0.0)
+	await physics_frames(3)
+	await reset_player(ARENA_ORIGIN + Vector2(0, 189), 10)
+	shoot_at(ARENA_ORIGIN + Vector2(64, 66.5))
+	await physics_frames(30)
+	if not check(hook.is_hooked(), "the hook point was not hooked"):
+		return
+	point.queue_free()
+	await physics_frames(3)
+	check(not hook.is_hooked(), "the hook still holds a hook point that is gone")
+	check(player().fsm.current_state.state_name != &"GRAPPLING", "the player still grapples a hook point that is gone")

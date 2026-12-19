@@ -11,13 +11,13 @@ const MAX_SAMPLES := 8
 class Bend:
 	var position: Vector2
 	var winding: int
-	var layer: TileMapLayer
+	var body: Node2D
 	var local: Vector2
 
-	func _init(at: Vector2, turn: int, on: TileMapLayer) -> void:
+	func _init(at: Vector2, turn: int, on: Node2D) -> void:
 		position = at
 		winding = turn
-		layer = on
+		body = on
 		local = on.to_local(at)
 
 
@@ -100,16 +100,20 @@ func _try_wrap(space: PhysicsDirectSpaceState2D, anchor: Vector2, end: Vector2, 
 		var hit_point: Vector2 = hit.position
 		if hit_point.distance_to(target) < TileCorners.MIN_WRAP_DISTANCE or hit_point.distance_to(from) < TileCorners.MIN_WRAP_DISTANCE:
 			break
-		var layer := hit.collider as TileMapLayer
-		if layer == null or not layer.is_in_group("Wrappable") or not TileCorners.is_solid_near(layer, hit_point, TileCorners.CORNER_PUSH + 1.0):
+		var body := hit.collider as Node2D
+		if body == null or not body.is_in_group("Wrappable"):
+			break
+		var layer := body as TileMapLayer
+		if layer != null and not TileCorners.is_solid_near(layer, hit_point, TileCorners.CORNER_PUSH + 1.0):
 			break
 		var corner := hit_point + (hit.normal as Vector2) * TileCorners.CORNER_PUSH
-		var found := TileCorners.find(space, _mask, layer, hit, from, target)
-		if not found.is_empty():
-			corner = found.position
+		if layer != null:
+			var found := TileCorners.find(space, _mask, layer, hit, from, target)
+			if not found.is_empty():
+				corner = found.position
 		if corner.distance_to(target) < 1.0 or corner.distance_to(from) < 1.0:
 			break
-		chain.append(Bend.new(corner, 0, layer))
+		chain.append(Bend.new(corner, 0, body))
 		from = corner
 	if chain.is_empty():
 		return false
@@ -140,10 +144,13 @@ func _measure(anchor: Vector2) -> void:
 
 
 static func _where_now(bend: Bend) -> Vector2:
-	if not is_instance_valid(bend.layer) or not bend.layer.is_inside_tree() or not bend.layer.collision_enabled:
+	if not is_instance_valid(bend.body) or not bend.body.is_inside_tree():
 		return Vector2.INF
-	var at := bend.layer.to_global(bend.local)
-	return at if TileCorners.is_solid_near(bend.layer, at, TileCorners.CORNER_PUSH + 1.0) else Vector2.INF
+	var at := bend.body.to_global(bend.local)
+	var layer := bend.body as TileMapLayer
+	if layer != null and not (layer.collision_enabled and TileCorners.is_solid_near(layer, at, TileCorners.CORNER_PUSH + 1.0)):
+		return Vector2.INF
+	return at
 
 
 static func _winding(before: Vector2, corner: Vector2, after: Vector2) -> int:

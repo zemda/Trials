@@ -25,15 +25,15 @@ func test_the_planned_path_is_the_flown_path() -> void:
 		GameManager.place_player_in_level(base + Vector2(spot[1] * 16, 0), true)
 		await physics_frames(20)
 		rearm(spitter)
-		var plan := spitter.plan_shot()
+		var plan := spitter.weapon.plan_shot()
 		if not check(not plan.is_empty(), "spot %s has a plan" % [spot]):
 			continue
 		var tick := 1.0 / Engine.physics_ticks_per_second
 		var from := spitter.global_position
 		var ticks := Projectile.flight_ticks(from, plan.target, plan.arc, 2000.0, tick)
 		var velocity := Projectile.launch_velocity(from, plan.target, plan.arc, 2000.0, tick)
-		var predicted := ShotPlanner.path(spitter.get_world_2d().direct_space_state, spitter._shot_shape, spitter._shot_mask, from, velocity, ticks, 2000.0, tick)
-		spitter.shoot(plan.target, plan.arc)
+		var predicted := ShotPlanner.path(spitter.get_world_2d().direct_space_state, spitter.weapon.shot_shape, spitter.weapon.shot_mask, from, velocity, ticks, 2000.0, tick)
+		spitter.weapon.fire(plan.target, plan.arc)
 		var shot := shots[shots.size() - 1]
 		var flown: Array[Vector2] = []
 		for i in ticks:

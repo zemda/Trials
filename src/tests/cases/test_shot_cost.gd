@@ -26,7 +26,7 @@ const SHOOTERS := 6
 func _time_decisions(spitter: Enemy, runs: int) -> float:
 	var started := Time.get_ticks_usec()
 	for i in runs:
-		spitter.plan_shot()
+		spitter.weapon.plan_shot()
 	return float(Time.get_ticks_usec() - started) / runs
 
 
@@ -34,7 +34,7 @@ func test_a_shot_decision_is_cheap() -> void:
 	await stage(OPEN)
 	var spitter: Enemy = await shooter(SPITTER, "S")
 	await put_player("P")
-	spitter.plan_shot()
+	spitter.weapon.plan_shot()
 	var open_us := _time_decisions(spitter, 200)
 	metric("decision_open_us", snappedf(open_us, 1.0))
 	check(open_us < 1000.0, "a decision on open ground stays under 1 ms (%.0f us)" % open_us)
@@ -43,7 +43,7 @@ func test_a_shot_decision_is_cheap() -> void:
 	await stage(BLOCKED)
 	spitter = await shooter(SPITTER, "S")
 	await put_player("P")
-	spitter.plan_shot()
+	spitter.weapon.plan_shot()
 	var blocked_us := _time_decisions(spitter, 100)
 	metric("decision_blocked_us", snappedf(blocked_us, 1.0))
 	check(blocked_us < 3000.0, "a decision that tries several arcs stays under 3 ms (%.0f us)" % blocked_us)
@@ -64,7 +64,7 @@ func test_six_shooters_cost_little_per_tick() -> void:
 		var started := Time.get_ticks_usec()
 		for spitter in spitters:
 			if is_instance_valid(spitter):
-				spitter.handle_shooting()
+				spitter.weapon.try_fire()
 		spent += Time.get_ticks_usec() - started
 		await get_tree().physics_frame
 	var per_tick_us := float(spent) / ticks

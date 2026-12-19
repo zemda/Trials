@@ -52,10 +52,11 @@ func test_teleport_starts_the_hook_line_at_the_new_place() -> void:
 	GameOptions.set_smooth_motion_enabled(true)
 	await load_level(PLATFORM_LEVEL)
 	var hook: Node2D = player().get_node("GrapplingHook")
+	var line: HookLine = hook.get_node("HookLine")
 	GameManager.place_player_in_level(player().global_position + Vector2(300.0, -80.0))
-	check(hook._origin_before_tick.is_equal_approx(hook.global_position), "hook line would be drawn from the old place")
+	check(line.origin_before_tick().is_equal_approx(hook.global_position), "hook line would be drawn from the old place")
 	player().teleport(player().global_position + Vector2(-300.0, 80.0))
-	check(hook._origin_before_tick.is_equal_approx(hook.global_position), "hook line would be drawn from the old place after a teleport")
+	check(line.origin_before_tick().is_equal_approx(hook.global_position), "hook line would be drawn from the old place after a teleport")
 	await physics_frames(10)
 
 

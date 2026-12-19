@@ -1,21 +1,19 @@
 class_name HookAim
 extends Node
 
-const ANCHOR_SCRIPT := preload("res://nodes/grappling_hook/anchor/grapple_anchor.gd")
 const SEARCH_DISTANCE := 1200.0
 const SKIPPED_AREAS := 4
 
-var _reach := 0.0
+var _reach := GrappleAnchor.reach(Engine.physics_ticks_per_second)
 var _target: HookPoint = null
 var _other: Node2D = null
 
-@onready var _hook: Node2D = get_parent()
+@onready var _hook: GrapplingHook = get_parent()
 
 
-func _ready() -> void:
-	var anchor: Node = _hook.anchor_scene.instantiate()
-	_reach = ANCHOR_SCRIPT.reach(anchor.speed, Engine.physics_ticks_per_second)
-	anchor.free()
+func _exit_tree() -> void:
+	_aim_at(null, HookPoint.Aim.NONE)
+	_light(null)
 
 
 func get_reach() -> float:
@@ -27,27 +25,23 @@ func get_target() -> HookPoint:
 
 
 func _physics_process(_delta: float) -> void:
-	var player: Node2D = _hook.get_parent()
 	if can_aim():
-		aim_from(_hook.global_position, player.get_global_mouse_position())
+		aim_from(_hook.global_position, _hook.get_global_mouse_position())
 	elif not is_flying():
 		_aim_at(null, HookPoint.Aim.NONE)
 		_light(null)
 
 
-## A shot in the air keeps the point it was aimed at lit until it lands.
+# a shot in the air keeps its point lit until it lands
 func is_flying() -> bool:
-	var anchor: Node = _hook._current_anchor
-	return is_instance_valid(anchor) and not _hook.is_hooked() and not anchor._is_fading
+	var anchor := _hook.get_anchor()
+	return anchor != null and not _hook.hooked and not anchor.is_fading()
 
 
 func can_aim() -> bool:
-	var player: Node2D = _hook.get_parent()
-	return not _hook.is_hooked() and not is_instance_valid(_hook._current_anchor) \
-			and player.can_grapple() and player.is_visible_in_tree()
+	return not _hook.hooked and _hook.get_anchor() == null and _hook.can_grapple() and _hook.is_visible_in_tree()
 
 
-## Lights the hook point a shot from `from` toward `target` would catch, or marks the one it aims at but cannot reach.
 func aim_from(from: Vector2, target: Vector2) -> void:
 	var hit := predict(from, target)
 	if not hit.is_empty() and hit.collider.is_in_group("Hookable"):
@@ -58,7 +52,7 @@ func aim_from(from: Vector2, target: Vector2) -> void:
 		_light(null)
 
 
-## The first thing a shot from `from` toward `target` meets, found the way the anchor's flight finds it.
+# same ray the anchor's flight casts
 func predict(from: Vector2, target: Vector2) -> Dictionary:
 	var direction := (target - from).normalized()
 	if direction == Vector2.ZERO:
@@ -73,7 +67,7 @@ func _aimed_point(from: Vector2, target: Vector2) -> HookPoint:
 	if direction == Vector2.ZERO:
 		return null
 	var skipped: Array[RID] = []
-	for i in SKIPPED_AREAS:
+	for _i in SKIPPED_AREAS:
 		var query := PhysicsRayQueryParameters2D.create(from, from + direction * SEARCH_DISTANCE, 0xFFFFFFFF, skipped)
 		query.collide_with_areas = true
 		query.collide_with_bodies = false
@@ -96,7 +90,7 @@ func _aim_at(point: HookPoint, state: HookPoint.Aim, spot := Vector2.ZERO) -> vo
 		point.set_aim(state, spot)
 
 
-## Lights a hookable thing that is not a hook point, such as a crate.
+# lights a hookable that is not a hook point, a crate
 func _light(node: Node2D) -> void:
 	if is_instance_valid(_other) and _other != node:
 		_other.set_aim(HookPoint.Aim.NONE)
