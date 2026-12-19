@@ -1,16 +1,14 @@
 extends MasterChain
 
+const PLANK_OFFSET := Vector2(0.0, 11.0)
+
 @export var plank_scene: PackedScene
 
 
 func _ready() -> void:
 	create_chain()
-	
-	var _hook = segments.back()
-	var _hook_position = _hook.global_position
-
-	var _plank = plank_scene.instantiate()
-	add_child(_plank)
-	_plank.global_position = _hook_position + Vector2(0, 11)
-	
-	_plank.attach_to_chain(_hook)
+	var end := segments.back() as ChainSegment
+	var plank := plank_scene.instantiate() as Plank
+	add_child(plank)
+	plank.global_position = end.global_position + PLANK_OFFSET
+	plank.attach_to_chain(end)

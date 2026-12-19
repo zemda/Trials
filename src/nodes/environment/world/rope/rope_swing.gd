@@ -159,7 +159,7 @@ func _fall_slack(hands: Vector2, pivot: Vector2, gravity: Vector2, wind: Vector2
 
 
 func _pivot() -> Vector2:
-	return bends.last_or(_rope.global_position)
+	return bends.pivot(_rope.global_position)
 
 
 func _shortest_grip() -> float:

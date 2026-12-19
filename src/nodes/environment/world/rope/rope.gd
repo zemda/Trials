@@ -26,7 +26,10 @@ func _ready() -> void:
 	if settings == null:
 		settings = RopeSettings.new()
 	_swing = RopeSwing.new(self)
-	_solver = LongRopeSolver.new(self, _swing) if is_long() else ShortRopeSolver.new(self, _swing)
+	if is_long():
+		_solver = LongRopeSolver.new(self, _swing)
+	else:
+		_solver = ShortRopeSolver.new(self, _swing)
 
 
 func _physics_process(delta: float) -> void:

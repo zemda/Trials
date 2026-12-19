@@ -41,7 +41,7 @@ func points() -> PackedVector2Array:
 	return positions
 
 
-func last_or(anchor: Vector2) -> Vector2:
+func pivot(anchor: Vector2) -> Vector2:
 	return _bends[-1].position if not _bends.is_empty() else anchor
 
 
@@ -54,13 +54,13 @@ func clear() -> void:
 	_wrapped = 0.0
 
 
-func update(space: PhysicsDirectSpaceState2D, anchor: Vector2, from: Vector2, to: Vector2, length: float) -> void:
+func update(space: PhysicsDirectSpaceState2D, anchor: Vector2, from: Vector2, to: Vector2, held_length: float) -> void:
 	_follow_layers(anchor)
 	var samples := clampi(ceili(from.distance_to(to) / SAMPLE_SPACING), 1, MAX_SAMPLES)
 	for sample in range(1, samples + 1):
 		var point := from.lerp(to, float(sample) / samples)
 		for _change in MAX_CHANGES:
-			if not (_try_unwrap(space, anchor, point) or _try_wrap(space, anchor, point, length)):
+			if not (_try_unwrap(space, anchor, point) or _try_wrap(space, anchor, point, held_length)):
 				break
 
 
@@ -89,8 +89,8 @@ func _try_unwrap(space: PhysicsDirectSpaceState2D, anchor: Vector2, end: Vector2
 	return true
 
 
-func _try_wrap(space: PhysicsDirectSpaceState2D, anchor: Vector2, end: Vector2, length: float) -> bool:
-	var target := last_or(anchor)
+func _try_wrap(space: PhysicsDirectSpaceState2D, anchor: Vector2, end: Vector2, held_length: float) -> bool:
+	var target := pivot(anchor)
 	var chain: Array[Bend] = []
 	var from := end
 	for _i in MAX_CHAIN:
@@ -119,7 +119,7 @@ func _try_wrap(space: PhysicsDirectSpaceState2D, anchor: Vector2, end: Vector2, 
 	for i in range(chain.size() - 1, -1, -1):
 		path += previous.distance_to(chain[i].position)
 		previous = chain[i].position
-	if length - path < MIN_BEND_RADIUS:
+	if held_length - path < MIN_BEND_RADIUS:
 		return false
 	for i in range(chain.size() - 1, -1, -1):
 		var before := target if i == chain.size() - 1 else chain[i + 1].position
