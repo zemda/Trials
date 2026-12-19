@@ -27,6 +27,16 @@ static func smooth_motion_enabled() -> bool:
 	return _get_flag("smooth_motion_enabled")
 
 
+static func depth_quality() -> int:
+	var config := ConfigFile.new()
+	config.load(CONFIG_PATH)
+	return clampi(int(config.get_value(SECTION, "depth_quality", default_depth_quality())), DepthQuality.OFF, DepthQuality.FULL)
+
+
+static func default_depth_quality() -> int:
+	return DepthQuality.SIMPLE if OS.has_feature("web") else DepthQuality.FULL
+
+
 static func set_ghost_enabled(value: bool) -> void:
 	_set_flag("ghost_enabled", value)
 
@@ -37,6 +47,13 @@ static func set_rig_enabled(value: bool) -> void:
 
 static func set_screen_shake_enabled(value: bool) -> void:
 	_set_flag("screen_shake_enabled", value)
+
+
+static func set_depth_quality(value: int) -> void:
+	var config := ConfigFile.new()
+	config.load(CONFIG_PATH)
+	config.set_value(SECTION, "depth_quality", value)
+	config.save(CONFIG_PATH)
 
 
 static func set_smooth_motion_enabled(value: bool) -> void:

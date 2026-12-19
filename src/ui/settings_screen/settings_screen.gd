@@ -15,6 +15,7 @@ signal settings_closed
 @onready var _rig_check = $VBoxContainer/TabContainer/Video/Video/RigButton
 @onready var _shake_check = $VBoxContainer/TabContainer/Video/Video/ShakeButton
 @onready var _smooth_check = $VBoxContainer/TabContainer/Video/Video/SmoothButton
+@onready var _depth_option: OptionButton = $VBoxContainer/TabContainer/Video/Video/DepthOption
 
 @onready var _keybind_container = $VBoxContainer/TabContainer/Controls/Controls2/KeybindContainer
 
@@ -52,6 +53,7 @@ var _default_settings: Dictionary = {
 		"rig_enabled": true,
 		"screen_shake_enabled": true,
 		"smooth_motion_enabled": true,
+		"depth_quality": GameOptions.default_depth_quality(),
 	},
 	"controls": {}
 }
@@ -86,6 +88,8 @@ func _ready() -> void:
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	
 	_setup_resolution_dropdown()
+	for quality_name in DepthQuality.NAMES:
+		_depth_option.add_item(quality_name)
 	AbilityInputs.register()
 	_store_editor_defaults()
 	_initialize_current_settings_from_defaults()
@@ -404,6 +408,7 @@ func _apply_settings_to_ui() -> void:
 	_rig_check.button_pressed = _current_settings.gameplay.rig_enabled
 	_shake_check.button_pressed = _current_settings.gameplay.screen_shake_enabled
 	_smooth_check.button_pressed = _current_settings.gameplay.smooth_motion_enabled
+	_depth_option.selected = _current_settings.gameplay.depth_quality
 	
 	if _current_settings.video.resolution_index == -1:
 		_resolution_option.selected = 0
@@ -504,6 +509,7 @@ func _get_settings_from_ui() -> void:
 	_current_settings.gameplay.rig_enabled = _rig_check.button_pressed
 	_current_settings.gameplay.screen_shake_enabled = _shake_check.button_pressed
 	_current_settings.gameplay.smooth_motion_enabled = _smooth_check.button_pressed
+	_current_settings.gameplay.depth_quality = _depth_option.selected
 
 
 func _on_apply_pressed() -> void:

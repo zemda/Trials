@@ -1,0 +1,118 @@
+shader_type canvas_item;
+render_mode skip_vertex_transform, blend_mix;
+
+#include "res://assets/shaders/depth/depth_view.gdshaderinc"
+
+uniform sampler2D solid_mask : filter_nearest;
+uniform vec2 grid_origin;
+uniform float cell_size = 16.0;
+uniform float back_scale = 0.88;
+// columns run from the front edge to the back, rows are shadow, side, top and lit
+uniform sampler2D palette : filter_nearest;
+// alpha marks a detail pixel, red below half shades it darker and above half lighter
+uniform sampler2D face_detail : filter_nearest, repeat_enable, hint_default_transparent;
+uniform float seam_every = 0.0;
+uniform vec2 light_pos = vec2(1e9);
+uniform float light_radius = 96.0;
+uniform float light_depth = 40.0;
+
+const int MAX_CELLS = 24;
+uniform int max_cells : hint_range(1, 24) = 24;
+
+void vertex() {
+	mat4 to_world = view_to_world(SCREEN_MATRIX, CANVAS_MATRIX);
+	view_world = (to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
+	view_center = (to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy;
+	view_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
+	VERTEX = view_world;
+}
+
+bool solid(ivec2 cell) {
+	ivec2 size = textureSize(solid_mask, 0);
+	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, size))) {
+		return false;
+	}
+	return texelFetch(solid_mask, cell, 0).r > 0.5;
+}
+
+void fragment() {
+	vec2 o = view_offset(FRAGCOORD, SCREEN_PIXEL_SIZE);
+	vec2 p = view_center + o;
+	vec2 reach = o * (1.0 / back_scale - 1.0);
+
+	vec2 pos = (p - grid_origin) / cell_size;
+	vec2 dir = reach / cell_size;
+	ivec2 cell = ivec2(floor(pos));
+	ivec2 stride = ivec2(sign(dir));
+	vec2 delta = vec2(dir.x != 0.0 ? abs(1.0 / dir.x) : 1e9, dir.y != 0.0 ? abs(1.0 / dir.y) : 1e9);
+	vec2 next = vec2(
+		dir.x > 0.0 ? (floor(pos.x) + 1.0 - pos.x) * delta.x : (pos.x - floor(pos.x)) * delta.x,
+		dir.y > 0.0 ? (floor(pos.y) + 1.0 - pos.y) * delta.y : (pos.y - floor(pos.y)) * delta.y);
+
+	bool hit = false;
+	float t = 0.0;
+	int axis = 0;
+	if (!solid(cell)) {
+		for (int i = 0; i < MAX_CELLS && i < max_cells; i++) {
+			if (next.x < next.y) {
+				t = next.x;
+				next.x += delta.x;
+				cell.x += stride.x;
+				axis = 0;
+			} else {
+				t = next.y;
+				next.y += delta.y;
+				cell.y += stride.y;
+				axis = 1;
+			}
+			if (t > 1.0) {
+				break;
+			}
+			if (solid(cell)) {
+				hit = true;
+				break;
+			}
+		}
+	}
+	if (!hit) {
+		discard;
+	}
+
+	vec2 q = p + reach * t;
+	int row = 1;
+	vec2 normal = vec2(-float(stride.x), 0.0);
+	float along = q.y;
+	if (axis == 1) {
+		row = stride.y > 0 ? 2 : 0;
+		normal = vec2(0.0, -float(stride.y));
+		along = q.x;
+	}
+
+	ivec2 ramp = textureSize(palette, 0);
+	vec2 detail_size = vec2(textureSize(face_detail, 0));
+	vec4 detail = texelFetch(face_detail, ivec2(mod(vec2(floor(along), floor(t * detail_size.y)), detail_size)), 0);
+	int band = clamp(int(t * float(ramp.x)), 0, ramp.x - 1);
+
+	vec3 to_light = vec3(light_pos - q, -t * light_depth);
+	float near = 1.0 - smoothstep(0.0, light_radius, length(to_light));
+	float facing = max(dot(normalize(to_light), vec3(normal, 0.0)), 0.0);
+	float lit = near * (0.35 + 0.65 * facing);
+	if (lit > 0.55) {
+		row = 3;
+	} else if (lit > 0.2) {
+		row = min(row + 1, 3);
+	}
+
+	if (detail.a > 0.5) {
+		row = clamp(row + (detail.r > 0.5 ? 1 : -1), 0, 3);
+	}
+
+	if (seam_every > 0.0 && t > 0.06) {
+		float seam = mod(along - grid_origin.x * float(axis) - grid_origin.y * float(1 - axis), seam_every * cell_size);
+		if (seam < 1.0) {
+			row = max(row - 1, 0);
+		}
+	}
+
+	COLOR = vec4(texelFetch(palette, ivec2(band, min(row, ramp.y - 1)), 0).rgb, 1.0);
+}

@@ -1,0 +1,27 @@
+class_name DepthPlane
+extends Node2D
+
+## Apparent size against the play plane: below 1 sits behind it, above 1 in front.
+@export_range(0.5, 2.0, 0.01) var depth_scale := 1.0
+
+
+static func view_center(viewport: Viewport) -> Vector2:
+	var view := viewport.get_visible_rect()
+	return viewport.get_canvas_transform().affine_inverse() * view.get_center()
+
+
+func _enter_tree() -> void:
+	RenderingServer.frame_pre_draw.connect(_follow_view)
+
+
+func _exit_tree() -> void:
+	RenderingServer.frame_pre_draw.disconnect(_follow_view)
+
+
+func _ready() -> void:
+	_follow_view()
+
+
+func _follow_view() -> void:
+	var center := view_center(get_viewport())
+	global_transform = Transform2D(0.0, Vector2.ONE * depth_scale, 0.0, center * (1.0 - depth_scale))

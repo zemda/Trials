@@ -140,6 +140,16 @@ text = "Smooth motion"
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 
+[node name="DepthLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Level depth"
+
+[node name="DepthOption" type="OptionButton" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme = ExtResource("3_1xi8o")
+theme_override_font_sizes/font_size = 16
+
 [node name="ResolutionLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16

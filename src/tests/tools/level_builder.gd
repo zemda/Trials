@@ -10,6 +10,7 @@ extends RefCounted
 ##   abilities: dash, glide      optional, what the player starts the level with (dash, glide, slam)
 ##   background.<property>: value         optional override on the Background node
 ##   background.scenery: night            theme by name (Background.Scenery), zone_scenery too
+##   depth: res://levels/level07/level07_depth.tscn   optional, a scene inheriting a depth theme, added as 'Depth'
 ##   map:                        ASCII rows, one character per cell, up to 'objects:' or the end
 ##   objects:
 ##   @x,y key=value key=value    parameters for the object at WORLD cell x,y
@@ -431,6 +432,8 @@ func _construct(script_path: String) -> Node2D:
 			solid.append(cell)
 	base.set_cells_terrain_connect(solid, 0, 0)
 	pathfinder.set("tile_map", base)
+	if _header.has("depth"):
+		_add(root, load(_header["depth"][0]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), root, "Depth")
 
 	var containers := {}
 	for container_name in CONTAINERS:
@@ -472,7 +475,7 @@ func _construct(script_path: String) -> Node2D:
 
 
 func _apply_header(root: Node2D, bounds: Rect2) -> void:
-	var allowed := ["name", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom"]
+	var allowed := ["name", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom", "depth"]
 	for key: String in _header:
 		if not allowed.has(key) and not key.begins_with("background.") and not key.begins_with("phase."):
 			_err(_header[key][1], "unknown header key '%s'" % key)

@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/core/depth_dressing.gd" id="1_dress"]
+[ext_resource type="Script" path="res://levels/depth/thickness/thickness_layer.gd" id="2_thick"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/palette_cave.svg" id="3_pal"]
+[ext_resource type="Script" path="res://levels/depth/back_wall/back_wall_layer.gd" id="4_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/wall_rock.svg" id="5_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/wall_erosion.svg" id="6_eros"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="7_props"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="8_support"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="9_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/girder.tscn" id="10_girder"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/chain.tscn" id="11_chain"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/vine.tscn" id="12_vine"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/drip_spot.tscn" id="13_drip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/face_detail.svg" id="22_detail"]
+[ext_resource type="Script" path="res://levels/depth/skin/skin_layer.gd" id="24_skin"]
+[ext_resource type="Resource" path="res://levels/depth/skin/cave_strata.tres" id="25_strata"]
+
+[sub_resource type="Resource" id="Girders"]
+script = ExtResource("8_support")
+scene = ExtResource("10_girder")
+outdoors = false
+
+[sub_resource type="Resource" id="Chains"]
+script = ExtResource("9_surface")
+scene = ExtResource("11_chain")
+chance = 0.05
+salt = 1
+outdoors = false
+clearance = 5
+
+[sub_resource type="Resource" id="Vines"]
+script = ExtResource("9_surface")
+scene = ExtResource("12_vine")
+chance = 0.07
+salt = 2
+outdoors = false
+clearance = 3
+
+[sub_resource type="Resource" id="Drips"]
+script = ExtResource("9_surface")
+scene = ExtResource("13_drip")
+chance = 0.04
+salt = 3
+outdoors = false
+clearance = 3
+
+[node name="CaveTheme" type="Node2D"]
+script = ExtResource("1_dress")
+
+[node name="BackWall" type="Node2D" parent="."]
+z_index = -4
+script = ExtResource("4_wall")
+wall_texture = ExtResource("5_rock")
+erosion = ExtResource("6_eros")
+
+[node name="Thickness" type="Node2D" parent="."]
+z_index = -3
+script = ExtResource("2_thick")
+palette = ExtResource("3_pal")
+face_detail = ExtResource("22_detail")
+
+[node name="Skin" type="Node2D" parent="." groups=["depth_full"]]
+script = ExtResource("24_skin")
+skin = ExtResource("25_strata")
+
+[node name="Structure" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("7_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("Girders"), SubResource("Chains"), SubResource("Vines")])
+
+[node name="Drips" type="Node2D" parent="." groups=["depth_full"]]
+z_index = -1
+script = ExtResource("7_props")
+rules = Array[Resource]([SubResource("Drips")])

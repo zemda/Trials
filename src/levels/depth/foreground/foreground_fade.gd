@@ -1,0 +1,41 @@
+class_name ForegroundFade
+extends Node2D
+
+const HAZARD_LAYER := 1 << 2
+const WATCHED_GROUPS: Array[StringName] = [&"Player", &"Enemies", &"Hookable"]
+
+## What this piece covers, in its own space.
+@export var area := Rect2(-16.0, 0.0, 32.0, 64.0)
+@export_range(0.0, 1.0) var faded_alpha := 0.2
+@export var margin := 14.0
+@export var fade_speed := 8.0
+
+var _watched: Array[Node2D] = []
+var _hazards: Array[CollisionObject2D] = []
+
+
+func _ready() -> void:
+	for group in WATCHED_GROUPS:
+		for node in get_tree().get_nodes_in_group(group):
+			_watched.append(node as Node2D)
+	for body in get_tree().current_scene.find_children("*", "CollisionObject2D", true, false):
+		if (body as CollisionObject2D).collision_layer & HAZARD_LAYER:
+			_hazards.append(body as CollisionObject2D)
+
+
+func _process(delta: float) -> void:
+	var screen_area := (global_transform * area).grow(margin)
+	var covered := _watched.any(func(node: Node2D) -> bool:
+		return is_instance_valid(node) and screen_area.has_point(node.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5))
+	covered = covered or _hazards.any(func(body: CollisionObject2D) -> bool:
+		return is_instance_valid(body) and screen_area.intersects(_shape_bounds(body)))
+	modulate.a = lerpf(modulate.a, faded_alpha if covered else 1.0, 1.0 - exp(-fade_speed * delta))
+
+
+func _shape_bounds(body: CollisionObject2D) -> Rect2:
+	var bounds := Rect2(body.global_position, Vector2.ZERO)
+	for owner_id in body.get_shape_owners():
+		var shape_transform := body.global_transform * body.shape_owner_get_transform(owner_id)
+		for index in body.shape_owner_get_shape_count(owner_id):
+			bounds = bounds.merge(shape_transform * body.shape_owner_get_shape(owner_id, index).get_rect())
+	return bounds

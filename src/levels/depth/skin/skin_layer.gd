@@ -1,0 +1,84 @@
+class_name SkinLayer
+extends Node2D
+
+const SHADER := preload("res://assets/shaders/depth/skin.gdshader")
+const MAIN_ATLAS := 1
+const HAZARD_LAYER := 1 << 2
+const PIECE := 16
+
+## Redraws the solid ground with the skin's textures, off keeps the classic black blocks.
+@export var enabled := false
+@export var skin: TileSkin
+
+var _ground: TileMapLayer
+var _grid: SolidGrid
+var _plain: Material
+var _material := ShaderMaterial.new()
+var _lips: Array[Vector2i] = []
+var _unders: Array[Vector2i] = []
+
+
+func build(context: DepthContext) -> void:
+	if not enabled or skin == null:
+		set_physics_process(false)
+		return
+	_ground = context.ground
+	_grid = context.grid
+	_plain = _ground.material
+	_material.shader = SHADER
+	set_physics_process(true)
+	_material.set_shader_parameter("fill", skin.fill)
+	_material.set_shader_parameter("edge_mask", ImageTexture.create_from_image(_grid.to_image(_grid.fade_bytes(_grid.steps_from(false, skin.reach + 2), skin.reach))))
+	_material.set_shader_parameter("grid_origin", _grid.world_origin)
+	_material.set_shader_parameter("cell_size", float(SolidGrid.TILE))
+	_material.set_shader_parameter("tint", skin.tint)
+	_material.set_shader_parameter("deep", skin.deep)
+	_material.set_shader_parameter("outline", skin.outline)
+	_ground.material = _material
+
+
+func _ready() -> void:
+	set_physics_process(false)
+
+
+func _physics_process(_delta: float) -> void:
+	set_physics_process(false)
+	var space := get_world_2d().direct_space_state
+	for cell in _ground.get_used_cells():
+		if _ground.get_cell_source_id(cell) != MAIN_ATLAS:
+			continue
+		if not _grid.is_solid(cell + Vector2i.UP) and not _hazard_at(space, cell + Vector2i.UP):
+			_lips.append(cell)
+		if not _grid.is_solid(cell + Vector2i.DOWN):
+			_unders.append(cell)
+	queue_redraw()
+
+
+func _exit_tree() -> void:
+	if _ground != null:
+		_ground.material = _plain
+
+
+func _draw() -> void:
+	if skin.lip != null:
+		for cell in _lips:
+			_piece(skin.lip, cell, Vector2(0.0, -skin.lip_above))
+	if skin.under != null:
+		for cell in _unders:
+			_piece(skin.under, cell, Vector2(0.0, SolidGrid.TILE - skin.under_inside))
+
+
+func _piece(sheet: Texture2D, cell: Vector2i, shift: Vector2) -> void:
+	var variants := maxi(1, floori(sheet.get_width() / float(PIECE)))
+	var pick := absi(hash(cell)) % variants
+	var at := _grid.cell_rect(cell).position + shift
+	draw_texture_rect_region(sheet, Rect2(at, Vector2(PIECE, sheet.get_height())), Rect2(pick * PIECE, 0, PIECE, sheet.get_height()))
+
+
+func _hazard_at(space: PhysicsDirectSpaceState2D, cell: Vector2i) -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = _grid.cell_rect(cell).get_center()
+	query.collision_mask = HAZARD_LAYER
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	return not space.intersect_point(query, 1).is_empty()

@@ -1,0 +1,19 @@
+class_name TileSkin
+extends Resource
+
+## Tileable texture for the inside of solid ground.
+@export var fill: Texture2D
+@export var tint := Color.WHITE
+## What the fill fades to deep inside big masses.
+@export var deep := Color.BLACK
+## How far into the rock the fill shows before it fades out, in cells.
+@export var reach := 3
+@export var outline := Color.WHITE
+## 16 px wide variants side by side, placed on every walkable top edge.
+@export var lip: Texture2D
+## Rows of the lip that sit above the edge line.
+@export var lip_above := 0
+## 16 px wide variants side by side, placed under ceilings.
+@export var under: Texture2D
+## Rows of the under piece that sit inside the rock above the bottom edge.
+@export var under_inside := 0

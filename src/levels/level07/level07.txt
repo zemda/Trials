@@ -1,6 +1,7 @@
 ; Level 07 "Works". Built with tests/tools/level_builder.gd from this file.
 name: Level 07
 origin: 0,-8
+depth: res://levels/level07/level07_depth.tscn
 background.scenery: foundry
 background.zone_scenery: night
 background.zone_rect: Rect2(2976, -2000, 496, 2064)

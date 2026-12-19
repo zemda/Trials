@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/air/light_shaft.gd" id="1_shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/light_shaft.svg" id="2_s"]
+[ext_resource type="Script" path="res://levels/depth/air/flicker.gd" id="3_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/light_pool.svg" id="4_p"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/mote.svg" id="5_m"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[node name="LightShaft" type="Node2D"]
+script = ExtResource("1_shaft")
+
+[node name="Beam" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.7)
+material = SubResource("Add")
+self_modulate = Color(0.5, 0.56, 0.85, 1)
+texture = ExtResource("2_s")
+centered = false
+offset = Vector2(-24, 0)
+skew = 0.2
+script = ExtResource("3_f")
+base_alpha = 0.7
+amount = 0.08
+speed = 0.6
+
+[node name="Pool" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+material = SubResource("Add")
+self_modulate = Color(0.5, 0.56, 0.85, 1)
+texture = ExtResource("4_p")
+offset = Vector2(0, -1)
+script = ExtResource("3_f")
+base_alpha = 0.6
+amount = 0.08
+speed = 0.6
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+material = SubResource("Add")
+amount = 18
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("5_m")
+emission_shape = 3
+emission_rect_extents = Vector2(18, 64)
+direction = Vector2(0.3, 1)
+spread = 180.0
+gravity = Vector2(0, 2)
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+scale_amount_min = 0.5
+scale_amount_max = 1.0
+color = Color(0.7, 0.75, 1, 0.55)
+color_ramp = SubResource("Fade")

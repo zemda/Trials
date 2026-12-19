@@ -30,9 +30,9 @@ class Shooter extends Node:
 		var debug_ui := level.get_node_or_null("DebugUi")
 		if debug_ui != null:
 			debug_ui.set("visible", false)
-		await _report_render_time()
 		var shots := args.slice(2)
 		if shots.is_empty():
+			await _report_render_time()
 			await _save(out_dir.path_join("shot_0.png"))
 		else:
 			var camera := Camera2D.new()
@@ -49,18 +49,22 @@ class Shooter extends Node:
 					if sky != null:
 						sky.get_script().set("_sky_clock", float(parts[2]))
 				await _frames(4)
+				await _report_render_time()
 				await _save(out_dir.path_join("shot_%d.png" % i))
 		get_tree().quit()
 
 	func _report_render_time() -> void:
 		var viewport_rid := get_viewport().get_viewport_rid()
 		RenderingServer.viewport_set_measure_render_time(viewport_rid, true)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		await _frames(20)
-		var total := 0.0
+		var gpu := 0.0
+		var started := Time.get_ticks_usec()
 		for i in 30:
 			await get_tree().process_frame
-			total += RenderingServer.viewport_get_measured_render_time_gpu(viewport_rid)
-		print("RENDER_MS gpu %.2f at %s" % [total / 30.0, get_viewport().get_visible_rect().size * get_viewport().get_final_transform().get_scale()])
+			gpu += RenderingServer.viewport_get_measured_render_time_gpu(viewport_rid)
+		var frame := (Time.get_ticks_usec() - started) / 30000.0
+		print("RENDER_MS gpu %.2f frame %.2f at %s" % [gpu / 30.0, frame, get_viewport().get_visible_rect().size * get_viewport().get_final_transform().get_scale()])
 
 	func _frames(count: int) -> void:
 		for i in count:
