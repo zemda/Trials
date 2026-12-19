@@ -1,0 +1,123 @@
+class_name BackgroundPainters
+extends RefCounted
+
+const SKY_SHADER: Shader = preload("res://assets/shaders/night_sky.gdshader")
+const VIEW_MARGIN := 32.0
+const TINT_BLEND := 160.0
+
+var sky_material: ShaderMaterial
+
+var _host: ColorRect
+var _sky: BackgroundTheme
+var _layers: LayerPainter
+var _walls: Array[WallPainter] = []
+var _zones: Array[Rect2] = []
+var _tint: CanvasModulate
+var _tints := PackedColorArray([Color.WHITE, Color.WHITE])
+
+
+func _init(host: ColorRect) -> void:
+	_host = host
+
+
+func has_walls() -> bool:
+	return not _walls.is_empty()
+
+
+func use_sky(theme: BackgroundTheme, overrides: Dictionary[StringName, Variant], sky_seed: float) -> void:
+	if theme == _sky:
+		return
+	_sky = theme
+	# the material saved in the scene is shared by every level, so each sky gets its own
+	sky_material = ShaderMaterial.new()
+	sky_material.shader = SKY_SHADER
+	theme.apply(sky_material)
+	for param in overrides:
+		sky_material.set_shader_parameter(param, overrides[param])
+	sky_material.set_shader_parameter(&"sky_seed", sky_seed)
+	_host.material = sky_material
+	_use_layers(theme)
+
+
+func use_walls(outer: BackgroundTheme, inner: BackgroundTheme, zones: Array[Rect2], pattern_shift: float) -> void:
+	_zones = zones
+	var count := int(outer != null) + int(inner != null)
+	while _walls.size() > count:
+		_walls.pop_back().queue_free()
+		_host.material = sky_material
+	while _walls.size() < count:
+		var walls := WallPainter.new()
+		walls.name = "Scenery" if _walls.is_empty() else "ZoneScenery"
+		_host.add_child(walls, false, Node.INTERNAL_MODE_FRONT)
+		_walls.append(walls)
+	if outer != null:
+		_walls[0].paint(outer, zones if inner == null else ([] as Array[Rect2]), true, pattern_shift)
+	if inner != null:
+		_walls[count - 1].paint(inner, zones, false, pattern_shift)
+
+
+func use_tint(outside: Color, inside: Color) -> void:
+	_tints = PackedColorArray([outside, inside])
+	if outside == Color.WHITE and inside == Color.WHITE:
+		if _tint != null:
+			_tint.queue_free()
+			_tint = null
+		return
+	if _tint == null:
+		_tint = CanvasModulate.new()
+		_tint.name = "LightTint"
+		_host.add_child(_tint, false, Node.INTERNAL_MODE_BACK)
+
+
+func show(view_center: Vector2, seconds: float) -> void:
+	var rect := _host.get_global_rect()
+	sky_material.set_shader_parameter(&"view_center", view_center)
+	sky_material.set_shader_parameter(&"sky_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+	sky_material.set_shader_parameter(&"sky_time", seconds)
+	if _layers != null:
+		_layers.set_time(seconds)
+	for walls in _walls:
+		walls.set_time(seconds)
+	if not _walls.is_empty():
+		_fit_walls(rect)
+	if _tint != null:
+		_tint.color = _tints[0].lerp(_tints[1], smoothstep(-TINT_BLEND, TINT_BLEND, _depth_in_zones(view_center)))
+
+
+func _use_layers(theme: BackgroundTheme) -> void:
+	if not theme.has_layers():
+		if _layers != null:
+			_layers.queue_free()
+			_layers = null
+		return
+	if _layers == null:
+		_layers = LayerPainter.new()
+		_layers.name = "Layers"
+		_host.add_child(_layers, false, Node.INTERNAL_MODE_FRONT)
+		_host.move_child(_layers, 0)
+	_layers.paint(theme)
+
+
+# whatever walls hide the whole view get drawn by the host alone, so the view is filled once
+func _fit_walls(rect: Rect2) -> void:
+	var viewport := _host.get_viewport()
+	var view := viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	var top := -1
+	if rect.encloses(view.grow(VIEW_MARGIN)):
+		for i in _walls.size():
+			if _walls[i].fills(view):
+				top = i
+	for i in _walls.size():
+		_walls[i].visible = i > top and _walls[i].shows(view)
+	if _layers != null:
+		_layers.visible = top < 0
+	var wanted: Material = _walls[top].material if top >= 0 else sky_material
+	if _host.material != wanted:
+		_host.material = wanted
+
+
+func _depth_in_zones(point: Vector2) -> float:
+	var depth := -ViewQuad.FAR_AWAY
+	for zone in _zones:
+		depth = maxf(depth, minf(minf(point.x - zone.position.x, zone.end.x - point.x), minf(point.y - zone.position.y, zone.end.y - point.y)))
+	return depth

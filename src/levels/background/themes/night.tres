@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/night/moon.svg" id="3_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/night/mountains.svg" id="4_mountains"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/night/forest.svg" id="5_forest"]
+
+[sub_resource type="Resource" id="Resource_moon"]
+script = ExtResource("2_layer")
+texture = ExtResource("3_moon")
+scroll = Vector2(0.01, 0.01)
+offset = Vector2(150, -200)
+repeat = false
+
+[sub_resource type="Resource" id="Resource_mountains"]
+script = ExtResource("2_layer")
+texture = ExtResource("4_mountains")
+scroll = Vector2(0.1, 0.08)
+offset = Vector2(0, -95)
+
+[sub_resource type="Resource" id="Resource_forest"]
+script = ExtResource("2_layer")
+texture = ExtResource("5_forest")
+scroll = Vector2(0.22, 0.18)
+offset = Vector2(0, -24)
+
+[resource]
+script = ExtResource("1_theme")
+params = Dictionary[StringName, Variant]({
+&"aurora_color1": Color(0.3, 0.3, 0.85, 1),
+&"aurora_color2": Color(0.15, 0.9, 0.55, 1),
+&"aurora_frequency": 0.379,
+&"aurora_intensity": 0.55,
+&"aurora_speed": 0.7,
+&"horizon_color": Color(0.01, 0.025, 0.075, 1),
+&"milkyway_color": Color(0.5, 0.5, 0.8, 0.2),
+&"milkyway_intensity": 0.45,
+&"milkyway_scale_factor": 1.0,
+&"milkyway_style": 1,
+&"parallax_strength": 0.96,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.6,
+&"shooting_star_speed": 1.31,
+&"star_color": Color(1, 1, 1, 1),
+&"star_density": 0.045,
+&"star_twinkle_speed": 1.4,
+&"time_scale": 0.3,
+&"zenith_color": Color(0, 0.004, 0.025, 1)
+})
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_moon"), SubResource("Resource_mountains"), SubResource("Resource_forest")])

@@ -28,6 +28,12 @@ uniform vec4 sky_rect = vec4(-808.0, -2675.0, 6392.0, 3282.0);
 uniform vec2 view_center = vec2(0.0);
 uniform float parallax_strength : hint_range(0.0, 1.0) = 0.0;
 
+uniform vec3 zenith_color : source_color = vec3(0.0, 0.0, 0.045);
+uniform vec3 horizon_color : source_color = vec3(0.008, 0.014, 0.07);
+uniform float horizon_top = -600.0;
+uniform float horizon_depth = 900.0;
+uniform vec4 horizon_glow : source_color = vec4(0.0);
+
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
@@ -203,13 +209,15 @@ void fragment() {
 	vec2 world = sky_rect.xy + UV * sky_rect.zw;
 	vec2 sky = world - view_center * parallax_strength;
 
-	float horizon = clamp((sky.y + 600.0) / 900.0, 0.0, 1.0);
-	vec3 color = mix(vec3(0.0, 0.0, 0.045), vec3(0.008, 0.014, 0.07), horizon);
+	float horizon = clamp((sky.y - horizon_top) / horizon_depth, 0.0, 1.0);
+	vec3 color = mix(zenith_color, horizon_color, horizon);
+	float glow = horizon_glow.a * horizon * horizon * horizon;
+	color += horizon_glow.rgb * glow;
 
 	vec2 band_pos = milkyway_coords(sky);
 	float band = milkyway_intensity > 0.0 ? exp(-band_pos.y * band_pos.y * 2.2) : 0.0;
 
-	color += star_field((sky - sky_rect.xy) / sky_rect.z, t, band) * star_color.rgb;
+	color += star_field((sky - sky_rect.xy) / sky_rect.z, t, band) * star_color.rgb * (1.0 - glow);
 	color += milkyway_color.rgb * milkyway(band_pos, band, t) * milkyway_intensity * 0.34;
 	color += aurora(sky, t);
 	color += vec3(1.0) * shooting_stars(world - view_center, now);

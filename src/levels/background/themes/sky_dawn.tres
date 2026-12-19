@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+params = Dictionary[StringName, Variant]({
+&"aurora_color1": Color(0.1, 0.5, 0.8, 1),
+&"aurora_color2": Color(0.1, 0.8, 0.4, 1),
+&"aurora_frequency": 0.379,
+&"aurora_intensity": 0.0,
+&"aurora_speed": 2.0,
+&"milkyway_color": Color(0.5, 0.5, 0.8, 0.2),
+&"milkyway_intensity": 0.0,
+&"milkyway_scale_factor": 1.0,
+&"milkyway_style": 0,
+&"parallax_strength": 0.85,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.15,
+&"shooting_star_speed": 1.31,
+&"star_color": Color(1, 1, 1, 1),
+&"star_density": 0.012,
+&"star_twinkle_speed": 1.6,
+&"time_scale": 0.3,
+&"horizon_color": Color(0.06, 0.08, 0.16, 1),
+&"horizon_glow": Color(0.68, 0.4, 0.24, 0.55),
+&"zenith_color": Color(0.01, 0.025, 0.08, 1)
+})

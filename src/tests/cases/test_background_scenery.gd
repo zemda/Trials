@@ -140,15 +140,15 @@ func test_zones_follow_the_exports() -> void:
 	var zones: PackedVector4Array = scenery_material.get_shader_parameter("zones")
 	check(zones[1] == Vector4(0.0, -500.0, 300.0, -300.0), "the rectangle zone is passed as its corners (%s)" % zones[1])
 
-	background.scenery = Background.CAVE
-	background.zone_scenery = Background.SKY
+	background.scenery = Background.Scenery.CAVE
+	background.zone_scenery = Background.Scenery.SKY
 	check(scenery_material.get_shader_parameter("cave_outside"), "a cave level with sky zones keeps the cave outside them")
 	check(scenery_material.get_shader_parameter("zone_count") == 2, "the sky zones reach the shader")
 
-	background.zone_scenery = Background.CAVE
+	background.zone_scenery = Background.Scenery.CAVE
 	check(scenery_material.get_shader_parameter("zone_count") == 0, "zones of the same scenery change nothing")
 
-	background.scenery = Background.SKY
+	background.scenery = Background.Scenery.SKY
 	background.zone_below = INF
 	background.zone_rect = Rect2()
 	check(not background.has_scenery(), "the rock layers stay without any zone")

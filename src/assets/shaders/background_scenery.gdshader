@@ -13,6 +13,16 @@ uniform int zone_count = 0;
 uniform vec4 zones[4];
 uniform vec2 layers[3];
 
+uniform vec3 wall_haze : source_color = vec3(0.12, 0.11, 0.21);
+uniform vec3 wall_light : source_color = vec3(0.02, 0.026, 0.05);
+uniform vec3 wall_rim : source_color = vec3(0.2, 0.21, 0.4);
+uniform vec3 far_rim : source_color = vec3(0.13, 0.13, 0.27);
+uniform vec3 near_rim : source_color = vec3(0.08, 0.08, 0.17);
+uniform vec3 glow_worm : source_color = vec3(0.05, 0.09, 0.12);
+uniform vec3 dust_color : source_color = vec3(0.16, 0.17, 0.24);
+uniform float dust_fall = 9.0;
+uniform vec3 shaft_color : source_color = vec3(0.05, 0.065, 0.1);
+
 const float DUST_RATE = 0.9;
 
 varying vec2 world;
@@ -92,12 +102,12 @@ void fragment() {
 		vec3 wall = fetch(wall_tex, tw).rgb;
 		float spark = max(wall.b - wall.r, 0.0) * step(0.4, wall.b);
 		float pulse = 0.65 + 0.35 * sin(t * (0.7 + hash(floor(tw / 24.0)) * 1.3) + hash(floor(tw / 24.0) + 3.1) * 6.28);
-		wall = mix(wall, vec3(0.12, 0.11, 0.21), 0.22 + 0.3 * spark);
+		wall = mix(wall, wall_haze, 0.22 + 0.3 * spark);
 		wall += wall * spark * 0.6 * pulse;
 		float lit = exp(-max(dw.x - 160.0, 0.0) / 260.0);
 		float rim = wall_cover * (1.0 - mouth(dw.x - 1.0, dw.y - 1.0));
-		wall += vec3(0.02, 0.026, 0.05) * lit;
-		wall += vec3(0.2, 0.21, 0.4) * rim * (0.35 + 0.65 * lit);
+		wall += wall_light * lit;
+		wall += wall_rim * rim * (0.35 + 0.65 * lit);
 
 		vec2 cell = floor(tw / vec2(40.0, 52.0));
 		float worm = hash(cell + 17.0);
@@ -106,7 +116,7 @@ void fragment() {
 			vec2 d = floor(tw) - spot;
 			float glow = 0.5 + 0.5 * sin(t * (0.5 + worm) + worm * 40.0);
 			if (d.x == 0.0 && d.y <= 0.0 && d.y > -4.0 - floor(worm * 30.0)) {
-				wall += vec3(0.05, 0.09, 0.12) * (d.y == 0.0 ? 4.0 * glow : 0.4);
+				wall += glow_worm * (d.y == 0.0 ? 4.0 * glow : 0.4);
 			}
 		}
 		premul = wall * wall_cover;
@@ -123,7 +133,7 @@ void fragment() {
 		vec3 far = far_texel.rgb;
 		float lit = exp(-max(df.x - 160.0, 0.0) / 300.0);
 		float edge = 1.0 - fetch(far_tex, tf - 1.0).a * mouth(df.x - 1.0, df.y + 516.0);
-		far += vec3(0.13, 0.13, 0.27) * edge * (0.45 + 0.55 * lit);
+		far += far_rim * edge * (0.45 + 0.55 * lit);
 		premul = mix(premul, far, far_cover);
 		alpha = mix(alpha, 1.0, far_cover);
 	}
@@ -138,7 +148,7 @@ void fragment() {
 		vec3 near = near_texel.rgb;
 		float lit = exp(-max(dn.x - 160.0, 0.0) / 300.0);
 		float edge = 1.0 - fetch(near_tex, tn - 1.0).a * mouth(dn.x - 1.0, dn.y + 1030.0);
-		near += vec3(0.08, 0.08, 0.17) * edge * (0.4 + 0.6 * lit);
+		near += near_rim * edge * (0.4 + 0.6 * lit);
 		premul = mix(premul, near, near_cover);
 		alpha = mix(alpha, 1.0, near_cover);
 	}
@@ -146,7 +156,7 @@ void fragment() {
 	vec2 qd = layer(o, DUST_RATE, wpf);
 	vec2 dd = cave_depth(qd, DUST_RATE, 0.0);
 	if (dd.x > 0.0 && alpha > 0.0) {
-		vec2 drift = qd + vec2(0.0, -t * 9.0);
+		vec2 drift = qd + vec2(0.0, -t * dust_fall);
 		vec2 cell = floor(drift / 56.0);
 		float h = hash(cell + 41.0);
 		if (h > 0.45) {
@@ -154,7 +164,7 @@ void fragment() {
 			spot.x += floor(sin(t * (0.4 + h) + h * 30.0) * 3.0 + 0.5);
 			if (all(equal(floor(drift), spot))) {
 				float fade = smoothstep(0.0, 200.0, dd.x);
-				premul += vec3(0.16, 0.17, 0.24) * (0.5 + 0.5 * sin(t * 1.7 + h * 50.0)) * fade * alpha;
+				premul += dust_color * (0.5 + 0.5 * sin(t * 1.7 + h * 50.0)) * fade * alpha;
 			}
 		}
 	}
@@ -164,7 +174,7 @@ void fragment() {
 		float lean = tf.x + qf.y * 0.42;
 		float band = sin(lean / 70.0 + sin(t * 0.11) * 0.8) * 0.5 + sin(lean / 29.0 - t * 0.07) * 0.5;
 		float shaft = smoothstep(0.35, 0.95, band) * exp(-beam_depth.x / 320.0) * smoothstep(0.0, 120.0, beam_depth.x);
-		premul += vec3(0.05, 0.065, 0.1) * shaft * alpha;
+		premul += shaft_color * shaft * alpha;
 	}
 
 	COLOR = alpha > 0.0 ? vec4(premul / alpha, alpha) : vec4(0.0);
