@@ -5,6 +5,7 @@ const CONFIG_PATH: String = "user://settings.cfg"
 const SECTION: String = "gameplay"
 const DEFAULTS: Dictionary = {
 	"ghost_enabled": true,
+	"rig_enabled": true,
 	"screen_shake_enabled": true,
 	"smooth_motion_enabled": true,
 }
@@ -12,6 +13,10 @@ const DEFAULTS: Dictionary = {
 
 static func ghost_enabled() -> bool:
 	return _get_flag("ghost_enabled")
+
+
+static func rig_enabled() -> bool:
+	return _get_flag("rig_enabled")
 
 
 static func screen_shake_enabled() -> bool:
@@ -24,6 +29,10 @@ static func smooth_motion_enabled() -> bool:
 
 static func set_ghost_enabled(value: bool) -> void:
 	_set_flag("ghost_enabled", value)
+
+
+static func set_rig_enabled(value: bool) -> void:
+	_set_flag("rig_enabled", value)
 
 
 static func set_screen_shake_enabled(value: bool) -> void:

@@ -12,6 +12,7 @@ signal settings_closed
 @onready var _vsync_check = $VBoxContainer/TabContainer/Video/Video/VSyncButton
 @onready var _resolution_option = $VBoxContainer/TabContainer/Video/Video/ResolutionOption
 @onready var _ghost_check = $VBoxContainer/TabContainer/Video/Video/GhostButton
+@onready var _rig_check = $VBoxContainer/TabContainer/Video/Video/RigButton
 @onready var _shake_check = $VBoxContainer/TabContainer/Video/Video/ShakeButton
 @onready var _smooth_check = $VBoxContainer/TabContainer/Video/Video/SmoothButton
 
@@ -48,6 +49,7 @@ var _default_settings: Dictionary = {
 	},
 	"gameplay": {
 		"ghost_enabled": true,
+		"rig_enabled": true,
 		"screen_shake_enabled": true,
 		"smooth_motion_enabled": true,
 	},
@@ -399,6 +401,7 @@ func _apply_settings_to_ui() -> void:
 	_fullscreen_check.button_pressed = _current_settings.video.fullscreen
 	_vsync_check.button_pressed = _current_settings.video.vsync
 	_ghost_check.button_pressed = _current_settings.gameplay.ghost_enabled
+	_rig_check.button_pressed = _current_settings.gameplay.rig_enabled
 	_shake_check.button_pressed = _current_settings.gameplay.screen_shake_enabled
 	_smooth_check.button_pressed = _current_settings.gameplay.smooth_motion_enabled
 	
@@ -498,6 +501,7 @@ func _get_settings_from_ui() -> void:
 	_current_settings.video.vsync = _vsync_check.button_pressed
 	_current_settings.video.resolution_index = _resolution_option.selected
 	_current_settings.gameplay.ghost_enabled = _ghost_check.button_pressed
+	_current_settings.gameplay.rig_enabled = _rig_check.button_pressed
 	_current_settings.gameplay.screen_shake_enabled = _shake_check.button_pressed
 	_current_settings.gameplay.smooth_motion_enabled = _smooth_check.button_pressed
 

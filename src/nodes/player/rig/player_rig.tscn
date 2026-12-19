@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://nodes/player/rig/player_rig.gd" id="1_rig"]
+[ext_resource type="Resource" path="res://nodes/player/rig/player_gait.tres" id="2_gait"]
+[ext_resource type="Script" path="res://core/rig/rig_modes.gd" id="3_modes"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_ground.gd" id="4_ground"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_air.gd" id="5_air"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_wall.gd" id="6_wall"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_rope.gd" id="7_rope"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_hang.gd" id="8_hang"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_dead.gd" id="9_dead"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_dash.gd" id="12_dash"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_glide.gd" id="13_glide"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_slam_windup.gd" id="14_slam_windup"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_slam.gd" id="15_slam"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_slam_land.gd" id="16_slam_land"]
+[ext_resource type="Script" path="res://nodes/player/rig/rig_view.gd" id="10_view"]
+
+[node name="PlayerRig" type="Node2D"]
+script = ExtResource("1_rig")
+gait = ExtResource("2_gait")
+
+[node name="Modes" type="Node" parent="."]
+script = ExtResource("3_modes")
+default_state_path = NodePath("state_ground")
+
+[node name="state_ground" type="Node" parent="Modes"]
+script = ExtResource("4_ground")
+
+[node name="state_air" type="Node" parent="Modes"]
+script = ExtResource("5_air")
+
+[node name="state_wall" type="Node" parent="Modes"]
+script = ExtResource("6_wall")
+
+[node name="state_rope" type="Node" parent="Modes"]
+script = ExtResource("7_rope")
+
+[node name="state_hang" type="Node" parent="Modes"]
+script = ExtResource("8_hang")
+
+[node name="state_dead" type="Node" parent="Modes"]
+script = ExtResource("9_dead")
+
+[node name="state_dash" type="Node" parent="Modes"]
+script = ExtResource("12_dash")
+
+[node name="state_glide" type="Node" parent="Modes"]
+script = ExtResource("13_glide")
+
+[node name="state_slam_windup" type="Node" parent="Modes"]
+script = ExtResource("14_slam_windup")
+
+[node name="state_slam" type="Node" parent="Modes"]
+script = ExtResource("15_slam")
+
+[node name="state_slam_land" type="Node" parent="Modes"]
+script = ExtResource("16_slam_land")
+
+[node name="View" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("10_view")

@@ -25,8 +25,9 @@ func test_respawn_shows_the_cover_without_loading_progress() -> void:
 	var screen: CanvasLayer = get_tree().get_first_node_in_group("loading_screen")
 	var progress_box: Control = screen.get_node("Control/CenterContainer")
 
+	var level: LevelManager = get_tree().current_scene
 	player().die()
-	await physics_frames(1)
+	await physics_frames(ceili(level.respawn_delay * Engine.physics_ticks_per_second) + 2)
 	check(screen.visible, "a respawn covers the screen")
 	check(not progress_box.visible, "a respawn shows no loading text or bar")
 	await physics_frames(60)

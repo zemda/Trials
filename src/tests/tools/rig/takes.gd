@@ -1,0 +1,71 @@
+extends RefCounted
+## Scripted input for the clips, in physics ticks from the start of the take.
+
+const GROUND := {
+	"start": Vector2(56, 232),
+	"ticks": 420,
+	"events": [
+		[0, "aim", Vector2(140, 150)],
+		[30, "aim", Vector2(-40, 180)],
+		[60, "aim", Vector2(400, 240)],
+		[70, "press", &"move_right"],
+		[150, "release", &"move_right"],
+		[150, "press", &"move_left"],
+		[172, "release", &"move_left"],
+		[172, "press", &"move_right"],
+		[185, "press", &"move_up"],
+		[190, "release", &"move_up"],
+		[212, "press", &"move_up"],
+		[245, "release", &"move_up"],
+		[272, "press", &"move_up"],
+		[292, "release", &"move_right"],
+		[292, "press", &"move_left"],
+		[305, "release", &"move_up"],
+		[330, "release", &"move_left"],
+		[340, "aim", Vector2(600, 180)],
+		[380, "aim", Vector2(380, 300)],
+	],
+}
+
+const TOOLS := {
+	"start": Vector2(732, 317),
+	"ticks": 340,
+	"events": [
+		[0, "aim", Vector2(760, 200)],
+		[20, "press", &"move_up"],
+		[30, "press", &"attach_rope"],
+		[32, "release", &"attach_rope"],
+		[34, "release", &"move_up"],
+		[50, "press", &"move_right"],
+		[85, "release", &"move_right"],
+		[85, "press", &"move_left"],
+		[120, "release", &"move_left"],
+		[120, "press", &"move_right"],
+		[150, "aim", Vector2(912, 100)],
+		[158, "press", &"jump_off_rope"],
+		[160, "release", &"jump_off_rope"],
+		[172, "shoot", Vector2(912, 100)],
+		[200, "release", &"grapple"],
+		[226, "release", &"move_right"],
+		[290, "aim", Vector2(700, 260)],
+	],
+}
+
+const ABILITIES := {
+	"start": Vector2(56, 232),
+	"abilities": "dash, glide, slam",
+	"ticks": 330,
+	"events": [
+		[0, "aim", Vector2(300, 150)],
+		[10, "press", &"move_right"],
+		[40, "press", &"dash"],
+		[41, "release", &"dash"],
+		[75, "press", &"move_up"],
+		[170, "release", &"move_up"],
+		[170, "press", &"slam"],
+		[171, "release", &"slam"],
+		[230, "release", &"move_right"],
+	],
+}
+
+const ALL := {"ground": GROUND, "tools": TOOLS, "abilities": ABILITIES}

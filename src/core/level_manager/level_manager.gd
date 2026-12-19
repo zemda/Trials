@@ -13,6 +13,8 @@ const DEBRIS := &"debris"
 
 @export var player_start_point: Marker2D
 @export var respawn_height: float = 2000
+## how long the player rig's limp body lies there before the level resets
+@export var respawn_delay: float = 0.5
 @export_flags("Dash", "Glide", "Slam") var abilities: int = 0
 
 var _player: Player
@@ -137,6 +139,8 @@ func _recreate_nodes() -> void:
 	if _is_recreating_nodes:
 		return
 	_is_recreating_nodes = true
+	if respawn_delay > 0.0 and GameOptions.rig_enabled():
+		await get_tree().create_timer(respawn_delay, true, true).timeout
 	GameManager.show_loading_screen(false)
 	create_tween().tween_callback(_respawn)
 

@@ -68,7 +68,8 @@ func test_death_burst_and_light_shake() -> void:
 
 
 func test_dust_after_a_respawn_is_sized_by_the_respawn_drop_alone() -> void:
-	await load_level(LEVEL)
+	var level := await load_level(LEVEL)
+	level.respawn_delay = 0.0
 	var fx := player().get_node("PlayerEffects") as PlayerEffects
 	player().global_position += Vector2(0, -400)
 	await physics_frames(30)

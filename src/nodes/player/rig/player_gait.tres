@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/rig/gait_settings.gd" id="1_gait"]
+
+[resource]
+script = ExtResource("1_gait")
+reach = 11.0
+stance = PackedFloat32Array(0, 0)
+stride_walk = 14.0
+stride_run = 40.0
+contact_walk = 0.6
+contact_run = 0.22
+settle_tolerance = 2.1
+step_height_walk = 1.0
+step_height_run = 2.1
+probe_depth = 14.0
+land_spread = 2.1

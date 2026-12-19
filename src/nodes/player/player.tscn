@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_glide.svg" id="27_glide"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_slam.svg" id="28_slam"]
 [ext_resource type="PackedScene" path="res://ui/ability_hud/AbilityHud.tscn" id="29_hud"]
+[ext_resource type="PackedScene" path="res://nodes/player/rig/player_rig.tscn" id="31_rig"]
 [ext_resource type="AudioStream" uid="uid://c816wcjs7ipo2" path="res://assets/effects_sounds/player/jump_brackeysgamesitch.wav" id="13_j4qgx"]
 [ext_resource type="Script" path="res://nodes/player/player_effects.gd" uid="uid://dvpwuwegtpgh" id="99_fx"]
 [ext_resource type="AudioStream" uid="uid://cd2b00yud1quq" path="res://assets/effects_sounds/player/hurt_brackeysgamesitch.wav" id="14_2xyxk"]
@@ -249,6 +250,8 @@ script = ExtResource("99_fx")
 
 [node name="AbilityVisuals" type="Node2D" parent="."]
 script = ExtResource("26_visuals")
+
+[node name="Rig" parent="." instance=ExtResource("31_rig")]
 
 [node name="AbilityHud" parent="." instance=ExtResource("29_hud")]
 

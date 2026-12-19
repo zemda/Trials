@@ -113,6 +113,15 @@ text = "Best-run ghost"
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 
+[node name="RigLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Animated player"
+
+[node name="RigButton" type="CheckButton" parent="VBoxContainer/TabContainer/Video/Video"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
 [node name="ShakeLabel" type="Label" parent="VBoxContainer/TabContainer/Video/Video"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
