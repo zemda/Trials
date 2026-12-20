@@ -19,6 +19,9 @@ var _knockback_tween: Tween
 var abilities: PlayerAbilities:
 	get:
 		return $Abilities
+var recall: RecallTrail:
+	get:
+		return $RecallTrail
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var fsm: FSM = $FSM
@@ -51,6 +54,8 @@ func _physics_process(delta: float) -> void:
 
 func teleport(to: Vector2) -> void:
 	global_position = to
+	if is_node_ready():
+		recall.clear()
 	# through the server since a hidden player skips the reset, the camera pans on its own
 	RenderingServer.canvas_item_reset_physics_interpolation(get_canvas_item())
 	for child in get_children():

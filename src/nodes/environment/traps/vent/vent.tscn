@@ -1,3 +1,49 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://nodes/environment/traps/vent/vent.gd" id="1_script"]
+[ext_resource type="Script" path="res://nodes/environment/traps/vent/vent_column.gd" id="2_column"]
+[ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="3_hazard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/vent_grate.svg" id="4_grate"]
+[ext_resource type="Script" path="res://nodes/environment/traps/trap_fsm.gd" id="5_fsm"]
+[ext_resource type="Script" path="res://nodes/environment/traps/vent/states/vent_idle.gd" id="6_idle"]
+[ext_resource type="Script" path="res://nodes/environment/traps/vent/states/vent_warn.gd" id="7_warn"]
+[ext_resource type="Script" path="res://nodes/environment/traps/vent/states/vent_erupt.gd" id="8_erupt"]
+[ext_resource type="Script" path="res://nodes/environment/traps/vent/states/vent_cool.gd" id="9_cool"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="10_dress"]
+
 [node name="Vent" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("5_fsm")
+default_state_path = NodePath("state_idle")
+
+[node name="state_idle" type="Node" parent="FSM"]
+script = ExtResource("6_idle")
+
+[node name="state_warn" type="Node" parent="FSM"]
+script = ExtResource("7_warn")
+
+[node name="state_erupt" type="Node" parent="FSM"]
+script = ExtResource("8_erupt")
+
+[node name="state_cool" type="Node" parent="FSM"]
+script = ExtResource("9_cool")
+
+[node name="Column" type="Node2D" parent="."]
+script = ExtResource("2_column")
+
+[node name="Scald" parent="." instance=ExtResource("3_hazard")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scald"]
+
+[node name="Art" type="Node2D" parent="."]
+
+[node name="Grate" type="TextureRect" parent="Art"]
+texture = ExtResource("4_grate")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="KitDress" type="Node" parent="."]
+script = ExtResource("10_dress")
+key = &"vent"

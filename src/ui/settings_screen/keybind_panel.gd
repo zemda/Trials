@@ -1,8 +1,7 @@
 class_name KeybindPanel
 extends SettingsPanel
 
-const NAME_WIDTH := 78
-const COLUMNS := 2
+const NAME_WIDTH := 110
 const FIXED_NAMES := {
 	"move_left": "Move left",
 	"move_right": "Move right",
@@ -107,15 +106,11 @@ func _cancel_change() -> void:
 func _rebuild_rows() -> void:
 	for child in _columns.get_children():
 		child.queue_free()
-	var actions := action_names().keys()
-	var per_column := ceili(float(actions.size()) / COLUMNS)
-	for c in COLUMNS:
-		var column := VBoxContainer.new()
-		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		column.add_theme_constant_override("separation", 2)
-		for action: String in actions.slice(c * per_column, (c + 1) * per_column):
-			column.add_child(_make_row(action))
-		_columns.add_child(column)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 1)
+	for action: String in action_names():
+		column.add_child(_make_row(action))
+	_columns.add_child(column)
 
 
 func _make_row(action: String) -> HBoxContainer:
@@ -130,7 +125,6 @@ func _make_row(action: String) -> HBoxContainer:
 
 	var bindings := HBoxContainer.new()
 	bindings.add_theme_constant_override("separation", 4)
-	bindings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var events := InputMap.action_get_events(action)
 	if events.is_empty():
 		var none := Label.new()

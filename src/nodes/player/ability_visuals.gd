@@ -8,6 +8,8 @@ const DOT: Texture2D = preload("res://dot.png")
 const AFTERIMAGE_EVERY := 2
 const AFTERIMAGE_FADE := 0.2
 const AFTERIMAGE_TINT := Color(0.45, 0.9, 1.0, 0.6)
+const RECALL_TINT := Color(0.7, 0.62, 1.0)
+const BLINK_LIFT := Vector2(0.0, -14.0)
 const WINDUP_SQUASH := Vector2(1.15, 0.85)
 const DIVE_STRETCH := Vector2(0.85, 1.15)
 const TRAIL_OFFSET := 12.0
@@ -70,6 +72,12 @@ func shockwave(feet: Vector2) -> void:
 		tween.chain().tween_callback(wave.queue_free)
 	_burst(feet, Color(1.0, 0.75, 0.3), 12)
 	_shake(3.0, 0.2)
+
+
+func recall_blink(from: Vector2, to: Vector2) -> void:
+	_burst(from + BLINK_LIFT, RECALL_TINT, 10)
+	_burst(to + BLINK_LIFT, RECALL_TINT, 14)
+	_shake(1.5, 0.1)
 
 
 func bounce(feet: Vector2) -> void:

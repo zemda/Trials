@@ -8,6 +8,7 @@ signal dash_charge_changed(charged: bool)
 const DASH: StringName = &"dash"
 const GLIDE: StringName = &"glide"
 const SLAM: StringName = &"slam"
+const RECALL: StringName = &"recall"
 
 var _flags: int = 0
 var _dash_charged: bool = true
@@ -23,6 +24,7 @@ var _jump_locked: bool = false
 func _ready() -> void:
 	AbilityInputs.register()
 	_player.player_death.connect(_reset)
+	_player.recall.charge_changed.connect(changed.emit.unbind(1))
 
 
 func _physics_process(delta: float) -> void:
@@ -61,6 +63,8 @@ func has(id: StringName) -> bool:
 
 
 func is_charged(id: StringName) -> bool:
+	if id == RECALL:
+		return _player.recall.charged
 	return id != DASH or _dash_charged
 
 
@@ -77,6 +81,8 @@ func pressed_state(states: Dictionary) -> int:
 		return states.DASH
 	if wants_slam():
 		return states.SLAM_WINDUP
+	if wants_recall():
+		return states.RECALL
 	return states.NONE
 
 
@@ -94,6 +100,10 @@ func use_dash() -> void:
 func refill_dash() -> void:
 	if has(DASH):
 		_set_dash_charged(true)
+
+
+func wants_recall() -> bool:
+	return has(RECALL) and _player.recall.wants()
 
 
 func wants_slam() -> bool:

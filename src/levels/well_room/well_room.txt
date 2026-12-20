@@ -1,0 +1,26 @@
+; test room for gravity wells, not in the level catalog
+name: Well Room
+origin: 0,0
+abilities: dash, glide
+
+map:
+########################################
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#                 Y        Y           #
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#                                      #
+#S                                    F#
+########################################
+
+objects:
+@27,8 radius=64.0 strength=900.0

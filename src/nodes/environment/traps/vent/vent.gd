@@ -1,0 +1,132 @@
+class_name Vent
+extends Trap
+
+enum Stage { IDLE, WARN, ERUPT, COOL }
+
+const TILE: float = 16.0
+const LIP: float = 4.0
+const COOL_TICKS: int = 14
+const PLUME_RISE: float = 70.0
+
+## column width in tiles
+@export_range(1, 6) var width: int = 2
+## column height in tiles above the grate
+@export_range(2, 30) var height: int = 8
+@export_range(1.0, 20.0) var period: float = 3.0
+@export_range(0.0, 1.0) var phase: float = 0.0
+@export_range(0.1, 2.0) var warn_time: float = 0.4
+@export_range(0.2, 6.0) var erupt_time: float = 1.2
+## tiles at the bottom of the column that scald
+@export_range(0, 6) var scald_tiles: int = 2
+## upward acceleration inside the column, px/s2
+@export var lift: float = 3500.0
+
+var art: Node2D
+var _column: VentColumn
+var _hiss: CPUParticles2D
+var _plume: CPUParticles2D
+
+var state: Stage:
+	get:
+		return _state().state_index as Stage
+
+
+func _setup() -> void:
+	art = $Art
+	_column = $Column
+	_column.lift = lift
+	var half := width * TILE * 0.5
+	_column.size = Vector2(width * TILE, height * TILE)
+	_column.position = Vector2(0.0, -LIP - height * TILE * 0.5)
+	var strip: TextureRect = $Art/Grate
+	strip.texture = $KitDress.texture(strip.texture)
+	strip.position = Vector2(-half, -LIP)
+	strip.size = Vector2(width * TILE, LIP)
+	var scald := RectangleShape2D.new()
+	scald.size = Vector2(width * TILE, scald_tiles * TILE)
+	$Scald/CollisionShape2D.shape = scald
+	$Scald/CollisionShape2D.position = Vector2(0.0, -LIP - scald.size.y * 0.5)
+	var extents := Vector2(half * 0.8, 1.0)
+	_hiss = _make_dust(5, 0.7, Vector2(14.0, 40.0), Vector2.UP, 25.0, Color(0.62, 0.6, 0.6, 0.7), extents)
+	_plume = _make_dust(28, 0.9, Vector2(90.0, 260.0), Vector2.UP, 8.0, Color(0.78, 0.74, 0.72, 0.8), extents)
+	for particles in [_hiss, _plume]:
+		particles.one_shot = false
+		particles.explosiveness = 0.0
+		particles.position = Vector2(0.0, -LIP)
+		add_child(particles)
+	_hiss.damping_min = 0.0
+	_hiss.damping_max = 10.0
+	_plume.damping_min = 20.0
+	_plume.damping_max = 60.0
+	_plume.gravity = Vector2.ZERO
+	_hiss.gravity = Vector2(0.0, -10.0)
+
+
+func period_ticks() -> int:
+	return maxi(1, roundi(period * Engine.physics_ticks_per_second))
+
+
+func warn_ticks() -> int:
+	return clampi(roundi(warn_time * Engine.physics_ticks_per_second), 1, period_ticks() - 2)
+
+
+func erupt_ticks() -> int:
+	return clampi(roundi(erupt_time * Engine.physics_ticks_per_second), 1, period_ticks() - warn_ticks() - 1)
+
+
+func stage() -> int:
+	var total := period_ticks()
+	var at := (_tick + roundi(phase * total)) % total
+	var erupts := warn_ticks()
+	var cools := erupts + erupt_ticks()
+	if at < erupts:
+		return Stage.WARN
+	if at < cools:
+		return Stage.ERUPT
+	if at < cools + COOL_TICKS:
+		return Stage.COOL
+	return Stage.IDLE
+
+
+func _is_lethal() -> bool:
+	return _state().is_lethal()
+
+
+func _reset_state() -> void:
+	_column.blowing = false
+	super()
+
+
+func _on_deactivated() -> void:
+	reset()
+
+
+func _step() -> void:
+	super()
+	_column.blowing = state == Stage.ERUPT
+
+
+func _apply_pose() -> void:
+	if art == null:
+		return
+	art.position = Vector2.ZERO
+	_state().pose()
+	_hiss.emitting = state == Stage.WARN
+	_plume.emitting = state == Stage.ERUPT
+	queue_redraw()
+
+
+func _draw() -> void:
+	if fsm == null or fsm.current_state == null or state not in [Stage.ERUPT, Stage.COOL]:
+		return
+	var half := width * TILE * 0.5
+	var fade := 1.0 if state == Stage.ERUPT else 0.4
+	var top := -LIP - height * TILE
+	var scald := -LIP - scald_tiles * TILE
+	draw_rect(Rect2(-half, top, width * TILE, height * TILE), Color(0.8, 0.76, 0.74, 0.06 * fade))
+	draw_rect(Rect2(-half, scald, width * TILE, scald_tiles * TILE), Color(0.95, 0.35, 0.12, 0.28 * fade))
+	for i in width * 2:
+		var x := -half + (i + 0.5) * TILE * 0.5
+		var offset := fmod(float(_tick) * 4.0 + i * 37.0, 90.0)
+		var y := -LIP - offset
+		draw_line(Vector2(x, y), Vector2(x, maxf(top, y - 26.0)), Color(0.85, 0.8, 0.78, 0.22 * fade), 1.0)

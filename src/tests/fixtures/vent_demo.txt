@@ -1,0 +1,36 @@
+; Vents test room: a vent beside a ledge to glide into, a staircase of three vents on offset beats and a shelf to the exit.
+name: Vent Demo
+origin: 0,0
+respawn_height: 600
+abilities: glide, dash
+
+map:
+######################################################################
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                   ##########                                       #
+#                                                                    #
+#                                                                    #
+#                                             ######                 #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                                    #
+#                                                           F        #
+#                                                     ################
+#  S    C     V                   V   V   V                          #
+######################################################################
+######################################################################
+objects:
+@14,21 height=9 period=2.5 phase=0.32
+@34,21 height=7 period=3.0 phase=0.0
+@38,21 height=7 period=3.0 phase=0.33
+@42,21 height=7 period=3.0 phase=0.66

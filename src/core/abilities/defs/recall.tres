@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/abilities/ability_def.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_recall.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_recall_empty.svg" id="3"]
 
 [sub_resource type="InputEventKey" id="e1"]
 physical_keycode = 88
@@ -11,6 +12,7 @@ script = ExtResource("1")
 id = &"recall"
 title = "Recall"
 icon = ExtResource("2")
+spent_icon = ExtResource("3")
 action = &"recall"
 default_events = [SubResource("e1")]
 hint = "press %s to snap back one second"

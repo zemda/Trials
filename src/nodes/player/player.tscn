@@ -18,6 +18,9 @@
 [ext_resource type="Script" path="res://nodes/player/states/state_slam_windup.gd" id="23_windup"]
 [ext_resource type="Script" path="res://nodes/player/states/state_slam.gd" id="24_slam"]
 [ext_resource type="Script" path="res://nodes/player/states/state_slam_land.gd" id="25_land"]
+[ext_resource type="Script" path="res://nodes/player/states/state_recall.gd" id="26_recall"]
+[ext_resource type="Script" path="res://nodes/player/recall/recall_trail.gd" id="27_trail"]
+[ext_resource type="Script" path="res://nodes/player/recall/recall_ghost.gd" id="28_ghost"]
 [ext_resource type="Script" path="res://nodes/player/ability_visuals.gd" id="26_visuals"]
 [ext_resource type="Script" path="res://nodes/player/prop_pusher.gd" id="30_props"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_glide.svg" id="27_glide"]
@@ -221,6 +224,9 @@ script = ExtResource("24_slam")
 [node name="state_slam_land" type="Node" parent="FSM"]
 script = ExtResource("25_land")
 
+[node name="state_recall" type="Node" parent="FSM"]
+script = ExtResource("26_recall")
+
 [node name="GrapplingHook" parent="." instance=ExtResource("10_wpntg")]
 position = Vector2(0, -13)
 
@@ -250,6 +256,12 @@ script = ExtResource("99_fx")
 
 [node name="AbilityVisuals" type="Node2D" parent="."]
 script = ExtResource("26_visuals")
+
+[node name="RecallTrail" type="Node" parent="."]
+script = ExtResource("27_trail")
+
+[node name="RecallGhost" type="Node2D" parent="RecallTrail"]
+script = ExtResource("28_ghost")
 
 [node name="Rig" parent="." node_paths=PackedStringArray("player_sprite") instance=ExtResource("31_rig")]
 player_sprite = NodePath("../AnimatedSprite2D")
