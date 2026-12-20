@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b3vcpb634wl1n" path="res://nodes/projectile/projectile.gd" id="1_4sn70"]
 [ext_resource type="Texture2D" uid="uid://d132mdlvfpbfl" path="res://dot.png" id="2_uqi28"]
 [ext_resource type="AudioStream" uid="uid://dcf6l27v1iou1" path="res://assets/effects_sounds/laserShoot.wav" id="3_uqi28"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4sn70"]
 radius = 1.70104
@@ -22,3 +23,6 @@ shape = SubResource("CircleShape2D_4sn70")
 stream = ExtResource("3_uqi28")
 autoplay = true
 bus = &"SFX"
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

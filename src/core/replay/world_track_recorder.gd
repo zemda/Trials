@@ -1,18 +1,11 @@
 class_name WorldTrackRecorder
 extends RefCounted
 
-enum Kind { GENERIC, SWITCH_BARRIER, PHASE_BLOCK, RAIL_SAW, STALACTITE }
-
 
 class Entry:
 	extends RefCounted
 	var path: String
-	var node: Node2D
-	var kind: Kind = Kind.GENERIC
-	var part: CanvasItem
-	var flip_sprite: Sprite2D
-	var flip_anim: AnimatedSprite2D
-	var flip_rig: Node2D
+	var source: ReplayTrack
 	var pose: ReplayPose
 	var pose_values: PackedInt32Array = PackedInt32Array()
 	var positions: PackedVector2Array = PackedVector2Array()
@@ -34,18 +27,17 @@ func setup(level: Node) -> void:
 	_entries.clear()
 	_sample_count = 0
 	_textures = TextureTable.new()
-	var seen: Dictionary = {}
-	_collect(level, level, seen)
+	_collect(level)
 
 
 func sample() -> void:
 	for entry in _entries:
-		var node := entry.node
-		if not is_instance_valid(node) or node.is_queued_for_deletion() or not node.is_inside_tree():
-			var rebound := _level.get_node_or_null(entry.path) as Node2D if is_instance_valid(_level) else null
-			if rebound != null and not rebound.is_queued_for_deletion() and rebound.is_inside_tree():
+		var source := entry.source
+		if not is_instance_valid(source) or source.is_queued_for_deletion() or not source.is_inside_tree():
+			var rebound := _find_source(entry.path)
+			if rebound != null:
 				_bind_entry(entry, rebound)
-				node = rebound
+				source = rebound
 			else:
 				entry.last_flags &= ~WorldTrack.FLAG_VISIBLE
 				entry.positions.append(entry.last_pos)
@@ -53,9 +45,9 @@ func sample() -> void:
 				entry.flags.append(entry.last_flags)
 				_hold_pose(entry)
 				continue
-		var pos := _read_pos(entry, node)
-		var rot := _read_rot(entry, node)
-		var fl := (WorldTrack.FLAG_VISIBLE if _read_visible(entry, node) else 0) | (WorldTrack.FLAG_FLIP if _read_flip(entry, node) else 0)
+		var pos := source.read_pos()
+		var rot := source.read_rot()
+		var fl := (WorldTrack.FLAG_VISIBLE if source.read_visible() else 0) | (WorldTrack.FLAG_FLIP if source.read_flip() else 0)
 		entry.last_pos = pos
 		entry.last_rot = rot
 		entry.last_flags = fl
@@ -129,120 +121,40 @@ func _changed_channels(entry: Entry) -> int:
 	return ch
 
 
-func _collect(level: Node, node: Node, seen: Dictionary) -> void:
-	if node != level:
-		if node is Player or node.is_in_group("Player") or node is Rope or node is GuidePlayback or node is GhostPlayback:
-			return
-		var part := _compound_part(node)
-		if part != null:
-			_add_entry(level, part, seen)
-			return
-		if node is Node2D and _is_dynamic(node):
-			_add_entry(level, node as Node2D, seen)
-	for child in node.get_children():
-		_collect(level, child, seen)
+func _collect(level: Node) -> void:
+	var tracks: Array[ReplayTrack] = []
+	for node in level.get_tree().get_nodes_in_group(ReplayTrack.GROUP):
+		if node is ReplayTrack and level.is_ancestor_of(node):
+			tracks.append(node as ReplayTrack)
+	tracks.sort_custom(func(a: ReplayTrack, b: ReplayTrack) -> bool: return b.is_greater_than(a))
+	var seen: Dictionary = {}
+	for source in tracks:
+		_add_entry(level, source, seen)
 
 
-func _compound_part(node: Node) -> Node2D:
-	if node is MovingPlatform:
-		return node.get_node_or_null("base") as Node2D
-	if node is RailHook:
-		return node.get_node_or_null("Carriage") as Node2D
-	if node is Pendulum:
-		return node.get_node_or_null("Ball") as Node2D
-	if node is RailSaw:
-		return node.get_node_or_null("Blade") as Node2D
-	if node is Crusher or node is Stalactite:
-		return node.get_node_or_null("Body") as Node2D
-	return null
+func _find_source(path: String) -> ReplayTrack:
+	if not is_instance_valid(_level):
+		return null
+	var node := _level.get_node_or_null(path)
+	if node == null or node.is_queued_for_deletion() or not node.is_inside_tree():
+		return null
+	return ReplayTrack.find(node)
 
 
-func _is_dynamic(node: Node) -> bool:
-	return (
-		node.is_in_group("storable")
-		or node.is_in_group("Enemies")
-		or node.is_in_group("enemies")
-		or node is Enemy
-		or node is HookCrate
-		or node is Plank
-		or node is SwitchBarrier
-		or node is PhaseBlock
-		or node is Tide
-		or node is Projectile
-	)
-
-
-func _add_entry(level: Node, node: Node2D, seen: Dictionary) -> void:
-	var id := node.get_instance_id()
-	if seen.has(id) or node.is_queued_for_deletion():
+func _add_entry(level: Node, source: ReplayTrack, seen: Dictionary) -> void:
+	var node := source.target()
+	if node == null or seen.has(node.get_instance_id()) or node.is_queued_for_deletion():
 		return
 	var path := String(level.get_path_to(node))
 	if path.contains("@"):
 		return
-	seen[id] = true
+	seen[node.get_instance_id()] = true
 	var entry := Entry.new()
 	entry.path = path
-	_bind_entry(entry, node)
+	_bind_entry(entry, source)
 	_entries.append(entry)
 
 
-func _bind_entry(entry: Entry, node: Node2D) -> void:
-	entry.node = node
-	entry.kind = Kind.GENERIC
-	entry.part = null
-	entry.flip_sprite = null
-	entry.flip_anim = null
-	entry.flip_rig = null
-	entry.pose = ReplayPose.for_node(node)
-	if node is SwitchBarrier:
-		entry.kind = Kind.SWITCH_BARRIER
-	elif node is PhaseBlock:
-		entry.kind = Kind.PHASE_BLOCK
-	elif node.get_parent() is RailSaw:
-		entry.kind = Kind.RAIL_SAW
-		entry.part = node.get_node_or_null("Sprite2D") as CanvasItem
-	elif node.get_parent() is Stalactite:
-		entry.kind = Kind.STALACTITE
-		entry.part = node.get_node_or_null("Sprite2D") as CanvasItem
-	if node is Sprite2D:
-		entry.flip_sprite = node as Sprite2D
-	elif node is AnimatedSprite2D:
-		entry.flip_anim = node as AnimatedSprite2D
-	else:
-		var sprite := node.get_node_or_null("Sprite2D")
-		if sprite is Sprite2D:
-			entry.flip_sprite = sprite as Sprite2D
-		elif sprite is AnimatedSprite2D:
-			entry.flip_anim = sprite as AnimatedSprite2D
-		else:
-			entry.flip_rig = node.get_node_or_null("Rig") as Node2D
-
-
-static func _read_pos(entry: Entry, node: Node2D) -> Vector2:
-	if entry.kind == Kind.SWITCH_BARRIER:
-		return Vector2((node as SwitchBarrier).length_px(), 0.0)
-	return node.global_position
-
-
-static func _read_rot(entry: Entry, node: Node2D) -> float:
-	if entry.kind == Kind.RAIL_SAW and is_instance_valid(entry.part):
-		return (entry.part as Node2D).rotation
-	return node.global_rotation
-
-
-static func _read_visible(entry: Entry, node: Node2D) -> bool:
-	if entry.kind == Kind.PHASE_BLOCK:
-		return (node as PhaseBlock).is_solid()
-	if entry.kind == Kind.STALACTITE and is_instance_valid(entry.part):
-		return entry.part.visible
-	return node.visible
-
-
-static func _read_flip(entry: Entry, node: Node2D) -> bool:
-	if entry.flip_sprite != null:
-		return entry.flip_sprite.flip_h
-	if entry.flip_anim != null:
-		return entry.flip_anim.flip_h
-	if entry.flip_rig != null:
-		return entry.flip_rig.scale.x < 0.0
-	return node.scale.x < 0.0
+func _bind_entry(entry: Entry, source: ReplayTrack) -> void:
+	entry.source = source
+	entry.pose = source.make_pose()

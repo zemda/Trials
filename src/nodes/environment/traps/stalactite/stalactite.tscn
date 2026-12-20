@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://nodes/environment/traps/stalactite/states/stalactite_broken.gd" id="7_broken"]
 [ext_resource type="Script" path="res://nodes/environment/traps/stalactite/states/stalactite_growing.gd" id="8_growing"]
 [ext_resource type="Script" path="res://nodes/environment/traps/trap_fsm.gd" id="9_fsm"]
+[ext_resource type="Script" path="res://nodes/environment/traps/stalactite/stalactite_replay_track.gd" id="replay_track_script"]
 
 [node name="Stalactite" type="Node2D"]
 script = ExtResource("1_script")
@@ -43,3 +44,7 @@ centered = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Body/HazardArea"]
 polygon = PackedVector2Array(-5, 2, 5, 2, 0, 29)
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")
+part = NodePath("../Body")

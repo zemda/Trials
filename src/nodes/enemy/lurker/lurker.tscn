@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://du1ap7cx13uke" path="res://nodes/enemy/lurker/lurker_states/lurker_returning_to_ceiling.gd" id="9_1ag4h"]
 [ext_resource type="Script" uid="uid://cyn5ci3sxdmjc" path="res://nodes/enemy/enemy_base_states/enemy_base_wander.gd" id="11_sweu0"]
 [ext_resource type="Script" path="res://nodes/enemy/components/player_vision.gd" id="vision"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u88lk"]
 atlas = ExtResource("3_2c6nf")
@@ -159,3 +160,6 @@ collision_mask = 2
 
 [node name="WallDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -1)
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

@@ -18,7 +18,7 @@ var _session: RunSession
 func _ready() -> void:
 	_session = GameManager.session
 	_subtitle.text = _subtitle_text()
-	_summary.show_session(_session)
+	_summary.show_session(_session, GameManager.total_time())
 	_menu.reward = _vignette.chest
 	_menu.play_again_pressed.connect(GameManager.restart_game)
 	_menu.main_menu_pressed.connect(GameManager.go_to_main_menu)

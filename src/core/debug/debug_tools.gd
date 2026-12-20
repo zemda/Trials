@@ -8,8 +8,18 @@ static func enabled() -> bool:
 	return OS.is_debug_build()
 
 
+var _fly := FlyMode.new()
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(_fly)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key.pressed and not key.echo and key.physical_keycode == KEY_Z:
+		_fly.toggle()
 
 
 func _process(_delta: float) -> void:

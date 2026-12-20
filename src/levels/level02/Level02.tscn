@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/spring/Spring.tscn" id="19_lp2sp"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/ram/Ram.tscn" id="20_lp2rm"]
 [ext_resource type="Resource" path="res://levels/background/themes/sky_dusk.tres" id="bg_sky_dusk"]
+[ext_resource type="Resource" path="res://levels/background/themes/shaft_cave.tres" id="bg_shaft_cave"]
 
 [sub_resource type="Curve2D" id="Curve2D_bbonq"]
 _data = {
@@ -74,6 +75,8 @@ offset_top = -2675.0
 offset_right = 5584.0
 offset_bottom = 607.0
 map_theme = ExtResource("bg_sky_dusk")
+zone_theme = ExtResource("bg_shaft_cave")
+zone_rect = Rect2(4078, -2600, 1000, 2800)
 backdrop_height = -100.0
 
 [node name="DebugUi" parent="." instance=ExtResource("2_8pjc3")]

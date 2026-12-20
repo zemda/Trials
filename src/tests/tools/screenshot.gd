@@ -24,7 +24,7 @@ class Shooter extends Node:
 		DirAccess.make_dir_recursive_absolute(out_dir)
 		GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(args[0])))
 		await SceneChanger.scene_loaded
-		await _frames(40)
+		await _frames(240)
 
 		var level := get_tree().current_scene
 		var debug_ui := level.get_node_or_null("DebugUi")
@@ -35,20 +35,22 @@ class Shooter extends Node:
 			await _report_render_time()
 			await _save(out_dir.path_join("shot_0.png"))
 		else:
-			var camera := Camera2D.new()
-			camera.zoom = get_viewport().get_camera_2d().zoom
-			level.add_child(camera)
-			camera.make_current()
+			var camera := get_viewport().get_camera_2d()
+			camera.top_level = true
+			camera.position_smoothing_enabled = false
+			camera.limit_left = -10000000
+			camera.limit_top = -10000000
+			camera.limit_right = 10000000
+			camera.limit_bottom = 10000000
 			for i in shots.size():
 				var parts := shots[i].split(",")
 				camera.global_position = Vector2(float(parts[0]), float(parts[1]))
-				camera.reset_smoothing()
 				camera.reset_physics_interpolation()
 				if parts.size() > 2:
 					var sky := level.get_node_or_null("Background")
 					if sky != null:
 						sky.get_script().set("_sky_clock", float(parts[2]))
-				await _frames(4)
+				await _frames(8)
 				await _report_render_time()
 				await _save(out_dir.path_join("shot_%d.png" % i))
 		get_tree().quit()
@@ -71,7 +73,7 @@ class Shooter extends Node:
 			await get_tree().process_frame
 
 	func _save(path: String) -> void:
-		await RenderingServer.frame_post_draw
+		RenderingServer.force_draw()
 		var image := get_viewport().get_texture().get_image()
 		image.save_png(path)
 		print("SHOT ", path, " ", image.get_size())

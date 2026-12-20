@@ -19,7 +19,7 @@ func update_stats() -> void:
 	for i in range(levels_grid.get_child_count()):
 		levels_grid.get_child(i).queue_free()
 	
-	best_run_label.text = "Best Run Time: " + format_time(GameManager.get_best_run_time())
+	best_run_label.text = "Total Time: " + GameManager.total_time().describe()
 	
 	var times := GameManager.get_all_level_times()
 	for key in times:

@@ -134,6 +134,10 @@ func is_moving() -> bool:
 	return _len != 0 and _len != _max
 
 
+func across_px() -> int:
+	return _across
+
+
 func length_px() -> float:
 	return _len * 16.0 / maxi(1, step_ticks)
 

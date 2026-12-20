@@ -9,24 +9,32 @@ class Result:
 	var flip_sprite: Sprite2D
 	var flip_anim: AnimatedSprite2D
 	var base_scale_x: float = 1.0
-	var barrier_body: Sprite2D
-	var barrier_lip: Sprite2D
+
+	func place(pos: Vector2, rot: float, flip: bool, flipping: bool) -> void:
+		root.visible = true
+		root.global_position = pos
+		if rot_target != null:
+			if is_instance_valid(rot_target):
+				rot_target.rotation = rot
+		else:
+			root.global_rotation = rot
+		if not flipping:
+			return
+		if flip_sprite != null:
+			flip_sprite.flip_h = flip
+		elif flip_anim != null:
+			flip_anim.flip_h = flip
+		elif base_scale_x > 0.0:
+			root.scale.x = -base_scale_x if flip else base_scale_x
 
 
-static func build(real: Node2D, track_name: String, rot_src: Node = null) -> Result:
+static func build(real: Node2D, track_name: String, flip_src: Node, rot_src: Node) -> Result:
 	var res := Result.new()
 	var copy := new_root(track_name)
 	res.root = copy
-	if real is SwitchBarrier:
-		_build_barrier(real as SwitchBarrier, res)
-		return res
-	if real is PhaseBlock:
-		_build_phase_block(real as PhaseBlock, res)
-		return res
 	var world_scale := real.global_transform.get_scale()
 	copy.scale = world_scale
 	res.base_scale_x = absf(world_scale.x)
-	var flip_src := _find_flip_source(real)
 	_clone_tree(real, true, Transform2D.IDENTITY, flip_src, rot_src, res)
 	if copy.get_child_count() == 0:
 		copy.free()
@@ -41,60 +49,6 @@ static func new_root(track_name: String) -> Node2D:
 	root.visible = false
 	root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	return root
-
-
-static func _build_barrier(barrier: SwitchBarrier, res: Result) -> void:
-	res.root.global_position = barrier.global_position
-	res.root.global_rotation = barrier.global_rotation
-	res.root.scale = barrier.global_transform.get_scale()
-	var body := Sprite2D.new()
-	body.centered = false
-	body.region_enabled = true
-	body.texture = SwitchBarrier.BRIDGE_TILE if barrier.extends_when_on else SwitchBarrier.GATE_TILE
-	body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	res.root.add_child(body)
-	res.barrier_body = body
-	if not barrier.extends_when_on:
-		var lip := Sprite2D.new()
-		lip.centered = false
-		lip.region_enabled = true
-		lip.texture = SwitchBarrier.LIP_H if barrier.direction % 2 == 0 else SwitchBarrier.LIP_V
-		lip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-		lip.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		res.root.add_child(lip)
-		res.barrier_lip = lip
-
-
-static func _build_phase_block(block: PhaseBlock, res: Result) -> void:
-	var size := Vector2(block.cells) * PhaseBlock.TILE
-	var art := NinePatchRect.new()
-	art.position = -size / 2.0
-	art.size = size
-	art.patch_margin_left = PhaseBlock.PATCH
-	art.patch_margin_right = PhaseBlock.PATCH
-	art.patch_margin_top = PhaseBlock.PATCH
-	art.patch_margin_bottom = PhaseBlock.PATCH
-	art.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
-	art.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	var variant: String = PhaseBlock.GROUP_KEYS[block.group]
-	if block.group == 1 and block.cells.y > block.cells.x:
-		variant += "_v"
-	art.texture = load(PhaseBlock.ART % ["solid", variant])
-	res.root.add_child(art)
-	res.root.scale = block.global_transform.get_scale()
-
-
-static func _find_flip_source(node: Node2D) -> Node:
-	if node is Sprite2D or node is AnimatedSprite2D:
-		return node
-	var sprite := node.get_node_or_null("Sprite2D")
-	if sprite is Sprite2D or sprite is AnimatedSprite2D:
-		return sprite
-	return null
 
 
 static func _clone_tree(

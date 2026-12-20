@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bp3o14rvrtls8" path="res://assets/sprites/world/hook_point/hook_point_lock.svg" id="3_lock"]
 [ext_resource type="Script" path="res://nodes/environment/shared/aim_lock_reticle.gd" id="4_reticle"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
 size = Vector2(32, 32)
@@ -52,3 +53,6 @@ flip_v = true
 script = ExtResource("kitdress_script")
 key = &"crate"
 targets = [NodePath("../Sprite")]
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://fsxe3pnrpvr5" path="res://levels/level_tile_map.tscn" id="1_0d1ld"]
 [ext_resource type="Script" uid="uid://cn8y6ao0fv3g4" path="res://nodes/environment/world/destructible_platform/destructible_platform.gd" id="1_r06hi"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r06hi"]
 size = Vector2(16, 14)
@@ -17,3 +18,6 @@ shape = SubResource("RectangleShape2D_r06hi")
 
 [node name="base" parent="." groups=["Wrappable"] instance=ExtResource("1_0d1ld")]
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0)
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

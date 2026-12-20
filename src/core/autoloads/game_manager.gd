@@ -178,6 +178,9 @@ func save_level_time() -> bool:
 		return false
 	GameAnalytics.track_level_time(current_level, level_time, true)
 	LeaderboardManager.submit_level_time.call_deferred(current_level, level_time)
+	var total := total_time()
+	if total.is_complete():
+		LeaderboardManager.submit_total_time.call_deferred(total.time)
 	return true
 
 
@@ -187,6 +190,10 @@ func get_best_time_for_level(level: String) -> float:
 
 func get_best_run_time() -> float:
 	return _best_times.run()
+
+
+func total_time() -> TotalTime:
+	return TotalTime.of_bests(get_best_time_for_level)
 
 
 func get_all_level_times() -> Dictionary[String, float]:

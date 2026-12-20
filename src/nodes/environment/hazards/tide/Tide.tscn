@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/states/tide_resetting.gd" id="s_resetting"]
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/states/tide_delay.gd" id="s_delay"]
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/states/tide_rising.gd" id="s_rising"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tide"]
 shader = ExtResource("2")
@@ -68,3 +69,6 @@ script = ExtResource("s_delay")
 
 [node name="state_rising" type="Node" parent="FSM"]
 script = ExtResource("s_rising")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

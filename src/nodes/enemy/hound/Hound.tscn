@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/hound_thigh_front.svg" id="20_thigh_front"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/hound/hound_shin.svg" id="21_shin"]
 [ext_resource type="Script" path="res://nodes/enemy/hound/hound_late_step.gd" id="22_late"]
+[ext_resource type="Script" path="res://core/replay/pose/rig_replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 7.0
@@ -183,3 +184,7 @@ script = ExtResource("11_recover")
 
 [node name="LateStep" type="Node" parent="."]
 script = ExtResource("22_late")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")
+rig = NodePath("../Rig")

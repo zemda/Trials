@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cylrsjjmkseqc" path="res://assets/sprites/enemy/Skeleton2/run/Skeleton_run.png" id="12_4nk4a"]
 [ext_resource type="Script" uid="uid://bg6ks6vg5kck1" path="res://core/fsm/fsm.gd" id="13_aes56"]
 [ext_resource type="Script" uid="uid://bf86tos2iger6" path="res://nodes/enemy/test_for_pf/tester_states/tester_idle.gd" id="13_xhikd"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_853h1"]
 atlas = ExtResource("7_deek6")
@@ -148,3 +149,6 @@ collision_mask = 2
 
 [node name="WallDetection" type="RayCast2D" parent="."]
 position = Vector2(0, -25)
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

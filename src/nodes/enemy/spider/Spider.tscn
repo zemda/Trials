@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_lost.gd" id="11_lost"]
 [ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_rear.gd" id="12_rear"]
 [ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_swing.gd" id="13_swing"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/spider_replay_track.gd" id="replay_track_script"]
 
 [node name="Spider" type="Node2D" groups=["storable"]]
 script = ExtResource("1_spider")
@@ -55,3 +56,6 @@ script = ExtResource("12_rear")
 
 [node name="state_swing" type="Node" parent="FSM"]
 script = ExtResource("13_swing")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

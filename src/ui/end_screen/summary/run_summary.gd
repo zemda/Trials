@@ -16,6 +16,7 @@ const TIGHT_ROW_GAP := -4
 
 @onready var _total: Label = %Total
 @onready var _run_best: Label = %RunBest
+@onready var _sum_of_bests: Label = %SumOfBests
 @onready var _rows: VBoxContainer = %Rows
 @onready var _footer: Control = %Footer
 @onready var _deaths: Label = %Deaths
@@ -24,7 +25,7 @@ const TIGHT_ROW_GAP := -4
 var _total_time := 0.0
 
 
-func show_session(session: RunSession) -> void:
+func show_session(session: RunSession, total: TotalTime) -> void:
 	var record := session.record
 	_total_time = record.run_time
 	for result in record.levels:
@@ -35,6 +36,7 @@ func show_session(session: RunSession) -> void:
 		_rows.add_theme_constant_override("separation", TIGHT_ROW_GAP)
 	_run_best.visible = session.mode == RunSession.Mode.FULL_RUN
 	_run_best.text = _run_best_text(session)
+	_sum_of_bests.text = "total " + total.describe()
 	_deaths.text = "deaths %d" % record.deaths()
 	_note.text = _note_text(session)
 	_note.visible = _note.text != ""

@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_recover.gd" id="6_recover"]
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_return.gd" id="7_return"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="8_fsm"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 5.0
@@ -55,3 +56,6 @@ script = ExtResource("6_recover")
 
 [node name="state_return" type="Node" parent="FSM"]
 script = ExtResource("7_return")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")

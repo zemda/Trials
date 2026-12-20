@@ -63,6 +63,9 @@ func _check_dressed(path: String, quality: int) -> void:
 	var pieces := depth.get_node("ForegroundSet").find_children("*", "ForegroundFade", true, false).size()
 	metric("%s_foreground_pieces_quality_%d" % [name, quality], pieces)
 	check(pieces > 0, "%s has a foreground at quality %d" % [name, quality])
+	for layer in depth.get_node("ForegroundSet").find_children("*", "PropLayer", true, false):
+		if (layer as PropLayer).rules.any(func(rule: PropRule) -> bool: return rule is SurfaceRule):
+			check(is_equal_approx((layer as PropLayer).depth_scale, 1.0), "%s: %s sits on tiles, so it has no parallax" % [name, layer.name])
 	await _free(level)
 
 

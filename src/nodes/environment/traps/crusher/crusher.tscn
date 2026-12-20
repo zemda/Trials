@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_rest.gd" id="9_rest"]
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_return.gd" id="10_return"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [node name="Crusher" type="Node2D"]
 script = ExtResource("1_script")
@@ -62,3 +63,7 @@ stretch_mode = 1
 [node name="KitDress" type="Node" parent="."]
 script = ExtResource("kitdress_script")
 key = &"crusher_shell"
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")
+part = NodePath("../Body")

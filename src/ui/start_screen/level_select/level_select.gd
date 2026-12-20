@@ -6,6 +6,7 @@ signal back_pressed
 const LOCKED_TEXT := "locked"
 
 @onready var _levels: GridContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/LevelsGrid
+@onready var _total: Label = $PanelContainer/MarginContainer/VBoxContainer/TotalLabel
 @onready var _back_button: FocusMarkedButton = $PanelContainer/MarginContainer/VBoxContainer/BackButton
 
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 
 func open() -> void:
 	var first_open := _fill()
+	_total.text = "Total " + GameManager.total_time().describe()
 	visible = true
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.2)

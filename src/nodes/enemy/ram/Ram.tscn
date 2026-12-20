@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/glow.svg" id="19_glow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/stun_star.svg" id="20_star"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_blinker.svg" id="21_blinker"]
+[ext_resource type="Script" path="res://core/replay/pose/rig_replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(34, 40)
@@ -172,3 +173,7 @@ script = ExtResource("11_wake")
 
 [node name="state_dead" type="Node" parent="FSM"]
 script = ExtResource("12_dead")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")
+rig = NodePath("../Rig")

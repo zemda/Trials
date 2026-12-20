@@ -37,6 +37,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	add_child(PhaseBlockReplayTrack.new())
 	var size := Vector2(cells) * TILE
 	var shape := CollisionShape2D.new()
 	var rectangle := RectangleShape2D.new()

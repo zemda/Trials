@@ -4,9 +4,6 @@
 [ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="2_plane"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="3_shaft"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="4_lamp"]
-[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="5_fade"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/chain_fg.svg" id="6_chain"]
-[ext_resource type="Script" path="res://levels/depth/props/hanger.gd" id="7_hanger"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="98_fg"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
@@ -24,23 +21,5 @@ position = Vector2(700, 740)
 
 [node name="LampStart" parent="Light" instance=ExtResource("4_lamp")]
 position = Vector2(220, 800)
-
-[node name="Foreground" type="Node2D" parent="."]
-z_index = 30
-script = ExtResource("2_plane")
-depth_scale = 1.25
-
-[node name="ChainHall" type="Node2D" parent="Foreground"]
-position = Vector2(480, 786)
-script = ExtResource("5_fade")
-area = Rect2(-8, 0, 16, 40)
-
-[node name="Hanger" type="Node2D" parent="Foreground/ChainHall"]
-script = ExtResource("7_hanger")
-segment = ExtResource("6_chain")
-min_segments = 2
-max_segments = 2
-sway = 0.03
-push_strength = 0.0
 
 [node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]

@@ -1,6 +1,7 @@
 extends Node
 
 const GAME_COMPLETION_LEADERBOARD = "game_completion_time"
+const TOTAL_LEADERBOARD = "total_sum_of_bests"
 
 signal leaderboard_updated(leaderboard_name)
 ## fires before talo is asked, so offline runs show what would be sent
@@ -43,6 +44,12 @@ func submit_level_time(level_path: String, time_seconds: float) -> void:
 	await _submit(level.board, time_seconds)
 
 
+func submit_total_time(time_seconds: float) -> void:
+	if not GameManager.session.is_ranked():
+		return
+	await _submit(TOTAL_LEADERBOARD, time_seconds)
+
+
 func submit_game_time(time_seconds: float) -> void:
 	if not GameManager.session.ranks_run_time():
 		return
@@ -58,7 +65,10 @@ func _submit(leaderboard_name: String, time_seconds: float) -> void:
 
 
 func get_all_leaderboards() -> Array:
-	var leaderboards := [{"name": "Game Completion Times", "id": GAME_COMPLETION_LEADERBOARD}]
+	var leaderboards := [
+		{"name": "Total Time", "id": TOTAL_LEADERBOARD},
+		{"name": "Game Completion Times", "id": GAME_COMPLETION_LEADERBOARD},
+	]
 	for level in LevelCatalog.levels:
 		leaderboards.append({"name": level.title, "id": level.board})
 	return leaderboards

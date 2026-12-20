@@ -4,16 +4,6 @@ extends RefCounted
 const POS_SCALE: float = 8.0
 
 
-static func for_node(real: Node2D) -> ReplayPose:
-	if real is Spider:
-		return SpiderReplayPose.new(real as Spider)
-	if real is Enemy:
-		var rig := real.get_node_or_null("Rig") as Node2D
-		if rig != null:
-			return RigReplayPose.new(rig)
-	return null
-
-
 func stride() -> int:
 	return 0
 

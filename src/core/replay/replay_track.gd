@@ -1,0 +1,77 @@
+class_name ReplayTrack
+extends Node
+
+const GROUP := &"replay_track"
+const HIDE_POS_SQ: float = 4.0
+const HIDE_ROT: float = deg_to_rad(1.0)
+
+## part of the object that moves, the parent when empty
+@export var part: NodePath
+
+var _flip_source: Node
+var _flip_resolved: bool = false
+
+
+static func find(target: Node) -> ReplayTrack:
+	for node in target.get_tree().get_nodes_in_group(GROUP):
+		if node is ReplayTrack and (node as ReplayTrack).target() == target:
+			return node as ReplayTrack
+	return null
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
+
+
+func target() -> Node2D:
+	return (get_node_or_null(part) if not part.is_empty() else get_parent()) as Node2D
+
+
+func make_pose() -> ReplayPose:
+	return null
+
+
+func read_pos() -> Vector2:
+	return target().global_position
+
+
+func read_rot() -> float:
+	return target().global_rotation
+
+
+func read_visible() -> bool:
+	return target().visible
+
+
+func read_flip() -> bool:
+	var source := flip_source()
+	if source is Sprite2D:
+		return (source as Sprite2D).flip_h
+	if source is AnimatedSprite2D:
+		return (source as AnimatedSprite2D).flip_h
+	var rig := target().get_node_or_null("Rig") as Node2D
+	if rig != null:
+		return rig.scale.x < 0.0
+	return target().scale.x < 0.0
+
+
+func flip_source() -> Node:
+	if not _flip_resolved:
+		_flip_resolved = true
+		var node := target()
+		var sprite: Node = node if node is Sprite2D or node is AnimatedSprite2D else node.get_node_or_null("Sprite2D")
+		if sprite is Sprite2D or sprite is AnimatedSprite2D:
+			_flip_source = sprite
+	return _flip_source
+
+
+func build_copy(copy_name: String) -> GhostVisualCopy.Result:
+	return GhostVisualCopy.build(target(), copy_name, flip_source(), rot_source())
+
+
+func rot_source() -> Node:
+	return null
+
+
+func ghost_hidden(pos: Vector2, rot: float) -> bool:
+	return read_visible() and pos.distance_squared_to(read_pos()) <= HIDE_POS_SQ and absf(angle_difference(rot, read_rot())) <= HIDE_ROT

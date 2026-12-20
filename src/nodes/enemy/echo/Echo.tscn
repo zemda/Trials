@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/echo/echo.gd" id="1_echo"]
 [ext_resource type="Shader" path="res://assets/shaders/echo.gdshader" id="2_shader"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/echo/echo_line.svg" id="3_line"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 31)
@@ -44,3 +45,6 @@ z_index = 1
 material = SubResource("ShaderMaterial_sprite")
 position = Vector2(0, -18)
 scale = Vector2(2.1, 2.1)
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track_script")
