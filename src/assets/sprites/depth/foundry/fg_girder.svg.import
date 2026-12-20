@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dny0h64m13vn5"
-path="res://.godot/imported/fg_branch.svg-cc88a902b5decba320d16a86f2b30f92.ctex"
+uid="uid://w2os24wt0fqk"
+path="res://.godot/imported/fg_girder.svg-ea9820c7070c9fc0ec96810204719d92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/outdoor/fg_branch.svg"
-dest_files=["res://.godot/imported/fg_branch.svg-cc88a902b5decba320d16a86f2b30f92.ctex"]
+source_file="res://assets/sprites/depth/foundry/fg_girder.svg"
+dest_files=["res://.godot/imported/fg_girder.svg-ea9820c7070c9fc0ec96810204719d92.ctex"]
 
 [params]
 

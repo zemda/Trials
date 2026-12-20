@@ -5,6 +5,7 @@
 
 [node name="SkyCloudLow" type="Node2D"]
 script = ExtResource("1_f")
+clears_ground = false
 area = Rect2(-210, -50, 420, 100)
 faded_alpha = 0.3
 

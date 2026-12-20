@@ -104,7 +104,9 @@ func test_foreground_fades_over_hazards_and_hooks() -> void:
 	var watch := ForegroundWatch.new()
 	watch.level = level
 	level.add_child(watch)
-	for piece in [over_hazard, over_hook, clear, over_tiles]:
+	var under_tiles := ForegroundFade.new()
+	under_tiles.position = Vector2(504, 32)
+	for piece in [over_hazard, over_hook, clear, over_tiles, under_tiles]:
 		piece.watch = watch
 		level.add_child(piece)
 	get_tree().root.add_child(level)
@@ -113,7 +115,41 @@ func test_foreground_fades_over_hazards_and_hooks() -> void:
 	check(over_hook.is_covered(), "a piece over a hook point fades")
 	check(over_tiles.is_covered(), "a piece over solid tiles fades")
 	check(not clear.is_covered(), "a piece over nothing stays solid")
+	check(not under_tiles.is_covered(), "a piece hanging from a tile stays solid")
 	await _free(level)
+
+
+func test_wide_pieces_stay_inside_their_surface() -> void:
+	var ground := TileMapLayer.new()
+	ground.tile_set = TileSet.new()
+	ground.tile_set.tile_size = Vector2i(16, 16)
+	var source := TileSetAtlasSource.new()
+	source.texture = PlaceholderTexture2D.new()
+	source.texture_region_size = Vector2i(16, 16)
+	source.create_tile(Vector2i.ZERO)
+	ground.tile_set.add_source(source, 0)
+	for x in 30:
+		ground.set_cell(Vector2i(x, 5), 0, Vector2i.ZERO)
+		ground.set_cell(Vector2i(x, 14), 0, Vector2i.ZERO)
+	get_tree().root.add_child(ground)
+	var context := DepthContext.new()
+	context.ground = ground
+	context.grid = SolidGrid.from_layer(ground, 4)
+	var rule := SurfaceRule.new()
+	rule.scene = preload("res://levels/depth/foreground/foundry_pipe.tscn")
+	rule.half_span = 5
+	var layer := PropLayer.new()
+	layer.rules = [rule]
+	get_tree().root.add_child(layer)
+	await layer.build(context)
+	var pieces := layer.find_children("*", "ForegroundFade", true, false)
+	check(pieces.size() == 2, "a 30 cell ceiling holds two 11 cell pieces (%d)" % pieces.size())
+	for piece: ForegroundFade in pieces:
+		var covered := piece.global_transform * piece.area
+		check(covered.position.x >= 0.0 and covered.end.x <= 480.0, "piece at %d stays under the ceiling" % int(piece.position.x))
+	for node: Node in [layer, ground]:
+		node.queue_free()
+	await physics_frames(2)
 
 
 func test_two_layers_can_share_one_prop_rule() -> void:
@@ -127,6 +163,7 @@ func test_two_layers_can_share_one_prop_rule() -> void:
 	ground.tile_set.add_source(source, 0)
 	for x in 12:
 		ground.set_cell(Vector2i(x, 5), 0, Vector2i.ZERO)
+		ground.set_cell(Vector2i(x, 14), 0, Vector2i.ZERO)
 	get_tree().root.add_child(ground)
 	var context := DepthContext.new()
 	context.ground = ground

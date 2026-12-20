@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/shared/master_chain/mount/chain_mount.gd" id="1_mount"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chain/chain_rod.svg" id="2_rod"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chain/chain_bracket.svg" id="3_bracket"]
+
+[node name="ChainMount" type="Node2D"]
+show_behind_parent = true
+script = ExtResource("1_mount")
+
+[node name="Rod" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_rod")
+centered = false
+offset = Vector2(-1.5, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 3, 8)
+
+[node name="Bracket" type="Sprite2D" parent="."]
+texture = ExtResource("3_bracket")
+centered = false
+offset = Vector2(-5.5, 0)

@@ -21,7 +21,7 @@ var _player: Node2D
 
 
 func _ready() -> void:
-	var origin: Vector2 = (get_parent() as Node2D).position if get_parent() is ForegroundFade else position
+	var origin: Vector2 = (get_parent() as Node2D).position + position if get_parent() is ForegroundFade else position
 	var pick := hash(Vector2i(origin.round()))
 	var count := min_segments + pick % (max_segments - min_segments + 1)
 	_phase = float(pick % 628) / 100.0

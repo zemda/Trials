@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bka861vxagua" path="res://nodes/environment/shared/master_chain/segments/Hook.tscn" id="4_44lvq"]
 [ext_resource type="Resource" uid="uid://bdakrqa2u5c88" path="res://resources/segment/SeesawSegmentData.tres" id="5_6yqpb"]
 [ext_resource type="Resource" uid="uid://npc7j5663xqh" path="res://resources/segment/HookData.tres" id="6_bewpd"]
+[ext_resource type="PackedScene" path="res://nodes/environment/shared/master_chain/mount/ChainMount.tscn" id="chain_mount"]
 
 [node name="Seesaw" type="Node2D"]
 script = ExtResource("1_52tbp")
@@ -14,3 +15,5 @@ segment_scene = ExtResource("3_ir7ux")
 hook = ExtResource("4_44lvq")
 segment_settings_resource = ExtResource("5_6yqpb")
 hook_settings_resource = ExtResource("6_bewpd")
+
+[node name="Mount" parent="." instance=ExtResource("chain_mount")]

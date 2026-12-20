@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_3vofe"]
 radius = 19.0263
 
-[node name="TeleportArea" type="Area2D"]
+[node name="TeleportArea" type="Area2D" groups=["teleport"]]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_0l5dm")

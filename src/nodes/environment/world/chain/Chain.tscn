@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://wvuosnkhutxu" path="res://resources/segment/ChainSegmentData.tres" id="4_o45bv"]
 [ext_resource type="Resource" uid="uid://b6ne2jhwy3tox" path="res://resources/segment/SolidHookData.tres" id="5_02eeb"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="PackedScene" path="res://nodes/environment/shared/master_chain/mount/ChainMount.tscn" id="chain_mount"]
 
 [node name="Chain" type="Node2D"]
 z_index = 2
@@ -18,3 +19,5 @@ hook_settings_resource = ExtResource("5_02eeb")
 [node name="KitDress" type="Node" parent="."]
 script = ExtResource("kitdress_script")
 key = &"chain_link"
+
+[node name="Mount" parent="." instance=ExtResource("chain_mount")]

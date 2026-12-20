@@ -1,5 +1,5 @@
 class_name ViewEdgeLayer
-extends DepthPlane
+extends DepthLayer
 
 ## Scene repeated along one edge of the view.
 @export var piece_scene: PackedScene
@@ -31,6 +31,12 @@ func _ready() -> void:
 		_pieces.append(piece)
 		_spots.append(period * (i + rng.randf()) / count)
 		_lanes.append(rng.randf_range(band.x, band.y))
+
+
+func build(context: DepthContext) -> void:
+	for piece in _pieces:
+		if piece is ForegroundFade:
+			piece.watch = context.watch
 
 
 func _process(delta: float) -> void:

@@ -2,70 +2,59 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="2_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_beam.tscn" id="fg_beam"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_edge.tscn" id="fg_edge"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_lip.tscn" id="fg_lip"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_chain.tscn" id="fg_hang"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_stalactite.tscn" id="fg_spike"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_pillar.tscn" id="fg_big"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_stalactite.tscn" id="cave_stalactite"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_edge.tscn" id="cave_rock_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_lip.tscn" id="cave_rock_lip"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_pillar.tscn" id="cave_pillar"]
 
-[sub_resource type="Resource" id="FrontBeams"]
+[sub_resource type="Resource" id="Stalactites"]
 script = ExtResource("2_surface")
-scene = ExtResource("fg_beam")
-chance = 0.04
-salt = 11
-clearance = 4
-
-[sub_resource type="Resource" id="FrontEdges"]
-script = ExtResource("2_surface")
-scene = ExtResource("fg_edge")
-chance = 0.04
-salt = 12
-clearance = 4
-
-[sub_resource type="Resource" id="FrontSpikes"]
-script = ExtResource("2_surface")
-scene = ExtResource("fg_spike")
-chance = 0.05
+scene = ExtResource("cave_stalactite")
+chance = 0.5
 salt = 15
-clearance = 4
+clearance = 6
+min_thickness = 2
+half_span = 3
 
-[sub_resource type="Resource" id="FrontLips"]
+[sub_resource type="Resource" id="Overhangs"]
 script = ExtResource("2_surface")
-scene = ExtResource("fg_lip")
-chance = 0.18
+scene = ExtResource("cave_rock_edge")
+chance = 0.3
+salt = 12
+clearance = 8
+min_thickness = 3
+half_span = 4
+
+[sub_resource type="Resource" id="Lips"]
+script = ExtResource("2_surface")
+scene = ExtResource("cave_rock_lip")
+chance = 0.3
 salt = 13
 side = 1
-clearance = 2
+clearance = 6
+min_thickness = 2
+half_span = 5
 
-[sub_resource type="Resource" id="FrontBig"]
+[sub_resource type="Resource" id="Pillars"]
 script = ExtResource("2_surface")
-scene = ExtResource("fg_big")
-chance = 0.012
+scene = ExtResource("cave_pillar")
+chance = 0.2
 salt = 16
 side = 1
-clearance = 6
-
-[sub_resource type="Resource" id="FrontHangers"]
-script = ExtResource("2_surface")
-scene = ExtResource("fg_hang")
-chance = 0.05
-salt = 14
-clearance = 4
-
+clearance = 15
+min_thickness = 3
+half_span = 2
 
 [node name="CaveForeground" type="Node2D"]
 
 [node name="Front" type="Node2D" parent="."]
 z_index = 30
 script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("FrontBeams"), SubResource("FrontEdges"), SubResource("FrontSpikes"), SubResource("FrontLips"), SubResource("FrontBig")])
+rules = Array[Resource]([SubResource("Stalactites"), SubResource("Overhangs"), SubResource("Lips"), SubResource("Pillars")])
 
-[node name="FrontHanging" type="Node2D" parent="." groups=["depth_full"]]
+[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30
-script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("FrontHangers")])
 
-[node name="Motes" parent="FrontHanging" instance=ExtResource("fg_motes")]
+[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
 color = Color(0.7, 0.75, 0.9, 0.22)

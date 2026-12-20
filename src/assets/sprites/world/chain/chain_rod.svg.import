@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5numarwutt2n"
-path="res://.godot/imported/chain_fg.svg-ada7265222e8730ae6be9d6c4f531191.ctex"
+uid="uid://dje7hlylclku8"
+path="res://.godot/imported/chain_rod.svg-df8302e0218e524fdc03dce64915b546.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/chain_fg.svg"
-dest_files=["res://.godot/imported/chain_fg.svg-ada7265222e8730ae6be9d6c4f531191.ctex"]
+source_file="res://assets/sprites/world/chain/chain_rod.svg"
+dest_files=["res://.godot/imported/chain_rod.svg-df8302e0218e524fdc03dce64915b546.ctex"]
 
 [params]
 

@@ -5,6 +5,7 @@ extends DepthLayer
 
 var pacer: FramePacer
 var _context: DepthContext
+var _claimed := {}
 
 
 func build(context: DepthContext) -> void:
@@ -13,6 +14,15 @@ func build(context: DepthContext) -> void:
 		pacer = FramePacer.new(self)
 		await rule.place(context, self)
 		await get_tree().process_frame
+
+
+## false when another prop of this layer already took one of the spots, otherwise they are taken now
+func claim(spots: Array[Vector3i]) -> bool:
+	if spots.any(func(spot: Vector3i) -> bool: return _claimed.has(spot)):
+		return false
+	for spot in spots:
+		_claimed[spot] = true
+	return true
 
 
 func spawn(scene: PackedScene, at: Vector2) -> Node2D:

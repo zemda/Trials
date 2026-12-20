@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cytfuxwt8qboy"
-path="res://.godot/imported/fg_vine_segment.svg-b9d25cac891f28c25e62d70e0d58ab4e.ctex"
+uid="uid://b6ffes7acubkw"
+path="res://.godot/imported/icon3.svg-338b6e56a1d0c1dc08ca1b6ffc938c56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/outdoor/fg_vine_segment.svg"
-dest_files=["res://.godot/imported/fg_vine_segment.svg-b9d25cac891f28c25e62d70e0d58ab4e.ctex"]
+source_file="res://icon3.svg"
+dest_files=["res://.godot/imported/icon3.svg-338b6e56a1d0c1dc08ca1b6ffc938c56.ctex"]
 
 [params]
 

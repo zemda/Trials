@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbgx8atu3ci5"
-path="res://.godot/imported/fg_beam.svg-673c7c99c66018f56cea69f0d34013fc.ctex"
+uid="uid://dnvi8qwfwb6dw"
+path="res://.godot/imported/fg_chain_hook.svg-e6f13bd1462426614c5b77d956069e41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/fg_beam.svg"
-dest_files=["res://.godot/imported/fg_beam.svg-673c7c99c66018f56cea69f0d34013fc.ctex"]
+source_file="res://assets/sprites/depth/foundry/fg_chain_hook.svg"
+dest_files=["res://.godot/imported/fg_chain_hook.svg-e6f13bd1462426614c5b77d956069e41.ctex"]
 
 [params]
 

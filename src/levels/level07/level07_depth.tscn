@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="14_plane"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="15_shaft"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="16_lamp"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="98_fg"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/foundry_foreground.tscn" id="98_fg"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 

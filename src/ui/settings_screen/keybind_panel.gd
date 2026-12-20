@@ -1,18 +1,18 @@
 class_name KeybindPanel
 extends SettingsPanel
 
-const NAME_WIDTH := 120
-const KEY_WIDTH := 80
+const NAME_WIDTH := 78
+const COLUMNS := 2
 const FIXED_NAMES := {
-	"move_left": "Move Left",
-	"move_right": "Move Right",
-	"move_down": "Move Down (e.g., used in wall jumping)",
+	"move_left": "Move left",
+	"move_right": "Move right",
+	"move_down": "Move down",
 	"move_up": "Jump",
 	"grapple": "Grapple",
-	"attach_rope": "Attach to rope",
-	"jump_off_rope": "Jump off rope",
-	"climb_rope_up": "Climb up rope",
-	"climb_rope_down": "Climb down rope",
+	"attach_rope": "Grab rope",
+	"jump_off_rope": "Leave rope",
+	"climb_rope_up": "Rope up",
+	"climb_rope_down": "Rope down",
 	"restart_checkpoint": "Back to checkpoint",
 }
 
@@ -22,7 +22,7 @@ var _button_to_change: Button = null
 var _binding_index_to_change := -1
 var _original_button_text := ""
 
-@onready var _rows: VBoxContainer = $Controls2/KeybindContainer
+@onready var _columns: HBoxContainer = $Controls2/KeybindContainer
 
 
 static func action_names() -> Dictionary:
@@ -105,31 +105,36 @@ func _cancel_change() -> void:
 
 
 func _rebuild_rows() -> void:
-	for child in _rows.get_children():
+	for child in _columns.get_children():
 		child.queue_free()
-	for action: String in action_names():
-		_rows.add_child(_make_row(action))
+	var actions := action_names().keys()
+	var per_column := ceili(float(actions.size()) / COLUMNS)
+	for c in COLUMNS:
+		var column := VBoxContainer.new()
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.add_theme_constant_override("separation", 2)
+		for action: String in actions.slice(c * per_column, (c + 1) * per_column):
+			column.add_child(_make_row(action))
+		_columns.add_child(column)
 
 
 func _make_row(action: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 6)
 
 	var action_label := Label.new()
 	action_label.text = action_names()[action]
 	action_label.custom_minimum_size = Vector2(NAME_WIDTH, 0)
-	action_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	action_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	action_label.clip_text = true
 	row.add_child(action_label)
 
-	var bindings := VBoxContainer.new()
-	bindings.add_theme_constant_override("separation", 2)
+	var bindings := HBoxContainer.new()
+	bindings.add_theme_constant_override("separation", 4)
+	bindings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var events := InputMap.action_get_events(action)
 	if events.is_empty():
 		var none := Label.new()
-		none.text = "No binding set"
-		none.custom_minimum_size = Vector2(KEY_WIDTH, 0)
+		none.text = "-"
 		bindings.add_child(none)
 	for i in events.size():
 		bindings.add_child(_make_binding(action, events[i], i))
@@ -138,7 +143,6 @@ func _make_row(action: String) -> HBoxContainer:
 	var add_button := Button.new()
 	add_button.text = "+"
 	add_button.tooltip_text = "Add another binding"
-	add_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	add_button.pressed.connect(_on_add_pressed.bind(action))
 	row.add_child(add_button)
 	return row
@@ -146,10 +150,9 @@ func _make_row(action: String) -> HBoxContainer:
 
 func _make_binding(action: String, event: InputEvent, index: int) -> HBoxContainer:
 	var box := HBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
+	box.add_theme_constant_override("separation", 1)
 
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(KEY_WIDTH, 0)
 	button.text = InputBinding.label(event)
 	button.toggle_mode = true
 	button.pressed.connect(_on_binding_pressed.bind(action, button, index))
