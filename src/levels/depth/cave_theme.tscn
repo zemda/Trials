@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_edge.tscn" id="fg_edge"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_lip.tscn" id="fg_lip"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_chain.tscn" id="fg_hang"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_stalactite.tscn" id="fg_spike"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_pillar.tscn" id="fg_big"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
 
 [sub_resource type="Resource" id="Girders"]
@@ -51,10 +53,11 @@ salt = 3
 outdoors = false
 clearance = 3
 
+
 [sub_resource type="Resource" id="FrontBeams"]
 script = ExtResource("9_surface")
 scene = ExtResource("fg_beam")
-chance = 0.03
+chance = 0.04
 salt = 11
 outdoors = false
 clearance = 4
@@ -62,24 +65,41 @@ clearance = 4
 [sub_resource type="Resource" id="FrontEdges"]
 script = ExtResource("9_surface")
 scene = ExtResource("fg_edge")
-chance = 0.02
+chance = 0.04
 salt = 12
+outdoors = false
+clearance = 4
+
+[sub_resource type="Resource" id="FrontSpikes"]
+script = ExtResource("9_surface")
+scene = ExtResource("fg_spike")
+chance = 0.05
+salt = 15
 outdoors = false
 clearance = 4
 
 [sub_resource type="Resource" id="FrontLips"]
 script = ExtResource("9_surface")
 scene = ExtResource("fg_lip")
-chance = 0.05
+chance = 0.18
 salt = 13
 outdoors = false
 side = 1
 clearance = 2
 
+[sub_resource type="Resource" id="FrontBig"]
+script = ExtResource("9_surface")
+scene = ExtResource("fg_big")
+chance = 0.012
+salt = 16
+outdoors = false
+side = 1
+clearance = 6
+
 [sub_resource type="Resource" id="FrontHangers"]
 script = ExtResource("9_surface")
 scene = ExtResource("fg_hang")
-chance = 0.04
+chance = 0.05
 salt = 14
 outdoors = false
 clearance = 4
@@ -120,7 +140,7 @@ rules = Array[Resource]([SubResource("Drips")])
 z_index = 30
 script = ExtResource("7_props")
 depth_scale = 1.25
-rules = Array[Resource]([SubResource("FrontBeams"), SubResource("FrontEdges"), SubResource("FrontLips")])
+rules = Array[Resource]([SubResource("FrontBeams"), SubResource("FrontEdges"), SubResource("FrontSpikes"), SubResource("FrontLips"), SubResource("FrontBig")])
 
 [node name="FrontHanging" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30

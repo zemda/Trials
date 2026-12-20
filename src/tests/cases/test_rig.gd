@@ -94,6 +94,40 @@ func test_dash_afterimages_use_rig_snapshots_when_enabled() -> void:
 	await clear()
 
 
+func test_running_feet_take_turns_plant_and_fly() -> void:
+	await arena(0)
+	var rig: PlayerRig = player().get_node("Rig")
+	var feet := rig.body.legs.stepper.feet
+	press("move_right")
+	await physics_frames(Engine.physics_ticks_per_second / 3)
+	var was := [feet[0].planted, feet[1].planted]
+	var at := [feet[0].position, feet[1].position]
+	var flying := 0
+	var slid := 0.0
+	var touchdowns := 0
+	var last := -1
+	var alternate := true
+	for tick in Engine.physics_ticks_per_second:
+		await get_tree().physics_frame
+		if not feet[0].planted and not feet[1].planted:
+			flying += 1
+		for i in 2:
+			if feet[i].planted and was[i]:
+				slid = maxf(slid, feet[i].position.distance_to(at[i]))
+			elif feet[i].planted:
+				touchdowns += 1
+				alternate = alternate and i != last
+				last = i
+			was[i] = feet[i].planted
+			at[i] = feet[i].position
+	release("move_right")
+	check(touchdowns >= 6 and touchdowns <= 10, "a running step rate (%d steps/s)" % touchdowns)
+	check(alternate, "the feet take turns")
+	check(flying > 0, "both feet leave the ground between steps at a run")
+	check(slid < 0.01, "a planted foot does not slide (%.2f px)" % slid)
+	await clear()
+
+
 func test_feet_stay_below_torso_on_fast_landing() -> void:
 	var Painter := preload("res://nodes/player/rig/rig_painter.gd")
 	var Pose := preload("res://nodes/player/rig/rig_pose.gd")

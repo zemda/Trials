@@ -67,9 +67,8 @@ func _check_dressed(path: String, quality: int) -> void:
 
 func test_foreground_fades_over_hazards_and_hooks() -> void:
 	var level := Node2D.new()
-	level.add_to_group(ForegroundFade.LEVEL_GROUP)
 	var hazard := StaticBody2D.new()
-	hazard.collision_layer = ForegroundFade.HAZARD_LAYER
+	hazard.collision_layer = ForegroundWatch.HAZARD_LAYER
 	hazard.position = Vector2(100, 20)
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
@@ -85,7 +84,11 @@ func test_foreground_fades_over_hazards_and_hooks() -> void:
 	over_hook.position = Vector2(300, 0)
 	var clear := ForegroundFade.new()
 	clear.position = Vector2(200, 0)
+	var watch := ForegroundWatch.new()
+	watch.level = level
+	level.add_child(watch)
 	for piece in [over_hazard, over_hook, clear]:
+		piece.watch = watch
 		level.add_child(piece)
 	get_tree().root.add_child(level)
 	await physics_frames(2)

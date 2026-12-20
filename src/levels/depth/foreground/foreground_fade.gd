@@ -1,14 +1,7 @@
 class_name ForegroundFade
 extends Node2D
 
-const HAZARD_LAYER := 1 << 2
-const WATCHED_GROUPS: Array[StringName] = [&"Player", &"Enemies", &"Hookable", &"ride_hook"]
-const LEVEL_GROUP := &"gameplay_level"
 const VIEW_MARGIN := 64.0
-
-static var _level: Node
-static var _watched: Array[Node2D] = []
-static var _hazards: Array[CollisionObject2D] = []
 
 ## What this piece covers, in its own space.
 @export var area := Rect2(-16.0, 0.0, 32.0, 64.0)
@@ -16,20 +9,12 @@ static var _hazards: Array[CollisionObject2D] = []
 @export var margin := 14.0
 @export var fade_speed := 8.0
 
+var watch: ForegroundWatch
+
 
 func _ready() -> void:
-	var level := _level_of(self)
-	if level == _level:
-		return
-	_level = level
-	_watched.clear()
-	_hazards.clear()
-	for group in WATCHED_GROUPS:
-		for node in get_tree().get_nodes_in_group(group):
-			_watched.append(node as Node2D)
-	for body in level.find_children("*", "CollisionObject2D", true, false):
-		if (body as CollisionObject2D).collision_layer & HAZARD_LAYER:
-			_hazards.append(body as CollisionObject2D)
+	if watch == null:
+		watch = get_tree().get_first_node_in_group(ForegroundWatch.GROUP) as ForegroundWatch
 
 
 func _process(delta: float) -> void:
@@ -40,27 +25,8 @@ func _process(delta: float) -> void:
 
 
 func is_covered() -> bool:
-	var screen_area := _screen_area()
-	return _watched.any(func(node: Object) -> bool:
-		return is_instance_valid(node) and screen_area.has_point((node as Node2D).global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5)) \
-		or _hazards.any(func(body: Object) -> bool:
-			return is_instance_valid(body) and screen_area.intersects(_shape_bounds(body as CollisionObject2D)))
+	return watch != null and watch.covers(_screen_area())
 
 
 func _screen_area() -> Rect2:
 	return (global_transform * area).grow(margin)
-
-
-static func _level_of(node: Node) -> Node:
-	while node.get_parent() != null and not node.is_in_group(LEVEL_GROUP):
-		node = node.get_parent()
-	return node
-
-
-func _shape_bounds(body: CollisionObject2D) -> Rect2:
-	var bounds := Rect2(body.global_position, Vector2.ZERO)
-	for owner_id in body.get_shape_owners():
-		var shape_transform := body.global_transform * body.shape_owner_get_transform(owner_id)
-		for index in body.shape_owner_get_shape_count(owner_id):
-			bounds = bounds.merge(shape_transform * body.shape_owner_get_shape(owner_id, index).get_rect())
-	return bounds

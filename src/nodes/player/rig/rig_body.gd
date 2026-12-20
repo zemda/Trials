@@ -26,6 +26,7 @@ const HANG_CELLS: Array[Vector2] = [Vector2(6, -11), Vector2(-7, -11)]
 const ARM_SWING_REACH := 8.0
 const ARM_GRIP_REACH := 13.0
 const MAX_DROP := 2.2 * PIXEL
+const MAX_RISE := PIXEL
 const HEAD_LAG := 0.001
 const HEAD_LAG_MAX := PIXEL
 const GROUND_SEARCH := 64.0
@@ -99,8 +100,6 @@ func step(intent: Intent, input: MotionInput, delta: float) -> void:
 	_place()
 	legs.update(intent, hips, input.velocity, _ground_y(), delta)
 	arms.update(intent, shoulders, carried, delta)
-	if legs.touched_down() > 0 and absf(input.velocity.x) > 60.0:
-		_bob.kick(absf(input.velocity.x) * 0.06)
 	_write_pose(intent, input, delta)
 
 
@@ -125,7 +124,7 @@ func _ground_y() -> float:
 
 
 func _place() -> void:
-	var drop := clampf(_bob.value, 0.0, MAX_DROP)
+	var drop := clampf(_bob.value, -MAX_RISE, MAX_DROP)
 	var body := Vector2(_lean.value * 0.35 * facing, drop)
 	var head := Vector2(_lean.value * facing, drop + clampf(_squash.value, 0.0, PIXEL)) + _head.value
 	pose.points[Pose.GRID] = _grid

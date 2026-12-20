@@ -31,11 +31,6 @@ func reset(hips: PackedVector2Array, facing: float) -> void:
 		_free[i].snap(feet[i])
 
 
-## Feet that touched down this tick.
-func touched_down() -> int:
-	return stepper.landed if grounded else 0
-
-
 func update(intent: Intent, hips: PackedVector2Array, velocity: Vector2, ground_y: float, delta: float) -> void:
 	if intent.facing != _facing:
 		_facing = intent.facing
@@ -65,6 +60,6 @@ func update(intent: Intent, hips: PackedVector2Array, velocity: Vector2, ground_
 
 ## Turning round mirrors the hips, so each foot goes to the hip that is now beside it and the legs never cross.
 func _swap() -> void:
-	stepper.feet.reverse()
+	stepper.swap()
 	_free.reverse()
 	feet = PackedVector2Array([feet[1], feet[0]])

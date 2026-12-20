@@ -29,6 +29,9 @@ func _ready() -> void:
 	context.grid = SolidGrid.from_layer(ground, GRID_MARGIN)
 	context.back_scale = back_scale
 	context.quality = quality
+	var watch := ForegroundWatch.new()
+	watch.level = context.level
+	add_child(watch)
 	context.player = get_tree().get_first_node_in_group("Player") as Node2D
 	var background := get_parent().get_node_or_null("Background") as DepthContext.Background
 	if background != null:
