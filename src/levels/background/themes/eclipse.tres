@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/eclipse/sun.svg" id="l_sun"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/eclipse/spires_far.svg" id="l_spires_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/eclipse/ash_far.svg" id="l_ash_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/eclipse/spire_mid.svg" id="l_spire_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/eclipse/ash_near.svg" id="l_ash_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/eclipse/flank_near.svg" id="l_flank_near"]
+[ext_resource type="Resource" path="res://levels/kit/kits/eclipse.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/eclipse.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/eclipse_foreground.tscn" id="foreground_res"]
+
+[sub_resource type="Resource" id="R_sun"]
+script = ExtResource("2_layer")
+texture = ExtResource("l_sun")
+pinned_to_sky = true
+scroll = Vector2(0, 0)
+offset = Vector2(-96, -175)
+repeat = false
+
+[sub_resource type="Resource" id="R_spires_far"]
+script = ExtResource("2_layer")
+texture = ExtResource("l_spires_far")
+scroll = Vector2(0.04, 0.025)
+offset = Vector2(0, -60)
+
+[sub_resource type="Resource" id="R_ash_far"]
+script = ExtResource("2_layer")
+texture = ExtResource("l_ash_far")
+scroll = Vector2(0.07, 0.04)
+offset = Vector2(0, 20)
+drift = 3.0
+
+[sub_resource type="Resource" id="R_spire_mid"]
+script = ExtResource("2_layer")
+texture = ExtResource("l_spire_mid")
+scroll = Vector2(0.11, 0.06)
+offset = Vector2(0, -90)
+
+[sub_resource type="Resource" id="R_ash_near"]
+script = ExtResource("2_layer")
+texture = ExtResource("l_ash_near")
+scroll = Vector2(0.15, 0.08)
+offset = Vector2(0, 50)
+drift = 6.0
+
+[sub_resource type="Resource" id="R_flank_near"]
+script = ExtResource("2_layer")
+texture = ExtResource("l_flank_near")
+scroll = Vector2(0.2, 0.1)
+offset = Vector2(0, 40)
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.17, 0.135, 0.1, 1),
+&"horizon_glow": Color(0.6, 0.45, 0.2, 0.14),
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.97,
+&"shooting_star_chance": 0.0,
+&"star_density": 0.0,
+&"time_scale": 0.2,
+&"zenith_color": Color(0.012, 0.01, 0.008, 1)
+})
+layers = Array[ExtResource("2_layer")]([SubResource("R_sun"), SubResource("R_spires_far"), SubResource("R_ash_far"), SubResource("R_spire_mid"), SubResource("R_ash_near"), SubResource("R_flank_near")])
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

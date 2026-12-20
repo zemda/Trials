@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/blackwater/cloud.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/blackwater/far.svg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/blackwater/mist_far.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/blackwater/mid.svg" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/blackwater/mist_near.svg" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/blackwater/near.svg" id="t5"]
+[ext_resource type="Resource" path="res://levels/kit/kits/blackwater.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/blackwater.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/mire_foreground.tscn" id="foreground_res"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("2_layer")
+texture = ExtResource("t0")
+scroll = Vector2(0.03, 0.02)
+offset = Vector2(0, -200)
+drift = 2.0
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("2_layer")
+texture = ExtResource("t1")
+scroll = Vector2(0.05, 0.03)
+offset = Vector2(0, -144)
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("2_layer")
+texture = ExtResource("t2")
+scroll = Vector2(0.08, 0.04)
+offset = Vector2(0, -44)
+drift = 3.0
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("2_layer")
+texture = ExtResource("t3")
+scroll = Vector2(0.11, 0.055)
+offset = Vector2(0, -144)
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("2_layer")
+texture = ExtResource("t4")
+scroll = Vector2(0.15, 0.075)
+offset = Vector2(0, 16)
+drift = 6.0
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("2_layer")
+texture = ExtResource("t5")
+scroll = Vector2(0.2, 0.1)
+offset = Vector2(0, -204)
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.075, 0.095, 0.085, 1),
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.97,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.0,
+&"star_color": Color(0.8, 0.85, 1, 1),
+&"star_density": 0.0,
+&"time_scale": 0.3,
+&"zenith_color": Color(0.008, 0.012, 0.012, 1)
+})
+layers = Array[ExtResource("2_layer")]([SubResource("L0"), SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5")])
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

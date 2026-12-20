@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_rampart.svg" id="2_pal"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="3_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="4_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/banner.tscn" id="5_banner"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/merlon.tscn" id="6_merlon"]
+
+[sub_resource type="Resource" id="Banners"]
+script = ExtResource("4_surface")
+scene = ExtResource("5_banner")
+chance = 0.35
+salt = 21
+clearance = 4
+half_span = 1
+
+[sub_resource type="Resource" id="Merlons"]
+script = ExtResource("4_surface")
+scene = ExtResource("6_merlon")
+chance = 0.45
+salt = 22
+side = 1
+clearance = 3
+half_span = 2
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("2_pal")
+
+[node name="Structure" parent="." index="1"]
+modulate = Color(1.1, 0.95, 0.95, 1)
+
+[node name="Ruins" type="Node2D" parent="." index="2"]
+z_index = -2
+script = ExtResource("3_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("Banners"), SubResource("Merlons")])

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="2_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="3_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_curtain.tscn" id="4_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_moss.tscn" id="moss"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_reeds.tscn" id="reeds"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_snag.tscn" id="snag"]
+
+[sub_resource type="Resource" id="Moss"]
+script = ExtResource("2_surface")
+scene = ExtResource("moss")
+chance = 0.34
+salt = 12
+clearance = 8
+min_thickness = 3
+half_span = 3
+
+[sub_resource type="Resource" id="Reeds"]
+script = ExtResource("2_surface")
+scene = ExtResource("reeds")
+chance = 0.3
+salt = 13
+side = 1
+clearance = 6
+min_thickness = 3
+half_span = 4
+
+[sub_resource type="Resource" id="Snags"]
+script = ExtResource("2_surface")
+scene = ExtResource("snag")
+chance = 0.12
+salt = 16
+side = 1
+clearance = 15
+min_thickness = 5
+half_span = 2
+
+[node name="MireForeground" type="Node2D"]
+
+[node name="Edge" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("3_edge")
+depth_scale = 1.2
+piece_scene = ExtResource("4_edge")
+count = 4
+period = 1100.0
+band = Vector2(0, 0)
+size_range = Vector2(0.85, 1.25)
+drift = 0.0
+seed_value = 7
+
+[node name="Front" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("1_props")
+rules = Array[Resource]([SubResource("Moss"), SubResource("Reeds"), SubResource("Snags")])
+
+[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+
+[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
+color = Color(0.78, 0.9, 0.35, 0.22)

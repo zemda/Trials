@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="2_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rift_chunk.tscn" id="fg_chunk"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rift_spire.tscn" id="fg_spire"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rift_rubble.tscn" id="fg_rubble"]
+
+[sub_resource type="Resource" id="RiftChunk"]
+script = ExtResource("2_surface")
+scene = ExtResource("fg_chunk")
+chance = 0.22
+salt = 21
+clearance = 8
+min_thickness = 3
+half_span = 2
+
+[sub_resource type="Resource" id="RiftSpire"]
+script = ExtResource("2_surface")
+scene = ExtResource("fg_spire")
+chance = 0.14
+salt = 22
+side = 1
+clearance = 15
+min_thickness = 5
+half_span = 2
+
+[sub_resource type="Resource" id="RiftRubble"]
+script = ExtResource("2_surface")
+scene = ExtResource("fg_rubble")
+chance = 0.3
+salt = 23
+side = 1
+clearance = 5
+min_thickness = 3
+half_span = 3
+
+[node name="RiftForeground" type="Node2D"]
+
+[node name="Front" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("1_props")
+rules = Array[Resource]([SubResource("RiftChunk"), SubResource("RiftSpire"), SubResource("RiftRubble")])
+
+[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+
+[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
+color = Color(0.7, 0.6, 1, 0.22)

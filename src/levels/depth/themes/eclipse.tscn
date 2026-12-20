@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/palette.svg" id="2_pal"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="4_support"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="5_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_pillar.tscn" id="6_pillar"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_hanger.tscn" id="7_hanger"]
+
+[sub_resource type="Resource" id="Pillars"]
+script = ExtResource("4_support")
+scene = ExtResource("6_pillar")
+caves = false
+min_length = 2
+
+[sub_resource type="Resource" id="Hangers"]
+script = ExtResource("5_surface")
+scene = ExtResource("7_hanger")
+chance = 0.25
+salt = 4
+caves = false
+clearance = 2
+max_thickness = 3
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("2_pal")
+
+[node name="Structure" parent="." index="1"]
+modulate = Color(1.1, 1, 0.9, 1)
+rules = Array[Resource]([SubResource("Pillars"), SubResource("Hangers")])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.7, 0.62, 0.5, 0.3)

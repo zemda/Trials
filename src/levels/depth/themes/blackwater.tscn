@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_blackwater.svg" id="2_pal"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="3_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="4_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/reeds.tscn" id="5_reeds"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/stump.tscn" id="6_stump"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/fireflies.tscn" id="7_ff"]
+
+[sub_resource type="Resource" id="Reeds"]
+script = ExtResource("4_surface")
+scene = ExtResource("5_reeds")
+chance = 0.55
+salt = 21
+side = 1
+clearance = 3
+half_span = 1
+
+[sub_resource type="Resource" id="Stumps"]
+script = ExtResource("4_surface")
+scene = ExtResource("6_stump")
+chance = 0.25
+salt = 22
+side = 1
+clearance = 3
+half_span = 0
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("2_pal")
+
+[node name="Structure" parent="." index="1"]
+modulate = Color(0.75, 1.05, 0.9, 1)
+
+[node name="Mire" type="Node2D" parent="." index="2"]
+z_index = -2
+script = ExtResource("3_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("Reeds"), SubResource("Stumps")])
+
+[node name="Fireflies" parent="Air" index="1" instance=ExtResource("7_ff")]
+color = Color(0.72, 0.85, 0.3, 0.7)
