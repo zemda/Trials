@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/cog/cog_wheel.gd" id="1_wheel"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2_track"]
+
+[node name="CogWheel" type="AnimatableBody2D"]
+collision_layer = 1
+z_index = 1
+script = ExtResource("1_wheel")
+
+[node name="Hub" type="Polygon2D" parent="."]
+texture_repeat = 2
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("2_track")

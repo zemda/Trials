@@ -1,0 +1,22 @@
+; Quiller room: a quiller at the far end of a hall with a blank wall behind the player. Bait bolts into the wall and climb them.
+name: Quiller Room
+origin: 0,-10
+respawn_height: 300
+abilities: ward
+
+map:
+############################################
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+# S  a   C                          Q   F #
+############################################
+############################################
+
+objects:
+@5,-1 ability=ward

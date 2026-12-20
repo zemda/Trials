@@ -2,16 +2,16 @@ class_name Projectile
 extends CharacterBody2D
 
 const DOT: Texture2D = preload("res://dot.png")
-const COLOR: Color = Color(1.0, 0.55, 0.2)
 const TRAIL_LIFETIME: float = 0.12
 const WIND_AIM_PASSES: int = 3
 const MAX_FLIGHT_SECONDS: float = 4.0
 const REFLECTED_MASK: int = 9
 
 ## Downward pull in px/s²
-@export_range(1.0, 50000.0) var gravity: float = 2000.0
+@export_range(0.0, 50000.0) var gravity: float = 2000.0
 @export_range(1.0, 100.0) var knockback_force: float = 20.0
 @export_range(1.0, 1000.0) var arc: float = 10.0
+@export var color: Color = Color(1.0, 0.55, 0.2)
 
 var shooter_position: Vector2 = Vector2.ZERO
 var reflected: bool = false
@@ -25,9 +25,7 @@ var _steps: int = 0
 
 func _ready() -> void:
 	add_to_group("debris")
-	var head: Sprite2D = $Sprite2D
-	head.scale = Vector2(1.8, 1.8)
-	head.modulate = COLOR.lightened(0.3)
+	_dress_head($Sprite2D)
 	_trail = Line2D.new()
 	_trail.top_level = true
 	_trail.global_position = Vector2.ZERO
@@ -36,10 +34,15 @@ func _ready() -> void:
 	_trail.width_curve.add_point(Vector2(0.0, 0.0))
 	_trail.width_curve.add_point(Vector2(1.0, 1.0))
 	_trail.gradient = Gradient.new()
-	_trail.gradient.set_color(0, Color(COLOR, 0.0))
-	_trail.gradient.set_color(1, Color(COLOR, 0.9))
+	_trail.gradient.set_color(0, Color(color, 0.0))
+	_trail.gradient.set_color(1, Color(color, 0.9))
 	_trail.z_index = -1
 	add_child(_trail)
+
+
+func _dress_head(head: Sprite2D) -> void:
+	head.scale = Vector2(1.8, 1.8)
+	head.modulate = color.lightened(0.3)
 
 
 func _extend_trail(delta: float) -> void:
@@ -80,7 +83,7 @@ func _burst() -> void:
 	sparks.damping_max = 200.0
 	sparks.scale_amount_min = 1.0
 	sparks.scale_amount_max = 1.8
-	sparks.color = COLOR.lightened(0.2)
+	sparks.color = color.lightened(0.2)
 	sparks.color_ramp = Gradient.new()
 	sparks.color_ramp.set_color(0, Color.WHITE)
 	sparks.color_ramp.set_color(1, Color(1, 1, 1, 0))
@@ -97,12 +100,12 @@ func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	_extend_trail(delta)
 	if collision != null:
-		_hit(collision.get_collider() as Node)
+		_hit(collision.get_collider() as Node, collision.get_normal())
 	elif _steps * delta >= MAX_FLIGHT_SECONDS:
 		queue_free()
 
 
-func _hit(collider: Node) -> void:
+func _hit(collider: Node, _normal: Vector2) -> void:
 	if collider is CrackedBlock and collider.breaks_from_projectile:
 		collider.break_block()
 	if reflected and collider is Enemy:
@@ -128,6 +131,13 @@ func launch(target_position: Vector2, shooter_pos: Vector2, arc_override := -1.0
 	_steps = 0
 	var tick := 1.0 / Engine.physics_ticks_per_second
 	velocity = launch_velocity(global_position, target_position, arc_override if arc_override > 0.0 else arc, gravity, tick, _launch_frame)
+
+
+func launch_straight(direction: Vector2, speed: float, shooter_pos: Vector2) -> void:
+	shooter_position = shooter_pos
+	_launch_frame = Engine.get_physics_frames()
+	_steps = 0
+	velocity = direction.normalized() * speed
 
 
 ## sends the shot back along the direction, it hits the world and enemies from now on and no longer the player

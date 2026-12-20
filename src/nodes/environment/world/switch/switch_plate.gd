@@ -9,6 +9,7 @@ const BUTTON_DOWN: Texture2D = preload("res://assets/sprites/switch/plate_button
 const BUTTON_HEAVY: Texture2D = preload("res://assets/sprites/switch/plate_button_heavy.svg")
 const SENSOR := Vector2(12.0, 5.0)
 const SENSOR_OFFSET := Vector2(0.0, -1.5)
+const PRESSERS: StringName = &"plate_pressers"
 
 ## Comma separated
 @export var channel: String = ""
@@ -131,11 +132,23 @@ func _is_pressed() -> bool:
 		mask |= 2
 	if by_enemies:
 		mask |= 8
+	var spot := Transform2D(0.0, global_position + SENSOR_OFFSET)
+	if _is_pressed_by_presser(Rect2(spot.origin - SENSOR / 2.0, SENSOR)):
+		return true
 	if mask == 0:
 		return false
 	_query.collision_mask = mask
-	_query.transform = Transform2D(0.0, global_position + SENSOR_OFFSET)
+	_query.transform = spot
 	return not get_world_2d().direct_space_state.intersect_shape(_query, 1).is_empty()
+
+
+func _is_pressed_by_presser(sensor: Rect2) -> bool:
+	if not by_player:
+		return false
+	for node in get_tree().get_nodes_in_group(PRESSERS):
+		if sensor.intersects(node.press_rect()):
+			return true
+	return false
 
 
 func _paint() -> void:

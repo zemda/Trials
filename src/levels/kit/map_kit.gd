@@ -7,10 +7,17 @@ const LANTERN: StringName = &"lantern"
 const LUMEN: StringName = &"lumen"
 const VENT: StringName = &"vent"
 const WELL: StringName = &"well"
+const QUILLER: StringName = &"quiller"
 const BOLT: StringName = &"bolt"
 const RECALL_MARK: StringName = &"recall_mark"
 const MOTH: StringName = &"moth"
 const WARD_RING: StringName = &"ward_ring"
+const SHADE_MARK: StringName = &"shade_mark"
+const VEIL: StringName = &"veil"
+const COG_HUB: StringName = &"cog_hub"
+const COG_TOOTH: StringName = &"cog_tooth"
+const COG_PLATFORM: StringName = &"cog_platform"
+const COG_AXLE: StringName = &"cog_axle"
 
 ## replacements for the classic art, keys missing here keep the classic look
 @export var textures: Dictionary[StringName, Texture2D] = {}

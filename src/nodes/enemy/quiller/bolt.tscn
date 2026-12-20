@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/enemy/quiller/bolt.gd" id="1_bolt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/quiller/bolt.svg" id="2_art"]
+[ext_resource type="AudioStream" uid="uid://dcf6l27v1iou1" path="res://assets/effects_sounds/laserShoot.wav" id="3_snd"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="4_replay"]
+
+[sub_resource type="CircleShape2D" id="tip"]
+radius = 2.0
+
+[sub_resource type="RectangleShape2D" id="plank"]
+size = Vector2(16, 2)
+
+[node name="Bolt" type="CharacterBody2D"]
+collision_layer = 128
+collision_mask = 3
+script = ExtResource("1_bolt")
+gravity = 0.0
+color = Color(0.85, 0.8, 0.7, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_art")
+offset = Vector2(-8, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("tip")
+
+[node name="Peg" type="StaticBody2D" parent="."]
+top_level = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Peg"]
+position = Vector2(0, -1)
+shape = SubResource("plank")
+disabled = true
+one_way_collision = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_snd")
+autoplay = true
+bus = &"SFX"
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("4_replay")

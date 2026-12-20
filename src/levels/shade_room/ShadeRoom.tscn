@@ -1,0 +1,113 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://levels/shade_room/shaderoom.gd" id="1_x0ire"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_uxd5m"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_m0xs0"]
+[ext_resource type="Resource" path="res://levels/shade_room/shade_room_theme.tres" id="4_oswrc"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_v2yx2"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_iau56"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_5gjbs"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/shade/shade.tscn" id="8_rysct"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="9_j7mgu"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="10_3go6x"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="11_lrbxt"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="12_i77ao"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/null_shroud/null_shroud.tscn" id="13_4a2nt"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="14_ta8tc"]
+
+[node name="ShadeRoom" type="Node2D" unique_id=1608738303 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_x0ire")
+camera_limit_right = 832.0
+camera_limit_top = 0.0
+camera_limit_bottom = 224.0
+level_name = "Shade Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 424.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2106297154]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=194786630 instance=ExtResource("2_uxd5m")]
+
+[node name="Background" parent="." unique_id=507042833 instance=ExtResource("3_m0xs0")]
+z_index = -5
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 1632.0
+offset_bottom = 824.0
+map_theme = ExtResource("4_oswrc")
+
+[node name="DebugUi" parent="." unique_id=41857577 instance=ExtResource("5_v2yx2")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1671323737]
+position = Vector2(264, 168)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=1259845013 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("6_iau56")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=1019966302]
+
+[node name="base" parent="Map" unique_id=1616506621 groups=["Wrappable"] instance=ExtResource("7_5gjbs")]
+tile_map_data = PackedByteArray("AAAzAA0AAQACAAIAAAAyAA0AAQABAAIAAAAxAA0AAQABAAIAAAAwAA0AAQABAAIAAAAvAA0AAQABAAIAAAAuAA0AAQABAAIAAAAtAA0AAQABAAIAAAAsAA0AAQABAAIAAAArAA0AAQABAAIAAAAqAA0AAQAGAAMAAAApAA0AAQABAAMAAAAoAA0AAQABAAMAAAAnAA0AAQABAAMAAAAmAA0AAQABAAMAAAAlAA0AAQAFAAMAAAAkAA0AAQABAAIAAAAjAA0AAQABAAIAAAAiAA0AAQABAAIAAAAhAA0AAQABAAIAAAAgAA0AAQABAAIAAAAfAA0AAQABAAIAAAAeAA0AAQABAAIAAAAdAA0AAQABAAIAAAAcAA0AAQABAAIAAAAbAA0AAQABAAIAAAAaAA0AAQABAAIAAAAZAA0AAQABAAIAAAAYAA0AAQABAAIAAAAXAA0AAQABAAIAAAAWAA0AAQAGAAMAAAAVAA0AAQABAAMAAAAUAA0AAQABAAMAAAATAA0AAQABAAMAAAASAA0AAQABAAMAAAARAA0AAQAFAAMAAAAQAA0AAQABAAIAAAAPAA0AAQABAAIAAAAOAA0AAQABAAIAAAANAA0AAQABAAIAAAAMAA0AAQABAAIAAAALAA0AAQABAAIAAAAKAA0AAQABAAIAAAAJAA0AAQABAAIAAAAIAA0AAQABAAIAAAAHAA0AAQABAAIAAAAGAA0AAQABAAIAAAAFAA0AAQABAAIAAAAEAA0AAQABAAIAAAADAA0AAQABAAIAAAACAA0AAQABAAIAAAABAA0AAQABAAIAAAAAAA0AAQAAAAIAAAAzAAwAAQACAAEAAAAyAAwAAQABAAEAAAAxAAwAAQABAAEAAAAwAAwAAQABAAEAAAAvAAwAAQABAAEAAAAuAAwAAQABAAEAAAAtAAwAAQABAAEAAAAsAAwAAQABAAEAAAArAAwAAQABAAEAAAAqAAwAAQAAAAEAAAAlAAwAAQACAAEAAAAkAAwAAQABAAEAAAAjAAwAAQABAAEAAAAiAAwAAQABAAEAAAAhAAwAAQABAAEAAAAgAAwAAQABAAEAAAAfAAwAAQABAAEAAAAeAAwAAQABAAEAAAAdAAwAAQABAAEAAAAcAAwAAQABAAEAAAAbAAwAAQABAAEAAAAaAAwAAQABAAEAAAAZAAwAAQABAAEAAAAYAAwAAQABAAEAAAAXAAwAAQABAAEAAAAWAAwAAQAAAAEAAAARAAwAAQACAAEAAAAQAAwAAQABAAEAAAAPAAwAAQABAAEAAAAOAAwAAQABAAEAAAANAAwAAQABAAEAAAAMAAwAAQABAAEAAAALAAwAAQABAAEAAAAKAAwAAQABAAEAAAAJAAwAAQABAAEAAAAIAAwAAQABAAEAAAAHAAwAAQABAAEAAAAGAAwAAQABAAEAAAAFAAwAAQABAAEAAAAEAAwAAQABAAEAAAADAAwAAQABAAEAAAACAAwAAQABAAEAAAABAAwAAQABAAEAAAAAAAwAAQAAAAEAAAAzAAsAAQACAAAAAAAyAAsAAQAIAAIAAAAxAAsAAQABAAAAAAAwAAsAAQABAAAAAAAvAAsAAQABAAAAAAAuAAsAAQABAAAAAAAtAAsAAQABAAAAAAAsAAsAAQABAAAAAAArAAsAAQABAAAAAAAqAAsAAQAAAAAAAAAlAAsAAQACAAAAAAAkAAsAAQABAAAAAAAjAAsAAQABAAAAAAAiAAsAAQABAAAAAAAhAAsAAQABAAAAAAAgAAsAAQABAAAAAAAfAAsAAQABAAAAAAAeAAsAAQABAAAAAAAdAAsAAQABAAAAAAAcAAsAAQABAAAAAAAbAAsAAQABAAAAAAAaAAsAAQABAAAAAAAZAAsAAQABAAAAAAAYAAsAAQABAAAAAAAXAAsAAQABAAAAAAAWAAsAAQAAAAAAAAARAAsAAQACAAAAAAAQAAsAAQABAAAAAAAPAAsAAQABAAAAAAAOAAsAAQABAAAAAAANAAsAAQABAAAAAAAMAAsAAQABAAAAAAALAAsAAQABAAAAAAAKAAsAAQABAAAAAAAJAAsAAQABAAAAAAAIAAsAAQABAAAAAAAHAAsAAQABAAAAAAAGAAsAAQABAAAAAAAFAAsAAQABAAAAAAAEAAsAAQABAAAAAAADAAsAAQABAAAAAAACAAsAAQABAAAAAAABAAsAAQABAAAAAAAAAAsAAQAEAAIAAAAyAAoAAQADAAAAAAAAAAoAAQADAAEAAAAzAAkAAQADAAIAAAAAAAkAAQADAAEAAAAzAAgAAQADAAEAAAAAAAgAAQADAAEAAAAzAAcAAQADAAEAAAAAAAcAAQADAAEAAAAzAAYAAQADAAEAAAAAAAYAAQADAAEAAAAzAAUAAQADAAEAAAAAAAUAAQADAAEAAAAzAAQAAQADAAEAAAAAAAQAAQADAAEAAAAzAAMAAQADAAEAAAAAAAMAAQADAAEAAAAzAAIAAQADAAEAAAAAAAIAAQADAAEAAAAzAAEAAQADAAEAAAAAAAEAAQADAAEAAAAzAAAAAQAHAAAAAAAyAAAAAQABAAMAAAAxAAAAAQABAAMAAAAwAAAAAQABAAMAAAAvAAAAAQABAAMAAAAuAAAAAQABAAMAAAAtAAAAAQABAAMAAAAsAAAAAQABAAMAAAArAAAAAQABAAMAAAAqAAAAAQABAAMAAAApAAAAAQABAAMAAAAoAAAAAQABAAMAAAAnAAAAAQABAAMAAAAmAAAAAQABAAMAAAAlAAAAAQABAAMAAAAkAAAAAQABAAMAAAAjAAAAAQABAAMAAAAiAAAAAQABAAMAAAAhAAAAAQABAAMAAAAgAAAAAQABAAMAAAAfAAAAAQABAAMAAAAeAAAAAQABAAMAAAAdAAAAAQABAAMAAAAcAAAAAQABAAMAAAAbAAAAAQABAAMAAAAaAAAAAQABAAMAAAAZAAAAAQABAAMAAAAYAAAAAQABAAMAAAAXAAAAAQABAAMAAAAWAAAAAQABAAMAAAAVAAAAAQABAAMAAAAUAAAAAQABAAMAAAATAAAAAQABAAMAAAASAAAAAQABAAMAAAARAAAAAQABAAMAAAAQAAAAAQABAAMAAAAPAAAAAQABAAMAAAAOAAAAAQABAAMAAAANAAAAAQABAAMAAAAMAAAAAQABAAMAAAALAAAAAQABAAMAAAAKAAAAAQABAAMAAAAJAAAAAQABAAMAAAAIAAAAAQABAAMAAAAHAAAAAQABAAMAAAAGAAAAAQABAAMAAAAFAAAAAQABAAMAAAAEAAAAAQABAAMAAAADAAAAAQABAAMAAAACAAAAAQABAAMAAAABAAAAAQABAAMAAAAAAAAAAQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=1311982852]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=2063467203]
+
+[node name="SolidChains" type="Node" parent="." unique_id=2020377623]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=1156730012]
+
+[node name="Ropes" type="Node" parent="." unique_id=1646557337]
+
+[node name="Enemies" type="Node" parent="." unique_id=1556718598]
+
+[node name="Shade" parent="Enemies" unique_id=1703596862 instance=ExtResource("8_rysct")]
+position = Vector2(424, 176)
+
+[node name="Spikes" type="Node" parent="." unique_id=666737667]
+
+[node name="Spikes" parent="Spikes" unique_id=1309341684 instance=ExtResource("9_j7mgu")]
+position = Vector2(304, 192)
+
+[node name="Spikes2" parent="Spikes" unique_id=883170797 instance=ExtResource("9_j7mgu")]
+position = Vector2(624, 192)
+
+[node name="Checkpoints" type="Node" parent="." unique_id=291599295]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1795938629 instance=ExtResource("10_3go6x")]
+position = Vector2(56, 156)
+
+[node name="Teleports" type="Node" parent="." unique_id=1777104051]
+
+[node name="Platforms" type="Node" parent="." unique_id=189750622]
+
+[node name="Blocks" type="Node" parent="." unique_id=584308746]
+
+[node name="Springs" type="Node" parent="." unique_id=960090309]
+
+[node name="Traps" type="Node" parent="." unique_id=1264421859]
+
+[node name="TideGates" type="Node" parent="." unique_id=1747261791]
+
+[node name="Switches" type="Node" parent="." unique_id=1723522817]
+
+[node name="SwitchGate" parent="Switches" unique_id=850667315 instance=ExtResource("11_lrbxt")]
+process_physics_priority = 10
+position = Vector2(384, 128)
+collision_mask = 0
+channel = "a"
+
+[node name="SwitchPlate" parent="Switches" unique_id=765940539 instance=ExtResource("12_i77ao")]
+process_physics_priority = -10
+position = Vector2(584, 176)
+channel = "a"
+
+[node name="NullShroud" parent="." unique_id=473929304 instance=ExtResource("13_4a2nt")]
+position = Vector2(104, 128)
+size = Vector2i(5, 6)
+
+[node name="LevelDoneArea" parent="." unique_id=1135088941 instance=ExtResource("14_ta8tc")]
+position = Vector2(776, 168)
+scale_factor = 0.3

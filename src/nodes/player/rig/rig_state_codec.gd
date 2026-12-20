@@ -58,6 +58,16 @@ static func pack_player(player: Player) -> int:
 	return bits
 
 
+## the same pose seen in a mirror: walls swap sides and the direction flips across the vertical
+static func mirrored(packed: int) -> int:
+	var wall := (packed >> SHIFT_WALL) & 3
+	if wall != 0:
+		packed = (packed & ~(3 << SHIFT_WALL)) | ((3 - wall) << SHIFT_WALL)
+	var mirrored_dir := Vector2(-decode_dir(packed).x, decode_dir(packed).y)
+	var angle := roundi(fposmod(mirrored_dir.angle(), TAU) / TAU * 128.0) & DIR_MASK
+	return (packed & ~(DIR_MASK << SHIFT_DIR)) | (angle << SHIFT_DIR)
+
+
 static func decode_dir(packed: int) -> Vector2:
 	var angle := float((packed >> SHIFT_DIR) & DIR_MASK) / 128.0 * TAU
 	return Vector2.from_angle(angle)

@@ -1,3 +1,62 @@
 [gd_scene format=3]
 
-[node name="Quiller" type="Node2D"]
+[ext_resource type="Script" path="res://nodes/enemy/quiller/quiller.gd" id="1_quiller"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/quiller/bolt.tscn" id="2_bolt"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_states/quiller_watch.gd" id="4_watch"]
+[ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_states/quiller_aim.gd" id="5_aim"]
+[ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_states/quiller_fire.gd" id="6_fire"]
+[ext_resource type="Script" path="res://nodes/enemy/components/player_vision.gd" id="7_vision"]
+[ext_resource type="Script" path="res://nodes/enemy/components/windup_cue.gd" id="8_cue"]
+[ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_aim_line.gd" id="9_line"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="10_replay"]
+
+[sub_resource type="CapsuleShape2D" id="body"]
+radius = 7.0
+height = 26.0
+
+[node name="Quiller" type="CharacterBody2D" groups=["Enemies"]]
+collision_layer = 8
+script = ExtResource("1_quiller")
+bolt_scene = ExtResource("2_bolt")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("body")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("3_fsm")
+default_state_path = NodePath("state_watch")
+
+[node name="state_watch" type="Node" parent="FSM"]
+script = ExtResource("4_watch")
+
+[node name="state_aim" type="Node" parent="FSM"]
+script = ExtResource("5_aim")
+
+[node name="state_fire" type="Node" parent="FSM"]
+script = ExtResource("6_fire")
+
+[node name="Vision" type="Node2D" parent="."]
+script = ExtResource("7_vision")
+
+[node name="PlayerDetection" type="RayCast2D" parent="Vision"]
+position = Vector2(0, -14)
+collision_mask = 2
+
+[node name="WallDetection" type="RayCast2D" parent="Vision"]
+position = Vector2(0, -14)
+
+[node name="Cue" type="Node2D" parent="."]
+position = Vector2(0, -14)
+script = ExtResource("8_cue")
+
+[node name="AimLine" type="Node2D" parent="."]
+script = ExtResource("9_line")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("10_replay")

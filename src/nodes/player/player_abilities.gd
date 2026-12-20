@@ -12,6 +12,7 @@ const RECALL: StringName = &"recall"
 const WARD: StringName = &"ward"
 
 var _flags: int = 0
+var _suppressed: int = 0
 var _dash_charged: bool = true
 var _dash_buffer_left: float = 0.0
 var _slam_buffer_left: float = 0.0
@@ -60,7 +61,19 @@ func grant(flag: int) -> bool:
 
 
 func has(id: StringName) -> bool:
-	return (_flags & AbilityCatalog.flag(id)) != 0
+	return _suppressed == 0 and (_flags & AbilityCatalog.flag(id)) != 0
+
+
+## zones that switch every ability off count in and out, the hook, ropes and jumps are not abilities
+func suppress(on: bool) -> void:
+	var was := _suppressed > 0
+	_suppressed = maxi(_suppressed + (1 if on else -1), 0)
+	if was != (_suppressed > 0):
+		changed.emit()
+
+
+func is_suppressed() -> bool:
+	return _suppressed > 0
 
 
 func is_charged(id: StringName) -> bool:

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/cog/cog_platform.gd" id="1_platform"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2_track"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/cog/cog_platform.svg" id="3_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(48, 6)
+
+[node name="CogPlatform" type="AnimatableBody2D"]
+collision_layer = 1
+z_index = 1
+script = ExtResource("1_platform")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+texture = ExtResource("3_art")
+
+[node name="Top" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_top")
+one_way_collision = true
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("2_track")

@@ -1,0 +1,25 @@
+; Test room for the shade and the null shroud, not in the level catalog.
+name: Shade Room
+origin: 0,0
+background.map_theme: res://levels/shade_room/shade_room_theme.tres
+
+map:
+####################################################
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#   N                                              #
+#                                                  #
+#                                                  #
+#                       G                          #
+#                                                  #
+#  C            S         U         p           F #
+##################    ################    ##########
+##################^^^^################^^^^##########
+####################################################
+objects:
+@26,10 size=Vector2i(32,7)
+@4,5 size=Vector2i(5,6)
+@36,10 channel="a"
+@24,8 tiles=3 channel="a"

@@ -1,0 +1,93 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://tests/fixtures/quiller_room.gd" id="1_qvyr0"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_xx6sn"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_it0ri"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="4_0xtfp"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="5_ityhm"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_7lsdl"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/quiller/quiller.tscn" id="7_u8368"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="8_45mqm"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="9_lb8mo"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="10_0iepp"]
+
+[node name="QuillerRoom" type="Node2D" unique_id=155155281 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_qvyr0")
+camera_limit_right = 704.0
+camera_limit_top = -160.0
+camera_limit_bottom = 32.0
+level_name = "Quiller Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 300.0
+abilities = 16
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2032212789]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=219463480 instance=ExtResource("2_xx6sn")]
+
+[node name="Background" parent="." unique_id=1001420188 instance=ExtResource("3_it0ri")]
+z_index = -5
+offset_left = -800.0
+offset_top = -760.0
+offset_right = 1504.0
+offset_bottom = 632.0
+
+[node name="DebugUi" parent="." unique_id=1613039251 instance=ExtResource("4_0xtfp")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1857819116]
+position = Vector2(40, -8)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=571489499 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("5_ityhm")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=903905073]
+
+[node name="base" parent="Map" unique_id=1641752548 groups=["Wrappable"] instance=ExtResource("6_7lsdl")]
+tile_map_data = PackedByteArray("AAArAAEAAQACAAIAAAAqAAEAAQABAAIAAAApAAEAAQABAAIAAAAoAAEAAQABAAIAAAAnAAEAAQABAAIAAAAmAAEAAQABAAIAAAAlAAEAAQABAAIAAAAkAAEAAQABAAIAAAAjAAEAAQABAAIAAAAiAAEAAQABAAIAAAAhAAEAAQABAAIAAAAgAAEAAQABAAIAAAAfAAEAAQABAAIAAAAeAAEAAQABAAIAAAAdAAEAAQABAAIAAAAcAAEAAQABAAIAAAAbAAEAAQABAAIAAAAaAAEAAQABAAIAAAAZAAEAAQABAAIAAAAYAAEAAQABAAIAAAAXAAEAAQABAAIAAAAWAAEAAQABAAIAAAAVAAEAAQABAAIAAAAUAAEAAQABAAIAAAATAAEAAQABAAIAAAASAAEAAQABAAIAAAARAAEAAQABAAIAAAAQAAEAAQABAAIAAAAPAAEAAQABAAIAAAAOAAEAAQABAAIAAAANAAEAAQABAAIAAAAMAAEAAQABAAIAAAALAAEAAQABAAIAAAAKAAEAAQABAAIAAAAJAAEAAQABAAIAAAAIAAEAAQABAAIAAAAHAAEAAQABAAIAAAAGAAEAAQABAAIAAAAFAAEAAQABAAIAAAAEAAEAAQABAAIAAAADAAEAAQABAAIAAAACAAEAAQABAAIAAAABAAEAAQABAAIAAAAAAAEAAQAAAAIAAAArAAAAAQACAAAAAAAqAAAAAQAIAAIAAAApAAAAAQABAAAAAAAoAAAAAQABAAAAAAAnAAAAAQABAAAAAAAmAAAAAQABAAAAAAAlAAAAAQABAAAAAAAkAAAAAQABAAAAAAAjAAAAAQABAAAAAAAiAAAAAQABAAAAAAAhAAAAAQABAAAAAAAgAAAAAQABAAAAAAAfAAAAAQABAAAAAAAeAAAAAQABAAAAAAAdAAAAAQABAAAAAAAcAAAAAQABAAAAAAAbAAAAAQABAAAAAAAaAAAAAQABAAAAAAAZAAAAAQABAAAAAAAYAAAAAQABAAAAAAAXAAAAAQABAAAAAAAWAAAAAQABAAAAAAAVAAAAAQABAAAAAAAUAAAAAQABAAAAAAATAAAAAQABAAAAAAASAAAAAQABAAAAAAARAAAAAQABAAAAAAAQAAAAAQABAAAAAAAPAAAAAQABAAAAAAAOAAAAAQABAAAAAAANAAAAAQABAAAAAAAMAAAAAQABAAAAAAALAAAAAQABAAAAAAAKAAAAAQABAAAAAAAJAAAAAQABAAAAAAAIAAAAAQABAAAAAAAHAAAAAQABAAAAAAAGAAAAAQABAAAAAAAFAAAAAQABAAAAAAAEAAAAAQABAAAAAAADAAAAAQABAAAAAAACAAAAAQABAAAAAAABAAAAAQABAAAAAAAAAAAAAQAEAAIAAAAqAP//AQADAAAAAAAAAP//AQADAAEAAAArAP7/AQADAAIAAAAAAP7/AQADAAEAAAArAP3/AQADAAEAAAAAAP3/AQADAAEAAAArAPz/AQADAAEAAAAAAPz/AQADAAEAAAArAPv/AQADAAEAAAAAAPv/AQADAAEAAAArAPr/AQADAAEAAAAAAPr/AQADAAEAAAArAPn/AQADAAEAAAAAAPn/AQADAAEAAAArAPj/AQADAAEAAAAAAPj/AQADAAEAAAArAPf/AQADAAEAAAAAAPf/AQADAAEAAAArAPb/AQAHAAAAAAAqAPb/AQABAAMAAAApAPb/AQABAAMAAAAoAPb/AQABAAMAAAAnAPb/AQABAAMAAAAmAPb/AQABAAMAAAAlAPb/AQABAAMAAAAkAPb/AQABAAMAAAAjAPb/AQABAAMAAAAiAPb/AQABAAMAAAAhAPb/AQABAAMAAAAgAPb/AQABAAMAAAAfAPb/AQABAAMAAAAeAPb/AQABAAMAAAAdAPb/AQABAAMAAAAcAPb/AQABAAMAAAAbAPb/AQABAAMAAAAaAPb/AQABAAMAAAAZAPb/AQABAAMAAAAYAPb/AQABAAMAAAAXAPb/AQABAAMAAAAWAPb/AQABAAMAAAAVAPb/AQABAAMAAAAUAPb/AQABAAMAAAATAPb/AQABAAMAAAASAPb/AQABAAMAAAARAPb/AQABAAMAAAAQAPb/AQABAAMAAAAPAPb/AQABAAMAAAAOAPb/AQABAAMAAAANAPb/AQABAAMAAAAMAPb/AQABAAMAAAALAPb/AQABAAMAAAAKAPb/AQABAAMAAAAJAPb/AQABAAMAAAAIAPb/AQABAAMAAAAHAPb/AQABAAMAAAAGAPb/AQABAAMAAAAFAPb/AQABAAMAAAAEAPb/AQABAAMAAAADAPb/AQABAAMAAAACAPb/AQABAAMAAAABAPb/AQABAAMAAAAAAPb/AQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=939549329]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=2060341842]
+
+[node name="SolidChains" type="Node" parent="." unique_id=695711560]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=1017393234]
+
+[node name="Ropes" type="Node" parent="." unique_id=1917291700]
+
+[node name="Enemies" type="Node" parent="." unique_id=1059396953]
+
+[node name="Quiller" parent="Enemies" unique_id=101833068 instance=ExtResource("7_u8368")]
+position = Vector2(584, 0)
+
+[node name="Spikes" type="Node" parent="." unique_id=53895576]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=389515965]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1280882386 instance=ExtResource("8_45mqm")]
+position = Vector2(152, -20)
+
+[node name="Teleports" type="Node" parent="." unique_id=1927644024]
+
+[node name="Platforms" type="Node" parent="." unique_id=1092344717]
+
+[node name="Blocks" type="Node" parent="." unique_id=500609370]
+
+[node name="Springs" type="Node" parent="." unique_id=193342306]
+
+[node name="Traps" type="Node" parent="." unique_id=657613291]
+
+[node name="TideGates" type="Node" parent="." unique_id=1160321435]
+
+[node name="AbilityShrine" parent="." unique_id=841309098 instance=ExtResource("9_lb8mo")]
+position = Vector2(88, -8)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+ability = 16
+
+[node name="LevelDoneArea" parent="." unique_id=1886028355 instance=ExtResource("10_0iepp")]
+position = Vector2(648, -8)
+scale_factor = 0.3
