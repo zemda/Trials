@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/spring_base.svg" id="16_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/spring_coil.svg" id="17_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/spring_pad.svg" id="18_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/cracked_block.svg" id="19_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/crusher_shell.svg" id="20_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/rail_cap.svg" id="21_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/gate_tile.svg" id="22_t"]
@@ -43,7 +42,6 @@ textures = Dictionary[StringName, Texture2D]({
 &"spring_base": ExtResource("16_t"),
 &"spring_coil": ExtResource("17_t"),
 &"spring_pad": ExtResource("18_t"),
-&"cracked_block": ExtResource("19_t"),
 &"crusher_shell": ExtResource("20_t"),
 &"rail_cap": ExtResource("21_t"),
 &"gate_tile": ExtResource("22_t"),

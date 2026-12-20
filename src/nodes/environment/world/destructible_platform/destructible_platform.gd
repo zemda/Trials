@@ -32,6 +32,7 @@ func _init() -> void:
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	TilePlatformBuilder.build(_base, platform_length)
+	MapKit.dress_fill(_base)
 	$CollisionShape2D.scale.x = platform_length
 	$CollisionShape2D.position = Vector2(platform_length * 8, -5.0)
 	var tps := Engine.physics_ticks_per_second
@@ -120,6 +121,7 @@ func _drop_tile(order: int) -> void:
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(Vector2(TilePlatformBuilder.atlas_coords(coords.x, platform_length)) * tile_size, tile_size)
 	sprite.centered = false
+	sprite.material = _base.material
 	sprite.add_to_group("debris")
 	_base.set_cell(coords, -1)
 	get_parent().add_child(sprite)

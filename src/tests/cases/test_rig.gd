@@ -170,7 +170,6 @@ func test_gripping_hands_are_drawn_above_the_lines_they_hold() -> void:
 
 
 func test_a_held_line_runs_through_both_hands_and_past_the_face() -> void:
-	var RopeMode := preload("res://nodes/player/rig/modes/state_rope.gd")
 	var input := MotionInput.new()
 	input.position = Vector2(100.0, 200.0)
 	var end := input.position + Vector2(0.0, -15.0)
@@ -178,7 +177,7 @@ func test_a_held_line_runs_through_both_hands_and_past_the_face() -> void:
 		for up in [Vector2.UP, Vector2(0.5, -1.0).normalized(), Vector2(-0.5, -1.0).normalized()]:
 			var intent := RigIntent.new()
 			intent.facing = facing
-			RopeMode.hold_line(intent, input, end, up)
+			LineMode.hold_line(intent, input, end, up)
 			for i in 2:
 				var off_line := absf((intent.hands[i] - end).cross(up))
 				check(off_line < 0.01 and intent.gripping[i] == 1, "hand %d grips the line (%s, %s)" % [i, facing, up])
@@ -281,7 +280,42 @@ func test_the_figure_is_side_on_only_while_it_goes_sideways() -> void:
 		still.wall = 0.0
 		for tick in 30:
 			_play(rig, still, steps.size() + tick)
-		check(not rig.body.pose.turned, "%s: faces us once nothing moves it sideways" % take)
+		var on_line: bool = still.on_rope or still.hook == MotionInput.Hook.ATTACHED
+		check(rig.body.pose.turned == on_line, "%s: stays side-on on a line, else faces us once nothing moves it "
+			% take + "sideways")
+
+
+func test_a_swing_keeps_the_side_it_grabbed_the_line_on() -> void:
+	await arena(0)
+	var at := ORIGIN + Vector2(400.0, -80.0)
+	var rig: PlayerRig = add(preload("res://nodes/player/rig/player_rig.tscn").instantiate(), at)
+	for rope: bool in [true, false]:
+		var steps := _swing_take(at, rope)
+		var before: Dictionary = _ground(steps[0].position, Vector2.ZERO)
+		before.on_floor = false
+		rig.reset_pose(before.position, -1.0)
+		_play(rig, before, 0)
+		var still: Dictionary = steps[-1].duplicate()
+		still.velocity = Vector2.ZERO
+		for tick in 80:
+			steps.append(still.duplicate())
+		var turns := 0
+		var jump := 0.0
+		var facing_us := 0
+		for tick in steps.size():
+			var step: Dictionary = steps[tick]
+			step.steer = 0.0 if tick >= 120 and tick < 160 else 1.0 if tick % 20 < 10 else -1.0
+			var facing := rig.body.facing
+			var shift := rig.intent.shift.x
+			_play(rig, step, tick + 1)
+			if tick > 0:
+				turns += 1 if rig.body.facing != facing else 0
+				jump = maxf(jump, absf(rig.intent.shift.x - shift))
+			facing_us += 0 if rig.body.pose.turned else 1
+		var line := "rope" if rope else "hook line"
+		check(turns == 0, "%s: the facing holds through the swing and the hang (%d turns)" % [line, turns])
+		check(facing_us == 0, "%s: side-on from grab to release (%d ticks facing us)" % [line, facing_us])
+		check(jump < RigBody.PIXEL * 2.0, "%s: the figure never jumps across the line (%.1f px in a tick)" % [line, jump])
 
 
 func _play(rig: PlayerRig, step: Dictionary, tick: int) -> void:

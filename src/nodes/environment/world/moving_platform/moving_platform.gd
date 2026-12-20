@@ -25,6 +25,7 @@ func _ready() -> void:
 	_path_follow.loop = loop
 	_path_follow.rotates = false
 	TilePlatformBuilder.build($base, platform_length)
+	MapKit.dress_fill($base)
 
 	_player = GameManager.get_player()
 	if _player != null:

@@ -34,6 +34,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_to_group("level_manager")
+	RestartInput.register()
 	GameManager.enter_level(scene_file_path)
 
 	_player = GameManager.get_player()
@@ -60,7 +61,11 @@ func _exit_tree() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if is_instance_valid(_player) and not _is_recreating_nodes and _player.global_position.y > respawn_height:
+	if not is_instance_valid(_player) or _is_recreating_nodes:
+		return
+	if _player.global_position.y > respawn_height:
+		_player.die()
+	elif Input.is_action_just_pressed(RestartInput.ACTION) and GameManager.is_player_input_enabled():
 		_player.die()
 
 

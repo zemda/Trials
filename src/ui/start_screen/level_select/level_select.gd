@@ -12,12 +12,7 @@ const LOCKED_TEXT := "locked"
 func _ready() -> void:
 	_back_button.pressed.connect(back_pressed.emit)
 	_back_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-
-
-func _input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed(&"ui_cancel"):
-		get_viewport().set_input_as_handled()
-		back_pressed.emit()
+	MenuKeys.attach(self).back_requested.connect(back_pressed.emit)
 
 
 func open() -> void:

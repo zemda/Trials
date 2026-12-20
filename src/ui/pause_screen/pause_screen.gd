@@ -31,6 +31,7 @@ func _ready() -> void:
 	_restart_button.pressed.connect(_on_restart_pressed)
 	_mainmenu_button.pressed.connect(_on_mainmenu_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
+	MenuKeys.attach(_control_node).back_requested.connect(_on_continue_pressed)
 	
 	
 

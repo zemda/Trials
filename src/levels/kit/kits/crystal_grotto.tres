@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/spring_base.svg" id="14_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/spring_coil.svg" id="15_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/spring_pad.svg" id="16_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/cracked_block.svg" id="17_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/crusher_shell.svg" id="18_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/rail_cap.svg" id="19_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/gate_tile.svg" id="20_t"]
@@ -43,7 +42,6 @@ textures = Dictionary[StringName, Texture2D]({
 &"spring_base": ExtResource("14_t"),
 &"spring_coil": ExtResource("15_t"),
 &"spring_pad": ExtResource("16_t"),
-&"cracked_block": ExtResource("17_t"),
 &"crusher_shell": ExtResource("18_t"),
 &"rail_cap": ExtResource("19_t"),
 &"gate_tile": ExtResource("20_t"),

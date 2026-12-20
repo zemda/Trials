@@ -15,9 +15,11 @@ func _ready() -> void:
 	refresh_button.pressed.connect(_on_refresh_pressed)
 	level_select_option.item_selected.connect(_on_level_selected)
 	back_button.pressed.connect(_on_back_pressed)
+	MenuKeys.attach(self).back_requested.connect(_on_back_pressed)
 
 
 func initialize() -> void:
+	level_select_option.grab_focus()
 	_populate_level_select()
 	
 	for child in leaderboard_entries_container.get_children():

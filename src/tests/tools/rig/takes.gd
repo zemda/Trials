@@ -51,6 +51,34 @@ const TOOLS := {
 	],
 }
 
+const SWING := {
+	"start": Vector2(840, 317),
+	"ticks": 200,
+	"events": [
+		[0, "aim", Vector2(912, 100)],
+		[8, "press", &"move_up"],
+		[20, "shoot", Vector2(912, 100)],
+		[24, "release", &"move_up"],
+		[50, "press", &"move_left"],
+		[64, "release", &"move_left"],
+		[64, "press", &"move_right"],
+		[78, "release", &"move_right"],
+		[78, "press", &"move_left"],
+		[92, "release", &"move_left"],
+		[92, "press", &"move_right"],
+		[106, "release", &"move_right"],
+		[106, "press", &"move_left"],
+		[120, "release", &"move_left"],
+		[120, "press", &"move_right"],
+		[134, "release", &"move_right"],
+		[134, "press", &"move_left"],
+		[148, "release", &"move_left"],
+		[148, "press", &"move_right"],
+		[162, "release", &"move_right"],
+		[180, "release", &"grapple"],
+	],
+}
+
 const ABILITIES := {
 	"start": Vector2(56, 232),
 	"abilities": "dash, glide, slam",
@@ -132,4 +160,4 @@ const DEATH := {
 	],
 }
 
-const ALL := {"wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "abilities": ABILITIES, "replay": REPLAY}
+const ALL := {"wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}

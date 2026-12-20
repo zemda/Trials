@@ -32,6 +32,7 @@ var _cast_shape := ConvexPolygonShape2D.new()
 func _setup() -> void:
 	body = $Body
 	sprite = $Body/Sprite2D
+	MapKit.dress_fill(sprite)
 	_cast_shape.points = PackedVector2Array([Vector2(-6.0, 2.0), Vector2(6.0, 2.0), Vector2(0.0, SPRITE_SIZE.y)])
 	_dust = _make_dust(4, 0.55, Vector2(6.0, 24.0), Vector2.DOWN, 40.0, Color(0.75, 0.75, 0.78, 0.9), Vector2(5.0, 1.0))
 	_dust.top_level = true

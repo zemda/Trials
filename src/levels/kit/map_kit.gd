@@ -23,6 +23,7 @@ static func of(node: Node) -> MapKit:
 static func dress_fill(item: CanvasItem) -> void:
 	var kit := of(item)
 	if kit != null and kit.block_skin != null and kit.block_skin.fill != null:
+		item.use_parent_material = false
 		item.material = kit._black_fill()
 
 

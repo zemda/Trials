@@ -131,12 +131,7 @@ func show_settings() -> void:
 	hide_stats()
 	hide_leaderboard()
 	version_label.visible = false
-	settings_container.visible = true
-	
-	settings_container.modulate.a = 0.0
-	
-	var tween = create_tween()
-	tween.tween_property(settings_container, "modulate:a", 1.0, 0.2)
+	settings_container.show_settings()
 
 
 func _on_settings_closed() -> void:

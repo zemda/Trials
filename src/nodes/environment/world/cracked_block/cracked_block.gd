@@ -36,6 +36,7 @@ func _ready() -> void:
 	rectangle.size = Vector2(SIZE, SIZE)
 	shape.shape = rectangle
 	add_child(shape)
+	MapKit.dress_fill($Sprite2D)
 
 
 func break_block() -> void:

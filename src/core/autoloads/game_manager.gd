@@ -19,6 +19,7 @@ var _level_start_time := 0.0
 
 
 func _ready() -> void:
+	MenuKeys.register()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
 	add_child(_players)
@@ -40,7 +41,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause"): # TODO add also esc later
+	var opens := event.is_action_pressed("ui_cancel") and not get_tree().paused
+	if not (event.is_action_pressed("pause") or opens):
 		return
 	if is_loading() or not is_player_input_enabled() or not is_in_gameplay_level():
 		return

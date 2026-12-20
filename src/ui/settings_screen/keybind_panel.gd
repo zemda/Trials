@@ -15,6 +15,7 @@ const ACTION_NAMES := {
 	"climb_rope_down": "Climb down rope",
 	"dash": "Dash",
 	"slam": "Slam",
+	"restart_checkpoint": "Back to checkpoint",
 }
 
 var _default_bindings := {}
@@ -28,6 +29,7 @@ var _original_button_text := ""
 
 func _ready() -> void:
 	AbilityInputs.register()
+	RestartInput.register()
 	for action: String in ACTION_NAMES:
 		_default_bindings[action] = InputBinding.of_action(action)
 	apply_saved()
@@ -47,6 +49,10 @@ func _input(event: InputEvent) -> void:
 	var index := _binding_index_to_change
 	_cancel_change()
 	rebind(action, event, index)
+
+
+func is_capturing() -> bool:
+	return not _action_to_change.is_empty()
 
 
 func apply_saved() -> void:

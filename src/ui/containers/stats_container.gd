@@ -10,10 +10,12 @@ signal back_pressed
 
 func _ready() -> void:
 	back_button.pressed.connect(_on_back_pressed)
+	MenuKeys.attach(self).back_requested.connect(_on_back_pressed)
 	reset_stats_button.pressed.connect(_on_reset_stats_pressed)
 
 
 func update_stats() -> void:
+	back_button.grab_focus()
 	for i in range(levels_grid.get_child_count()):
 		levels_grid.get_child(i).queue_free()
 	

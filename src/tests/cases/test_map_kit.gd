@@ -67,7 +67,7 @@ func test_unkitted_level_keeps_classic_art() -> void:
 
 
 func _objects(level: Node) -> Array[Node]:
-	return level.find_children("*", "", true, true).filter(func(node: Node) -> bool: return node is Spring or node is CrackedBlock or node is SwitchBarrier or node is SwitchPlate or node is Crusher)
+	return level.find_children("*", "", true, true).filter(func(node: Node) -> bool: return node is Spring or node is SwitchBarrier or node is SwitchPlate or node is Crusher)
 
 
 func test_simple_objects_wear_the_kit() -> void:
@@ -85,6 +85,19 @@ func test_kit_hangs_on_the_backdrop_theme() -> void:
 		check(MapKit.of(level) == level.get_node("Background").map_theme.kit, "%s kit comes from its theme" % KITTED[path])
 		await _free(level)
 	check(ThemeFiles.named("cave").kit == null, "theme without kit stays classic")
+
+
+func test_block_like_objects_fill_with_the_block_skin() -> void:
+	for path in ["res://levels/level03/Level03.tscn", "res://levels/level05/Level05.tscn"]:
+		var level := await _level(path)
+		var fill := MapKit.of(level).block_skin.fill
+		var tiles := level.find_children("*", "TileMapLayer", true, false).filter(func(node: Node) -> bool: return node.name == &"base")
+		var sprites := level.find_children("Sprite2D", "Sprite2D", true, false).filter(func(node: Node) -> bool: return node.get_parent() is CrackedBlock or node.get_parent().name == &"Body")
+		check(not tiles.is_empty() or not sprites.is_empty(), "%s has platforms or blocks" % path)
+		for item: CanvasItem in tiles + sprites:
+			var material := item.material as ShaderMaterial
+			check(material != null and material.get_shader_parameter("fill") == fill, "%s shows the block fill" % item.get_path())
+		await _free(level)
 
 
 func test_phase_blocks_fill_with_the_block_skin() -> void:

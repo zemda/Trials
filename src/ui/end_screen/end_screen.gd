@@ -70,7 +70,6 @@ func _show_leaderboard() -> void:
 	board.visible = true
 	board.back_pressed.connect(_close_leaderboard.bind(board))
 	board.initialize()
-	board.back_button.grab_focus()
 
 
 func _close_leaderboard(board: Control) -> void:
