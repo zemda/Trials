@@ -1,9 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/depth/outdoor_theme.tscn" id="1_theme"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_forest.svg" id="2_pal"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_dark_forest.svg" id="2_pal"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/fireflies.tscn" id="3_ff"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/forest_foreground.tscn" id="98_fg"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
@@ -15,5 +14,3 @@ modulate = Color(0.8, 1.15, 0.85, 1)
 
 [node name="Fireflies" parent="Air" index="1" instance=ExtResource("3_ff")]
 color = Color(0.75, 1, 0.5, 0.85)
-
-[node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]

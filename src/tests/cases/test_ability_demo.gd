@@ -89,13 +89,14 @@ func test_dash_and_slam_can_be_rebound_and_the_binding_is_kept() -> void:
 	var menu: Control = SETTINGS_SCENE.instantiate()
 	add_child(menu)
 	await get_tree().process_frame
-	check(menu._action_names.has("dash") and menu._action_names.has("slam"), "the controls list has dash and slam")
-	check(menu._editor_default_inputs["dash"][0] == {"type": "key", "keycode": KEY_Q}, "dash defaults to Q")
-	check(menu._editor_default_inputs["slam"][0] == {"type": "key", "keycode": KEY_C}, "slam defaults to C")
+	var keys: KeybindPanel = menu.get_node("VBoxContainer/TabContainer/Controls")
+	check(KeybindPanel.ACTION_NAMES.has("dash") and KeybindPanel.ACTION_NAMES.has("slam"), "the controls list has dash and slam")
+	check(keys._default_bindings["dash"][0] == {"type": "key", "keycode": KEY_Q}, "dash defaults to Q")
+	check(keys._default_bindings["slam"][0] == {"type": "key", "keycode": KEY_C}, "slam defaults to C")
 
 	var key := InputEventKey.new()
 	key.physical_keycode = KEY_Z
-	menu._change_action_binding("dash", key, 0)
+	keys.rebind("dash", key, 0)
 	menu._on_apply_pressed()
 	menu.queue_free()
 	InputMap.erase_action(AbilityInputs.DASH)
@@ -111,6 +112,7 @@ func test_dash_and_slam_can_be_rebound_and_the_binding_is_kept() -> void:
 		var file := FileAccess.open(CONFIG_PATH, FileAccess.WRITE)
 		file.store_string(saved_before)
 		file.close()
+	GameOptions.reload()
 	InputMap.erase_action(AbilityInputs.DASH)
 	AbilityInputs.register()
 

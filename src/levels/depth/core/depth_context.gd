@@ -1,8 +1,6 @@
 class_name DepthContext
 extends RefCounted
 
-const Background := preload("res://levels/background/background.gd")
-
 var level: Node2D
 var ground: TileMapLayer
 var grid: SolidGrid
@@ -17,8 +15,8 @@ var _cave_inside := false
 
 func read_background(background: Background) -> void:
 	_zones = background.zones()
-	_cave_outside = _is_walls(background.scenery)
-	_cave_inside = _is_walls(background.zone_scenery)
+	_cave_outside = background.map_theme.kind == BackgroundTheme.Kind.WALLS
+	_cave_inside = background.zone_theme.kind == BackgroundTheme.Kind.WALLS
 
 
 func is_cave(world: Vector2) -> bool:
@@ -35,6 +33,3 @@ func is_row_uniform(world_y: float, left: float, right: float) -> bool:
 			return false
 	return true
 
-
-func _is_walls(look: Background.Scenery) -> bool:
-	return Background.theme_of(look).kind == BackgroundTheme.Kind.WALLS

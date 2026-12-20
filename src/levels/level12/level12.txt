@@ -3,8 +3,7 @@
 name: Level 12
 origin: 0,16
 abilities: dash, glide, slam
-depth: res://levels/level12/level12_depth.tscn
-background.scenery: summit
+background.map_theme: res://levels/background/themes/summit.tres
 
 map:
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                *

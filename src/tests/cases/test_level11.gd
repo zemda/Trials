@@ -155,7 +155,7 @@ func test_structure() -> void:
 		check(_count(kinds[kind]) > 0, "the level has %s" % kind)
 	check(_count(func(n: Node) -> bool: return n is CrackedBlock) == CRACKED_BLOCKS, "the level has %d cracked blocks" % CRACKED_BLOCKS)
 	var background: Node = level.get_node("Background")
-	check(background.scenery == background.Scenery.ICE_CAVERN and level.get_node_or_null("Depth") != null, "the ice cavern is dressed with the cave depth")
+	check(background.map_theme == ThemeFiles.named("ice_cavern") and level.get_node_or_null("Depth") != null, "the ice cavern is dressed with the cave depth")
 
 
 func test_every_checkpoint_is_a_safe_respawn() -> void:

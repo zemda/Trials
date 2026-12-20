@@ -1,0 +1,175 @@
+class_name KeybindPanel
+extends SettingsPanel
+
+const NAME_WIDTH := 120
+const KEY_WIDTH := 80
+const ACTION_NAMES := {
+	"move_left": "Move Left",
+	"move_right": "Move Right",
+	"move_down": "Move Down (e.g., used in wall jumping)",
+	"move_up": "Jump",
+	"grapple": "Grapple",
+	"attach_rope": "Attach to rope",
+	"jump_off_rope": "Jump off rope",
+	"climb_rope_up": "Climb up rope",
+	"climb_rope_down": "Climb down rope",
+	"dash": "Dash",
+	"slam": "Slam",
+}
+
+var _default_bindings := {}
+var _action_to_change := ""
+var _button_to_change: Button = null
+var _binding_index_to_change := -1
+var _original_button_text := ""
+
+@onready var _rows: VBoxContainer = $Controls2/KeybindContainer
+
+
+func _ready() -> void:
+	AbilityInputs.register()
+	for action: String in ACTION_NAMES:
+		_default_bindings[action] = InputBinding.of_action(action)
+	apply_saved()
+	show_saved()
+
+
+func _input(event: InputEvent) -> void:
+	if _action_to_change.is_empty():
+		return
+	if not (event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton):
+		return
+	get_viewport().set_input_as_handled()
+	if event is InputEventKey and event.physical_keycode == KEY_ESCAPE:
+		_cancel_change()
+		return
+	var action := _action_to_change
+	var index := _binding_index_to_change
+	_cancel_change()
+	rebind(action, event, index)
+
+
+func apply_saved() -> void:
+	for action: String in ACTION_NAMES:
+		var bindings: Array = GameOptions.bindings(action) if GameOptions.has_bindings(action) else _default_bindings[action]
+		InputMap.action_erase_events(action)
+		for binding: Dictionary in bindings:
+			var event := InputBinding.to_event(binding)
+			if event != null:
+				InputMap.action_add_event(action, event)
+
+
+func show_saved() -> void:
+	_cancel_change()
+	_rebuild_rows()
+
+
+func save() -> void:
+	for action: String in ACTION_NAMES:
+		GameOptions.set_bindings(action, InputBinding.of_action(action))
+
+
+# an index of -1 adds a binding
+func rebind(action: String, event: InputEvent, index: int) -> void:
+	if InputBinding.from_event(event).is_empty():
+		return
+	var events := InputMap.action_get_events(action)
+	if index < 0 or index >= events.size():
+		InputMap.action_add_event(action, event)
+	else:
+		InputMap.action_erase_events(action)
+		for i in events.size():
+			InputMap.action_add_event(action, event if i == index else events[i])
+	_rebuild_rows()
+
+
+func _cancel_change() -> void:
+	if _button_to_change != null:
+		_button_to_change.text = _original_button_text
+		_button_to_change.set_pressed_no_signal(false)
+		_button_to_change = null
+	_action_to_change = ""
+	_binding_index_to_change = -1
+
+
+func _rebuild_rows() -> void:
+	for child in _rows.get_children():
+		child.queue_free()
+	for action: String in ACTION_NAMES:
+		_rows.add_child(_make_row(action))
+
+
+func _make_row(action: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+
+	var action_label := Label.new()
+	action_label.text = ACTION_NAMES[action]
+	action_label.custom_minimum_size = Vector2(NAME_WIDTH, 0)
+	action_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	action_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(action_label)
+
+	var bindings := VBoxContainer.new()
+	bindings.add_theme_constant_override("separation", 2)
+	var events := InputMap.action_get_events(action)
+	if events.is_empty():
+		var none := Label.new()
+		none.text = "No binding set"
+		none.custom_minimum_size = Vector2(KEY_WIDTH, 0)
+		bindings.add_child(none)
+	for i in events.size():
+		bindings.add_child(_make_binding(action, events[i], i))
+	row.add_child(bindings)
+
+	var add_button := Button.new()
+	add_button.text = "+"
+	add_button.tooltip_text = "Add another binding"
+	add_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	add_button.pressed.connect(_on_add_pressed.bind(action))
+	row.add_child(add_button)
+	return row
+
+
+func _make_binding(action: String, event: InputEvent, index: int) -> HBoxContainer:
+	var box := HBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(KEY_WIDTH, 0)
+	button.text = InputBinding.label(event)
+	button.toggle_mode = true
+	button.pressed.connect(_on_binding_pressed.bind(action, button, index))
+	box.add_child(button)
+
+	var remove := Button.new()
+	remove.text = "x"
+	remove.tooltip_text = "Remove binding"
+	remove.pressed.connect(_on_remove_pressed.bind(action, index))
+	box.add_child(remove)
+	return box
+
+
+func _on_binding_pressed(action: String, button: Button, index: int) -> void:
+	var same := _action_to_change == action and _binding_index_to_change == index
+	_cancel_change()
+	if same:
+		return
+	_action_to_change = action
+	_button_to_change = button
+	_binding_index_to_change = index
+	_original_button_text = button.text
+	button.text = "Press any key..."
+
+
+func _on_add_pressed(action: String) -> void:
+	_cancel_change()
+	_action_to_change = action
+
+
+func _on_remove_pressed(action: String, index: int) -> void:
+	var events := InputMap.action_get_events(action)
+	if index >= 0 and index < events.size():
+		InputMap.action_erase_event(action, events[index])
+	_rebuild_rows()

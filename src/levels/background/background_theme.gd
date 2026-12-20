@@ -17,6 +17,10 @@ enum Kind { SKY, WALLS }
 @export var light_tint := Color.WHITE
 ## how the level's objects look in this map, none keeps the classic art
 @export var kit: MapKit
+## the depth dressing of levels in this map, none when the map has none
+@export var depth_scene: PackedScene
+## the foreground set added to that dressing
+@export var foreground: PackedScene
 
 
 func apply(target: ShaderMaterial) -> void:

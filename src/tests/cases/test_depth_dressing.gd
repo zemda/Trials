@@ -18,6 +18,7 @@ const LEVELS: Array[String] = [
 
 func _dressed(path: String, quality: int) -> Node:
 	var level := (load(path) as PackedScene).instantiate()
+	DepthSpawner.spawn(level)
 	(level.get_node("Depth") as DepthDressing).quality_override = quality
 	var started := Time.get_ticks_usec()
 	get_tree().root.add_child(level)
@@ -134,3 +135,18 @@ func test_quality_setting_is_stored() -> void:
 	GameOptions.set_depth_quality(DepthQuality.OFF)
 	check(GameOptions.depth_quality() == DepthQuality.OFF, "a saved value comes back")
 	GameOptions.set_depth_quality(before)
+
+
+func test_depth_comes_from_the_map_theme_unless_the_level_has_its_own() -> void:
+	var plain := (load(LEVELS[0]) as PackedScene).instantiate()
+	var theme := (plain.get_node("Background") as Background).map_theme
+	check(plain.get_node_or_null("Depth") == null, "level 1 carries no depth of its own")
+	DepthSpawner.spawn(plain)
+	check(plain.get_node("Depth").scene_file_path == theme.depth_scene.resource_path, "level 1 gets the depth of its theme")
+	check(plain.get_node("Depth/ForegroundSet").scene_file_path == theme.foreground.resource_path, "level 1 gets the foreground of its theme")
+	plain.free()
+	var own := (load(LEVELS[4]) as PackedScene).instantiate()
+	var depth := own.get_node("Depth")
+	DepthSpawner.spawn(own)
+	check(own.get_node("Depth") == depth, "level 5 keeps its own depth")
+	own.free()

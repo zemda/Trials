@@ -3,7 +3,7 @@
 name: Level 09
 origin: 0,-256
 depth: res://levels/level09/level09_depth.tscn
-background.scenery: crystal_grotto
+background.map_theme: res://levels/background/themes/crystal_grotto.tres
 phase.mode: 1
 phase.beat: 18
 phase.warn: 7

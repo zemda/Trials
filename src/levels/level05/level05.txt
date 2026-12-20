@@ -2,7 +2,7 @@
 name: Level 05
 origin: -2,-135
 depth: res://levels/level05/level05_depth.tscn
-background.scenery: night
+background.map_theme: res://levels/background/themes/night.tres
 background.zone_below: -1175
 background.backdrop_height: -1250
 

@@ -10,7 +10,6 @@ const CAVE_LEVEL := "res://levels/level05/Level05.tscn"
 const SKY_SHADER := "res://assets/shaders/night_sky.gdshader"
 const SCENERY_SHADER := "res://assets/shaders/background_scenery.gdshader"
 const TEXTURES: Array[String] = ["wall_tex", "far_tex", "near_tex", "mouth_tex"]
-const Background := preload("res://levels/background/background.gd")
 
 
 func _background(level: Node) -> Background:
@@ -70,7 +69,7 @@ func test_sky_levels_keep_only_their_sky() -> void:
 		var level := await load_level(path)
 		var background := _background(level)
 		check(not background.has_scenery(), "%s got rock layers" % path.get_file())
-		var expected := PackedStringArray(["Layers"]) if Background.theme_of(background.scenery).has_layers() else PackedStringArray()
+		var expected := PackedStringArray(["Layers"]) if background.map_theme.has_layers() else PackedStringArray()
 		check(_painter_names(background) == expected, "%s background holds %s" % [path.get_file(), _painter_names(background)])
 		check((background.material as ShaderMaterial).shader.resource_path == SKY_SHADER, "%s lost its night sky" % path.get_file())
 
@@ -149,15 +148,15 @@ func test_zones_follow_the_exports() -> void:
 	var zones: PackedVector4Array = scenery_material.get_shader_parameter("zones")
 	check(zones[1] == Vector4(0.0, -500.0, 300.0, -300.0), "the rectangle zone is passed as its corners (%s)" % zones[1])
 
-	background.scenery = Background.Scenery.CAVE
-	background.zone_scenery = Background.Scenery.SKY
+	background.map_theme = ThemeFiles.named("cave")
+	background.zone_theme = ThemeFiles.named("sky")
 	check(scenery_material.get_shader_parameter("cave_outside"), "a cave level with sky zones keeps the cave outside them")
 	check(scenery_material.get_shader_parameter("zone_count") == 2, "the sky zones reach the shader")
 
-	background.zone_scenery = Background.Scenery.CAVE
+	background.zone_theme = ThemeFiles.named("cave")
 	check(scenery_material.get_shader_parameter("zone_count") == 0, "zones of the same scenery change nothing")
 
-	background.scenery = Background.Scenery.SKY
+	background.map_theme = ThemeFiles.named("sky")
 	background.zone_below = INF
 	background.zone_rect = Rect2()
 	check(not background.has_scenery(), "the rock layers stay without any zone")
@@ -238,7 +237,7 @@ func test_level_text_sets_the_background_the_scene_has() -> void:
 			continue
 		var built := (result.scene as PackedScene).instantiate()
 		var committed := (load("res://levels/level%s/Level%s.tscn" % [n, n]) as PackedScene).instantiate()
-		for property: StringName in [&"scenery", &"zone_scenery", &"zone_below", &"zone_rect", &"backdrop_height"]:
+		for property: StringName in [&"map_theme", &"zone_theme", &"zone_below", &"zone_rect", &"backdrop_height"]:
 			var said: Variant = built.get_node("Background").get(property)
 			var has: Variant = committed.get_node("Background").get(property)
 			check(said == has, "level%s.txt says %s is %s, Level%s.tscn has %s" % [n, property, said, n, has])

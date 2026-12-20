@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://egea7j5xkolb" path="res://assets/sprites/background/sunset_coast/sea.svg" id="5_sea"]
 [ext_resource type="Texture2D" uid="uid://b7jhcd3pp0e0n" path="res://assets/sprites/background/sunset_coast/glitter.svg" id="6_glitter"]
 [ext_resource type="Texture2D" uid="uid://0k7mlcu025xd" path="res://assets/sprites/background/sunset_coast/shore.svg" id="7_shore"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/sunset_coast/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/sunset_coast.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/sunset_coast.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_foreground.tscn" id="foreground_res"]
 
 [sub_resource type="Resource" id="Resource_sun"]
 script = ExtResource("2_layer")
@@ -59,3 +61,5 @@ params = Dictionary[StringName, Variant]({
 &"zenith_color": Color(0.03, 0.02, 0.065, 1)
 })
 layers = Array[ExtResource("2_layer")]([SubResource("Resource_sun"), SubResource("Resource_cliffs"), SubResource("Resource_sea"), SubResource("Resource_glitter"), SubResource("Resource_shore")])
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

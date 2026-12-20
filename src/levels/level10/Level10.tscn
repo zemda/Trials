@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/wind/wind_zone.tscn" id="17_68loy"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="18_wcb3f"]
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="19_vsug4"]
-[ext_resource type="PackedScene" path="res://levels/level10/level10_depth.tscn" id="99_depth"]
+[ext_resource type="Resource" path="res://levels/background/themes/canyon.tres" id="bg_canyon"]
 
 [sub_resource type="Curve2D" id="Curve2D_2fixd"]
 _data = {
@@ -60,7 +60,7 @@ offset_left = -896.0
 offset_top = -1304.0
 offset_right = 10128.0
 offset_bottom = 2088.0
-scenery = 11
+map_theme = ExtResource("bg_canyon")
 
 [node name="DebugUi" parent="." unique_id=313176143 instance=ExtResource("4_ob481")]
 
@@ -370,4 +370,3 @@ direction = Vector2(0, -1)
 position = Vector2(9144, 1352)
 scale_factor = 0.3
 
-[node name="Depth" parent="." instance=ExtResource("99_depth")]

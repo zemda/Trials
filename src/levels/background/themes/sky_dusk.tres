@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/sky_dusk/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/sky_dusk.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/sky_dusk.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_foreground.tscn" id="foreground_res"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -28,3 +30,5 @@ params = Dictionary[StringName, Variant]({
 &"horizon_glow": Color(0.6, 0.2, 0.06, 0.5),
 &"zenith_color": Color(0.025, 0.008, 0.055, 1)
 })
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

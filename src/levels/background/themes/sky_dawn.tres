@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c46tc6lv3fk5k" path="res://assets/sprites/background/sky_dawn/streaks_far.svg" id="4_streaks_far"]
 [ext_resource type="Texture2D" uid="uid://b1xap2lyj6e6u" path="res://assets/sprites/background/sky_dawn/streaks_near.svg" id="5_streaks_near"]
 [ext_resource type="Texture2D" uid="uid://bfljlpn73pk23" path="res://assets/sprites/background/sky_dawn/hills.svg" id="6_hills"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/sky_dawn/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/sky_dawn.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_glow"]
 script = ExtResource("2_layer")

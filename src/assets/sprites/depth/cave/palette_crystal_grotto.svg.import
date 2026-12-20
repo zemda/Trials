@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1fo1bd55ytbx"
-path="res://.godot/imported/palette_ice.svg-25251f9edab06a48f243d2f218bd2bea.ctex"
+uid="uid://b1t1mfqjof2j6"
+path="res://.godot/imported/palette_crystal_grotto.svg-e2d23807707307b881427ddcac4a81ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/palette_ice.svg"
-dest_files=["res://.godot/imported/palette_ice.svg-25251f9edab06a48f243d2f218bd2bea.ctex"]
+source_file="res://assets/sprites/depth/cave/palette_crystal_grotto.svg"
+dest_files=["res://.godot/imported/palette_crystal_grotto.svg-e2d23807707307b881427ddcac4a81ac.ctex"]
 
 [params]
 

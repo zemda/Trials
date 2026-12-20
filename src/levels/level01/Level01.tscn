@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://njiev7n6mnue" path="res://levels/level_done_area/LevelDoneArea.tscn" id="13_fiyq6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/spring/Spring.tscn" id="14_lp1sp"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/spider/Spider.tscn" id="15_lp1sd"]
-[ext_resource type="PackedScene" path="res://levels/level01/level01_depth.tscn" id="99_depth"]
+[ext_resource type="Resource" path="res://levels/background/themes/moonlit.tres" id="bg_moonlit"]
 
 [node name="Level01" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("3_2rky8")
@@ -35,7 +35,7 @@ layer = 0
 z_index = -5
 offset_left = -807.0
 offset_bottom = 598.0
-scenery = 13
+map_theme = ExtResource("bg_moonlit")
 backdrop_height = -100.0
 
 [node name="DebugUi" parent="." instance=ExtResource("2_n24nw")]
@@ -187,4 +187,3 @@ position = Vector2(704, -496)
 launch_speed = 660.0
 keep_sideways_speed = false
 
-[node name="Depth" parent="." instance=ExtResource("99_depth")]

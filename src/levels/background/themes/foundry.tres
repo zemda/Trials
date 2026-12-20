@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://fcl3we83ycb8" path="res://assets/sprites/background/foundry/far.svg" id="3_far"]
 [ext_resource type="Texture2D" uid="uid://hjqyu4dts74v" path="res://assets/sprites/background/foundry/near.svg" id="4_near"]
 [ext_resource type="Texture2D" uid="uid://bs8tcm4cwky3q" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/foundry/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/foundry.tres" id="kit_res"]
 
 [resource]
 script = ExtResource("1_theme")

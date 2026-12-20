@@ -2,6 +2,8 @@ extends TrialsTest
 
 const SETTINGS_SCENE := preload("res://ui/settings_screen/SettingsScreen.tscn")
 const CONFIG_PATH := "user://settings.cfg"
+const AUDIO_PATH := "VBoxContainer/TabContainer/Audio/Audio/"
+const VIDEO_PATH := "VBoxContainer/TabContainer/Video/Video/"
 
 
 func test_pause_menu_settings_show_what_the_main_menu_saved() -> void:
@@ -11,20 +13,21 @@ func test_pause_menu_settings_show_what_the_main_menu_saved() -> void:
 	add_child(menu_settings)
 	await get_tree().process_frame
 
-	var music: float = menu_settings._current_settings.audio.music_volume
+	var music: float = GameOptions.volume("Music")
 	var quieter := 0.1 if music > 0.2 else 0.4
-	menu_settings._music_volume_slider.value = quieter * 100.0
-	menu_settings._ghost_check.button_pressed = not menu_settings._ghost_check.button_pressed
-	var ghost: bool = menu_settings._ghost_check.button_pressed
+	menu_settings.get_node(AUDIO_PATH + "MusicSlider").value = quieter * 100.0
+	var menu_ghost: CheckButton = menu_settings.get_node(VIDEO_PATH + "GhostButton")
+	menu_ghost.button_pressed = not menu_ghost.button_pressed
+	var ghost := menu_ghost.button_pressed
 	menu_settings._on_apply_pressed()
 	var music_bus := AudioServer.get_bus_index("Music")
 
 	pause_settings.show_settings()
-	check(is_equal_approx(pause_settings._music_volume_slider.value, quieter * 100.0),
-			"the pause menu shows music at %d%%, the main menu saved %d%%" % [pause_settings._music_volume_slider.value, quieter * 100.0])
+	check(is_equal_approx(pause_settings.get_node(AUDIO_PATH + "MusicSlider").value, quieter * 100.0),
+			"the pause menu shows music at %d%%, the main menu saved %d%%" % [pause_settings.get_node(AUDIO_PATH + "MusicSlider").value, quieter * 100.0])
 	check(is_equal_approx(AudioServer.get_bus_volume_db(music_bus), linear_to_db(quieter)),
 			"opening the pause menu settings put the music volume back to %.1f dB" % AudioServer.get_bus_volume_db(music_bus))
-	check(pause_settings._ghost_check.button_pressed == ghost, "the pause menu shows the ghost switch as it was before the main menu changed it")
+	check(pause_settings.get_node(VIDEO_PATH + "GhostButton").button_pressed == ghost, "the pause menu shows the ghost switch as it was before the main menu changed it")
 
 	await pause_settings.hide_settings()
 	menu_settings.queue_free()
@@ -34,4 +37,5 @@ func test_pause_menu_settings_show_what_the_main_menu_saved() -> void:
 		var file := FileAccess.open(CONFIG_PATH, FileAccess.WRITE)
 		file.store_string(saved_before)
 		file.close()
+	GameOptions.reload()
 	AudioServer.set_bus_volume_db(music_bus, linear_to_db(music))

@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cwadt7p0ll77h"]
 
-[ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="1_ghxmf"]
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_ghxmf"]
 [ext_resource type="Script" uid="uid://b2bsdt8kampky" path="res://ui/timer/timer_ui.gd" id="1_ha4av"]
 [ext_resource type="StyleBox" path="res://ui/timer/hud_panel.tres" id="3_panel"]
 [ext_resource type="PackedScene" path="res://ui/timer/level_tag/LevelTag.tscn" id="4_tag"]
@@ -35,9 +35,7 @@ theme_override_constants/separation = 4
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.62, 0.32, 1)
-theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
+theme_type_variation = &"HudCaption"
 text = "unranked"
 horizontal_alignment = 2
 
@@ -51,16 +49,10 @@ theme_override_constants/separation = -1
 
 [node name="RunTimeLabel" type="Label" parent="Right/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
-theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 16
+theme_type_variation = &"HudLabel"
 horizontal_alignment = 2
 
 [node name="BestRunTimeLabel" type="Label" parent="Right/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.84, 0.82, 0.96, 0.7)
-theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
+theme_type_variation = &"HudCaption"
 horizontal_alignment = 2

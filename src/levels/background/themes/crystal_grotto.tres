@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dwu47p0w8iorb" path="res://assets/sprites/background/crystal_grotto/far.svg" id="3_far"]
 [ext_resource type="Texture2D" uid="uid://c54ehex8tx4yh" path="res://assets/sprites/background/crystal_grotto/near.svg" id="4_near"]
 [ext_resource type="Texture2D" uid="uid://bs8tcm4cwky3q" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/crystal_grotto/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/crystal_grotto.tres" id="kit_res"]
 
 [resource]
 script = ExtResource("1_theme")

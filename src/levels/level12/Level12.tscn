@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="19_hloc6"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/echo/EchoShrine.tscn" id="20_djfrx"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/dash_crystal/DashCrystal.tscn" id="21_u81jq"]
-[ext_resource type="PackedScene" path="res://levels/level12/level12_depth.tscn" id="99_depth"]
+[ext_resource type="Resource" path="res://levels/background/themes/summit.tres" id="bg_summit"]
 
 [node name="Level12" type="Node2D" unique_id=1453301970 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_vq5rt")
@@ -44,7 +44,7 @@ offset_left = -800.0
 offset_top = -344.0
 offset_right = 9776.0
 offset_bottom = 2504.0
-scenery = 9
+map_theme = ExtResource("bg_summit")
 
 [node name="DebugUi" parent="." unique_id=1391504682 instance=ExtResource("4_klbqq")]
 
@@ -378,4 +378,3 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Depth" parent="." instance=ExtResource("99_depth")]

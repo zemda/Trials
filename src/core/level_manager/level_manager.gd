@@ -28,6 +28,10 @@ var _ghost_recorder: GhostRecorder
 var _ghost_playback: GhostPlayback
 
 
+func _enter_tree() -> void:
+	DepthSpawner.spawn(self)
+
+
 func _ready() -> void:
 	add_to_group("level_manager")
 	GameManager.enter_level(scene_file_path)

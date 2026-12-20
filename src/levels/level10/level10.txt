@@ -2,8 +2,7 @@ name: Level 10
 ; Level 10 "Thermal". Built with tests/tools/level_builder.gd from this file.
 ; The canyon: a glide from the cliff, then up the thermals, down the wind and across the fire.
 origin: -6,-44
-depth: res://levels/level10/level10_depth.tscn
-background.scenery: canyon
+background.map_theme: res://levels/background/themes/canyon.tres
 
 map:
                                                                                                 ######

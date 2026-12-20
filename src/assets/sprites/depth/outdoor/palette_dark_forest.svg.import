@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fq3xyw8fuvbp"
-path="res://.godot/imported/palette_coast.svg-d54c640bc0fd3c174fe0db71efe7b760.ctex"
+uid="uid://d38bptxjbyui7"
+path="res://.godot/imported/palette_dark_forest.svg-994bdc9ae3dfe4c2b676f77e4a869eb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/outdoor/palette_coast.svg"
-dest_files=["res://.godot/imported/palette_coast.svg-d54c640bc0fd3c174fe0db71efe7b760.ctex"]
+source_file="res://assets/sprites/depth/outdoor/palette_dark_forest.svg"
+dest_files=["res://.godot/imported/palette_dark_forest.svg-994bdc9ae3dfe4c2b676f77e4a869eb9.ctex"]
 
 [params]
 

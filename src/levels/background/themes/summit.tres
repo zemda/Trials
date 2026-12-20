@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://byebfysj5qs6y" path="res://assets/sprites/background/summit/peaks.svg" id="3_peaks"]
 [ext_resource type="Texture2D" uid="uid://dbg2t5e1bd3pp" path="res://assets/sprites/background/summit/cloud_far.svg" id="4_far"]
 [ext_resource type="Texture2D" uid="uid://b8ao3rd7rv8sx" path="res://assets/sprites/background/summit/cloud_near.svg" id="5_near"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/summit/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/summit.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/summit.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_foreground.tscn" id="foreground_res"]
 
 [sub_resource type="Resource" id="Resource_peaks"]
 script = ExtResource("2_layer")
@@ -46,3 +48,5 @@ params = Dictionary[StringName, Variant]({
 &"zenith_color": Color(0.002, 0.004, 0.015, 1)
 })
 layers = Array[ExtResource("2_layer")]([SubResource("Resource_peaks"), SubResource("Resource_far"), SubResource("Resource_near")])
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

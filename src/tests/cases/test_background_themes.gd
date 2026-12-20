@@ -1,24 +1,20 @@
 extends TrialsTest
 
-const Background := preload("res://levels/background/background.gd")
 const SKY_SHADER := "res://assets/shaders/night_sky.gdshader"
 const WALL_SHADER := "res://assets/shaders/background_scenery.gdshader"
 const WALL_TEXTURES: Array[StringName] = [&"wall_tex", &"far_tex", &"near_tex", &"mouth_tex"]
 const ZOOM := Vector2(0.6, 0.6)
-const DARK_THEMES: Array[Background.Scenery] = [
-	Background.Scenery.NIGHT, Background.Scenery.STORM, Background.Scenery.DARK_FOREST, Background.Scenery.MOONLIT,
-	Background.Scenery.CANYON, Background.Scenery.CRYSTAL_GROTTO, Background.Scenery.ICE_CAVERN, Background.Scenery.SUMMIT,
-]
+const DARK_THEMES: Array[String] = ["night", "storm", "dark_forest", "moonlit", "canyon", "crystal_grotto", "ice_cavern", "summit"]
 const DARK_SKY_COLOURS: Array[StringName] = [&"zenith_color", &"horizon_color"]
 const DARK_WALL_COLOURS: Array[StringName] = [&"wall_light", &"wall_haze", &"shaft_color"]
 const MAX_MEAN_LUMINANCE := 0.15
 
 
-func _spawn(scenery: Background.Scenery) -> Background:
+func _spawn(theme_name: String) -> Background:
 	var background := load("res://levels/background/background.tscn").instantiate() as Background
 	background.position = Vector2(-5.0e4, -5.0e4)
 	background.size = Vector2(1.0e5, 1.0e5)
-	background.scenery = scenery
+	background.map_theme = ThemeFiles.named(theme_name)
 	add_child(background)
 	return background
 
@@ -64,13 +60,8 @@ func _row_is_one_colour(image: Image, y: int) -> bool:
 func test_every_scenery_has_a_theme_that_builds() -> void:
 	var sky_uniforms := _uniform_names(SKY_SHADER)
 	var wall_uniforms := _uniform_names(WALL_SHADER)
-	for value: int in Background.Scenery.values():
-		var choice := value as Background.Scenery
-		var key: String = Background.Scenery.keys()[choice]
-		var path := Background.THEMES_DIR + key.to_lower() + ".tres"
-		if not check(ResourceLoader.exists(path), "%s has no theme file" % key):
-			continue
-		var theme := Background.theme_of(choice)
+	for key in ThemeFiles.names():
+		var theme := ThemeFiles.named(key)
 		var walls := theme.kind == BackgroundTheme.Kind.WALLS
 		var uniforms := wall_uniforms if walls else sky_uniforms
 		for param in theme.params:
@@ -81,7 +72,7 @@ func test_every_scenery_has_a_theme_that_builds() -> void:
 			for texture_name in WALL_TEXTURES:
 				check(theme.params.get(texture_name) is Texture2D, "%s has no %s" % [key, texture_name])
 
-		var background := _spawn(choice)
+		var background := _spawn(key)
 		await get_tree().process_frame
 		check(background.has_scenery() == walls, "%s builds the wrong painters" % key)
 		var layers := _painter(background, &"Layers")
@@ -93,12 +84,11 @@ func test_every_scenery_has_a_theme_that_builds() -> void:
 
 
 func test_layers_run_on_past_their_pictures() -> void:
-	for value: int in Background.Scenery.values():
-		var choice := value as Background.Scenery
-		var theme := Background.theme_of(choice)
+	for key in ThemeFiles.names():
+		var theme := ThemeFiles.named(key)
 		for layer in theme.layers:
 			var image := layer.texture.get_image()
-			var picture := "%s %s" % [Background.Scenery.keys()[choice], layer.texture.resource_path.get_file()]
+			var picture := "%s %s" % [key, layer.texture.resource_path.get_file()]
 			check(_row_is_one_colour(image, 0), "%s top row has more than one colour, it streaks above the picture" % picture)
 			check(_row_is_one_colour(image, image.get_height() - 1), "%s bottom row has more than one colour, it streaks below the picture" % picture)
 			if not layer.repeat:
@@ -107,7 +97,7 @@ func test_layers_run_on_past_their_pictures() -> void:
 
 
 func test_layers_cover_the_view_far_away() -> void:
-	var background := _spawn(Background.Scenery.NIGHT)
+	var background := _spawn("night")
 	await get_tree().process_frame
 	var layers := _painter(background, &"Layers")
 	var drawn := layers.global_transform * RenderingServer.debug_canvas_item_get_rect(layers.get_canvas_item())
@@ -122,7 +112,7 @@ func test_layers_cover_the_view_far_away() -> void:
 
 
 func test_backdrop_height_reaches_the_sky_and_its_layers() -> void:
-	var background := _spawn(Background.Scenery.NIGHT)
+	var background := _spawn("night")
 	await get_tree().process_frame
 	background.backdrop_height = -700.0
 	var layers := _painter(background, &"Layers").material as ShaderMaterial
@@ -132,10 +122,10 @@ func test_backdrop_height_reaches_the_sky_and_its_layers() -> void:
 
 
 func test_a_zone_picks_its_theme_on_each_side() -> void:
-	var background := _spawn(Background.Scenery.SUMMIT)
-	background.zone_scenery = Background.Scenery.CAVE
+	var background := _spawn("summit")
+	background.zone_theme = ThemeFiles.named("cave")
 	background.zone_below = 0.0
-	var summit := Background.theme_of(Background.Scenery.SUMMIT)
+	var summit := ThemeFiles.named("summit")
 	await _look_at(Vector2(0.0, -3000.0))
 	var sky := background.material as ShaderMaterial
 	check(sky.shader.resource_path == SKY_SHADER, "above the line the summit sky is gone")
@@ -151,11 +141,11 @@ func test_a_zone_picks_its_theme_on_each_side() -> void:
 	check(background.material == sky, "on the line the sky is not behind the cave mouth")
 	check(_painter(background, &"Scenery").visible and _painter(background, &"Layers").visible, "on the line both sides should show")
 
-	background.scenery = Background.Scenery.FOUNDRY
-	background.zone_scenery = Background.Scenery.STORM
+	background.map_theme = ThemeFiles.named("foundry")
+	background.zone_theme = ThemeFiles.named("storm")
 	background.zone_below = INF
 	background.zone_rect = Rect2(-2000.0, -2000.0, 4000.0, 1500.0)
-	var storm := Background.theme_of(Background.Scenery.STORM)
+	var storm := ThemeFiles.named("storm")
 	await _look_at(Vector2(0.0, -1250.0))
 	sky = background.material as ShaderMaterial
 	check(sky.shader.resource_path == SKY_SHADER, "inside the storm zone the foundry still fills the view")
@@ -164,22 +154,22 @@ func test_a_zone_picks_its_theme_on_each_side() -> void:
 	await _look_at(Vector2(0.0, 3000.0))
 	var walls := background.material as ShaderMaterial
 	check(walls.shader.resource_path == WALL_SHADER, "outside the zone the foundry does not fill the view")
-	check(walls.get_shader_parameter(&"wall_tex") == Background.theme_of(Background.Scenery.FOUNDRY).params[&"wall_tex"], "outside the zone the walls are not the foundry")
+	check(walls.get_shader_parameter(&"wall_tex") == ThemeFiles.named("foundry").params[&"wall_tex"], "outside the zone the walls are not the foundry")
 	background.queue_free()
 
 
 func test_level_text_names_the_theme() -> void:
 	var text := FileAccess.get_file_as_string("res://tests/fixtures/background_gallery.txt")
-	var named := text.replace("\nmap:", "\nbackground.scenery: ice_cavern\nbackground.zone_scenery: Summit\nmap:")
+	var named := text.replace("\nmap:", "\nbackground.map_theme: res://levels/background/themes/ice_cavern.tres\nbackground.zone_theme: res://levels/background/themes/summit.tres\nmap:")
 	var result := LevelBuilder.build(named)
 	if not check(result.errors.is_empty() and result.scene != null, "the gallery text builds: %s" % ", ".join(result.errors)):
 		return
 	var built := (result.scene as PackedScene).instantiate()
-	check(built.get_node("Background").scenery == Background.Scenery.ICE_CAVERN, "background.scenery: ice_cavern picks the ice cavern")
-	check(built.get_node("Background").zone_scenery == Background.Scenery.SUMMIT, "background.zone_scenery: Summit picks the summit")
+	check(built.get_node("Background").map_theme == ThemeFiles.named("ice_cavern"), "background.map_theme picks the ice cavern")
+	check(built.get_node("Background").zone_theme == ThemeFiles.named("summit"), "background.zone_theme picks the summit")
 	built.free()
-	var wrong := LevelBuilder.build(text.replace("\nmap:", "\nbackground.scenery: lava\nmap:"))
-	check(not wrong.errors.is_empty(), "an unknown theme name builds anyway")
+	var wrong := LevelBuilder.build(text.replace("\nmap:", "\nbackground.map_theme: res://levels/background/themes/lava.tres\nmap:"))
+	check(not wrong.errors.is_empty(), "an unknown theme file builds anyway")
 
 
 func test_every_level_has_its_own_backdrop() -> void:
@@ -187,9 +177,9 @@ func test_every_level_has_its_own_backdrop() -> void:
 	for level in LevelCatalog.levels:
 		var root := (load(level.path) as PackedScene).instantiate()
 		var background := root.get_node("Background") as Background
-		var look := Background.Scenery.keys()[background.scenery] as String
+		var look := background.map_theme.resource_path.get_file()
 		if not background.zones().is_empty():
-			look += " + " + Background.Scenery.keys()[background.zone_scenery]
+			look += " + " + background.zone_theme.resource_path.get_file()
 		check(not seen.has(look), "%s repeats the backdrop of %s (%s)" % [level.path.get_file(), seen.get(look, ""), look])
 		seen[look] = level.path.get_file()
 		root.free()
@@ -229,9 +219,8 @@ func _theme_luminances(theme: BackgroundTheme) -> Array[float]:
 
 
 func test_dark_themes_stay_dark() -> void:
-	for choice in DARK_THEMES:
-		var key: String = Background.Scenery.keys()[choice]
-		var values := _theme_luminances(Background.theme_of(choice))
+	for key in DARK_THEMES:
+		var values := _theme_luminances(ThemeFiles.named(key))
 		var mean := 0.0
 		for value in values:
 			mean += value

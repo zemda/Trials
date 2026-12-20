@@ -111,7 +111,7 @@ func test_structure() -> void:
 	var abilities := player().abilities
 	check(abilities.has(PlayerAbilities.Ability.DASH) and abilities.has(PlayerAbilities.Ability.GLIDE) and abilities.has(PlayerAbilities.Ability.SLAM), "the player starts with dash, glide and slam")
 	var background: Node = level.get_node("Background")
-	check(background.scenery == background.Scenery.SUMMIT, "the summit scenery")
+	check(background.map_theme == ThemeFiles.named("summit"), "the summit scenery")
 
 
 func test_every_checkpoint_is_a_safe_respawn() -> void:

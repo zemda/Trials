@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1t1mfqjof2j6"
-path="res://.godot/imported/palette_crystal.svg-fc01f31a5b7e0fd86d111766c265ead8.ctex"
+uid="uid://tyr0jih3achj"
+path="res://.godot/imported/palette_sky_dusk.svg-b4d42677e988f86bdebd2bfef5d8bfdb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/palette_crystal.svg"
-dest_files=["res://.godot/imported/palette_crystal.svg-fc01f31a5b7e0fd86d111766c265ead8.ctex"]
+source_file="res://assets/sprites/depth/outdoor/palette_sky_dusk.svg"
+dest_files=["res://.godot/imported/palette_sky_dusk.svg-b4d42677e988f86bdebd2bfef5d8bfdb.ctex"]
 
 [params]
 

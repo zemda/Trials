@@ -4,8 +4,7 @@ name: Level 06
 origin: 0,-242
 phase.mode: 0
 phase.start: 0
-depth: res://levels/level06/level06_depth.tscn
-background.scenery: storm
+background.map_theme: res://levels/background/themes/storm.tres
 background.backdrop_height: -300
 
 map:

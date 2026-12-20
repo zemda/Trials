@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://ui/ability_hud/ability_hud.gd" id="1_hud"]
-[ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="2_theme"]
 
 [node name="AbilityHud" type="CanvasLayer"]
 layer = 0
@@ -35,14 +35,10 @@ alignment = 1
 
 [node name="Title" type="Label" parent="Card"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 16
+theme_type_variation = &"AbilityNameLabel"
 horizontal_alignment = 1
 
 [node name="Hint" type="Label" parent="Card"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 10
+theme_type_variation = &"AbilityHintLabel"
 horizontal_alignment = 1

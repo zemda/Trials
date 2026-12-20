@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d38bptxjbyui7"
-path="res://.godot/imported/palette_forest.svg-820a9f3a7e9e4fd595e71f47dd131443.ctex"
+uid="uid://c1fo1bd55ytbx"
+path="res://.godot/imported/palette_ice_cavern.svg-193fcb2e943663f8edd0344b255a442b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/outdoor/palette_forest.svg"
-dest_files=["res://.godot/imported/palette_forest.svg-820a9f3a7e9e4fd595e71f47dd131443.ctex"]
+source_file="res://assets/sprites/depth/cave/palette_ice_cavern.svg"
+dest_files=["res://.godot/imported/palette_ice_cavern.svg-193fcb2e943663f8edd0344b255a442b.ctex"]
 
 [params]
 

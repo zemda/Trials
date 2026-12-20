@@ -2,8 +2,7 @@
 ; An ice cavern of weight: slam through floors, plates, springs, a ram, icicles, an echo and a last avalanche.
 name: Level 11
 origin: 0,-26
-depth: res://levels/level11/level11_depth.tscn
-background.scenery: ice_cavern
+background.map_theme: res://levels/background/themes/ice_cavern.tres
 
 map:
 ###################################################################################################################################################################################################################################################################################################################################################

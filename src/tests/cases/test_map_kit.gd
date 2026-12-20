@@ -15,13 +15,12 @@ const KITTED := {
 	"res://levels/level12/Level12.tscn": "summit",
 }
 const OBJECTS := "res://levels/level11/Level11.tscn"
-const Background := preload("res://levels/background/background.gd")
 
 
-func _level(path: String, scenery := -1) -> Node:
+func _level(path: String, map_theme: BackgroundTheme = null) -> Node:
 	var level := (load(path) as PackedScene).instantiate()
-	if scenery >= 0:
-		level.get_node("Background").scenery = scenery
+	if map_theme != null:
+		level.get_node("Background").map_theme = map_theme
 	get_tree().root.add_child(level)
 	await physics_frames(4)
 	return level
@@ -55,7 +54,7 @@ func test_kitted_levels_wear_their_kit() -> void:
 
 
 func test_unkitted_level_keeps_classic_art() -> void:
-	var level := await _level(OBJECTS, Background.Scenery.CAVE)
+	var level := await _level(OBJECTS, ThemeFiles.named("cave"))
 	check(MapKit.of(level) == null, "no kit for the level's backdrop")
 	for flag: CheckpointFlag in level.find_children("*", "CheckpointFlag", true, false):
 		check(flag.material is ShaderMaterial, "checkpoint keeps its shader flag")
@@ -84,9 +83,9 @@ func test_kit_hangs_on_the_backdrop_theme() -> void:
 	for path in KITTED:
 		var level := await _level(path)
 		var background := MapKit.background_of(level)
-		check(MapKit.of(level) == Background.theme_of(background.scenery).kit, "%s kit comes from its theme" % KITTED[path])
+		check(MapKit.of(level) == background.map_theme.kit, "%s kit comes from its theme" % KITTED[path])
 		await _free(level)
-	check(Background.theme_of(Background.Scenery.CAVE).kit == null, "theme without kit stays classic")
+	check(ThemeFiles.named("cave").kit == null, "theme without kit stays classic")
 
 
 func test_phase_blocks_fill_with_the_block_skin() -> void:
@@ -98,7 +97,7 @@ func test_phase_blocks_fill_with_the_block_skin() -> void:
 		var material := art.material as ShaderMaterial
 		check(material != null and material.get_shader_parameter("fill") == MapKit.of(level).block_skin.fill, "%s shows the block fill" % block.name)
 	await _free(level)
-	level = await _level("res://levels/level09/Level09.tscn", Background.Scenery.CAVE)
+	level = await _level("res://levels/level09/Level09.tscn", ThemeFiles.named("cave"))
 	for block: PhaseBlock in level.find_children("*", "PhaseBlock", true, false):
 		check((block.get_child(-1) as NinePatchRect).material == null, "classic phase block stays plain")
 	await _free(level)

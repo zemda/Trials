@@ -183,7 +183,7 @@ func test_structure() -> void:
 		check(_count(kinds[kind]) > 0, "the level has %s" % kind)
 	check(_count(func(n: Node) -> bool: return n is HookPoint and n.is_fragile() and n.one_time_use_chance < 1.0) == 0, "no hook point is a gamble")
 	var background: Node = level.get_node("Background")
-	check(background.scenery == background.Scenery.SKY_DAWN and background.zone_scenery == background.Scenery.CAVE and is_finite(background.zone_below), "cave scenery below the surface, dawn sky above")
+	check(background.map_theme == ThemeFiles.named("sky_dawn") and background.zone_theme == ThemeFiles.named("cave") and is_finite(background.zone_below), "cave scenery below the surface, dawn sky above")
 
 
 func test_every_checkpoint_is_a_safe_respawn() -> void:

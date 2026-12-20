@@ -1,8 +1,8 @@
+class_name Background
 extends ColorRect
 
-enum Scenery { SKY, CAVE, SKY_DAWN, SKY_DUSK, NIGHT, STORM, FOUNDRY, ICE_CAVERN, SUNSET_COAST, SUMMIT, CRYSTAL_GROTTO, CANYON, DARK_FOREST, MOONLIT }
-
-const THEMES_DIR := "res://levels/background/themes/"
+const PLAIN_SKY: BackgroundTheme = preload("res://levels/background/themes/sky.tres")
+const PLAIN_CAVE: BackgroundTheme = preload("res://levels/background/themes/cave.tres")
 
 static var _sky_clock: float = 0.0
 static var _sky_clock_frame: int = -1
@@ -125,15 +125,15 @@ static var _sky_clock_frame: int = -1
 
 @export_group("Scenery")
 ## theme behind the level outside the zones, the sky settings above only touch skies
-@export var scenery := Scenery.SKY:
+@export var map_theme: BackgroundTheme = PLAIN_SKY:
 	set(value):
-		scenery = value
+		map_theme = value
 		_update_scenery()
 
 ## theme inside the zones, walls can open onto a sky but two skies do not mix
-@export var zone_scenery := Scenery.CAVE:
+@export var zone_theme: BackgroundTheme = PLAIN_CAVE:
 	set(value):
-		zone_scenery = value
+		zone_theme = value
 		_update_scenery()
 
 ## The zone covers everything below this height in world pixels, INF leaves it out
@@ -185,10 +185,6 @@ static func get_sky_time() -> float:
 	return _sky_clock
 
 
-static func theme_of(choice: Scenery) -> BackgroundTheme:
-	return load(THEMES_DIR + Scenery.keys()[choice].to_lower() + ".tres")
-
-
 func has_scenery() -> bool:
 	return _painters != null and _painters.has_walls()
 
@@ -212,16 +208,16 @@ func _push_view() -> void:
 func _update_scenery() -> void:
 	if not is_node_ready():
 		return
-	var outside := theme_of(scenery)
-	var inside := theme_of(zone_scenery)
+	var outside := map_theme
+	var inside := zone_theme
 	var list := zones() if inside != outside else ([] as Array[Rect2])
 	var outer: BackgroundTheme = outside if outside.kind == BackgroundTheme.Kind.WALLS else null
 	var inner: BackgroundTheme = inside if inside.kind == BackgroundTheme.Kind.WALLS and not list.is_empty() else null
 	var sky := outside
 	if outer != null:
-		sky = inside if inner == null and not list.is_empty() else theme_of(Scenery.SKY)
+		sky = inside if inner == null and not list.is_empty() else PLAIN_SKY
 	elif inner == null and not list.is_empty():
-		push_warning("two skies do not mix, %s is left out" % Scenery.keys()[zone_scenery])
+		push_warning("two skies do not mix, %s is left out" % zone_theme.resource_path.get_file())
 	_painters.use_sky(sky, _sky_overrides, _resolved_seed())
 	_painters.use_height(backdrop_height)
 	_painters.use_walls(outer, inner, list, fmod(_resolved_scenery_seed() * 613.0, 4096.0))

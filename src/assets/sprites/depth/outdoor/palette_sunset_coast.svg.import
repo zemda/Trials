@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tyr0jih3achj"
-path="res://.godot/imported/palette_dusk.svg-6e150d926db24bd47a08c0055cf109e5.ctex"
+uid="uid://fq3xyw8fuvbp"
+path="res://.godot/imported/palette_sunset_coast.svg-22a0001fe8349851b4c246a0026e6a10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/outdoor/palette_dusk.svg"
-dest_files=["res://.godot/imported/palette_dusk.svg-6e150d926db24bd47a08c0055cf109e5.ctex"]
+source_file="res://assets/sprites/depth/outdoor/palette_sunset_coast.svg"
+dest_files=["res://.godot/imported/palette_sunset_coast.svg-22a0001fe8349851b4c246a0026e6a10.ctex"]
 
 [params]
 

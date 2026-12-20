@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/depth/outdoor_theme.tscn" id="1_theme"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/fireflies.tscn" id="2_ff"]
 [ext_resource type="Script" path="res://levels/depth/back_wall/back_wall_layer.gd" id="3_wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/wall_rock.svg" id="4_rock"]

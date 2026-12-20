@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://c7511mr2mem34" path="res://nodes/enemy/spitter/Spitter.tscn" id="16_ydco1"]
 [ext_resource type="PackedScene" uid="uid://ddwmjl0fmc1x2" path="res://nodes/environment/world/moving_platform/MovingPlatform.tscn" id="19_46hnb"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="20_lp4rh"]
-[ext_resource type="PackedScene" path="res://levels/level04/level04_depth.tscn" id="99_depth"]
+[ext_resource type="Resource" path="res://levels/background/themes/dark_forest.tres" id="bg_dark_forest"]
 
 [sub_resource type="Curve2D" id="Curve2D_sawks"]
 _data = {
@@ -47,7 +47,7 @@ offset_left = -808.0
 offset_top = -2675.0
 offset_right = 5584.0
 offset_bottom = 607.0
-scenery = 12
+map_theme = ExtResource("bg_dark_forest")
 backdrop_height = -100.0
 
 [node name="DebugUi" parent="." instance=ExtResource("4_w25qm")]
@@ -332,4 +332,3 @@ return_speed = 160.0
 [editable path="Teleports/TeleportArea2"]
 [editable path="Teleports/TeleportArea3"]
 
-[node name="Depth" parent="." instance=ExtResource("99_depth")]

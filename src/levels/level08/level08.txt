@@ -3,8 +3,8 @@
 name: Level 08
 origin: 0,-70
 depth: res://levels/level08/level08_depth.tscn
-background.scenery: sky_dawn
-background.zone_scenery: cave
+background.map_theme: res://levels/background/themes/sky_dawn.tres
+background.zone_theme: res://levels/background/themes/cave.tres
 background.zone_below: -520
 background.backdrop_height: -700
 

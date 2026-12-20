@@ -10,7 +10,7 @@ func test_settings_round_trip() -> void:
 	var screen: Node = load("res://ui/settings_screen/SettingsScreen.tscn").instantiate()
 	add_child(screen)
 	await physics_frames(2)
-	screen._save_settings()
+	screen._on_apply_pressed()
 	check(not GameOptions.ghost_enabled() and not GameOptions.screen_shake_enabled(), "settings screen save lost the gameplay options")
 	GameOptions.set_ghost_enabled(true)
 	GameOptions.set_screen_shake_enabled(true)

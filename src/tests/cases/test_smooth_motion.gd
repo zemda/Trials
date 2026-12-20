@@ -16,13 +16,14 @@ func test_option_switches_interpolation() -> void:
 	var screen: Node = load("res://ui/settings_screen/SettingsScreen.tscn").instantiate()
 	add_child(screen)
 	await physics_frames(2)
-	check(screen._smooth_check.button_pressed, "checkbox does not show the option")
-	screen._current_settings.gameplay.smooth_motion_enabled = false
-	screen._save_settings()
+	var smooth: CheckButton = screen.get_node("VBoxContainer/TabContainer/Video/Video/SmoothButton")
+	check(smooth.button_pressed, "checkbox does not show the option")
+	smooth.button_pressed = false
+	screen._on_apply_pressed()
 	check(not GameOptions.smooth_motion_enabled() and not get_tree().physics_interpolation, "settings screen did not turn smooth motion off")
-	screen._smooth_check.button_pressed = true
-	screen._get_settings_from_ui()
-	check(screen._current_settings.gameplay.smooth_motion_enabled, "checkbox is not read back")
+	smooth.button_pressed = true
+	screen._on_apply_pressed()
+	check(GameOptions.smooth_motion_enabled(), "checkbox is not read back")
 	screen.queue_free()
 	GameOptions.set_smooth_motion_enabled(true)
 

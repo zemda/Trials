@@ -2,8 +2,8 @@
 name: Level 07
 origin: 0,-8
 depth: res://levels/level07/level07_depth.tscn
-background.scenery: foundry
-background.zone_scenery: night
+background.map_theme: res://levels/background/themes/foundry.tres
+background.zone_theme: res://levels/background/themes/night.tres
 background.zone_rect: Rect2(2976, -2000, 496, 2064)
 background.backdrop_height: -100
 

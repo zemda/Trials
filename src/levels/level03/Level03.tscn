@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://wigr318n272o" path="res://levels/checkpoint/Checkpoint.tscn" id="16_tut4n"]
 [ext_resource type="PackedScene" uid="uid://dhyq7gfu318op" path="res://nodes/environment/world/destructible_platform/DestructiblePlatform.tscn" id="18_ohgjf"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="19_lp3rh"]
-[ext_resource type="PackedScene" path="res://levels/level03/level03_depth.tscn" id="99_depth"]
+[ext_resource type="Resource" path="res://levels/background/themes/sunset_coast.tres" id="bg_sunset_coast"]
 
 [node name="Level03" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_i8jwu")
@@ -35,7 +35,7 @@ offset_left = -808.0
 offset_top = -2675.0
 offset_right = 5584.0
 offset_bottom = 607.0
-scenery = 8
+map_theme = ExtResource("bg_sunset_coast")
 backdrop_height = -100.0
 
 [node name="DebugUi" parent="." instance=ExtResource("4_x2u17")]
@@ -423,4 +423,3 @@ speed = 300.0
 
 [editable path="Teleports/TeleportArea"]
 
-[node name="Depth" parent="." instance=ExtResource("99_depth")]

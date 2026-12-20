@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://lea174sr3xe5" path="res://assets/sprites/background/storm/ridge.svg" id="5_ridge"]
 [ext_resource type="Texture2D" uid="uid://bo4th0py2vm6v" path="res://assets/sprites/background/storm/band.svg" id="6_band"]
 [ext_resource type="Texture2D" uid="uid://b2md4g3d2spgh" path="res://assets/sprites/background/storm/scud.svg" id="7_scud"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/storm/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/storm.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/storm.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_foreground.tscn" id="foreground_res"]
 
 [sub_resource type="Resource" id="Resource_overcast"]
 script = ExtResource("2_layer")
@@ -66,3 +68,5 @@ params = Dictionary[StringName, Variant]({
 layers = Array[ExtResource("2_layer")]([SubResource("Resource_overcast"), SubResource("Resource_towers"), SubResource("Resource_ridge"), SubResource("Resource_band"), SubResource("Resource_scud")])
 rain = Color(0.35, 0.42, 0.55, 0.35)
 lightning = Color(0.5, 0.55, 0.7, 0.55)
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

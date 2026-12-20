@@ -33,7 +33,7 @@ func _ready() -> void:
 	watch.level = context.level
 	add_child(watch)
 	context.player = get_tree().get_first_node_in_group("Player") as Node2D
-	var background := get_parent().get_node_or_null("Background") as DepthContext.Background
+	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:
 		context.read_background(background)
 	var layers := find_children("*", "", true, false).filter(func(node: Node) -> bool: return node.has_method("build") and not node.is_queued_for_deletion())

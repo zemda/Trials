@@ -6,7 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://cv6j56jwv63ec" path="res://assets/sprites/background/canyon/far.svg" id="4_far"]
 [ext_resource type="Texture2D" uid="uid://d1iqevt3w3ran" path="res://assets/sprites/background/canyon/mid.svg" id="5_mid"]
 [ext_resource type="Texture2D" uid="uid://cy2hikh3plo6x" path="res://assets/sprites/background/canyon/near.svg" id="6_near"]
-[ext_resource type="Resource" path="res://assets/sprites/kits/canyon/kit.tres" id="kit_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/canyon.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/canyon.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="foreground_res"]
 
 [sub_resource type="Resource" id="Resource_birds"]
 script = ExtResource("2_layer")
@@ -50,3 +52,5 @@ params = Dictionary[StringName, Variant]({
 &"zenith_color": Color(0.004, 0.005, 0.014, 1)
 })
 layers = Array[ExtResource("2_layer")]([SubResource("Resource_birds"), SubResource("Resource_far"), SubResource("Resource_mid"), SubResource("Resource_near")])
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

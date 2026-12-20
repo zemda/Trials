@@ -9,8 +9,8 @@ extends RefCounted
 ##   camera.left/.right/.top/.bottom: 0   optional px, default: the map's edges
 ##   abilities: dash, glide      optional, what the player starts the level with (dash, glide, slam)
 ##   background.<property>: value         optional override on the Background node
-##   background.scenery: night            theme by name (Background.Scenery), zone_scenery too
-##   depth: res://levels/level07/level07_depth.tscn   optional, a scene inheriting a depth theme, added as 'Depth'
+##   background.map_theme: res://levels/background/themes/night.tres   the map setting, zone_theme too
+##   depth: res://levels/level07/level07_depth.tscn   optional, replaces the depth dressing of the map setting, added as 'Depth'
 ##   map:                        ASCII rows, one character per cell, up to 'objects:' or the end
 ##   objects:
 ##   @x,y key=value key=value    parameters for the object at WORLD cell x,y
@@ -401,13 +401,10 @@ func _construct(script_path: String) -> Node2D:
 	background.offset_top = bounds.position.y - 600
 	background.offset_right = bounds.end.x + 800
 	background.offset_bottom = bounds.end.y + 600
-	const Background := preload("res://levels/background/background.gd")
 	for key: String in _header:
 		if key.begins_with("background."):
 			var property := key.trim_prefix("background.")
 			var text: String = _header[key][0]
-			if property in ["scenery", "zone_scenery"] and Background.Scenery.has(text.to_upper()):
-				text = str(Background.Scenery[text.to_upper()])
 			_set_param(background, property, text, _header[key][1], ["offset_left", "offset_top", "offset_right", "offset_bottom"])
 
 	_add(root, load("res://ui/debug/DebugUI.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), root, "DebugUi")

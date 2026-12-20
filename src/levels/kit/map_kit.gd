@@ -1,7 +1,6 @@
 class_name MapKit
 extends Resource
 
-const Background := preload("res://levels/background/background.gd")
 const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 const META := &"map_kit"
 
@@ -93,6 +92,7 @@ func _black_fill() -> ShaderMaterial:
 
 
 static func _load(background: Background) -> MapKit:
+	# kits stay off with depth quality OFF
 	if GameOptions.depth_quality() == DepthQuality.OFF:
 		return null
-	return Background.theme_of(background.scenery).kit
+	return background.map_theme.kit
