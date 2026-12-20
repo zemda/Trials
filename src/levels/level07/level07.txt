@@ -5,6 +5,7 @@ depth: res://levels/level07/level07_depth.tscn
 background.scenery: foundry
 background.zone_scenery: night
 background.zone_rect: Rect2(2976, -2000, 496, 2064)
+background.backdrop_height: -100
 
 map:
 ##########################################################################################################################################################################################                                                                

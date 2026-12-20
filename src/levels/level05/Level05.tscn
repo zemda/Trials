@@ -48,6 +48,7 @@ offset_right = 8112.0
 offset_bottom = 1096.0
 scenery = 4
 zone_below = -1175.0
+backdrop_height = -1250.0
 
 [node name="DebugUi" parent="." unique_id=391271726 instance=ExtResource("4_5khmk")]
 

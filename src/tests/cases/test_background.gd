@@ -26,9 +26,8 @@ func test_sky_follows_the_camera_and_keeps_its_clock() -> void:
 	var sky := _sky(level)
 	var material := sky.material as ShaderMaterial
 	check(material != null, "the sky has a shader material")
-	check_near(material.get_shader_parameter("parallax_strength"), 0.85, 0.001, "parallax strength")
-	check_near(material.get_shader_parameter("aurora_intensity"), 0.576, 0.001, "aurora intensity of level 1")
-	check(material.get_shader_parameter("milkyway_style") == 0, "level 1 uses the first look")
+	check_near(material.get_shader_parameter("parallax_strength"), 0.65, 0.001, "parallax strength")
+	check_near(material.get_shader_parameter("aurora_intensity"), 0.0, 0.001, "level 1 has no aurora")
 
 	await physics_frames(20)
 	var camera := sky.get_viewport().get_camera_2d()
@@ -44,13 +43,11 @@ func test_sky_follows_the_camera_and_keeps_its_clock() -> void:
 	check_near(after - before, 0.5, 0.1, "the sky clock runs in real seconds")
 
 	# A restart or a level change must not rewind the sky.
-	var second: Node = await load_level("res://levels/level04/Level04.tscn")
+	var second: Node = await load_level("res://levels/level02/Level02.tscn")
 	var second_material := _sky(second).material as ShaderMaterial
 	check(second_material != material, "every level has its own sky material")
 	check(second_material.get_shader_parameter("sky_time") >= after, "the clock carries over to the next level")
-	check(second_material.get_shader_parameter("milkyway_style") == 1, "level 4 uses the second look")
 	check(second_material.get_shader_parameter("sky_seed") != material.get_shader_parameter("sky_seed"), "levels have different skies")
-	check_near(second_material.get_shader_parameter("aurora_speed"), 5.0, 0.001, "aurora speed of level 4")
 
 
 func test_pinned_layer_scrolls_with_the_stars() -> void:

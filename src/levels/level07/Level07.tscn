@@ -43,6 +43,7 @@ offset_bottom = 1560.0
 scenery = 6
 zone_scenery = 4
 zone_rect = Rect2(2976, -2000, 496, 2064)
+backdrop_height = -100.0
 
 [node name="DebugUi" parent="." unique_id=1683704536 instance=ExtResource("4_ps8ds")]
 

@@ -55,7 +55,7 @@ params = Dictionary[StringName, Variant]({
 &"horizon_depth": 550.0,
 &"horizon_top": -350.0,
 &"milkyway_intensity": 0.0,
-&"parallax_strength": 0.96,
+&"parallax_strength": 0.9,
 &"shooting_star_chance": 0.0,
 &"star_density": 0.0,
 &"time_scale": 0.3,

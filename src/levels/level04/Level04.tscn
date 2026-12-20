@@ -46,14 +46,8 @@ offset_left = -808.0
 offset_top = -2675.0
 offset_right = 5584.0
 offset_bottom = 607.0
-shader_choice = 1
-scale_factor = 600.2
-star_twinkle_speed = 1.403
-aurora_enabled = true
-aurora_speed = 5.0
-aurora_color1 = Color(0.641695, 0.334173, 1, 1)
-aurora_color2 = Color(0, 1, 0, 1)
-milkyway_intensity = 0.691
+scenery = 12
+backdrop_height = -100.0
 
 [node name="DebugUi" parent="." instance=ExtResource("4_w25qm")]
 

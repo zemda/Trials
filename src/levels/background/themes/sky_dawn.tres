@@ -43,7 +43,7 @@ params = Dictionary[StringName, Variant]({
 &"horizon_glow": Color(0.62, 0.34, 0.22, 0.5),
 &"horizon_top": -300.0,
 &"milkyway_intensity": 0.0,
-&"parallax_strength": 0.94,
+&"parallax_strength": 0.75,
 &"shooting_star_chance": 0.05,
 &"star_density": 0.006,
 &"star_twinkle_speed": 1.6,

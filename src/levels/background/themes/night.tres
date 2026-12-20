@@ -38,7 +38,7 @@ params = Dictionary[StringName, Variant]({
 &"milkyway_intensity": 0.45,
 &"milkyway_scale_factor": 1.0,
 &"milkyway_style": 1,
-&"parallax_strength": 0.96,
+&"parallax_strength": 0.6,
 &"scale_factor": 600.0,
 &"shooting_star_chance": 0.6,
 &"shooting_star_speed": 1.31,

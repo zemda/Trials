@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/moon.svg" id="3_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/far.svg" id="4_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/mist_far.svg" id="5_mist_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/mid.svg" id="6_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/mist_near.svg" id="7_mist_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/near.svg" id="8_near"]
+
+[sub_resource type="Resource" id="Resource_moon"]
+script = ExtResource("2_layer")
+texture = ExtResource("3_moon")
+pinned_to_sky = true
+offset = Vector2(-250, -120)
+repeat = false
+
+[sub_resource type="Resource" id="Resource_far"]
+script = ExtResource("2_layer")
+texture = ExtResource("4_far")
+scroll = Vector2(0.05, 0.08)
+offset = Vector2(0, -90)
+
+[sub_resource type="Resource" id="Resource_mist_far"]
+script = ExtResource("2_layer")
+texture = ExtResource("5_mist_far")
+scroll = Vector2(0.08, 0.1)
+offset = Vector2(0, -40)
+drift = 3.0
+
+[sub_resource type="Resource" id="Resource_mid"]
+script = ExtResource("2_layer")
+texture = ExtResource("6_mid")
+scroll = Vector2(0.11, 0.13)
+offset = Vector2(0, -50)
+
+[sub_resource type="Resource" id="Resource_mist_near"]
+script = ExtResource("2_layer")
+texture = ExtResource("7_mist_near")
+scroll = Vector2(0.15, 0.16)
+offset = Vector2(0, 0)
+drift = 6.0
+
+[sub_resource type="Resource" id="Resource_near"]
+script = ExtResource("2_layer")
+texture = ExtResource("8_near")
+scroll = Vector2(0.2, 0.2)
+offset = Vector2(0, 20)
+
+[resource]
+script = ExtResource("1_theme")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.055, 0.08, 0.13, 1),
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.76,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.0,
+&"star_color": Color(0.8, 0.85, 1, 1),
+&"star_density": 0.025,
+&"time_scale": 0.3,
+&"zenith_color": Color(0.004, 0.008, 0.02, 1)
+})
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_moon"), SubResource("Resource_far"), SubResource("Resource_mist_far"), SubResource("Resource_mid"), SubResource("Resource_mist_near"), SubResource("Resource_near")])

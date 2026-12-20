@@ -173,3 +173,16 @@ func test_level_text_names_the_theme() -> void:
 	built.free()
 	var wrong := LevelBuilder.build(text.replace("\nmap:", "\nbackground.scenery: lava\nmap:"))
 	check(not wrong.errors.is_empty(), "an unknown theme name builds anyway")
+
+
+func test_every_level_has_its_own_backdrop() -> void:
+	var seen: Dictionary[String, String] = {}
+	for level in LevelCatalog.levels:
+		var root := (load(level.path) as PackedScene).instantiate()
+		var background := root.get_node("Background") as Background
+		var look := Background.Scenery.keys()[background.scenery] as String
+		if not background.zones().is_empty():
+			look += " + " + Background.Scenery.keys()[background.zone_scenery]
+		check(not seen.has(look), "%s repeats the backdrop of %s (%s)" % [level.path.get_file(), seen.get(look, ""), look])
+		seen[look] = level.path.get_file()
+		root.free()
