@@ -205,6 +205,13 @@ func walk_to_the_checkpoint(max_frames := 240) -> bool:
 	return reached or fail("missed the next checkpoint")
 
 
+## runs on to a cell and stops there
+func walk_on_to(cell_x: float) -> bool:
+	var reached := await run_to(cell_x, 1, 240)
+	await stop()
+	return reached
+
+
 ## stands still until the level has run `frames` ticks since the route took it over
 func wait_at_the_start(frames: int) -> void:
 	hold(0)

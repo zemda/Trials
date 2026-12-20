@@ -10,40 +10,24 @@ func test_route_clears_the_level() -> void:
 
 
 
-func test_leg_0_step_alone() -> void:
+func test_leg_0_step_and_weigh_in_alone() -> void:
 	await check_leg_alone(0)
 
 
-func test_leg_1_weigh_in_alone() -> void:
+func test_leg_1_ferry_and_shrine_alone() -> void:
 	await check_leg_alone(1)
 
 
-func test_leg_2_ferry_alone() -> void:
+func test_leg_2_two_at_once_and_relay_alone() -> void:
 	await check_leg_alone(2)
 
 
-func test_leg_3_shrine_alone() -> void:
+func test_leg_3_fuse_and_shaft_alone() -> void:
 	await check_leg_alone(3)
 
 
-func test_leg_4_two_at_once_alone() -> void:
+func test_leg_4_pen_and_climb_out_alone() -> void:
 	await check_leg_alone(4)
-
-
-func test_leg_5_relay_alone() -> void:
-	await check_leg_alone(5)
-
-
-func test_leg_6_fuse_alone() -> void:
-	await check_leg_alone(6)
-
-
-func test_leg_7_shaft_alone() -> void:
-	await check_leg_alone(7)
-
-
-func test_leg_8_pen_and_climb_out_alone() -> void:
-	await check_leg_alone(8)
 
 
 func test_r1_step_the_dazed_ram_is_a_step() -> void:
@@ -57,7 +41,7 @@ func test_r1_step_the_dazed_ram_is_a_step() -> void:
 
 func test_r2_weigh_in_the_ram_holds_the_door() -> void:
 	await begin()
-	await respawn_at(1)
+	await enter_room(1)
 	var started := Engine.get_physics_frames()
 	check(await play_weigh_in(), "the weigh-in is played through: %s" % failure)
 	check(deaths == 0, "no deaths in the weigh-in (%d)" % deaths)
@@ -67,7 +51,7 @@ func test_r2_weigh_in_the_ram_holds_the_door() -> void:
 
 func test_r3_ferry_ride_under_the_crushers() -> void:
 	await begin()
-	await respawn_at(2)
+	await enter_room(2)
 	var started := Engine.get_physics_frames()
 	check(await play_ferry(), "the ferry is played through: %s" % failure)
 	check(deaths == 0, "no deaths in the ferry (%d)" % deaths)
@@ -77,7 +61,7 @@ func test_r3_ferry_ride_under_the_crushers() -> void:
 
 func test_r4_shrine_the_echo_holds_the_door() -> void:
 	await begin()
-	await respawn_at(3)
+	await enter_room(3)
 	var started := Engine.get_physics_frames()
 	check(await play_shrine(), "the shrine is played through: %s" % failure)
 	check(deaths == 0, "no deaths in the shrine (%d)" % deaths)
@@ -87,7 +71,7 @@ func test_r4_shrine_the_echo_holds_the_door() -> void:
 
 func test_r5_two_at_once_the_echo_is_the_second_pair_of_feet() -> void:
 	await begin()
-	await respawn_at(4)
+	await enter_room(4)
 	var started := Engine.get_physics_frames()
 	check(await play_two_at_once(), "two at once is played through: %s" % failure)
 	check(deaths == 0, "no deaths in two at once (%d)" % deaths)
@@ -97,7 +81,7 @@ func test_r5_two_at_once_the_echo_is_the_second_pair_of_feet() -> void:
 
 func test_r6_relay_ride_through_the_gate_your_echo_holds() -> void:
 	await begin()
-	await respawn_at(5)
+	await enter_room(5)
 	var started := Engine.get_physics_frames()
 	check(await play_relay(), "the relay is played through: %s" % failure)
 	check(deaths == 0, "no deaths in the relay (%d)" % deaths)
@@ -108,7 +92,7 @@ func test_r6_relay_ride_through_the_gate_your_echo_holds() -> void:
 
 func test_r7_fuse_the_bomber_opens_the_target() -> void:
 	await begin()
-	await respawn_at(6)
+	await enter_room(6)
 	var started := Engine.get_physics_frames()
 	check(await play_fuse(), "the fuse is played through: %s" % failure)
 	check(deaths == 0, "no deaths in the fuse (%d)" % deaths)
@@ -118,7 +102,7 @@ func test_r7_fuse_the_bomber_opens_the_target() -> void:
 
 func test_r8_surface_get_the_ram_off_the_switch_and_climb_out() -> void:
 	await begin()
-	await respawn_at(7)
+	await enter_room(7)
 	var started := Engine.get_physics_frames()
 	check(await play_shaft(), "the shaft is climbed: %s" % failure)
 	check(await play_pen(), "the pen is played through: %s" % failure)
@@ -170,21 +154,21 @@ func test_every_checkpoint_is_a_safe_respawn() -> void:
 
 func test_every_room_is_put_back_by_a_death_and_plays_again() -> void:
 	await begin()
-	for i in range(1, leg_count()):
-		await respawn_at(i)
+	for i in range(1, ROOMS.size()):
+		await enter_room(i)
 		var before := state()
-		if not check(await play_room(i), "checkpoint %d: the room is played: %s" % [i, failure]):
+		if not check(await play_room(i), "%s: the room is played: %s" % [ROOMS[i], failure]):
 			break
-		await respawn_at(i)
-		same_state(before, state(), "checkpoint %d" % i)
-		check(await play_room(i), "checkpoint %d: the room plays again after a death: %s" % [i, failure])
-		check(deaths == 0, "checkpoint %d: no deaths (%d)" % [i, deaths])
-		await respawn_at(i)
+		await enter_room(i)
+		same_state(before, state(), ROOMS[i])
+		check(await play_room(i), "%s: the room plays again after a death: %s" % [ROOMS[i], failure])
+		check(deaths == 0, "%s: no deaths (%d)" % [ROOMS[i], deaths])
+		await enter_room(i)
 
 
 func test_softlock_a_wasted_bomb_is_undone_by_the_spikes() -> void:
 	await begin()
-	await respawn_at(6)
+	await enter_room(6)
 	var target := target_of("fuse")
 	await run_and_jump_at(206.0)
 	await until_landed(42, 208.0, 214.0, 90)
@@ -199,7 +183,7 @@ func test_softlock_a_wasted_bomb_is_undone_by_the_spikes() -> void:
 	await wait_for_the_respawn()
 	deaths = 0
 	check(bomber() != null and not target.is_on(), "the bomber and the bricked target are back")
-	check(start_of(6).is_latest(), "the respawn is at the fuse checkpoint")
+	check(start_of(3).is_latest(), "the respawn is at the fuse checkpoint")
 	check(await play_fuse(), "the fuse is played after the reset: %s" % failure)
 
 
@@ -213,7 +197,7 @@ func ready_ram(near: Vector2) -> Ram:
 
 func test_softlock_a_missed_daze_in_the_pen_comes_round_again() -> void:
 	await begin()
-	await respawn_at(8)
+	await enter_room(8)
 	var ram := await ready_ram(Vector2(222, 30))
 	var door := gate_of("sun")
 	await settle_at(231.95)
@@ -242,7 +226,7 @@ func test_softlock_a_missed_daze_in_the_pen_comes_round_again() -> void:
 
 func test_softlock_a_rider_stranded_at_the_closed_relay_gate_is_caught_by_the_echo() -> void:
 	await begin()
-	await respawn_at(5)
+	await enter_room(5)
 	var ram := await ready_ram(Vector2(166, 43))
 	await run_to(159.3)
 	hold(0)
@@ -257,9 +241,10 @@ func test_softlock_a_rider_stranded_at_the_closed_relay_gate_is_caught_by_the_ec
 	check(not await until(func() -> bool: return false, 600) and deaths == 1, "the echo catches the stranded rider")
 	await wait_for_the_respawn()
 	deaths = 0
-	check(start_of(5).is_latest(), "the respawn is at the relay checkpoint")
+	check(start_of(2).is_latest(), "the respawn is at the checkpoint of the relay")
 	var home_ram := await ready_ram(Vector2(166, 43))
 	check(home_ram.state_name() == "IDLE" and home_ram.global_position.distance_to(home_ram.home) < 4.0, "the ram is back at home")
+	await enter_room(5)
 	check(await play_relay(), "the relay is played after the reset: %s" % failure)
 
 
@@ -274,7 +259,7 @@ func test_every_room_plays_from_a_late_start() -> void:
 			if i == 0 or run == 0:
 				await begin()
 			if i > 0:
-				await respawn_at(i)
+				await enter_room(i)
 			await physics_frames(offsets[run])
 			var played := await play_room(i)
 			if check(played and deaths == 0, "%s after %d idle ticks: %s" % [ROOMS[i], offsets[run], failure]):

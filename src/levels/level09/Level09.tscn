@@ -207,35 +207,11 @@ position = Vector2(2208, 944)
 
 [node name="Checkpoints" type="Node" parent="." unique_id=210978445]
 
-[node name="Checkpoint" parent="Checkpoints" unique_id=235123767 instance=ExtResource("13_l3j2t")]
-position = Vector2(6296, -3540)
-
-[node name="Checkpoint2" parent="Checkpoints" unique_id=1439237198 instance=ExtResource("13_l3j2t")]
-position = Vector2(6360, -3076)
-
 [node name="Checkpoint3" parent="Checkpoints" unique_id=1270290519 instance=ExtResource("13_l3j2t")]
 position = Vector2(6296, -2740)
 
-[node name="Checkpoint4" parent="Checkpoints" unique_id=1417828694 instance=ExtResource("13_l3j2t")]
-position = Vector2(6360, -2276)
-
-[node name="Checkpoint5" parent="Checkpoints" unique_id=1753746322 instance=ExtResource("13_l3j2t")]
-position = Vector2(6296, -1940)
-
-[node name="Checkpoint6" parent="Checkpoints" unique_id=909507948 instance=ExtResource("13_l3j2t")]
-position = Vector2(6360, -1476)
-
 [node name="Checkpoint7" parent="Checkpoints" unique_id=309534971 instance=ExtResource("13_l3j2t")]
 position = Vector2(6296, -1140)
-
-[node name="Checkpoint8" parent="Checkpoints" unique_id=358667649 instance=ExtResource("13_l3j2t")]
-position = Vector2(6360, -676)
-
-[node name="Checkpoint9" parent="Checkpoints" unique_id=241137717 instance=ExtResource("13_l3j2t")]
-position = Vector2(6296, -340)
-
-[node name="Checkpoint10" parent="Checkpoints" unique_id=206021328 instance=ExtResource("13_l3j2t")]
-position = Vector2(6360, 124)
 
 [node name="Checkpoint11" parent="Checkpoints" unique_id=167747083 instance=ExtResource("13_l3j2t")]
 position = Vector2(6296, 460)
@@ -243,20 +219,8 @@ position = Vector2(6296, 460)
 [node name="Checkpoint12" parent="Checkpoints" unique_id=591345129 instance=ExtResource("13_l3j2t")]
 position = Vector2(1736, 508)
 
-[node name="Checkpoint13" parent="Checkpoints" unique_id=332320682 instance=ExtResource("13_l3j2t")]
-position = Vector2(2760, 508)
-
-[node name="Checkpoint14" parent="Checkpoints" unique_id=1832704439 instance=ExtResource("13_l3j2t")]
-position = Vector2(3432, 508)
-
-[node name="Checkpoint15" parent="Checkpoints" unique_id=1916132868 instance=ExtResource("13_l3j2t")]
-position = Vector2(1160, 652)
-
 [node name="Checkpoint16" parent="Checkpoints" unique_id=723300898 instance=ExtResource("13_l3j2t")]
 position = Vector2(4072, 652)
-
-[node name="Checkpoint17" parent="Checkpoints" unique_id=2022118168 instance=ExtResource("13_l3j2t")]
-position = Vector2(5560, 652)
 
 [node name="Teleports" type="Node" parent="." unique_id=1595779148]
 

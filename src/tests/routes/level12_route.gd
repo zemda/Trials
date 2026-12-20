@@ -53,12 +53,6 @@ func _last_climb() -> bool:
 	return await walk_on_to(490.5) and await play_rail_and_column() and await run_on_to_the_checkpoint(1)
 
 
-func walk_on_to(cell_x: float) -> bool:
-	var reached := await run_to(cell_x, 1, 240)
-	await stop()
-	return reached
-
-
 func play_storm_room() -> bool:
 	if not await play_wall(184.5, WALL_DELAY) or not await walk_on_to(202.5):
 		return false

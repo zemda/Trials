@@ -32,40 +32,24 @@ func test_route_clears_the_level() -> void:
 	await check_play()
 
 
-func test_shrine() -> void:
+func test_shrine_and_crystal_line() -> void:
 	await check_leg_alone(0)
 
 
-func test_crystal_line() -> void:
+func test_gallery_to_rail_thread() -> void:
 	await check_leg_alone(1)
 
 
-func test_saw_gallery() -> void:
+func test_kennel_and_crusher_lane() -> void:
 	await check_leg_alone(2)
 
 
-func test_thread() -> void:
+func test_lower_shaft() -> void:
 	await check_leg_alone(3)
 
 
-func test_rail_thread() -> void:
+func test_middle_shaft() -> void:
 	await check_leg_alone(4)
-
-
-func test_kennel() -> void:
-	await check_leg_alone(5)
-
-
-func test_crusher_lane() -> void:
-	await check_leg_alone(6)
-
-
-func test_lode() -> void:
-	await check_leg_alone(7)
-
-
-func test_slot() -> void:
-	await check_leg_alone(8)
 
 
 func test_summit() -> void:
@@ -83,15 +67,15 @@ func test_the_first_gap_is_too_wide_to_jump() -> void:
 
 func test_the_lane_needs_the_dash() -> void:
 	await begin()
-	await respawn_at(6)
+	await respawn_at(2)
 	lane_dash = false
-	check(not await attempt(6) or deaths > 0, "the crusher pair cannot be run through without the dash")
+	check(not await attempt(2) or deaths > 0, "the crusher pair cannot be run through without the dash")
 	await release_inputs()
 
 
 func test_margin_crystal_line() -> void:
 	var delays: Array = range(0, 13)
-	var results := await _sweep(func(value: int) -> void: crystal_delay = value, delays, 1)
+	var results := await _sweep(func(value: int) -> void: crystal_delay = value, delays, 0)
 	var band := _band(results, CRYSTAL_DELAY)
 	metric("crystal_delay_band_ticks", band)
 	check(band >= 6, "the crystal line tolerates the first dash at any of %d ticks in a row" % band)
@@ -99,7 +83,7 @@ func test_margin_crystal_line() -> void:
 
 func test_margin_saw_gallery() -> void:
 	var ticks: Array = range(0, 80, SWEEP_STEP)
-	var results := await _sweep(func(value: int) -> void: gallery_start_tick = value, ticks, 2)
+	var results := await _sweep(func(value: int) -> void: gallery_start_tick = value, ticks, 1)
 	var band := _band(results, ticks.find(GALLERY_START_TICK)) * SWEEP_STEP
 	metric("gallery_band_ticks", band)
 	check(band >= 6, "the gallery clears from any start in a window of %d ticks" % band)
@@ -107,7 +91,7 @@ func test_margin_saw_gallery() -> void:
 
 func test_margin_kennel_pit() -> void:
 	var edges: Array = range(0, 9)
-	var results := await _sweep(func(value: int) -> void: kennel_pit_x = 328.0 + value * 0.25, edges, 5)
+	var results := await _sweep(func(value: int) -> void: kennel_pit_x = 328.0 + value * 0.25, edges, 2)
 	var band := roundi(_band(results, edges.find(roundi((KENNEL_PIT_X - 328.0) / 0.25))) * 0.25 * T / 3.67)
 	metric("kennel_pit_band_ticks", band)
 	check(band >= 4, "the kennel pit is cleared by a jump within %d ticks" % band)
@@ -115,7 +99,7 @@ func test_margin_kennel_pit() -> void:
 
 func test_margin_crusher_lane() -> void:
 	var ticks: Array = range(0, 78)
-	var results := await _sweep(func(value: int) -> void: lane_start_tick = value, ticks, 6)
+	var results := await _sweep(func(value: int) -> void: lane_start_tick = value, ticks, 2)
 	var band := _band(results, LANE_START_TICK)
 	metric("lane_band_ticks", band)
 	check(band >= 5, "the crusher lane clears from any start in a window of %d ticks" % band)
@@ -123,7 +107,7 @@ func test_margin_crusher_lane() -> void:
 
 func test_margin_spitter_dodge() -> void:
 	var delays: Array = range(0, 13)
-	var results := await _sweep(func(value: int) -> void: lane_dodge_delay = value, delays, 6)
+	var results := await _sweep(func(value: int) -> void: lane_dodge_delay = value, delays, 2)
 	var band := _band(results, LANE_DODGE_DELAY)
 	metric("spitter_dodge_band_ticks", band)
 	check(band >= 4, "the jump over the bolt works at any of %d ticks in a row" % band)
@@ -131,7 +115,7 @@ func test_margin_spitter_dodge() -> void:
 
 func test_margin_lode_dash() -> void:
 	var delays: Array = range(0, 14)
-	var results := await _sweep(func(value: int) -> void: lode_dash_delay = value, delays, 7)
+	var results := await _sweep(func(value: int) -> void: lode_dash_delay = value, delays, 3)
 	var band := _band(results, 0)
 	metric("lode_dash_band_ticks", band)
 	check(band >= 4, "the first dash of the lode tolerates any of %d ticks after the apex" % band)

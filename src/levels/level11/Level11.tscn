@@ -122,17 +122,8 @@ position = Vector2(1472, 752)
 
 [node name="Checkpoints" type="Node" parent="." unique_id=1482265612]
 
-[node name="Checkpoint" parent="Checkpoints" unique_id=2036915385 instance=ExtResource("11_sisgf")]
-position = Vector2(3368, -308)
-
 [node name="Checkpoint2" parent="Checkpoints" unique_id=1702710690 instance=ExtResource("11_sisgf")]
 position = Vector2(2344, -276)
-
-[node name="Checkpoint3" parent="Checkpoints" unique_id=1123712922 instance=ExtResource("11_sisgf")]
-position = Vector2(2792, -276)
-
-[node name="Checkpoint4" parent="Checkpoints" unique_id=1230258319 instance=ExtResource("11_sisgf")]
-position = Vector2(3096, -276)
 
 [node name="Checkpoint5" parent="Checkpoints" unique_id=1730705205 instance=ExtResource("11_sisgf")]
 position = Vector2(4168, -148)
@@ -140,29 +131,8 @@ position = Vector2(4168, -148)
 [node name="Checkpoint6" parent="Checkpoints" unique_id=1611149876 instance=ExtResource("11_sisgf")]
 position = Vector2(4696, -148)
 
-[node name="Checkpoint7" parent="Checkpoints" unique_id=1826777952 instance=ExtResource("11_sisgf")]
-position = Vector2(5208, -52)
-
-[node name="Checkpoint8" parent="Checkpoints" unique_id=426051861 instance=ExtResource("11_sisgf")]
-position = Vector2(2024, 44)
-
-[node name="Checkpoint9" parent="Checkpoints" unique_id=1655296659 instance=ExtResource("11_sisgf")]
-position = Vector2(4888, 76)
-
-[node name="Checkpoint10" parent="Checkpoints" unique_id=1845939010 instance=ExtResource("11_sisgf")]
-position = Vector2(2072, 364)
-
-[node name="Checkpoint11" parent="Checkpoints" unique_id=89000085 instance=ExtResource("11_sisgf")]
-position = Vector2(4904, 412)
-
 [node name="Checkpoint12" parent="Checkpoints" unique_id=1471069148 instance=ExtResource("11_sisgf")]
 position = Vector2(296, 460)
-
-[node name="Checkpoint13" parent="Checkpoints" unique_id=2031277718 instance=ExtResource("11_sisgf")]
-position = Vector2(776, 652)
-
-[node name="Checkpoint14" parent="Checkpoints" unique_id=1717351627 instance=ExtResource("11_sisgf")]
-position = Vector2(1272, 652)
 
 [node name="Checkpoint15" parent="Checkpoints" unique_id=559457240 instance=ExtResource("11_sisgf")]
 position = Vector2(1768, 684)

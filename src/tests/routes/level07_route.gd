@@ -6,6 +6,9 @@ const SHAFT_HOPS := [[1, 244.3, 39, 246.0, 248.0], [-1, 246.2, 36, 242.0, 244.5]
 const SURFACE_HOPS := [[-1, 200.5, 23, 196.0, 199.0], [1, 198.3, 20, 202.0, 205.0], [-1, 202.2, 17, 196.0, 199.0],
 		[1, 198.3, 14, 202.0, 205.0], [-1, 202.2, 11, 196.0, 199.0], [1, 198.3, 8, 202.0, 215.0]]
 
+const ROOM_CHECKPOINTS: Array[int] = [0, 0, 1, 1, 2, 2, 3, 3, 4]
+const ROOM_FLAGS: Array[Vector2] = [Vector2.ZERO, Vector2(968, 156), Vector2.ZERO, Vector2(1640, 652), Vector2.ZERO, Vector2(2488, 652), Vector2.ZERO, Vector2(3896, 652), Vector2.ZERO]
+
 var step_slack := -1
 var stun_slack := -1
 var ferry_margin := -1
@@ -18,51 +21,47 @@ var _crusher_log := {}
 
 func _init() -> void:
 	super("res://levels/level07/Level07.tscn")
-	leg("step", _step)
-	leg("weigh-in", _weigh_in, Vector2(60.5, 11))
-	leg("ferry", _ferry, Vector2(48.5, 44))
-	leg("shrine", _shrine, Vector2(102.5, 42))
-	leg("two at once", _two_at_once, Vector2(131.5, 42))
-	leg("relay", _relay, Vector2(155.5, 42), _back_from_the_relay)
-	leg("fuse", _fuse, Vector2(204.5, 42))
-	leg("shaft", play_shaft, Vector2(243.5, 42))
+	leg("step and weigh-in", _step_and_weigh_in)
+	leg("ferry and shrine", _ferry_and_shrine, Vector2(48.5, 44))
+	leg("two at once and relay", _two_at_once_and_relay, Vector2(131.5, 42), _back_from_the_pair)
+	leg("fuse and shaft", _fuse_and_shaft, Vector2(204.5, 42))
 	leg("pen and climb out", _pen_and_climb_out, Vector2(236.5, 26))
 
 
-func _step() -> bool:
-	return await play_step() and await run_on_to_the_checkpoint(1)
+## the first room of each leg stands on the checkpoint, the others on a flag the level no longer has
+func enter_room(room: int) -> void:
+	await respawn_at(ROOM_CHECKPOINTS[room])
+	if ROOM_FLAGS[room] != Vector2.ZERO:
+		player().teleport(ROOM_FLAGS[room])
+		await until(func() -> bool: return player().is_on_floor(), 60)
 
 
-func _weigh_in() -> bool:
-	return await play_weigh_in() and await walk_to_the_checkpoint()
+func walk_on_to(cell_x: float) -> bool:
+	return await stand_at(cell_x, 240)
 
 
-func _ferry() -> bool:
-	return await play_ferry() and await run_on_to_the_checkpoint(1)
+func _step_and_weigh_in() -> bool:
+	return await play_step() and await walk_on_to(60.5) and await play_weigh_in() and await walk_to_the_checkpoint()
 
 
-func _shrine() -> bool:
-	return await play_shrine() and await run_on_to_the_checkpoint(1)
+func _ferry_and_shrine() -> bool:
+	return await play_ferry() and await walk_on_to(102.5) and await play_shrine() and await run_on_to_the_checkpoint(1)
 
 
-func _two_at_once() -> bool:
-	return await play_two_at_once() and await run_on_to_the_checkpoint(1)
+func _two_at_once_and_relay() -> bool:
+	return await play_two_at_once() and await walk_on_to(155.5) and await play_relay() and await run_on_to_the_checkpoint(1)
 
 
-func _relay() -> bool:
-	return await play_relay() and await run_on_to_the_checkpoint(1)
-
-
-func _fuse() -> bool:
-	return await play_fuse() and await run_on_to_the_checkpoint(1)
+func _fuse_and_shaft() -> bool:
+	return await play_fuse() and await walk_on_to(243.5) and await play_shaft()
 
 
 func _pen_and_climb_out() -> bool:
 	return await play_pen() and await play_surface() and await run_on_to_the_checkpoint(1, 300)
 
 
-func _back_from_the_relay() -> bool:
-	return await run_to(155.5, -1, 900)
+func _back_from_the_pair() -> bool:
+	return await run_to(131.5, -1, 1200)
 
 
 func ram_near(near: Vector2) -> Ram:

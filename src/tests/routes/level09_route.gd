@@ -17,6 +17,7 @@ const GAP_SLACK := 10.0
 const SLOT_TOP := -20.0
 const RISE := -50.0
 const SHAFT_STAGES := 6
+const STAGES_PER_LEG := 2
 
 var crystal_delay := CRYSTAL_DELAY
 var gallery_start_tick := GALLERY_START_TICK
@@ -31,26 +32,42 @@ var lane_dodge_delay := LANE_DODGE_DELAY
 func _init() -> void:
 	super("res://levels/level09/Level09.tscn")
 	shot_tolerance_deg = 5.0
-	leg("shrine", _shrine)
-	leg("crystal line", _crystal_line, Vector2(72.5, 41))
-	leg("saw gallery", _saw_gallery, Vector2(108.5, 32))
-	leg("thread", _thread, Vector2(172.5, 32))
-	leg("rail thread", _rail_thread, Vector2(214.5, 32))
-	leg("kennel", _kennel, Vector2(254.5, 41))
-	leg("crusher lane", _crusher_lane, Vector2(347.5, 41))
-	for stage in SHAFT_STAGES:
-		var rise := stage * RISE
-		leg("lode %d" % stage, play_lode.bind(rise), Vector2(393.5, 29.0 + rise))
-		if stage < SHAFT_STAGES - 1:
-			leg("slot %d" % stage, play_slot.bind(rise), Vector2(397.5, 8.0 + rise))
+	leg("shrine and crystal line", _shrine_and_crystal_line)
+	leg("saw gallery to rail thread", _gallery_to_rail_thread, Vector2(108.5, 32))
+	leg("kennel and crusher lane", _kennel_and_crusher_lane, Vector2(254.5, 41))
+	for first_stage in range(0, SHAFT_STAGES, STAGES_PER_LEG):
+		leg("shaft %d" % first_stage, _shaft.bind(first_stage), Vector2(393.5, 29.0 + first_stage * RISE))
 
 
-func _shrine() -> bool:
-	return await play_shrine() and await walk_to_the_checkpoint()
-
-
-func _crystal_line() -> bool:
+func _shrine_and_crystal_line() -> bool:
+	if not await play_shrine() or not await walk_on_to(72.5):
+		return false
 	return await play_crystal_line() and await walk_to_the_checkpoint()
+
+
+func _gallery_to_rail_thread() -> bool:
+	if not await play_saw_gallery() or not await walk_on_to(172.5):
+		return false
+	if not await play_thread() or not await walk_on_to(214.5):
+		return false
+	return await play_rail_thread() and await walk_to_the_checkpoint()
+
+
+func _kennel_and_crusher_lane() -> bool:
+	if not await play_kennel() or not await walk_on_to(347.5):
+		return false
+	return await play_crusher_lane() and await walk_to_the_checkpoint()
+
+
+func _shaft(first_stage: int) -> bool:
+	var end := mini(first_stage + STAGES_PER_LEG, SHAFT_STAGES)
+	for stage in range(first_stage, end):
+		var rise := stage * RISE
+		if not await play_lode(rise) or (stage < SHAFT_STAGES - 1 and not await play_slot(rise)):
+			return false
+	if end == SHAFT_STAGES:
+		return await run_on_to_the_checkpoint(1, 120)
+	return await walk_to_the_checkpoint()
 
 
 func play_shrine() -> bool:
@@ -96,10 +113,6 @@ func play_crystal_line() -> bool:
 	return await until_landed(33.0, 104.0, 120.0) or fail("platform %s" % where())
 
 
-func _saw_gallery() -> bool:
-	return await play_saw_gallery() and await walk_to_the_checkpoint()
-
-
 func lap_tick(saw: RailSaw) -> int:
 	return saw.tick_count() % saw.lap_ticks()
 
@@ -129,10 +142,6 @@ func play_saw_gallery() -> bool:
 	return await until_landed(33.0, 154.0, 180.0) or fail("gallery: platform %s" % where())
 
 
-func _thread() -> bool:
-	return await play_thread() and await walk_to_the_checkpoint()
-
-
 func play_thread() -> bool:
 	if not await run_and_jump_at(175.0):
 		return false
@@ -148,10 +157,6 @@ func play_thread() -> bool:
 	await dash(Vector2i(1, 0))
 	hold(1)
 	return await until_landed(33.0, 200.0, 216.0) or fail("thread: landing %s" % where())
-
-
-func _rail_thread() -> bool:
-	return await play_rail_thread() and await walk_to_the_checkpoint()
 
 
 func play_rail_thread() -> bool:
@@ -175,10 +180,6 @@ func play_rail_thread() -> bool:
 		await dash(Vector2i(1, 0))
 	hold(1)
 	return await until_landed(42.0, 250.0, 270.0) or fail("rail thread: landing %s" % where())
-
-
-func _kennel() -> bool:
-	return await play_kennel() and await walk_to_the_checkpoint()
 
 
 func phase_controller() -> PhaseController:
@@ -210,10 +211,6 @@ func play_kennel() -> bool:
 	return await until_landed(42.0, 345.0, 360.0, 200) or fail("kennel: pit %s" % where())
 
 
-func _crusher_lane() -> bool:
-	return await play_crusher_lane()
-
-
 func play_crusher_lane() -> bool:
 	var crusher := nearest("Crusher", Vector2(353, 38)) as Crusher
 	if not await stand_at(347.5):
@@ -241,7 +238,7 @@ func play_crusher_lane() -> bool:
 	hold(1)
 	if not await until_landed(30.0, 386.0, 399.0):
 		return fail("lane: plateau %s" % where())
-	return await walk_to_the_checkpoint()
+	return true
 
 
 func play_lode(rise: float) -> bool:
@@ -279,9 +276,9 @@ func play_lode(rise: float) -> bool:
 	await let_go()
 	await dash(Vector2i(1, -1))
 	hold(1)
-	if not await until_landed(9.0 + rise, 394.0, 399.0):
+	if not await until_landed(9.0 + rise, 394.0, 399.9):
 		return fail("lode: ledge %s" % where())
-	return await run_on_to_the_checkpoint(1, 120)
+	return true
 
 
 func play_slot(rise: float) -> bool:
@@ -307,4 +304,4 @@ func play_slot(rise: float) -> bool:
 	hold(1)
 	if not await until_landed(SLOT_TOP + rise, 391.0, 399.9):
 		return fail("slot: right rim %s" % where())
-	return await walk_to_the_checkpoint()
+	return true

@@ -2,7 +2,12 @@ extends "res://tests/routes/level11_route.gd"
 ## Level 11 "Rime": each leg alone from its checkpoint, the margins around the set pieces, and the whole run.
 
 const EXIT_CELL := Vector2(330.5, -3)
-const CHECKPOINT_CELLS: Array[Vector2] = [Vector2(18.5, 30), Vector2(48.5, 42), Vector2(79.5, 42), Vector2(110.5, 44), Vector2(129.5, 24), Vector2(126.5, 4), Vector2(146.5, -16), Vector2(174.5, -16), Vector2(193.5, -16), Vector2(210.5, -18), Vector2(260.5, -8), Vector2(293.5, -8), Vector2(305.5, 6), Vector2(306.5, 27), Vector2(325.5, -2)]
+const CHECKPOINT_CELLS: Array[Vector2] = [Vector2(18.5, 30), Vector2(110.5, 44), Vector2(146.5, -16), Vector2(260.5, -8), Vector2(293.5, -8)]
+const PLATE_START := Vector2(776, 652)
+const CHASM_START := Vector2(1272, 652)
+const SECOND_STEP_START := Vector2(2792, -276)
+const BOUNCE_START := Vector2(3096, -276)
+const ICEFALL_START := Vector2(3368, -308)
 const CRACKED_BLOCKS := 88
 
 
@@ -29,11 +34,19 @@ func _count(matches: Callable) -> int:
 	return found
 
 
-func _sweep(play: Callable, values: Array, leg_index: int) -> Array[bool]:
+## respawns at a checkpoint and, for a room in the middle of a leg, stands where the dropped flag was
+func _start_at(leg_index: int, flag := Vector2.ZERO) -> void:
+	await respawn_at(leg_index)
+	if flag != Vector2.ZERO:
+		player().teleport(flag)
+		await until(func() -> bool: return player().is_on_floor(), 60)
+
+
+func _sweep(play: Callable, values: Array, leg_index: int, flag := Vector2.ZERO) -> Array[bool]:
 	var results: Array[bool] = []
 	for value in values:
 		await begin()
-		await respawn_at(leg_index)
+		await _start_at(leg_index, flag)
 		var ok: bool = await play.call(value)
 		results.append(ok and deaths == 0)
 		await release_inputs()
@@ -71,49 +84,49 @@ func test_margin_bridge_column() -> void:
 
 func test_margin_island_slam() -> void:
 	var values := _values(87.0, 0.25, 14)
-	var results := await _sweep(play_chasm, values, 3)
+	var results := await _sweep(play_chasm, values, 1, CHASM_START)
 	check(_slack("island", results, 8, 0.25 * 16.0, "px") >= 8.0, "the plate takes the slam from a window of %d of %d positions" % [_band(results, 8), values.size()])
 
 
 func test_margin_spring_slam() -> void:
 	var values := _values(-0.8, 0.1, 14)
-	var results := await _sweep(play_first_launch, values, 4)
+	var results := await _sweep(play_first_launch, values, 2)
 	check(_slack("spring", results, 6, 0.1 * 16.0, "px") >= 4.0, "the spring takes the slam from a window of %d of %d positions" % [_band(results, 6), values.size()])
 
 
 func test_margin_step_slam() -> void:
 	for pit in 2:
 		var values := _values(160.8, 0.25, 14)
-		var results := await _sweep(func(slam_x: float) -> bool: return await play_step(slam_x, pit), values, 7 + pit)
+		var results := await _sweep(func(slam_x: float) -> bool: return await play_step(slam_x, pit), values, 3, SECOND_STEP_START if pit == 1 else Vector2.ZERO)
 		check(_slack("step_%d" % pit, results, 6, 0.25 * 16.0, "px") >= 8.0, "the ram in pit %d is stunned from a window of %d of %d positions" % [pit + 1, _band(results, 6), values.size()])
 
 
 func test_margin_bounce() -> void:
-	var values := _values(199.4, 0.2, 10)
-	var results := await _sweep(play_bounce, values, 9)
+	var values := _values(199.9, 0.2, 10)
+	var results := await _sweep(play_bounce, values, 3, BOUNCE_START)
 	check(_slack("bounce", results, 4, 0.2 * 16.0, "px") >= 4.0, "the bounce reaches the ledge from a window of %d of %d positions" % [_band(results, 4), values.size()])
 
 
 func test_margin_icefall() -> void:
 	var values := _values(0.0, 4.0, 16)
-	var results := await _sweep(play_icefall, values, 10)
+	var results := await _sweep(play_icefall, values, 3, ICEFALL_START)
 	check(_slack("icefall", results, 0, 4.0, "ticks") >= 4.0, "the icicle over the hole waits for a player who is up to %d ticks slow" % (_band(results, 0) * 4))
 
 
 func test_margin_echo_door() -> void:
 	await begin()
-	await respawn_at(11)
+	await respawn_at(4)
 	check(await play_echo(), "the echo leg is played: %s" % failure)
 	metric("door_margin_ticks", door_margin)
 	check(door_margin >= 8, "the door stays open %d ticks after the player is through" % door_margin)
 
 
 func test_margin_crusher_floors() -> void:
-	for pair in [[12, 0, 1], [13, 2, 3]]:
+	for last in [1, 3]:
 		var values := _values(0.0, 3.0, 10)
-		var results := await _sweep(func(late: int) -> bool: return await play_floor(pair[1]) and await play_floor(pair[2], late), values, pair[0])
-		var slack := _slack("crusher_%d" % pair[2], results, 0, 3.0, "ticks")
-		check(slack >= 4.0 and slack <= 10.0, "the crusher over floor %d lets a hounded player in %d ticks late" % [pair[2] + 1, roundi(slack)])
+		var results := await _sweep(func(late: int) -> bool: return await play_floors(last, late), values, 5)
+		var slack := _slack("crusher_%d" % last, results, 0, 3.0, "ticks")
+		check(slack >= 4.0 and slack <= 10.0, "the crusher over floor %d lets a hounded player in %d ticks late" % [last + 1, roundi(slack)])
 
 
 func test_structure() -> void:
@@ -165,7 +178,7 @@ func test_objects_come_back_after_a_death() -> void:
 	await wait_for_the_respawn()
 	check(_count(func(n: Node) -> bool: return n is CrackedBlock) == blocks, "the cracked layers are back after the death")
 	await begin()
-	await respawn_at(2)
+	await _start_at(1, PLATE_START)
 	var plate := nearest("SwitchPlate", Vector2(59.5, 44)) as SwitchPlate
 	check(await play_plate() and plate.is_on(), "the plate is pressed: %s" % failure)
 	player().die()
@@ -175,7 +188,7 @@ func test_objects_come_back_after_a_death() -> void:
 
 func test_the_ram_pit_does_not_strand() -> void:
 	await begin()
-	await respawn_at(7)
+	await respawn_at(3)
 	hold(1)
 	await until(func() -> bool: return cell().x >= 162.3, 90)
 	hold(0)
@@ -185,7 +198,7 @@ func test_the_ram_pit_does_not_strand() -> void:
 
 func test_the_landing_lets_a_hound_out() -> void:
 	await begin()
-	await respawn_at(12)
+	await respawn_at(5)
 	var gate := nearest("SwitchBarrier", Vector2(312.5, -3)) as SwitchBarrier
 	check(gate._len > 0, "the hound's gate is shut while nobody has landed on its plates")
 	check(await play_floor(0), "the first floor is broken: %s" % failure)
