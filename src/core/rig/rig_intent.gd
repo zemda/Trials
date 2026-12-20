@@ -12,15 +12,21 @@ var foot_follow := 9.0
 var hands := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 ## 1 holds the hand exactly on its target, as on a rope.
 var gripping := PackedByteArray([0, 0])
+## Drawn arm shapes, see ArmSwing, empty where the arm reaches for its hand target instead.
+var arm_shapes: Array[PackedVector2Array] = [PackedVector2Array(), PackedVector2Array()]
 var hand_follow := 10.0
 var hand_bounce := 0.55
 ## How far the head leans forward of the hips (px).
 var lean := 0.0
 ## How far the hips sink (px).
 var crouch := 0.0
+## How far the whole figure moves off the body (px), to hang beside a line it holds.
+var shift := Vector2.ZERO
 var facing := 1.0
 var look := Vector2.ZERO
 var hidden := false
+## Side-on instead of facing us.
+var turned := false
 
 
 func clear(facing_now: float, look_at: Vector2) -> void:
@@ -28,10 +34,19 @@ func clear(facing_now: float, look_at: Vector2) -> void:
 	foot_follow = 9.0
 	gripping[0] = 0
 	gripping[1] = 0
+	arm_shapes = [PackedVector2Array(), PackedVector2Array()]
 	hand_follow = 10.0
 	hand_bounce = 0.55
 	lean = 0.0
 	crouch = 0.0
+	shift = Vector2.ZERO
 	facing = facing_now
 	look = look_at
 	hidden = false
+	turned = false
+
+
+## Hand i goes for a target, not a drawn shape.
+func reach(i: int, at: Vector2) -> void:
+	hands[i] = at
+	arm_shapes[i] = PackedVector2Array()

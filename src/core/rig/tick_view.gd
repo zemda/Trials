@@ -28,6 +28,10 @@ func setup(pose_script: GDScript, paint: Callable) -> void:
 	painter = paint
 
 
+func shown_pose() -> RefCounted:
+	return _shown
+
+
 func restart() -> void:
 	_fresh = true
 

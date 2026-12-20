@@ -8,7 +8,8 @@ const Intent := preload("res://core/rig/rig_intent.gd")
 const Body := preload("res://nodes/player/rig/rig_body.gd")
 const Sense := preload("res://nodes/player/rig/player_sense.gd")
 const Probe := preload("res://core/rig/terrain_probe.gd")
-const Settings := preload("res://core/rig/gait_settings.gd")
+const LegStyle := preload("res://core/rig/leg_style.gd")
+const ArmSwing := preload("res://core/rig/arm_swing.gd")
 const Throw := preload("res://nodes/player/rig/gestures/throw_gesture.gd")
 const HoldLine := preload("res://nodes/player/rig/gestures/hold_line_gesture.gd")
 const LimpBody := preload("res://nodes/player/rig/limp_body.gd")
@@ -16,8 +17,11 @@ const LimpBody := preload("res://nodes/player/rig/limp_body.gd")
 ## after the player, its states and its hook have all moved it this tick
 const AFTER_PLAYER := 100
 const DEFAULT_CORPSE_LIFE := 0.6
+## how long the figure stays side-on after it stops going sideways, so a swing does not flip it at each end
+const TURN_HOLD := 0.25
 
-@export var gait: Settings
+@export var legs: LegStyle
+@export var arm_swing: ArmSwing
 
 var input := MotionInput.new()
 var intent := Intent.new()
@@ -28,6 +32,7 @@ var probe: Probe
 var _player: Player
 var _throw := Throw.new()
 var _hold_line := HoldLine.new()
+var _turn_left := 0.0
 
 @onready var _modes: FSM = $Modes
 @onready var view: Node2D = $View
@@ -39,7 +44,7 @@ func _ready() -> void:
 		_switch_off()
 		return
 	probe = Probe.new(get_world_2d())
-	body = Body.new(gait, probe)
+	body = Body.new(legs, probe)
 	if _player != null:
 		process_physics_priority = AFTER_PLAYER
 		sense = Sense.new(_player)
@@ -69,6 +74,8 @@ func _physics_process(delta: float) -> void:
 func step(delta: float) -> void:
 	intent.clear(body.facing, input.aim)
 	_modes.tick(delta)
+	_turn_left = TURN_HOLD if intent.turned else _turn_left - delta
+	intent.turned = _turn_left > 0.0
 	_throw.apply(intent, input, body)
 	_hold_line.apply(intent, input, body)
 	body.step(intent, input, delta)
@@ -89,6 +96,7 @@ func attach_view_to(group: CanvasGroup) -> void:
 	view.own_space = false
 	view.top_level = false
 	view.z_index = 0
+	view.grip.z_index = 0
 	view.z_as_relative = true
 	if view.get_parent() != group:
 		view.reparent(group, false)

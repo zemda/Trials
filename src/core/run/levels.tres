@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="LevelList" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://core/run/level_list.gd" id="1"]
+[ext_resource type="Script" path="res://core/run/level_info.gd" id="2"]
+
+[sub_resource type="Resource" id="info_01"]
+script = ExtResource("2")
+path = "res://levels/level01/Level01.tscn"
+title = "Level 01"
+board = "level_time_Level01"
+
+[sub_resource type="Resource" id="info_02"]
+script = ExtResource("2")
+path = "res://levels/level02/Level02.tscn"
+title = "Level 02"
+board = "level_time_Level02"
+
+[sub_resource type="Resource" id="info_03"]
+script = ExtResource("2")
+path = "res://levels/level03/Level03.tscn"
+title = "Level 03"
+board = "level_time_Level03"
+
+[sub_resource type="Resource" id="info_04"]
+script = ExtResource("2")
+path = "res://levels/level04/Level04.tscn"
+title = "Level 04"
+board = "level_time_Level04"
+
+[sub_resource type="Resource" id="info_05"]
+script = ExtResource("2")
+path = "res://levels/level05/Level05.tscn"
+title = "Level 05"
+board = "level_time_Level05"
+
+[sub_resource type="Resource" id="info_06"]
+script = ExtResource("2")
+path = "res://levels/level06/Level06.tscn"
+title = "Level 06"
+board = "level_time_Level06"
+
+[sub_resource type="Resource" id="info_07"]
+script = ExtResource("2")
+path = "res://levels/level07/Level07.tscn"
+title = "Level 07"
+board = "level_time_Level07"
+
+[sub_resource type="Resource" id="info_08"]
+script = ExtResource("2")
+path = "res://levels/level08/Level08.tscn"
+title = "Level 08"
+board = "level_time_Level08"
+
+[sub_resource type="Resource" id="info_09"]
+script = ExtResource("2")
+path = "res://levels/level09/Level09.tscn"
+title = "Level 09"
+board = "level_time_Level09"
+
+[sub_resource type="Resource" id="info_10"]
+script = ExtResource("2")
+path = "res://levels/level10/Level10.tscn"
+title = "Level 10"
+board = "level_time_Level10"
+
+[sub_resource type="Resource" id="info_11"]
+script = ExtResource("2")
+path = "res://levels/level11/Level11.tscn"
+title = "Level 11"
+board = "level_time_Level11"
+
+[sub_resource type="Resource" id="info_12"]
+script = ExtResource("2")
+path = "res://levels/level12/Level12.tscn"
+title = "Level 12"
+board = "level_time_Level12"
+
+[resource]
+script = ExtResource("1")
+levels = Array[ExtResource("2")]([SubResource("info_01"), SubResource("info_02"), SubResource("info_03"), SubResource("info_04"), SubResource("info_05"), SubResource("info_06"), SubResource("info_07"), SubResource("info_08"), SubResource("info_09"), SubResource("info_10"), SubResource("info_11"), SubResource("info_12")])

@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://nodes/player/rig/player_rig.gd" id="1_rig"]
-[ext_resource type="Resource" path="res://nodes/player/rig/player_gait.tres" id="2_gait"]
+[ext_resource type="Resource" path="res://nodes/player/rig/legs/cycle.tres" id="2_legs"]
+[ext_resource type="Resource" path="res://nodes/player/rig/arms/swing.tres" id="17_arms"]
 [ext_resource type="Script" path="res://core/rig/rig_modes.gd" id="3_modes"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_ground.gd" id="4_ground"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_air.gd" id="5_air"]
@@ -18,7 +19,8 @@
 
 [node name="PlayerRig" type="Node2D"]
 script = ExtResource("1_rig")
-gait = ExtResource("2_gait")
+legs = ExtResource("2_legs")
+arm_swing = ExtResource("17_arms")
 
 [node name="Modes" type="Node" parent="."]
 script = ExtResource("3_modes")

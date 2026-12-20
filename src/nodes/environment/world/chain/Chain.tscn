@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://b6ne2jhwy3tox" path="res://resources/segment/SolidHookData.tres" id="5_02eeb"]
 
 [node name="Chain" type="Node2D"]
+z_index = 2
 script = ExtResource("1_wpdeb")
 segment_scene = ExtResource("2_idnyq")
 hook = ExtResource("3_c348m")

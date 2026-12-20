@@ -5,7 +5,7 @@ extends RefCounted
 const Damped := preload("res://core/rig/spring.gd")
 const Damped2 := preload("res://core/rig/spring2.gd")
 const Probe := preload("res://core/rig/terrain_probe.gd")
-const Settings := preload("res://core/rig/gait_settings.gd")
+const LegStyle := preload("res://core/rig/leg_style.gd")
 const Legs := preload("res://core/rig/leg_pair.gd")
 const Arms := preload("res://core/rig/arm_pair.gd")
 const Intent := preload("res://core/rig/rig_intent.gd")
@@ -20,11 +20,8 @@ const TORSO_CELL := Vector2(-5, -8)
 const SHOULDER_CELLS: Array[Vector2] = [Vector2(4, -6), Vector2(-5, -6)]
 const HIP_CELLS: Array[Vector2] = [Vector2(1, -3), Vector2(-2, -3)]
 const HAND_REST := Vector2(0.0, 3.0 * PIXEL)
-## Hands up beside the head, hanging from a rope or the hook line.
-const HANG_CELLS: Array[Vector2] = [Vector2(6, -11), Vector2(-7, -11)]
-## How far a hand swings from its shoulder, and how far it reaches to grip something.
+## How far a free hand swings from its shoulder.
 const ARM_SWING_REACH := 8.0
-const ARM_GRIP_REACH := 13.0
 const MAX_DROP := 2.2 * PIXEL
 const MAX_RISE := PIXEL
 const HEAD_LAG := 0.001
@@ -33,6 +30,7 @@ const GROUND_SEARCH := 64.0
 const BLINK_EVERY := 211
 const BLINK_TICKS := 6
 
+var style: LegStyle
 var legs: Legs
 var arms: Arms
 var pose := Pose.new()
@@ -43,6 +41,7 @@ var shoulders := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var hips := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 
 var _probe: Probe
+var _shift := Damped2.new(10.0, 0.9)
 var _bob := Damped.new(8.0, 0.65)
 var _squash := Damped.new(6.0, 0.35)
 var _lean := Damped.new(5.0, 0.6)
@@ -52,10 +51,12 @@ var _grid := Vector2.ZERO
 var _last_root := Vector2.ZERO
 
 
-func _init(settings: Settings, probe: Probe) -> void:
+func _init(leg_style: LegStyle, probe: Probe) -> void:
 	_probe = probe
-	legs = Legs.new(settings, probe)
-	arms = Arms.new(ARM_SWING_REACH, ARM_GRIP_REACH)
+	style = leg_style
+	pose.legs = style
+	legs = Legs.new(style.gait, probe)
+	arms = Arms.new(ARM_SWING_REACH)
 
 
 func reset(at: Vector2, facing_now: float) -> void:
@@ -64,6 +65,7 @@ func reset(at: Vector2, facing_now: float) -> void:
 	_grid = at + FLOOR
 	for spring in [_bob, _squash, _lean]:
 		spring.snap(0.0)
+	_shift.snap(Vector2.ZERO)
 	_head.snap(Vector2.ZERO)
 	_eyes.snap(Vector2.ZERO)
 	_place()
@@ -82,16 +84,12 @@ func take_off(rise_speed: float) -> void:
 	_bob.kick(-clampf(rise_speed / 400.0, 0.0, 1.0) * 30.0)
 
 
-func kick_hand(i: int, impulse: Vector2) -> void:
-	arms.kick(i, impulse)
-
-
 func step(intent: Intent, input: MotionInput, delta: float) -> void:
 	facing = intent.facing
 	var root := input.position
 	var carried := root - _last_root
 	_last_root = root
-	_grid = root + FLOOR
+	_grid = root + FLOOR + _shift.step(intent.shift, delta)
 	_bob.step(intent.crouch, delta)
 	_squash.step(0.0, delta)
 	_lean.step(intent.lean, delta)
@@ -141,6 +139,8 @@ func _write_pose(intent: Intent, input: MotionInput, delta: float) -> void:
 		pose.points[Pose.HAND_NEAR + i] = arms.hands[i]
 		pose.points[Pose.HIP_NEAR + i] = hips[i]
 		pose.points[Pose.FOOT_NEAR + i] = legs.feet[i]
+		pose.gripping[i] = intent.gripping[i]
+	pose.arm_shapes = intent.arm_shapes
 	var look := intent.look - pose.points[Pose.HEAD]
 	var eye_target := Vector2.ZERO
 	if look.length() > 8.0:
@@ -151,3 +151,4 @@ func _write_pose(intent: Intent, input: MotionInput, delta: float) -> void:
 	pose.blink = blink_at < BLINK_TICKS and blink_at > 1
 	pose.facing = facing
 	pose.hidden = intent.hidden
+	pose.turned = intent.turned

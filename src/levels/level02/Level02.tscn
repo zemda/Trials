@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="1_482am"]
 [ext_resource type="PackedScene" uid="uid://bfrn1j42vjp1b" path="res://ui/debug/DebugUI.tscn" id="2_8pjc3"]
 [ext_resource type="PackedScene" uid="uid://cwadt7p0ll77h" path="res://ui/timer/TimerUI.tscn" id="2_482am"]
-[ext_resource type="Script" uid="uid://dqj3fc1t2rei4" path="res://levels/level02/level02.gd" id="3_8pjc3"]
+[ext_resource type="Script" uid="uid://0hjq0cuejj1b" path="res://core/level_manager/level_manager.gd" id="3_8pjc3"]
 [ext_resource type="Script" uid="uid://dxt0ves545hee" path="res://core/pathfinder/pathfinder_manager.gd" id="4_qjpw8"]
 [ext_resource type="PackedScene" uid="uid://fsxe3pnrpvr5" path="res://levels/level_tile_map.tscn" id="5_dwda4"]
 [ext_resource type="PackedScene" uid="uid://b74va8qxpx6oc" path="res://levels/fade_area/fade_area.tscn" id="6_b84rr"]

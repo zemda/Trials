@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://levels/level06/level06.gd" id="1_jcpo0"]
+[ext_resource type="Script" uid="uid://0hjq0cuejj1b" path="res://core/level_manager/level_manager.gd" id="1_jcpo0"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_jkggu"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_bt72v"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="4_xab2n"]

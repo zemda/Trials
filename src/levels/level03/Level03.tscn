@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=4 uid="uid://cvrhcm2nyokga"]
 
-[ext_resource type="Script" uid="uid://ds1tb8yarnjfj" path="res://levels/level03/level03.gd" id="1_i8jwu"]
+[ext_resource type="Script" uid="uid://0hjq0cuejj1b" path="res://core/level_manager/level_manager.gd" id="1_i8jwu"]
 [ext_resource type="PackedScene" uid="uid://cwadt7p0ll77h" path="res://ui/timer/TimerUI.tscn" id="2_gipkp"]
 [ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="3_ds385"]
 [ext_resource type="PackedScene" uid="uid://bfrn1j42vjp1b" path="res://ui/debug/DebugUI.tscn" id="4_x2u17"]

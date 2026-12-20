@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/rig/body_view.gd" id="1_view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/rig/rig_torso_side.svg" id="2_torso"]
+
+[resource]
+script = ExtResource("1_view")
+torso = ExtResource("2_torso")
+torso_at = Vector2i(1, 0)
+head_at = Vector2i(1, 0)
+eyes = Array[Vector2i]([Vector2i(5, 4), Vector2i(8, 4)])
+shoulders = Array[Vector2i]([Vector2i(2, 1), Vector2i(8, 1)])
+hips = Array[Vector2i]([Vector2i(6, 5), Vector2i(5, 5)])
+arm_reach = Vector2i(3, 2)
+foot_at = Vector2i(-1, -1)
+arms_apart = false

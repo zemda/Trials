@@ -9,6 +9,8 @@ const LONG_ROPE_LINKS := 10
 const REACH_GLOW := Color(0.55, 1.0, 0.8)
 const REACH_GLOW_TIME := 0.1
 const REACH_GLOW_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
+## a dark edge either side of the links, so the rope reads over the white player it hangs in front of
+const EDGE_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT]
 
 @export_range(1, 100) var segment_count: int = 5
 @export_range(1.0, 100.0) var segment_spacing: float = 6.0
@@ -56,6 +58,8 @@ func _draw() -> void:
 		var glow := Color(REACH_GLOW, 0.7 * _reach_glow)
 		for shift in REACH_GLOW_OFFSETS:
 			_draw_links(points, shift, glow)
+	for shift in EDGE_OFFSETS:
+		_draw_links(points, shift, Color.BLACK)
 	_draw_links(points, Vector2.ZERO, Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
 

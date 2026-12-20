@@ -1,8 +1,9 @@
 extends "res://nodes/player/rig/modes/rig_mode.gd"
-## Gliding: arms spread wide and a little raised, legs trailing behind, the whole figure swaying slowly.
+## Gliding: arms out and down to the sides, legs together trailing behind, the whole figure swaying slowly.
 
 const SWAY_RATE := 2.6
-const SPREAD := 4.0
+## hands from their shoulders in cells, mirrored for the far one
+const HAND := Vector2(2.4, 1.2)
 
 var _time := 0.0
 
@@ -20,11 +21,11 @@ func pose(intent: Intent, input: MotionInput, body: Body, delta: float) -> void:
 	intent.crouch = -sway * 0.3 * px
 	intent.feet = Intent.Feet.FREE
 	intent.foot_follow = 6.0
-	intent.foot_targets[0] = Vector2((-1.5 + sway) * px, 3.2 * px)
-	intent.foot_targets[1] = Vector2((-2.5 - sway) * px, 3.0 * px)
+	intent.foot_targets[0] = Vector2((-0.6 + 0.4 * sway) * px, 3.2 * px)
+	intent.foot_targets[1] = Vector2((-1.6 - 0.4 * sway) * px, 3.0 * px)
 	for i in 2:
-		var side := 1.0 if i == 0 else -1.0
-		var lift := -(1.2 + 0.6 * sway * side) * px
-		intent.hands[i] = body.shoulders[i] + Vector2(side * SPREAD * px * intent.facing, lift)
+		var side := spread(i, intent.turned)
+		var hand := Vector2(HAND.x * side, HAND.y - 0.4 * sway * side)
+		intent.hands[i] = body.shoulders[i] + hand * px * Vector2(intent.facing, 1.0)
 	intent.hand_follow = 7.0
 	intent.hand_bounce = 0.5

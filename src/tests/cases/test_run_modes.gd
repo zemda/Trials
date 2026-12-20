@@ -75,7 +75,7 @@ func test_new_game_is_one_ranked_run_through_the_catalog_to_the_end_screen() -> 
 	await _stop_listening()
 	check(get_tree().current_scene is EndScreen, "the run did not end on the end screen")
 	check(_sent == expected, "the run sent %s, expected %s" % [_sent, expected])
-	check(LevelCatalog.levels.all(func(level: LevelCatalog.Level) -> bool: return GameManager.progress.has_reached(level.path)),
+	check(LevelCatalog.levels.all(func(level: LevelInfo) -> bool: return GameManager.progress.has_reached(level.path)),
 			"the run did not unlock every level it reached")
 	check(LeaderboardManager.get_all_leaderboards().size() == LevelCatalog.levels.size() + 1, "a board is missing for some level")
 	_forget_ghosts()

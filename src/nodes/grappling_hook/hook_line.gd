@@ -23,7 +23,8 @@ const BITE_DEPTH := 2.5
 const BITE_REST := 1.0
 const RETRACT_TIME := 0.15
 const WHIP_WAVE := 2.5
-const FRONT := 2
+const FRONT := 3
+const ROPE_Z := 2
 
 # _flying, _attached or _retracting while the rope is shown
 var _shape := Callable()
@@ -130,7 +131,7 @@ func _begin(shape: Callable) -> void:
 	_shape = shape
 	_time = 0.0
 	z_index = FRONT if shape == _attached else 0
-	_rope.z_index = -z_index
+	_rope.z_index = ROPE_Z - z_index
 	set_process(true)
 
 

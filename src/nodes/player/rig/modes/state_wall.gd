@@ -5,6 +5,8 @@ const Probe := preload("res://core/rig/terrain_probe.gd")
 
 const REACH := 12.0
 const GRAB_ABOVE := 6.0
+## the figure hangs this far off the wall so its arms show reaching for it (px)
+const OFF_WALL := 4.0
 
 var _holds := PackedVector2Array([Vector2.INF, Vector2.INF])
 
@@ -16,6 +18,8 @@ func _enter() -> void:
 
 func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void:
 	intent.facing = input.wall
+	intent.turned = true
+	intent.shift = Vector2(-input.wall * OFF_WALL, 0.0)
 	intent.feet = Intent.Feet.FREE
 	intent.foot_follow = 14.0
 	intent.lean = Body.PIXEL * 0.5

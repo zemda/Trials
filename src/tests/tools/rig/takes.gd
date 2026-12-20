@@ -95,6 +95,34 @@ const WALL := {
 	],
 }
 
+const RUN := {
+	"start": Vector2(300, 310),
+	"ticks": 160,
+	"events": [
+		[0, "aim", Vector2(700, 250)],
+		[5, "press", &"move_right"],
+		[72, "release", &"move_right"],
+		[90, "press", &"move_left"],
+		[150, "release", &"move_left"],
+	],
+}
+
+const WALK := {
+	"start": Vector2(300, 310),
+	"ticks": 120,
+	"events": [
+		[0, "aim", Vector2(700, 250)],
+		[5, "press", &"move_right"],
+		[14, "release", &"move_right"],
+		[29, "press", &"move_right"],
+		[38, "release", &"move_right"],
+		[53, "press", &"move_right"],
+		[62, "release", &"move_right"],
+		[77, "press", &"move_right"],
+		[86, "release", &"move_right"],
+	],
+}
+
 const DEATH := {
 	"start": Vector2(1000, 310),
 	"ticks": 120,
@@ -104,4 +132,4 @@ const DEATH := {
 	],
 }
 
-const ALL := {"wall": WALL, "death": DEATH, "ground": GROUND, "tools": TOOLS, "abilities": ABILITIES, "replay": REPLAY}
+const ALL := {"wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "abilities": ABILITIES, "replay": REPLAY}

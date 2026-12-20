@@ -1,7 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://bjyv05n4r5dl"]
+[gd_scene load_steps=6 format=3 uid="uid://bjyv05n4r5dl"]
 
 [ext_resource type="Script" uid="uid://c0mo31iehgv2d" path="res://nodes/environment/shared/master_chain/segments/segment.gd" id="1_758xm"]
 [ext_resource type="Texture2D" uid="uid://cmjfe0ci0768g" path="res://assets/sprites/player/hook/link.png" id="2_j5ffm"]
+
+[ext_resource type="Shader" path="res://assets/shaders/line_edge.gdshader" id="3_edge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edge"]
+shader = ExtResource("3_edge")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_854jg"]
 radius = 2.0
@@ -12,6 +17,7 @@ collision_layer = 0
 script = ExtResource("1_758xm")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_edge")
 position = Vector2(0, 4)
 texture = ExtResource("2_j5ffm")
 

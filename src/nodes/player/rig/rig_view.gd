@@ -17,10 +17,14 @@ var world_grid := false:
 		painter = Painter.paint.bind(1.0, value)
 ## Points the debug overlay marks this tick: hand targets, step targets and ground contacts.
 var marks := {}
+## Above the ropes, chains and hook lines, so the hands that hold them show in front.
+var grip := GripLayer.new()
 
 
 func _ready() -> void:
 	super._ready()
+	grip.view = self
+	add_child(grip)
 	setup(Pose, Painter.paint.bind(1.0, world_grid))
 
 
@@ -48,3 +52,19 @@ func _draw_debug(pose: Pose) -> void:
 func _cross(at: Vector2, color: Color) -> void:
 	draw_line(at - Vector2(2, 2), at + Vector2(2, 2), color, 1.0)
 	draw_line(at - Vector2(2, -2), at + Vector2(2, -2), color, 1.0)
+
+
+class GripLayer extends Node2D:
+	const Z := 3
+
+	var view: Node2D
+
+	func _init() -> void:
+		z_index = Z
+
+	func _process(_delta: float) -> void:
+		queue_redraw()
+
+	func _draw() -> void:
+		if view.shown_pose() != null:
+			Painter.paint_grip(self, view.shown_pose(), view.world_grid)

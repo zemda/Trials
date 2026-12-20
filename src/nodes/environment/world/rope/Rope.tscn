@@ -4,5 +4,6 @@
 [ext_resource type="Resource" uid="uid://cdwwmrhmbx4by" path="res://nodes/environment/world/rope/RopeSettings.tres" id="2_settings"]
 
 [node name="Rope" type="Node2D"]
+z_index = 2
 script = ExtResource("1_8urlg")
 settings = ExtResource("2_settings")

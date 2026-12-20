@@ -5,8 +5,12 @@ const Intent := preload("res://core/rig/rig_intent.gd")
 const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
 const Body := preload("res://nodes/player/rig/rig_body.gd")
 
+## sideways speed that turns the figure without any steering (px/s)
+const DRIFT := 30.0
+
 
 func update(delta: float) -> void:
+	host.intent.turned = sideways(host.input)
 	pose(host.intent, host.input, host.body, delta)
 
 
@@ -23,6 +27,16 @@ func _transition() -> int:
 	if wanted == state_name or holds():
 		return states.NONE
 	return states[wanted]
+
+
+static func sideways(input: MotionInput) -> bool:
+	return input.steer != 0.0 or absf(input.velocity.x) > DRIFT
+
+
+## Which way arm i spreads from the body. Facing us each arm goes to its own side, side-on the near arm goes
+## back and the far one forward, where both show past the chest.
+static func spread(i: int, turned: bool) -> float:
+	return 1.0 if (i == 0) != turned else -1.0
 
 
 static func steer_facing(input: MotionInput, facing: float) -> float:

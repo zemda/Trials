@@ -15,6 +15,7 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 	var behind := Vector2(trail.x * intent.facing, trail.y)
 	var across := Vector2(-behind.y, behind.x)
 	intent.lean = LEAN * px * absf(heading.x)
+	intent.turned = absf(heading.x) > 0.5
 	intent.feet = Intent.Feet.FREE
 	intent.foot_follow = 20.0
 	intent.foot_targets[0] = behind * LEG_TRAIL * px + across * 0.7 * px

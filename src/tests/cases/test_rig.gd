@@ -1,6 +1,11 @@
 extends AbilityTest
 
+const RigBody := preload("res://nodes/player/rig/rig_body.gd")
+const RigPainter := preload("res://nodes/player/rig/rig_painter.gd")
+const RigInput := preload("res://nodes/player/rig/motion_input.gd")
+const CellMask := preload("res://tests/tools/rig/cell_mask.gd")
 const FOOT_TOLERANCE := 4.0
+const TICK := 1.0 / 60.0
 
 
 func _mode() -> StringName:
@@ -137,10 +142,11 @@ func test_feet_stay_below_torso_on_fast_landing() -> void:
 	pose.points[Pose.TORSO] = Vector2(-4.5, -6.5) * Pose.PIXEL
 	pose.points[Pose.FOOT_NEAR] = Vector2(1.5, -3.5) * Pose.PIXEL
 	pose.points[Pose.FOOT_FAR] = Vector2(-1.5, -0.5) * Pose.PIXEL
-	var torso: Vector2i = Painter._cell(pose, Vector2.ZERO, pose.points[Pose.TORSO])
-	var feet: Array[Vector2i] = Painter._feet(pose, Vector2.ZERO, torso)
+	var torso := Rect2i(Painter._cell(pose, Vector2.ZERO, pose.points[Pose.TORSO]), Vector2i(10, 5))
+	var hips: Array[Vector2i] = [Vector2i(1, -3), Vector2i(-2, -3)]
+	var feet: Array[Vector2i] = Painter._feet(pose, Vector2.ZERO, torso, hips, Painter.DEFAULT_LEGS)
 	for i in 2:
-		check(feet[i].y >= torso.y + Painter.TORSO_SIZE.y, "foot %d (%s) stays clear of torso (%s)" % [i, feet[i], torso])
+		check(feet[i].y >= torso.end.y, "foot %d (%s) stays clear of torso (%s)" % [i, feet[i], torso])
 
 
 func test_two_bone_joint_keeps_segment_lengths_and_bends_forward() -> void:
@@ -153,3 +159,244 @@ func test_two_bone_joint_keeps_segment_lengths_and_bends_forward() -> void:
 	check(knee.x > 0.5, "the knee bends towards the bend side (%s)" % knee)
 	var stretched := Bone.joint(hip, Vector2(0.0, 9.0), 2.0, 2.0, Vector2.RIGHT)
 	check(absf(stretched.x) < 0.01, "a straight limb stays straight (%s)" % stretched)
+
+
+func test_gripping_hands_are_drawn_above_the_lines_they_hold() -> void:
+	var Pose := preload("res://nodes/player/rig/rig_pose.gd")
+	var View := preload("res://nodes/player/rig/rig_view.gd")
+	var gripping := Pose.new()
+	gripping.gripping[1] = 1
+	var shown := Pose.new()
+	shown.blend(Pose.new(), gripping, 0.5)
+	check(shown.gripping[1] == 1 and shown.gripping[0] == 0, "a blended pose keeps which hands grip")
+	var grip_z: int = View.GripLayer.Z
+	for path in ["res://nodes/environment/world/rope/Rope.tscn", "res://nodes/environment/world/chain/Chain.tscn"]:
+		var line := (load(path) as PackedScene).instantiate() as Node2D
+		check(line.z_index > 1 and line.z_index < grip_z, "%s sits between the body and the hands" % path)
+		line.free()
+	var hook_line := preload("res://nodes/grappling_hook/hook_line.gd")
+	check(hook_line.ROPE_Z > 1 and hook_line.ROPE_Z < grip_z, "the hook line sits between the body and the hands")
+
+
+func test_a_held_line_runs_through_both_hands_and_past_the_face() -> void:
+	var RopeMode := preload("res://nodes/player/rig/modes/state_rope.gd")
+	var Intent := preload("res://core/rig/rig_intent.gd")
+	var MotionInput := preload("res://nodes/player/rig/motion_input.gd")
+	var Body := preload("res://nodes/player/rig/rig_body.gd")
+	var input := MotionInput.new()
+	input.position = Vector2(100.0, 200.0)
+	var end := input.position + Vector2(0.0, -15.0)
+	for facing in [1.0, -1.0]:
+		for up in [Vector2.UP, Vector2(0.5, -1.0).normalized(), Vector2(-0.5, -1.0).normalized()]:
+			var intent := Intent.new()
+			intent.facing = facing
+			RopeMode.hold_line(intent, input, end, up)
+			for i in 2:
+				var off_line := absf((intent.hands[i] - end).cross(up))
+				check(off_line < 0.01 and intent.gripping[i] == 1, "hand %d grips the line (%s, %s)" % [i, facing, up])
+			var middle: float = input.position.x + intent.shift.x
+			var head_y: float = input.position.y + intent.shift.y + Body.FLOOR.y + (Body.HEAD_CELL.y + 4.0) * Body.PIXEL
+			var line_x: float = end.x + up.x * (head_y - end.y) / up.y
+			check((line_x - middle) * facing >= 6.0 * Body.PIXEL, "the line passes in front of the face (%s, %s)" % [facing, up])
+
+
+func test_the_walk_resource_drives_steps_and_drawing() -> void:
+	await arena(0)
+	var rig: PlayerRig = player().get_node("Rig")
+	var legs: Resource = preload("res://nodes/player/rig/legs/cycle.tres")
+	check(rig.legs == legs, "the cycle walk is the default")
+	check(rig.body.legs.stepper.settings == legs.gait and rig.body.pose.legs == legs, "it drives the steps and the drawing")
+	press("move_right")
+	await physics_frames(Engine.physics_ticks_per_second / 2)
+	release("move_right")
+	var planted := 0
+	for foot in rig.body.legs.stepper.feet:
+		planted += 1 if foot.planted or foot.swinging else 0
+	check(planted == 2, "the walk steps (%d feet on the ground or stepping)" % planted)
+
+
+func test_the_figure_stays_one_piece_in_every_move() -> void:
+	await arena(0)
+	var at := ORIGIN + Vector2(400.0, -RigBody.FLOOR.y)
+	solid(at + Vector2(-60.0, -100.0), Vector2(16.0, 200.0))
+	var rig: PlayerRig = add(preload("res://nodes/player/rig/player_rig.tscn").instantiate(), at)
+	var takes := {
+		"run": _run_take.bind(at),
+		"jump": _jump_take.bind(at),
+		"glide": _glide_take.bind(at + Vector2(0.0, -80.0)),
+		"wall": _wall_take.bind(at + Vector2(-45.0, -60.0)),
+		"rope": _swing_take.bind(at + Vector2(0.0, -90.0), true),
+		"grapple": _swing_take.bind(at + Vector2(0.0, -90.0), false),
+		"throw": _throw_take.bind(at),
+	}
+	for take: String in takes:
+		var steps: Array = takes[take].call()
+		var first: Dictionary = steps[0]
+		rig.reset_pose(first.position, 1.0)
+		var broken := 0
+		var picture := ""
+		for tick in steps.size():
+			_play(rig, steps[tick], tick)
+			var mask := CellMask.new()
+			RigPainter.draw(mask, rig.body.pose)
+			RigPainter.draw_grip(mask, rig.body.pose)
+			if mask.pieces().size() != 1:
+				broken += 1
+				if picture.is_empty():
+					picture = "tick %d:\n%s" % [tick, mask.picture()]
+		check(broken == 0, "%s: the figure is one piece (%d of %d ticks broken)\n%s" % [take, broken, steps.size(), picture])
+
+
+func test_running_arms_take_turns_swinging_out() -> void:
+	await arena(0)
+	var at := ORIGIN + Vector2(400.0, -RigBody.FLOOR.y)
+	var rig: PlayerRig = add(preload("res://nodes/player/rig/player_rig.tscn").instantiate(), at)
+	var swing: Resource = rig.arm_swing
+	var steps := _run_take(at).slice(0, 90)
+	steps.push_front(_ground(at, Vector2.ZERO))
+	rig.reset_pose(at, 1.0)
+	_play(rig, steps[0], 0)
+	var shapes: Array[PackedVector2Array] = rig.body.pose.arm_shapes
+	check(shapes[0] == swing.rest() and shapes[1] == swing.rest(), "standing, both arms hang")
+	check(not rig.body.pose.turned, "standing, the figure faces us")
+	var out := [0, 0]
+	var together := 0
+	for tick in range(1, steps.size()):
+		_play(rig, steps[tick], tick)
+		shapes = rig.body.pose.arm_shapes
+		var furthest: Array[bool] = [shapes[0] == swing.run[-1], shapes[1] == swing.run[-1]]
+		for i in 2:
+			out[i] += 1 if furthest[i] else 0
+		together += 1 if furthest[0] and furthest[1] else 0
+	check(rig.body.pose.turned, "running, the figure is side-on")
+	check(out[0] > 0 and out[1] > 0 and together == 0, "each arm swings furthest forward, "
+		+ "in turns (%s ticks out, %d together)" % [out, together])
+
+
+func test_the_figure_is_side_on_only_while_it_goes_sideways() -> void:
+	await arena(0)
+	var at := ORIGIN + Vector2(400.0, -80.0)
+	var rig: PlayerRig = add(preload("res://nodes/player/rig/player_rig.tscn").instantiate(), at)
+	var takes := {"wall": _wall_take(at), "rope": _swing_take(at, true), "grapple": _swing_take(at, false),
+		"glide": _glide_take(at)}
+	for take: String in takes:
+		var steps: Array = takes[take]
+		rig.reset_pose(steps[0].position, 1.0)
+		var facing_us := 0
+		for tick in steps.size():
+			_play(rig, steps[tick], tick)
+			facing_us += 0 if rig.body.pose.turned else 1
+		check(facing_us == 0, "%s: side-on all the way (%d ticks facing us)" % [take, facing_us])
+		var still: Dictionary = steps[-1].duplicate()
+		still.velocity = Vector2.ZERO
+		still.steer = 0.0
+		still.wall = 0.0
+		for tick in 30:
+			_play(rig, still, steps.size() + tick)
+		check(not rig.body.pose.turned, "%s: faces us once nothing moves it sideways" % take)
+
+
+func _play(rig: PlayerRig, step: Dictionary, tick: int) -> void:
+	var input: RigInput = rig.input
+	var velocity: Vector2 = step.get("velocity", Vector2.ZERO)
+	input.acceleration = (velocity - input.velocity) / TICK
+	input.velocity = velocity
+	input.tick = tick
+	for key in step:
+		input.set(key, step[key])
+	rig.step(TICK)
+
+
+func _ground(position: Vector2, velocity: Vector2) -> Dictionary:
+	return {"position": position, "velocity": velocity, "on_floor": true, "wall": 0.0, "ability": &"",
+		"on_rope": false, "hook": RigInput.Hook.NONE, "steer": signf(velocity.x)}
+
+
+func _run_take(at: Vector2) -> Array:
+	var steps := []
+	var position := at
+	var speed := 0.0
+	for tick in 150:
+		var target := 220.0 if tick < 90 else (0.0 if tick < 110 else -220.0)
+		speed = move_toward(speed, target, 1500.0 * TICK)
+		position.x += speed * TICK
+		steps.append(_ground(position, Vector2(speed, 0.0)))
+	return steps
+
+
+func _jump_take(at: Vector2) -> Array:
+	var steps := [_ground(at, Vector2.ZERO)]
+	var position := at
+	var velocity := Vector2(150.0, -330.0)
+	for tick in 60:
+		velocity.y += 900.0 * TICK
+		position += velocity * TICK
+		var landed := position.y >= at.y
+		position.y = minf(position.y, at.y)
+		var step := _ground(position, velocity)
+		step.on_floor = landed
+		step.steer = 1.0
+		steps.append(step)
+	return steps
+
+
+func _glide_take(at: Vector2) -> Array:
+	var steps := []
+	for tick in 60:
+		var step := _ground(at + Vector2(tick * 2.5, tick * 0.8), Vector2(150.0, 50.0))
+		step.on_floor = false
+		step.ability = &"GLIDE"
+		steps.append(step)
+	return steps
+
+
+func _wall_take(at: Vector2) -> Array:
+	var steps := []
+	for tick in 50:
+		var step := _ground(at + Vector2(0.0, tick), Vector2(0.0, 60.0))
+		step.on_floor = false
+		step.wall = -1.0
+		step.steer = -1.0
+		steps.append(step)
+	return steps
+
+
+func _swing_take(pivot: Vector2, rope: bool) -> Array:
+	var steps := []
+	var length := 70.0
+	var previous := Vector2.INF
+	for tick in 120:
+		var angle := 0.7 * sin(tick * 0.06)
+		var hold := pivot + Vector2(sin(angle), cos(angle)) * length
+		var position := hold + Vector2(0.0, 15.0 if rope else 13.0)
+		var velocity := Vector2.ZERO if previous == Vector2.INF else (position - previous) / TICK
+		previous = position
+		var step := _ground(position, velocity)
+		step.on_floor = false
+		step.steer = 1.0 if tick < 60 else -1.0
+		if rope:
+			step.on_rope = true
+			step.rope_grip = hold
+			step.rope_up = (pivot - hold).normalized()
+		else:
+			step.hook = RigInput.Hook.ATTACHED
+			step.hook_from = hold
+			step.hook_to = pivot
+		steps.append(step)
+	return steps
+
+
+func _throw_take(at: Vector2) -> Array:
+	var steps := []
+	var from := at + Vector2(0.0, -13.0)
+	for tick in 50:
+		var step := _ground(at, Vector2.ZERO)
+		step.hook_from = from
+		if tick >= 5 and tick < 20:
+			step.hook = RigInput.Hook.FLYING
+			step.hook_to = from + Vector2(1.0, -1.0) * (tick - 4) * 12.0
+		elif tick >= 20:
+			step.hook = RigInput.Hook.ATTACHED
+			step.hook_to = from + Vector2(120.0, -120.0)
+		steps.append(step)
+	return steps

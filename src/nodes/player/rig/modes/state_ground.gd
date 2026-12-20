@@ -1,7 +1,9 @@
 extends "res://nodes/player/rig/modes/rig_mode.gd"
 ## On the floor: the stepper plants the feet, the body sinks onto every footfall and rises between them, leans into
-## speed and the arms pump against the legs. A hard turn skids: the body sits back over the feet.
+## speed, and side-on the arms swinging past the chest against each other. A hard turn skids: the
+## body sits back over the feet.
 
+const ArmSwing := preload("res://core/rig/arm_swing.gd")
 const SKID_SPEED := 80.0
 const RUN_SPEED := 220.0
 const BOB_SPEED := 60.0
@@ -10,13 +12,7 @@ const ACCEL_LEAN := 1.0 / 900.0
 ## The body sinks onto each footfall and rises between them, more at speed (px).
 const FOOTFALL_DROP := 2.6
 const FLIGHT_RISE := 1.8
-## Hand offsets from the shoulder with the opposite foot a half step ahead, walking and running (px), mirrored behind.
-const WALK_SWING := Vector2(3.0, -0.5)
-const RUN_PUMP := Vector2(5.0, -2.0)
-const RUN_HANDS := Vector2(0.5, 3.5)
 const BREATH := 0.9
-const SWAY := 0.5
-const SWAY_RATE := 0.07
 
 
 func _enter() -> void:
@@ -38,22 +34,23 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 	var stepper := body.legs.stepper
 	var moving := clampf(speed / BOB_SPEED, 0.0, 1.0)
 	var footfall := stepper.footfall()
-	var bob := footfall * FOOTFALL_DROP - (1.0 - footfall) * FLIGHT_RISE * ratio
+	var bob := (footfall * FOOTFALL_DROP - (1.0 - footfall) * FLIGHT_RISE * ratio) * body.style.bob
 	intent.crouch = sin(input.tick * 0.07) * BREATH * (1.0 - moving) + bob * moving * (0.5 + 0.5 * ratio)
 	intent.lean = RUN_LEAN * ratio + clampf(input.acceleration.x * intent.facing * ACCEL_LEAN, -1.5, 1.5)
+	var swing: ArmSwing = host.arm_swing
 	for i in 2:
-		var swing := stepper.step_offset(1 - i) * moving
-		var walk := Body.HAND_REST + Vector2(WALK_SWING.x * swing, WALK_SWING.y * absf(swing))
-		var run := RUN_HANDS + RUN_PUMP * swing
-		var sway := sin(input.tick * SWAY_RATE + PI * i) * SWAY * (1.0 - moving)
-		var hand := walk.lerp(run, ratio) + Vector2(0.0, sway)
-		intent.hands[i] = body.shoulders[i] + hand * Vector2(intent.facing, 1.0)
-	intent.hand_follow = lerpf(10.0, 20.0, ratio)
-	intent.hand_bounce = 0.7
+		var side := 1.0 if i == 0 else -1.0
+		var shape := swing.shape(stepper.step_offset(1) * side, ratio) if intent.turned else swing.rest()
+		var forward := intent.facing if intent.turned else side * intent.facing
+		intent.arm_shapes[i] = shape
+		intent.hands[i] = body.shoulders[i] + Vector2(shape[1].x * forward, shape[1].y) * Body.PIXEL
+	intent.hand_follow = lerpf(16.0, 34.0, ratio)
+	intent.hand_bounce = 0.65
 
 
 func _skid(intent: Intent, input: MotionInput, body: Body) -> void:
 	intent.facing = signf(input.velocity.x)
+	intent.turned = true
 	intent.crouch = Body.PIXEL
 	intent.lean = -Body.PIXEL * 1.2
 	for i in 2:
