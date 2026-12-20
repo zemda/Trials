@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://mrwdpiv136xo"]
+[gd_scene load_steps=27 format=4 uid="uid://mrwdpiv136xo"]
 
 [ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="1_482am"]
 [ext_resource type="PackedScene" uid="uid://bfrn1j42vjp1b" path="res://ui/debug/DebugUI.tscn" id="2_8pjc3"]
@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://ddwmjl0fmc1x2" path="res://nodes/environment/world/moving_platform/MovingPlatform.tscn" id="18_0d0xr"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/spring/Spring.tscn" id="19_lp2sp"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/ram/Ram.tscn" id="20_lp2rm"]
+[ext_resource type="PackedScene" path="res://levels/level02/level02_depth.tscn" id="99_depth"]
 
 [sub_resource type="Curve2D" id="Curve2D_bbonq"]
 _data = {
@@ -356,3 +357,5 @@ keep_sideways_speed = false
 
 [editable path="Map/hidden/FadeArea"]
 [editable path="Teleports/TeleportArea"]
+
+[node name="Depth" parent="." instance=ExtResource("99_depth")]

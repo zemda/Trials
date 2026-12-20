@@ -28,5 +28,13 @@ func is_cave(world: Vector2) -> bool:
 	return _cave_outside
 
 
+## false when a zone edge cuts the row between left and right, so cells need testing one by one
+func is_row_uniform(world_y: float, left: float, right: float) -> bool:
+	for zone in _zones:
+		if world_y >= zone.position.y and world_y < zone.end.y and (zone.position.x > left or zone.end.x < right):
+			return false
+	return true
+
+
 func _is_walls(look: Background.Scenery) -> bool:
 	return Background.theme_of(look).kind == BackgroundTheme.Kind.WALLS

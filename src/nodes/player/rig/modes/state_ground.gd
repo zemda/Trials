@@ -6,8 +6,13 @@ const SKID_SPEED := 80.0
 const RUN_SPEED := 220.0
 const RUN_LEAN := 2.4
 const ACCEL_LEAN := 1.0 / 900.0
-const ARM_SWING := 2.1
+const ARM_SWING := 4.5
+const STRIDE_BOB := 1.0
+## stance of the first foot ends about here in the cycle
+const MID_STANCE := 0.15
 const BREATH := 0.9
+const SWAY := 0.5
+const SWAY_RATE := 0.07
 
 
 func _enter() -> void:
@@ -26,12 +31,14 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 		intent.facing = signf(input.steer)
 	elif speed > SKID_SPEED:
 		intent.facing = signf(input.velocity.x)
-	intent.crouch = sin(input.tick * 0.07) * BREATH * (1.0 - ratio)
-	intent.lean = RUN_LEAN * ratio + clampf(input.acceleration.x * intent.facing * ACCEL_LEAN, -1.5, 1.5)
 	var cycle := TAU * body.legs.stepper.phase
+	var bob := 0.5 + 0.5 * cos(2.0 * (cycle - TAU * MID_STANCE))
+	intent.crouch = sin(input.tick * 0.07) * BREATH * (1.0 - ratio) + bob * STRIDE_BOB * ratio
+	intent.lean = RUN_LEAN * ratio + clampf(input.acceleration.x * intent.facing * ACCEL_LEAN, -1.5, 1.5)
 	for i in 2:
 		var swing := -cos(cycle + PI * i) * ARM_SWING * ratio
-		intent.hands[i] = body.shoulders[i] + Body.HAND_REST + Vector2(swing * intent.facing, -absf(swing) * 0.4)
+		var sway := sin(input.tick * SWAY_RATE + PI * i) * SWAY * (1.0 - ratio)
+		intent.hands[i] = body.shoulders[i] + Body.HAND_REST + Vector2(swing * intent.facing, sway - absf(swing) * 0.4)
 	intent.hand_follow = lerpf(8.0, 18.0, ratio)
 	intent.hand_bounce = 0.8
 

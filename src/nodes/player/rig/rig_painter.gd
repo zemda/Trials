@@ -16,6 +16,14 @@ const FOOT_AT := Vector2i(-2, -1)
 const TORSO_SIZE := Vector2i(10, 5)
 const LEGS_APART := 3
 const ANKLE := Vector2i(0, -2)
+const Bone := preload("res://core/rig/two_bone.gd")
+## segment lengths in cells, knees bend forward and elbows back and down
+const THIGH := 2.6
+const SHIN := 2.6
+const UPPER_ARM := 2.2
+const FOREARM := 2.2
+const KNEE_BEND := Vector2(1.0, -0.2)
+const ELBOW_BEND := Vector2(-1.0, 1.0)
 
 
 ## With world_grid the figure's cells line up with a fixed grid in the world instead of following the body,
@@ -36,7 +44,8 @@ static func paint(canvas: CanvasItem, pose: Pose, alpha := 1.0, world_grid := fa
 		var foot := feet[i]
 		var hip := _cell(pose, origin, p[Pose.HIP_NEAR + i])
 		if hip.y <= foot.y + ANKLE.y:
-			Grid.line(canvas, hip, foot + ANKLE, 2, white, black)
+			var joints := _joints(hip, foot + ANKLE, THIGH, SHIN, KNEE_BEND)
+			Grid.limb(canvas, joints, 2, white, black)
 	_arms(canvas, pose, origin, Color.TRANSPARENT, black)
 	Grid.sprite(canvas, TORSO, torso, white)
 	for i in [1, 0]:
@@ -75,5 +84,11 @@ static func _feet(pose: Pose, origin: Vector2, torso: Vector2i) -> Array[Vector2
 static func _arms(canvas: CanvasItem, pose: Pose, origin: Vector2, white: Color, black: Color) -> void:
 	for i in [1, 0]:
 		var shoulder := _cell(pose, origin, pose.points[Pose.SHOULDER_NEAR + i])
-		Grid.line(canvas, shoulder, _cell(pose, origin, pose.points[Pose.HAND_NEAR + i]), 1, white, black)
+		var hand := _cell(pose, origin, pose.points[Pose.HAND_NEAR + i])
+		Grid.limb(canvas, _joints(shoulder, hand, UPPER_ARM, FOREARM, ELBOW_BEND), 1, white, black)
 
+
+
+static func _joints(root: Vector2i, tip: Vector2i, upper: float, lower: float, bend: Vector2) -> Array[Vector2i]:
+	var middle := Bone.joint(Vector2(root), Vector2(tip), upper, lower, bend)
+	return [root, Vector2i(middle.round()), tip]

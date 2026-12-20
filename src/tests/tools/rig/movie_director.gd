@@ -219,7 +219,7 @@ func _parse_shots() -> void:
 
 
 func _save_shot(tick: int) -> void:
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 	var image := get_viewport().get_texture().get_image()
 	var canvas := get_viewport().get_canvas_transform()
 	var to_image := image.get_size().x / get_viewport().get_visible_rect().size.x

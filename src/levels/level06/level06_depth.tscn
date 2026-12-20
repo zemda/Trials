@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/outdoor_theme.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_storm.svg" id="2_pal"]
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("2_pal")
+
+[node name="Structure" parent="." index="1"]
+modulate = Color(0.9, 1, 1.1, 1)
+

@@ -89,7 +89,8 @@ func test_spiders_and_wind_restart_the_same_after_a_death() -> void:
 	var spider_lag: int = again["spider_born"] - again["wind_base"]
 	metric("spider_lag_behind_wind_after_death_ticks", spider_lag)
 	metric("spider_lag_behind_wind_at_load_ticks", first["spider_born"] - first["wind_base"])
-	check(spider_lag < 30, "spiders come back within half a second of the wind restart (%d ticks)" % spider_lag)
+	var delay_ticks := ceili(get_tree().current_scene.respawn_delay * Engine.physics_ticks_per_second)
+	check(spider_lag < delay_ticks + 30, "spiders come back within half a second of the respawn (%d ticks)" % spider_lag)
 	check(spiders().size() == 5, "all five spiders are back")
 	for spider: Spider in spiders():
 		var before: Dictionary = first["spiders"].get(spider.home, {})

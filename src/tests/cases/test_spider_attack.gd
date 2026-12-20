@@ -282,7 +282,7 @@ func test_recreated_after_the_player_dies() -> void:
 	await physics_frames(60)
 	check(spider.body_center.distance_to(start + Vector2(0.0, -Spider.BODY_HEIGHT)) > 10.0, "it walked away from its place")
 	player().die()
-	await physics_frames(10)
+	await physics_frames(ceili(level.respawn_delay * Engine.physics_ticks_per_second) + 10)
 	var spiders := arena.holder.get_children().filter(func(node: Node) -> bool: return node is Spider and not node.is_queued_for_deletion())
 	check(spiders.size() == 1, "one spider is back after the respawn (%d)" % spiders.size())
 	if spiders.size() == 1:

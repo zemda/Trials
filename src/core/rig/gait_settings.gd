@@ -8,9 +8,8 @@ extends Resource
 ## Body travel per full cycle of both feet, at walking and at top speed (px).
 @export var stride_walk := 18.0
 @export var stride_run := 44.0
-## Share of the cycle a foot spends on the ground at walking and at top speed; under 0.5 gives a flight phase.
-@export var contact_walk := 0.62
-@export var contact_run := 0.34
+## Furthest a planted foot trails its ideal spot before it steps, and how far ahead of it the step lands (px).
+@export var step_reach := 6.0
 @export var walk_speed := 40.0
 @export var run_speed := 220.0
 ## Below this speed the feet only settle back into stance (px/s).

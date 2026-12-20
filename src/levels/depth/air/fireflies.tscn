@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/firefly.svg" id="1_f"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Blink"]
+offsets = PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.2, 1, 1, 1, 0.9, 1, 1, 1, 0.1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[node name="Fireflies" type="CPUParticles2D"]
+material = SubResource("Add")
+amount = 22
+lifetime = 7.0
+preprocess = 7.0
+texture = ExtResource("1_f")
+emission_shape = 3
+emission_rect_extents = Vector2(250, 140)
+direction = Vector2(1, -0.2)
+spread = 180.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 2.0
+initial_velocity_max = 7.0
+damping_min = 0.5
+damping_max = 1.0
+color = Color(0.75, 1, 0.55, 0.85)
+color_ramp = SubResource("Blink")

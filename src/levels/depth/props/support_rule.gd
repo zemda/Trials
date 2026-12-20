@@ -13,6 +13,8 @@ func place(context: DepthContext, into: Node2D) -> void:
 	var grid := context.grid
 	var area := grid.cells()
 	for y in range(area.position.y, area.end.y):
+		if not await pace(into):
+			return
 		var x := area.position.x
 		while x < area.end.x:
 			if not _underside(grid, Vector2i(x, y)):

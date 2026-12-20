@@ -1,12 +1,14 @@
 extends RefCounted
-## Plants feet on the ground under moving hips and steps them in turn. Distance travelled drives the cadence so a planted
-## foot never slides; a foot out of reach steps at once, a foot over a drop searches back for the edge.
+## Plants feet on the ground under moving hips. A planted foot stays put until it trails its ideal spot under the hip
+## by half a stride, then steps in an arc to the same distance ahead, one foot at a time. A foot out of reach steps at
+## once, a foot over a drop searches back for the edge. The phase only counts distance, for whatever swings with the gait.
 
 const Probe := preload("res://core/rig/terrain_probe.gd")
 const Settings := preload("res://core/rig/gait_settings.gd")
 
 const MIN_SWING := 0.05
-const MAX_SWING := 0.22
+const MAX_SWING := 0.18
+const SWING_SHARE := 0.4
 const EDGE_SEARCH := 3
 const EDGE_STEP := 3.0
 const AIM_UNTIL := 0.5
@@ -38,7 +40,6 @@ var phase := 0.0
 var landed := 0
 
 var _stride := 1.0
-var _contact := 0.5
 
 
 func _init(gait: Settings, terrain: Probe, count := 2) -> void:
@@ -80,7 +81,7 @@ func land(hips: PackedVector2Array, facing: float) -> void:
 		if hold != null:
 			_plant(foot, hold)
 			landed += 1
-	phase = _contact * 0.5
+	phase = 0.0
 
 
 func any_swinging() -> bool:
@@ -95,7 +96,6 @@ func step(hips: PackedVector2Array, velocity: Vector2, facing: float, delta: flo
 	var speed := absf(velocity.x)
 	var ratio := settings.speed_ratio(speed)
 	_stride = lerpf(settings.stride_walk, settings.stride_run, ratio)
-	_contact = lerpf(settings.contact_walk, settings.contact_run, ratio)
 	var moving := speed > settings.still_speed
 	var heading := signf(velocity.x) if moving else facing
 	if moving:
@@ -108,27 +108,34 @@ func step(hips: PackedVector2Array, velocity: Vector2, facing: float, delta: flo
 			foot.position = foot.contact.follow()
 	var reach := settings.leg_length() * 0.98
 	var height := lerpf(settings.step_height_walk, settings.step_height_run, ratio)
+	var duration := _swing_time(speed)
+	var trail := 0.0
+	var laggard := -1
 	for i in feet.size():
 		var foot := feet[i]
 		if foot.swinging:
 			continue
-		var out_of_reach := not foot.planted or foot.position.distance_to(hips[i]) > reach
-		var behind := (foot.position.x - hips[i].x) * heading < -1.0
-		if out_of_reach or (moving and _in_swing_window(i) and behind):
-			_lift(foot, hips[i], velocity, heading, _swing_time(i, speed), height)
+		if not foot.planted or foot.position.distance_to(hips[i]) > reach:
+			_lift(foot, hips[i], velocity, heading, duration, height)
+			continue
+		var behind := (home(i, hips[i], facing).x - foot.position.x) * heading
+		if moving and behind > _half_step() and behind > trail:
+			trail = behind
+			laggard = i
+	if laggard >= 0 and not any_swinging():
+		_lift(feet[laggard], hips[laggard], velocity, heading, duration, height)
 	if not moving:
 		_settle(hips, facing)
 
 
-func _in_swing_window(i: int) -> bool:
-	return fposmod(phase + 0.5 * i, 1.0) >= _contact
+func _half_step() -> float:
+	return minf(_stride * 0.5, settings.step_reach)
 
 
-func _swing_time(i: int, speed: float) -> float:
+func _swing_time(speed: float) -> float:
 	if speed <= settings.still_speed:
 		return settings.settle_time
-	var left := minf(1.0 - fposmod(phase + 0.5 * i, 1.0), 1.0 - _contact)
-	return clampf(left * _stride / speed, MIN_SWING, MAX_SWING)
+	return clampf(_stride * SWING_SHARE / speed, MIN_SWING, MAX_SWING)
 
 
 func _settle(hips: PackedVector2Array, facing: float) -> void:
@@ -157,7 +164,7 @@ func _lift(foot: Foot, hip: Vector2, velocity: Vector2, heading: float, duration
 
 
 func _landing_x(hip: Vector2, velocity: Vector2, heading: float, duration: float) -> float:
-	return hip.x + velocity.x * duration + heading * _contact * _stride * 0.5
+	return hip.x + velocity.x * duration + heading * _half_step()
 
 
 func _start(foot: Foot, hold: Probe.Contact, duration: float, height: float, aiming: bool) -> void:

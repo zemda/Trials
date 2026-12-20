@@ -84,4 +84,24 @@ const REPLAY := {
 	],
 }
 
-const ALL := {"ground": GROUND, "tools": TOOLS, "abilities": ABILITIES, "replay": REPLAY}
+const WALL := {
+	"start": Vector2(500, 310),
+	"ticks": 140,
+	"events": [
+		[0, "aim", Vector2(700, 250)],
+		[5, "press", &"move_right"],
+		[28, "press", &"move_up"],
+		[60, "release", &"move_up"],
+	],
+}
+
+const DEATH := {
+	"start": Vector2(1000, 310),
+	"ticks": 120,
+	"events": [
+		[0, "aim", Vector2(1100, 250)],
+		[5, "press", &"move_right"],
+	],
+}
+
+const ALL := {"wall": WALL, "death": DEATH, "ground": GROUND, "tools": TOOLS, "abilities": ABILITIES, "replay": REPLAY}

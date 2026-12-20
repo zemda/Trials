@@ -19,11 +19,11 @@ const HEAD_CELL := Vector2(-6, -16)
 const TORSO_CELL := Vector2(-5, -8)
 const SHOULDER_CELLS: Array[Vector2] = [Vector2(4, -6), Vector2(-5, -6)]
 const HIP_CELLS: Array[Vector2] = [Vector2(1, -3), Vector2(-2, -3)]
-const HAND_REST := Vector2(0.0, PIXEL)
+const HAND_REST := Vector2(0.0, 3.0 * PIXEL)
 ## Hands up beside the head, hanging from a rope or the hook line.
 const HANG_CELLS: Array[Vector2] = [Vector2(6, -11), Vector2(-7, -11)]
 ## How far a hand swings from its shoulder, and how far it reaches to grip something.
-const ARM_SWING_REACH := 3.2
+const ARM_SWING_REACH := 8.0
 const ARM_GRIP_REACH := 13.0
 const MAX_DROP := 2.2 * PIXEL
 const HEAD_LAG := 0.001

@@ -17,10 +17,12 @@ static func sprite(canvas: CanvasItem, texture: Texture2D, at: Vector2i, tint :=
 	canvas.draw_texture(texture, Vector2(at), tint)
 
 
-## A limb from a to b, width cells wide, outlined by one cell of edge. A clear colour skips that pass, so the outline
-## can go behind a sprite and the fill over it.
-static func line(canvas: CanvasItem, a: Vector2i, b: Vector2i, width: int, fill: Color, edge: Color) -> void:
-	var cells := cells_between(a, b)
+## A limb through the given cells, width cells wide, outlined by one cell of edge. A clear colour skips that pass, so
+## the outline can go behind a sprite and the fill over it.
+static func limb(canvas: CanvasItem, joints: Array[Vector2i], width: int, fill: Color, edge: Color) -> void:
+	var cells: Array[Vector2i] = []
+	for i in joints.size() - 1:
+		cells.append_array(cells_between(joints[i], joints[i + 1]))
 	var left := -(width / 2)
 	if edge.a > 0.0:
 		for c in cells:

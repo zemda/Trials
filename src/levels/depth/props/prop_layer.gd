@@ -6,5 +6,5 @@ extends DepthPlane
 
 func build(context: DepthContext) -> void:
 	for rule in rules:
-		rule.place(context, self)
+		await rule.place(context, self)
 		await get_tree().process_frame

@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/hazards/tide/TideGate.tscn" id="22_0bqgs"]
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="23_xk226"]
 [ext_resource type="PackedScene" path="res://nodes/environment/hazards/tide/Tide.tscn" id="24_40ujp"]
+[ext_resource type="PackedScene" path="res://levels/level05/level05_depth.tscn" id="99_depth"]
 
 [node name="Level05" type="Node2D" unique_id=15973108 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ngxff")
@@ -636,3 +637,5 @@ start_height = -304.0
 speed = 48.0
 stop_height = -1264.0
 max_gap = 300.0
+
+[node name="Depth" parent="." instance=ExtResource("99_depth")]

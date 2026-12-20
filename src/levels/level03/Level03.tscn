@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://cvrhcm2nyokga"]
+[gd_scene load_steps=17 format=4 uid="uid://cvrhcm2nyokga"]
 
 [ext_resource type="Script" uid="uid://ds1tb8yarnjfj" path="res://levels/level03/level03.gd" id="1_i8jwu"]
 [ext_resource type="PackedScene" uid="uid://cwadt7p0ll77h" path="res://ui/timer/TimerUI.tscn" id="2_gipkp"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://wigr318n272o" path="res://levels/checkpoint/Checkpoint.tscn" id="16_tut4n"]
 [ext_resource type="PackedScene" uid="uid://dhyq7gfu318op" path="res://nodes/environment/world/destructible_platform/DestructiblePlatform.tscn" id="18_ohgjf"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="19_lp3rh"]
+[ext_resource type="PackedScene" path="res://levels/level03/level03_depth.tscn" id="99_depth"]
 
 [node name="Level03" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_i8jwu")
@@ -421,3 +422,5 @@ mode = 1
 speed = 300.0
 
 [editable path="Teleports/TeleportArea"]
+
+[node name="Depth" parent="." instance=ExtResource("99_depth")]

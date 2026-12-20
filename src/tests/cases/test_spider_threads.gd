@@ -418,7 +418,7 @@ func test_every_mode_respawns_in_its_start_state() -> void:
 			break
 	check(spiders["yoyo"].on_thread and spiders["abseil"].on_thread, "the yo-yo and the abseil are on their threads when the player dies (%s, %s)" % [spiders["yoyo"].state_name(), spiders["abseil"].state_name()])
 	player().die()
-	await physics_frames(10)
+	await physics_frames(ceili(level.respawn_delay * Engine.physics_ticks_per_second) + 10)
 	var again := {}
 	for node in arena.holder.get_children():
 		if node is Spider and not node.is_queued_for_deletion():
@@ -442,7 +442,7 @@ func test_every_mode_respawns_in_its_start_state() -> void:
 				break
 		check(abseil.perch_index == 1 and not abseil.on_thread, "the abseil gets down to the floor (%s)" % abseil.state_name())
 		player().die()
-		await physics_frames(10)
+		await physics_frames(ceili(level.respawn_delay * Engine.physics_ticks_per_second) + 10)
 		var back: Spider = null
 		for node in arena.holder.get_children():
 			if node is Spider and node.thread == "abseil" and not node.is_queued_for_deletion():

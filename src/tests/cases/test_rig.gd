@@ -107,3 +107,15 @@ func test_feet_stay_below_torso_on_fast_landing() -> void:
 	var feet: Array[Vector2i] = Painter._feet(pose, Vector2.ZERO, torso)
 	for i in 2:
 		check(feet[i].y >= torso.y + Painter.TORSO_SIZE.y, "foot %d (%s) stays clear of torso (%s)" % [i, feet[i], torso])
+
+
+func test_two_bone_joint_keeps_segment_lengths_and_bends_forward() -> void:
+	var Bone := preload("res://core/rig/two_bone.gd")
+	var hip := Vector2.ZERO
+	var ankle := Vector2(1.0, 3.0)
+	var knee := Bone.joint(hip, ankle, 2.0, 2.0, Vector2.RIGHT)
+	check(is_equal_approx(hip.distance_to(knee), 2.0), "thigh keeps its length (%s)" % hip.distance_to(knee))
+	check(is_equal_approx(knee.distance_to(ankle), 2.0), "shin keeps its length (%s)" % knee.distance_to(ankle))
+	check(knee.x > 0.5, "the knee bends towards the bend side (%s)" % knee)
+	var stretched := Bone.joint(hip, Vector2(0.0, 9.0), 2.0, 2.0, Vector2.RIGHT)
+	check(absf(stretched.x) < 0.01, "a straight limb stays straight (%s)" % stretched)
