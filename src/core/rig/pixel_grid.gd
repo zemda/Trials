@@ -18,18 +18,23 @@ static func sprite(canvas: CanvasItem, texture: Texture2D, at: Vector2i, tint :=
 
 
 ## A limb through the given cells, width cells wide, outlined by one cell of edge. A clear colour skips that pass, so
-## the outline can go behind a sprite and the fill over it.
-static func limb(canvas: CanvasItem, joints: Array[Vector2i], width: int, fill: Color, edge: Color) -> void:
+## the outline can go behind a sprite and the fill over it. Round ends draw the first and last rows narrower.
+static func limb(canvas: CanvasItem, joints: Array[Vector2i], width: int, fill: Color, edge: Color,
+		round_ends := false) -> void:
 	var cells: Array[Vector2i] = []
 	for i in joints.size() - 1:
 		cells.append_array(cells_between(joints[i], joints[i + 1]))
-	var left := -(width / 2)
-	if edge.a > 0.0:
-		for c in cells:
-			canvas.draw_rect(Rect2(c.x + left - 1, c.y - 1, width + 2, 3), edge)
-	if fill.a > 0.0:
-		for c in cells:
-			canvas.draw_rect(Rect2(c.x + left, c.y, width, 1), fill)
+	for pass_fill in [false, true]:
+		var color: Color = fill if pass_fill else edge
+		if color.a <= 0.0:
+			continue
+		for k in cells.size():
+			var row := width - 2 if round_ends and (k == 0 or k == cells.size() - 1) else width
+			var c := cells[k]
+			if pass_fill:
+				canvas.draw_rect(Rect2(c.x - row / 2, c.y, row, 1), color)
+			else:
+				canvas.draw_rect(Rect2(c.x - row / 2 - 1, c.y - 1, row + 2, 3), color)
 
 
 static func cells_between(a: Vector2i, b: Vector2i) -> Array[Vector2i]:

@@ -13,21 +13,27 @@ const Pose := preload("res://nodes/player/rig/rig_pose.gd")
 const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
 
 const PIXEL := Pose.PIXEL
+## Modes place hands and feet in these, about two figure pixels (px).
+const UNIT := 2.0
 ## From the body's origin down to the floor it stands on.
 const FLOOR := Vector2(0.0, 3.0)
-const HEAD_CELL := Vector2(-6, -16)
-const TORSO_CELL := Vector2(-5, -8)
-const SHOULDER_CELLS: Array[Vector2] = [Vector2(4, -6), Vector2(-5, -6)]
-const HIP_CELLS: Array[Vector2] = [Vector2(1, -3), Vector2(-2, -3)]
-const HAND_REST := Vector2(0.0, 3.0 * PIXEL)
-## Hands up beside the head, hanging from a rope or the hook line.
-const HANG_CELLS: Array[Vector2] = [Vector2(6, -11), Vector2(-7, -11)]
+const PELVIS_AT := Vector2(0, -12)
+const TORSO_LENGTH := 7.0
+## Head centre above the chest (px).
+const HEAD_ABOVE := 6.0
+## In facing space, near side first: shoulders from the chest, hips from the pelvis (px).
+const SHOULDERS: Array[Vector2] = [Vector2(1, 1), Vector2(-2, 1)]
+const HIPS: Array[Vector2] = [Vector2(1, 0), Vector2(-2, 0)]
+const HAND_REST := Vector2(1.0, 7.0)
 ## How far a hand swings from its shoulder, and how far it reaches to grip something.
 const ARM_SWING_REACH := 8.0
-const ARM_GRIP_REACH := 13.0
-const MAX_DROP := 2.2 * PIXEL
-const HEAD_LAG := 0.001
-const HEAD_LAG_MAX := PIXEL
+const ARM_GRIP_REACH := 11.0
+const MAX_DROP := 4.0
+const MAX_RISE := 2.0
+const MAX_SQUASH := 3.0
+const MAX_STRETCH := 2.0
+const HEAD_LAG := 0.0015
+const HEAD_LAG_MAX := 1.5
 const GROUND_SEARCH := 64.0
 const BLINK_EVERY := 211
 const BLINK_TICKS := 6
@@ -74,11 +80,13 @@ func reset(at: Vector2, facing_now: float) -> void:
 func land(fall_speed: float) -> void:
 	var hit := clampf(fall_speed / 600.0, 0.0, 1.0)
 	_bob.kick(30.0 + 90.0 * hit)
-	_squash.kick(15.0 + 25.0 * hit)
+	_squash.kick(30.0 + 50.0 * hit)
 
 
 func take_off(rise_speed: float) -> void:
-	_bob.kick(-clampf(rise_speed / 400.0, 0.0, 1.0) * 30.0)
+	var push := clampf(rise_speed / 400.0, 0.0, 1.0)
+	_bob.kick(-push * 30.0)
+	_squash.kick(-push * 40.0)
 
 
 func kick_hand(i: int, impulse: Vector2) -> void:
@@ -99,8 +107,6 @@ func step(intent: Intent, input: MotionInput, delta: float) -> void:
 	_place()
 	legs.update(intent, hips, input.velocity, _ground_y(), delta)
 	arms.update(intent, shoulders, carried, delta)
-	if legs.touched_down() > 0 and absf(input.velocity.x) > 60.0:
-		_bob.kick(absf(input.velocity.x) * 0.06)
 	_write_pose(intent, input, delta)
 
 
@@ -125,15 +131,18 @@ func _ground_y() -> float:
 
 
 func _place() -> void:
-	var drop := clampf(_bob.value, 0.0, MAX_DROP)
-	var body := Vector2(_lean.value * 0.35 * facing, drop)
-	var head := Vector2(_lean.value * facing, drop + clampf(_squash.value, 0.0, PIXEL)) + _head.value
+	var drop := clampf(_bob.value, -MAX_RISE, MAX_DROP)
+	var squash := clampf(_squash.value, -MAX_STRETCH, MAX_SQUASH)
+	var pelvis := at_cell(PELVIS_AT) + Vector2(0.0, drop)
+	var chest := pelvis + Vector2(_lean.value * 0.7 * facing, squash - TORSO_LENGTH)
 	pose.points[Pose.GRID] = _grid
-	pose.points[Pose.HEAD] = at_cell(HEAD_CELL) + head
-	pose.points[Pose.TORSO] = at_cell(TORSO_CELL) + body
+	pose.points[Pose.PELVIS] = pelvis
+	pose.points[Pose.CHEST] = chest
+	pose.points[Pose.HEAD] = chest + Vector2(_lean.value * 0.4 * facing, squash * 0.5 - HEAD_ABOVE) + _head.value
+	var mirror := Vector2(facing, 1.0)
 	for i in 2:
-		hips[i] = at_cell(HIP_CELLS[i]) + body
-		shoulders[i] = at_cell(SHOULDER_CELLS[i]) + body
+		hips[i] = pelvis + HIPS[i] * mirror
+		shoulders[i] = chest + SHOULDERS[i] * mirror
 
 
 func _write_pose(intent: Intent, input: MotionInput, delta: float) -> void:

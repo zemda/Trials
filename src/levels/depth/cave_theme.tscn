@@ -16,6 +16,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/face_detail.svg" id="22_detail"]
 [ext_resource type="Script" path="res://levels/depth/skin/skin_layer.gd" id="24_skin"]
 [ext_resource type="Resource" path="res://levels/depth/skin/cave_rock.tres" id="25_rock"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_beam.tscn" id="fg_beam"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_edge.tscn" id="fg_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_lip.tscn" id="fg_lip"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_chain.tscn" id="fg_hang"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
 
 [sub_resource type="Resource" id="Girders"]
 script = ExtResource("8_support")
@@ -45,6 +50,40 @@ chance = 0.04
 salt = 3
 outdoors = false
 clearance = 3
+
+[sub_resource type="Resource" id="FrontBeams"]
+script = ExtResource("9_surface")
+scene = ExtResource("fg_beam")
+chance = 0.03
+salt = 11
+outdoors = false
+clearance = 4
+
+[sub_resource type="Resource" id="FrontEdges"]
+script = ExtResource("9_surface")
+scene = ExtResource("fg_edge")
+chance = 0.02
+salt = 12
+outdoors = false
+clearance = 4
+
+[sub_resource type="Resource" id="FrontLips"]
+script = ExtResource("9_surface")
+scene = ExtResource("fg_lip")
+chance = 0.05
+salt = 13
+outdoors = false
+side = 1
+clearance = 2
+
+[sub_resource type="Resource" id="FrontHangers"]
+script = ExtResource("9_surface")
+scene = ExtResource("fg_hang")
+chance = 0.04
+salt = 14
+outdoors = false
+clearance = 4
+
 
 [node name="CaveTheme" type="Node2D"]
 script = ExtResource("1_dress")
@@ -76,3 +115,18 @@ rules = Array[Resource]([SubResource("Girders"), SubResource("Chains"), SubResou
 z_index = -1
 script = ExtResource("7_props")
 rules = Array[Resource]([SubResource("Drips")])
+
+[node name="Front" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("7_props")
+depth_scale = 1.25
+rules = Array[Resource]([SubResource("FrontBeams"), SubResource("FrontEdges"), SubResource("FrontLips")])
+
+[node name="FrontHanging" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+script = ExtResource("7_props")
+depth_scale = 1.25
+rules = Array[Resource]([SubResource("FrontHangers")])
+
+[node name="Motes" parent="FrontHanging" instance=ExtResource("fg_motes")]
+color = Color(0.7, 0.75, 0.9, 0.22)

@@ -18,7 +18,7 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 	intent.facing = input.wall
 	intent.feet = Intent.Feet.FREE
 	intent.foot_follow = 14.0
-	intent.lean = Body.PIXEL * 0.5
+	intent.lean = Body.UNIT * 0.5
 	var probe: Probe = host.probe
 	var toward := Vector2(input.wall, 0.0)
 	for i in 2:
@@ -38,6 +38,6 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 	intent.hand_follow = 22.0
 	var hip := body.hips[0]
 	var brace := probe.cast(hip, hip + toward * REACH)
-	var px := Body.PIXEL
-	intent.foot_targets[0] = Vector2(minf(absf(brace.point.x - hip.x) - px, px) if brace != null else px, 2.5 * px)
-	intent.foot_targets[1] = Vector2(-0.5 * px, 3.0 * px)
+	var px := Body.UNIT
+	intent.foot_targets[0] = Vector2(minf(absf(brace.point.x - hip.x) - px, px) if brace != null else px, 4.5 * px)
+	intent.foot_targets[1] = Vector2(-0.5 * px, 5.0 * px)

@@ -11,6 +11,11 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/roots.tscn" id="9_roots"]
 [ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="10_plane"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/dust.tscn" id="11_dust"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/outdoor_branch.tscn" id="fg_beam"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/outdoor_rock_edge.tscn" id="fg_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/outdoor_grass.tscn" id="fg_lip"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/outdoor_vine.tscn" id="fg_hang"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
 
 [sub_resource type="Resource" id="Stilts"]
 script = ExtResource("6_support")
@@ -26,6 +31,40 @@ salt = 4
 caves = false
 clearance = 2
 max_thickness = 3
+
+[sub_resource type="Resource" id="FrontBeams"]
+script = ExtResource("7_surface")
+scene = ExtResource("fg_beam")
+chance = 0.03
+salt = 11
+caves = false
+clearance = 4
+
+[sub_resource type="Resource" id="FrontEdges"]
+script = ExtResource("7_surface")
+scene = ExtResource("fg_edge")
+chance = 0.02
+salt = 12
+caves = false
+clearance = 4
+
+[sub_resource type="Resource" id="FrontLips"]
+script = ExtResource("7_surface")
+scene = ExtResource("fg_lip")
+chance = 0.05
+salt = 13
+caves = false
+side = 1
+clearance = 2
+
+[sub_resource type="Resource" id="FrontHangers"]
+script = ExtResource("7_surface")
+scene = ExtResource("fg_hang")
+chance = 0.04
+salt = 14
+caves = false
+clearance = 4
+
 
 [node name="OutdoorTheme" type="Node2D"]
 script = ExtResource("1_dress")
@@ -47,3 +86,18 @@ z_index = -1
 script = ExtResource("10_plane")
 
 [node name="Dust" parent="Air" instance=ExtResource("11_dust")]
+
+[node name="Front" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("5_props")
+depth_scale = 1.25
+rules = Array[Resource]([SubResource("FrontBeams"), SubResource("FrontEdges"), SubResource("FrontLips")])
+
+[node name="FrontHanging" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+script = ExtResource("5_props")
+depth_scale = 1.25
+rules = Array[Resource]([SubResource("FrontHangers")])
+
+[node name="Motes" parent="FrontHanging" instance=ExtResource("fg_motes")]
+color = Color(0.75, 0.9, 0.6, 0.25)

@@ -7,13 +7,14 @@ const Pose := preload("res://nodes/player/rig/rig_pose.gd")
 const Painter := preload("res://nodes/player/rig/rig_painter.gd")
 const Body := preload("res://nodes/player/rig/rig_body.gd")
 
-enum { HEAD, TORSO, HAND_NEAR, HAND_FAR, FOOT_NEAR, FOOT_FAR }
+enum { HEAD, CHEST, PELVIS, HAND_NEAR, HAND_FAR, FOOT_NEAR, FOOT_FAR }
 
-const FROM_POSE: Array[int] = [Pose.HEAD, Pose.TORSO, Pose.HAND_NEAR, Pose.HAND_FAR, Pose.FOOT_NEAR, Pose.FOOT_FAR]
-const BONES: Array[Vector2i] = [Vector2i(HEAD, TORSO), Vector2i(TORSO, HAND_NEAR), Vector2i(TORSO, HAND_FAR),
-		Vector2i(TORSO, FOOT_NEAR), Vector2i(TORSO, FOOT_FAR), Vector2i(FOOT_NEAR, FOOT_FAR), Vector2i(HEAD, HAND_NEAR),
-		Vector2i(HEAD, HAND_FAR)]
-const SPIN: Array[float] = [1.2, 1.0, 1.3, 1.3, 0.7, 0.7]
+const FROM_POSE: Array[int] = [Pose.HEAD, Pose.CHEST, Pose.PELVIS, Pose.HAND_NEAR, Pose.HAND_FAR, Pose.FOOT_NEAR,
+		Pose.FOOT_FAR]
+const BONES: Array[Vector2i] = [Vector2i(HEAD, CHEST), Vector2i(CHEST, PELVIS), Vector2i(HEAD, PELVIS),
+		Vector2i(CHEST, HAND_NEAR), Vector2i(CHEST, HAND_FAR), Vector2i(PELVIS, FOOT_NEAR), Vector2i(PELVIS, FOOT_FAR),
+		Vector2i(FOOT_NEAR, FOOT_FAR), Vector2i(HEAD, HAND_NEAR), Vector2i(HEAD, HAND_FAR)]
+const SPIN: Array[float] = [1.2, 1.0, 0.9, 1.3, 1.3, 0.7, 0.7]
 const GRAVITY := Vector2(0.0, 900.0)
 const SOLID := 0.25
 
@@ -80,8 +81,7 @@ func _fill_pose(at: PackedVector2Array) -> void:
 	for i in FROM_POSE.size():
 		_pose.points[FROM_POSE[i]] = at[i]
 	var mirror := Vector2(_pose.facing, 1.0)
-	var torso := at[TORSO]
-	_pose.points[Pose.GRID] = torso - (Body.TORSO_CELL + Vector2(0.5, 0.5)) * mirror * Pose.PIXEL
+	_pose.points[Pose.GRID] = at[PELVIS] - (Body.PELVIS_AT + Vector2(0.5, 0.5)) * mirror
 	for i in 2:
-		_pose.points[Pose.HIP_NEAR + i] = torso + (Body.HIP_CELLS[i] - Body.TORSO_CELL) * mirror * Pose.PIXEL
-		_pose.points[Pose.SHOULDER_NEAR + i] = torso + (Body.SHOULDER_CELLS[i] - Body.TORSO_CELL) * mirror * Pose.PIXEL
+		_pose.points[Pose.HIP_NEAR + i] = at[PELVIS] + Body.HIPS[i] * mirror
+		_pose.points[Pose.SHOULDER_NEAR + i] = at[CHEST] + Body.SHOULDERS[i] * mirror

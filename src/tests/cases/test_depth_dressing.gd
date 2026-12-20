@@ -48,12 +48,50 @@ func test_simple_and_full_dress_without_collision() -> void:
 func _check_dressed(path: String, quality: int) -> void:
 	var level := await _dressed(path, quality)
 	var depth := level.get_node("Depth")
+	var waited := 0
+	while waited < 600 and not depth.get_children().all(func(layer: Node) -> bool: return not layer is CanvasItem or (layer as CanvasItem).visible):
+		await physics_frames(1)
+		waited += 1
 	var ground := level.get_node("Map/base") as TileMapLayer
 	check(ground.get_child_count() == 0, "quality %d adds nothing under the tilemap" % quality)
 	check((ground.material is ShaderMaterial) == (depth.get_node_or_null("Skin") != null and quality == DepthQuality.FULL), "rock skin only on full (quality %d)" % quality)
 	check(depth.find_children("*", "CollisionObject2D", true, false).is_empty(), "quality %d adds no bodies or areas" % quality)
 	check(depth.get_node("Thickness").visible, "quality %d draws the thickness" % quality)
 	check(get_tree().get_nodes_in_group(DepthDressing.FULL_ONLY).any(depth.is_ancestor_of) == (quality == DepthQuality.FULL), "air only on full (quality %d)" % quality)
+	var name := path.get_file().get_basename()
+	metric("%s_foreground_pieces_quality_%d" % [name, quality], depth.get_node("Front").find_children("*", "ForegroundFade", true, false).size())
+	check(depth.get_node("Front").find_children("*", "ForegroundFade", true, false).size() > 0, "%s has a foreground at quality %d" % [name, quality])
+	check((depth.get_node_or_null("FrontHanging") != null) == (quality == DepthQuality.FULL), "hanging foreground and motes only on full (quality %d)" % quality)
+	await _free(level)
+
+
+func test_foreground_fades_over_hazards_and_hooks() -> void:
+	var level := Node2D.new()
+	level.add_to_group(ForegroundFade.LEVEL_GROUP)
+	var hazard := StaticBody2D.new()
+	hazard.collision_layer = ForegroundFade.HAZARD_LAYER
+	hazard.position = Vector2(100, 20)
+	var shape := CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	hazard.add_child(shape)
+	level.add_child(hazard)
+	var hook := Node2D.new()
+	hook.add_to_group(&"Hookable")
+	hook.position = Vector2(300, 20)
+	level.add_child(hook)
+	var over_hazard := ForegroundFade.new()
+	over_hazard.position = Vector2(100, 0)
+	var over_hook := ForegroundFade.new()
+	over_hook.position = Vector2(300, 0)
+	var clear := ForegroundFade.new()
+	clear.position = Vector2(200, 0)
+	for piece in [over_hazard, over_hook, clear]:
+		level.add_child(piece)
+	get_tree().root.add_child(level)
+	await physics_frames(2)
+	check(over_hazard.is_covered(), "a piece over a hazard fades")
+	check(over_hook.is_covered(), "a piece over a hook point fades")
+	check(not clear.is_covered(), "a piece over nothing stays solid")
 	await _free(level)
 
 

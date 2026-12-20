@@ -10,8 +10,8 @@ const PADDLE_RATE := 14.0
 const TRAIL := 1.5
 
 ## per foot in pixels from its hip, one forward and high, the other back and low so the legs never merge
-const TUCK: Array[Vector2] = [Vector2(2.0, 1.0), Vector2(-1.5, 2.0)]
-const HANG: Array[Vector2] = [Vector2(1.0, 3.2), Vector2(-1.5, 2.7)]
+const TUCK: Array[Vector2] = [Vector2(2.0, 3.0), Vector2(-1.5, 4.0)]
+const HANG: Array[Vector2] = [Vector2(1.0, 5.2), Vector2(-1.5, 4.6)]
 
 var _time := 0.0
 
@@ -28,7 +28,7 @@ func pose(intent: Intent, input: MotionInput, body: Body, delta: float) -> void:
 	intent.facing = steer_facing(input, intent.facing)
 	intent.feet = Intent.Feet.FREE
 	intent.foot_follow = 10.0
-	var px := Body.PIXEL
+	var px := Body.UNIT
 	var rising := clampf(-input.velocity.y / RISE_SPEED, 0.0, 1.0)
 	var falling := clampf(input.velocity.y / FALL_SPEED, 0.0, 1.0)
 	var trail := clampf(input.velocity.x * intent.facing / 220.0, -1.0, 1.0)
@@ -37,8 +37,8 @@ func pose(intent: Intent, input: MotionInput, body: Body, delta: float) -> void:
 		intent.foot_targets[i] = TUCK[i].lerp(HANG[i], 1.0 - rising) * px
 		intent.foot_targets[i].x += (side_of(i) * falling * 0.8 - trail * TRAIL) * px
 	if input.velocity.y > 0.0 and body.ground_distance < REACH_DOWN:
-		intent.foot_targets[0] = Vector2(1.5 * px, 3.0 * px)
-		intent.foot_targets[1] = Vector2(-1.5 * px, 3.0 * px)
+		intent.foot_targets[0] = Vector2(1.5 * px, 5.2 * px)
+		intent.foot_targets[1] = Vector2(-1.5 * px, 5.2 * px)
 		intent.foot_follow = 18.0
 	var paddle := clampf((_time - PADDLE_AFTER) * 3.0, 0.0, 1.0) * falling
 	var wave := sin(_time * PADDLE_RATE)

@@ -14,14 +14,14 @@ func _enter() -> void:
 func pose(intent: Intent, input: MotionInput, body: Body, delta: float) -> void:
 	_time += delta
 	intent.facing = steer_facing(input, intent.facing)
-	var px := Body.PIXEL
+	var px := Body.UNIT
 	var sway := sin(_time * SWAY_RATE)
 	intent.lean = (1.0 + sway * 0.5) * px
 	intent.crouch = -sway * 0.3 * px
 	intent.feet = Intent.Feet.FREE
 	intent.foot_follow = 6.0
-	intent.foot_targets[0] = Vector2((-1.5 + sway) * px, 3.2 * px)
-	intent.foot_targets[1] = Vector2((-2.5 - sway) * px, 3.0 * px)
+	intent.foot_targets[0] = Vector2((-1.5 + sway) * px, 5.0 * px)
+	intent.foot_targets[1] = Vector2((-2.5 - sway) * px, 4.8 * px)
 	for i in 2:
 		var side := 1.0 if i == 0 else -1.0
 		var lift := -(1.2 + 0.6 * sway * side) * px
