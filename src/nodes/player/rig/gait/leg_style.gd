@@ -1,9 +1,9 @@
+class_name LegStyle
 extends Resource
 ## How the legs step and look. The rig takes one, so another walk is another resource.
 
-const Settings := preload("res://core/rig/gait_settings.gd")
 
-@export var gait: Settings
+@export var gait: GaitSettings
 ## Which way and how far a knee bends out, in cells. Zero draws straight legs.
 @export var knee := Vector2(1.0, -0.2)
 ## Only the lifted foot's leg bends, the one on the ground stays straight.

@@ -1,3 +1,4 @@
+class_name GaitSettings
 extends Resource
 ## How a two-legged figure walks: leg lengths, stance and how stride and cadence grow with speed.
 

@@ -1,29 +1,33 @@
 class_name ForegroundWatch
 extends Node
 
-const GROUP := &"foreground_watch"
-const HAZARD_LAYER := 1 << 2
 const SOLID_BLOCK := 32.0
-const WATCHED_GROUPS: Array[StringName] = [&"Player", &"Enemies", &"Hookable", &"ride_hook"]
+const ENEMIES_GROUP := &"Enemies"
+const HOOKABLE_GROUP := &"Hookable"
+const RIDE_HOOK_GROUP := &"ride_hook"
+const WATCHED_GROUPS: Array[StringName] = [DepthContext.PLAYER_GROUP, ENEMIES_GROUP, HOOKABLE_GROUP, RIDE_HOOK_GROUP]
 
 var level: Node
 var _watched: Array[Node2D] = []
 var _hazards: Array[CollisionObject2D] = []
 var _solid_blocks := {}
+var _hazard_mask := PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
+var _tree_changed := true
 
 
 func _ready() -> void:
-	add_to_group(GROUP)
 	for body in level.find_children("*", "CollisionObject2D", true, false):
 		_track(body)
 	for layer in level.find_children("*", "TileMapLayer", true, false):
 		_track_solid_tiles(layer)
 	get_tree().node_added.connect(_track)
-	_refresh()
+	get_tree().node_added.connect(_mark_tree_changed.unbind(1))
+	get_tree().node_removed.connect(_mark_tree_changed.unbind(1))
 
 
 func _physics_process(_delta: float) -> void:
-	_refresh()
+	if _tree_changed:
+		_refresh()
 
 
 ## true when something the player must see or stand on is inside the screen-space rect
@@ -35,7 +39,12 @@ func covers(area: Rect2) -> bool:
 			return area.intersects(_shape_bounds(body)))
 
 
+func _mark_tree_changed() -> void:
+	_tree_changed = true
+
+
 func _refresh() -> void:
+	_tree_changed = false
 	_watched.clear()
 	for group in WATCHED_GROUPS:
 		for node in get_tree().get_nodes_in_group(group):
@@ -45,7 +54,7 @@ func _refresh() -> void:
 
 func _track(node: Node) -> void:
 	var body := node as CollisionObject2D
-	if body == null or not level.is_ancestor_of(body) or not body.collision_layer & HAZARD_LAYER:
+	if body == null or not level.is_ancestor_of(body) or not body.collision_layer & _hazard_mask:
 		return
 	_hazards.append(body)
 	body.tree_exiting.connect(_hazards.erase.bind(body), CONNECT_ONE_SHOT)

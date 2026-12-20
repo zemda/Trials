@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/spring/spring.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/spring_base.svg" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/spring_coil.svg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/spring_pad.svg" id="4"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 
 [node name="Spring" type="Area2D"]
 script = ExtResource("1")
@@ -24,3 +25,18 @@ position = Vector2(0, -12)
 texture = ExtResource("4")
 centered = false
 offset = Vector2(-8, 0)
+
+[node name="BaseDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"spring_base"
+targets = [NodePath("../Base")]
+
+[node name="CoilDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"spring_coil"
+targets = [NodePath("../Coil")]
+
+[node name="PadDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"spring_pad"
+targets = [NodePath("../Pad")]

@@ -1,14 +1,13 @@
+class_name ArmPair
 extends RefCounted
 ## Two straight arms: hands sprung towards the mode's targets in world space, or held exactly where they grip. A free
 ## hand stays within reach of its shoulder.
 
-const Damped2 := preload("res://core/rig/spring2.gd")
-const Intent := preload("res://core/rig/rig_intent.gd")
 
 var hands := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var reach := 8.0
 
-var _springs: Array[Damped2] = [Damped2.new(10.0, 0.55), Damped2.new(10.0, 0.55)]
+var _springs: Array[RigSpringVector] = [RigSpringVector.new(10.0, 0.55), RigSpringVector.new(10.0, 0.55)]
 var _facing := 1.0
 
 
@@ -22,7 +21,7 @@ func reset(shoulders: PackedVector2Array, rest: Vector2) -> void:
 		hands[i] = _springs[i].value
 
 
-func update(intent: Intent, shoulders: PackedVector2Array, carried: Vector2, delta: float) -> void:
+func update(intent: RigIntent, shoulders: PackedVector2Array, carried: Vector2, delta: float) -> void:
 	if intent.facing != _facing:
 		_facing = intent.facing
 		_springs.reverse()

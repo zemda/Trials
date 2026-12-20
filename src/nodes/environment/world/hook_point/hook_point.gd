@@ -65,6 +65,9 @@ var _shiver_time := 0.0
 @onready var _right_cap: Sprite2D = $Art/RightCap
 @onready var _reticle: AimLockReticle = $Art/Lock
 @onready var _glint: Sprite2D = $Art/Glint
+@onready var _fragile_rail_dress: KitDress = $FragileRailDress
+@onready var _fragile_cap_dress: KitDress = $FragileCapDress
+@onready var _mount_dress: KitDress = $MountDress
 
 
 func _init() -> void:
@@ -88,7 +91,7 @@ func is_fragile() -> bool:
 
 
 func wears_fragile_art() -> bool:
-	return _rail.texture == MapKit.texture(self, MapKit.HOOK_RAIL_FRAGILE, FRAGILE_RAIL)
+	return _rail.texture == _fragile_rail_dress.texture(FRAGILE_RAIL)
 
 
 func art_width() -> int:
@@ -113,13 +116,9 @@ func _build_art() -> void:
 	_width = MODULE_WIDTH * x_scale
 	_art.scale.x = 1.0 / x_scale
 	if is_fragile():
-		_rail.texture = MapKit.texture(self, MapKit.HOOK_RAIL_FRAGILE, FRAGILE_RAIL)
-		_left_cap.texture = MapKit.texture(self, MapKit.HOOK_CAP_FRAGILE, FRAGILE_CAP)
+		_rail.texture = _fragile_rail_dress.texture(FRAGILE_RAIL)
+		_left_cap.texture = _fragile_cap_dress.texture(FRAGILE_CAP)
 		_right_cap.texture = _left_cap.texture
-	else:
-		MapKit.dress(_rail, MapKit.HOOK_RAIL)
-		MapKit.dress(_left_cap, MapKit.HOOK_CAP)
-		MapKit.dress(_right_cap, MapKit.HOOK_CAP)
 	_height = _rail.texture.get_height()
 	_rail.region_rect = Rect2(0, 0, _width, _height)
 	_right_cap.offset.x = _width - CAP_WIDTH
@@ -133,19 +132,19 @@ func _set_glow(parameter: String, value: Variant) -> void:
 
 
 func _mount() -> void:
-	var kit := MapKit.of(self)
-	if kit == null or is_fragile() or not kit.has(MapKit.HOOK_MOUNT) or _is_carried():
+	if is_fragile() or not _mount_dress.has_art() or _is_carried():
 		return
+	var mount_texture := _mount_dress.texture(null)
 	var parts: Array[Sprite2D] = [_rail, _left_cap, _right_cap]
-	for x in [-MOUNT_OVERHANG, _width - kit.textures[MapKit.HOOK_MOUNT].get_width() + MOUNT_OVERHANG]:
+	for x in [-MOUNT_OVERHANG, _width - mount_texture.get_width() + MOUNT_OVERHANG]:
 		var mount := Sprite2D.new()
-		mount.texture = kit.textures[MapKit.HOOK_MOUNT]
+		mount.texture = mount_texture
 		mount.centered = false
 		mount.position.x = x
 		mount.show_behind_parent = true
 		_art.add_child(mount)
 		parts.append(mount)
-	KitPlate.attach(self, kit, parts)
+	_mount_dress.plate(parts)
 
 
 func _is_carried() -> bool:

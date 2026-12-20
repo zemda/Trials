@@ -1,11 +1,11 @@
-extends "res://nodes/player/rig/modes/rig_mode.gd"
+extends RigMode
 ## Slam dive: arms stretched up, legs straight down and held together, no lean.
 
 
-func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void:
+func pose(intent: RigIntent, input: MotionInput, body: RigBody, _delta: float) -> void:
 	intent.facing = steer_facing(input, intent.facing)
-	var px := Body.PIXEL
-	intent.feet = Intent.Feet.FREE
+	var px := RigBody.PIXEL
+	intent.feet = RigIntent.Feet.FREE
 	intent.foot_follow = 20.0
 	intent.foot_targets[0] = Vector2(0.9 * px, 3.5 * px)
 	intent.foot_targets[1] = Vector2(-0.9 * px, 3.2 * px)

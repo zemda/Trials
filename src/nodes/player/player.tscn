@@ -251,7 +251,8 @@ script = ExtResource("99_fx")
 [node name="AbilityVisuals" type="Node2D" parent="."]
 script = ExtResource("26_visuals")
 
-[node name="Rig" parent="." instance=ExtResource("31_rig")]
+[node name="Rig" parent="." node_paths=PackedStringArray("player_sprite") instance=ExtResource("31_rig")]
+player_sprite = NodePath("../AnimatedSprite2D")
 
 [node name="AbilityHud" parent="." instance=ExtResource("29_hud")]
 

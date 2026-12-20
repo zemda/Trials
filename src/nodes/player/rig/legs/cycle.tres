@@ -1,7 +1,7 @@
 [gd_resource type="Resource" load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://core/rig/leg_style.gd" id="1_style"]
-[ext_resource type="Script" path="res://core/rig/gait_settings.gd" id="2_gait"]
+[ext_resource type="Script" path="res://nodes/player/rig/gait/leg_style.gd" id="1_style"]
+[ext_resource type="Script" path="res://nodes/player/rig/gait/gait_settings.gd" id="2_gait"]
 
 [sub_resource type="Resource" id="Resource_gait"]
 script = ExtResource("2_gait")

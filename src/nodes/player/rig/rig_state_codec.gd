@@ -1,8 +1,6 @@
 class_name RigStateCodec
 extends RefCounted
 
-const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
-const PlayerSense := preload("res://nodes/player/rig/player_sense.gd")
 
 const BIT_FLOOR := 1
 const SHIFT_WALL := 1

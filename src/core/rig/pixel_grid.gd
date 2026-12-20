@@ -1,3 +1,4 @@
+class_name PixelGrid
 extends RefCounted
 ## Drawing on a figure's own coarse pixel grid: sprites are placed on whole cells and limbs are pixel lines between
 ## cells, so the figure keeps one pixel size and nothing is rotated. Facing mirrors the grid about its origin.

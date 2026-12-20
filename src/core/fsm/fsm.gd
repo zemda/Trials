@@ -9,6 +9,9 @@ extends Node
 		steps_itself = value
 		set_physics_process(value)
 
+## the rig reads its body first so a mode never poses from last tick's input
+@export var transition_first: bool = false
+
 var host: Node : set = set_host
 var current_state: FSMState : set = change_state
 var state_history: Array[FSMState]
@@ -111,8 +114,15 @@ func previous_state() -> FSMState:
 func step(delta: float) -> void:
 	if host == null or current_state == null:
 		return
+	if transition_first:
+		_transition()
 	if current_state.state_active:
 		current_state.update(delta)
+	if not transition_first:
+		_transition()
+
+
+func _transition() -> void:
 	if not current_state.is_busy():
 		current_state.handle_transition()
 

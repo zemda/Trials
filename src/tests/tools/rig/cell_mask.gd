@@ -1,4 +1,5 @@
-extends "res://core/rig/pixel_grid.gd"
+class_name CellMask
+extends PixelGrid
 ## Records which cells a painter leaves white instead of drawing them, to check the figure's shape.
 
 const NEIGHBOURS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]

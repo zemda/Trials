@@ -20,6 +20,8 @@ var fallback_destination: Vector2 = Vector2.ZERO
 var _is_teleporting: bool = false
 var _ring: ShaderMaterial
 
+@onready var _dress: KitDress = $KitDress
+
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -36,11 +38,10 @@ func _ready() -> void:
 
 
 func _add_frame() -> void:
-	var kit := MapKit.of(self)
-	if kit == null or not kit.has(MapKit.TELEPORT_FRAME):
+	if not _dress.has_art():
 		return
 	var frame := Sprite2D.new()
-	frame.texture = kit.textures[MapKit.TELEPORT_FRAME]
+	frame.texture = _dress.texture(null)
 	frame.scale = Vector2.ONE * scale_factor
 	add_child(frame)
 

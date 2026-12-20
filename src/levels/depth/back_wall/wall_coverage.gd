@@ -13,10 +13,10 @@ func build(context: DepthContext) -> Image:
 	for y in grid.size.y:
 		var row_y := grid.world_origin.y + (y + 0.5) * SolidGrid.TILE
 		var uniform := context.is_row_uniform(row_y, left, right)
-		if uniform and context.is_cave(Vector2(left, row_y)):
+		if uniform and context.is_walled(Vector2(left, row_y)):
 			continue
 		for x in grid.size.x:
 			var i := y * grid.size.x + x
-			if bytes[i] != 0 and (uniform or not context.is_cave(Vector2(left + (x + 0.5) * SolidGrid.TILE, row_y))):
+			if bytes[i] != 0 and (uniform or not context.is_walled(Vector2(left + (x + 0.5) * SolidGrid.TILE, row_y))):
 				bytes[i] = 0
 	return grid.to_image(bytes)

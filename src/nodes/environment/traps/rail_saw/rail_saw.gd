@@ -29,7 +29,7 @@ var _cap: Texture2D
 
 
 func _setup() -> void:
-	_cap = MapKit.texture(self, MapKit.RAIL_CAP, CAP_TEXTURE)
+	_cap = $CapDress.texture(CAP_TEXTURE)
 	_blade = $Blade
 	_sprite = $Blade/Sprite2D
 	_route = RoutePath.new(RoutePath.from_node(self, points), loop)

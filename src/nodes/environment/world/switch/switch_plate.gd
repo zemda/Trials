@@ -31,6 +31,8 @@ var _button: Sprite2D
 var _glyph: Sprite2D
 var _trigger: SwitchTrigger
 
+@onready var _dress: KitDress = $KitDress
+
 
 func _init() -> void:
 	process_physics_priority = -10
@@ -53,7 +55,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	var housing := Sprite2D.new()
-	housing.texture = MapKit.texture(self, MapKit.PLATE_HOUSING, HOUSING)
+	housing.texture = _dress.texture(HOUSING)
 	housing.centered = false
 	housing.position = Vector2(-8, 0)
 	housing.z_index = 1

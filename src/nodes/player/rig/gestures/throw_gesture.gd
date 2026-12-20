@@ -1,11 +1,9 @@
+class_name ThrowGesture
 extends RefCounted
 ## The hook leaves on the press tick, so the throw cannot wind up first: the near arm cocks for two ticks while the head
 ## flies, then its fist holds the line where it leaves the body until the hook bites, and points after it when it
 ## comes back.
 
-const Intent := preload("res://core/rig/rig_intent.gd")
-const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
-const Body := preload("res://nodes/player/rig/rig_body.gd")
 
 const COCK_TICKS := 2
 const RECOVER_TICKS := 8
@@ -19,7 +17,7 @@ var _was := MotionInput.Hook.NONE
 var _direction := Vector2.RIGHT
 
 
-func apply(intent: Intent, input: MotionInput, body: Body) -> void:
+func apply(intent: RigIntent, input: MotionInput, body: RigBody) -> void:
 	if input.hook == MotionInput.Hook.FLYING and _was != MotionInput.Hook.FLYING:
 		_ticks = 0
 		_recover = RECOVER_TICKS

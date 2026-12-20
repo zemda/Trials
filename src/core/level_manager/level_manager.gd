@@ -64,6 +64,29 @@ func _physics_process(_delta: float) -> void:
 		_player.die()
 
 
+static func of(node: Node) -> LevelManager:
+	while node != null and not node is LevelManager:
+		node = node.get_parent()
+	return node as LevelManager
+
+
+func map_theme() -> BackgroundTheme:
+	var background := get_node_or_null("Background") as Background
+	return null if background == null else background.map_theme
+
+
+## the map's kit, none for classic looks and with depth quality OFF
+func kit() -> MapKit:
+	var theme := map_theme()
+	if theme == null or GameOptions.depth_quality() == DepthQuality.OFF:
+		return null
+	return theme.kit
+
+
+func depth() -> DepthDressing:
+	return get_node_or_null(NodePath(DepthSpawner.DEPTH_NODE)) as DepthDressing
+
+
 func is_respawning() -> bool:
 	return _is_recreating_nodes
 

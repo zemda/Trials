@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://nodes/player/rig/player_rig.gd" id="1_rig"]
 [ext_resource type="Resource" path="res://nodes/player/rig/legs/cycle.tres" id="2_legs"]
 [ext_resource type="Resource" path="res://nodes/player/rig/arms/swing.tres" id="17_arms"]
-[ext_resource type="Script" path="res://core/rig/rig_modes.gd" id="3_modes"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_ground.gd" id="4_ground"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_air.gd" id="5_air"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_wall.gd" id="6_wall"]
@@ -23,7 +23,9 @@ legs = ExtResource("2_legs")
 arm_swing = ExtResource("17_arms")
 
 [node name="Modes" type="Node" parent="."]
-script = ExtResource("3_modes")
+script = ExtResource("3_fsm")
+steps_itself = false
+transition_first = true
 default_state_path = NodePath("state_ground")
 
 [node name="state_ground" type="Node" parent="Modes"]

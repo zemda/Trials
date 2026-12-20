@@ -8,17 +8,14 @@ var _sources: Array[Sprite2D] = []
 
 
 ## darker copies of static art that sink into the level like the ground does
-static func attach(owner: Node2D, kit: MapKit, sources: Array[Sprite2D]) -> void:
-	var depth := MapKit.background_of(owner).get_parent().get_node_or_null("Depth") as DepthDressing
-	if depth == null:
-		return
+static func attach(owner: Node2D, kit: MapKit, depth: DepthDressing, sources: Array[Sprite2D]) -> void:
 	for step in STEPS:
 		var plate := KitPlate.new()
 		plate.depth_scale = lerpf(1.0, depth.back_scale, step)
 		plate.show_behind_parent = true
 		plate.modulate = kit.plate_tint.lerp(Color.BLACK, step)
 		plate._sources = sources
-		owner.add_child(plate)
+		owner.add_child.call_deferred(plate)
 
 
 func _ready() -> void:

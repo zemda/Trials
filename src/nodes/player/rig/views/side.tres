@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://core/rig/body_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://nodes/player/rig/views/body_view.gd" id="1_view"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/rig/rig_torso_side.svg" id="2_torso"]
 
 [resource]

@@ -1,9 +1,7 @@
+class_name RigMode
 extends FSMState
 ## One way the figure holds itself. The rig decides which mode the body asks for; a mode may hold on a little longer.
 
-const Intent := preload("res://core/rig/rig_intent.gd")
-const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
-const Body := preload("res://nodes/player/rig/rig_body.gd")
 
 ## sideways speed that turns the figure without any steering (px/s)
 const DRIFT := 30.0
@@ -14,7 +12,7 @@ func update(delta: float) -> void:
 	pose(host.intent, host.input, host.body, delta)
 
 
-func pose(_intent: Intent, _input: MotionInput, _body: Body, _delta: float) -> void:
+func pose(_intent: RigIntent, _input: MotionInput, _body: RigBody, _delta: float) -> void:
 	pass
 
 

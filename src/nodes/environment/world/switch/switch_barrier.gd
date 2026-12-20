@@ -41,6 +41,8 @@ var _player: Player = null
 var _shape := RectangleShape2D.new()
 var _collision: CollisionShape2D
 var _body := Sprite2D.new()
+@onready var _tile_dress: KitDress = $TileDress
+@onready var _housing_dress: KitDress = $HousingDress
 var _lip := Sprite2D.new()
 var _glyph := Sprite2D.new()
 var _look: int = -1
@@ -83,7 +85,7 @@ func _ready() -> void:
 	add_child(_collision)
 	_body.centered = false
 	_body.region_enabled = true
-	_body.texture = MapKit.texture(self, MapKit.BRIDGE_TILE, BRIDGE_TILE) if extends_when_on else MapKit.texture(self, MapKit.GATE_TILE, GATE_TILE)
+	_body.texture = _tile_dress.texture(BRIDGE_TILE if extends_when_on else GATE_TILE)
 	_body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_body)
@@ -257,7 +259,7 @@ func _add_housing() -> void:
 	var offset: Vector2 = HOUSING_OFFSETS[direction]
 	for i in maxi(1, width):
 		var sprite := Sprite2D.new()
-		sprite.texture = MapKit.texture(self, MapKit.GATE_HOUSING, HOUSING)
+		sprite.texture = _housing_dress.texture(HOUSING)
 		sprite.rotation = [0.0, -PI / 2.0, PI, PI / 2.0][direction]
 		var a := i * 16 + 8.0
 		sprite.position = offset + (Vector2(a, 0) if direction % 2 == 0 else Vector2(0, a))

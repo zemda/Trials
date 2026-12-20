@@ -1,15 +1,11 @@
+class_name LimpBody
 extends Node2D
-## The figure gone limp: its joints become Verlet points thrown by the killing push, they fall, tumble and fade out.
+## The figure gone limp: its joints become VerletBody points thrown by the killing push, they fall, tumble and fade out.
 
-const Verlet := preload("res://core/rig/verlet_body.gd")
-const Probe := preload("res://core/rig/terrain_probe.gd")
-const Pose := preload("res://nodes/player/rig/rig_pose.gd")
-const Painter := preload("res://nodes/player/rig/rig_painter.gd")
-const Body := preload("res://nodes/player/rig/rig_body.gd")
 
 enum { HEAD, TORSO, HAND_NEAR, HAND_FAR, FOOT_NEAR, FOOT_FAR }
 
-const FROM_POSE: Array[int] = [Pose.HEAD, Pose.TORSO, Pose.HAND_NEAR, Pose.HAND_FAR, Pose.FOOT_NEAR, Pose.FOOT_FAR]
+const FROM_POSE: Array[int] = [RigPose.HEAD, RigPose.TORSO, RigPose.HAND_NEAR, RigPose.HAND_FAR, RigPose.FOOT_NEAR, RigPose.FOOT_FAR]
 const BONES: Array[Vector2i] = [Vector2i(HEAD, TORSO), Vector2i(TORSO, HAND_NEAR), Vector2i(TORSO, HAND_FAR),
 		Vector2i(TORSO, FOOT_NEAR), Vector2i(TORSO, FOOT_FAR), Vector2i(FOOT_NEAR, FOOT_FAR), Vector2i(HEAD, HAND_NEAR),
 		Vector2i(HEAD, HAND_FAR)]
@@ -17,16 +13,16 @@ const SPIN: Array[float] = [1.2, 1.0, 1.3, 1.3, 0.7, 0.7]
 const GRAVITY := Vector2(0.0, 900.0)
 const SOLID := 0.25
 
-var _bones := Verlet.new()
-var _probe: Probe
+var _bones := VerletBody.new()
+var _probe: TerrainProbe
 var _before := PackedVector2Array()
-var _pose := Pose.new()
+var _pose := RigPose.new()
 var _age := 0.0
 var _life := 1.0
 
 
 ## Fades out over life seconds, then is gone.
-func start(pose: Pose, push: Vector2, life: float) -> void:
+func start(pose: RigPose, push: Vector2, life: float) -> void:
 	_life = life
 	_pose.copy_from(pose)
 	_pose.blink = true
@@ -49,7 +45,7 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	global_transform = Transform2D.IDENTITY
-	_probe = Probe.new(get_world_2d())
+	_probe = TerrainProbe.new(get_world_2d())
 
 
 func _physics_process(delta: float) -> void:
@@ -73,7 +69,7 @@ func _draw() -> void:
 	for i in at.size():
 		at[i] = _before[i].lerp(_bones.points[i], fraction)
 	_fill_pose(at)
-	Painter.paint(self, _pose, clampf((_life - _age) / (_life * (1.0 - SOLID)), 0.0, 1.0))
+	RigPainter.paint(self, _pose, clampf((_life - _age) / (_life * (1.0 - SOLID)), 0.0, 1.0))
 
 
 func _fill_pose(at: PackedVector2Array) -> void:
@@ -81,7 +77,7 @@ func _fill_pose(at: PackedVector2Array) -> void:
 		_pose.points[FROM_POSE[i]] = at[i]
 	var mirror := Vector2(_pose.facing, 1.0)
 	var torso := at[TORSO]
-	_pose.points[Pose.GRID] = torso - (Body.TORSO_CELL + Vector2(0.5, 0.5)) * mirror * Pose.PIXEL
+	_pose.points[RigPose.GRID] = torso - (RigBody.TORSO_CELL + Vector2(0.5, 0.5)) * mirror * RigPose.PIXEL
 	for i in 2:
-		_pose.points[Pose.HIP_NEAR + i] = torso + (Body.HIP_CELLS[i] - Body.TORSO_CELL) * mirror * Pose.PIXEL
-		_pose.points[Pose.SHOULDER_NEAR + i] = torso + (Body.SHOULDER_CELLS[i] - Body.TORSO_CELL) * mirror * Pose.PIXEL
+		_pose.points[RigPose.HIP_NEAR + i] = torso + (RigBody.HIP_CELLS[i] - RigBody.TORSO_CELL) * mirror * RigPose.PIXEL
+		_pose.points[RigPose.SHOULDER_NEAR + i] = torso + (RigBody.SHOULDER_CELLS[i] - RigBody.TORSO_CELL) * mirror * RigPose.PIXEL

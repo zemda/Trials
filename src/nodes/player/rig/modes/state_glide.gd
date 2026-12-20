@@ -1,4 +1,4 @@
-extends "res://nodes/player/rig/modes/rig_mode.gd"
+extends RigMode
 ## Gliding: arms out and down to the sides, legs together trailing behind, the whole figure swaying slowly.
 
 const SWAY_RATE := 2.6
@@ -12,14 +12,14 @@ func _enter() -> void:
 	_time = 0.0
 
 
-func pose(intent: Intent, input: MotionInput, body: Body, delta: float) -> void:
+func pose(intent: RigIntent, input: MotionInput, body: RigBody, delta: float) -> void:
 	_time += delta
 	intent.facing = steer_facing(input, intent.facing)
-	var px := Body.PIXEL
+	var px := RigBody.PIXEL
 	var sway := sin(_time * SWAY_RATE)
 	intent.lean = (1.0 + sway * 0.5) * px
 	intent.crouch = -sway * 0.3 * px
-	intent.feet = Intent.Feet.FREE
+	intent.feet = RigIntent.Feet.FREE
 	intent.foot_follow = 6.0
 	intent.foot_targets[0] = Vector2((-0.6 + 0.4 * sway) * px, 3.2 * px)
 	intent.foot_targets[1] = Vector2((-1.6 - 0.4 * sway) * px, 3.0 * px)

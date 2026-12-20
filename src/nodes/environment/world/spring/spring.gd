@@ -26,9 +26,6 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	MapKit.dress($Base, MapKit.SPRING_BASE)
-	MapKit.dress(_coil, MapKit.SPRING_COIL)
-	MapKit.dress(_pad, MapKit.SPRING_PAD)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(16.0, PAD_HEIGHT)

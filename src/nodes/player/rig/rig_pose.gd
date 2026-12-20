@@ -1,7 +1,7 @@
+class_name RigPose
 extends RefCounted
 ## One tick of the figure in world space, enough to draw it. Two of them are blended between ticks.
 
-const LegStyle := preload("res://core/rig/leg_style.gd")
 
 enum { GRID, HEAD, TORSO, SHOULDER_NEAR, SHOULDER_FAR, HAND_NEAR, HAND_FAR, HIP_NEAR, HIP_FAR, FOOT_NEAR,
 		FOOT_FAR, COUNT }

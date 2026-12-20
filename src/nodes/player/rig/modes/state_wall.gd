@@ -1,7 +1,6 @@
-extends "res://nodes/player/rig/modes/rig_mode.gd"
+extends RigMode
 ## Against a wall in the air: hands claw at it hand over hand, the near foot braces on it, the body faces it.
 
-const Probe := preload("res://core/rig/terrain_probe.gd")
 
 const REACH := 12.0
 const GRAB_ABOVE := 6.0
@@ -16,14 +15,14 @@ func _enter() -> void:
 	_holds[1] = Vector2.INF
 
 
-func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void:
+func pose(intent: RigIntent, input: MotionInput, body: RigBody, _delta: float) -> void:
 	intent.facing = input.wall
 	intent.turned = true
 	intent.shift = Vector2(-input.wall * OFF_WALL, 0.0)
-	intent.feet = Intent.Feet.FREE
+	intent.feet = RigIntent.Feet.FREE
 	intent.foot_follow = 14.0
-	intent.lean = Body.PIXEL * 0.5
-	var probe: Probe = host.probe
+	intent.lean = RigBody.PIXEL * 0.5
+	var probe: TerrainProbe = host.probe
 	var toward := Vector2(input.wall, 0.0)
 	for i in 2:
 		var shoulder := body.shoulders[i]
@@ -42,6 +41,6 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 	intent.hand_follow = 22.0
 	var hip := body.hips[0]
 	var brace := probe.cast(hip, hip + toward * REACH)
-	var px := Body.PIXEL
+	var px := RigBody.PIXEL
 	intent.foot_targets[0] = Vector2(minf(absf(brace.point.x - hip.x) - px, px) if brace != null else px, 2.5 * px)
 	intent.foot_targets[1] = Vector2(-0.5 * px, 3.0 * px)

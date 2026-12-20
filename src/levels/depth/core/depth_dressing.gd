@@ -29,17 +29,17 @@ func _ready() -> void:
 	context.grid = SolidGrid.from_layer(ground, GRID_MARGIN)
 	context.back_scale = back_scale
 	context.quality = quality
-	var watch := ForegroundWatch.new()
-	watch.level = context.level
-	add_child(watch)
-	context.player = get_tree().get_first_node_in_group("Player") as Node2D
+	context.watch = ForegroundWatch.new()
+	context.watch.level = context.level
+	add_child(context.watch)
+	context.player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:
 		context.read_background(background)
-	var layers := find_children("*", "", true, false).filter(func(node: Node) -> bool: return node.has_method("build") and not node.is_queued_for_deletion())
-	for layer: CanvasItem in layers:
+	var layers := find_children("*", "DepthLayer", true, false).filter(func(node: Node) -> bool: return not node.is_queued_for_deletion())
+	for layer: DepthLayer in layers:
 		layer.hide()
-	for layer: CanvasItem in layers:
-		await layer.call("build", context)
+	for layer: DepthLayer in layers:
+		await layer.build(context)
 		layer.show()
 		await get_tree().process_frame

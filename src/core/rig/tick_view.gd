@@ -1,3 +1,4 @@
+class_name TickView
 extends Node2D
 ## Draws a pose blended between its last two physics ticks, so planted feet stay put at any refresh rate.
 ## A pose needs copy_from(other) and blend(a, b, t), the painter is called as paint(canvas, pose).

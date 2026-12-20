@@ -1,3 +1,4 @@
+class_name RigSpring
 extends RefCounted
 ## A damped spring on one number, stepped with implicit Euler so a stiff spring stays stable at any tick rate.
 

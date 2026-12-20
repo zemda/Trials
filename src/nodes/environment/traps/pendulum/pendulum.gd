@@ -27,7 +27,7 @@ var _previous_tip: Vector2 = Vector2.ZERO
 
 
 func _setup() -> void:
-	_anchor = MapKit.texture(self, MapKit.RAIL_CAP, ANCHOR_TEXTURE)
+	_anchor = $AnchorDress.texture(ANCHOR_TEXTURE)
 	_ball = $Ball
 	_sprite = $Ball/Sprite2D
 	_shape.radius = ball_radius * HIT_RATIO

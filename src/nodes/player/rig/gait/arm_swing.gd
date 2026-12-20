@@ -1,3 +1,4 @@
+class_name ArmSwing
 extends Resource
 ## Drawn arm shapes a moving figure steps through, a few clear poses instead of a line that changes every tick. A
 ## shape is the elbow and the hand in cells from the shoulder, forward of it for a figure seen side-on.

@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://dfhxu3p84uj6j"]
+[gd_scene load_steps=7 format=3 uid="uid://dfhxu3p84uj6j"]
 
 [ext_resource type="Script" uid="uid://bd4q8kjra2p2q" path="res://nodes/environment/world/chain/chain.gd" id="1_wpdeb"]
 [ext_resource type="PackedScene" uid="uid://bjyv05n4r5dl" path="res://nodes/environment/shared/master_chain/segments/ChainSegment.tscn" id="2_idnyq"]
 [ext_resource type="PackedScene" uid="uid://bka861vxagua" path="res://nodes/environment/shared/master_chain/segments/Hook.tscn" id="3_c348m"]
 [ext_resource type="Resource" uid="uid://wvuosnkhutxu" path="res://resources/segment/ChainSegmentData.tres" id="4_o45bv"]
 [ext_resource type="Resource" uid="uid://b6ne2jhwy3tox" path="res://resources/segment/SolidHookData.tres" id="5_02eeb"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 
 [node name="Chain" type="Node2D"]
 z_index = 2
@@ -13,3 +14,7 @@ segment_scene = ExtResource("2_idnyq")
 hook = ExtResource("3_c348m")
 segment_settings_resource = ExtResource("4_o45bv")
 hook_settings_resource = ExtResource("5_02eeb")
+
+[node name="KitDress" type="Node" parent="."]
+script = ExtResource("kitdress_script")
+key = &"chain_link"

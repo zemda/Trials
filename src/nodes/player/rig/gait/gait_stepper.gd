@@ -1,11 +1,10 @@
+class_name GaitStepper
 extends RefCounted
 ## Plants feet on the ground under moving hips. A cycle counts the distance travelled: each foot stays planted for the
 ## first share of its cycle and swings in an arc to a spot ahead of its hip for the rest, the two feet half a cycle
 ## apart. The share shrinks with speed, so a run has both feet off the ground between steps. Standing still, the feet
 ## only settle back under the hips. A foot over a drop searches back for the edge.
 
-const Probe := preload("res://core/rig/terrain_probe.gd")
-const Settings := preload("res://core/rig/gait_settings.gd")
 
 const EDGE_SEARCH := 3
 const EDGE_STEP := 3.0
@@ -17,11 +16,11 @@ class Foot:
 	var position := Vector2.ZERO
 	var normal := Vector2.UP
 	var planted := false
-	var contact: Probe.Contact = null
+	var contact: TerrainProbe.Contact = null
 	var swinging := false
 	## Lift-off point, from the hip, so the foot swings along with the body.
 	var from := Vector2.ZERO
-	var target: Probe.Contact = null
+	var target: TerrainProbe.Contact = null
 	var height := 2.0
 	## Swings timed in seconds settle a standing foot, the others follow the cycle from where it was at lift-off.
 	var timed := false
@@ -30,8 +29,8 @@ class Foot:
 	var lifted_at := 0.0
 
 
-var settings: Settings
-var probe: Probe
+var settings: GaitSettings
+var probe: TerrainProbe
 var feet: Array[Foot] = []
 ## Cycle position, one unit per full stride of both feet.
 var phase := 0.0
@@ -41,7 +40,7 @@ var _share := 0.5
 var _height := 2.0
 
 
-func _init(gait: Settings, terrain: Probe, count := 2) -> void:
+func _init(gait: GaitSettings, terrain: TerrainProbe, count := 2) -> void:
 	settings = gait
 	probe = terrain
 	for i in count:
@@ -177,7 +176,7 @@ func _lift(foot: Foot, hip: Vector2, velocity: Vector2, heading: float, at: floa
 
 
 ## The foothold a half step ahead of where the hip will be when the swing that is at this point of the cycle ends.
-func _landing(hip: Vector2, velocity: Vector2, heading: float, at: float) -> Probe.Contact:
+func _landing(hip: Vector2, velocity: Vector2, heading: float, at: float) -> TerrainProbe.Contact:
 	var left := (1.0 - at) * _stride / maxf(absf(velocity.x), 1.0)
 	var then := hip + Vector2(velocity.x * left, 0.0)
 	return _foothold(then.x + heading * _half_step(), then)
@@ -234,7 +233,7 @@ func _settle(hips: PackedVector2Array, facing: float) -> void:
 		_start(feet[worst], hips[worst], hold, settings.settle_time, settings.step_height_walk, true)
 
 
-func _start(foot: Foot, hip: Vector2, hold: Probe.Contact, duration: float, height: float, timed: bool) -> void:
+func _start(foot: Foot, hip: Vector2, hold: TerrainProbe.Contact, duration: float, height: float, timed: bool) -> void:
 	foot.from = foot.position - hip
 	foot.target = hold
 	foot.time = 0.0
@@ -246,7 +245,7 @@ func _start(foot: Foot, hip: Vector2, hold: Probe.Contact, duration: float, heig
 	foot.contact = null
 
 
-func _plant(foot: Foot, hold: Probe.Contact) -> void:
+func _plant(foot: Foot, hold: TerrainProbe.Contact) -> void:
 	foot.contact = hold
 	foot.position = hold.point
 	foot.normal = hold.normal
@@ -263,7 +262,7 @@ func _dangle(foot: Foot, hip: Vector2) -> void:
 
 
 ## The ground under x, or the edge nearest to it on the hip's side when x is over a drop.
-func _foothold(x: float, hip: Vector2) -> Probe.Contact:
+func _foothold(x: float, hip: Vector2) -> TerrainProbe.Contact:
 	var toward := signf(hip.x - x)
 	for n in EDGE_SEARCH + 1:
 		var at := x + toward * EDGE_STEP * n

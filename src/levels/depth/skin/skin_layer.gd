@@ -1,9 +1,8 @@
 class_name SkinLayer
-extends Node2D
+extends DepthLayer
 
 const SHADER := preload("res://assets/shaders/depth/skin.gdshader")
 const MAIN_ATLAS := 1
-const HAZARD_LAYER := 1 << 2
 const PIECE := 16
 
 ## Redraws the solid ground with the skin's textures, off keeps the classic black blocks.
@@ -85,7 +84,7 @@ func _piece(sheet: Texture2D, cell: Vector2i, shift: Vector2) -> void:
 func _hazard_at(space: PhysicsDirectSpaceState2D, cell: Vector2i) -> bool:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = _grid.cell_rect(cell).get_center()
-	query.collision_mask = HAZARD_LAYER
+	query.collision_mask = PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	return not space.intersect_point(query, 1).is_empty()

@@ -1,3 +1,4 @@
+class_name TwoBone
 extends RefCounted
 ## Two-bone inverse kinematics: where the middle joint of a limb goes when its ends are given.
 

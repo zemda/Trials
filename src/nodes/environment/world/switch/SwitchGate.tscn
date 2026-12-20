@@ -1,6 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/switch/switch_barrier.gd" id="1"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 
 [node name="SwitchGate" type="StaticBody2D"]
 script = ExtResource("1")
+
+[node name="TileDress" type="Node" parent="."]
+script = ExtResource("kitdress_script")
+key = &"gate_tile"
+
+[node name="HousingDress" type="Node" parent="."]
+script = ExtResource("kitdress_script")
+key = &"gate_housing"

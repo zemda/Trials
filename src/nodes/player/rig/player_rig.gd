@@ -3,16 +3,6 @@ extends Node2D
 ## Draws the player as a procedural figure over the unchanged physics body. Each tick it reads the body after it moved,
 ## lets the active mode and the gestures say what they want, steps the springs and limbs and hands the pose to the view.
 
-const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
-const Intent := preload("res://core/rig/rig_intent.gd")
-const Body := preload("res://nodes/player/rig/rig_body.gd")
-const Sense := preload("res://nodes/player/rig/player_sense.gd")
-const Probe := preload("res://core/rig/terrain_probe.gd")
-const LegStyle := preload("res://core/rig/leg_style.gd")
-const ArmSwing := preload("res://core/rig/arm_swing.gd")
-const Throw := preload("res://nodes/player/rig/gestures/throw_gesture.gd")
-const HoldLine := preload("res://nodes/player/rig/gestures/hold_line_gesture.gd")
-const LimpBody := preload("res://nodes/player/rig/limp_body.gd")
 
 ## after the player, its states and its hook have all moved it this tick
 const AFTER_PLAYER := 100
@@ -22,16 +12,17 @@ const TURN_HOLD := 0.25
 
 @export var legs: LegStyle
 @export var arm_swing: ArmSwing
+@export var player_sprite: AnimatedSprite2D
 
 var input := MotionInput.new()
-var intent := Intent.new()
-var body: Body
-var sense: Sense
-var probe: Probe
+var intent := RigIntent.new()
+var body: RigBody
+var sense: PlayerSense
+var probe: TerrainProbe
 
 var _player: Player
-var _throw := Throw.new()
-var _hold_line := HoldLine.new()
+var _throw := ThrowGesture.new()
+var _hold_line := HoldLineGesture.new()
 var _turn_left := 0.0
 
 @onready var _modes: FSM = $Modes
@@ -43,12 +34,12 @@ func _ready() -> void:
 	if _player != null and not GameOptions.rig_enabled():
 		_switch_off()
 		return
-	probe = Probe.new(get_world_2d())
-	body = Body.new(legs, probe)
+	probe = TerrainProbe.new(get_world_2d())
+	body = RigBody.new(legs, probe)
 	if _player != null:
 		process_physics_priority = AFTER_PLAYER
-		sense = Sense.new(_player)
-		_player.get_node("AnimatedSprite2D").self_modulate.a = 0.0
+		sense = PlayerSense.new(_player)
+		player_sprite.self_modulate.a = 0.0
 		_restart()
 	else:
 		set_physics_process(false)
@@ -73,7 +64,7 @@ func _physics_process(delta: float) -> void:
 
 func step(delta: float) -> void:
 	intent.clear(body.facing, input.aim)
-	_modes.tick(delta)
+	_modes.step(delta)
 	_turn_left = TURN_HOLD if intent.turned else _turn_left - delta
 	intent.turned = _turn_left > 0.0
 	_throw.apply(intent, input, body)

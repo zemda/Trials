@@ -1,9 +1,5 @@
 extends AbilityTest
 
-const RigBody := preload("res://nodes/player/rig/rig_body.gd")
-const RigPainter := preload("res://nodes/player/rig/rig_painter.gd")
-const RigInput := preload("res://nodes/player/rig/motion_input.gd")
-const CellMask := preload("res://tests/tools/rig/cell_mask.gd")
 const FOOT_TOLERANCE := 4.0
 const TICK := 1.0 / 60.0
 
@@ -134,42 +130,37 @@ func test_running_feet_take_turns_plant_and_fly() -> void:
 
 
 func test_feet_stay_below_torso_on_fast_landing() -> void:
-	var Painter := preload("res://nodes/player/rig/rig_painter.gd")
-	var Pose := preload("res://nodes/player/rig/rig_pose.gd")
-	var pose := Pose.new()
+	var pose := RigPose.new()
 	pose.facing = 1.0
-	pose.points[Pose.GRID] = Vector2.ZERO
-	pose.points[Pose.TORSO] = Vector2(-4.5, -6.5) * Pose.PIXEL
-	pose.points[Pose.FOOT_NEAR] = Vector2(1.5, -3.5) * Pose.PIXEL
-	pose.points[Pose.FOOT_FAR] = Vector2(-1.5, -0.5) * Pose.PIXEL
-	var torso := Rect2i(Painter._cell(pose, Vector2.ZERO, pose.points[Pose.TORSO]), Vector2i(10, 5))
+	pose.points[RigPose.GRID] = Vector2.ZERO
+	pose.points[RigPose.TORSO] = Vector2(-4.5, -6.5) * RigPose.PIXEL
+	pose.points[RigPose.FOOT_NEAR] = Vector2(1.5, -3.5) * RigPose.PIXEL
+	pose.points[RigPose.FOOT_FAR] = Vector2(-1.5, -0.5) * RigPose.PIXEL
+	var torso := Rect2i(RigPainter._cell(pose, Vector2.ZERO, pose.points[RigPose.TORSO]), Vector2i(10, 5))
 	var hips: Array[Vector2i] = [Vector2i(1, -3), Vector2i(-2, -3)]
-	var feet: Array[Vector2i] = Painter._feet(pose, Vector2.ZERO, torso, hips, Painter.DEFAULT_LEGS)
+	var feet: Array[Vector2i] = RigPainter._feet(pose, Vector2.ZERO, torso, hips, RigPainter.DEFAULT_LEGS)
 	for i in 2:
 		check(feet[i].y >= torso.end.y, "foot %d (%s) stays clear of torso (%s)" % [i, feet[i], torso])
 
 
 func test_two_bone_joint_keeps_segment_lengths_and_bends_forward() -> void:
-	var Bone := preload("res://core/rig/two_bone.gd")
 	var hip := Vector2.ZERO
 	var ankle := Vector2(1.0, 3.0)
-	var knee := Bone.joint(hip, ankle, 2.0, 2.0, Vector2.RIGHT)
+	var knee := TwoBone.joint(hip, ankle, 2.0, 2.0, Vector2.RIGHT)
 	check(is_equal_approx(hip.distance_to(knee), 2.0), "thigh keeps its length (%s)" % hip.distance_to(knee))
 	check(is_equal_approx(knee.distance_to(ankle), 2.0), "shin keeps its length (%s)" % knee.distance_to(ankle))
 	check(knee.x > 0.5, "the knee bends towards the bend side (%s)" % knee)
-	var stretched := Bone.joint(hip, Vector2(0.0, 9.0), 2.0, 2.0, Vector2.RIGHT)
+	var stretched := TwoBone.joint(hip, Vector2(0.0, 9.0), 2.0, 2.0, Vector2.RIGHT)
 	check(absf(stretched.x) < 0.01, "a straight limb stays straight (%s)" % stretched)
 
 
 func test_gripping_hands_are_drawn_above_the_lines_they_hold() -> void:
-	var Pose := preload("res://nodes/player/rig/rig_pose.gd")
-	var View := preload("res://nodes/player/rig/rig_view.gd")
-	var gripping := Pose.new()
+	var gripping := RigPose.new()
 	gripping.gripping[1] = 1
-	var shown := Pose.new()
-	shown.blend(Pose.new(), gripping, 0.5)
+	var shown := RigPose.new()
+	shown.blend(RigPose.new(), gripping, 0.5)
 	check(shown.gripping[1] == 1 and shown.gripping[0] == 0, "a blended pose keeps which hands grip")
-	var grip_z: int = View.GripLayer.Z
+	var grip_z: int = RigView.GripLayer.Z
 	for path in ["res://nodes/environment/world/rope/Rope.tscn", "res://nodes/environment/world/chain/Chain.tscn"]:
 		var line := (load(path) as PackedScene).instantiate() as Node2D
 		check(line.z_index > 1 and line.z_index < grip_z, "%s sits between the body and the hands" % path)
@@ -180,24 +171,21 @@ func test_gripping_hands_are_drawn_above_the_lines_they_hold() -> void:
 
 func test_a_held_line_runs_through_both_hands_and_past_the_face() -> void:
 	var RopeMode := preload("res://nodes/player/rig/modes/state_rope.gd")
-	var Intent := preload("res://core/rig/rig_intent.gd")
-	var MotionInput := preload("res://nodes/player/rig/motion_input.gd")
-	var Body := preload("res://nodes/player/rig/rig_body.gd")
 	var input := MotionInput.new()
 	input.position = Vector2(100.0, 200.0)
 	var end := input.position + Vector2(0.0, -15.0)
 	for facing in [1.0, -1.0]:
 		for up in [Vector2.UP, Vector2(0.5, -1.0).normalized(), Vector2(-0.5, -1.0).normalized()]:
-			var intent := Intent.new()
+			var intent := RigIntent.new()
 			intent.facing = facing
 			RopeMode.hold_line(intent, input, end, up)
 			for i in 2:
 				var off_line := absf((intent.hands[i] - end).cross(up))
 				check(off_line < 0.01 and intent.gripping[i] == 1, "hand %d grips the line (%s, %s)" % [i, facing, up])
 			var middle: float = input.position.x + intent.shift.x
-			var head_y: float = input.position.y + intent.shift.y + Body.FLOOR.y + (Body.HEAD_CELL.y + 4.0) * Body.PIXEL
+			var head_y: float = input.position.y + intent.shift.y + RigBody.FLOOR.y + (RigBody.HEAD_CELL.y + 4.0) * RigBody.PIXEL
 			var line_x: float = end.x + up.x * (head_y - end.y) / up.y
-			check((line_x - middle) * facing >= 6.0 * Body.PIXEL, "the line passes in front of the face (%s, %s)" % [facing, up])
+			check((line_x - middle) * facing >= 6.0 * RigBody.PIXEL, "the line passes in front of the face (%s, %s)" % [facing, up])
 
 
 func test_the_walk_resource_drives_steps_and_drawing() -> void:
@@ -297,7 +285,7 @@ func test_the_figure_is_side_on_only_while_it_goes_sideways() -> void:
 
 
 func _play(rig: PlayerRig, step: Dictionary, tick: int) -> void:
-	var input: RigInput = rig.input
+	var input: MotionInput = rig.input
 	var velocity: Vector2 = step.get("velocity", Vector2.ZERO)
 	input.acceleration = (velocity - input.velocity) / TICK
 	input.velocity = velocity
@@ -309,7 +297,7 @@ func _play(rig: PlayerRig, step: Dictionary, tick: int) -> void:
 
 func _ground(position: Vector2, velocity: Vector2) -> Dictionary:
 	return {"position": position, "velocity": velocity, "on_floor": true, "wall": 0.0, "ability": &"",
-		"on_rope": false, "hook": RigInput.Hook.NONE, "steer": signf(velocity.x)}
+		"on_rope": false, "hook": MotionInput.Hook.NONE, "steer": signf(velocity.x)}
 
 
 func _run_take(at: Vector2) -> Array:
@@ -379,7 +367,7 @@ func _swing_take(pivot: Vector2, rope: bool) -> Array:
 			step.rope_grip = hold
 			step.rope_up = (pivot - hold).normalized()
 		else:
-			step.hook = RigInput.Hook.ATTACHED
+			step.hook = MotionInput.Hook.ATTACHED
 			step.hook_from = hold
 			step.hook_to = pivot
 		steps.append(step)
@@ -393,10 +381,10 @@ func _throw_take(at: Vector2) -> Array:
 		var step := _ground(at, Vector2.ZERO)
 		step.hook_from = from
 		if tick >= 5 and tick < 20:
-			step.hook = RigInput.Hook.FLYING
+			step.hook = MotionInput.Hook.FLYING
 			step.hook_to = from + Vector2(1.0, -1.0) * (tick - 4) * 12.0
 		elif tick >= 20:
-			step.hook = RigInput.Hook.ATTACHED
+			step.hook = MotionInput.Hook.ATTACHED
 			step.hook_to = from + Vector2(120.0, -120.0)
 		steps.append(step)
 	return steps

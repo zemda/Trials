@@ -1,4 +1,4 @@
-extends "res://nodes/player/rig/modes/rig_mode.gd"
+extends RigMode
 ## In the air: the feet trail the push off, then tuck under the body on the way up, hang on the way down and reach for
 ## the ground just before it. The front arm reaches up with the jump, both drop out and down in a fall, a long fall
 ## paddles. Arms and legs stay close so the figure never spreads into one wide shape.
@@ -27,12 +27,12 @@ func _enter() -> void:
 		host.body.take_off(rise)
 
 
-func pose(intent: Intent, input: MotionInput, body: Body, delta: float) -> void:
+func pose(intent: RigIntent, input: MotionInput, body: RigBody, delta: float) -> void:
 	_time += delta
 	intent.facing = steer_facing(input, intent.facing)
-	intent.feet = Intent.Feet.FREE
+	intent.feet = RigIntent.Feet.FREE
 	intent.foot_follow = 10.0
-	var px := Body.PIXEL
+	var px := RigBody.PIXEL
 	var rising := clampf(-input.velocity.y / RISE_SPEED, 0.0, 1.0)
 	var falling := clampf(input.velocity.y / FALL_SPEED, 0.0, 1.0)
 	var trail := clampf(input.velocity.x * intent.facing / 220.0, -1.0, 1.0)

@@ -26,6 +26,8 @@ var _tween: Tween
 var _kit_art: CheckpointKitArt
 
 @onready var _sparks: Array[CPUParticles2D] = [$SparkTop, $SparkMiddle, $SparkBottom]
+@onready var _pole_dress: KitDress = $PoleDress
+@onready var _glow_dress: KitDress = $GlowDress
 
 
 func _ready() -> void:
@@ -44,7 +46,9 @@ func _ready() -> void:
 func pole_base() -> Vector2:
 	var corner := Vector2(offset_left, offset_top)
 	var rect := Vector2(offset_right, offset_bottom) - corner
-	return corner + Vector2(POLE_X_UV, POLE_TOP_UV + _pole_height) * rect
+	# the shader is gone once a kit replaces it, a flag outside the tree still has it
+	var pole_height := _pole_height if is_node_ready() else float((material as ShaderMaterial).get_shader_parameter(&"pole_height"))
+	return corner + Vector2(POLE_X_UV, POLE_TOP_UV + pole_height) * rect
 
 
 func light() -> void:
@@ -67,11 +71,10 @@ func _fade(look: Look, from: Color, to: Color, glow_from: float, glow_to: float,
 
 
 func _wear_kit() -> void:
-	var kit := MapKit.of(self)
-	if kit == null or not kit.has(MapKit.CHECKPOINT) or not kit.has(MapKit.CHECKPOINT_GLOW):
+	if not _pole_dress.has_art() or not _glow_dress.has_art():
 		return
 	material = null
-	_kit_art = CheckpointKitArt.new(kit, -Vector2(offset_left, offset_top))
+	_kit_art = CheckpointKitArt.new(_pole_dress.texture(null), _glow_dress.texture(null), -Vector2(offset_left, offset_top))
 	add_child(_kit_art)
 	for spark in _sparks:
 		spark.position = _kit_art.position + CheckpointKitArt.FLAME

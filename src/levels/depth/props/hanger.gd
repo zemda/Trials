@@ -32,7 +32,7 @@ func _ready() -> void:
 		piece.offset = Vector2(-piece.texture.get_width() * 0.5, 0.0)
 		add_child(piece)
 		_pieces.append(piece)
-	_player = get_tree().get_first_node_in_group("Player") as Node2D
+	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	_lay_out()
 
 

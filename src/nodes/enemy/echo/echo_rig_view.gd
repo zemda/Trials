@@ -1,12 +1,11 @@
 extends Node
 
-const RIG_SCENE := preload("res://nodes/player/rig/player_rig.tscn")
+const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
 const ECHO_GROUP_SHADER := preload("res://assets/shaders/echo_group.gdshader")
-const RigPose := preload("res://nodes/player/rig/rig_pose.gd")
 
 var rig: PlayerRig
 
-var _group: CanvasGroup
+var _group: TintedRig
 var _material: ShaderMaterial
 var _started := false
 var _last_pos := Vector2.ZERO
@@ -19,21 +18,11 @@ var _trail_snaps: Array[RigSnapshot] = []
 func setup(slots: int) -> void:
 	_material = ShaderMaterial.new()
 	_material.shader = ECHO_GROUP_SHADER
-	_group = CanvasGroup.new()
-	_group.name = "EchoRigGroup"
-	_group.top_level = true
-	_group.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	_group.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_group = TINTED_RIG.instantiate() as TintedRig
 	_group.z_index = 1
-	_group.z_as_relative = false
-	_group.fit_margin = 6.0
-	_group.clear_margin = 6.0
 	_group.material = _material
-	_group.visible = false
 	add_child(_group)
-	rig = RIG_SCENE.instantiate() as PlayerRig
-	add_child(rig)
-	rig.attach_view_to(_group)
+	rig = _group.rig
 	_trail_poses.resize(slots)
 	for i in slots:
 		_trail_poses[i] = RigPose.new()

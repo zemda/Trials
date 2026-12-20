@@ -12,11 +12,6 @@ const VIEW_MARGIN := 64.0
 var watch: ForegroundWatch
 
 
-func _ready() -> void:
-	if watch == null:
-		watch = get_tree().get_first_node_in_group(ForegroundWatch.GROUP) as ForegroundWatch
-
-
 func _process(delta: float) -> void:
 	var viewport := get_viewport()
 	if not _screen_area().intersects(viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect().grow(VIEW_MARGIN)):

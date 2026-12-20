@@ -1,7 +1,7 @@
+class_name VerletBody
 extends RefCounted
 ## Points joined by sticks, integrated with position Verlet. A chain is a body whose sticks run point to point.
 
-const Probe := preload("res://core/rig/terrain_probe.gd")
 
 var points := PackedVector2Array()
 var previous := PackedVector2Array()
@@ -66,7 +66,7 @@ func step(acceleration: Vector2, delta: float) -> void:
 
 
 ## Pulls points that entered terrain back along their own motion and lets them slide.
-func collide(probe: Probe) -> void:
+func collide(probe: TerrainProbe) -> void:
 	for i in points.size():
 		if pinned[i] == 1 or previous[i].is_equal_approx(points[i]):
 			continue

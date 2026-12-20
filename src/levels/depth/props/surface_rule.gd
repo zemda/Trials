@@ -12,12 +12,12 @@ enum Side { UNDER_CEILING, ON_GROUND }
 @export var min_thickness := 0
 
 
-func place(context: DepthContext, into: Node2D) -> void:
+func place(context: DepthContext, into: PropLayer) -> void:
 	var grid := context.grid
 	var area := grid.cells()
 	var away := Vector2i.DOWN if side == Side.UNDER_CEILING else Vector2i.UP
 	for y in range(area.position.y, area.end.y):
-		if not await pace(into):
+		if not await into.pacer.pace():
 			return
 		for x in range(area.position.x, area.end.x):
 			var cell := Vector2i(x, y)
@@ -26,7 +26,7 @@ func place(context: DepthContext, into: Node2D) -> void:
 			var rect := grid.cell_rect(cell)
 			var anchor := Vector2(rect.get_center().x, rect.end.y if away == Vector2i.DOWN else rect.position.y)
 			if allowed(context, anchor + Vector2(away)):
-				spawn(into, anchor)
+				into.spawn(scene, anchor)
 
 
 func _clear(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:

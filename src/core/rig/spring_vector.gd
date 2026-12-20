@@ -1,3 +1,4 @@
+class_name RigSpringVector
 extends RefCounted
 ## The vector twin of spring.gd, same integration.
 

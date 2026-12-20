@@ -1,3 +1,4 @@
+class_name MotionInput
 extends RefCounted
 ## Everything the rig reads about the figure in one tick. A live player fills it, a recorded tape could fill it the same way.
 

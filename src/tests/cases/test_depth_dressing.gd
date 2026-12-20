@@ -69,7 +69,7 @@ func _check_dressed(path: String, quality: int) -> void:
 func test_foreground_fades_over_hazards_and_hooks() -> void:
 	var level := Node2D.new()
 	var hazard := StaticBody2D.new()
-	hazard.collision_layer = ForegroundWatch.HAZARD_LAYER
+	hazard.collision_layer = PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
 	hazard.position = Vector2(100, 20)
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
@@ -111,6 +111,38 @@ func test_foreground_fades_over_hazards_and_hooks() -> void:
 	check(over_tiles.is_covered(), "a piece over solid tiles fades")
 	check(not clear.is_covered(), "a piece over nothing stays solid")
 	await _free(level)
+
+
+func test_two_layers_can_share_one_prop_rule() -> void:
+	var ground := TileMapLayer.new()
+	ground.tile_set = TileSet.new()
+	ground.tile_set.tile_size = Vector2i(16, 16)
+	var source := TileSetAtlasSource.new()
+	source.texture = PlaceholderTexture2D.new()
+	source.texture_region_size = Vector2i(16, 16)
+	source.create_tile(Vector2i.ZERO)
+	ground.tile_set.add_source(source, 0)
+	for x in 12:
+		ground.set_cell(Vector2i(x, 5), 0, Vector2i.ZERO)
+	get_tree().root.add_child(ground)
+	var context := DepthContext.new()
+	context.ground = ground
+	context.grid = SolidGrid.from_layer(ground, 4)
+	var rule := SurfaceRule.new()
+	rule.scene = preload("res://levels/depth/props/chain.tscn")
+	var layers: Array[PropLayer] = []
+	for i in 2:
+		var layer := PropLayer.new()
+		layer.rules = [rule]
+		get_tree().root.add_child(layer)
+		layers.append(layer)
+	await layers[0].build(context)
+	await layers[1].build(context)
+	check(layers[0].get_child_count() > 0, "the first layer places props")
+	check(layers[0].get_child_count() == layers[1].get_child_count(), "both layers place the same props from one rule")
+	for node: Node in layers + [ground]:
+		node.queue_free()
+	await physics_frames(2)
 
 
 func test_clouds_drift_the_same_at_any_frame_rate() -> void:

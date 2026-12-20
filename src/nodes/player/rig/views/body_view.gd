@@ -1,3 +1,4 @@
+class_name BodyView
 extends Resource
 ## Where the parts of a figure sit on its grid seen from one side, so the same body can face us or turn side-on.
 

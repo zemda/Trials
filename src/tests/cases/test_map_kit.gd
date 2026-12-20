@@ -44,7 +44,7 @@ func test_kitted_levels_wear_their_kit() -> void:
 		var theme: String = KITTED[path]
 		var level := await _level(path)
 		check(MapKit.of(level) != null, "%s has a kit" % theme)
-		var spikes := level.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool: return node.get_parent() is Node2D and node.get_parent().get_script() == preload("res://nodes/environment/traps/kit_spikes.gd"))
+		var spikes := level.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool: return node.get_parent().get_children().any(func(child: Node) -> bool: return child is KitDress and child.depth_plate))
 		check(not spikes.is_empty() and spikes.all(func(node: Sprite2D) -> bool: return not _is_kit_art(node.texture, theme) and node.get_parent().get_children().any(func(child: Node) -> bool: return child is KitPlate)), "%s spikes keep the classic look with depth plates" % theme)
 		var points := level.find_children("*", "Area2D", true, false).filter(func(node: Node) -> bool: return node is HookPoint and not node.is_fragile())
 		check(points.all(func(node: HookPoint) -> bool: return _is_kit_art(node.get_node("Art/Rail").texture, theme)), "%s hook points use kit art" % theme)
@@ -82,8 +82,7 @@ func test_simple_objects_wear_the_kit() -> void:
 func test_kit_hangs_on_the_backdrop_theme() -> void:
 	for path in KITTED:
 		var level := await _level(path)
-		var background := MapKit.background_of(level)
-		check(MapKit.of(level) == background.map_theme.kit, "%s kit comes from its theme" % KITTED[path])
+		check(MapKit.of(level) == level.get_node("Background").map_theme.kit, "%s kit comes from its theme" % KITTED[path])
 		await _free(level)
 	check(ThemeFiles.named("cave").kit == null, "theme without kit stays classic")
 

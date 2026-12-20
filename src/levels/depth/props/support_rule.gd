@@ -9,11 +9,11 @@ extends PropRule
 @export var spacing := 6
 
 
-func place(context: DepthContext, into: Node2D) -> void:
+func place(context: DepthContext, into: PropLayer) -> void:
 	var grid := context.grid
 	var area := grid.cells()
 	for y in range(area.position.y, area.end.y):
-		if not await pace(into):
+		if not await into.pacer.pace():
 			return
 		var x := area.position.x
 		while x < area.end.x:
@@ -30,7 +30,7 @@ func _underside(grid: SolidGrid, cell: Vector2i) -> bool:
 	return grid.is_solid(cell) and not grid.is_solid(cell + Vector2i.DOWN)
 
 
-func _prop_run(context: DepthContext, into: Node2D, first: int, last: int, row: int) -> void:
+func _prop_run(context: DepthContext, into: PropLayer, first: int, last: int, row: int) -> void:
 	if last - first + 1 < min_length or not _thin(context.grid, first, last, row):
 		return
 	var columns: Array[int] = [first + 1, last - 1]
@@ -41,7 +41,7 @@ func _prop_run(context: DepthContext, into: Node2D, first: int, last: int, row: 
 		var top := context.grid.cell_rect(Vector2i(x, row)).end
 		if drop <= 0 or not allowed(context, top) or not picked(Vector2i(x, row)):
 			continue
-		var support := spawn(into, Vector2(top.x - SolidGrid.TILE * 0.5, top.y))
+		var support := into.spawn(scene, Vector2(top.x - SolidGrid.TILE * 0.5, top.y))
 		support.set("length", float(drop * SolidGrid.TILE))
 
 

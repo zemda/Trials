@@ -1,18 +1,10 @@
+class_name RigBody
 extends RefCounted
 ## The figure as springs and limbs on its own pixel grid. Rest places are cells of the old idle frame, so standing
 ## still it is that frame. Stepped once per physics tick from the mode's intent, it writes the pose to draw.
 
-const Damped := preload("res://core/rig/spring.gd")
-const Damped2 := preload("res://core/rig/spring2.gd")
-const Probe := preload("res://core/rig/terrain_probe.gd")
-const LegStyle := preload("res://core/rig/leg_style.gd")
-const Legs := preload("res://core/rig/leg_pair.gd")
-const Arms := preload("res://core/rig/arm_pair.gd")
-const Intent := preload("res://core/rig/rig_intent.gd")
-const Pose := preload("res://nodes/player/rig/rig_pose.gd")
-const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
 
-const PIXEL := Pose.PIXEL
+const PIXEL := RigPose.PIXEL
 ## From the body's origin down to the floor it stands on.
 const FLOOR := Vector2(0.0, 3.0)
 const HEAD_CELL := Vector2(-6, -16)
@@ -31,32 +23,32 @@ const BLINK_EVERY := 211
 const BLINK_TICKS := 6
 
 var style: LegStyle
-var legs: Legs
-var arms: Arms
-var pose := Pose.new()
+var legs: LegPair
+var arms: ArmPair
+var pose := RigPose.new()
 var facing := 1.0
 ## Distance from the hips down to the ground, INF when there is none in reach.
 var ground_distance := INF
 var shoulders := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var hips := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 
-var _probe: Probe
-var _shift := Damped2.new(10.0, 0.9)
-var _bob := Damped.new(8.0, 0.65)
-var _squash := Damped.new(6.0, 0.35)
-var _lean := Damped.new(5.0, 0.6)
-var _head := Damped2.new(7.0, 0.45)
-var _eyes := Damped2.new(8.0, 0.8)
+var _probe: TerrainProbe
+var _shift := RigSpringVector.new(10.0, 0.9)
+var _bob := RigSpring.new(8.0, 0.65)
+var _squash := RigSpring.new(6.0, 0.35)
+var _lean := RigSpring.new(5.0, 0.6)
+var _head := RigSpringVector.new(7.0, 0.45)
+var _eyes := RigSpringVector.new(8.0, 0.8)
 var _grid := Vector2.ZERO
 var _last_root := Vector2.ZERO
 
 
-func _init(leg_style: LegStyle, probe: Probe) -> void:
+func _init(leg_style: LegStyle, probe: TerrainProbe) -> void:
 	_probe = probe
 	style = leg_style
 	pose.legs = style
-	legs = Legs.new(style.gait, probe)
-	arms = Arms.new(ARM_SWING_REACH)
+	legs = LegPair.new(style.gait, probe)
+	arms = ArmPair.new(ARM_SWING_REACH)
 
 
 func reset(at: Vector2, facing_now: float) -> void:
@@ -84,7 +76,7 @@ func take_off(rise_speed: float) -> void:
 	_bob.kick(-clampf(rise_speed / 400.0, 0.0, 1.0) * 30.0)
 
 
-func step(intent: Intent, input: MotionInput, delta: float) -> void:
+func step(intent: RigIntent, input: MotionInput, delta: float) -> void:
 	facing = intent.facing
 	var root := input.position
 	var carried := root - _last_root
@@ -125,23 +117,23 @@ func _place() -> void:
 	var drop := clampf(_bob.value, -MAX_RISE, MAX_DROP)
 	var body := Vector2(_lean.value * 0.35 * facing, drop)
 	var head := Vector2(_lean.value * facing, drop + clampf(_squash.value, 0.0, PIXEL)) + _head.value
-	pose.points[Pose.GRID] = _grid
-	pose.points[Pose.HEAD] = at_cell(HEAD_CELL) + head
-	pose.points[Pose.TORSO] = at_cell(TORSO_CELL) + body
+	pose.points[RigPose.GRID] = _grid
+	pose.points[RigPose.HEAD] = at_cell(HEAD_CELL) + head
+	pose.points[RigPose.TORSO] = at_cell(TORSO_CELL) + body
 	for i in 2:
 		hips[i] = at_cell(HIP_CELLS[i]) + body
 		shoulders[i] = at_cell(SHOULDER_CELLS[i]) + body
 
 
-func _write_pose(intent: Intent, input: MotionInput, delta: float) -> void:
+func _write_pose(intent: RigIntent, input: MotionInput, delta: float) -> void:
 	for i in 2:
-		pose.points[Pose.SHOULDER_NEAR + i] = shoulders[i]
-		pose.points[Pose.HAND_NEAR + i] = arms.hands[i]
-		pose.points[Pose.HIP_NEAR + i] = hips[i]
-		pose.points[Pose.FOOT_NEAR + i] = legs.feet[i]
+		pose.points[RigPose.SHOULDER_NEAR + i] = shoulders[i]
+		pose.points[RigPose.HAND_NEAR + i] = arms.hands[i]
+		pose.points[RigPose.HIP_NEAR + i] = hips[i]
+		pose.points[RigPose.FOOT_NEAR + i] = legs.feet[i]
 		pose.gripping[i] = intent.gripping[i]
 	pose.arm_shapes = intent.arm_shapes
-	var look := intent.look - pose.points[Pose.HEAD]
+	var look := intent.look - pose.points[RigPose.HEAD]
 	var eye_target := Vector2.ZERO
 	if look.length() > 8.0:
 		var unit := look.normalized()

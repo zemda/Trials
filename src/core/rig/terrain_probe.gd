@@ -1,3 +1,4 @@
+class_name TerrainProbe
 extends RefCounted
 ## Ray and point queries against what feet and hands can touch, and contacts that ride along with moving colliders.
 

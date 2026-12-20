@@ -1,7 +1,7 @@
+class_name PlayerSense
 extends RefCounted
 ## Reads a live Player, its hook and the rope it holds into a MotionInput, once per physics tick after they moved.
 
-const MotionInput := preload("res://nodes/player/rig/motion_input.gd")
 
 const ABILITIES: Array[StringName] = [&"DASH", &"GLIDE", &"SLAM_WINDUP", &"SLAM", &"SLAM_LAND"]
 const PUSH_FROM_HAZARD := 140.0

@@ -1,3 +1,4 @@
+class_name RigIntent
 extends RefCounted
 ## What the active mode asks of the body this tick. Cleared before every tick, so a mode only states what it wants.
 

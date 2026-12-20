@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/rail_hook/rail_hook.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://co8xhttk2y34t" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="2_point"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/rail_hook/rail_hook_body.svg" id="3_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/rail_hook/rail_hook_wheel.svg" id="4_wheel"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(72, 10)
@@ -42,3 +43,13 @@ hframes = 2
 position = Vector2(-14, 14)
 is_one_time_use = false
 x_scale = 2
+
+[node name="BodyDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"rail_body"
+targets = [NodePath("../Carriage/Body")]
+
+[node name="WheelDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"rail_wheel"
+targets = [NodePath("../Carriage/WheelLeft"), NodePath("../Carriage/WheelRight")]

@@ -9,10 +9,10 @@ const GROUND := 17.0
 var _glow: Sprite2D
 
 
-func _init(kit: MapKit, origin: Vector2) -> void:
+func _init(pole: Texture2D, glow: Texture2D, origin: Vector2) -> void:
 	position = origin
-	add_child(_sprite(kit.textures[MapKit.CHECKPOINT]))
-	_glow = _sprite(kit.textures[MapKit.CHECKPOINT_GLOW])
+	add_child(_sprite(pole))
+	_glow = _sprite(glow)
 	add_child(_glow)
 
 

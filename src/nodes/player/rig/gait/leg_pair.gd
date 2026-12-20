@@ -1,25 +1,21 @@
+class_name LegPair
 extends RefCounted
 ## Two straight legs: feet planted by the gait stepper on the ground, sprung towards the mode's targets in the air.
 ## A foot never gets further from its hip than the gait's reach and never sinks below the ground.
 
-const Stepper := preload("res://core/rig/gait_stepper.gd")
-const Settings := preload("res://core/rig/gait_settings.gd")
-const Damped2 := preload("res://core/rig/spring2.gd")
-const Probe := preload("res://core/rig/terrain_probe.gd")
-const Intent := preload("res://core/rig/rig_intent.gd")
 
-var stepper: Stepper
+var stepper: GaitStepper
 var feet := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var grounded := false
 
-var _settings: Settings
+var _settings: GaitSettings
 var _facing := 1.0
-var _free: Array[Damped2] = [Damped2.new(9.0, 0.6), Damped2.new(9.0, 0.6)]
+var _free: Array[RigSpringVector] = [RigSpringVector.new(9.0, 0.6), RigSpringVector.new(9.0, 0.6)]
 
 
-func _init(settings: Settings, probe: Probe) -> void:
+func _init(settings: GaitSettings, probe: TerrainProbe) -> void:
 	_settings = settings
-	stepper = Stepper.new(settings, probe)
+	stepper = GaitStepper.new(settings, probe)
 
 
 func reset(hips: PackedVector2Array, facing: float) -> void:
@@ -31,11 +27,11 @@ func reset(hips: PackedVector2Array, facing: float) -> void:
 		_free[i].snap(feet[i])
 
 
-func update(intent: Intent, hips: PackedVector2Array, velocity: Vector2, ground_y: float, delta: float) -> void:
+func update(intent: RigIntent, hips: PackedVector2Array, velocity: Vector2, ground_y: float, delta: float) -> void:
 	if intent.facing != _facing:
 		_facing = intent.facing
 		_swap()
-	if intent.feet == Intent.Feet.GROUND:
+	if intent.feet == RigIntent.Feet.GROUND:
 		if not grounded:
 			for i in 2:
 				stepper.feet[i].position = feet[i]
