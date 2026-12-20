@@ -76,8 +76,8 @@ func test_settings_switch_tabs_adjust_and_close_with_keys() -> void:
 
 func test_pause_screen_closes_with_escape_and_opens_from_the_game() -> void:
 	await load_level(LevelCatalog.first())
-	await _tap(KEY_ESCAPE)
-	check(get_tree().paused, "Esc in the game did not pause")
+	await _tap(KEY_P)
+	check(get_tree().paused, "P in the game did not pause")
 	await _wait(10)
 	check(_focused_in(get_tree().get_first_node_in_group("pause_screen")), "the pause menu has no focus")
 	await _tap(KEY_ESCAPE)

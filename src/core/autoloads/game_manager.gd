@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var opens := event.is_action_pressed("ui_cancel") and not get_tree().paused
+	var opens := event.is_action_pressed("ui_cancel") and not get_tree().paused and not DebugTools.enabled()
 	if not (event.is_action_pressed("pause") or opens):
 		return
 	if is_loading() or not is_player_input_enabled() or not is_in_gameplay_level():

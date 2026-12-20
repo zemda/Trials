@@ -9,6 +9,8 @@ const KNOCKBACK_FORCE := 100.0
 @export var movement_data: PlayerMovementData
 
 var is_dead: bool = false
+## nothing kills, pushes or knocks the player back while set
+var untouchable := false
 var is_attached_to_rope := false
 var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
@@ -78,7 +80,7 @@ func use_grapple_shape(on: bool) -> void:
 
 
 func knockback(direction: Vector2, force: float = KNOCKBACK_FORCE, should_push_up: bool = false) -> void:
-	if is_dead:
+	if is_dead or untouchable:
 		return
 	if fsm.current_state.state_name not in [&"GRAPPLING", &"SWINGING"]:
 		fsm.change_state_to(fsm.states["KNOCKBACK"])
@@ -148,7 +150,7 @@ func play_jump_sound() -> void:
 
 ## every death goes through here, the body stops and nothing carries over to the respawn
 func die() -> void:
-	if is_dead:
+	if is_dead or untouchable:
 		return
 	fsm.change_state_to_default()
 	_end_knockback()
@@ -160,6 +162,16 @@ func die() -> void:
 	if not _death_sound.is_playing():
 		_death_sound.play()
 	player_death.emit()
+
+
+func set_untouchable(on: bool) -> void:
+	untouchable = on
+	_end_knockback()
+	jump.reset()
+	wind.reset()
+	velocity = Vector2.ZERO
+	if is_hooked():
+		hook.cleanup_current_hook()
 
 
 func _end_knockback() -> void:

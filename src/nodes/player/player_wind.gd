@@ -21,6 +21,9 @@ func _init(player: Player) -> void:
 ## returns the push added to the velocity, after_move takes it back
 func push(delta: float) -> float:
 	var sprite := _player.animated_sprite_2d
+	if _player.untouchable:
+		reset()
+		return 0.0
 	if not ForceSource.any():
 		if _leaning:
 			_leaning = false
