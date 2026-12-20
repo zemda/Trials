@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var leaderboard_container = $Control/TaloLeaderboardContainer
 @onready var level_select = $Control/LevelSelect
 @onready var control = $Control
+@onready var header: Control = $Control/Header
 
 @onready var new_game_button = $Control/CenterContainer/VBoxContainer/NewGameButton
 @onready var level_select_button = $Control/CenterContainer/VBoxContainer/LevelSelectButton
@@ -89,15 +90,15 @@ func _press_current_button() -> void:
 func _update_button_focus() -> void:
 	for button in _buttons:
 		button.focus_mode = Control.FOCUS_NONE
-		button.flat = false
 	
-	_buttons[_current_button_index].focus_mode = Control.FOCUS_ALL
-	_buttons[_current_button_index].grab_focus()
-	_buttons[_current_button_index].flat = true
+	var focused: Button = _buttons[_current_button_index]
+	focused.focus_mode = Control.FOCUS_ALL
+	focused.grab_focus()
 
 
 func show_main_menu() -> void:
 	main_container.visible = true
+	header.visible = true
 	version_label.visible = true
 	_in_main_menu = true
 	
@@ -115,6 +116,7 @@ func show_main_menu() -> void:
 
 func hide_main_menu() -> void:
 	_in_main_menu = false
+	header.visible = false
 	
 	var tween = create_tween()
 	tween.tween_property(main_container, "modulate", Color(1, 1, 1, 0), 0.3)

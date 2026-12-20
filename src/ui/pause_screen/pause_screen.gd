@@ -65,16 +65,10 @@ func _press_current_button() -> void:
 func _update_button_focus() -> void:
 	for button in _buttons:
 		button.focus_mode = Control.FOCUS_NONE
-		button.text = "  %s  " % _label_of(button)
 	
 	var focused: Button = _buttons[_current_button_index]
 	focused.focus_mode = Control.FOCUS_ALL
 	focused.grab_focus()
-	focused.text = "> %s <" % _label_of(focused)
-
-
-func _label_of(button: Button) -> String:
-	return button.text.strip_edges().trim_prefix(">").trim_suffix("<").strip_edges()
 
 
 func show_pause_screen() -> void:

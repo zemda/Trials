@@ -1,5 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://dx4pgl8kj0t1k"]
 
+[ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="20_fmb"]
 [ext_resource type="Script" uid="uid://cmrctjp1l2gch" path="res://ui/pause_screen/pause_screen.gd" id="1_cag2w"]
 [ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme_16.tres" id="2_gfy2w"]
 [ext_resource type="PackedScene" uid="uid://di5pg5ab0mckm" path="res://ui/settings_screen/SettingsScreen.tscn" id="3_6l4r2"]
@@ -61,27 +62,33 @@ horizontal_alignment = 1
 
 [node name="ContinueButton" type="Button" parent="Control/CenterContainer/Menu/VBoxContainer"]
 layout_mode = 2
-text = "Continue"
+script = ExtResource("20_fmb")
+label = "Continue"
 
 [node name="GuideButton" type="Button" parent="Control/CenterContainer/Menu/VBoxContainer"]
 layout_mode = 2
-text = "Show me the way"
+script = ExtResource("20_fmb")
+label = "Show me the way"
 
 [node name="SettingsButton" type="Button" parent="Control/CenterContainer/Menu/VBoxContainer"]
 layout_mode = 2
-text = "Settings"
+script = ExtResource("20_fmb")
+label = "Settings"
 
 [node name="RestartButton" type="Button" parent="Control/CenterContainer/Menu/VBoxContainer"]
 layout_mode = 2
-text = "Restart game"
+script = ExtResource("20_fmb")
+label = "Restart game"
 
 [node name="MainButton" type="Button" parent="Control/CenterContainer/Menu/VBoxContainer"]
 layout_mode = 2
-text = "Main menu"
+script = ExtResource("20_fmb")
+label = "Main menu"
 
 [node name="QuitButton" type="Button" parent="Control/CenterContainer/Menu/VBoxContainer"]
 layout_mode = 2
-text = "Quit"
+script = ExtResource("20_fmb")
+label = "Quit"
 
 [node name="SettingsScreen" parent="." instance=ExtResource("3_6l4r2")]
 visible = false
