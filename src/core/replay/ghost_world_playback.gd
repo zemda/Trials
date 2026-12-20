@@ -25,6 +25,9 @@ class Binding:
 	var barrier_lip: Sprite2D
 	var barrier_dir: int = 0
 	var barrier_across: int = 16
+	var pose: ReplayPose
+	var pose_track: PoseTrack
+	var pose_sample: int = -1
 
 
 var _world: WorldTrack
@@ -108,6 +111,9 @@ func apply(lo: int, hi: int, frac: float) -> void:
 					pos = p_lo.lerp(p_hi, frac)
 					if (track.channels & WorldTrack.CH_ROT) != 0:
 						rot = lerp_angle(rot, track.rot_at(i_hi), frac)
+		if binding.pose != null:
+			_apply_pose(binding, i_lo, pos)
+			continue
 		_apply_binding(binding, real, pos, rot, (fl_lo & WorldTrack.FLAG_FLIP) != 0)
 
 
@@ -144,9 +150,9 @@ func _rebuild() -> void:
 func _build_binding(real: Node2D, track: WorldTrack.Track) -> Binding:
 	if real is Player or real.is_in_group("Player"):
 		return null
-	# articulated/procedural enemies have no plain sprite to copy
-	if real is Spider or (real is Enemy and real.get_node_or_null("Rig") != null):
-		return null
+	var pose := ReplayPose.for_node(real)
+	if pose != null:
+		return _build_pose_binding(real, track, pose)
 	var binding := Binding.new()
 	binding.track = track
 	binding.real_node = real
@@ -176,6 +182,29 @@ func _build_binding(real: Node2D, track: WorldTrack.Track) -> Binding:
 	binding.barrier_body = built.barrier_body
 	binding.barrier_lip = built.barrier_lip
 	return binding
+
+
+func _build_pose_binding(real: Node2D, track: WorldTrack.Track, pose: ReplayPose) -> Binding:
+	var pose_track := _world.find_pose(track.path)
+	if pose_track == null or pose_track.stride != pose.stride():
+		return null
+	var binding := Binding.new()
+	binding.track = track
+	binding.real_node = real
+	binding.pose = pose
+	binding.pose_track = pose_track
+	binding.copy = GhostVisualCopy.new_root(track.path.replace("/", "_"))
+	pose.build_copy(binding.copy)
+	return binding
+
+
+func _apply_pose(binding: Binding, sample: int, pos: Vector2) -> void:
+	var copy := binding.copy
+	copy.visible = true
+	copy.global_position = pos
+	if sample != binding.pose_sample and sample < binding.pose_track.sample_count():
+		binding.pose_sample = sample
+		binding.pose.apply(binding.pose_track.values, sample * binding.pose_track.stride, _world.textures)
 
 
 func _rebind_real(binding: Binding) -> Node2D:

@@ -15,11 +15,7 @@ class Result:
 
 static func build(real: Node2D, track_name: String, rot_src: Node = null) -> Result:
 	var res := Result.new()
-	var copy := Node2D.new()
-	copy.name = track_name
-	copy.modulate = GhostPlayback.TINT
-	copy.visible = false
-	copy.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var copy := new_root(track_name)
 	res.root = copy
 	if real is SwitchBarrier:
 		_build_barrier(real as SwitchBarrier, res)
@@ -36,6 +32,15 @@ static func build(real: Node2D, track_name: String, rot_src: Node = null) -> Res
 		copy.free()
 		return null
 	return res
+
+
+static func new_root(track_name: String) -> Node2D:
+	var root := Node2D.new()
+	root.name = track_name
+	root.modulate = GhostPlayback.TINT
+	root.visible = false
+	root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	return root
 
 
 static func _build_barrier(barrier: SwitchBarrier, res: Result) -> void:
@@ -106,7 +111,7 @@ static func _clone_tree(
 		if node is CanvasItem and not (node as CanvasItem).visible:
 			return
 	var xform := Transform2D.IDENTITY if is_root else (parent_xform * (node as Node2D).transform if node is Node2D else parent_xform)
-	var cloned := _copy_node(node, xform, res.root)
+	var cloned := copy_node(node, xform, res.root)
 	if cloned != null:
 		if node == flip_src:
 			if cloned is Sprite2D:
@@ -121,7 +126,7 @@ static func _clone_tree(
 		_clone_tree(child, false, xform, flip_src, rot_src, res)
 
 
-static func _copy_node(src: Node, xform: Transform2D, copy_root: Node2D) -> CanvasItem:
+static func copy_node(src: Node, xform: Transform2D, copy_root: Node2D) -> CanvasItem:
 	if src is Sprite2D:
 		return _copy_sprite(src as Sprite2D, xform, copy_root)
 	if src is AnimatedSprite2D:

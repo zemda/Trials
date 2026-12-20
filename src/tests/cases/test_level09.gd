@@ -102,7 +102,7 @@ func test_margin_saw_gallery() -> void:
 	var results := await _sweep(func(value: int) -> void: gallery_start_tick = value, ticks, 2)
 	var band := _band(results, ticks.find(GALLERY_START_TICK)) * SWEEP_STEP
 	metric("gallery_band_ticks", band)
-	check(band >= 4, "the gallery clears from any start in a window of %d ticks" % band)
+	check(band >= 6, "the gallery clears from any start in a window of %d ticks" % band)
 
 
 func test_margin_kennel_pit() -> void:

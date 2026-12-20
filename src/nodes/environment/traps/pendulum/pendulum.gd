@@ -136,8 +136,3 @@ func _draw_chain(tip: Vector2) -> void:
 		var centre := direction * (float(i) * step + half.y + 2.0)
 		draw_set_transform(centre, angle)
 		draw_texture(LINK_TEXTURE, -half)
-
-
-func sync_visual() -> void:
-	_previous_tip = _ball.position
-	queue_redraw()

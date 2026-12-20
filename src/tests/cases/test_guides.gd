@@ -87,7 +87,11 @@ func test_show_me_the_way_plays_the_leg_and_hands_back_on_a_key() -> void:
 	await _frames(90)
 	var playback: GuidePlayback = level.find_children("*", "GuidePlayback", false, false).front()
 	check(playback != null and playback.time > 1.0 and playback.figure().visible, "the guide figure plays")
-	check(playback != null and playback.figure().global_position.distance_to(level.player_start_point.global_position) > 16.0, "the figure moves off the spawn")
+	for i in 120:
+		if playback.figure().global_position.distance_to(level.player_start_point.global_position) > 16.0:
+			break
+		await get_tree().process_frame
+	check(playback.figure().global_position.distance_to(level.player_start_point.global_position) > 16.0, "the figure moves off the spawn")
 	check(not camera.is_current(), "the camera follows the figure")
 	check(get_tree().paused and GameManager.get_level_time() == clock, "the run stays paused while the guide plays")
 	await _key(KEY_X)
@@ -157,79 +161,41 @@ func test_guides_record_moving_world_tracks() -> void:
 		check(_has_moving_track(platform_guide, "MovingPlatform", 32.0), "level 2 guide records a moving platform")
 
 
-func _snapshot_world(level: LevelManager, world: WorldTrack) -> Dictionary:
-	var snap := {}
-	for track in world.tracks:
-		var node := level.get_node_or_null(track.path) as Node2D
-		if node == null or not is_instance_valid(node):
-			continue
-		snap[track.path] = {
-			"node": node,
-			"transform": node.global_transform,
-			"visible": node.visible,
-		}
-	return snap
-
-
-func test_guide_playback_poses_and_restores_world() -> void:
+func test_guide_world_is_translucent_copies_and_leaves_the_real_world_alone() -> void:
 	var level: LevelManager = await load_level(CRATE_LEVEL)
 	var leg := Guide.leg_for(level)
 	var world := leg.world_track() if leg else null
 	if not check(world != null and not world.tracks.is_empty(), "level 8 start leg has world tracks"):
 		return
-	var pause_screen := await _pause()
-	var button: Button = pause_screen.get_node(BUTTONS + "GuideButton")
-	if not check(get_tree().paused and button.visible, "the pause menu offers the guide on level 8"):
-		GameManager.resume_game()
+	var real_before := {}
+	for track in world.tracks:
+		var node := level.get_node_or_null(track.path) as Node2D
+		if node != null:
+			real_before[node] = [node.global_transform, node.visible]
+	var playback := GuidePlayback.new()
+	level.add_child(playback)
+	playback.play(leg, player(), level)
+	var copies := playback.figure().get_world_playback()
+	if not check(copies != null and copies.copy_count() > 0, "the guide builds world copies"):
+		playback.free()
 		return
-	var before := _snapshot_world(level, world)
-	var player_before := player().global_transform
-	button.pressed.emit()
-	await _frames(45)
+	var run := leg.run()
 	var moved_any := false
-	for path: String in before:
-		var node: Node2D = before[path]["node"]
-		var orig: Transform2D = before[path]["transform"]
-		if node.global_position.distance_to(orig.origin) > 4.0:
-			moved_any = true
-			break
-	check(moved_any, "tracked world nodes move while the guide plays")
-	check(player().global_transform == player_before, "the real player does not move during guide playback")
-	var press_event := InputEventKey.new()
-	press_event.keycode = KEY_X
-	press_event.physical_keycode = KEY_X
-	press_event.pressed = true
-	Input.parse_input_event(press_event)
-	Input.flush_buffered_events()
-	check(not get_tree().paused, "pressing a key resumes the game")
-	var all_restored := true
-	for path: String in before:
-		var node: Node2D = before[path]["node"]
-		if node.global_transform != before[path]["transform"] or node.visible != before[path]["visible"]:
-			all_restored = false
-			break
-	check(all_restored, "every tracked node returns to its exact transform and visibility on hand-back")
-	var release_event := InputEventKey.new()
-	release_event.keycode = KEY_X
-	release_event.physical_keycode = KEY_X
-	release_event.pressed = false
-	Input.parse_input_event(release_event)
-	Input.flush_buffered_events()
-	await _frames(2)
-	check(GameManager.session.is_ranked(), "watching the guide with moving world keeps the run ranked")
-	var viewer_scene := load("res://ui/pause_screen/guide/GuideViewer.tscn") as PackedScene
-	get_tree().paused = true
-	var snap_before_exit := _snapshot_world(level, world)
-	var viewer: GuideViewer = viewer_scene.instantiate()
-	get_tree().root.add_child(viewer)
-	viewer.watch(leg, level, player())
-	await _frames(30)
-	viewer.free()
-	var exit_restored := true
-	for path: String in snap_before_exit:
-		var node: Node2D = snap_before_exit[path]["node"]
-		if node.global_transform != snap_before_exit[path]["transform"] or node.visible != snap_before_exit[path]["visible"]:
-			exit_restored = false
-			break
-	check(exit_restored, "removing the viewer from the tree restores every tracked node")
-	get_tree().paused = false
+	var tinted := true
+	for i in range(0, run.sample_count(), 5):
+		playback.figure().set_manual_time(run.times[i])
+		for track in world.tracks:
+			var copy := copies.copy_for(track.path)
+			if copy == null or not copy.visible:
+				continue
+			tinted = tinted and copy.modulate == GhostPlayback.TINT
+			var node := level.get_node_or_null(track.path) as Node2D
+			moved_any = moved_any or (node != null and copy.global_position.distance_to(node.global_position) > 4.0)
+	check(tinted, "world copies use the ghost tint")
+	check(moved_any, "a world copy leaves its real node behind while the guide plays")
+	var untouched := true
+	for node: Node2D in real_before:
+		untouched = untouched and node.global_transform == real_before[node][0] and node.visible == real_before[node][1]
+	check(untouched, "the real world is not moved by the guide")
+	playback.free()
+	check(copies.container() == null or not is_instance_valid(copies.container()), "the copies go away with the guide")

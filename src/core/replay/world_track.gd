@@ -2,7 +2,8 @@ class_name WorldTrack
 extends RefCounted
 
 const MAGIC: int = 0x31545754
-const VERSION: int = 1
+const VERSION: int = 2
+const FIRST_POSE_VERSION: int = 2
 const HEADER_SIZE: int = 12
 const POS_SCALE: float = 8.0
 const ROT_SCALE: float = 256.0 / TAU
@@ -50,6 +51,8 @@ class Track:
 
 var sample_count: int = 0
 var tracks: Array[Track] = []
+var poses: Array[PoseTrack] = []
+var textures: TextureTable = TextureTable.new()
 
 
 static func quantize_pos(p: Vector2) -> Vector2i:
@@ -75,6 +78,13 @@ func find_track(path: String) -> Track:
 	return null
 
 
+func find_pose(path: String) -> PoseTrack:
+	for pose in poses:
+		if pose.path == path:
+			return pose
+	return null
+
+
 func to_bytes() -> PackedByteArray:
 	var buf := StreamPeerBuffer.new()
 	buf.big_endian = false
@@ -84,6 +94,7 @@ func to_bytes() -> PackedByteArray:
 	buf.put_u16(tracks.size())
 	for track in tracks:
 		_write_track(buf, track)
+	PoseCodec.write(buf, textures, poses)
 	return buf.data_array
 
 
@@ -167,7 +178,10 @@ static func from_bytes(bytes: PackedByteArray) -> WorldTrack:
 	var buf := StreamPeerBuffer.new()
 	buf.big_endian = false
 	buf.data_array = bytes
-	if buf.get_u32() != MAGIC or buf.get_u16() != VERSION:
+	if buf.get_u32() != MAGIC:
+		return null
+	var version := buf.get_u16()
+	if version < 1 or version > VERSION:
 		return null
 	var world := WorldTrack.new()
 	world.sample_count = buf.get_u32()
@@ -177,6 +191,8 @@ static func from_bytes(bytes: PackedByteArray) -> WorldTrack:
 		if track == null:
 			return null
 		world.tracks.append(track)
+	if version >= FIRST_POSE_VERSION and not PoseCodec.read(buf, bytes.size(), world.sample_count, world.textures, world.poses):
+		return null
 	return world
 
 

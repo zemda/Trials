@@ -47,7 +47,6 @@ func _exit_tree() -> void:
 	if is_instance_valid(_player_camera):
 		_player_camera.make_current()
 	if is_instance_valid(_playback):
-		_playback.restore_world()
 		_playback.queue_free()
 
 
@@ -57,7 +56,6 @@ func _close() -> void:
 	if is_instance_valid(_player_camera):
 		_player_camera.make_current()
 	if is_instance_valid(_playback):
-		_playback.restore_world()
 		_playback.queue_free()
 	queue_free()
 	GameManager.resume_game()

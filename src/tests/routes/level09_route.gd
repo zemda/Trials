@@ -120,13 +120,13 @@ func play_saw_gallery() -> bool:
 	await dash(Vector2i(1, 0))
 	if not await until(is_dash_ready, 40):
 		return fail("gallery: crystal %s" % where())
-	var upper := saw_near(Vector2(143.5, 25.5))
-	var lower := saw_near(Vector2(143.5, 31.5))
+	var upper := saw_near(Vector2(150.5, 25.5))
+	var lower := saw_near(Vector2(150.5, 31.5))
 	if not await until(func() -> bool: return gap_at_player(upper, lower), 30):
 		return fail("gallery: the second gap does not come %s" % where())
 	await dash(Vector2i(1, 0))
 	hold(1)
-	return await until_landed(33.0, 146.0, 180.0) or fail("gallery: platform %s" % where())
+	return await until_landed(33.0, 154.0, 180.0) or fail("gallery: platform %s" % where())
 
 
 func _thread() -> bool:

@@ -20,6 +20,7 @@ var _world: WorldTrack
 func run() -> GhostRun:
 	if _run == null:
 		_run = GhostRun.from_bytes(ghost)
+		_run.world = world_track()
 	return _run
 
 

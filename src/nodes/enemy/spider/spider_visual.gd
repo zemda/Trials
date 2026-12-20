@@ -40,6 +40,8 @@ class Pose:
 	var silk_to := PackedVector2Array()
 	var silk_mid := PackedVector2Array()
 	var silk_alpha := PackedFloat32Array()
+	var silk_bead := PackedByteArray()
+	var silk_blob := PackedVector2Array()
 
 	func _init() -> void:
 		hips.resize(SpiderLegs.COUNT)
@@ -49,6 +51,30 @@ class Pose:
 		silk_to.resize(SpiderSilk.COUNT)
 		silk_mid.resize(SpiderSilk.COUNT)
 		silk_alpha.resize(SpiderSilk.COUNT)
+		silk_bead.resize(SpiderSilk.COUNT)
+		silk_blob.resize(SpiderSilk.COUNT)
+
+	func capture(spider: Spider) -> void:
+		var body := spider.body
+		hub = body.hub
+		angle = body.angle
+		facing = body.face()
+		tense = spider.bracing()
+		glow = (0.85 + 0.15 * sin(spider.state_time * TAU * 8.0)) if tense else 0.6
+		look = body.look
+		var legs := spider.legs
+		for i in SpiderLegs.COUNT:
+			hips[i] = legs.hip[i]
+			feet[i] = legs.foot[i]
+			sides[i] = legs.bend(i)
+		var silk := spider.silk
+		for k in SpiderSilk.COUNT:
+			silk_from[k] = silk.from[k]
+			silk_to[k] = silk.to[k]
+			silk_mid[k] = silk.mid[k]
+			silk_alpha[k] = silk.alpha[k]
+			silk_bead[k] = silk.bead[k]
+			silk_blob[k] = silk.blob[k]
 
 
 var shown := false
@@ -57,8 +83,6 @@ var _previous := Pose.new()
 var _current := Pose.new()
 var _fresh := true
 var _lethal := false
-var _silk_bead := PackedByteArray()
-var _silk_blob := PackedVector2Array()
 var _points := PackedVector2Array()
 
 
@@ -67,8 +91,6 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	global_transform = Transform2D.IDENTITY
-	_silk_bead.resize(SpiderSilk.COUNT)
-	_silk_blob.resize(SpiderSilk.COUNT)
 	_points.resize(SILK_POINTS)
 
 
@@ -81,31 +103,18 @@ func capture(spider: Spider) -> void:
 	var swap := _previous
 	_previous = _current
 	_current = swap
-	var pose := _current
 	_lethal = spider.lethal
-	var body := spider.body
-	pose.hub = body.hub
-	pose.angle = body.angle
-	pose.facing = body.face()
-	pose.tense = spider.bracing()
-	pose.glow = (0.85 + 0.15 * sin(spider.state_time * TAU * 8.0)) if pose.tense else 0.6
-	pose.look = body.look
-	var legs := spider.legs
-	for i in SpiderLegs.COUNT:
-		pose.hips[i] = legs.hip[i]
-		pose.feet[i] = legs.foot[i]
-		pose.sides[i] = legs.bend(i)
-	var silk := spider.silk
-	for k in SpiderSilk.COUNT:
-		pose.silk_from[k] = silk.from[k]
-		pose.silk_to[k] = silk.to[k]
-		pose.silk_mid[k] = silk.mid[k]
-		pose.silk_alpha[k] = silk.alpha[k]
-		_silk_bead[k] = silk.bead[k]
-		_silk_blob[k] = silk.blob[k]
+	_current.capture(spider)
 	if _fresh:
 		_copy(_current, _previous)
 		_fresh = false
+	shown = true
+
+
+func replay(pose: Pose, lethal: bool) -> void:
+	_lethal = lethal
+	_current = pose
+	_copy(pose, _previous)
 	shown = true
 
 
@@ -123,6 +132,8 @@ func _copy(from: Pose, to: Pose) -> void:
 	to.silk_to = from.silk_to.duplicate()
 	to.silk_mid = from.silk_mid.duplicate()
 	to.silk_alpha = from.silk_alpha.duplicate()
+	to.silk_bead = from.silk_bead.duplicate()
+	to.silk_blob = from.silk_blob.duplicate()
 
 
 func _process(_delta: float) -> void:
@@ -181,12 +192,12 @@ func _strand(canvas: CanvasItem, k: int, fraction: float) -> void:
 	color.a *= alpha
 	canvas.draw_polyline(_points, color, -1.0)
 	var tint := Color(1.0, 1.0, 1.0, alpha)
-	var normal := _silk_blob[k]
+	var normal := b.silk_blob[k]
 	if normal != Vector2.ZERO:
 		canvas.draw_set_transform(start, atan2(-normal.x, normal.y), Vector2.ONE)
 		canvas.draw_texture(SILK_ANCHOR, ANCHOR_AT, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
-	if _silk_bead[k] == 1:
+	if b.silk_bead[k] == 1:
 		canvas.draw_texture(SILK_BEAD, end + BEAD_AT, tint)
 
 

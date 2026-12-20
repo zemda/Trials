@@ -13,6 +13,8 @@ class Entry:
 	var flip_sprite: Sprite2D
 	var flip_anim: AnimatedSprite2D
 	var flip_rig: Node2D
+	var pose: ReplayPose
+	var pose_values: PackedInt32Array = PackedInt32Array()
 	var positions: PackedVector2Array = PackedVector2Array()
 	var rotations: PackedFloat32Array = PackedFloat32Array()
 	var flags: PackedByteArray = PackedByteArray()
@@ -24,12 +26,14 @@ class Entry:
 var _level: Node
 var _entries: Array[Entry] = []
 var _sample_count: int = 0
+var _textures := TextureTable.new()
 
 
 func setup(level: Node) -> void:
 	_level = level
 	_entries.clear()
 	_sample_count = 0
+	_textures = TextureTable.new()
 	var seen: Dictionary = {}
 	_collect(level, level, seen)
 
@@ -47,6 +51,7 @@ func sample() -> void:
 				entry.positions.append(entry.last_pos)
 				entry.rotations.append(entry.last_rot)
 				entry.flags.append(entry.last_flags)
+				_hold_pose(entry)
 				continue
 		var pos := _read_pos(entry, node)
 		var rot := _read_rot(entry, node)
@@ -57,17 +62,20 @@ func sample() -> void:
 		entry.positions.append(pos)
 		entry.rotations.append(rot)
 		entry.flags.append(fl)
+		if entry.pose != null:
+			entry.pose_values.append_array(entry.pose.read(_textures))
 	_sample_count += 1
 
 
 func finish() -> WorldTrack:
 	var world := WorldTrack.new()
 	world.sample_count = _sample_count
+	world.textures = _textures
 	if _sample_count == 0:
 		return world
 	for entry in _entries:
 		var channels := _changed_channels(entry)
-		if channels == 0:
+		if channels == 0 and entry.pose == null:
 			continue
 		var track := WorldTrack.Track.new()
 		track.path = entry.path
@@ -85,7 +93,23 @@ func finish() -> WorldTrack:
 		else:
 			track.flags = PackedByteArray([entry.flags[0]])
 		world.tracks.append(track)
+		if entry.pose != null:
+			var pose := PoseTrack.new()
+			pose.path = entry.path
+			pose.stride = entry.pose.stride()
+			pose.values = entry.pose_values
+			world.poses.append(pose)
 	return world
+
+
+func _hold_pose(entry: Entry) -> void:
+	if entry.pose == null:
+		return
+	var stride := entry.pose.stride()
+	if entry.pose_values.size() >= stride:
+		entry.pose_values.append_array(entry.pose_values.slice(entry.pose_values.size() - stride))
+	else:
+		entry.pose_values.resize(entry.pose_values.size() + stride)
 
 
 func _changed_channels(entry: Entry) -> int:
@@ -169,6 +193,7 @@ func _bind_entry(entry: Entry, node: Node2D) -> void:
 	entry.flip_sprite = null
 	entry.flip_anim = null
 	entry.flip_rig = null
+	entry.pose = ReplayPose.for_node(node)
 	if node is SwitchBarrier:
 		entry.kind = Kind.SWITCH_BARRIER
 	elif node is PhaseBlock:
