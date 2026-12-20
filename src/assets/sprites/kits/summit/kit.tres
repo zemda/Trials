@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MapKit" format=3]
 
 [ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/summit/block_skin.tres" id="skin_res"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/chain_link.svg" id="2_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/hook_mount.svg" id="3_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/teleport_frame.svg" id="4_t"]
@@ -51,3 +52,4 @@ textures = Dictionary[StringName, Texture2D]({
 &"plate_housing": ExtResource("23_t")
 })
 plate_tint = Color(0.07, 0.07, 0.1, 1)
+block_skin = ExtResource("skin_res")

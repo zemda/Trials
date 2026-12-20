@@ -8,8 +8,10 @@ const PIECE := 16
 
 ## Redraws the solid ground with the skin's textures, off keeps the classic black blocks.
 @export var enabled := false
+## used when the level's map kit has no block skin
 @export var skin: TileSkin
 
+var _skin: TileSkin
 var _ground: TileMapLayer
 var _grid: SolidGrid
 var _plain: Material
@@ -19,7 +21,9 @@ var _unders: Array[Vector2i] = []
 
 
 func build(context: DepthContext) -> void:
-	if not enabled or skin == null:
+	var kit := MapKit.of(self)
+	_skin = kit.block_skin if kit != null and kit.block_skin != null else skin
+	if not enabled or _skin == null:
 		set_physics_process(false)
 		return
 	_ground = context.ground
@@ -27,13 +31,13 @@ func build(context: DepthContext) -> void:
 	_plain = _ground.material
 	_material.shader = SHADER
 	set_physics_process(true)
-	_material.set_shader_parameter("fill", skin.fill)
-	_material.set_shader_parameter("edge_mask", ImageTexture.create_from_image(_grid.to_image(_grid.fade_bytes(_grid.steps_from(false, skin.reach + 2), skin.reach))))
+	_material.set_shader_parameter("fill", _skin.fill)
+	_material.set_shader_parameter("edge_mask", ImageTexture.create_from_image(_grid.to_image(_grid.fade_bytes(_grid.steps_from(false, _skin.reach + 2), _skin.reach))))
 	_material.set_shader_parameter("grid_origin", _grid.world_origin)
 	_material.set_shader_parameter("cell_size", float(SolidGrid.TILE))
-	_material.set_shader_parameter("tint", skin.tint)
-	_material.set_shader_parameter("deep", skin.deep)
-	_material.set_shader_parameter("outline", skin.outline)
+	_material.set_shader_parameter("tint", _skin.tint)
+	_material.set_shader_parameter("deep", _skin.deep)
+	_material.set_shader_parameter("outline", _skin.outline)
 	_ground.material = _material
 
 
@@ -60,12 +64,14 @@ func _exit_tree() -> void:
 
 
 func _draw() -> void:
-	if skin.lip != null:
+	if _skin == null:
+		return
+	if _skin.lip != null:
 		for cell in _lips:
-			_piece(skin.lip, cell, Vector2(0.0, -skin.lip_above))
-	if skin.under != null:
+			_piece(_skin.lip, cell, Vector2(0.0, -_skin.lip_above))
+	if _skin.under != null:
 		for cell in _unders:
-			_piece(skin.under, cell, Vector2(0.0, SolidGrid.TILE - skin.under_inside))
+			_piece(_skin.under, cell, Vector2(0.0, SolidGrid.TILE - _skin.under_inside))
 
 
 func _piece(sheet: Texture2D, cell: Vector2i, shift: Vector2) -> void:

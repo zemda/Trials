@@ -31,6 +31,8 @@ const PLATE_HOUSING := &"plate_housing"
 @export var textures: Dictionary[StringName, Texture2D] = {}
 ## what the back plates of static objects are multiplied with
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)
+## how the solid blocks of the map are drawn, the depth theme's own skin when empty
+@export var block_skin: TileSkin
 
 
 ## the kit of the level a node is in, null for classic looks

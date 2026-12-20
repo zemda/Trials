@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TileSkin" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/skin/tile_skin.gd" id="1_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/skin/block.svg" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/skin/block_lip.svg" id="3_lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/skin/block_under.svg" id="4_under"]
+
+[resource]
+script = ExtResource("1_skin")
+fill = ExtResource("2_fill")
+deep = Color(0.020, 0.016, 0.012, 1)
+reach = 4
+lip = ExtResource("3_lip")
+lip_above = 1
+under = ExtResource("4_under")
+under_inside = 8
