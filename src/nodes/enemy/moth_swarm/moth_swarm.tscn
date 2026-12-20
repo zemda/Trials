@@ -1,3 +1,35 @@
 [gd_scene format=3]
 
-[node name="MothSwarm" type="Node2D"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm.gd" id="1_swarm"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_cloud.gd" id="2_cloud"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_drift.gd" id="4_drift"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_drawn.gd" id="5_drawn"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_orbit.gd" id="6_orbit"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_return.gd" id="7_return"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="8_replay"]
+
+[node name="MothSwarm" type="Node2D" groups=["storable"]]
+script = ExtResource("1_swarm")
+
+[node name="Cloud" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("2_cloud")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("3_fsm")
+default_state_path = NodePath("state_drift")
+
+[node name="state_drift" type="Node" parent="FSM"]
+script = ExtResource("4_drift")
+
+[node name="state_drawn" type="Node" parent="FSM"]
+script = ExtResource("5_drawn")
+
+[node name="state_orbit" type="Node" parent="FSM"]
+script = ExtResource("6_orbit")
+
+[node name="state_return" type="Node" parent="FSM"]
+script = ExtResource("7_return")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("8_replay")

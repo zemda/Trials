@@ -1,0 +1,93 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://tests/fixtures/ward_room.gd" id="1_0gwxw"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_n2p6s"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_6yad2"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="4_4b4fd"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="5_4xnbc"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_rrqq0"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/spitter/Spitter.tscn" id="7_5pkyl"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="8_hdpi2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="9_nidj7"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="10_600jy"]
+
+[node name="WardRoom" type="Node2D" unique_id=1260138536 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_0gwxw")
+camera_limit_right = 704.0
+camera_limit_top = -160.0
+camera_limit_bottom = 32.0
+level_name = "Ward Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 300.0
+abilities = 16
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2001023703]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1786355168 instance=ExtResource("2_n2p6s")]
+
+[node name="Background" parent="." unique_id=986659448 instance=ExtResource("3_6yad2")]
+z_index = -5
+offset_left = -800.0
+offset_top = -760.0
+offset_right = 1504.0
+offset_bottom = 632.0
+
+[node name="DebugUi" parent="." unique_id=1227893822 instance=ExtResource("4_4b4fd")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=269657468]
+position = Vector2(40, -8)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=744822224 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("5_4xnbc")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=336383591]
+
+[node name="base" parent="Map" unique_id=997640813 groups=["Wrappable"] instance=ExtResource("6_rrqq0")]
+tile_map_data = PackedByteArray("AAArAAEAAQACAAIAAAAqAAEAAQABAAIAAAApAAEAAQABAAIAAAAoAAEAAQABAAIAAAAnAAEAAQABAAIAAAAmAAEAAQABAAIAAAAlAAEAAQABAAIAAAAkAAEAAQABAAIAAAAjAAEAAQABAAIAAAAiAAEAAQABAAIAAAAhAAEAAQABAAIAAAAgAAEAAQABAAIAAAAfAAEAAQABAAIAAAAeAAEAAQABAAIAAAAdAAEAAQABAAIAAAAcAAEAAQABAAIAAAAbAAEAAQABAAIAAAAaAAEAAQABAAIAAAAZAAEAAQABAAIAAAAYAAEAAQABAAIAAAAXAAEAAQAAAAIAAAAMAAEAAQACAAIAAAALAAEAAQABAAIAAAAKAAEAAQABAAIAAAAJAAEAAQABAAIAAAAIAAEAAQABAAIAAAAHAAEAAQABAAIAAAAGAAEAAQABAAIAAAAFAAEAAQABAAIAAAAEAAEAAQABAAIAAAADAAEAAQABAAIAAAACAAEAAQABAAIAAAABAAEAAQABAAIAAAAAAAEAAQAAAAIAAAArAAAAAQAHAAIAAAAqAAAAAQABAAAAAAApAAAAAQABAAAAAAAoAAAAAQABAAAAAAAnAAAAAQABAAAAAAAmAAAAAQABAAAAAAAlAAAAAQABAAAAAAAkAAAAAQABAAAAAAAjAAAAAQABAAAAAAAiAAAAAQABAAAAAAAhAAAAAQABAAAAAAAgAAAAAQABAAAAAAAfAAAAAQABAAAAAAAeAAAAAQABAAAAAAAdAAAAAQABAAAAAAAcAAAAAQABAAAAAAAbAAAAAQABAAAAAAAaAAAAAQABAAAAAAAZAAAAAQABAAAAAAAYAAAAAQABAAAAAAAXAAAAAQAAAAAAAAAMAAAAAQACAAAAAAALAAAAAQABAAAAAAAKAAAAAQABAAAAAAAJAAAAAQABAAAAAAAIAAAAAQABAAAAAAAHAAAAAQABAAAAAAAGAAAAAQABAAAAAAAFAAAAAQABAAAAAAAEAAAAAQABAAAAAAADAAAAAQABAAAAAAACAAAAAQABAAAAAAABAAAAAQABAAAAAAAAAAAAAQAEAAIAAAArAP//AQADAAEAAAAAAP//AQADAAEAAAArAP7/AQADAAEAAAAAAP7/AQADAAEAAAArAP3/AQADAAEAAAAAAP3/AQADAAEAAAArAPz/AQADAAEAAAAAAPz/AQADAAEAAAArAPv/AQADAAEAAAAAAPv/AQADAAEAAAArAPr/AQADAAEAAAAAAPr/AQADAAEAAAArAPn/AQADAAEAAAAAAPn/AQADAAEAAAArAPj/AQADAAEAAAAAAPj/AQADAAEAAAArAPf/AQADAAEAAAAAAPf/AQADAAEAAAArAPb/AQAHAAAAAAAqAPb/AQABAAMAAAApAPb/AQABAAMAAAAoAPb/AQABAAMAAAAnAPb/AQABAAMAAAAmAPb/AQABAAMAAAAlAPb/AQABAAMAAAAkAPb/AQABAAMAAAAjAPb/AQABAAMAAAAiAPb/AQABAAMAAAAhAPb/AQABAAMAAAAgAPb/AQABAAMAAAAfAPb/AQABAAMAAAAeAPb/AQABAAMAAAAdAPb/AQABAAMAAAAcAPb/AQABAAMAAAAbAPb/AQABAAMAAAAaAPb/AQABAAMAAAAZAPb/AQABAAMAAAAYAPb/AQABAAMAAAAXAPb/AQABAAMAAAAWAPb/AQABAAMAAAAVAPb/AQABAAMAAAAUAPb/AQABAAMAAAATAPb/AQABAAMAAAASAPb/AQABAAMAAAARAPb/AQABAAMAAAAQAPb/AQABAAMAAAAPAPb/AQABAAMAAAAOAPb/AQABAAMAAAANAPb/AQABAAMAAAAMAPb/AQABAAMAAAALAPb/AQABAAMAAAAKAPb/AQABAAMAAAAJAPb/AQABAAMAAAAIAPb/AQABAAMAAAAHAPb/AQABAAMAAAAGAPb/AQABAAMAAAAFAPb/AQABAAMAAAAEAPb/AQABAAMAAAADAPb/AQABAAMAAAACAPb/AQABAAMAAAABAPb/AQABAAMAAAAAAPb/AQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=506505545]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=924193382]
+
+[node name="SolidChains" type="Node" parent="." unique_id=944420796]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=2062122183]
+
+[node name="Ropes" type="Node" parent="." unique_id=1447755310]
+
+[node name="Enemies" type="Node" parent="." unique_id=1095564395]
+
+[node name="Spitter" parent="Enemies" unique_id=1866427271 instance=ExtResource("7_5pkyl")]
+position = Vector2(536, -8)
+
+[node name="Spikes" type="Node" parent="." unique_id=220238405]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1264373306]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=761052321 instance=ExtResource("8_hdpi2")]
+position = Vector2(264, -20)
+
+[node name="Teleports" type="Node" parent="." unique_id=2091848119]
+
+[node name="Platforms" type="Node" parent="." unique_id=639960792]
+
+[node name="Blocks" type="Node" parent="." unique_id=658244920]
+
+[node name="Springs" type="Node" parent="." unique_id=860778733]
+
+[node name="Traps" type="Node" parent="." unique_id=1998980285]
+
+[node name="TideGates" type="Node" parent="." unique_id=371791859]
+
+[node name="AbilityShrine" parent="." unique_id=1841893208 instance=ExtResource("9_nidj7")]
+position = Vector2(168, -8)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+ability = 16
+
+[node name="LevelDoneArea" parent="." unique_id=2064595179 instance=ExtResource("10_600jy")]
+position = Vector2(648, -8)
+scale_factor = 0.3

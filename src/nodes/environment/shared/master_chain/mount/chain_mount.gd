@@ -1,13 +1,16 @@
 class_name ChainMount
 extends Node2D
 
-## How far up something to hang from is looked for, with nothing there the rod runs on out of view.
+## How far up something to hang from is looked for.
 @export var reach := 4096.0
+## Rod length up to the anchor piece when there is nothing above to hang from.
+@export var open_drop := 24.0
 ## Areas the rod must not cross, it ends under them without a bracket.
 @export var blocking_groups: Array[StringName] = [&"level_exit", &"teleport", &"Hookable", &"ride_hook"]
 
 @onready var _rod: Sprite2D = $Rod
 @onready var _bracket: Sprite2D = $Bracket
+@onready var _anchor: Sprite2D = $Anchor
 
 
 func _ready() -> void:
@@ -15,7 +18,7 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	var hung: Node = get_parent()
 	var level: Node = hung.owner if hung.owner else get_tree().root
-	var length := reach
+	var length := INF
 	var held := false
 	for layer: TileMapLayer in level.find_children("*", "TileMapLayer", true, false):
 		var gap := _gap_to_tile(layer)
@@ -30,10 +33,16 @@ func _ready() -> void:
 		if gap < length:
 			length = gap
 			held = solid
+	var open := is_inf(length)
+	if open:
+		length = open_drop
+		_anchor.offset = Vector2(-_anchor.texture.get_width() * 0.5, -_anchor.texture.get_height())
 	_rod.region_rect = Rect2(0.0, 0.0, _rod.texture.get_width(), length)
 	_rod.position.y = -length
 	_bracket.position.y = -length
 	_bracket.visible = held
+	_anchor.position.y = -length
+	_anchor.visible = open
 
 
 func _blocks(body: CollisionObject2D) -> bool:

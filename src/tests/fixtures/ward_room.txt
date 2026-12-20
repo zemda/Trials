@@ -1,0 +1,22 @@
+; Ward test room: a spitter across a pit. Raise the ward when its shot arrives and it is sent back at the spitter.
+name: Ward Room
+origin: 0,-10
+respawn_height: 300
+abilities: ward
+
+map:
+############################################
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+#                                          #
+# S       a     C                P      F  #
+#############          #####################
+#############          #####################
+
+objects:
+@10,-1 ability=ward

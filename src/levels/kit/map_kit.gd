@@ -9,6 +9,8 @@ const VENT: StringName = &"vent"
 const WELL: StringName = &"well"
 const BOLT: StringName = &"bolt"
 const RECALL_MARK: StringName = &"recall_mark"
+const MOTH: StringName = &"moth"
+const WARD_RING: StringName = &"ward_ring"
 
 ## replacements for the classic art, keys missing here keep the classic look
 @export var textures: Dictionary[StringName, Texture2D] = {}

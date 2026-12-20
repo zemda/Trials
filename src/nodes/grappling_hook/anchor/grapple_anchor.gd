@@ -91,6 +91,8 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 		if collider.is_in_group("switch_targets"):
 			collider.hit(&"hook")
+		elif collider.has_method(&"hit_by_hook"):
+			collider.hit_by_hook()
 		_on_failed(result.normal)
 
 

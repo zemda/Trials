@@ -2,6 +2,8 @@ class_name KeybindPanel
 extends SettingsPanel
 
 const NAME_WIDTH := 110
+const SLOT_WIDTH := 92
+const SLOTS := 3
 const FIXED_NAMES := {
 	"move_left": "Move left",
 	"move_right": "Move right",
@@ -21,7 +23,7 @@ var _button_to_change: Button = null
 var _binding_index_to_change := -1
 var _original_button_text := ""
 
-@onready var _columns: HBoxContainer = $Controls2/KeybindContainer
+@onready var _table: HBoxContainer = $Layout/Scroll/Table
 
 
 static func action_names() -> Dictionary:
@@ -87,80 +89,75 @@ func rebind(action: String, event: InputEvent, index: int) -> void:
 	var events := InputMap.action_get_events(action)
 	if index < 0 or index >= events.size():
 		InputMap.action_add_event(action, event)
+		index = events.size()
 	else:
 		InputMap.action_erase_events(action)
 		for i in events.size():
 			InputMap.action_add_event(action, event if i == index else events[i])
-	_rebuild_rows()
+	_rebuild_rows(action, index)
+
+
+func clear_slot(action: String, index: int) -> void:
+	var events := InputMap.action_get_events(action)
+	if index < 0 or index >= events.size():
+		return
+	InputMap.action_erase_event(action, events[index])
+	_rebuild_rows(action, index)
 
 
 func _cancel_change() -> void:
 	if _button_to_change != null:
 		_button_to_change.text = _original_button_text
-		_button_to_change.set_pressed_no_signal(false)
 		_button_to_change = null
 	_action_to_change = ""
 	_binding_index_to_change = -1
 
 
-func _rebuild_rows() -> void:
-	for child in _columns.get_children():
+func _rebuild_rows(focus_action := "", focus_index := 0) -> void:
+	for child in _table.get_children():
+		_table.remove_child(child)
 		child.queue_free()
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 1)
+	var grid := GridContainer.new()
+	grid.columns = SLOTS + 1
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 2)
 	for action: String in action_names():
-		column.add_child(_make_row(action))
-	_columns.add_child(column)
+		var events := InputMap.action_get_events(action)
+		grid.add_child(_make_name(action))
+		for i in SLOTS:
+			var slot := _make_slot(action, events[i] if i < events.size() else null, i)
+			grid.add_child(slot)
+			if action == focus_action and i == focus_index:
+				slot.grab_focus.call_deferred()
+	_table.add_child(grid)
 
 
-func _make_row(action: String) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-
-	var action_label := Label.new()
-	action_label.text = action_names()[action]
-	action_label.custom_minimum_size = Vector2(NAME_WIDTH, 0)
-	action_label.clip_text = true
-	row.add_child(action_label)
-
-	var bindings := HBoxContainer.new()
-	bindings.add_theme_constant_override("separation", 4)
-	var events := InputMap.action_get_events(action)
-	if events.is_empty():
-		var none := Label.new()
-		none.text = "-"
-		bindings.add_child(none)
-	for i in events.size():
-		bindings.add_child(_make_binding(action, events[i], i))
-	row.add_child(bindings)
-
-	var add_button := Button.new()
-	add_button.text = "+"
-	add_button.tooltip_text = "Add another binding"
-	add_button.pressed.connect(_on_add_pressed.bind(action))
-	row.add_child(add_button)
-	return row
+func _make_name(action: String) -> Label:
+	var label := Label.new()
+	label.text = action_names()[action]
+	label.custom_minimum_size = Vector2(NAME_WIDTH, 0)
+	label.clip_text = true
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return label
 
 
-func _make_binding(action: String, event: InputEvent, index: int) -> HBoxContainer:
-	var box := HBoxContainer.new()
-	box.add_theme_constant_override("separation", 1)
-
+func _make_slot(action: String, event: InputEvent, index: int) -> Button:
 	var button := Button.new()
-	button.text = InputBinding.label(event)
-	button.toggle_mode = true
-	button.pressed.connect(_on_binding_pressed.bind(action, button, index))
-	box.add_child(button)
-
-	var remove := Button.new()
-	remove.text = "x"
-	remove.tooltip_text = "Remove binding"
-	remove.pressed.connect(_on_remove_pressed.bind(action, index))
-	box.add_child(remove)
-	return box
+	button.text = InputBinding.label(event) if event != null else "-"
+	button.custom_minimum_size = Vector2(SLOT_WIDTH, 0)
+	button.clip_text = true
+	button.pressed.connect(_on_slot_pressed.bind(action, button, index))
+	button.gui_input.connect(_on_slot_input.bind(action, index))
+	return button
 
 
-func _on_binding_pressed(action: String, button: Button, index: int) -> void:
+func _on_slot_input(event: InputEvent, action: String, index: int) -> void:
+	if event is InputEventKey and event.pressed and not is_capturing() and event.keycode in [KEY_DELETE, KEY_BACKSPACE]:
+		get_viewport().set_input_as_handled()
+		clear_slot(action, index)
+
+
+func _on_slot_pressed(action: String, button: Button, index: int) -> void:
 	var same := _action_to_change == action and _binding_index_to_change == index
 	_cancel_change()
 	if same:
@@ -169,16 +166,4 @@ func _on_binding_pressed(action: String, button: Button, index: int) -> void:
 	_button_to_change = button
 	_binding_index_to_change = index
 	_original_button_text = button.text
-	button.text = "Press any key..."
-
-
-func _on_add_pressed(action: String) -> void:
-	_cancel_change()
-	_action_to_change = action
-
-
-func _on_remove_pressed(action: String, index: int) -> void:
-	var events := InputMap.action_get_events(action)
-	if index >= 0 and index < events.size():
-		InputMap.action_erase_event(action, events[index])
-	_rebuild_rows()
+	button.text = "Press a key..."

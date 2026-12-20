@@ -1,3 +1,29 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://nodes/environment/world/lantern/lantern.gd" id="1_lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/lantern.svg" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/flame.svg" id="3_flame"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_touch"]
+radius = 10.0
+
 [node name="Lantern" type="Area2D"]
+script = ExtResource("1_lantern")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+texture = ExtResource("2_body")
+
+[node name="Flame" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -10)
+texture = ExtResource("3_flame")
+offset = Vector2(0, -6)
+
+[node name="Light" type="PointLight2D" parent="."]
+visible = false
+position = Vector2(0, -14)
+
+[node name="Touch" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("CircleShape2D_touch")

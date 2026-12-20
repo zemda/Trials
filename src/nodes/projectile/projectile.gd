@@ -105,6 +105,8 @@ func _physics_process(delta: float) -> void:
 func _hit(collider: Node) -> void:
 	if collider is CrackedBlock and collider.breaks_from_projectile:
 		collider.break_block()
+	if reflected and collider is Enemy:
+		collider.shot_down()
 	if collider.is_in_group("switch_targets"):
 		collider.hit(&"projectile")
 	if collider is Player:
@@ -130,9 +132,20 @@ func launch(target_position: Vector2, shooter_pos: Vector2, arc_override := -1.0
 
 ## sends the shot back along the direction, it hits the world and enemies from now on and no longer the player
 func reflect(direction: Vector2, speed_scale: float = 1.0) -> void:
+	_switch_sides()
+	velocity = direction.normalized() * velocity.length() * speed_scale
+
+
+## like reflect, aimed so the shot lands on the spot it was fired from
+func reflect_to_shooter(speed_scale: float = 1.0) -> void:
+	var speed := velocity.length() * speed_scale
+	_switch_sides()
+	velocity = return_velocity(global_position, shooter_position, speed, gravity, 1.0 / Engine.physics_ticks_per_second)
+
+
+func _switch_sides() -> void:
 	reflected = true
 	collision_mask = REFLECTED_MASK
-	velocity = direction.normalized() * velocity.length() * speed_scale
 
 
 func destroy() -> void:
@@ -158,8 +171,7 @@ static func flight_ticks(from: Vector2, target: Vector2, arc_: float, pull: floa
 static func launch_velocity(from: Vector2, target: Vector2, arc_: float, pull: float, tick: float, frame: int = -1) -> Vector2:
 	var ticks := flight_ticks(from, target, arc_, pull, tick)
 	var seconds := ticks * tick
-	var drop := pull * tick * tick * ticks * (ticks + 1) * 0.5
-	var start := Vector2((target.x - from.x) / seconds, (target.y - from.y - drop) / seconds)
+	var start := _velocity_over(from, target, ticks, pull, tick)
 	if not WindZone.any():
 		return start
 	if frame < 0:
@@ -167,6 +179,18 @@ static func launch_velocity(from: Vector2, target: Vector2, arc_: float, pull: f
 	for i in WIND_AIM_PASSES:
 		start += (target - _drift_landing(from, start, ticks, pull, tick, frame)) / seconds
 	return start
+
+
+## the speed that carries a shot from a spot to a target at roughly the given speed
+static func return_velocity(from: Vector2, target: Vector2, speed: float, pull: float, tick: float) -> Vector2:
+	var ticks := maxi(1, roundi(from.distance_to(target) / maxf(speed, 1.0) / tick))
+	return _velocity_over(from, target, ticks, pull, tick)
+
+
+static func _velocity_over(from: Vector2, target: Vector2, ticks: int, pull: float, tick: float) -> Vector2:
+	var seconds := ticks * tick
+	var drop := pull * tick * tick * ticks * (ticks + 1) * 0.5
+	return Vector2((target.x - from.x) / seconds, (target.y - from.y - drop) / seconds)
 
 
 static func _drift_landing(from: Vector2, start: Vector2, ticks: int, pull: float, tick: float, frame: int) -> Vector2:

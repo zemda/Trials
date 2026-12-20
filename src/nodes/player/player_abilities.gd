@@ -9,6 +9,7 @@ const DASH: StringName = &"dash"
 const GLIDE: StringName = &"glide"
 const SLAM: StringName = &"slam"
 const RECALL: StringName = &"recall"
+const WARD: StringName = &"ward"
 
 var _flags: int = 0
 var _dash_charged: bool = true

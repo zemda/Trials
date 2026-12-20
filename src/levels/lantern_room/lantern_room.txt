@@ -1,0 +1,23 @@
+; Test room for lanterns and lumen blocks, not in the level catalog.
+name: Lantern Room
+origin: 0,0
+background.map_theme: res://levels/lantern_room/lantern_room_theme.tres
+
+map:
+####################################################
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#S    C l                  C                 l   F #
+##########  uuuuuu    ###########     uuuuuuu#######
+##########^^^^^^^^^^^^###########^^^^^^^^^^^^#######
+####################################################
+objects:
+@8,10 radius=150.0
+@45,10 burn_time=3.0 radius=120.0

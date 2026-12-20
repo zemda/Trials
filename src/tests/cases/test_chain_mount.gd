@@ -1,7 +1,7 @@
 extends TrialsTest
 
 
-func test_mount_ends_at_the_first_thing_above_or_runs_out_of_view() -> void:
+func test_mount_ends_at_the_first_thing_above_or_at_its_own_anchor() -> void:
 	var ceiling := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
@@ -41,8 +41,11 @@ func test_mount_ends_at_the_first_thing_above_or_runs_out_of_view() -> void:
 	check(is_equal_approx(rod.region_rect.size.y, 100.0), "the rod ends at the underside of the tile (%.1f)" % rod.region_rect.size.y)
 	check((hung.get_node("Mount/Bracket") as Sprite2D).visible, "a bracket holds it to the tile")
 	var mount := loose.get_node("Mount") as ChainMount
-	check(is_equal_approx((mount.get_node("Rod") as Sprite2D).region_rect.size.y, mount.reach), "with nothing above the rod runs its whole reach")
-	check(not (mount.get_node("Bracket") as Sprite2D).visible, "no bracket in the open air")
+	check(is_equal_approx((mount.get_node("Rod") as Sprite2D).region_rect.size.y, mount.open_drop), "with nothing above the rod is a short drop")
+	var anchor := mount.get_node("Anchor") as Sprite2D
+	check(anchor.visible and not (mount.get_node("Bracket") as Sprite2D).visible, "in the open air an anchor piece holds the rod instead of a bracket")
+	check(is_equal_approx(anchor.global_position.y + anchor.offset.y + anchor.texture.get_height(), loose.global_position.y - mount.open_drop), "the anchor sits on the top of the rod")
+	check(not (hung.get_node("Mount/Anchor") as Sprite2D).visible and not (under_portal.get_node("Mount/Anchor") as Sprite2D).visible, "no anchor piece under a block or a portal")
 	check(hung.find_children("*", "CollisionObject2D", true, false).all(func(body: Node) -> bool: return not mount.is_ancestor_of(body)) and mount.find_children("*", "CollisionObject2D", true, false).is_empty(), "the mount adds no bodies")
 	for node in nodes:
 		node.queue_free()

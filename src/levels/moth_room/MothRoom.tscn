@@ -1,0 +1,99 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://levels/moth_room/mothroom.gd" id="1_cthib"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_renct"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_ldb8b"]
+[ext_resource type="Resource" path="res://levels/moth_room/moth_room_theme.tres" id="4_r2ya5"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_1c7ga"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_bgb0h"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_xvx74"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/moth_swarm/moth_swarm.tscn" id="8_bcxu2"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="9_6dwsr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/lantern/lantern.tscn" id="10_5jwdc"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="11_oq6j0"]
+
+[node name="MothRoom" type="Node2D" unique_id=1646712204 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_cthib")
+camera_limit_right = 832.0
+camera_limit_top = 0.0
+camera_limit_bottom = 208.0
+level_name = "Moth Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 408.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1765690374]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1223712744 instance=ExtResource("2_renct")]
+
+[node name="Background" parent="." unique_id=1762133315 instance=ExtResource("3_ldb8b")]
+z_index = -5
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 1632.0
+offset_bottom = 808.0
+map_theme = ExtResource("4_r2ya5")
+
+[node name="DebugUi" parent="." unique_id=1740121848 instance=ExtResource("5_1c7ga")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1756782458]
+position = Vector2(24, 168)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=1415827297 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("6_bgb0h")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=337958456]
+
+[node name="base" parent="Map" unique_id=1071852905 groups=["Wrappable"] instance=ExtResource("7_xvx74")]
+tile_map_data = PackedByteArray("AAAzAAwAAQACAAIAAAAyAAwAAQABAAIAAAAxAAwAAQABAAIAAAAwAAwAAQABAAIAAAAvAAwAAQABAAIAAAAuAAwAAQABAAIAAAAtAAwAAQABAAIAAAAsAAwAAQABAAIAAAArAAwAAQABAAIAAAAqAAwAAQABAAIAAAApAAwAAQABAAIAAAAoAAwAAQABAAIAAAAnAAwAAQABAAIAAAAmAAwAAQABAAIAAAAlAAwAAQABAAIAAAAkAAwAAQABAAIAAAAjAAwAAQABAAIAAAAiAAwAAQABAAIAAAAhAAwAAQABAAIAAAAgAAwAAQABAAIAAAAfAAwAAQABAAIAAAAeAAwAAQABAAIAAAAdAAwAAQABAAIAAAAcAAwAAQABAAIAAAAbAAwAAQABAAIAAAAaAAwAAQABAAIAAAAZAAwAAQABAAIAAAAYAAwAAQABAAIAAAAXAAwAAQABAAIAAAAWAAwAAQABAAIAAAAVAAwAAQABAAIAAAAUAAwAAQABAAIAAAATAAwAAQABAAIAAAASAAwAAQABAAIAAAARAAwAAQABAAIAAAAQAAwAAQABAAIAAAAPAAwAAQABAAIAAAAOAAwAAQABAAIAAAANAAwAAQABAAIAAAAMAAwAAQABAAIAAAALAAwAAQABAAIAAAAKAAwAAQABAAIAAAAJAAwAAQABAAIAAAAIAAwAAQABAAIAAAAHAAwAAQABAAIAAAAGAAwAAQABAAIAAAAFAAwAAQABAAIAAAAEAAwAAQABAAIAAAADAAwAAQABAAIAAAACAAwAAQABAAIAAAABAAwAAQABAAIAAAAAAAwAAQAAAAIAAAAzAAsAAQACAAAAAAAyAAsAAQAIAAIAAAAxAAsAAQABAAAAAAAwAAsAAQABAAAAAAAvAAsAAQABAAAAAAAuAAsAAQABAAAAAAAtAAsAAQABAAAAAAAsAAsAAQABAAAAAAArAAsAAQABAAAAAAAqAAsAAQABAAAAAAApAAsAAQABAAAAAAAoAAsAAQABAAAAAAAnAAsAAQABAAAAAAAmAAsAAQABAAAAAAAlAAsAAQABAAAAAAAkAAsAAQABAAAAAAAjAAsAAQABAAAAAAAiAAsAAQABAAAAAAAhAAsAAQABAAAAAAAgAAsAAQABAAAAAAAfAAsAAQABAAAAAAAeAAsAAQABAAAAAAAdAAsAAQABAAAAAAAcAAsAAQABAAAAAAAbAAsAAQABAAAAAAAaAAsAAQABAAAAAAAZAAsAAQABAAAAAAAYAAsAAQABAAAAAAAXAAsAAQABAAAAAAAWAAsAAQABAAAAAAAVAAsAAQABAAAAAAAUAAsAAQABAAAAAAATAAsAAQABAAAAAAASAAsAAQABAAAAAAARAAsAAQABAAAAAAAQAAsAAQABAAAAAAAPAAsAAQABAAAAAAAOAAsAAQABAAAAAAANAAsAAQABAAAAAAAMAAsAAQABAAAAAAALAAsAAQABAAAAAAAKAAsAAQABAAAAAAAJAAsAAQABAAAAAAAIAAsAAQABAAAAAAAHAAsAAQABAAAAAAAGAAsAAQABAAAAAAAFAAsAAQABAAAAAAAEAAsAAQABAAAAAAADAAsAAQABAAAAAAACAAsAAQABAAAAAAABAAsAAQABAAAAAAAAAAsAAQAEAAIAAAAyAAoAAQADAAAAAAAAAAoAAQADAAEAAAAzAAkAAQADAAIAAAAAAAkAAQADAAEAAAAzAAgAAQADAAEAAAAAAAgAAQADAAEAAAAzAAcAAQADAAEAAAAAAAcAAQADAAEAAAAzAAYAAQADAAEAAAAAAAYAAQADAAEAAAAzAAUAAQADAAEAAAAAAAUAAQADAAEAAAAzAAQAAQADAAEAAAAAAAQAAQADAAEAAAAzAAMAAQADAAEAAAAAAAMAAQADAAEAAAAzAAIAAQADAAEAAAAAAAIAAQADAAEAAAAzAAEAAQADAAEAAAAAAAEAAQADAAEAAAAzAAAAAQAHAAAAAAAyAAAAAQABAAMAAAAxAAAAAQABAAMAAAAwAAAAAQABAAMAAAAvAAAAAQABAAMAAAAuAAAAAQABAAMAAAAtAAAAAQABAAMAAAAsAAAAAQABAAMAAAArAAAAAQABAAMAAAAqAAAAAQABAAMAAAApAAAAAQABAAMAAAAoAAAAAQABAAMAAAAnAAAAAQABAAMAAAAmAAAAAQABAAMAAAAlAAAAAQABAAMAAAAkAAAAAQABAAMAAAAjAAAAAQABAAMAAAAiAAAAAQABAAMAAAAhAAAAAQABAAMAAAAgAAAAAQABAAMAAAAfAAAAAQABAAMAAAAeAAAAAQABAAMAAAAdAAAAAQABAAMAAAAcAAAAAQABAAMAAAAbAAAAAQABAAMAAAAaAAAAAQABAAMAAAAZAAAAAQABAAMAAAAYAAAAAQABAAMAAAAXAAAAAQABAAMAAAAWAAAAAQABAAMAAAAVAAAAAQABAAMAAAAUAAAAAQABAAMAAAATAAAAAQABAAMAAAASAAAAAQABAAMAAAARAAAAAQABAAMAAAAQAAAAAQABAAMAAAAPAAAAAQABAAMAAAAOAAAAAQABAAMAAAANAAAAAQABAAMAAAAMAAAAAQABAAMAAAALAAAAAQABAAMAAAAKAAAAAQABAAMAAAAJAAAAAQABAAMAAAAIAAAAAQABAAMAAAAHAAAAAQABAAMAAAAGAAAAAQABAAMAAAAFAAAAAQABAAMAAAAEAAAAAQABAAMAAAADAAAAAQABAAMAAAACAAAAAQABAAMAAAABAAAAAQABAAMAAAAAAAAAAQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=1516759428]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=958544635]
+
+[node name="SolidChains" type="Node" parent="." unique_id=211161881]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=1860168319]
+
+[node name="Ropes" type="Node" parent="." unique_id=2072064919]
+
+[node name="Enemies" type="Node" parent="." unique_id=408274828]
+
+[node name="MothSwarm" parent="Enemies" unique_id=447760361 instance=ExtResource("8_bcxu2")]
+position = Vector2(488, 168)
+
+[node name="Spikes" type="Node" parent="." unique_id=1969172175]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1822022890]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1953689607 instance=ExtResource("9_6dwsr")]
+position = Vector2(104, 156)
+
+[node name="Teleports" type="Node" parent="." unique_id=461249369]
+
+[node name="Platforms" type="Node" parent="." unique_id=709639529]
+
+[node name="Blocks" type="Node" parent="." unique_id=225466549]
+
+[node name="Springs" type="Node" parent="." unique_id=1216295920]
+
+[node name="Traps" type="Node" parent="." unique_id=1514983565]
+
+[node name="TideGates" type="Node" parent="." unique_id=48067746]
+
+[node name="Lights" type="Node" parent="." unique_id=1804377663]
+
+[node name="Lantern" parent="Lights" unique_id=224359750 instance=ExtResource("10_5jwdc")]
+position = Vector2(168, 176)
+collision_layer = 2048
+collision_mask = 2
+
+[node name="Lantern2" parent="Lights" unique_id=740839422 instance=ExtResource("10_5jwdc")]
+position = Vector2(664, 176)
+collision_layer = 2048
+collision_mask = 2
+
+[node name="LevelDoneArea" parent="." unique_id=1993655551 instance=ExtResource("11_oq6j0")]
+position = Vector2(776, 168)
+scale_factor = 0.3

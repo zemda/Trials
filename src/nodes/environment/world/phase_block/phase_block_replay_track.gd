@@ -27,10 +27,7 @@ func build_copy(copy_name: String) -> GhostVisualCopy.Result:
 	art.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	art.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	var variant: String = PhaseBlock.GROUP_KEYS[block.group]
-	if block.group == 1 and block.cells.y > block.cells.x:
-		variant += "_v"
-	art.texture = load(PhaseBlock.ART % ["solid", variant])
+	art.texture = block.look_texture(PhaseBlock.Look.SOLID)
 	res.root.add_child(art)
 	res.root.scale = block.global_transform.get_scale()
 	return res

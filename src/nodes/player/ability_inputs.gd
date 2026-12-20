@@ -4,6 +4,7 @@ extends RefCounted
 const DASH: StringName = &"dash"
 const SLAM: StringName = &"slam"
 const RECALL: StringName = &"recall"
+const WARD: StringName = &"ward"
 const DEADZONE: float = 0.5
 
 

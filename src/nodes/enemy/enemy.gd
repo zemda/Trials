@@ -79,6 +79,11 @@ func get_player() -> Player:
 	return _player if is_instance_valid(_player) else null
 
 
+## a shot turned back by a ward reached it
+func shot_down() -> void:
+	pass
+
+
 ## True while it shoots down from a ceiling with a fixed arc
 func is_hanging() -> bool:
 	return false

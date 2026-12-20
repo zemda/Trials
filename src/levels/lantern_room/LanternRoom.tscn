@@ -1,0 +1,142 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://levels/lantern_room/lanternroom.gd" id="1_ny0ct"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_v1moa"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_mi4ql"]
+[ext_resource type="Resource" path="res://levels/lantern_room/lantern_room_theme.tres" id="4_ym76o"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_1wqg2"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_jql75"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_n41es"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="8_em2yk"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="9_ngmyp"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/lantern/lantern.tscn" id="10_65m0r"]
+[ext_resource type="Script" path="res://nodes/environment/world/phase_block/phase_block.gd" id="11_3noak"]
+[ext_resource type="Script" path="res://nodes/environment/world/lumen_block/light_binding.gd" id="12_xdbio"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="13_5vgqe"]
+
+[node name="LanternRoom" type="Node2D" unique_id=682838140 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_ny0ct")
+camera_limit_right = 832.0
+camera_limit_top = 0.0
+camera_limit_bottom = 224.0
+level_name = "Lantern Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 424.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2027984815]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=4726003 instance=ExtResource("2_v1moa")]
+
+[node name="Background" parent="." unique_id=346418253 instance=ExtResource("3_mi4ql")]
+z_index = -5
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 1632.0
+offset_bottom = 824.0
+map_theme = ExtResource("4_ym76o")
+
+[node name="DebugUi" parent="." unique_id=1240345250 instance=ExtResource("5_1wqg2")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=2115162916]
+position = Vector2(24, 168)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=831911718 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("6_jql75")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=963385334]
+
+[node name="base" parent="Map" unique_id=1448934942 groups=["Wrappable"] instance=ExtResource("7_n41es")]
+tile_map_data = PackedByteArray("AAAzAA0AAQACAAIAAAAyAA0AAQABAAIAAAAxAA0AAQABAAIAAAAwAA0AAQABAAIAAAAvAA0AAQABAAIAAAAuAA0AAQABAAIAAAAtAA0AAQAGAAMAAAAsAA0AAQABAAMAAAArAA0AAQABAAMAAAAqAA0AAQABAAMAAAApAA0AAQABAAMAAAAoAA0AAQABAAMAAAAnAA0AAQABAAMAAAAmAA0AAQABAAMAAAAlAA0AAQABAAMAAAAkAA0AAQABAAMAAAAjAA0AAQABAAMAAAAiAA0AAQABAAMAAAAhAA0AAQABAAMAAAAgAA0AAQAFAAMAAAAfAA0AAQABAAIAAAAeAA0AAQABAAIAAAAdAA0AAQABAAIAAAAcAA0AAQABAAIAAAAbAA0AAQABAAIAAAAaAA0AAQABAAIAAAAZAA0AAQABAAIAAAAYAA0AAQABAAIAAAAXAA0AAQABAAIAAAAWAA0AAQAGAAMAAAAVAA0AAQABAAMAAAAUAA0AAQABAAMAAAATAA0AAQABAAMAAAASAA0AAQABAAMAAAARAA0AAQABAAMAAAAQAA0AAQABAAMAAAAPAA0AAQABAAMAAAAOAA0AAQABAAMAAAANAA0AAQABAAMAAAAMAA0AAQABAAMAAAALAA0AAQABAAMAAAAKAA0AAQABAAMAAAAJAA0AAQAFAAMAAAAIAA0AAQABAAIAAAAHAA0AAQABAAIAAAAGAA0AAQABAAIAAAAFAA0AAQABAAIAAAAEAA0AAQABAAIAAAADAA0AAQABAAIAAAACAA0AAQABAAIAAAABAA0AAQABAAIAAAAAAA0AAQAAAAIAAAAzAAwAAQACAAEAAAAyAAwAAQABAAEAAAAxAAwAAQABAAEAAAAwAAwAAQABAAEAAAAvAAwAAQABAAEAAAAuAAwAAQABAAEAAAAtAAwAAQAAAAEAAAAgAAwAAQACAAEAAAAfAAwAAQABAAEAAAAeAAwAAQABAAEAAAAdAAwAAQABAAEAAAAcAAwAAQABAAEAAAAbAAwAAQABAAEAAAAaAAwAAQABAAEAAAAZAAwAAQABAAEAAAAYAAwAAQABAAEAAAAXAAwAAQABAAEAAAAWAAwAAQAAAAEAAAAJAAwAAQACAAEAAAAIAAwAAQABAAEAAAAHAAwAAQABAAEAAAAGAAwAAQABAAEAAAAFAAwAAQABAAEAAAAEAAwAAQABAAEAAAADAAwAAQABAAEAAAACAAwAAQABAAEAAAABAAwAAQABAAEAAAAAAAwAAQAAAAEAAAAzAAsAAQAHAAIAAAAyAAsAAQABAAAAAAAxAAsAAQABAAAAAAAwAAsAAQABAAAAAAAvAAsAAQABAAAAAAAuAAsAAQABAAAAAAAtAAsAAQAAAAAAAAAgAAsAAQACAAAAAAAfAAsAAQABAAAAAAAeAAsAAQABAAAAAAAdAAsAAQABAAAAAAAcAAsAAQABAAAAAAAbAAsAAQABAAAAAAAaAAsAAQABAAAAAAAZAAsAAQABAAAAAAAYAAsAAQABAAAAAAAXAAsAAQABAAAAAAAWAAsAAQAAAAAAAAAJAAsAAQACAAAAAAAIAAsAAQABAAAAAAAHAAsAAQABAAAAAAAGAAsAAQABAAAAAAAFAAsAAQABAAAAAAAEAAsAAQABAAAAAAADAAsAAQABAAAAAAACAAsAAQABAAAAAAABAAsAAQABAAAAAAAAAAsAAQAEAAIAAAAzAAoAAQADAAEAAAAAAAoAAQADAAEAAAAzAAkAAQADAAEAAAAAAAkAAQADAAEAAAAzAAgAAQADAAEAAAAAAAgAAQADAAEAAAAzAAcAAQADAAEAAAAAAAcAAQADAAEAAAAzAAYAAQADAAEAAAAAAAYAAQADAAEAAAAzAAUAAQADAAEAAAAAAAUAAQADAAEAAAAzAAQAAQADAAEAAAAAAAQAAQADAAEAAAAzAAMAAQADAAEAAAAAAAMAAQADAAEAAAAzAAIAAQADAAEAAAAAAAIAAQADAAEAAAAzAAEAAQADAAEAAAAAAAEAAQADAAEAAAAzAAAAAQAHAAAAAAAyAAAAAQABAAMAAAAxAAAAAQABAAMAAAAwAAAAAQABAAMAAAAvAAAAAQABAAMAAAAuAAAAAQABAAMAAAAtAAAAAQABAAMAAAAsAAAAAQABAAMAAAArAAAAAQABAAMAAAAqAAAAAQABAAMAAAApAAAAAQABAAMAAAAoAAAAAQABAAMAAAAnAAAAAQABAAMAAAAmAAAAAQABAAMAAAAlAAAAAQABAAMAAAAkAAAAAQABAAMAAAAjAAAAAQABAAMAAAAiAAAAAQABAAMAAAAhAAAAAQABAAMAAAAgAAAAAQABAAMAAAAfAAAAAQABAAMAAAAeAAAAAQABAAMAAAAdAAAAAQABAAMAAAAcAAAAAQABAAMAAAAbAAAAAQABAAMAAAAaAAAAAQABAAMAAAAZAAAAAQABAAMAAAAYAAAAAQABAAMAAAAXAAAAAQABAAMAAAAWAAAAAQABAAMAAAAVAAAAAQABAAMAAAAUAAAAAQABAAMAAAATAAAAAQABAAMAAAASAAAAAQABAAMAAAARAAAAAQABAAMAAAAQAAAAAQABAAMAAAAPAAAAAQABAAMAAAAOAAAAAQABAAMAAAANAAAAAQABAAMAAAAMAAAAAQABAAMAAAALAAAAAQABAAMAAAAKAAAAAQABAAMAAAAJAAAAAQABAAMAAAAIAAAAAQABAAMAAAAHAAAAAQABAAMAAAAGAAAAAQABAAMAAAAFAAAAAQABAAMAAAAEAAAAAQABAAMAAAADAAAAAQABAAMAAAACAAAAAQABAAMAAAABAAAAAQABAAMAAAAAAAAAAQAEAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=1892305656]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=1250871199]
+
+[node name="SolidChains" type="Node" parent="." unique_id=1463533546]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=476918134]
+
+[node name="Ropes" type="Node" parent="." unique_id=2081294652]
+
+[node name="Enemies" type="Node" parent="." unique_id=179604009]
+
+[node name="Spikes" type="Node" parent="." unique_id=612222949]
+
+[node name="Spikes" parent="Spikes" unique_id=1459026762 instance=ExtResource("8_em2yk")]
+position = Vector2(176, 192)
+
+[node name="Spikes2" parent="Spikes" unique_id=1995698038 instance=ExtResource("8_em2yk")]
+position = Vector2(240, 192)
+
+[node name="Spikes3" parent="Spikes" unique_id=1888581713 instance=ExtResource("8_em2yk")]
+position = Vector2(304, 192)
+
+[node name="Spikes4" parent="Spikes" unique_id=449255359 instance=ExtResource("8_em2yk")]
+position = Vector2(544, 192)
+
+[node name="Spikes5" parent="Spikes" unique_id=1171543642 instance=ExtResource("8_em2yk")]
+position = Vector2(608, 192)
+
+[node name="Spikes6" parent="Spikes" unique_id=1427876041 instance=ExtResource("8_em2yk")]
+position = Vector2(672, 192)
+
+[node name="Checkpoints" type="Node" parent="." unique_id=821748744]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1239642529 instance=ExtResource("9_ngmyp")]
+position = Vector2(104, 156)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=1109934834 instance=ExtResource("9_ngmyp")]
+position = Vector2(440, 156)
+
+[node name="Teleports" type="Node" parent="." unique_id=924129333]
+
+[node name="Platforms" type="Node" parent="." unique_id=624201327]
+
+[node name="Blocks" type="Node" parent="." unique_id=1775476478]
+
+[node name="Springs" type="Node" parent="." unique_id=1785147460]
+
+[node name="Traps" type="Node" parent="." unique_id=2025915406]
+
+[node name="TideGates" type="Node" parent="." unique_id=866634543]
+
+[node name="Lights" type="Node" parent="." unique_id=154688531]
+
+[node name="Lantern" parent="Lights" unique_id=807433971 instance=ExtResource("10_65m0r")]
+position = Vector2(136, 176)
+collision_layer = 2048
+collision_mask = 2
+radius = 150.0
+
+[node name="Lantern2" parent="Lights" unique_id=463399474 instance=ExtResource("10_65m0r")]
+position = Vector2(728, 176)
+collision_layer = 2048
+collision_mask = 2
+burn_time = 3.0
+radius = 120.0
+
+[node name="PhaseBlocks" type="Node" parent="." unique_id=277468460]
+
+[node name="PhaseBlock" type="StaticBody2D" parent="PhaseBlocks" unique_id=1211212306]
+process_physics_priority = 1000
+position = Vector2(240, 184)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("11_3noak")
+binding_script = ExtResource("12_xdbio")
+cells = Vector2i(6, 1)
+
+[node name="PhaseBlock2" type="StaticBody2D" parent="PhaseBlocks" unique_id=80930191]
+process_physics_priority = 1000
+position = Vector2(664, 184)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("11_3noak")
+binding_script = ExtResource("12_xdbio")
+cells = Vector2i(7, 1)
+
+[node name="LevelDoneArea" parent="." unique_id=1645856122 instance=ExtResource("13_5vgqe")]
+position = Vector2(792, 168)
+scale_factor = 0.3

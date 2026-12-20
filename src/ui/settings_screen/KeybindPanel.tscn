@@ -9,14 +9,23 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_top = 8
 script = ExtResource("1_panel")
 
-[node name="Controls2" type="ScrollContainer" parent="."]
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="KeybindContainer" type="HBoxContainer" parent="Controls2"]
+[node name="Table" type="HBoxContainer" parent="Layout/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 alignment = 1
+
+[node name="Hint" type="Label" parent="Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Enter: rebind    Delete: clear    Esc: cancel"
+horizontal_alignment = 1

@@ -21,6 +21,9 @@
 [ext_resource type="Script" path="res://nodes/player/states/state_recall.gd" id="26_recall"]
 [ext_resource type="Script" path="res://nodes/player/recall/recall_trail.gd" id="27_trail"]
 [ext_resource type="Script" path="res://nodes/player/recall/recall_ghost.gd" id="28_ghost"]
+[ext_resource type="Script" path="res://nodes/player/ward/ward.gd" id="32_ward"]
+[ext_resource type="Script" path="res://nodes/player/ward/ward_view.gd" id="33_wardview"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/ward_ring.svg" id="34_ring"]
 [ext_resource type="Script" path="res://nodes/player/ability_visuals.gd" id="26_visuals"]
 [ext_resource type="Script" path="res://nodes/player/prop_pusher.gd" id="30_props"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/abilities/player_glide.svg" id="27_glide"]
@@ -138,6 +141,9 @@ size = Vector2(14, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rk5ob"]
 size = Vector2(14.5, 31.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ward"]
+radius = 26.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t62km"]
 
@@ -262,6 +268,24 @@ script = ExtResource("27_trail")
 
 [node name="RecallGhost" type="Node2D" parent="RecallTrail"]
 script = ExtResource("28_ghost")
+
+[node name="Ward" type="Node2D" parent="."]
+position = Vector2(0, -16)
+script = ExtResource("32_ward")
+
+[node name="Ring" type="Area2D" parent="Ward"]
+collision_layer = 0
+collision_mask = 136
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ward/Ring"]
+shape = SubResource("CircleShape2D_ward")
+
+[node name="View" type="Sprite2D" parent="Ward"]
+z_index = 2
+texture = ExtResource("34_ring")
+script = ExtResource("33_wardview")
 
 [node name="Rig" parent="." node_paths=PackedStringArray("player_sprite") instance=ExtResource("31_rig")]
 player_sprite = NodePath("../AnimatedSprite2D")

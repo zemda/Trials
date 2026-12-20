@@ -1,0 +1,19 @@
+; Test room for the moth swarm, not in the level catalog.
+name: Moth Room
+origin: 0,0
+background.map_theme: res://levels/moth_room/moth_room_theme.tres
+
+map:
+####################################################
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#                                                  #
+#S    C   l                   n          l      F #
+####################################################
+####################################################

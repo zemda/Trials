@@ -86,6 +86,15 @@ func apply(solid_group: int, instant: bool = false) -> void:
 		_want_ghost(instant)
 
 
+func set_skin(skin: Array[Texture2D]) -> void:
+	_skin = skin
+	_refresh()
+
+
+func look_texture(look: Look) -> Texture2D:
+	return _skin[look]
+
+
 func set_warn(on: bool) -> void:
 	if _warn == on:
 		return
