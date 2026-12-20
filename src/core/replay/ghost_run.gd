@@ -3,8 +3,10 @@ extends RefCounted
 
 const MAGIC: int = 0x31484754
 const VERSION_V1: int = 1
-const VERSION: int = 2
+const VERSION_V2: int = 2
+const VERSION: int = 3
 const SAMPLE_SIZE: int = 14
+const SAMPLE_SIZE_V3: int = 16
 const HEADER_SIZE: int = 15
 const GHOST_DIR: String = "user://ghosts"
 const FLAG_FLIP: int = 1
@@ -15,6 +17,7 @@ var times: PackedFloat32Array = PackedFloat32Array()
 var positions: PackedVector2Array = PackedVector2Array()
 var anim_ids: PackedByteArray = PackedByteArray()
 var flags: PackedByteArray = PackedByteArray()
+var rig_states: PackedInt32Array = PackedInt32Array()
 var anim_names: PackedStringArray = PackedStringArray()
 var world: WorldTrack = null
 
@@ -23,7 +26,11 @@ func sample_count() -> int:
 	return times.size()
 
 
-func add_sample(time: float, pos: Vector2, anim: String, flip_h: bool, visible: bool) -> void:
+func has_rig_data() -> bool:
+	return times.size() > 0 and rig_states.size() == times.size()
+
+
+func add_sample(time: float, pos: Vector2, anim: String, flip_h: bool, visible: bool, rig_state: int = -1) -> void:
 	var idx := anim_names.find(anim)
 	if idx == -1:
 		if anim_names.size() >= 255:
@@ -35,6 +42,8 @@ func add_sample(time: float, pos: Vector2, anim: String, flip_h: bool, visible: 
 	positions.append(pos)
 	anim_ids.append(idx)
 	flags.append((FLAG_FLIP if flip_h else 0) | (FLAG_VISIBLE if visible else 0))
+	if rig_state >= 0:
+		rig_states.append(rig_state & 0xFFFF)
 
 
 func anim_at(i: int) -> String:
@@ -49,11 +58,16 @@ func visible_at(i: int) -> bool:
 	return (flags[i] & FLAG_VISIBLE) != 0
 
 
+func rig_state_at(i: int) -> int:
+	return rig_states[i] if i < rig_states.size() else 0
+
+
 func to_bytes() -> PackedByteArray:
+	var write_v3 := has_rig_data()
 	var buf := StreamPeerBuffer.new()
 	buf.big_endian = false
 	buf.put_u32(MAGIC)
-	buf.put_u16(VERSION)
+	buf.put_u16(VERSION if write_v3 else VERSION_V2)
 	buf.put_float(level_time)
 	buf.put_u32(times.size())
 	buf.put_u8(anim_names.size())
@@ -67,6 +81,8 @@ func to_bytes() -> PackedByteArray:
 		buf.put_float(positions[i].y)
 		buf.put_u8(anim_ids[i])
 		buf.put_u8(flags[i])
+		if write_v3:
+			buf.put_u16(rig_states[i])
 	if world != null and not world.tracks.is_empty():
 		var world_bytes := world.to_bytes()
 		buf.put_u32(world_bytes.size())
@@ -85,7 +101,7 @@ static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 	if buf.get_u32() != MAGIC:
 		return null
 	var ver := buf.get_u16()
-	if ver != VERSION_V1 and ver != VERSION:
+	if ver != VERSION_V1 and ver != VERSION_V2 and ver != VERSION:
 		return null
 	var run := GhostRun.new()
 	run.level_time = buf.get_float()
@@ -99,8 +115,9 @@ static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 			return null
 		var chunk := buf.get_data(length)
 		run.anim_names.append((chunk[1] as PackedByteArray).get_string_from_utf8())
+	var sample_size := SAMPLE_SIZE_V3 if ver == VERSION else SAMPLE_SIZE
 	# compare as 64-bit so a huge bogus count cannot overflow the check
-	if bytes.size() - buf.get_position() < count * SAMPLE_SIZE:
+	if bytes.size() - buf.get_position() < count * sample_size:
 		return null
 	for i in count:
 		var t := buf.get_float()
@@ -112,7 +129,9 @@ static func from_bytes(bytes: PackedByteArray) -> GhostRun:
 		run.positions.append(Vector2(x, y))
 		run.anim_ids.append(anim_idx)
 		run.flags.append(fl)
-	if ver == VERSION:
+		if ver == VERSION:
+			run.rig_states.append(buf.get_u16())
+	if ver >= VERSION_V2:
 		if buf.get_position() + 4 > bytes.size():
 			return null
 		var world_len := buf.get_u32()

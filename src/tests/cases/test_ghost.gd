@@ -351,3 +351,59 @@ func test_ghost_world_follows_pulled_crate_and_stays_fast() -> void:
 	check(world_pb.copy_count() == 0 and world_pb.container() == null, "world copies not freed after ghost ended")
 	check(playback.get_node_or_null("GhostWorld") == null, "GhostWorld container still attached after ghost ended")
 	_reset_state()
+
+
+func test_v3_rig_ghost_round_trip_and_fallbacks() -> void:
+	_reset_state()
+	GameOptions.set_rig_enabled(true)
+	await load_level(LEVEL)
+	var origin := player().global_position
+	var run := GhostRun.new()
+	var dash_bits := 1 << RigStateCodec.SHIFT_ABILITY
+	for i in 60:
+		var bits := dash_bits if i >= 20 and i < 35 else RigStateCodec.BIT_FLOOR
+		run.add_sample(float(i) / 30.0, origin + Vector2(float(i) * 4.0, 0.0), "run", false, true, bits)
+	run.level_time = 2.0
+	var v3_bytes := run.to_bytes()
+	var loaded := GhostRun.from_bytes(v3_bytes)
+	if not check(loaded != null and loaded.has_rig_data(), "v3 ghost lost rig data on round trip"):
+		return
+	check(loaded.rig_state_at(25) == dash_bits, "v3 rig state mismatch")
+	check(GhostRun.from_bytes(v3_bytes.slice(0, v3_bytes.size() - 3)) == null, "truncated v3 ghost accepted")
+
+	var playback := GhostPlayback.new()
+	_manager().add_child(playback)
+	playback.setup(loaded, player())
+	check(playback.uses_rig(), "v3 ghost should drive a rig when rig_enabled is on")
+	check(not playback.get_node("BestRunGhost").visible, "canned ghost sprite should hide when rig is on")
+	playback.set_manual_time(0.9)
+	check(playback.rig().get_node("Modes").current_state.state_name == &"DASH", "ghost rig follows recorded ability")
+	playback.queue_free()
+
+	var leg := GuideLeg.new()
+	leg.ghost = v3_bytes
+	for i in loaded.sample_count():
+		leg.lines.append(PackedVector2Array())
+	var guide_pb := GuidePlayback.new()
+	_manager().add_child(guide_pb)
+	guide_pb.play(leg, player())
+	check((guide_pb.figure() as GhostPlayback).uses_rig(), "v3 guide playback uses the rig")
+	guide_pb.queue_free()
+
+	var v2_run := _make_run(30, 1.0)
+	var v2_loaded := GhostRun.from_bytes(v2_run.to_bytes())
+	check(v2_loaded != null and not v2_loaded.has_rig_data(), "v2 ghost unexpectedly has rig data")
+	var v2_pb := GhostPlayback.new()
+	_manager().add_child(v2_pb)
+	v2_pb.setup(v2_loaded, player())
+	check(not v2_pb.uses_rig() and v2_pb.get_node("BestRunGhost").visible, "v2 ghost did not fall back to canned frames")
+	v2_pb.queue_free()
+
+	GameOptions.set_rig_enabled(false)
+	var off_pb := GhostPlayback.new()
+	_manager().add_child(off_pb)
+	off_pb.setup(loaded, player())
+	check(not off_pb.uses_rig() and off_pb.get_node("BestRunGhost").visible, "v3 ghost used rig while rig_enabled is off")
+	off_pb.queue_free()
+	GameOptions.set_rig_enabled(true)
+	_reset_state()

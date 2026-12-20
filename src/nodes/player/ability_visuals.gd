@@ -17,6 +17,7 @@ const SHOCKWAVE_FADE := 0.25
 
 var _player: Player
 var _sprite: AnimatedSprite2D
+var _rig: PlayerRig
 var _base_scale := Vector2.ONE
 var _trail := Sprite2D.new()
 var _streak := Sprite2D.new()
@@ -24,8 +25,10 @@ var _dash_ticks := 0
 
 
 func _ready() -> void:
+	process_physics_priority = PlayerRig.AFTER_PLAYER + 1
 	_player = get_parent()
 	_sprite = _player.get_node("AnimatedSprite2D")
+	_rig = _player.get_node_or_null("Rig") as PlayerRig
 	_base_scale = _sprite.scale
 	for overlay: Sprite2D in [_trail, _streak]:
 		overlay.visible = false
@@ -75,6 +78,18 @@ func bounce(feet: Vector2) -> void:
 
 
 func _afterimage() -> void:
+	if _rig != null and GameOptions.rig_enabled() and _rig.body != null:
+		var snap := RigSnapshot.new()
+		snap.z_index = 0
+		snap.z_as_relative = false
+		snap.self_modulate = AFTERIMAGE_TINT
+		snap.add_to_group("debris")
+		get_tree().current_scene.add_child(snap)
+		snap.set_pose(_rig.body.pose)
+		var tween := snap.create_tween()
+		tween.tween_property(snap, "self_modulate:a", 0.0, AFTERIMAGE_FADE)
+		tween.tween_callback(snap.queue_free)
+		return
 	var ghost := _spawn_sprite(_sprite.sprite_frames.get_frame_texture(_sprite.animation, _sprite.frame), _sprite.global_position)
 	ghost.flip_h = _sprite.flip_h
 	ghost.scale = _sprite.scale

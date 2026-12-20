@@ -28,18 +28,34 @@ objects:
 var _roped := 0
 var _hooked := 0
 var _echo_lines := 0
+var _echo_rig_modes := {}
 
 
 func test_echo_is_where_the_player_was_delay_ticks_ago() -> void:
+	GameOptions.set_rig_enabled(true)
+	_echo_rig_modes.clear()
 	await open(MAP, "replay_exact")
 	await _scripted_run()
 	check(_roped > 10, "the run swung on the rope (%d ticks)" % _roped)
 	check(_hooked > 10, "the run hung on the hook (%d ticks)" % _hooked)
 	check(_echo_lines > 20, "the echo drew the rope and hook lines it replayed (%d ticks)" % _echo_lines)
+	check(_echo_rig_modes.has(&"ROPE"), "the echo rig entered ROPE mode")
+	check(_echo_rig_modes.has(&"HANG"), "the echo rig entered HANG mode")
 	check(compared > 300, "the echo was compared on enough ticks (%d)" % compared)
 	check_near(worst_error, 0.0, 0.001, "largest distance between the echo and the player delay ticks before, px")
 	metric("compared_ticks", compared)
 	metric("largest_error_px", worst_error)
+
+
+func test_echo_falls_back_when_rig_disabled() -> void:
+	GameOptions.set_rig_enabled(false)
+	await open(MAP, "replay_rig_off")
+	await hold([&"move_right"], 90)
+	check(not echoes().is_empty(), "an echo woke up with rig off")
+	for echo in echoes():
+		check(echo.rig() == null, "echo has no rig when rig_enabled is off")
+		check(echo.get_node("View/Sprite").visible, "echo sprite stays visible when rig_enabled is off")
+	GameOptions.set_rig_enabled(true)
 
 
 func test_nothing_is_recorded_without_a_shrine() -> void:
@@ -116,6 +132,8 @@ func _scripted_run() -> void:
 		for echo in echoes():
 			if echo.get_node("Line").visible:
 				_echo_lines += 1
+			if echo.rig() != null:
+				_echo_rig_modes[echo.rig().get_node("Modes").current_state.state_name] = true
 	var counting := func(done: Callable) -> Callable:
 		return func() -> bool:
 			count.call()

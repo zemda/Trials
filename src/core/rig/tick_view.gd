@@ -3,6 +3,8 @@ extends Node2D
 ## A pose needs copy_from(other) and blend(a, b, t), the painter is called as paint(canvas, pose).
 
 var painter: Callable
+var manual_fraction := -1.0
+var own_space := true
 
 var _previous: RefCounted
 var _current: RefCounted
@@ -12,10 +14,11 @@ var _captured := false
 
 
 func _ready() -> void:
-	top_level = true
+	if own_space:
+		top_level = true
+		global_transform = Transform2D.IDENTITY
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	global_transform = Transform2D.IDENTITY
 
 
 func setup(pose_script: GDScript, paint: Callable) -> void:
@@ -48,7 +51,9 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if not _captured:
 		return
-	var fraction := Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0
+	var fraction := manual_fraction
+	if fraction < 0.0:
+		fraction = Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0
 	_shown.blend(_previous, _current, fraction)
 	painter.call(self, _shown)
 	_draw_over(_shown)

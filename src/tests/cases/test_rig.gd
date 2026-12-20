@@ -61,3 +61,49 @@ func test_feet_follow_a_slope() -> void:
 	check(player().global_position.x > 200.0, "the player climbed the ramp")
 	check(worst < FOOT_TOLERANCE, "feet stay on the slope, off by up to %.1f px" % worst)
 	await clear()
+
+
+func test_dash_afterimages_use_rig_snapshots_when_enabled() -> void:
+	GameOptions.set_rig_enabled(true)
+	await arena(DASH)
+	press("move_right")
+	await tap(AbilityInputs.DASH)
+	await ticks_until(func() -> bool: return state() == &"DASH", 5)
+	await physics_frames(4)
+	release("move_right")
+	var snaps := get_tree().get_nodes_in_group("debris").filter(func(n: Node) -> bool: return n is RigSnapshot)
+	check(not snaps.is_empty(), "dash spawns rig snapshots when rig is enabled")
+	if not snaps.is_empty():
+		var snap := snaps[0] as RigSnapshot
+		check(snap.pose.facing == 1.0, "snapshot keeps facing")
+		check(snap.self_modulate.a <= AbilityVisuals.AFTERIMAGE_TINT.a, "snapshot is tinted translucent")
+	await clear()
+
+	GameOptions.set_rig_enabled(false)
+	await arena(DASH)
+	press("move_right")
+	await tap(AbilityInputs.DASH)
+	await ticks_until(func() -> bool: return state() == &"DASH", 5)
+	await physics_frames(4)
+	release("move_right")
+	var off_snaps := get_tree().get_nodes_in_group("debris").filter(func(n: Node) -> bool: return n is RigSnapshot)
+	var sprites := get_tree().get_nodes_in_group("debris").filter(func(n: Node) -> bool: return n is Sprite2D)
+	check(off_snaps.is_empty(), "dash spawns no rig snapshots when rig is off")
+	check(not sprites.is_empty(), "dash falls back to sprite afterimages when rig is off")
+	GameOptions.set_rig_enabled(true)
+	await clear()
+
+
+func test_feet_stay_below_torso_on_fast_landing() -> void:
+	var Painter := preload("res://nodes/player/rig/rig_painter.gd")
+	var Pose := preload("res://nodes/player/rig/rig_pose.gd")
+	var pose := Pose.new()
+	pose.facing = 1.0
+	pose.points[Pose.GRID] = Vector2.ZERO
+	pose.points[Pose.TORSO] = Vector2(-4.5, -6.5) * Pose.PIXEL
+	pose.points[Pose.FOOT_NEAR] = Vector2(1.5, -3.5) * Pose.PIXEL
+	pose.points[Pose.FOOT_FAR] = Vector2(-1.5, -0.5) * Pose.PIXEL
+	var torso: Vector2i = Painter._cell(pose, Vector2.ZERO, pose.points[Pose.TORSO])
+	var feet: Array[Vector2i] = Painter._feet(pose, Vector2.ZERO, torso)
+	for i in 2:
+		check(feet[i].y >= torso.y + Painter.TORSO_SIZE.y, "foot %d (%s) stays clear of torso (%s)" % [i, feet[i], torso])

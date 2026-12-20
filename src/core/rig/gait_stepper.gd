@@ -213,7 +213,7 @@ func _foothold(x: float, hip: Vector2) -> Probe.Contact:
 		var at := x + toward * EDGE_STEP * n
 		if n > 0 and (at - hip.x) * toward > 0.0:
 			at = hip.x
-		var hit := probe.cast(Vector2(at, hip.y - 2.0), Vector2(at, hip.y + settings.probe_depth))
+		var hit := probe.cast(Vector2(at, hip.y - 6.0), Vector2(at, hip.y + settings.probe_depth))
 		if hit != null and hit.normal.y < -0.5 and hit.point.distance_to(hip) <= settings.leg_length():
 			return hit
 		if at == hip.x:

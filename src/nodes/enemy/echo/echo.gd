@@ -3,6 +3,7 @@ extends AnimatableBody2D
 
 enum State { HIDDEN, FORMING, LIVE, DISSOLVING, GONE }
 
+const EchoRigView := preload("res://nodes/enemy/echo/echo_rig_view.gd")
 const BODY_LAYER := 8
 const TRAIL := 3
 const TRAIL_STEP := 4
@@ -38,6 +39,7 @@ var _shown_ticks := PackedInt32Array()
 var _held := false
 var _sprite_offset := Vector2.ZERO
 var _sprite_scale := Vector2.ONE
+var _rig_view: EchoRigView
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _view: Node2D = $View
@@ -57,6 +59,15 @@ func _ready() -> void:
 	collision_layer = 0
 	_view.visible = false
 	_line.visible = false
+	if GameOptions.rig_enabled():
+		_sprite.visible = false
+		_rig_view = EchoRigView.new()
+		add_child(_rig_view)
+		_rig_view.setup(_shown_ticks.size())
+
+
+func rig() -> PlayerRig:
+	return _rig_view.rig if _rig_view != null else null
 
 
 func setup(owner_shrine: EchoShrine, index: int, start: int, appear: int, frames: SpriteFrames) -> void:
@@ -89,6 +100,8 @@ func step(clock: int, tape: EchoTape) -> void:
 	if _held:
 		_held = false
 		_sprite.self_modulate = Color.WHITE
+		if _rig_view != null:
+			_rig_view.clear_held()
 	var target := maxi(clock - delay_ticks, start_tick)
 	var ending := shrine.end_tick >= 0 and target >= shrine.end_tick
 	if ending:
@@ -129,6 +142,8 @@ func hold() -> void:
 		return
 	_held = true
 	_sprite.self_modulate = HELD_TINT
+	if _rig_view != null:
+		_rig_view.set_held(HELD_TINT)
 	_trail.queue_redraw()
 
 
@@ -137,31 +152,39 @@ func vanish() -> void:
 	collision_layer = 0
 	_view.visible = false
 	_line.visible = false
+	if _rig_view != null:
+		_rig_view.hide_all()
 	_trail.queue_redraw()
 
 
 func _apply_pose(tape: EchoTape, target: int) -> void:
+	_view.visible = state != State.HIDDEN and tape.shown_at(target)
+	_line_points = tape.line_at(target)
+	_line.visible = _view.visible and _line_points.size() >= 2 and state != State.DISSOLVING
+	var flash := 0.0
+	var dissolve := 0.0
+	var alpha := 1.0
+	if state == State.FORMING:
+		var progress := float(_clock - appear_tick) / maxi(deadly_tick - appear_tick, 1)
+		flash = 1.0 - progress
+		alpha = 0.5 + 0.5 * progress
+	elif state == State.DISSOLVING:
+		_dissolving = float(_clock - _dissolve_from) / DISSOLVE_TICKS
+		dissolve = _dissolving
+		alpha = 1.0 - maxf(_dissolving - 0.5, 0.0) * 2.0
+	if _rig_view != null:
+		_rig_view.apply(self, tape, target, _clock, _first_clock, _shown_ticks, _to,
+				_view.visible, _cut, _held, _line_points, flash, dissolve, alpha)
+		return
 	var anim := tape.anim_at(target)
 	if _frames != null and _frames.has_animation(anim):
 		var frame := mini(tape.frame_at(target), _frames.get_frame_count(anim) - 1)
 		_sprite.texture = _frames.get_frame_texture(anim, frame)
 	_sprite.flip_h = tape.flip_at(target)
-	_view.visible = state != State.HIDDEN and tape.shown_at(target)
-	_line_points = tape.line_at(target)
-	_line.visible = _view.visible and _line_points.size() >= 2 and state != State.DISSOLVING
 	var look := _sprite.material as ShaderMaterial
-	if state == State.FORMING:
-		var progress := float(_clock - appear_tick) / maxi(deadly_tick - appear_tick, 1)
-		look.set_shader_parameter("flash", 1.0 - progress)
-		_sprite.modulate.a = 0.5 + 0.5 * progress
-	elif state == State.DISSOLVING:
-		_dissolving = float(_clock - _dissolve_from) / DISSOLVE_TICKS
-		look.set_shader_parameter("flash", 0.0)
-		look.set_shader_parameter("dissolve", _dissolving)
-		_sprite.modulate.a = 1.0 - maxf(_dissolving - 0.5, 0.0) * 2.0
-	else:
-		look.set_shader_parameter("flash", 0.0)
-		_sprite.modulate.a = 1.0
+	look.set_shader_parameter("flash", flash)
+	look.set_shader_parameter("dissolve", dissolve)
+	_sprite.modulate.a = alpha
 	_trail.queue_redraw()
 
 
@@ -177,7 +200,10 @@ func _process(_delta: float) -> void:
 		shake.x = FORM_SHAKE * (1.0 if _clock % 4 < 2 else -1.0)
 	elif state == State.DISSOLVING:
 		shake.y = -DISSOLVE_RISE * _dissolving
-	_view.global_position = shown + shake
+	if _rig_view != null:
+		_rig_view.present(shake, fraction)
+	else:
+		_view.global_position = shown + shake
 	if _line.visible:
 		if shown.is_equal_approx(_to):
 			_line.points = _line_points
@@ -188,7 +214,7 @@ func _process(_delta: float) -> void:
 
 
 func _draw_trail() -> void:
-	if _tape == null or state != State.LIVE or _frames == null or _held:
+	if _rig_view != null or _tape == null or state != State.LIVE or _frames == null or _held:
 		return
 	for j in TRAIL:
 		var then := _clock - TRAIL_STEP * (j + 1)

@@ -34,15 +34,19 @@ var _hold_line := HoldLine.new()
 
 func _ready() -> void:
 	_player = get_parent() as Player
-	if not GameOptions.rig_enabled():
+	if _player != null and not GameOptions.rig_enabled():
 		_switch_off()
 		return
-	process_physics_priority = AFTER_PLAYER
 	probe = Probe.new(get_world_2d())
-	sense = Sense.new(_player)
 	body = Body.new(gait, probe)
-	_player.get_node("AnimatedSprite2D").self_modulate.a = 0.0
-	_restart()
+	if _player != null:
+		process_physics_priority = AFTER_PLAYER
+		sense = Sense.new(_player)
+		_player.get_node("AnimatedSprite2D").self_modulate.a = 0.0
+		_restart()
+	else:
+		set_physics_process(false)
+		body.reset(global_position, body.facing)
 	_modes.set_host(self)
 
 
@@ -52,12 +56,16 @@ func _switch_off() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION and is_physics_processing():
+	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION and _player != null and is_physics_processing():
 		_restart()
 
 
 func _physics_process(delta: float) -> void:
 	sense.read(input, delta)
+	step(delta)
+
+
+func step(delta: float) -> void:
 	intent.clear(body.facing, input.aim)
 	_modes.tick(delta)
 	_throw.apply(intent, input, body)
@@ -66,6 +74,24 @@ func _physics_process(delta: float) -> void:
 	view.capture(body.pose)
 	if view.debug:
 		view.marks = _marks()
+
+
+func reset_pose(at: Vector2, facing_now := 1.0) -> void:
+	input.position = at
+	input.velocity = Vector2.ZERO
+	input.acceleration = Vector2.ZERO
+	body.reset(at, facing_now)
+	view.restart()
+
+
+func attach_view_to(group: CanvasGroup) -> void:
+	view.own_space = false
+	view.top_level = false
+	view.z_index = 0
+	view.z_as_relative = true
+	if view.get_parent() != group:
+		view.reparent(group, false)
+	view.transform = Transform2D.IDENTITY
 
 
 ## The mode the body asks for, first match wins. A new ability adds its line and its mode.
@@ -86,6 +112,8 @@ func wanted_mode() -> StringName:
 
 
 func spawn_limp_body() -> void:
+	if _player == null:
+		return
 	var limp := LimpBody.new()
 	limp.start(body.pose, input.death_push)
 	get_tree().current_scene.add_child(limp)

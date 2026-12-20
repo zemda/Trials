@@ -65,11 +65,11 @@ func _read_rope(into: MotionInput) -> void:
 	for node in _player.get_tree().get_nodes_in_group(Rope.GROUP):
 		var rope := node as Rope
 		if rope != null and rope.is_held():
-			into.rope_up = _up_along(rope, into.rope_grip)
+			into.rope_up = up_along_rope(rope, into.rope_grip)
 			return
 
 
-func _up_along(rope: Rope, grip: Vector2) -> Vector2:
+static func up_along_rope(rope: Rope, grip: Vector2) -> Vector2:
 	var corners := rope.bend_points()
 	if not corners.is_empty():
 		return (corners[corners.size() - 1] - grip).normalized()

@@ -17,6 +17,7 @@ var _positions := PackedVector2Array()
 var _anims := PackedByteArray()
 var _frames := PackedByteArray()
 var _flags := PackedByteArray()
+var _rig_states := PackedInt32Array()
 var _line_sizes := PackedByteArray()
 var _lines := PackedVector2Array()
 
@@ -27,6 +28,7 @@ func _init(ticks: int) -> void:
 	_anims.resize(size)
 	_frames.resize(size)
 	_flags.resize(size)
+	_rig_states.resize(size)
 	_line_sizes.resize(size)
 	_lines.resize(size * MAX_LINE)
 
@@ -45,7 +47,7 @@ func oldest() -> int:
 	return maxi(first_tick, last_tick - size + 1)
 
 
-func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown: bool, line: PackedVector2Array) -> void:
+func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown: bool, line: PackedVector2Array, rig_state: int = 0) -> void:
 	var follows := last_tick >= 0 and tick == last_tick + 1
 	var flags := (FLAG_FLIP if flip else 0) | (FLAG_SHOWN if shown else 0)
 	if follows and _positions[last_tick % size].distance_to(pos) > JUMP:
@@ -60,6 +62,7 @@ func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown
 	_anims[i] = _anim_index(anim)
 	_frames[i] = clampi(frame, 0, 255)
 	_flags[i] = flags
+	_rig_states[i] = rig_state & 0xFFFF
 	var count := mini(line.size(), MAX_LINE)
 	_line_sizes[i] = count
 	for k in count:
@@ -91,6 +94,10 @@ func cut_at(tick: int) -> bool:
 	return (_flags[tick % size] & FLAG_CUT) != 0
 
 
+func rig_state_at(tick: int) -> int:
+	return _rig_states[tick % size]
+
+
 func line_at(tick: int) -> PackedVector2Array:
 	var i := tick % size
 	var count: int = _line_sizes[i]
@@ -111,6 +118,7 @@ func grown(ticks: int) -> EchoTape:
 		bigger._anims[j] = _anims[i]
 		bigger._frames[j] = _frames[i]
 		bigger._flags[j] = _flags[i]
+		bigger._rig_states[j] = _rig_states[i]
 		bigger._line_sizes[j] = _line_sizes[i]
 		for k in MAX_LINE:
 			bigger._lines[j * MAX_LINE + k] = _lines[i * MAX_LINE + k]

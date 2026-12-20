@@ -2,6 +2,7 @@ extends Node
 ## Plays one scripted take of the demo level and quits, so a movie run is repeatable.
 
 const LEVEL := "res://tests/fixtures/rig_demo.tscn"
+const SHRINE_SCENE := preload("res://nodes/enemy/echo/EchoShrine.tscn")
 const Takes := preload("res://tests/tools/rig/takes.gd")
 const CURSOR := preload("res://assets/cursor/4.png")
 const SETTLE_FRAMES := 30
@@ -24,6 +25,8 @@ var _aim := Vector2.ZERO
 var _aim_target := Vector2.ZERO
 var _stamp: Label
 var _shots := {}
+var _ghost: GhostPlayback
+var _ghost_lead := 0.18
 
 
 func _ready() -> void:
@@ -35,7 +38,7 @@ func _ready() -> void:
 	GameOptions.set_rig_enabled(options.get("rig", "off") == "on")
 	_take = Takes.ALL[options.get("take", "ground")]
 	_events = _take.events
-	GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(LEVEL)))
+	GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(_take.get("level", LEVEL))))
 	await SceneChanger.scene_loaded
 	_level = get_tree().current_scene
 	for hud in ["Timer", "DebugUi"]:
@@ -58,10 +61,47 @@ func _ready() -> void:
 	rig.view.debug = options.get("debug", "off") == "on"
 	rig.view.world_grid = options.get("grid", "body") == "world"
 	_parse_shots()
+	if _take.get("replay", false):
+		await _setup_replay(player)
 	_add_camera()
 	await _frames(SETTLE_FRAMES)
 	_start_tick = Engine.get_physics_frames()
 	print("TAKE_START_FRAME %d" % Engine.get_frames_drawn())
+
+
+func _setup_replay(player: Player) -> void:
+	var rec := GhostRecorder.new()
+	rec.setup(player)
+	var start_tick := Engine.get_physics_frames()
+	var idx := 0
+	var next_sample := 0.0
+	for i in int(_take.ticks):
+		var tick := Engine.get_physics_frames() - start_tick
+		while idx < _events.size() and _events[idx][0] <= tick:
+			_apply(_events[idx])
+			idx += 1
+		await get_tree().physics_frame
+		var t := float(Engine.get_physics_frames() - start_tick) / float(Engine.physics_ticks_per_second)
+		if t >= next_sample:
+			rec.sample(t)
+			next_sample += 1.0 / GhostRecorder.SAMPLE_RATE
+	for action in [&"move_right", &"move_left", &"move_up", &"dash"]:
+		Input.action_release(action)
+	var recorded := rec.finish(float(_take.ticks) / float(Engine.physics_ticks_per_second))
+	rec.free()
+	player.teleport(_take.start)
+	player.velocity = Vector2.ZERO
+	await _frames(4)
+	_ghost = GhostPlayback.new()
+	_level.add_child(_ghost)
+	_ghost.setup(GhostRun.from_bytes(recorded.to_bytes()), player)
+	_ghost.set_manual_time(_ghost_lead)
+	var shrine := SHRINE_SCENE.instantiate() as EchoShrine
+	shrine.position = _take.start + Vector2(20.0, 0.0)
+	shrine.delay = 0.25
+	shrine.grace = 0.12
+	_level.add_child(shrine)
+	await _frames(4)
 
 
 func _process(_delta: float) -> void:
@@ -85,6 +125,8 @@ func _physics_process(_delta: float) -> void:
 	if _camera != null:
 		_camera.global_position = _follow_point()
 	var tick := Engine.get_physics_frames() - _start_tick
+	if _ghost != null:
+		_ghost.set_manual_time(_ghost_lead + float(tick) / float(Engine.physics_ticks_per_second))
 	if _stamp != null:
 		_stamp.text = str(tick)
 	if options.has("log") and tick % int(options.get("log", "10")) == 0:
@@ -182,7 +224,12 @@ func _save_shot(tick: int) -> void:
 	var canvas := get_viewport().get_canvas_transform()
 	var to_image := image.get_size().x / get_viewport().get_visible_rect().size.x
 	var at: Vector2 = canvas * (GameManager.get_player().global_position + SHOT_CENTRE) * to_image
-	var size := Vector2i((SHOT_WORLD * canvas.get_scale().x * to_image).round())
+	var world_size := SHOT_WORLD
+	if options.has("crop"):
+		var parts := (options.get("crop") as String).split_floats(",")
+		world_size = Vector2(parts[0], parts[1])
+	var zoom := int(options.get("shot_zoom", str(SHOT_ZOOM)))
+	var size := Vector2i((world_size * canvas.get_scale().x * to_image).round())
 	var shot := image.get_region(Rect2i(Vector2i(at) - size / 2, size))
-	shot.resize(int(SHOT_WORLD.x) * SHOT_ZOOM, int(SHOT_WORLD.y) * SHOT_ZOOM, Image.INTERPOLATE_NEAREST)
+	shot.resize(int(world_size.x) * zoom, int(world_size.y) * zoom, Image.INTERPOLATE_NEAREST)
 	shot.save_png("%s/%s_%03d.png" % [options.get("out", "/tmp"), options.get("take", "ground"), tick])

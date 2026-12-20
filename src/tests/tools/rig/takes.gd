@@ -68,4 +68,20 @@ const ABILITIES := {
 	],
 }
 
-const ALL := {"ground": GROUND, "tools": TOOLS, "abilities": ABILITIES}
+const REPLAY := {
+	"level": "res://levels/level05/Level05.tscn",
+	"start": Vector2(72, -200),
+	"abilities": "dash",
+	"replay": true,
+	"ticks": 85,
+	"events": [
+		[0, "press", &"move_right"],
+		[16, "press", &"move_up"],
+		[24, "release", &"move_up"],
+		[50, "press", &"dash"],
+		[52, "release", &"dash"],
+		[62, "release", &"move_right"],
+	],
+}
+
+const ALL := {"ground": GROUND, "tools": TOOLS, "abilities": ABILITIES, "replay": REPLAY}

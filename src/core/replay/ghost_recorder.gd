@@ -50,7 +50,7 @@ func sample(t: float) -> void:
 	var anim := _sprite.animation as String if _sprite else ""
 	var flip := _sprite.flip_h if _sprite else false
 	var shown := _player.visible and not _player.is_dead
-	run.add_sample(t, _player.global_position, anim, flip, shown)
+	run.add_sample(t, _player.global_position, anim, flip, shown, RigStateCodec.pack_player(_player))
 	if _world_recorder != null:
 		_world_recorder.sample()
 
