@@ -31,6 +31,7 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	MapKit.dress($Sprite2D, MapKit.CRACKED_BLOCK)
 	var shape := CollisionShape2D.new()
 	var rectangle := RectangleShape2D.new()
 	rectangle.size = Vector2(SIZE, SIZE)

@@ -83,7 +83,7 @@ func _ready() -> void:
 	add_child(_collision)
 	_body.centered = false
 	_body.region_enabled = true
-	_body.texture = BRIDGE_TILE if extends_when_on else GATE_TILE
+	_body.texture = MapKit.texture(self, MapKit.BRIDGE_TILE, BRIDGE_TILE) if extends_when_on else MapKit.texture(self, MapKit.GATE_TILE, GATE_TILE)
 	_body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_body)
@@ -257,7 +257,7 @@ func _add_housing() -> void:
 	var offset: Vector2 = HOUSING_OFFSETS[direction]
 	for i in maxi(1, width):
 		var sprite := Sprite2D.new()
-		sprite.texture = HOUSING
+		sprite.texture = MapKit.texture(self, MapKit.GATE_HOUSING, HOUSING)
 		sprite.rotation = [0.0, -PI / 2.0, PI, PI / 2.0][direction]
 		var a := i * 16 + 8.0
 		sprite.position = offset + (Vector2(a, 0) if direction % 2 == 0 else Vector2(0, a))

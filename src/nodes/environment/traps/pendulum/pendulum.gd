@@ -20,12 +20,14 @@ const TRAIL_COLOR: Color = Color(0.62, 0.42, 1.0)
 
 var _ball: Node2D
 var _sprite: Sprite2D
+var _anchor: Texture2D
 var _shape := CircleShape2D.new()
 var _last_step_frame: int = -100
 var _previous_tip: Vector2 = Vector2.ZERO
 
 
 func _setup() -> void:
+	_anchor = MapKit.texture(self, MapKit.RAIL_CAP, ANCHOR_TEXTURE)
 	_ball = $Ball
 	_sprite = $Ball/Sprite2D
 	_shape.radius = ball_radius * HIT_RATIO
@@ -98,7 +100,7 @@ func _draw() -> void:
 	_draw_trail(tip)
 	_draw_chain(tip)
 	draw_set_transform(Vector2.ZERO)
-	draw_texture(ANCHOR_TEXTURE, -ANCHOR_TEXTURE.get_size() / 2.0)
+	draw_texture(_anchor, -_anchor.get_size() / 2.0)
 
 
 func _draw_arc_guide() -> void:

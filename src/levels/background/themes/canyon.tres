@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cv6j56jwv63ec" path="res://assets/sprites/background/canyon/far.svg" id="4_far"]
 [ext_resource type="Texture2D" uid="uid://d1iqevt3w3ran" path="res://assets/sprites/background/canyon/mid.svg" id="5_mid"]
 [ext_resource type="Texture2D" uid="uid://cy2hikh3plo6x" path="res://assets/sprites/background/canyon/near.svg" id="6_near"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/canyon/kit.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_birds"]
 script = ExtResource("2_layer")
@@ -34,6 +35,7 @@ offset = Vector2(0, 20)
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.035, 0.022, 0.02, 1),

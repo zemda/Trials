@@ -53,7 +53,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	var housing := Sprite2D.new()
-	housing.texture = HOUSING
+	housing.texture = MapKit.texture(self, MapKit.PLATE_HOUSING, HOUSING)
 	housing.centered = false
 	housing.position = Vector2(-8, 0)
 	housing.z_index = 1

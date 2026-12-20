@@ -9,13 +9,19 @@ const KITTED := {
 	"res://levels/level06/Level06.tscn": "storm",
 	"res://levels/level07/Level07.tscn": "foundry",
 	"res://levels/level08/Level08.tscn": "sky_dawn",
+	"res://levels/level09/Level09.tscn": "crystal_grotto",
+	"res://levels/level10/Level10.tscn": "canyon",
+	"res://levels/level11/Level11.tscn": "ice_cavern",
+	"res://levels/level12/Level12.tscn": "summit",
 }
-const CLASSIC := "res://levels/level09/Level09.tscn"
+const OBJECTS := "res://levels/level11/Level11.tscn"
 const Background := preload("res://levels/background/background.gd")
 
 
-func _level(path: String) -> Node:
+func _level(path: String, scenery := -1) -> Node:
 	var level := (load(path) as PackedScene).instantiate()
+	if scenery >= 0:
+		level.get_node("Background").scenery = scenery
 	get_tree().root.add_child(level)
 	await physics_frames(4)
 	return level
@@ -23,6 +29,10 @@ func _level(path: String) -> Node:
 
 func _is_kit_art(texture: Texture2D, theme: String) -> bool:
 	return texture.resource_path.begins_with("res://assets/sprites/kits/%s/" % theme)
+
+
+func _wears_kit(object: Node, theme: String) -> bool:
+	return object.find_children("*", "", true, false).any(func(node: Node) -> bool: return node.get("texture") is Texture2D and _is_kit_art(node.texture, theme))
 
 
 func _free(level: Node) -> void:
@@ -45,13 +55,28 @@ func test_kitted_levels_wear_their_kit() -> void:
 
 
 func test_unkitted_level_keeps_classic_art() -> void:
-	var level := await _level(CLASSIC)
+	var level := await _level(OBJECTS, Background.Scenery.CAVE)
 	check(MapKit.of(level) == null, "no kit for the level's backdrop")
 	for flag: CheckpointFlag in level.find_children("*", "CheckpointFlag", true, false):
 		check(flag.material is ShaderMaterial, "checkpoint keeps its shader flag")
 	for point: HookPoint in level.find_children("*", "Area2D", true, false).filter(func(node: Node) -> bool: return node is HookPoint):
 		check(not _is_kit_art(point.get_node("Art/Rail").texture, "moonlit"), "hook point keeps classic art")
 		check(not point.find_children("*", "", true, false).any(func(node: Node) -> bool: return node is KitPlate), "no back plates")
+	for object: Node in _objects(level):
+		check(not _wears_kit(object, "ice_cavern"), "%s keeps classic art" % object.name)
+	await _free(level)
+
+
+func _objects(level: Node) -> Array[Node]:
+	return level.find_children("*", "", true, true).filter(func(node: Node) -> bool: return node is Spring or node is CrackedBlock or node is SwitchBarrier or node is SwitchPlate or node is Crusher)
+
+
+func test_simple_objects_wear_the_kit() -> void:
+	var level := await _level(OBJECTS)
+	var objects := _objects(level)
+	check(objects.any(func(node: Node) -> bool: return node is Crusher) and objects.any(func(node: Node) -> bool: return node is Spring), "level has themed objects")
+	for object in objects:
+		check(_wears_kit(object, "ice_cavern"), "%s wears kit art" % object.name)
 	await _free(level)
 
 
@@ -61,4 +86,4 @@ func test_kit_hangs_on_the_backdrop_theme() -> void:
 		var background := MapKit.background_of(level)
 		check(MapKit.of(level) == Background.theme_of(background.scenery).kit, "%s kit comes from its theme" % KITTED[path])
 		await _free(level)
-	check(Background.theme_of(Background.Scenery.SUMMIT).kit == null, "theme without kit stays classic")
+	check(Background.theme_of(Background.Scenery.CAVE).kit == null, "theme without kit stays classic")

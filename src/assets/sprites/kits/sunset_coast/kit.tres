@@ -11,6 +11,18 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/crate.svg" id="11_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/rail_body.svg" id="12_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/rail_wheel.svg" id="13_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_rail_fragile.svg" id="14_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_cap_fragile.svg" id="15_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/spring_base.svg" id="16_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/spring_coil.svg" id="17_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/spring_pad.svg" id="18_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/cracked_block.svg" id="19_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/crusher_shell.svg" id="20_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/rail_cap.svg" id="21_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/gate_tile.svg" id="22_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/bridge_tile.svg" id="23_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/gate_housing.svg" id="24_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/plate_housing.svg" id="25_t"]
 
 [resource]
 script = ExtResource("1_kit")
@@ -24,6 +36,18 @@ textures = Dictionary[StringName, Texture2D]({
 &"hook_cap": ExtResource("10_t"),
 &"crate": ExtResource("11_t"),
 &"rail_body": ExtResource("12_t"),
-&"rail_wheel": ExtResource("13_t")
+&"rail_wheel": ExtResource("13_t"),
+&"hook_rail_fragile": ExtResource("14_t"),
+&"hook_cap_fragile": ExtResource("15_t"),
+&"spring_base": ExtResource("16_t"),
+&"spring_coil": ExtResource("17_t"),
+&"spring_pad": ExtResource("18_t"),
+&"cracked_block": ExtResource("19_t"),
+&"crusher_shell": ExtResource("20_t"),
+&"rail_cap": ExtResource("21_t"),
+&"gate_tile": ExtResource("22_t"),
+&"bridge_tile": ExtResource("23_t"),
+&"gate_housing": ExtResource("24_t"),
+&"plate_housing": ExtResource("25_t")
 })
 plate_tint = Color(0.09, 0.05, 0.05, 1)

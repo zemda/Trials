@@ -25,9 +25,11 @@ var _sprite: Sprite2D
 var _shape := CircleShape2D.new()
 var _probe := CircleShape2D.new()
 var _sparks: CPUParticles2D
+var _cap: Texture2D
 
 
 func _setup() -> void:
+	_cap = MapKit.texture(self, MapKit.RAIL_CAP, CAP_TEXTURE)
 	_blade = $Blade
 	_sprite = $Blade/Sprite2D
 	_route = RoutePath.new(RoutePath.from_node(self, points), loop)
@@ -110,10 +112,10 @@ func _draw() -> void:
 		line.append(corners[0])
 	draw_polyline(line, RAIL_SHADOW, 3.0)
 	draw_polyline(line, RAIL_COLOR, 1.0)
-	var half := CAP_TEXTURE.get_size() / 2.0
+	var half := _cap.get_size() / 2.0
 	if loop:
 		for corner in corners:
-			draw_texture(CAP_TEXTURE, corner - half)
+			draw_texture(_cap, corner - half)
 	else:
-		draw_texture(CAP_TEXTURE, corners[0] - half)
-		draw_texture(CAP_TEXTURE, corners[corners.size() - 1] - half)
+		draw_texture(_cap, corners[0] - half)
+		draw_texture(_cap, corners[corners.size() - 1] - half)

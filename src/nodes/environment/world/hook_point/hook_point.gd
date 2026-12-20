@@ -109,9 +109,9 @@ func _build_art() -> void:
 	_width = MODULE_WIDTH * x_scale
 	_art.scale.x = 1.0 / x_scale
 	if is_fragile():
-		_rail.texture = FRAGILE_RAIL
-		_left_cap.texture = FRAGILE_CAP
-		_right_cap.texture = FRAGILE_CAP
+		_rail.texture = MapKit.texture(self, MapKit.HOOK_RAIL_FRAGILE, FRAGILE_RAIL)
+		_left_cap.texture = MapKit.texture(self, MapKit.HOOK_CAP_FRAGILE, FRAGILE_CAP)
+		_right_cap.texture = _left_cap.texture
 	else:
 		MapKit.dress(_rail, MapKit.HOOK_RAIL)
 		MapKit.dress(_left_cap, MapKit.HOOK_CAP)

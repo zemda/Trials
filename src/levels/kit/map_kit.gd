@@ -14,6 +14,18 @@ const RAIL_BODY := &"rail_body"
 const RAIL_WHEEL := &"rail_wheel"
 const CHAIN_LINK := &"chain_link"
 const CRATE := &"crate"
+const HOOK_RAIL_FRAGILE := &"hook_rail_fragile"
+const HOOK_CAP_FRAGILE := &"hook_cap_fragile"
+const SPRING_BASE := &"spring_base"
+const SPRING_COIL := &"spring_coil"
+const SPRING_PAD := &"spring_pad"
+const CRACKED_BLOCK := &"cracked_block"
+const CRUSHER_SHELL := &"crusher_shell"
+const RAIL_CAP := &"rail_cap"
+const GATE_TILE := &"gate_tile"
+const BRIDGE_TILE := &"bridge_tile"
+const GATE_HOUSING := &"gate_housing"
+const PLATE_HOUSING := &"plate_housing"
 
 ## replacements for the classic art, keys missing here keep the classic look
 @export var textures: Dictionary[StringName, Texture2D] = {}
@@ -46,9 +58,13 @@ static func background_of(node: Node) -> Background:
 
 ## the kit's texture for a sprite, its current one when the kit has none
 static func dress(sprite: Sprite2D, key: StringName) -> void:
-	var kit := of(sprite)
-	if kit != null:
-		sprite.texture = kit.textures.get(key, sprite.texture)
+	sprite.texture = texture(sprite, key, sprite.texture)
+
+
+## the kit's texture for a key, the given classic one when the level has no kit or no such key
+static func texture(node: Node, key: StringName, classic: Texture2D) -> Texture2D:
+	var kit := of(node)
+	return classic if kit == null else kit.textures.get(key, classic)
 
 
 func has(key: StringName) -> bool:

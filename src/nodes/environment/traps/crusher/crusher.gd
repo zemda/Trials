@@ -253,6 +253,7 @@ func _apply_pose() -> void:
 func _fit_art(px: Vector2) -> void:
 	var origin := -px * 0.5
 	var shell: NinePatchRect = $Body/Art/Shell
+	shell.texture = MapKit.texture(shell, MapKit.CRUSHER_SHELL, shell.texture)
 	shell.position = origin
 	shell.size = px
 	var teeth: TextureRect = $Body/Art/Teeth
