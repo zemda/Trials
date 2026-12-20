@@ -4,7 +4,7 @@ extends TrialsTest
 
 const T := 16.0
 const FEET := 3.0
-const SHOT_TOLERANCE_DEG := 1.0
+var shot_tolerance_deg := 1.0
 
 var level: LevelManager
 var deaths := 0
@@ -251,7 +251,7 @@ func shoot(target: Vector2) -> bool:
 	var anchor: Node2D = anchors.back()
 	var along: Vector2 = target - anchor.global_position
 	var off := rad_to_deg(asin(clampf(absf(anchor.get_direction().cross(along)) / maxf(along.length(), 1.0), 0.0, 1.0)))
-	if off > SHOT_TOLERANCE_DEG:
+	if off > shot_tolerance_deg:
 		return fail("the shot flew %.1f degrees off %s" % [off, (target / T).snapped(Vector2(0.1, 0.1))])
 	return true
 

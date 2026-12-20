@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/cave_theme.tscn" id="1_theme"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="2_plane"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="3_shaft"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="4_lamp"]
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Light" type="Node2D" parent="." groups=["depth_full"]]
+z_index = -2
+script = ExtResource("2_plane")
+depth_scale = 0.95
+
+[node name="ShaftGallery" parent="Light" instance=ExtResource("3_shaft")]
+position = Vector2(2100, 470)
+
+[node name="ShaftLane" parent="Light" instance=ExtResource("3_shaft")]
+position = Vector2(5760, 560)
+
+[node name="LampFoot" parent="Light" instance=ExtResource("4_lamp")]
+position = Vector2(6300, 440)
