@@ -2,51 +2,52 @@
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/moon.svg" id="3_moon"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/far.svg" id="4_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/mist_far.svg" id="5_mist_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/mid.svg" id="6_mid"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/mist_near.svg" id="7_mist_near"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/highlands/near.svg" id="8_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/moon.svg" id="3_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/far.svg" id="4_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/mist_far.svg" id="5_mist_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/mid.svg" id="6_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/mist_near.svg" id="7_mist_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/near.svg" id="8_near"]
 
 [sub_resource type="Resource" id="Resource_moon"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_moon")
-pinned_to_sky = true
-offset = Vector2(-250, -120)
+pinned_to_sky = false
+scroll = Vector2(0, 0)
+offset = Vector2(-156, -107)
 repeat = false
 
 [sub_resource type="Resource" id="Resource_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("4_far")
-scroll = Vector2(0.05, 0.08)
-offset = Vector2(0, -90)
+scroll = Vector2(0.05, 0)
+offset = Vector2(0, -144)
 
 [sub_resource type="Resource" id="Resource_mist_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("5_mist_far")
-scroll = Vector2(0.08, 0.1)
-offset = Vector2(0, -40)
+scroll = Vector2(0.08, 0)
+offset = Vector2(0, -44)
 drift = 3.0
 
 [sub_resource type="Resource" id="Resource_mid"]
 script = ExtResource("2_layer")
 texture = ExtResource("6_mid")
-scroll = Vector2(0.11, 0.13)
-offset = Vector2(0, -50)
+scroll = Vector2(0.11, 0)
+offset = Vector2(0, -144)
 
 [sub_resource type="Resource" id="Resource_mist_near"]
 script = ExtResource("2_layer")
 texture = ExtResource("7_mist_near")
-scroll = Vector2(0.15, 0.16)
-offset = Vector2(0, 0)
+scroll = Vector2(0.15, 0)
+offset = Vector2(0, 16)
 drift = 6.0
 
 [sub_resource type="Resource" id="Resource_near"]
 script = ExtResource("2_layer")
 texture = ExtResource("8_near")
-scroll = Vector2(0.2, 0.2)
-offset = Vector2(0, 20)
+scroll = Vector2(0.2, 0)
+offset = Vector2(0, -204)
 
 [resource]
 script = ExtResource("1_theme")

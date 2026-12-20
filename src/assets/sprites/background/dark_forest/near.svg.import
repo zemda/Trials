@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mbv2q6kuhbeu"
-path="res://.godot/imported/mid.svg-8f638199d96e54b8d35ea505b1edc66d.ctex"
+uid="uid://crwlrin1gg4nd"
+path="res://.godot/imported/near.svg-93356df9e1a535bdb28da01ae7d8a717.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/highlands/mid.svg"
-dest_files=["res://.godot/imported/mid.svg-8f638199d96e54b8d35ea505b1edc66d.ctex"]
+source_file="res://assets/sprites/background/dark_forest/near.svg"
+dest_files=["res://.godot/imported/near.svg-93356df9e1a535bdb28da01ae7d8a717.ctex"]
 
 [params]
 

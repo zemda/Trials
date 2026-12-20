@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crwlrin1gg4nd"
-path="res://.godot/imported/near.svg-00a5f724a8eeea8e7fe95aade48c5721.ctex"
+uid="uid://cm1fgge761ji7"
+path="res://.godot/imported/moon.svg-d08a22cdff00b337dc4ce75c7325fc51.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/highlands/near.svg"
-dest_files=["res://.godot/imported/near.svg-00a5f724a8eeea8e7fe95aade48c5721.ctex"]
+source_file="res://assets/sprites/background/dark_forest/moon.svg"
+dest_files=["res://.godot/imported/moon.svg-d08a22cdff00b337dc4ce75c7325fc51.ctex"]
 
 [params]
 

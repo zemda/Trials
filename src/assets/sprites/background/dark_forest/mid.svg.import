@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1b8ojt6ik6ok"
-path="res://.godot/imported/mist_far.svg-08151c79aa6d21ca8156792f6ce6f4c7.ctex"
+uid="uid://mbv2q6kuhbeu"
+path="res://.godot/imported/mid.svg-f9e3c22dbae83c905ded5e0fa13f948e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/highlands/mist_far.svg"
-dest_files=["res://.godot/imported/mist_far.svg-08151c79aa6d21ca8156792f6ce6f4c7.ctex"]
+source_file="res://assets/sprites/background/dark_forest/mid.svg"
+dest_files=["res://.godot/imported/mid.svg-f9e3c22dbae83c905ded5e0fa13f948e.ctex"]
 
 [params]
 

@@ -25,10 +25,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var screen_area := (global_transform * area).grow(margin)
-	var covered := _watched.any(func(node: Node2D) -> bool:
-		return is_instance_valid(node) and screen_area.has_point(node.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5))
-	covered = covered or _hazards.any(func(body: CollisionObject2D) -> bool:
-		return is_instance_valid(body) and screen_area.intersects(_shape_bounds(body)))
+	var covered := _watched.any(func(node: Object) -> bool:
+		return is_instance_valid(node) and screen_area.has_point((node as Node2D).global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5))
+	covered = covered or _hazards.any(func(body: Object) -> bool:
+		return is_instance_valid(body) and screen_area.intersects(_shape_bounds(body as CollisionObject2D)))
 	modulate.a = lerpf(modulate.a, faded_alpha if covered else 1.0, 1.0 - exp(-fade_speed * delta))
 
 

@@ -24,7 +24,7 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -120.0
+offset_left = -140.0
 offset_top = 1.0
 offset_right = -4.0
 grow_horizontal = 0
@@ -47,7 +47,7 @@ theme_override_styles/panel = ExtResource("3_panel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Right/Panel"]
 layout_mode = 2
-theme_override_constants/separation = -3
+theme_override_constants/separation = -1
 
 [node name="RunTimeLabel" type="Label" parent="Right/Panel/VBoxContainer"]
 layout_mode = 2
@@ -57,6 +57,6 @@ horizontal_alignment = 2
 
 [node name="BestRunTimeLabel" type="Label" parent="Right/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.6, 0.65, 1)
+theme_override_colors/font_color = Color(0.84, 0.82, 0.96, 1)
 theme_override_font_sizes/font_size = 8
 horizontal_alignment = 2
