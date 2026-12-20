@@ -35,6 +35,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	process_physics_priority = -15
+	MapKit.dress($Sprite, MapKit.CRATE)
 	home = global_position
 	_player = GameManager.get_player()
 	if _player != null:

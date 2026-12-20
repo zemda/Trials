@@ -8,6 +8,7 @@ const CAP_WIDTH := 3
 const FRAGILE_RAIL := preload("res://assets/sprites/world/hook_point/hook_point_rail_fragile.svg")
 const FRAGILE_CAP := preload("res://assets/sprites/world/hook_point/hook_point_cap_fragile.svg")
 const BREAK_EFFECT := preload("res://nodes/environment/world/hook_point/hook_point_break.gd")
+const MOUNT_OVERHANG := 2
 const LOCK_TOP := 4.0
 const FLASH_TIME := 0.22
 const JOLT_TIME := 0.12
@@ -111,15 +112,45 @@ func _build_art() -> void:
 		_rail.texture = FRAGILE_RAIL
 		_left_cap.texture = FRAGILE_CAP
 		_right_cap.texture = FRAGILE_CAP
+	else:
+		MapKit.dress(_rail, MapKit.HOOK_RAIL)
+		MapKit.dress(_left_cap, MapKit.HOOK_CAP)
+		MapKit.dress(_right_cap, MapKit.HOOK_CAP)
 	_height = _rail.texture.get_height()
 	_rail.region_rect = Rect2(0, 0, _width, _height)
 	_right_cap.offset.x = _width - CAP_WIDTH
 	_shader_material = _rail.material
+	_mount()
 
 
 func _set_glow(parameter: String, value: Variant) -> void:
 	if _shader_material:
 		_shader_material.set_shader_parameter(parameter, value)
+
+
+func _mount() -> void:
+	var kit := MapKit.of(self)
+	if kit == null or is_fragile() or not kit.has(MapKit.HOOK_MOUNT) or _is_carried():
+		return
+	var parts: Array[Sprite2D] = [_rail, _left_cap, _right_cap]
+	for x in [-MOUNT_OVERHANG, _width - kit.textures[MapKit.HOOK_MOUNT].get_width() + MOUNT_OVERHANG]:
+		var mount := Sprite2D.new()
+		mount.texture = kit.textures[MapKit.HOOK_MOUNT]
+		mount.centered = false
+		mount.position.x = x
+		mount.show_behind_parent = true
+		_art.add_child(mount)
+		parts.append(mount)
+	KitPlate.attach(self, kit, parts)
+
+
+func _is_carried() -> bool:
+	var node := get_parent()
+	while node != null:
+		if node is PhysicsBody2D:
+			return true
+		node = node.get_parent()
+	return false
 
 
 func _update_shader_parameters() -> void:

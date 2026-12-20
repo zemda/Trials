@@ -5,6 +5,7 @@ const REACH := 64.0
 const EXIT_REACH := 48.0
 const GUIDED := "res://levels/level05/Level05.tscn"
 const CRATE_LEVEL := "res://levels/level08/Level08.tscn"
+const WIND_LEVEL := "res://levels/level06/Level06.tscn"
 const PLATFORM_LEVEL := "res://levels/level02/Level02.tscn"
 const BUTTONS := "Control/CenterContainer/Menu/VBoxContainer/"
 
@@ -100,6 +101,26 @@ func test_show_me_the_way_plays_the_leg_and_hands_back_on_a_key() -> void:
 	check(camera.is_current(), "the player's camera is back")
 	check(not is_instance_valid(playback) or playback.is_queued_for_deletion(), "the figure is gone")
 	check(GameManager.session.is_ranked(), "watching the guide keeps the run ranked")
+
+
+func test_wind_keeps_moving_while_the_guide_plays() -> void:
+	var level: LevelManager = await load_level(WIND_LEVEL)
+	var pause_screen := await _pause()
+	(pause_screen.get_node(BUTTONS + "GuideButton") as Button).pressed.emit()
+	await _frames(5)
+	var visuals := level.find_children("*", "WindZoneVisual", true, false)
+	if not check(not visuals.is_empty() and get_tree().paused, "the wind level has wind visuals and the guide pauses the tree"):
+		return
+	var before: Array[float] = []
+	for visual in visuals:
+		before.append(visual._flow + visual._clock)
+	await _frames(20)
+	var moved := false
+	for i in visuals.size():
+		moved = moved or visuals[i]._flow + visuals[i]._clock != before[i]
+	check(moved, "a wind zone animates during the guide")
+	await _key(KEY_X)
+	await _frames(2)
 
 
 func test_a_level_without_a_guide_hides_the_entry() -> void:

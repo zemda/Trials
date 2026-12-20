@@ -3,6 +3,7 @@ extends Node2D
 
 signal finished
 
+const GROUP := &"guide_playback"
 const LINE_COLOUR := Color(0.55, 0.8, 1.0, 0.7)
 const AIM_TEXTURE := preload("res://assets/sprites/guide/aim_marker.svg")
 const AIM_LEAD := 0.35
@@ -17,6 +18,7 @@ var _aim: Sprite2D
 
 func play(guide_leg: GuideLeg, player: Player, level: Node = null) -> void:
 	leg = guide_leg
+	add_to_group(GROUP)
 	top_level = true
 	global_position = Vector2.ZERO
 	_figure = GhostPlayback.new()

@@ -31,6 +31,7 @@ var _zone: WindZone = null
 var _flow: float = 0.0
 var _drift: float = 0.0
 var _clock: float = 0.0
+var _guide_ticks: float = 0.0
 var _spin: float = 0.0
 var _sway: float = 0.0
 var _look: Vector2 = Vector2.ZERO
@@ -45,6 +46,7 @@ func setup(zone: WindZone) -> void:
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_seed()
 
 
@@ -97,10 +99,15 @@ static func _life(t: float) -> float:
 
 
 func _process(delta: float) -> void:
+	var paused := get_tree().paused
+	if paused and not get_tree().has_group(GuidePlayback.GROUP):
+		return
+	if paused:
+		_guide_ticks += delta * Engine.physics_ticks_per_second
 	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
 	if not view.intersects(_zone.rect.grow(24.0)):
 		return
-	_look = _zone.look_at_time(Engine.get_physics_frames() + Engine.get_physics_interpolation_fraction())
+	_look = _zone.look_at_time(Engine.get_physics_frames() + Engine.get_physics_interpolation_fraction() + _guide_ticks)
 	var magnitude := minf(absf(_look.x) * _zone.strength, 2.5)
 	var speed := (FLOW_BASE_SPEED + FLOW_SPEED_PER_STRENGTH * magnitude) if magnitude > 0.01 else 0.0
 	_flow += delta * speed

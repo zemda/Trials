@@ -52,6 +52,9 @@ var _snap_active := false
 
 func _ready() -> void:
 	process_physics_priority = -20
+	MapKit.dress(_body, MapKit.RAIL_BODY)
+	for wheel in _wheels:
+		MapKit.dress(wheel, MapKit.RAIL_WHEEL)
 	_point.add_to_group("ride_hook")
 	_point.area_entered.connect(_on_area_entered)
 	_point.area_exited.connect(_on_area_exited)

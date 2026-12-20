@@ -22,6 +22,7 @@ var _shader: ShaderMaterial
 var _calm_motion: Array[float] = []
 var _glow := 1.0
 var _tween: Tween
+var _kit_art: CheckpointKitArt
 
 @onready var _sparks: Array[CPUParticles2D] = [$SparkTop, $SparkMiddle, $SparkBottom]
 
@@ -33,6 +34,7 @@ func _ready() -> void:
 	for param in MOTION_PARAMS:
 		_calm_motion.append(_shader.get_shader_parameter(param))
 	_set_motion(Look.INACTIVE)
+	_wear_kit()
 	_set_color(inactive_color)
 
 
@@ -63,6 +65,17 @@ func _fade(look: Look, from: Color, to: Color, glow_from: float, glow_to: float,
 	_tween.parallel().tween_method(_set_glow, glow_from, glow_to, FADE_TIME)
 
 
+func _wear_kit() -> void:
+	var kit := MapKit.of(self)
+	if kit == null or not kit.has(MapKit.CHECKPOINT) or not kit.has(MapKit.CHECKPOINT_GLOW):
+		return
+	material = null
+	_kit_art = CheckpointKitArt.new(kit, -Vector2(offset_left, offset_top))
+	add_child(_kit_art)
+	for spark in _sparks:
+		spark.position = _kit_art.position + CheckpointKitArt.FLAME
+
+
 func _set_motion(look: Look) -> void:
 	for i in MOTION_PARAMS.size():
 		_shader.set_shader_parameter(MOTION_PARAMS[i], _calm_motion[i] * MOTION[look][i])
@@ -76,6 +89,8 @@ func _set_color(color: Color) -> void:
 	_shader.set_shader_parameter(&"glow_color", color)
 	for spark in _sparks:
 		spark.color = color
+	if _kit_art != null:
+		_kit_art.set_glow(color)
 
 
 func _set_sparks(on: bool) -> void:

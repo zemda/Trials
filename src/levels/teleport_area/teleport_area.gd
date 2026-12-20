@@ -32,6 +32,17 @@ func _ready() -> void:
 	add_child(PortalVisual.square("ElectricBall", 60.0 * scale_factor, portal_color.lightened(0.3), 1, BALL,
 			{"color": portal_color.lightened(0.3), "pulse_speed": 2.0}))
 	add_child(_particles(portal_color))
+	_add_frame()
+
+
+func _add_frame() -> void:
+	var kit := MapKit.of(self)
+	if kit == null or not kit.has(MapKit.TELEPORT_FRAME):
+		return
+	var frame := Sprite2D.new()
+	frame.texture = kit.textures[MapKit.TELEPORT_FRAME]
+	frame.scale = Vector2.ONE * scale_factor
+	add_child(frame)
 
 
 func _process(_delta: float) -> void:

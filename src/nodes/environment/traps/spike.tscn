@@ -1,11 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://j1qyxufyybl8"]
+[gd_scene load_steps=4 format=3 uid="uid://j1qyxufyybl8"]
 
 [ext_resource type="Texture2D" uid="uid://dx0rmxbvbo24e" path="res://assets/sprites/traps/spik.png" id="1_6e8xs"]
 [ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="2_ofbk5"]
+[ext_resource type="Script" path="res://nodes/environment/traps/kit_spikes.gd" id="9_kit"]
 
 [node name="Spikes" type="Node2D"]
 position = Vector2(16, -16)
 scale = Vector2(2, 2)
+script = ExtResource("9_kit")
+kit_key = &"spike"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1, -1)
