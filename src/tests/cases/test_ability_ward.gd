@@ -139,3 +139,29 @@ func test_warding_a_hostile_body_bounces_the_player_and_refills_the_dash() -> vo
 	check(player().velocity.x < -200.0, "the player is thrown away from the body")
 	check(player().abilities.is_dash_charged(), "the bounce refills the dash")
 	await clear()
+
+
+func test_warding_a_lunging_hound_bounces_the_player() -> void:
+	await arena(WARD)
+	var hound: Hound = load("res://nodes/enemy/hound/Hound.tscn").instantiate()
+	add(hound, ORIGIN + Vector2(22.0, 0.0))
+	await physics_frames(2)
+	check(not hound.is_harmful(), "a hound that is not lunging is harmless to ward")
+	hound.fsm.change_state(hound.fsm.get_node("state_lunge"))
+	check(hound.is_harmful(), "a lunging hound is harmful")
+	hound.velocity = Vector2.ZERO
+	await tap(AbilityInputs.WARD)
+	await physics_frames(3)
+	check(player().velocity.x < -200.0, "the player is thrown away from the hound")
+	await clear()
+
+
+func test_warding_a_moth_core_bounces_the_player() -> void:
+	await arena(WARD)
+	var swarm: MothSwarm = load("res://nodes/enemy/moth_swarm/moth_swarm.tscn").instantiate()
+	add(swarm, ORIGIN + Vector2(34.0, -14.0))
+	await tap(AbilityInputs.WARD)
+	await physics_frames(3)
+	check(not player().is_dead, "the ward is up before the core reaches the player")
+	check(player().velocity.x < -200.0, "the player is thrown away from the swarm")
+	await clear()

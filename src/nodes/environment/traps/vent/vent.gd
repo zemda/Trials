@@ -7,6 +7,9 @@ const TILE: float = 16.0
 const LIP: float = 4.0
 const COOL_TICKS: int = 14
 const PLUME_RISE: float = 70.0
+const SLAM_GROUP: StringName = &"slam_receivers"
+const SURGE_TICKS: int = 8
+const SLAM_REACH: float = 8.0
 
 ## column width in tiles
 @export_range(1, 6) var width: int = 2
@@ -21,10 +24,15 @@ const PLUME_RISE: float = 70.0
 ## upward acceleration inside the column, px/s2
 @export var lift: float = 3500.0
 
+## upward speed it throws a player who slammed onto the grate while it hissed
+@export_range(200.0, 1600.0) var slam_launch: float = 1000.0
+
 var art: Node2D
 var _column: VentColumn
 var _hiss: CPUParticles2D
 var _plume: CPUParticles2D
+var _primed := false
+var _surge_left := 0
 
 var state: Stage:
 	get:
@@ -35,6 +43,7 @@ func _setup() -> void:
 	art = $Art
 	_column = $Column
 	_column.lift = lift
+	add_to_group(SLAM_GROUP)
 	var half := width * TILE * 0.5
 	_column.size = Vector2(width * TILE, height * TILE)
 	_column.position = Vector2(0.0, -LIP - height * TILE * 0.5)
@@ -88,12 +97,21 @@ func stage() -> int:
 	return Stage.IDLE
 
 
+## a slam that lands on the grate while it hisses
+func slammed(feet: Vector2) -> void:
+	var offset := feet - global_position
+	if state == Stage.WARN and absf(offset.x) <= width * TILE * 0.5 and absf(offset.y) <= SLAM_REACH:
+		_primed = true
+
+
 func _is_lethal() -> bool:
-	return _state().is_lethal()
+	return _state().is_lethal() and _surge_left == 0
 
 
 func _reset_state() -> void:
 	_column.blowing = false
+	_primed = false
+	_surge_left = 0
 	super()
 
 
@@ -104,6 +122,20 @@ func _on_deactivated() -> void:
 func _step() -> void:
 	super()
 	_column.blowing = state == Stage.ERUPT
+	if state == Stage.ERUPT and _primed:
+		_launch_slammer()
+	elif state != Stage.WARN:
+		_primed = false
+	_surge_left = maxi(_surge_left - 1, 0)
+
+
+func _launch_slammer() -> void:
+	_primed = false
+	var offset := _player.global_position - global_position
+	if absf(offset.x) > width * TILE * 0.5 or offset.y < -(LIP + scald_tiles * TILE) or offset.y > LIP:
+		return
+	_surge_left = SURGE_TICKS
+	_player.launch(Vector2(_player.velocity.x, -slam_launch))
 
 
 func _apply_pose() -> void:

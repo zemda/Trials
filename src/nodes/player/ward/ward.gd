@@ -76,6 +76,10 @@ func _sweep() -> void:
 			_turn(body)
 		elif body is Enemy and body.is_harmful() and not _connected:
 			_bounce(body)
+	for area in _ring.get_overlapping_areas():
+		var owner_node := area.get_parent()
+		if owner_node is MothSwarm and owner_node.is_harmful() and not _connected:
+			_bounce(owner_node)
 
 
 func _turn(projectile: Projectile) -> void:
@@ -85,7 +89,7 @@ func _turn(projectile: Projectile) -> void:
 	turned.emit(projectile)
 
 
-func _bounce(enemy: Enemy) -> void:
+func _bounce(enemy: Node2D) -> void:
 	var away := (_player.global_position - enemy.global_position).normalized()
 	_player.launch((away + Vector2.UP * 0.4).normalized() * bounce_speed)
 	_player.abilities.refill_dash()

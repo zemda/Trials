@@ -407,3 +407,28 @@ func test_v3_rig_ghost_round_trip_and_fallbacks() -> void:
 	off_pb.queue_free()
 	GameOptions.set_rig_enabled(true)
 	_reset_state()
+
+
+func test_a_recall_is_recorded_as_a_jump() -> void:
+	_reset_state()
+	await load_level(LEVEL)
+	var recorder := _manager().get_ghost_recorder()
+	if not check(recorder != null, "level has no ghost recorder"):
+		return
+	player().abilities.set_all(AbilityCatalog.flag(PlayerAbilities.RECALL))
+	var before := recorder.run.sample_count()
+	press(&"move_right")
+	await physics_frames(66)
+	release_inputs()
+	var at := player().global_position
+	press(AbilityInputs.RECALL)
+	await physics_frames(2)
+	release(AbilityInputs.RECALL)
+	await physics_frames(20)
+	var run := recorder.run
+	var widest := 0.0
+	for i in range(maxi(before, 1), run.sample_count()):
+		widest = maxf(widest, run.positions[i].distance_to(run.positions[i - 1]))
+	check(player().global_position.distance_to(at) > 60.0, "recall moved the player from %s to %s in %s" % [at, player().global_position, player().fsm.current_state.state_name])
+	check(widest > 60.0, "the blink shows as one jump between samples, widest step %.1f" % widest)
+	_reset_state()

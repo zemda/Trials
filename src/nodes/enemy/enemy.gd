@@ -79,6 +79,11 @@ func get_player() -> Player:
 	return _player if is_instance_valid(_player) else null
 
 
+## a ward bounces the player off it while this is true
+func is_harmful() -> bool:
+	return false
+
+
 ## a shot turned back by a ward reached it
 func shot_down() -> void:
 	pass

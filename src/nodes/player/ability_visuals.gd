@@ -80,6 +80,10 @@ func recall_blink(from: Vector2, to: Vector2) -> void:
 	_shake(1.5, 0.1)
 
 
+func recall_fizzle(at: Vector2) -> void:
+	_burst(at + BLINK_LIFT, RECALL_TINT.darkened(0.4), 5)
+
+
 func bounce(feet: Vector2) -> void:
 	_burst(feet, Color(1.0, 0.85, 0.45), 8)
 	_shake(2.0, 0.12)

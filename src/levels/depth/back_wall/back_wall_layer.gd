@@ -11,6 +11,10 @@ const SHADER := preload("res://assets/shaders/depth/back_wall.gdshader")
 @export var fog_color := Color(0.04, 0.035, 0.08)
 @export_range(0.0, 1.0) var fog := 0.3
 @export_range(0.0, 2.0) var brightness := 0.62
+## the line along the edge of the wall
+@export var rim_color := Color(0.13, 0.125, 0.23)
+## the glow of the player on the wall
+@export var light_color := Color(0.09, 0.085, 0.13)
 
 
 func build(context: DepthContext) -> void:
@@ -28,3 +32,5 @@ func build(context: DepthContext) -> void:
 	shader_material.set_shader_parameter("fog_color", fog_color)
 	shader_material.set_shader_parameter("fog", fog)
 	shader_material.set_shader_parameter("brightness", brightness)
+	shader_material.set_shader_parameter("rim_color", rim_color)
+	shader_material.set_shader_parameter("light_color", light_color)

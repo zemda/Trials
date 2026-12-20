@@ -71,6 +71,17 @@ func past_velocity() -> Vector2:
 	return _velocities[past_tick() % tape.size]
 
 
+## true when the spot is inside a solid, a closed gate for one
+func past_is_blocked() -> bool:
+	return _player.test_move(Transform2D(0.0, past_position()), Vector2.ZERO, null, 0.0, true)
+
+
+## the press is used up but the charge is not
+func fizzle() -> void:
+	_buffer_left = 0.0
+	_player.ability_visuals.recall_fizzle(_player.global_position)
+
+
 func past_flip() -> bool:
 	return tape.flip_at(past_tick())
 

@@ -14,6 +14,8 @@ const KITTED := {
 	"res://levels/level11/Level11.tscn": "ice_cavern",
 	"res://levels/level12/Level12.tscn": "summit",
 }
+const FULL_KITS: Array[String] = ["cinderdeep", "pale_chapel"]
+const KIT_KEYS: Array[StringName] = [&"chain_anchor", &"chain_link", &"hook_mount", &"teleport_frame", &"checkpoint", &"checkpoint_glow", &"hook_rail", &"hook_cap", &"crate", &"rail_body", &"rail_wheel", &"hook_rail_fragile", &"hook_cap_fragile", &"spring_base", &"spring_coil", &"spring_pad", &"crusher_shell", &"rail_cap", &"gate_tile", &"bridge_tile", &"gate_housing", &"plate_housing", MapKit.LANTERN, MapKit.LUMEN, MapKit.VENT, MapKit.WELL, MapKit.BOLT, MapKit.RECALL_MARK]
 const OBJECTS := "res://levels/level11/Level11.tscn"
 
 
@@ -113,3 +115,12 @@ func test_phase_blocks_fill_with_the_block_skin() -> void:
 	for block: PhaseBlock in level.find_children("*", "PhaseBlock", true, false):
 		check((block.get_child(-1) as NinePatchRect).material == null, "classic phase block stays plain")
 	await _free(level)
+
+
+func test_full_themes_dress_every_key() -> void:
+	for theme_name in FULL_KITS:
+		var theme := load("res://levels/background/themes/%s.tres" % theme_name) as BackgroundTheme
+		check(theme.depth_scene != null and theme.foreground != null, "%s brings its depth and foreground" % theme_name)
+		check(theme.kit.block_skin != null and theme.kit.block_skin.lip != null and theme.kit.block_skin.under != null, "%s skins its blocks" % theme_name)
+		for key in KIT_KEYS:
+			check(theme.kit.has(key) and _is_kit_art(theme.kit.textures[key], theme_name), "%s has its own art for %s" % [theme_name, key])

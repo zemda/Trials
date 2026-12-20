@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/glow.svg" id="1_g"]
+[ext_resource type="Script" path="res://levels/depth/air/flicker.gd" id="2_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/candle_niche.svg" id="3_n"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="ChapelNiche" type="Node2D"]
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("3_n")
+centered = false
+offset = Vector2(-12, -40)
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.55)
+material = SubResource("Add")
+self_modulate = Color(0.78, 0.84, 1, 1)
+position = Vector2(0, -26)
+scale = Vector2(5, 5)
+texture = ExtResource("1_g")
+script = ExtResource("2_f")
+base_alpha = 0.55
+amount = 0.08
+speed = 2.4

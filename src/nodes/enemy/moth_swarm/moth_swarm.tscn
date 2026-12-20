@@ -9,8 +9,18 @@
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_return.gd" id="7_return"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="8_replay"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_core"]
+radius = 20.0
+
 [node name="MothSwarm" type="Node2D" groups=["storable"]]
 script = ExtResource("1_swarm")
+
+[node name="Core" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Core"]
+shape = SubResource("CircleShape2D_core")
 
 [node name="Cloud" type="MultiMeshInstance2D" parent="."]
 script = ExtResource("2_cloud")

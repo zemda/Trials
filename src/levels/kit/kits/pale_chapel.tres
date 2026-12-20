@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="MapKit" format=3]
+
+[ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/pale_chapel/block_skin.tres" id="skin_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/chain_anchor.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/chain_link.svg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/hook_mount.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/teleport_frame.svg" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/checkpoint.svg" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/checkpoint_glow.svg" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/hook_rail.svg" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/hook_cap.svg" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/crate.svg" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/rail_body.svg" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/rail_wheel.svg" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/hook_rail_fragile.svg" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/hook_cap_fragile.svg" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/spring_base.svg" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/spring_coil.svg" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/spring_pad.svg" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/crusher_shell.svg" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/rail_cap.svg" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/gate_tile.svg" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/bridge_tile.svg" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/gate_housing.svg" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/plate_housing.svg" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/lantern.svg" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/lumen.svg" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/vent.svg" id="t24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/well.svg" id="t25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/bolt.svg" id="t26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/recall_mark.svg" id="t27"]
+
+[resource]
+script = ExtResource("1_kit")
+textures = Dictionary[StringName, Texture2D]({
+&"chain_anchor": ExtResource("t0"),
+&"chain_link": ExtResource("t1"),
+&"hook_mount": ExtResource("t2"),
+&"teleport_frame": ExtResource("t3"),
+&"checkpoint": ExtResource("t4"),
+&"checkpoint_glow": ExtResource("t5"),
+&"hook_rail": ExtResource("t6"),
+&"hook_cap": ExtResource("t7"),
+&"crate": ExtResource("t8"),
+&"rail_body": ExtResource("t9"),
+&"rail_wheel": ExtResource("t10"),
+&"hook_rail_fragile": ExtResource("t11"),
+&"hook_cap_fragile": ExtResource("t12"),
+&"spring_base": ExtResource("t13"),
+&"spring_coil": ExtResource("t14"),
+&"spring_pad": ExtResource("t15"),
+&"crusher_shell": ExtResource("t16"),
+&"rail_cap": ExtResource("t17"),
+&"gate_tile": ExtResource("t18"),
+&"bridge_tile": ExtResource("t19"),
+&"gate_housing": ExtResource("t20"),
+&"plate_housing": ExtResource("t21"),
+&"lantern": ExtResource("t22"),
+&"lumen": ExtResource("t23"),
+&"vent": ExtResource("t24"),
+&"well": ExtResource("t25"),
+&"bolt": ExtResource("t26"),
+&"recall_mark": ExtResource("t27")
+})
+plate_tint = Color(0.06, 0.065, 0.08, 1)
+block_skin = ExtResource("skin_res")

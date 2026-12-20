@@ -104,6 +104,10 @@ func is_asleep() -> bool:
 	return fsm != null and fsm.current_state is HoundSleep
 
 
+func is_harmful() -> bool:
+	return fsm != null and fsm.current_state is HoundLunge
+
+
 func stagger(push: Vector2) -> void:
 	velocity = push
 	fsm.change_state(fsm.get_node("state_recover"))

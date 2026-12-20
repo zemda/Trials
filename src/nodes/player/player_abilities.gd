@@ -117,7 +117,12 @@ func refill_dash() -> void:
 
 
 func wants_recall() -> bool:
-	return has(RECALL) and _player.recall.wants()
+	if not has(RECALL) or not _player.recall.wants():
+		return false
+	if _player.recall.past_is_blocked():
+		_player.recall.fizzle()
+		return false
+	return true
 
 
 func wants_slam() -> bool:

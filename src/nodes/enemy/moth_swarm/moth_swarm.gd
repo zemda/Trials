@@ -29,6 +29,7 @@ var light: Node2D
 func _ready() -> void:
 	home = global_position
 	cloud.setup(moth_count, edge_radius)
+	($Core/CollisionShape2D.shape as CircleShape2D).radius = core_radius
 	fsm.set_host(self)
 
 
@@ -36,6 +37,10 @@ func _physics_process(_delta: float) -> void:
 	var target := get_target()
 	if target != null and global_position.distance_to(target.global_position + CHEST) <= core_radius:
 		target.die()
+
+
+func is_harmful() -> bool:
+	return true
 
 
 func get_target() -> Player:

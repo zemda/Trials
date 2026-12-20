@@ -98,3 +98,26 @@ func test_seeking_a_tick_puts_the_vent_back_in_its_cycle() -> void:
 	await physics_frames(2)
 	check(vent.state == Vent.Stage.IDLE, "tick 200 is idle (%d)" % vent.state)
 	await arena_end()
+
+
+func _slam_onto_grate(vent: Vent, wait_for: int) -> float:
+	player().abilities.set_all(AbilityCatalog.flag(PlayerAbilities.SLAM))
+	await step_until(func() -> bool: return vent.state == wait_for, 400)
+	player().global_position = ORIGIN + Vector2(0.0, -30.0) - FEET
+	player().velocity = Vector2.ZERO
+	player().fsm.change_state_to(player().fsm.states.SLAM)
+	var peak := 0.0
+	for i in 90:
+		await physics_frames(1)
+		peak = maxf(peak, -player().velocity.y)
+	return peak
+
+
+func test_a_slam_on_the_grate_during_the_warn_beat_doubles_the_launch() -> void:
+	await arena_begin()
+	var vent := _vent({"phase": 0.1})
+	var primed := await _slam_onto_grate(vent, Vent.Stage.WARN)
+	metric("primed_launch", snappedf(primed, 1.0))
+	check(deaths == 0, "the surge carries the slammer out of the scald (deaths %d)" % deaths)
+	check(primed > 700.0, "launched far harder than a plain jump (%.0f px/s)" % primed)
+	await arena_end()

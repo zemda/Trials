@@ -112,3 +112,31 @@ func test_the_afterimage_shows_the_landing_spot() -> void:
 	check(ghost.is_showing(), "the afterimage appears once the past is a second long")
 	check_near(ghost.landing().x, seen[seen.size() - _history_ticks()].x, 6.0, "it hangs where recall would land")
 	await clear()
+
+
+func test_recall_fizzles_when_the_spot_is_inside_a_solid() -> void:
+	await arena(RECALL)
+	var seen := await _run_right(_history_ticks() + 20)
+	var spot := seen[seen.size() - _history_ticks()]
+	solid(spot + Vector2(0.0, -30.0), Vector2(40.0, 60.0))
+	var here := player().global_position.x
+	await tap(AbilityInputs.RECALL)
+	await physics_frames(6)
+	check(state() != &"RECALL", "no blink into a solid")
+	check(player().global_position.x >= here - 1.0, "the player stays put")
+	check(player().recall.charged, "the charge is not spent")
+	await clear()
+
+
+func test_recall_is_ignored_in_states_that_own_the_body() -> void:
+	await arena(RECALL | AbilityCatalog.flag(PlayerAbilities.SLAM))
+	for name in [&"SLAM_WINDUP", &"SLAM", &"KNOCKBACK", &"SWINGING", &"GRAPPLING"]:
+		await place(ORIGIN)
+		await _run_right(_history_ticks() + 20)
+		player().fsm.change_state_to(player().fsm.states[name])
+		await between_ticks()
+		press(AbilityInputs.RECALL)
+		await physics_frames(2)
+		release(AbilityInputs.RECALL)
+		check(state() != &"RECALL", "recall ignored in %s" % name)
+	await clear()
