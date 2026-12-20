@@ -2,7 +2,6 @@ class_name MapKit
 extends Resource
 
 const Background := preload("res://levels/background/background.gd")
-const KITS_DIR := "res://assets/sprites/kits/"
 const META := &"map_kit"
 
 const CHECKPOINT := &"checkpoint"
@@ -13,8 +12,6 @@ const HOOK_CAP := &"hook_cap"
 const HOOK_MOUNT := &"hook_mount"
 const RAIL_BODY := &"rail_body"
 const RAIL_WHEEL := &"rail_wheel"
-const SPIKES := &"spikes"
-const SPIKE := &"spike"
 const CHAIN_LINK := &"chain_link"
 const CRATE := &"crate"
 
@@ -30,8 +27,11 @@ static func of(node: Node) -> MapKit:
 	if background == null:
 		return null
 	if not background.has_meta(META):
-		background.set_meta(META, _load(background))
-	return background.get_meta(META)
+		var kit := _load(background)
+		# set_meta drops a null, false marks a level without kit
+		background.set_meta(META, kit if kit != null else false)
+	var cached: Variant = background.get_meta(META)
+	return cached if cached is MapKit else null
 
 
 static func background_of(node: Node) -> Background:
@@ -58,5 +58,4 @@ func has(key: StringName) -> bool:
 static func _load(background: Background) -> MapKit:
 	if GameOptions.depth_quality() == DepthQuality.OFF:
 		return null
-	var path: String = KITS_DIR + Background.Scenery.keys()[background.scenery].to_lower() + "/kit.tres"
-	return load(path) if ResourceLoader.exists(path) else null
+	return Background.theme_of(background.scenery).kit

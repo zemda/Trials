@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/moon.svg" id="3_moon"]
 [ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/far_peaks.svg" id="4_far_peaks"]
 [ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/near_peaks.svg" id="5_near_peaks"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/moonlit/kit.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_moon"]
 script = ExtResource("2_layer")
@@ -27,6 +28,7 @@ offset = Vector2(0, 0)
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.03, 0.045, 0.09, 1),

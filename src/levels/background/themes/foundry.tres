@@ -5,9 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://fcl3we83ycb8" path="res://assets/sprites/background/foundry/far.svg" id="3_far"]
 [ext_resource type="Texture2D" uid="uid://hjqyu4dts74v" path="res://assets/sprites/background/foundry/near.svg" id="4_near"]
 [ext_resource type="Texture2D" uid="uid://bs8tcm4cwky3q" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/foundry/kit.tres" id="kit_res"]
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 kind = 1
 params = Dictionary[StringName, Variant]({
 &"dust_color": Color(0.55, 0.22, 0.06, 1),

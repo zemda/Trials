@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://lea174sr3xe5" path="res://assets/sprites/background/storm/ridge.svg" id="5_ridge"]
 [ext_resource type="Texture2D" uid="uid://bo4th0py2vm6v" path="res://assets/sprites/background/storm/band.svg" id="6_band"]
 [ext_resource type="Texture2D" uid="uid://b2md4g3d2spgh" path="res://assets/sprites/background/storm/scud.svg" id="7_scud"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/storm/kit.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_overcast"]
 script = ExtResource("2_layer")
@@ -49,6 +50,7 @@ lit_by_flash = 0.2
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.1, 0.115, 0.14, 1),

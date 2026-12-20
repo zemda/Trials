@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/sky_dusk/kit.tres" id="kit_res"]
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_color1": Color(0.1, 0.5, 0.8, 1),
 &"aurora_color2": Color(0.1, 0.8, 0.4, 1),

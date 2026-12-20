@@ -1,8 +1,6 @@
 [gd_resource type="Resource" script_class="MapKit" format=3]
 
 [ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/moonlit/spikes.svg" id="2_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/moonlit/spike.svg" id="3_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/moonlit/chain_link.svg" id="4_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/moonlit/hook_mount.svg" id="5_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/moonlit/teleport_frame.svg" id="6_t"]
@@ -17,8 +15,6 @@
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
-&"spikes": ExtResource("2_t"),
-&"spike": ExtResource("3_t"),
 &"chain_link": ExtResource("4_t"),
 &"hook_mount": ExtResource("5_t"),
 &"teleport_frame": ExtResource("6_t"),

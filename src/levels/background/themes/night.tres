@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://berpunc2prvy3" path="res://assets/sprites/background/night/moon.svg" id="3_moon"]
 [ext_resource type="Texture2D" uid="uid://o8gfibbfo8io" path="res://assets/sprites/background/night/mountains.svg" id="4_mountains"]
 [ext_resource type="Texture2D" uid="uid://bt6ralss8kx1g" path="res://assets/sprites/background/night/forest.svg" id="5_forest"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/night/kit.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_moon"]
 script = ExtResource("2_layer")
@@ -27,6 +28,7 @@ offset = Vector2(0, -24)
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_color1": Color(0.3, 0.3, 0.85, 1),
 &"aurora_color2": Color(0.15, 0.9, 0.55, 1),

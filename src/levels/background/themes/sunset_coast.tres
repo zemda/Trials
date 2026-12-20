@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://egea7j5xkolb" path="res://assets/sprites/background/sunset_coast/sea.svg" id="5_sea"]
 [ext_resource type="Texture2D" uid="uid://b7jhcd3pp0e0n" path="res://assets/sprites/background/sunset_coast/glitter.svg" id="6_glitter"]
 [ext_resource type="Texture2D" uid="uid://0k7mlcu025xd" path="res://assets/sprites/background/sunset_coast/shore.svg" id="7_shore"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/sunset_coast/kit.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_sun"]
 script = ExtResource("2_layer")
@@ -42,6 +43,7 @@ offset = Vector2(0, 100)
 
 [resource]
 script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.17, 0.07, 0.09, 1),

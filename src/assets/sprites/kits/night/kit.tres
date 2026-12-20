@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MapKit" format=3]
+
+[ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/chain_link.svg" id="4_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/hook_mount.svg" id="5_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/teleport_frame.svg" id="6_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/checkpoint.svg" id="7_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/checkpoint_glow.svg" id="8_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/hook_rail.svg" id="9_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/hook_cap.svg" id="10_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/crate.svg" id="11_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/rail_body.svg" id="12_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/night/rail_wheel.svg" id="13_t"]
+
+[resource]
+script = ExtResource("1_kit")
+textures = Dictionary[StringName, Texture2D]({
+&"chain_link": ExtResource("4_t"),
+&"hook_mount": ExtResource("5_t"),
+&"teleport_frame": ExtResource("6_t"),
+&"checkpoint": ExtResource("7_t"),
+&"checkpoint_glow": ExtResource("8_t"),
+&"hook_rail": ExtResource("9_t"),
+&"hook_cap": ExtResource("10_t"),
+&"crate": ExtResource("11_t"),
+&"rail_body": ExtResource("12_t"),
+&"rail_wheel": ExtResource("13_t")
+})
+plate_tint = Color(0.04, 0.07, 0.09, 1)

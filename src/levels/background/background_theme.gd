@@ -15,6 +15,8 @@ enum Kind { SKY, WALLS }
 @export var lightning := Color(0.0, 0.0, 0.0, 0.0)
 ## multiplies everything drawn in the level, white leaves it alone
 @export var light_tint := Color.WHITE
+## how the level's objects look in this map, none keeps the classic art
+@export var kit: MapKit
 
 
 func apply(target: ShaderMaterial) -> void:
