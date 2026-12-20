@@ -17,7 +17,8 @@ func goto_scene(path: String) -> void:
 		push_warning("SceneChanger: %s asked for while %s loads" % [path, _loading_path])
 		return
 	_loading_path = path
-	LoadingScreen.show_loading_screen()
+	var level := LevelCatalog.find(path)
+	LoadingScreen.show_loading_screen(true, level.title if level != null else "")
 	var scene := await _load(path)
 	var next: Node = scene.instantiate() if scene != null else null
 	if next == null:

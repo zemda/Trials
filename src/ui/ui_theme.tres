@@ -1,0 +1,138 @@
+[gd_resource type="Theme" load_steps=14 format=3]
+
+[ext_resource type="FontFile" uid="uid://bomkcxytw7yvr" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="row"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="none"]
+
+[sub_resource type="StyleBoxFlat" id="outline"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.62, 0.64, 1)
+
+[sub_resource type="StyleBoxFlat" id="field"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.1, 0.1, 0.12, 0.85)
+border_width_bottom = 1
+border_color = Color(0.32, 0.32, 0.35, 1)
+
+[sub_resource type="StyleBoxFlat" id="popup"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.05, 0.07, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.32, 0.35, 1)
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.22, 0.22, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.62, 0.62, 0.64, 1)
+
+[sub_resource type="StyleBoxFlat" id="fill_lit"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_track"]
+bg_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_grabber"]
+bg_color = Color(0.4, 0.4, 0.43, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_grabber_lit"]
+bg_color = Color(0.7, 0.7, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="tab_line"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 16
+Button/colors/font_color = Color(0.62, 0.62, 0.64, 1)
+Button/colors/font_disabled_color = Color(0.32, 0.32, 0.35, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 12
+Button/styles/disabled = SubResource("row")
+Button/styles/focus = SubResource("row")
+Button/styles/hover = SubResource("row")
+Button/styles/normal = SubResource("row")
+Button/styles/pressed = SubResource("row")
+CheckButton/colors/font_color = Color(0.62, 0.62, 0.64, 1)
+CheckButton/colors/font_focus_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_hover_color = Color(1, 1, 1, 1)
+CheckButton/font_sizes/font_size = 12
+CheckButton/styles/focus = SubResource("outline")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill_lit")
+HSlider/styles/slider = SubResource("track")
+Label/colors/font_color = Color(0.62, 0.62, 0.64, 1)
+Label/font_sizes/font_size = 12
+HighlightLabel/base_type = &"Label"
+HighlightLabel/colors/font_color = Color(1, 1, 1, 1)
+LockedLabel/base_type = &"Label"
+LockedLabel/colors/font_color = Color(0.32, 0.32, 0.35, 1)
+OptionButton/colors/font_color = Color(0.62, 0.62, 0.64, 1)
+OptionButton/colors/font_focus_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_hover_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+OptionButton/font_sizes/font_size = 12
+OptionButton/styles/focus = SubResource("outline")
+OptionButton/styles/hover = SubResource("field")
+OptionButton/styles/normal = SubResource("field")
+OptionButton/styles/pressed = SubResource("field")
+PanelContainer/styles/panel = SubResource("none")
+PopupMenu/colors/font_color = Color(0.62, 0.62, 0.64, 1)
+PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/font_sizes/font_size = 12
+PopupMenu/styles/hover = SubResource("none")
+PopupMenu/styles/panel = SubResource("popup")
+ProgressBar/styles/background = SubResource("track")
+ProgressBar/styles/fill = SubResource("fill")
+TabContainer/colors/font_hovered_color = Color(1, 1, 1, 1)
+TabContainer/colors/font_selected_color = Color(1, 1, 1, 1)
+TabContainer/colors/font_unselected_color = Color(0.62, 0.62, 0.64, 1)
+TabContainer/font_sizes/font_size = 12
+TabContainer/styles/panel = SubResource("none")
+TabContainer/styles/tab_focus = SubResource("outline")
+TabContainer/styles/tab_hovered = SubResource("row")
+TabContainer/styles/tab_selected = SubResource("tab_line")
+TabContainer/styles/tab_unselected = SubResource("row")
+TitleLabel/base_type = &"Label"
+TitleLabel/font_sizes/font_size = 24
+VScrollBar/styles/grabber = SubResource("scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("scroll_grabber_lit")
+VScrollBar/styles/grabber_pressed = SubResource("scroll_grabber_lit")
+VScrollBar/styles/scroll = SubResource("scroll_track")

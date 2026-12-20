@@ -1,6 +1,6 @@
 extends Control
 
-@onready var levels_grid = $PanelContainer/MarginContainer/VBoxContainer/LevelsGrid
+@onready var levels_grid = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/LevelsGrid
 @onready var best_run_label = $PanelContainer/MarginContainer/VBoxContainer/BestRunLabel
 @onready var back_button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton
 @onready var reset_stats_button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ResetStatsButton
@@ -21,13 +21,8 @@ func update_stats() -> void:
 	
 	var times := GameManager.get_all_level_times()
 	for key in times:
-		var level_name = key.get_file().get_basename()
-		if level_name.is_empty():
-			var path = key
-			var file = path.get_file()
-			level_name = file.get_basename()
-
-		_add_stats_entry(level_name, times[key])
+		var level := LevelCatalog.find(key)
+		_add_stats_entry(level.title if level != null else key.get_file().get_basename(), times[key])
 
 
 func _add_stats_entry(level_name: String, time: float) -> void:

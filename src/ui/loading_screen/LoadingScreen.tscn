@@ -1,11 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://byg1mwqpc2kcg"]
+[gd_scene load_steps=3 format=3 uid="uid://byg1mwqpc2kcg"]
 
 [ext_resource type="Script" uid="uid://ddf4yipqh1un5" path="res://ui/loading_screen/loading_screen.gd" id="1_qqmno"]
-[ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="2_2dgkf"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqmno"]
-bg_color = Color(0, 0, 0, 0.835294)
-shadow_color = Color(0, 0, 0, 0.2)
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="2_theme"]
 
 [node name="LoadingScreen" type="CanvasLayer" groups=["ui_screen"]]
 layer = 2
@@ -19,16 +15,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_2dgkf")
+theme = ExtResource("2_theme")
 
-[node name="Panel" type="Panel" parent="Control"]
+[node name="Backdrop" type="ColorRect" parent="Control"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qqmno")
+color = Color(0.02, 0.02, 0.035, 0.97)
 
 [node name="CenterContainer" type="CenterContainer" parent="Control"]
 layout_mode = 1
@@ -39,14 +35,21 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer"]
-custom_minimum_size = Vector2(400, 100)
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Control/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
 
 [node name="LoadingText" type="Label" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("2_2dgkf")
+horizontal_alignment = 1
 
 [node name="ProgressBar" type="ProgressBar" parent="Control/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
-theme = ExtResource("2_2dgkf")
-rounded = true
+size_flags_vertical = 4
+show_percentage = false

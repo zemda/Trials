@@ -2,6 +2,9 @@ extends Control
 
 signal settings_closed
 
+const KEYBIND_NAME_WIDTH := 120
+const KEYBIND_KEY_WIDTH := 80
+
 @onready var _tabs_container = $VBoxContainer/TabContainer
 
 @onready var _master_volume_slider = $VBoxContainer/TabContainer/Audio/Audio/MasterSlider
@@ -81,9 +84,9 @@ var _action_names: Dictionary = {
 func _ready() -> void:
 	visible = false
 	
-	$BottomButtons/ApplyButton.pressed.connect(_on_apply_pressed)
-	$BottomButtons/ResetButton.pressed.connect(_on_reset_pressed)
-	$BottomButtons/BackButton.pressed.connect(_on_back_pressed)
+	$VBoxContainer/BottomButtons/ApplyButton.pressed.connect(_on_apply_pressed)
+	$VBoxContainer/BottomButtons/ResetButton.pressed.connect(_on_reset_pressed)
+	$VBoxContainer/BottomButtons/BackButton.pressed.connect(_on_back_pressed)
 	
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	
@@ -314,67 +317,54 @@ func _save_settings() -> void:
 func _setup_keybind_ui() -> void:
 	for child in _keybind_container.get_children():
 		child.queue_free()
-	
-	_keybind_container.add_theme_constant_override("separation", 15)
-	_keybind_container.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	
+
 	for action_name in _action_names.keys():
-		var action_vbox = VBoxContainer.new()
-		action_vbox.add_theme_constant_override("separation", 5)
-		
-		var name_hbox = HBoxContainer.new()
-		var action_label = Label.new()
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 12)
+
+		var action_label := Label.new()
 		action_label.text = _action_names[action_name]
-		action_label.add_theme_font_size_override("font_size", 16)
-		action_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		name_hbox.add_child(action_label)
-		
-		var add_binding_button = Button.new()
+		action_label.custom_minimum_size = Vector2(KEYBIND_NAME_WIDTH, 0)
+		action_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		action_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(action_label)
+
+		var bindings := VBoxContainer.new()
+		bindings.add_theme_constant_override("separation", 2)
+		var events := InputMap.action_get_events(action_name)
+		if events.is_empty():
+			var no_binding_label := Label.new()
+			no_binding_label.text = "No binding set"
+			no_binding_label.custom_minimum_size = Vector2(KEYBIND_KEY_WIDTH, 0)
+			bindings.add_child(no_binding_label)
+		for i in range(events.size()):
+			var binding_hbox := HBoxContainer.new()
+			binding_hbox.add_theme_constant_override("separation", 4)
+
+			var binding_button := Button.new()
+			binding_button.custom_minimum_size = Vector2(KEYBIND_KEY_WIDTH, 0)
+			binding_button.text = _get_event_text(events[i])
+			binding_button.toggle_mode = true
+			binding_button.pressed.connect(_on_binding_button_pressed.bind(action_name, binding_button, i))
+			binding_hbox.add_child(binding_button)
+
+			var remove_button := Button.new()
+			remove_button.text = "x"
+			remove_button.tooltip_text = "Remove binding"
+			remove_button.pressed.connect(_on_remove_binding_pressed.bind(action_name, i))
+			binding_hbox.add_child(remove_button)
+			bindings.add_child(binding_hbox)
+		row.add_child(bindings)
+
+		var add_binding_button := Button.new()
 		add_binding_button.text = "+"
 		add_binding_button.tooltip_text = "Add another binding"
-		add_binding_button.add_theme_font_size_override("font_size", 16)
+		add_binding_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		add_binding_button.pressed.connect(_on_add_binding_pressed.bind(action_name))
-		name_hbox.add_child(add_binding_button)
-		
-		action_vbox.add_child(name_hbox)
-		
-		var events = InputMap.action_get_events(action_name)
-		
-		if events.size() == 0:
-			var binding_hbox = HBoxContainer.new()
-			binding_hbox.add_theme_constant_override("separation", 10)
-			
-			var no_binding_label = Label.new()
-			no_binding_label.text = "No binding set"
-			no_binding_label.add_theme_font_size_override("font_size", 16)
-			no_binding_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			binding_hbox.add_child(no_binding_label)
-			
-			action_vbox.add_child(binding_hbox)
-		else:
-			for i in range(events.size()):
-				var binding_hbox = HBoxContainer.new()
-				binding_hbox.add_theme_constant_override("separation", 10)
-				
-				var binding_button = Button.new()
-				binding_button.custom_minimum_size = Vector2(130, 0)
-				binding_button.text = _get_event_text(events[i])
-				binding_button.toggle_mode = true
-				binding_button.add_theme_font_size_override("font_size", 16)
-				binding_button.pressed.connect(_on_binding_button_pressed.bind(action_name, binding_button, i))
-				binding_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				binding_hbox.add_child(binding_button)
-				
-				var remove_button = Button.new()
-				remove_button.text = "x"
-				remove_button.tooltip_text = "Remove binding"
-				remove_button.add_theme_font_size_override("font_size", 16)
-				remove_button.pressed.connect(_on_remove_binding_pressed.bind(action_name, i))
-				binding_hbox.add_child(remove_button)
-				
-				action_vbox.add_child(binding_hbox)
-		
-		_keybind_container.add_child(action_vbox)
+		row.add_child(add_binding_button)
+
+		_keybind_container.add_child(row)
 
 
 func _get_event_text(event: InputEvent) -> String:

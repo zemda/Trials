@@ -13,11 +13,11 @@ func is_shown() -> bool:
 	return _shown
 
 
-func show_loading_screen(show_progress: bool = true) -> void:
+func show_loading_screen(show_progress: bool = true, title: String = "") -> void:
 	if _shown:
 		return
 	_shown = true
-	_screen.show_loading_screen(show_progress)
+	_screen.show_loading_screen(show_progress, title)
 
 
 func hide_loading_screen() -> void:

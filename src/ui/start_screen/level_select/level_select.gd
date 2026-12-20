@@ -4,8 +4,6 @@ signal level_chosen(path: String)
 signal back_pressed
 
 const LOCKED_TEXT := "locked"
-const DIM := Color(0.62, 0.62, 0.64, 1)
-const LOCKED := Color(0.32, 0.32, 0.35, 1)
 
 @onready var _levels: GridContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/LevelsGrid
 @onready var _back_button: FocusMarkedButton = $PanelContainer/MarginContainer/VBoxContainer/BackButton
@@ -45,7 +43,6 @@ func _fill() -> Button:
 		var button := FocusMarkedButton.new()
 		button.label = level.title
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.add_theme_color_override(&"font_disabled_color", LOCKED)
 		button.disabled = not unlocked
 		button.focus_mode = Control.FOCUS_ALL if unlocked else Control.FOCUS_NONE
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -53,8 +50,8 @@ func _fill() -> Button:
 		_levels.add_child(button)
 
 		var best := Label.new()
-		best.add_theme_color_override(&"font_color", DIM if unlocked else LOCKED)
-		best.add_theme_font_size_override(&"font_size", 12)
+		if not unlocked:
+			best.theme_type_variation = &"LockedLabel"
 		best.text = TimeFormat.best(GameManager.get_best_time_for_level(level.path)) if unlocked else LOCKED_TEXT
 		best.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		best.size_flags_horizontal = Control.SIZE_EXPAND_FILL

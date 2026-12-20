@@ -1,7 +1,8 @@
 [gd_scene load_steps=3 format=3 uid="uid://xmvrvw8swdhe"]
 
-[ext_resource type="Theme" uid="uid://dblqbcjvfvwwx" path="res://assets/font,themes/ui_theme_16.tres" id="1_8am07"]
-[ext_resource type="Script" uid="uid://c4tbxdwbbfntf" path="res://ui/containers/stats_container.gd" id="2_27u7y"]
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://c4tbxdwbbfntf" path="res://ui/containers/stats_container.gd" id="2_script"]
+[ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="3_fmb"]
 
 [node name="StatsContainer" type="Control"]
 visible = false
@@ -11,8 +12,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_8am07")
-script = ExtResource("2_27u7y")
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -24,32 +25,46 @@ grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 110
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 110
+theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="LevelsGrid" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="LevelsGrid" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
 
 [node name="BestRunLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Best run idk:"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
 
 [node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Back"
+script = ExtResource("3_fmb")
+label = "Back"
 
 [node name="ResetStatsButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Reset stats"
+script = ExtResource("3_fmb")
+label = "Reset stats"

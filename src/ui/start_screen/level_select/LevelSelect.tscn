@@ -1,10 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Theme" path="res://ui/pause_screen/pause_menu_theme.tres" id="1_theme"]
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="20_fmb"]
 [ext_resource type="Script" path="res://ui/start_screen/level_select/level_select.gd" id="2_script"]
-
-[sub_resource type="StyleBoxEmpty" id="empty"]
 
 [node name="LevelSelect" type="Control"]
 visible = false
@@ -18,7 +16,6 @@ theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
-theme_override_styles/panel = SubResource("empty")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,8 +35,7 @@ layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.62, 0.64, 1)
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"TitleLabel"
 text = "Level Select"
 horizontal_alignment = 1
 

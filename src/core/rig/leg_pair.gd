@@ -65,6 +65,6 @@ func update(intent: Intent, hips: PackedVector2Array, velocity: Vector2, ground_
 
 ## Turning round mirrors the hips, so each foot goes to the hip that is now beside it and the legs never cross.
 func _swap() -> void:
-	stepper.swap()
+	stepper.feet.reverse()
 	_free.reverse()
 	feet = PackedVector2Array([feet[1], feet[0]])

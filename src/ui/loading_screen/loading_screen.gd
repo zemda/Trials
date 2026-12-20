@@ -1,7 +1,8 @@
 extends CanvasLayer
 
-@onready var _progress_bar := $Control/CenterContainer/VBoxContainer/ProgressBar
-@onready var _loading_text := $Control/CenterContainer/VBoxContainer/LoadingText
+@onready var _title: Label = $Control/CenterContainer/VBoxContainer/Title
+@onready var _progress_bar: ProgressBar = $Control/CenterContainer/VBoxContainer/ProgressBar
+@onready var _loading_text: Label = $Control/CenterContainer/VBoxContainer/LoadingText
 @onready var _control_node := $Control
 @onready var _progress_box := $Control/CenterContainer
 
@@ -21,8 +22,6 @@ func _ready() -> void:
 	_dot_timer.wait_time = 0.4
 	_dot_timer.timeout.connect(_animate_dots)
 	add_child(_dot_timer)
-	
-	_progress_bar.show_percentage = true
 
 
 func _process(delta: float) -> void:
@@ -31,16 +30,18 @@ func _process(delta: float) -> void:
 		_progress_bar.value = _current_progress
 
 
-func show_loading_screen(show_progress: bool = true) -> void:
+func show_loading_screen(show_progress: bool = true, title: String = "") -> void:
 	visible = true
 	layer = 128
 	_progress_box.visible = show_progress
+	_title.text = title
+	_title.visible = not title.is_empty()
 	
 	_current_progress = 0.0
 	_target_progress = 0.0
 	_progress_bar.value = 0
 	
-	_loading_text.text = "LOADING..."
+	_loading_text.text = "Loading"
 	_dot_count = 0
 	_dot_timer.start()
 	
@@ -78,7 +79,4 @@ func update_progress(value: float) -> void:
 
 func _animate_dots() -> void:
 	_dot_count = (_dot_count + 1) % 4
-	var dots = ""
-	for i in range(_dot_count):
-		dots += "."
-	_loading_text.text = "LOADING" + dots
+	_loading_text.text = "Loading" + ".".repeat(_dot_count) + " ".repeat(3 - _dot_count)

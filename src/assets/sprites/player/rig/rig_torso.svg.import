@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcjryc7jj4qtx"
-path="res://.godot/imported/rig_heart.svg-2817c0ffbdac79caad0271d52ff73ae0.ctex"
+uid="uid://su41pimldqcc"
+path="res://.godot/imported/rig_torso.svg-d4d54268aaa7596f7ad1e305729bb9e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/player/rig/rig_heart.svg"
-dest_files=["res://.godot/imported/rig_heart.svg-2817c0ffbdac79caad0271d52ff73ae0.ctex"]
+source_file="res://assets/sprites/player/rig/rig_torso.svg"
+dest_files=["res://.godot/imported/rig_torso.svg-d4d54268aaa7596f7ad1e305729bb9e8.ctex"]
 
 [params]
 

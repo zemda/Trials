@@ -10,7 +10,7 @@ func pose(intent: Intent, input: MotionInput, body: Body, _delta: float) -> void
 	var heading := input.velocity.normalized() if input.velocity.length() > 1.0 else Vector2(intent.facing, 0.0)
 	if absf(heading.x) > 0.2:
 		intent.facing = signf(heading.x)
-	var px := Body.UNIT
+	var px := Body.PIXEL
 	var trail := -heading
 	var behind := Vector2(trail.x * intent.facing, trail.y)
 	var across := Vector2(-behind.y, behind.x)

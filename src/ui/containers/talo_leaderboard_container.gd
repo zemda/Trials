@@ -15,50 +15,15 @@ func _ready() -> void:
 	refresh_button.pressed.connect(_on_refresh_pressed)
 	level_select_option.item_selected.connect(_on_level_selected)
 	back_button.pressed.connect(_on_back_pressed)
-	
-	_configure_layout()
 
 
 func initialize() -> void:
 	_populate_level_select()
-	_configure_layout()
 	
 	for child in leaderboard_entries_container.get_children():
 		child.queue_free()
 		
 	_refresh_leaderboard()
-
-
-func _configure_layout() -> void:
-	var vbox = $PanelContainer/MarginContainer/VBoxContainer
-	vbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vbox.add_theme_constant_override("separation", 8)
-	
-	var scroll = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 150)
-	
-	leaderboard_entries_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	
-	back_button.size_flags_vertical = Control.SIZE_SHRINK_END
-	back_button.custom_minimum_size = Vector2(0, 40)
-	back_button.focus_mode = Control.FOCUS_ALL
-	
-	back_button.add_theme_color_override("font_color", Color(1, 1, 1))
-	back_button.add_theme_color_override("font_hover_color", Color(0.8, 0.8, 1))
-	
-	var panel = $PanelContainer
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	
-	var margin = $PanelContainer/MarginContainer
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 10)
-	
-	loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	loading_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	loading_label.custom_minimum_size = Vector2(0, 20)
 
 
 func _populate_level_select() -> void:
@@ -194,9 +159,9 @@ func _populate_leaderboard_entries(entries: Array, player_position: int, player_
 		time_label.custom_minimum_size = Vector2(100, 0)
 		
 		if current_player_id != "" and entry.player_alias.identifier == current_player_id:
-			rank_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
-			player_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
-			time_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
+			rank_label.theme_type_variation = &"HighlightLabel"
+			player_label.theme_type_variation = &"HighlightLabel"
+			time_label.theme_type_variation = &"HighlightLabel"
 		
 		entry_container.add_child(rank_label)
 		entry_container.add_child(player_label)
@@ -216,18 +181,18 @@ func _populate_leaderboard_entries(entries: Array, player_position: int, player_
 		var rank_label = Label.new()
 		rank_label.text = "#" + str(player_position + 1)
 		rank_label.custom_minimum_size = Vector2(50, 0)
-		rank_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
+		rank_label.theme_type_variation = &"HighlightLabel"
 		
 		var player_label = Label.new()
 		player_label.text = Nickname.from_id(current_player_id) + " (You)"
 		player_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		player_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
+		player_label.theme_type_variation = &"HighlightLabel"
 		
 		var time_label = Label.new()
 		time_label.text = format_time(player_score)
 		time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		time_label.custom_minimum_size = Vector2(100, 0)
-		time_label.add_theme_color_override("font_color", Color(0.2, 1, 0.2))
+		time_label.theme_type_variation = &"HighlightLabel"
 		
 		player_container.add_child(rank_label)
 		player_container.add_child(player_label)

@@ -1,11 +1,11 @@
 extends RefCounted
 ## One tick of the figure in world space, enough to draw it. Two of them are blended between ticks.
 
-enum { GRID, HEAD, CHEST, PELVIS, SHOULDER_NEAR, SHOULDER_FAR, HAND_NEAR, HAND_FAR, HIP_NEAR, HIP_FAR, FOOT_NEAR,
+enum { GRID, HEAD, TORSO, SHOULDER_NEAR, SHOULDER_FAR, HAND_NEAR, HAND_FAR, HIP_NEAR, HIP_FAR, FOOT_NEAR,
 		FOOT_FAR, COUNT }
 
-## One figure pixel in world px, the same pixel the tiles are drawn with.
-const PIXEL := 1.0
+## One sprite pixel in world px, the scale of the old sprite.
+const PIXEL := 2.1
 
 var points := PackedVector2Array()
 ## Where the eyes look, in cells.

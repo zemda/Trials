@@ -5,12 +5,10 @@
 [ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme_16.tres" id="2_gfy2w"]
 [ext_resource type="PackedScene" uid="uid://di5pg5ab0mckm" path="res://ui/settings_screen/SettingsScreen.tscn" id="3_6l4r2"]
 [ext_resource type="PackedScene" path="res://ui/pause_screen/guide/GuidePrompt.tscn" id="4_guide"]
-[ext_resource type="Theme" path="res://ui/pause_screen/pause_menu_theme.tres" id="5_menu"]
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="5_menu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cag2w"]
 bg_color = Color(0, 0, 0, 0.560784)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_menu"]
 
 [node name="PauseScreen" type="CanvasLayer" groups=["ui_screen"]]
 physics_interpolation_mode = 2
@@ -44,7 +42,6 @@ grow_vertical = 2
 [node name="Menu" type="PanelContainer" parent="Control/CenterContainer"]
 layout_mode = 2
 theme = ExtResource("5_menu")
-theme_override_styles/panel = SubResource("StyleBoxEmpty_menu")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/Menu"]
 custom_minimum_size = Vector2(120, 0)

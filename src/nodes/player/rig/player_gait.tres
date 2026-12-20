@@ -4,13 +4,13 @@
 
 [resource]
 script = ExtResource("1_gait")
-reach = 14.0
-stance = PackedFloat32Array(1, -1)
-stride_walk = 16.0
-stride_run = 52.0
+reach = 11.0
+stance = PackedFloat32Array(0, 0)
+stride_walk = 12.0
+stride_run = 40.0
 step_reach = 6.0
-settle_tolerance = 2.0
-step_height_walk = 1.5
-step_height_run = 3.0
-probe_depth = 20.0
-land_spread = 4.0
+settle_tolerance = 2.1
+step_height_walk = 1.0
+step_height_run = 2.8
+probe_depth = 14.0
+land_spread = 2.1

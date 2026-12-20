@@ -33,8 +33,9 @@ func test_respawn_shows_the_cover_without_loading_progress() -> void:
 	await physics_frames(60)
 	check(not screen.visible, "the cover is gone after the respawn")
 
-	LoadingScreen.show_loading_screen()
+	LoadingScreen.show_loading_screen(true, "Level 03")
 	check(progress_box.visible, "loading a level still shows its progress")
+	check(screen.get_node("Control/CenterContainer/VBoxContainer/Title").text == "Level 03", "the loading screen names the level")
 	LoadingScreen.hide_loading_screen()
 	await physics_frames(40)
 

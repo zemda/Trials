@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://ct53ekv5a3l5i" path="res://assets/effects_sounds/mt-am-itch-io-menu_music.ogg" id="6_cthws"]
 [ext_resource type="PackedScene" path="res://ui/start_screen/level_select/LevelSelect.tscn" id="7_lvsel"]
 
-[ext_resource type="Theme" path="res://ui/pause_screen/pause_menu_theme.tres" id="8_menu"]
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="8_menu"]
 [ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="9_bg"]
 [ext_resource type="Script" path="res://ui/start_screen/backdrop_camera.gd" id="10_cam"]
 [ext_resource type="Script" path="res://ui/start_screen/title_figure.gd" id="11_fig"]

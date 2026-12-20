@@ -17,4 +17,4 @@ func apply(intent: Intent, input: MotionInput, body: Body) -> void:
 		intent.hands[i] = body.shoulders[i] + line * REACH
 	intent.facing = signf(line.x) if line.x != 0.0 else intent.facing
 	intent.lean = HAUL_LEAN
-	intent.crouch = Body.UNIT
+	intent.crouch = Body.PIXEL
