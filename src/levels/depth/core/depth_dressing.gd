@@ -36,7 +36,7 @@ func _ready() -> void:
 	var background := get_parent().get_node_or_null("Background") as DepthContext.Background
 	if background != null:
 		context.read_background(background)
-	var layers := get_children().filter(func(node: Node) -> bool: return node.has_method("build") and not node.is_queued_for_deletion())
+	var layers := find_children("*", "", true, false).filter(func(node: Node) -> bool: return node.has_method("build") and not node.is_queued_for_deletion())
 	for layer: CanvasItem in layers:
 		layer.hide()
 	for layer: CanvasItem in layers:

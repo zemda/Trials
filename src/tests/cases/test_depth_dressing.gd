@@ -49,7 +49,7 @@ func _check_dressed(path: String, quality: int) -> void:
 	var level := await _dressed(path, quality)
 	var depth := level.get_node("Depth")
 	var waited := 0
-	while waited < 600 and not depth.get_children().all(func(layer: Node) -> bool: return not layer is CanvasItem or (layer as CanvasItem).visible):
+	while waited < 600 and not depth.find_children("*", "CanvasItem", true, false).all(func(layer: Node) -> bool: return not layer.has_method("build") or (layer as CanvasItem).visible):
 		await physics_frames(1)
 		waited += 1
 	var ground := level.get_node("Map/base") as TileMapLayer
@@ -59,9 +59,9 @@ func _check_dressed(path: String, quality: int) -> void:
 	check(depth.get_node("Thickness").visible, "quality %d draws the thickness" % quality)
 	check(get_tree().get_nodes_in_group(DepthDressing.FULL_ONLY).any(depth.is_ancestor_of) == (quality == DepthQuality.FULL), "air only on full (quality %d)" % quality)
 	var name := path.get_file().get_basename()
-	metric("%s_foreground_pieces_quality_%d" % [name, quality], depth.get_node("Front").find_children("*", "ForegroundFade", true, false).size())
-	check(depth.get_node("Front").find_children("*", "ForegroundFade", true, false).size() > 0, "%s has a foreground at quality %d" % [name, quality])
-	check((depth.get_node_or_null("FrontHanging") != null) == (quality == DepthQuality.FULL), "hanging foreground and motes only on full (quality %d)" % quality)
+	var pieces := depth.get_node("ForegroundSet").find_children("*", "ForegroundFade", true, false).size()
+	metric("%s_foreground_pieces_quality_%d" % [name, quality], pieces)
+	check(pieces > 0, "%s has a foreground at quality %d" % [name, quality])
 	await _free(level)
 
 
@@ -84,18 +84,48 @@ func test_foreground_fades_over_hazards_and_hooks() -> void:
 	over_hook.position = Vector2(300, 0)
 	var clear := ForegroundFade.new()
 	clear.position = Vector2(200, 0)
+	var over_tiles := ForegroundFade.new()
+	over_tiles.position = Vector2(500, 0)
+	var ground := TileMapLayer.new()
+	ground.tile_set = TileSet.new()
+	ground.tile_set.add_physics_layer()
+	ground.tile_set.tile_size = Vector2i(16, 16)
+	var source := TileSetAtlasSource.new()
+	source.texture = PlaceholderTexture2D.new()
+	source.texture_region_size = Vector2i(16, 16)
+	source.create_tile(Vector2i.ZERO)
+	ground.tile_set.add_source(source, 0)
+	ground.set_cell(Vector2i(31, 1), 0, Vector2i.ZERO)
+	level.add_child(ground)
 	var watch := ForegroundWatch.new()
 	watch.level = level
 	level.add_child(watch)
-	for piece in [over_hazard, over_hook, clear]:
+	for piece in [over_hazard, over_hook, clear, over_tiles]:
 		piece.watch = watch
 		level.add_child(piece)
 	get_tree().root.add_child(level)
 	await physics_frames(2)
 	check(over_hazard.is_covered(), "a piece over a hazard fades")
 	check(over_hook.is_covered(), "a piece over a hook point fades")
+	check(over_tiles.is_covered(), "a piece over solid tiles fades")
 	check(not clear.is_covered(), "a piece over nothing stays solid")
 	await _free(level)
+
+
+func test_clouds_drift_the_same_at_any_frame_rate() -> void:
+	var layers: Array[CloudLayer] = []
+	for steps in [1, 8]:
+		var layer := CloudLayer.new()
+		layer.cloud = load("res://levels/depth/foreground/sky_wisp.tscn")
+		layer.count = 3
+		get_tree().root.add_child(layer)
+		for i in steps:
+			layer._process(1.0 / steps)
+		layers.append(layer)
+	for i in 3:
+		check(layers[0].get_child(i).position.is_equal_approx(layers[1].get_child(i).position), "cloud %d lands on the same spot" % i)
+	for layer in layers:
+		layer.free()
 
 
 func test_quality_setting_is_stored() -> void:

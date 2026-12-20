@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/cloud_layer.gd" id="1_cloud"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sky_cloud_bank.tscn" id="2_bank"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sky_cloud_low.tscn" id="3_low"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sky_wisp.tscn" id="4_wisp"]
+
+[node name="SkyForeground" type="Node2D"]
+
+[node name="Wisps" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+modulate = Color(1, 1, 1, 0.7)
+script = ExtResource("1_cloud")
+depth_scale = 1.3
+cloud = ExtResource("4_wisp")
+count = 3
+band = Vector2(0.0, 0.1)
+size_range = Vector2(0.7, 1.2)
+drift = 9.0
+seed_value = 7
+
+[node name="Banks" type="Node2D" parent="."]
+z_index = 30
+modulate = Color(1, 1, 1, 0.6)
+script = ExtResource("1_cloud")
+depth_scale = 1.25
+cloud = ExtResource("2_bank")
+count = 4
+band = Vector2(1.05, 1.2)
+size_range = Vector2(0.7, 1.1)
+drift = 5.0
+seed_value = 3
+
+[node name="LowBanks" type="Node2D" parent="."]
+z_index = 30
+modulate = Color(1, 1, 1, 0.6)
+script = ExtResource("1_cloud")
+depth_scale = 1.5
+cloud = ExtResource("3_low")
+count = 3
+band = Vector2(1.12, 1.28)
+size_range = Vector2(0.8, 1.2)
+drift = 8.0
+seed_value = 5

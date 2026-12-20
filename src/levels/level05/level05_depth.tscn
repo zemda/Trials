@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/chain.tscn" id="10_chain"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/vine.tscn" id="11_vine"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/drip_spot.tscn" id="12_drip"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="98_fg"]
 
 [sub_resource type="Resource" id="Girders"]
 script = ExtResource("7_support")
@@ -63,3 +64,5 @@ rules = Array[Resource]([SubResource("Girders"), SubResource("Chains"), SubResou
 z_index = -1
 script = ExtResource("6_props")
 rules = Array[Resource]([SubResource("Drips")])
+
+[node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]

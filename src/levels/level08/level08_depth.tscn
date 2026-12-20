@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="5_fade"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/chain_fg.svg" id="6_chain"]
 [ext_resource type="Script" path="res://levels/depth/props/hanger.gd" id="7_hanger"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="98_fg"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
@@ -41,3 +42,5 @@ min_segments = 2
 max_segments = 2
 sway = 0.03
 push_strength = 0.0
+
+[node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]

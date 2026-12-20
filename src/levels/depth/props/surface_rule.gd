@@ -8,6 +8,8 @@ enum Side { UNDER_CEILING, ON_GROUND }
 @export var clearance := 3
 ## Only surfaces of rock at most this many cells deep, 0 for any.
 @export var max_thickness := 0
+## Only surfaces of rock at least this many cells deep, so nothing sits on a thin floating platform.
+@export var min_thickness := 0
 
 
 func place(context: DepthContext, into: Node2D) -> void:
@@ -19,7 +21,7 @@ func place(context: DepthContext, into: Node2D) -> void:
 			return
 		for x in range(area.position.x, area.end.x):
 			var cell := Vector2i(x, y)
-			if not grid.is_solid(cell) or not _clear(grid, cell, away) or not _thin(grid, cell, away) or not picked(cell):
+			if not grid.is_solid(cell) or not _clear(grid, cell, away) or not _thin(grid, cell, away) or not _deep(grid, cell, away) or not picked(cell):
 				continue
 			var rect := grid.cell_rect(cell)
 			var anchor := Vector2(rect.get_center().x, rect.end.y if away == Vector2i.DOWN else rect.position.y)
@@ -41,3 +43,10 @@ func _thin(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
 		if not grid.is_solid(cell - away * d):
 			return true
 	return false
+
+
+func _deep(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
+	for d in range(1, min_thickness):
+		if not grid.is_solid(cell - away * d):
+			return false
+	return true
