@@ -51,6 +51,8 @@ const SHIVER_RATE := 16.0
 var _current_anchor: Area2D = null
 var _marked_for_removal: bool = false
 var _shader_material: ShaderMaterial = null
+const CHAIN_MOUNT := preload("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn")
+
 var _width := MODULE_WIDTH
 var _height := 0
 var _aim := Aim.NONE
@@ -146,6 +148,14 @@ func _mount() -> void:
 		_art.add_child(mount)
 		parts.append(mount)
 	_mount_dress.plate(parts)
+	_hang_from_block()
+
+
+func _hang_from_block() -> void:
+	var hanger := CHAIN_MOUNT.instantiate() as ChainMount
+	hanger.only_open = true
+	hanger.position = Vector2(_width * 0.5, 0.0)
+	_art.add_child(hanger)
 
 
 func _is_carried() -> bool:

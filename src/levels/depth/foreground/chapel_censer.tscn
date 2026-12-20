@@ -12,6 +12,8 @@ area = Rect2(-18, 0, 36, 130)
 [node name="Chain" type="Node2D" parent="."]
 script = ExtResource("2_h")
 segment = ExtResource("3_c")
+kit_key = &"chain_link"
+shade = Color(0.38, 0.38, 0.42, 1)
 tip = ExtResource("4_t")
 min_segments = 2
 max_segments = 3

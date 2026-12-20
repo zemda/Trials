@@ -8,9 +8,13 @@ extends Node2D
 ## Areas the rod must not cross, it ends under them without a bracket.
 @export var blocking_groups: Array[StringName] = [&"level_exit", &"teleport", &"Hookable", &"ride_hook"]
 
+## Only draws when there is nothing above to hang from, for things that already sit on their own mount.
+@export var only_open := false
+
 @onready var _rod: Sprite2D = $Rod
 @onready var _bracket: Sprite2D = $Bracket
 @onready var _anchor: Sprite2D = $Anchor
+@onready var _block: Sprite2D = $Block
 
 
 func _ready() -> void:
@@ -27,13 +31,16 @@ func _ready() -> void:
 			held = true
 	for body: CollisionObject2D in level.find_children("*", "CollisionObject2D", true, false):
 		var solid := body is StaticBody2D or body is AnimatableBody2D
-		if hung.is_ancestor_of(body) or not (solid or _blocks(body)):
+		if hung.is_ancestor_of(body) or body == hung.get_parent() or not (solid or _blocks(body)):
 			continue
 		var gap := _gap_to(ShapeBounds.of(body))
 		if gap < length:
 			length = gap
 			held = solid
 	var open := is_inf(length)
+	if only_open and not open:
+		queue_free()
+		return
 	if open:
 		length = open_drop
 		_anchor.offset = Vector2(-_anchor.texture.get_width() * 0.5, -_anchor.texture.get_height())
@@ -43,6 +50,21 @@ func _ready() -> void:
 	_bracket.visible = held
 	_anchor.position.y = -length
 	_anchor.visible = open
+	_block.position.y = -length
+	_block.visible = open
+	if open:
+		_dress_block()
+
+
+## a darker, non solid piece of the map's own ground behind the cap so the chain reads as held
+func _dress_block() -> void:
+	var kit := MapKit.of(self)
+	if kit == null or kit.block_skin == null or kit.block_skin.fill == null:
+		return
+	_block.texture = kit.block_skin.fill
+	_block.region_enabled = true
+	_block.region_rect = Rect2(16, 16, 32, 20)
+	_block.modulate = kit.plate_tint.lerp(Color.WHITE, 0.25)
 
 
 func _blocks(body: CollisionObject2D) -> bool:

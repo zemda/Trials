@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/chapel_censer.tscn" id="f0"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/chapel_rib.tscn" id="f1"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/chapel_shards.tscn" id="f2"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/chapel_column.tscn" id="f3"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/chapel_arch.tscn" id="f4"]
 
 [sub_resource type="Resource" id="Rule0"]
 script = ExtResource("2_surface")
@@ -35,12 +37,31 @@ clearance = 8
 min_thickness = 2
 half_span = 2
 
+[sub_resource type="Resource" id="Rule3"]
+script = ExtResource("2_surface")
+scene = ExtResource("f3")
+chance = 0.6
+salt = 44
+side = 1
+clearance = 10
+min_thickness = 2
+half_span = 1
+
+[sub_resource type="Resource" id="Rule4"]
+script = ExtResource("2_surface")
+scene = ExtResource("f4")
+chance = 0.9
+salt = 45
+clearance = 0
+min_thickness = 1
+half_span = 1
+
 [node name="PaleChapelForeground" type="Node2D"]
 
 [node name="Front" type="Node2D" parent="."]
 z_index = 30
 script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("Rule0"), SubResource("Rule1"), SubResource("Rule2")])
+rules = Array[Resource]([SubResource("Rule0"), SubResource("Rule1"), SubResource("Rule2"), SubResource("Rule3"), SubResource("Rule4")])
 
 [node name="Air" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30

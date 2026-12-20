@@ -11,6 +11,11 @@ func _ready() -> void:
 	var scenery := OS.get_environment("BACKGROUND_SCENERY").to_lower()
 	if names.has(scenery):
 		_background.map_theme = ThemeFiles.named(scenery)
+		var old := get_node_or_null(NodePath(DepthSpawner.DEPTH_NODE))
+		if old != null:
+			remove_child(old)
+			old.free()
+		DepthSpawner.spawn(self)
 	var zone := OS.get_environment("BACKGROUND_ZONE_SCENERY").to_lower()
 	if names.has(zone):
 		_background.zone_theme = ThemeFiles.named(zone)

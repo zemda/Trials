@@ -1,9 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://bqt1f14kj1766"]
+[gd_scene load_steps=4 format=3 uid="uid://bqt1f14kj1766"]
 
 [ext_resource type="Script" uid="uid://sjoola2eltvy" path="res://nodes/environment/world/rope/rope.gd" id="1_8urlg"]
 [ext_resource type="Resource" uid="uid://cdwwmrhmbx4by" path="res://nodes/environment/world/rope/RopeSettings.tres" id="2_settings"]
+[ext_resource type="PackedScene" path="res://nodes/environment/shared/master_chain/mount/ChainMount.tscn" id="3_mount"]
 
 [node name="Rope" type="Node2D"]
 z_index = 2
 script = ExtResource("1_8urlg")
 settings = ExtResource("2_settings")
+
+[node name="Mount" parent="." instance=ExtResource("3_mount")]
+only_open = true

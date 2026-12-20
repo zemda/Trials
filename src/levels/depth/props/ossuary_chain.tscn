@@ -6,6 +6,8 @@
 [node name="OssuaryChain" type="Node2D"]
 script = ExtResource("1_h")
 segment = ExtResource("2_s")
+kit_key = &"chain_link"
+shade = Color(0.55, 0.55, 0.6, 1)
 min_segments = 2
 max_segments = 6
 sway = 0.05
