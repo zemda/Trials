@@ -6,6 +6,8 @@ extends Resource
 @export var tint := Color.WHITE
 ## What the fill fades to deep inside big masses.
 @export var deep := Color.BLACK
+## Share of the fill that still shows in the middle of big masses.
+@export_range(0.0, 1.0) var core := 0.3
 ## How far into the rock the fill shows before it fades out, in cells.
 @export var reach := 3
 @export var outline := Color.WHITE

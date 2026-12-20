@@ -10,6 +10,7 @@ uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 deep : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 outline : source_color = vec4(1.0);
 uniform float levels = 3.0;
+uniform float core = 0.0;
 
 varying vec2 world;
 
@@ -23,7 +24,7 @@ void fragment() {
 	ivec2 cell = ivec2(mod(pixel, 4.0));
 	float threshold = (BAYER[cell.y * 4 + cell.x] + 0.5) / 16.0;
 	vec2 mask_uv = (world - grid_origin) / cell_size / vec2(textureSize(edge_mask, 0));
-	float near = clamp(floor(texture(edge_mask, mask_uv).r * levels + threshold) / levels, 0.0, 1.0);
+	float near = clamp(floor(texture(edge_mask, mask_uv).r * levels + threshold) / levels, core, 1.0);
 	vec3 rock = texture(fill, (pixel + 0.5) / vec2(textureSize(fill, 0))).rgb * tint.rgb;
 	COLOR.rgb = ink > 0.5 ? outline.rgb * ink : mix(deep.rgb, rock, near);
 }

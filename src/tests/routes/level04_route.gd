@@ -297,6 +297,7 @@ func play_cp1_to_t2(mp_board := MP_BOARD_RATIO) -> bool:
 
 
 func climb_hp9_chimney() -> bool:
+	await wait(12)
 	var hp9_top := bite(hook_near(Vector2(278, -79))) + Vector2(0, -16.0)
 	if not await hook_onto(hp9_top, 45):
 		return false

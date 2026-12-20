@@ -36,7 +36,7 @@ func predicted_spot() -> Vector2:
 	var head := body.position.y - at.y
 	var half := body.size.x * 0.5 - 1.0
 	var predicted_velocity := player.velocity
-	var gravity := player.get_gravity().y
+	var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity", 980.0))
 	var data = player.get("movement_data")
 	if data != null:
 		gravity *= data.gravity_scale

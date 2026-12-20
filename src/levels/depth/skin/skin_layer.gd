@@ -37,6 +37,7 @@ func build(context: DepthContext) -> void:
 	_material.set_shader_parameter("cell_size", float(SolidGrid.TILE))
 	_material.set_shader_parameter("tint", _skin.tint)
 	_material.set_shader_parameter("deep", _skin.deep)
+	_material.set_shader_parameter("core", _skin.core)
 	_material.set_shader_parameter("outline", _skin.outline)
 	_ground.material = _material
 

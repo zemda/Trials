@@ -24,8 +24,9 @@ func test_a_missed_shot_does_not_fly_forever() -> void:
 func test_a_respawn_clears_shots_in_flight() -> void:
 	await load_level(LEVEL)
 	var shot := _shot(NOWHERE, NOWHERE, Vector2.ZERO)
-	get_tree().get_first_node_in_group("level_manager")._recreate_nodes()
-	await physics_frames(30)
+	var manager := get_tree().get_first_node_in_group("level_manager")
+	manager._recreate_nodes()
+	await physics_frames(ceili(manager.respawn_delay * Engine.physics_ticks_per_second) + 30)
 	check(not is_instance_valid(shot), "the respawn removed the shot")
 
 

@@ -182,6 +182,6 @@ func test_room_four_beat_restarts_after_death() -> void:
 	await physics_frames(130)
 	check(ctl.group == 1, "the beat did not swap the groups")
 	player().die()
-	await physics_frames(5)
+	await physics_frames(ceili(get_tree().current_scene.respawn_delay * Engine.physics_ticks_per_second) + 5)
 	check(ctl.group == 0, "the group was not restored after death")
 	check(ctl.ticks_to_swap() >= 85, "the beat did not restart after death, %d ticks left" % ctl.ticks_to_swap())

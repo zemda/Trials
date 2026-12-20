@@ -2,6 +2,7 @@ class_name MapKit
 extends Resource
 
 const Background := preload("res://levels/background/background.gd")
+const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 const META := &"map_kit"
 
 const CHECKPOINT := &"checkpoint"
@@ -34,6 +35,8 @@ const PLATE_HOUSING := &"plate_housing"
 ## how the solid blocks of the map are drawn, the depth theme's own skin when empty
 @export var block_skin: TileSkin
 
+var _fill_material: ShaderMaterial
+
 
 ## the kit of the level a node is in, null for classic looks
 static func of(node: Node) -> MapKit:
@@ -63,6 +66,13 @@ static func dress(sprite: Sprite2D, key: StringName) -> void:
 	sprite.texture = texture(sprite, key, sprite.texture)
 
 
+## art drawn in black gets the kit's block fill behind its colours, classic when the level has no block skin
+static func dress_fill(item: CanvasItem) -> void:
+	var kit := of(item)
+	if kit != null and kit.block_skin != null and kit.block_skin.fill != null:
+		item.material = kit._black_fill()
+
+
 ## the kit's texture for a key, the given classic one when the level has no kit or no such key
 static func texture(node: Node, key: StringName, classic: Texture2D) -> Texture2D:
 	var kit := of(node)
@@ -71,6 +81,15 @@ static func texture(node: Node, key: StringName, classic: Texture2D) -> Texture2
 
 func has(key: StringName) -> bool:
 	return textures.has(key)
+
+
+func _black_fill() -> ShaderMaterial:
+	if _fill_material == null:
+		_fill_material = ShaderMaterial.new()
+		_fill_material.shader = BLACK_FILL
+		_fill_material.set_shader_parameter("fill", block_skin.fill)
+		_fill_material.set_shader_parameter("tint", block_skin.tint)
+	return _fill_material
 
 
 static func _load(background: Background) -> MapKit:

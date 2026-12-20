@@ -87,6 +87,10 @@ func is_fragile() -> bool:
 	return is_one_time_use and one_time_use_chance > 0.0
 
 
+func wears_fragile_art() -> bool:
+	return _rail.texture == MapKit.texture(self, MapKit.HOOK_RAIL_FRAGILE, FRAGILE_RAIL)
+
+
 func art_width() -> int:
 	return _width
 

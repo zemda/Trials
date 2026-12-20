@@ -51,6 +51,7 @@ func _ready() -> void:
 	_art.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	_art.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	add_child(_art)
+	MapKit.dress_fill(_art)
 	var variant: String = GROUP_KEYS[group]
 	if group == 1 and cells.y > cells.x:
 		variant += "_v"

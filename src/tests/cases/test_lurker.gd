@@ -26,7 +26,7 @@ func test_a_respawned_lurker_keeps_its_ceiling() -> void:
 	var manager := get_tree().get_first_node_in_group("level_manager")
 	manager._store_initial_level_state()
 	manager._recreate_nodes()
-	await physics_frames(30)
+	await physics_frames(ceili(manager.respawn_delay * Engine.physics_ticks_per_second) + 30)
 	var found: LurkingEnemy = null
 	for node in get_tree().get_nodes_in_group("Enemies"):
 		if node is LurkingEnemy and node != lurker and node.global_position.distance_to(SKY) < 1.0:

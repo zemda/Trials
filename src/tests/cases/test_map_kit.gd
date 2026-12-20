@@ -87,3 +87,18 @@ func test_kit_hangs_on_the_backdrop_theme() -> void:
 		check(MapKit.of(level) == Background.theme_of(background.scenery).kit, "%s kit comes from its theme" % KITTED[path])
 		await _free(level)
 	check(Background.theme_of(Background.Scenery.CAVE).kit == null, "theme without kit stays classic")
+
+
+func test_phase_blocks_fill_with_the_block_skin() -> void:
+	var level := await _level("res://levels/level09/Level09.tscn")
+	var blocks := level.find_children("*", "PhaseBlock", true, false)
+	check(not blocks.is_empty(), "level has phase blocks")
+	for block: PhaseBlock in blocks:
+		var art := block.get_child(-1) as NinePatchRect
+		var material := art.material as ShaderMaterial
+		check(material != null and material.get_shader_parameter("fill") == MapKit.of(level).block_skin.fill, "%s shows the block fill" % block.name)
+	await _free(level)
+	level = await _level("res://levels/level09/Level09.tscn", Background.Scenery.CAVE)
+	for block: PhaseBlock in level.find_children("*", "PhaseBlock", true, false):
+		check((block.get_child(-1) as NinePatchRect).material == null, "classic phase block stays plain")
+	await _free(level)

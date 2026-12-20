@@ -4,7 +4,6 @@ const LEVELS := ["res://levels/level03/Level03.tscn", "res://levels/level04/Leve
 const DISTANCES := [60.0, 240.0, 470.0, 498.0, 509.0, 560.0]
 const SIDEWAYS := [-110.0, 0.0, 110.0]
 const BREAK_EFFECT := preload("res://nodes/environment/world/hook_point/hook_point_break.gd")
-const FRAGILE_RAIL := preload("res://assets/sprites/world/hook_point/hook_point_rail_fragile.svg")
 const COST_RUNS := 300
 const COST_LIMIT_USEC := 200.0
 
@@ -324,7 +323,7 @@ func _check_points_look(label: String) -> Vector2i:
 		var point: HookPoint = node
 		var rail: Sprite2D = point.get_node("Art/Rail")
 		var glow: ShaderMaterial = rail.material
-		var looks_fragile: bool = rail.texture == FRAGILE_RAIL and glow.get_shader_parameter("fragile") == 1.0
+		var looks_fragile: bool = point.wears_fragile_art() and glow.get_shader_parameter("fragile") == 1.0
 		check(looks_fragile == point.is_fragile(), "%s %s: fragile %s but looks fragile %s"
 				% [label, point.name, point.is_fragile(), looks_fragile])
 		check(rail.region_rect.size.x == 14.0 * point.x_scale and point.art_width() == 14 * point.x_scale,

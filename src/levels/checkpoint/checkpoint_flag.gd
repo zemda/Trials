@@ -19,6 +19,7 @@ const MOTION := {
 @export var completed_color: Color = Color(0.5, 0.5, 0.5, 1.0)
 
 var _shader: ShaderMaterial
+var _pole_height := 0.0
 var _calm_motion: Array[float] = []
 var _glow := 1.0
 var _tween: Tween
@@ -31,6 +32,7 @@ func _ready() -> void:
 	material = material.duplicate()
 	_shader = material as ShaderMaterial
 	_glow = _shader.get_shader_parameter(&"glow_intensity")
+	_pole_height = _shader.get_shader_parameter(&"pole_height")
 	for param in MOTION_PARAMS:
 		_calm_motion.append(_shader.get_shader_parameter(param))
 	_set_motion(Look.INACTIVE)
@@ -42,8 +44,7 @@ func _ready() -> void:
 func pole_base() -> Vector2:
 	var corner := Vector2(offset_left, offset_top)
 	var rect := Vector2(offset_right, offset_bottom) - corner
-	var pole_height: float = (material as ShaderMaterial).get_shader_parameter(&"pole_height")
-	return corner + Vector2(POLE_X_UV, POLE_TOP_UV + pole_height) * rect
+	return corner + Vector2(POLE_X_UV, POLE_TOP_UV + _pole_height) * rect
 
 
 func light() -> void:

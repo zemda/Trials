@@ -276,7 +276,7 @@ func test_settings_made_in_a_level_survive_a_respawn() -> void:
 	var manager := get_tree().get_first_node_in_group("level_manager")
 	manager._store_initial_level_state()
 	manager._recreate_nodes()
-	await physics_frames(30)
+	await physics_frames(ceili(manager.respawn_delay * Engine.physics_ticks_per_second) + 30)
 
 	var recreated: Array[Wisp] = []
 	for node in get_tree().get_nodes_in_group("storable"):
