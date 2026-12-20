@@ -98,6 +98,24 @@ func test_zero_windup_fires_at_once() -> void:
 	check(not spitter.weapon.is_winding_up(), "no wind-up runs")
 
 
+func test_shot_leads_a_gliding_player() -> void:
+	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
+	player().abilities.grant(PlayerAbilities.Ability.GLIDE)
+	player().global_position.y -= 600.0
+	await physics_frames(10)
+	press("move_up")
+	await physics_frames(40)
+	var data := player().movement_data
+	spitter.global_position = player().global_position + Vector2(60, 0)
+	var chest: Vector2 = player().global_position + Vector2(0, -16)
+	var target: Vector2 = spitter.weapon.lead_target(player(), 10.0)
+	var tick := 1.0 / Engine.physics_ticks_per_second
+	var time := Projectile.flight_ticks(spitter.global_position, target, 10.0, 2000.0, tick) * tick
+	check(player().fsm.current_state.state_name == &"GLIDE", "the player glides")
+	check_near(target.y - chest.y, data.glide_fall_speed * time, 2.5, "the lead sinks at the glide fall speed")
+	await release_inputs()
+
+
 func test_shot_leads_a_moving_player() -> void:
 	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
 	var chest: Vector2 = player().global_position + Vector2(0, -16)

@@ -11,6 +11,7 @@ static var levels: Array[Level] = [
 	Level.new("res://levels/level07/Level07.tscn", "Level 07", "level_time_Level07"),
 	Level.new("res://levels/level08/Level08.tscn", "Level 08", "level_time_Level08"),
 	Level.new("res://levels/level09/Level09.tscn", "Level 09", "level_time_Level09"),
+	Level.new("res://levels/level10/Level10.tscn", "Level 10", "level_time_Level10"),
 	Level.new("res://levels/level11/Level11.tscn", "Level 11", "level_time_Level11"),
 	Level.new("res://levels/level12/Level12.tscn", "Level 12", "level_time_Level12"),
 ]

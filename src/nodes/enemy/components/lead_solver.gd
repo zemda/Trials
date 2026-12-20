@@ -30,7 +30,11 @@ func _travel(player: Player, seconds: float, mask: int, space: PhysicsDirectSpac
 	# kept off every surface, a cast ignores what the shape already touches
 	var start := body.global_position + Vector2.UP * BODY_SKIN
 	var velocity := player.velocity
-	var gravity: float = player.get_gravity().y * player.movement_data.gravity_scale
+	var data: PlayerMovementData = player.movement_data
+	var gravity: float = player.get_gravity().y * data.gravity_scale
+	var gliding: bool = player.fsm.current_state.state_name == &"GLIDE"
+	if gliding:
+		gravity *= data.glide_gravity_scale
 	var grounded := player.is_on_floor()
 	var travelled := Vector2.ZERO
 	var step_seconds := seconds / STEPS
@@ -38,7 +42,8 @@ func _travel(player: Player, seconds: float, mask: int, space: PhysicsDirectSpac
 	for i in STEPS:
 		if windy and not grounded:
 			var frame := Engine.get_physics_frames() + roundi(i * step_seconds * Engine.physics_ticks_per_second)
-			velocity += WindZone.wind_at(start + travelled, frame) * step_seconds
+			var wind := WindZone.wind_at(start + travelled, frame)
+			velocity += wind * (data.glide_wind_scale if gliding else 1.0) * step_seconds
 		if grounded:
 			var along := Vector2(velocity.x * step_seconds, 0.0)
 			travelled += along * _cast(space, start + travelled, along)
@@ -48,6 +53,8 @@ func _travel(player: Player, seconds: float, mask: int, space: PhysicsDirectSpac
 			continue
 		var step := velocity * step_seconds + Vector2(0.0, 0.5 * gravity * step_seconds * step_seconds)
 		velocity.y += gravity * step_seconds
+		if gliding:
+			velocity.y = clampf(velocity.y, -data.glide_rise_speed, data.glide_fall_speed)
 		var moved := _cast(space, start + travelled, step)
 		travelled += step * moved
 		if moved == 1.0:
