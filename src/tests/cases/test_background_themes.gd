@@ -5,6 +5,13 @@ const SKY_SHADER := "res://assets/shaders/night_sky.gdshader"
 const WALL_SHADER := "res://assets/shaders/background_scenery.gdshader"
 const WALL_TEXTURES: Array[StringName] = [&"wall_tex", &"far_tex", &"near_tex", &"mouth_tex"]
 const ZOOM := Vector2(0.6, 0.6)
+const DARK_THEMES: Array[Background.Scenery] = [
+	Background.Scenery.NIGHT, Background.Scenery.STORM, Background.Scenery.DARK_FOREST, Background.Scenery.MOONLIT,
+	Background.Scenery.CANYON, Background.Scenery.CRYSTAL_GROTTO, Background.Scenery.ICE_CAVERN, Background.Scenery.SUMMIT,
+]
+const DARK_SKY_COLOURS: Array[StringName] = [&"zenith_color", &"horizon_color"]
+const DARK_WALL_COLOURS: Array[StringName] = [&"wall_light", &"wall_haze", &"shaft_color"]
+const MAX_MEAN_LUMINANCE := 0.15
 
 
 func _spawn(scenery: Background.Scenery) -> Background:
@@ -186,3 +193,48 @@ func test_every_level_has_its_own_backdrop() -> void:
 		check(not seen.has(look), "%s repeats the backdrop of %s (%s)" % [level.path.get_file(), seen.get(look, ""), look])
 		seen[look] = level.path.get_file()
 		root.free()
+
+
+func _luminance(colour: Color) -> float:
+	return 0.2126 * colour.r + 0.7152 * colour.g + 0.0722 * colour.b
+
+
+func _picture_luminance(texture: Texture2D) -> float:
+	var image := texture.get_image()
+	var total := 0.0
+	var weight := 0.0
+	for y in image.get_height():
+		for x in image.get_width():
+			var pixel := image.get_pixel(x, y)
+			total += _luminance(pixel) * pixel.a
+			weight += pixel.a
+	return total / maxf(weight, 1.0)
+
+
+func _theme_luminances(theme: BackgroundTheme) -> Array[float]:
+	var values: Array[float] = []
+	for param in DARK_SKY_COLOURS:
+		if theme.params.has(param):
+			values.append(_luminance(theme.params[param]))
+	for param in DARK_WALL_COLOURS:
+		if theme.params.has(param):
+			values.append(_luminance(theme.params[param]))
+	for layer in theme.layers:
+		if not layer.texture.resource_path.ends_with("moon.svg"):
+			values.append(_picture_luminance(layer.texture))
+	for param in WALL_TEXTURES:
+		if theme.params.has(param):
+			values.append(_picture_luminance(theme.params[param]))
+	return values
+
+
+func test_dark_themes_stay_dark() -> void:
+	for choice in DARK_THEMES:
+		var key: String = Background.Scenery.keys()[choice]
+		var values := _theme_luminances(Background.theme_of(choice))
+		var mean := 0.0
+		for value in values:
+			mean += value
+		mean /= values.size()
+		metric("dark_" + key, snappedf(mean, 0.001))
+		check(mean < MAX_MEAN_LUMINANCE, "%s is too bright for a dark game (%.3f)" % [key, mean])
