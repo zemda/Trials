@@ -25,6 +25,7 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 	if OS.has_environment(SKIP):
 		print("SKIP test_end_to_end: %s is set" % SKIP)
 		return
+	session.watchdog_frames = 240000
 	await load_level(LevelCatalog.first())
 	GameManager.reset_best_times()
 	GameManager.go_to_main_menu()

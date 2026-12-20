@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc1ph865cuj0x"
-path="res://.godot/imported/strata_under.svg-af3caa07cf8c1fc4aea034d1f3959d9a.ctex"
+uid="uid://wq4o3y023csl"
+path="res://.godot/imported/rock.svg-74421a6cc9b0d76b4575b15af48d4290.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/skin/strata_under.svg"
-dest_files=["res://.godot/imported/strata_under.svg-af3caa07cf8c1fc4aea034d1f3959d9a.ctex"]
+source_file="res://assets/sprites/depth/cave/skin/rock.svg"
+dest_files=["res://.godot/imported/rock.svg-74421a6cc9b0d76b4575b15af48d4290.ctex"]
 
 [params]
 

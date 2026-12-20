@@ -15,6 +15,7 @@ const LimpBody := preload("res://nodes/player/rig/limp_body.gd")
 
 ## after the player, its states and its hook have all moved it this tick
 const AFTER_PLAYER := 100
+const DEFAULT_CORPSE_LIFE := 0.6
 
 @export var gait: Settings
 
@@ -115,7 +116,8 @@ func spawn_limp_body() -> void:
 	if _player == null:
 		return
 	var limp := LimpBody.new()
-	limp.start(body.pose, input.death_push)
+	var level := get_tree().current_scene as LevelManager
+	limp.start(body.pose, input.death_push, level.respawn_delay if level else DEFAULT_CORPSE_LIFE)
 	get_tree().current_scene.add_child(limp)
 
 

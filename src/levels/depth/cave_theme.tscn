@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/air/drip_spot.tscn" id="13_drip"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/face_detail.svg" id="22_detail"]
 [ext_resource type="Script" path="res://levels/depth/skin/skin_layer.gd" id="24_skin"]
-[ext_resource type="Resource" path="res://levels/depth/skin/cave_strata.tres" id="25_strata"]
+[ext_resource type="Resource" path="res://levels/depth/skin/cave_rock.tres" id="25_rock"]
 
 [sub_resource type="Resource" id="Girders"]
 script = ExtResource("8_support")
@@ -63,7 +63,8 @@ face_detail = ExtResource("22_detail")
 
 [node name="Skin" type="Node2D" parent="." groups=["depth_full"]]
 script = ExtResource("24_skin")
-skin = ExtResource("25_strata")
+enabled = true
+skin = ExtResource("25_rock")
 
 [node name="Structure" type="Node2D" parent="."]
 z_index = -2

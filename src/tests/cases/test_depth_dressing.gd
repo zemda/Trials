@@ -36,7 +36,8 @@ func _check_dressed(path: String, quality: int) -> void:
 	var level := await _dressed(path, quality)
 	var depth := level.get_node("Depth")
 	var ground := level.get_node("Map/base") as TileMapLayer
-	check(ground.get_child_count() == 0 and ground.material == null, "quality %d leaves the tilemap alone" % quality)
+	check(ground.get_child_count() == 0, "quality %d adds nothing under the tilemap" % quality)
+	check((ground.material is ShaderMaterial) == (quality == DepthQuality.FULL), "rock skin only on full (quality %d)" % quality)
 	check(depth.find_children("*", "CollisionObject2D", true, false).is_empty(), "quality %d adds no bodies or areas" % quality)
 	check(depth.get_node("BackWall").visible and depth.get_node("Thickness").visible, "quality %d draws the wall and the thickness" % quality)
 	check((depth.get_node_or_null("Drips") != null) == (quality == DepthQuality.FULL), "air only on full (quality %d)" % quality)

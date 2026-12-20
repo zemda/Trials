@@ -14,7 +14,7 @@ const DEBRIS := &"debris"
 @export var player_start_point: Marker2D
 @export var respawn_height: float = 2000
 ## how long the player rig's limp body lies there before the level resets
-@export var respawn_delay: float = 0.5
+@export var respawn_delay: float = 0.6
 @export_flags("Dash", "Glide", "Slam") var abilities: int = 0
 
 var _player: Player

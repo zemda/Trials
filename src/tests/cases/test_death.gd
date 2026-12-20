@@ -101,3 +101,15 @@ func test_nothing_from_before_a_death_carries_over_to_the_respawn() -> void:
 		pushed = pushed or player()._knockback_velocity != Vector2.ZERO or player()._is_in_knockback
 	check(not player().is_dead, "the player is alive again")
 	check(not pushed, "the knockback from before the death went on after the respawn")
+
+
+func test_the_corpse_is_gone_when_control_returns() -> void:
+	await load_level("res://levels/level01/Level01.tscn")
+	await physics_frames(40)
+	var level: LevelManager = get_tree().current_scene
+	player().die()
+	await physics_frames(5)
+	var corpses := get_tree().current_scene.get_children().filter(func(n: Node) -> bool: return n.get_script() == preload("res://nodes/player/rig/limp_body.gd"))
+	check(corpses.size() == 1, "death leaves one corpse (got %d)" % corpses.size())
+	await physics_frames(ceili(level.respawn_delay * Engine.physics_ticks_per_second) + 2)
+	check(not is_instance_valid(corpses[0]), "the corpse is freed by the respawn")

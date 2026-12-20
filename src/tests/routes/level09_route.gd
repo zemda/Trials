@@ -1,20 +1,31 @@
 extends DashRoute
 ## Level 9 "Lode"
 
-const GALLERY_START_TICK := 10
+const GALLERY_START_TICK := 62
 const KENNEL_START_TICK := 0
-const LANE_START_TICK := 15
-const LANE_DASH_X := 369.0
+const KENNEL_JUMP_X := 285.5
+const KENNEL_PIT_X := 329.5
+const LANE_START_TICK := 6
+const LANE_JUMP_X := 364.0
+const LANE_DASH_X := 370.0
+const LANE_DODGE_DELAY := 2
 const CRYSTAL_DELAY := 4
 const RAIL_START_TICK := 0
 const RAIL_RELEASE := 24.0
-const KENNEL_WALLS: Array[float] = [292.0, 306.0, 320.0]
+const KENNEL_WALLS: Array[float] = [292.0, 301.0, 310.0]
 const GAP_SLACK := 10.0
+const SLOT_TOP := -20.0
+const RISE := -50.0
+const SHAFT_STAGES := 6
 
 var crystal_delay := CRYSTAL_DELAY
 var gallery_start_tick := GALLERY_START_TICK
 var kennel_start_tick := KENNEL_START_TICK
 var lane_start_tick := LANE_START_TICK
+var lane_dash := true
+var lode_dash_delay := 0
+var kennel_pit_x := KENNEL_PIT_X
+var lane_dodge_delay := LANE_DODGE_DELAY
 
 
 func _init() -> void:
@@ -27,7 +38,11 @@ func _init() -> void:
 	leg("rail thread", _rail_thread, Vector2(214.5, 32))
 	leg("kennel", _kennel, Vector2(254.5, 41))
 	leg("crusher lane", _crusher_lane, Vector2(347.5, 41))
-	leg("lode", _lode, Vector2(393.5, 29))
+	for stage in SHAFT_STAGES:
+		var rise := stage * RISE
+		leg("lode %d" % stage, play_lode.bind(rise), Vector2(393.5, 29.0 + rise))
+		if stage < SHAFT_STAGES - 1:
+			leg("slot %d" % stage, play_slot.bind(rise), Vector2(397.5, 8.0 + rise))
 
 
 func _shrine() -> bool:
@@ -180,14 +195,14 @@ func play_kennel() -> bool:
 		return fail("kennel: stand")
 	if not await until(func() -> bool: return beat_tick() == kennel_start_tick, 200):
 		return fail("kennel: wait for the beat")
-	if not await run_and_jump_at(274.0):
+	if not await run_and_jump_at(KENNEL_JUMP_X):
 		return false
 	for wall_x in KENNEL_WALLS:
 		if not await run_to(wall_x - 1.5):
 			return false
 		await dash(Vector2i(1, 0))
 		hold(1)
-	if not await run_and_jump_at(330.0, 1):
+	if not await run_and_jump_at(kennel_pit_x, 1):
 		return false
 	await apex()
 	await dash(Vector2i(1, 0))
@@ -205,36 +220,36 @@ func play_crusher_lane() -> bool:
 		return fail("lane: stand")
 	if not await until(func() -> bool: return crusher.tick_count() % crusher.period_ticks() == lane_start_tick, 400):
 		return fail("lane: wait for the crushers")
+	if not await run_and_jump_at(LANE_JUMP_X):
+		return false
 	hold(1)
 	if not await until(func() -> bool: return cell().x > LANE_DASH_X, 300):
 		return fail("lane: first crushers %s" % where())
-	await dash(Vector2i(1, 0))
+	if lane_dash:
+		await dash(Vector2i(1, 0))
 	hold(1)
-	if not await until(func() -> bool: return cell().x > 379.0, 300):
-		return fail("lane: last crusher %s" % where())
-	if not await stand_at(388.0):
-		return fail("lane: stand in the gap %s" % where())
+	if not await until(func() -> bool: return not all_of("Projectile").is_empty(), 300):
+		return fail("lane: the spitter does not shoot %s" % where())
+	await wait(lane_dodge_delay)
 	await jump()
+	hold(0)
 	await apex()
 	await dash(Vector2i(0, -1))
 	if not await until(is_dash_ready, 40):
 		return fail("lane: crystal %s" % where())
 	await dash(Vector2i(0, -1))
 	hold(1)
-	if not await until_landed(30.0, 392.0, 399.0):
+	if not await until_landed(30.0, 386.0, 399.0):
 		return fail("lane: plateau %s" % where())
 	return await walk_to_the_checkpoint()
 
 
-func _lode() -> bool:
-	return await play_lode()
-
-
-func play_lode() -> bool:
+func play_lode(rise: float) -> bool:
 	if not await stand_at(395.5):
 		return fail("lode: stand")
 	await jump()
 	await apex()
+	await wait(lode_dash_delay)
 	await dash(Vector2i(0, -1))
 	if not await until(is_dash_ready, 40):
 		return fail("lode: crystal 1 %s" % where())
@@ -246,7 +261,7 @@ func play_lode() -> bool:
 	if not await until(is_dash_ready, 40):
 		return fail("lode: crystal 3 %s" % where())
 	await wait(4)
-	if not await shoot(bite(point_near(Vector2(382.5, 8.5)))):
+	if not await shoot(bite(point_near(Vector2(382.5, 8.5 + rise)))):
 		return false
 	if not await hooked_within(40):
 		return fail("lode: hook 1 %s" % where())
@@ -256,7 +271,7 @@ func play_lode() -> bool:
 	if not await until(is_dash_ready, 40):
 		return fail("lode: crystal 4 %s" % where())
 	await wait(4)
-	if not await shoot(bite(point_near(Vector2(391.5, 3.5)))):
+	if not await shoot(bite(point_near(Vector2(391.5, 3.5 + rise)))):
 		return false
 	if not await hooked_within(40):
 		return fail("lode: hook 2 %s" % where())
@@ -264,6 +279,32 @@ func play_lode() -> bool:
 	await let_go()
 	await dash(Vector2i(1, -1))
 	hold(1)
-	if not await until_landed(9.0, 394.0, 399.0):
-		return fail("lode: exit ledge %s" % where())
+	if not await until_landed(9.0 + rise, 394.0, 399.0):
+		return fail("lode: ledge %s" % where())
 	return await run_on_to_the_checkpoint(1, 120)
+
+
+func play_slot(rise: float) -> bool:
+	if not await stand_at(395.5):
+		return fail("slot: stand")
+	await jump()
+	await apex()
+	await dash(Vector2i(0, -1))
+	if not await until(is_dash_ready, 40):
+		return fail("slot: crystal 1 %s" % where())
+	await dash(Vector2i(-1, 0))
+	if not await until(is_dash_ready, 40):
+		return fail("slot: crystal 2 %s" % where())
+	await dash(Vector2i(0, -1))
+	hold(-1)
+	if not await wall_climb(func() -> bool: return cell().y < SLOT_TOP + rise - 1.0):
+		return false
+	hold(-1)
+	if not await until_landed(SLOT_TOP + rise, 380.0, 387.9):
+		return fail("slot: left rim %s" % where())
+	if not await run_and_jump_at(387.0, 1):
+		return false
+	hold(1)
+	if not await until_landed(SLOT_TOP + rise, 391.0, 399.9):
+		return fail("slot: right rim %s" % where())
+	return await walk_to_the_checkpoint()

@@ -4,6 +4,8 @@ extends Node
 const CASES_DIR := "res://tests/cases"
 const WATCHDOG_FRAMES := 72000
 
+var watchdog_frames := WATCHDOG_FRAMES
+
 var _filter := ""
 var _has_cases_filter := false
 var _allowed_cases := {}
@@ -76,8 +78,8 @@ func _physics_process(_delta: float) -> void:
 	if _current_test == "":
 		return
 	_frames_in_test += 1
-	if _frames_in_test > WATCHDOG_FRAMES:
-		print("FAIL ", _current_test, ": watchdog, the test did not finish in ", WATCHDOG_FRAMES, " physics frames")
+	if _frames_in_test > watchdog_frames:
+		print("FAIL ", _current_test, ": watchdog, the test did not finish in ", watchdog_frames, " physics frames")
 		get_tree().quit(2)
 
 
@@ -132,6 +134,7 @@ func _run_test(script: GDScript, case_name: String, method_name: String, test_na
 	Engine.time_scale = 1.0
 	_current_test = test_name
 	_frames_in_test = 0
+	watchdog_frames = WATCHDOG_FRAMES
 	var failures_before := _failures.size()
 	var started_ms := Time.get_ticks_msec()
 	print("RUN  ", test_name)

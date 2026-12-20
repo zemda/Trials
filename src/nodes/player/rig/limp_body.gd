@@ -15,17 +15,19 @@ const BONES: Array[Vector2i] = [Vector2i(HEAD, TORSO), Vector2i(TORSO, HAND_NEAR
 		Vector2i(HEAD, HAND_FAR)]
 const SPIN: Array[float] = [1.2, 1.0, 1.3, 1.3, 0.7, 0.7]
 const GRAVITY := Vector2(0.0, 900.0)
-const LIFE := 1.6
-const FADE := 0.5
+const SOLID := 0.25
 
 var _bones := Verlet.new()
 var _probe: Probe
 var _before := PackedVector2Array()
 var _pose := Pose.new()
 var _age := 0.0
+var _life := 1.0
 
 
-func start(pose: Pose, push: Vector2) -> void:
+## Fades out over life seconds, then is gone.
+func start(pose: Pose, push: Vector2, life: float) -> void:
+	_life = life
 	_pose.copy_from(pose)
 	_pose.blink = true
 	_pose.eyes = Vector2.ZERO
@@ -52,7 +54,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_age += delta
-	if _age >= LIFE:
+	if _age >= _life:
 		queue_free()
 		return
 	_before = _bones.points.duplicate()
@@ -71,7 +73,7 @@ func _draw() -> void:
 	for i in at.size():
 		at[i] = _before[i].lerp(_bones.points[i], fraction)
 	_fill_pose(at)
-	Painter.paint(self, _pose, clampf((LIFE - _age) / FADE, 0.0, 1.0))
+	Painter.paint(self, _pose, clampf((_life - _age) / (_life * (1.0 - SOLID)), 0.0, 1.0))
 
 
 func _fill_pose(at: PackedVector2Array) -> void:

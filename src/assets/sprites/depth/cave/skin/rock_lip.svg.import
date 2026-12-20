@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk1wdj46gcmdu"
-path="res://.godot/imported/strata_lip.svg-220d63d273c2952b7f929ab67ee17250.ctex"
+uid="uid://8mipk5v4yar4"
+path="res://.godot/imported/rock_lip.svg-4e43e0f0e41bcf1965f15f8593846ee0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/skin/strata_lip.svg"
-dest_files=["res://.godot/imported/strata_lip.svg-220d63d273c2952b7f929ab67ee17250.ctex"]
+source_file="res://assets/sprites/depth/cave/skin/rock_lip.svg"
+dest_files=["res://.godot/imported/rock_lip.svg-4e43e0f0e41bcf1965f15f8593846ee0.ctex"]
 
 [params]
 
