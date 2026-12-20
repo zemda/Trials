@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="MapKit" format=3]
+
+[ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/ossuary/block_skin.tres" id="skin_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/chain_anchor.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/chain_link.svg" id="3_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/hook_mount.svg" id="4_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/teleport_frame.svg" id="5_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/checkpoint.svg" id="6_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/checkpoint_glow.svg" id="7_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/hook_rail.svg" id="8_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/hook_cap.svg" id="9_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/crate.svg" id="10_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/rail_body.svg" id="11_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/rail_wheel.svg" id="12_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/hook_rail_fragile.svg" id="13_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/hook_cap_fragile.svg" id="14_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/spring_base.svg" id="15_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/spring_coil.svg" id="16_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/spring_pad.svg" id="17_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/crusher_shell.svg" id="18_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/rail_cap.svg" id="19_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/gate_tile.svg" id="20_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/bridge_tile.svg" id="21_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/gate_housing.svg" id="22_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/plate_housing.svg" id="23_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/lantern.svg" id="24_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/lumen.svg" id="25_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/recall_mark.svg" id="26_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/well_core.svg" id="27_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/ward_ring.svg" id="28_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/vent.svg" id="29_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/quiller.svg" id="30_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/bolt.svg" id="31_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/moth.svg" id="32_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/shade_mark.svg" id="33_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/veil.svg" id="34_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_hub.svg" id="35_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_tooth.svg" id="36_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_platform.svg" id="37_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_axle.svg" id="38_t"]
+
+[resource]
+script = ExtResource("1_kit")
+textures = Dictionary[StringName, Texture2D]({
+&"bolt": ExtResource("31_t"),
+&"bridge_tile": ExtResource("21_t"),
+&"chain_anchor": ExtResource("2_t"),
+&"chain_link": ExtResource("3_t"),
+&"checkpoint": ExtResource("6_t"),
+&"checkpoint_glow": ExtResource("7_t"),
+&"cog_axle": ExtResource("38_t"),
+&"cog_hub": ExtResource("35_t"),
+&"cog_platform": ExtResource("37_t"),
+&"cog_tooth": ExtResource("36_t"),
+&"crate": ExtResource("10_t"),
+&"crusher_shell": ExtResource("18_t"),
+&"gate_housing": ExtResource("22_t"),
+&"gate_tile": ExtResource("20_t"),
+&"hook_cap": ExtResource("9_t"),
+&"hook_cap_fragile": ExtResource("14_t"),
+&"hook_mount": ExtResource("4_t"),
+&"hook_rail": ExtResource("8_t"),
+&"hook_rail_fragile": ExtResource("13_t"),
+&"lantern": ExtResource("24_t"),
+&"lumen": ExtResource("25_t"),
+&"moth": ExtResource("32_t"),
+&"plate_housing": ExtResource("23_t"),
+&"quiller": ExtResource("30_t"),
+&"rail_body": ExtResource("11_t"),
+&"rail_cap": ExtResource("19_t"),
+&"rail_wheel": ExtResource("12_t"),
+&"recall_mark": ExtResource("26_t"),
+&"shade_mark": ExtResource("33_t"),
+&"spring_base": ExtResource("15_t"),
+&"spring_coil": ExtResource("16_t"),
+&"spring_pad": ExtResource("17_t"),
+&"teleport_frame": ExtResource("5_t"),
+&"veil": ExtResource("34_t"),
+&"vent": ExtResource("29_t"),
+&"ward_ring": ExtResource("28_t"),
+&"well": ExtResource("27_t")
+})
+plate_tint = Color(0.06, 0.055, 0.05, 1)
+block_skin = ExtResource("skin_res")

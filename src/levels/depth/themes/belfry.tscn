@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/palette.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/wall_rock.svg" id="3_rock"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface_rule"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_truss.tscn" id="belfry_truss"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_rope.tscn" id="belfry_rope"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_bell.tscn" id="belfry_bell"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_gear.tscn" id="belfry_gear"]
+
+[sub_resource type="Resource" id="Trusses"]
+script = ExtResource("support_rule")
+scene = ExtResource("belfry_truss")
+chance = 1.0
+salt = 0
+outdoors = false
+
+[sub_resource type="Resource" id="Ropes"]
+script = ExtResource("surface_rule")
+scene = ExtResource("belfry_rope")
+chance = 0.08
+salt = 1
+outdoors = false
+clearance = 5
+
+[sub_resource type="Resource" id="Bells"]
+script = ExtResource("surface_rule")
+scene = ExtResource("belfry_bell")
+chance = 0.035
+salt = 2
+outdoors = false
+clearance = 6
+
+[sub_resource type="Resource" id="Gears"]
+script = ExtResource("surface_rule")
+scene = ExtResource("belfry_gear")
+chance = 0.1
+salt = 3
+side = 1
+outdoors = false
+clearance = 3
+half_span = 1
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="BackWall" parent="." index="0"]
+wall_texture = ExtResource("3_rock")
+fog_color = Color(0.05, 0.03, 0.02, 1)
+
+[node name="Thickness" parent="." index="1"]
+palette = ExtResource("2_pal")
+
+[node name="Structure" parent="." index="3"]
+modulate = Color(1, 0.95, 0.85, 1)
+rules = Array[Resource]([SubResource("Trusses"), SubResource("Ropes"), SubResource("Bells"), SubResource("Gears")])

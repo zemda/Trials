@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/ossuary/wall.svg" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/ossuary/far.svg" id="3_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/ossuary/near.svg" id="4_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
+[ext_resource type="Resource" path="res://levels/kit/kits/ossuary.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/ossuary.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/ossuary_foreground.tscn" id="foreground_res"]
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+kind = 1
+params = Dictionary[StringName, Variant]({
+&"dust_color": Color(0.42, 0.38, 0.3, 1),
+&"dust_fall": 5.0,
+&"far_rim": Color(0.12, 0.11, 0.1, 1),
+&"far_tex": ExtResource("3_far"),
+&"glow_worm": Color(0, 0, 0, 1),
+&"layers": PackedVector2Array(0.4, 150, 0.55, 40, 0.72, -60),
+&"mouth_tex": ExtResource("5_mouth"),
+&"near_rim": Color(0.05, 0.045, 0.04, 1),
+&"near_tex": ExtResource("4_near"),
+&"shaft_color": Color(0.07, 0.065, 0.05, 1),
+&"wall_haze": Color(0.05, 0.055, 0.065, 1),
+&"wall_light": Color(0.03, 0.026, 0.02, 1),
+&"wall_rim": Color(0.24, 0.19, 0.12, 1),
+&"wall_tex": ExtResource("2_wall")
+})
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("foreground_res")

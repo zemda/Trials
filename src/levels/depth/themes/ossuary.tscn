@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/palette.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/wall_rock.svg" id="3_rock"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface_rule"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_pillar.tscn" id="ossuary_pillar"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_chain.tscn" id="ossuary_chain"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_urn.tscn" id="ossuary_urn"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_candelabra.tscn" id="ossuary_candelabra"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_coffin.tscn" id="ossuary_coffin"]
+
+[sub_resource type="Resource" id="Pillars"]
+script = ExtResource("support_rule")
+scene = ExtResource("ossuary_pillar")
+chance = 1.0
+salt = 0
+outdoors = false
+
+[sub_resource type="Resource" id="Chains"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_chain")
+chance = 0.07
+salt = 1
+outdoors = false
+clearance = 5
+
+[sub_resource type="Resource" id="Urns"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_urn")
+chance = 0.14
+salt = 4
+side = 1
+outdoors = false
+clearance = 3
+
+[sub_resource type="Resource" id="Candelabra"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_candelabra")
+chance = 0.04
+salt = 5
+side = 1
+outdoors = false
+clearance = 5
+
+[sub_resource type="Resource" id="Coffins"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_coffin")
+chance = 0.08
+salt = 6
+side = 1
+outdoors = false
+clearance = 5
+half_span = 1
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="BackWall" parent="." index="0"]
+wall_texture = ExtResource("3_rock")
+fog_color = Color(0.03, 0.028, 0.026, 1)
+
+[node name="Thickness" parent="." index="1"]
+palette = ExtResource("2_pal")
+
+[node name="Structure" parent="." index="3"]
+modulate = Color(0.95, 0.95, 1, 1)
+rules = Array[Resource]([SubResource("Pillars"), SubResource("Chains"), SubResource("Urns"), SubResource("Candelabra"), SubResource("Coffins")])
