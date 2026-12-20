@@ -4,8 +4,12 @@
 [ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="2_plane"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="3_shaft"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="4_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/palette_crystal.svg" id="5_pal"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Thickness" parent="." index="1"]
+palette = ExtResource("5_pal")
 
 [node name="Light" type="Node2D" parent="." groups=["depth_full"]]
 z_index = -2

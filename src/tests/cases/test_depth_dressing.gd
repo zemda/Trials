@@ -9,6 +9,10 @@ const LEVELS: Array[String] = [
 	"res://levels/level06/Level06.tscn",
 	"res://levels/level07/Level07.tscn",
 	"res://levels/level08/Level08.tscn",
+	"res://levels/level09/Level09.tscn",
+	"res://levels/level10/Level10.tscn",
+	"res://levels/level11/Level11.tscn",
+	"res://levels/level12/Level12.tscn",
 ]
 
 

@@ -115,9 +115,11 @@ func play_ascent() -> bool:
 	await let_go()
 	if not await steer_to(39.0, -53.0, 36.8, 42.2, 180):
 		return fail("ascent: land on roof")
+	if not await stand_at(39.0):
+		return fail("ascent: settle on roof")
 	var hops := [
 		[40.6, -46.125, 51.0, 57.0],
-		[55.6, -49.25, 61.2, 64.1],
+		[55.6, -49.25, 61.2, 64.6],
 		[63.2, -43.625, 72.5, 75.3],
 		[74.5, -47.19, 80.9, 83.7],
 		[82.9, -49.88, 89.1, 91.9],
@@ -133,7 +135,7 @@ func play_ascent() -> bool:
 		return fail("ascent: approach hp5")
 	if not await hook_onto(bite(hp5)):
 		return false
-	if not await until(func() -> bool: return cell().y <= -63.0 and cell().x >= 117.0 and player().velocity.x > 0.0, 240):
+	if not await until(func() -> bool: return cell().y <= -62.2 and cell().x <= 124.0 and player().velocity.x < -150.0, 300):
 		return fail("ascent: swing over checkpoint 1")
 	await let_go()
 	release("move_up")

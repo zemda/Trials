@@ -558,9 +558,9 @@ func swing_over_the_summit() -> bool:
 	if not await hooked_within(60):
 		await let_go()
 		return fail("summit: the hook misses the point")
-	var over := func() -> bool: return cell().x > 46.4 and cell().y < -223.5
+	var over := func() -> bool: return cell().x > 47.4 and cell().y < -223.5
 	if not await until(over, 240):
 		await let_go()
 		return fail("summit: the swing does not carry over %s" % where())
 	await let_go()
-	return await glide(48.0, -223, 46.0, 52.0) or fail("summit: land on the summit %s" % where())
+	return await glide(48.5, -223, 47.0, 52.0) or fail("summit: land on the summit %s" % where())

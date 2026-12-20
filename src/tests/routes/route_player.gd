@@ -242,6 +242,7 @@ func shoot(target: Vector2) -> bool:
 	if _mouse_down:
 		await let_go()
 	await between_ticks()
+	await get_tree().physics_frame
 	point_mouse_at(target)
 	_click(true)
 	await get_tree().process_frame

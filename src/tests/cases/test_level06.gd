@@ -168,7 +168,10 @@ func test_no_soft_locks_at_the_risky_places() -> void:
 	await physics_frames(30)
 	await jump_off_rope(0)
 	check(await until(func() -> bool: return player().is_on_floor(), 400) and not player().is_dead, "kite: a fall off the rope lands alive %s" % where())
-	check(cell().y >= -153.5 and cell().y <= -117.5, "kite: the fall ends in the thermal or on the storm deck, which lead back up %s" % where())
+	check(cell().y >= -153.5 and cell().y <= -103.5, "kite: the fall ends in the thermal, on the storm deck or on the spring ledge %s" % where())
+	hold(1)
+	check(await until(func() -> bool: return player().is_on_floor() and cell().y <= -117.5, 300), "kite: from the spring ledge the springs lead back to the storm deck %s" % where())
+	hold(0)
 
 	await respawn_at(6)
 	await _fall_into_the_valve(Vector2(49.5, -182))
@@ -237,8 +240,8 @@ func test_the_wind_is_needed() -> void:
 		reach[blowing] = furthest
 		metric("summit_swing_reach_%s" % ("gust" if blowing else "lull"), snappedf(furthest, 0.1))
 		await _dead_and_back()
-	check(reach[true] + 0.44 < 46.0, "summit: hooked in a gust, the swing never carries over the summit ledge (furthest %.1f)" % reach[true])
-	check(reach[false] - 0.44 > 46.0, "summit: hooked in a lull, the swing carries right over it (furthest %.1f)" % reach[false])
+	check(reach[true] + 0.44 < 47.0, "summit: hooked in a gust, the swing never carries over the summit ledge (furthest %.1f)" % reach[true])
+	check(reach[false] - 0.44 > 47.0, "summit: hooked in a lull, the swing carries right over it (furthest %.1f)" % reach[false])
 
 
 func test_margins_of_the_hardest_moves() -> void:
