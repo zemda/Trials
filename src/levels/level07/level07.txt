@@ -6,6 +6,7 @@ background.map_theme: res://levels/background/themes/foundry.tres
 background.zone_theme: res://levels/background/themes/night.tres
 background.zone_rect: Rect2(2976, -2000, 496, 2064)
 background.backdrop_height: -100
+background.offset_top: -2600
 
 map:
 ##########################################################################################################################################################################################                                                                

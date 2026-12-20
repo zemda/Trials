@@ -39,7 +39,7 @@ layer = 0
 [node name="Background" parent="." unique_id=763355143 instance=ExtResource("3_6t6x0")]
 z_index = -5
 offset_left = -800.0
-offset_top = -728.0
+offset_top = -2600.0
 offset_right = 4800.0
 offset_bottom = 1560.0
 map_theme = ExtResource("bg_foundry")

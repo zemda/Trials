@@ -17,9 +17,6 @@ z_index = -2
 script = ExtResource("2_plane")
 depth_scale = 0.95
 
-[node name="ShaftGallery" parent="Light" instance=ExtResource("3_shaft")]
-position = Vector2(2100, 470)
-
 [node name="ShaftLane" parent="Light" instance=ExtResource("3_shaft")]
 position = Vector2(5760, 560)
 
