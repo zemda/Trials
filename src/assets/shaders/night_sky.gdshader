@@ -25,7 +25,6 @@ uniform float shooting_star_speed : hint_range(0.5, 10.0) = 1.31;
 uniform float sky_seed = 0.0;
 uniform float sky_time = -1.0;
 uniform vec4 sky_rect = vec4(-808.0, -2675.0, 6392.0, 3282.0);
-uniform vec2 view_center = vec2(0.0);
 uniform float backdrop_height = 0.0;
 uniform float parallax_strength : hint_range(0.0, 1.0) = 0.0;
 
@@ -34,6 +33,12 @@ uniform vec3 horizon_color : source_color = vec3(0.008, 0.014, 0.07);
 uniform float horizon_top = -600.0;
 uniform float horizon_depth = 900.0;
 uniform vec4 horizon_glow : source_color = vec4(0.0);
+
+varying flat vec2 view_center;
+
+void vertex() {
+	view_center = (inverse(SCREEN_MATRIX * CANVAS_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xy;
+}
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));

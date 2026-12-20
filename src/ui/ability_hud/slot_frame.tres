@@ -1,14 +1,13 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/slot_frame.svg" id="1_frame"]
+[gd_resource type="StyleBoxFlat" format=3]
 
 [resource]
 content_margin_left = 2.0
 content_margin_top = 2.0
 content_margin_right = 2.0
 content_margin_bottom = 2.0
-texture = ExtResource("1_frame")
-texture_margin_left = 3.0
-texture_margin_top = 3.0
-texture_margin_right = 3.0
-texture_margin_bottom = 3.0
+bg_color = Color(0.05, 0.04, 0.14, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.76, 0.92, 0.4)

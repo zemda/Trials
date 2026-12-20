@@ -10,26 +10,26 @@
 [sub_resource type="Resource" id="Resource_birds"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_birds")
-scroll = Vector2(0.03, 0.04)
+scroll = Vector2(0.06, 0.05)
 offset = Vector2(0, -250)
 drift = 6.0
 
 [sub_resource type="Resource" id="Resource_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("4_far")
-scroll = Vector2(0.02, 0.05)
+scroll = Vector2(0.08, 0.06)
 offset = Vector2(0, -40)
 
 [sub_resource type="Resource" id="Resource_mid"]
 script = ExtResource("2_layer")
 texture = ExtResource("5_mid")
-scroll = Vector2(0.05, 0.08)
+scroll = Vector2(0.11, 0.08)
 offset = Vector2(0, -110)
 
 [sub_resource type="Resource" id="Resource_near"]
 script = ExtResource("2_layer")
 texture = ExtResource("6_near")
-scroll = Vector2(0.12, 0.16)
+scroll = Vector2(0.16, 0.12)
 offset = Vector2(0, 20)
 
 [resource]

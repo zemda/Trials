@@ -16,13 +16,13 @@ repeat = false
 [sub_resource type="Resource" id="Resource_far_peaks"]
 script = ExtResource("2_layer")
 texture = ExtResource("4_far_peaks")
-scroll = Vector2(0.06, 0.1)
+scroll = Vector2(0.06, 0.05)
 offset = Vector2(0, -90)
 
 [sub_resource type="Resource" id="Resource_near_peaks"]
 script = ExtResource("2_layer")
 texture = ExtResource("5_near_peaks")
-scroll = Vector2(0.16, 0.16)
+scroll = Vector2(0.16, 0.12)
 offset = Vector2(0, 0)
 
 [resource]
@@ -31,7 +31,7 @@ params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.03, 0.045, 0.09, 1),
 &"milkyway_intensity": 0.0,
-&"parallax_strength": 0.65,
+&"parallax_strength": 0.96,
 &"scale_factor": 600.0,
 &"shooting_star_chance": 0.3,
 &"star_color": Color(0.8, 0.85, 1, 1),

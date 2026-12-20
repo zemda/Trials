@@ -26,7 +26,9 @@ theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Panel/Row"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.76, 0.92, 1)
+theme_override_colors/font_color = Color(0.78, 0.76, 0.92, 0.7)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 16
 
 [node name="Deaths" type="HBoxContainer" parent="Panel/Row"]
@@ -35,13 +37,16 @@ theme_override_constants/separation = 3
 script = ExtResource("4_deaths")
 
 [node name="Icon" type="TextureRect" parent="Panel/Row/Deaths"]
+modulate = Color(1, 1, 1, 0.7)
 layout_mode = 2
 texture = ExtResource("3_skull")
 stretch_mode = 3
 
 [node name="Count" type="Label" parent="Panel/Row/Deaths"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 0.7)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 16
 text = "0"
 

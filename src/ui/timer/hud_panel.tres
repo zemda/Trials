@@ -1,16 +1,12 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/summary_panel.svg" id="1_panel"]
+[gd_resource type="StyleBoxFlat" format=3]
 
 [resource]
-content_margin_left = 7.0
-content_margin_top = 6.0
-content_margin_right = 7.0
-content_margin_bottom = 6.0
-texture = ExtResource("1_panel")
-texture_margin_left = 8.0
-texture_margin_top = 4.0
-texture_margin_right = 8.0
-texture_margin_bottom = 4.0
-axis_stretch_horizontal = 1
-modulate_color = Color(1, 1, 1, 0.8)
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.05, 0.04, 0.14, 0.35)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2

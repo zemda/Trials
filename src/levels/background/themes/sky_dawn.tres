@@ -10,28 +10,28 @@
 [sub_resource type="Resource" id="Resource_glow"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_glow")
-scroll = Vector2(0.012, 0.06)
+scroll = Vector2(0.04, 0.03)
 offset = Vector2(0, -50)
 repeat = false
 
 [sub_resource type="Resource" id="Resource_streaks_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("4_streaks_far")
-scroll = Vector2(0.02, 0.06)
+scroll = Vector2(0.06, 0.045)
 offset = Vector2(0, -200)
 drift = 2.0
 
 [sub_resource type="Resource" id="Resource_streaks_near"]
 script = ExtResource("2_layer")
 texture = ExtResource("5_streaks_near")
-scroll = Vector2(0.05, 0.08)
+scroll = Vector2(0.09, 0.065)
 offset = Vector2(0, -120)
 drift = 5.0
 
 [sub_resource type="Resource" id="Resource_hills"]
 script = ExtResource("2_layer")
 texture = ExtResource("6_hills")
-scroll = Vector2(0.04, 0.06)
+scroll = Vector2(0.13, 0.095)
 offset = Vector2(0, -10)
 
 [resource]
@@ -43,7 +43,7 @@ params = Dictionary[StringName, Variant]({
 &"horizon_glow": Color(0.62, 0.34, 0.22, 0.5),
 &"horizon_top": -300.0,
 &"milkyway_intensity": 0.0,
-&"parallax_strength": 0.75,
+&"parallax_strength": 0.97,
 &"shooting_star_chance": 0.05,
 &"star_density": 0.006,
 &"star_twinkle_speed": 1.6,

@@ -13,16 +13,10 @@ func _init() -> void:
 	leg("dash and glide", _dash_and_glide)
 	leg("spring and rail", _spring_and_rail, Vector2(52.5, 99))
 	leg("crate and plate", _crate_and_plate, Vector2(134.5, 87))
-	leg("storm wall", _storm_wall, Vector2(172.5, 87))
-	leg("updraft", _updraft, Vector2(202.5, 87))
-	leg("second wall", _second_wall, Vector2(222.5, 71))
-	leg("bull pit", _bull_pit, Vector2(244.5, 71))
-	leg("hound", _hound, Vector2(293.5, 71))
+	leg("storm room", _storm_room, Vector2(172.5, 87))
+	leg("bull pit and hound", _bull_pit_and_hound, Vector2(244.5, 71))
 	leg("relay", _relay, Vector2(322.5, 71))
-	leg("spring climb", _spring_climb, Vector2(414.5, 79))
-	leg("face wall", _face_wall, Vector2(441.5, 60))
-	leg("face updraft", _face_updraft, Vector2(470.5, 60))
-	leg("summit", _summit, Vector2(490.5, 44))
+	leg("last climb", _last_climb, Vector2(414.5, 79))
 
 
 func _dash_and_glide() -> bool:
@@ -37,44 +31,44 @@ func _crate_and_plate() -> bool:
 	return await play_crate_and_plate() and await walk_to_the_checkpoint()
 
 
-func _storm_wall() -> bool:
-	return await play_wall(184.5, WALL_DELAY) and await walk_to_the_checkpoint()
+func _storm_room() -> bool:
+	return await play_storm_room() and await walk_to_the_checkpoint()
 
 
-func _updraft() -> bool:
-	return await play_updraft(207.5, 211.5, 78.0, 72.0, 216.0) and await walk_to_the_checkpoint()
-
-
-func _second_wall() -> bool:
-	return await play_wall(226.5, WALL_DELAY) and await walk_to_the_checkpoint()
-
-
-func _bull_pit() -> bool:
-	return await play_bull_pit() and await walk_to_the_checkpoint()
-
-
-func _hound() -> bool:
-	return await play_hound() and await walk_to_the_checkpoint()
+func _bull_pit_and_hound() -> bool:
+	return await play_bull_pit_and_hound() and await walk_to_the_checkpoint()
 
 
 func _relay() -> bool:
 	return await play_relay() and await walk_to_the_checkpoint()
 
 
-func _spring_climb() -> bool:
-	return await play_spring_launch(419.5, 77.0, 429.5, 434.3) and await land_on_the_face() and await walk_to_the_checkpoint()
+func _last_climb() -> bool:
+	if not await play_spring_launch(419.5, 77.0, 429.5, 434.3) or not await land_on_the_face():
+		return false
+	if not await walk_on_to(441.5) or not await play_wall(452.5, WALL_DELAY):
+		return false
+	if not await walk_on_to(470.5) or not await play_updraft(475.5, 479.5, 51.0, 45.0, 484.0):
+		return false
+	return await walk_on_to(490.5) and await play_rail_and_column() and await run_on_to_the_checkpoint(1)
 
 
-func _face_wall() -> bool:
-	return await play_wall(452.5, WALL_DELAY) and await walk_to_the_checkpoint()
+func walk_on_to(cell_x: float) -> bool:
+	var reached := await run_to(cell_x, 1, 240)
+	await stop()
+	return reached
 
 
-func _face_updraft() -> bool:
-	return await play_updraft(475.5, 479.5, 51.0, 45.0, 484.0) and await walk_to_the_checkpoint()
+func play_storm_room() -> bool:
+	if not await play_wall(184.5, WALL_DELAY) or not await walk_on_to(202.5):
+		return false
+	if not await play_updraft(207.5, 211.5, 78.0, 72.0, 216.0) or not await walk_on_to(222.5):
+		return false
+	return await play_wall(226.5, WALL_DELAY)
 
 
-func _summit() -> bool:
-	return await play_rail_and_column() and await run_on_to_the_checkpoint(1)
+func play_bull_pit_and_hound(delay := HOUND_DELAY) -> bool:
+	return await play_bull_pit() and await walk_on_to(293.5) and await play_hound(delay)
 
 
 func play_dash_and_glide(delay := DASH_DELAY) -> bool:

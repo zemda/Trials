@@ -2,7 +2,7 @@ extends "res://tests/routes/level12_route.gd"
 ## Level 12 "Summit": each leg alone from its checkpoint, the margins around the set pieces, and the whole run.
 
 const EXIT_CELL := Vector2(557.5, 28)
-const CHECKPOINT_CELLS: Array[Vector2] = [Vector2(52.5, 99), Vector2(134.5, 87), Vector2(172.5, 87), Vector2(202.5, 87), Vector2(222.5, 71), Vector2(244.5, 71), Vector2(293.5, 71), Vector2(322.5, 71), Vector2(414.5, 79), Vector2(441.5, 60), Vector2(470.5, 60), Vector2(490.5, 44)]
+const CHECKPOINT_CELLS: Array[Vector2] = [Vector2(52.5, 99), Vector2(134.5, 87), Vector2(172.5, 87), Vector2(244.5, 71), Vector2(322.5, 71), Vector2(414.5, 79)]
 
 
 func _band(results: Array[bool], index: int) -> int:
@@ -51,44 +51,20 @@ func test_crate_and_plate() -> void:
 	await check_leg_alone(2)
 
 
-func test_storm_wall() -> void:
+func test_storm_room() -> void:
 	await check_leg_alone(3)
 
 
-func test_updraft() -> void:
+func test_bull_pit_and_hound() -> void:
 	await check_leg_alone(4)
 
 
-func test_second_wall() -> void:
+func test_relay() -> void:
 	await check_leg_alone(5)
 
 
-func test_bull_pit() -> void:
+func test_last_climb() -> void:
 	await check_leg_alone(6)
-
-
-func test_hound() -> void:
-	await check_leg_alone(7)
-
-
-func test_relay() -> void:
-	await check_leg_alone(8)
-
-
-func test_spring_climb() -> void:
-	await check_leg_alone(9)
-
-
-func test_face_wall() -> void:
-	await check_leg_alone(10)
-
-
-func test_face_updraft() -> void:
-	await check_leg_alone(11)
-
-
-func test_summit() -> void:
-	await check_leg_alone(12)
 
 
 func test_margin_dash_and_glide() -> void:
@@ -102,23 +78,23 @@ func test_margin_wall() -> void:
 
 
 func test_margin_bull_pit() -> void:
-	var band := await _margin(play_bull_pit, range(270, 290).map(func(cell_x: int) -> float: return cell_x), 6, CHARGE_AT, "bull_pit_band_cells")
+	var band := await _margin(play_bull_pit, range(270, 290).map(func(cell_x: int) -> float: return cell_x), 4, CHARGE_AT, "bull_pit_band_cells")
 	check(band >= 3, "the jump over the charging ram works at any of %d cells in a row" % band)
 
 
 func test_margin_hound() -> void:
-	var band := await _margin(play_hound, range(0, 31), 7, HOUND_DELAY, "hound_band_ticks")
+	var band := await _margin(play_bull_pit_and_hound, range(0, 31), 4, HOUND_DELAY, "hound_band_ticks")
 	check(band >= 4, "the dash past the hound may start at any of %d ticks in a row" % band)
 
 
 func test_margin_relay() -> void:
-	var band := await _margin(play_relay, range(0, 241, 20), 8, RELAY_STAND, "relay_band_steps")
+	var band := await _margin(play_relay, range(0, 241, 20), 5, RELAY_STAND, "relay_band_steps")
 	check(band >= 3, "standing on the plate for any of %d steps of 20 ticks in a row opens the gate in time" % band)
 
 
 func test_the_gate_needs_the_echo() -> void:
 	await begin()
-	await respawn_at(8)
+	await respawn_at(5)
 	var played := await play_relay(0)
 	check(not played or deaths > 0, "a player who does not wait on the plate does not get through the gate")
 

@@ -77,7 +77,6 @@ func use_tint(outside: Color, inside: Color) -> void:
 
 func show(view_center: Vector2, seconds: float) -> void:
 	var rect := _host.get_global_rect()
-	sky_material.set_shader_parameter(&"view_center", view_center)
 	sky_material.set_shader_parameter(&"sky_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
 	sky_material.set_shader_parameter(&"sky_time", seconds)
 	if _layers != null:

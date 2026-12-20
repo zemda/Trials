@@ -12,7 +12,7 @@
 [sub_resource type="Resource" id="Resource_moon"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_moon")
-pinned_to_sky = false
+pinned_to_sky = true
 scroll = Vector2(0, 0)
 offset = Vector2(-156, -107)
 repeat = false
@@ -20,33 +20,33 @@ repeat = false
 [sub_resource type="Resource" id="Resource_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("4_far")
-scroll = Vector2(0.05, 0)
+scroll = Vector2(0.05, 0.03)
 offset = Vector2(0, -144)
 
 [sub_resource type="Resource" id="Resource_mist_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("5_mist_far")
-scroll = Vector2(0.08, 0)
+scroll = Vector2(0.08, 0.04)
 offset = Vector2(0, -44)
 drift = 3.0
 
 [sub_resource type="Resource" id="Resource_mid"]
 script = ExtResource("2_layer")
 texture = ExtResource("6_mid")
-scroll = Vector2(0.11, 0)
+scroll = Vector2(0.11, 0.055)
 offset = Vector2(0, -144)
 
 [sub_resource type="Resource" id="Resource_mist_near"]
 script = ExtResource("2_layer")
 texture = ExtResource("7_mist_near")
-scroll = Vector2(0.15, 0)
+scroll = Vector2(0.15, 0.075)
 offset = Vector2(0, 16)
 drift = 6.0
 
 [sub_resource type="Resource" id="Resource_near"]
 script = ExtResource("2_layer")
 texture = ExtResource("8_near")
-scroll = Vector2(0.2, 0)
+scroll = Vector2(0.2, 0.1)
 offset = Vector2(0, -204)
 
 [resource]
@@ -55,7 +55,7 @@ params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.055, 0.08, 0.13, 1),
 &"milkyway_intensity": 0.0,
-&"parallax_strength": 0.76,
+&"parallax_strength": 0.97,
 &"scale_factor": 600.0,
 &"shooting_star_chance": 0.0,
 &"star_color": Color(0.8, 0.85, 1, 1),
