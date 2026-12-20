@@ -8,12 +8,17 @@ layer = 0
 script = ExtResource("1_hud")
 
 [node name="Icons" type="HBoxContainer" parent="."]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 66.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 2.0
+offset_right = 60.0
 offset_bottom = 24.0
+grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
+alignment = 1
 
 [node name="Card" type="VBoxContainer" parent="."]
 anchors_preset = 5

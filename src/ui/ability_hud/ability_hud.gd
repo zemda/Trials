@@ -7,6 +7,7 @@ const ICONS := {
 	PlayerAbilities.Ability.SLAM: preload("res://assets/sprites/ui/abilities/icon_slam.svg"),
 }
 const DASH_SPENT: Texture2D = preload("res://assets/sprites/ui/abilities/icon_dash_empty.svg")
+const SLOT_FRAME: StyleBox = preload("res://ui/ability_hud/slot_frame.tres")
 const CARD_HOLD := 2.5
 const CARD_FADE := 0.4
 
@@ -25,10 +26,13 @@ func _ready() -> void:
 	_player = get_parent()
 	_abilities = _player.get_node("Abilities")
 	for ability: PlayerAbilities.Ability in ICONS:
-		var slot := TextureRect.new()
-		slot.texture = ICONS[ability]
-		slot.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		var icon := TextureRect.new()
+		icon.texture = ICONS[ability]
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var slot := PanelContainer.new()
+		slot.add_theme_stylebox_override("panel", SLOT_FRAME)
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.add_child(icon)
 		_icons.add_child(slot)
 		_slots[ability] = slot
 	_card.modulate.a = 0.0
@@ -44,7 +48,7 @@ func _refresh() -> void:
 	for ability: PlayerAbilities.Ability in _slots:
 		_slots[ability].visible = _abilities.has(ability)
 	var dash_charged := _abilities.is_dash_charged()
-	_slots[PlayerAbilities.Ability.DASH].texture = ICONS[PlayerAbilities.Ability.DASH] if dash_charged else DASH_SPENT
+	_slots[PlayerAbilities.Ability.DASH].get_child(0).texture = ICONS[PlayerAbilities.Ability.DASH] if dash_charged else DASH_SPENT
 
 
 func _show_card(ability: PlayerAbilities.Ability) -> void:

@@ -1,6 +1,8 @@
 class_name RunRecord
 extends RefCounted
 
+signal death_added
+
 var levels: Array[LevelResult] = []
 var run_time := 0.0
 var run_best_before := 0.0
@@ -25,6 +27,7 @@ class LevelResult:
 
 func add_death() -> void:
 	_deaths_in_level += 1
+	death_added.emit()
 
 
 func add_level(path: String, time: float, best_before: float) -> void:
@@ -46,3 +49,7 @@ func deaths() -> int:
 	for level in levels:
 		total += level.deaths
 	return total
+
+
+func total_deaths() -> int:
+	return deaths() + _deaths_in_level

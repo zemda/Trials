@@ -1,8 +1,8 @@
 extends Control
 
-@onready var run_time_label = $VBoxContainer/RunTimeLabel
-@onready var best_run_time_label = $VBoxContainer/BestRunTimeLabel
-@onready var unranked_label: Label = $VBoxContainer/UnrankedLabel
+@onready var run_time_label = $Right/Panel/VBoxContainer/RunTimeLabel
+@onready var best_run_time_label = $Right/Panel/VBoxContainer/BestRunTimeLabel
+@onready var unranked_label: Label = $Right/UnrankedLabel
 
 
 func _ready() -> void:
@@ -26,15 +26,15 @@ func _update_all_labels() -> void:
 
 
 func _update_run_time_label() -> void:
-	run_time_label.text = "Run: " + TimeFormat.clock(GameManager.get_current_run_time())
+	run_time_label.text = TimeFormat.clock(GameManager.get_current_run_time())
 
 
 func _update_best_run_time_label() -> void:
 	var session := GameManager.session
 	if session != null and not session.has_run_time():
-		best_run_time_label.text = "Best: " + TimeFormat.best(GameManager.get_best_time_for_level(GameManager.current_level))
+		best_run_time_label.text = "best " + TimeFormat.best(GameManager.get_best_time_for_level(GameManager.current_level))
 	else:
-		best_run_time_label.text = "Best Run: " + TimeFormat.best(GameManager.get_best_run_time())
+		best_run_time_label.text = "best " + TimeFormat.best(GameManager.get_best_run_time())
 
 
 # the session of a level started on its own appears after this node is ready

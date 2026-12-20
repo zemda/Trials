@@ -45,7 +45,7 @@ func _walk_into_exit() -> void:
 
 
 func _unranked_tag() -> Label:
-	return get_tree().current_scene.get_node("Timer/TimerUi/VBoxContainer/UnrankedLabel")
+	return get_tree().current_scene.get_node("Timer/TimerUi/Right/UnrankedLabel")
 
 
 func _forget_ghosts() -> void:

@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cwadt7p0ll77h"]
+[gd_scene load_steps=6 format=3 uid="uid://cwadt7p0ll77h"]
 
 [ext_resource type="Theme" uid="uid://ckatomkgrjytk" path="res://assets/font,themes/ui_theme.tres" id="1_ghxmf"]
 [ext_resource type="Script" uid="uid://b2bsdt8kampky" path="res://ui/timer/timer_ui.gd" id="1_ha4av"]
+[ext_resource type="StyleBox" path="res://ui/timer/hud_panel.tres" id="3_panel"]
+[ext_resource type="PackedScene" path="res://ui/timer/level_tag/LevelTag.tscn" id="4_tag"]
 
 [node name="TimerUi" type="Control" groups=["ui_screen"]]
 layout_mode = 3
@@ -10,32 +12,51 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("1_ghxmf")
 physics_interpolation_mode = 2
 script = ExtResource("1_ha4av")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="LevelTag" parent="." instance=ExtResource("4_tag")]
+
+[node name="Right" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+offset_left = -120.0
+offset_top = 1.0
+offset_right = -4.0
 grow_horizontal = 0
-alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 4
 
-[node name="RunTimeLabel" type="Label" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-
-[node name="BestRunTimeLabel" type="Label" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-
-[node name="UnrankedLabel" type="Label" parent="VBoxContainer"]
+[node name="UnrankedLabel" type="Label" parent="Right"]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.62, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 8
 text = "unranked"
+horizontal_alignment = 2
+
+[node name="Panel" type="PanelContainer" parent="Right"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Right/Panel"]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="RunTimeLabel" type="Label" parent="Right/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="BestRunTimeLabel" type="Label" parent="Right/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.65, 1)
+theme_override_font_sizes/font_size = 8
 horizontal_alignment = 2

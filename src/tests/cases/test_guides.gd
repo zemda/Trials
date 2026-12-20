@@ -6,7 +6,7 @@ const EXIT_REACH := 48.0
 const GUIDED := "res://levels/level05/Level05.tscn"
 const CRATE_LEVEL := "res://levels/level08/Level08.tscn"
 const PLATFORM_LEVEL := "res://levels/level02/Level02.tscn"
-const BUTTONS := "Control/CenterContainer/VBoxContainer/"
+const BUTTONS := "Control/CenterContainer/Menu/VBoxContainer/"
 
 
 func _key(keycode: Key) -> void:

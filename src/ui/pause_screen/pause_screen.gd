@@ -1,12 +1,12 @@
 extends CanvasLayer
 
 @onready var _control_node = $Control
-@onready var _continue_button = $Control/CenterContainer/VBoxContainer/ContinueButton
-@onready var _guide_button = $Control/CenterContainer/VBoxContainer/GuideButton
-@onready var _settings_button = $Control/CenterContainer/VBoxContainer/SettingsButton
-@onready var _restart_button = $Control/CenterContainer/VBoxContainer/RestartButton
-@onready var _mainmenu_button = $Control/CenterContainer/VBoxContainer/MainButton
-@onready var _quit_button = $Control/CenterContainer/VBoxContainer/QuitButton
+@onready var _continue_button = $Control/CenterContainer/Menu/VBoxContainer/ContinueButton
+@onready var _guide_button = $Control/CenterContainer/Menu/VBoxContainer/GuideButton
+@onready var _settings_button = $Control/CenterContainer/Menu/VBoxContainer/SettingsButton
+@onready var _restart_button = $Control/CenterContainer/Menu/VBoxContainer/RestartButton
+@onready var _mainmenu_button = $Control/CenterContainer/Menu/VBoxContainer/MainButton
+@onready var _quit_button = $Control/CenterContainer/Menu/VBoxContainer/QuitButton
 @onready var _settings_container = $SettingsScreen
 
 const GUIDE_VIEWER := preload("res://ui/pause_screen/guide/GuideViewer.tscn")
