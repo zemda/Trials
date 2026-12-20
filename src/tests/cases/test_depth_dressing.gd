@@ -149,10 +149,10 @@ func test_two_layers_can_share_one_prop_rule() -> void:
 
 
 func test_clouds_drift_the_same_at_any_frame_rate() -> void:
-	var layers: Array[CloudLayer] = []
+	var layers: Array[ViewEdgeLayer] = []
 	for steps in [1, 8]:
-		var layer := CloudLayer.new()
-		layer.cloud = load("res://levels/depth/foreground/sky_wisp.tscn")
+		var layer := ViewEdgeLayer.new()
+		layer.piece_scene = load("res://levels/depth/foreground/sky_wisp.tscn")
 		layer.count = 3
 		get_tree().root.add_child(layer)
 		for i in steps:

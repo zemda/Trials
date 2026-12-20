@@ -3,6 +3,12 @@ extends Resource
 
 const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 
+const LANTERN: StringName = &"lantern"
+const LUMEN: StringName = &"lumen"
+const VENT: StringName = &"vent"
+const WELL: StringName = &"well"
+const BOLT: StringName = &"bolt"
+
 ## replacements for the classic art, keys missing here keep the classic look
 @export var textures: Dictionary[StringName, Texture2D] = {}
 ## what the back plates of static objects are multiplied with
@@ -25,6 +31,12 @@ static func dress_fill(item: CanvasItem) -> void:
 	if kit != null and kit.block_skin != null and kit.block_skin.fill != null:
 		item.use_parent_material = false
 		item.material = kit._black_fill()
+
+
+## the kit's art for the key of a node in a level, the classic one when the level has no kit or the kit no such art
+static func texture_for(node: Node, key: StringName, classic: Texture2D) -> Texture2D:
+	var kit := of(node)
+	return classic if kit == null else kit.textures.get(key, classic)
 
 
 func has(key: StringName) -> bool:

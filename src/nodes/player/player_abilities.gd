@@ -2,10 +2,12 @@ class_name PlayerAbilities
 extends Node
 
 signal changed
-signal gained(ability: Ability)
+signal gained(def: AbilityDef)
 signal dash_charge_changed(charged: bool)
 
-enum Ability { DASH = 1, GLIDE = 2, SLAM = 4 }
+const DASH: StringName = &"dash"
+const GLIDE: StringName = &"glide"
+const SLAM: StringName = &"slam"
 
 var _flags: int = 0
 var _dash_charged: bool = true
@@ -18,21 +20,6 @@ var _jump_locked: bool = false
 @onready var _player: Player = get_parent()
 
 
-static func display_name(ability: Ability) -> String:
-	return String(Ability.find_key(ability)).capitalize()
-
-
-## "dash, slam" as flags, -1 for an unknown name
-static func flags_from(names: String) -> int:
-	var flags := 0
-	for word in names.split(",", false):
-		var key := word.strip_edges().to_upper()
-		if not Ability.has(key):
-			return -1
-		flags |= Ability[key]
-	return flags
-
-
 func _ready() -> void:
 	AbilityInputs.register()
 	_player.player_death.connect(_reset)
@@ -42,14 +29,14 @@ func _physics_process(delta: float) -> void:
 	if _flags == 0:
 		return
 	var data := _player.movement_data
-	if has(Ability.DASH):
+	if has(DASH):
 		_dash_buffer_left = _buffered(_dash_buffer_left, AbilityInputs.DASH, data.dash_buffer, delta)
 		_refill_block_left = maxf(_refill_block_left - delta, 0.0)
 		if not _dash_charged and _refill_block_left == 0.0 and _player.is_on_floor():
 			refill_dash()
-	if has(Ability.SLAM):
+	if has(SLAM):
 		_slam_buffer_left = _buffered(_slam_buffer_left, AbilityInputs.SLAM, data.slam_buffer, delta)
-	if has(Ability.GLIDE):
+	if has(GLIDE):
 		_jump_pressed_ago = 0.0 if Input.is_action_just_pressed("move_up") else _jump_pressed_ago + delta
 		_jump_locked = _jump_locked and Input.is_action_pressed("move_up")
 
@@ -60,17 +47,21 @@ func set_all(flags: int) -> void:
 	changed.emit()
 
 
-func grant(ability: Ability) -> bool:
-	if has(ability):
+func grant(flag: int) -> bool:
+	if (_flags & flag) == flag:
 		return false
-	_flags |= ability
+	_flags |= flag
 	changed.emit()
-	gained.emit(ability)
+	gained.emit(AbilityCatalog.def_of_flag(flag))
 	return true
 
 
-func has(ability: Ability) -> bool:
-	return (_flags & ability) != 0
+func has(id: StringName) -> bool:
+	return (_flags & AbilityCatalog.flag(id)) != 0
+
+
+func is_charged(id: StringName) -> bool:
+	return id != DASH or _dash_charged
 
 
 func has_any() -> bool:
@@ -90,7 +81,7 @@ func pressed_state(states: Dictionary) -> int:
 
 
 func wants_dash() -> bool:
-	return has(Ability.DASH) and _dash_charged and _dash_buffer_left > 0.0
+	return has(DASH) and _dash_charged and _dash_buffer_left > 0.0
 
 
 func use_dash() -> void:
@@ -101,12 +92,12 @@ func use_dash() -> void:
 
 
 func refill_dash() -> void:
-	if has(Ability.DASH):
+	if has(DASH):
 		_set_dash_charged(true)
 
 
 func wants_slam() -> bool:
-	return has(Ability.SLAM) and _slam_buffer_left > 0.0 and not _player.is_on_floor()
+	return has(SLAM) and _slam_buffer_left > 0.0 and not _player.is_on_floor()
 
 
 func use_slam() -> void:
@@ -114,7 +105,7 @@ func use_slam() -> void:
 
 
 func wants_glide() -> bool:
-	return has(Ability.GLIDE) and not _player.is_on_floor() and not _player.jump.can_coyote() \
+	return has(GLIDE) and not _player.is_on_floor() and not _player.jump.can_coyote() \
 			and _player.velocity.y >= 0.0 and Input.is_action_pressed("move_up")
 
 

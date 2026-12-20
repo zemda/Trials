@@ -1,9 +1,8 @@
 class_name PhaseController
-extends Node
+extends PhaseBinding
 
 enum Mode { JUMP, BEAT, MANUAL }
 
-const PENDING_META := &"phase_controller_pending"
 const BLINK_TICKS := 6
 const BURST_RANGE := 520.0
 
@@ -30,29 +29,8 @@ var _restore_pending := false
 var _last_jump_frame := -1
 
 
-static func attach(block: PhaseBlock) -> void:
-	var tree := block.get_tree()
-	for node in tree.get_nodes_in_group("phase_controller"):
-		if not node.is_queued_for_deletion():
-			(node as PhaseController).register(block)
-			return
-	if tree.has_meta(PENDING_META) or block.get_parent() == null:
-		return
-	tree.set_meta(PENDING_META, true)
-	_create_for.call_deferred(tree, weakref(block.get_parent()))
-
-
-static func _create_for(tree: SceneTree, parent_ref: WeakRef) -> void:
-	tree.remove_meta(PENDING_META)
-	var parent := parent_ref.get_ref() as Node
-	if parent == null or not parent.is_inside_tree():
-		return
-	var created := PhaseController.new()
-	created.name = "PhaseController"
-	parent.add_child(created)
-
-
 func _init() -> void:
+	super()
 	process_physics_priority = 900
 	add_to_group("phase_controller")
 
@@ -60,8 +38,7 @@ func _init() -> void:
 func _ready() -> void:
 	group = start_group
 	_checkpoint_group = start_group
-	for node in get_tree().get_nodes_in_group("phase_blocks"):
-		register(node)
+	register_existing()
 	_bind_player()
 	_bind_checkpoints.call_deferred()
 

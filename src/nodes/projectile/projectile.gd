@@ -6,6 +6,7 @@ const COLOR: Color = Color(1.0, 0.55, 0.2)
 const TRAIL_LIFETIME: float = 0.12
 const WIND_AIM_PASSES: int = 3
 const MAX_FLIGHT_SECONDS: float = 4.0
+const REFLECTED_MASK: int = 9
 
 ## Downward pull in px/s²
 @export_range(1.0, 50000.0) var gravity: float = 2000.0
@@ -13,6 +14,7 @@ const MAX_FLIGHT_SECONDS: float = 4.0
 @export_range(1.0, 1000.0) var arc: float = 10.0
 
 var shooter_position: Vector2 = Vector2.ZERO
+var reflected: bool = false
 
 var _trail: Line2D
 var _trail_ages: Array[float] = []
@@ -124,6 +126,13 @@ func launch(target_position: Vector2, shooter_pos: Vector2, arc_override := -1.0
 	_steps = 0
 	var tick := 1.0 / Engine.physics_ticks_per_second
 	velocity = launch_velocity(global_position, target_position, arc_override if arc_override > 0.0 else arc, gravity, tick, _launch_frame)
+
+
+## sends the shot back along the direction, it hits the world and enemies from now on and no longer the player
+func reflect(direction: Vector2, speed_scale: float = 1.0) -> void:
+	reflected = true
+	collision_mask = REFLECTED_MASK
+	velocity = direction.normalized() * velocity.length() * speed_scale
 
 
 func destroy() -> void:

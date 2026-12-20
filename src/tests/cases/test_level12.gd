@@ -109,7 +109,7 @@ func test_structure() -> void:
 	for cell_at in CHECKPOINT_CELLS:
 		check(checkpoint_at(cell_at).global_position.distance_to(cell_at * T) < 24.0, "a checkpoint stands at %s" % cell_at)
 	var abilities := player().abilities
-	check(abilities.has(PlayerAbilities.Ability.DASH) and abilities.has(PlayerAbilities.Ability.GLIDE) and abilities.has(PlayerAbilities.Ability.SLAM), "the player starts with dash, glide and slam")
+	check(abilities.has(PlayerAbilities.DASH) and abilities.has(PlayerAbilities.GLIDE) and abilities.has(PlayerAbilities.SLAM), "the player starts with dash, glide and slam")
 	var background: Node = level.get_node("Background")
 	check(background.map_theme == ThemeFiles.named("summit"), "the summit scenery")
 

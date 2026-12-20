@@ -52,7 +52,7 @@ func _ready() -> void:
 	var player := GameManager.get_player()
 	player.get_node("HazardDetector").set_deferred("monitoring", true)
 	player.teleport(_take.start)
-	player.abilities.set_all(PlayerAbilities.flags_from(_take.get("abilities", "")))
+	player.abilities.set_all(AbilityCatalog.flags_from(_take.get("abilities", "")))
 	_aim = _take.start + Vector2(60, -40)
 	_aim_target = _aim
 	_add_cursor()

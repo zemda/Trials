@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://core/abilities/ability_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_dash.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_dash_empty.svg" id="3"]
+
+[sub_resource type="InputEventKey" id="e1"]
+physical_keycode = 81
+
+[sub_resource type="InputEventMouseButton" id="e2"]
+button_index = 2
+
+[resource]
+script = ExtResource("1")
+id = &"dash"
+title = "Dash"
+icon = ExtResource("2")
+spent_icon = ExtResource("3")
+action = &"dash"
+default_events = [SubResource("e1"), SubResource("e2")]
+hint = "press %s, hold a direction to aim"

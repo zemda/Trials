@@ -7,8 +7,9 @@ const DEADZONE: float = 0.5
 
 
 static func register() -> void:
-	_add(DASH, [_key(KEY_Q), _mouse(MOUSE_BUTTON_RIGHT)])
-	_add(SLAM, [_key(KEY_C)])
+	for def in AbilityCatalog.main().defs:
+		if def.action != &"" and not def.default_events.is_empty():
+			_add(def.action, def.default_events)
 
 
 static func label(action: StringName) -> String:
@@ -26,15 +27,3 @@ static func _add(action: StringName, events: Array[InputEvent]) -> void:
 	InputMap.add_action(action, DEADZONE)
 	for event in events:
 		InputMap.action_add_event(action, event)
-
-
-static func _key(code: Key) -> InputEventKey:
-	var event := InputEventKey.new()
-	event.physical_keycode = code
-	return event
-
-
-static func _mouse(button: MouseButton) -> InputEventMouseButton:
-	var event := InputEventMouseButton.new()
-	event.button_index = button
-	return event

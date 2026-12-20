@@ -15,7 +15,7 @@ func _hud() -> AbilityHud:
 func test_the_level_sets_what_the_player_starts_with() -> void:
 	level = await load_level(DEMO)
 	var abilities := player().abilities
-	check(abilities.has(DASH) and not abilities.has(GLIDE) and not abilities.has(SLAM), "the demo starts with dash only")
+	check(abilities.has(PlayerAbilities.DASH) and not abilities.has(PlayerAbilities.GLIDE) and not abilities.has(PlayerAbilities.SLAM), "the demo starts with dash only")
 	check(_hud().visible, "the HUD shows the abilities")
 	await load_level("res://levels/level01/Level01.tscn")
 	check(not player().abilities.has_any(), "the next level starts without them")
@@ -26,14 +26,14 @@ func test_a_shrine_grant_lasts_until_the_level_is_reloaded() -> void:
 	level = await load_level(DEMO)
 	var card: Control = _hud().get_node("Card")
 	await place(GLIDE_SHRINE)
-	check(player().abilities.has(GLIDE), "the shrine grants glide")
+	check(player().abilities.has(PlayerAbilities.GLIDE), "the shrine grants glide")
 	check(card.modulate.a > 0.9, "a card names what was gained")
 	check(_hud().get_node("Card/Title").text == "GLIDE", "the card says glide")
 	player().die()
 	await physics_frames(90)
-	check(player().abilities.has(GLIDE) and player().abilities.has(DASH), "glide is kept after a death")
+	check(player().abilities.has(PlayerAbilities.GLIDE) and player().abilities.has(PlayerAbilities.DASH), "glide is kept after a death")
 	level = await load_level(DEMO)
-	check(not player().abilities.has(GLIDE), "reloading the level takes it away again")
+	check(not player().abilities.has(PlayerAbilities.GLIDE), "reloading the level takes it away again")
 	await clear()
 
 
@@ -90,7 +90,7 @@ func test_dash_and_slam_can_be_rebound_and_the_binding_is_kept() -> void:
 	add_child(menu)
 	await get_tree().process_frame
 	var keys: KeybindPanel = menu.get_node("VBoxContainer/TabContainer/Controls")
-	check(KeybindPanel.ACTION_NAMES.has("dash") and KeybindPanel.ACTION_NAMES.has("slam"), "the controls list has dash and slam")
+	check(KeybindPanel.action_names().has("dash") and KeybindPanel.action_names().has("slam"), "the controls list has dash and slam")
 	check(keys._default_bindings["dash"][0] == {"type": "key", "keycode": KEY_Q}, "dash defaults to Q")
 	check(keys._default_bindings["slam"][0] == {"type": "key", "keycode": KEY_C}, "slam defaults to C")
 
@@ -118,6 +118,6 @@ func test_dash_and_slam_can_be_rebound_and_the_binding_is_kept() -> void:
 
 
 func test_ability_names_parse_to_flags() -> void:
-	check(PlayerAbilities.flags_from("dash, slam") == DASH | SLAM, "dash, slam parses")
-	check(PlayerAbilities.flags_from("Glide") == GLIDE, "names ignore case")
-	check(PlayerAbilities.flags_from("dash, fly") == -1, "an unknown name is rejected")
+	check(AbilityCatalog.flags_from("dash, slam") == DASH | SLAM, "dash, slam parses")
+	check(AbilityCatalog.flags_from("Glide") == GLIDE, "names ignore case")
+	check(AbilityCatalog.flags_from("dash, fly") == -1, "an unknown name is rejected")

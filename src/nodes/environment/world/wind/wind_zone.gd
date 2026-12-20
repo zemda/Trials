@@ -1,5 +1,5 @@
 class_name WindZone
-extends Node2D
+extends ForceSource
 
 enum Pattern { CONSTANT, GUST, ALTERNATE }
 
@@ -53,8 +53,7 @@ static func wind_at(point: Vector2, frame: int = -1) -> Vector2:
 		frame = Engine.get_physics_frames()
 	var total := Vector2.ZERO
 	for zone in _zones:
-		if zone.rect.has_point(point):
-			total += zone.dir * (zone.strength * BASE_ACCEL * zone.signed_envelope(frame))
+		total += zone.force_at(point, frame)
 	return total
 
 
@@ -74,12 +73,20 @@ static func ground_drift(point: Vector2, moving: bool) -> float:
 	return drift
 
 
+func force_at(point: Vector2, frame: int) -> Vector2:
+	if not rect.has_point(point):
+		return Vector2.ZERO
+	return dir * (strength * BASE_ACCEL * signed_envelope(frame))
+
+
 func _enter_tree() -> void:
+	super()
 	if not _zones.has(self):
 		_zones.append(self)
 
 
 func _exit_tree() -> void:
+	super()
 	_zones.erase(self)
 	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(_restart_cycle):
 		_player.player_death.disconnect(_restart_cycle)

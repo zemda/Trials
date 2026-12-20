@@ -21,14 +21,14 @@ func _init(player: Player) -> void:
 ## returns the push added to the velocity, after_move takes it back
 func push(delta: float) -> float:
 	var sprite := _player.animated_sprite_2d
-	if not WindZone.any():
+	if not ForceSource.any():
 		if _leaning:
 			_leaning = false
 			sprite.rotation = 0.0
 		air_speed = 0.0
 		return 0.0
 	var point := _player.global_position + FELT_AT
-	var accel := WindZone.wind_at(point)
+	var accel := ForceSource.total_at(point)
 	_leaning = accel.x != 0.0 or sprite.rotation != 0.0
 	sprite.rotation = move_toward(sprite.rotation, clampf(accel.x / ACCEL_PER_LEAN, -MAX_LEAN, MAX_LEAN), LEAN_SPEED * delta)
 	var state := _player.fsm.current_state.state_name

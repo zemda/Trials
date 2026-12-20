@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://core/abilities/ability_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_recall.svg" id="2"]
+
+[sub_resource type="InputEventKey" id="e1"]
+physical_keycode = 88
+
+[resource]
+script = ExtResource("1")
+id = &"recall"
+title = "Recall"
+icon = ExtResource("2")
+action = &"recall"
+default_events = [SubResource("e1")]
+hint = "press %s to snap back one second"

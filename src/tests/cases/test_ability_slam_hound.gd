@@ -17,7 +17,7 @@ func test_a_slam_bounces_off_a_hound_and_staggers_it() -> void:
 	var made := arena(ROOM)
 	var hound := spawn(made, made.cell("S"), {"lethal": false})
 	hound.wake()
-	player().abilities.set_all(PlayerAbilities.Ability.SLAM)
+	player().abilities.set_all(AbilityCatalog.flag(PlayerAbilities.SLAM))
 	await place_player(made, made.cell("P"), 1)
 	await between_ticks()
 	press(AbilityInputs.SLAM)

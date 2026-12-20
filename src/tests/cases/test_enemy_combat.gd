@@ -100,7 +100,7 @@ func test_zero_windup_fires_at_once() -> void:
 
 func test_shot_leads_a_gliding_player() -> void:
 	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
-	player().abilities.grant(PlayerAbilities.Ability.GLIDE)
+	player().abilities.grant(AbilityCatalog.flag(PlayerAbilities.GLIDE))
 	player().global_position.y -= 600.0
 	await physics_frames(10)
 	press("move_up")

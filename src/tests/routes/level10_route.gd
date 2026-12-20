@@ -49,7 +49,7 @@ func _init() -> void:
 func respawn_at(index: int) -> void:
 	await super(index)
 	if index > 0:
-		player().abilities.grant(PlayerAbilities.Ability.GLIDE)
+		player().abilities.grant(AbilityCatalog.flag(PlayerAbilities.GLIDE))
 
 
 func _shrine() -> bool:

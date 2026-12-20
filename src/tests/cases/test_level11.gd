@@ -140,7 +140,7 @@ func test_structure() -> void:
 		var flag := checkpoint_at(cell_at)
 		check(flag.global_position.distance_to(cell_at * T) < 24.0 and (flag.global_position + flag.pole_base_offset()).distance_to(cell_at * T) < 12.0, "a checkpoint stands at %s" % cell_at)
 	var shrines := all_of("AbilityShrine")
-	check(shrines.size() == 1 and shrines[0].ability == PlayerAbilities.Ability.SLAM, "one shrine gives the slam")
+	check(shrines.size() == 1 and shrines[0].ability == AbilityCatalog.flag(PlayerAbilities.SLAM), "one shrine gives the slam")
 	var kinds := {
 		"cracked blocks": func(n: Node) -> bool: return n is CrackedBlock,
 		"heavy plates": func(n: Node) -> bool: return n is SwitchPlate and n.heavy,

@@ -5,13 +5,19 @@ const TAKEN_TINT := Color(0.45, 0.45, 0.5, 0.6)
 const BOB_HEIGHT := 2.0
 const BOB_SPEED := 2.5
 
-@export var ability: PlayerAbilities.Ability = PlayerAbilities.Ability.DASH
+@export var ability: int = 1
 
 var _player: Player
 var _clock := 0.0
 
 @onready var _icon: Sprite2D = $Icon
 @onready var _icon_rest: Vector2 = _icon.position
+
+
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "ability":
+		property.hint = PROPERTY_HINT_ENUM
+		property.hint_string = AbilityCatalog.enum_hint()
 
 
 func _init() -> void:
@@ -21,7 +27,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_icon.texture = AbilityHud.ICONS[ability]
+	_icon.texture = AbilityCatalog.def_of_flag(ability).icon
 	_player = GameManager.get_player()
 	_player.abilities.changed.connect(_refresh)
 	body_entered.connect(_on_body_entered)
@@ -34,7 +40,7 @@ func _process(delta: float) -> void:
 
 
 func is_taken() -> bool:
-	return _player.abilities.has(ability)
+	return _player.abilities.has(AbilityCatalog.def_of_flag(ability).id)
 
 
 func _refresh() -> void:

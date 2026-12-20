@@ -15,7 +15,7 @@ const DEBRIS := &"debris"
 @export var respawn_height: float = 2000
 ## how long the player rig's limp body lies there before the level resets
 @export var respawn_delay: float = 0.6
-@export_flags("Dash", "Glide", "Slam") var abilities: int = 0
+@export var abilities: int = 0
 
 var _player: Player
 var _pathfinder_manager: PathfinderManager
@@ -26,6 +26,12 @@ var _is_completed: bool = false
 
 var _ghost_recorder: GhostRecorder
 var _ghost_playback: GhostPlayback
+
+
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "abilities":
+		property.hint = PROPERTY_HINT_FLAGS
+		property.hint_string = AbilityCatalog.enum_hint()
 
 
 func _enter_tree() -> void:

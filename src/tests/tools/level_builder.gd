@@ -7,7 +7,7 @@ extends RefCounted
 ##   origin: -5,-24              cell of the map's top-left character; a cell is 16x16 px
 ##   respawn_height: 300         optional, default: map bottom + 200 px
 ##   camera.left/.right/.top/.bottom: 0   optional px, default: the map's edges
-##   abilities: dash, glide      optional, what the player starts the level with (dash, glide, slam)
+##   abilities: dash, glide      optional, what the player starts the level with (names from core/abilities/catalog.tres)
 ##   background.<property>: value         optional override on the Background node
 ##   background.map_theme: res://levels/background/themes/night.tres   the map setting, zone_theme too
 ##   depth: res://levels/level07/level07_depth.tscn   optional, replaces the depth dressing of the map setting, added as 'Depth'
@@ -45,7 +45,9 @@ extends RefCounted
 ##   =  rail hook: a hook point on a carriage that rides a rail from the cell centre (path= and loop= like *;
 ##      mode=1 waits and runs only while hooked; channel= runs it only while that switch channel is on)
 ##   x  hook crate, a 2x2 block whose bottom-left is the cell; a shot from the ground reels it in
-##   a  ability shrine standing in the cell (ability=dash|glide|slam)    o  dash crystal centred in the cell
+##   a  ability shrine standing in the cell (ability=<name in the ability catalog>)    o  dash crystal centred in the cell
+##   l  lantern, u  lumen block (merges like y), k  cog, n  moth swarm, Q  quiller, V  vent, Y  gravity well,
+##      U  shade, N  null shroud (size= zone like %); l, Q, V and U stand on the cell's bottom edge
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -59,7 +61,7 @@ const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
-const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe=xao"
+const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe=xaolunkQVYUN"
 
 const KINDS := {
 	"H": ["res://nodes/environment/world/hook_point/HookPoint.tscn", "HookPoints", "HookPoint"],
@@ -97,7 +99,21 @@ const KINDS := {
 	"x": ["res://nodes/environment/world/hook_crate/HookCrate.tscn", "Crates", "HookCrate"],
 	"a": ["res://nodes/environment/world/ability_shrine/AbilityShrine.tscn", "", "AbilityShrine"],
 	"o": ["res://nodes/environment/world/dash_crystal/DashCrystal.tscn", "", "DashCrystal"],
+	"l": ["res://nodes/environment/world/lantern/lantern.tscn", "Lights", "Lantern"],
+	"n": ["res://nodes/enemy/moth_swarm/moth_swarm.tscn", "Enemies", "MothSwarm"],
+	"k": ["res://nodes/environment/world/cog/cog.tscn", "Cogs", "Cog"],
+	"Q": ["res://nodes/enemy/quiller/quiller.tscn", "Enemies", "Quiller"],
+	"V": ["res://nodes/environment/traps/vent/vent.tscn", "Traps", "Vent"],
+	"Y": ["res://nodes/environment/world/gravity_well/gravity_well.tscn", "", "GravityWell"],
+	"U": ["res://nodes/enemy/shade/shade.tscn", "Enemies", "Shade"],
+	"N": ["res://nodes/environment/world/null_shroud/null_shroud.tscn", "", "NullShroud"],
 }
+## where an object stands in its cell: "bottom" is the bottom edge centre, "area" a zone whose size= tiles start at the cell's top-left, centre when missing
+const ANCHORS := {"l": "bottom", "Q": "bottom", "V": "bottom", "U": "bottom", "N": "area"}
+## the char of the blocks that follow a binding other than the phase controller
+const LUMEN_CHAR := "u"
+const PHASE_BLOCKS := "yz" + LUMEN_CHAR
+const LIGHT_BINDING := "res://nodes/environment/world/lumen_block/light_binding.gd"
 const HOUND_PRESETS := {
 	"hound": ["res://nodes/enemy/hound/Hound.tscn", "Hound"],
 	"runner": ["res://nodes/enemy/hound/HoundRunner.tscn", "HoundRunner"],
@@ -105,7 +121,10 @@ const HOUND_PRESETS := {
 }
 const HOUND_RADIUS := 7.0
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
-		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches", "Crates"]
+		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches", "Crates",
+		"Lights", "Cogs"]
+## containers that exist only when a level has one of these chars
+const OPTIONAL_CONTAINERS := {"Switches": "ptGb", "Crates": "x", "Lights": "l", "Cogs": "k"}
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAPM"
 const PHASE_KEYS := {"phase.beat": "beat_ticks", "phase.warn": "warn_ticks", "phase.start": "start_group"}
@@ -293,7 +312,7 @@ func _collect_entities() -> void:
 	var spikes: Array[Vector2i] = []
 	for cell in _sorted_cells():
 		var ch: String = _grid[cell]
-		if ch == "#" or ch.is_valid_int() or ch == "y" or ch == "z":
+		if ch == "#" or ch.is_valid_int() or PHASE_BLOCKS.contains(ch):
 			continue
 		if ch == "^":
 			spikes.append(cell)
@@ -434,9 +453,7 @@ func _construct(script_path: String) -> Node2D:
 
 	var containers := {}
 	for container_name in CONTAINERS:
-		if container_name == "Switches" and not _entities.any(func(e: Dictionary) -> bool: return "ptGb".contains(e["char"])):
-			continue
-		if container_name == "Crates" and not _entities.any(func(e: Dictionary) -> bool: return e["char"] == "x"):
+		if OPTIONAL_CONTAINERS.has(container_name) and not _entities.any(func(e: Dictionary) -> bool: return OPTIONAL_CONTAINERS[container_name].contains(e["char"])):
 			continue
 		var container := Node.new()
 		_add(root, container, root, container_name)
@@ -490,7 +507,7 @@ func _place_phase_blocks(root: Node) -> void:
 	var rects: Array[Dictionary] = []
 	for cell in _sorted_cells():
 		var ch: String = _grid[cell]
-		if ch != "y" and ch != "z" or _grid.get(cell + Vector2i.LEFT, "") == ch:
+		if not PHASE_BLOCKS.contains(ch) or _grid.get(cell + Vector2i.LEFT, "") == ch:
 			continue
 		var length := 1
 		while _grid.get(cell + Vector2i(length, 0), "") == ch:
@@ -507,16 +524,19 @@ func _place_phase_blocks(root: Node) -> void:
 		return
 	var container := Node.new()
 	_add(root, container, root, "PhaseBlocks")
-	var controller := PhaseController.new()
-	_add(root, controller, root, "PhaseController")
-	for key: String in _header:
-		if key.begins_with("phase."):
-			_set_param(controller, PHASE_KEYS.get(key, key.trim_prefix("phase.")), _header[key][0], _header[key][1], [])
+	if rects.any(func(rect: Dictionary) -> bool: return rect["char"] != LUMEN_CHAR):
+		var controller := PhaseController.new()
+		_add(root, controller, root, "PhaseController")
+		for key: String in _header:
+			if key.begins_with("phase."):
+				_set_param(controller, PHASE_KEYS.get(key, key.trim_prefix("phase.")), _header[key][0], _header[key][1], [])
 	for rect in rects:
 		var block := PhaseBlock.new()
 		var cell: Vector2i = rect["cell"]
 		var size: Vector2i = rect["size"]
-		block.group = 0 if rect["char"] == "y" else 1
+		block.group = 1 if rect["char"] == "z" else 0
+		if rect["char"] == LUMEN_CHAR:
+			block.binding_script = load(LIGHT_BINDING)
 		block.cells = size
 		_add(container, block, root, _unique_name("PhaseBlock"))
 		block.position = Vector2(cell * TILE) + Vector2(size * TILE) / 2.0
@@ -528,17 +548,17 @@ func _apply_abilities(root: Node2D) -> void:
 		return
 	var entry: Array = _header["abilities"]
 	_header.erase("abilities")
-	var flags := PlayerAbilities.flags_from(entry[0])
+	var flags := AbilityCatalog.flags_from(entry[0])
 	if flags < 0:
-		_err(entry[1], "'abilities' takes dash, glide and slam separated by commas, got '%s'" % entry[0])
+		_err(entry[1], "'abilities' takes %s separated by commas, got '%s'" % [AbilityCatalog.names(), entry[0]])
 		return
 	root.set("abilities", flags)
 
 
 func _place_shrine(node: Node2D, params: Dictionary, line: int) -> void:
-	var flags := PlayerAbilities.flags_from(str(params.get("ability", "dash")))
-	if flags not in PlayerAbilities.Ability.values():
-		_err(line, "a shrine grants one ability (ability=dash, glide or slam), got '%s'" % params.get("ability"))
+	var flags := AbilityCatalog.flags_from(str(params.get("ability", "dash")))
+	if AbilityCatalog.def_of_flag(flags) == null:
+		_err(line, "a shrine grants one ability (ability=%s), got '%s'" % [AbilityCatalog.names(), params.get("ability")])
 		return
 	node.set("ability", flags)
 
@@ -618,7 +638,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		"x":
 			node.position = corner + Vector2(TILE, 0)
 		_:
-			node.position = _centre(cell)
+			node.position = _anchored(cell, ANCHORS.get(ch, ""))
 	if ch in "LAPWDM" and node.get("debug_draw") != null:
 		node.set("debug_draw", false)
 
@@ -658,10 +678,16 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 		_place_crusher(node, entity)
 	elif ch == "~":
 		_place_tide(node, params, line)
-	elif ch == "%":
+	elif ch == "%" or ANCHORS.get(ch, "") == "area":
 		node.position = corner + Vector2(Vector2i(node.get("size")) * TILE) / 2.0
 	elif ch == "a":
 		_place_shrine(node, params, line)
+
+
+func _anchored(cell: Vector2i, anchor: String) -> Vector2:
+	if anchor == "bottom":
+		return Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE)
+	return _centre(cell)
 
 
 func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:

@@ -3,7 +3,7 @@ extends SettingsPanel
 
 const NAME_WIDTH := 120
 const KEY_WIDTH := 80
-const ACTION_NAMES := {
+const FIXED_NAMES := {
 	"move_left": "Move Left",
 	"move_right": "Move Right",
 	"move_down": "Move Down (e.g., used in wall jumping)",
@@ -13,8 +13,6 @@ const ACTION_NAMES := {
 	"jump_off_rope": "Jump off rope",
 	"climb_rope_up": "Climb up rope",
 	"climb_rope_down": "Climb down rope",
-	"dash": "Dash",
-	"slam": "Slam",
 	"restart_checkpoint": "Back to checkpoint",
 }
 
@@ -27,10 +25,18 @@ var _original_button_text := ""
 @onready var _rows: VBoxContainer = $Controls2/KeybindContainer
 
 
+static func action_names() -> Dictionary:
+	var names := FIXED_NAMES.duplicate()
+	for def in AbilityCatalog.main().defs:
+		if not def.default_events.is_empty():
+			names[String(def.action)] = def.title
+	return names
+
+
 func _ready() -> void:
 	AbilityInputs.register()
 	RestartInput.register()
-	for action: String in ACTION_NAMES:
+	for action: String in action_names():
 		_default_bindings[action] = InputBinding.of_action(action)
 	apply_saved()
 	show_saved()
@@ -56,7 +62,7 @@ func is_capturing() -> bool:
 
 
 func apply_saved() -> void:
-	for action: String in ACTION_NAMES:
+	for action: String in action_names():
 		var bindings: Array = GameOptions.bindings(action) if GameOptions.has_bindings(action) else _default_bindings[action]
 		InputMap.action_erase_events(action)
 		for binding: Dictionary in bindings:
@@ -71,7 +77,7 @@ func show_saved() -> void:
 
 
 func save() -> void:
-	for action: String in ACTION_NAMES:
+	for action: String in action_names():
 		GameOptions.set_bindings(action, InputBinding.of_action(action))
 
 
@@ -101,7 +107,7 @@ func _cancel_change() -> void:
 func _rebuild_rows() -> void:
 	for child in _rows.get_children():
 		child.queue_free()
-	for action: String in ACTION_NAMES:
+	for action: String in action_names():
 		_rows.add_child(_make_row(action))
 
 
@@ -111,7 +117,7 @@ func _make_row(action: String) -> HBoxContainer:
 	row.add_theme_constant_override("separation", 12)
 
 	var action_label := Label.new()
-	action_label.text = ACTION_NAMES[action]
+	action_label.text = action_names()[action]
 	action_label.custom_minimum_size = Vector2(NAME_WIDTH, 0)
 	action_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	action_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN

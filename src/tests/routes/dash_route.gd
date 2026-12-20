@@ -7,7 +7,7 @@ const ANCHOR_SPEED := 800.0
 
 func respawn_at(index: int) -> void:
 	await super(index)
-	player().abilities.grant(PlayerAbilities.Ability.DASH)
+	player().abilities.grant(AbilityCatalog.flag(PlayerAbilities.DASH))
 
 
 func dash(direction: Vector2i) -> void:

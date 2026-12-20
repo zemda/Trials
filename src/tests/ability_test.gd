@@ -3,9 +3,9 @@ extends TrialsTest
 
 const ORIGIN := Vector2(0.0, -7000.0)
 const DEMO := "res://tests/fixtures/ability_demo.tscn"
-const DASH := PlayerAbilities.Ability.DASH
-const GLIDE := PlayerAbilities.Ability.GLIDE
-const SLAM := PlayerAbilities.Ability.SLAM
+var DASH := AbilityCatalog.flag(PlayerAbilities.DASH)
+var GLIDE := AbilityCatalog.flag(PlayerAbilities.GLIDE)
+var SLAM := AbilityCatalog.flag(PlayerAbilities.SLAM)
 
 var level: Node
 var _solids: Array[Node] = []

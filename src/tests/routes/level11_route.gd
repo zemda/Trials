@@ -25,7 +25,7 @@ func _shrine() -> bool:
 ## a checkpoint after the shrine is only ever reached with the slam in hand
 func respawn_at(index: int) -> void:
 	if index > 0:
-		player().abilities.grant(PlayerAbilities.Ability.SLAM)
+		player().abilities.grant(AbilityCatalog.flag(PlayerAbilities.SLAM))
 	await super(index)
 
 

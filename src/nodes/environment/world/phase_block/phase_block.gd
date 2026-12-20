@@ -17,6 +17,8 @@ const PATCH := 8
 
 ## 0 is group A, 1 is group B
 @export_range(0, 1) var group: int = 0
+## the binding that decides when the block is solid, created next to the block when the level has none
+@export var binding_script: GDScript = PhaseController
 ## Size in tiles
 @export var cells: Vector2i = Vector2i.ONE
 
@@ -66,7 +68,7 @@ func _ready() -> void:
 	_query.collide_with_areas = false
 	add_to_group("phase_blocks")
 	_refresh()
-	PhaseController.attach(self)
+	PhaseBinding.attach(self)
 
 
 func is_solid() -> bool:
