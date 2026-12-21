@@ -91,3 +91,20 @@ func test_the_shade_is_drawn_with_the_sprite_when_the_rig_is_off() -> void:
 	check(sprite != null and sprite.visible and sprite.texture != null, "the sprite shade is visible")
 	check_near(sprite.global_position.x, _shade.body_rect().get_center().x, 1.0, "and stands on the shade")
 	GameOptions.set_rig_enabled(true)
+
+
+func test_a_level_axis_hangs_the_shade_upside_down_under_the_floor() -> void:
+	await _stage()
+	var below: Shade = load("res://nodes/enemy/shade/shade.tscn").instantiate()
+	below.axis = Shade.LEVEL
+	below.size = Vector2i(6, 8)
+	below.position = Vector2(6.5 * 16.0, FLOOR_Y)
+	_shade.add_sibling(below)
+	await _stand_at(6.5)
+	check(below.is_active(), "the level shade wakes when the player is above its axis")
+	check_near(below.body_rect().get_center().x, player().global_position.x, 1.0, "it stands right under the player")
+	var axis_y := FLOOR_Y + 8.0
+	check_near(below.body_rect().get_center().y, 2.0 * axis_y - (player().global_position.y - 13.0), 1.0, "it hangs head down, mirrored through the floor's middle")
+	check(below.body_rect().position.y > axis_y, "wholly below the axis")
+	check(_deaths[0] == 0, "the floor keeps the two apart")
+	below.queue_free()

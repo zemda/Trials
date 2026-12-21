@@ -34,7 +34,7 @@ func show_pose(pos: Vector2, flip: bool, packed: int, source: AnimatedSprite2D) 
 	if _rig == null:
 		_sprite.texture = source.sprite_frames.get_frame_texture(source.animation, source.frame)
 		_sprite.flip_h = flip
-		_sprite.global_position = pos + Vector2(0.0, -16.0)
+		_sprite.position = pos + Vector2(0.0, -16.0)
 		_sprite.visible = true
 		return
 	var dt := 1.0 / float(Engine.physics_ticks_per_second)
@@ -46,6 +46,13 @@ func show_pose(pos: Vector2, flip: bool, packed: int, source: AnimatedSprite2D) 
 	_last_vel = _rig.input.velocity
 	_rig.step(dt)
 	_group.visible = true
+
+
+func mirror(flip: Transform2D) -> void:
+	transform = flip
+	# the rig group is top level, it takes the flip itself
+	if _group != null:
+		_group.transform = flip
 
 
 func hide_pose() -> void:

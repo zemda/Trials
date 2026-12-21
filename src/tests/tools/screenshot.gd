@@ -1,5 +1,5 @@
 extends Node
-##   tools/godot.sh res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds]]...
+##   tools/godot.sh res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds][@player x,player y]]...
 
 
 func _ready() -> void:
@@ -14,7 +14,7 @@ class Shooter extends Node:
 		get_window().always_on_top = false
 		var args := OS.get_cmdline_user_args()
 		if args.size() < 2:
-			print("usage: res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds]]...")
+			print("usage: res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds][@player x,player y]]...")
 			get_tree().quit(1)
 			return
 		_run(args)
@@ -43,7 +43,10 @@ class Shooter extends Node:
 			camera.limit_right = 10000000
 			camera.limit_bottom = 10000000
 			for i in shots.size():
-				var parts := shots[i].split(",")
+				var spec := shots[i].split("@")
+				var parts := spec[0].split(",")
+				if spec.size() > 1:
+					_place_player(spec[1].split(","))
 				camera.global_position = Vector2(float(parts[0]), float(parts[1]))
 				camera.reset_physics_interpolation()
 				if parts.size() > 2:
@@ -54,6 +57,13 @@ class Shooter extends Node:
 				await _report_render_time()
 				await _save(out_dir.path_join("shot_%d.png" % i))
 		get_tree().quit()
+
+	func _place_player(at: PackedStringArray) -> void:
+		var player := get_tree().get_first_node_in_group("Player") as CharacterBody2D
+		if player != null:
+			player.global_position = Vector2(float(at[0]), float(at[1]))
+			player.velocity = Vector2.ZERO
+			player.reset_physics_interpolation()
 
 	func _report_render_time() -> void:
 		var viewport_rid := get_viewport().get_viewport_rid()
