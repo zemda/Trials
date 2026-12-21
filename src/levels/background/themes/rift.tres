@@ -13,7 +13,7 @@
 [sub_resource type="Resource" id="R_nebula"]
 script = ExtResource("2_layer")
 texture = ExtResource("l_nebula")
-scroll = Vector2(0.02, 0.012)
+scroll = Vector2(0.03, 0.03)
 offset = Vector2(0, -144)
 drift = 1.0
 

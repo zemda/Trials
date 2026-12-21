@@ -281,6 +281,7 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ward/Ring"]
 shape = SubResource("CircleShape2D_ward")
+disabled = true
 
 [node name="View" type="Sprite2D" parent="Ward"]
 z_index = 2

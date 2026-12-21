@@ -68,8 +68,15 @@ func test_sky_levels_keep_only_their_sky() -> void:
 	for path in SKY_LEVELS:
 		var level := await load_level(path)
 		var background := _background(level)
-		check(not background.has_scenery(), "%s got rock layers" % path.get_file())
+		var cave_window := background.zone_rect.has_area() and background.zone_theme.kind == BackgroundTheme.Kind.WALLS
+		check(not is_finite(background.zone_below), "%s turns everything below into a zone" % path.get_file())
+		check(background.has_scenery() == cave_window, "%s got rock layers outside its zone" % path.get_file())
 		var expected := PackedStringArray(["Layers"]) if background.map_theme.has_layers() else PackedStringArray()
+		if cave_window:
+			var scenery_material := _scenery(level).material as ShaderMaterial
+			check(scenery_material.get_shader_parameter("zone_count") == 1 and not scenery_material.get_shader_parameter("cave_outside"), "%s draws rock only inside its zone" % path.get_file())
+			expected.append("Scenery")
+			expected.sort()
 		check(_painter_names(background) == expected, "%s background holds %s" % [path.get_file(), _painter_names(background)])
 		check((background.material as ShaderMaterial).shader.resource_path == SKY_SHADER, "%s lost its night sky" % path.get_file())
 

@@ -31,6 +31,8 @@ func physics_frames(count: int) -> void:
 ## a fresh ranked run from path on through the catalog, like a full run
 func load_level(path: String) -> Node:
 	for attempt in 3:
+		while SceneChanger.is_changing_scene():
+			await get_tree().process_frame
 		if get_tree().current_scene is EndScreen:
 			GameManager.delete_player()
 			await get_tree().process_frame

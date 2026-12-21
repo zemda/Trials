@@ -15,7 +15,7 @@
 [sub_resource type="Resource" id="L0"]
 script = ExtResource("2_layer")
 texture = ExtResource("t0")
-scroll = Vector2(0.03, 0.02)
+scroll = Vector2(0.03, 0.03)
 offset = Vector2(0, -200)
 drift = 2.0
 

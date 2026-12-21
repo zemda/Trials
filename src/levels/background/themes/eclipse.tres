@@ -23,7 +23,7 @@ repeat = false
 [sub_resource type="Resource" id="R_spires_far"]
 script = ExtResource("2_layer")
 texture = ExtResource("l_spires_far")
-scroll = Vector2(0.04, 0.025)
+scroll = Vector2(0.04, 0.03)
 offset = Vector2(0, -60)
 
 [sub_resource type="Resource" id="R_ash_far"]

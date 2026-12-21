@@ -18,6 +18,7 @@ var _connected: bool = false
 
 @onready var _player: Player = get_parent()
 @onready var _ring: Area2D = $Ring
+@onready var _shape: CollisionShape2D = $Ring/CollisionShape2D
 @onready var _view: WardView = $View
 
 
@@ -53,12 +54,15 @@ func _raise() -> void:
 	_ticks_left = active_ticks
 	_connected = false
 	_ring.monitoring = true
+	_shape.set_deferred(&"disabled", false)
 	_view.show_ring(active_ticks / float(Engine.physics_ticks_per_second))
 	raised.emit()
 
 
 func _lower(allow_cooldown: bool) -> void:
 	_ring.monitoring = false
+	# kept out of the physics space while down, an idle ring nudged player collisions
+	_shape.set_deferred(&"disabled", true)
 	_view.hide_ring()
 	if allow_cooldown and not _connected:
 		_cooldown_ticks = ceili(miss_cooldown * Engine.physics_ticks_per_second)
