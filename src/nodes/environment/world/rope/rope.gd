@@ -209,10 +209,6 @@ func is_asleep() -> bool:
 	return _solver.asleep
 
 
-func reach_glow() -> float:
-	return _reach_glow
-
-
 func nudge(per_tick: PackedVector2Array) -> void:
 	_solver.nudge(per_tick)
 

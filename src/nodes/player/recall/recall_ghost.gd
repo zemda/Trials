@@ -41,10 +41,6 @@ func _ready() -> void:
 	_trail.sampled.connect(_refresh)
 
 
-func is_showing() -> bool:
-	return _mark.visible
-
-
 func landing() -> Vector2:
 	return _mark.global_position - MARK_OFFSET
 

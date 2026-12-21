@@ -180,10 +180,6 @@ func standing_position(profile: MovementProfile, cell: Vector2i, landing_x := 0.
 	return tile_map.to_global(Vector2(center.x + landing_x, floor_y - profile.origin_to_bottom()))
 
 
-func cell_center(cell: Vector2i) -> Vector2:
-	return tile_map.to_global(tile_map.map_to_local(cell))
-
-
 func show_route(requester: Object, route: NavRoute) -> void:
 	if not DebugTools.enabled():
 		return

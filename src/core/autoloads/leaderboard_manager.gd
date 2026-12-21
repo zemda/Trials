@@ -3,7 +3,6 @@ extends Node
 const GAME_COMPLETION_LEADERBOARD = "game_completion_time"
 const TOTAL_LEADERBOARD = "total_sum_of_bests"
 
-signal leaderboard_updated(leaderboard_name)
 ## fires before talo is asked, so offline runs show what would be sent
 signal entry_submitted(leaderboard_name: String, time_seconds: float)
 
@@ -61,7 +60,6 @@ func _submit(leaderboard_name: String, time_seconds: float) -> void:
 	if Talo.identity_check(false) != OK:
 		return
 	await Talo.leaderboards.add_entry(leaderboard_name, time_seconds)
-	leaderboard_updated.emit(leaderboard_name)
 
 
 func get_all_leaderboards() -> Array:

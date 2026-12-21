@@ -16,10 +16,6 @@ func _exit_tree() -> void:
 	_light(null)
 
 
-func get_reach() -> float:
-	return _reach
-
-
 func get_target() -> HookPoint:
 	return _target if is_instance_valid(_target) else null
 

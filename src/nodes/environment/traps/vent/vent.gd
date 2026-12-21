@@ -6,7 +6,6 @@ enum Stage { IDLE, WARN, ERUPT, COOL }
 const TILE: float = 16.0
 const LIP: float = 4.0
 const COOL_TICKS: int = 14
-const PLUME_RISE: float = 70.0
 const SLAM_GROUP: StringName = &"slam_receivers"
 const SURGE_TICKS: int = 8
 const SLAM_REACH: float = 8.0

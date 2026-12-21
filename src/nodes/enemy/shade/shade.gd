@@ -3,7 +3,6 @@ extends Node2D
 ## a pale copy of the player that moves where a mirror through this node would show them
 
 const KIT_KEY: StringName = &"shade_mark"
-const HAZARD_LAYER := 4
 const TILE := 16.0
 const BODY := Vector2(14.0, 31.0)
 const BODY_CENTRE := Vector2(0.0, -13.0)

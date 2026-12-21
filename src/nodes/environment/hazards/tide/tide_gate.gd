@@ -48,10 +48,6 @@ func _rearm() -> void:
 	_flash = 0.0
 
 
-func is_used() -> bool:
-	return _used
-
-
 func _on_body_entered(body: Node2D) -> void:
 	if _used or not body is Player:
 		return

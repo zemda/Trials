@@ -40,17 +40,6 @@ func unregister_characters() -> void:
 	_enemies.clear()
 
 
-func update_pathfinder() -> void:
-	if _pathfinder:
-		_pathfinder.queue_free()
-	_create_pathfinder()
-
-	for enemy in _enemies:
-		if is_instance_valid(enemy):
-			enemy.init_references(_pathfinder, _player, self)
-			_pathfinder.request_graph(enemy.get_movement_profile())
-
-
 func refresh_blockers() -> void:
 	if _pathfinder:
 		_pathfinder.refresh_blockers()

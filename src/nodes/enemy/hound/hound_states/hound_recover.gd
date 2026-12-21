@@ -17,10 +17,6 @@ func update(delta: float) -> void:
 		_winded += delta
 
 
-func is_skidding() -> bool:
-	return host.velocity.x != 0.0
-
-
 func _transition() -> int:
 	return states.HUNT if _winded >= host.recover_time else states.NONE
 

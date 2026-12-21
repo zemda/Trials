@@ -283,10 +283,6 @@ func flight_ticks() -> int:
 	return _flight_ticks
 
 
-func is_holding() -> bool:
-	return _holding
-
-
 func destination() -> Vector2:
 	return _destination
 

@@ -140,13 +140,7 @@ func launch_straight(direction: Vector2, speed: float, shooter_pos: Vector2) -> 
 	velocity = direction.normalized() * speed
 
 
-## sends the shot back along the direction, it hits the world and enemies from now on and no longer the player
-func reflect(direction: Vector2, speed_scale: float = 1.0) -> void:
-	_switch_sides()
-	velocity = direction.normalized() * velocity.length() * speed_scale
-
-
-## like reflect, aimed so the shot lands on the spot it was fired from
+## sends the shot back, aimed so the shot lands on the spot it was fired from
 func reflect_to_shooter(speed_scale: float = 1.0) -> void:
 	var speed := velocity.length() * speed_scale
 	_switch_sides()

@@ -44,10 +44,6 @@ func _process(delta: float) -> void:
 	_veil.region_rect.position.y = -_drift
 
 
-func is_suppressing() -> bool:
-	return _player != null
-
-
 func _draw() -> void:
 	var half := Vector2(size) * TILE / 2.0
 	draw_rect(Rect2(-half, half * 2.0), EDGE, false, 1.0)

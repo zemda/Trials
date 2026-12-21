@@ -192,16 +192,8 @@ func predicted_player_spot() -> Vector2:
 	return _lunge.predicted_spot()
 
 
-func aim_lunge(player: Player, direction: int) -> Vector2:
-	return _lunge.aim_for(player, direction)
-
-
 func lock_lunge(player: Player) -> void:
 	_lunge.lock(player)
-
-
-func lunge_lands(launch: Vector2, player: Player) -> bool:
-	return _lunge.lands(launch, player)
 
 
 func can_lunge() -> bool:

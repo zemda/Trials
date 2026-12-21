@@ -69,10 +69,6 @@ func state_ticks() -> int:
 	return _state().ticks
 
 
-func seek_tick(value: int) -> void:
-	_tick = value
-
-
 func _state() -> TrapState:
 	return fsm.current_state as TrapState
 

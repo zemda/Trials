@@ -71,10 +71,6 @@ func is_drawing() -> bool:
 	return _shape.is_valid() or _puff_time >= 0.0
 
 
-func origin_before_tick() -> Vector2:
-	return _origin_before_tick
-
-
 func shot(anchor: Node2D, direction: Vector2) -> void:
 	_anchor = anchor
 	_anchor_before_tick = anchor.global_position

@@ -99,18 +99,6 @@ func is_fragile() -> bool:
 	return one_time_use_chance > 0.0
 
 
-func wears_fragile_art() -> bool:
-	return _rail.texture == _fragile_rail_dress.texture(FRAGILE_RAIL)
-
-
-func art_width() -> int:
-	return _width
-
-
-func get_aim() -> Aim:
-	return _aim
-
-
 func set_aim(state: Aim, world_spot := Vector2.ZERO) -> void:
 	var spot := clampf(_art.to_local(world_spot).x, 0.0, _width) if state == Aim.LOCKED else _spot_x
 	if state == _aim and spot == _spot_x:

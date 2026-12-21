@@ -3,7 +3,6 @@ extends Node2D
 
 signal raised
 signal turned(projectile: Projectile)
-signal bounced(body: Node2D)
 
 ## ticks the ring stays up
 @export_range(1, 60) var active_ticks: int = 12
@@ -99,4 +98,3 @@ func _bounce(enemy: Node2D) -> void:
 	_player.abilities.refill_dash()
 	_connected = true
 	_view.flash()
-	bounced.emit(enemy)

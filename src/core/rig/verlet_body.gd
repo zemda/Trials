@@ -17,14 +17,6 @@ var _to := PackedInt32Array()
 var _length := PackedFloat32Array()
 
 
-func add_chain(count: int, spacing: float, start: Vector2, direction: Vector2) -> void:
-	var first := points.size()
-	for i in count:
-		add_point(start + direction * spacing * i)
-		if i > 0:
-			link(first + i - 1, first + i)
-
-
 func add_point(at: Vector2) -> int:
 	points.append(at)
 	previous.append(at)
@@ -36,12 +28,6 @@ func link(a: int, b: int, length := -1.0) -> void:
 	_from.append(a)
 	_to.append(b)
 	_length.append(points[a].distance_to(points[b]) if length < 0.0 else length)
-
-
-func pin(i: int, at: Vector2) -> void:
-	pinned[i] = 1
-	points[i] = at
-	previous[i] = at
 
 
 func push(i: int, velocity: Vector2, delta: float) -> void:
