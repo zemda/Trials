@@ -5,35 +5,6 @@ const EXIT_CELL := Vector2(557.5, 28)
 const CHECKPOINT_CELLS: Array[Vector2] = [Vector2(52.5, 99), Vector2(134.5, 87), Vector2(172.5, 87), Vector2(244.5, 71), Vector2(322.5, 71), Vector2(414.5, 79)]
 
 
-func _band(results: Array[bool], index: int) -> int:
-	if index < 0 or not results[index]:
-		return 0
-	var low := index
-	while low > 0 and results[low - 1]:
-		low -= 1
-	var high := index
-	while high < results.size() - 1 and results[high + 1]:
-		high += 1
-	return high - low + 1
-
-
-func _sweep(play: Callable, values: Array, leg_index: int) -> Array[bool]:
-	var results: Array[bool] = []
-	for value in values:
-		await begin()
-		await respawn_at(leg_index)
-		var ok: bool = await play.call(value)
-		results.append(ok and deaths == 0)
-		await release_inputs()
-	return results
-
-
-func _margin(play: Callable, values: Array, leg_index: int, baseline: Variant, metric_name: String) -> int:
-	var band := _band(await _sweep(play, values, leg_index), values.find(baseline))
-	metric(metric_name, band)
-	return band
-
-
 func test_route_clears_the_level() -> void:
 	await begin()
 	await check_play()
@@ -68,27 +39,27 @@ func test_last_climb() -> void:
 
 
 func test_margin_dash_and_glide() -> void:
-	var band := await _margin(play_dash_and_glide, range(0, 31), 0, DASH_DELAY, "dash_and_glide_band_ticks")
+	var band := await RouteMargin.new(self).band(play_dash_and_glide, range(0, 31), 0, DASH_DELAY, "dash_and_glide_band_ticks")
 	check(band >= 4, "the first dash may come at any of %d ticks in a row" % band)
 
 
 func test_margin_wall() -> void:
-	var band := await _margin(func(delay: int) -> bool: return await play_wall(184.5, delay), range(0, 31), 3, WALL_DELAY, "wall_band_ticks")
+	var band := await RouteMargin.new(self).band(func(delay: int) -> bool: return await play_wall(184.5, delay), range(0, 31), 3, WALL_DELAY, "wall_band_ticks")
 	check(band >= 4, "the dash through the wind may come at any of %d ticks in a row" % band)
 
 
 func test_margin_bull_pit() -> void:
-	var band := await _margin(play_bull_pit, range(270, 290).map(func(cell_x: int) -> float: return cell_x), 4, CHARGE_AT, "bull_pit_band_cells")
+	var band := await RouteMargin.new(self).band(play_bull_pit, range(270, 290).map(func(cell_x: int) -> float: return cell_x), 4, CHARGE_AT, "bull_pit_band_cells")
 	check(band >= 3, "the jump over the charging ram works at any of %d cells in a row" % band)
 
 
 func test_margin_hound() -> void:
-	var band := await _margin(play_bull_pit_and_hound, range(0, 31), 4, HOUND_DELAY, "hound_band_ticks")
+	var band := await RouteMargin.new(self).band(play_bull_pit_and_hound, range(0, 31), 4, HOUND_DELAY, "hound_band_ticks")
 	check(band >= 4, "the dash past the hound may start at any of %d ticks in a row" % band)
 
 
 func test_margin_relay() -> void:
-	var band := await _margin(play_relay, range(0, 241, 20), 5, RELAY_STAND, "relay_band_steps")
+	var band := await RouteMargin.new(self).band(play_relay, range(0, 241, 20), 5, RELAY_STAND, "relay_band_steps")
 	check(band >= 3, "standing on the plate for any of %d steps of 20 ticks in a row opens the gate in time" % band)
 
 
