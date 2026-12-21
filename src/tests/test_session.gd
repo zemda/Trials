@@ -5,6 +5,8 @@ const CASES_DIR := "res://tests/cases"
 const WATCHDOG_FRAMES := 72000
 
 var watchdog_frames := WATCHDOG_FRAMES
+## set by a wait that has its own wall clock limit
+var watchdog_held := false
 
 var _filter := ""
 var _has_cases_filter := false
@@ -30,10 +32,6 @@ func _ready() -> void:
 			_has_cases_filter = true
 			for item in argument.trim_prefix("--cases=").split(",", false):
 				_add_allowed_case(item)
-		elif argument.begins_with("--cases-file="):
-			_has_cases_filter = true
-			if not _load_cases_file(argument.trim_prefix("--cases-file=")):
-				return
 		elif argument.begins_with("--shard="):
 			if not _parse_shard(argument.trim_prefix("--shard=")):
 				return
@@ -46,17 +44,6 @@ func _add_allowed_case(raw: String) -> void:
 		return
 	var base := name_clean.get_file().get_basename()
 	_allowed_cases[base] = true
-
-
-func _load_cases_file(path: String) -> bool:
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		print("FAIL TestSession: could not open cases file ", path)
-		get_tree().quit(2)
-		return false
-	while not file.eof_reached():
-		_add_allowed_case(file.get_line())
-	return true
 
 
 func _parse_shard(spec: String) -> bool:
@@ -75,7 +62,7 @@ func _parse_shard(spec: String) -> bool:
 
 
 func _physics_process(_delta: float) -> void:
-	if _current_test == "":
+	if _current_test == "" or watchdog_held:
 		return
 	_frames_in_test += 1
 	if _frames_in_test > watchdog_frames:
@@ -140,7 +127,7 @@ func _run_test(script: GDScript, case_name: String, method_name: String, test_na
 	print("RUN  ", test_name)
 
 	await case.call(method_name)
-	await case.release_inputs()
+	await case.reset_inputs()
 
 	var elapsed_ms := Time.get_ticks_msec() - started_ms
 	_durations_ms[test_name] = elapsed_ms

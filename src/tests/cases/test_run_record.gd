@@ -14,7 +14,8 @@ func test_a_finished_level_keeps_its_time_deaths_and_the_best_it_had_to_beat() -
 
 	player().velocity = Vector2.ZERO
 	player().global_position = level.get_node("LevelDoneArea").global_position
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 
 	if not check(record.levels.size() == 1, "the run recorded %d levels" % record.levels.size()):
 		return

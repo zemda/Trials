@@ -19,20 +19,11 @@ func _stop_listening() -> void:
 	LeaderboardManager.entry_submitted.disconnect(_record)
 
 
-func _key(keycode: Key) -> void:
-	for pressed in [true, false]:
-		var event := InputEventKey.new()
-		event.keycode = keycode
-		event.physical_keycode = keycode
-		event.pressed = pressed
-		Input.parse_input_event(event)
-		await get_tree().process_frame
-
-
 func _open_menu() -> Node:
 	await load_level(LevelCatalog.first())
 	GameManager.go_to_main_menu()
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return null
 	await get_tree().process_frame
 	return get_tree().current_scene
 
@@ -41,7 +32,8 @@ func _walk_into_exit() -> void:
 	await physics_frames(10)
 	player().velocity = Vector2.ZERO
 	player().global_position = get_tree().current_scene.get_node("LevelDoneArea").global_position
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 
 
 func _unranked_tag() -> Label:
@@ -57,8 +49,9 @@ func test_new_game_is_one_ranked_run_through_the_catalog_to_the_end_screen() -> 
 	await _open_menu()
 	GameManager.reset_best_times()
 	_listen()
-	await _key(KEY_ENTER)
-	await SceneChanger.scene_loaded
+	await tap_key(KEY_ENTER)
+	if not await scene_loaded_within():
+		return
 	check(GameManager.session.mode == RunSession.Mode.FULL_RUN and GameManager.session.is_ranked(),
 			"New Game started %s" % GameManager.session)
 	await physics_frames(2)
@@ -84,16 +77,19 @@ func test_new_game_is_one_ranked_run_through_the_catalog_to_the_end_screen() -> 
 
 func test_the_level_select_plays_one_ranked_level_and_comes_back() -> void:
 	var menu := await _open_menu()
+	if menu == null:
+		return
 	GameManager.reset_best_times()
 	var second := LevelCatalog.levels[1]
 	_listen()
-	await _key(KEY_DOWN)
-	await _key(KEY_ENTER)
+	await tap_key(KEY_DOWN)
+	await tap_key(KEY_ENTER)
 	var select: Control = menu.get_node("Control/LevelSelect")
 	check(select.visible, "Level Select did not open the list")
-	await _key(KEY_DOWN)
-	await _key(KEY_ENTER)
-	await SceneChanger.scene_loaded
+	await tap_key(KEY_DOWN)
+	await tap_key(KEY_ENTER)
+	if not await scene_loaded_within():
+		return
 	if not check(get_tree().current_scene.scene_file_path == second.path, "the select started %s" % get_tree().current_scene.scene_file_path):
 		await _stop_listening()
 		return

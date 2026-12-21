@@ -22,7 +22,8 @@ func test_a_scene_that_fails_to_load_returns_to_the_menu() -> void:
 func test_the_main_menu_is_left_without_a_player() -> void:
 	await load_level(LevelCatalog.first())
 	GameManager.go_to_main_menu()
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 	await physics_frames(5)
 	check(not GameManager.has_player(), "a player is left over on the main menu")
 	GameManager.remove_player_from_level()

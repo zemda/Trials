@@ -3,21 +3,6 @@ extends TrialsTest
 var _choices: Array[String] = []
 
 
-func _key(keycode: Key, pressed: bool, echo := false) -> void:
-	var event := InputEventKey.new()
-	event.keycode = keycode
-	event.physical_keycode = keycode
-	event.pressed = pressed
-	event.echo = echo
-	Input.parse_input_event(event)
-	await get_tree().process_frame
-
-
-func _tap(keycode: Key) -> void:
-	await _key(keycode, true)
-	await _key(keycode, false)
-
-
 func _menu(screen: EndScreen) -> EndMenu:
 	return screen.get_node("%Menu")
 
@@ -71,10 +56,10 @@ func test_the_reward_never_opens_a_browser_offline() -> void:
 	var launched := [0]
 	screen.get_node("%RickRoll").launched.connect(func() -> void: launched[0] += 1)
 	var window_mode := DisplayServer.window_get_mode()
-	await _tap(KEY_UP)
+	await tap_key(KEY_UP)
 	check(_focused() == _chest(screen), "up from the menu does not reach the chest")
-	await _tap(KEY_ENTER)
-	await _tap(KEY_ENTER)
+	await tap_key(KEY_ENTER)
+	await tap_key(KEY_ENTER)
 	check(_choices == ["reward"], "opening the reward and pressing on chose %s" % [_choices])
 	check(_chest(screen).is_opened(), "the chest did not open")
 	check(launched[0] == 0, "an offline run opened the browser")

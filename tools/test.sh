@@ -1,12 +1,10 @@
 #!/bin/sh
-# usage: tools/test.sh [--changed[=ref]] [--list] [--jobs=N] [--cases=a,b] [--filter=substr] [--metrics] [--verbose]
+# usage: tools/test.sh [--list] [--jobs=N] [--cases=a,b] [--filter=substr] [--metrics] [--verbose]
 # prints failures and one result line, the whole run is kept in src/.godot/test_logs/last.log
 # exit: 0 pass, 1 check failed, 2 no summary, 3 script or shader error
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
-CHANGED=0
-CHANGED_REF=""
 LIST_ONLY=0
 JOBS=1
 METRICS=0
@@ -18,13 +16,6 @@ while [ "$n" -gt 0 ]; do
 	shift
 	n=$((n - 1))
 	case "$arg" in
-		--changed)
-			CHANGED=1
-			;;
-		--changed=*)
-			CHANGED=1
-			CHANGED_REF=${arg#--changed=}
-			;;
 		--list)
 			LIST_ONLY=1
 			;;
@@ -73,52 +64,12 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-if [ "$CHANGED" -eq 1 ]; then
-	if ! command -v python3 >/dev/null 2>&1; then
-		echo "test.sh: python3 is required for --changed" >&2
-		exit 2
-	fi
-	if [ -n "$CHANGED_REF" ]; then
-		python3 "$ROOT/tools/affected_tests.py" --ref "$CHANGED_REF" >"$WORK/affected.txt"
-	else
-		python3 "$ROOT/tools/affected_tests.py" >"$WORK/affected.txt"
-	fi
-	RC=$?
-	if [ "$RC" -ne 0 ]; then
-		exit "$RC"
-	fi
-
-	if [ ! -s "$WORK/affected.txt" ]; then
-		echo "test.sh: no test cases affected"
-		exit 0
-	fi
-
-	cat "$WORK/affected.txt"
-	if [ "$LIST_ONLY" -eq 1 ]; then
-		exit 0
-	fi
-
-	cut -d: -f1 "$WORK/affected.txt" >"$WORK/cases.txt"
-	CASE_COUNT=$(wc -l <"$WORK/cases.txt" | tr -d ' ')
-	if [ "$JOBS" -gt "$CASE_COUNT" ]; then
-		JOBS=$CASE_COUNT
-	fi
-	set -- "$@" "--cases-file=$WORK/cases.txt"
-elif [ "$LIST_ONLY" -eq 1 ]; then
+if [ "$LIST_ONLY" -eq 1 ]; then
 	(cd "$ROOT/src/tests/cases" && for f in test_*.gd; do [ -f "$f" ] && printf '%s\n' "${f%.gd}"; done) | LC_ALL=C sort
 	exit 0
 fi
 
-# headless runs don't refresh the class cache, so re-import when scripts changed
-STAMP="$ROOT/src/.godot/.test_scripts"
-SCRIPTS=$(cd "$ROOT/src" && find . -name "*.gd" ! -path "./.godot/*" | LC_ALL=C sort | cksum)
-if [ "$(cat "$STAMP" 2>/dev/null)" != "$SCRIPTS" ]; then
-	# first import of a fresh checkout misses some UIDs, the second is clean
-	"$ROOT/tools/godot.sh" --headless --import >/dev/null 2>&1
-	"$ROOT/tools/godot.sh" --headless --import >/dev/null 2>&1
-	mkdir -p "$ROOT/src/.godot"
-	printf '%s\n' "$SCRIPTS" >"$STAMP"
-fi
+"$ROOT/tools/import.sh"
 
 KEPT="$ROOT/src/.godot/test_logs/last.log"
 mkdir -p "$(dirname "$KEPT")"

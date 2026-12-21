@@ -10,23 +10,13 @@ const PLATFORM_LEVEL := "res://levels/level02/Level02.tscn"
 const BUTTONS := "Control/CenterContainer/Menu/VBoxContainer/"
 
 
-func _key(keycode: Key) -> void:
-	for pressed in [true, false]:
-		var event := InputEventKey.new()
-		event.keycode = keycode
-		event.physical_keycode = keycode
-		event.pressed = pressed
-		Input.parse_input_event(event)
-		await get_tree().process_frame
-
-
 func _frames(count: int) -> void:
 	for i in count:
 		await get_tree().process_frame
 
 
 func _pause() -> Node:
-	await _key(KEY_P)
+	await tap_key(KEY_P)
 	for i in 60:
 		if get_tree().paused:
 			break
@@ -95,7 +85,7 @@ func test_show_me_the_way_plays_the_leg_and_hands_back_on_a_key() -> void:
 	check(playback.figure().global_position.distance_to(level.player_start_point.global_position) > 16.0, "the figure moves off the spawn")
 	check(not camera.is_current(), "the camera follows the figure")
 	check(get_tree().paused and GameManager.get_level_time() == clock, "the run stays paused while the guide plays")
-	await _key(KEY_X)
+	await tap_key(KEY_X)
 	await _frames(2)
 	check(not get_tree().paused, "a key hands control back")
 	check(camera.is_current(), "the player's camera is back")
@@ -119,7 +109,7 @@ func test_wind_keeps_moving_while_the_guide_plays() -> void:
 	for i in visuals.size():
 		moved = moved or visuals[i]._flow + visuals[i]._clock != before[i]
 	check(moved, "a wind zone animates during the guide")
-	await _key(KEY_X)
+	await tap_key(KEY_X)
 	await _frames(2)
 
 
@@ -134,7 +124,7 @@ func test_a_level_without_a_guide_hides_the_entry() -> void:
 	await load_level(unguided)
 	var pause_screen := await _pause()
 	check(not (pause_screen.get_node(BUTTONS + "GuideButton") as Button).visible, "the guide entry is hidden")
-	await _key(KEY_DOWN)
+	await tap_key(KEY_DOWN)
 	check((pause_screen.get_node(BUTTONS + "SettingsButton") as Button).has_focus(), "down from Continue skips the hidden entry")
 	GameManager.resume_game()
 

@@ -27,7 +27,8 @@ func test_checkpoint_touched_right_after_the_load_is_recorded() -> void:
 	var spot := _first_checkpoint().global_position
 	GameManager.prepare_for_new_game()
 	GameManager.load_level(LEVEL)
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 	await _stand_at(spot)
 	await physics_frames(40)
 	var level := get_tree().current_scene

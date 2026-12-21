@@ -3,19 +3,6 @@ name: "Test Suite"
 on:
   workflow_dispatch:
     inputs:
-      scope:
-        description: "Test scope"
-        required: true
-        default: "changed"
-        type: choice
-        options:
-          - changed
-          - all
-      base_ref:
-        description: "Base git ref for changed scope (e.g. HEAD~1 or github/main)"
-        required: false
-        default: "HEAD~1"
-        type: string
       jobs:
         description: "Parallel Godot worker count"
         required: false
@@ -37,17 +24,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          fetch-depth: 0
-
-      - name: Mark repository as safe
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-
-      - name: Ensure Python 3 is installed
-        run: |
-          if ! command -v python3 >/dev/null 2>&1; then
-            apt-get update && apt-get install -y --no-install-recommends python3
-          fi
 
       - name: Cache Godot import folder
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -60,26 +36,17 @@ jobs:
       - name: Run tests
         shell: bash
         env:
-          TEST_SCOPE: ${{ inputs.scope }}
-          BASE_REF: ${{ inputs.base_ref }}
           TEST_JOBS: ${{ inputs.jobs }}
         run: |
           set -o pipefail
           args=("--jobs=${TEST_JOBS:-2}" "--verbose")
-          if [ "$TEST_SCOPE" = "changed" ]; then
-            if [ -n "$BASE_REF" ]; then
-              args+=("--changed=${BASE_REF}")
-            else
-              args+=("--changed")
-            fi
-          fi
           tools/test.sh "${args[@]}" 2>&1 | tee test-run.log
 
       - name: Upload test log
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: test-log-${{ inputs.scope }}-${{ github.run_number }}
+          name: test-log-${{ github.run_number }}
           path: test-run.log
           if-no-files-found: ignore
           retention-days: 14

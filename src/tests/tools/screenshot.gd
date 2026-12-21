@@ -1,5 +1,6 @@
 extends Node
-##   tools/godot.sh res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds][@player x,player y]]...
+##   tools/shot.sh wraps this
+##   tools/godot.sh res://tests/tools/screenshot.tscn -- <level scene> <output folder> [sheet] [x,y[,sky seconds][@player x,player y] | guide:<count>[:<guide file>]]...
 
 
 func _ready() -> void:
@@ -11,13 +12,17 @@ func _ready() -> void:
 class Shooter extends Node:
 	## long enough for the foreground pieces to fade back in
 	const SETTLE_TIME := 2.0
+	const SHEET_CELL_WIDTH := 800
+	const SHEET_GAP := 4
+
+	var _saved: Array[Image] = []
 
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 		get_window().always_on_top = false
 		var args := OS.get_cmdline_user_args()
 		if args.size() < 2:
-			print("usage: res://tests/tools/screenshot.tscn -- <level scene> <output folder> [x,y[,sky seconds][@player x,player y]]...")
+			print("usage: res://tests/tools/screenshot.tscn -- <level scene> <output folder> [sheet] [x,y[,sky seconds][@player x,player y] | guide:<count>[:<guide file>]]...")
 			get_tree().quit(1)
 			return
 		_run(args)
@@ -35,7 +40,12 @@ class Shooter extends Node:
 		var debug_ui := level.get_node_or_null("DebugUi")
 		if debug_ui != null:
 			debug_ui.set("visible", false)
-		var shots := args.slice(2)
+		# a placed player must not finish the level
+		for area in level.find_children("*", "Area2D", true, false):
+			if area is LevelDoneArea:
+				area.monitoring = false
+		var sheet := args.slice(2).has("sheet")
+		var shots := _shot_specs(args)
 		if shots.is_empty():
 			await _report_render_time()
 			await _save(out_dir.path_join("shot_0.png"))
@@ -59,7 +69,48 @@ class Shooter extends Node:
 				await get_tree().create_timer(SETTLE_TIME).timeout
 				await _report_render_time()
 				await _save(out_dir.path_join("shot_%d.png" % i))
+		if sheet:
+			_save_sheet(out_dir.path_join("sheet.png"))
 		get_tree().quit()
+
+	func _shot_specs(args: PackedStringArray) -> PackedStringArray:
+		var shots := PackedStringArray()
+		for arg in args.slice(2):
+			if arg.begins_with("guide:"):
+				var parts := arg.split(":", true, 2)
+				shots.append_array(_guide_shots(parts[2] if parts.size() > 2 else Guide.path_for(args[0]), int(parts[1])))
+			elif arg != "sheet":
+				shots.append(arg)
+		return shots
+
+	## spread evenly over the recorded time, the player stands where the guide had it
+	func _guide_shots(path: String, count: int) -> PackedStringArray:
+		var shots := PackedStringArray()
+		var guide := load(path) as Guide if ResourceLoader.exists(path) else null
+		if guide == null:
+			push_error("no guide at " + path)
+			get_tree().quit(1)
+			return shots
+		var points := PackedVector2Array()
+		for leg in guide.legs:
+			points.append_array(leg.run().positions)
+		for i in count:
+			var at := points[roundi(float(i) * (points.size() - 1) / maxi(count - 1, 1))]
+			shots.append("%d,%d@%d,%d" % [at.x, at.y, at.x, at.y])
+		return shots
+
+	func _save_sheet(path: String) -> void:
+		var columns := ceili(sqrt(_saved.size()))
+		var cell := Vector2i(SHEET_CELL_WIDTH, SHEET_CELL_WIDTH * _saved[0].get_height() / _saved[0].get_width())
+		var step := cell + Vector2i(SHEET_GAP, SHEET_GAP)
+		var sheet := Image.create(columns * step.x, ceili(float(_saved.size()) / columns) * step.y, false, Image.FORMAT_RGBA8)
+		sheet.fill(Color.GRAY)
+		for i in _saved.size():
+			_saved[i].convert(Image.FORMAT_RGBA8)
+			_saved[i].resize(cell.x, cell.y, Image.INTERPOLATE_LANCZOS)
+			sheet.blit_rect(_saved[i], Rect2i(Vector2i.ZERO, cell), Vector2i(i % columns, i / columns) * step)
+		sheet.save_png(path)
+		print("SHEET ", path, " ", sheet.get_size())
 
 	func _place_player(at: PackedStringArray) -> void:
 		var player := GameManager.get_player()
@@ -99,4 +150,5 @@ class Shooter extends Node:
 		RenderingServer.force_draw()
 		var image := get_viewport().get_texture().get_image()
 		image.save_png(path)
+		_saved.append(image)
 		print("SHOT ", path, " ", image.get_size(), " centre ", get_viewport().get_camera_2d().get_screen_center_position())

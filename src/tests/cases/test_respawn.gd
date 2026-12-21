@@ -27,7 +27,8 @@ func test_a_death_right_after_the_load_keeps_every_object() -> void:
 	await load_level(LEVEL)
 	GameManager.prepare_for_new_game()
 	GameManager.load_level(LEVEL)
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 	var level := get_tree().current_scene as LevelManager
 	var before := _paths()
 	check(not before.is_empty(), "the level has objects to restore")

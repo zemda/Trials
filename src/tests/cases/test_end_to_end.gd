@@ -29,10 +29,12 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 	await load_level(LevelCatalog.first())
 	GameManager.reset_best_times()
 	GameManager.go_to_main_menu()
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 	await physics_frames(30)
 	await _tap("ui_accept")
-	await SceneChanger.scene_loaded
+	if not await scene_loaded_within():
+		return
 	if not check(get_tree().current_scene.scene_file_path == LevelCatalog.first() and GameManager.session.is_ranked(), "New Game starts a ranked run on the first level"):
 		return
 	await physics_frames(30)

@@ -58,8 +58,10 @@ Godot 4.8. The project is in `src/`.
 ```
 tools/godot.sh --headless --import   # first run only
 TRIALS_WINDOW=1 tools/godot.sh       # run the game, offline
+tools/test.sh --filter=rope  # cases with rope in their name
+TRIALS_SKIP_E2E=1 tools/test.sh --jobs=8   # everything but the full playthrough
 tools/test.sh                # whole test suite
-tools/test.sh --changed      # only tests affected by your changes
+tools/shot.sh 4 guide        # contact sheet of a level
 ```
 
 `tools/godot.sh` runs offline with a throwaway profile, so it never touches the live leaderboard.
