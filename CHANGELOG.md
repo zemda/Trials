@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/zemda/Trials/compare/v1.1.0...v1.2.0) (2026-12-21)
+
+
+### Features
+
+* unlock the next level after a single level run ([ab62016](https://github.com/zemda/Trials/commit/ab62016c10c2fa0b700a8cfc9c4d9640f0bf7c25))
+
+
+### Bug Fixes
+
+* default level depth to full on every platform ([a9d1953](https://github.com/zemda/Trials/commit/a9d1953cf1cc49bab169bbf591b740cbbca142de))
+* draw block skins at simple depth ([13e735d](https://github.com/zemda/Trials/commit/13e735d1703c614b6092b15bb4b35d8a924ac753))
+
 ## [1.1.0](https://github.com/zemda/Trials/compare/v1.0.0...v1.1.0) (2026-12-21)
 
 
