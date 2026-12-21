@@ -3,6 +3,7 @@ extends Area2D
 
 signal lit_changed(lit: bool)
 
+const KIT_KEY: StringName = &"lantern"
 const BODY: Texture2D = preload("res://assets/sprites/world/lantern/lantern.svg")
 const FLAME_MAX := Vector2(0.85, 0.8)
 const FLAME_MIN := Vector2(0.4, 0.3)
@@ -45,7 +46,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	_total = maxi(1, roundi(burn_time * Engine.physics_ticks_per_second))
-	_body.texture = MapKit.texture_for(self, MapKit.LANTERN, BODY)
+	_body.texture = MapKit.texture_for(self, KIT_KEY, BODY)
 	_light.color = light_color
 	_light.texture = LightDisc.texture()
 	_light.texture_scale = LightDisc.scale_for(radius * GLOW_REACH)

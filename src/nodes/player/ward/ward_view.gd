@@ -1,13 +1,14 @@
 class_name WardView
 extends Sprite2D
 
+const KIT_KEY: StringName = &"ward_ring"
 const FLASH := Color(1.8, 2.0, 2.0)
 
 var _tween: Tween
 
 
 func _ready() -> void:
-	texture = MapKit.texture_for(self, MapKit.WARD_RING, texture)
+	texture = MapKit.texture_for(self, KIT_KEY, texture)
 	visible = false
 
 

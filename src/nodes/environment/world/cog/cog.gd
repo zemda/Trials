@@ -1,6 +1,7 @@
 class_name Cog
 extends Node2D
 
+const KIT_KEY: StringName = &"cog_axle"
 const WHEEL: PackedScene = preload("res://nodes/environment/world/cog/cog_wheel.tscn")
 const PLATFORM: PackedScene = preload("res://nodes/environment/world/cog/cog_platform.tscn")
 const CHAIN_MOUNT := preload("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn")
@@ -36,7 +37,7 @@ func _ready() -> void:
 			_parts.append(platform)
 			add_child(platform)
 		var axle := Sprite2D.new()
-		axle.texture = MapKit.texture_for(self, MapKit.COG_AXLE, AXLE)
+		axle.texture = MapKit.texture_for(self, KIT_KEY, AXLE)
 		axle.z_index = 2
 		add_child(axle)
 	else:

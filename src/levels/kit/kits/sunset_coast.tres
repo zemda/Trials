@@ -2,65 +2,10 @@
 
 [ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
 [ext_resource type="Resource" path="res://assets/sprites/kits/sunset_coast/block_skin.tres" id="skin_res"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/chain_link.svg" id="4_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_mount.svg" id="5_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/teleport_frame.svg" id="6_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/checkpoint.svg" id="7_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/checkpoint_glow.svg" id="8_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_rail.svg" id="9_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_cap.svg" id="10_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/crate.svg" id="11_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/rail_body.svg" id="12_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/rail_wheel.svg" id="13_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_rail_fragile.svg" id="14_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/hook_cap_fragile.svg" id="15_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/spring_base.svg" id="16_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/spring_coil.svg" id="17_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/spring_pad.svg" id="18_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/crusher_shell.svg" id="20_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/rail_cap.svg" id="21_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/gate_tile.svg" id="22_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/bridge_tile.svg" id="23_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/gate_housing.svg" id="24_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/plate_housing.svg" id="25_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/chain_anchor.svg" id="anchor_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/exit_portal.svg" id="exit_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/exit_surface.svg" id="exit_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/teleport_surface.svg" id="tp_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/ability_shrine.svg" id="shrine_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/sunset_coast/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
-textures = Dictionary[StringName, Texture2D]({
-&"exit_portal": ExtResource("exit_t"),
-&"exit_surface": ExtResource("exit_s"),
-&"teleport_surface": ExtResource("tp_s"),
-&"ability_shrine": ExtResource("shrine_t"),
-&"chain_anchor": ExtResource("anchor_t"),
-&"chain_link": ExtResource("4_t"),
-&"hook_mount": ExtResource("5_t"),
-&"teleport_frame": ExtResource("6_t"),
-&"checkpoint": ExtResource("7_t"),
-&"checkpoint_glow": ExtResource("8_t"),
-&"hook_rail": ExtResource("9_t"),
-&"hook_cap": ExtResource("10_t"),
-&"seesaw_plank": ExtResource("plank_t"),
-&"crate": ExtResource("11_t"),
-&"rail_body": ExtResource("12_t"),
-&"rail_wheel": ExtResource("13_t"),
-&"hook_rail_fragile": ExtResource("14_t"),
-&"hook_cap_fragile": ExtResource("15_t"),
-&"spring_base": ExtResource("16_t"),
-&"spring_coil": ExtResource("17_t"),
-&"spring_pad": ExtResource("18_t"),
-&"crusher_shell": ExtResource("20_t"),
-&"rail_cap": ExtResource("21_t"),
-&"gate_tile": ExtResource("22_t"),
-&"bridge_tile": ExtResource("23_t"),
-&"gate_housing": ExtResource("24_t"),
-&"plate_housing": ExtResource("25_t")
-})
+folder = "res://assets/sprites/kits/sunset_coast"
 plate_tint = Color(0.09, 0.05, 0.05, 1)
 exit_color = Color(0.941, 0.478, 0.282, 1)
 teleport_color = Color(0.275, 0.784, 0.753, 1)

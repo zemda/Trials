@@ -2,65 +2,10 @@
 
 [ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
 [ext_resource type="Resource" path="res://assets/sprites/kits/crystal_grotto/block_skin.tres" id="skin_res"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/chain_link.svg" id="2_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/hook_mount.svg" id="3_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/teleport_frame.svg" id="4_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/checkpoint.svg" id="5_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/checkpoint_glow.svg" id="6_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/hook_rail.svg" id="7_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/hook_cap.svg" id="8_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/crate.svg" id="9_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/rail_body.svg" id="10_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/rail_wheel.svg" id="11_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/hook_rail_fragile.svg" id="12_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/hook_cap_fragile.svg" id="13_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/spring_base.svg" id="14_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/spring_coil.svg" id="15_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/spring_pad.svg" id="16_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/crusher_shell.svg" id="18_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/rail_cap.svg" id="19_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/gate_tile.svg" id="20_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/bridge_tile.svg" id="21_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/gate_housing.svg" id="22_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/plate_housing.svg" id="23_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/chain_anchor.svg" id="anchor_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/exit_portal.svg" id="exit_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/exit_surface.svg" id="exit_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/teleport_surface.svg" id="tp_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/ability_shrine.svg" id="shrine_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/crystal_grotto/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
-textures = Dictionary[StringName, Texture2D]({
-&"exit_portal": ExtResource("exit_t"),
-&"exit_surface": ExtResource("exit_s"),
-&"teleport_surface": ExtResource("tp_s"),
-&"ability_shrine": ExtResource("shrine_t"),
-&"chain_anchor": ExtResource("anchor_t"),
-&"chain_link": ExtResource("2_t"),
-&"hook_mount": ExtResource("3_t"),
-&"teleport_frame": ExtResource("4_t"),
-&"checkpoint": ExtResource("5_t"),
-&"checkpoint_glow": ExtResource("6_t"),
-&"hook_rail": ExtResource("7_t"),
-&"hook_cap": ExtResource("8_t"),
-&"seesaw_plank": ExtResource("plank_t"),
-&"crate": ExtResource("9_t"),
-&"rail_body": ExtResource("10_t"),
-&"rail_wheel": ExtResource("11_t"),
-&"hook_rail_fragile": ExtResource("12_t"),
-&"hook_cap_fragile": ExtResource("13_t"),
-&"spring_base": ExtResource("14_t"),
-&"spring_coil": ExtResource("15_t"),
-&"spring_pad": ExtResource("16_t"),
-&"crusher_shell": ExtResource("18_t"),
-&"rail_cap": ExtResource("19_t"),
-&"gate_tile": ExtResource("20_t"),
-&"bridge_tile": ExtResource("21_t"),
-&"gate_housing": ExtResource("22_t"),
-&"plate_housing": ExtResource("23_t")
-})
+folder = "res://assets/sprites/kits/crystal_grotto"
 plate_tint = Color(0.05, 0.06, 0.12, 1)
 exit_color = Color(0.275, 0.831, 0.784, 1)
 teleport_color = Color(0.894, 0.392, 0.769, 1)

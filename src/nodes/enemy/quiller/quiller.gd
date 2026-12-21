@@ -1,6 +1,8 @@
 class_name Quiller
 extends Enemy
 
+const KIT_KEY: StringName = &"quiller"
+const SHIELD_KIT_KEY: StringName = &"quiller_shield"
 const FRAME_SIZE := Vector2i(12, 14)
 const MUZZLE := Vector2(0.0, -14.0)
 const IDLE_FRAMES := 2
@@ -28,7 +30,7 @@ func _ready() -> void:
 	stay_in_place = true
 	sprite.sprite_frames = _frames()
 	sprite.play(&"idle")
-	_shield.texture = MapKit.texture_for(self, MapKit.QUILLER_SHIELD, _shield.texture)
+	_shield.texture = MapKit.texture_for(self, SHIELD_KIT_KEY, _shield.texture)
 	_shield.visible = shielded
 
 
@@ -64,7 +66,7 @@ func fire_bolt() -> void:
 
 
 func _frames() -> SpriteFrames:
-	var sheet := MapKit.texture_for(self, MapKit.QUILLER, preload("res://assets/sprites/enemy/quiller/quiller.svg"))
+	var sheet := MapKit.texture_for(self, KIT_KEY, preload("res://assets/sprites/enemy/quiller/quiller.svg"))
 	var frames := SpriteFrames.new()
 	frames.remove_animation(&"default")
 	frames.add_animation(&"idle")

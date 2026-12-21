@@ -3,25 +3,14 @@ extends Resource
 
 const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 
-const LANTERN: StringName = &"lantern"
-const LUMEN: StringName = &"lumen"
-const VENT: StringName = &"vent"
-const WELL: StringName = &"well"
-const QUILLER: StringName = &"quiller"
-const QUILLER_SHIELD: StringName = &"quiller_shield"
-const BOLT: StringName = &"bolt"
-const RECALL_MARK: StringName = &"recall_mark"
-const MOTH: StringName = &"moth"
-const WARD_RING: StringName = &"ward_ring"
-const SHADE_MARK: StringName = &"shade_mark"
-const VEIL: StringName = &"veil"
-const COG_HUB: StringName = &"cog_hub"
-const COG_TOOTH: StringName = &"cog_tooth"
-const COG_PLATFORM: StringName = &"cog_platform"
-const COG_AXLE: StringName = &"cog_axle"
-
-## replacements for the classic art, keys missing here keep the classic look
-@export var textures: Dictionary[StringName, Texture2D] = {}
+## every picture in it replaces the classic art of the same name
+@export_dir var folder: String:
+	set(value):
+		folder = value
+		textures.clear()
+		for file in ResourceLoader.list_directory(value):
+			if file.ends_with(".svg"):
+				textures[StringName(file.get_basename())] = load(value.path_join(file))
 ## what the back plates of static objects are multiplied with
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)
 ## glow, rim and ring of the level exit
@@ -33,6 +22,8 @@ const COG_AXLE: StringName = &"cog_axle"
 @export var checkpoint_lit := Color(1.0, 0.8, 0.45, 1.0)
 ## how the solid blocks of the map are drawn, the depth theme's own skin when empty
 @export var block_skin: TileSkin
+
+var textures: Dictionary[StringName, Texture2D] = {}
 
 var _fill_material: ShaderMaterial
 

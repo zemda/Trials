@@ -2,6 +2,7 @@ class_name Shade
 extends Node2D
 ## a pale copy of the player that moves where a mirror through this node would show them
 
+const KIT_KEY: StringName = &"shade_mark"
 const HAZARD_LAYER := 4
 const TILE := 16.0
 const BODY := Vector2(14.0, 31.0)
@@ -39,7 +40,7 @@ func _ready() -> void:
 		_hurt.scale.y = -1.0
 		_view.mirror(Transform2D(0.0, Vector2(1.0, -1.0), 0.0, Vector2(0.0, 2.0 * axis_y())))
 	var mark := Sprite2D.new()
-	mark.texture = MapKit.texture_for(self, MapKit.SHADE_MARK, MARK)
+	mark.texture = MapKit.texture_for(self, KIT_KEY, MARK)
 	mark.position = Vector2(0.0, -16.0)
 	mark.z_index = -1
 	add_child(mark)

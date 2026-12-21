@@ -2,6 +2,7 @@ class_name RecallGhost
 extends Node2D
 ## the afterimage that trails the player and shows where recall will land
 
+const KIT_KEY: StringName = &"recall_mark"
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
 const MARK: Texture2D = preload("res://assets/sprites/player/abilities/recall_mark.svg")
 const TINT := Color(0.62, 0.55, 1.0, 0.5)
@@ -23,7 +24,7 @@ func _ready() -> void:
 	top_level = true
 	global_position = Vector2.ZERO
 	_trail = get_parent()
-	_mark.texture = MapKit.texture_for(self, MapKit.RECALL_MARK, MARK)
+	_mark.texture = MapKit.texture_for(self, KIT_KEY, MARK)
 	_mark.self_modulate = TINT
 	_mark.visible = false
 	add_child(_mark)

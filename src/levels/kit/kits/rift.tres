@@ -2,77 +2,10 @@
 
 [ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
 [ext_resource type="Resource" path="res://assets/sprites/kits/rift/block_skin.tres" id="skin_res"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/bolt.svg" id="t_bolt"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/bridge_tile.svg" id="t_bridge_tile"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/chain_anchor.svg" id="t_chain_anchor"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/chain_link.svg" id="t_chain_link"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/checkpoint.svg" id="t_checkpoint"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/checkpoint_glow.svg" id="t_checkpoint_glow"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/crate.svg" id="t_crate"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/crusher_shell.svg" id="t_crusher_shell"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/gate_housing.svg" id="t_gate_housing"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/gate_tile.svg" id="t_gate_tile"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/hook_cap.svg" id="t_hook_cap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/hook_cap_fragile.svg" id="t_hook_cap_fragile"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/hook_mount.svg" id="t_hook_mount"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/hook_rail.svg" id="t_hook_rail"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/hook_rail_fragile.svg" id="t_hook_rail_fragile"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/lantern.svg" id="t_lantern"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/lumen.svg" id="t_lumen"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/plate_housing.svg" id="t_plate_housing"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/rail_body.svg" id="t_rail_body"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/rail_cap.svg" id="t_rail_cap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/rail_wheel.svg" id="t_rail_wheel"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/recall_mark.svg" id="t_recall_mark"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/spring_base.svg" id="t_spring_base"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/spring_coil.svg" id="t_spring_coil"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/spring_pad.svg" id="t_spring_pad"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/teleport_frame.svg" id="t_teleport_frame"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/vent.svg" id="t_vent"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/well.svg" id="t_well"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/exit_portal.svg" id="exit_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/exit_surface.svg" id="exit_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/teleport_surface.svg" id="tp_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/ability_shrine.svg" id="shrine_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
-textures = Dictionary[StringName, Texture2D]({
-&"exit_portal": ExtResource("exit_t"),
-&"exit_surface": ExtResource("exit_s"),
-&"teleport_surface": ExtResource("tp_s"),
-&"ability_shrine": ExtResource("shrine_t"),
-&"bolt": ExtResource("t_bolt"),
-&"bridge_tile": ExtResource("t_bridge_tile"),
-&"chain_anchor": ExtResource("t_chain_anchor"),
-&"chain_link": ExtResource("t_chain_link"),
-&"checkpoint": ExtResource("t_checkpoint"),
-&"checkpoint_glow": ExtResource("t_checkpoint_glow"),
-&"seesaw_plank": ExtResource("plank_t"),
-&"crate": ExtResource("t_crate"),
-&"crusher_shell": ExtResource("t_crusher_shell"),
-&"gate_housing": ExtResource("t_gate_housing"),
-&"gate_tile": ExtResource("t_gate_tile"),
-&"hook_cap": ExtResource("t_hook_cap"),
-&"hook_cap_fragile": ExtResource("t_hook_cap_fragile"),
-&"hook_mount": ExtResource("t_hook_mount"),
-&"hook_rail": ExtResource("t_hook_rail"),
-&"hook_rail_fragile": ExtResource("t_hook_rail_fragile"),
-&"lantern": ExtResource("t_lantern"),
-&"lumen": ExtResource("t_lumen"),
-&"plate_housing": ExtResource("t_plate_housing"),
-&"rail_body": ExtResource("t_rail_body"),
-&"rail_cap": ExtResource("t_rail_cap"),
-&"rail_wheel": ExtResource("t_rail_wheel"),
-&"recall_mark": ExtResource("t_recall_mark"),
-&"spring_base": ExtResource("t_spring_base"),
-&"spring_coil": ExtResource("t_spring_coil"),
-&"spring_pad": ExtResource("t_spring_pad"),
-&"teleport_frame": ExtResource("t_teleport_frame"),
-&"vent": ExtResource("t_vent"),
-&"well": ExtResource("t_well")
-})
+folder = "res://assets/sprites/kits/rift"
 plate_tint = Color(0.05, 0.045, 0.08, 1)
 exit_color = Color(0.627, 0.502, 1.000, 1)
 teleport_color = Color(0.329, 0.894, 0.831, 1)

@@ -1,6 +1,7 @@
 class_name Bolt
 extends Projectile
 
+const KIT_KEY: StringName = &"bolt"
 const PEG_LENGTH := 16.0
 
 ## seconds a bolt stuck in a wall can be stood on
@@ -24,7 +25,7 @@ func is_stuck() -> bool:
 
 
 func _dress_head(head: Sprite2D) -> void:
-	head.texture = MapKit.texture_for(self, MapKit.BOLT, head.texture)
+	head.texture = MapKit.texture_for(self, KIT_KEY, head.texture)
 
 
 func _physics_process(delta: float) -> void:

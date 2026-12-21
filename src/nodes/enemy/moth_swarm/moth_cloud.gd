@@ -1,6 +1,7 @@
 class_name MothCloud
 extends MultiMeshInstance2D
 
+const KIT_KEY: StringName = &"moth"
 const MOTH: Texture2D = preload("res://assets/sprites/enemy/moth/moth.svg")
 const DENSITY_BIAS := 1.6
 
@@ -14,7 +15,7 @@ var _reach: PackedFloat32Array = []
 
 func setup(count: int, spread: float) -> void:
 	_spread = spread
-	texture = MapKit.texture_for(self, MapKit.MOTH, MOTH)
+	texture = MapKit.texture_for(self, KIT_KEY, MOTH)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	material = CanvasItemMaterial.new()
 	(material as CanvasItemMaterial).light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED

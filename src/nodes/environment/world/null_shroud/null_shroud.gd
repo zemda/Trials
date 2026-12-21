@@ -1,6 +1,7 @@
 class_name NullShroud
 extends Area2D
 
+const KIT_KEY: StringName = &"veil"
 const TILE := 16.0
 const VEIL: Texture2D = preload("res://assets/sprites/world/shade/veil.svg")
 const DRIFT_SPEED := 6.0
@@ -24,7 +25,7 @@ func _ready() -> void:
 	collision.shape = shape
 	add_child(collision)
 	_veil = Sprite2D.new()
-	_veil.texture = MapKit.texture_for(self, MapKit.VEIL, VEIL)
+	_veil.texture = MapKit.texture_for(self, KIT_KEY, VEIL)
 	_veil.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_veil.region_enabled = true
 	_veil.region_rect = Rect2(Vector2.ZERO, extent)
