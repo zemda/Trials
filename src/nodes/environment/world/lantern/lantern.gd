@@ -10,6 +10,9 @@ const GLOW_REACH := 1.1
 const FLAME_HEIGHT := 14.0
 const FLICKER_SPEED := 9.0
 const FLICKER_DEPTH := 0.06
+## pixels the halo round a lit flame reaches, it shows against the unlit backdrop
+const HALO_RADIUS := 60.0
+const HALO_ALPHA := 0.55
 
 ## seconds a touch or a hook hit keeps it burning
 @export_range(0.5, 30.0) var burn_time: float = 4.0
@@ -29,6 +32,7 @@ var _player: Player
 @onready var _body: Sprite2D = $Body
 @onready var _flame: Sprite2D = $Flame
 @onready var _light: PointLight2D = $Light
+@onready var _halo: Sprite2D = $Halo
 
 
 func _init() -> void:
@@ -45,6 +49,8 @@ func _ready() -> void:
 	_light.color = light_color
 	_light.texture = LightDisc.texture()
 	_light.texture_scale = LightDisc.scale_for(radius * GLOW_REACH)
+	_halo.texture = LightDisc.texture()
+	_halo.scale = Vector2.ONE * LightDisc.scale_for(HALO_RADIUS)
 	_player = GameManager.get_player()
 	_player.player_death.connect(extinguish)
 	body_entered.connect(_on_body_entered)
@@ -119,6 +125,7 @@ func _paint() -> void:
 	var fraction := float(_left) / _total
 	_flame.visible = is_lit()
 	_light.visible = is_lit()
+	_halo.visible = is_lit()
 	_flame_scale = FLAME_MIN.lerp(FLAME_MAX, fraction)
 	_energy = lerpf(0.45, 1.0, fraction)
 	_flicker()
@@ -128,3 +135,4 @@ func _flicker() -> void:
 	var wobble := 1.0 + sin(_clock * FLICKER_SPEED) * FLICKER_DEPTH
 	_flame.scale = _flame_scale * Vector2(1.0, wobble)
 	_light.energy = _energy * (2.0 - wobble)
+	_halo.modulate = Color(light_color, HALO_ALPHA * _light.energy)

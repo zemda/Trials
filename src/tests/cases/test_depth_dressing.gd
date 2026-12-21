@@ -119,6 +119,62 @@ func test_foreground_fades_over_hazards_and_hooks() -> void:
 	await _free(level)
 
 
+func test_ground_pieces_keep_off_hazard_cells_and_the_exit() -> void:
+	var level := Node2D.new()
+	var ground := TileMapLayer.new()
+	ground.tile_set = TileSet.new()
+	ground.tile_set.add_physics_layer()
+	ground.tile_set.tile_size = Vector2i(16, 16)
+	var source := TileSetAtlasSource.new()
+	source.texture = PlaceholderTexture2D.new()
+	source.texture_region_size = Vector2i(16, 16)
+	source.create_tile(Vector2i.ZERO)
+	ground.tile_set.add_source(source, 0)
+	for x in 60:
+		for y in range(10, 14):
+			ground.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+	level.add_child(ground)
+	var spike := StaticBody2D.new()
+	spike.collision_layer = PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
+	spike.position = Vector2(20.5, 9.8) * 16.0
+	var shape := CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	(shape.shape as RectangleShape2D).size = Vector2(10, 4)
+	spike.add_child(shape)
+	level.add_child(spike)
+	var exit := Area2D.new()
+	exit.add_to_group(ForegroundWatch.EXIT_GROUP)
+	exit.position = Vector2(45.5, 8.0) * 16.0
+	var ring := CollisionShape2D.new()
+	ring.shape = CircleShape2D.new()
+	(ring.shape as CircleShape2D).radius = 20.0
+	exit.add_child(ring)
+	level.add_child(exit)
+	var watch := ForegroundWatch.new()
+	watch.level = level
+	level.add_child(watch)
+	get_tree().root.add_child(level)
+	await physics_frames(2)
+	var context := DepthContext.new()
+	context.ground = ground
+	context.grid = SolidGrid.from_layer(ground, 4)
+	context.watch = watch
+	var rule := SurfaceRule.new()
+	rule.scene = preload("res://levels/depth/foreground/chapel_shards.tscn")
+	rule.side = SurfaceRule.Side.ON_GROUND
+	var layer := PropLayer.new()
+	layer.rules = [rule]
+	level.add_child(layer)
+	await layer.build(context)
+	var pieces := layer.find_children("*", "ForegroundFade", true, false)
+	var kept_clear: Array[Rect2] = [Rect2(320, 144, 16, 16), Rect2(704, 96, 48, 64)]
+	check(pieces.size() > 20, "the open ground still gets pieces (%d)" % pieces.size())
+	for piece: ForegroundFade in pieces:
+		var covered := piece.global_transform * piece.area
+		check(not kept_clear.any(func(cell: Rect2) -> bool: return cell.intersects(covered)), "piece at cell %d stays off the spike's cell and the exit" % int(piece.position.x / 16.0))
+	await _free(level)
+
+
 func test_wide_pieces_stay_inside_their_surface() -> void:
 	var ground := TileMapLayer.new()
 	ground.tile_set = TileSet.new()

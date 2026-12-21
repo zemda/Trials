@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/lantern.svg" id="2_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/flame.svg" id="3_flame"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_halo"]
+blend_mode = 1
+light_mode = 1
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_touch"]
 radius = 10.0
 
@@ -19,6 +23,11 @@ visible = false
 position = Vector2(0, -10)
 texture = ExtResource("3_flame")
 offset = Vector2(0, -6)
+
+[node name="Halo" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_halo")
+position = Vector2(0, -14)
 
 [node name="Light" type="PointLight2D" parent="."]
 visible = false
