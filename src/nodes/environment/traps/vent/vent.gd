@@ -24,6 +24,9 @@ const SLAM_REACH: float = 8.0
 ## upward acceleration inside the column, px/s2
 @export var lift: float = 3500.0
 
+## the grate's tint at full heat, above 1 it glows
+@export var heat_tint: Color = Color(2.6, 1.4, 0.7)
+
 ## upward speed it throws a player who slammed onto the grate while it hissed
 @export_range(200.0, 1600.0) var slam_launch: float = 1000.0
 
@@ -129,6 +132,10 @@ func _step() -> void:
 	_surge_left = maxi(_surge_left - 1, 0)
 
 
+func _heat() -> float:
+	return (_state() as VentState).heat()
+
+
 func _launch_slammer() -> void:
 	_primed = false
 	var offset := _player.global_position - global_position
@@ -142,6 +149,7 @@ func _apply_pose() -> void:
 	if art == null:
 		return
 	art.position = Vector2.ZERO
+	art.modulate = Color.WHITE.lerp(heat_tint, _heat())
 	_state().pose()
 	_hiss.emitting = state == Stage.WARN
 	_plume.emitting = state == Stage.ERUPT
@@ -149,9 +157,14 @@ func _apply_pose() -> void:
 
 
 func _draw() -> void:
-	if fsm == null or fsm.current_state == null or state not in [Stage.ERUPT, Stage.COOL]:
+	if fsm == null or fsm.current_state == null:
 		return
 	var half := width * TILE * 0.5
+	if state == Stage.WARN:
+		var haze := Color(heat_tint.r * 0.4, heat_tint.g * 0.4, heat_tint.b * 0.4, 0.3 * _heat())
+		draw_rect(Rect2(-half, -LIP - TILE, width * TILE, TILE), haze)
+	if state not in [Stage.ERUPT, Stage.COOL]:
+		return
 	var fade := 1.0 if state == Stage.ERUPT else 0.4
 	var top := -LIP - height * TILE
 	var scald := -LIP - scald_tiles * TILE
