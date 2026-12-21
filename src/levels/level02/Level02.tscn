@@ -91,6 +91,7 @@ tile_map = NodePath("../Map/base")
 [node name="LevelDoneArea" parent="." instance=ExtResource("13_uui35")]
 position = Vector2(4506, -2163)
 scale_factor = 0.3
+ground = 35.0
 normal_color = Color(0.507915, 0.0019002, 0.735797, 1)
 
 [node name="Map" type="Node" parent="."]

@@ -15,7 +15,7 @@ const KITTED := {
 	"res://levels/level12/Level12.tscn": "summit",
 }
 const FULL_KITS: Array[String] = ["cinderdeep", "pale_chapel", "ossuary", "belfry"]
-const KIT_KEYS: Array[StringName] = [&"chain_anchor", &"chain_link", &"hook_mount", &"teleport_frame", &"checkpoint", &"checkpoint_glow", &"hook_rail", &"hook_cap", &"crate", &"rail_body", &"rail_wheel", &"hook_rail_fragile", &"hook_cap_fragile", &"spring_base", &"spring_coil", &"spring_pad", &"crusher_shell", &"rail_cap", &"gate_tile", &"bridge_tile", &"gate_housing", &"plate_housing", MapKit.LANTERN, MapKit.LUMEN, MapKit.VENT, MapKit.WELL, MapKit.BOLT, MapKit.RECALL_MARK]
+const KIT_KEYS: Array[StringName] = [&"chain_anchor", &"chain_link", &"hook_mount", &"teleport_frame", &"exit_portal", &"checkpoint", &"checkpoint_glow", &"hook_rail", &"hook_cap", &"crate", &"rail_body", &"rail_wheel", &"hook_rail_fragile", &"hook_cap_fragile", &"spring_base", &"spring_coil", &"spring_pad", &"crusher_shell", &"rail_cap", &"gate_tile", &"bridge_tile", &"gate_housing", &"plate_housing", MapKit.LANTERN, MapKit.LUMEN, MapKit.VENT, MapKit.WELL, MapKit.BOLT, MapKit.RECALL_MARK]
 const OBJECTS := "res://levels/level11/Level11.tscn"
 
 

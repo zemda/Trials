@@ -12,6 +12,7 @@ var kill_y := 0.0
 var spawn := Vector2.ZERO
 var checkpoints: Array[Dictionary] = []
 var exits: Array[Vector2] = []
+var exit_art: Array[Rect2] = []
 var hook_points: Array[Dictionary] = []
 var teleports: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
@@ -109,6 +110,8 @@ func _add_placed(node: Node2D, xform: Transform2D) -> bool:
 		checkpoints.append({"name": node.name, "origin": at, "base": at + (node as Checkpoint).pole_base_offset()})
 	elif node.scene_file_path == EXIT_SCENE:
 		exits.append(at)
+		if (node as LevelDoneArea).framed:
+			exit_art.append(xform * (node as LevelDoneArea).art_rect())
 	elif node.scene_file_path == TELEPORT_SCENE:
 		teleports.append({"name": node.name, "at": at,
 				"happy": xform * (node.get_node("HappyPath") as Node2D).position,

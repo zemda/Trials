@@ -30,10 +30,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/well.svg" id="t25"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/bolt.svg" id="t26"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/recall_mark.svg" id="t27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/exit_portal.svg" id="exit_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
+&"exit_portal": ExtResource("exit_t"),
 &"chain_anchor": ExtResource("t0"),
 &"chain_link": ExtResource("t1"),
 &"hook_mount": ExtResource("t2"),

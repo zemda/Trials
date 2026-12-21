@@ -5,9 +5,13 @@ const GLOW := preload("res://assets/shaders/background_glow.gdshader")
 
 
 static func square(rect_name: String, size: float, color: Color, layer: int, shader: Shader, params: Dictionary) -> ColorRect:
+	return panel(rect_name, Vector2(size, size), color, layer, shader, params)
+
+
+static func panel(rect_name: String, size: Vector2, color: Color, layer: int, shader: Shader, params: Dictionary) -> ColorRect:
 	var rect := ColorRect.new()
 	rect.name = rect_name
-	rect.size = Vector2(size, size)
+	rect.size = size
 	rect.position = -rect.size / 2.0
 	rect.color = color
 	rect.z_index = layer

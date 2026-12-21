@@ -24,10 +24,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/gate_housing.svg" id="24_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/plate_housing.svg" id="25_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/chain_anchor.svg" id="anchor_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/sky_dusk/exit_portal.svg" id="exit_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
+&"exit_portal": ExtResource("exit_t"),
 &"chain_anchor": ExtResource("anchor_t"),
 &"chain_link": ExtResource("4_t"),
 &"hook_mount": ExtResource("5_t"),

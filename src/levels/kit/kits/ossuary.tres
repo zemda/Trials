@@ -39,10 +39,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_tooth.svg" id="36_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_platform.svg" id="37_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_axle.svg" id="38_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/exit_portal.svg" id="exit_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
+&"exit_portal": ExtResource("exit_t"),
 &"bolt": ExtResource("31_t"),
 &"bridge_tile": ExtResource("21_t"),
 &"chain_anchor": ExtResource("2_t"),

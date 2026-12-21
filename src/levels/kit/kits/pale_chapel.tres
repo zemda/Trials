@@ -30,10 +30,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/well.svg" id="t25"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/bolt.svg" id="t26"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/recall_mark.svg" id="t27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/pale_chapel/exit_portal.svg" id="exit_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
+&"exit_portal": ExtResource("exit_t"),
 &"chain_anchor": ExtResource("t0"),
 &"chain_link": ExtResource("t1"),
 &"hook_mount": ExtResource("t2"),

@@ -51,6 +51,7 @@ debug_draw_path = false
 [node name="LevelDoneArea" parent="." instance=ExtResource("6_n2dkn")]
 position = Vector2(3655, -1446)
 scale_factor = 0.3
+framed = false
 normal_color = Color(0.507915, 0.0019002, 0.735797, 1)
 
 [node name="Map" type="Node" parent="."]

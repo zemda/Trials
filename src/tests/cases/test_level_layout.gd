@@ -57,6 +57,17 @@ func test_spawn_exits_hooks_teleports_and_enemies_are_in_the_open_inside_the_lev
 			check(layout.bounds.has_point(body.get_center()), "%s: %s %s is inside the level bounds" % [level, enemy.name, _at(body.get_center())])
 
 
+func test_exit_art_stands_in_the_open() -> void:
+	for layout in _layouts():
+		for rect in layout.exit_art:
+			check(not layout.overlaps_solid(rect), "%s: the exit art %s is inside a tile" % [layout.level_name(), rect])
+			var held := 0
+			for i in 9:
+				if layout.is_solid(Vector2(rect.position.x + rect.size.x * (i + 0.5) / 9.0, rect.end.y)):
+					held += 1
+			check(held >= 6, "%s: the exit art %s stands on %d of 9 floor samples" % [layout.level_name(), rect, held])
+
+
 func test_every_teleport_outcome_lands_on_standable_ground() -> void:
 	for layout in _layouts():
 		for teleport in layout.teleports:

@@ -179,6 +179,7 @@ position = Vector2(2360, -947)
 
 [node name="LevelDoneArea" parent="." instance=ExtResource("13_fiyq6")]
 position = Vector2(2536, -1200)
+ground = 32.0
 
 [node name="Springs" type="Node" parent="."]
 
