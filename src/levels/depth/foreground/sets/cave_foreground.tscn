@@ -36,7 +36,7 @@ salt = 13
 outdoors = false
 side = 1
 clearance = 6
-min_thickness = 2
+min_thickness = 5
 half_span = 5
 
 [sub_resource type="Resource" id="Pillars"]
@@ -47,7 +47,7 @@ salt = 16
 outdoors = false
 side = 1
 clearance = 15
-min_thickness = 3
+min_thickness = 5
 half_span = 2
 
 [node name="CaveForeground" type="Node2D"]

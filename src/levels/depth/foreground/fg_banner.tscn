@@ -6,6 +6,7 @@
 [node name="RampartBanner" type="Node2D"]
 script = ExtResource("1_f")
 area = Rect2(-32, 0, 64, 100)
+clears_ground = false
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_t")

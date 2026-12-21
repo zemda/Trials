@@ -25,8 +25,10 @@ extends Resource
 @export var step_height_run := 4.0
 ## How far from its stance place a foot may come down on landing (px).
 @export var land_spread := 7.5
-## How far below the hip the ground is searched for a foothold (px).
-@export var probe_depth := 16.0
+## Deepest a foot gets below its hip, the leg at its rest length (px).
+@export var drop := 8.0
+## How far below its hip a foot with no ground in reach hangs (px).
+@export var hang := 6.5
 
 
 func speed_ratio(speed: float) -> float:

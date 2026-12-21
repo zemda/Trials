@@ -13,7 +13,8 @@ step_reach = 6.0
 settle_tolerance = 2.1
 step_height_walk = 1.5
 step_height_run = 3.0
-probe_depth = 14.0
+drop = 8.0
+hang = 6.5
 land_spread = 2.1
 
 [resource]

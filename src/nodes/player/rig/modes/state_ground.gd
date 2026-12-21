@@ -39,10 +39,7 @@ func pose(intent: RigIntent, input: MotionInput, body: RigBody, _delta: float) -
 	var swing: ArmSwing = host.arm_swing
 	for i in 2:
 		var side := 1.0 if i == 0 else -1.0
-		var shape := swing.shape(stepper.step_offset(1) * side, ratio) if intent.turned else swing.rest()
-		var forward := intent.facing if intent.turned else side * intent.facing
-		intent.arm_shapes[i] = shape
-		intent.hands[i] = body.shoulders[i] + Vector2(shape[1].x * forward, shape[1].y) * RigBody.PIXEL
+		place_arm(intent, body, i, swing.shape(stepper.step_offset(1) * side, ratio) if intent.turned else swing.rest())
 	intent.hand_follow = lerpf(16.0, 34.0, ratio)
 	intent.hand_bounce = 0.65
 

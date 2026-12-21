@@ -144,6 +144,18 @@ func _apply(event: Array) -> void:
 			_aim_target = event[2]
 		"shoot":
 			_shoot(event[2])
+		"key":
+			_tap_key(event[2])
+
+
+func _tap_key(keycode: Key) -> void:
+	var key := InputEventKey.new()
+	key.physical_keycode = keycode
+	key.pressed = true
+	Input.parse_input_event(key)
+	var up := key.duplicate() as InputEventKey
+	up.pressed = false
+	Input.parse_input_event(up)
 
 
 ## Like a click: the hook's own states see the button already held and the shot goes out after them.

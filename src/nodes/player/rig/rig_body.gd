@@ -19,6 +19,9 @@ const MAX_RISE := PIXEL
 const HEAD_LAG := 0.001
 const HEAD_LAG_MAX := PIXEL
 const GROUND_SEARCH := 64.0
+const SLOPE_FLAT := 0.999
+## half the player's width, how far out the corner it rests on a slope with is
+const HALF_WIDTH := 7.0
 const BLINK_EVERY := 211
 const BLINK_TICKS := 6
 
@@ -37,6 +40,8 @@ var _shift := RigSpringVector.new(10.0, 0.9)
 var _bob := RigSpring.new(8.0, 0.65)
 var _squash := RigSpring.new(6.0, 0.35)
 var _lean := RigSpring.new(5.0, 0.6)
+## on a slope the body rests on its uphill corner, the figure sinks onto the ground under its middle
+var _slope := RigSpring.new(15.0, 1.0)
 var _head := RigSpringVector.new(7.0, 0.45)
 var _eyes := RigSpringVector.new(8.0, 0.8)
 var _grid := Vector2.ZERO
@@ -55,7 +60,7 @@ func reset(at: Vector2, facing_now: float) -> void:
 	facing = facing_now
 	_last_root = at
 	_grid = at + FLOOR
-	for spring in [_bob, _squash, _lean]:
+	for spring in [_bob, _squash, _lean, _slope]:
 		spring.snap(0.0)
 	_shift.snap(Vector2.ZERO)
 	_head.snap(Vector2.ZERO)
@@ -86,7 +91,8 @@ func step(intent: RigIntent, input: MotionInput, delta: float) -> void:
 	_squash.step(0.0, delta)
 	_lean.step(intent.lean, delta)
 	_head.step((-input.acceleration * HEAD_LAG).limit_length(HEAD_LAG_MAX), delta)
-	_ground()
+	var slope := _ground()
+	_slope.step(slope if intent.feet == RigIntent.Feet.GROUND else 0.0, delta)
 	_place()
 	legs.update(intent, hips, input.velocity, _ground_y(), delta)
 	arms.update(intent, shoulders, carried, delta)
@@ -98,15 +104,27 @@ func at_cell(cell: Vector2) -> Vector2:
 	return _grid + Vector2((cell.x + 0.5) * facing, cell.y + 0.5) * PIXEL
 
 
+## Where foot i stands from its hip in facing space, on the floor under a figure at rest.
+func standing_foot(i: int) -> Vector2:
+	return Vector2(style.gait.stance[i], -(HIP_CELLS[i].y + 0.5) * PIXEL)
+
+
 ## How far the ground lies below hip i, as of the last tick.
 func drop_below(i: int) -> float:
 	return _ground_y() - hips[i].y
 
 
-func _ground() -> void:
-	var from := (hips[0] + hips[1]) * 0.5 if hips[0] != Vector2.ZERO else _grid
+## Finds the ground under the body, returns how far a slope there lies below the floor the body stands on.
+func _ground() -> float:
+	var mid := (hips[0] + hips[1]) * 0.5 if hips[0] != Vector2.ZERO else _grid
+	var from := Vector2(mid.x, minf(mid.y, at_cell(HIP_CELLS[0]).y))
 	var hit := _probe.cast(from, from + Vector2(0.0, GROUND_SEARCH))
-	ground_distance = hit.point.y - from.y if hit != null else INF
+	ground_distance = hit.point.y - mid.y if hit != null else INF
+	if hit == null or hit.normal.y < -SLOPE_FLAT or hit.normal.y > -0.5:
+		return 0.0
+	var gap := hit.point.y - _grid.y
+	var resting := HALF_WIDTH * absf(hit.normal.x / hit.normal.y) + PIXEL
+	return gap if gap > 0.0 and gap <= resting else 0.0
 
 
 func _ground_y() -> float:
@@ -114,7 +132,7 @@ func _ground_y() -> float:
 
 
 func _place() -> void:
-	var drop := clampf(_bob.value, -MAX_RISE, MAX_DROP)
+	var drop := clampf(_bob.value, -MAX_RISE, MAX_DROP) + _slope.value
 	var body := Vector2(_lean.value * 0.35 * facing, drop)
 	var head := Vector2(_lean.value * facing, drop + clampf(_squash.value, 0.0, PIXEL)) + _head.value
 	pose.points[RigPose.GRID] = _grid

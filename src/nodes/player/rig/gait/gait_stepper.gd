@@ -3,7 +3,7 @@ extends RefCounted
 ## Plants feet on the ground under moving hips. A cycle counts the distance travelled: each foot stays planted for the
 ## first share of its cycle and swings in an arc to a spot ahead of its hip for the rest, the two feet half a cycle
 ## apart. The share shrinks with speed, so a run has both feet off the ground between steps. Standing still, the feet
-## only settle back under the hips. A foot over a drop searches back for the edge.
+## only settle back under the hips. A foot over a drop searches back for the edge, with no ground in reach it hangs.
 
 
 const EDGE_SEARCH := 3
@@ -148,7 +148,9 @@ func _cycle(i: int, hip: Vector2, velocity: Vector2, heading: float) -> void:
 			_lift(foot, hip, velocity, heading, at)
 		return
 	if foot.planted and foot.position.distance_to(hip) > settings.reach:
-		var hold := _foothold(_stance_x(hip, heading, at), hip)
+		var then := hip + velocity.slide(foot.normal) * settings.settle_time
+		var later := minf(at + absf(velocity.x) * settings.settle_time / _stride, _share)
+		var hold := _foothold(_stance_x(then, heading, later), then)
 		if hold != null:
 			_start(foot, hip, hold, settings.settle_time, _height, true)
 	elif not foot.planted and not foot.swinging:
@@ -167,7 +169,7 @@ func _half_step() -> float:
 
 
 func _lift(foot: Foot, hip: Vector2, velocity: Vector2, heading: float, at: float) -> void:
-	var hold := _landing(hip, velocity, heading, at)
+	var hold := _landing(hip, velocity.slide(foot.normal), heading, at)
 	if hold == null:
 		_dangle(foot, hip)
 		return
@@ -175,10 +177,11 @@ func _lift(foot: Foot, hip: Vector2, velocity: Vector2, heading: float, at: floa
 	foot.lifted_at = (at - _share) / (1.0 - _share)
 
 
-## The foothold a half step ahead of where the hip will be when the swing that is at this point of the cycle ends.
+## The foothold a half step ahead of where the hip will be when the swing that is at this point of the cycle ends,
+## velocity running along the ground the foot left.
 func _landing(hip: Vector2, velocity: Vector2, heading: float, at: float) -> TerrainProbe.Contact:
 	var left := (1.0 - at) * _stride / maxf(absf(velocity.x), 1.0)
-	var then := hip + Vector2(velocity.x * left, 0.0)
+	var then := hip + velocity * left
 	return _foothold(then.x + heading * _half_step(), then)
 
 
@@ -202,7 +205,7 @@ func _advance(i: int, foot: Foot, hip: Vector2, velocity: Vector2, heading: floa
 	foot.time += delta
 	var t := _swing_progress(i, foot)
 	if not foot.timed and t < AIM_UNTIL:
-		var hold := _landing(hip, velocity, heading, cycle_of(i))
+		var hold := _landing(hip, velocity.slide(foot.normal), heading, cycle_of(i))
 		if hold != null:
 			foot.target = hold
 	var to := foot.target.follow()
@@ -223,7 +226,7 @@ func _settle(hips: PackedVector2Array, facing: float) -> void:
 	var worst_error := settings.settle_tolerance
 	for i in feet.size():
 		var error := absf(feet[i].position.x - home(i, hips[i], facing).x)
-		if error > worst_error or not feet[i].planted:
+		if error > worst_error or not feet[i].planted or not _reaches(feet[i].position, hips[i]):
 			worst = i
 			worst_error = error
 	if worst < 0:
@@ -231,6 +234,8 @@ func _settle(hips: PackedVector2Array, facing: float) -> void:
 	var hold := _foothold(home(worst, hips[worst], facing).x, hips[worst])
 	if hold != null:
 		_start(feet[worst], hips[worst], hold, settings.settle_time, settings.step_height_walk, true)
+	elif feet[worst].planted:
+		_dangle(feet[worst], hips[worst])
 
 
 func _start(foot: Foot, hip: Vector2, hold: TerrainProbe.Contact, duration: float, height: float, timed: bool) -> void:
@@ -257,8 +262,12 @@ func _dangle(foot: Foot, hip: Vector2) -> void:
 	foot.planted = false
 	foot.swinging = false
 	foot.contact = null
-	foot.position = hip + Vector2(0.0, settings.leg_length() * 0.9)
+	foot.position = hip + Vector2(0.0, settings.hang)
 	foot.normal = Vector2.UP
+
+
+func _reaches(foot: Vector2, hip: Vector2) -> bool:
+	return foot.y - hip.y <= settings.drop and foot.distance_to(hip) <= settings.leg_length()
 
 
 ## The ground under x, or the edge nearest to it on the hip's side when x is over a drop.
@@ -268,8 +277,8 @@ func _foothold(x: float, hip: Vector2) -> TerrainProbe.Contact:
 		var at := x + toward * EDGE_STEP * n
 		if n > 0 and (at - hip.x) * toward > 0.0:
 			at = hip.x
-		var hit := probe.cast(Vector2(at, hip.y - 6.0), Vector2(at, hip.y + settings.probe_depth))
-		if hit != null and hit.normal.y < -0.5 and hit.point.distance_to(hip) <= settings.leg_length():
+		var hit := probe.cast(Vector2(at, hip.y - 6.0), Vector2(at, hip.y + settings.drop))
+		if hit != null and hit.normal.y < -0.5 and _reaches(hit.point, hip):
 			return hit
 		if at == hip.x:
 			break

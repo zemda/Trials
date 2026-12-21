@@ -45,8 +45,9 @@ func read(into: MotionInput, delta: float) -> void:
 	_last = at
 	_last_velocity = velocity
 	_fresh = false
-	into.on_floor = _player.is_on_floor()
-	into.wall = -signf(_player.get_wall_normal().x) if _player.is_on_wall_only() else 0.0
+	into.flying = not _player.is_physics_processing()
+	into.on_floor = _player.is_on_floor() and not into.flying
+	into.wall = -signf(_player.get_wall_normal().x) if _player.is_on_wall_only() and not into.flying else 0.0
 	into.steer = Input.get_axis("move_left", "move_right")
 	into.aim = aim.call()
 	into.dead = _died

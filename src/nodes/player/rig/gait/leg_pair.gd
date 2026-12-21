@@ -1,7 +1,8 @@
 class_name LegPair
 extends RefCounted
 ## Two straight legs: feet planted by the gait stepper on the ground, sprung towards the mode's targets in the air.
-## A foot never gets further from its hip than the gait's reach and never sinks below the ground.
+## A foot never gets further from its hip than the gait's reach, never lower under it than the leg's rest length and
+## never sinks below the ground.
 
 
 var stepper: GaitStepper
@@ -39,7 +40,7 @@ func update(intent: RigIntent, hips: PackedVector2Array, velocity: Vector2, grou
 			grounded = true
 		stepper.step(hips, velocity, intent.facing, delta)
 		for i in 2:
-			feet[i] = stepper.feet[i].position
+			feet[i] = _within_leg(stepper.feet[i].position, hips[i])
 			_free[i].snap(feet[i])
 		return
 	if grounded:
@@ -50,8 +51,12 @@ func update(intent: RigIntent, hips: PackedVector2Array, velocity: Vector2, grou
 		_free[i].frequency = intent.foot_follow
 		_free[i].value += velocity * delta
 		var foot := _free[i].step(hips[i] + intent.foot_targets[i] * facing, delta)
-		foot = hips[i] + (foot - hips[i]).limit_length(_settings.reach)
+		foot = _within_leg(hips[i] + (foot - hips[i]).limit_length(_settings.reach), hips[i])
 		feet[i] = Vector2(foot.x, minf(foot.y, ground_y))
+
+
+func _within_leg(foot: Vector2, hip: Vector2) -> Vector2:
+	return Vector2(foot.x, minf(foot.y, hip.y + _settings.drop))
 
 
 ## Turning round mirrors the hips, so each foot goes to the hip that is now beside it and the legs never cross.

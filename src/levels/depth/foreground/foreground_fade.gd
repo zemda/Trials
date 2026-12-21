@@ -10,6 +10,8 @@ const GROUND_SLACK := 3.0
 @export_range(0.0, 1.0) var faded_alpha := 0.2
 @export var margin := 14.0
 @export var fade_speed := 8.0
+## Slower than the fade out so a piece never pops back in.
+@export var return_speed := 1.5
 ## Off for mist that may drift across solid ground.
 @export var clears_ground := true
 
@@ -18,9 +20,15 @@ var watch: ForegroundWatch
 
 func _process(delta: float) -> void:
 	var viewport := get_viewport()
-	if not _screen_area().intersects(viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect().grow(VIEW_MARGIN)):
+	var view := viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	var screen := _screen_area()
+	if not screen.intersects(view.grow(VIEW_MARGIN)):
 		return
-	modulate.a = lerpf(modulate.a, faded_alpha if is_covered() else 1.0, 1.0 - exp(-fade_speed * delta))
+	var target := faded_alpha if is_covered() else 1.0
+	if not screen.intersects(view):
+		modulate.a = target
+		return
+	modulate.a = lerpf(modulate.a, target, 1.0 - exp(-(fade_speed if target < modulate.a else return_speed) * delta))
 
 
 func is_covered() -> bool:

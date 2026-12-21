@@ -9,6 +9,8 @@ var position := Vector2.ZERO
 var velocity := Vector2.ZERO
 var acceleration := Vector2.ZERO
 var on_floor := true
+## Moved by hand with its physics off, as in fly mode, so nothing it last touched holds it.
+var flying := false
 ## -1 a wall on the left, 1 on the right, 0 none.
 var wall := 0.0
 ## Where the player is steering, -1 to 1.

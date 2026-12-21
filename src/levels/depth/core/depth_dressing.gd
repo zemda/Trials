@@ -1,8 +1,11 @@
 class_name DepthDressing
 extends Node2D
 
+signal dressed
+
 const GRID_MARGIN := 24
 const FULL_ONLY := &"depth_full"
+const REVEAL_TIME := 0.5
 
 ## How far back solid ground reaches, as the apparent size of its back face.
 @export_range(0.7, 1.0, 0.01) var back_scale := 0.88
@@ -41,5 +44,14 @@ func _ready() -> void:
 		layer.hide()
 	for layer: DepthLayer in layers:
 		await layer.build(context)
-		layer.show()
+		_reveal(layer)
 		await get_tree().process_frame
+	dressed.emit()
+
+
+# the loading screen is gone while layers still build
+func _reveal(layer: DepthLayer) -> void:
+	var alpha := layer.modulate.a
+	layer.modulate.a = 0.0
+	layer.show()
+	create_tween().tween_property(layer, "modulate:a", alpha, REVEAL_TIME)

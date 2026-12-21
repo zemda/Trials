@@ -98,6 +98,8 @@ func attach_view_to(group: CanvasGroup) -> void:
 func wanted_mode() -> StringName:
 	if input.dead:
 		return &"DEAD"
+	if input.flying:
+		return &"FLY"
 	if input.ability != &"":
 		return input.ability
 	if input.on_rope:

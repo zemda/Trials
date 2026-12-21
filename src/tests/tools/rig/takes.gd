@@ -160,4 +160,49 @@ const DEATH := {
 	],
 }
 
-const ALL := {"wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}
+const LEDGE_RIGHT := {
+	"start": Vector2(147, 230),
+	"ticks": 90,
+	"events": [
+		[0, "aim", Vector2(220, 200)],
+		[45, "aim", Vector2(60, 180)],
+	],
+}
+
+const LEDGE_LEFT := {
+	"start": Vector2(1373, 294),
+	"ticks": 90,
+	"events": [
+		[0, "aim", Vector2(1300, 260)],
+		[2, "press", &"move_left"],
+		[3, "release", &"move_left"],
+		[45, "aim", Vector2(1460, 250)],
+	],
+}
+
+const HOVER := {
+	"start": Vector2(300, 310),
+	"ticks": 150,
+	"events": [
+		[0, "aim", Vector2(400, 250)],
+		[10, "key", KEY_Z],
+		[20, "press", &"move_up"],
+		[24, "release", &"move_up"],
+		[80, "press", &"move_right"],
+		[100, "release", &"move_right"],
+	],
+}
+
+const LEAP := {
+	"start": Vector2(176, 310),
+	"ticks": 150,
+	"events": [
+		[0, "aim", Vector2(700, 250)],
+		[5, "press", &"move_right"],
+		[40, "press", &"move_up"],
+		[55, "release", &"move_up"],
+		[85, "release", &"move_right"],
+	],
+}
+
+const ALL := {"ledge_right": LEDGE_RIGHT, "ledge_left": LEDGE_LEFT, "hover": HOVER, "leap": LEAP, "wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}
