@@ -93,6 +93,10 @@ func enter_level(path: String) -> void:
 
 
 func finish_level() -> void:
+	if session.unlocks_levels():
+		var unlocked := LevelCatalog.next_after(current_level)
+		if unlocked != "":
+			progress.mark_reached(unlocked)
 	var next := session.next_level_after(current_level)
 	if next != "":
 		load_level(next)

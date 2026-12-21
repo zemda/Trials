@@ -61,7 +61,7 @@ func ranks_run_time() -> bool:
 
 
 func unlocks_levels() -> bool:
-	return mode == Mode.FULL_RUN
+	return mode != Mode.EDITOR
 
 
 func next_level_after(path: String) -> String:
