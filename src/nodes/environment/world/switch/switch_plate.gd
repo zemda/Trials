@@ -21,11 +21,14 @@ const PRESSERS: StringName = &"plate_pressers"
 @export var latch: bool = false
 ## Only a slam presses it, standing on it keeps it down
 @export var heavy: bool = false
+## Seconds the plate stays pressed after the weight leaves
+@export_range(0.0, 5.0) var linger: float = 0.0
 ## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
 @export var cable: bool = true
 
 var _slammed: bool = false
+var _linger_ticks: int = 0
 var _shape := RectangleShape2D.new()
 var _query := PhysicsShapeQueryParameters2D.new()
 var _button: Sprite2D
@@ -81,6 +84,9 @@ func _physics_process(_delta: float) -> void:
 	if heavy:
 		_slammed = _slammed and pressed
 		pressed = _slammed
+	if linger > 0.0:
+		_linger_ticks = roundi(linger * Engine.physics_ticks_per_second) if pressed else maxi(_linger_ticks - 1, 0)
+		pressed = pressed or _linger_ticks > 0
 	if latch:
 		pressed = pressed or _trigger.on
 	if pressed != _trigger.on:
@@ -106,6 +112,7 @@ func heavy_press() -> void:
 
 func restore() -> void:
 	_slammed = false
+	_linger_ticks = 0
 	if _trigger.on != _trigger.snap:
 		_trigger.set_on(_trigger.snap)
 

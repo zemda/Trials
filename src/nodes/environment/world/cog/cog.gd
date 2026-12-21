@@ -3,6 +3,7 @@ extends Node2D
 
 const WHEEL: PackedScene = preload("res://nodes/environment/world/cog/cog_wheel.tscn")
 const PLATFORM: PackedScene = preload("res://nodes/environment/world/cog/cog_platform.tscn")
+const CHAIN_MOUNT := preload("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn")
 const AXLE: Texture2D = preload("res://assets/sprites/world/cog/cog_axle.svg")
 const SPOKE_COLOR := Color(0.16, 0.13, 0.08)
 
@@ -17,9 +18,12 @@ const SPOKE_COLOR := Color(0.16, 0.13, 0.08)
 ## upright platforms when ferris
 @export_range(2, 8) var platforms: int = 3
 @export_range(0.0, 360.0) var start_deg: float = 0.0
+## hangs from the block above on a rod, or from an anchor block in open air
+@export var hung: bool = false
 
 var _ticks := 0
 var _parts: Array[Node2D] = []
+var _player: Player
 
 
 func _ready() -> void:
@@ -38,11 +42,17 @@ func _ready() -> void:
 		_parts.append(wheel)
 		add_child(wheel)
 		wheel.build(radius, teeth)
-	GameManager.get_player().player_death.connect(_restart)
+	_player = GameManager.get_player()
+	_player.player_death.connect(_restart)
+	if hung:
+		var mount := CHAIN_MOUNT.instantiate() as ChainMount
+		add_child(mount)
 	_pose()
 
 
 func _physics_process(_delta: float) -> void:
+	if _player.is_dead:
+		return
 	_ticks += 1
 	_pose()
 

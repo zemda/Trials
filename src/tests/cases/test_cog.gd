@@ -67,3 +67,20 @@ func test_the_rigid_wheel_carries_a_rider_on_its_teeth() -> void:
 	await physics_frames(40)
 	var turned := (player().global_position - _rigid.global_position).angle() - angle
 	check(signf(turned) == signf(_rigid.deg_per_s) and absf(turned) > deg_to_rad(10.0), "it turns with the wheel (%.1f deg)" % rad_to_deg(turned))
+
+
+func test_the_clock_stands_still_while_the_player_is_dead() -> void:
+	await _stage()
+	var pendulum: Pendulum = load("res://nodes/environment/traps/pendulum/pendulum.tscn").instantiate()
+	add_child(pendulum)
+	pendulum.global_position = player().global_position + Vector2(0.0, -300.0)
+	await physics_frames(50)
+	player().die()
+	await physics_frames(2)
+	for i in 240:
+		if not player().is_dead:
+			break
+		await physics_frames(1)
+	check(not player().is_dead, "the player respawned")
+	await physics_frames(1)
+	check_near(float(_rigid._ticks), float(pendulum._tick), 1.0, "cog and pendulum are on one clock after a respawn")
