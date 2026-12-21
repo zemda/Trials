@@ -63,9 +63,12 @@ func teleport(to: Vector2) -> void:
 		recall.clear()
 	# through the server since a hidden player skips the reset, the camera pans on its own
 	RenderingServer.canvas_item_reset_physics_interpolation(get_canvas_item())
+	if not is_inside_tree():
+		return
+	# reset_physics_interpolation() tells nobody while smooth motion is off
 	for child in get_children():
 		if not child is Camera2D:
-			child.reset_physics_interpolation()
+			child.propagate_notification(NOTIFICATION_RESET_PHYSICS_INTERPOLATION)
 
 
 ## the standing body, also while the grapple capsule is the one colliding
