@@ -1,11 +1,17 @@
 extends PlayerState
 
+var _wall_jumped := false
+
 
 func _enter() -> void:
+	_wall_jumped = false
 	player.animated_sprite_2d.play("glide")
 
 
 func update(delta: float) -> void:
+	_wall_jumped = player.jump.from_wall()
+	if _wall_jumped:
+		return
 	var data: PlayerMovementData = player.movement_data
 	if player.velocity.y > data.glide_fall_speed:
 		player.velocity.y = move_toward(player.velocity.y, data.glide_fall_speed, data.glide_brake * delta)
@@ -22,6 +28,8 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
+	if _wall_jumped:
+		return states.JUMP
 	if player.wants_to_grab_rope():
 		return states.SWINGING
 	if player.is_hooked():

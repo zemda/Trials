@@ -66,6 +66,21 @@ func test_a_ledge_above_a_slope_does_not_sink_the_figure() -> void:
 	await clear()
 
 
+func test_falling_hands_hang_below_the_shoulders() -> void:
+	await arena(0)
+	await place(ORIGIN + Vector2(0.0, -400.0), 1)
+	var body := _body()
+	var highest := -INF
+	for tick in 30:
+		await get_tree().physics_frame
+		if tick > 12:
+			for i in 2:
+				highest = maxf(highest, body.shoulders[i].y - body.arms.hands[i].y)
+	check(player().velocity.y > 300.0, "the player is in a fast fall")
+	check(highest < 0.0, "a falling hand rose %.1f px above its shoulder" % highest)
+	await clear()
+
+
 func tap_key(keycode: Key) -> void:
 	var key := InputEventKey.new()
 	key.physical_keycode = keycode

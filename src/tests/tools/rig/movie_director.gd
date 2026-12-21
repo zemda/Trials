@@ -233,6 +233,11 @@ func _parse_shots() -> void:
 func _save_shot(tick: int) -> void:
 	RenderingServer.force_draw(false)
 	var image := get_viewport().get_texture().get_image()
+	if options.has("full"):
+		var view := get_viewport().get_visible_rect().size * float(options.get("full"))
+		image.resize(int(view.x), int(view.y), Image.INTERPOLATE_LANCZOS)
+		image.save_png("%s/%s_%03d.png" % [options.get("out", "/tmp"), options.get("take", "ground"), tick])
+		return
 	var canvas := get_viewport().get_canvas_transform()
 	var to_image := image.get_size().x / get_viewport().get_visible_rect().size.x
 	var at: Vector2 = canvas * (GameManager.get_player().global_position + SHOT_CENTRE) * to_image

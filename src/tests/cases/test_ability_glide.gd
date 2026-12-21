@@ -117,3 +117,45 @@ func test_the_glide_is_recorded_for_ghosts_and_echoes() -> void:
 	await physics_frames(10)
 	check(recorder.run.anim_at(recorder.run.sample_count() - 1) == "glide", "the ghost recorder samples the glide")
 	await clear()
+
+
+func _glide_into_a_wall(wall_x: float) -> void:
+	solid(ORIGIN + Vector2(wall_x, -300.0), Vector2(32.0, 700.0))
+	await place(ORIGIN + Vector2(-60.0, -400.0), 2)
+	press("move_right")
+	await between_ticks()
+	press("move_up")
+	await ticks_until(func() -> bool: return state() == &"GLIDE", 90)
+
+
+func _press_away_and_jump() -> void:
+	await between_ticks()
+	release("move_right")
+	press("move_left")
+	await physics_frames(2)
+
+
+func test_a_glide_into_a_wall_wall_jumps() -> void:
+	await arena(GLIDE)
+	for late in [0, 3]:
+		await _glide_into_a_wall(60.0)
+		var touched := await ticks_until(func() -> bool: return player().is_on_wall_only(), 240)
+		check(touched > 0 and state() == &"GLIDE", "the glide reaches the wall (state %s)" % state())
+		await physics_frames(late)
+		await _press_away_and_jump()
+		var data := player().movement_data
+		check(player().velocity.x < -data.speed / 1.7 * 0.8 and player().velocity.y < data.jump_velocity * 0.7 * 0.8,
+				"a press %d ticks after wall contact while gliding wall-jumps (%s)" % [late, player().velocity])
+		check(state() == &"JUMP", "the wall jump leaves the glide (state %s)" % state())
+		await release_inputs()
+	await clear()
+
+
+func test_a_glide_away_from_a_wall_does_not_wall_jump() -> void:
+	await arena(GLIDE)
+	await _glide_into_a_wall(600.0)
+	await physics_frames(5)
+	check(state() == &"GLIDE" and not player().is_on_wall(), "the glide is clear of the wall (state %s)" % state())
+	await _press_away_and_jump()
+	check(player().velocity.y >= 0.0 and state() == &"GLIDE", "no wall, no jump (%s, state %s)" % [player().velocity, state()])
+	await clear()

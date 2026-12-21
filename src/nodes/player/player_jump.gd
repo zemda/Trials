@@ -39,10 +39,10 @@ func from_ground() -> void:
 		_player.velocity.y = data.jump_velocity / 2.0
 
 
-func from_wall() -> void:
+func from_wall() -> bool:
 	var in_grace := _wall_grace_left > 0.0
 	if not _player.is_on_wall_only() and not in_grace:
-		return
+		return false
 	var normal := wall_normal if in_grace else _player.get_wall_normal()
 	var pressed := 0.0
 	if Input.is_action_just_pressed("move_left"):
@@ -50,7 +50,7 @@ func from_wall() -> void:
 	elif Input.is_action_just_pressed("move_right"):
 		pressed = 1.0
 	if pressed == 0.0 or (in_grace and pressed != signf(normal.x)):
-		return
+		return false
 
 	_was_on_wall = false
 	_wall_grace_left = 0.0
@@ -62,6 +62,7 @@ func from_wall() -> void:
 		_player.play_jump_sound()
 	elif Input.is_action_pressed("move_down"):
 		_player.velocity.y = data.jump_velocity * 0.35
+	return true
 
 
 func launch() -> void:

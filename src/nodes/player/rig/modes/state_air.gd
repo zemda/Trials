@@ -1,10 +1,12 @@
 extends RigMode
 ## In the air: the feet trail the push off, then tuck under the body on the way up, hang on the way down and reach for
-## the ground just before it. The front arm reaches up with the jump, both drop out and down in a fall, a long fall
-## paddles. Arms and legs stay close so the figure never spreads into one wide shape.
+## the ground just before it. The front arm reaches up with the jump, both hang calm by the body once it falls, the legs
+## of a long fall paddle. Arms and legs stay close so the figure never spreads into one wide shape.
 
 const RISE_SPEED := 300.0
 const FALL_SPEED := 420.0
+## fall speed by which the arms have settled by the body (px/s)
+const ARMS_SETTLE := 140.0
 const REACH_DOWN := 30.0
 const PADDLE_AFTER := 0.45
 const PADDLE_RATE := 14.0
@@ -15,7 +17,7 @@ const TUCK: Array[Vector2] = [Vector2(1.5, 1.8), Vector2(-1.0, 2.6)]
 const HANG: Array[Vector2] = [Vector2(0.6, 3.2), Vector2(-0.9, 3.0)]
 ## hands from their shoulders in cells, near hand first
 const RISE_HANDS: Array[Vector2] = [Vector2(2.2, -1.4), Vector2(-1.6, 1.8)]
-const FALL_HANDS: Array[Vector2] = [Vector2(1.8, 2.0), Vector2(-1.8, 2.0)]
+const FALL_HANDS: Array[Vector2] = [Vector2(0.5, 1.8), Vector2(-0.5, 1.8)]
 
 var _time := 0.0
 
@@ -48,12 +50,15 @@ func pose(intent: RigIntent, input: MotionInput, body: RigBody, delta: float) ->
 	var wave := sin(_time * PADDLE_RATE)
 	intent.foot_targets[0] += Vector2(0.0, -wave * px) * paddle
 	intent.foot_targets[1] += Vector2(0.0, wave * px) * paddle
+	var settled := clampf(input.velocity.y / ARMS_SETTLE, 0.0, 1.0)
+	# shoulders are where the body was last tick, a fast fall would leave the hands above the head
+	var ahead := input.velocity * delta * settled
 	for i in 2:
 		var as_arm := 1 - i if intent.turned else i
-		var hand := RISE_HANDS[as_arm].lerp(FALL_HANDS[as_arm], falling) * px + Vector2(0.0, wave * side_of(i) * px) * paddle
-		intent.hands[i] = body.shoulders[i] + hand * Vector2(intent.facing, 1.0)
+		var hand := RISE_HANDS[as_arm].lerp(FALL_HANDS[as_arm], settled) * px
+		intent.hands[i] = body.shoulders[i] + ahead + hand * Vector2(intent.facing, 1.0)
 	intent.hand_follow = 14.0
-	intent.hand_bounce = 0.45
+	intent.hand_bounce = lerpf(0.45, 0.8, settled)
 
 
 static func side_of(i: int) -> float:

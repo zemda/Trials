@@ -205,4 +205,28 @@ const LEAP := {
 	],
 }
 
-const ALL := {"ledge_right": LEDGE_RIGHT, "ledge_left": LEDGE_LEFT, "hover": HOVER, "leap": LEAP, "wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}
+const DROP_OFF := {
+	"start": Vector2(932, 72),
+	"ticks": 100,
+	"events": [
+		[0, "aim", Vector2(1040, 140)],
+		[5, "press", &"move_right"],
+		[20, "release", &"move_right"],
+		[30, "press", &"move_left"],
+		[38, "release", &"move_left"],
+	],
+}
+
+const LEAP_OFF := {
+	"start": Vector2(926, 72),
+	"ticks": 120,
+	"events": [
+		[0, "aim", Vector2(1040, 60)],
+		[5, "press", &"move_right"],
+		[10, "press", &"move_up"],
+		[14, "release", &"move_right"],
+		[25, "release", &"move_up"],
+	],
+}
+
+const ALL := {"drop_off": DROP_OFF, "leap_off": LEAP_OFF, "ledge_right": LEDGE_RIGHT, "ledge_left": LEDGE_LEFT, "hover": HOVER, "leap": LEAP, "wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}

@@ -84,7 +84,10 @@ func leap(cog: Cog, min_x: float, max_x: float, dash_at_the_peak := false, glidi
 	hold(1)
 	await jump()
 	for i in 240:
-		steer(_aim(cog, min_x, max_x))
+		if gliding and cell().x < min_x - 0.5:
+			hold(1)
+		else:
+			steer(_aim(cog, min_x, max_x))
 		if dash_at_the_peak and since_peak < 0 and player().velocity.y > -10.0:
 			since_peak = 0
 		if since_peak >= 0:
