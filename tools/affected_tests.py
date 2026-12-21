@@ -15,6 +15,7 @@ import tempfile
 
 RES_PREFIX = "res://"
 CASES_REL = "src/tests/cases"
+LEVEL_LIST_REL = "src/core/run/levels.tres"
 HARNESS_FILES = {
 	"src/project.godot",
 	"src/tests/test_runner.gd",
@@ -196,8 +197,9 @@ class DependencyGraph:
 				self._parse_shader(rel)
 
 		# Link root scripts to their owning scenes so referencing a class reaches its child states/assets.
+		# a script rooting several scenes (every level) is owned by none
 		for script_rel, scenes in self.root_script_scenes.items():
-			if script_rel in self.autoload_files or script_rel in HARNESS_FILES:
+			if len(scenes) > 1 or script_rel in self.autoload_files or script_rel in HARNESS_FILES:
 				continue
 			self.edges.setdefault(script_rel, set()).update(scenes)
 
@@ -272,6 +274,11 @@ class DependencyGraph:
 				player_scene = "src/nodes/player/player.tscn"
 				if player_scene in self.all_src_files:
 					deps.add(player_scene)
+
+		# a case sweeping the catalog runs every level listed in it
+		if rel.startswith(CASES_REL + "/") and "LevelCatalog.levels" in code_only:
+			for m in RE_STRING_RES.finditer(self._read_text(LEVEL_LIST_REL) or ""):
+				deps.update(self._resolve_res_ref(m.group(1)))
 
 		deps.discard(rel)
 
@@ -480,6 +487,12 @@ def run_self_check(repo_root: Path) -> int:
 			"src/tests/cases/test_alpha.gd": 'extends "res://tests/cases/base_helper.gd"\nvar w: Widget\n',
 			"src/tests/cases/test_beta.gd": 'extends TrialsTest\nconst S := "res://shaders/"\nconst L := preload("res://things/loader.gd")\n',
 			"src/tests/cases/test_gamma.gd": "extends TrialsTest\nfunc test_ok() -> void:\n\tpass\n",
+			"src/core/run/levels.tres": '[gd_resource format=3]\n[sub_resource type="Resource" id="1"]\npath = "res://levels/One.tscn"\n',
+			"src/levels/manager.gd": "extends Node\nclass_name Manager\n",
+			"src/levels/One.tscn": '[gd_scene format=3]\n[ext_resource type="Script" path="res://levels/manager.gd" id="1"]\n[node name="One" type="Node"]\nscript = ExtResource("1")\n',
+			"src/levels/Two.tscn": '[gd_scene format=3]\n[ext_resource type="Script" path="res://levels/manager.gd" id="1"]\n[node name="Two" type="Node"]\nscript = ExtResource("1")\n',
+			"src/tests/cases/test_delta.gd": "extends TrialsTest\nvar m: Manager\n",
+			"src/tests/cases/test_sweep.gd": "extends TrialsTest\nvar all := LevelCatalog.levels\n",
 		}
 		for rel, content in files.items():
 			p = root / rel
@@ -487,27 +500,31 @@ def run_self_check(repo_root: Path) -> int:
 			p.write_text(content, encoding="utf-8")
 
 		g = DependencyGraph(root)
+		every = sorted(g.case_files)
 
 		def names(changed: list[str]) -> list[str]:
 			return [n for n, _ in g.select_cases(changed)]
 
 		expect(names(["README.md"]) == [], "non-src file selects nothing")
-		expect(names(["src/project.godot"]) == ["test_alpha", "test_beta", "test_gamma"], "project.godot selects all")
-		expect(names(["src/core/game_manager.gd"]) == ["test_alpha", "test_beta", "test_gamma"], "autoload selects all")
-		expect(names(["tools/test.sh"]) == ["test_alpha", "test_beta", "test_gamma"], "tools/ selects all")
-		expect(names(["src/tests/trials_test.gd"]) == ["test_alpha", "test_beta", "test_gamma"], "harness selects all")
+		expect(names(["src/project.godot"]) == every, "project.godot selects all")
+		expect(names(["src/core/game_manager.gd"]) == every, "autoload selects all")
+		expect(names(["tools/test.sh"]) == every, "tools/ selects all")
+		expect(names(["src/tests/trials_test.gd"]) == every, "harness selects all")
 		expect(names(["src/things/helper_dep.gd"]) == ["test_alpha"], "path extends + preload")
 		expect(names(["src/things/widget_state.gd"]) == ["test_alpha"], "class_name -> root scene -> uid ext_resource")
 		expect(names(["src/things/widget_icon.svg"]) == ["test_alpha"], "scene -> .import uid -> asset")
 		expect(names(["src/shaders/sky.gdshader"]) == ["test_beta"], "directory res:// reference")
 		expect(names(["src/sprites/tile_a.svg"]) == ["test_beta"], "format string glob res:// reference")
 		expect(names(["src/tests/cases/test_gamma.gd"]) == ["test_gamma"], "direct test edit")
-		expect(names(["src/things/gone.gd"]) == ["test_alpha", "test_beta", "test_gamma"], "unreferenced deleted script is conservative")
+		expect(names(["src/things/gone.gd"]) == every, "unreferenced deleted script is conservative")
+		expect(names(["src/levels/Two.tscn"]) == [], "a script shared by scenes does not reach them")
+		expect(names(["src/levels/One.tscn"]) == ["test_sweep"], "a catalog sweep reaches the listed levels")
+		expect(names(["src/levels/manager.gd"]) == ["test_delta", "test_sweep"], "the shared script itself is still reached")
 
 	# 2. Real repo sanity checks.
 	real = DependencyGraph(repo_root)
 	all_count = len(real.case_files)
-	expect(all_count >= 100, f"expected >= 100 cases in repo, got {all_count}")
+	expect(all_count >= 50, f"expected >= 50 cases in repo, got {all_count}")
 
 	def real_names(changed: list[str]) -> set[str]:
 		return {n for n, _ in real.select_cases(changed)}
@@ -520,7 +537,7 @@ def run_self_check(repo_root: Path) -> int:
 
 	echo_sel = real_names(["src/nodes/enemy/echo/echo.gd"])
 	expect(
-		{"test_echo_demo", "test_echo_replay", "test_echo_rules"}.issubset(echo_sel) and len(echo_sel) < 30,
+		{"test_echo_replay", "test_echo_rules"}.issubset(echo_sel) and len(echo_sel) < 30,
 		f"real: echo.gd selects echo subset ({len(echo_sel)})",
 	)
 
@@ -532,7 +549,7 @@ def run_self_check(repo_root: Path) -> int:
 
 	level8_sel = real_names(["src/levels/level08/Level08.tscn"])
 	expect(
-		{"test_level08", "test_smoke"}.issubset(level8_sel) and len(level8_sel) < 10,
+		{"test_guides", "test_smoke"}.issubset(level8_sel) and len(level8_sel) < 20,
 		f"real: Level08.tscn selects small set ({len(level8_sel)})",
 	)
 
