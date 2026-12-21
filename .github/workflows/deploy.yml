@@ -145,7 +145,7 @@ jobs:
       - name: Download and setup Butler
         run: |
           apt-get update && apt-get install -y curl unzip
-          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip butler.zip -d /usr/local/bin
           chmod +x /usr/local/bin/butler
 
