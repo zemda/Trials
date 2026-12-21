@@ -1,7 +1,8 @@
 extends RigMode
 ## In the air: the feet trail the push off, then tuck under the body on the way up, hang on the way down and reach for
-## the ground just before it. The front arm reaches up with the jump, both hang calm by the body once it falls, the legs
-## of a long fall paddle. Arms and legs stay close so the figure never spreads into one wide shape.
+## the ground just before it. Side-on the front arm reaches up with the jump and both hang calm by the body once it
+## falls, facing us the arms keep their standing pose. The legs of a long fall paddle. Arms and legs stay close so the
+## figure never spreads into one wide shape.
 
 const RISE_SPEED := 300.0
 const FALL_SPEED := 420.0
@@ -50,11 +51,16 @@ func pose(intent: RigIntent, input: MotionInput, body: RigBody, delta: float) ->
 	var wave := sin(_time * PADDLE_RATE)
 	intent.foot_targets[0] += Vector2(0.0, -wave * px) * paddle
 	intent.foot_targets[1] += Vector2(0.0, wave * px) * paddle
+	if not intent.turned:
+		var rest: PackedVector2Array = host.arm_swing.rest()
+		for i in 2:
+			place_arm(intent, body, i, rest)
+		return
 	var settled := clampf(input.velocity.y / ARMS_SETTLE, 0.0, 1.0)
 	# shoulders are where the body was last tick, a fast fall would leave the hands above the head
 	var ahead := input.velocity * delta * settled
 	for i in 2:
-		var as_arm := 1 - i if intent.turned else i
+		var as_arm := 1 - i
 		var hand := RISE_HANDS[as_arm].lerp(FALL_HANDS[as_arm], settled) * px
 		intent.hands[i] = body.shoulders[i] + ahead + hand * Vector2(intent.facing, 1.0)
 	intent.hand_follow = 14.0
