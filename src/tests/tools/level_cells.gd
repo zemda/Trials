@@ -3,17 +3,7 @@ extends RefCounted
 
 const TILE := 16
 
-const SYMBOLS := {
-	"checkpoint": "C", "leveldonearea": "F", "teleportarea": "T",
-	"wisp": "W", "rope": "R", "chain": "c", "seesaw": "w", "hookpoint": "H", "destructibleplatform": "d",
-	"movingplatform": "m", "lurker": "L", "assassin": "A", "spitter": "P", "crackedblock": "B", "spring": "J",
-	"stalactite": "v", "crusher": "K", "pendulum": "O", "rail_saw": "*", "spider": "X", "hound": "D",
-	"houndrunner": "D", "houndleaper": "D", "tide": "~", "tidegate": "g", "wind_zone": "%",
-	"switchplate": "p", "switchtarget": "t", "switchgate": "G", "switchbridge": "b",
-	"ram": "M",
-	"echoshrine": "E", "echoward": "e",
-	"railhook": "=", "hookcrate": "x",
-}
+static var _symbols := {}
 
 
 static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Dictionary, objects: Array[String]) -> void:
@@ -23,8 +13,11 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 
 	var symbol := symbol_for(node, level)
 	if symbol != "":
-		var cell := to_cell(xform.origin)
-		if symbol == "K" or symbol == "%":
+		var anchor: String = LevelBuilder.ANCHORS.get(symbol, "")
+		# a standing object's origin is on the edge it stands on, so step along its own up
+		var stands := anchor == "bottom" or symbol == LevelBuilder.SCENE_CHAR
+		var cell := to_cell(xform * Vector2.UP if stands else xform.origin)
+		if symbol in ["K", "%"] or anchor == "area":
 			cell = to_cell(xform.origin - Vector2(node.get("size")) * TILE / 2.0)
 		elif symbol == "x":
 			cell = to_cell(xform.origin + Vector2(-TILE, TILE) / 2.0)
@@ -51,14 +44,31 @@ static func symbol_for(node: Node, level: Node) -> String:
 		return "S"
 	if node.scene_file_path == "":
 		return ""
-	var key := node.scene_file_path.get_file().get_basename().to_lower()
+	var key := _scene_key(node.scene_file_path)
 	if key.begins_with("spike") or key.begins_with("hazard"):
 		return "^"
-	if SYMBOLS.has(key):
-		return SYMBOLS[key]
+	if node.get_parent() != null and node.get_parent().name == LevelBuilder.SCENE_CONTAINER:
+		return LevelBuilder.SCENE_CHAR
+	var symbols := _scene_symbols()
+	if symbols.has(key):
+		return symbols[key]
 	if node is CharacterBody2D:
 		return "E"
 	return ""
+
+
+static func _scene_symbols() -> Dictionary:
+	if _symbols.is_empty():
+		for ch: String in LevelBuilder.KINDS:
+			_symbols[_scene_key(LevelBuilder.KINDS[ch][0])] = ch
+		for preset: Array in LevelBuilder.HOUND_PRESETS.values():
+			_symbols[_scene_key(preset[0])] = "D"
+		_symbols[_scene_key(LevelBuilder.DONE_SCENE)] = "F"
+	return _symbols
+
+
+static func _scene_key(path: String) -> String:
+	return path.get_file().get_basename().to_lower()
 
 
 static func details(node: Node) -> String:

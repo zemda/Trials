@@ -49,6 +49,10 @@ extends RefCounted
 ##   l  lantern, u  lumen block (merges like y), k  cog, n  moth swarm, Q  quiller, V  vent, Y  gravity well,
 ##      U  shade, N  null shroud (size= zone like %); l, Q, V and U stand on the cell's bottom edge
 ##
+## A piece without a map character is placed on an empty cell by an object line naming its scene:
+##   @x,y scene=res://....tscn [anchor=centre|bottom|area] key=value
+## It is added to 'Objects', in the cell's centre by default, anchors as in ANCHORS.
+##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
 ## Extra keys: chain solid=true; T happy=, sad=; m, * and = path=x,y;x,y;... (world cells after the start cell),
@@ -59,6 +63,7 @@ extends RefCounted
 
 const TILE := LevelCells.TILE
 const LEVEL_SCRIPT := "res://core/level_manager/level_manager.gd"
+const DONE_SCENE := "res://levels/level_done_area/LevelDoneArea.tscn"
 const TILE_MAP_SCENE := "res://levels/level_tile_map.tscn"
 const SOLID_SEGMENT_DATA := "res://resources/segment/SolidSegmentData.tres"
 const VALID_CHARS := "#^SCFHRcwdmLAPWT123456789BJvKO*XD~g%ptGbyzMEe=xaolunkQVYUN"
@@ -109,7 +114,11 @@ const KINDS := {
 	"N": ["res://nodes/environment/world/null_shroud/null_shroud.tscn", "", "NullShroud"],
 }
 ## where an object stands in its cell: "bottom" is the bottom edge centre, "area" a zone whose size= tiles start at the cell's top-left, centre when missing
-const ANCHORS := {"l": "bottom", "Q": "bottom", "V": "bottom", "U": "bottom", "N": "area"}
+const ANCHORS := {"l": "bottom", "Q": "bottom", "V": "bottom", "U": "bottom", "J": "bottom", "p": "bottom",
+		"M": "bottom", "E": "bottom", "e": "bottom", "N": "area"}
+## the char of the pieces placed by scene=, never on the map
+const SCENE_CHAR := "@"
+const SCENE_CONTAINER := "Objects"
 ## the char of the blocks that follow a binding other than the phase controller
 const LUMEN_CHAR := "u"
 const PHASE_BLOCKS := "yz" + LUMEN_CHAR
@@ -122,9 +131,9 @@ const HOUND_PRESETS := {
 const HOUND_RADIUS := 7.0
 const CONTAINERS: Array[String] = ["HookPoints", "SeeSaws", "SolidChains", "NotsolidChains", "Ropes",
 		"Enemies", "Spikes", "Checkpoints", "Teleports", "Platforms", "Blocks", "Springs", "Traps", "TideGates", "Switches", "Crates",
-		"Lights", "Cogs"]
+		"Lights", "Cogs", SCENE_CONTAINER]
 ## containers that exist only when a level has one of these chars
-const OPTIONAL_CONTAINERS := {"Switches": "ptGb", "Crates": "x", "Lights": "l", "Cogs": "k"}
+const OPTIONAL_CONTAINERS := {"Switches": "ptGb", "Crates": "x", "Lights": "l", "Cogs": "k", SCENE_CONTAINER: SCENE_CHAR}
 const COMMON_PROPERTIES := ["rotation", "scale"]
 const NEEDS_HEADROOM := "SCAPM"
 const PHASE_KEYS := {"phase.beat": "beat_ticks", "phase.warn": "warn_ticks", "phase.start": "start_group"}
@@ -385,6 +394,12 @@ func _attach_object_lines() -> void:
 			by_cell[entity["cell"]] = entity
 	for cell: Vector2i in _objects:
 		var info: Dictionary = _objects[cell]
+		if info["params"].has("scene"):
+			if _grid.has(cell):
+				_err(info["line"], "a scene= line needs an empty cell, (%d,%d) holds '%s'" % [cell.x, cell.y, _grid[cell]])
+				continue
+			_entities.append({"char": SCENE_CHAR, "cell": cell, "length": 1, "line": info["line"], "params": info["params"]})
+			continue
 		if not by_cell.has(cell):
 			var found: String = _grid.get(cell, "")
 			var why := "the cell is empty" if found == "" else "'%s' is not an object (runs are addressed by their left cell)" % found
@@ -436,7 +451,7 @@ func _construct(script_path: String) -> Node2D:
 	pathfinder.add_to_group("pathfinder_manager", true)
 	_add(root, pathfinder, root, "Pathfinder")
 
-	var done: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	var done: Area2D = load(DONE_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	var map := Node.new()
 	_add(root, map, root, "Map")
 	var base: TileMapLayer = load(TILE_MAP_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
@@ -475,13 +490,15 @@ func _construct(script_path: String) -> Node2D:
 				_style_exit(done)
 				_apply_params(done, entity, [])
 			else:
-				var extra: Area2D = load("res://levels/level_done_area/LevelDoneArea.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+				var extra: Area2D = load(DONE_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 				_add(root, extra, root, "LevelDoneArea")
 				extra.position = _centre(cell)
 				_style_exit(extra)
 				_apply_params(extra, entity, [])
 		elif ch == "^":
 			_place_spikes(root, containers["Spikes"], entity)
+		elif ch == SCENE_CHAR:
+			_place_scene(root, containers[SCENE_CONTAINER], entity)
 		else:
 			_place_object(root, containers, entity)
 	root.set("player_start_point", start)
@@ -623,8 +640,6 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			node.position = corner
 		"C":
 			node.position = corner + Vector2(TILE / 2.0, TILE - roundf((node as Checkpoint).pole_base_offset().y))
-		"J", "p", "M":
-			node.position = corner + Vector2(TILE / 2.0, TILE)
 		"G", "b":
 			node.position = corner
 		"R", "c", "w", "v", "O":
@@ -633,8 +648,6 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 			node.position = corner + Vector2(TILE / 2.0, TILE - HOUND_RADIUS)
 		"~":
 			node.position = corner
-		"E", "e":
-			node.position = corner + Vector2(TILE / 2.0, TILE)
 		"x":
 			node.position = corner + Vector2(TILE, 0)
 		_:
@@ -679,7 +692,7 @@ func _place_object(root: Node, containers: Dictionary, entity: Dictionary) -> vo
 	elif ch == "~":
 		_place_tide(node, params, line)
 	elif ch == "%" or ANCHORS.get(ch, "") == "area":
-		node.position = corner + Vector2(Vector2i(node.get("size")) * TILE) / 2.0
+		node.position = _area_centre(node, cell)
 	elif ch == "a":
 		_place_shrine(node, params, line)
 
@@ -688,6 +701,34 @@ func _anchored(cell: Vector2i, anchor: String) -> Vector2:
 	if anchor == "bottom":
 		return Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE)
 	return _centre(cell)
+
+
+func _area_centre(node: Node, cell: Vector2i) -> Vector2:
+	return Vector2(cell * TILE) + Vector2(Vector2i(node.get("size")) * TILE) / 2.0
+
+
+func _place_scene(root: Node, container: Node, entity: Dictionary) -> void:
+	var params: Dictionary = entity["params"]
+	var line: int = entity["line"]
+	var path: String = params["scene"]
+	var anchor := str(params.get("anchor", "centre"))
+	if not ResourceLoader.exists(path, "PackedScene"):
+		_err(line, "scene '%s' does not exist" % path)
+		return
+	if not anchor in ["centre", "bottom", "area"]:
+		_err(line, "unknown anchor '%s' (centre, bottom or area)" % anchor)
+		return
+	var instance: Node = load(path).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	var node := instance as Node2D
+	if node == null or (anchor == "area" and node.get("size") == null):
+		_err(line, "'%s' is not a Node2D%s" % [path, " with a size" if anchor == "area" else ""])
+		instance.free()
+		return
+	_add(container, node, root, _unique_name(node.name))
+	if node.get("debug_draw") != null:
+		node.set("debug_draw", false)
+	_apply_params(node, entity, ["scene", "anchor"])
+	node.position = _area_centre(node, entity["cell"]) if anchor == "area" else _anchored(entity["cell"], anchor)
 
 
 func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:

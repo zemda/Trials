@@ -5,7 +5,8 @@ extends Node
 ## m moving platform, L lurker, A assassin, P spitter, W wisp, B cracked block, J spring,
 ## v stalactite, K crusher (top-left cell), O pendulum, * rail saw, X spider, D hound, ~ tide, g tide gate, % wind zone (top-left cell),
 ## p plate, t target, G gate, b bridge, M ram,
-## E echo shrine or another enemy, e echo ward, = rail hook, x hook crate (bottom-left cell).
+## E echo shrine or another enemy, e echo ward, = rail hook, x hook crate (bottom-left cell), @ placed by scene=.
+## The other characters are the map characters of level_builder.gd.
 
 const TILE := LevelCells.TILE
 
