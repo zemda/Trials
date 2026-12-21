@@ -21,10 +21,12 @@ var _solver: RopeSolver
 var _drawn_from := PackedVector2Array()
 var _drawn_from_tick := -1
 var _reach_glow := 0.0
+var _link_texture: Texture2D = LINK_TEXTURE
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	_link_texture = MapKit.texture_for(self, &"chain_link", LINK_TEXTURE)
 	if settings == null:
 		settings = RopeSettings.new()
 	_swing = RopeSwing.new(self)
@@ -65,13 +67,13 @@ func _draw() -> void:
 
 
 func _draw_links(points: PackedVector2Array, shift: Vector2, colour: Color) -> void:
-	var half_size := LINK_TEXTURE.get_size() / 2.0
+	var half_size := _link_texture.get_size() / 2.0
 	for i in segment_count:
 		var start := to_local(points[i])
 		var link := to_local(points[i + 1]) - start
 		var angle := 0.0 if link.is_zero_approx() else link.angle() - PI / 2.0
 		draw_set_transform(start + LINK_SPRITE_OFFSET.rotated(angle), angle + PI)
-		draw_texture(LINK_TEXTURE, -half_size + shift, colour)
+		draw_texture(_link_texture, -half_size + shift, colour)
 
 
 func _update_reach_glow(delta: float) -> void:

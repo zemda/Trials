@@ -1,43 +1,24 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/shared/master_chain/mount/chain_mount.gd" id="1_mount"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/chain/chain_rod.svg" id="2_rod"]
+[ext_resource type="Script" path="res://nodes/environment/shared/master_chain/mount/chain_rod.gd" id="2_rod"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chain/chain_bracket.svg" id="3_bracket"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/chain/chain_anchor.svg" id="4_anchor"]
-[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="5_dress"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/chain/chain_block.svg" id="6_block"]
+[ext_resource type="Shader" path="res://assets/shaders/line_edge.gdshader" id="6_edge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edge"]
+shader = ExtResource("6_edge")
 
 [node name="ChainMount" type="Node2D"]
+z_index = 0
+z_as_relative = false
 show_behind_parent = true
 script = ExtResource("1_mount")
 
-[node name="Rod" type="Sprite2D" parent="."]
-texture_repeat = 2
-texture = ExtResource("2_rod")
-centered = false
-offset = Vector2(-1.5, 0)
-region_enabled = true
-region_rect = Rect2(0, 0, 3, 8)
+[node name="Rod" type="Node2D" parent="."]
+material = SubResource("ShaderMaterial_edge")
+script = ExtResource("2_rod")
 
 [node name="Bracket" type="Sprite2D" parent="."]
 texture = ExtResource("3_bracket")
 centered = false
 offset = Vector2(-5.5, 0)
-
-[node name="Block" type="Sprite2D" parent="."]
-visible = false
-show_behind_parent = true
-texture = ExtResource("6_block")
-centered = false
-offset = Vector2(-16, -16)
-
-[node name="Anchor" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("4_anchor")
-centered = false
-offset = Vector2(-8.5, -15)
-
-[node name="AnchorDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
-script = ExtResource("5_dress")
-key = &"chain_anchor"
-targets = [NodePath("../Anchor")]

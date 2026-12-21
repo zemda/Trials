@@ -14,15 +14,15 @@ func test_depth_chains_take_the_kit_chain_art_darkened() -> void:
 		hanger.free()
 
 
-func test_open_chain_mount_has_a_block_behind_the_cap() -> void:
-	var mount := (load("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn") as PackedScene).instantiate()
-	var block := mount.get_node("Block") as Sprite2D
-	check(block.show_behind_parent and not block.visible, "block hides until the chain hangs in the open")
+func test_chain_mount_draws_no_extra_block_and_stays_behind_the_player() -> void:
+	var mount := (load("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn") as PackedScene).instantiate() as Node2D
+	check(mount.get_node_or_null("Block") == null, "the mount is a bracket, rod and anchor only")
+	check(mount.show_behind_parent and not mount.z_as_relative and mount.z_index == 0, "the mount draws behind the player")
 	mount.free()
 
 
-func test_rope_hangs_from_a_mount_only_in_the_open() -> void:
+func test_rope_hangs_from_a_full_mount() -> void:
 	var rope := (load("res://nodes/environment/world/rope/Rope.tscn") as PackedScene).instantiate()
 	var mount := rope.get_node("Mount") as ChainMount
-	check(mount.only_open, "rope mount stays hidden under a ceiling")
+	check(not mount.only_open, "rope hangs from a full mount")
 	rope.free()

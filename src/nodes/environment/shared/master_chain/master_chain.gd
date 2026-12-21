@@ -3,6 +3,7 @@ extends Node2D
 
 # solid chains sit on the Rope physics layer
 const SOLID_LAYER := 32
+const LINK_KEY := &"chain_link"
 
 @export var segment_scene: PackedScene
 @export var hook: PackedScene
@@ -25,13 +26,15 @@ func create_chain() -> void:
 	_anchor = _new_anchor()
 	add_child(_anchor)
 
-	var tint := _tint()
+	var tint := link_tint()
 	var previous: PhysicsBody2D = _anchor
 	for i in segment_count + 1:
 		var is_hook := i == segment_count
 		var segment := (hook if is_hook else segment_scene).instantiate() as ChainSegment
 		segment.settings_resource = hook_settings_resource if is_hook else segment_settings_resource
 		segment.modulate = tint
+		var link := segment.get_node("Sprite2D") as Sprite2D
+		link.texture = MapKit.texture_for(self, LINK_KEY, link.texture)
 		segment.position = Vector2(0, i * segment_spacing)
 		segments.append(segment)
 		add_child(segment)
@@ -39,7 +42,7 @@ func create_chain() -> void:
 		previous = segment
 
 
-func _tint() -> Color:
+func link_tint() -> Color:
 	var solid := segment_settings_resource != null and segment_settings_resource.collision_layer == SOLID_LAYER
 	return Color.SLATE_GRAY if solid else Color.LIGHT_SKY_BLUE
 

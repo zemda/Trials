@@ -10,4 +10,3 @@ script = ExtResource("1_8urlg")
 settings = ExtResource("2_settings")
 
 [node name="Mount" parent="." instance=ExtResource("3_mount")]
-only_open = true

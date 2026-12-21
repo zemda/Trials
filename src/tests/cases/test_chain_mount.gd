@@ -31,22 +31,47 @@ func test_mount_ends_at_the_first_thing_above_or_at_its_own_anchor() -> void:
 	for node in nodes:
 		get_tree().root.add_child(node)
 	await physics_frames(3)
-	var overhang_rod := under_overhang.get_node("Mount/Rod") as Sprite2D
-	check(is_equal_approx(overhang_rod.region_rect.size.y, 48.0), "the rod ends under a block that is only drawn (%.1f)" % overhang_rod.region_rect.size.y)
+	var overhang_rod := under_overhang.get_node("Mount/Rod") as ChainRod
+	check(is_equal_approx(overhang_rod.length, 48.0), "the rod ends under a block that is only drawn (%.1f)" % overhang_rod.length)
 	check((under_overhang.get_node("Mount/Bracket") as Sprite2D).visible, "a bracket holds it to the drawn block")
-	var portal_rod := under_portal.get_node("Mount/Rod") as Sprite2D
-	check(is_equal_approx(portal_rod.region_rect.size.y, 64.0), "the rod stops under a portal (%.1f)" % portal_rod.region_rect.size.y)
+	var portal_rod := under_portal.get_node("Mount/Rod") as ChainRod
+	check(is_equal_approx(portal_rod.length, 64.0), "the rod stops under a portal (%.1f)" % portal_rod.length)
 	check(not (under_portal.get_node("Mount/Bracket") as Sprite2D).visible, "nothing is bolted to a portal")
-	var rod := hung.get_node("Mount/Rod") as Sprite2D
-	check(is_equal_approx(rod.region_rect.size.y, 100.0), "the rod ends at the underside of the tile (%.1f)" % rod.region_rect.size.y)
+	var rod := hung.get_node("Mount/Rod") as ChainRod
+	check(is_equal_approx(rod.length, 100.0), "the rod ends at the underside of the tile (%.1f)" % rod.length)
 	check((hung.get_node("Mount/Bracket") as Sprite2D).visible, "a bracket holds it to the tile")
 	var mount := loose.get_node("Mount") as ChainMount
-	check(is_equal_approx((mount.get_node("Rod") as Sprite2D).region_rect.size.y, mount.open_drop), "with nothing above the rod is a short drop")
-	var anchor := mount.get_node("Anchor") as Sprite2D
-	check(anchor.visible and not (mount.get_node("Bracket") as Sprite2D).visible, "in the open air an anchor piece holds the rod instead of a bracket")
-	check(is_equal_approx(anchor.global_position.y + anchor.offset.y + anchor.texture.get_height(), loose.global_position.y - mount.open_drop), "the anchor sits on the top of the rod")
-	check(not (hung.get_node("Mount/Anchor") as Sprite2D).visible and not (under_portal.get_node("Mount/Anchor") as Sprite2D).visible, "no anchor piece under a block or a portal")
+	check(is_equal_approx((mount.get_node("Rod") as ChainRod).length, mount.open_drop), "with nothing above the chain runs on out of view")
+	check(not (mount.get_node("Bracket") as Sprite2D).visible, "no fitting in the open air")
 	check(hung.find_children("*", "CollisionObject2D", true, false).all(func(body: Node) -> bool: return not mount.is_ancestor_of(body)) and mount.find_children("*", "CollisionObject2D", true, false).is_empty(), "the mount adds no bodies")
 	for node in nodes:
 		node.queue_free()
 	await physics_frames(2)
+
+
+func test_no_mount_in_any_level_sits_inside_solid_ground() -> void:
+	for level in LevelCatalog.levels:
+		var root := (load(level.path) as PackedScene).instantiate()
+		get_tree().root.add_child(root)
+		await physics_frames(4)
+		var mounts := root.find_children("*", "ChainMount", true, false)
+		var layers := root.find_children("*", "TileMapLayer", true, false)
+		for mount: ChainMount in mounts:
+			var rod := mount.get_node("Rod") as ChainRod
+			var area := Rect2(mount.global_position + Vector2(-0.5, -rod.length + 1.0), Vector2(1.0, maxf(rod.length - 2.0, 0.0)))
+			check(not _tile_in(layers, area), "%s: a mount at %s overlaps drawn ground" % [level.path.get_file(), mount.global_position])
+		root.queue_free()
+		await physics_frames(2)
+
+
+func _tile_in(layers: Array[Node], area: Rect2) -> bool:
+	for layer: TileMapLayer in layers:
+		if layer.tile_set == null or not layer.is_visible_in_tree():
+			continue
+		var from := layer.local_to_map(layer.to_local(area.position))
+		var to := layer.local_to_map(layer.to_local(area.end))
+		for x in range(mini(from.x, to.x), maxi(from.x, to.x) + 1):
+			for y in range(mini(from.y, to.y), maxi(from.y, to.y) + 1):
+				if layer.get_cell_source_id(Vector2i(x, y)) != -1:
+					return true
+	return false

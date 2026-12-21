@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface_rule"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_pillar.tscn" id="ossuary_pillar"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_chain.tscn" id="ossuary_chain"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_urn.tscn" id="ossuary_urn"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_candelabra.tscn" id="ossuary_candelabra"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_coffin.tscn" id="ossuary_coffin"]
@@ -17,14 +16,6 @@ scene = ExtResource("ossuary_pillar")
 chance = 1.0
 salt = 0
 outdoors = false
-
-[sub_resource type="Resource" id="Chains"]
-script = ExtResource("surface_rule")
-scene = ExtResource("ossuary_chain")
-chance = 0.07
-salt = 1
-outdoors = false
-clearance = 5
 
 [sub_resource type="Resource" id="Urns"]
 script = ExtResource("surface_rule")
@@ -65,4 +56,4 @@ palette = ExtResource("2_pal")
 
 [node name="Structure" parent="." index="3"]
 modulate = Color(0.95, 0.95, 1, 1)
-rules = Array[Resource]([SubResource("Pillars"), SubResource("Chains"), SubResource("Urns"), SubResource("Candelabra"), SubResource("Coffins")])
+rules = Array[Resource]([SubResource("Pillars"), SubResource("Urns"), SubResource("Candelabra"), SubResource("Coffins")])

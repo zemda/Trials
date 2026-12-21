@@ -21,6 +21,7 @@ const TRAIL_COLOR: Color = Color(0.62, 0.42, 1.0)
 var _ball: Node2D
 var _sprite: Sprite2D
 var _anchor: Texture2D
+var _link: Texture2D = LINK_TEXTURE
 var _shape := CircleShape2D.new()
 var _last_step_frame: int = -100
 var _previous_tip: Vector2 = Vector2.ZERO
@@ -28,6 +29,7 @@ var _previous_tip: Vector2 = Vector2.ZERO
 
 func _setup() -> void:
 	_anchor = $AnchorDress.texture(ANCHOR_TEXTURE)
+	_link = MapKit.texture_for(self, &"chain_link", LINK_TEXTURE)
 	_ball = $Ball
 	_sprite = $Ball/Sprite2D
 	_shape.radius = ball_radius * HIT_RATIO
@@ -131,10 +133,10 @@ func _draw_chain(tip: Vector2) -> void:
 		return
 	var direction := tip / distance
 	var angle := direction.angle() - PI / 2.0
-	var half := LINK_TEXTURE.get_size() / 2.0
-	var step := LINK_TEXTURE.get_size().y - 1.0
+	var half := _link.get_size() / 2.0
+	var step := _link.get_size().y - 1.0
 	var count := int(maxf(distance - ball_radius, 0.0) / step)
 	for i in count:
 		var centre := direction * (float(i) * step + half.y + 2.0)
 		draw_set_transform(centre, angle)
-		draw_texture(LINK_TEXTURE, -half)
+		draw_texture(_link, -half)

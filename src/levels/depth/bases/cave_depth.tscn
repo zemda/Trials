@@ -10,7 +10,6 @@
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="8_support"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="9_surface"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/girder.tscn" id="10_girder"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/chain.tscn" id="11_chain"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/vine.tscn" id="12_vine"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/drip_spot.tscn" id="13_drip"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/face_detail.svg" id="22_detail"]
@@ -21,14 +20,6 @@
 script = ExtResource("8_support")
 scene = ExtResource("10_girder")
 outdoors = false
-
-[sub_resource type="Resource" id="Chains"]
-script = ExtResource("9_surface")
-scene = ExtResource("11_chain")
-chance = 0.05
-salt = 1
-outdoors = false
-clearance = 5
 
 [sub_resource type="Resource" id="Vines"]
 script = ExtResource("9_surface")
@@ -71,7 +62,7 @@ skin = ExtResource("25_rock")
 z_index = -2
 script = ExtResource("7_props")
 depth_scale = 0.94
-rules = Array[Resource]([SubResource("Girders"), SubResource("Chains"), SubResource("Vines")])
+rules = Array[Resource]([SubResource("Girders"), SubResource("Vines")])
 
 [node name="Drips" type="Node2D" parent="." groups=["depth_full"]]
 z_index = -1
