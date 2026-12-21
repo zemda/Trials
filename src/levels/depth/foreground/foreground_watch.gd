@@ -32,6 +32,8 @@ func _physics_process(_delta: float) -> void:
 
 ## true when something the player must see is inside the screen-space rect
 func covers(area: Rect2) -> bool:
+	if _tree_changed:
+		_refresh()
 	return _watched.any(func(node: Node2D) -> bool:
 		return area.has_point(node.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5)) \
 		or _hazards.any(func(body: CollisionObject2D) -> bool:

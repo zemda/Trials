@@ -104,3 +104,17 @@ func test_a_warded_bolt_takes_the_quiller_down_and_it_returns_after_death() -> v
 	await physics_frames(3)
 	check(_quiller() != null and not _gone(_quiller().get_instance_id()), "the quiller is back after the respawn")
 	check(_bolt() == null, "no bolt survives the respawn")
+
+
+func test_a_shielded_quiller_wears_a_shield_on_its_back() -> void:
+	var plain := await _room()
+	check(not (plain.get_node("Shield") as Sprite2D).visible, "a plain quiller carries no shield")
+	var guarded: Quiller = load("res://nodes/enemy/quiller/quiller.tscn").instantiate()
+	guarded.shielded = true
+	plain.get_parent().add_child(guarded)
+	guarded.global_position = plain.global_position + Vector2(-64.0, 0.0)
+	await physics_frames(2)
+	var shield := guarded.get_node("Shield") as Sprite2D
+	check(shield.visible, "a shielded quiller shows its shield")
+	guarded.face(guarded.global_position + Vector2(-100.0, 0.0))
+	check(shield.flip_h and guarded.sprite.flip_h, "the shield turns with the quiller")

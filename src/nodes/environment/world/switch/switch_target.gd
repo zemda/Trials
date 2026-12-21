@@ -10,6 +10,7 @@ const STRUCK: Texture2D = preload("res://assets/sprites/switch/target_struck.svg
 const RAYS: Texture2D = preload("res://assets/sprites/switch/target_rays.svg")
 const TIMER: Texture2D = preload("res://assets/sprites/switch/target_timer.svg")
 const TIMER_STEPS := 12
+const CHAIN_MOUNT := preload("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn")
 const DEBOUNCE_TICKS := 15
 const STRUCK_TICKS := 8
 
@@ -27,6 +28,8 @@ const STRUCK_TICKS := 8
 ## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
 @export var cable: bool = true
+## Hangs from the block above on a rod, or from an anchor block in open air
+@export var hung: bool = false
 
 static var _clear_by_world: Dictionary = {}
 static var _clear_version := -1
@@ -84,6 +87,10 @@ func _ready() -> void:
 	add_child(_glyph)
 	_trigger = SwitchTrigger.new(self, _paint, restore, changed.emit)
 	_trigger.bind(_glyph)
+	if hung:
+		var mount := CHAIN_MOUNT.instantiate() as ChainMount
+		mount.position = Vector2(0.0, -7.0)
+		add_child(mount)
 
 
 func _physics_process(_delta: float) -> void:

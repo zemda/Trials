@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/components/windup_cue.gd" id="8_cue"]
 [ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_aim_line.gd" id="9_line"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="10_replay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/quiller/quiller_shield.svg" id="11_shield"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 radius = 7.0
@@ -23,6 +24,12 @@ bolt_scene = ExtResource("2_bolt")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -14)
 scale = Vector2(2, 2)
+
+[node name="Shield" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -14)
+scale = Vector2(2, 2)
+texture = ExtResource("11_shield")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -13)

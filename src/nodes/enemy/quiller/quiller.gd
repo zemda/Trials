@@ -13,11 +13,14 @@ const AIM_FRAME := 2
 @export_range(60.0, 1000.0) var bolt_speed: float = 340.0
 @export_range(0.2, 5.0) var reload_time: float = 1.6
 @export_range(32.0, 600.0) var sight_range: float = 260.0
+## a shot a ward turns back is lost on it
+@export var shielded: bool = false
 
 var aim_direction := Vector2.RIGHT
 
 @onready var cue: WindupCue = $Cue
 @onready var aim_line: QuillerAimLine = $AimLine
+@onready var _shield: Sprite2D = $Shield
 
 
 func _ready() -> void:
@@ -25,10 +28,13 @@ func _ready() -> void:
 	stay_in_place = true
 	sprite.sprite_frames = _frames()
 	sprite.play(&"idle")
+	_shield.texture = MapKit.texture_for(self, MapKit.QUILLER_SHIELD, _shield.texture)
+	_shield.visible = shielded
 
 
 func shot_down() -> void:
-	queue_free()
+	if not shielded:
+		queue_free()
 
 
 func muzzle() -> Vector2:
@@ -42,6 +48,7 @@ func sees_target() -> bool:
 
 func face(point: Vector2) -> void:
 	sprite.flip_h = point.x < global_position.x
+	_shield.flip_h = sprite.flip_h
 
 
 func ticks_of(seconds: float) -> int:
