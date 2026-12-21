@@ -64,39 +64,51 @@ tile_map_data = PackedByteArray("AACMAD4AAQACAAIAAACLAD4AAQABAAIAAACKAD4AAQABAAI
 
 [node name="HookPoint" parent="HookPoints" unique_id=1104072833 instance=ExtResource("8_fd72h")]
 position = Vector2(6256, -3952)
+one_time_use_chance = 0.5
 
 [node name="HookPoint2" parent="HookPoints" unique_id=1991973424 instance=ExtResource("8_fd72h")]
 position = Vector2(6112, -3872)
+one_time_use_chance = 0.5
 
 [node name="HookPoint3" parent="HookPoints" unique_id=745595773 instance=ExtResource("8_fd72h")]
 position = Vector2(6256, -3152)
+one_time_use_chance = 0.5
 
 [node name="HookPoint4" parent="HookPoints" unique_id=1950133126 instance=ExtResource("8_fd72h")]
 position = Vector2(6112, -3072)
+one_time_use_chance = 0.5
 
 [node name="HookPoint5" parent="HookPoints" unique_id=660138374 instance=ExtResource("8_fd72h")]
 position = Vector2(6256, -2352)
+one_time_use_chance = 0.5
 
 [node name="HookPoint6" parent="HookPoints" unique_id=1786503941 instance=ExtResource("8_fd72h")]
 position = Vector2(6112, -2272)
+one_time_use_chance = 0.5
 
 [node name="HookPoint7" parent="HookPoints" unique_id=1418868855 instance=ExtResource("8_fd72h")]
 position = Vector2(6256, -1552)
+one_time_use_chance = 0.5
 
 [node name="HookPoint8" parent="HookPoints" unique_id=1782073899 instance=ExtResource("8_fd72h")]
 position = Vector2(6112, -1472)
+one_time_use_chance = 0.5
 
 [node name="HookPoint9" parent="HookPoints" unique_id=1793041887 instance=ExtResource("8_fd72h")]
 position = Vector2(6256, -752)
+one_time_use_chance = 0.5
 
 [node name="HookPoint10" parent="HookPoints" unique_id=350026200 instance=ExtResource("8_fd72h")]
 position = Vector2(6112, -672)
+one_time_use_chance = 0.5
 
 [node name="HookPoint11" parent="HookPoints" unique_id=919889481 instance=ExtResource("8_fd72h")]
 position = Vector2(6256, 48)
+one_time_use_chance = 0.5
 
 [node name="HookPoint12" parent="HookPoints" unique_id=130072898 instance=ExtResource("8_fd72h")]
 position = Vector2(6112, 128)
+one_time_use_chance = 0.5
 
 [node name="HookPoint13" parent="HookPoints" unique_id=1967361780 instance=ExtResource("8_fd72h")]
 position = Vector2(3008, 352)

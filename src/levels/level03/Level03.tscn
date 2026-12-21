@@ -85,6 +85,7 @@ x_scale = 3
 
 [node name="HookPoint8" parent="HookPoints" instance=ExtResource("8_ndbhf")]
 position = Vector2(2719, -980)
+one_time_use_chance = 0.5
 x_scale = 2
 
 [node name="HookPoint9" parent="HookPoints" instance=ExtResource("8_ndbhf")]
