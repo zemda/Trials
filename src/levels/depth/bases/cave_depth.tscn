@@ -53,7 +53,7 @@ script = ExtResource("2_thick")
 palette = ExtResource("3_pal")
 face_detail = ExtResource("22_detail")
 
-[node name="Skin" type="Node2D" parent="." groups=["depth_full"]]
+[node name="Skin" type="Node2D" parent="."]
 script = ExtResource("24_skin")
 enabled = true
 skin = ExtResource("25_rock")
