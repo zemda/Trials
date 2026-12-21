@@ -48,7 +48,7 @@ func setup(ghost_run: GhostRun, player: Player, level: Node = null) -> void:
 		_sprite.texture_filter = player_sprite.texture_filter
 	_sprite.modulate = TINT
 	add_child(_sprite)
-	if GameOptions.rig_enabled() and run != null and run.has_rig_data():
+	if GameOptions.rig_enabled() and run != null:
 		_sprite.visible = false
 		_rig_group = TINTED_RIG.instantiate() as TintedRig
 		_rig_group.tint = TINT

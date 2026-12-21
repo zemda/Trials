@@ -22,7 +22,7 @@ func _make_run(count: int, level_time: float) -> GhostRun:
 	var run := GhostRun.new()
 	for i in count:
 		var t := float(i) / 30.0
-		run.add_sample(t, Vector2(i * 3.5, -i * 0.25), "run" if i % 2 == 0 else "jump", i % 3 == 0, i % 5 != 0)
+		run.add_sample(t, Vector2(i * 3.5, -i * 0.25), "run" if i % 2 == 0 else "jump", i % 3 == 0, i % 5 != 0, i)
 	run.level_time = level_time
 	return run
 
@@ -41,6 +41,7 @@ func test_format_round_trip() -> void:
 		check(loaded.anim_at(i) == run.anim_at(i), "anim %d" % i)
 		check(loaded.flip_at(i) == run.flip_at(i), "flip %d" % i)
 		check(loaded.visible_at(i) == run.visible_at(i), "visible %d" % i)
+		check(loaded.rig_state_at(i) == run.rig_state_at(i), "rig state %d" % i)
 	metric("ghost_bytes_per_minute", _make_run(1800, 60.0).to_bytes().size())
 
 

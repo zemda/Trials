@@ -3,7 +3,6 @@ extends RefCounted
 
 const MAGIC: int = 0x31545754
 const VERSION: int = 2
-const FIRST_POSE_VERSION: int = 2
 const HEADER_SIZE: int = 12
 const POS_SCALE: float = 8.0
 const ROT_SCALE: float = 256.0 / TAU
@@ -180,8 +179,7 @@ static func from_bytes(bytes: PackedByteArray) -> WorldTrack:
 	buf.data_array = bytes
 	if buf.get_u32() != MAGIC:
 		return null
-	var version := buf.get_u16()
-	if version < 1 or version > VERSION:
+	if buf.get_u16() != VERSION:
 		return null
 	var world := WorldTrack.new()
 	world.sample_count = buf.get_u32()
@@ -191,7 +189,7 @@ static func from_bytes(bytes: PackedByteArray) -> WorldTrack:
 		if track == null:
 			return null
 		world.tracks.append(track)
-	if version >= FIRST_POSE_VERSION and not PoseCodec.read(buf, bytes.size(), world.sample_count, world.textures, world.poses):
+	if not PoseCodec.read(buf, bytes.size(), world.sample_count, world.textures, world.poses):
 		return null
 	return world
 
