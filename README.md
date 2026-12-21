@@ -1,6 +1,6 @@
 # Trials
 
-![Swinging on a rope under the aurora](docs/images/hero.png)
+![Jumping past a spider in the rain](docs/images/rain.png)
 
 ## Gameplay Mechanics
 Navigate through intricate levels using these mechanics:
@@ -16,9 +16,7 @@ Navigate through intricate levels using these mechanics:
 ### Portals
 - There's a chance, that they will either move you forward or not...
 
-![A spider coming down on its silk](docs/images/spider.png)
-
-![Spiders on the islands](docs/images/islands.png)
+![Riding the clockwork wheels in the belfry](docs/images/belfry.png)
 
 ## Controls
 
@@ -30,8 +28,15 @@ Navigate through intricate levels using these mechanics:
 | Grab rope | E |
 | Leave rope | E, Space or Up |
 | Climb a rope | Shift up, S or Down down |
+| Dash | Q or right mouse button |
+| Glide | Hold jump while falling |
+| Slam | C |
+| Recall | X |
+| Ward | F |
+| Back to checkpoint | R |
 | Pause | P |
 | Skip level | ESC (debug builds only) |
+| Fly mode | Z (debug builds only) |
 
 *All controls can be modified in the settings*
 
