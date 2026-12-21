@@ -16,6 +16,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/image="uid://ycmu5qpgykqp"
 config/icon="uid://buvxuu0mg1sqy"
+config/macos_native_icon="res://assets/icon/icon_macos.icns"
 
 [autoload]
 
