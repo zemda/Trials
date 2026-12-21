@@ -57,7 +57,7 @@ Godot 4.8. The project is in `src/`.
 
 ```
 tools/godot.sh --headless --import   # first run only
-tools/godot.sh                       # run the game, offline
+TRIALS_WINDOW=1 tools/godot.sh       # run the game, offline
 tools/test.sh                # whole test suite
 tools/test.sh --changed      # only tests affected by your changes
 ```

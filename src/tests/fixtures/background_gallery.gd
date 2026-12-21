@@ -1,5 +1,5 @@
 extends LevelManager
-## BACKGROUND_SCENERY=night tools/godot.sh res://tests/fixtures/background_gallery.tscn
+## BACKGROUND_SCENERY=night TRIALS_WINDOW=1 tools/godot.sh res://tests/fixtures/background_gallery.tscn
 ## also BACKGROUND_ZONE_SCENERY, BACKGROUND_ZONE_BELOW and BACKGROUND_HEIGHT, and [ ] switch the scenery while it runs
 
 @onready var _background := $Background as Background
