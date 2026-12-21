@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/exit_surface.svg" id="exit_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/teleport_surface.svg" id="tp_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/ability_shrine.svg" id="shrine_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
@@ -48,6 +49,7 @@ textures = Dictionary[StringName, Texture2D]({
 &"chain_link": ExtResource("t_chain_link"),
 &"checkpoint": ExtResource("t_checkpoint"),
 &"checkpoint_glow": ExtResource("t_checkpoint_glow"),
+&"seesaw_plank": ExtResource("plank_t"),
 &"crate": ExtResource("t_crate"),
 &"crusher_shell": ExtResource("t_crusher_shell"),
 &"gate_housing": ExtResource("t_gate_housing"),

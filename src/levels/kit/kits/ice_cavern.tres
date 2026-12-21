@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/exit_surface.svg" id="exit_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/teleport_surface.svg" id="tp_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/ability_shrine.svg" id="shrine_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
@@ -44,6 +45,7 @@ textures = Dictionary[StringName, Texture2D]({
 &"checkpoint_glow": ExtResource("6_t"),
 &"hook_rail": ExtResource("7_t"),
 &"hook_cap": ExtResource("8_t"),
+&"seesaw_plank": ExtResource("plank_t"),
 &"crate": ExtResource("9_t"),
 &"rail_body": ExtResource("10_t"),
 &"rail_wheel": ExtResource("11_t"),

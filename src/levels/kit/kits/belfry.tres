@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/exit_surface.svg" id="exit_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/teleport_surface.svg" id="tp_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/ability_shrine.svg" id="shrine_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
@@ -61,6 +62,7 @@ textures = Dictionary[StringName, Texture2D]({
 &"cog_hub": ExtResource("35_t"),
 &"cog_platform": ExtResource("37_t"),
 &"cog_tooth": ExtResource("36_t"),
+&"seesaw_plank": ExtResource("plank_t"),
 &"crate": ExtResource("10_t"),
 &"crusher_shell": ExtResource("18_t"),
 &"gate_housing": ExtResource("22_t"),

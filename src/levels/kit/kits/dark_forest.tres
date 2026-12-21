@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/exit_surface.svg" id="exit_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/teleport_surface.svg" id="tp_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/ability_shrine.svg" id="shrine_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
@@ -44,6 +45,7 @@ textures = Dictionary[StringName, Texture2D]({
 &"checkpoint_glow": ExtResource("8_t"),
 &"hook_rail": ExtResource("9_t"),
 &"hook_cap": ExtResource("10_t"),
+&"seesaw_plank": ExtResource("plank_t"),
 &"crate": ExtResource("11_t"),
 &"rail_body": ExtResource("12_t"),
 &"rail_wheel": ExtResource("13_t"),

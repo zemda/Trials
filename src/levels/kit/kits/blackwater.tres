@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/exit_surface.svg" id="exit_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/teleport_surface.svg" id="tp_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/ability_shrine.svg" id="shrine_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/seesaw_plank.svg" id="plank_t"]
 
 [resource]
 script = ExtResource("1_kit")
@@ -50,6 +51,7 @@ textures = Dictionary[StringName, Texture2D]({
 &"checkpoint_glow": ExtResource("t5"),
 &"hook_rail": ExtResource("t6"),
 &"hook_cap": ExtResource("t7"),
+&"seesaw_plank": ExtResource("plank_t"),
 &"crate": ExtResource("t8"),
 &"rail_body": ExtResource("t9"),
 &"rail_wheel": ExtResource("t10"),

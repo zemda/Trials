@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://d2ymo5ydvjncv"]
+[gd_scene load_steps=6 format=3 uid="uid://d2ymo5ydvjncv"]
 
 [ext_resource type="Script" uid="uid://32rtcfrt6b2" path="res://nodes/environment/world/seesaw/plank.gd" id="1_76qqq"]
 [ext_resource type="Texture2D" uid="uid://246xwods8bnq" path="res://assets/sprites/world/plank/plank.png" id="1_ul5wt"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yxfdg"]
 size = Vector2(48.0333, 2.9916)
@@ -18,6 +19,11 @@ shape = SubResource("RectangleShape2D_yxfdg")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_ul5wt")
+
+[node name="KitDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"seesaw_plank"
+targets = [NodePath("../Sprite2D")]
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
