@@ -24,6 +24,8 @@ const COG_AXLE: StringName = &"cog_axle"
 @export var textures: Dictionary[StringName, Texture2D] = {}
 ## what the back plates of static objects are multiplied with
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)
+## glow, rim and ring of the level exit
+@export var exit_color := Color(0.5, 0.2, 0.75, 1.0)
 ## how the solid blocks of the map are drawn, the depth theme's own skin when empty
 @export var block_skin: TileSkin
 

@@ -19,6 +19,11 @@ shape = SubResource("CircleShape2D_5hqjg")
 [node name="Art" type="Node2D" parent="."]
 position = Vector2(0, 7)
 
+[node name="Surface" type="Sprite2D" parent="Art"]
+z_index = 1
+centered = false
+offset = Vector2(-20, -46)
+
 [node name="Frame" type="Sprite2D" parent="Art"]
 z_index = 2
 centered = false
@@ -28,3 +33,8 @@ offset = Vector2(-20, -46)
 script = ExtResource("2_dress")
 key = &"exit_portal"
 targets = [NodePath("../Art/Frame")]
+
+[node name="SurfaceDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("2_dress")
+key = &"exit_surface"
+targets = [NodePath("../Art/Surface")]

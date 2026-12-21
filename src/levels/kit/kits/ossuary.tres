@@ -40,11 +40,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_platform.svg" id="37_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/cog_axle.svg" id="38_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/exit_portal.svg" id="exit_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ossuary/exit_surface.svg" id="exit_s"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
+&"exit_surface": ExtResource("exit_s"),
 &"bolt": ExtResource("31_t"),
 &"bridge_tile": ExtResource("21_t"),
 &"chain_anchor": ExtResource("2_t"),
@@ -84,4 +86,5 @@ textures = Dictionary[StringName, Texture2D]({
 &"well": ExtResource("27_t")
 })
 plate_tint = Color(0.06, 0.055, 0.05, 1)
+exit_color = Color(1.000, 0.784, 0.376, 1)
 block_skin = ExtResource("skin_res")

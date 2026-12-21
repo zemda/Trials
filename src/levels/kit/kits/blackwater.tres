@@ -31,11 +31,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/vent.svg" id="t26"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/bolt.svg" id="t27"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/exit_portal.svg" id="exit_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/exit_surface.svg" id="exit_s"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
+&"exit_surface": ExtResource("exit_s"),
 &"chain_anchor": ExtResource("t0"),
 &"chain_link": ExtResource("t1"),
 &"hook_mount": ExtResource("t2"),
@@ -66,4 +68,5 @@ textures = Dictionary[StringName, Texture2D]({
 &"bolt": ExtResource("t27")
 })
 plate_tint = Color(0.05, 0.065, 0.055, 1)
+exit_color = Color(0.608, 0.773, 0.192, 1)
 block_skin = ExtResource("skin_res")

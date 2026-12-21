@@ -31,11 +31,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/vent.svg" id="t_vent"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/well.svg" id="t_well"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/exit_portal.svg" id="exit_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rift/exit_surface.svg" id="exit_s"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
+&"exit_surface": ExtResource("exit_s"),
 &"bolt": ExtResource("t_bolt"),
 &"bridge_tile": ExtResource("t_bridge_tile"),
 &"chain_anchor": ExtResource("t_chain_anchor"),
@@ -66,4 +68,5 @@ textures = Dictionary[StringName, Texture2D]({
 &"well": ExtResource("t_well")
 })
 plate_tint = Color(0.05, 0.045, 0.08, 1)
+exit_color = Color(0.627, 0.502, 1.000, 1)
 block_skin = ExtResource("skin_res")

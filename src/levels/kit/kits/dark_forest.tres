@@ -25,11 +25,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/plate_housing.svg" id="25_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/chain_anchor.svg" id="anchor_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/exit_portal.svg" id="exit_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/dark_forest/exit_surface.svg" id="exit_s"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
+&"exit_surface": ExtResource("exit_s"),
 &"chain_anchor": ExtResource("anchor_t"),
 &"chain_link": ExtResource("4_t"),
 &"hook_mount": ExtResource("5_t"),
@@ -54,4 +56,5 @@ textures = Dictionary[StringName, Texture2D]({
 &"plate_housing": ExtResource("25_t")
 })
 plate_tint = Color(0.07, 0.06, 0.04, 1)
+exit_color = Color(0.561, 0.753, 0.314, 1)
 block_skin = ExtResource("skin_res")

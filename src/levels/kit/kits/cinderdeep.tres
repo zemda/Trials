@@ -31,11 +31,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/bolt.svg" id="t26"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/recall_mark.svg" id="t27"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/exit_portal.svg" id="exit_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/cinderdeep/exit_surface.svg" id="exit_s"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
+&"exit_surface": ExtResource("exit_s"),
 &"chain_anchor": ExtResource("t0"),
 &"chain_link": ExtResource("t1"),
 &"hook_mount": ExtResource("t2"),
@@ -66,4 +68,5 @@ textures = Dictionary[StringName, Texture2D]({
 &"recall_mark": ExtResource("t27")
 })
 plate_tint = Color(0.07, 0.055, 0.055, 1)
+exit_color = Color(1.000, 0.353, 0.157, 1)
 block_skin = ExtResource("skin_res")
