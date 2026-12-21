@@ -40,11 +40,7 @@ static func smooth_motion_enabled() -> bool:
 
 
 static func depth_quality() -> int:
-	return clampi(int(_read(GAMEPLAY, "depth_quality", default_depth_quality())), DepthQuality.OFF, DepthQuality.FULL)
-
-
-static func default_depth_quality() -> int:
-	return DepthQuality.SIMPLE if OS.has_feature("web") else DepthQuality.FULL
+	return clampi(int(_read(GAMEPLAY, "depth_quality", DepthQuality.FULL)), DepthQuality.OFF, DepthQuality.FULL)
 
 
 static func volume(bus: String) -> float:
