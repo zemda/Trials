@@ -9,8 +9,9 @@ func update(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("enemy_shoot_test"):
-		var pl =  get_tree().get_first_node_in_group("Player")
+	var key := event as InputEventKey
+	if OS.is_debug_build() and key != null and key.pressed and not key.echo and key.physical_keycode == KEY_CTRL:
+		var pl = get_tree().get_first_node_in_group("Player")
 		var global_click_pos = pl.get_global_mouse_position()
 		
 		print("Global position: ", global_click_pos)
