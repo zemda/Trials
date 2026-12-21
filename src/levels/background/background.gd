@@ -148,6 +148,12 @@ static var _sky_clock_frame: int = -1
 		zone_rect = value
 		_update_scenery()
 
+## world rectangles the walls stay inside, so their edges hide under tiles, empty leaves them free
+@export var zone_bounds: Array[Rect2] = []:
+	set(value):
+		zone_bounds = value
+		_update_scenery()
+
 ## camera height the sky and its layers are laid out around, set it to where the level is played
 @export var backdrop_height: float = 0.0:
 	set(value):
@@ -198,6 +204,19 @@ func zones() -> Array[Rect2]:
 	return list
 
 
+## the zones where they can be seen
+func bounded_zones() -> Array[Rect2]:
+	if zone_bounds.is_empty():
+		return ZoneArea.merged(zones())
+	var list: Array[Rect2] = []
+	for zone in zones():
+		for bound in zone_bounds:
+			var part := zone.intersection(bound)
+			if part.has_area():
+				list.append(part)
+	return ZoneArea.merged(list)
+
+
 func _push_view() -> void:
 	if not is_inside_tree() or _painters == null:
 		return
@@ -220,8 +239,8 @@ func _update_scenery() -> void:
 		push_warning("two skies do not mix, %s is left out" % zone_theme.resource_path.get_file())
 	_painters.use_sky(sky, _sky_overrides, _resolved_seed())
 	_painters.use_height(backdrop_height)
-	_painters.use_walls(outer, inner, list, fmod(_resolved_scenery_seed() * 613.0, 4096.0))
-	_painters.use_tint(outside.light_tint, inside.light_tint if not list.is_empty() else outside.light_tint)
+	_painters.use_walls(outer, inner, list, zone_bounds, fmod(_resolved_scenery_seed() * 613.0, 4096.0))
+	_painters.use_tint(outside.light_tint, inside.light_tint if not list.is_empty() else outside.light_tint, bounded_zones())
 
 
 func _override(param: StringName, value: Variant) -> void:

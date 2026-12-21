@@ -3,11 +3,42 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/lamp.svg" id="1_l"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/glow.svg" id="2_g"]
 [ext_resource type="Script" path="res://levels/depth/air/flicker.gd" id="3_f"]
+[ext_resource type="Script" path="res://levels/depth/air/lamp.gd" id="4_lamp"]
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="5_support"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/chain_link.svg" id="6_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/lamp_post.svg" id="7_post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/girder_foot.svg" id="8_foot"]
 
 [sub_resource type="CanvasItemMaterial" id="Add"]
 blend_mode = 1
 
 [node name="Lamp" type="Node2D"]
+script = ExtResource("4_lamp")
+
+[node name="Chain" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("6_chain")
+centered = false
+offset = Vector2(-2, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 16)
+
+[node name="Post" type="Node2D" parent="."]
+position = Vector2(0, 9)
+script = ExtResource("5_support")
+
+[node name="Body" type="Sprite2D" parent="Post"]
+texture_repeat = 2
+texture = ExtResource("7_post")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 16)
+
+[node name="Foot" type="Sprite2D" parent="Post"]
+texture = ExtResource("8_foot")
+centered = false
+offset = Vector2(-8, -4)
 
 [node name="Glow" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.75)

@@ -1,17 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
-[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="14_plane"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/light_layer.tscn" id="14_light"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="15_shaft"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="16_lamp"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/foundry_foreground.tscn" id="98_fg"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
-[node name="Light" type="Node2D" parent="." groups=["depth_full"]]
-z_index = -2
-script = ExtResource("14_plane")
-depth_scale = 0.95
+[node name="Light" parent="." instance=ExtResource("14_light")]
 
 [node name="ShaftCorridor" parent="Light" instance=ExtResource("15_shaft")]
 position = Vector2(342, 50)

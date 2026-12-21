@@ -12,29 +12,29 @@ const GROUND_SLACK := 3.0
 @export var fade_speed := 8.0
 ## Slower than the fade out so a piece never pops back in.
 @export var return_speed := 1.5
-## Off for mist that may drift across solid ground.
-@export var clears_ground := true
 
 var watch: ForegroundWatch
 
 
+func _ready() -> void:
+	set_process(watch != null)
+
+
 func _process(delta: float) -> void:
-	var viewport := get_viewport()
-	var view := viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	var view := DepthPlane.view_rect(get_viewport())
 	var screen := _screen_area()
 	if not screen.intersects(view.grow(VIEW_MARGIN)):
 		return
-	var target := faded_alpha if is_covered() else 1.0
+	var target := faded_alpha if watch.hides(screen) else 1.0
 	if not screen.intersects(view):
 		modulate.a = target
 		return
 	modulate.a = lerpf(modulate.a, target, 1.0 - exp(-(fade_speed if target < modulate.a else return_speed) * delta))
 
 
+## anywhere in the level, for the moment it is placed
 func is_covered() -> bool:
-	if watch == null:
-		return false
-	return watch.covers(_screen_area()) or (clears_ground and watch.covers_ground((global_transform * area).grow(-GROUND_SLACK)))
+	return watch.covers(_screen_area()) or watch.covers_ground((global_transform * area).grow(-GROUND_SLACK))
 
 
 func _screen_area() -> Rect2:

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_edge.tscn" id="cave_rock_edge"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_lip.tscn" id="cave_rock_lip"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_pillar.tscn" id="cave_pillar"]
 
 [sub_resource type="Resource" id="Overhangs"]
 script = ExtResource("2_surface")
@@ -26,23 +25,13 @@ clearance = 6
 min_thickness = 2
 half_span = 5
 
-[sub_resource type="Resource" id="Pillars"]
-script = ExtResource("2_surface")
-scene = ExtResource("cave_pillar")
-chance = 0.12
-salt = 16
-side = 1
-clearance = 15
-min_thickness = 3
-half_span = 2
-
 [node name="CanyonForeground" type="Node2D"]
 
 [node name="Front" type="Node2D" parent="."]
 modulate = Color(5, 3.4, 1.1, 1)
 z_index = 30
 script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("Overhangs"), SubResource("Lips"), SubResource("Pillars")])
+rules = Array[Resource]([SubResource("Overhangs"), SubResource("Lips")])
 
 [node name="Air" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30

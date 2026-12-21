@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7va4hr50kcoj"
-path="res://.godot/imported/fg_pillar.svg-a1c2fe36ee175a11fa0f0089eda4f91f.ctex"
+uid="uid://dg710kqndn1ks"
+path="res://.godot/imported/fg_pillar_cap.svg-2e0f371e2b581fef259eb9d75782a0ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/cave/fg_pillar.svg"
-dest_files=["res://.godot/imported/fg_pillar.svg-a1c2fe36ee175a11fa0f0089eda4f91f.ctex"]
+source_file="res://assets/sprites/depth/cave/fg_pillar_cap.svg"
+dest_files=["res://.godot/imported/fg_pillar_cap.svg-2e0f371e2b581fef259eb9d75782a0ab.ctex"]
 
 [params]
 

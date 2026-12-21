@@ -12,6 +12,8 @@ enum Side { UNDER_CEILING, ON_GROUND }
 @export var min_thickness := 0
 ## Cells to each side that must carry the same clear surface, so a wide piece never pokes past an edge or into a wall. Pieces then keep a full width apart.
 @export var half_span := 0
+## Above 0 a hanging piece reaches down to the ground, at most this many cells below, and gets the way there as its length. Uneven spots are left out.
+@export var span_max := 0
 
 
 func place(context: DepthContext, into: PropLayer) -> void:
@@ -23,12 +25,21 @@ func place(context: DepthContext, into: PropLayer) -> void:
 			return
 		for x in range(area.position.x, area.end.x):
 			var cell := Vector2i(x, y)
-			if not grid.is_solid(cell) or not _clear(grid, cell, away) or not _thin(grid, cell, away) or not _deep(grid, cell, away) or not _spans(grid, cell, away) or not _faces_play(grid, cell, away) or not picked(cell):
+			if not _fits(grid, cell, away) or not picked(cell):
 				continue
 			var rect := grid.cell_rect(cell)
 			var anchor := Vector2(rect.get_center().x, rect.end.y if away == Vector2i.DOWN else rect.position.y)
-			if allowed(context, anchor + Vector2(away)) and into.claim(_footprint(cell)):
-				_keep_if_clear(into.spawn(scene, anchor))
+			if not context.is_seen(anchor, away) or not allowed(context, anchor + Vector2(away)) or not into.claim(_footprint(cell)):
+				continue
+			var prop := into.spawn(scene, anchor)
+			if span_max > 0:
+				prop.set("length", float(grid.free_cells(cell + away, away, span_max) * SolidGrid.TILE))
+			_keep_if_clear(prop)
+
+
+func _fits(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
+	return grid.is_solid(cell) and _clear(grid, cell, away) and _thin(grid, cell, away) and _deep(grid, cell, away) \
+		and _spans(grid, cell, away) and _faces_play(grid, cell, away)
 
 
 func _clear(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
@@ -39,15 +50,17 @@ func _clear(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
 
 
 func _spans(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
-	if half_span <= 0:
-		return true
 	if posmod(cell.x, half_span * 2 + 1) != 0:
 		return false
-	for reach in range(1, half_span + 1):
-		for side: int in [-1, 1]:
-			var beside := cell + Vector2i(side * reach, 0)
-			if not grid.is_solid(beside) or not _clear(grid, beside, away):
-				return false
+	var across := grid.free_cells(cell + away, away, span_max) if span_max > 0 else 0
+	if across < 0:
+		return false
+	for x in range(cell.x - half_span, cell.x + half_span + 1):
+		var beside := Vector2i(x, cell.y)
+		if not grid.is_solid(beside) or not _clear(grid, beside, away):
+			return false
+		if span_max > 0 and grid.free_cells(beside + away, away, span_max) != across:
+			return false
 	return true
 
 

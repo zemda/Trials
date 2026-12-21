@@ -1,13 +1,32 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/fg_pillar.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_support.gd" id="1_f"]
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="2_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/fg_pillar_body.svg" id="3_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/fg_pillar_cap.svg" id="4_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/fg_pillar_foot.svg" id="5_f"]
 
 [node name="CavePillar" type="Node2D"]
 script = ExtResource("1_f")
-area = Rect2(-24, -240, 48, 240)
+area = Rect2(-28, 0, 56, 96)
 
-[node name="Sprite" type="Sprite2D" parent="."]
-texture = ExtResource("2_t")
+[node name="Leg" type="Node2D" parent="."]
+script = ExtResource("2_s")
+
+[node name="Body" type="Sprite2D" parent="Leg"]
+texture_repeat = 2
+texture = ExtResource("3_b")
 centered = false
-offset = Vector2(-24, -240)
+offset = Vector2(-24, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="Cap" type="Sprite2D" parent="Leg"]
+texture = ExtResource("4_c")
+centered = false
+offset = Vector2(-24, 0)
+
+[node name="Foot" type="Sprite2D" parent="Leg"]
+texture = ExtResource("5_f")
+centered = false
+offset = Vector2(-28, -40)

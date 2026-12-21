@@ -2,6 +2,8 @@ class_name DepthContext
 extends RefCounted
 
 const PLAYER_GROUP := &"Player"
+## how much of a surface must be in reach of the view to be worth dressing
+const LIMIT_MARGIN := 8.0
 
 var level: Node2D
 var ground: TileMapLayer
@@ -16,8 +18,16 @@ var _walled_outside := false
 var _walled_inside := false
 
 
+## false for ground on the outer roof and ceilings under the lowest view, no camera ever shows what grows there
+func is_seen(surface: Vector2, away: Vector2i) -> bool:
+	var manager := level as LevelManager
+	if manager == null:
+		return true
+	return surface.y > manager.camera_limit_top + LIMIT_MARGIN if away == Vector2i.UP else surface.y < manager.camera_limit_bottom - LIMIT_MARGIN
+
+
 func read_background(background: Background) -> void:
-	_zones = background.zones()
+	_zones = background.bounded_zones()
 	_walled_outside = background.map_theme.kind == BackgroundTheme.Kind.WALLS
 	_walled_inside = background.zone_theme.kind == BackgroundTheme.Kind.WALLS
 
@@ -27,6 +37,14 @@ func is_walled(world: Vector2) -> bool:
 		if zone.has_point(world):
 			return _walled_inside
 	return _walled_outside
+
+
+## px to the nearest edge of the walled part, negative in the open
+func depth_in_walls(world: Vector2) -> float:
+	if _walled_inside == _walled_outside:
+		return INF if _walled_outside else -INF
+	var depth := ZoneArea.depth_in(_zones, world)
+	return depth if _walled_inside else -depth
 
 
 ## false when a zone edge cuts the row between left and right, so cells need testing one by one

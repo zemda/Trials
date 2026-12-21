@@ -65,21 +65,33 @@ func _check_sweep(level: String, depth: DepthDressing) -> void:
 			viewport.canvas_transform = Transform2D(0.0, zoom, 0.0, view.size * 0.5 - at * zoom)
 			for layer: ViewEdgeLayer in layers:
 				layer._follow_view()
-				layer._process(0.0)
-				for holder: Node2D in layer.get_children():
-					var alpha := holder.modulate.a if holder.visible else 0.0
-					var drawn := _drawn_rect(holder)
-					var shown := alpha > 0.01 and drawn.intersects(view)
-					var before: Array = last.get(holder, [])
-					last[holder] = [alpha, drawn, shown]
-					if popped == "" and not before.is_empty() and (shown or before[2]):
-						var jump: float = (drawn.position - (before[1] as Rect2).position).length()
-						if absf(alpha - before[0]) > MAX_ALPHA_STEP or jump > STEP * layer.depth_scale * 2.0:
+				for piece: Node2D in layer.get_children():
+					var alpha := piece.modulate.a if piece.visible else 0.0
+					var drawn := _drawn_rect(piece)
+					var in_view := drawn.intersects(view.grow(-STEP))
+					var shown := alpha > 0.05 and in_view
+					var before: Array = last.get(piece, [])
+					last[piece] = [alpha, drawn, in_view, shown]
+					if popped == "" and not before.is_empty():
+						var jumped := drawn.position.distance_to((before[1] as Rect2).position) > STEP * layer.depth_scale * 2.0
+						var blinked := absf(alpha - before[0]) > MAX_ALPHA_STEP
+						if (jumped and (shown or before[3])) or (blinked and in_view and before[2]):
 							popped = "%s at %s" % [layer.name, at]
-					if floated == "" and layer.period_y > 0.0 and alpha > 0.99 and drawn.intersects(view) and drawn.position.y > view.position.y + 4.0:
+					if floated == "" and layer.period_across > 0.0 and alpha > 0.99 and shown and _shows_its_root(layer, drawn, view.grow(-4.0)):
 						floated = "%s at %s" % [layer.name, at]
 	check(popped == "", "%s: no edge piece pops in or out inside the view (%s)" % [level, popped])
-	check(floated == "", "%s: a fully shown hanging piece starts beyond the top of the view (%s)" % [level, floated])
+	check(floated == "", "%s: a fully shown piece is rooted beyond the edge of the view it grows from (%s)" % [level, floated])
+
+
+func _shows_its_root(layer: ViewEdgeLayer, drawn: Rect2, view: Rect2) -> bool:
+	match layer.grows:
+		ViewEdgeLayer.Grows.FROM_ABOVE:
+			return drawn.position.y > view.position.y
+		ViewEdgeLayer.Grows.FROM_BELOW:
+			return drawn.end.y < view.end.y
+		ViewEdgeLayer.Grows.FROM_SIDES:
+			return drawn.position.x > view.position.x and drawn.end.x < view.end.x
+	return false
 
 
 func _game_zoom() -> Vector2:

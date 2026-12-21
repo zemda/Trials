@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/air/light_layer.gd" id="1_l"]
+
+[node name="Light" type="Node2D" groups=["depth_full"]]
+z_index = -2
+script = ExtResource("1_l")
+depth_scale = 0.95

@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://levels/depth/air/flicker.gd" id="3_f"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/light_pool.svg" id="4_p"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/mote.svg" id="5_m"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/shaft_vent.svg" id="6_v"]
 
 [sub_resource type="CanvasItemMaterial" id="Add"]
 blend_mode = 1
@@ -19,7 +20,6 @@ script = ExtResource("1_shaft")
 [node name="Beam" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.7)
 material = SubResource("Add")
-self_modulate = Color(0.5, 0.56, 0.85, 1)
 texture = ExtResource("2_s")
 centered = false
 offset = Vector2(-24, 0)
@@ -32,13 +32,17 @@ speed = 0.6
 [node name="Pool" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.6)
 material = SubResource("Add")
-self_modulate = Color(0.5, 0.56, 0.85, 1)
 texture = ExtResource("4_p")
 offset = Vector2(0, -1)
 script = ExtResource("3_f")
 base_alpha = 0.6
 amount = 0.08
 speed = 0.6
+
+[node name="Vent" type="Sprite2D" parent="."]
+texture = ExtResource("6_v")
+centered = false
+offset = Vector2(-28, -12)
 
 [node name="Dust" type="CPUParticles2D" parent="."]
 material = SubResource("Add")

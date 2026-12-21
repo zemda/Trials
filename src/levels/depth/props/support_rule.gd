@@ -37,7 +37,7 @@ func _prop_run(context: DepthContext, into: PropLayer, first: int, last: int, ro
 	for x in range(first + spacing, last - floori(spacing / 2.0), spacing):
 		columns.append(x)
 	for x in columns:
-		var drop := _drop(context.grid, Vector2i(x, row))
+		var drop := context.grid.free_cells(Vector2i(x, row + 1), Vector2i.DOWN, max_drop - 1)
 		var top := context.grid.cell_rect(Vector2i(x, row)).end
 		if drop <= 0 or not allowed(context, top) or not picked(Vector2i(x, row)):
 			continue
@@ -53,10 +53,3 @@ func _thin(grid: SolidGrid, first: int, last: int, row: int) -> bool:
 			if depth > max_thickness:
 				return false
 	return true
-
-
-func _drop(grid: SolidGrid, under: Vector2i) -> int:
-	for d in range(1, max_drop + 1):
-		if grid.is_solid(under + Vector2i(0, d)):
-			return d - 1
-	return 0

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
-[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="2_plane"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/light_layer.tscn" id="2_light"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="3_shaft"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="4_lamp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/palette_crystal_grotto.svg" id="5_pal"]
@@ -12,10 +12,7 @@
 [node name="Thickness" parent="." index="1"]
 palette = ExtResource("5_pal")
 
-[node name="Light" type="Node2D" parent="." groups=["depth_full"]]
-z_index = -2
-script = ExtResource("2_plane")
-depth_scale = 0.95
+[node name="Light" parent="." instance=ExtResource("2_light")]
 
 [node name="ShaftLane" parent="Light" instance=ExtResource("3_shaft")]
 position = Vector2(5760, 560)

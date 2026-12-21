@@ -45,8 +45,7 @@ func use_height(height: float) -> void:
 		_layers.shader_material().set_shader_parameter(&"backdrop_height", height)
 
 
-func use_walls(outer: BackgroundTheme, inner: BackgroundTheme, zones: Array[Rect2], pattern_shift: float) -> void:
-	_zones = zones
+func use_walls(outer: BackgroundTheme, inner: BackgroundTheme, zones: Array[Rect2], bounds: Array[Rect2], pattern_shift: float) -> void:
 	var count := int(outer != null) + int(inner != null)
 	while _walls.size() > count:
 		_drop(_walls.pop_back())
@@ -57,12 +56,13 @@ func use_walls(outer: BackgroundTheme, inner: BackgroundTheme, zones: Array[Rect
 		_host.add_child(walls, false, Node.INTERNAL_MODE_FRONT)
 		_walls.append(walls)
 	if outer != null:
-		_walls[0].paint(outer, zones if inner == null else ([] as Array[Rect2]), true, pattern_shift)
+		_walls[0].paint(outer, zones if inner == null else ([] as Array[Rect2]), true, bounds, pattern_shift)
 	if inner != null:
-		_walls[count - 1].paint(inner, zones, false, pattern_shift)
+		_walls[count - 1].paint(inner, zones, false, bounds, pattern_shift)
 
 
-func use_tint(outside: Color, inside: Color) -> void:
+func use_tint(outside: Color, inside: Color, zones: Array[Rect2]) -> void:
+	_zones = zones
 	_tints = PackedColorArray([outside, inside])
 	if outside == Color.WHITE and inside == Color.WHITE:
 		if _tint != null:
@@ -86,7 +86,7 @@ func show(view_center: Vector2, seconds: float) -> void:
 	if not _walls.is_empty():
 		_fit_walls(rect)
 	if _tint != null:
-		_tint.color = _tints[0].lerp(_tints[1], smoothstep(-TINT_BLEND, TINT_BLEND, _depth_in_zones(view_center)))
+		_tint.color = _tints[0].lerp(_tints[1], smoothstep(-TINT_BLEND, TINT_BLEND, ZoneArea.depth_in(_zones, view_center)))
 
 
 func _use_layers(theme: BackgroundTheme, sky_parallax: float) -> void:
@@ -125,10 +125,3 @@ func _fit_walls(rect: Rect2) -> void:
 func _drop(painter: Node) -> void:
 	_host.remove_child(painter)
 	painter.queue_free()
-
-
-func _depth_in_zones(point: Vector2) -> float:
-	var depth := -ViewQuad.FAR_AWAY
-	for zone in _zones:
-		depth = maxf(depth, minf(minf(point.x - zone.position.x, zone.end.x - point.x), minf(point.y - zone.position.y, zone.end.y - point.y)))
-	return depth

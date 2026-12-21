@@ -45,6 +45,32 @@ func cells() -> Rect2i:
 	return Rect2i(first_cell, size)
 
 
+## free cells from one on before the next solid one, -1 when there is none within limit
+func free_cells(from: Vector2i, step: Vector2i, limit: int) -> int:
+	for d in limit + 1:
+		if is_solid(from + step * d):
+			return d
+	return -1
+
+
+## height of the underside above a point, or of the rock the point is in, INF when there is none within limit
+func ceiling_over(point: Vector2, limit: float) -> float:
+	var cell := cell_at(point)
+	var step := Vector2i.DOWN if is_solid(cell) else Vector2i.UP
+	for d in ceili(limit / TILE) + 1:
+		if is_solid(cell) and not is_solid(cell + Vector2i.DOWN):
+			return cell_rect(cell).end.y
+		cell += step
+	return INF
+
+
+## height of the ground under a point, INF when there is none within limit
+func floor_under(point: Vector2, limit: float) -> float:
+	var cell := cell_at(point)
+	var free := free_cells(cell, Vector2i.DOWN, ceili(limit / TILE))
+	return INF if free < 0 else cell_rect(cell + Vector2i.DOWN * free).position.y
+
+
 func to_texture() -> ImageTexture:
 	return ImageTexture.create_from_image(to_image(_solid))
 

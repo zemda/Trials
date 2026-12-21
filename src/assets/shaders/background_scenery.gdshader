@@ -12,6 +12,8 @@ uniform bool cave_outside = false;
 uniform int zone_count = 0;
 uniform vec4 zones[4];
 uniform vec2 layers[3];
+uniform int bound_count = 0;
+uniform vec4 bounds[4];
 
 uniform vec3 wall_haze : source_color = vec3(0.12, 0.11, 0.21);
 uniform vec3 wall_light : source_color = vec3(0.02, 0.026, 0.05);
@@ -79,11 +81,23 @@ float mouth(float depth, float along) {
 	return fetch(mouth_tex, vec2(along, depth)).a;
 }
 
+bool within_bounds(vec2 p) {
+	for (int i = 0; i < bound_count; i++) {
+		if (all(greaterThanEqual(p, bounds[i].xy)) && all(lessThan(p, bounds[i].zw))) {
+			return true;
+		}
+	}
+	return bound_count == 0;
+}
+
 vec2 layer(vec2 o, float rate, vec2 step_size) {
 	return o + floor(cam * rate / step_size + 0.5) * step_size;
 }
 
 void fragment() {
+	if (!within_bounds(world)) {
+		discard;
+	}
 	float t = scenery_time;
 	vec2 wpf = ndc_scale * 2.0 * SCREEN_PIXEL_SIZE;
 	vec2 dir = sign(vec2(dFdx(world.x), dFdy(world.y)));

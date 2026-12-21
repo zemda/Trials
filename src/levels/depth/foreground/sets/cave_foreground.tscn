@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_edge.tscn" id="cave_rock_edge"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_rock_lip.tscn" id="cave_rock_lip"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_pillar.tscn" id="cave_pillar"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/near_layer.tscn" id="3_near"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_near_hang.tscn" id="near_hang"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_near_rise.tscn" id="near_rise"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/cave_near_shelf.tscn" id="near_shelf"]
 
 [sub_resource type="Resource" id="Stalactites"]
 script = ExtResource("2_surface")
@@ -42,20 +46,43 @@ half_span = 5
 [sub_resource type="Resource" id="Pillars"]
 script = ExtResource("2_surface")
 scene = ExtResource("cave_pillar")
-chance = 0.2
-salt = 16
+chance = 0.35
+salt = 18
 outdoors = false
-side = 1
-clearance = 15
-min_thickness = 5
+clearance = 8
+min_thickness = 2
 half_span = 2
+span_max = 24
 
 [node name="CaveForeground" type="Node2D"]
+
+[node name="Hang" parent="." instance=ExtResource("3_near")]
+modulate = Color(0.75, 0.8, 1.2, 1)
+piece_scene = ExtResource("near_hang")
+outdoors = false
+seed_value = 16
+
+[node name="Rise" parent="." instance=ExtResource("3_near")]
+modulate = Color(0.75, 0.8, 1.2, 1)
+piece_scene = ExtResource("near_rise")
+period_across = 220.0
+grows = 1
+outdoors = false
+seed_value = 12
+
+[node name="Sides" parent="." instance=ExtResource("3_near")]
+modulate = Color(0.75, 0.8, 1.2, 1)
+piece_scene = ExtResource("near_shelf")
+count = 6
+period_across = 260.0
+grows = 2
+outdoors = false
+seed_value = 13
 
 [node name="Front" type="Node2D" parent="."]
 z_index = 30
 script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("Stalactites"), SubResource("Overhangs"), SubResource("Lips"), SubResource("Pillars")])
+rules = Array[Resource]([SubResource("Pillars"), SubResource("Stalactites"), SubResource("Overhangs"), SubResource("Lips")])
 
 [node name="Air" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30

@@ -5,9 +5,7 @@
 
 [node name="SkyWisp" type="Node2D"]
 script = ExtResource("1_f")
-clears_ground = false
 area = Rect2(-150, -18, 300, 36)
-faded_alpha = 0.3
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_t")

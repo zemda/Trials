@@ -1,12 +1,17 @@
 class_name PlayerCamera
 extends Camera2D
 
+## px the view moves in one tick at most, a longer way is a respawn or a portal
+const MAX_STEP := 32.0
+
 @export_range(1, 100.0) var base_smoothing_speed: float = 5.0
 @export_range(1, 100.0) var max_smoothing_speed: float = 15.0
 @export_range(1, 100.0) var velocity_threshold: float = 300.0
 
 var _player: Player
 var _lead: CameraLead
+# middle of the view without the lead
+var _center := Vector2.ZERO
 
 # view of the last two ticks, what a 120 hz display draws lies halfway between them
 var _last_center := Vector2.ZERO
@@ -87,8 +92,20 @@ func _physics_process(delta: float) -> void:
 	# with smooth motion the engine would also smooth on every parent move, twice per tick in all
 	set_notify_transform(not is_physics_interpolated_and_enabled())
 	_lead.update(delta, get_viewport_rect().size / zoom)
-	offset = _lead.offset + _shake_offset(delta)
+	offset = _within_limits(_lead.offset) + _shake_offset(delta)
 	var speed_ratio := clampf(_player.velocity.length() / velocity_threshold, 0.0, 1.0)
 	if _player.velocity.y > 200:
 		speed_ratio = clampf(speed_ratio * 1.5, 0.0, 1.0)
 	position_smoothing_speed = lerpf(base_smoothing_speed, max_smoothing_speed, speed_ratio)
+
+
+# the engine adds the offset after its limits, so a lead may only use the room left between the view and them
+func _within_limits(lead: Vector2) -> Vector2:
+	var center := get_screen_center_position() - offset
+	# this lead is shown with the next step of the engine's own smoothing
+	var next := center + (center - _center).limit_length(MAX_STEP)
+	_center = center
+	var half := get_viewport_rect().size / zoom * 0.5
+	var back := Vector2(limit_left, limit_top) + half - center.min(next)
+	var ahead := Vector2(limit_right, limit_bottom) - half - center.max(next)
+	return lead.clamp(back.min(Vector2.ZERO), ahead.max(Vector2.ZERO))

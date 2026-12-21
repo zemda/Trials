@@ -7,12 +7,15 @@ uniform sampler2D layer_2 : filter_nearest;
 uniform sampler2D layer_3 : filter_nearest;
 uniform sampler2D layer_4 : filter_nearest;
 uniform sampler2D layer_5 : filter_nearest;
+uniform sampler2D layer_6 : filter_nearest;
+uniform sampler2D layer_7 : filter_nearest;
 uniform int layer_count = 0;
-uniform vec2 rates[6];
-uniform vec2 offsets[6];
-uniform float drifts[6];
-uniform float repeats[6];
-uniform float flash_light[6];
+uniform vec2 rates[8];
+uniform vec2 offsets[8];
+uniform float drifts[8];
+uniform float repeats[8];
+uniform int loop_rows[8];
+uniform float flash_light[8];
 uniform float now = 0.0;
 uniform float backdrop_height = 0.0;
 
@@ -54,7 +57,10 @@ vec4 silhouette(sampler2D tex, int i, vec2 o, vec2 step_size) {
 	} else if (p.x < 0 || p.x >= size.x) {
 		return vec4(0.0);
 	}
-	p.y = clamp(p.y, 0, size.y - 1);
+	p.y = min(p.y, size.y - 1);
+	if (p.y < 0) {
+		p.y -= loop_rows[i] * int(floor(float(p.y) / float(loop_rows[i])));
+	}
 	vec4 c = texelFetch(tex, p, 0);
 	return vec4(c.rgb * c.a, c.a);
 }
@@ -63,13 +69,14 @@ vec4 over(vec4 back, vec4 front) {
 	return front + back * (1.0 - front.a);
 }
 
-vec4 layer(vec4 back, sampler2D tex, int i, vec2 o, vec2 step_size, float flash) {
-	if (i >= layer_count) {
-		return back;
+// what is behind a layer that already covers the pixel is never looked up
+vec4 behind(vec4 front, sampler2D tex, int i, vec2 o, vec2 step_size, float flash) {
+	if (i >= layer_count || front.a >= 1.0) {
+		return front;
 	}
 	vec4 c = silhouette(tex, i, o, step_size);
 	c.rgb += lightning.rgb * flash * c.a * flash_light[i];
-	return over(back, c);
+	return over(c, front);
 }
 
 float rain_streak(vec2 o, vec2 step_size) {
@@ -104,24 +111,28 @@ void fragment() {
 	vec2 centre = round((FRAGCOORD.xy - (world - cam) / signed_step) * 2.0) * 0.5;
 	vec2 o = (FRAGCOORD.xy - centre) * signed_step;
 
-	vec4 acc = vec4(0.0);
 	float flash = 0.0;
+	vec4 glow = vec4(0.0);
 	if (lightning.a > 0.0) {
 		vec2 spot;
 		flash = flash_at(spot) * lightning.a;
-		float glow = flash * exp(-length((floor(o) - spot) * vec2(0.6, 1.0)) / 150.0) * 0.5;
-		acc = vec4(lightning.rgb * glow, glow);
+		float bright = flash * exp(-length((floor(o) - spot) * vec2(0.6, 1.0)) / 150.0) * 0.5;
+		glow = vec4(lightning.rgb * bright, bright);
 	}
-	if (rain.a > 0.0) {
+	vec4 acc = vec4(0.0);
+	acc = behind(acc, layer_7, 7, o, wpf, flash);
+	acc = behind(acc, layer_6, 6, o, wpf, flash);
+	acc = behind(acc, layer_5, 5, o, wpf, flash);
+	acc = behind(acc, layer_4, 4, o, wpf, flash);
+	acc = behind(acc, layer_3, 3, o, wpf, flash);
+	acc = behind(acc, layer_2, 2, o, wpf, flash);
+	acc = behind(acc, layer_1, 1, o, wpf, flash);
+	acc = behind(acc, layer_0, 0, o, wpf, flash);
+	if (rain.a > 0.0 && acc.a < 1.0) {
 		float drop = rain_streak(o, wpf) * rain.a;
-		acc = over(acc, vec4(rain.rgb * drop, drop));
+		acc = over(vec4(rain.rgb * drop, drop), acc);
 	}
-	acc = layer(acc, layer_0, 0, o, wpf, flash);
-	acc = layer(acc, layer_1, 1, o, wpf, flash);
-	acc = layer(acc, layer_2, 2, o, wpf, flash);
-	acc = layer(acc, layer_3, 3, o, wpf, flash);
-	acc = layer(acc, layer_4, 4, o, wpf, flash);
-	acc = layer(acc, layer_5, 5, o, wpf, flash);
+	acc = over(glow, acc);
 
 	COLOR = acc.a > 0.0 ? vec4(acc.rgb / acc.a, acc.a) : vec4(0.0);
 }

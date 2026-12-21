@@ -30,3 +30,7 @@ func apply(target: ShaderMaterial) -> void:
 
 func has_layers() -> bool:
 	return not layers.is_empty() or rain.a > 0.0 or lightning.a > 0.0
+
+
+func layers_at(depth_quality: int) -> Array[BackgroundLayer]:
+	return layers.filter(func(layer: BackgroundLayer) -> bool: return depth_quality == DepthQuality.FULL or not layer.full_depth_only)

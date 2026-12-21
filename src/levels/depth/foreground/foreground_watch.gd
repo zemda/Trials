@@ -1,45 +1,55 @@
 class_name ForegroundWatch
 extends Node
+## Knows what must stay visible: everything in the level with a body, and what the player can land on or grab next.
 
-const ENEMIES_GROUP := &"Enemies"
-const HOOKABLE_GROUP := &"Hookable"
-const RIDE_HOOK_GROUP := &"ride_hook"
-const CHECKPOINTS_GROUP := &"checkpoints"
-const WATCHED_GROUPS: Array[StringName] = [DepthContext.PLAYER_GROUP, ENEMIES_GROUP, HOOKABLE_GROUP, RIDE_HOOK_GROUP, CHECKPOINTS_GROUP]
-const EXIT_GROUP := &"level_exit"
+## objects without a body
+const BODILESS: Array[StringName] = [&"storable", &"switch_triggers", &"echo_shrines", &"echo_wards"]
+const PLAYER_SIZE := Vector2(16.0, 32.0)
+## ground and ropes further from the player than this may pass behind a piece
+const REACH := 240.0
+## things this close to the view are followed every frame
+const FOLLOW_MARGIN := 128.0
+## frames until a thing far from the view is looked at again
+const TURNS := 16
+## a view that moves further than this between two looks wakes the whole level
+const JUMP := 32.0
 
 var level: Node
-var _watched: Array[Node2D] = []
-var _hazards: Array[CollisionObject2D] = []
-var _exits: Array[CollisionObject2D] = []
+# where everything stands when the level starts, pieces are placed by it so that every load looks the same
+var _homes: Array[Rect2] = []
+var _things: Array[SeenThing] = []
+var _awake: Array[SeenThing] = []
+var _turn := 0
+var _bodiless: Array[Node2D] = []
+var _ropes: Array[Rope] = []
 var _solid_cells := {}
-var _hazard_mask := PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
+var _landings: LandingSpots
 var _tree_changed := true
+var _player: Node2D
+# what is in the view, then the ground and ropes around the player
+var _seen: Array[Rect2] = []
+var _in_view := 0
+var _seen_view := Rect2()
+var _seen_frame := -1
 
 
 func _ready() -> void:
-	for body in level.find_children("*", "CollisionObject2D", true, false):
-		_track(body)
-	for layer in level.find_children("*", "TileMapLayer", true, false):
-		_track_solid_tiles(layer)
+	for node in level.find_children("*", "Node2D", true, false):
+		if node is TileMapLayer and node.owner == level:
+			_track_ground(node)
+		else:
+			_track(node)
+	_landings = LandingSpots.from_cells(_solid_cells)
+	_refresh()
+	_note_homes()
 	get_tree().node_added.connect(_track)
 	get_tree().node_added.connect(_mark_tree_changed.unbind(1))
 	get_tree().node_removed.connect(_mark_tree_changed.unbind(1))
 
 
-func _physics_process(_delta: float) -> void:
-	if _tree_changed:
-		_refresh()
-
-
-## true when something the player must see is inside the screen-space rect, hazards and the exit by every cell they touch
+## true when something the player must see starts inside the rect, anywhere in the level
 func covers(area: Rect2) -> bool:
-	if _tree_changed:
-		_refresh()
-	return _watched.any(func(node: Node2D) -> bool:
-		return area.has_point(node.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5)) \
-		or (_hazards + _exits).any(func(body: CollisionObject2D) -> bool:
-			return area.intersects(_cells_around(ShapeBounds.of(body))))
+	return _homes.any(area.intersects)
 
 
 func covers_ground(area: Rect2) -> bool:
@@ -52,41 +62,133 @@ func covers_ground(area: Rect2) -> bool:
 	return false
 
 
+## true when something the player must see is inside a rect near the view right now
+func hides(area: Rect2) -> bool:
+	_look()
+	for i in _in_view:
+		if area.intersects(_seen[i]):
+			return true
+	return false
+
+
+## px between a rect near the view and what the player must see, land on or grab, at most limit
+func gap(area: Rect2, limit: float) -> float:
+	_look()
+	var around := area.grow(limit)
+	var nearest := limit
+	for seen in _seen:
+		if around.intersects(seen):
+			nearest = minf(nearest, (seen.position - area.end).max(area.position - seen.end).max(Vector2.ZERO).length())
+	return nearest
+
+
 func _mark_tree_changed() -> void:
 	_tree_changed = true
 
 
 func _refresh() -> void:
 	_tree_changed = false
-	_watched.clear()
-	for group in WATCHED_GROUPS:
+	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	_bodiless.clear()
+	for group in BODILESS:
 		for node in get_tree().get_nodes_in_group(group):
-			if node is Node2D:
-				_watched.append(node)
-	_exits.clear()
-	for exit in get_tree().get_nodes_in_group(EXIT_GROUP):
-		if exit is CollisionObject2D and level.is_ancestor_of(exit):
-			_exits.append(exit)
+			if node is Node2D and not node is CollisionObject2D:
+				_bodiless.append(node)
+	_ropes.assign(get_tree().get_nodes_in_group(Rope.GROUP))
+
+
+func _note_homes() -> void:
+	for thing in _things:
+		_homes.append(thing.bounds)
+	for node in _bodiless:
+		_homes.append(Rect2(_middle_of(node), Vector2.ZERO))
+	for rope in _ropes:
+		for point in rope.point_positions():
+			_homes.append(Rect2(point, Vector2.ZERO).grow(SeenThing.SLACK))
+	for rail: RailHook in level.find_children("*", "RailHook", true, false):
+		for step in ceili(rail.route_length() / SolidGrid.TILE) + 1:
+			var point := rail.to_global(rail.point_at(step * SolidGrid.TILE))
+			_homes.append(Rect2(point, Vector2.ZERO).grow(SolidGrid.TILE * 0.5))
+
+
+# gathers what is in the view once per frame, however many pieces ask
+func _look() -> void:
+	var view := DepthPlane.view_rect(get_viewport()).grow(FOLLOW_MARGIN)
+	var frame := Engine.get_process_frames()
+	var jumped := view.position.distance_to(_seen_view.position) > JUMP
+	if frame == _seen_frame and not jumped:
+		return
+	_seen_frame = frame
+	_seen_view = view
+	if _tree_changed:
+		_refresh()
+	_wake(view.grow(TURNS * JUMP), jumped)
+	_seen.clear()
+	for thing in _awake:
+		if thing.bounds.intersects(view):
+			thing.update()
+			_seen.append(thing.bounds)
+	for node in _bodiless:
+		var middle := _middle_of(node)
+		if view.has_point(middle):
+			_seen.append(Rect2(middle, Vector2.ZERO))
+	_in_view = _seen.size()
+	if _player != null:
+		_look_around(_player.global_position)
+
+
+# what is far from the view sleeps, a share of the level is asked again every frame
+func _wake(around: Rect2, all: bool) -> void:
+	_turn = (_turn + 1) % TURNS
+	for i in range(0 if all else _turn, _things.size(), 1 if all else TURNS):
+		var thing := _things[i]
+		thing.update()
+		var near := thing.bounds.intersects(around)
+		if near and not thing.awake:
+			_awake.append(thing)
+		elif thing.awake and not near:
+			_awake.erase(thing)
+		thing.awake = near
+
+
+func _look_around(feet: Vector2) -> void:
+	_seen.append(Rect2(feet - Vector2(PLAYER_SIZE.x * 0.5, PLAYER_SIZE.y), PLAYER_SIZE))
+	_in_view += 1
+	var near := Rect2(feet, Vector2.ZERO).grow(REACH)
+	_landings.collect(near, _seen)
+	for rope in _ropes:
+		var hanging := Rect2(rope.global_position, Vector2.ZERO)
+		if not hanging.grow(rope.max_held_length()).intersects(near):
+			continue
+		for point in rope.point_positions():
+			hanging = hanging.expand(point)
+		if hanging.intersects(near):
+			_seen.append(hanging.intersection(near))
 
 
 func _track(node: Node) -> void:
-	var body := node as CollisionObject2D
-	if body == null or not level.is_ancestor_of(body) or not body.collision_layer & _hazard_mask:
+	if not (node is CollisionObject2D or node is TileMapLayer) or not level.is_ancestor_of(node):
 		return
-	_hazards.append(body)
-	body.tree_exiting.connect(_hazards.erase.bind(body), CONNECT_ONE_SHOT)
+	var thing := SeenThing.new(node as Node2D)
+	_things.append(thing)
+	_awake.append(thing)
+	node.tree_exiting.connect(_forget.bind(thing), CONNECT_ONE_SHOT)
 
 
-func _track_solid_tiles(layer: TileMapLayer) -> void:
+func _forget(thing: SeenThing) -> void:
+	_things.erase(thing)
+	_awake.erase(thing)
+
+
+func _track_ground(layer: TileMapLayer) -> void:
 	if layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
 		return
 	for cell in layer.get_used_cells():
 		_solid_cells[_cell_of(layer.to_global(layer.map_to_local(cell)))] = true
 
 
-func _cells_around(rect: Rect2) -> Rect2:
-	var first := (rect.position / SolidGrid.TILE).floor() * SolidGrid.TILE
-	return Rect2(first, (rect.end / SolidGrid.TILE).ceil() * SolidGrid.TILE - first)
+func _middle_of(node: Node2D) -> Vector2:
+	return node.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT * 0.5
 
 
 func _cell_of(point: Vector2) -> Vector2i:

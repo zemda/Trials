@@ -32,9 +32,6 @@ func _ready() -> void:
 	context.grid = SolidGrid.from_layer(ground, GRID_MARGIN)
 	context.back_scale = back_scale
 	context.quality = quality
-	context.watch = ForegroundWatch.new()
-	context.watch.level = context.level
-	add_child(context.watch)
 	context.player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:
@@ -42,6 +39,11 @@ func _ready() -> void:
 	var layers := find_children("*", "DepthLayer", true, false).filter(func(node: Node) -> bool: return not node.is_queued_for_deletion())
 	for layer: DepthLayer in layers:
 		layer.hide()
+	if not context.level.is_node_ready():
+		await context.level.ready
+	context.watch = ForegroundWatch.new()
+	context.watch.level = context.level
+	add_child(context.watch)
 	for layer: DepthLayer in layers:
 		await layer.build(context)
 		_reveal(layer)

@@ -5,9 +5,12 @@ extends Node2D
 @export_range(0.5, 2.0, 0.01) var depth_scale := 1.0
 
 
+static func view_rect(viewport: Viewport) -> Rect2:
+	return viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+
+
 static func view_center(viewport: Viewport) -> Vector2:
-	var view := viewport.get_visible_rect()
-	return viewport.get_canvas_transform().affine_inverse() * view.get_center()
+	return view_rect(viewport).get_center()
 
 
 func _enter_tree() -> void:
