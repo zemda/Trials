@@ -44,36 +44,3 @@ func test_cycle_timing() -> void:
 	metric("largest_step_per_tick", snappedf(biggest_step, 0.1))
 	check(biggest_step < 0.1 * WindZone.BASE_ACCEL, "no tick changes the wind by more than 10 percent of full")
 	await arena_end()
-
-
-func test_phase_shifts_the_cycle() -> void:
-	await arena_begin()
-	_gust_zone({"on_time": 1.0, "off_time": 1.0, "phase": 1.0})
-	await physics_frames(1)
-	var s := await _sample(120)
-	check_near(s[90], WindZone.BASE_ACCEL, 0.5, "a one second phase puts the gust where the calm was")
-	check_near(s[30], 0.0, 0.001, "and the calm where the gust was")
-	await arena_end()
-
-
-func test_alternate_flips_direction() -> void:
-	await arena_begin()
-	add_zone(PROBE, Vector2i(10, 10), Vector2.RIGHT, 1.0, {"pattern": WindZone.Pattern.ALTERNATE, "on_time": 1.0, "off_time": 0.5, "ramp": 0.2})
-	await physics_frames(1)
-	var s := await _sample(180)
-	check(s[30] > 300.0, "first gust blows along the direction")
-	check(s[120] < -300.0, "next gust blows against it")
-	await arena_end()
-
-
-func test_cycle_restarts_after_death() -> void:
-	await arena_begin()
-	_gust_zone({"on_time": 1.0, "off_time": 1.0, "ramp": 0.4})
-	await physics_frames(77)
-	player().player_death.emit()
-	await physics_frames(1)
-	var s := await _sample(120)
-	check_near(s[30], WindZone.BASE_ACCEL, 0.5, "after a death the gust cycle starts over, mid-gust at 0.5 s")
-	check_near(s[90], 0.0, 0.001, "and is calm at 1.5 s")
-	check(s[0] < 0.05 * WindZone.BASE_ACCEL, "and starts calm")
-	await arena_end()

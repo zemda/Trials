@@ -80,6 +80,7 @@ func spawn(scene_path: String, at: Vector2i, radius := 0.0) -> Enemy:
 		set_body_radius(enemy, radius)
 	add_child(enemy)
 	enemy.remove_from_group("storable")
+	enemy.remove_from_group("Enemies")
 	enemy.global_position = pathfinder().standing_position(enemy.get_movement_profile(), at)
 	manager.register_character(enemy)
 	return enemy

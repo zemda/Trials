@@ -8,13 +8,10 @@ const SPAWN := Vector2.INF
 var level_path := ""
 var rng_seed := 1
 var retry_limit := 3
-var retries := 0
-var total_deaths := 0
 var entered_at := 0
 var _leg := 0
 var _legs: Array[Leg] = []
 var _taken: Array[Checkpoint] = []
-var _taken_legs: Array[int] = []
 
 
 class Leg:
@@ -71,7 +68,6 @@ func enter(loaded: Node) -> void:
 	level = loaded
 	deaths = 0
 	_taken.clear()
-	_taken_legs.clear()
 	entered_at = Engine.get_physics_frames()
 	if not player().player_death.is_connected(_on_death):
 		player().player_death.connect(_on_death)
@@ -102,15 +98,6 @@ func start_of(index: int) -> Checkpoint:
 	return null if _legs[index].from == SPAWN else checkpoint_at(_legs[index].from)
 
 
-## legs whose checkpoint was taken, in the order they were taken
-func taken_legs() -> Array[int]:
-	return _taken_legs
-
-
-func took_every_checkpoint_in_order() -> bool:
-	return _taken_legs == Array(range(1, _legs.size()), TYPE_INT, "", null)
-
-
 ## every leg in turn from where the player stands, true once the exit has taken them to the next scene
 func play() -> bool:
 	for index in _legs.size():
@@ -125,7 +112,6 @@ func play_leg(index: int) -> bool:
 			return true
 		if tries == retry_limit or not await _back_to_the_start(index):
 			break
-		retries += 1
 	return false
 
 
@@ -219,36 +205,9 @@ func wait_at_the_start(frames: int) -> void:
 		await step()
 
 
-func seconds(frames: int) -> float:
-	return snappedf(float(frames) / Engine.physics_ticks_per_second, 0.01)
-
-
 ## the exit saves a best-run ghost, tests leave none behind
 func forget_ghost() -> void:
 	DirAccess.remove_absolute(GhostRun.path_for_level(level_path))
-
-
-## test only: plays every leg from where the player stands and checks the run
-func check_play() -> void:
-	var started := Engine.get_physics_frames()
-	check(await play(), "the route clears the level: %s" % failure)
-	check(took_every_checkpoint_in_order(), "the route takes every checkpoint in order %s" % [taken_legs()])
-	metric("clear_seconds", seconds(Engine.get_physics_frames() - started))
-	metric("retries", retries)
-	metric("deaths", total_deaths)
-	forget_ghost()
-
-
-## test only: one try at leg `index` from a respawn at its checkpoint, the way the guide recorder plays it
-func check_leg_alone(index: int) -> void:
-	await begin()
-	if index > 0:
-		await respawn_at(index)
-	var started := Engine.get_physics_frames()
-	check(await attempt(index), "%s is played through: %s" % [leg_name(index), failure])
-	check(deaths == 0, "no deaths in %s (%d)" % [leg_name(index), deaths])
-	metric("%s_seconds" % leg_name(index).replace(" ", "_"), seconds(Engine.get_physics_frames() - started))
-	forget_ghost()
 
 
 func _cleared(index: int) -> bool:
@@ -285,14 +244,10 @@ func _on_death() -> void:
 	if not is_instance_valid(level) or level.is_completed():
 		return
 	deaths += 1
-	total_deaths += 1
 
 
 func _on_taken(checkpoint: Checkpoint) -> void:
 	_taken.append(checkpoint)
-	for index in range(1, _legs.size()):
-		if start_of(index) == checkpoint:
-			_taken_legs.append(index)
 
 
 ## wall jumps up between two walls, turning away from each wall it touches

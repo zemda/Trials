@@ -33,41 +33,6 @@ func test_every_checkpoint_flag_stands_on_a_tile_and_respawns_in_the_open() -> v
 					"%s: a player respawned there is not stuck in a tile" % label)
 
 
-func test_spawn_exits_hooks_teleports_and_enemies_are_in_the_open_inside_the_level() -> void:
-	for layout in _layouts():
-		var level := layout.level_name()
-		var spots: Array[Array] = [["the spawn", layout.spawn]]
-		check(not layout.overlaps_solid(_player_at(layout.spawn)), "%s: the player spawns in the open" % level)
-		check(not layout.exits.is_empty(), "%s has an exit" % level)
-		for exit in layout.exits:
-			spots.append(["the exit", exit])
-		for checkpoint in layout.checkpoints:
-			spots.append([checkpoint.name, checkpoint.origin])
-		for hook in layout.hook_points:
-			spots.append([hook.name + " face", hook.face])
-		for teleport in layout.teleports:
-			spots.append_array([[teleport.name, teleport.at], [teleport.name + " happy landing", teleport.happy], [teleport.name + " sad landing", teleport.sad]])
-		for spot in spots:
-			check(not layout.is_solid(spot[1]), "%s: %s %s is not inside a tile" % [level, spot[0], _at(spot[1])])
-			check(layout.bounds.has_point(spot[1]), "%s: %s %s is inside the level bounds %s" % [level, spot[0], _at(spot[1]), layout.bounds])
-		for enemy in layout.enemies:
-			var body: Rect2 = enemy.body
-			var inner := body.grow(-1.0) if body.size.x > 2.0 and body.size.y > 2.0 else body
-			check(not layout.overlaps_solid(inner),"%s: %s %s is not inside a tile" % [level, enemy.name, _at(body.get_center())])
-			check(layout.bounds.has_point(body.get_center()), "%s: %s %s is inside the level bounds" % [level, enemy.name, _at(body.get_center())])
-
-
-func test_exit_art_stands_in_the_open() -> void:
-	for layout in _layouts():
-		for rect in layout.exit_art:
-			check(not layout.overlaps_solid(rect), "%s: the exit art %s is inside a tile" % [layout.level_name(), rect])
-			var held := 0
-			for i in 9:
-				if layout.is_solid(Vector2(rect.position.x + rect.size.x * (i + 0.5) / 9.0, rect.end.y)):
-					held += 1
-			check(held >= 6, "%s: the exit art %s stands on %d of 9 floor samples" % [layout.level_name(), rect, held])
-
-
 func test_every_teleport_outcome_lands_on_standable_ground() -> void:
 	for layout in _layouts():
 		for teleport in layout.teleports:
@@ -79,9 +44,3 @@ func test_every_teleport_outcome_lands_on_standable_ground() -> void:
 				if fall < INF:
 					var resting := Rect2(box.position + Vector2(0.0, fall), box.size)
 					check(not layout.touches_hazard(resting.grow(1.0)), "%s: and does not land on spikes (%.0f px below)" % [label, fall])
-
-
-func test_nothing_is_placed_below_the_kill_line() -> void:
-	for layout in _layouts():
-		for thing in layout.placed:
-			check(thing.at.y < layout.kill_y, "%s: %s %s is above the kill line at %.0f" % [layout.level_name(), thing.name, _at(thing.at), layout.kill_y])

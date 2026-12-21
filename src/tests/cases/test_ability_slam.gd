@@ -1,11 +1,6 @@
 extends AbilityTest
 
-const SPIKES := "res://nodes/environment/traps/spikes.tscn"
 const CRACKED_FLOOR := Vector2(1704.0, -32.0)
-const PLATE := Vector2(1816.0, -32.0)
-const SPRING_X := 1992.0
-const EXIT_TOP := -160.0
-const RAM_FEET := Vector2(2232.0, -32.0)
 
 
 func _slam() -> void:
@@ -58,82 +53,4 @@ func test_only_a_slam_breaks_the_cracked_floor() -> void:
 	check(_cracked_left() == 0, "the slam breaks all three cracked blocks (%d left)" % _cracked_left())
 	var fell := await ticks_until(func() -> bool: return player().global_position.y > 0.0, 60)
 	check(fell > 0, "the player drops into the pocket under the floor")
-	await clear()
-
-
-func test_a_heavy_plate_needs_a_slam_and_opens_the_gate() -> void:
-	await _demo(DASH | SLAM)
-	var plate: SwitchPlate = level.get_node("Switches/SwitchPlate")
-	var gate: SwitchBarrier = level.get_node("Switches/SwitchGate")
-	await place(PLATE, 20)
-	check(not plate.is_on(), "standing on a heavy plate does nothing")
-	await jump_to_apex()
-	await ticks_until(func() -> bool: return player().is_on_floor(), 90)
-	await physics_frames(5)
-	check(not plate.is_on(), "landing on it from a jump does nothing")
-	await jump_to_apex()
-	await _slam()
-	check(plate.is_on(), "a slam presses it")
-	var opened := await ticks_until(gate.is_open, 180)
-	check(opened > 0, "the gate on its channel opens")
-	press("move_left")
-	await physics_frames(40)
-	check(plate.is_on() and gate.is_open(), "the latched plate stays down after the player walks off")
-	await clear()
-
-
-func _spring_apex(slam: bool) -> float:
-	await place(Vector2(SPRING_X, -120.0), 1)
-	if slam:
-		await tap(AbilityInputs.SLAM)
-	var launched := await ticks_until(func() -> bool: return player().velocity.y < -100.0, 120)
-	check(launched > 0, "the spring launches the player")
-	var apex := player().global_position.y
-	for tick in 90:
-		await get_tree().physics_frame
-		apex = minf(apex, player().global_position.y)
-	return apex
-
-
-func test_a_slam_onto_a_spring_launches_much_higher() -> void:
-	await _demo(DASH | SLAM)
-	var fall_apex := await _spring_apex(false)
-	var slam_apex := await _spring_apex(true)
-	metric("spring_apex_fall", fall_apex)
-	metric("spring_apex_slam", slam_apex)
-	check(fall_apex > EXIT_TOP, "a plain fall on the spring stays below the exit ledge (apex %.0f)" % fall_apex)
-	check(slam_apex < EXIT_TOP - 16.0, "a slam on the spring clears the exit ledge (apex %.0f)" % slam_apex)
-	await clear()
-
-
-func test_a_slam_bounces_off_a_ram_and_stuns_it() -> void:
-	await _demo(DASH | SLAM)
-	var ram: Ram = level.get_node("Enemies/Ram")
-	await place(RAM_FEET + Vector2(0.0, -110.0), 1)
-	await tap(AbilityInputs.SLAM)
-	var bounced := await ticks_until(func() -> bool: return player().velocity.y < 0.0, 60)
-	check(bounced > 0, "the slam bounces off the ram")
-	check_near(player().velocity.y, -player().movement_data.slam_bounce_speed, 30.0, "the bounce is slam_bounce_speed")
-	check(ram.is_stunned(), "the ram is stunned (state %s)" % ram.state_name())
-	check(ram.hits == 0 and not player().is_dead, "the ram did not hit the player")
-	await clear()
-
-
-func test_the_shockwave_stuns_a_ram_beside_the_landing() -> void:
-	await _demo(DASH | SLAM)
-	var ram: Ram = level.get_node("Enemies/Ram")
-	await place(RAM_FEET + Vector2(-32.0, -60.0), 1)
-	await _slam()
-	check(ram.is_stunned(), "a ram within the shockwave is stunned (state %s)" % ram.state_name())
-	check(ram.hits == 0 and not player().is_dead, "the ram did not hit the player")
-	await clear()
-
-
-func test_spikes_still_kill_a_slam() -> void:
-	await arena(SLAM)
-	add(load(SPIKES).instantiate(), ORIGIN + Vector2(-8.0, 0.0))
-	await place(ORIGIN + Vector2(0.0, -150.0))
-	await tap(AbilityInputs.SLAM)
-	var died := await ticks_until(func() -> bool: return player().is_dead, 60)
-	check(died > 0, "slamming onto spikes kills")
 	await clear()

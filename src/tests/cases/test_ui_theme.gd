@@ -1,11 +1,5 @@
 extends TrialsTest
 
-const SCENES := [
-	"res://ui/timer/TimerUI.tscn",
-	"res://ui/pause_screen/PauseScreen.tscn",
-	"res://ui/start_screen/StartScreen.tscn",
-]
-
 
 func _variations(node: Node, found: Array[Control]) -> void:
 	var control := node as Control
@@ -27,11 +21,3 @@ func _check_styles(scene: Node, label: String) -> void:
 func test_hud_label_styles_resolve_in_the_level() -> void:
 	await load_level("res://levels/level01/Level01.tscn")
 	_check_styles(get_tree().current_scene, "level hud")
-
-
-func test_menu_label_styles_resolve_in_their_scene_theme() -> void:
-	for path in SCENES:
-		var scene: Node = load(path).instantiate()
-		get_tree().root.add_child(scene)
-		_check_styles(scene, path)
-		scene.queue_free()

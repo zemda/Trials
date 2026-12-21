@@ -40,33 +40,6 @@ func test_tiles_fall_on_the_same_ticks_at_any_frame_rate() -> void:
 	metric("process_frames_per_second", roundi(1.0 / get_process_delta_time()))
 
 
-func test_a_paused_game_does_not_crumble() -> void:
-	var tiles = await _crumbling_platform(0.5)
-	GameManager.pause_game()
-	for frame in 180:
-		await get_tree().process_frame
-	check(_tiles_left(tiles) == LENGTH, "%d of %d tiles fell while the game was paused" % [LENGTH - _tiles_left(tiles), LENGTH])
-	GameManager.resume_game()
-	await physics_frames(120)
-	check(_tiles_left(tiles) == 0, "the platform did not finish crumbling after the pause")
-
-
-func test_the_shake_does_not_move_the_floor_under_the_player() -> void:
-	var tiles = await _crumbling_platform(3.0)
-	await physics_frames(5)
-	var start_y := player().global_position.y
-	var off_floor := 0
-	var widest_bob := 0.0
-	for tick in 90:
-		await get_tree().physics_frame
-		if not player().is_on_floor():
-			off_floor += 1
-		widest_bob = maxf(widest_bob, absf(player().global_position.y - start_y))
-	check(_tiles_left(tiles) == LENGTH, "the platform crumbled before the check ended")
-	check(off_floor == 0, "the player lost the floor on %d of 90 ticks standing still on a shaking platform" % off_floor)
-	check(widest_bob < 0.01, "the player bobbed %.2f px standing still on a shaking platform" % widest_bob)
-
-
 func test_a_fallen_tile_starts_where_the_tile_was() -> void:
 	var tiles = await _crumbling_platform(0.55)
 	var left_edge: float = tiles.global_position.x

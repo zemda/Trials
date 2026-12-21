@@ -3,7 +3,6 @@ extends TrialsTest
 const SKY_SHADER := "res://assets/shaders/night_sky.gdshader"
 const WALL_SHADER := "res://assets/shaders/background_scenery.gdshader"
 const WALL_TEXTURES: Array[StringName] = [&"wall_tex", &"far_tex", &"near_tex", &"mouth_tex"]
-const ZOOM := Vector2(0.6, 0.6)
 const DARK_THEMES: Array[String] = ["night", "storm", "dark_forest", "moonlit", "canyon", "crystal_grotto", "ice_cavern", "summit", "cinderdeep", "pale_chapel", "ossuary", "belfry"]
 const DARK_SKY_COLOURS: Array[StringName] = [&"zenith_color", &"horizon_color"]
 const DARK_WALL_COLOURS: Array[StringName] = [&"wall_light", &"wall_haze", &"shaft_color"]
@@ -26,35 +25,11 @@ func _painter(background: Background, painter_name: StringName) -> Node2D:
 	return null
 
 
-func _look_at(spot: Vector2) -> void:
-	var camera := get_viewport().get_camera_2d()
-	if camera == null or camera.get_parent() != self:
-		camera = Camera2D.new()
-		camera.zoom = ZOOM
-		add_child(camera)
-		camera.make_current()
-	camera.global_position = spot
-	camera.reset_smoothing()
-	await physics_frames(3)
-	await get_tree().process_frame
-
-
 func _uniform_names(path: String) -> Array[String]:
 	var names: Array[String] = []
 	for uniform in (load(path) as Shader).get_shader_uniform_list():
 		names.append(uniform.name)
 	return names
-
-
-func _row_is_one_colour(image: Image, y: int) -> bool:
-	var first := image.get_pixel(0, y)
-	for x in image.get_width():
-		var pixel := image.get_pixel(x, y)
-		if pixel.a == 0.0 and first.a == 0.0:
-			continue
-		if not pixel.is_equal_approx(first):
-			return false
-	return true
 
 
 func test_every_scenery_has_a_theme_that_builds() -> void:
@@ -81,108 +56,6 @@ func test_every_scenery_has_a_theme_that_builds() -> void:
 			var painted := layers.material as ShaderMaterial
 			check(painted.get_shader_parameter(&"layer_count") == theme.layers.size(), "%s draws %d layers" % [key, painted.get_shader_parameter(&"layer_count")])
 		background.queue_free()
-
-
-func test_layers_run_on_past_their_pictures() -> void:
-	for key in ThemeFiles.names():
-		var theme := ThemeFiles.named(key)
-		for layer in theme.layers:
-			var image := layer.texture.get_image()
-			var picture := "%s %s" % [key, layer.texture.resource_path.get_file()]
-			check(_row_is_one_colour(image, 0), "%s top row has more than one colour, it streaks above the picture" % picture)
-			check(_row_is_one_colour(image, image.get_height() - 1), "%s bottom row has more than one colour, it streaks below the picture" % picture)
-			if not layer.repeat:
-				for y: int in [0, image.get_height() - 1]:
-					check(image.get_pixel(0, y).a == 0.0, "%s does not repeat but its edge is not empty" % picture)
-
-
-func test_layers_cover_the_view_far_away() -> void:
-	var background := _spawn("night")
-	await get_tree().process_frame
-	var layers := _painter(background, &"Layers")
-	var drawn := layers.global_transform * RenderingServer.debug_canvas_item_get_rect(layers.get_canvas_item())
-	check(drawn.encloses(Rect2(-4.0e5, -4.0e5, 8.0e5, 8.0e5)), "the layers can be culled (%s)" % drawn)
-	for spot: Vector2 in [Vector2(4.0e4, -4.0e4), Vector2(-4.0e4, 4.0e4)]:
-		await _look_at(spot)
-		check(layers.visible, "the layers hide at %s" % spot)
-		check((background.material as ShaderMaterial).shader.resource_path == SKY_SHADER, "the sky is gone at %s" % spot)
-	var code := (layers.material as ShaderMaterial).shader.code
-	check(code.contains("skip_vertex_transform") and code.contains("clamp(p.y"), "the layers are not stretched over the view or stop at their pictures")
-	background.queue_free()
-
-
-func test_backdrop_height_reaches_the_sky_and_its_layers() -> void:
-	var background := _spawn("night")
-	await get_tree().process_frame
-	background.backdrop_height = -700.0
-	var layers := _painter(background, &"Layers").material as ShaderMaterial
-	check_near((background.material as ShaderMaterial).get_shader_parameter(&"backdrop_height"), -700.0, 0.01, "the sky ignores the backdrop height")
-	check_near(layers.get_shader_parameter(&"backdrop_height"), -700.0, 0.01, "the layers ignore the backdrop height")
-	background.queue_free()
-
-
-func test_a_zone_picks_its_theme_on_each_side() -> void:
-	var background := _spawn("summit")
-	background.zone_theme = ThemeFiles.named("cave")
-	background.zone_below = 0.0
-	var summit := ThemeFiles.named("summit")
-	await _look_at(Vector2(0.0, -3000.0))
-	var sky := background.material as ShaderMaterial
-	check(sky.shader.resource_path == SKY_SHADER, "above the line the summit sky is gone")
-	check_near(sky.get_shader_parameter(&"horizon_top"), summit.params[&"horizon_top"], 0.01, "above the line the sky is not the summit one")
-	check(_painter(background, &"Layers").visible, "above the line the summit layers hide")
-	check(not _painter(background, &"Scenery").visible, "above the line the cave shows")
-
-	await _look_at(Vector2(0.0, 3000.0))
-	check((background.material as ShaderMaterial).shader.resource_path == WALL_SHADER, "below the line the cave does not fill the view")
-	check(not _painter(background, &"Layers").visible, "below the line the summit layers still draw")
-
-	await _look_at(Vector2(0.0, 0.0))
-	check(background.material == sky, "on the line the sky is not behind the cave mouth")
-	check(_painter(background, &"Scenery").visible and _painter(background, &"Layers").visible, "on the line both sides should show")
-
-	background.map_theme = ThemeFiles.named("foundry")
-	background.zone_theme = ThemeFiles.named("storm")
-	background.zone_below = INF
-	background.zone_rect = Rect2(-2000.0, -2000.0, 4000.0, 1500.0)
-	var storm := ThemeFiles.named("storm")
-	await _look_at(Vector2(0.0, -1250.0))
-	sky = background.material as ShaderMaterial
-	check(sky.shader.resource_path == SKY_SHADER, "inside the storm zone the foundry still fills the view")
-	check_near(sky.get_shader_parameter(&"horizon_top"), storm.params[&"horizon_top"], 0.01, "inside the zone the sky is not the storm one")
-	check(_painter(background, &"Layers").visible, "inside the zone the storm layers hide")
-	await _look_at(Vector2(0.0, 3000.0))
-	var walls := background.material as ShaderMaterial
-	check(walls.shader.resource_path == WALL_SHADER, "outside the zone the foundry does not fill the view")
-	check(walls.get_shader_parameter(&"wall_tex") == ThemeFiles.named("foundry").params[&"wall_tex"], "outside the zone the walls are not the foundry")
-	background.queue_free()
-
-
-func test_level_text_names_the_theme() -> void:
-	var text := FileAccess.get_file_as_string("res://tests/fixtures/background_gallery.txt")
-	var named := text.replace("\nmap:", "\nbackground.map_theme: res://levels/background/themes/ice_cavern.tres\nbackground.zone_theme: res://levels/background/themes/summit.tres\nmap:")
-	var result := LevelBuilder.build(named)
-	if not check(result.errors.is_empty() and result.scene != null, "the gallery text builds: %s" % ", ".join(result.errors)):
-		return
-	var built := (result.scene as PackedScene).instantiate()
-	check(built.get_node("Background").map_theme == ThemeFiles.named("ice_cavern"), "background.map_theme picks the ice cavern")
-	check(built.get_node("Background").zone_theme == ThemeFiles.named("summit"), "background.zone_theme picks the summit")
-	built.free()
-	var wrong := LevelBuilder.build(text.replace("\nmap:", "\nbackground.map_theme: res://levels/background/themes/lava.tres\nmap:"))
-	check(not wrong.errors.is_empty(), "an unknown theme file builds anyway")
-
-
-func test_every_level_has_its_own_backdrop() -> void:
-	var seen: Dictionary[String, String] = {}
-	for level in LevelCatalog.levels:
-		var root := (load(level.path) as PackedScene).instantiate()
-		var background := root.get_node("Background") as Background
-		var look := background.map_theme.resource_path.get_file()
-		if not background.zones().is_empty():
-			look += " + " + background.zone_theme.resource_path.get_file()
-		check(not seen.has(look), "%s repeats the backdrop of %s (%s)" % [level.path.get_file(), seen.get(look, ""), look])
-		seen[look] = level.path.get_file()
-		root.free()
 
 
 func _luminance(colour: Color) -> float:

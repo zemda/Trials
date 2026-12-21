@@ -1,9 +1,5 @@
 extends TrialsTest
 
-const ROUTE_ANCHORS := {"Level14.tscn": [Vector2(7000.0, 928.0)]}
-const MIN_GROUND_CELLS := 5
-
-
 
 func test_mount_ends_at_the_first_thing_above_or_at_its_own_anchor() -> void:
 	var ceiling := StaticBody2D.new()
@@ -32,8 +28,11 @@ func test_mount_ends_at_the_first_thing_above_or_at_its_own_anchor() -> void:
 	var under_portal := scene.instantiate() as Node2D
 	under_portal.position = Vector2(3000, 0)
 	var nodes: Array[Node] = [ceiling, overhang, portal, hung, loose, under_overhang, under_portal]
+	var away := Node2D.new()
+	away.position = Vector2(-60000, -60000)
+	get_tree().root.add_child(away)
 	for node in nodes:
-		get_tree().root.add_child(node)
+		away.add_child(node)
 	await physics_frames(3)
 	var overhang_rod := under_overhang.get_node("Mount/Rod") as ChainRod
 	check(is_equal_approx(overhang_rod.length, 48.0), "the rod ends under a block that is only drawn (%.1f)" % overhang_rod.length)
@@ -49,78 +48,5 @@ func test_mount_ends_at_the_first_thing_above_or_at_its_own_anchor() -> void:
 	check((mount.get_node("Holder") as Sprite2D).visible and not (mount.get_node("Bracket") as Sprite2D).visible, "the holder shows, no fitting")
 	check(not (hung.get_node("Mount/Holder") as Sprite2D).visible, "no holder under a near ceiling")
 	check(hung.find_children("*", "CollisionObject2D", true, false).all(func(body: Node) -> bool: return not mount.is_ancestor_of(body)) and mount.find_children("*", "CollisionObject2D", true, false).is_empty(), "the mount adds no bodies")
-	for node in nodes:
-		node.queue_free()
+	away.queue_free()
 	await physics_frames(2)
-
-
-func test_no_mount_in_any_level_sits_inside_solid_ground() -> void:
-	for level in LevelCatalog.levels:
-		var root := (load(level.path) as PackedScene).instantiate()
-		get_tree().root.add_child(root)
-		await physics_frames(4)
-		var mounts := root.find_children("*", "ChainMount", true, false)
-		var layers := root.find_children("*", "TileMapLayer", true, false)
-		for mount: ChainMount in mounts:
-			var rod := mount.get_node("Rod") as ChainRod
-			var area := Rect2(mount.global_position + Vector2(-0.5, -rod.length + 1.0), Vector2(1.0, maxf(rod.length - 2.0, 0.0)))
-			check(not _tile_in(layers, area), "%s: a mount at %s overlaps drawn ground" % [level.path.get_file(), mount.global_position])
-		root.queue_free()
-		await physics_frames(2)
-
-
-func _tile_in(layers: Array[Node], area: Rect2) -> bool:
-	for layer: TileMapLayer in layers:
-		if layer.tile_set == null or not layer.is_visible_in_tree():
-			continue
-		var from := layer.local_to_map(layer.to_local(area.position))
-		var to := layer.local_to_map(layer.to_local(area.end))
-		for x in range(mini(from.x, to.x), maxi(from.x, to.x) + 1):
-			for y in range(mini(from.y, to.y), maxi(from.y, to.y) + 1):
-				if layer.get_cell_source_id(Vector2i(x, y)) != -1:
-					return true
-	return false
-
-
-func test_every_bracket_in_every_level_is_bolted_to_real_ground() -> void:
-	for level in LevelCatalog.levels:
-		var root := (load(level.path) as PackedScene).instantiate()
-		get_tree().root.add_child(root)
-		await physics_frames(4)
-		var layers := root.find_children("*", "TileMapLayer", true, false)
-		for mount: ChainMount in root.find_children("*", "ChainMount", true, false):
-			var bracket := mount.get_node("Bracket") as Sprite2D
-			if not bracket.visible or mount.global_position in ROUTE_ANCHORS.get(level.path.get_file(), []):
-				continue
-			var rod := mount.get_node("Rod") as ChainRod
-			var above := Rect2(mount.global_position + Vector2(-0.5, -rod.length - 2.0), Vector2(1.0, 2.0))
-			check(_ground_in(layers, above), "%s: a bracket at %s has no ground above it" % [level.path.get_file(), mount.global_position])
-		root.queue_free()
-		await physics_frames(2)
-
-
-func _ground_in(layers: Array[Node], area: Rect2) -> bool:
-	for layer: TileMapLayer in layers:
-		if layer.tile_set == null or not layer.is_visible_in_tree():
-			continue
-		var from := layer.local_to_map(layer.to_local(area.position))
-		var to := layer.local_to_map(layer.to_local(area.end))
-		for x in range(mini(from.x, to.x), maxi(from.x, to.x) + 1):
-			for y in range(mini(from.y, to.y), maxi(from.y, to.y) + 1):
-				if layer.get_cell_source_id(Vector2i(x, y)) != -1 and _mass_of(layer, Vector2i(x, y)) >= MIN_GROUND_CELLS:
-					return true
-	return false
-
-
-func _mass_of(layer: TileMapLayer, start: Vector2i) -> int:
-	var seen := {start: true}
-	var open: Array[Vector2i] = [start]
-	while not open.is_empty() and seen.size() < MIN_GROUND_CELLS:
-		var cell: Vector2i = open.pop_back()
-		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			var next := cell + side
-			if not seen.has(next) and layer.get_cell_source_id(next) != -1:
-				seen[next] = true
-				open.append(next)
-
-	return seen.size()

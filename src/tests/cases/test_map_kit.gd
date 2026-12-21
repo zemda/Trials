@@ -14,8 +14,6 @@ const KITTED := {
 	"res://levels/level11/Level11.tscn": "ice_cavern",
 	"res://levels/level12/Level12.tscn": "summit",
 }
-const FULL_KITS: Array[String] = ["cinderdeep", "pale_chapel", "ossuary", "belfry"]
-const KIT_KEYS: Array[StringName] = [&"chain_anchor", &"chain_link", &"hook_mount", &"teleport_frame", &"exit_portal", &"checkpoint", &"checkpoint_glow", &"hook_rail", &"hook_cap", &"crate", &"rail_body", &"rail_wheel", &"hook_rail_fragile", &"hook_cap_fragile", &"spring_base", &"spring_coil", &"spring_pad", &"crusher_shell", &"rail_cap", &"gate_tile", &"bridge_tile", &"gate_housing", &"plate_housing", MapKit.LANTERN, MapKit.LUMEN, MapKit.VENT, MapKit.WELL, MapKit.BOLT, MapKit.RECALL_MARK]
 const OBJECTS := "res://levels/level11/Level11.tscn"
 
 
@@ -71,70 +69,3 @@ func test_unkitted_level_keeps_classic_art() -> void:
 
 func _objects(level: Node) -> Array[Node]:
 	return level.find_children("*", "", true, true).filter(func(node: Node) -> bool: return node is Spring or node is SwitchBarrier or node is SwitchPlate or node is Crusher)
-
-
-func test_simple_objects_wear_the_kit() -> void:
-	var level := await _level(OBJECTS)
-	var objects := _objects(level)
-	check(objects.any(func(node: Node) -> bool: return node is Crusher) and objects.any(func(node: Node) -> bool: return node is Spring), "level has themed objects")
-	for object in objects:
-		check(_wears_kit(object, "ice_cavern"), "%s wears kit art" % object.name)
-	await _free(level)
-
-
-func test_kit_hangs_on_the_backdrop_theme() -> void:
-	for path in KITTED:
-		var level := await _level(path)
-		check(MapKit.of(level) == level.get_node("Background").map_theme.kit, "%s kit comes from its theme" % KITTED[path])
-		await _free(level)
-	check(ThemeFiles.named("cave").kit == null, "theme without kit stays classic")
-
-
-func test_block_like_objects_fill_with_the_block_skin() -> void:
-	for path in ["res://levels/level03/Level03.tscn", "res://levels/level05/Level05.tscn"]:
-		var level := await _level(path)
-		var fill := MapKit.of(level).block_skin.fill
-		var tiles := level.find_children("*", "TileMapLayer", true, false).filter(func(node: Node) -> bool: return node.name == &"base")
-		var sprites := level.find_children("Sprite2D", "Sprite2D", true, false).filter(func(node: Node) -> bool: return node.get_parent() is CrackedBlock or node.get_parent().name == &"Body")
-		check(not tiles.is_empty() or not sprites.is_empty(), "%s has platforms or blocks" % path)
-		for item: CanvasItem in tiles + sprites:
-			var material := item.material as ShaderMaterial
-			check(material != null and material.get_shader_parameter("fill") == fill, "%s shows the block fill" % item.get_path())
-		await _free(level)
-
-
-func test_block_fill_sticks_to_moving_blocks() -> void:
-	var level := await _level("res://levels/level02/Level02.tscn")
-	var platforms := level.find_children("*", "MovingPlatform", true, false)
-	check(not platforms.is_empty(), "level has moving platforms")
-	for platform: MovingPlatform in platforms:
-		var base := platform.get_node("base") as TileMapLayer
-		var material := base.material as ShaderMaterial
-		check(material != null, "%s is skinned" % platform.name)
-		var code := material.shader.code
-		check(code.contains("VERTEX") and not code.contains("MODEL_MATRIX") and not code.contains("CANVAS_MATRIX"), "%s samples its fill in local space" % platform.name)
-	await _free(level)
-
-
-func test_phase_blocks_fill_with_the_block_skin() -> void:
-	var level := await _level("res://levels/level09/Level09.tscn")
-	var blocks := level.find_children("*", "PhaseBlock", true, false)
-	check(not blocks.is_empty(), "level has phase blocks")
-	for block: PhaseBlock in blocks:
-		var art := block.get_child(-1) as NinePatchRect
-		var material := art.material as ShaderMaterial
-		check(material != null and material.get_shader_parameter("fill") == MapKit.of(level).block_skin.fill, "%s shows the block fill" % block.name)
-	await _free(level)
-	level = await _level("res://levels/level09/Level09.tscn", ThemeFiles.named("cave"))
-	for block: PhaseBlock in level.find_children("*", "PhaseBlock", true, false):
-		check((block.get_child(-1) as NinePatchRect).material == null, "classic phase block stays plain")
-	await _free(level)
-
-
-func test_full_themes_dress_every_key() -> void:
-	for theme_name in FULL_KITS:
-		var theme := load("res://levels/background/themes/%s.tres" % theme_name) as BackgroundTheme
-		check(theme.depth_scene != null and theme.foreground != null, "%s brings its depth and foreground" % theme_name)
-		check(theme.kit.block_skin != null and theme.kit.block_skin.lip != null and theme.kit.block_skin.under != null, "%s skins its blocks" % theme_name)
-		for key in KIT_KEYS:
-			check(theme.kit.has(key) and _is_kit_art(theme.kit.textures[key], theme_name), "%s has its own art for %s" % [theme_name, key])

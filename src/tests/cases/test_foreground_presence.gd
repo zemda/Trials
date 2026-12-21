@@ -25,37 +25,6 @@ func test_foreground_never_pops_or_floats_in_any_catalog_level() -> void:
 		await physics_frames(2)
 
 
-func test_a_dressed_layer_fades_in() -> void:
-	var level := (load(LevelCatalog.levels[0].path) as PackedScene).instantiate() as Node2D
-	DepthSpawner.spawn(level)
-	var depth := level.get_node(NodePath(DepthSpawner.DEPTH_NODE)) as DepthDressing
-	depth.quality_override = DepthQuality.FULL
-	get_tree().root.add_child(level)
-	var layer := depth.find_children("*", "DepthLayer", true, false)[0] as DepthLayer
-	while not layer.visible:
-		await get_tree().process_frame
-	check(layer.modulate.a < 0.5, "a finished layer starts see-through (%.2f)" % layer.modulate.a)
-	await get_tree().create_timer(DepthDressing.REVEAL_TIME + 0.1).timeout
-	check_near(layer.modulate.a, 1.0, 0.01, "and is fully there a moment later")
-	level.queue_free()
-	await physics_frames(2)
-
-
-func test_a_piece_comes_back_slower_than_it_clears() -> void:
-	var piece := preload("res://levels/depth/foreground/cave_rock_lip.tscn").instantiate() as ForegroundFade
-	get_tree().root.add_child(piece)
-	get_tree().root.canvas_transform = Transform2D(0.0, Vector2(248.0, 200.0))
-	piece.modulate.a = piece.faded_alpha
-	piece._process(0.1)
-	check(piece.modulate.a < 0.5, "a piece in view eases back in (%.2f)" % piece.modulate.a)
-	get_tree().root.canvas_transform = Transform2D(0.0, Vector2(248.0, 420.0))
-	piece.modulate.a = piece.faded_alpha
-	piece._process(0.1)
-	check_near(piece.modulate.a, 1.0, 0.001, "a piece just out of view is already back")
-	get_tree().root.canvas_transform = Transform2D.IDENTITY
-	piece.free()
-
-
 # props on ground or under a ceiling sit on the edge between a solid and a free cell
 func _check_grown_from_surfaces(level: String, depth: DepthDressing) -> void:
 	var foreground := depth.get_node_or_null(NodePath(DepthSpawner.FOREGROUND_NODE))

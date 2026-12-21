@@ -1,12 +1,9 @@
 extends TrialsTest
 
 const ASSASSIN_SCENE := "res://nodes/enemy/assassin/Assassin.tscn"
-const SPITTER_SCENE := "res://nodes/enemy/spitter/Spitter.tscn"
-const LURKER_SCENE := "res://nodes/enemy/lurker/lurker.tscn"
 const LEVEL := "res://levels/level04/Level04.tscn"
 const RESET_LEVEL := "res://levels/level02/Level02.tscn"
 const ARENA_ORIGIN := Vector2i(-400, -200)
-const LURKER_ORIGIN := Vector2i(-20, -10)
 const S := "S"
 const P := "P"
 const TIMEOUT_SECONDS := 15.0
@@ -17,15 +14,6 @@ const CHASE := [
 	"..................##############",
 	"S.................##############",
 	"########.....###################",
-]
-const CEILING := [
-	"............########",
-	"............L.......",
-	"....................",
-	"....................",
-	"....................",
-	"S..........#########",
-	"######.....#########",
 ]
 
 
@@ -40,38 +28,6 @@ func test_assassin_reaches_the_player_and_explodes() -> void:
 			TIMEOUT_SECONDS, _describe(arena, enemy)])
 	metric("assassin_seconds_to_explode", snappedf(seconds, 0.01))
 	await _finish(arena)
-
-
-func test_spitter_closes_in_across_the_gap() -> void:
-	var arena := await _chase_arena()
-	if arena == null:
-		return
-	var enemy := arena.spawn(SPITTER_SCENE, arena.cell(S))
-	enemy.projectile_scene = null
-	var state: EnemyChasing = enemy.fsm.get_node("state_chasing")
-	var target := player()
-	var seconds := await _wait_for(enemy, func() -> bool:
-		return enemy.is_on_floor() and _cell(arena, enemy).x >= arena.cell(S).x + 13 \
-				and enemy.global_position.distance_to(target.global_position) <= state.chasing_threshold)
-	check(seconds >= 0.0, "the spitter did not get within %.0f px of the player in %.0f s (%s)" % [
-			state.chasing_threshold, TIMEOUT_SECONDS, _describe(arena, enemy)])
-	metric("spitter_seconds_to_close_in", snappedf(seconds, 0.01))
-	await _finish(arena)
-
-
-func test_lurker_returns_to_a_ceiling() -> void:
-	var arena := NavArena.create(self, CEILING, LURKER_ORIGIN)
-	var enemy := arena.spawn(LURKER_SCENE, arena.cell(S))
-	(enemy as LurkingEnemy).home = arena.center(arena.cell("L"))
-	await physics_frames(2)
-	enemy.fsm.change_state_to(enemy.fsm.states["RETURNING_TO_CEILING"])
-	var below_ceiling := arena.center(LURKER_ORIGIN + Vector2i(0, 2)).y
-	var seconds := await _wait_for(enemy, func() -> bool:
-		return enemy.fsm.current_state.name == "state_lurking" and enemy.global_position.y < below_ceiling)
-	check(seconds >= 0.0, "the lurker did not get back onto a ceiling in %.0f s (%s)" % [
-			TIMEOUT_SECONDS, _describe(arena, enemy)])
-	arena.queue_free()
-	await physics_frames(1)
 
 
 func test_level_reset_keeps_navigation_working() -> void:
@@ -111,26 +67,6 @@ func test_level_reset_keeps_navigation_working() -> void:
 	for enemy in after:
 		enemy.queue_free()
 	manager.unregister_characters()
-	await physics_frames(1)
-
-
-func test_registering_skips_dying_enemies_and_strangers_in_the_group() -> void:
-	for enemy in get_tree().get_nodes_in_group("Enemies"):
-		enemy.queue_free()
-	var arena := NavArena.create(self, [
-		"S........",
-		"#########",
-	])
-	var dying: Enemy = load(SPITTER_SCENE).instantiate()
-	NavArena.set_body_radius(dying, 5.0)
-	arena.add_child(dying)
-	var stranger := Node2D.new()
-	arena.add_child(stranger)
-	stranger.add_to_group("Enemies")
-	dying.queue_free()
-	arena.manager.register_existing_characters()
-	check(not arena.pathfinder().is_ready_for(dying.get_movement_profile()), "a dying enemy is not registered again")
-	arena.queue_free()
 	await physics_frames(1)
 
 

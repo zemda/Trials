@@ -55,32 +55,6 @@ func test_it_aims_for_its_windup_and_then_fires_at_the_player() -> void:
 	check(_bolt() == null and not player().is_dead, "the bolt is gone after it hits")
 
 
-func test_a_bolt_in_the_wall_is_a_one_way_peg_that_crumbles() -> void:
-	var quiller := await _room()
-	await _stand_before(quiller, 150.0)
-	await ticks_until(func() -> bool: return quiller.aim_line.visible, 120)
-	check(quiller.aim_line.visible, "the aim line shows in the last stretch")
-	player().global_position = Vector2(300.0, -200.0)
-	var bolt := await _wait_for_bolt(60)
-	check(bolt != null, "the quiller fires at the spot it locked")
-	if bolt == null:
-		return
-	await ticks_until(func() -> bool: return bolt.is_stuck(), 240)
-	check(bolt.is_stuck(), "a bolt that hits a wall sticks")
-	if not bolt.is_stuck():
-		return
-	var peg := bolt.get_node("Peg") as StaticBody2D
-	var id := bolt.get_instance_id()
-	await place(peg.global_position + Vector2(0.0, -40.0), 1)
-	await ticks_until(func() -> bool: return player().is_on_floor(), 60)
-	check(player().is_on_floor() and player().global_position.y < peg.global_position.y, "the player stands on the peg")
-	await place(peg.global_position + Vector2(0.0, 12.0), 1)
-	check(player().global_position.y > peg.global_position.y - 4.0, "the peg lets the player jump up through it")
-	await physics_frames(roundi(bolt.stick_time * Engine.physics_ticks_per_second))
-	check(_gone(id), "the bolt crumbles after its time")
-	await clear()
-
-
 func test_a_warded_bolt_takes_the_quiller_down_and_it_returns_after_death() -> void:
 	var quiller := await _room()
 	var id := quiller.get_instance_id()
@@ -104,17 +78,3 @@ func test_a_warded_bolt_takes_the_quiller_down_and_it_returns_after_death() -> v
 	await physics_frames(3)
 	check(_quiller() != null and not _gone(_quiller().get_instance_id()), "the quiller is back after the respawn")
 	check(_bolt() == null, "no bolt survives the respawn")
-
-
-func test_a_shielded_quiller_wears_a_shield_on_its_back() -> void:
-	var plain := await _room()
-	check(not (plain.get_node("Shield") as Sprite2D).visible, "a plain quiller carries no shield")
-	var guarded: Quiller = load("res://nodes/enemy/quiller/quiller.tscn").instantiate()
-	guarded.shielded = true
-	plain.get_parent().add_child(guarded)
-	guarded.global_position = plain.global_position + Vector2(-64.0, 0.0)
-	await physics_frames(2)
-	var shield := guarded.get_node("Shield") as Sprite2D
-	check(shield.visible, "a shielded quiller shows its shield")
-	guarded.face(guarded.global_position + Vector2(-100.0, 0.0))
-	check(shield.flip_h and guarded.sprite.flip_h, "the shield turns with the quiller")

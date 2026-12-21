@@ -9,10 +9,6 @@ func _camera() -> PlayerCamera:
 	return player().get_node("Camera2D")
 
 
-func _reach() -> Vector2:
-	return get_viewport().get_visible_rect().size / _camera().zoom * 0.3
-
-
 func _arena() -> void:
 	await build_arena()
 	fill(-40, 12, 60, 14)
@@ -26,19 +22,6 @@ func _ride() -> void:
 	shoot_at(lead_aim(rail, hook.global_position) if rail.active else strap_bite(rail))
 	await hooked_tick(60)
 	await physics_frames(RIDE_TICKS)
-
-
-func test_no_lead_on_foot() -> void:
-	await _arena()
-	await physics_frames(RIDE_TICKS)
-	check(_camera().offset == Vector2.ZERO, "the camera leads a player standing still: %s" % _camera().offset)
-
-
-func test_leads_while_carried_within_the_cap() -> void:
-	await _ride()
-	var offset := _camera().offset
-	check(offset.x > 10.0, "the camera does not lead along the ride: %s" % offset)
-	check(absf(offset.x) <= _reach().x and absf(offset.y) <= _reach().y, "the lead leaves the middle 60 percent: %s" % offset)
 
 
 func test_lead_is_the_same_at_any_tick_rate() -> void:

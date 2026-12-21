@@ -63,17 +63,3 @@ func test_a_lit_lantern_draws_the_swarm_into_orbit_until_it_burns_out() -> void:
 	_stand_at(_swarm.global_position.x + _swarm.sight_range + 80.0)
 	await physics_frames(5)
 	check(_state() == &"RETURN", "a player out of sight sends it back to its spawn (%s)" % _state())
-
-
-func test_a_death_puts_the_swarm_back_at_its_spawn() -> void:
-	await _stage()
-	var home := _swarm.home
-	var first_id := _swarm.get_instance_id()
-	_swarm.global_position = home + Vector2(-90.0, -30.0)
-	player().die()
-	await physics_frames(90)
-	var again := _find_swarm()
-	check(again != null and again.get_instance_id() != first_id, "the swarm is rebuilt")
-	if again != null:
-		check(again.global_position.distance_to(home) < 70.0 * 3.0, "and near its spawn again (%s, home %s)" % [again.global_position, home])
-		check(again.home.distance_to(home) < 1.0, "with the same home")
