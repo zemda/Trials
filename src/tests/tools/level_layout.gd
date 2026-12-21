@@ -116,6 +116,8 @@ func _add_placed(node: Node2D, xform: Transform2D) -> bool:
 	elif node is HookPoint:
 		var strip := node.get_node("CollisionShape2D") as CollisionShape2D
 		hook_points.append({"name": node.name, "face": xform * (strip.position + Vector2(0.0, strip.shape.get_rect().size.y))})
+	elif node is Shade:
+		pass
 	elif node.get_parent() != null and node.get_parent().name == "Enemies":
 		enemies.append({"name": node.name, "body": _body(node, xform)})
 	return true

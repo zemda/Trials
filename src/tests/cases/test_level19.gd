@@ -6,30 +6,6 @@ const EXIT_CELL := Vector2(66.5, 286)
 const SPAWN_CELL := Vector2(3.5, 9)
 
 
-func _band(results: Array[bool]) -> int:
-	var band := 0
-	while band < results.size() and results[band]:
-		band += 1
-	return band
-
-
-func _sweep(play: Callable, values: Array, leg_index: int) -> Array[bool]:
-	var results: Array[bool] = []
-	for value in values:
-		await begin()
-		await respawn_at(leg_index)
-		var ok: bool = await play.call(value)
-		results.append(ok and deaths == 0)
-		await release_inputs()
-	return results
-
-
-func _margin(play: Callable, values: Array, leg_index: int, metric_name: String) -> int:
-	var band := _band(await _sweep(play, values, leg_index))
-	metric(metric_name, band)
-	return band
-
-
 func test_route_clears_the_level() -> void:
 	await begin()
 	await check_play()
@@ -76,41 +52,41 @@ func test_crypt_well() -> void:
 
 
 func test_margin_plate_hall() -> void:
-	var band := await _margin(play_plate_hall, range(0, 41, 2), 5, "plate_hall_band_steps")
+	var band := await RouteMargin.new(self).band(play_plate_hall, range(0, 41, 2), 5, 0, "plate_hall_band_steps")
 	check(band >= 3, "the jump over the pit may come at any of %d steps of 2 ticks in a row" % band)
 
 
 func test_margin_veil_hall() -> void:
-	var band := await _margin(play_veil_hall, range(0, 31, 2), 7, "veil_hall_band_steps")
+	var band := await RouteMargin.new(self).band(play_veil_hall, range(0, 31, 2), 7, 0, "veil_hall_band_steps")
 	check(band >= 3, "the dash across the veil may come at any of %d steps of 2 ticks in a row" % band)
 
 
 func test_margin_hook_release() -> void:
 	var play := func(x: float) -> bool: return await play_ward_glide() and await play_rail(x)
-	var band := await _margin(play, [3.0, 3.3, 3.6, 3.9, 4.2], 2, "hook_release_band_steps")
-	check(band >= 3, "letting go of the rail works over %d steps of 0.3 tiles from the route's spot" % band)
+	var band := await RouteMargin.new(self).band(play, RouteMargin.around(3.0, 3, 0.3), 2, 3.0, "hook_release_band_steps")
+	check(band >= 3, "letting go of the rail works over %d spots 0.3 tiles apart" % band)
 
 
 func test_margin_spring_slam() -> void:
-	var band := await _margin(play_spring_wall, range(0, 13, 2), 6, "spring_slam_band_steps")
+	var band := await RouteMargin.new(self).band(play_spring_wall, range(0, 13, 2), 6, 0, "spring_slam_band_steps")
 	check(band >= 3, "the slam after the peak may come at any of %d steps of 2 ticks in a row" % band)
 
 
 func test_margin_bridge_jump() -> void:
 	var play := func(x: float) -> bool: return await play_tier_crusher() and await play_tier_spikes() and await play_glass_bridge(x)
-	var band := await _margin(play, [8.4, 8.6, 8.8, 9.0, 9.2], 3, "bridge_jump_band_steps")
-	check(band >= 3, "the jump off the bridge works from %d spots 0.2 tiles apart" % band)
+	var band := await RouteMargin.new(self).band(play, RouteMargin.around(7.8, 3, 0.25), 3, 7.8, "bridge_jump_band_steps")
+	check(band >= 3, "the jump off the bridge works from %d spots 0.3 tiles apart" % band)
 
 
 func test_margin_shade_hops() -> void:
 	var play := func(held: int) -> bool: return await play_saw() and await play_high_glass(held)
-	var band := await _margin(play, [6, 5, 7, 4], 1, "high_glass_band_steps")
+	var band := await RouteMargin.new(self).band(play, [4, 5, 6, 7, 8], 1, 6, "high_glass_band_steps")
 	check(band >= 3, "the hop over the balustrade takes %d hold lengths in a row" % band)
 
 
 func test_margin_recall() -> void:
 	var play := func(after: int) -> bool: return await play_pocket_crusher() and await play_recall_pocket(after)
-	var band := await _margin(play, range(0, 37, 6), 4, "recall_band_steps")
+	var band := await RouteMargin.new(self).band(play, range(0, 37, 6), 4, 12, "recall_band_steps")
 	check(band >= 3, "the recall may come %d steps of 6 ticks after the latch" % band)
 
 
@@ -128,7 +104,7 @@ func test_structure() -> void:
 		check(abilities.has(id), "the player starts with %s" % id)
 	check(level.get_node("Background").map_theme == ThemeFiles.named("pale_chapel"), "the pale chapel scenery")
 	check(level.find_children("*", "Shade", true, false).size() == 8, "eight shade halls")
-	check(level.find_children("*", "NullShroud", true, false).size() == 2, "two veils")
+	check(level.find_children("*", "NullShroud", true, false).size() == 3, "three veils")
 
 
 func test_layout() -> void:
@@ -166,17 +142,22 @@ func test_the_quiller_is_warded_off_or_it_knocks_you_off_the_ledge() -> void:
 
 func test_the_pit_needs_the_bridge() -> void:
 	await begin()
-	await respawn_at(3)
-	for plate: Node in all_of("SwitchPlate"):
-		plate.set_physics_process(false)
-	await play_tier_crusher()
-	await play_tier_spikes()
-	await until_landed(87.0, 12.0, 16.0, 120)
-	await run_to(12.3, -1)
-	await jump()
-	await dash(-1)
-	var crossed := await until(func() -> bool: return cell().y > 92.0, 160)
-	check(deaths > 0 or not crossed, "a jump and a dash from the edge do not get over the pit (%s)" % where())
+	for take_off in [13.6, 13.3, 13.05]:
+		for flat in [false, true]:
+			await respawn_at(3)
+			for plate: Node in all_of("SwitchPlate"):
+				plate.set_physics_process(false)
+			deaths = 0
+			await play_tier_crusher()
+			await play_tier_spikes()
+			await until_landed(87.0, 13.0, 16.0, 120)
+			await run_to(take_off, -1)
+			await jump()
+			if flat:
+				release("move_up")
+			await dash(-1)
+			var crossed := await glide_until(func() -> bool: return cell().y > 92.0 or deaths > 0, 200)
+			check(deaths > 0 or not crossed, "a jump, dash and glide from %.2f do not get over the pit (%s)" % [take_off, where()])
 
 
 func test_the_pocket_needs_the_recall() -> void:

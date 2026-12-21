@@ -312,18 +312,17 @@ func play_tier_spikes(at := 7.6) -> bool:
 
 
 ## the bridge lives while the shade stands on its plates, the jump off its end beats the bridge folding up
-func play_glass_bridge(jump_x := 8.4) -> bool:
-	var bridge: SwitchBarrier = nearest("SwitchBarrier", Vector2(9.0, 87.5))
-	if not await until_landed(87.0, 12.0, 16.0, 120):
+func play_glass_bridge(jump_x := 7.8) -> bool:
+	var bridge: SwitchBarrier = nearest("SwitchBarrier", Vector2(11.0, 87.5))
+	if not await until_landed(87.0, 13.0, 16.0, 120):
 		return fail("landed off the lower tier %s" % where())
-	if not await stand_at(13.0):
+	if not await stand_at(14.5):
 		return false
 	if not await until(func() -> bool: return bridge.is_open(), 200):
 		return fail("the bridge never grows %s" % where())
 	if not await run_to(jump_x, -1):
 		return false
 	await jump()
-	await dash(-1)
 	return await until(func() -> bool: return cell().y > 92.0, 160) or fail("fell short of the well %s" % where())
 
 
