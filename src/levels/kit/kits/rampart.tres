@@ -32,12 +32,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/bolt.svg" id="t27"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/exit_portal.svg" id="exit_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/exit_surface.svg" id="exit_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/teleport_surface.svg" id="tp_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/ability_shrine.svg" id="shrine_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
 &"exit_surface": ExtResource("exit_s"),
+&"teleport_surface": ExtResource("tp_s"),
+&"ability_shrine": ExtResource("shrine_t"),
 &"chain_anchor": ExtResource("t0"),
 &"chain_link": ExtResource("t1"),
 &"hook_mount": ExtResource("t2"),
@@ -69,4 +73,7 @@ textures = Dictionary[StringName, Texture2D]({
 })
 plate_tint = Color(0.07, 0.055, 0.055, 1)
 exit_color = Color(0.816, 0.251, 0.188, 1)
+teleport_color = Color(0.518, 0.706, 1.000, 1)
+checkpoint_idle = Color(0.450, 0.375, 0.364, 1)
+checkpoint_lit = Color(0.843, 0.361, 0.310, 1)
 block_skin = ExtResource("skin_res")

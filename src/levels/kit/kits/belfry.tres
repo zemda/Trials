@@ -41,12 +41,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/cog_axle.svg" id="38_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/exit_portal.svg" id="exit_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/exit_surface.svg" id="exit_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/teleport_surface.svg" id="tp_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/belfry/ability_shrine.svg" id="shrine_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
 &"exit_surface": ExtResource("exit_s"),
+&"teleport_surface": ExtResource("tp_s"),
+&"ability_shrine": ExtResource("shrine_t"),
 &"bolt": ExtResource("31_t"),
 &"bridge_tile": ExtResource("21_t"),
 &"chain_anchor": ExtResource("2_t"),
@@ -87,4 +91,7 @@ textures = Dictionary[StringName, Texture2D]({
 })
 plate_tint = Color(0.07, 0.05, 0.035, 1)
 exit_color = Color(0.941, 0.753, 0.376, 1)
+teleport_color = Color(0.392, 0.580, 0.941, 1)
+checkpoint_idle = Color(0.450, 0.357, 0.204, 1)
+checkpoint_lit = Color(0.949, 0.788, 0.467, 1)
 block_skin = ExtResource("skin_res")

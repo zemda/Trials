@@ -26,12 +26,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/chain_anchor.svg" id="anchor_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/exit_portal.svg" id="exit_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/exit_surface.svg" id="exit_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/teleport_surface.svg" id="tp_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/ice_cavern/ability_shrine.svg" id="shrine_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
 &"exit_surface": ExtResource("exit_s"),
+&"teleport_surface": ExtResource("tp_s"),
+&"ability_shrine": ExtResource("shrine_t"),
 &"chain_anchor": ExtResource("anchor_t"),
 &"chain_link": ExtResource("2_t"),
 &"hook_mount": ExtResource("3_t"),
@@ -57,4 +61,7 @@ textures = Dictionary[StringName, Texture2D]({
 })
 plate_tint = Color(0.05, 0.09, 0.14, 1)
 exit_color = Color(0.549, 0.784, 0.941, 1)
+teleport_color = Color(0.706, 0.533, 1.000, 1)
+checkpoint_idle = Color(0.290, 0.478, 0.627, 1)
+checkpoint_lit = Color(0.616, 0.816, 0.949, 1)
 block_skin = ExtResource("skin_res")

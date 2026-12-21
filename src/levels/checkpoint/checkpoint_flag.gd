@@ -74,6 +74,9 @@ func _wear_kit() -> void:
 	if not _pole_dress.has_art() or not _glow_dress.has_art():
 		return
 	material = null
+	var kit := MapKit.of(self)
+	inactive_color = kit.checkpoint_idle
+	active_color = kit.checkpoint_lit
 	_kit_art = CheckpointKitArt.new(_pole_dress.texture(null), _glow_dress.texture(null), -Vector2(offset_left, offset_top))
 	add_child(_kit_art)
 	for spark in _sparks:

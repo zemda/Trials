@@ -19,6 +19,20 @@ shape = SubResource("CircleShape2D_3vofe")
 
 [node name="SadPath" type="Marker2D" parent="."]
 
-[node name="KitDress" type="Node" parent="."]
+[node name="Art" type="Node2D" parent="."]
+
+[node name="Surface" type="Sprite2D" parent="Art"]
+z_index = 1
+
+[node name="Frame" type="Sprite2D" parent="Art"]
+z_index = 2
+
+[node name="KitDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
 script = ExtResource("kitdress_script")
 key = &"teleport_frame"
+targets = [NodePath("../Art/Frame")]
+
+[node name="SurfaceDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"teleport_surface"
+targets = [NodePath("../Art/Surface")]

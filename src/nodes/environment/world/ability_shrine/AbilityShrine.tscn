@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/ability_shrine/ability_shrine.gd" id="1_shrine"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/abilities/ability_shrine.svg" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_dash.svg" id="3_icon"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="4_dress"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_touch"]
 size = Vector2(20, 32)
@@ -22,3 +23,8 @@ texture = ExtResource("3_icon")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_touch")
+
+[node name="KitDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("4_dress")
+key = &"ability_shrine"
+targets = [NodePath("../Base")]

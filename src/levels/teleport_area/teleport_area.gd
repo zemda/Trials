@@ -19,31 +19,39 @@ var fallback_destination: Vector2 = Vector2.ZERO
 
 var _is_teleporting: bool = false
 var _ring: ShaderMaterial
+var _color: Color
 
-@onready var _dress: KitDress = $KitDress
+@onready var _art: Node2D = $Art
+@onready var _surface: Sprite2D = $Art/Surface
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	correct_destination = $HappyPath.global_position
 	fallback_destination = $SadPath.global_position
-	add_child(PortalVisual.glow(180.0 * scale_factor, portal_color, 0.5))
-	var ring := _electric_ring(portal_color)
+	var kit := MapKit.of(self)
+	_color = portal_color if kit == null else kit.teleport_color
+	_art.scale = Vector2.ONE * scale_factor
+	if _themed():
+		add_child(PortalVisual.glow(110.0 * scale_factor, _color, 0.45))
+		_surface.material = PortalVisual.surface(_color)
+		set_process(false)
+	else:
+		_classic_look()
+	add_child(_particles(_color))
+
+
+func _themed() -> bool:
+	return _surface.texture != null
+
+
+func _classic_look() -> void:
+	add_child(PortalVisual.glow(180.0 * scale_factor, _color, 0.5))
+	var ring := _electric_ring(_color)
 	_ring = ring.material
 	add_child(ring)
-	add_child(PortalVisual.square("ElectricBall", 60.0 * scale_factor, portal_color.lightened(0.3), 1, BALL,
-			{"color": portal_color.lightened(0.3), "pulse_speed": 2.0}))
-	add_child(_particles(portal_color))
-	_add_frame()
-
-
-func _add_frame() -> void:
-	if not _dress.has_art():
-		return
-	var frame := Sprite2D.new()
-	frame.texture = _dress.texture(null)
-	frame.scale = Vector2.ONE * scale_factor
-	add_child(frame)
+	add_child(PortalVisual.square("ElectricBall", 60.0 * scale_factor, _color.lightened(0.3), 1, BALL,
+			{"color": _color.lightened(0.3), "pulse_speed": 2.0}))
 
 
 func _process(_delta: float) -> void:
@@ -68,7 +76,7 @@ func _let_go(player: Player) -> void:
 func _teleport(player: Player) -> void:
 	var lucky := randf() < correct_chance
 	var target := correct_destination if lucky else fallback_destination
-	var flash := _flash(target, color_good if lucky else color_bad)
+	var flash := _flash(target, _outcome_color(lucky))
 
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(flash, "scale", Vector2.ONE, 0.1)
@@ -83,12 +91,23 @@ func _teleport(player: Player) -> void:
 	)
 
 
+func _outcome_color(lucky: bool) -> Color:
+	if _themed():
+		return _color if lucky else _color.lerp(color_bad, 0.6)
+	return color_good if lucky else color_bad
+
+
 func _flash(at: Vector2, color: Color) -> Node2D:
 	var flash := Node2D.new()
 	flash.top_level = true
 	flash.global_position = at
 	flash.scale = Vector2(0.2, 0.2)
-	flash.add_child(_electric_ring(color))
+	if _themed():
+		var echo := _art.duplicate() as Node2D
+		(echo.get_node("Surface") as Sprite2D).material = PortalVisual.surface(color)
+		flash.add_child(echo)
+	else:
+		flash.add_child(_electric_ring(color))
 	flash.add_child(_particles(color))
 	add_child(flash)
 	flash.reset_physics_interpolation()
@@ -111,7 +130,7 @@ func _particles(color: Color) -> CPUParticles2D:
 	particles.lifetime = 1.5
 	particles.emitting = true
 	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-	particles.emission_sphere_radius = 40.0 * scale_factor
+	particles.emission_sphere_radius = (16.0 if _themed() else 40.0) * scale_factor
 	particles.direction = Vector2(0, -1)
 	particles.spread = 180
 	particles.gravity = Vector2(0, -10)

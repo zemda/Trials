@@ -2,6 +2,7 @@ class_name PortalVisual
 extends RefCounted
 
 const GLOW := preload("res://assets/shaders/background_glow.gdshader")
+const SURFACE := preload("res://assets/shaders/portal_surface.gdshader")
 
 
 static func square(rect_name: String, size: float, color: Color, layer: int, shader: Shader, params: Dictionary) -> ColorRect:
@@ -25,6 +26,15 @@ static func panel(rect_name: String, size: Vector2, color: Color, layer: int, sh
 
 static func glow(size: float, color: Color, radius: float) -> ColorRect:
 	return square("Glow", size, color, -1, GLOW, {"color": color, "glow_radius": radius, "glow_intensity": 0.5})
+
+
+## living look for a portal surface drawn in its sprite's own colours
+static func surface(color: Color) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = SURFACE
+	material.set_shader_parameter("color", color)
+	material.set_shader_parameter("noise", noise(0.12))
+	return material
 
 
 static func noise(frequency: float) -> NoiseTexture2D:

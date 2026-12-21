@@ -5,7 +5,6 @@ signal area_level_completed
 
 const CHECKER := preload("res://assets/shaders/checker_pattern.gdshader")
 const RING := preload("res://assets/shaders/ring_of_power.gdshader")
-const SURFACE := preload("res://assets/shaders/exit_surface.gdshader")
 const SMALLEST := 60.0
 const FRAME_SIZE := Vector2(40.0, 46.0)
 const OPENING := Rect2(-12.0, -40.0, 24.0, 34.0)
@@ -53,7 +52,7 @@ func _build(color: Color, size: float) -> void:
 	var center := OPENING.get_center()
 	art.add_child(_at(PortalVisual.glow(size * 2.0, color, 0.4), center))
 	if surface.visible:
-		surface.material = _surface_material(color)
+		surface.material = PortalVisual.surface(color)
 		return
 	if not themed:
 		art.add_child(_at(_checker(color), center))
@@ -63,14 +62,6 @@ func _build(color: Color, size: float) -> void:
 func _at(item: Control, center: Vector2) -> Control:
 	item.position += center
 	return item
-
-
-func _surface_material(color: Color) -> ShaderMaterial:
-	var material := ShaderMaterial.new()
-	material.shader = SURFACE
-	material.set_shader_parameter("color", color)
-	material.set_shader_parameter("noise", PortalVisual.noise(0.12))
-	return material
 
 
 func _checker(color: Color) -> ColorRect:

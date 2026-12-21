@@ -26,12 +26,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/chain_anchor.svg" id="anchor_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/exit_portal.svg" id="exit_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/exit_surface.svg" id="exit_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/teleport_surface.svg" id="tp_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/summit/ability_shrine.svg" id="shrine_t"]
 
 [resource]
 script = ExtResource("1_kit")
 textures = Dictionary[StringName, Texture2D]({
 &"exit_portal": ExtResource("exit_t"),
 &"exit_surface": ExtResource("exit_s"),
+&"teleport_surface": ExtResource("tp_s"),
+&"ability_shrine": ExtResource("shrine_t"),
 &"chain_anchor": ExtResource("anchor_t"),
 &"chain_link": ExtResource("2_t"),
 &"hook_mount": ExtResource("3_t"),
@@ -57,4 +61,7 @@ textures = Dictionary[StringName, Texture2D]({
 })
 plate_tint = Color(0.07, 0.07, 0.1, 1)
 exit_color = Color(0.690, 0.627, 0.878, 1)
+teleport_color = Color(0.941, 0.706, 0.314, 1)
+checkpoint_idle = Color(0.356, 0.338, 0.450, 1)
+checkpoint_lit = Color(0.733, 0.682, 0.894, 1)
 block_skin = ExtResource("skin_res")

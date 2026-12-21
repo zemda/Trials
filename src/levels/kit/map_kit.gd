@@ -26,6 +26,11 @@ const COG_AXLE: StringName = &"cog_axle"
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)
 ## glow, rim and ring of the level exit
 @export var exit_color := Color(0.5, 0.2, 0.75, 1.0)
+## glow and rim of the mid-level teleports, kept apart from the exit's colour
+@export var teleport_color := Color(0.3, 0.75, 0.8, 1.0)
+## cloth of a checkpoint not reached yet and of the one just lit
+@export var checkpoint_idle := Color(0.45, 0.45, 0.5, 1.0)
+@export var checkpoint_lit := Color(1.0, 0.8, 0.45, 1.0)
 ## how the solid blocks of the map are drawn, the depth theme's own skin when empty
 @export var block_skin: TileSkin
 
