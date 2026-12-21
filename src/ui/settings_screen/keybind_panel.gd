@@ -17,7 +17,9 @@ const FIXED_NAMES := {
 	"restart_checkpoint": "Back to checkpoint",
 }
 
-var _default_bindings := {}
+# only the first panel sees the InputMap before saved keys are applied
+static var _default_bindings := {}
+
 var _action_to_change := ""
 var _button_to_change: Button = null
 var _binding_index_to_change := -1
@@ -38,7 +40,8 @@ func _ready() -> void:
 	AbilityInputs.register()
 	RestartInput.register()
 	for action: String in action_names():
-		_default_bindings[action] = InputBinding.of_action(action)
+		if not _default_bindings.has(action):
+			_default_bindings[action] = InputBinding.of_action(action)
 	apply_saved()
 	show_saved()
 

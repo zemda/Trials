@@ -9,6 +9,7 @@ extends CanvasLayer
 var _current_progress: float = 0.0
 var _target_progress: float = 0.0
 var _progress_tween: Tween
+var _fade_tween: Tween
 var _dot_timer: Timer
 var _dot_count: int = 0
 
@@ -31,6 +32,7 @@ func _process(delta: float) -> void:
 
 
 func show_loading_screen(show_progress: bool = true, title: String = "") -> void:
+	_stop_fade()
 	visible = true
 	layer = 128
 	_progress_box.visible = show_progress
@@ -54,11 +56,15 @@ func hide_loading_screen() -> void:
 	if _progress_tween and _progress_tween.is_valid():
 		_progress_tween.kill()
 	
-	var tween = create_tween()
-	tween.tween_property(_control_node, "modulate:a", 0.0, 0.3)
-	await tween.finished
-	
-	visible = false
+	_stop_fade()
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_control_node, "modulate:a", 0.0, 0.3)
+	_fade_tween.tween_callback(hide)
+
+
+func _stop_fade() -> void:
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
 
 
 func update_progress(value: float) -> void:
