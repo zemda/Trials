@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_drawn.gd" id="5_drawn"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_orbit.gd" id="6_orbit"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_return.gd" id="7_return"]
-[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="8_replay"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_replay_track.gd" id="8_replay"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_core"]
 radius = 20.0

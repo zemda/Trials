@@ -4,7 +4,7 @@ origin: 0,-8
 depth: res://levels/level07/level07_depth.tscn
 background.map_theme: res://levels/background/themes/foundry.tres
 background.zone_theme: res://levels/background/themes/night.tres
-background.zone_rect: Rect2(2976, -2000, 496, 2064)
+background.zone_rect: Rect2(2960, -2000, 1240, 2128)
 background.backdrop_height: -100
 background.offset_top: -2600
 

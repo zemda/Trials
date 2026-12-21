@@ -1,5 +1,5 @@
 extends Node
-##   tools/godot.sh res://tests/tools/end_screen_shot.tscn -- <output folder> <full|single|editor|long|reward> <seconds> [seconds ...]
+##   tools/godot.sh res://tests/tools/end_screen_shot.tscn -- <output folder> <full|single|editor|long|longend|reward> <seconds> [seconds ...]
 
 
 func _ready() -> void:
@@ -14,7 +14,7 @@ class Shooter extends Node:
 		get_window().always_on_top = false
 		var args := OS.get_cmdline_user_args()
 		if args.size() < 3:
-			print("usage: res://tests/tools/end_screen_shot.tscn -- <output folder> <full|single|editor|long|reward> <seconds>...")
+			print("usage: res://tests/tools/end_screen_shot.tscn -- <output folder> <full|single|editor|long|longend|reward> <seconds>...")
 			get_tree().quit(1)
 			return
 		_run(args)
@@ -24,7 +24,7 @@ class Shooter extends Node:
 		DirAccess.make_dir_recursive_absolute(out_dir)
 		var session: RunSession = EndScreenFixture.single_level() if args[1] == "single" \
 				else EndScreenFixture.editor_run() if args[1] == "editor" \
-				else EndScreenFixture.long_run(12) if args[1] == "long" \
+				else EndScreenFixture.long_run(20) if args[1] in ["long", "longend"] \
 				else EndScreenFixture.full_run()
 		var screen := await EndScreenFixture.open(get_tree(), session)
 		await _frames(40)
@@ -41,6 +41,9 @@ class Shooter extends Node:
 			if args[1] == "reward" and i == shots.size() - 1:
 				screen.get_node("Vignette").chest.pressed.emit()
 				staging.advance(2.6)
+			if args[1] == "longend":
+				var scroll: ScrollContainer = screen.get_node("%RowsScroll")
+				scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
 			await _frames(6)
 			await _save(out_dir.path_join("end_%s_%d.png" % [args[1], i]))
 		get_tree().quit()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/enemy/shade/shade.gd" id="1_shade"]
 [ext_resource type="Script" path="res://nodes/enemy/shade/shade_view.gd" id="2_view"]
+[ext_resource type="Script" path="res://nodes/enemy/shade/shade_replay_track.gd" id="3_replay"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
 size = Vector2(14.5, 31.5)
@@ -19,3 +20,6 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt"]
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("3_replay")

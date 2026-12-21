@@ -65,6 +65,10 @@ func _physics_process(_delta: float) -> void:
 		_player.die()
 
 
+func view() -> ShadeView:
+	return _view
+
+
 func room() -> Rect2:
 	var extent := Vector2(size) * TILE
 	var lift := extent.y if axis == UPRIGHT else extent.y / 2.0

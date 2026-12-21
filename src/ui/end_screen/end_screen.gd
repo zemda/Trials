@@ -7,6 +7,7 @@ extends Node
 @onready var _staging: AnimationPlayer = %Staging
 @onready var _subtitle: Label = %Subtitle
 @onready var _summary: RunSummary = %Summary
+@onready var _rows_scroll: ScrollContainer = %RowsScroll
 @onready var _menu: EndMenu = %Menu
 @onready var _level_select: Control = %LevelSelect
 @onready var _rick_roll: RickRoll = %RickRoll
@@ -20,6 +21,8 @@ func _ready() -> void:
 	_subtitle.text = _subtitle_text()
 	_summary.show_session(_session, GameManager.total_time())
 	_menu.reward = _vignette.chest
+	_rows_scroll.focus_neighbor_bottom = _rows_scroll.get_path_to(_vignette.chest)
+	_vignette.chest.focus_neighbor_top = _vignette.chest.get_path_to(_rows_scroll)
 	_menu.play_again_pressed.connect(GameManager.restart_game)
 	_menu.main_menu_pressed.connect(GameManager.go_to_main_menu)
 	_menu.level_select_pressed.connect(_level_select.open)

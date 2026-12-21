@@ -150,6 +150,7 @@ func _build_binding(source: ReplayTrack, track: WorldTrack.Track) -> Binding:
 		return binding
 	binding.result = source.build_copy(copy_name)
 	if binding.result == null:
+		push_error("replay: %s has nothing to copy, give it a pose" % track.path)
 		return null
 	binding.copy = binding.result.root
 	return binding

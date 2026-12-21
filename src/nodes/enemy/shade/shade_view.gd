@@ -29,6 +29,10 @@ func _ready() -> void:
 		add_child(_sprite)
 
 
+func group() -> Node2D:
+	return _group
+
+
 func show_pose(pos: Vector2, flip: bool, packed: int, source: AnimatedSprite2D) -> void:
 	_shown = true
 	if _rig == null:

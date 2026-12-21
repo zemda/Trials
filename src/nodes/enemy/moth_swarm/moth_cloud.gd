@@ -4,6 +4,8 @@ extends MultiMeshInstance2D
 const MOTH: Texture2D = preload("res://assets/sprites/enemy/moth/moth.svg")
 const DENSITY_BIAS := 1.6
 
+## a ghost copy takes its clock from the recording instead of running it
+var driven := false
 var _spread := 44.0
 var _clock := 0.0
 var _phases: Array[Vector4] = []
@@ -31,7 +33,26 @@ func setup(count: int, spread: float) -> void:
 	_place()
 
 
+func clock() -> float:
+	return _clock
+
+
+func moth_count() -> int:
+	return _reach.size()
+
+
+func spread() -> float:
+	return _spread
+
+
+func seek(time: float) -> void:
+	_clock = time
+	_place()
+
+
 func _process(delta: float) -> void:
+	if driven:
+		return
 	_clock += delta
 	_place()
 

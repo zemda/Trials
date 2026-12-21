@@ -1,7 +1,7 @@
 extends TrialsTest
 
 const STAGING_FRAMES := 400
-const LONG_ROUTE := 12
+const LONG_ROUTE := 20
 
 var _choices: Array[String] = []
 
@@ -85,13 +85,23 @@ func test_a_single_level_shows_its_own_time_and_why_the_run_is_not_ranked() -> v
 	check(not screen.get_node("%RunBest").visible, "an editor run shows a run best")
 
 
-func test_a_longer_catalog_still_fits_above_the_menu() -> void:
+func test_a_longer_catalog_scrolls_above_the_menu() -> void:
 	var screen := await EndScreenFixture.open(get_tree(), EndScreenFixture.long_run(LONG_ROUTE))
 	await _staged(screen)
 	var panel: Control = screen.get_node("UILayer/UI/SummaryPanel")
 	var menu := _menu(screen)
 	check(panel.get_global_rect().end.y < menu.get_global_rect().position.y,
 			"%d levels push the summary to y %.0f, the menu starts at %.0f" % [LONG_ROUTE, panel.get_global_rect().end.y, menu.get_global_rect().position.y])
+	var scroll: ScrollContainer = screen.get_node("%RowsScroll")
+	var rows: Control = screen.get_node("%Rows")
+	check(rows.size.y > scroll.size.y, "the list does not need scrolling at %d levels" % LONG_ROUTE)
+	scroll.grab_focus()
+	for i in LONG_ROUTE:
+		await _tap(KEY_DOWN)
+	var last := rows.get_child(rows.get_child_count() - 1) as Control
+	check(scroll.get_global_rect().encloses(last.get_global_rect()), "the last row is at %s, outside the list %s" % [last.get_global_rect(), scroll.get_global_rect()])
+	await _tap(KEY_DOWN)
+	check(_focused() == menu.get_node("PlayAgain"), "down from the end of the list is on %s" % _focused())
 
 
 func test_keys_held_from_the_last_jump_do_nothing_and_a_later_press_acts_once() -> void:

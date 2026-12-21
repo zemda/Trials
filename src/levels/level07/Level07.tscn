@@ -44,7 +44,7 @@ offset_right = 4800.0
 offset_bottom = 1560.0
 map_theme = ExtResource("bg_foundry")
 zone_theme = ExtResource("bg_zone_night")
-zone_rect = Rect2(2976, -2000, 496, 2064)
+zone_rect = Rect2(2960, -2000, 1240, 2128)
 backdrop_height = -100.0
 
 [node name="DebugUi" parent="." unique_id=1683704536 instance=ExtResource("4_ps8ds")]

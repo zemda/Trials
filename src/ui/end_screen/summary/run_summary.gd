@@ -6,6 +6,7 @@ const COUNT_END := 0.45
 const ROWS_START := 0.25
 const ROOMY_ROWS := 8
 const TIGHT_ROW_GAP := -4
+const KEY_STEP := 24.0
 
 ## keyed by the staging animation, 0 hides the table
 @export_range(0.0, 1.0) var reveal := 1.0:
@@ -17,12 +18,19 @@ const TIGHT_ROW_GAP := -4
 @onready var _total: Label = %Total
 @onready var _run_best: Label = %RunBest
 @onready var _sum_of_bests: Label = %SumOfBests
+@export var max_rows_height := 104.0
+
+@onready var _scroll: ScrollContainer = %RowsScroll
 @onready var _rows: VBoxContainer = %Rows
 @onready var _footer: Control = %Footer
 @onready var _deaths: Label = %Deaths
 @onready var _note: Label = %Note
 
 var _total_time := 0.0
+
+
+func _ready() -> void:
+	_scroll.gui_input.connect(_scroll_with_keys)
 
 
 func show_session(session: RunSession, total: TotalTime) -> void:
@@ -34,6 +42,7 @@ func show_session(session: RunSession, total: TotalTime) -> void:
 		row.show_result(result)
 	if record.levels.size() > ROOMY_ROWS:
 		_rows.add_theme_constant_override("separation", TIGHT_ROW_GAP)
+	_scroll.custom_minimum_size.y = minf(_rows.get_combined_minimum_size().y, max_rows_height)
 	_run_best.visible = session.mode == RunSession.Mode.FULL_RUN
 	_run_best.text = _run_best_text(session)
 	_sum_of_bests.text = "total " + total.describe()
@@ -69,3 +78,21 @@ func _show_reveal() -> void:
 	for i in rows.size():
 		(rows[i] as Control).modulate.a = clampf(shown - i, 0.0, 1.0)
 	_footer.modulate.a = clampf(shown - rows.size(), 0.0, 1.0)
+
+
+func _scroll_with_keys(event: InputEvent) -> void:
+	var step := 0.0
+	if event.is_action_pressed(&"ui_down"):
+		step = KEY_STEP
+	elif event.is_action_pressed(&"ui_up"):
+		step = -KEY_STEP
+	elif event.is_action_pressed(&"ui_page_down"):
+		step = _scroll.size.y
+	elif event.is_action_pressed(&"ui_page_up"):
+		step = -_scroll.size.y
+	if step == 0.0:
+		return
+	var before := _scroll.scroll_vertical
+	_scroll.scroll_vertical += int(step)
+	if _scroll.scroll_vertical != before:
+		_scroll.accept_event()

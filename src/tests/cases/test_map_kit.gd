@@ -103,6 +103,19 @@ func test_block_like_objects_fill_with_the_block_skin() -> void:
 		await _free(level)
 
 
+func test_block_fill_sticks_to_moving_blocks() -> void:
+	var level := await _level("res://levels/level02/Level02.tscn")
+	var platforms := level.find_children("*", "MovingPlatform", true, false)
+	check(not platforms.is_empty(), "level has moving platforms")
+	for platform: MovingPlatform in platforms:
+		var base := platform.get_node("base") as TileMapLayer
+		var material := base.material as ShaderMaterial
+		check(material != null, "%s is skinned" % platform.name)
+		var code := material.shader.code
+		check(code.contains("VERTEX") and not code.contains("MODEL_MATRIX") and not code.contains("CANVAS_MATRIX"), "%s samples its fill in local space" % platform.name)
+	await _free(level)
+
+
 func test_phase_blocks_fill_with_the_block_skin() -> void:
 	var level := await _level("res://levels/level09/Level09.tscn")
 	var blocks := level.find_children("*", "PhaseBlock", true, false)
