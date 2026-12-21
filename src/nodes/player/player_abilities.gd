@@ -45,6 +45,10 @@ func _physics_process(delta: float) -> void:
 		_jump_locked = _jump_locked and Input.is_action_pressed("move_up")
 
 
+func granted_flags() -> int:
+	return _flags
+
+
 func set_all(flags: int) -> void:
 	_flags = flags
 	_reset()

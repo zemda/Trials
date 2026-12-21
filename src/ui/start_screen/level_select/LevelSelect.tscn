@@ -1,8 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="20_fmb"]
 [ext_resource type="Script" path="res://ui/start_screen/level_select/level_select.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://ui/start_screen/saved_run/SavedRunPrompt.tscn" id="3_prompt"]
 
 [node name="LevelSelect" type="Control"]
 visible = false
@@ -59,3 +60,6 @@ horizontal_alignment = 1
 layout_mode = 2
 script = ExtResource("20_fmb")
 label = "Back"
+
+[node name="SavedRunPrompt" parent="." instance=ExtResource("3_prompt")]
+layout_mode = 1

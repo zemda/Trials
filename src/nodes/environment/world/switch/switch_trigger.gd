@@ -2,7 +2,7 @@ class_name SwitchTrigger
 extends RefCounted
 
 var on: bool = false
-var snap: bool = false
+@export_storage var snap: bool = false
 var cables: SwitchCables
 
 var _host: Node2D

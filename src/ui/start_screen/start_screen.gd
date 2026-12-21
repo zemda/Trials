@@ -1,10 +1,13 @@
 extends CanvasLayer
 
+const SAVED_RUN_ROW := preload("res://ui/start_screen/saved_run/SavedRunRow.tscn")
+
 @onready var main_container = $Control/CenterContainer
 @onready var settings_container = $Control/SettingsContainer
 @onready var stats_container = $Control/StatsContainer
 @onready var leaderboard_container = $Control/TaloLeaderboardContainer
 @onready var level_select = $Control/LevelSelect
+@onready var saved_run_prompt: SavedRunPrompt = $Control/SavedRunPrompt
 @onready var control = $Control
 @onready var header: Control = $Control/Header
 
@@ -14,6 +17,8 @@ extends CanvasLayer
 @onready var stats_button = $Control/CenterContainer/VBoxContainer/StatsButton
 @onready var leaderboard_button = $Control/CenterContainer/VBoxContainer/LeaderboardButton
 @onready var quit_button = $Control/CenterContainer/VBoxContainer/QuitButton
+
+@onready var dropped_run_note: Label = $Control/CenterContainer/VBoxContainer/DroppedRunNote
 
 @onready var version_label = $Control/VersionLabel
 
@@ -35,6 +40,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 	
 	_buttons = [new_game_button, level_select_button, settings_button, stats_button, leaderboard_button, quit_button]
+	_offer_saved_runs()
 	
 	show_main_menu()
 	
@@ -48,10 +54,15 @@ func _ready() -> void:
 	leaderboard_container.back_pressed.connect(_on_back_from_leaderboard_pressed)
 	level_select.back_pressed.connect(_on_back_from_level_select_pressed)
 	level_select.level_chosen.connect(_on_level_chosen)
+	level_select.run_continued.connect(_continue_run)
+	saved_run_prompt.continued.connect(_continue_run)
+	saved_run_prompt.started_over.connect(_start_new_game)
+	saved_run_prompt.closed.connect(_on_prompt_closed)
 	
 	version_label.text = VersionInfo.get_full_version_string()
 	
-	if GameManager.session != null and GameManager.session.mode == RunSession.Mode.SINGLE_LEVEL:
+	var last_played := GameManager.session
+	if last_played != null and last_played.mode == RunSession.Mode.SINGLE_LEVEL and last_played.is_finished():
 		show_level_select()
 
 
@@ -198,9 +209,51 @@ func show_level_select() -> void:
 	level_select.open()
 
 
+# the full run and the level left last, other levels ask when they are picked
+func _offer_saved_runs() -> void:
+	dropped_run_note.visible = GameManager.saves.drop_unfit()
+	var offered: Array[RunSession.Mode] = []
+	for run in GameManager.saves.saved_runs():
+		if run.session.mode in offered:
+			continue
+		var row: SavedRunRow = SAVED_RUN_ROW.instantiate()
+		new_game_button.add_sibling(row)
+		new_game_button.get_parent().move_child(row, dropped_run_note.get_index() + 1 + offered.size())
+		row.show_run(run)
+		row.button.pressed.connect(_continue_run.bind(run))
+		_buttons.insert(offered.size(), row.button)
+		offered.append(run.session.mode)
+
+
+# read again, another window may have played on or finished it
+func _continue_run(run: SavedRun) -> void:
+	var newest := GameManager.saves.find(run.place())
+	hide_all_screens()
+	if newest == null:
+		GameManager.go_to_main_menu()
+	else:
+		GameManager.continue_run(newest)
+
+
 func _on_new_game_pressed() -> void:
+	var saved := GameManager.saves.find(SavedRun.FULL_RUN_PLACE)
+	if saved == null:
+		_start_new_game()
+		return
+	_in_main_menu = false
+	main_container.visible = false
+	saved_run_prompt.ask(saved)
+
+
+func _start_new_game() -> void:
 	hide_all_screens()
 	GameManager.start_full_run()
+
+
+func _on_prompt_closed() -> void:
+	show_main_menu()
+	_current_button_index = _buttons.find(new_game_button)
+	_update_button_focus()
 
 
 func _on_level_chosen(path: String) -> void:

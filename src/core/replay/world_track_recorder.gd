@@ -41,10 +41,7 @@ func sample() -> void:
 				source = rebound
 			else:
 				entry.last_flags &= ~WorldTrack.FLAG_VISIBLE
-				entry.positions.append(entry.last_pos)
-				entry.rotations.append(entry.last_rot)
-				entry.flags.append(entry.last_flags)
-				_hold_pose(entry)
+				_hold(entry)
 				continue
 		var pos := source.read_pos()
 		var rot := source.read_rot()
@@ -58,6 +55,39 @@ func sample() -> void:
 		if entry.pose != null:
 			entry.pose_values.append_array(entry.pose.read(_textures))
 	_sample_count += 1
+
+
+## one more sample in which nothing moves
+func hold() -> void:
+	for entry in _entries:
+		_hold(entry)
+	_sample_count += 1
+
+
+## a channel that did not change is a single value
+func samples_from(first: int) -> Dictionary:
+	var tracks := {}
+	for entry in _entries:
+		var stride := entry.pose.stride() if entry.pose != null else 0
+		tracks[entry.path] = [
+			_folded(entry.positions.slice(first)),
+			_folded(entry.rotations.slice(first)),
+			_folded(entry.flags.slice(first)),
+			entry.pose_values.slice(first * stride),
+		]
+	return {"count": _sample_count - first, "textures": _textures.paths, "tracks": tracks}
+
+
+func add_samples(samples: Dictionary) -> void:
+	var count: int = samples.count
+	_textures.set_paths(samples.textures)
+	for entry in _entries:
+		if samples.tracks.has(entry.path):
+			_unfold(entry, samples.tracks[entry.path], count)
+		else:
+			for i in count:
+				_hold(entry)
+	_sample_count += count
 
 
 func finish() -> WorldTrack:
@@ -93,6 +123,34 @@ func finish() -> WorldTrack:
 			pose.values = entry.pose_values
 			world.poses.append(pose)
 	return world
+
+
+func _folded(values: Variant) -> Variant:
+	if values.size() > 1 and values.count(values[0]) == values.size():
+		values.resize(1)
+	return values
+
+
+func _unfold(entry: Entry, channels: Array, count: int) -> void:
+	for channel: Variant in channels.slice(0, 3):
+		if channel.size() == 1:
+			var value: Variant = channel[0]
+			channel.resize(count)
+			channel.fill(value)
+	entry.positions.append_array(channels[0])
+	entry.rotations.append_array(channels[1])
+	entry.flags.append_array(channels[2])
+	entry.last_pos = entry.positions[-1]
+	entry.last_rot = entry.rotations[-1]
+	entry.last_flags = entry.flags[-1]
+	entry.pose_values.append_array(channels[3])
+
+
+func _hold(entry: Entry) -> void:
+	entry.positions.append(entry.last_pos)
+	entry.rotations.append(entry.last_rot)
+	entry.flags.append(entry.last_flags)
+	_hold_pose(entry)
 
 
 func _hold_pose(entry: Entry) -> void:

@@ -255,11 +255,9 @@ func _latest_checkpoint() -> Node:
 func _resume_sections() -> void:
 	var latest := _latest_checkpoint()
 	for shrine in _shrines:
-		if shrine.is_armed():
-			continue
 		if shrine.is_inside(latest):
 			_wake(shrine, clock, clock + roundi(shrine.respawn_grace * Engine.physics_ticks_per_second))
 		elif shrine.is_after(latest):
 			shrine.finish()
-		else:
+		elif not shrine.is_armed():
 			shrine.rearm()

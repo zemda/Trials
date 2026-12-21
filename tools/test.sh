@@ -53,7 +53,9 @@ case "$JOBS" in
 		;;
 esac
 
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/trials-test.XXXXXX")
+# a double slash in HOME breaks listing user:// folders
+TMP=${TMPDIR:-/tmp}
+WORK=$(mktemp -d "${TMP%/}/trials-test.XXXXXX")
 PIDS=""
 
 cleanup() {

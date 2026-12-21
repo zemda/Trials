@@ -8,6 +8,7 @@ const EDITOR_REASON := "editor run"
 var mode: Mode
 var route: PackedStringArray
 var record := RunRecord.new()
+var clock := RunClock.new()
 var _unranked_reason := ""
 
 
@@ -28,6 +29,25 @@ static func single_level(path: String) -> RunSession:
 
 static func editor_run(path: String) -> RunSession:
 	return RunSession.new(Mode.EDITOR, LevelCatalog.route_from(path))
+
+
+static func from_save(data: Dictionary) -> RunSession:
+	var session := RunSession.new(data.mode, data.route)
+	session.record = RunRecord.from_save(data.record)
+	session.clock.time = data.clock.time
+	session.clock.level_start = data.clock.level_start
+	session._unranked_reason = data.unranked_reason
+	return session
+
+
+func to_save() -> Dictionary:
+	return {
+		"mode": mode,
+		"route": route,
+		"record": record.to_save(),
+		"clock": {"time": clock.time, "level_start": clock.level_start},
+		"unranked_reason": _unranked_reason,
+	}
 
 
 func first_level() -> String:
@@ -62,6 +82,10 @@ func ranks_run_time() -> bool:
 
 func unlocks_levels() -> bool:
 	return mode != Mode.EDITOR
+
+
+func is_finished() -> bool:
+	return not record.levels.is_empty() and next_level_after(record.levels[-1].path) == ""
 
 
 func next_level_after(path: String) -> String:

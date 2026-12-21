@@ -23,6 +23,16 @@ func _ready() -> void:
 	drag_vertical_enabled = true
 
 
+## straight to the player, no glide from where it was
+func cut() -> void:
+	var smoothing := position_smoothing_enabled
+	position_smoothing_enabled = false
+	reset_physics_interpolation()
+	reset_smoothing()
+	force_update_scroll()
+	position_smoothing_enabled = smoothing
+
+
 func shake(strength: float, duration: float) -> void:
 	if strength <= 0.0 or duration <= 0.0 or not GameOptions.screen_shake_enabled():
 		return

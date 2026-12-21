@@ -15,7 +15,7 @@ enum Mode { ACTIVE, TIDE_RUN, TIDE_PAUSE }
 var _input: SwitchInput
 var _node: Node
 var _last: int = -1
-var _snap_wanted: bool = false
+@export_storage var _snap_wanted: bool = false
 var _player: Player = null
 var _glyph := Sprite2D.new()
 

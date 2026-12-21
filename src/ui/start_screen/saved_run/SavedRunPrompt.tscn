@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/start_screen/saved_run/saved_run_prompt.gd" id="2_prompt"]
+[ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="3_fmb"]
+
+[node name="SavedRunPrompt" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_prompt")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../BackButton")
+script = ExtResource("3_fmb")
+label = "Continue"
+
+[node name="StartOverButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+script = ExtResource("3_fmb")
+label = "Start over"
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../ContinueButton")
+script = ExtResource("3_fmb")
+label = "Back"
+
+[node name="Note" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "starting over drops the saved run"
+horizontal_alignment = 1

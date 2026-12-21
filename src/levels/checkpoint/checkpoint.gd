@@ -5,8 +5,8 @@ signal checkpoint_activated(checkpoint: Checkpoint)
 
 const REACH := Vector2(48.0, 64.0)
 
-var _is_active := false
-var _is_latest_checkpoint := false
+@export_storage var _is_active := false
+@export_storage var _is_latest_checkpoint := false
 
 @onready var _flag: CheckpointFlag = $Flag
 
@@ -45,6 +45,14 @@ func _activate() -> void:
 	_is_latest_checkpoint = true
 	checkpoint_activated.emit(self)
 	_flag.light()
+
+
+## the look of a flag whose state was put back from a saved run
+func restore_look() -> void:
+	if _is_latest_checkpoint:
+		_flag.light()
+	elif _is_active:
+		_flag.dim()
 
 
 func set_as_completed() -> void:

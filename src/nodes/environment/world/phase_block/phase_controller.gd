@@ -24,7 +24,7 @@ var beat_phase := 0
 
 var _blocks: Array[PhaseBlock] = []
 var _player: Player
-var _checkpoint_group := 0
+@export_storage var _checkpoint_group := 0
 var _restore_pending := false
 var _last_jump_frame := -1
 

@@ -34,7 +34,7 @@ var _input: SwitchInput
 var _len: int = 0
 var _max: int = 0
 var _across: int = 16
-var _snap_wanted: bool = false
+@export_storage var _snap_wanted: bool = false
 var _first: bool = true
 var _nav_last: bool = false
 var _player: Player = null
@@ -158,6 +158,10 @@ func take_snapshot() -> void:
 func restore() -> void:
 	if _input == null:
 		return
+	# a continued run gets here before the first tick
+	if _first:
+		_first = false
+		_snap_wanted = _input.snapshot()
 	_set_length(_max if _snap_wanted == extends_when_on else 0)
 	_update_nav()
 	_paint(_snap_wanted)

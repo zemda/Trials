@@ -1,7 +1,7 @@
 class_name MenuKeys
 extends Node
 
-## back and tab-switch keys for a menu screen, active while the screen is visible
+## back and tab-switch keys for a menu screen, active while the screen is visible, B on a pad goes back too
 signal back_requested
 signal tab_stepped(direction: int)
 
@@ -27,19 +27,26 @@ static func register() -> void:
 		key.physical_keycode = MOVE_KEYS[action]
 		if not InputMap.action_has_event(action, key):
 			InputMap.action_add_event(action, key)
+	# the engine leaves pads without a confirm button
+	var confirm := InputEventJoypadButton.new()
+	confirm.button_index = JOY_BUTTON_A
+	confirm.device = -1
+	if not InputMap.action_has_event(&"ui_accept", confirm):
+		InputMap.action_add_event(&"ui_accept", confirm)
 
 
 func _input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo or not _screen.is_visible_in_tree():
+	if not event.is_pressed() or event.is_echo() or not _screen.is_visible_in_tree():
 		return
 	if is_blocked.is_valid() and is_blocked.call() or _popup_open():
 		return
-	if key.is_action(&"ui_cancel", true):
+	var key := event as InputEventKey
+	var pad := event as InputEventJoypadButton
+	if event.is_action(&"ui_cancel", true) or pad != null and pad.button_index == JOY_BUTTON_B:
 		if back_requested.get_connections().is_empty():
 			return
 		back_requested.emit()
-	elif TAB_KEYS.has(key.physical_keycode) and not key.ctrl_pressed and not key.alt_pressed:
+	elif key != null and TAB_KEYS.has(key.physical_keycode) and not key.ctrl_pressed and not key.alt_pressed:
 		if tab_stepped.get_connections().is_empty():
 			return
 		var direction: int = TAB_KEYS[key.physical_keycode]

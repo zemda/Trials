@@ -25,6 +25,7 @@ var _frames_in_test := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	GameManager.saves.enabled = false
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--filter="):
 			_filter = argument.trim_prefix("--filter=")

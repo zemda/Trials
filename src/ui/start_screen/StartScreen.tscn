@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://fsxe3pnrpvr5" path="res://levels/level_tile_map.tscn" id="21_tiles"]
 [ext_resource type="PackedScene" path="res://nodes/player/rig/player_rig.tscn" id="12_rig"]
 [ext_resource type="Resource" path="res://levels/background/themes/moonlit.tres" id="bg_moonlit"]
+[ext_resource type="PackedScene" path="res://ui/start_screen/saved_run/SavedRunPrompt.tscn" id="13_prompt"]
 
 [node name="StartScreen" type="CanvasLayer" groups=["ui_screen"]]
 physics_interpolation_mode = 2
@@ -107,6 +108,13 @@ custom_minimum_size = Vector2(200, 120)
 layout_mode = 2
 theme_override_constants/separation = 3
 
+[node name="DroppedRunNote" type="Label" parent="Control/CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "a saved run does not fit this version any more and was removed"
+horizontal_alignment = 1
+
 [node name="NewGameButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 script = ExtResource("20_fmb")
@@ -145,6 +153,10 @@ layout_mode = 1
 
 [node name="LevelSelect" parent="Control" instance=ExtResource("7_lvsel")]
 layout_mode = 1
+
+[node name="SavedRunPrompt" parent="Control" instance=ExtResource("13_prompt")]
+layout_mode = 1
+offset_top = 96.0
 
 [node name="VersionLabel" type="Label" parent="Control"]
 modulate = Color(0.45, 0.45, 0.48, 1)

@@ -1,10 +1,17 @@
 extends Control
 
 signal level_chosen(path: String)
+signal run_continued(run: SavedRun)
 signal back_pressed
 
 const LOCKED_TEXT := "locked"
+const SAVED_TEXT := " (in progress)"
 
+var _picked_path := ""
+var _picked_button: Button
+
+@onready var _panel: Control = $PanelContainer
+@onready var _prompt: SavedRunPrompt = $SavedRunPrompt
 @onready var _levels: GridContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/LevelsGrid
 @onready var _total: Label = $PanelContainer/MarginContainer/VBoxContainer/TotalLabel
 @onready var _back_button: FocusMarkedButton = $PanelContainer/MarginContainer/VBoxContainer/BackButton
@@ -13,7 +20,12 @@ const LOCKED_TEXT := "locked"
 func _ready() -> void:
 	_back_button.pressed.connect(back_pressed.emit)
 	_back_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	MenuKeys.attach(self).back_requested.connect(back_pressed.emit)
+	var keys := MenuKeys.attach(self)
+	keys.back_requested.connect(back_pressed.emit)
+	keys.is_blocked = _prompt.is_visible
+	_prompt.continued.connect(run_continued.emit)
+	_prompt.started_over.connect(func() -> void: level_chosen.emit(_picked_path))
+	_prompt.closed.connect(_on_prompt_closed)
 
 
 func open() -> void:
@@ -24,6 +36,22 @@ func open() -> void:
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.2)
 	if first_open != null:
 		first_open.grab_focus()
+
+
+func _pick(path: String, button: Button) -> void:
+	var saved := GameManager.saves.find(SavedRun.short_name(path))
+	if saved == null:
+		level_chosen.emit(path)
+		return
+	_picked_path = path
+	_picked_button = button
+	_panel.visible = false
+	_prompt.ask(saved)
+
+
+func _on_prompt_closed() -> void:
+	_panel.visible = true
+	_picked_button.grab_focus()
 
 
 func _is_unlocked(path: String) -> bool:
@@ -39,11 +67,13 @@ func _fill() -> Button:
 		var unlocked := _is_unlocked(level.path)
 		var button := FocusMarkedButton.new()
 		button.label = level.title
+		if GameManager.saves.find(SavedRun.short_name(level.path)) != null:
+			button.label += SAVED_TEXT
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.disabled = not unlocked
 		button.focus_mode = Control.FOCUS_ALL if unlocked else Control.FOCUS_NONE
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(level_chosen.emit.bind(level.path))
+		button.pressed.connect(_pick.bind(level.path, button))
 		_levels.add_child(button)
 
 		var best := Label.new()

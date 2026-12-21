@@ -29,6 +29,7 @@ func _ready() -> void:
 	_menu.leaderboard_pressed.connect(_show_leaderboard)
 	_level_select.back_pressed.connect(_close_level_select)
 	_level_select.level_chosen.connect(_play_level)
+	_level_select.run_continued.connect(_continue_run)
 	_vignette.chest.opened.connect(_on_reward_opened)
 	_staging.animation_finished.connect(_on_staging_finished)
 
@@ -65,6 +66,12 @@ func _play_level(path: String) -> void:
 	_menu.lock()
 	_level_select.visible = false
 	GameManager.start_single_level(path)
+
+
+func _continue_run(run: SavedRun) -> void:
+	_menu.lock()
+	_level_select.visible = false
+	GameManager.continue_run(run)
 
 
 func _show_leaderboard() -> void:

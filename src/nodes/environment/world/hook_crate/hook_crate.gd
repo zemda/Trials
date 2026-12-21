@@ -15,7 +15,7 @@ const PLAYER_GAP := 1.0
 @export_range(100.0, 10000.0) var friction: float = 1600.0
 @export_range(0.0, 32.0) var stop_gap: float = 3.0
 
-var home := Vector2.ZERO
+@export_storage var home := Vector2.ZERO
 
 var _hook: Node2D = null
 var _player: Player = null

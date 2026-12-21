@@ -24,8 +24,8 @@ const PULSE_RATE := 1.0 / 0.3
 var phase := Phase.ARMED
 var start_tick := -1
 var end_tick := -1
-var _inside := {}
-var _after := {}
+@export_storage var _inside := PackedStringArray()
+@export_storage var _after := PackedStringArray()
 var _pulse := 0.0
 
 @onready var _eye: Sprite2D = $Eye
@@ -94,22 +94,23 @@ func rearm() -> void:
 
 
 func note_checkpoint(checkpoint: Node) -> void:
+	var path := String(get_path_to(checkpoint))
 	match phase:
 		Phase.AWAKE:
 			if end_at_checkpoint:
-				_after[checkpoint] = true
+				_after.append(path)
 			else:
-				_inside[checkpoint] = true
+				_inside.append(path)
 		Phase.ENDING, Phase.ENDED:
-			_after[checkpoint] = true
+			_after.append(path)
 
 
 func is_inside(checkpoint: Node) -> bool:
-	return checkpoint != null and _inside.has(checkpoint)
+	return checkpoint != null and _inside.has(String(get_path_to(checkpoint)))
 
 
 func is_after(checkpoint: Node) -> bool:
-	return checkpoint != null and _after.has(checkpoint)
+	return checkpoint != null and _after.has(String(get_path_to(checkpoint)))
 
 
 func _show_phase() -> void:

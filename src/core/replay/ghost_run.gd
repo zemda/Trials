@@ -38,6 +38,26 @@ func add_sample(time: float, pos: Vector2, anim: String, flip_h: bool, visible: 
 	rig_states.append(rig_state & 0xFFFF)
 
 
+func samples_from(first: int) -> Dictionary:
+	return {
+		"times": times.slice(first),
+		"positions": positions.slice(first),
+		"anim_ids": anim_ids.slice(first),
+		"flags": flags.slice(first),
+		"rig_states": rig_states.slice(first),
+		"anim_names": anim_names,
+	}
+
+
+func add_samples(samples: Dictionary) -> void:
+	times.append_array(samples.times)
+	positions.append_array(samples.positions)
+	anim_ids.append_array(samples.anim_ids)
+	flags.append_array(samples.flags)
+	rig_states.append_array(samples.rig_states)
+	anim_names = samples.anim_names
+
+
 func anim_at(i: int) -> String:
 	return anim_names[anim_ids[i]] if anim_names.size() > 0 else ""
 

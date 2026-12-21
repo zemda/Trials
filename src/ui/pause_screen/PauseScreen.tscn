@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dx4pgl8kj0t1k"]
+[gd_scene load_steps=9 format=3 uid="uid://dx4pgl8kj0t1k"]
 
 [ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="20_fmb"]
 [ext_resource type="Script" uid="uid://cmrctjp1l2gch" path="res://ui/pause_screen/pause_screen.gd" id="1_cag2w"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://di5pg5ab0mckm" path="res://ui/settings_screen/SettingsScreen.tscn" id="3_6l4r2"]
 [ext_resource type="PackedScene" path="res://ui/pause_screen/guide/GuidePrompt.tscn" id="4_guide"]
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="5_menu"]
+[ext_resource type="PackedScene" path="res://ui/pause_screen/restart/RestartPrompt.tscn" id="6_restart"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cag2w"]
 bg_color = Color(0, 0, 0, 0.560784)
@@ -83,6 +84,14 @@ label = "Main menu"
 layout_mode = 2
 script = ExtResource("20_fmb")
 label = "Quit"
+
+[node name="SavedNote" type="Label" parent="Control/CenterContainer/Menu/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "a saved run goes on from the last checkpoint"
+horizontal_alignment = 1
+
+[node name="RestartPrompt" parent="." instance=ExtResource("6_restart")]
 
 [node name="SettingsScreen" parent="." instance=ExtResource("3_6l4r2")]
 visible = false

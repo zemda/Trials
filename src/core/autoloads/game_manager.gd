@@ -9,13 +9,12 @@ const LEVEL_MUSIC := preload("res://assets/effects_sounds/suno_level_looped.ogg"
 var current_level := ""
 var session: RunSession
 var progress := LevelProgress.new()
+var saves := RunKeeper.new()
 
 var _best_times := BestTimes.new()
 var _players := PlayerHost.new()
 var _music := AudioStreamPlayer.new()
 var _pause_screen: CanvasLayer
-var _run_time := 0.0
-var _level_start_time := 0.0
 
 
 func _ready() -> void:
@@ -23,6 +22,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
 	add_child(_players)
+	add_child(saves)
 	_music.bus = &"Music"
 	_music.stream = LEVEL_MUSIC
 	add_child(_music)
@@ -37,7 +37,8 @@ func _ready() -> void:
 # counted in physics ticks, a Timer ran slow on a 60 Hz display
 func _physics_process(delta: float) -> void:
 	if is_clock_running():
-		_run_time += delta
+		session.clock.time += delta
+		saves.tick(delta)
 
 
 func _input(event: InputEvent) -> void:
@@ -63,14 +64,20 @@ func start_single_level(path: String) -> void:
 func start_session(new_session: RunSession) -> void:
 	prepare_for_new_game()
 	session = new_session
+	saves.start(session)
 	load_level(session.first_level())
+
+
+func continue_run(run: SavedRun) -> void:
+	prepare_for_new_game()
+	session = run.session
+	saves.resume(run)
+	load_level(run.scene)
 
 
 func prepare_for_new_game() -> void:
 	session = null
 	current_level = ""
-	_run_time = 0.0
-	_level_start_time = 0.0
 	_players.place(PlayerHost.OFFSTAGE, false)
 	if not _music.playing:
 		_music.play()
@@ -99,8 +106,11 @@ func finish_level() -> void:
 			progress.mark_reached(unlocked)
 	var next := session.next_level_after(current_level)
 	if next != "":
+		saves.advance(next)
 		load_level(next)
-	elif session.has_run_time():
+		return
+	saves.finish()
+	if session.has_run_time():
 		complete_game()
 	else:
 		go_to_main_menu()
@@ -108,11 +118,12 @@ func finish_level() -> void:
 
 func complete_game() -> void:
 	if session.ranks_run_time():
-		var is_new_best := _best_times.offer_run(_run_time)
+		var run_time := get_current_run_time()
+		var is_new_best := _best_times.offer_run(run_time)
 		if is_new_best:
-			run_completed.emit(_run_time)
-		GameAnalytics.track_game_completed(_run_time, is_new_best)
-		LeaderboardManager.submit_game_time.call_deferred(_run_time)
+			run_completed.emit(run_time)
+		GameAnalytics.track_game_completed(run_time, is_new_best)
+		LeaderboardManager.submit_game_time.call_deferred(run_time)
 	_change_scene(SceneManager.EndScreenPath)
 
 
@@ -122,9 +133,16 @@ func restart_game() -> void:
 	start_session(session.restarted())
 
 
+## the run stays saved
 func go_to_main_menu() -> void:
+	saves.leave()
 	_leave_pause()
 	_change_scene(SceneManager.StartScreenPath)
+
+
+func quit_game() -> void:
+	saves.leave()
+	get_tree().quit()
 
 
 func is_loading() -> bool:
@@ -148,8 +166,12 @@ func _on_scene_loaded() -> void:
 		if get_tree().current_scene.scene_file_path == SceneManager.StartScreenPath:
 			delete_player()
 		return
-	_level_start_time = _run_time
-	enable_player_input()
+	if not saves.is_resuming():
+		session.clock.start_level()
+	var level := get_tree().current_scene as LevelManager
+	saves.enter(level)
+	if not level.is_respawning():
+		enable_player_input()
 	level_loaded.emit()
 	level_started.emit()
 
@@ -162,7 +184,7 @@ func _on_scene_load_failed(path: String) -> void:
 func get_level_time() -> float:
 	if current_level == "" or not is_in_gameplay_level():
 		return 0.0
-	return _run_time - _level_start_time
+	return session.clock.level_time()
 
 
 func is_clock_running() -> bool:
@@ -173,7 +195,7 @@ func is_clock_running() -> bool:
 
 ## still the finished run's time on the end screen
 func get_current_run_time() -> float:
-	return _run_time
+	return session.clock.time if session != null else 0.0
 
 
 func save_level_time() -> bool:
@@ -216,6 +238,7 @@ func pause_game() -> void:
 	if get_tree().paused or not is_in_gameplay_level():
 		return
 	_players.without_camera_smoothing(func() -> void: get_tree().paused = true)
+	saves.keep()
 	_pause_screen.show_pause_screen()
 
 

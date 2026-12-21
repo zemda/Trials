@@ -41,7 +41,7 @@ var _ride_speed := 0.0
 var _anchors: Array[Area2D] = []
 var _player: Player = null
 var _input: SwitchInput = null
-var _snap_active := false
+@export_storage var _snap_active := false
 
 @onready var _carriage: AnimatableBody2D = $Carriage
 @onready var _underside: CollisionShape2D = $Carriage/Shape

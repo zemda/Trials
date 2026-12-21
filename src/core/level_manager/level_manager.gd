@@ -1,6 +1,9 @@
 extends Node2D
 class_name LevelManager
 
+## the run got further or was set back, a good moment to save it
+signal progressed
+
 const STORABLE := &"storable"
 const DEBRIS := &"debris"
 
@@ -21,6 +24,10 @@ var _player: Player
 var _pathfinder_manager: PathfinderManager
 var _current_checkpoint: NodePath
 var _original_nodes_data: Array[StorableRecord] = []
+var _kept_at_start := {}
+var _kept := {}
+## for the dice of the next try, 0 until a save asks for it
+var _next_seed := 0
 var _is_recreating_nodes: bool = false
 var _is_completed: bool = false
 
@@ -55,6 +62,7 @@ func _ready() -> void:
 	_place_player_at_start(true)
 	_setup_ghost()
 	_store_initial_level_state()
+	_kept_at_start = KeptState.capture(self)
 	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):
 		checkpoint.checkpoint_activated.connect(_on_checkpoint_activated)
 	for exit in get_tree().get_nodes_in_group("level_exit"):
@@ -170,20 +178,22 @@ func _on_player_death() -> void:
 		return
 	GameAnalytics.track_player_death(level_name, _player.global_position)
 	GameManager.session.record.add_death()
-	_recreate_nodes()
+	if not _is_recreating_nodes:
+		_recreate_nodes()
 
 
 func _recreate_nodes() -> void:
-	if _is_recreating_nodes:
-		return
 	_is_recreating_nodes = true
-	if respawn_delay > 0.0 and GameOptions.rig_enabled():
-		await get_tree().create_timer(respawn_delay, true, true).timeout
+	if setback() > 0.0:
+		await get_tree().create_timer(setback(), true, true).timeout
 	GameManager.show_loading_screen(false)
 	create_tween().tween_callback(_respawn)
 
 
 func _respawn() -> void:
+	if _next_seed != 0:
+		seed(_next_seed)
+		_next_seed = 0
 	_place_player_at_start(false)
 	if _pathfinder_manager:
 		_pathfinder_manager.unregister_characters()
@@ -199,14 +209,73 @@ func _respawn() -> void:
 		_pathfinder_manager.register_existing_characters()
 	GameManager.hide_loading_screen()
 	_is_recreating_nodes = false
+	progressed.emit()
+
+
+## seconds on the clock that going back to the checkpoint costs
+func setback() -> float:
+	return respawn_delay if GameOptions.rig_enabled() else 0.0
+
+
+## what a run needs to come back to this level as if the player had just respawned
+func save_state() -> Dictionary:
+	# picked ahead, the next try has the same luck now and in a run that goes on later
+	if _next_seed == 0:
+		_next_seed = randi()
+	return {
+		"checkpoint": _current_checkpoint,
+		"abilities": _player.abilities.granted_flags(),
+		"kept": _kept,
+		"seed": _next_seed,
+	}
+
+
+func load_state(state: Dictionary) -> void:
+	_current_checkpoint = state.checkpoint
+	_player.abilities.set_all(state.abilities)
+	_kept = state.kept
+	_next_seed = state.seed
+	_come_back()
+
+
+# like after a death, only unseen, so nothing stands better than after the restart key
+func _come_back() -> void:
+	_is_recreating_nodes = true
+	_player.is_dead = true
+	GameManager.show_loading_screen(false)
+	# some objects join the level late
+	await get_tree().physics_frame
+	KeptState.apply(self, _kept)
+	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+		flag.restore_look()
+	_reset_objects()
+	_recreate_nodes()
+	await progressed
+	_player.camera.cut()
+
+
+# what a death does to them, without one
+func _reset_objects() -> void:
+	for connection: Dictionary in _player.player_death.get_connections():
+		var reset: Callable = connection.callable
+		var object := reset.get_object() as Node
+		if object != null and is_ancestor_of(object):
+			reset.call()
 
 
 func _on_checkpoint_activated(checkpoint: Checkpoint) -> void:
 	var previous := current_checkpoint()
 	if previous and previous != checkpoint:
 		previous.set_as_completed()
-	_current_checkpoint = checkpoint.get_path()
+	_current_checkpoint = get_path_to(checkpoint)
 	SwitchLink.take_snapshot(get_tree())
+	_keep_state.call_deferred()
+
+
+# deferred, other objects take their snapshot on the same signal
+func _keep_state() -> void:
+	_kept = KeptState.changes_since(_kept_at_start, self)
+	progressed.emit()
 
 
 func is_completed() -> bool:
