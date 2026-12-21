@@ -6,6 +6,8 @@ const PLATFORM: PackedScene = preload("res://nodes/environment/world/cog/cog_pla
 const CHAIN_MOUNT := preload("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn")
 const AXLE: Texture2D = preload("res://assets/sprites/world/cog/cog_axle.svg")
 const SPOKE_COLOR := Color(0.16, 0.13, 0.08)
+## what sticks out past the radius, teeth or platforms
+const RIM := 8.0
 
 ## distance from the axle to the rim, or to the platforms when ferris
 @export_range(16.0, 200.0) var radius: float = 48.0
@@ -18,7 +20,7 @@ const SPOKE_COLOR := Color(0.16, 0.13, 0.08)
 ## upright platforms when ferris
 @export_range(2, 8) var platforms: int = 3
 @export_range(0.0, 360.0) var start_deg: float = 0.0
-## hangs from the block above on a rod, or from an anchor block in open air
+## hangs from the block above on a rod, or from its own holder over the rim
 @export var hung: bool = false
 
 var _ticks := 0
@@ -46,6 +48,7 @@ func _ready() -> void:
 	_player.player_death.connect(_restart)
 	if hung:
 		var mount := CHAIN_MOUNT.instantiate() as ChainMount
+		mount.holder_drop += radius + RIM
 		add_child(mount)
 	_pose()
 

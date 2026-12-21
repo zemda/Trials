@@ -38,15 +38,16 @@ func test_mount_ends_at_the_first_thing_above_or_at_its_own_anchor() -> void:
 	var overhang_rod := under_overhang.get_node("Mount/Rod") as ChainRod
 	check(is_equal_approx(overhang_rod.length, 48.0), "the rod ends under a block that is only drawn (%.1f)" % overhang_rod.length)
 	check((under_overhang.get_node("Mount/Bracket") as Sprite2D).visible, "a bracket holds it to the drawn block")
-	var portal_rod := under_portal.get_node("Mount/Rod") as ChainRod
-	check(is_equal_approx(portal_rod.length, 64.0), "the rod stops under a portal (%.1f)" % portal_rod.length)
-	check(not (under_portal.get_node("Mount/Bracket") as Sprite2D).visible, "nothing is bolted to a portal")
+	var portal_mount := under_portal.get_node("Mount") as ChainMount
+	check(is_equal_approx((portal_mount.get_node("Rod") as ChainRod).length, portal_mount.holder_drop), "under a portal it hangs from its own holder")
+	check(not (portal_mount.get_node("Bracket") as Sprite2D).visible, "nothing is bolted to a portal")
 	var rod := hung.get_node("Mount/Rod") as ChainRod
 	check(is_equal_approx(rod.length, 100.0), "the rod ends at the underside of the tile (%.1f)" % rod.length)
 	check((hung.get_node("Mount/Bracket") as Sprite2D).visible, "a bracket holds it to the tile")
 	var mount := loose.get_node("Mount") as ChainMount
-	check(is_equal_approx((mount.get_node("Rod") as ChainRod).length, mount.open_drop), "with nothing above the chain runs on out of view")
-	check(not (mount.get_node("Bracket") as Sprite2D).visible, "no fitting in the open air")
+	check(is_equal_approx((mount.get_node("Rod") as ChainRod).length, mount.holder_drop), "in the open air a short chain runs up to its own holder")
+	check((mount.get_node("Holder") as Sprite2D).visible and not (mount.get_node("Bracket") as Sprite2D).visible, "the holder shows, no fitting")
+	check(not (hung.get_node("Mount/Holder") as Sprite2D).visible, "no holder under a near ceiling")
 	check(hung.find_children("*", "CollisionObject2D", true, false).all(func(body: Node) -> bool: return not mount.is_ancestor_of(body)) and mount.find_children("*", "CollisionObject2D", true, false).is_empty(), "the mount adds no bodies")
 	for node in nodes:
 		node.queue_free()

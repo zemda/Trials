@@ -153,7 +153,7 @@ func _mount() -> void:
 
 func _hang_from_block() -> void:
 	var hanger := CHAIN_MOUNT.instantiate() as ChainMount
-	hanger.only_open = true
+	hanger.holder_only = true
 	hanger.position = Vector2(_width * 0.5, 0.0)
 	_art.add_child(hanger)
 

@@ -24,5 +24,5 @@ func test_chain_mount_draws_no_extra_block_and_stays_behind_the_player() -> void
 func test_rope_hangs_from_a_full_mount() -> void:
 	var rope := (load("res://nodes/environment/world/rope/Rope.tscn") as PackedScene).instantiate()
 	var mount := rope.get_node("Mount") as ChainMount
-	check(not mount.only_open, "rope hangs from a full mount")
+	check(not mount.holder_only, "rope hangs from a full mount")
 	rope.free()

@@ -3,20 +3,32 @@ extends Node2D
 
 ## How far up something to hang from is looked for.
 @export var reach := 4096.0
-## Rod length when there is nothing above to hang from, the chain runs on out of view.
-@export var open_drop := 1600.0
+## Longest chain run up to a ceiling, anything further hangs from its own holder.
+@export var max_hang := 160.0
+## Chain between the hung thing and its holder.
+@export var holder_drop := 24.0
+## How near beside and how far over the hung top the route may pass and the chain still runs up to a ceiling.
+@export var route_margin := Vector2(16.0, 8.0)
 ## Areas the rod must not cross, it ends under them without a bracket.
 @export var blocking_groups: Array[StringName] = [&"level_exit", &"teleport", &"Hookable", &"ride_hook"]
 
 ## Kit art the rod is drawn from, the same links the hung chain is made of.
 @export var link_key := &"chain_link"
 const LINK_TEXTURE := preload("res://assets/sprites/player/hook/link.png")
+## Rods of things that are no chain themselves sit back, so only what can be grabbed reads bright.
+@export var rod_tint := Color(0.6, 0.6, 0.68)
 
-## Only draws when there is nothing above to hang from, for things that already sit on their own mount.
-@export var only_open := false
+## Only draws when it hangs from its own holder, for things that already sit on their own mount.
+@export var holder_only := false
+## The recorded route of the level, read from the level's guide when not set.
+@export var route: Guide
+
+static var _guide_path := ""
+static var _guide: Guide
 
 @onready var _rod: ChainRod = $Rod
 @onready var _bracket: Sprite2D = $Bracket
+@onready var _holder: Sprite2D = $Holder
 
 
 func _ready() -> void:
@@ -42,15 +54,19 @@ func _ready() -> void:
 		if gap < length:
 			length = gap
 			held = solid
-	var open := length > reach
-	if only_open and not open:
+	var to_ceiling := length <= _holder_room() or (held and length <= max_hang and not _on_route(level, length))
+	if holder_only and to_ceiling:
 		queue_free()
 		return
-	if open:
-		length = open_drop
+	if not to_ceiling:
+		length = holder_drop
+		held = false
 	_rod.length = length
 	_bracket.position.y = -length
-	_bracket.visible = held and not open
+	_bracket.visible = held
+	_holder.position.y = -length
+	_holder.offset = Vector2(-_holder.texture.get_width() * 0.5, -_holder.texture.get_height())
+	_holder.visible = not to_ceiling
 
 
 func _dress_rod(hung: Node) -> void:
@@ -58,8 +74,26 @@ func _dress_rod(hung: Node) -> void:
 	var spacing: Variant = hung.get(&"segment_spacing")
 	if spacing != null:
 		_rod.spacing = spacing
-	if hung.has_method(&"link_tint"):
-		_rod.modulate = hung.call(&"link_tint")
+	_rod.modulate = hung.call(&"link_tint") if hung.has_method(&"link_tint") else rod_tint
+
+
+func _holder_room() -> float:
+	return holder_drop + _holder.texture.get_height()
+
+
+func _on_route(level: Node, length: float) -> bool:
+	var guide := route if route != null else _level_guide(level)
+	if guide == null:
+		return false
+	var area := Rect2(global_position + Vector2(-route_margin.x, -length), Vector2(route_margin.x * 2.0, maxf(length - route_margin.y, 0.0)))
+	return guide.passes(area)
+
+
+static func _level_guide(level: Node) -> Guide:
+	if level.scene_file_path != _guide_path:
+		_guide_path = level.scene_file_path
+		_guide = Guide.load_for(_guide_path) if not _guide_path.is_empty() else null
+	return _guide
 
 
 func _blocks(body: CollisionObject2D) -> bool:
