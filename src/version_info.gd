@@ -1,7 +1,7 @@
 class_name VersionInfo
 extends RefCounted
 
-const VERSION := "1.0.0" # x-release-please-version
+const VERSION := "1.1.0" # x-release-please-version
 
 
 static func get_version() -> String:
