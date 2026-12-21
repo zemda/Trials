@@ -37,7 +37,7 @@ map:
 objects:
 @30,-2 launch_speed=700.0
 @52,-7 breaks_from_dash=false
-@20,-12 is_one_time_use=false
+@20,-12 one_time_use_chance=0.5
 @28,-5 destruction_time=1.0
 @10,-5 happy=1 sad=2 correct_chance=0.4 fade_time=3.0
 @10,-10 path=25,-10 loop_speed=0.5 not_loop_speed=0.5

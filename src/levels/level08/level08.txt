@@ -178,7 +178,6 @@ objects:
 @207,-3 path=211,-15 speed=450.0
 ; SP8 breakout: a last throw straight up out of the shaft; at the top hook the point over the cliff and swing onto it
 @216,-17 path=216,-29 speed=450.0
-@229,-38 is_one_time_use=false
 ; CP7
 ; SP9 relay: each carriage runs only while you hang on and waits at its end; cross to the next strap when its saw is clear
 @259,-42 path=271,-42 mode=1 speed=260.0 return_speed=120.0
@@ -188,6 +187,5 @@ objects:
 @293,-32 stay_in_place=true debug_draw=false
 @297,-42 path=316,-42 mode=1 speed=260.0 return_speed=120.0
 ; CP8
-; SP10 the last line: a throw off the island, then the one-shot hook over the spikes swings you onto the exit
+; SP10 the last line: a throw off the island, then the hook over the spikes swings you onto the exit
 @322,-42 path=326,-54 speed=450.0
-@348,-62 is_one_time_use=true one_time_use_chance=1.0

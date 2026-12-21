@@ -7,6 +7,8 @@ const HIDE_ROT: float = deg_to_rad(1.0)
 
 ## part of the object that moves, the parent when empty
 @export var part: NodePath
+## recorded even when it never changes, so a replay can show it after the live one is gone
+@export var always := false
 
 var _flip_source: Node
 var _flip_resolved: bool = false

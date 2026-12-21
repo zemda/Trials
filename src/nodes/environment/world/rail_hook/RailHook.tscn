@@ -42,7 +42,6 @@ hframes = 2
 
 [node name="HookPoint" parent="Carriage" instance=ExtResource("2_point")]
 position = Vector2(-14, 14)
-is_one_time_use = false
 x_scale = 2
 
 [node name="BodyDress" type="Node" parent="." node_paths=PackedStringArray("targets")]

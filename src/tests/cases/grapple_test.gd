@@ -45,10 +45,9 @@ func fill(x0: int, y0: int, x1: int, y1: int, solid := true) -> void:
 				layer.erase_cell(Vector2i(x, y))
 
 
-func add_hook_point(at: Vector2, rotation: float, one_time_chance := -1.0) -> HookPoint:
+func add_hook_point(at: Vector2, rotation: float, one_time_chance := 0.0) -> HookPoint:
 	var point: HookPoint = HOOK_POINT_SCENE.instantiate()
-	point.is_one_time_use = one_time_chance >= 0.0
-	point.one_time_use_chance = maxf(one_time_chance, 0.0)
+	point.one_time_use_chance = one_time_chance
 	point.x_scale = 2
 	point.rotation = rotation
 	level.add_child(point)

@@ -41,8 +41,8 @@ func test_a_one_time_hook_point_breaks_only_after_release() -> void:
 	await reset_player(ARENA_ORIGIN + Vector2(0, 189), 10)
 	shoot_at(ARENA_ORIGIN + Vector2(64, 66.5))
 	await physics_frames(90)
-	check(hook.is_hooked() and is_instance_valid(point) and not point.is_queued_for_deletion(),
+	check(hook.is_hooked() and point.visible,
 			"the one-time hook point broke while the player hung on it")
 	release("grapple")
 	await physics_frames(5)
-	check(not is_instance_valid(point) or point.is_queued_for_deletion(), "the one-time hook point did not break after release")
+	check(not point.visible and not point.is_in_group("Hookable"), "the one-time hook point did not break after release")

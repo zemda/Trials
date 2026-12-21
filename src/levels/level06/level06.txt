@@ -291,6 +291,5 @@ objects:
 @30,-208 size=Vector2i(4,26) direction=Vector2(0,-1) strength=2.0
 ; SP9 summit: a swinging spider guards the cyan ledge; touching it kills
 @10,-213 thread="swing" swing_length=96.0 swing_angle=45.0 swing_phase=0.0 lethal=true
-@39,-229 is_one_time_use=false
 ; SP9 the last hook: swing on it and let go over the summit in a lull; in a gust the swing falls short of the ledge, over the spikes
 @30,-238 size=Vector2i(22,26) direction=Vector2(-1,0) strength=2.0 pattern=1 on_time=1.6 off_time=2.6 ramp=0.4

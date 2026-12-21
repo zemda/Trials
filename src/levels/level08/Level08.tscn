@@ -62,7 +62,6 @@ tile_map_data = PackedByteArray("AAByAUgAAQACAAIAAABxAUgAAQABAAIAAABwAUgAAQABAAI
 
 [node name="HookPoint" parent="HookPoints" unique_id=767725989 instance=ExtResource("7_o1p6s")]
 position = Vector2(5568, -992)
-one_time_use_chance = 1.0
 
 [node name="RailHook" parent="HookPoints" unique_id=167370545 instance=ExtResource("8_pacoc")]
 position = Vector2(4152, -664)
@@ -92,7 +91,6 @@ speed = 450.0
 
 [node name="HookPoint2" parent="HookPoints" unique_id=713012469 instance=ExtResource("7_o1p6s")]
 position = Vector2(3664, -608)
-is_one_time_use = false
 
 [node name="RailHook5" parent="HookPoints" unique_id=496954846 instance=ExtResource("8_pacoc")]
 position = Vector2(3464, -264)

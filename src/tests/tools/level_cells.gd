@@ -63,7 +63,7 @@ static func symbol_for(node: Node, level: Node) -> String:
 
 static func details(node: Node) -> String:
 	var parts: PackedStringArray = []
-	for property in ["segment_count", "platform_length", "x_scale", "is_one_time_use", "can_stop_lurking",
+	for property in ["segment_count", "platform_length", "x_scale", "one_time_use_chance", "can_stop_lurking",
 			"should_wander", "loop", "destruction_time", "launch_speed", "pack", "patrol_distance", "lethal",
 			"size", "mode", "channel", "length", "phase", "speed", "start_height", "stop_height"]:
 		if property in node:

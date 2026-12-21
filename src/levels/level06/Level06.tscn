@@ -59,7 +59,6 @@ tile_map_data = PackedByteArray("AAA1AAMAAQACAAIAAAA0AAMAAQABAAIAAAAzAAMAAQABAAI
 
 [node name="HookPoint" parent="HookPoints" unique_id=212131389 instance=ExtResource("8_18aje")]
 position = Vector2(624, -3664)
-is_one_time_use = false
 x_scale = 2
 
 [node name="SeeSaws" type="Node" parent="." unique_id=321376837]

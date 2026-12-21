@@ -14,8 +14,8 @@ const FLASH_TIME := 0.22
 const JOLT_TIME := 0.12
 const SHIVER_RATE := 16.0
 
-@export_range(0.0, 1.0) var one_time_use_chance: float = 0.5
-@export var is_one_time_use: bool = true
+## how likely it breaks each time it is let go, 0 never does
+@export_range(0.0, 1.0) var one_time_use_chance: float = 0.0
 @export_range(1, 100) var x_scale: int = 1
 
 @export_category("Visual Settings")
@@ -79,7 +79,7 @@ func _init() -> void:
 func _ready() -> void:
 	if is_fragile():
 		add_to_group("storable")
-		add_child(ReplayTrack.new())
+		_add_replay_track()
 	_reticle.layout = _place_lock
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
@@ -89,8 +89,14 @@ func _ready() -> void:
 	set_process(false)
 
 
+func _add_replay_track() -> void:
+	var track := ReplayTrack.new()
+	track.always = true
+	add_child(track)
+
+
 func is_fragile() -> bool:
-	return is_one_time_use and one_time_use_chance > 0.0
+	return one_time_use_chance > 0.0
 
 
 func wears_fragile_art() -> bool:
@@ -229,11 +235,10 @@ func _handle_anchor_entered(anchor: Area2D) -> void:
 	_jolt = 1.0
 	set_process(true)
 
-	if is_one_time_use:
-		_marked_for_removal = randf() < one_time_use_chance
-		if _marked_for_removal:
-			_shiver_time = 0.0
-			_set_glow("warning", 1.0)
+	_marked_for_removal = is_fragile() and randf() < one_time_use_chance
+	if _marked_for_removal:
+		_shiver_time = 0.0
+		_set_glow("warning", 1.0)
 
 
 func _on_area_exited(area: Area2D) -> void:
@@ -242,15 +247,20 @@ func _on_area_exited(area: Area2D) -> void:
 
 
 func _handle_anchor_exited() -> void:
-	if _marked_for_removal:
-		_create_break_effect()
-		queue_free()
-	else:
-		_set_glow("warning", 0.0)
-
 	_current_anchor = null
-	_marked_for_removal = false
-	set_process(true)
+	if _marked_for_removal:
+		_break()
+	else:
+		set_process(true)
+
+
+# stays in the tree, a replay draws its copy from it
+func _break() -> void:
+	_create_break_effect()
+	hide()
+	remove_from_group("Hookable")
+	collision_layer = 0
+	set_deferred("monitoring", false)
 
 
 func _create_break_effect() -> void:

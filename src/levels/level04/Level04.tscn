@@ -74,44 +74,36 @@ tile_map_data = PackedByteArray("AAAAAP3/AQACAAEAAAAAAP7/AQACAAEAAAAAAP//AQAFAAI
 
 [node name="HookPoint" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(592, -548)
-is_one_time_use = false
 x_scale = 3
 
 [node name="HookPoint2" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(1184, -724)
-is_one_time_use = false
 x_scale = 2
 
 [node name="HookPoint3" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(1808, -692)
-is_one_time_use = false
 x_scale = 3
 
 [node name="HookPoint4" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(2048, -916)
-is_one_time_use = false
 x_scale = 2
 
 [node name="HookPoint5" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(2340, -1024)
 rotation = 1.5708
-is_one_time_use = false
 x_scale = 2
 
 [node name="HookPoint9" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(4452, -1255)
 rotation = 1.5708
-is_one_time_use = false
 x_scale = 4
 
 [node name="HookPoint6" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(2576, -1236)
-is_one_time_use = false
 x_scale = 2
 
 [node name="HookPoint7" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(3888, -1252)
-is_one_time_use = false
 x_scale = 2
 
 [node name="HookPoint8" parent="HookPoints" instance=ExtResource("8_081bj")]
@@ -121,14 +113,10 @@ x_scale = 2
 
 [node name="HookPoint10" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(3472, -2148)
-one_time_use_chance = 0.2
-is_one_time_use = false
 x_scale = 2
 
 [node name="HookPoint11" parent="HookPoints" instance=ExtResource("8_081bj")]
 position = Vector2(3712, -2340)
-one_time_use_chance = 0.2
-is_one_time_use = false
 x_scale = 3
 
 [node name="SeeSaws" type="Node" parent="."]

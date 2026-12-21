@@ -289,7 +289,7 @@ func play_relay(lead := RELAY_SAW_LEAD) -> bool:
 	return true
 
 
-## last catapult, hook the one-shot point and swing onto the exit deck
+## last catapult, hook the point over the spikes and swing onto the exit deck
 func play_last_line(hold_ticks := LAST_LINE_TICKS, shot_vy := BREAKOUT_SHOT_VY, frac := THROW_FRAC) -> bool:
 	var rail := rail_near(Vector2(322, -42))
 	var point := point_near(Vector2(348, -62))
@@ -300,7 +300,7 @@ func play_last_line(hold_ticks := LAST_LINE_TICKS, shot_vy := BREAKOUT_SHOT_VY, 
 	if not await until(func() -> bool: return player().velocity.y > shot_vy, 60):
 		return fail("last line: fly up")
 	if not await hook_onto(bite(point), 30):
-		return fail("last line: hook the one-shot point")
+		return fail("last line: hook the point over the spikes")
 	hold(1)
 	await wait(hold_ticks)
 	await let_go()

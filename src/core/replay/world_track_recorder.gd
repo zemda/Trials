@@ -6,6 +6,7 @@ class Entry:
 	extends RefCounted
 	var path: String
 	var source: ReplayTrack
+	var always := false
 	var pose: ReplayPose
 	var pose_values: PackedInt32Array = PackedInt32Array()
 	var positions: PackedVector2Array = PackedVector2Array()
@@ -67,7 +68,7 @@ func finish() -> WorldTrack:
 		return world
 	for entry in _entries:
 		var channels := _changed_channels(entry)
-		if channels == 0 and entry.pose == null:
+		if channels == 0 and entry.pose == null and not entry.always:
 			continue
 		var track := WorldTrack.Track.new()
 		track.path = entry.path
@@ -157,4 +158,5 @@ func _add_entry(level: Node, source: ReplayTrack, seen: Dictionary) -> void:
 
 func _bind_entry(entry: Entry, source: ReplayTrack) -> void:
 	entry.source = source
+	entry.always = source.always
 	entry.pose = source.make_pose()

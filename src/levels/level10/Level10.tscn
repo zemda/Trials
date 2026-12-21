@@ -80,6 +80,7 @@ tile_map_data = PackedByteArray("AABGAlwAAQACAAIAAABFAlwAAQABAAIAAABEAlwAAQABAAI
 
 [node name="HookPoint" parent="HookPoints" unique_id=1053049625 instance=ExtResource("7_0srq4")]
 position = Vector2(8096, 256)
+one_time_use_chance = 0.5
 
 [node name="HookPoint2" parent="HookPoints" unique_id=1146682898 instance=ExtResource("7_0srq4")]
 position = Vector2(7136, 320)
