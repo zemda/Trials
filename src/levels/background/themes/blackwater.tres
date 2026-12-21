@@ -22,33 +22,33 @@ drift = 2.0
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("2_layer")
 texture = ExtResource("t1")
-scroll = Vector2(0.05, 0.03)
+scroll = Vector2(0.05, 0.05)
 offset = Vector2(0, -144)
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("2_layer")
 texture = ExtResource("t2")
-scroll = Vector2(0.08, 0.04)
+scroll = Vector2(0.08, 0.05)
 offset = Vector2(0, -44)
 drift = 3.0
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("2_layer")
 texture = ExtResource("t3")
-scroll = Vector2(0.11, 0.055)
+scroll = Vector2(0.11, 0.05)
 offset = Vector2(0, -144)
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("2_layer")
 texture = ExtResource("t4")
-scroll = Vector2(0.15, 0.075)
+scroll = Vector2(0.15, 0.05)
 offset = Vector2(0, 16)
 drift = 6.0
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("2_layer")
 texture = ExtResource("t5")
-scroll = Vector2(0.2, 0.1)
+scroll = Vector2(0.2, 0.05)
 offset = Vector2(0, -204)
 
 [resource]
