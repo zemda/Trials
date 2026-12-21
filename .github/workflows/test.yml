@@ -12,7 +12,7 @@ on:
           - changed
           - all
       base_ref:
-        description: "Base git ref for changed scope (e.g. HEAD~1 or origin/github)"
+        description: "Base git ref for changed scope (e.g. HEAD~1 or github/main)"
         required: false
         default: "HEAD~1"
         type: string

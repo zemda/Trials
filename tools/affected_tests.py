@@ -403,10 +403,10 @@ def resolve_default_ref(repo_root: Path) -> str | None:
 	branch_proc = run_git(repo_root, "rev-parse", "--abbrev-ref", "HEAD", check=False)
 	branch = branch_proc.stdout.strip() if branch_proc.returncode == 0 else ""
 
-	if branch and branch != "ai_test":
-		verify = run_git(repo_root, "rev-parse", "--verify", "--quiet", "ai_test", check=False)
+	if branch and branch != "gh_main":
+		verify = run_git(repo_root, "rev-parse", "--verify", "--quiet", "gh_main", check=False)
 		if verify.returncode == 0:
-			mb = run_git(repo_root, "merge-base", "HEAD", "ai_test", check=False)
+			mb = run_git(repo_root, "merge-base", "HEAD", "gh_main", check=False)
 			if mb.returncode == 0 and mb.stdout.strip():
 				return mb.stdout.strip()
 
@@ -563,7 +563,7 @@ def run_self_check(repo_root: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
 	parser = argparse.ArgumentParser(description="List Godot test cases affected by changed files.")
-	parser.add_argument("--ref", default=None, help="Git ref to diff against (default: merge-base with ai_test, else HEAD~1).")
+	parser.add_argument("--ref", default=None, help="Git ref to diff against (default: merge-base with gh_main, else HEAD~1).")
 	parser.add_argument("--files", nargs="*", default=None, help="Explicit changed file paths instead of querying git.")
 	parser.add_argument("--names-only", action="store_true", help="Print only selected case names, one per line.")
 	parser.add_argument("--self-check", action="store_true", help="Run built-in self-check and exit.")
