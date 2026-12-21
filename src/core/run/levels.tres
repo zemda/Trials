@@ -99,6 +99,12 @@ path = "res://levels/level19/Level19.tscn"
 title = "Level 19"
 board = "level_time_Level19"
 
+[sub_resource type="Resource" id="info_14"]
+script = ExtResource("2")
+path = "res://levels/level14/Level14.tscn"
+title = "Level 14"
+board = "level_time_Level14"
+
 [resource]
 script = ExtResource("1")
-levels = Array[ExtResource("2")]([SubResource("info_01"), SubResource("info_02"), SubResource("info_03"), SubResource("info_04"), SubResource("info_05"), SubResource("info_06"), SubResource("info_07"), SubResource("info_08"), SubResource("info_09"), SubResource("info_10"), SubResource("info_11"), SubResource("info_12"), SubResource("info_16"), SubResource("info_17"), SubResource("info_18"), SubResource("info_19")])
+levels = Array[ExtResource("2")]([SubResource("info_01"), SubResource("info_02"), SubResource("info_03"), SubResource("info_04"), SubResource("info_05"), SubResource("info_06"), SubResource("info_07"), SubResource("info_08"), SubResource("info_09"), SubResource("info_10"), SubResource("info_11"), SubResource("info_12"), SubResource("info_14"), SubResource("info_16"), SubResource("info_17"), SubResource("info_18"), SubResource("info_19")])

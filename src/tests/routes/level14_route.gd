@@ -13,11 +13,15 @@ const CHECKPOINT_CELLS: Array[Vector2] = [
 	Vector2(166.5, 108.75), Vector2(236.5, 108.75), Vector2(322.5, 108.75), Vector2(408.5, 108.75),
 	Vector2(462.5, 32.75), Vector2(498.5, 32.75), Vector2(530.5, 32.75), Vector2(614.5, 56.75),
 	Vector2(668.5, 44.75), Vector2(715.5, 11.75), Vector2(842.5, 33.75),
-	Vector2(934.5, 25.75),
+	Vector2(934.5, 25.75), Vector2(1168.5, 43.75),
 ]
+const BANK := 42.0
+const GALLOWS_ROPES: Array[float] = [1188.5, 1199.5, 1212.5, 1221.5, 1232.5, 1246.5, 1256.5]
+const GALLOWS_TURNS: Array[int] = [1, 1, 1, 1, 1, 1, 1]
+const GALLOWS_RELEASE: Array[float] = [35.0, 35.0, 35.0, 35.0, 35.0, 35.0, 35.0]
 const NEST := 45.0
-const NEST_LANTERNS: Array[float] = [959.5, 986.5, 1013.5, 1040.5]
-const NEST_STANDS: Array[float] = [947.4, 972.5, 999.5, 1026.5]
+const NEST_LANTERNS: Array[float] = [959.5, 986.5, 1013.5, 1040.5, 1067.5, 1094.5, 1121.5, 1148.5]
+const NEST_STANDS: Array[float] = [947.4, 972.5, 999.5, 1026.5, 1053.5, 1080.5, 1107.5, 1134.5]
 const TUNNEL := 35.0
 const LOWER_TUNNEL := 40.0
 const SLAB := 27.0
@@ -47,6 +51,7 @@ func _init() -> void:
 	leg("the long glide", _long_glide, CHECKPOINT_CELLS[9])
 	leg("the burrow", _burrow, CHECKPOINT_CELLS[10])
 	leg("the nest", _nest, CHECKPOINT_CELLS[11])
+	leg("the gallows", _gallows, CHECKPOINT_CELLS[12])
 
 
 func _causeway() -> bool:
@@ -98,7 +103,11 @@ func _burrow() -> bool:
 
 
 func _nest() -> bool:
-	return await play_nest()
+	return await play_nest() and await walk_to_the_checkpoint()
+
+
+func _gallows() -> bool:
+	return await play_gallows()
 
 
 func light(lantern: Node2D) -> bool:
@@ -109,7 +118,7 @@ func light(lantern: Node2D) -> bool:
 	return lit or fail("the hook missed the lantern")
 
 
-func play_causeway(delay := SHOT_DELAY) -> bool:
+func play_causeway(delay := SHOT_DELAY, dash_delay := DASH_DELAY) -> bool:
 	if not await run_to(SWARM_SIGHT_X):
 		return false
 	await stop(8 + delay)
@@ -117,7 +126,7 @@ func play_causeway(delay := SHOT_DELAY) -> bool:
 		return false
 	if not await run_and_jump_at(57.4, 1) or not await until_landed(FLOOR, 66.0):
 		return false
-	return await play_dash_and_glide()
+	return await play_dash_and_glide(dash_delay)
 
 
 func play_dash_and_glide(delay := DASH_DELAY) -> bool:
@@ -198,6 +207,18 @@ func play_planks() -> bool:
 
 
 func play_reeds() -> bool:
+	if not await climb_the_chimney():
+		return false
+	release("move_up")
+	if not await leap(427.0, 431.4, 435.5, 85.0):
+		return fail("missed the lantern ledge %s" % where())
+	for step in [[434.4, 437.0, 441.5, 82.0], [442.6, 440.4, 434.5, 79.0], [433.4, 436.4, 441.5, 76.0], [442.6, 440.4, 434.0, 73.0]]:
+		if not await leap(step[0], step[1], step[2], step[3]):
+			return fail("missed the reed at %s %s" % [step[2], where()])
+	return await play_rope() and await play_swarm_band()
+
+
+func climb_the_chimney() -> bool:
 	if not await leap(430.0, 437.4, 441.5, 107.0) or not await leap(442.6, 440.4, 434.5, 104.0) or not await leap(435.6, 433.4, 429.0, 101.0):
 		return fail("missed the reeds at the bottom %s" % where())
 	if not await stand_at(424.9):
@@ -206,13 +227,7 @@ func play_reeds() -> bool:
 	await wall_climb(func() -> bool: return cell().y < 87.5)
 	if not await steer_to(429.0, 88.0, 426.0, 431.9):
 		return fail("missed the top of the chimney %s" % where())
-	release("move_up")
-	if not await leap(427.0, 431.4, 435.5, 85.0):
-		return fail("missed the lantern ledge %s" % where())
-	for step in [[434.4, 437.0, 441.5, 82.0], [442.6, 440.4, 434.5, 79.0], [433.4, 436.4, 441.5, 76.0], [442.6, 440.4, 434.0, 73.0]]:
-		if not await leap(step[0], step[1], step[2], step[3]):
-			return fail("missed the reed at %s %s" % [step[2], where()])
-	return await play_rope() and await play_swarm_band()
+	return true
 
 
 func play_rope() -> bool:
@@ -269,24 +284,6 @@ func leap(back: float, edge: float, target: float, row: float) -> bool:
 			break
 	hold(0)
 	return landed_on(row, floorf(target) - 1.0, floorf(target) + 1.9)
-
-
-func wall_climb(top_reached: Callable, max_frames := 900) -> bool:
-	press("move_up")
-	for i in max_frames:
-		await step()
-		if interrupted():
-			return false
-		if top_reached.call():
-			release("move_up")
-			return true
-		if player().is_on_wall_only():
-			var normal := signi(roundi(player().get_wall_normal().x))
-			hold(0)
-			await between_ticks()
-			hold(normal)
-			await wait(2)
-	return fail("wall climb %s" % where())
 
 
 func play_lights(from_x: float, lantern_x: float, landing_x: float, delay := 0) -> bool:
@@ -355,7 +352,7 @@ func play_hall(delay := 0) -> bool:
 	return await run_on_to_the_checkpoint(1)
 
 
-func play_tower() -> bool:
+func play_tower(delay := 0) -> bool:
 	if not await stand_at(689.0):
 		return false
 	if not await light(nearest("Lantern", Vector2(TOWER_LANTERN_X, 44.0))):
@@ -364,6 +361,7 @@ func play_tower() -> bool:
 		return fail("missed the first board %s" % where())
 	for step in TOWER_CLIMB:
 		if step is float:
+			await stop(delay)
 			if not await light(nearest("Lantern", Vector2(TOWER_LANTERN_X, step))):
 				return false
 		elif not await leap(step[0], step[1], step[2], step[3]):
@@ -450,4 +448,52 @@ func play_nest(delay := 0) -> bool:
 		if i == 0 and not await until(func() -> bool: return swarms_gathered_at(lantern, Rect2(945 * T, 25 * T, 110 * T, 22 * T)), 900):
 			return fail("the nest swarms never came to the first lantern")
 		await stop(delay if i == 0 else 0)
+	return true
+
+
+func play_gallows(release_offset := 0.0, offset_rope := -1) -> bool:
+	release("move_up")
+	if not await stand_at(1175.0) or not await run_and_jump_at(1179.6, 1):
+		return false
+	for i in GALLOWS_ROPES.size():
+		var rope: Rope = nearest("Rope", Vector2(GALLOWS_ROPES[i], 33.0))
+		hold(1)
+		await until(func() -> bool: return cell().x > GALLOWS_ROPES[i] - 1.5 or player().is_on_floor(), 120)
+		if not await grab(rope):
+			return fail("missed rope %d %s" % [i + 1, where()])
+		if not await climb(rope, 96.0):
+			return fail("could not slide down rope %d %s" % [i + 1, where()])
+		if not await pump_and_let_go(rope, GALLOWS_TURNS[i], GALLOWS_RELEASE[i] + (release_offset if offset_rope < 0 or offset_rope == i else 0.0)):
+			return fail("could not swing off rope %d %s" % [i + 1, where()])
+	hold(1)
+	if not await until_landed(BANK, 1264.0, INF, 180):
+		return fail("missed the far bank %s" % where())
 	return await run_on_to_the_checkpoint(1)
+
+
+func swing_angle(rope: Rope) -> float:
+	var offset: Vector2 = Rope.hands_of(player()) - rope.global_position
+	return rad_to_deg(atan2(offset.x, offset.y))
+
+
+func pump_and_let_go(rope: Rope, turns: int, release_deg: float, direction := 1, max_frames := 900) -> bool:
+	var turned := 0
+	var last_sign := 0
+	var previous := INF
+	for i in max_frames:
+		var moving := signi(roundi(player().velocity.x / 5.0))
+		if moving != 0:
+			if last_sign != 0 and moving != last_sign:
+				turned += 1
+			last_sign = moving
+		hold(moving if moving != 0 else direction)
+		var angle := swing_angle(rope) * direction
+		var below := absf(angle) < 90.0 and absf(previous) < 90.0
+		if turned >= turns and moving == direction and below and previous < release_deg and angle >= release_deg:
+			await jump_off_rope(direction)
+			return true
+		previous = angle
+		await step()
+		if interrupted():
+			return false
+	return false

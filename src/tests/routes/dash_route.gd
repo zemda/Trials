@@ -63,22 +63,3 @@ func led_strap(rail: RailHook) -> Vector2:
 	var velocity := (rail.hook_point().global_position - before) * float(Engine.physics_ticks_per_second)
 	var flight := player().global_position.distance_to(bite(rail.hook_point())) / ANCHOR_SPEED
 	return bite(rail.hook_point()) + velocity * (flight + 1.0 / Engine.physics_ticks_per_second)
-
-
-## wall jumps up between two walls, turning away from each wall it touches
-func wall_climb(top_reached: Callable, max_frames := 900) -> bool:
-	press("move_up")
-	for i in max_frames:
-		await step()
-		if interrupted():
-			return false
-		if top_reached.call():
-			release("move_up")
-			return true
-		if player().is_on_wall_only():
-			var normal := signi(roundi(player().get_wall_normal().x))
-			hold(0)
-			await between_ticks()
-			hold(normal)
-			await wait(2)
-	return fail("wall climb %s" % where())
