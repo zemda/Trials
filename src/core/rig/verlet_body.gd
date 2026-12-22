@@ -37,6 +37,13 @@ func tie(a: int, b: int, length: float) -> void:
 	_join(a, b, maxf(points[a].distance_to(points[b]), length), length)
 
 
+## which counts links and ties in the order they were made. a stiff one does not only pull
+func stretch(which: int, length: float, stiff: bool) -> void:
+	_tie[which] = 0.0 if stiff else length
+	if stiff:
+		_length[which] = length
+
+
 func push(i: int, velocity: Vector2, delta: float) -> void:
 	previous[i] -= velocity * delta
 

@@ -78,6 +78,7 @@ func _step(at: float, delta: float) -> void:
 	var now := _copy.now
 	now.place = _track.place_between(at)
 	now.facing = -1.0 if _track.is_flipped_at(row) else 1.0
+	now.angle = _track.turn_at(row)
 	now.state = _part.names.name_of(state >> STATE_BITS)
 	now.kind = (state >> KIND_BITS) & 0xFFFF
 	now.ridden = state & 4 != 0

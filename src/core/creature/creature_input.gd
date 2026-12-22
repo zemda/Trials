@@ -13,5 +13,7 @@ var noticed := false
 var ridden := false
 ## from its place to what it looks at
 var look := Vector2.ZERO
+## the way it aims or swims (rad), 0 while it does neither
+var angle := 0.0
 ## up to 16 bits that say what kind it is, only the creature reads them
 var kind := 0
