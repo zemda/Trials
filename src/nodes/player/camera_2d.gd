@@ -63,6 +63,10 @@ func shake(strength: float, duration: float) -> void:
 	_shake_rng.seed = hash([strength, duration])
 
 
+func stop_leading() -> void:
+	_lead.stop()
+
+
 ## what the mouse points at, by the ticks since the drawn view depends on the frame rate
 func mouse_world() -> Vector2:
 	var from_center := get_viewport().get_mouse_position() - get_viewport_rect().size * 0.5

@@ -24,6 +24,10 @@ func reset() -> void:
 	_target = Vector2.ZERO
 
 
+func stop() -> void:
+	_target = Vector2.ZERO
+
+
 func update(delta: float, view: Vector2) -> void:
 	var carry := _hook.carry_velocity()
 	if carry != Vector2.ZERO:

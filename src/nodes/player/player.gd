@@ -160,6 +160,7 @@ func die() -> void:
 	_end_knockback()
 	jump.reset()
 	wind.reset()
+	camera.stop_leading()
 	_rope_grab_time_left = 0.0
 	velocity = Vector2.ZERO
 	is_dead = true
