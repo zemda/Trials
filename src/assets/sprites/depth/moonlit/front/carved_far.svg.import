@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://763ut0ehi23p"
-path="res://.godot/imported/near_peaks.svg-e914b74ca4f299b9774f346760a06905.ctex"
+uid="uid://cj4h1jrdlgqlj"
+path="res://.godot/imported/carved_far.svg-1cf43717a0f0333f087e0c75818ab48e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/moonlit/near_peaks.svg"
-dest_files=["res://.godot/imported/near_peaks.svg-e914b74ca4f299b9774f346760a06905.ctex"]
+source_file="res://assets/sprites/depth/moonlit/front/carved_far.svg"
+dest_files=["res://.godot/imported/carved_far.svg-1cf43717a0f0333f087e0c75818ab48e.ctex"]
 
 [params]
 

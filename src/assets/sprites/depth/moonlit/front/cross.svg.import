@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fisn04ary4rn"
-path="res://.godot/imported/far_peaks.svg-59fd5ea67c2ac5ef1e4ea2803f4c40d4.ctex"
+uid="uid://i6fkrj7pqbh1"
+path="res://.godot/imported/cross.svg-c539f555f634277217dbeeca6e062b49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/moonlit/far_peaks.svg"
-dest_files=["res://.godot/imported/far_peaks.svg-59fd5ea67c2ac5ef1e4ea2803f4c40d4.ctex"]
+source_file="res://assets/sprites/depth/moonlit/front/cross.svg"
+dest_files=["res://.godot/imported/cross.svg-c539f555f634277217dbeeca6e062b49.ctex"]
 
 [params]
 

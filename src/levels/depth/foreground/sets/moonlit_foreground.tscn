@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="5_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="6_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/front/leaves.svg" id="7_flakes"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/moonlit_carved_far.tscn" id="8_far"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/moonlit_cross.tscn" id="crosses"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/moonlit_tussocks.tscn" id="tussocks"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/moonlit_bough.tscn" id="boughs"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/moonlit_carved.tscn" id="carved"]
+
+[sub_resource type="ShaderMaterial" id="Leaves"]
+shader = ExtResource("6_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(38, 16)
+shader_parameter/flutter = 24.0
+shader_parameter/size_range = Vector2(0.8, 2.0)
+
+[node name="MoonlitForeground" type="Node2D"]
+
+[node name="Crosses" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("crosses")
+count = 2
+period = 1500.0
+period_across = 160.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.12)
+mirrors = false
+drift = 0.0
+seed_value = 2
+
+[node name="Tussocks" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("tussocks")
+count = 3
+period = 1300.0
+period_across = 120.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.12)
+mirrors = false
+drift = 0.0
+seed_value = 5
+
+[node name="Boughs" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("boughs")
+count = 2
+period = 1400.0
+period_across = 170.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.12)
+mirrors = false
+drift = 0.0
+seed_value = 6
+
+[node name="Carved" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("carved")
+far_scene = ExtResource("8_far")
+count = 2
+period = 1300.0
+period_across = 200.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.12)
+mirrors = false
+drift = 0.0
+seed_value = 7
+
+[node name="Leaves" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Leaves")
+texture = ExtResource("7_flakes")
+script = ExtResource("5_flakes")

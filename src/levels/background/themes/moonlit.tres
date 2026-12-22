@@ -3,46 +3,49 @@
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
 [ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/moon.svg" id="3_moon"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/far_peaks.svg" id="4_far_peaks"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/near_peaks.svg" id="5_near_peaks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/downs.svg" id="4_downs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/mist.svg" id="5_mist"]
 [ext_resource type="Resource" path="res://levels/kit/kits/moonlit.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/moonlit.tscn" id="depth_res"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_foreground.tscn" id="foreground_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/moonlit_foreground.tscn" id="foreground_res"]
 
 [sub_resource type="Resource" id="Resource_moon"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_moon")
 pinned_to_sky = true
-offset = Vector2(150, -150)
+offset = Vector2(-364, -284)
 repeat = false
 
-[sub_resource type="Resource" id="Resource_far_peaks"]
+[sub_resource type="Resource" id="Resource_downs"]
 script = ExtResource("2_layer")
-texture = ExtResource("4_far_peaks")
-scroll = Vector2(0.06, 0.05)
-offset = Vector2(0, -90)
+texture = ExtResource("4_downs")
+scroll = Vector2(0.1, 0.08)
+offset = Vector2(-420, 2)
 
-[sub_resource type="Resource" id="Resource_near_peaks"]
+[sub_resource type="Resource" id="Resource_mist"]
 script = ExtResource("2_layer")
-texture = ExtResource("5_near_peaks")
-scroll = Vector2(0.16, 0.12)
-offset = Vector2(0, 0)
+texture = ExtResource("5_mist")
+scroll = Vector2(0.16, 0.13)
+offset = Vector2(-300, 47)
+drift = 4.0
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.03, 0.045, 0.09, 1),
+&"horizon_color": Color(0.093, 0.133, 0.232, 1),
+&"horizon_depth": 300.0,
+&"horizon_top": -260.0,
 &"milkyway_intensity": 0.0,
-&"parallax_strength": 0.96,
+&"parallax_strength": 0.985,
 &"scale_factor": 600.0,
 &"shooting_star_chance": 0.3,
 &"star_color": Color(0.8, 0.85, 1, 1),
-&"star_density": 0.05,
+&"star_density": 0.04,
 &"time_scale": 0.3,
-&"zenith_color": Color(0.003, 0.006, 0.018, 1)
+&"zenith_color": Color(0.008, 0.016, 0.039, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("Resource_moon"), SubResource("Resource_far_peaks"), SubResource("Resource_near_peaks")])
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_moon"), SubResource("Resource_downs"), SubResource("Resource_mist")])
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("foreground_res")

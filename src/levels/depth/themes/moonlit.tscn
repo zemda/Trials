@@ -2,15 +2,68 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_moonlit.svg" id="2_pal"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/fireflies.tscn" id="3_ff"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/face_fieldstone.svg" id="2_face"]
+[ext_resource type="Resource" path="res://levels/depth/themes/moonlit_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/moonlit_vista.tscn" id="4_vista"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="5_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="6_surface"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="7_support"]
+[ext_resource type="Script" path="res://levels/depth/props/anchor_rule.gd" id="8_anchor"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_stone.tscn" id="9_stone"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_post.tscn" id="10_post"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_mast.tscn" id="11_mast"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_grass.tscn" id="12_grass"]
+
+[sub_resource type="Resource" id="Stones"]
+script = ExtResource("7_support")
+scene = ExtResource("9_stone")
+min_length = 2
+max_length = 4
+max_drop = 8
+spacing = 8
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Posts"]
+script = ExtResource("7_support")
+scene = ExtResource("10_post")
+min_length = 1
+max_length = 1
+max_drop = 8
+spacing = 8
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Masts"]
+script = ExtResource("8_anchor")
+scene = ExtResource("11_mast")
+max_drop = 180.0
+caves = false
+
+[sub_resource type="Resource" id="Grass"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 1
+scene = ExtResource("12_grass")
+chance = 0.55
+salt = 21
+keep_clear = 14.0
+caves = false
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("2_face")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(0.85, 1.05, 1.2, 1)
+rules = Array[Resource]([SubResource("Stones"), SubResource("Posts"), SubResource("Masts")])
 
-[node name="Fireflies" parent="Air" index="1" instance=ExtResource("3_ff")]
-color = Color(0.6, 0.95, 1, 0.85)
+[node name="Growth" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("5_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("Grass")])

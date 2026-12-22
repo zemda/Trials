@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="2_s"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="3_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/front/tussock_a.svg" id="4_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/front/tussock_b.svg" id="5_b"]
+
+[sub_resource type="ShaderMaterial" id="Bend"]
+shader = ExtResource("3_b")
+
+[node name="MoonlitTussocks" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-130, -136, 260, 136)
+parts = Array[Rect2]([Rect2(-130, -112, 60, 112), Rect2(-70, -136, 62, 136), Rect2(-8, -96, 60, 96), Rect2(52, -96, 78, 96)])
+
+[node name="A" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(-46, 32)
+script = ExtResource("2_s")
+variants = Array[Texture2D]([ExtResource("4_a")])
+sway = 0.14
+reach = 190.0
+bend = 0.45
+
+[node name="B" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(56, 32)
+script = ExtResource("2_s")
+variants = Array[Texture2D]([ExtResource("5_b")])
+sway = 0.16
+reach = 170.0
+bend = 0.5

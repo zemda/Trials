@@ -1,0 +1,447 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="flock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/meadow.svg" id="meadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/valley.svg" id="valley"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/crag.svg" id="crag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/giant_a.svg" id="giant_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/giant_b.svg" id="giant_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/shoulder.svg" id="shoulder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/table_leg_a.svg" id="table_leg_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/table_leg_b.svg" id="table_leg_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/pillar_a.svg" id="pillar_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/pillar_b.svg" id="pillar_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/oak.svg" id="oak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/thorn_cliff.svg" id="thorn_cliff"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/thorn_gate.svg" id="thorn_gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/root.svg" id="root"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/barrow.svg" id="barrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/spine_a.svg" id="spine_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/spine_b.svg" id="spine_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/spine_c.svg" id="spine_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/cloud_a.svg" id="cloud_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/cloud_b.svg" id="cloud_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/mist_a.svg" id="mist_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/mist_b.svg" id="mist_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/breath.svg" id="breath"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/owl_body.svg" id="owl_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/owl_head.svg" id="owl_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/owl_flying.svg" id="owl_flying"]
+
+[sub_resource type="CanvasItemMaterial" id="Puffs"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="Drift"]
+length = 84.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CloudA:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-663, -148), Vector2(597, -148)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CloudB:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1188, -132), Vector2(72, -132)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:light:daylight_span")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 9, 14, 26, 31, 50, 54, 62, 66, 84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1e+06), Vector2(0, -1e+06), Vector2(1e+06, 0), Vector2(1e+06, 0), Vector2(0, -1e+06), Vector2(0, -1e+06), Vector2(750000, -250000), Vector2(750000, -250000), Vector2(0, -1e+06), Vector2(0, -1e+06)]
+}
+
+[sub_resource type="AnimationLibrary" id="Sky"]
+_data = {
+&"drift": SubResource("Drift")
+}
+
+[sub_resource type="Animation" id="Breathe"]
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Barrow:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.036), Vector2(1, 1.036), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Breath:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6.6, 9.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpineA:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(304, -173), Vector2(304, -178.76), Vector2(304, -178.76), Vector2(304, -173)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpineA:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [0.0, -0.06, -0.06, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SpineB:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(366, -185.11), Vector2(366, -191.3), Vector2(366, -191.3), Vector2(366, -185.11)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SpineB:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [0.0, 0.025, 0.025, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SpineC:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(432, -171.14), Vector2(432, -176.84), Vector2(432, -176.84), Vector2(432, -171.14)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SpineC:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5, 6.4, 12),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [0.0, 0.07, 0.07, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Hill"]
+_data = {
+&"breathe": SubResource("Breathe")
+}
+
+[sub_resource type="Animation" id="Creep"]
+length = 48.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MistA:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 24, 48),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(-150, -34), Vector2(-40, -34), Vector2(-150, -34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MistB:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 24, 48),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(260, -26), Vector2(150, -26), Vector2(260, -26)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MistC:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 24, 48),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(1120, -478), Vector2(1230, -478), Vector2(1120, -478)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MistD:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 24, 48),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(1560, -524), Vector2(1450, -524), Vector2(1560, -524)]
+}
+
+[sub_resource type="AnimationLibrary" id="Meadow"]
+_data = {
+&"creep": SubResource("Creep")
+}
+
+[node name="MoonlitVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+calm = 0.4
+
+[node name="Sky" type="SubViewport" parent="." groups=["depth_full"]]
+script = ExtResource("plane")
+distant = true
+near_scale = 0.01
+far_scale = 0.01
+
+[node name="CloudA" type="Sprite2D" parent="Sky"]
+position = Vector2(-663, -148)
+texture = ExtResource("cloud_a")
+centered = false
+
+[node name="CloudB" type="Sprite2D" parent="Sky"]
+position = Vector2(-1188, -132)
+texture = ExtResource("cloud_b")
+centered = false
+
+[node name="Drift" type="AnimationPlayer" parent="Sky" groups=["depth_full"]]
+libraries = {
+&"": SubResource("Sky")
+}
+autoplay = &"drift"
+
+[node name="Valley" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("valley")
+art_offset = Vector2(-245, -500)
+stacked = false
+distant = true
+near_scale = 0.43
+far_scale = 0.415
+
+[node name="SpineA" type="Sprite2D" parent="Valley"]
+position = Vector2(304, -173)
+texture = ExtResource("spine_a")
+centered = false
+offset = Vector2(-15, -38)
+
+[node name="SpineB" type="Sprite2D" parent="Valley"]
+position = Vector2(366, -185.11)
+texture = ExtResource("spine_b")
+centered = false
+offset = Vector2(-17, -48)
+
+[node name="SpineC" type="Sprite2D" parent="Valley"]
+position = Vector2(432, -171.14)
+texture = ExtResource("spine_c")
+centered = false
+offset = Vector2(-15, -36)
+
+[node name="Barrow" type="Sprite2D" parent="Valley"]
+position = Vector2(360, -20)
+texture = ExtResource("barrow")
+centered = false
+offset = Vector2(-206, -228)
+
+[node name="Breath" type="CPUParticles2D" parent="Valley" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(362, -32)
+emitting = false
+amount = 9
+texture = ExtResource("breath")
+lifetime = 5.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(7, 3)
+direction = Vector2(0.5, -0.4)
+spread = 40.0
+gravity = Vector2(1.5, -1)
+initial_velocity_min = 5.0
+initial_velocity_max = 11.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Breathe" type="AnimationPlayer" parent="Valley" groups=["depth_full"]]
+libraries = {
+&"": SubResource("Hill")
+}
+autoplay = &"breathe"
+
+[node name="Meadow" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("meadow")
+art_offset = Vector2(-180, -745)
+stacked = false
+near_scale = 0.62
+far_scale = 0.59
+
+[node name="MistA" type="Sprite2D" parent="Meadow" groups=["depth_full"]]
+position = Vector2(-150, -34)
+texture = ExtResource("mist_a")
+centered = false
+
+[node name="MistB" type="Sprite2D" parent="Meadow" groups=["depth_full"]]
+position = Vector2(260, -26)
+texture = ExtResource("mist_b")
+centered = false
+
+[node name="MistC" type="Sprite2D" parent="Meadow" groups=["depth_full"]]
+position = Vector2(1120, -478)
+texture = ExtResource("mist_a")
+centered = false
+
+[node name="MistD" type="Sprite2D" parent="Meadow" groups=["depth_full"]]
+position = Vector2(1560, -524)
+texture = ExtResource("mist_b")
+centered = false
+
+[node name="Creep" type="AnimationPlayer" parent="Meadow" groups=["depth_full"]]
+libraries = {
+&"": SubResource("Meadow")
+}
+autoplay = &"creep"
+
+[node name="Owl" type="Node2D" parent="Meadow" groups=["depth_full"]]
+position = Vector2(74, -182)
+script = ExtResource("flock")
+body = ExtResource("owl_body")
+head = ExtResource("owl_head")
+body_flying = ExtResource("owl_flying")
+count = 1
+shy = 180.0
+wing_color = Color(0.62, 0.62, 0.64, 1)
+
+[node name="Owl2" type="Node2D" parent="Meadow" groups=["depth_full"]]
+position = Vector2(1262, -673)
+script = ExtResource("flock")
+body = ExtResource("owl_body")
+head = ExtResource("owl_head")
+body_flying = ExtResource("owl_flying")
+count = 1
+shy = 110.0
+wing_color = Color(0.62, 0.62, 0.64, 1)
+
+[node name="Stones" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="Crag" type="Sprite2D" parent="Stones"]
+position = Vector2(-60, -790)
+texture = ExtResource("crag")
+centered = false
+
+[node name="ThornOverTheDrop" type="Sprite2D" parent="Stones"]
+position = Vector2(422, -785)
+texture = ExtResource("thorn_cliff")
+centered = false
+
+[node name="GiantA" type="Sprite2D" parent="Stones"]
+position = Vector2(414, -606)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="ThornInTheGate" type="Sprite2D" parent="Stones"]
+position = Vector2(575, -477)
+texture = ExtResource("thorn_gate")
+centered = false
+
+[node name="GiantB" type="Sprite2D" parent="Stones"]
+position = Vector2(744, -592)
+texture = ExtResource("giant_b")
+centered = false
+
+[node name="Oak" type="Sprite2D" parent="Stones"]
+position = Vector2(869, -924)
+texture = ExtResource("oak")
+centered = false
+
+[node name="Shoulder" type="Sprite2D" parent="Stones"]
+position = Vector2(1011, -586)
+texture = ExtResource("shoulder")
+centered = false
+
+[node name="TableLegA" type="Sprite2D" parent="Stones"]
+position = Vector2(2068, -963)
+texture = ExtResource("table_leg_a")
+centered = false
+
+[node name="TableLegB" type="Sprite2D" parent="Stones"]
+position = Vector2(2408, -960)
+texture = ExtResource("table_leg_b")
+centered = false
+
+[node name="Root" type="Sprite2D" parent="Stones"]
+position = Vector2(2534, -1009)
+texture = ExtResource("root")
+centered = false
+
+[node name="PillarA" type="Sprite2D" parent="Stones"]
+position = Vector2(1842, -900)
+texture = ExtResource("pillar_a")
+centered = false
+
+[node name="PillarB" type="Sprite2D" parent="Stones"]
+position = Vector2(1940, -900)
+texture = ExtResource("pillar_b")
+centered = false
