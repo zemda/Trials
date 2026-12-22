@@ -1,48 +1,84 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/palette.svg" id="2_pal"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/wall_basalt.svg" id="3_wall"]
+[ext_resource type="Resource" path="res://levels/depth/themes/cinderdeep_light.tres" id="3_light"]
 [ext_resource type="Resource" path="res://assets/sprites/kits/cinderdeep/block_skin.tres" id="4_skin"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="5_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/cinder_rubble.tscn" id="p0"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/cinder_pipe.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/cinderdeep_vista.tscn" id="5_vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/face_basalt.svg" id="6_face"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="7_layer"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="8_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/cinder_hair.tscn" id="9_hair"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/cinder_chips.tscn" id="10_chips"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/cinder_chips_few.tscn" id="11_chips"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/cinder_chips_small.tscn" id="12_chips"]
 
-[sub_resource type="Resource" id="Rule0"]
-script = ExtResource("5_surface")
-scene = ExtResource("p0")
-chance = 0.14
-salt = 21
+[sub_resource type="Resource" id="Hair"]
+script = ExtResource("8_surface")
+scene = ExtResource("9_hair")
+chance = 0.2
+salt = 5
+clearance = 5
+half_span = 1
+keep_clear = 26.0
+
+[sub_resource type="Resource" id="Chips"]
+script = ExtResource("8_surface")
+scene = ExtResource("10_chips")
 side = 1
-outdoors = false
+chance = 0.13
+salt = 8
 clearance = 3
-
-[sub_resource type="Resource" id="Rule1"]
-script = ExtResource("5_surface")
-scene = ExtResource("p1")
-chance = 0.09
-salt = 22
-outdoors = false
-clearance = 3
+min_thickness = 3
 half_span = 2
+keep_clear = 20.0
 
+[sub_resource type="Resource" id="ChipsFew"]
+script = ExtResource("8_surface")
+scene = ExtResource("11_chips")
+side = 1
+chance = 0.16
+salt = 3
+clearance = 3
+min_thickness = 2
+half_span = 1
+keep_clear = 20.0
+
+[sub_resource type="Resource" id="ChipsSmall"]
+script = ExtResource("8_surface")
+scene = ExtResource("12_chips")
+side = 1
+chance = 0.2
+salt = 14
+clearance = 3
+min_thickness = 2
+half_span = 1
+keep_clear = 20.0
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
 
-[node name="BackWall" parent="." index="0"]
-wall_texture = ExtResource("3_wall")
-fog_color = Color(0.05, 0.022, 0.016, 1)
-rim_color = Color(0.2, 0.075, 0.03, 1)
-light_color = Color(0.1, 0.04, 0.015, 1)
+[node name="Vista" parent="." instance=ExtResource("5_vista")]
 
-[node name="Thickness" parent="." index="1"]
+[node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("6_face")
 
-[node name="Skin" parent="." index="2"]
+[node name="Skin" parent="." index="1"]
 skin = ExtResource("4_skin")
 
-[node name="Structure" parent="." index="3"]
-rules = Array[Resource]([SubResource("Rule0"), SubResource("Rule1")])
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([SubResource("Chips"), SubResource("ChipsFew"), SubResource("ChipsSmall")])
 
-[node name="Drips" parent="." index="4"]
-rules = Array[Resource]([])
+[node name="Hair" type="Node2D" parent="." groups=["depth_full"]]
+z_index = -1
+script = ExtResource("7_layer")
+depth_scale = 0.97
+rules = Array[Resource]([SubResource("Hair")])
+
+[node name="Dust" parent="Air" index="0"]
+amount = 40
+direction = Vector2(0.3, 1)
+initial_velocity_min = 9.0
+initial_velocity_max = 21.0
+color = Color(0.66, 0.6, 0.58, 0.34)

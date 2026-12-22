@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PlaceLight" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/light/place_light.gd" id="1_light"]
+
+[sub_resource type="Gradient" id="Breath"]
+offsets = PackedFloat32Array(0.104, 0.138, 0.692)
+colors = PackedColorArray(0.9, 0.95, 0.97, 1, 1.09, 1, 0.97, 1, 1.28, 1.1, 1.02, 1)
+
+[resource]
+script = ExtResource("1_light")
+slope = Vector2(140, 46)
+light = Color(0.385, 0.32, 0.302, 1)
+shade = Color(0.065, 0.058, 0.06, 1)
+softness = 0.3
+edge_gain = 0.45
+haze_light = Color(0.142, 0.11, 0.103, 1)
+haze_shade = Color(0.06, 0.05, 0.05, 1)
+haze_density = 1.0
+daylight = SubResource("Breath")
+daylight_span = Vector2(-12000, 90000)

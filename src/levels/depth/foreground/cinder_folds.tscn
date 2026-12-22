@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/folds.svg" id="2_folds"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/folds_seam.svg" id="3_folds_seam"]
+
+[sub_resource type="Animation" id="Breath"]
+length = 8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Seam:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.2, 3.8, 7.6, 8),
+"transitions": PackedFloat32Array(-2, 1, -2, 1, 1),
+"update": 0,
+"values": [Color(0.42, 0.34, 0.32, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.42, 0.34, 0.32, 1), Color(0.42, 0.34, 0.32, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Breaths"]
+_data = {
+&"breath": SubResource("Breath")
+}
+
+[node name="CinderFolds" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-163, -100, 326, 72)
+parts = Array[Rect2]([Rect2(-163, -75, 54, 47), Rect2(-109, -81, 55, 53), Rect2(-54, -99, 54, 71), Rect2(0, -100, 54, 72), Rect2(54, -97, 55, 69), Rect2(109, -83, 54, 55)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_folds")
+centered = false
+offset = Vector2(-163, -100)
+
+[node name="Seam" type="Sprite2D" parent="."]
+texture = ExtResource("3_folds_seam")
+centered = false
+offset = Vector2(-163, -100)
+
+[node name="Life" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Breaths")
+}
+autoplay = &"breath"

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/brow.svg" id="2_brow"]
+
+[node name="CinderBrow" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-110, 40, 220, 62)
+parts = Array[Rect2]([Rect2(-110, 40, 37, 45), Rect2(-73, 40, 36, 60), Rect2(-37, 40, 37, 58), Rect2(0, 40, 37, 62), Rect2(37, 40, 36, 62), Rect2(73, 40, 37, 25)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_brow")
+centered = false
+offset = Vector2(-110, 8)

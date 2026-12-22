@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/ledge.svg" id="2_ledge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/thread.svg" id="3_thread"]
+
+[sub_resource type="Animation" id="Pour"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Thread:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="Pours"]
+_data = {
+&"pour": SubResource("Pour")
+}
+
+[node name="CinderLedge" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-140, 40, 280, 152)
+parts = Array[Rect2]([Rect2(-140, 40, 47, 46), Rect2(-93, 40, 46, 74), Rect2(-47, 40, 47, 100), Rect2(0, 40, 47, 96), Rect2(47, 40, 46, 81), Rect2(93, 40, 47, 58), Rect2(16, 100, 10, 92)])
+
+[node name="Thread" type="Sprite2D" parent="."]
+texture = ExtResource("3_thread")
+centered = false
+position = Vector2(10, 100)
+hframes = 16
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_ledge")
+centered = false
+offset = Vector2(-140, 8)
+
+[node name="Life" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Pours")
+}
+autoplay = &"pour"
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-140, 40, 280, 152)
+enable_node_path = NodePath("../Life")

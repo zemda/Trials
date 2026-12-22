@@ -7,8 +7,10 @@
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/cinderdeep"
 plate_tint = Color(0.07, 0.055, 0.055, 1)
-exit_color = Color(1.000, 0.353, 0.157, 1)
+art_shade = Color(0.46, 0.4, 0.42, 1)
+exit_color = Color(0.624, 0.831, 0.918, 1)
 teleport_color = Color(0.329, 0.831, 0.894, 1)
-checkpoint_idle = Color(0.450, 0.372, 0.372, 1)
-checkpoint_lit = Color(1.000, 0.447, 0.282, 1)
+checkpoint_idle = Color(0.281, 0.374, 0.413, 1)
+checkpoint_lit = Color(0.624, 0.831, 0.918, 1)
+dust = Color(0.9, 0.76, 0.68, 1)
 block_skin = ExtResource("skin_res")

@@ -1,14 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="66" viewBox="0 0 40 66" shape-rendering="crispEdges">
-<rect x="19" y="3" width="2" height="2" fill="#ffffff"/>
-<rect x="31" y="11" width="2" height="2" fill="#ffffff"/>
-<rect x="30" y="13" width="1" height="2" fill="#ffffff"/>
-<rect x="33" y="13" width="1" height="2" fill="#ffffff"/>
-<rect x="29" y="15" width="1" height="1" fill="#ffffff"/>
-<rect x="34" y="15" width="1" height="1" fill="#ffffff"/>
-<rect x="29" y="16" width="2" height="1" fill="#ffffff"/>
-<rect x="33" y="16" width="2" height="1" fill="#ffffff"/>
-<rect x="30" y="17" width="1" height="1" fill="#ffffff"/>
-<rect x="33" y="17" width="1" height="1" fill="#ffffff"/>
-<rect x="31" y="18" width="2" height="2" fill="#ffffff"/>
-<rect x="31" y="21" width="2" height="1" fill="#ffffff"/>
+<path fill="#ffffff" d="M19 2h2v1h-2zM23 7h4v14h-4zM28 7h5v4h-5zM34 7h2v1h-2zM34 8h1v1h-1zM27 10h1v11h-1zM33 10h1v1h-1zM28 11h4v1h-4zM28 12h3v9h-3zM31 13h1v8h-1zM32 15h3v1h-3zM32 16h2v1h-2zM32 17h1v1h-1zM32 19h1v2h-1zM33 20h2v1h-2z"/>
+<path fill="#d6d6d6" d="M27 7h1v3h-1zM33 7h1v3h-1zM26 10h1v5h-1zM32 10h1v1h-1zM32 14h1v1h-1zM25 15h1v5h-1zM31 15h1v5h-1zM24 20h1v1h-1zM30 20h1v1h-1z"/>
 </svg>

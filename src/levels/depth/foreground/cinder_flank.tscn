@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/flank.svg" id="2_flank"]
+
+[node name="CinderFlank" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(0, -108.5, 162, 217)
+parts = Array[Rect2]([Rect2(0, -108.5, 110, 36), Rect2(0, -72.5, 159, 36), Rect2(0, -36.5, 162, 36), Rect2(0, -0.5, 151, 37), Rect2(0, 36.5, 145, 36), Rect2(0, 72.5, 142, 36)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_flank")
+centered = false
+offset = Vector2(-32, -108.5)
