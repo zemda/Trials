@@ -7,8 +7,8 @@ const PLAYER := preload("res://nodes/player/player.tscn")
 
 func test_foreground_never_pops_or_floats_in_any_catalog_level() -> void:
 	var viewport := get_tree().root
-	for info in LevelCatalog.levels:
-		var level := (load(info.path) as PackedScene).instantiate() as Node2D
+	for scene in LevelCatalog.scenes():
+		var level := (load(scene) as PackedScene).instantiate() as Node2D
 		DepthSpawner.spawn(level)
 		var depth := level.get_node_or_null(NodePath(DepthSpawner.DEPTH_NODE)) as DepthDressing
 		if depth == null:
@@ -17,7 +17,7 @@ func test_foreground_never_pops_or_floats_in_any_catalog_level() -> void:
 		depth.quality_override = DepthQuality.FULL
 		viewport.add_child(level)
 		await depth.dressed
-		var title := info.path.get_file().get_basename()
+		var title := scene.get_file().get_basename()
 		_check_grown_from_surfaces(title, depth)
 		_check_sweep(title, depth)
 		viewport.canvas_transform = Transform2D.IDENTITY

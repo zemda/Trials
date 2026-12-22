@@ -25,6 +25,12 @@ func mark_reached(path: String) -> void:
 	_config.save(_file)
 
 
+func mark_finished(path: String) -> void:
+	var next := LevelCatalog.next_after(path)
+	if next != "":
+		mark_reached(next)
+
+
 ## the first level is always open, the rest once reached in a run or after finishing the one before
 func is_unlocked(path: String) -> bool:
 	return path == LevelCatalog.first() or has_reached(path)

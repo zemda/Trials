@@ -8,9 +8,8 @@ static func path_for(level: String) -> String:
 	return FOLDER.path_join(SavedRun.short_name(level) + ".save")
 
 
-## null when the level has none
-static func tape_for(level: String, scene: String) -> GhostTape:
-	var saved := _read(level)
+static func tape_for(scene: String) -> GhostTape:
+	var saved := _read(LevelCatalog.level_of(scene))
 	if saved.is_empty() or not saved.scenes.has(scene):
 		return null
 	return GhostTape.new(saved.scenes[scene])

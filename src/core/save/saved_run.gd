@@ -3,7 +3,7 @@ extends RefCounted
 ## a run that can go on later, what was played so far and where it stands
 
 ## goes up with every change to what is saved, runs from before are dropped
-const VERSION := 3
+const VERSION := 4
 const FULL_RUN_PLACE := "run"
 
 var session: RunSession
@@ -27,7 +27,7 @@ static func short_name(path: String) -> String:
 
 ## the full run and every level have a place of their own
 func place() -> String:
-	return FULL_RUN_PLACE if session.mode == RunSession.Mode.FULL_RUN else short_name(session.first_level())
+	return FULL_RUN_PLACE if session.mode == RunSession.Mode.FULL_RUN else short_name(session.first_scene())
 
 
 func title() -> String:
@@ -41,10 +41,13 @@ func describe() -> String:
 	return "   ".join(facts)
 
 
-func move_to(path: String) -> void:
-	recording.restart()
-	scene = path
-	scene_hash = _hash_of(path)
+func move_to(next: String) -> void:
+	if session.has_next_act(scene):
+		recording.leave_scene()
+	else:
+		recording.restart()
+	scene = next
+	scene_hash = _hash_of(next)
 	scene_state = {}
 
 
@@ -52,8 +55,6 @@ func move_to(path: String) -> void:
 func to_save(ahead: float) -> Dictionary:
 	var saved_session := session.to_save()
 	saved_session.clock.time += ahead
-	if scene_state.is_empty():
-		saved_session.clock.level_start = session.clock.time
 	return {
 		"version": VERSION,
 		"session": saved_session,
@@ -81,7 +82,8 @@ static func from_save(value: Variant) -> SavedRun:
 func still_fits() -> bool:
 	if LevelCatalog.find(scene) == null or scene_hash != _hash_of(scene):
 		return false
-	return session.mode != RunSession.Mode.FULL_RUN or session.route == LevelCatalog.route_from(LevelCatalog.first())
+	var fresh := RunSession.full_run() if session.mode == RunSession.Mode.FULL_RUN else RunSession.single_level(scene)
+	return session.route == fresh.route
 
 
 # an exported scene lies somewhere else

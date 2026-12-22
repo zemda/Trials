@@ -1,20 +1,21 @@
 extends Node
 
 signal level_loaded
+## a level begins or the run goes on in it
 signal level_started
 signal run_completed(run_time: float)
 
-const LEVEL_MUSIC := preload("res://assets/effects_sounds/suno_level_looped.ogg")
-
+## its first scene, whatever act is being played
 var current_level := ""
 var session: RunSession
 var progress := LevelProgress.new()
 var saves := RunKeeper.new()
 
-var _best_times := BestTimes.new()
+var _results := RunResults.new()
 var _players := PlayerHost.new()
-var _music := AudioStreamPlayer.new()
+var _music := LevelMusic.new()
 var _pause_screen: CanvasLayer
+var _is_new_level := false
 
 
 func _ready() -> void:
@@ -23,8 +24,6 @@ func _ready() -> void:
 	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
 	add_child(_players)
 	add_child(saves)
-	_music.bus = &"Music"
-	_music.stream = LEVEL_MUSIC
 	add_child(_music)
 	_pause_screen = SceneManager.get_pause_screen_instance()
 	get_tree().root.add_child.call_deferred(_pause_screen)
@@ -65,7 +64,7 @@ func start_session(new_session: RunSession) -> void:
 	prepare_for_new_game()
 	session = new_session
 	saves.start(session)
-	load_level(session.first_level())
+	load_level(session.first_scene())
 
 
 func continue_run(run: SavedRun) -> void:
@@ -79,51 +78,61 @@ func prepare_for_new_game() -> void:
 	session = null
 	current_level = ""
 	_players.place(PlayerHost.OFFSTAGE, false)
-	if not _music.playing:
-		_music.play()
 
 
-func load_level(level_path: String) -> void:
-	_change_scene(level_path)
+func load_level(scene: String) -> void:
+	_music.play_for(scene)
+	_change_scene(scene)
 
 
 ## a level that shows up without load_level was started on its own, F6 in the editor
-func enter_level(path: String) -> void:
+func enter_level(scene: String) -> void:
 	if not is_loading():
 		prepare_for_new_game()
 		enable_player_input()
+		_music.play_for(scene)
 	if session == null:
-		session = RunSession.editor_run(path)
-	current_level = path
+		session = RunSession.editor_run(scene)
+	var level := LevelCatalog.level_of(scene)
+	_is_new_level = level != current_level
+	current_level = level
 	if session.unlocks_levels():
-		progress.mark_reached(path)
+		progress.mark_reached(level)
+	if session.has_next_act(scene):
+		# once the level has its player, godot locks up for good when two threads load the same new scripts
+		SceneChanger.load_ahead.call_deferred(session.next_scene(scene))
 
 
-func finish_level() -> void:
-	if session.unlocks_levels():
-		var unlocked := LevelCatalog.next_after(current_level)
-		if unlocked != "":
-			progress.mark_reached(unlocked)
-	var next := session.next_level_after(current_level)
+func finish_scene(scene: String) -> void:
+	var next := session.next_scene(scene)
+	if session.has_next_act(scene):
+		session.carried = get_player().abilities.granted_flags()
+	else:
+		_finish_level()
 	if next != "":
 		saves.advance(next)
 		load_level(next)
 		return
 	saves.finish()
 	if session.has_run_time():
-		complete_game()
+		_complete_game()
 	else:
 		go_to_main_menu()
 
 
-func complete_game() -> void:
-	if session.ranks_run_time():
-		var run_time := get_current_run_time()
-		var is_new_best := _best_times.offer_run(run_time)
-		if is_new_best:
-			run_completed.emit(run_time)
-		GameAnalytics.track_game_completed(run_time, is_new_best)
-		LeaderboardManager.submit_game_time.call_deferred(run_time)
+func _finish_level() -> void:
+	var time := get_level_time()
+	session.finish_level(current_level, get_best_time_for_level(current_level), get_best_run_time())
+	if session.is_ranked():
+		_results.add_level(current_level, time)
+		saves.keep_ghost(current_level, time)
+	if session.unlocks_levels():
+		progress.mark_finished(current_level)
+
+
+func _complete_game() -> void:
+	if session.ranks_run_time() and _results.add_run(session.clock.time):
+		run_completed.emit(session.clock.time)
 	_change_scene(SceneManager.EndScreenPath)
 
 
@@ -166,14 +175,13 @@ func _on_scene_loaded() -> void:
 		if get_tree().current_scene.scene_file_path == SceneManager.StartScreenPath:
 			delete_player()
 		return
-	if not saves.is_resuming():
-		session.clock.start_level()
 	var level := get_tree().current_scene as LevelManager
 	saves.enter(level)
 	if not level.is_respawning():
 		enable_player_input()
 	level_loaded.emit()
-	level_started.emit()
+	if _is_new_level:
+		level_started.emit()
 
 
 func _on_scene_load_failed(path: String) -> void:
@@ -198,40 +206,28 @@ func get_current_run_time() -> float:
 	return session.clock.time if session != null else 0.0
 
 
-func save_level_time() -> bool:
-	var level_time := get_level_time()
-	if not _best_times.offer_level(current_level, level_time):
-		return false
-	GameAnalytics.track_level_time(current_level, level_time, true)
-	LeaderboardManager.submit_level_time.call_deferred(current_level, level_time)
-	var total := total_time()
-	if total.is_complete():
-		LeaderboardManager.submit_total_time.call_deferred(total.time)
-	return true
-
-
 func get_best_time_for_level(level: String) -> float:
-	return _best_times.level(level)
+	return _results.best.level(level)
 
 
 func get_best_run_time() -> float:
-	return _best_times.run()
+	return _results.best.run()
 
 
 func total_time() -> TotalTime:
-	return TotalTime.of_bests(get_best_time_for_level)
+	return _results.total()
 
 
 func get_all_level_times() -> Dictionary[String, float]:
-	return _best_times.level_times()
+	return _results.best.level_times()
 
 
 func load_times() -> void:
-	_best_times.reload()
+	_results.best.reload()
 
 
 func reset_best_times() -> void:
-	_best_times.forget()
+	_results.best.forget()
 
 
 func pause_game() -> void:

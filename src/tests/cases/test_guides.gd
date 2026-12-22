@@ -52,13 +52,13 @@ func _check_fits(guide: Guide, route: LevelRoute, layout: LevelLayout) -> void:
 
 
 func test_every_routed_level_has_a_guide_that_fits_it() -> void:
-	for level in LevelCatalog.levels:
-		var route := LevelRoute.for_level(level.path)
+	for scene in LevelCatalog.scenes():
+		var route := LevelRoute.for_level(scene)
 		if route == null:
 			continue
-		var guide := Guide.load_for(level.path)
-		if check(guide != null, "%s has a route but no guide, run tests/tools/record_guides.tscn" % level.title):
-			_check_fits(guide, route, LevelLayout.read(level.path))
+		var guide := Guide.load_for(scene)
+		if check(guide != null, "%s has a route but no guide, run tests/tools/record_guides.tscn" % scene.get_file()):
+			_check_fits(guide, route, LevelLayout.read(scene))
 		route.free()
 
 
@@ -112,9 +112,9 @@ func test_wind_keeps_moving_while_the_guide_plays() -> void:
 
 func test_a_level_without_a_guide_hides_the_entry() -> void:
 	var unguided := ""
-	for level in LevelCatalog.levels:
-		if Guide.load_for(level.path) == null:
-			unguided = level.path
+	for scene in LevelCatalog.scenes():
+		if Guide.load_for(scene) == null:
+			unguided = scene
 			break
 	if unguided == "":
 		return

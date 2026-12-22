@@ -20,7 +20,7 @@ var _time_before_tick: float = 0.0
 
 
 static func show_best_in(level: Node, player: Player) -> void:
-	var tape := SavedGhost.tape_for(level.scene_file_path, level.scene_file_path) if GameOptions.ghost_enabled() else null
+	var tape := SavedGhost.tape_for(level.scene_file_path) if GameOptions.ghost_enabled() else null
 	if tape == null:
 		return
 	var ghost := GhostPlayback.new()

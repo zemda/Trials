@@ -9,8 +9,8 @@ static var _read: Array[LevelLayout] = []
 
 func _layouts() -> Array[LevelLayout]:
 	if _read.is_empty():
-		for level in LevelCatalog.levels:
-			_read.append(LevelLayout.read(level.path))
+		for scene in LevelCatalog.scenes():
+			_read.append(LevelLayout.read(scene))
 	return _read
 
 

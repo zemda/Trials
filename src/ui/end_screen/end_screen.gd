@@ -37,7 +37,7 @@ func _ready() -> void:
 func _subtitle_text() -> String:
 	match _session.mode:
 		RunSession.Mode.SINGLE_LEVEL:
-			var level := LevelCatalog.find(_session.first_level())
+			var level := LevelCatalog.find(_session.first_scene())
 			return (level.title if level != null else "the level") + " is behind you"
 		RunSession.Mode.EDITOR:
 			return "you made it out, the short way"

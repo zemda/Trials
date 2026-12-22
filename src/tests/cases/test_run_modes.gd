@@ -57,13 +57,14 @@ func test_new_game_is_one_ranked_run_through_the_catalog_to_the_end_screen() -> 
 	await physics_frames(2)
 	check(not _unranked_tag().visible, "a ranked run shows the unranked tag")
 	var expected: Array[String] = []
-	for level in LevelCatalog.levels:
-		if not check(get_tree().current_scene.scene_file_path == level.path,
-				"the run is in %s, not %s" % [get_tree().current_scene.scene_file_path, level.path]):
+	for scene in LevelCatalog.scenes():
+		if not check(get_tree().current_scene.scene_file_path == scene,
+				"the run is in %s, not %s" % [get_tree().current_scene.scene_file_path, scene]):
 			await _stop_listening()
 			return
-		expected.append(level.board)
 		await _walk_into_exit()
+	for level in LevelCatalog.levels:
+		expected.append(level.board)
 	expected.append(LeaderboardManager.TOTAL_LEADERBOARD)
 	expected.append(LeaderboardManager.GAME_COMPLETION_LEADERBOARD)
 	await _stop_listening()

@@ -52,7 +52,7 @@ func _ready() -> void:
 
 	_player = GameManager.get_player()
 	_player.player_death.connect(_on_player_death)
-	_player.abilities.set_all(abilities)
+	_player.abilities.set_all(abilities | GameManager.session.carried)
 
 	_pathfinder_manager = get_node_or_null("Pathfinder") as PathfinderManager
 	if _pathfinder_manager:
@@ -245,15 +245,10 @@ func complete() -> void:
 	if _is_completed:
 		return
 	_is_completed = true
-	var level_time := GameManager.get_level_time()
-	GameManager.session.record.add_level(scene_file_path, level_time, GameManager.get_best_time_for_level(scene_file_path))
-	GameManager.session.record.set_run_time(GameManager.get_current_run_time(), GameManager.get_best_run_time())
 	if GameManager.session.is_ranked():
-		GameManager.save_level_time()
-		GameManager.saves.keep_ghost(scene_file_path, level_time)
-		GameAnalytics.track_level_completed(level_name, level_time)
+		GameAnalytics.track_level_completed(level_name, GameManager.get_level_time())
 	GameManager.remove_player_from_level()
-	GameManager.finish_level()
+	GameManager.finish_scene(scene_file_path)
 
 
 func _apply_camera_limits() -> void:

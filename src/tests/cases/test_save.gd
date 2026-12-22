@@ -43,7 +43,7 @@ func test_a_continued_run_is_the_same_as_after_the_restart_key() -> void:
 		await physics_frames(60)
 		var now := GameManager.get_level_time()
 		saves.keep_ghost(LEVEL, now)
-		var tape := SavedGhost.tape_for(LEVEL, LEVEL)
+		var tape := SavedGhost.tape_for(LEVEL)
 		check(tape != null and tape.part_at(left_at - 0.5) != null and tape.part_at(now - 0.5) != null, "the recording does not go on")
 		run.scene_hash = ""
 		check(not run.still_fits(), "a run is offered in a level that changed")

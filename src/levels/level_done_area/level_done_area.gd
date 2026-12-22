@@ -29,7 +29,7 @@ func _color() -> Color:
 	if kit != null:
 		return kit.exit_color
 	var level := get_tree().current_scene
-	return final_color if level != null and LevelCatalog.next_after(level.scene_file_path) == "" else normal_color
+	return final_color if level != null and LevelCatalog.route_from(level.scene_file_path).size() == 1 else normal_color
 
 
 func _on_body_entered(body: Node2D) -> void:

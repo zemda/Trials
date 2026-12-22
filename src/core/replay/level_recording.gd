@@ -25,7 +25,7 @@ func load_save(saved: Dictionary) -> void:
 
 
 func restart() -> void:
-	_stop()
+	stop()
 	_packing.finish()
 	_id = randi()
 	_parts.clear()
@@ -51,14 +51,20 @@ func flush() -> PackedStringArray:
 	return _newest.duplicate()
 
 
-## the player leaves here
-func close() -> void:
-	flush()
-	_stop()
+func leave_scene() -> void:
+	if is_instance_valid(_recorder):
+		_recorder.close_part()
+	stop()
+
+
+func stop() -> void:
+	if is_instance_valid(_recorder):
+		_recorder.queue_free()
+	_recorder = null
 
 
 func finish() -> Dictionary[String, Array]:
-	close()
+	flush()
 	var scenes: Dictionary[String, Array] = {}
 	for scene in _parts:
 		scenes[scene] = []
@@ -77,12 +83,6 @@ func remove_leftovers() -> void:
 	for file in DirAccess.get_files_at(folder):
 		if file.get_extension() == PART and not counted.has(folder.path_join(file)):
 			DirAccess.remove_absolute(folder.path_join(file))
-
-
-func _stop() -> void:
-	if is_instance_valid(_recorder):
-		_recorder.queue_free()
-	_recorder = null
 
 
 func _pack(part: RecordingPart, scene: String) -> void:

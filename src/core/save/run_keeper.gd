@@ -68,7 +68,7 @@ func start(session: RunSession) -> void:
 	if not enabled or session.mode == RunSession.Mode.EDITOR:
 		return
 	var run := SavedRun.new(session)
-	run.move_to(session.first_level())
+	run.move_to(session.first_scene())
 	_hold(run)
 	_write_state(0.0)
 	run.recording.remove_leftovers()
@@ -80,7 +80,7 @@ func resume(run: SavedRun) -> void:
 
 
 ## whether the scene that was loaded goes on from where it was left
-func is_resuming() -> bool:
+func _is_resuming() -> bool:
 	return _run != null and _level == null and not _run.scene_state.is_empty()
 
 
@@ -89,7 +89,7 @@ func enter(level: LevelManager) -> void:
 		return
 	if _run.session.is_ranked():
 		_run.recording.follow(level, GameManager.get_player(), GameOptions.ghost_enabled())
-	if is_resuming():
+	if _is_resuming():
 		level.load_state(_run.scene_state)
 	_level = level
 	_level.progressed.connect(_keep_state)
@@ -130,9 +130,10 @@ func advance(next_scene: String) -> void:
 
 ## the last write, a level may still tick while the menu loads
 func leave() -> void:
-	if _level != null:
-		_run.recording.close()
-	keep()
+	if _run == null:
+		return
+	_run.recording.flush()
+	_write_state(_level.setback() if _level != null else 0.0)
 	_let_go()
 
 
@@ -150,6 +151,7 @@ func _hold(run: SavedRun) -> void:
 
 func _let_go() -> void:
 	if _run != null:
+		_run.recording.stop()
 		_run.session.record.death_added.disconnect(_keep_state)
 	_run = null
 	_level = null

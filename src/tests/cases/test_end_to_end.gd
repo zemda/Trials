@@ -14,10 +14,10 @@ func _tap(action: StringName) -> void:
 		await get_tree().process_frame
 
 
-func _first_routed_from(index: int) -> String:
-	for level in LevelCatalog.levels.slice(index):
-		if ResourceLoader.exists(LevelRoute.path_for(level.path)):
-			return level.path
+func _first_routed_after(scene: String) -> String:
+	for next in LevelCatalog.route_from(scene).slice(1):
+		if ResourceLoader.exists(LevelRoute.path_for(next)):
+			return next
 	return ""
 
 
@@ -44,7 +44,8 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 	var scene := get_tree().current_scene
 	while not scene is EndScreen:
 		var path := scene.scene_file_path
-		var title := LevelCatalog.find(path).title
+		var level := LevelCatalog.find(path)
+		var title := path.get_file().get_basename()
 		var route := LevelRoute.for_level(path)
 		var cleared := false
 		if route == null:
@@ -57,19 +58,21 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 			route.forget_ghost()
 			route.queue_free()
 			check(cleared, "%s is cleared: %s" % [title, route.failure])
-			check(not cleared or GameManager.get_best_time_for_level(path) > 0.0, "%s time was recorded" % title)
+			var done := cleared and path == level.scenes()[-1]
+			check(not done or GameManager.get_best_time_for_level(level.path) > 0.0, "%s time was recorded" % level.title)
 			check(GameManager.session.is_ranked(), "the run is still ranked after %s" % title)
 		if cleared:
 			played += 1
 			scene = get_tree().current_scene
 			await physics_frames(30)
 			continue
-		var next := _first_routed_from(LevelCatalog.index_of(path) + 1)
+		var next := _first_routed_after(path)
 		if next == "":
 			check(false, "the run reaches the end screen, stuck in %s" % title)
 			break
-		for level in LevelCatalog.levels.slice(LevelCatalog.index_of(path) + 1, LevelCatalog.index_of(next)):
-			skipped.append(level.title)
+		var ahead := LevelCatalog.route_from(path)
+		for i in range(1, ahead.find(next)):
+			skipped.append(ahead[i].get_file().get_basename())
 		push_warning("END TO END: jumping from %s to %s" % [title, next])
 		scene = await load_level(next)
 	if not skipped.is_empty():

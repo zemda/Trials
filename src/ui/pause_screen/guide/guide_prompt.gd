@@ -10,10 +10,10 @@ var _deaths := 0
 
 func _ready() -> void:
 	modulate.a = 0.0
-	GameManager.level_started.connect(_on_level_started)
+	GameManager.level_loaded.connect(_on_level_loaded)
 
 
-func _on_level_started() -> void:
+func _on_level_loaded() -> void:
 	_origin = Vector2.INF
 	_deaths = 0
 	var player := GameManager.get_player()

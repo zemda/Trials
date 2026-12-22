@@ -4,9 +4,7 @@ const TESTING_LEVEL := "res://levels/testing_level/test_lvl.tscn"
 
 
 func test_levels_load_and_run() -> void:
-	var paths: Array = LevelCatalog.levels.map(func(level: LevelInfo) -> String: return level.path)
-	paths.append(TESTING_LEVEL)
-	for path: String in paths:
+	for path in LevelCatalog.scenes() + PackedStringArray([TESTING_LEVEL]):
 		var level := await load_level(path)
 		if not check(level != null and level.scene_file_path == path, "level did not become the current scene: " + path):
 			continue

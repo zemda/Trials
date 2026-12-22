@@ -2,7 +2,7 @@ class_name StorableRecord
 extends RefCounted
 ## a storable that walks off the spot it was placed on can define respawn_position() -> Vector2
 
-var _scene_path: String
+var _scene: PackedScene
 var _parent_path: NodePath
 var _name: StringName
 var _transform: Transform2D
@@ -11,7 +11,7 @@ var _values: Dictionary
 
 static func capture(node: Node2D) -> StorableRecord:
 	var record := StorableRecord.new()
-	record._scene_path = node.scene_file_path
+	record._scene = load(node.scene_file_path)
 	record._parent_path = node.get_parent().get_path()
 	record._name = node.name
 	record._transform = node.transform
@@ -21,10 +21,9 @@ static func capture(node: Node2D) -> StorableRecord:
 
 
 func rebuild(level: Node) -> Node2D:
-	var scene := load(_scene_path) as PackedScene
-	if scene == null:
+	if _scene == null:
 		return null
-	var instance := scene.instantiate() as Node2D
+	var instance := _scene.instantiate() as Node2D
 	instance.name = _name
 	instance.transform = _transform
 	for property: StringName in _values:

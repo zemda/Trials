@@ -17,9 +17,9 @@ var _ticks_per_sample := roundi(Engine.physics_ticks_per_second / GhostRecorder.
 func _ready() -> void:
 	var only := OS.get_cmdline_user_args()
 	var failed := 0
-	for level in LevelCatalog.levels:
-		var route := LevelRoute.for_level(level.path)
-		if route == null or (not only.is_empty() and not level.path.get_file().get_basename() in only):
+	for scene in LevelCatalog.scenes():
+		var route := LevelRoute.for_level(scene)
+		if route == null or (not only.is_empty() and not scene.get_file().get_basename() in only):
 			continue
 		route.session = _session
 		add_child(route)
@@ -28,7 +28,7 @@ func _ready() -> void:
 		if guide == null:
 			failed += 1
 			continue
-		var path := Guide.path_for(level.path)
+		var path := Guide.path_for(scene)
 		ResourceSaver.save(guide, path, ResourceSaver.FLAG_COMPRESS)
 		print("GUIDE %s: %d legs" % [path, guide.legs.size()])
 	_session.free()

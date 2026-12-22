@@ -6,10 +6,16 @@ signal scene_load_failed(path: String)
 var _loading_path := ""
 # not a task of the worker pool, godot 4.8 locks up for good when one compiles a script that preloads a scene
 var _loader := Thread.new()
+var _loader_path := ""
 
 
 func is_changing_scene() -> bool:
 	return _loading_path != ""
+
+
+func load_ahead(path: String) -> void:
+	if _loader.start(ResourceLoader.load.bind(path)) == OK:
+		_loader_path = path
 
 
 func goto_scene(path: String) -> void:
@@ -17,9 +23,7 @@ func goto_scene(path: String) -> void:
 		push_warning("SceneChanger: %s asked for while %s loads" % [path, _loading_path])
 		return
 	_loading_path = path
-	var level := LevelCatalog.find(path)
-	LoadingScreen.show_loading_screen(true, level.title if level != null else "")
-	var scene := await _load(path)
+	var scene := await _take_loaded() if path == _loader_path else await _load(path)
 	var next: Node = scene.instantiate() if scene != null else null
 	if next == null:
 		_finish()
@@ -41,14 +45,25 @@ func _finish() -> void:
 
 
 func _load(path: String) -> PackedScene:
+	var level := LevelCatalog.find(path)
+	LoadingScreen.show_loading_screen(true, level.title if level != null else "")
+	if _loader.is_started():
+		await _take_loaded()
+	load_ahead(path)
 	# a browser may refuse the thread
-	if _loader.start(ResourceLoader.load.bind(path)) != OK:
+	if not _loader.is_started():
 		return load(path) as PackedScene
-	var needs := ResourceLoader.get_dependencies(path)
+	return await _take_loaded()
+
+
+func _take_loaded() -> PackedScene:
+	LoadingScreen.show_loading_screen(false)
+	var needs := ResourceLoader.get_dependencies(_loader_path)
 	await get_tree().process_frame
 	while _loader.is_alive():
 		LoadingScreen.update_progress(_progress(needs))
 		await get_tree().process_frame
+	_loader_path = ""
 	return _loader.wait_to_finish() as PackedScene
 
 
