@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="2_tiles"]
+
+[node name="MotionStage" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_level")
+camera_limit_left = -4000.0
+camera_limit_right = 4000.0
+camera_limit_top = -4000.0
+camera_limit_bottom = 4000.0
+level_name = "Motion Stage"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 4000.0
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(200, 311)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("2_tiles")]

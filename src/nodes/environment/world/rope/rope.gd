@@ -148,6 +148,10 @@ func held_length() -> float:
 	return _swing.held_length
 
 
+func held_link() -> int:
+	return clampi(floori(_swing.held_length / segment_spacing), 0, segment_count)
+
+
 func min_held_length() -> float:
 	return settings.top_grip_link * segment_spacing
 
@@ -189,8 +193,17 @@ func bend_points() -> PackedVector2Array:
 	return _swing.bends.points()
 
 
+## the corner the held part hangs from, INF when it hangs free
+func corner_above() -> Vector2:
+	return _swing.bends.pivot(Vector2.INF)
+
+
 func point_positions() -> PackedVector2Array:
 	return _solver.points.duplicate()
+
+
+func point_at(link: int) -> Vector2:
+	return _solver.points[link]
 
 
 func max_link_error(free_only := false) -> float:

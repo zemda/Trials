@@ -3,14 +3,15 @@ extends Node2D
 ## Draws the player as a procedural figure over the unchanged physics body. Each tick it reads the body after it moved,
 ## lets the active mode and the gestures say what they want, steps the springs and limbs and hands the pose to the view.
 
-
 ## after the player, its states and its hook have all moved it this tick
 const AFTER_PLAYER := 100
 const DEFAULT_CORPSE_LIFE := 0.6
-## how long the figure stays side-on after it stops going sideways, so a swing does not flip it at each end
-const TURN_HOLD := 0.25
+## further than anything moves in a tick (px)
+const TELEPORT := 60.0
 
-@export var legs: LegStyle
+@export var spine: SpineSettings
+@export var gait: GaitSettings
+@export var habits: HabitSettings
 @export var arm_swing: ArmSwing
 @export var player_sprite: AnimatedSprite2D
 
@@ -21,11 +22,12 @@ var sense: PlayerSense
 var probe: TerrainProbe
 
 var _player: Player
-var _throw := ThrowGesture.new()
-var _hold_line := HoldLineGesture.new()
-var _turn_left := 0.0
+var _mode: RigMode
 
 @onready var _modes: FSM = $Modes
+@onready var _throw: ThrowGesture = $Gestures/throw
+@onready var _hold_line: HoldLineGesture = $Gestures/hold_line
+@onready var _ward: WardGesture = $Gestures/ward
 @onready var view: Node2D = $View
 
 
@@ -35,7 +37,7 @@ func _ready() -> void:
 		_switch_off()
 		return
 	probe = TerrainProbe.new(get_world_2d())
-	body = RigBody.new(legs, probe)
+	body = RigBody.new(spine, gait, habits, probe)
 	if _player != null:
 		process_physics_priority = AFTER_PLAYER
 		sense = PlayerSense.new(_player)
@@ -53,8 +55,13 @@ func _switch_off() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION and _player != null and is_physics_processing():
+	if what != NOTIFICATION_RESET_PHYSICS_INTERPOLATION or _player == null or not is_physics_processing():
+		return
+	var by := _player.global_position - body.root
+	if input.dead or by.length() > TELEPORT:
 		_restart()
+	else:
+		view.carry(by)
 
 
 func _physics_process(delta: float) -> void:
@@ -63,14 +70,19 @@ func _physics_process(delta: float) -> void:
 
 
 func step(delta: float) -> void:
+	if input.position.distance_to(body.root) > TELEPORT:
+		body.reset(input.position, body.facing)
+		view.restart()
+	var carried := body.carry(input.position)
 	intent.clear(body.facing, input.aim)
-	_modes.step(delta)
-	_turn_left = TURN_HOLD if intent.turned else _turn_left - delta
-	intent.turned = _turn_left > 0.0
-	_throw.apply(intent, input, body)
-	_hold_line.apply(intent, input, body)
-	body.step(intent, input, delta)
-	view.capture(body.pose)
+	_step_mode(delta)
+	if input.hook != MotionInput.Hook.NONE or _throw.active:
+		_throw.apply(intent, input, body)
+		_hold_line.apply(intent, input, body)
+	if input.warding:
+		_ward.apply(intent, input, body)
+	body.step(intent, input, carried, delta)
+	body.pose = view.capture(body.pose)
 	if view.debug:
 		view.marks = _marks()
 
@@ -92,6 +104,15 @@ func attach_view_to(group: CanvasGroup) -> void:
 	if view.get_parent() != group:
 		view.reparent(group, false)
 	view.transform = Transform2D.IDENTITY
+
+
+func _step_mode(delta: float) -> void:
+	var wanted := wanted_mode()
+	if _mode == null or _mode.state_name != wanted:
+		_modes.change_state_to(_modes.states[wanted])
+		_mode = _modes.current_state as RigMode
+	intent.turn = 1.0 if absf(input.velocity.x) > RigMode.DRIFT else 0.5
+	_mode.pose(intent, input, body, delta)
 
 
 ## The mode the body asks for, first match wins. A new ability adds its line and its mode.
@@ -118,7 +139,7 @@ func spawn_limp_body() -> void:
 		return
 	var limp := LimpBody.new()
 	var level := get_tree().current_scene as LevelManager
-	limp.start(body.pose, input.death_push, level.respawn_delay if level else DEFAULT_CORPSE_LIFE)
+	limp.start(view.current_pose(), input.death_push, level.respawn_delay if level else DEFAULT_CORPSE_LIFE)
 	get_tree().current_scene.add_child(limp)
 
 
@@ -132,8 +153,8 @@ func _marks() -> Dictionary:
 	var steps := PackedVector2Array()
 	var contacts := PackedVector2Array()
 	for foot in body.legs.stepper.feet:
-		if foot.swinging:
-			steps.append(foot.target.point)
-		elif foot.planted:
+		if foot.swings:
+			steps.append(foot.goal.point)
+		elif foot.stands:
 			contacts.append(foot.position)
 	return {"hands": intent.hands.duplicate(), "steps": steps, "contacts": contacts}

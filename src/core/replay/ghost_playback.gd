@@ -131,7 +131,9 @@ func _move_rig(part: RecordingPart, step: float, fresh: bool) -> void:
 	var flip := player.is_flipped_at(int(at))
 	if fresh:
 		_rig.reset_pose(place, -1.0 if flip else 1.0)
-	RigStateCodec.apply(_rig.input, player.figure_at(int(at)), place, flip, step, fresh, _rig_last_pos, _rig_last_vel)
+	var figure := player.figure_at(int(at))
+	RigStateCodec.apply(_rig.input, figure, place, flip, step, fresh, _rig_last_pos, _rig_last_vel)
+	FigureState.apply(_rig.input, figure, place)
 	if fresh:
 		_rig.input.velocity = player.step_from(int(at)) / part.interval
 	_rig_last_pos = place

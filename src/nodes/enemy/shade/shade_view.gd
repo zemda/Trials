@@ -34,6 +34,7 @@ func group() -> Node2D:
 
 
 func show_pose(pos: Vector2, flip: bool, packed: int, source: AnimatedSprite2D) -> void:
+	var fresh := not _shown
 	_shown = true
 	if _rig == null:
 		_sprite.texture = source.sprite_frames.get_frame_texture(source.animation, source.frame)
@@ -42,7 +43,6 @@ func show_pose(pos: Vector2, flip: bool, packed: int, source: AnimatedSprite2D) 
 		_sprite.visible = true
 		return
 	var dt := 1.0 / float(Engine.physics_ticks_per_second)
-	var fresh := not _shown
 	if fresh:
 		_rig.reset_pose(pos, -1.0 if flip else 1.0)
 	RigStateCodec.apply(_rig.input, packed, pos, flip, dt, fresh, _last_pos, _last_vel)

@@ -1,5 +1,5 @@
 extends RigMode
-## Dead: a limp copy takes over where the body fell and the live figure hides until the respawn.
+## a limp copy takes over where he fell, the live figure hides until the respawn
 
 
 func _enter() -> void:

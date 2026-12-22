@@ -1,14 +1,14 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/player/rig/player_rig.gd" id="1_rig"]
-[ext_resource type="Resource" path="res://nodes/player/rig/legs/cycle.tres" id="2_legs"]
-[ext_resource type="Resource" path="res://nodes/player/rig/arms/swing.tres" id="17_arms"]
+[ext_resource type="Script" path="res://nodes/player/rig/spine/spine_settings.gd" id="2_spine"]
+[ext_resource type="Script" path="res://nodes/player/rig/gait/gait_settings.gd" id="19_gait"]
+[ext_resource type="Script" path="res://nodes/player/rig/limbs/arm_swing.gd" id="17_arms"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_ground.gd" id="4_ground"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_air.gd" id="5_air"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_wall.gd" id="6_wall"]
-[ext_resource type="Script" path="res://nodes/player/rig/modes/state_rope.gd" id="7_rope"]
-[ext_resource type="Script" path="res://nodes/player/rig/modes/state_hang.gd" id="8_hang"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/line_mode.gd" id="7_line"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_dead.gd" id="9_dead"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_dash.gd" id="12_dash"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_glide.gd" id="13_glide"]
@@ -17,16 +17,33 @@
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_slam_land.gd" id="16_slam_land"]
 [ext_resource type="Script" path="res://nodes/player/rig/rig_view.gd" id="10_view"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_fly.gd" id="18_fly"]
+[ext_resource type="Script" path="res://nodes/player/rig/spine/habit_settings.gd" id="20_habits"]
+[ext_resource type="Script" path="res://nodes/player/rig/gestures/throw_gesture.gd" id="21_throw"]
+[ext_resource type="Script" path="res://nodes/player/rig/gestures/hold_line_gesture.gd" id="22_hold_line"]
+[ext_resource type="Script" path="res://nodes/player/rig/gestures/ward_gesture.gd" id="23_ward"]
+
+[sub_resource type="Resource" id="Resource_spine"]
+script = ExtResource("2_spine")
+
+[sub_resource type="Resource" id="Resource_gait"]
+script = ExtResource("19_gait")
+
+[sub_resource type="Resource" id="Resource_habits"]
+script = ExtResource("20_habits")
+
+[sub_resource type="Resource" id="Resource_arms"]
+script = ExtResource("17_arms")
 
 [node name="PlayerRig" type="Node2D"]
 script = ExtResource("1_rig")
-legs = ExtResource("2_legs")
-arm_swing = ExtResource("17_arms")
+spine = SubResource("Resource_spine")
+gait = SubResource("Resource_gait")
+habits = SubResource("Resource_habits")
+arm_swing = SubResource("Resource_arms")
 
 [node name="Modes" type="Node" parent="."]
 script = ExtResource("3_fsm")
 steps_itself = false
-transition_first = true
 default_state_path = NodePath("state_ground")
 
 [node name="state_ground" type="Node" parent="Modes"]
@@ -39,10 +56,10 @@ script = ExtResource("5_air")
 script = ExtResource("6_wall")
 
 [node name="state_rope" type="Node" parent="Modes"]
-script = ExtResource("7_rope")
+script = ExtResource("7_line")
 
 [node name="state_hang" type="Node" parent="Modes"]
-script = ExtResource("8_hang")
+script = ExtResource("7_line")
 
 [node name="state_dead" type="Node" parent="Modes"]
 script = ExtResource("9_dead")
@@ -64,6 +81,17 @@ script = ExtResource("16_slam_land")
 
 [node name="state_fly" type="Node" parent="Modes"]
 script = ExtResource("18_fly")
+
+[node name="Gestures" type="Node" parent="."]
+
+[node name="throw" type="Node" parent="Gestures"]
+script = ExtResource("21_throw")
+
+[node name="hold_line" type="Node" parent="Gestures"]
+script = ExtResource("22_hold_line")
+
+[node name="ward" type="Node" parent="Gestures"]
+script = ExtResource("23_ward")
 
 [node name="View" type="Node2D" parent="."]
 z_index = 1

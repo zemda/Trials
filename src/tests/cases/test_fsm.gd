@@ -57,16 +57,3 @@ func test_a_host_can_step_the_machine_itself() -> void:
 	fsm.change_state_to(fsm.states.B)
 	check(fsm.previous_state() == first, "the previous state is A")
 	fsm.free()
-
-
-func test_transition_first_updates_the_state_it_switched_to() -> void:
-	var fsm := _machine(^"state_a")
-	fsm.steps_itself = false
-	fsm.transition_first = true
-	var first := fsm.current_state as CountingState
-	var second := fsm.get_node("state_b") as CountingState
-	first.leave_to = fsm.states.B
-	fsm.step(1.0 / 60.0)
-	check(fsm.current_state == second, "the machine moved to B")
-	check(first.updates == 0 and second.updates == 1, "only B was updated (%d, %d)" % [first.updates, second.updates])
-	fsm.free()

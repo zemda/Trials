@@ -1,9 +1,0 @@
-[gd_resource type="Resource" load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://nodes/player/rig/gait/arm_swing.gd" id="1_swing"]
-
-[resource]
-script = ExtResource("1_swing")
-walk = Array[PackedVector2Array]([PackedVector2Array(0, 1, -1, 2), PackedVector2Array(0, 1, 0, 2), PackedVector2Array(1, 1, 1, 2)])
-run = Array[PackedVector2Array]([PackedVector2Array(-1, 1, -2, 1), PackedVector2Array(0, 1, -1, 2), PackedVector2Array(0, 1, 0, 2), PackedVector2Array(1, 1, 1, 2), PackedVector2Array(1, 1, 2, 1)])
-still = PackedVector2Array(0, 0, 0, 1)

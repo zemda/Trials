@@ -73,8 +73,10 @@ func _step_rig(tick: int, pos: Vector2, flip: bool) -> void:
 	var fresh := not _shown
 	if fresh:
 		_rig.reset_pose(pos, -1.0 if flip else 1.0)
-	RigStateCodec.apply(_rig.input, _trail.tape.rig_state_at(tick), pos, flip, dt, fresh, _last_pos, _last_vel,
+	var figure := _trail.tape.rig_state_at(tick)
+	RigStateCodec.apply(_rig.input, figure, pos, flip, dt, fresh, _last_pos, _last_vel,
 			_trail.tape.line_at(tick))
+	FigureState.apply(_rig.input, figure, pos)
 	_last_pos = pos
 	_last_vel = _rig.input.velocity
 	_rig.step(dt)

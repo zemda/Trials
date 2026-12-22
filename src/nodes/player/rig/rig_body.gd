@@ -1,164 +1,188 @@
 class_name RigBody
 extends RefCounted
-## The figure as springs and limbs on its own pixel grid. Rest places are cells of the old idle frame, so standing
-## still it is that frame. Stepped once per physics tick from the mode's intent, it writes the pose to draw.
-
+## all rest places are those of the old idle frame, so standing still he looks just like it
 
 const PIXEL := RigPose.PIXEL
-## From the body's origin down to the floor it stands on.
 const FLOOR := Vector2(0.0, 3.0)
-const HEAD_CELL := Vector2(-6, -16)
-const TORSO_CELL := Vector2(-5, -8)
-const SHOULDER_CELLS: Array[Vector2] = [Vector2(4, -6), Vector2(-5, -6)]
-const HIP_CELLS: Array[Vector2] = [Vector2(1, -3), Vector2(-2, -3)]
-const HAND_REST := Vector2(0.0, 3.0 * PIXEL)
-## How far a free hand swings from its shoulder.
-const ARM_SWING_REACH := 8.0
-const MAX_DROP := 2.2 * PIXEL
-const MAX_RISE := PIXEL
-const HEAD_LAG := 0.001
-const HEAD_LAG_MAX := PIXEL
+## limb roots on the right, from the chest and from the hips
+const SHOULDER := Vector2(6.0, 2.0) * RigPose.CELL
+const HIP := Vector2(3.5, -3.0) * RigPose.CELL
+const GRAVITY := 980.0
 const GROUND_SEARCH := 64.0
+const GROUND_SEARCH_FROM := Vector2(0.0, -9.0) * RigPose.CELL
 const SLOPE_FLAT := 0.999
-## half the player's width, how far out the corner it rests on a slope with is
+## half the hitbox, a corner of it rests on a slope
 const HALF_WIDTH := 7.0
-const BLINK_EVERY := 211
-const BLINK_TICKS := 6
+## from standing to a run or back (1/s)
+const RUN_RATE := 10.0
 
-var style: LegStyle
+var spine: RigSpine
 var legs: LegPair
-var arms: ArmPair
+var arms := ArmPair.new()
+var habits: RigHabits
+var room: RigRoom
 var pose := RigPose.new()
 var facing := 1.0
-## Distance from the hips down to the ground, INF when there is none in reach.
+var root := Vector2.ZERO
+## INF when there is none in reach (px)
 var ground_distance := INF
-var shoulders := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
-var hips := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+## a tick ago, the landing has already taken it from the input (px/s)
+var fall_speed := 0.0
 
 var _probe: TerrainProbe
-var _shift := RigSpringVector.new(10.0, 0.9)
-var _bob := RigSpring.new(8.0, 0.65)
-var _squash := RigSpring.new(6.0, 0.35)
-var _lean := RigSpring.new(5.0, 0.6)
+var _shift := RigSpringVector.new(6.0, 0.9)
 ## on a slope the body rests on its uphill corner, the figure sinks onto the ground under its middle
 var _slope := RigSpring.new(15.0, 1.0)
-var _head := RigSpringVector.new(7.0, 0.45)
-var _eyes := RigSpringVector.new(8.0, 0.8)
-var _grid := Vector2.ZERO
-var _last_root := Vector2.ZERO
+var _slope_below := 0.0
+var _looked_from := Vector2.INF
+var _yaw: RigSpring
+var _eyes: RigSpringVector
+var _eyes_reach := Vector2.ZERO
+var _shoulders := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+var _hips := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+var _rests := PackedFloat32Array([0.0, 0.0])
+var _running := 0.0
+var _arms_up := false
 
 
-func _init(leg_style: LegStyle, probe: TerrainProbe) -> void:
+func _init(settings: SpineSettings, gait: GaitSettings, habit_settings: HabitSettings, probe: TerrainProbe) -> void:
 	_probe = probe
-	style = leg_style
-	pose.legs = style
-	legs = LegPair.new(style.gait, probe)
-	arms = ArmPair.new(ARM_SWING_REACH)
+	_yaw = RigSpring.new(settings.turn_hz, settings.turn_damping)
+	_eyes = RigSpringVector.new(settings.eyes_hz, settings.eyes_damping)
+	_eyes_reach = settings.eyes_reach
+	spine = RigSpine.new(settings)
+	habits = RigHabits.new(habit_settings)
+	legs = LegPair.new(gait, probe)
+	room = RigRoom.new(probe)
 
 
 func reset(at: Vector2, facing_now: float) -> void:
 	facing = facing_now
-	_last_root = at
-	_grid = at + FLOOR
-	for spring in [_bob, _squash, _lean, _slope]:
-		spring.snap(0.0)
+	fall_speed = 0.0
+	_arms_up = false
+	root = at
+	_looked_from = Vector2.INF
+	_slope.snap(0.0)
+	_yaw.snap(facing * 0.5)
 	_shift.snap(Vector2.ZERO)
-	_head.snap(Vector2.ZERO)
 	_eyes.snap(Vector2.ZERO)
-	_place()
-	legs.reset(hips, facing)
-	arms.reset(shoulders, HAND_REST)
+	_running = 0.0
+	room.reset()
+	spine.reset(at + FLOOR)
+	_join_limbs()
+	legs.reset(at + FLOOR, _hips, _rests)
+	arms.reset(_shoulders)
 
 
-## Landing at fall_speed px/s: the body drops onto the feet and the head sinks into it.
-func land(fall_speed: float) -> void:
-	var hit := clampf(fall_speed / 600.0, 0.0, 1.0)
-	_bob.kick(30.0 + 90.0 * hit)
-	_squash.kick(15.0 + 25.0 * hit)
+func carry(to: Vector2) -> Vector2:
+	var by := to - root
+	root = to
+	if by != Vector2.ZERO:
+		spine.carry(by)
+		_join_limbs()
+	return by
 
 
-func take_off(rise_speed: float) -> void:
-	_bob.kick(-clampf(rise_speed / 400.0, 0.0, 1.0) * 30.0)
-
-
-func step(intent: RigIntent, input: MotionInput, delta: float) -> void:
+func step(intent: RigIntent, input: MotionInput, carried: Vector2, delta: float) -> void:
 	facing = intent.facing
-	var root := input.position
-	var carried := root - _last_root
-	_last_root = root
-	_grid = root + FLOOR + _shift.step(intent.shift, delta)
-	_bob.step(intent.crouch, delta)
-	_squash.step(0.0, delta)
-	_lean.step(intent.lean, delta)
-	_head.step((-input.acceleration * HEAD_LAG).limit_length(HEAD_LAG_MAX), delta)
-	var slope := _ground()
-	_slope.step(slope if intent.feet == RigIntent.Feet.GROUND else 0.0, delta)
-	_place()
-	legs.update(intent, hips, input.velocity, _ground_y(), delta)
-	arms.update(intent, shoulders, carried, delta)
-	_write_pose(intent, input, delta)
+	fall_speed = input.velocity.y
+	var on_ground := intent.feet == RigIntent.Feet.GROUND
+	var stepper := legs.stepper
+	var stand := input.position + FLOOR
+	room.look(stand, delta, input.wall_face)
+	stand += _shift.step(intent.shift + Vector2(room.aside(input.position.x), 0.0), delta)
+	if stand != _looked_from:
+		_look_down(stand)
+	var floor_at := stand + Vector2(0.0, _slope.step(_slope_below if on_ground else 0.0, delta))
+	_yaw.step(facing * intent.turn, delta)
+	if on_ground:
+		_rests[intent.side_of(1)] -= facing * intent.stance
+		legs.walk(floor_at, _rests, input, delta)
+	_running = move_toward(_running, stepper.pace if on_ground else 0.0, RUN_RATE * delta)
+	habits.step(on_ground and stepper.standing, stepper.pace, input.tick, delta)
+	if input.acceleration.y > 0.0:
+		spine.fall(minf(input.acceleration.y, GRAVITY) * delta)
+	spine.step(floor_at, carried, intent, habits, stepper.sink() if stepper.walking else 0.0, delta)
+	if not room.open:
+		spine.keep_in(room)
+	_join_limbs()
+	var lowest := INF
+	if on_ground:
+		lowest = floor_at.y
+		for side in 2:
+			_hips[side].y = minf(_hips[side].y, lowest - LegPair.THICK)
+	else:
+		legs.swing(intent, _hips, stand.y + ground_distance, room, delta)
+	legs.bend(_hips, _yaw.value, lowest)
+	arms.update(intent, _shoulders, lowest, room, delta)
+	_write_pose(intent, stand, delta)
 
 
-## Where a cell's centre sits in the world this tick, mirrored by facing.
-func at_cell(cell: Vector2) -> Vector2:
-	return _grid + Vector2((cell.x + 0.5) * facing, cell.y + 0.5) * PIXEL
+func shoulder(intent: RigIntent, limb: int) -> Vector2:
+	return _shoulders[intent.side_of(limb)]
 
 
-## Where foot i stands from its hip in facing space, on the floor under a figure at rest.
-func standing_foot(i: int) -> Vector2:
-	return Vector2(style.gait.stance[i], -(HIP_CELLS[i].y + 0.5) * PIXEL)
+func hip(intent: RigIntent, limb: int) -> Vector2:
+	return _hips[intent.side_of(limb)]
 
 
-## How far the ground lies below hip i, as of the last tick.
-func drop_below(i: int) -> float:
-	return _ground_y() - hips[i].y
-
-
-## Finds the ground under the body, returns how far a slope there lies below the floor the body stands on.
-func _ground() -> float:
-	var mid := (hips[0] + hips[1]) * 0.5 if hips[0] != Vector2.ZERO else _grid
-	var from := Vector2(mid.x, minf(mid.y, at_cell(HIP_CELLS[0]).y))
+func _look_down(stand: Vector2) -> void:
+	_looked_from = stand
+	_slope_below = 0.0
+	var from := stand + GROUND_SEARCH_FROM
 	var hit := _probe.cast(from, from + Vector2(0.0, GROUND_SEARCH))
-	ground_distance = hit.point.y - mid.y if hit != null else INF
+	ground_distance = hit.point.y - stand.y if hit != null else INF
 	if hit == null or hit.normal.y < -SLOPE_FLAT or hit.normal.y > -0.5:
-		return 0.0
-	var gap := hit.point.y - _grid.y
+		return
 	var resting := HALF_WIDTH * absf(hit.normal.x / hit.normal.y) + PIXEL
-	return gap if gap > 0.0 and gap <= resting else 0.0
+	if ground_distance > 0.0 and ground_distance <= resting:
+		_slope_below = ground_distance
 
 
-func _ground_y() -> float:
-	return (hips[0].y + hips[1].y) * 0.5 + ground_distance
+func _join_limbs() -> void:
+	var turned := clampf(_yaw.value, -0.5, 0.5) * RigPose.CELL
+	var chest := spine.chest
+	var hips := spine.hips
+	_shoulders[0] = chest + Vector2(-SHOULDER.x, SHOULDER.y)
+	_shoulders[1] = chest + SHOULDER
+	var aside := HIP.x * lerpf(1.0, legs.stepper.settings.hips_run, _running)
+	_hips[0] = hips + Vector2(turned - aside, HIP.y)
+	_hips[1] = hips + Vector2(turned + aside, HIP.y)
+	_rests[0] = turned - HIP.x
+	_rests[1] = turned + HIP.x
 
 
-func _place() -> void:
-	var drop := clampf(_bob.value, -MAX_RISE, MAX_DROP) + _slope.value
-	var body := Vector2(_lean.value * 0.35 * facing, drop)
-	var head := Vector2(_lean.value * facing, drop + clampf(_squash.value, 0.0, PIXEL)) + _head.value
-	pose.points[RigPose.GRID] = _grid
-	pose.points[RigPose.HEAD] = at_cell(HEAD_CELL) + head
-	pose.points[RigPose.TORSO] = at_cell(TORSO_CELL) + body
-	for i in 2:
-		hips[i] = at_cell(HIP_CELLS[i]) + body
-		shoulders[i] = at_cell(SHOULDER_CELLS[i]) + body
-
-
-func _write_pose(intent: RigIntent, input: MotionInput, delta: float) -> void:
-	for i in 2:
-		pose.points[RigPose.SHOULDER_NEAR + i] = shoulders[i]
-		pose.points[RigPose.HAND_NEAR + i] = arms.hands[i]
-		pose.points[RigPose.HIP_NEAR + i] = hips[i]
-		pose.points[RigPose.FOOT_NEAR + i] = legs.feet[i]
-		pose.gripping[i] = intent.gripping[i]
-	pose.arm_shapes = intent.arm_shapes
-	var look := intent.look - pose.points[RigPose.HEAD]
-	var eye_target := Vector2.ZERO
-	if look.length() > 8.0:
-		var unit := look.normalized()
-		eye_target = Vector2(unit.x * facing, unit.y)
-	pose.eyes = _eyes.step(eye_target, delta)
-	var blink_at := posmod(input.tick, BLINK_EVERY)
-	pose.blink = blink_at < BLINK_TICKS and blink_at > 1
-	pose.facing = facing
+func _write_pose(intent: RigIntent, stand: Vector2, delta: float) -> void:
+	var points := pose.points
+	var gripping := pose.gripping
+	var planted := pose.planted
+	var hands := arms.hands
+	var elbows := arms.elbows
+	var knees := legs.knees
+	var feet := legs.feet
+	points[RigPose.ROOT] = stand
+	points[RigPose.HIPS] = spine.hips
+	points[RigPose.CHEST] = spine.chest
+	points[RigPose.HEAD] = spine.head
+	for side in 2:
+		points[RigPose.SHOULDER_L + side] = _shoulders[side]
+		points[RigPose.ELBOW_L + side] = elbows[side]
+		points[RigPose.HAND_L + side] = hands[side]
+		points[RigPose.HIP_L + side] = _hips[side]
+		points[RigPose.KNEE_L + side] = knees[side]
+		points[RigPose.FOOT_L + side] = feet[side]
+		gripping[side] = arms.gripping[side]
+		planted[side] = int(legs.stands(side))
+	_arms_up = intent.arms_up or (_arms_up and minf(hands[0].y, hands[1].y) < spine.head.y)
+	pose.arms_up = _arms_up
+	pose.yaw = _yaw.value
+	pose.eyes = _eyes.step(_look(intent), delta)
+	pose.eyes_shut = intent.eyes_shut or habits.eyes_shut
 	pose.hidden = intent.hidden
-	pose.turned = intent.turned
+
+
+func _look(intent: RigIntent) -> Vector2:
+	var ahead := Vector2(facing, 0.0)
+	var way := intent.look - spine.head
+	var unit := way.normalized() if way.length_squared() > 64.0 else ahead
+	return (unit - ahead) * _eyes_reach + Vector2(habits.glance * facing * 2.0, 0.0)

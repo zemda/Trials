@@ -229,4 +229,29 @@ const LEAP_OFF := {
 	],
 }
 
-const ALL := {"drop_off": DROP_OFF, "leap_off": LEAP_OFF, "ledge_right": LEDGE_RIGHT, "ledge_left": LEDGE_LEFT, "hover": HOVER, "leap": LEAP, "wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}
+const SCRIPTED := {"drop_off": DROP_OFF, "leap_off": LEAP_OFF, "ledge_right": LEDGE_RIGHT, "ledge_left": LEDGE_LEFT, "hover": HOVER, "leap": LEAP, "wall": WALL, "run": RUN, "walk": WALK, "death": DEATH, "ground": GROUND, "tools": TOOLS, "swing": SWING, "abilities": ABILITIES, "replay": REPLAY}
+
+const GROUPS: Array[Script] = [
+	preload("res://tests/tools/rig/takes/ground_takes.gd"),
+	preload("res://tests/tools/rig/takes/air_takes.gd"),
+	preload("res://tests/tools/rig/takes/wall_takes.gd"),
+	preload("res://tests/tools/rig/takes/line_takes.gd"),
+	preload("res://tests/tools/rig/takes/ability_takes.gd"),
+	preload("res://tests/tools/rig/takes/world_takes.gd"),
+]
+
+
+static func find(take: String) -> Dictionary:
+	for group in GROUPS:
+		var takes: Dictionary = group.TAKES
+		if takes.has(take):
+			return takes[take]
+	return SCRIPTED[take]
+
+
+## every movement take, group by group
+static func movements() -> PackedStringArray:
+	var names := PackedStringArray()
+	for group in GROUPS:
+		names.append_array(PackedStringArray((group.TAKES as Dictionary).keys()))
+	return names

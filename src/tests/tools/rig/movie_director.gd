@@ -1,16 +1,20 @@
 extends Node
-## Plays one scripted take of the demo level and quits, so a movie run is repeatable.
+## plays one scripted take, so a movie run is repeatable
 
 const LEVEL := "res://tests/fixtures/rig_demo.tscn"
+## after everything that moves this tick, so the camera sees where it ended up
+const AFTER_RIG := 200
 const SHRINE_SCENE := preload("res://nodes/enemy/echo/EchoShrine.tscn")
 const Takes := preload("res://tests/tools/rig/takes.gd")
 const CURSOR := preload("res://assets/cursor/4.png")
+const Stage := preload("res://tests/tools/rig/stage.gd")
+const FrameRecorder := preload("res://tests/tools/rig/frame_recorder.gd")
+const StillShots := preload("res://tests/tools/rig/still_shots.gd")
 const SETTLE_FRAMES := 30
-const SHOT_WORLD := Vector2(56, 64)
-const SHOT_CENTRE := Vector2(0, -14)
-const SHOT_ZOOM := 4
 const AIM_FOLLOW := 0.12
 const CAMERA_LIFT := Vector2(0.0, -18.0)
+
+signal finished
 
 var options := {}
 
@@ -24,27 +28,38 @@ var _cursor: Sprite2D
 var _aim := Vector2.ZERO
 var _aim_target := Vector2.ZERO
 var _stamp: Label
-var _shots := {}
+var _stills: StillShots
 var _ghost: GhostPlayback
 var _ghost_lead := 0.18
+var _recorder: FrameRecorder
+var _gaze := Vector2.INF
+var _traced := ""
+var _done := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_physics_priority = AFTER_RIG
 	get_window().always_on_top = false
 	seed(7)
 	GameOptions.set_screen_shake_enabled(false)
 	GameOptions.set_ghost_enabled(false)
 	GameOptions.set_rig_enabled(options.get("rig", "off") == "on")
-	_take = Takes.ALL[options.get("take", "ground")]
+	_take = Takes.find(options.get("take", "ground"))
 	_events = _take.events
-	GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(_take.get("level", LEVEL))))
+	if _recording():
+		# smooth motion stays on, the rig only restarts after a respawn with it
+		GameOptions.set_depth_quality(DepthQuality.OFF)
+	var level_path: String = _take.get("level", Stage.LEVEL if _take.has("stage") else LEVEL)
+	GameManager.start_session(RunSession.new(RunSession.Mode.FULL_RUN, LevelCatalog.route_from(level_path)))
 	await SceneChanger.scene_loaded
 	_level = get_tree().current_scene
 	for hud in ["Timer", "DebugUi"]:
 		var node := _level.get_node_or_null(hud)
 		if node != null:
 			node.set("visible", false)
+	if _take.has("stage"):
+		Stage.build(_level, _take.stage, _take.start)
 	await _frames(SETTLE_FRAMES)
 	for node in get_tree().root.find_children("*", "Node2D", true, false):
 		if node is Pathfinder:
@@ -55,16 +70,31 @@ func _ready() -> void:
 	player.abilities.set_all(AbilityCatalog.flags_from(_take.get("abilities", "")))
 	_aim = _take.start + Vector2(60, -40)
 	_aim_target = _aim
-	_add_cursor()
+	_gaze = _take.get("gaze", Vector2.INF)
+	if _gaze != Vector2.INF:
+		_aim = _take.start + _gaze
+		_aim_target = _aim
+	if options.get("cursor", "off" if _recording() else "on") == "on":
+		_add_cursor()
 	var rig: PlayerRig = player.get_node("Rig")
 	rig.sense.aim = func() -> Vector2: return _aim
 	rig.view.debug = options.get("debug", "off") == "on"
 	rig.view.world_grid = options.get("grid", "body") == "world"
-	_parse_shots()
+	_stills = StillShots.new()
+	add_child(_stills)
+	_stills.setup(options)
 	if _take.get("replay", false):
 		await _setup_replay(player)
-	_add_camera()
+	if _recording():
+		_recorder = FrameRecorder.new()
+		add_child(_recorder)
+		_recorder.setup(_level, _take, "%s/%s" % [options.record, options.get("take", "ground")])
+	else:
+		_add_camera()
 	await _frames(SETTLE_FRAMES)
+	# idle breathing and random effects must not depend on what ran before
+	rig.input.tick = 0
+	seed(7)
 	_start_tick = Engine.get_physics_frames()
 	print("TAKE_START_FRAME %d" % Engine.get_frames_drawn())
 
@@ -99,23 +129,34 @@ func _setup_replay(player: Player) -> void:
 	await _frames(4)
 
 
+func _recording() -> bool:
+	return options.has("record")
+
+
 func _process(_delta: float) -> void:
-	if _start_tick < 0:
+	if _start_tick < 0 or _done:
 		return
 	var tick := Engine.get_physics_frames() - _start_tick
 	while _next_event < _events.size() and _events[_next_event][0] <= tick:
 		_apply(_events[_next_event])
 		_next_event += 1
 	if tick >= int(options.get("until", _take.ticks)):
-		get_tree().quit()
-	_place_cursor()
-	if _shots.has(tick):
-		_save_shot(tick)
+		_done = true
+		finished.emit()
+		return
+	if _recorder != null:
+		_recorder.shoot(tick)
+	if _cursor != null:
+		_place_cursor()
+	_stills.shoot(tick)
 
 
 func _physics_process(_delta: float) -> void:
-	if _start_tick < 0:
+	if _start_tick < 0 or _done:
 		return
+	var player := GameManager.get_player()
+	if _gaze != Vector2.INF:
+		_aim_target = player.global_position + _gaze
 	_aim = _aim.lerp(_aim_target, AIM_FOLLOW)
 	if _camera != null:
 		_camera.global_position = _follow_point()
@@ -125,14 +166,28 @@ func _physics_process(_delta: float) -> void:
 	if _stamp != null:
 		_stamp.text = str(tick)
 	if options.has("log") and tick % int(options.get("log", "10")) == 0:
-		var player := GameManager.get_player()
 		print("TICK %d %s %s %s" % [tick, player.global_position.round(), player.velocity.round(), player.fsm.current_state.state_name])
+	if options.has("trace"):
+		_trace(player, tick)
+
+
+func _trace(player: Player, tick: int) -> void:
+	var rig: PlayerRig = player.get_node("Rig")
+	var now := "%s/%s hook%d%s%s" % [player.fsm.current_state.state_name, rig.wanted_mode(), rig.input.hook,
+			" rope" if player.is_attached_to_rope else "", " dead" if player.is_dead else ""]
+	if now != _traced:
+		_traced = now
+		print("  %d %s at %s v %s" % [tick, now, player.global_position.round(), player.velocity.round()])
 
 
 func _apply(event: Array) -> void:
 	match event[1]:
+		"gaze":
+			_gaze = event[2]
+		"knockback":
+			GameManager.get_player().knockback(event[2], event[3])
 		"press":
-			Input.action_press(event[2])
+			Input.action_press(event[2], event[3] if event.size() > 3 else 1.0)
 		"release":
 			Input.action_release(event[2])
 		"aim":
@@ -216,32 +271,3 @@ class Shooter extends Node:
 	func _physics_process(_delta: float) -> void:
 		get_parent().create_hook(get_parent().global_position, target)
 		queue_free()
-
-
-func _parse_shots() -> void:
-	for part in (options.get("shots", "") as String).split(",", false):
-		var bounds := part.split("-")
-		for tick in range(int(bounds[0]), int(bounds[bounds.size() - 1]) + 1):
-			_shots[tick] = true
-
-
-func _save_shot(tick: int) -> void:
-	RenderingServer.force_draw(false)
-	var image := get_viewport().get_texture().get_image()
-	if options.has("full"):
-		var view := get_viewport().get_visible_rect().size * float(options.get("full"))
-		image.resize(int(view.x), int(view.y), Image.INTERPOLATE_LANCZOS)
-		image.save_png("%s/%s_%03d.png" % [options.get("out", "/tmp"), options.get("take", "ground"), tick])
-		return
-	var canvas := get_viewport().get_canvas_transform()
-	var to_image := image.get_size().x / get_viewport().get_visible_rect().size.x
-	var at: Vector2 = canvas * (GameManager.get_player().global_position + SHOT_CENTRE) * to_image
-	var world_size := SHOT_WORLD
-	if options.has("crop"):
-		var parts := (options.get("crop") as String).split_floats(",")
-		world_size = Vector2(parts[0], parts[1])
-	var zoom := int(options.get("shot_zoom", str(SHOT_ZOOM)))
-	var size := Vector2i((world_size * canvas.get_scale().x * to_image).round())
-	var shot := image.get_region(Rect2i(Vector2i(at) - size / 2, size))
-	shot.resize(int(world_size.x) * zoom, int(world_size.y) * zoom, Image.INTERPOLATE_NEAREST)
-	shot.save_png("%s/%s_%03d.png" % [options.get("out", "/tmp"), options.get("take", "ground"), tick])

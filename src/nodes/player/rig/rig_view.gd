@@ -7,13 +7,20 @@ const BONE := Color(0.3, 1.0, 0.5)
 const TARGET := Color(1.0, 0.85, 0.2)
 const STEP := Color(0.3, 0.8, 1.0)
 const CONTACT := Color(1.0, 0.3, 0.3)
+const BONES: Array[Vector2i] = [Vector2i(RigPose.HIPS, RigPose.CHEST), Vector2i(RigPose.CHEST, RigPose.HEAD),
+		Vector2i(RigPose.SHOULDER_L, RigPose.ELBOW_L), Vector2i(RigPose.ELBOW_L, RigPose.HAND_L),
+		Vector2i(RigPose.SHOULDER_R, RigPose.ELBOW_R), Vector2i(RigPose.ELBOW_R, RigPose.HAND_R),
+		Vector2i(RigPose.HIP_L, RigPose.KNEE_L), Vector2i(RigPose.KNEE_L, RigPose.FOOT_L),
+		Vector2i(RigPose.HIP_R, RigPose.KNEE_R), Vector2i(RigPose.KNEE_R, RigPose.FOOT_R)]
+const Z := 1
 
 var debug := false
-## Puts the figure on a grid fixed in the world, see the painter.
+## puts the figure on a grid fixed in the world, see the layout
 var world_grid := false:
 	set(value):
 		world_grid = value
-		painter = RigPainter.paint.bind(1.0, value)
+		layout.world_grid = value
+var layout := RigLayout.new()
 ## Points the debug overlay marks this tick: hand targets, step targets and ground contacts.
 var marks := {}
 ## Above the ropes, chains and hook lines, so the hands that hold them show in front.
@@ -24,7 +31,12 @@ func _ready() -> void:
 	super._ready()
 	grip.view = self
 	add_child(grip)
-	setup(RigPose, RigPainter.paint.bind(1.0, world_grid))
+	setup(RigPose, RigPainter.paint.bind(layout))
+
+
+## whether the drawn figure has a fist on something
+func holds() -> bool:
+	return _captured and not _current.hidden and _current.holds()
 
 
 func _draw_over(pose: RefCounted) -> void:
@@ -34,14 +46,11 @@ func _draw_over(pose: RefCounted) -> void:
 
 func _draw_debug(pose: RigPose) -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
-	var p := pose.points
-	for pair in [[RigPose.HIP_NEAR, RigPose.FOOT_NEAR], [RigPose.HIP_FAR, RigPose.FOOT_FAR], [RigPose.SHOULDER_NEAR, RigPose.HAND_NEAR],
-			[RigPose.SHOULDER_FAR, RigPose.HAND_FAR]]:
-		draw_line(p[pair[0]], p[pair[1]], BONE, 0.5)
-		for joint in pair:
-			draw_rect(Rect2(p[joint] - Vector2(0.5, 0.5), Vector2.ONE), BONE)
+	for bone in BONES:
+		draw_line(pose.points[bone.x], pose.points[bone.y], BONE, 0.5)
 	for at in marks.get("hands", PackedVector2Array()):
-		_cross(at, TARGET)
+		if at.is_finite():
+			_cross(at, TARGET)
 	for at in marks.get("steps", PackedVector2Array()):
 		_cross(at, STEP)
 	for at in marks.get("contacts", PackedVector2Array()):
@@ -56,14 +65,18 @@ func _cross(at: Vector2, color: Color) -> void:
 class GripLayer extends Node2D:
 	const Z := 3
 
-	var view: Node2D
+	var view: RigView
+	var _shows := false
 
 	func _init() -> void:
 		z_index = Z
 
 	func _process(_delta: float) -> void:
-		queue_redraw()
+		var holds := view.holds()
+		if holds or _shows:
+			queue_redraw()
+		_shows = holds
 
 	func _draw() -> void:
-		if view.shown_pose() != null:
-			RigPainter.paint_grip(self, view.shown_pose(), view.world_grid)
+		if view.holds():
+			RigPainter.paint_fists(self, view.shown_pose(), view.layout)

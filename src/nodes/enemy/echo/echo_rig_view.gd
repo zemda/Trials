@@ -73,12 +73,13 @@ func apply(echo: Echo, tape: EchoTape, target: int, clock: int, first_clock: int
 				rig.reset_pose(pos, -1.0 if flip else 1.0)
 				_started = true
 			var dt := 1.0 / float(Engine.physics_ticks_per_second)
-			RigStateCodec.apply(rig.input, tape.rig_state_at(target), pos, flip, dt,
-					fresh, _last_pos, _last_vel, line_points)
+			var figure := tape.rig_state_at(target)
+			RigStateCodec.apply(rig.input, figure, pos, flip, dt, fresh, _last_pos, _last_vel, line_points)
+			FigureState.apply(rig.input, figure, pos)
 			_last_pos = pos
 			_last_vel = rig.input.velocity
 			rig.step(dt)
-			(_trail_poses[slot] as RigPose).copy_from(rig.body.pose)
+			(_trail_poses[slot] as RigPose).copy_from(rig.view.current_pose())
 			_trail_has[slot] = 1
 		else:
 			_started = false

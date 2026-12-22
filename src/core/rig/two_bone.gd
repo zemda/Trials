@@ -3,8 +3,14 @@ extends RefCounted
 ## Two-bone inverse kinematics: where the middle joint of a limb goes when its ends are given.
 
 
-## The joint between root and tip, bent towards the side of the line that faces bend. A limb pulled straight stays straight
-## and one folded up keeps a little room.
+## sway from -1 to 1 is how far the joint gives way to that side, pulled past its length the limb stretches
+static func bow(root: Vector2, tip: Vector2, length: float, sway: float) -> Vector2:
+	var half := (tip - root) * 0.5
+	var depth := sqrt(maxf(length * length * 0.25 - half.length_squared(), 0.0))
+	return root + half + half.normalized().orthogonal() * depth * sway
+
+
+## the joint between root and tip for bones of two lengths, bent towards the side of the line that faces bend
 static func joint(root: Vector2, tip: Vector2, upper: float, lower: float, bend: Vector2) -> Vector2:
 	var span := tip - root
 	var distance := clampf(span.length(), absf(upper - lower) + 0.5, upper + lower)

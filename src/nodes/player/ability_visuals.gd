@@ -97,7 +97,7 @@ func _afterimage() -> void:
 		snap.self_modulate = AFTERIMAGE_TINT
 		snap.add_to_group("debris")
 		get_tree().current_scene.add_child(snap)
-		snap.set_pose(_rig.body.pose)
+		snap.set_pose(_rig.view.last_pose())
 		var tween := snap.create_tween()
 		tween.tween_property(snap, "self_modulate:a", 0.0, AFTERIMAGE_FADE)
 		tween.tween_callback(snap.queue_free)

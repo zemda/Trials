@@ -7,7 +7,10 @@ const STEERS := 16
 const LEANS_ON := 18
 const WARDS := 20
 const LOOKS := 21
+const CLIMBS := 25
 
+## a recording keeps one direction of a rope, to about where the fists are on it
+const FISTS := 18.0
 const HEAD := Vector2(0.0, -25.0)
 const WAYS := 16
 
@@ -15,11 +18,37 @@ const WAYS := 16
 static func of(player: Player) -> int:
 	var against := -player.get_wall_normal().x if player.is_on_floor() and player.is_on_wall() else 0.0
 	var way := player.camera.mouse_world() - player.global_position - HEAD
-	return RigStateCodec.pack_player(player) \
+	var climbs := player.is_attached_to_rope and Input.get_axis(&"climb_rope_up", &"climb_rope_down") != 0.0
+	var bits := RigStateCodec.pack_player(player)
+	var rope := PlayerSense.held_rope(player) if player.is_attached_to_rope else null
+	if rope != null:
+		bits = RigStateCodec.pointing(bits, PlayerSense.up_along_rope(rope, Rope.hands_of(player), FISTS))
+	return bits \
 			| _side(Input.get_axis(&"move_left", &"move_right")) << STEERS \
 			| _side(against) << LEANS_ON \
 			| int(player.ward.is_up()) << WARDS \
-			| posmod(roundi(way.angle() / TAU * WAYS), WAYS) << LOOKS
+			| posmod(roundi(way.angle() / TAU * WAYS), WAYS) << LOOKS \
+			| int(climbs) << CLIMBS
+
+
+## goes over what RigStateCodec.apply filled in
+static func apply(into: MotionInput, state: int, place: Vector2) -> void:
+	into.steer = [0.0, -1.0, 1.0][(state >> STEERS) & 3]
+	var leans: float = [0.0, -1.0, 1.0][(state >> LEANS_ON) & 3]
+	into.wall_face = NAN
+	if leans != 0.0:
+		into.wall = leans
+		# a recording has no crate to feel for
+		into.wall_face = place.x + leans * RigBody.HALF_WIDTH
+	into.warding = (state >> WARDS) & 1 != 0
+	into.aim = place + HEAD + Vector2.from_angle((state >> LOOKS) * TAU / WAYS) * 48.0
+	if not into.on_rope:
+		return
+	# the codec takes any slide along the rope for climbing and hangs him higher than he does
+	if (state >> CLIMBS) & 1 == 0:
+		into.climbed = 0.0
+	into.rope_grip = place + Vector2(0.0, -Rope.GRIP_HEIGHT)
+	into.hold_straight(into.rope_grip, into.rope_grip + into.rope_up * 32.0)
 
 
 static func _side(direction: float) -> int:

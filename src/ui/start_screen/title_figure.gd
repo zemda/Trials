@@ -17,4 +17,5 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_rig.input.tick += 1
 	_rig.step(delta)

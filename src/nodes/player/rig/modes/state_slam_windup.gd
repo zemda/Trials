@@ -1,15 +1,18 @@
 extends RigMode
-## Slam wind-up: crouched and tucked, fists pulled in to the chest.
+## tucked, the fists pulled in to the chest
+
+## cells
+@export var crouch := 3.0
+@export var hands: Array[Vector2] = [Vector2(3.0, 2.0), Vector2(1.0, 2.0)]
+@export var feet: Array[Vector2] = [Vector2(3.0, 2.0), Vector2(-1.0, 3.0)]
 
 
 func pose(intent: RigIntent, input: MotionInput, body: RigBody, _delta: float) -> void:
 	intent.facing = steer_facing(input, intent.facing)
-	var px := RigBody.PIXEL
-	intent.crouch = 1.5 * px
+	intent.crouch = crouch * RigPose.CELL
 	intent.feet = RigIntent.Feet.FREE
 	intent.foot_follow = 22.0
-	intent.foot_targets[0] = Vector2(1.5 * px, 1.0 * px)
-	intent.foot_targets[1] = Vector2(-0.5 * px, 1.5 * px)
-	for i in 2:
-		intent.hands[i] = body.shoulders[i] + Vector2((1.5 - i) * px * intent.facing, 1.0 * px)
 	intent.hand_follow = 22.0
+	for i in 2:
+		intent.foot_targets[i] = feet[i] * RigPose.CELL
+		place_hand(intent, body, i, hands[i])

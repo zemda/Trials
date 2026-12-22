@@ -1,7 +1,7 @@
 class_name TickView
 extends Node2D
 ## Draws a pose blended between its last two physics ticks, so planted feet stay put at any refresh rate.
-## A pose needs copy_from(other) and blend(a, b, t), the painter is called as paint(canvas, pose).
+## a pose needs copy_from(other), blend(a, b, t) and carry(by), the painter paint(canvas, pose)
 
 var painter: Callable
 var manual_fraction := -1.0
@@ -29,23 +29,38 @@ func setup(pose_script: GDScript, paint: Callable) -> void:
 	painter = paint
 
 
+func current_pose() -> RefCounted:
+	return _current
+
+
 func shown_pose() -> RefCounted:
 	return _shown
+
+
+## where it is still drawn while this tick runs
+func last_pose() -> RefCounted:
+	return _previous
 
 
 func restart() -> void:
 	_fresh = true
 
 
-func capture(pose: RefCounted) -> void:
-	var swap := _previous
+## put down somewhere near, the pose still blends from the last one
+func carry(by: Vector2) -> void:
+	_current.carry(by)
+
+
+## takes a finished pose over and gives back an old one to write the next into
+func capture(pose: RefCounted) -> RefCounted:
+	var spare := _previous
 	_previous = _current
-	_current = swap
-	_current.copy_from(pose)
+	_current = pose
 	if _fresh:
 		_previous.copy_from(pose)
 		_fresh = false
 	_captured = true
+	return spare
 
 
 func _process(_delta: float) -> void:

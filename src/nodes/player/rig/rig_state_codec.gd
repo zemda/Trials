@@ -10,6 +10,10 @@ const SHIFT_ABILITY := 6
 const SHIFT_DIR := 9
 const DIR_MASK := 127
 const HOOK_OFFSET := Vector2(0.0, -13.0)
+## slower along the rope it only swings (px/s)
+const CLIMBING := 45.0
+
+static var _no_line := PackedVector2Array()
 
 
 static func pack_player(player: Player) -> int:
@@ -24,13 +28,10 @@ static func pack_player(player: Player) -> int:
 	var has_dir := false
 	if player.is_attached_to_rope:
 		bits |= BIT_ROPE
-		var grip := Rope.hands_of(player)
-		for node in player.get_tree().get_nodes_in_group(Rope.GROUP):
-			var rope := node as Rope
-			if rope != null and rope.is_held():
-				dir = PlayerSense.up_along_rope(rope, grip)
-				has_dir = true
-				break
+		var rope := PlayerSense.held_rope(player)
+		if rope != null:
+			dir = PlayerSense.up_along_rope(rope, Rope.hands_of(player))
+			has_dir = true
 	var hook_node := player.get_node_or_null("GrapplingHook") as Node2D
 	if hook_node != null:
 		var hook_aim := hook_node.get_node_or_null("Aim")
@@ -64,7 +65,11 @@ static func mirrored(packed: int) -> int:
 	if wall != 0:
 		packed = (packed & ~(3 << SHIFT_WALL)) | ((3 - wall) << SHIFT_WALL)
 	var mirrored_dir := Vector2(-decode_dir(packed).x, decode_dir(packed).y)
-	var angle := roundi(fposmod(mirrored_dir.angle(), TAU) / TAU * 128.0) & DIR_MASK
+	return pointing(packed, mirrored_dir)
+
+
+static func pointing(packed: int, dir: Vector2) -> int:
+	var angle := roundi(fposmod(dir.angle(), TAU) / TAU * 128.0) & DIR_MASK
 	return (packed & ~(DIR_MASK << SHIFT_DIR)) | (angle << SHIFT_DIR)
 
 
@@ -79,7 +84,7 @@ static func ability_of(packed: int) -> StringName:
 
 
 static func apply(into: MotionInput, packed: int, pos: Vector2, flip_h: bool, delta: float,
-		fresh: bool, last_pos: Vector2, last_vel: Vector2, line := PackedVector2Array()) -> void:
+		fresh: bool, last_pos: Vector2, last_vel: Vector2, line := _no_line) -> void:
 	var velocity := Vector2.ZERO if fresh else (pos - last_pos) / delta
 	into.tick += 1
 	into.position = pos
@@ -100,8 +105,15 @@ static func apply(into: MotionInput, packed: int, pos: Vector2, flip_h: bool, de
 			dir = seg.normalized()
 	into.rope_grip = pos + Vector2(0.0, -18.0)
 	into.rope_up = dir if into.on_rope else Vector2.UP
+	var climb := velocity.dot(dir)
+	into.climbed = climb * delta if into.on_rope and absf(climb) > CLIMBING else 0.0
 	into.hook_from = line[0] if line.size() >= 2 else pos + HOOK_OFFSET
 	into.hook_to = line[1] if line.size() >= 2 else into.hook_from + dir * 32.0
-	into.hauling = false
+	if into.on_rope:
+		into.hold_straight(into.rope_grip, into.rope_grip + dir * 32.0)
+	elif line.size() >= 2:
+		into.line = line
+	else:
+		into.hold_straight(into.hook_from, into.hook_to)
 	into.dead = false
 	into.aim = into.hook_to if into.hook != MotionInput.Hook.NONE else pos + Vector2(facing * 48.0, -14.0)

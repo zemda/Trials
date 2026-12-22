@@ -1,285 +1,273 @@
 class_name GaitStepper
 extends RefCounted
-## Plants feet on the ground under moving hips. A cycle counts the distance travelled: each foot stays planted for the
-## first share of its cycle and swings in an arc to a spot ahead of its hip for the rest, the two feet half a cycle
-## apart. The share shrinks with speed, so a run has both feet off the ground between steps. Standing still, the feet
-## only settle back under the hips. A foot over a drop searches back for the edge, with no ground in reach it hangs.
+## the cycle is distance travelled, a foot stands for the first _share of it and swings for the rest, half a cycle apart
 
-
-const EDGE_SEARCH := 3
-const EDGE_STEP := 3.0
-const AIM_UNTIL := 0.5
-const LATEST_LIFT := 0.9
-
-
-class Foot:
-	var position := Vector2.ZERO
-	var normal := Vector2.UP
-	var planted := false
-	var contact: TerrainProbe.Contact = null
-	var swinging := false
-	## Lift-off point, from the hip, so the foot swings along with the body.
-	var from := Vector2.ZERO
-	var target: TerrainProbe.Contact = null
-	var height := 2.0
-	## Swings timed in seconds settle a standing foot, the others follow the cycle from where it was at lift-off.
-	var timed := false
-	var time := 0.0
-	var duration := 0.1
-	var lifted_at := 0.0
-
+const LOCK_RATE := 16.0
+## how fast a foot leaves the ground and comes down on it, 1 is the mean speed of its step
+const LEAVING := 0.2
+const ARRIVING := 0.65
+## slowing down harder than this is braking, not an uneven step (px/s2)
+const BRAKING := 700.0
+## and if he stands within this (px), before that he runs on
+const STOP := 14.0
+## and for longer than this, a tap on the keys is no stop (s)
+const TAP := 0.02
+## a foot on the ground lets go this far behind him, and none swings further than this from him, in reaches
+const OVERREACH := 1.25
+const WIDEST := 1.5
+## how much sooner than meant a step may end at an edge, in reaches
+const SHORT_STEP := 1.5
+## and how far off its place it may still come down
+const TOO_FAR := 2.0
+## past this point of the cycle the foot came down early and stays
+const EARLY := 0.85
+const FASTEST := 0.25
+## closer than this it is still the same speed (px/s), place (px) or part of the cycle
+const SAME_SPEED := 0.01
+const SAME_PLACE := 0.02
+const SAME_PHASE := 0.001
 
 var settings: GaitSettings
-var probe: TerrainProbe
-var feet: Array[Foot] = []
-## Cycle position, one unit per full stride of both feet.
+var feet: Array[GaitFoot] = [GaitFoot.new(), GaitFoot.new()]
 var phase := 0.0
+## 0 walking, 1 at full speed
+var pace := 0.0
+var walking := false
+## also on a platform that moves under him
+var standing := true
+var stance: GaitStance
 
+var _ground: FootholdSearch
+var _air := TerrainProbe.Contact.new()
+var _heading := 1.0
+var _speed := INF
 var _stride := 1.0
+var _reach := 1.0
 var _share := 0.5
-var _height := 2.0
+## where the feet land beside the body (px)
+var _tracks := PackedFloat32Array([0.0, 0.0])
+## the foot that came down last, what it stood on may be moving
+var _last_down := 0
+var _floor_speed := 0.0
+var _slowing := 0.0
+var _taken := 0
+## what is different about this step, the reach per foot
+var _higher := 0.0
+var _longer := PackedFloat32Array([0.0, 0.0])
 
 
-func _init(gait: GaitSettings, terrain: TerrainProbe, count := 2) -> void:
+func _init(gait: GaitSettings, probe: TerrainProbe) -> void:
 	settings = gait
-	probe = terrain
-	for i in count:
-		feet.append(Foot.new())
+	_ground = FootholdSearch.new(probe, gait.drop)
+	stance = GaitStance.new(gait, _ground, feet)
+	_vary_step()
 
 
-func home(i: int, hip: Vector2, facing: float) -> Vector2:
-	return hip + Vector2(settings.stance[i] * facing, 0.0)
+func cycle_of(side: int) -> float:
+	return fposmod(phase + 0.5 * side, 1.0)
 
 
-## Where foot i is in its cycle, 0 at touch-down.
-func cycle_of(i: int) -> float:
-	return fposmod(phase + 0.5 * i, 1.0)
+## 1 ahead of the body, -1 behind it
+func leg_swing(side: int) -> float:
+	return cos(TAU * (cycle_of(side) + 0.06))
 
 
-## Where foot i is along its step: 1 a half step ahead of its hip, -1 a half step behind.
-func step_offset(i: int) -> float:
-	var at := cycle_of(i)
-	if at < _share:
-		return 1.0 - 2.0 * at / _share
-	var swung := (at - _share) / (1.0 - _share)
-	return -1.0 + 2.0 * swung * swung * (3.0 - 2.0 * swung)
+## how far the hips sink onto this part of the step
+func sink() -> float:
+	var step_at := fposmod(phase * 2.0, 1.0)
+	var down := minf(2.0 * _share, 1.0)
+	var run := settings.dip_run * sin(PI * step_at / down) if step_at < down \
+			else -settings.rise_run * sin(PI * (step_at - down) / (1.0 - down))
+	return lerpf(settings.dip_walk * cos(TAU * step_at), run, pace) - settings.tall_run * pace
 
 
-## How hard the feet push into the ground, 0 with both in the air or standing, 1 in the middle of a footfall.
-func footfall() -> float:
-	var most := 0.0
-	for i in feet.size():
-		var at := cycle_of(i)
-		if feet[i].planted and at < _share:
-			most = maxf(most, sin(PI * at / _share))
-	return most
+func plant_all(stand: Vector2, rests: PackedFloat32Array) -> void:
+	walking = false
+	standing = true
+	for side in 2:
+		stance.put_down(side, stand.x + rests[side], stand)
 
 
-func plant_all(hips: PackedVector2Array, facing: float) -> void:
-	for i in feet.size():
-		var hold := _foothold(home(i, hips[i], facing).x, hips[i])
-		if hold != null:
-			_plant(feet[i], hold)
-		else:
-			_dangle(feet[i], hips[i])
-
-
-## Feet leave the ground; whoever owns them moves them until land().
 func release() -> void:
+	walking = false
+	standing = false
+	stance.settled = false
 	for foot in feet:
-		foot.planted = false
-		foot.swinging = false
-		foot.contact = null
+		foot.lift_off()
 
 
-## The foot in front starts its cycle on the ground, so the first step comes from the one behind.
-func land(hips: PackedVector2Array, facing: float) -> void:
-	var front := 0
-	for i in feet.size():
-		var foot := feet[i]
-		var home_x := home(i, hips[i], facing).x
-		var hold := _foothold(clampf(foot.position.x, home_x - settings.land_spread, home_x + settings.land_spread), hips[i])
-		if hold == null:
-			hold = _foothold(home_x, hips[i])
-		if hold != null:
-			_plant(foot, hold)
-		if (foot.position.x - feet[front].position.x) * facing > 0.0:
-			front = i
-	phase = -0.5 * front
-
-
-## Turning round hands each foot to the other hip, the cycle moves with it.
-func swap() -> void:
-	feet.reverse()
-	phase += 0.5
-
-
-func step(hips: PackedVector2Array, velocity: Vector2, facing: float, delta: float) -> void:
-	var speed := absf(velocity.x)
-	var ratio := settings.speed_ratio(speed)
-	_stride = lerpf(settings.stride_walk, settings.stride_run, ratio)
-	_share = clampf(2.0 * settings.step_reach / _stride, settings.min_share, settings.max_share)
-	_height = lerpf(settings.step_height_walk, settings.step_height_run, ratio)
-	var moving := speed > settings.still_speed
-	var heading := signf(velocity.x) if moving else facing
-	if moving:
-		phase += speed * delta / _stride
-	for i in feet.size():
-		var foot := feet[i]
-		if foot.planted:
-			foot.position = foot.contact.follow()
-		elif not foot.swinging:
-			_dangle(foot, hips[i])
-		if moving:
-			_cycle(i, hips[i], velocity, heading)
-		elif foot.swinging and not foot.timed:
-			_time_swing(foot, _swing_progress(i, foot))
-		if foot.swinging:
-			_advance(i, foot, hips[i], velocity, heading, delta)
-	if not moving:
-		_settle(hips, facing)
-
-
-func _cycle(i: int, hip: Vector2, velocity: Vector2, heading: float) -> void:
-	var foot := feet[i]
-	var at := cycle_of(i)
-	if at >= _share:
-		if foot.planted and at < LATEST_LIFT:
-			_lift(foot, hip, velocity, heading, at)
+func land(stand: Vector2, rests: PackedFloat32Array, velocity: float) -> void:
+	if absf(velocity) > settings.walk_speed:
+		var front := 0 if (feet[0].position.x - feet[1].position.x) * velocity > 0.0 else 1
+		_measure(absf(velocity))
+		_heading = signf(velocity)
+		_lay_tracks(rests)
+		walking = true
+		stance.put_down(front, feet[front].position.x, stand)
+		phase = _stance_at(feet[front], stand.x + _tracks[front]) - 0.5 * front
+		_lift(1 - front, stand)
 		return
-	if foot.planted and foot.position.distance_to(hip) > settings.reach:
-		var then := hip + velocity.slide(foot.normal) * settings.settle_time
-		var later := minf(at + absf(velocity.x) * settings.settle_time / _stride, _share)
-		var hold := _foothold(_stance_x(then, heading, later), then)
-		if hold != null:
-			_start(foot, hip, hold, settings.settle_time, _height, true)
-	elif not foot.planted and not foot.swinging:
-		var hold := _foothold(_stance_x(hip, heading, at), hip)
-		if hold != null:
-			_plant(foot, hold)
+	for side in 2:
+		var rest := stand.x + rests[side]
+		var spread := settings.land_spread
+		stance.put_down(side, clampf(feet[side].position.x, rest - spread, rest + spread), stand)
 
 
-## Where a planted foot at this point of its stance sits, so it travels from a half step ahead to a half step behind.
-func _stance_x(hip: Vector2, heading: float, at: float) -> float:
-	return hip.x + heading * _half_step() * (1.0 - 2.0 * at / _share)
-
-
-func _half_step() -> float:
-	return _stride * _share * 0.5
-
-
-func _lift(foot: Foot, hip: Vector2, velocity: Vector2, heading: float, at: float) -> void:
-	var hold := _landing(hip, velocity.slide(foot.normal), heading, at)
-	if hold == null:
-		_dangle(foot, hip)
+func step(stand: Vector2, rests: PackedFloat32Array, input: MotionInput, delta: float) -> void:
+	_ride_floor(delta)
+	var velocity := input.velocity.x - _floor_speed
+	var speed := absf(velocity)
+	if absf(speed - _speed) > SAME_SPEED:
+		_measure(speed)
+	standing = false
+	var enough := maxf(BRAKING, velocity * velocity / (2.0 * STOP))
+	_slowing = _slowing + delta if -input.acceleration.x * signf(velocity) > enough else 0.0
+	if _slowing > TAP:
+		_brake(stand, rests, velocity, input, delta)
 		return
-	_start(foot, hip, hold, 0.0, _height, false)
-	foot.lifted_at = (at - _share) / (1.0 - _share)
-
-
-## The foothold a half step ahead of where the hip will be when the swing that is at this point of the cycle ends,
-## velocity running along the ground the foot left.
-func _landing(hip: Vector2, velocity: Vector2, heading: float, at: float) -> TerrainProbe.Contact:
-	var left := (1.0 - at) * _stride / maxf(absf(velocity.x), 1.0)
-	var then := hip + velocity * left
-	return _foothold(then.x + heading * _half_step(), then)
-
-
-func _swing_progress(i: int, foot: Foot) -> float:
-	if foot.timed:
-		return clampf(foot.time / foot.duration, 0.0, 1.0)
-	var at := cycle_of(i)
-	if at < _share:
-		return 1.0
-	var swung := (at - _share) / (1.0 - _share)
-	return clampf((swung - foot.lifted_at) / (1.0 - foot.lifted_at), 0.0, 1.0)
-
-
-func _time_swing(foot: Foot, progress: float) -> void:
-	foot.timed = true
-	foot.duration = settings.settle_time
-	foot.time = progress * foot.duration
-
-
-func _advance(i: int, foot: Foot, hip: Vector2, velocity: Vector2, heading: float, delta: float) -> void:
-	foot.time += delta
-	var t := _swing_progress(i, foot)
-	if not foot.timed and t < AIM_UNTIL:
-		var hold := _landing(hip, velocity.slide(foot.normal), heading, cycle_of(i))
-		if hold != null:
-			foot.target = hold
-	var to := foot.target.follow()
-	if t >= 1.0:
-		_plant(foot, foot.target)
+	if speed <= settings.still_speed:
+		walking = false
+		standing = true
+		stance.keep(stand, rests, velocity, input.velocity * delta, delta)
 		return
-	var eased := t * t * (3.0 - 2.0 * t)
-	var up := (foot.target.normal + Vector2.UP).normalized()
-	foot.position = (hip + foot.from).lerp(to, eased) + up * sin(t * PI) * foot.height
-	foot.normal = foot.normal.slerp(foot.target.normal, eased)
+	if not walking or signf(velocity) != _heading:
+		_heading = signf(velocity)
+		_set_off(stand)
+	walking = true
+	stance.give_up()
+	_lay_tracks(rests)
+	var turned := speed * delta / _stride
+	phase += turned
+	_keep_pace(stand, delta)
+	for side in 2:
+		_walk(side, stand, turned)
 
 
-func _settle(hips: PackedVector2Array, facing: float) -> void:
-	for foot in feet:
-		if foot.swinging:
+func _walk(side: int, stand: Vector2, turned: float) -> void:
+	var foot := feet[side]
+	if not foot.swings and _must_lift(side, stand.x):
+		_lift(side, stand)
+	if not foot.swings:
+		return
+	var at := cycle_of(side)
+	var late := at < _share - SAME_PHASE
+	var to_go := 0.0 if late else 1.0 - at
+	var to := _landing(side, stand.x, to_go)
+	if foot.progress < GaitFoot.AIM_UNTIL and absf(to - foot.aim) > SAME_PLACE:
+		foot.redirect(_aim(to, stand))
+		foot.aim = to
+	elif absf(to - foot.goal.point.x) > _reach * TOO_FAR:
+		_lift(side, stand)
+	var middle := stand.x + _tracks[side]
+	var widest := maxf(_reach * WIDEST, absf(foot.position.x - middle))
+	foot.swing(minf((1.0 - foot.progress) * turned / (to_go + turned), FASTEST))
+	if not foot.swings:
+		return
+	foot.position.x = clampf(foot.position.x, middle - widest, middle + widest)
+	# the cycle waits for it
+	if late:
+		phase -= at
+
+
+func _must_lift(side: int, x: float) -> bool:
+	var at := cycle_of(side)
+	var behind := (x + _tracks[side] - feet[side].position.x) * _heading
+	if behind > _reach * OVERREACH or behind > 0.0 and feet[side].taut:
+		if at < _share:
+			phase += _share - at
+		return true
+	return at >= _share and at < EARLY
+
+
+func _lift(side: int, stand: Vector2) -> void:
+	_taken += 1
+	_vary_step()
+	var height := lerpf(settings.lift_walk, settings.lift_run, pace) * (1.0 + _higher)
+	feet[side].swing_to(_aim(_landing(side, stand.x, 1.0 - _share), stand), height, LEAVING, ARRIVING)
+
+
+func _landing(side: int, x: float, to_go: float) -> float:
+	return x + _tracks[side] + _heading * (to_go * _stride + _reach * (1.0 + _longer[side] * 0.5))
+
+
+## over a drop he runs on in the air
+func _aim(x: float, stand: Vector2) -> TerrainProbe.Contact:
+	var hold := _ground.near(x, stand)
+	if hold != null and absf(hold.point.x - x) < _reach * SHORT_STEP:
+		return hold
+	_air.point = Vector2(x, stand.y)
+	return _air
+
+
+func _measure(speed: float) -> void:
+	_speed = speed
+	pace = settings.pace(speed)
+	_stride = lerpf(settings.stride_walk, settings.stride_run, pace)
+	_reach = lerpf(settings.reach_walk, settings.reach_run, pace)
+	_share = 2.0 * _reach / _stride
+
+
+## off the foot furthest back, with both in the air the one that is nearly down comes down first
+func _set_off(stand: Vector2) -> void:
+	var pushing := -1
+	for side in 2:
+		if feet[side].stands and (pushing < 0 or (feet[side].position.x - feet[pushing].position.x) * _heading < 0.0):
+			pushing = side
+	if pushing >= 0:
+		phase = _stance_at(feet[pushing], stand.x) - 0.5 * pushing
+	elif feet[0].swings or feet[1].swings:
+		var first := int(feet[1].progress > feet[0].progress)
+		phase = lerpf(_share, 1.0, minf(feet[first].progress, 1.0)) - 0.5 * first
+
+
+## pulls the cycle to the foot on the ground, so it lifts at the end of its reach
+func _keep_pace(stand: Vector2, delta: float) -> void:
+	for side in 2:
+		if not feet[side].stands:
+			continue
+		var at := cycle_of(side)
+		if at < _share:
+			var off := _stance_at(feet[side], stand.x + _tracks[side]) - at
+			phase += clampf(off, -0.1, 0.1) * (1.0 - exp(-LOCK_RATE * delta))
 			return
-	var worst := -1
-	var worst_error := settings.settle_tolerance
-	for i in feet.size():
-		var error := absf(feet[i].position.x - home(i, hips[i], facing).x)
-		if error > worst_error or not feet[i].planted or not _reaches(feet[i].position, hips[i]):
-			worst = i
-			worst_error = error
-	if worst < 0:
-		return
-	var hold := _foothold(home(worst, hips[worst], facing).x, hips[worst])
-	if hold != null:
-		_start(feet[worst], hips[worst], hold, settings.settle_time, settings.step_height_walk, true)
-	elif feet[worst].planted:
-		_dangle(feet[worst], hips[worst])
 
 
-func _start(foot: Foot, hip: Vector2, hold: TerrainProbe.Contact, duration: float, height: float, timed: bool) -> void:
-	foot.from = foot.position - hip
-	foot.target = hold
-	foot.time = 0.0
-	foot.duration = duration
-	foot.height = height
-	foot.timed = timed
-	foot.swinging = true
-	foot.planted = false
-	foot.contact = null
+func _stance_at(foot: GaitFoot, x: float) -> float:
+	var ahead := clampf((foot.position.x - x) * _heading / _reach, -1.0, 1.0)
+	return _share * (1.0 - ahead) * 0.5
 
 
-func _plant(foot: Foot, hold: TerrainProbe.Contact) -> void:
-	foot.contact = hold
-	foot.position = hold.point
-	foot.normal = hold.normal
-	foot.planted = true
-	foot.swinging = false
+func _brake(stand: Vector2, rests: PackedFloat32Array, velocity: float, input: MotionInput, delta: float) -> void:
+	if walking or signf(velocity) != _heading:
+		_heading = signf(velocity)
+		stance.brace = _heading * pace * (settings.brace_turn if input.steer * velocity < 0.0 else settings.brace_stop)
+	walking = false
+	var stop := stand.x + velocity * absf(velocity) / (2.0 * absf(input.acceleration.x))
+	stance.brake(stop, stand, rests, input.velocity * delta, delta)
 
 
-func _dangle(foot: Foot, hip: Vector2) -> void:
-	foot.planted = false
-	foot.swinging = false
-	foot.contact = null
-	foot.position = hip + Vector2(0.0, settings.hang)
-	foot.normal = Vector2.UP
+func _lay_tracks(rests: PackedFloat32Array) -> void:
+	var behind := _heading * settings.trail_run * pace
+	for side in 2:
+		_tracks[side] = rests[side] * settings.track - behind
 
 
-func _reaches(foot: Vector2, hip: Vector2) -> bool:
-	return foot.y - hip.y <= settings.drop and foot.distance_to(hip) <= settings.leg_length()
+func _ride_floor(delta: float) -> void:
+	var under := feet[_last_down].hold
+	var was := under.point
+	var by := under.follow() - was
+	_floor_speed = by.x / delta
+	for side in 2:
+		feet[side].ride(by)
+		if feet[side].stands:
+			_last_down = side
 
 
-## The ground under x, or the edge nearest to it on the hip's side when x is over a drop.
-func _foothold(x: float, hip: Vector2) -> TerrainProbe.Contact:
-	var toward := signf(hip.x - x)
-	for n in EDGE_SEARCH + 1:
-		var at := x + toward * EDGE_STEP * n
-		if n > 0 and (at - hip.x) * toward > 0.0:
-			at = hip.x
-		var hit := probe.cast(Vector2(at, hip.y - 6.0), Vector2(at, hip.y + settings.drop))
-		if hit != null and hit.normal.y < -0.5 and _reaches(hit.point, hip):
-			return hit
-		if at == hip.x:
-			break
-	return null
+func _vary_step() -> void:
+	_higher = _vary(1)
+	_longer[0] = _vary(2)
+	_longer[1] = _vary(3)
+
+
+func _vary(salt: int) -> float:
+	return (rand_from_seed(_taken * 8 + salt)[0] / 4294967295.0 * 2.0 - 1.0) * settings.variation
