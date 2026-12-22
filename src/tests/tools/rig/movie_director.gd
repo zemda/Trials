@@ -70,31 +70,26 @@ func _ready() -> void:
 
 
 func _setup_replay(player: Player) -> void:
-	var rec := GhostRecorder.new()
-	rec.setup(player)
+	var rec := PartRecorder.new(player)
+	rec.begin(0.0, 2.0 / Engine.physics_ticks_per_second)
 	var start_tick := Engine.get_physics_frames()
 	var idx := 0
-	var next_sample := 0.0
 	for i in int(_take.ticks):
 		var tick := Engine.get_physics_frames() - start_tick
 		while idx < _events.size() and _events[idx][0] <= tick:
 			_apply(_events[idx])
 			idx += 1
 		await get_tree().physics_frame
-		var t := float(Engine.get_physics_frames() - start_tick) / float(Engine.physics_ticks_per_second)
-		if t >= next_sample:
-			rec.sample(t)
-			next_sample += 1.0 / GhostRecorder.SAMPLE_RATE
+		if i % 2 == 0:
+			rec.sample()
 	for action in [&"move_right", &"move_left", &"move_up", &"dash"]:
 		Input.action_release(action)
-	var recorded := rec.finish(float(_take.ticks) / float(Engine.physics_ticks_per_second))
-	rec.free()
 	player.teleport(_take.start)
 	player.velocity = Vector2.ZERO
 	await _frames(4)
 	_ghost = GhostPlayback.new()
 	_level.add_child(_ghost)
-	_ghost.setup(GhostRun.from_bytes(recorded.to_bytes()), player)
+	_ghost.setup(GhostTape.new([rec.take().pack()]), player)
 	_ghost.set_manual_time(_ghost_lead)
 	var shrine := SHRINE_SCENE.instantiate() as EchoShrine
 	shrine.position = _take.start + Vector2(20.0, 0.0)

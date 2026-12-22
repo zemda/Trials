@@ -23,7 +23,7 @@ func play(guide_leg: GuideLeg, player: Player, level: Node = null) -> void:
 	global_position = Vector2.ZERO
 	_figure = GhostPlayback.new()
 	add_child(_figure)
-	_figure.setup(leg.run(), player, level if level != null else get_parent())
+	_figure.setup(GhostTape.new([leg.recording]), player, level if level != null else get_parent())
 	_aim = Sprite2D.new()
 	_aim.texture = AIM_TEXTURE
 	_aim.modulate = LINE_COLOUR

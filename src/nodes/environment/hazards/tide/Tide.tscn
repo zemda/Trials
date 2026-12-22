@@ -72,3 +72,4 @@ script = ExtResource("s_rising")
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
+everywhere = true

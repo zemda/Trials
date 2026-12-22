@@ -3,11 +3,11 @@ extends Node2D
 
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
 const TINT: Color = Color(0.55, 0.8, 1.0, 0.35)
-const MAX_LERP_DISTANCE: float = 160.0
-const MAX_LERP_GAP: float = 0.25
+const MAX_RIG_GAP: float = 0.25
 const MAX_RIG_STEPS: int = 4
+const BEST := "BestGhost"
 
-var run: GhostRun
+var _tape: GhostTape
 var _sprite: AnimatedSprite2D
 var _rig_group: TintedRig
 var _rig: PlayerRig
@@ -17,50 +17,33 @@ var _rig_last_vel: Vector2 = Vector2.ZERO
 var _world: GhostWorldPlayback
 var _manual_time: float = -1.0
 var _time_before_tick: float = 0.0
-var _last_live_time: float = 0.0
 
 
-func setup(ghost_run: GhostRun, player: Player, level: Node = null) -> void:
-	if _world != null:
-		_world.clear()
-		_world = null
-	if _sprite != null and is_instance_valid(_sprite):
-		_sprite.queue_free()
-		_sprite = null
-	_rig = null
-	if _rig_group != null and is_instance_valid(_rig_group):
-		_rig_group.queue_free()
-		_rig_group = null
-	run = ghost_run
-	z_index = 0
+static func show_best_in(level: Node, player: Player) -> void:
+	var tape := SavedGhost.tape_for(level.scene_file_path, level.scene_file_path) if GameOptions.ghost_enabled() else null
+	if tape == null:
+		return
+	var ghost := GhostPlayback.new()
+	ghost.name = BEST
+	level.add_child(ghost)
+	ghost.setup(tape, player, level)
+
+
+func setup(tape: GhostTape, player: Player, level: Node = null) -> void:
+	_tape = tape
 	z_as_relative = false
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_remember_level_time()
-	if not get_tree().physics_frame.is_connected(_remember_level_time):
-		get_tree().physics_frame.connect(_remember_level_time)
-	var player_sprite: AnimatedSprite2D = player.get_node_or_null("AnimatedSprite2D")
-	_sprite = AnimatedSprite2D.new()
-	_sprite.name = "BestRunGhost"
-	if player_sprite:
-		_sprite.sprite_frames = player_sprite.sprite_frames
-		_sprite.position = player_sprite.position
-		_sprite.scale = player_sprite.scale
-		_sprite.texture_filter = player_sprite.texture_filter
-	_sprite.modulate = TINT
-	add_child(_sprite)
-	if GameOptions.rig_enabled() and run != null:
-		_sprite.visible = false
+	get_tree().physics_frame.connect(_remember_level_time)
+	if GameOptions.rig_enabled():
 		_rig_group = TINTED_RIG.instantiate() as TintedRig
 		_rig_group.tint = TINT
 		add_child(_rig_group)
 		_rig = _rig_group.rig
-	if level != null and run != null and run.world != null and not run.world.tracks.is_empty():
-		_world = GhostWorldPlayback.new()
-		_world.setup(run.world, level, self)
-	_rig_time = -1.0
-	_rig_last_pos = Vector2.ZERO
-	_rig_last_vel = Vector2.ZERO
-	_last_live_time = 0.0
+	else:
+		_add_sprite(player.animated_sprite_2d)
+	if level != null:
+		_world = GhostWorldPlayback.new(level, self, tape.paths())
 	visible = false
 
 
@@ -68,22 +51,18 @@ func rig() -> PlayerRig:
 	return _rig
 
 
-func _exit_tree() -> void:
-	if _world != null:
-		_world.clear()
-
-
-func get_world_playback() -> GhostWorldPlayback:
+func world() -> GhostWorldPlayback:
 	return _world
 
 
-func _process(_delta: float) -> void:
-	var t := _manual_time if _manual_time >= 0.0 else _shown_level_time()
+func set_manual_time(t: float) -> void:
+	_manual_time = t
+	_show(t, 1.0)
+
+
+func _process(delta: float) -> void:
 	if _manual_time < 0.0:
-		if t < _last_live_time - 0.0001 and _world != null:
-			_world.rebuild()
-		_last_live_time = t
-	apply_time(t)
+		_show(_shown_level_time(), delta * GhostWorldPlayback.FADE_SPEED)
 
 
 func _shown_level_time() -> float:
@@ -97,117 +76,64 @@ func _remember_level_time() -> void:
 	_time_before_tick = GameManager.get_level_time()
 
 
-func set_manual_time(t: float) -> void:
-	_manual_time = t
-	apply_time(t)
+func _add_sprite(source: AnimatedSprite2D) -> void:
+	_sprite = AnimatedSprite2D.new()
+	_sprite.sprite_frames = source.sprite_frames
+	_sprite.position = source.position
+	_sprite.scale = source.scale
+	_sprite.texture_filter = source.texture_filter
+	_sprite.modulate = TINT
+	add_child(_sprite)
 
 
-func apply_time(t: float) -> void:
-	var n := run.sample_count() if run else 0
-	if n == 0 or t > run.times[n - 1]:
-		visible = false
-		if _rig_group != null:
-			_rig_group.visible = false
+func _show(t: float, fade: float) -> void:
+	var part := _tape.part_at(t)
+	var at := part.sample_at(t) if part != null else 0.0
+	visible = part != null and part.player.is_shown_at(int(at))
+	if _world != null:
+		_world.show_at(part, at, fade)
+	if not visible:
 		_rig_time = -1.0
-		if _world != null:
-			_world.clear()
-		return
-	if t < run.times[0]:
-		visible = false
-		if _rig_group != null:
-			_rig_group.visible = false
-		_rig_time = -1.0
-		if _world != null:
-			_world.hide_all()
-		return
-	var hi := _find_upper(t)
-	var lo := maxi(hi - 1, 0)
-	var frac := _interp_fraction(t, lo, hi)
-	var pos := _lerp_pos(lo, hi, frac)
-	global_position = pos
-	visible = run.visible_at(lo)
+	else:
+		global_position = part.player.place_between(at)
 	if _rig != null:
 		_rig_group.visible = visible
-		if visible:
-			_step_rig(t, pos, lo, hi)
-		else:
-			_rig_time = -1.0
-	else:
-		_sprite.flip_h = run.flip_at(lo)
-		var anim := run.anim_at(lo)
-		if anim != "" and _sprite.sprite_frames and _sprite.sprite_frames.has_animation(anim):
-			if _sprite.animation != anim or not _sprite.is_playing():
-				_sprite.play(anim)
-	if _world != null:
-		_world.apply(lo, hi, frac)
+	if visible and _rig != null:
+		_step_rig(part, t)
+	elif visible:
+		_play_sprite(part, int(at))
 
 
-func _step_rig(t: float, pos: Vector2, lo: int, hi: int) -> void:
-	var step_dt := 1.0 / float(Engine.physics_ticks_per_second)
-	var jumped := _rig_time < 0.0 or t < _rig_time or t - _rig_time > MAX_LERP_GAP \
-			or _rig_last_pos.distance_to(pos) > MAX_LERP_DISTANCE
-	if jumped:
-		var flip := run.flip_at(lo)
-		_rig.reset_pose(pos, -1.0 if flip else 1.0)
-		var vel := Vector2.ZERO
-		if hi != lo:
-			var span := run.times[hi] - run.times[lo]
-			if span > 0.0 and span <= MAX_LERP_GAP and run.positions[hi].distance_to(run.positions[lo]) <= MAX_LERP_DISTANCE:
-				vel = (run.positions[hi] - run.positions[lo]) / span
-		RigStateCodec.apply(_rig.input, run.rig_state_at(lo), pos, flip, step_dt, true, pos, Vector2.ZERO)
-		_rig.input.velocity = vel
-		_rig.step(step_dt)
-		_rig.view.restart()
-		_rig.view.capture(_rig.body.pose)
-		_rig_last_pos = pos
-		_rig_last_vel = vel
+func _play_sprite(part: RecordingPart, sample: int) -> void:
+	_sprite.flip_h = part.player.is_flipped_at(sample)
+	var animation := part.names.name_of(part.player.animation_at(sample))
+	if _sprite.sprite_frames.has_animation(animation) and (_sprite.animation != animation or not _sprite.is_playing()):
+		_sprite.play(animation)
+
+
+func _step_rig(part: RecordingPart, t: float) -> void:
+	var step := 1.0 / Engine.physics_ticks_per_second
+	if _rig_time < 0.0 or t < _rig_time or t - _rig_time > MAX_RIG_GAP \
+			or _rig_last_pos.distance_to(global_position) > RecordedTrack.JUMP:
 		_rig_time = t
-		_rig.view.manual_fraction = 1.0
-		return
-	var steps := int(floor((t - _rig_time) / step_dt))
-	if steps > 0:
-		if steps > MAX_RIG_STEPS:
-			_rig_time = t - float(MAX_RIG_STEPS) * step_dt
-			steps = MAX_RIG_STEPS
-		for _s in steps:
-			_rig_time += step_dt
-			var s_hi := _find_upper(_rig_time)
-			var s_lo := maxi(s_hi - 1, 0)
-			var s_pos := _lerp_pos(s_lo, s_hi, _interp_fraction(_rig_time, s_lo, s_hi))
-			var s_flip := run.flip_at(s_lo)
-			var fresh := s_pos.distance_to(_rig_last_pos) > MAX_LERP_DISTANCE
-			if fresh:
-				_rig.reset_pose(s_pos, -1.0 if s_flip else 1.0)
-			RigStateCodec.apply(_rig.input, run.rig_state_at(s_lo), s_pos, s_flip, step_dt, fresh, _rig_last_pos, _rig_last_vel)
-			_rig_last_pos = s_pos
-			_rig_last_vel = _rig.input.velocity
-			_rig.step(step_dt)
-	_rig.view.manual_fraction = clampf((t - _rig_time) / step_dt, 0.0, 1.0)
+		_move_rig(part, step, true)
+	_rig_time = maxf(_rig_time, t - MAX_RIG_STEPS * step)
+	while _rig_time + step <= t:
+		_rig_time += step
+		_move_rig(part, step, false)
+	_rig.view.manual_fraction = clampf((t - _rig_time) / step, 0.0, 1.0)
 
 
-func _interp_fraction(t: float, lo: int, hi: int) -> float:
-	if hi == lo:
-		return 0.0
-	var span := run.times[hi] - run.times[lo]
-	if span > 0.0 and span <= MAX_LERP_GAP:
-		return clampf((t - run.times[lo]) / span, 0.0, 1.0)
-	return 0.0
-
-
-func _lerp_pos(lo: int, hi: int, frac: float) -> Vector2:
-	var pos := run.positions[lo]
-	if frac > 0.0 and run.positions[hi].distance_to(pos) <= MAX_LERP_DISTANCE:
-		return pos.lerp(run.positions[hi], frac)
-	return pos
-
-
-func _find_upper(t: float) -> int:
-	var lo := 0
-	var hi := run.sample_count() - 1
-	while lo < hi:
-		var mid := (lo + hi) >> 1
-		if run.times[mid] < t:
-			lo = mid + 1
-		else:
-			hi = mid
-	return lo
+func _move_rig(part: RecordingPart, step: float, fresh: bool) -> void:
+	var player := part.player
+	var at := part.sample_at(_rig_time)
+	var place := player.place_between(at)
+	var flip := player.is_flipped_at(int(at))
+	if fresh:
+		_rig.reset_pose(place, -1.0 if flip else 1.0)
+	RigStateCodec.apply(_rig.input, player.figure_at(int(at)), place, flip, step, fresh, _rig_last_pos, _rig_last_vel)
+	if fresh:
+		_rig.input.velocity = player.step_from(int(at)) / part.interval
+	_rig_last_pos = place
+	_rig_last_vel = _rig.input.velocity
+	_rig.step(step)

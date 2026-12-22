@@ -31,9 +31,6 @@ var _next_seed := 0
 var _is_recreating_nodes: bool = false
 var _is_completed: bool = false
 
-var _ghost_recorder: GhostRecorder
-var _ghost_playback: GhostPlayback
-
 
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "abilities":
@@ -63,7 +60,7 @@ func _ready() -> void:
 		_pathfinder_manager.register_existing_characters()
 
 	_place_player_at_start(true)
-	_setup_ghost()
+	GhostPlayback.show_best_in(self, _player)
 	_store_initial_level_state()
 	_kept_at_start = KeptState.capture(self)
 	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):
@@ -126,43 +123,6 @@ func _place_player_at_start(shown: bool) -> void:
 	_apply_camera_limits.call_deferred()
 	_player.velocity = Vector2.ZERO
 	GameManager.place_player_in_level(respawn_position(), shown)
-
-
-func _setup_ghost() -> void:
-	var enabled := GameOptions.ghost_enabled()
-	_ghost_recorder = GhostRecorder.new()
-	_ghost_recorder.name = "GhostRecorder"
-	add_child(_ghost_recorder)
-	_ghost_recorder.setup(_player, self if enabled else null)
-	
-	if not enabled:
-		return
-	var best: GhostRun = GhostRun.load_from(GhostRun.path_for_level(_ghost_level_path()))
-	if best == null:
-		return
-	_ghost_playback = GhostPlayback.new()
-	_ghost_playback.name = "GhostPlayback"
-	add_child(_ghost_playback)
-	_ghost_playback.setup(best, _player, self)
-
-
-func _ghost_level_path() -> String:
-	return scene_file_path if scene_file_path != "" else GameManager.current_level
-
-
-# best times saved before ghosts existed have no recording
-func _save_ghost_if_fastest(level_time: float) -> void:
-	if _ghost_recorder == null:
-		return
-	var path := GhostRun.path_for_level(_ghost_level_path())
-	var saved: GhostRun = GhostRun.load_from(path)
-	if saved != null and saved.level_time <= level_time:
-		return
-	_ghost_recorder.finish(level_time).save_to(path)
-
-
-func get_ghost_recorder() -> GhostRecorder:
-	return _ghost_recorder
 
 
 func _store_initial_level_state() -> void:
@@ -290,8 +250,7 @@ func complete() -> void:
 	GameManager.session.record.set_run_time(GameManager.get_current_run_time(), GameManager.get_best_run_time())
 	if GameManager.session.is_ranked():
 		GameManager.save_level_time()
-		# before remove_player_from_level moves the player away
-		_save_ghost_if_fastest(level_time)
+		GameManager.saves.keep_ghost(scene_file_path, level_time)
 		GameAnalytics.track_level_completed(level_name, level_time)
 	GameManager.remove_player_from_level()
 	GameManager.finish_level()

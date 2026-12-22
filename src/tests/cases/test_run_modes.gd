@@ -42,7 +42,7 @@ func _unranked_tag() -> Label:
 
 func _forget_ghosts() -> void:
 	for level in LevelCatalog.levels:
-		DirAccess.remove_absolute(GhostRun.path_for_level(level.path))
+		DirAccess.remove_absolute(SavedGhost.path_for(level.path))
 
 
 func test_new_game_is_one_ranked_run_through_the_catalog_to_the_end_screen() -> void:

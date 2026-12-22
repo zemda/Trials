@@ -42,11 +42,8 @@ func _check_fits(guide: Guide, route: LevelRoute, layout: LevelLayout) -> void:
 		check(leg.name == route.leg_name(i), "%s leg %d is %s in the guide, %s in the route" % [title, i, leg.name, route.leg_name(i)])
 		check(leg.origin.distance_to(origin) < Guide.ORIGIN_SLACK, "%s %s: the guide starts at %s, its checkpoint is at %s" % [title, leg.name, leg.origin, origin])
 		check(absf(leg.start().x - leg.origin.x) < REACH and leg.start().y > leg.origin.y - REACH, "%s %s: the recording starts at %s, away from %s" % [title, leg.name, leg.start(), leg.origin])
-		check(leg.lines.size() == leg.run().sample_count() and leg.shot_ends.size() == leg.shot_times.size() and leg.shot_targets.size() == leg.shot_times.size(),
+		check(leg.lines.size() == leg.part().samples and leg.shot_ends.size() == leg.shot_times.size() and leg.shot_targets.size() == leg.shot_times.size(),
 				"%s %s: the hook track does not match the recording" % [title, leg.name])
-		var world := leg.world_track()
-		check(world != null and world.sample_count == leg.run().sample_count(),
-				"%s %s: the world track does not match the recording" % [title, leg.name])
 		if i + 1 < route.leg_count():
 			check(leg.end().distance_to(guide.legs[i + 1].origin) < REACH, "%s %s: ends at %s, away from the next checkpoint" % [title, leg.name, leg.end()])
 		else:
@@ -143,20 +140,16 @@ func test_three_deaths_at_one_checkpoint_offer_the_guide() -> void:
 	check(prompt.modulate.a > 0.5, "the third death offers the guide")
 
 
-func _track_span(track: WorldTrack.Track) -> float:
+func _track_span(track: RecordedTrack) -> float:
 	var best := 0.0
-	var p0 := track.pos_at(0)
-	for i in range(1, track.positions.size()):
-		best = maxf(best, p0.distance_to(track.positions[i]))
+	for i in track.size():
+		best = maxf(best, track.place_at(0).distance_to(track.place_at(i)))
 	return best
 
 
 func _has_moving_track(guide: Guide, fragment: String, min_move: float) -> bool:
 	for leg in guide.legs:
-		var world := leg.world_track()
-		if world == null:
-			continue
-		for track in world.tracks:
+		for track in RecordingPart.unpack(leg.recording).tracks:
 			if track.path.contains(fragment) and _track_span(track) >= min_move:
 				return true
 	return false
@@ -175,27 +168,23 @@ func test_guides_record_moving_world_tracks() -> void:
 func test_guide_world_is_translucent_copies_and_leaves_the_real_world_alone() -> void:
 	var level: LevelManager = await load_level(CRATE_LEVEL)
 	var leg := Guide.leg_for(level)
-	var world := leg.world_track() if leg else null
-	if not check(world != null and not world.tracks.is_empty(), "level 8 start leg has world tracks"):
+	var part := RecordingPart.unpack(leg.recording) if leg else null
+	if not check(part != null and not part.tracks.is_empty(), "level 8 start leg has world tracks"):
 		return
 	var real_before := {}
-	for track in world.tracks:
+	for track in part.tracks:
 		var node := level.get_node_or_null(track.path) as Node2D
 		if node != null:
 			real_before[node] = [node.global_transform, node.visible]
 	var playback := GuidePlayback.new()
 	level.add_child(playback)
 	playback.play(leg, player(), level)
-	var copies := playback.figure().get_world_playback()
-	if not check(copies != null and copies.copy_count() > 0, "the guide builds world copies"):
-		playback.free()
-		return
-	var run := leg.run()
+	var copies := playback.figure().world()
 	var moved_any := false
 	var tinted := true
-	for i in range(0, run.sample_count(), 5):
-		playback.figure().set_manual_time(run.times[i])
-		for track in world.tracks:
+	for i in range(0, part.samples, 5):
+		playback.figure().set_manual_time(i * part.interval)
+		for track in part.tracks:
 			var copy := copies.copy_for(track.path)
 			if copy == null or not copy.visible:
 				continue
@@ -209,4 +198,4 @@ func test_guide_world_is_translucent_copies_and_leaves_the_real_world_alone() ->
 		untouched = untouched and node.global_transform == real_before[node][0] and node.visible == real_before[node][1]
 	check(untouched, "the real world is not moved by the guide")
 	playback.free()
-	check(copies.container() == null or not is_instance_valid(copies.container()), "the copies go away with the guide")
+	check(not is_instance_valid(copies.container()), "the copies go away with the guide")

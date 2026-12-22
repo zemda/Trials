@@ -5,45 +5,40 @@ extends Resource
 ## where a respawn puts the player for this leg, a checkpoint flag or the level start
 @export var origin := Vector2.ZERO
 @export var ends_in_exit := false
-@export var ghost := PackedByteArray()
-## hook or held rope at each ghost sample, empty when there is none
+@export var recording := PackedByteArray()
+## hook or held rope at each sample, empty when there is none
 @export var lines: Array[PackedVector2Array] = []
 @export var shot_times := PackedFloat32Array()
 @export var shot_targets := PackedVector2Array()
 @export var shot_ends := PackedFloat32Array()
-@export var world := PackedByteArray()
 
-var _run: GhostRun
-var _world: WorldTrack
+var _part: RecordingPart
 
 
-func run() -> GhostRun:
-	if _run == null:
-		_run = GhostRun.from_bytes(ghost)
-		_run.world = world_track()
-	return _run
+func part() -> RecordingPart:
+	if _part == null:
+		_part = RecordingPart.unpack(recording, true)
+	return _part
 
 
-func world_track() -> WorldTrack:
-	if _world == null and not world.is_empty():
-		_world = WorldTrack.from_bytes(world)
-	return _world
+func player() -> RecordedPlayer:
+	return part().player if part() != null else RecordedPlayer.new()
 
 
 func duration() -> float:
-	return run().times[-1] if run() and run().sample_count() > 0 else 0.0
+	return part().end()
 
 
 func start() -> Vector2:
-	return run().positions[0]
+	return player().place_at(0)
 
 
 func end() -> Vector2:
-	return run().positions[-1]
+	return player().place_at(player().size() - 1)
 
 
 func sample_at(time: float) -> int:
-	return clampi(run().times.bsearch(time, false) - 1, 0, run().sample_count() - 1)
+	return int(part().sample_at(time))
 
 
 func line_at(time: float) -> PackedVector2Array:
@@ -52,7 +47,7 @@ func line_at(time: float) -> PackedVector2Array:
 
 func is_still_at(time: float) -> bool:
 	var i := sample_at(time)
-	return i + 1 < run().sample_count() and run().positions[i] == run().positions[i + 1] and lines[i].is_empty()
+	return i + 1 < player().size() and player().place_at(i) == player().place_at(i + 1) and lines[i].is_empty()
 
 
 ## the shot whose aim is shown at `time`, from `lead` seconds before it is fired until the hook lets go

@@ -9,8 +9,10 @@ class Result:
 	var flip_sprite: Sprite2D
 	var flip_anim: AnimatedSprite2D
 	var base_scale_x: float = 1.0
+	## how the live one looked when this was built
+	var flipped := false
 
-	func place(pos: Vector2, rot: float, flip: bool, flipping: bool) -> void:
+	func place(pos: Vector2, rot: float, flip: bool) -> void:
 		root.visible = true
 		root.global_position = pos
 		if rot_target != null:
@@ -18,14 +20,12 @@ class Result:
 				rot_target.rotation = rot
 		else:
 			root.global_rotation = rot
-		if not flipping:
-			return
 		if flip_sprite != null:
 			flip_sprite.flip_h = flip
 		elif flip_anim != null:
 			flip_anim.flip_h = flip
 		elif base_scale_x > 0.0:
-			root.scale.x = -base_scale_x if flip else base_scale_x
+			root.scale.x = base_scale_x if flip == flipped else -base_scale_x
 
 
 static func build(real: Node2D, track_name: String, flip_src: Node, rot_src: Node) -> Result:

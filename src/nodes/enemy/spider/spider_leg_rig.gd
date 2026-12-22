@@ -59,7 +59,11 @@ static func reached_foot(from: Vector2, to: Vector2, bend_side: float) -> Vector
 
 func place_hips(hub: Vector2, along: Vector2, up: Vector2) -> void:
 	for i in COUNT:
-		hip[i] = hub + along * HIP_ALONG[i] + up * HIP_UP[i]
+		hip[i] = hip_at(i, hub, along, up)
+
+
+static func hip_at(leg: int, hub: Vector2, along: Vector2, up: Vector2) -> Vector2:
+	return hub + along * HIP_ALONG[leg] + up * HIP_UP[leg]
 
 
 ## How far the knee bends out from the hip-foot line and to which side, -1 to 1.

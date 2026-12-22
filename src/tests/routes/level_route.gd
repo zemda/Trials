@@ -207,7 +207,7 @@ func wait_at_the_start(frames: int) -> void:
 
 ## the exit saves a best-run ghost, tests leave none behind
 func forget_ghost() -> void:
-	DirAccess.remove_absolute(GhostRun.path_for_level(level_path))
+	DirAccess.remove_absolute(SavedGhost.path_for(level_path))
 
 
 func _cleared(index: int) -> bool:

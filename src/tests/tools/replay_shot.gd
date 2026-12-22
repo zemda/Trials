@@ -20,13 +20,15 @@ class Shooter extends Node:
 		await _frames(120)
 		var level := get_tree().current_scene
 		var focus := level.find_children("*", args[1], true, false)[0] as Node2D
-		var recorder := WorldTrackRecorder.new()
-		recorder.setup(level)
+		for track: ReplayTrack in get_tree().get_nodes_in_group(ReplayTrack.GROUP):
+			track.everywhere = true
+		var recorder := PartRecorder.new(GameManager.get_player(), level)
+		recorder.begin(0.0, 1.0 / Engine.physics_ticks_per_second)
 		for i in int(args[args.size() - 1]) + 1:
 			await get_tree().physics_frame
 			recorder.sample()
-		var playback := GhostWorldPlayback.new()
-		playback.setup(recorder.finish(), level, GameManager.get_player())
+		var part := recorder.take()
+		var playback := GhostWorldPlayback.new(level, GameManager.get_player(), RecordingPart.paths_in(part.pack()))
 		for node in level.find_children("*", args[1], true, false):
 			node.visible = false
 		var camera := get_viewport().get_camera_2d()
@@ -40,7 +42,7 @@ class Shooter extends Node:
 		var frames: Array[Image] = []
 		for i in range(3, args.size()):
 			var tick := int(args[i])
-			playback.apply(tick, tick, 0.0)
+			playback.show_at(part, tick, 1.0)
 			await _frames(6)
 			RenderingServer.force_draw()
 			var shot := get_viewport().get_texture().get_image()

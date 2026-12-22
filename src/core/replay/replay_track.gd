@@ -4,11 +4,15 @@ extends Node
 const GROUP := &"replay_track"
 const HIDE_POS_SQ: float = 4.0
 const HIDE_ROT: float = deg_to_rad(1.0)
+## half the view and some more, a recording holds what is this close to the player
+const REACH := Vector2(640.0, 440.0)
 
 ## part of the object that moves, the parent when empty
 @export var part: NodePath
 ## recorded even when it never changes, so a replay can show it after the live one is gone
 @export var always := false
+## as wide as the level, so never too far to be recorded
+@export var everywhere := false
 
 var _flip_source: Node
 var _flip_resolved: bool = false
@@ -31,6 +35,11 @@ func target() -> Node2D:
 
 func make_pose() -> ReplayPose:
 	return null
+
+
+func is_near(point: Vector2, slack: float) -> bool:
+	var away := (target().global_position - point).abs()
+	return everywhere or (away.x < REACH.x + slack and away.y < REACH.y + slack)
 
 
 func read_pos() -> Vector2:
@@ -68,7 +77,10 @@ func flip_source() -> Node:
 
 
 func build_copy(copy_name: String) -> GhostVisualCopy.Result:
-	return GhostVisualCopy.build(target(), copy_name, flip_source(), rot_source())
+	var copy := GhostVisualCopy.build(target(), copy_name, flip_source(), rot_source())
+	if copy != null:
+		copy.flipped = read_flip()
+	return copy
 
 
 func rot_source() -> Node:

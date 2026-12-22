@@ -5,13 +5,13 @@ extends Node
 ## the hook only leaves the hand on the tick after the click
 const SHOT_GRACE := 0.05
 
+var _session := TestSession.new()
 var _route: LevelRoute
 var _leg: GuideLeg
-var _ghost: GhostRecorder
-var _world: WorldTrackRecorder
+var _recorder: PartRecorder
 var _ropes: Array[Node] = []
-var _started := 0
-var _next := 0.0
+var _ticks := 0
+var _ticks_per_sample := roundi(Engine.physics_ticks_per_second / GhostRecorder.SAMPLE_RATE)
 
 
 func _ready() -> void:
@@ -21,6 +21,7 @@ func _ready() -> void:
 		var route := LevelRoute.for_level(level.path)
 		if route == null or (not only.is_empty() and not level.path.get_file().get_basename() in only):
 			continue
+		route.session = _session
 		add_child(route)
 		var guide := await record(route)
 		route.queue_free()
@@ -28,8 +29,9 @@ func _ready() -> void:
 			failed += 1
 			continue
 		var path := Guide.path_for(level.path)
-		ResourceSaver.save(guide, path)
+		ResourceSaver.save(guide, path, ResourceSaver.FLAG_COMPRESS)
 		print("GUIDE %s: %d legs" % [path, guide.legs.size()])
+	_session.free()
 	get_tree().quit(1 if failed > 0 else 0)
 
 
@@ -53,12 +55,9 @@ func _record_leg(route: LevelRoute, index: int) -> GuideLeg:
 		var cleared := await route.attempt(index, tries)
 		var leg := _leg
 		_leg = null
-		leg.ghost = _ghost.run.to_bytes()
-		leg.world = _world.finish().to_bytes()
+		leg.recording = _recorder.take().pack()
 		_close_shot(leg, leg.duration())
 		leg.ends_in_exit = cleared and index == route.leg_count() - 1
-		_ghost.free()
-		_world = null
 		if cleared:
 			return leg
 	return null
@@ -70,19 +69,16 @@ func _start(route: LevelRoute, index: int) -> void:
 	_leg = GuideLeg.new()
 	_leg.name = route.leg_name(index)
 	_leg.origin = from.global_position if from else route.level.player_start_point.global_position
-	_ghost = GhostRecorder.new()
-	_ghost.setup(route.player())
-	_world = WorldTrackRecorder.new()
-	_world.setup(route.level)
+	_recorder = PartRecorder.new(route.player(), route.level)
+	_recorder.begin(0.0, float(_ticks_per_sample) / Engine.physics_ticks_per_second)
 	_ropes = route.all_of("Rope")
-	_started = Engine.get_physics_frames()
-	_next = 0.0
+	_ticks = 0
 
 
 func _physics_process(_delta: float) -> void:
 	if _leg == null or not is_instance_valid(_route.level) or _route.level.is_completed():
 		return
-	var t := float(Engine.get_physics_frames() - _started) / Engine.physics_ticks_per_second
+	var t := float(_ticks) / Engine.physics_ticks_per_second
 	var player := _route.player()
 	if Input.is_action_just_pressed("grapple"):
 		_close_shot(_leg, t)
@@ -92,11 +88,10 @@ func _physics_process(_delta: float) -> void:
 	var line := _line(player)
 	if line.is_empty() and not _leg.shot_times.is_empty() and t >= _leg.shot_times[-1] + SHOT_GRACE:
 		_close_shot(_leg, t)
-	if t >= _next:
-		_ghost.sample(t)
-		_world.sample()
+	if _ticks % _ticks_per_sample == 0:
+		_recorder.sample()
 		_leg.lines.append(line)
-		_next += 1.0 / GhostRecorder.SAMPLE_RATE
+	_ticks += 1
 
 
 func _line(player: Player) -> PackedVector2Array:

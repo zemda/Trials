@@ -3,7 +3,7 @@ extends RefCounted
 ## a run that can go on later, what was played so far and where it stands
 
 ## goes up with every change to what is saved, runs from before are dropped
-const VERSION := 2
+const VERSION := 3
 const FULL_RUN_PLACE := "run"
 
 var session: RunSession
@@ -13,10 +13,7 @@ var scene := ""
 var scene_hash := ""
 ## empty while the scene has not been entered yet
 var scene_state := {}
-## parts of the replay on disk for every scene of the level so far
-var recorded: Dictionary[String, int] = {}
-## marks those parts, leftovers of another try at the level never get in
-var recording := 0
+var recording := LevelRecording.new()
 var saved_at := 0.0
 
 
@@ -44,26 +41,18 @@ func describe() -> String:
 	return "   ".join(facts)
 
 
-func is_in_this_level(path: String) -> bool:
-	return scene != "" and LevelCatalog.find(path) == LevelCatalog.find(scene)
-
-
-## what was recorded in earlier scenes stays until the level is over
 func move_to(path: String) -> void:
-	if not is_in_this_level(path):
-		recorded.clear()
-		recording = randi()
+	recording.restart()
 	scene = path
 	scene_hash = _hash_of(path)
 	scene_state = {}
-	recorded[path] = 0
 
 
 ## ahead is added to the clock, what continuing from here costs
 func to_save(ahead: float) -> Dictionary:
 	var saved_session := session.to_save()
 	saved_session.clock.time += ahead
-	if scene_state.is_empty() and recorded.size() == 1:
+	if scene_state.is_empty():
 		saved_session.clock.level_start = session.clock.time
 	return {
 		"version": VERSION,
@@ -71,8 +60,7 @@ func to_save(ahead: float) -> Dictionary:
 		"scene": scene,
 		"scene_hash": scene_hash,
 		"scene_state": scene_state,
-		"recording": recording,
-		"recorded": recorded,
+		"recording": recording.to_save(),
 		"saved_at": Time.get_unix_time_from_system(),
 	}
 
@@ -85,8 +73,7 @@ static func from_save(value: Variant) -> SavedRun:
 	run.scene = value.scene
 	run.scene_hash = value.scene_hash
 	run.scene_state = value.scene_state
-	run.recording = value.recording
-	run.recorded.assign(value.recorded)
+	run.recording.load_save(value.recording)
 	run.saved_at = value.saved_at
 	return run
 

@@ -62,7 +62,7 @@ func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown
 	_anims[i] = _anim_index(anim)
 	_frames[i] = clampi(frame, 0, 255)
 	_flags[i] = flags
-	_rig_states[i] = rig_state & 0xFFFF
+	_rig_states[i] = rig_state
 	var count := mini(line.size(), MAX_LINE)
 	_line_sizes[i] = count
 	for k in count:

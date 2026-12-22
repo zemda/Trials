@@ -93,7 +93,8 @@ class Shooter extends Node:
 			return shots
 		var points := PackedVector2Array()
 		for leg in guide.legs:
-			points.append_array(leg.run().positions)
+			for i in leg.player().size():
+				points.append(leg.player().place_at(i))
 		for i in count:
 			var at := points[roundi(float(i) * (points.size() - 1) / maxi(count - 1, 1))]
 			shots.append("%d,%d@%d,%d" % [at.x, at.y, at.x, at.y])

@@ -9,18 +9,15 @@ const SWEEP_LEVELS := [
 	"res://levels/level20/Level20.tscn",
 ]
 const TICKS := 150
-const PROBES := [30, 80, 140]
 
 
-func _record(level: Node, probe: Callable) -> WorldTrack:
-	var recorder := WorldTrackRecorder.new()
-	recorder.setup(level)
+func _record(level: Node) -> RecordingPart:
+	var recorder := PartRecorder.new(player(), level)
+	recorder.begin(0.0, 1.0 / Engine.physics_ticks_per_second)
 	for tick in TICKS:
 		await physics_frames(1)
 		recorder.sample()
-		if PROBES.has(tick):
-			probe.call(tick)
-	return recorder.finish()
+	return recorder.take()
 
 
 func test_every_enemy_and_hazard_is_recorded() -> void:
@@ -28,13 +25,13 @@ func test_every_enemy_and_hazard_is_recorded() -> void:
 		var level := await load_level(path)
 		var untracked := PackedStringArray()
 		var shades := 0
-		var world := await _record(level, func(_tick: int) -> void: pass)
+		var part := await _record(level)
 		for node in level.find_children("*", "Node2D", true, true):
 			var scene := node.scene_file_path
 			if scene.begins_with("res://nodes/enemy/") or scene.begins_with("res://nodes/hazard/"):
 				if ReplayTrack.find(node) == null:
 					untracked.append(str(level.get_path_to(node)))
-		for track in world.tracks:
+		for track in part.tracks:
 			if level.get_node_or_null(track.path) is Shade:
 				shades += 1
 		check(untracked.is_empty(), "%s: enemies or hazards without a ReplayTrack: %s" % [path, ", ".join(untracked)])

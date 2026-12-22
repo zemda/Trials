@@ -3,10 +3,8 @@ extends Node
 ## keeps the run being played on disk, so however the game is left the run can go on later
 
 const STATE := "state.save"
-const PART := "part"
 const RESCUED := ".rescued"
 const AUTOSAVE_SECONDS := 2.0
-const PART_SAMPLES := int(GhostRecorder.SAMPLE_RATE * 10.0)
 
 var enabled := true
 
@@ -73,7 +71,7 @@ func start(session: RunSession) -> void:
 	run.move_to(session.first_level())
 	_hold(run)
 	_write_state(0.0)
-	_remove_uncounted_parts()
+	run.recording.remove_leftovers()
 
 
 func resume(run: SavedRun) -> void:
@@ -89,9 +87,10 @@ func is_resuming() -> bool:
 func enter(level: LevelManager) -> void:
 	if _run == null:
 		return
+	if _run.session.is_ranked():
+		_run.recording.follow(level, GameManager.get_player(), GameOptions.ghost_enabled())
 	if is_resuming():
 		level.load_state(_run.scene_state)
-		level.get_ghost_recorder().resume(_read_parts(), level)
 	_level = level
 	_level.progressed.connect(_keep_state)
 	_keep_state()
@@ -106,9 +105,7 @@ func tick(delta: float) -> void:
 
 ## false when the run could not be written
 func keep() -> bool:
-	if _level != null:
-		_write_part()
-		_keep_state()
+	_keep_state()
 	return not _failed
 
 
@@ -116,20 +113,25 @@ func has_failed() -> bool:
 	return _failed
 
 
+func keep_ghost(level: String, time: float) -> void:
+	if _run != null:
+		SavedGhost.offer(level, time, _run.recording)
+
+
 ## the scene is done, the run stands before the next one
 func advance(next_scene: String) -> void:
 	if _run == null:
 		return
-	if _level != null and _run.is_in_this_level(next_scene):
-		_write_part()
 	_level = null
 	_run.move_to(next_scene)
 	_write_state(0.0)
-	_remove_uncounted_parts()
+	_run.recording.remove_leftovers()
 
 
 ## the last write, a level may still tick while the menu loads
 func leave() -> void:
+	if _level != null:
+		_run.recording.close()
 	keep()
 	_let_go()
 
@@ -142,6 +144,7 @@ func finish() -> void:
 
 func _hold(run: SavedRun) -> void:
 	_run = run
+	_run.recording.folder = _folder(run.place())
 	_run.session.record.death_added.connect(_keep_state)
 
 
@@ -163,54 +166,20 @@ func _keep_state() -> void:
 func _write_state(ahead: float) -> void:
 	_since_write = 0.0
 	if _level != null:
-		if _level.get_ghost_recorder().untaken() >= PART_SAMPLES:
-			_write_part()
+		_run.recording.write_packed()
 		_run.scene_state = _level.save_state()
 	_failed = not SaveFile.write(_state_file(_run.place()), _run.to_save(ahead))
 	if _failed:
 		push_warning("RunKeeper: cannot write " + _state_file(_run.place()))
 
 
-# counted by the next state, so a part without one is never read
-func _write_part() -> void:
-	var samples := _level.get_ghost_recorder().take_samples()
-	if samples.is_empty():
-		return
-	var part := {"recording": _run.recording, "scene": _run.scene, "samples": samples}
-	if SaveFile.write(_part_file(_run.scene, _run.recorded[_run.scene]), part):
-		_run.recorded[_run.scene] += 1
-
-
-# the recorder's own business what is in them
-func _read_parts() -> Array[Dictionary]:
-	var parts: Array[Dictionary] = []
-	for i in _run.recorded[_run.scene]:
-		var part: Variant = SaveFile.read(_part_file(_run.scene, i))
-		if part is Dictionary and part.get("recording") == _run.recording:
-			parts.append(part.samples)
-	return parts
-
-
-func _remove_uncounted_parts() -> void:
-	var counted := PackedStringArray()
-	for scene in _run.recorded:
-		for i in _run.recorded[scene]:
-			counted.append(_part_file(scene, i))
-	for file in DirAccess.get_files_at(_folder(_run.place())):
-		var path := _folder(_run.place()).path_join(file)
-		if file.get_extension() == PART and not counted.has(path):
-			DirAccess.remove_absolute(path)
-
-
 # it may be closing, and files need one more frame to get into the browser
 func _on_page_hidden() -> void:
-	keep()
 	if _run == null:
 		return
-	var files := PackedStringArray([_state_file(_run.place())])
-	var parts := _run.recorded[_run.scene]
-	if parts > 0:
-		files.append(_part_file(_run.scene, parts - 1))
+	var files := _run.recording.flush()
+	files.append(_state_file(_run.place()))
+	keep()
 	_page.store(files)
 
 
@@ -249,7 +218,3 @@ func _folder(place: String) -> String:
 
 func _state_file(place: String) -> String:
 	return _folder(place).path_join(STATE)
-
-
-func _part_file(scene: String, index: int) -> String:
-	return _folder(_run.place()).path_join("%s.%d.%s" % [SavedRun.short_name(scene), index, PART])

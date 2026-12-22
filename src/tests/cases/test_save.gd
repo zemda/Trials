@@ -26,11 +26,12 @@ func test_a_continued_run_is_the_same_as_after_the_restart_key() -> void:
 	await level.progressed
 	var restarted := _state_of(level)
 	check(restarted.gate, "the checkpoint does not keep the gate open")
-	var samples := level.get_ghost_recorder().run.sample_count()
+	var left_at := GameManager.get_level_time()
 	GameManager.go_to_main_menu()
 	await SceneChanger.scene_loaded
 
 	if check(run != null and run.still_fits() and saves.find(place) != null, "the run is not saved"):
+		run.recording = saves.find(place).recording
 		GameManager.continue_run(run)
 		await SceneChanger.scene_loaded
 		level = get_tree().current_scene as LevelManager
@@ -39,10 +40,15 @@ func test_a_continued_run_is_the_same_as_after_the_restart_key() -> void:
 		for what: String in restarted:
 			check(continued[what] == restarted[what], "%s is %s instead of %s" % [what, continued[what], restarted[what]])
 		check(GameManager.session.record.total_deaths() == 0, "leaving counts as a death")
-		check(level.get_ghost_recorder().run.sample_count() > samples / 2, "the recording does not go on")
+		await physics_frames(60)
+		var now := GameManager.get_level_time()
+		saves.keep_ghost(LEVEL, now)
+		var tape := SavedGhost.tape_for(LEVEL, LEVEL)
+		check(tape != null and tape.part_at(left_at - 0.5) != null and tape.part_at(now - 0.5) != null, "the recording does not go on")
 		run.scene_hash = ""
 		check(not run.still_fits(), "a run is offered in a level that changed")
 	saves.finish()
+	DirAccess.remove_absolute(SavedGhost.path_for(LEVEL))
 	check(saves.find(place) == null, "a finished run is still offered")
 	saves.enabled = false
 

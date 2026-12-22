@@ -11,7 +11,7 @@ class BarrierCopy:
 	var direction: int = 0
 	var across: int = 16
 
-	func place(pos: Vector2, _rot: float, _flip: bool, _flipping: bool) -> void:
+	func place(pos: Vector2, _rot: float, _flip: bool) -> void:
 		var px := pos.x
 		if px <= 0.5:
 			root.visible = false

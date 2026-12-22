@@ -30,7 +30,7 @@ static func respawn_point(level: LevelManager) -> Vector2:
 
 func leg_from(origin: Vector2) -> GuideLeg:
 	for leg in legs:
-		if leg.origin.distance_to(origin) < ORIGIN_SLACK:
+		if leg.origin.distance_to(origin) < ORIGIN_SLACK and RecordingPart.is_readable(leg.recording):
 			return leg
 	return null
 
@@ -38,10 +38,8 @@ func leg_from(origin: Vector2) -> GuideLeg:
 ## whether the recorded player ever stood with its feet inside the area
 func passes(area: Rect2) -> bool:
 	for leg in legs:
-		var run := leg.run()
-		if run == null:
-			continue
-		for point in run.positions:
-			if area.has_point(point):
+		var player := leg.player()
+		for i in player.size():
+			if area.has_point(player.place_at(i)):
 				return true
 	return false

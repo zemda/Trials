@@ -28,7 +28,7 @@ func record(tape: EchoTape, tick: int) -> void:
 	var frame := _sprite.frame if _sprite != null else 0
 	var flip := _sprite.flip_h if _sprite != null else false
 	var shown := player.visible and not player.is_dead
-	tape.record(tick, player.global_position, anim, frame, flip, shown, _line(), RigStateCodec.pack_player(player))
+	tape.record(tick, player.global_position, anim, frame, flip, shown, _line(), FigureState.of(player))
 
 
 func _line() -> PackedVector2Array:

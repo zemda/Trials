@@ -15,8 +15,8 @@ func stride() -> int:
 	return 1
 
 
-func read(_textures: TextureTable) -> PackedInt32Array:
-	return PackedInt32Array([roundi(_cloud.clock() * CLOCK_SCALE)])
+func write(row: PackedInt32Array, at: int, _names: NameTable) -> void:
+	row[at] = roundi(_cloud.clock() * CLOCK_SCALE)
 
 
 func build_copy(root: Node2D) -> void:
@@ -26,5 +26,5 @@ func build_copy(root: Node2D) -> void:
 	_copy.setup(_cloud.moth_count(), _cloud.spread())
 
 
-func apply(values: PackedInt32Array, offset: int, _textures: TextureTable) -> void:
-	_copy.seek(values[offset] / CLOCK_SCALE)
+func apply(rows: PackedInt32Array, at: int, _names: NameTable) -> void:
+	_copy.seek(rows[at] / CLOCK_SCALE)
