@@ -41,9 +41,10 @@ vec3 bone(int level) {
 	return vec3(0.995);
 }
 
-/* deep to its bright surface */
+/* 3 for its bright surface */
 vec3 water(float tone) {
-	return (edge * 0.48 + light * 0.25) * (1.0 + 0.25 * tone);
+	vec3 deep = edge * 0.48 + light * 0.25;
+	return tone > 0.0 ? mix(deep, edge, tone / 3.0) : deep * (1.0 + 0.25 * tone);
 }
 
 /* a piece broken out of the ground of the map */
@@ -109,7 +110,7 @@ void fragment() {
 			int column = int(here.g * 255.0 + 0.5);
 			paint = vec4(column > 127 ? edge : stone(ivec2(column, stuff - 144)), 1.0);
 		} else if (stuff > 164 && stuff < 190) {
-			paint = stuff < 175 ? vec4(water(tone), 1.0) : vec4(shade * 0.3 + light * 0.7, 0.86);
+			paint = stuff < 175 ? vec4(water(tone), 1.0) : vec4(shade * 0.3 + light * (0.7 + 0.3 * tone), 0.86);
 			if (LINED(here)) {
 				if (!GLAZED(up) || !GLAZED(left)) {
 					paint = vec4(bone(3), 1.0);

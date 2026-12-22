@@ -11,7 +11,6 @@ func _enter() -> void:
 	host.aim_locked = false
 	host.aim_time_left = host.telegraph_time
 	_aim_at_player()
-	host.sprite.modulate = Color(1.0, 1.0, 1.0)
 
 
 func update(delta: float) -> void:
@@ -25,14 +24,7 @@ func update(delta: float) -> void:
 			_gave_up = true
 			return
 		_aim_at_player()
-	host.face(host.aim_direction.x)
-	if host.aim_locked:
-		host.set_frame(2)
-		host.sprite.position = Vector2.ZERO
-	else:
-		host.set_frame(int(_elapsed / 0.06) % 2)
-		host.sprite.position = Vector2(float(int(_elapsed / 0.04) % 2) - 0.5, 0.0).round()
-	host.overlay.queue_redraw()
+	host.aim_line.show_line(host.global_position, host.dash_end(host.aim_direction), host.aim_locked)
 
 
 func _transition() -> int:
@@ -44,11 +36,14 @@ func _transition() -> int:
 
 
 func _exit() -> void:
-	host.sprite.position = Vector2.ZERO
+	host.aim_line.clear()
 	if _gave_up:
 		host.cooldown_left = host.GIVE_UP_COOLDOWN
 		host.aim_locked = false
-	host.overlay.queue_redraw()
+
+
+func progress() -> float:
+	return clampf(_elapsed / maxf(host.telegraph_time, 0.01), 0.0, 1.0)
 
 
 func _in_reach(target: Player) -> bool:

@@ -8,9 +8,6 @@ func _enter() -> void:
 	_travelled = 0.0
 	_done = false
 	host.hit_player = false
-	host.sprite.modulate = Color.WHITE
-	host.set_frame(2)
-	host.face(host.aim_direction.x)
 
 
 func update(delta: float) -> void:
@@ -23,7 +20,6 @@ func update(delta: float) -> void:
 	var moved: float = start.distance_to(host.global_position)
 	_travelled += moved
 	host.velocity = host.aim_direction * host.dash_speed
-	host.overlay.add_trail(delta)
 
 	if _touches_player(start, host.global_position):
 		_hit()
@@ -58,6 +54,10 @@ func _transition() -> int:
 
 func _exit() -> void:
 	host.velocity = Vector2.ZERO
+
+
+func progress() -> float:
+	return clampf(_travelled / maxf(host.dash_distance, 0.01), 0.0, 1.0)
 
 
 func _touches_player(from: Vector2, to: Vector2) -> bool:

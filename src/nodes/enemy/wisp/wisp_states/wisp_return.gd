@@ -1,24 +1,21 @@
 extends FSMState
 
-var _elapsed := 0.0
+## how far it was from home when it turned back
+var _way := 0.0
 
 
 func _enter() -> void:
-	_elapsed = 0.0
-	host.sprite.modulate = Color(0.55, 0.55, 0.6)
+	_way = host.global_position.distance_to(host.home)
 	host.collision_mask = 0
 
 
 func update(delta: float) -> void:
-	_elapsed += delta
 	var to_home: Vector2 = host.home - host.global_position
 	var step: float = host.return_speed * delta
 	if to_home.length() <= step:
 		host.global_position = host.home
 	else:
 		host.global_position += to_home.normalized() * step
-	host.face(to_home.x)
-	host.set_frame(int(_elapsed / 0.35) % 2)
 
 
 func _transition() -> int:
@@ -30,3 +27,7 @@ func _transition() -> int:
 func _exit() -> void:
 	host.collision_mask = host.WORLD_MASK
 	host.cooldown_left = host.attack_cooldown
+
+
+func progress() -> float:
+	return clampf(1.0 - host.global_position.distance_to(host.home) / maxf(_way, 0.01), 0.0, 1.0)

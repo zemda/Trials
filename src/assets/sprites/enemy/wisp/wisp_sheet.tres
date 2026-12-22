@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CreatureSheet" format=3]
+
+[ext_resource type="Script" path="res://core/creature/creature_sheet.gd" id="1_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/wisp/wisp.png" id="2_picture"]
+
+[resource]
+script = ExtResource("1_sheet")
+picture = ExtResource("2_picture")
+names = PackedStringArray("arm_0_0", "arm_0_1", "arm_0_2", "arm_0_3", "arm_0_4", "arm_1_0", "arm_1_1", "arm_1_2", "arm_1_3", "arm_1_4", "arm_2_0", "arm_2_1", "arm_2_2", "arm_2_3", "arm_2_4", "arm_3_0", "arm_3_1", "arm_3_2", "arm_3_3", "arm_3_4", "arm_4_0", "arm_4_1", "arm_4_2", "arm_4_3", "arm_4_4", "skirt", "bell", "water", "bubble", "eye_0", "eye_1", "sting")
+cuts = Array[Rect2]([Rect2(146, 0, 5, 4), Rect2(152, 0, 5, 3), Rect2(158, 0, 5, 3), Rect2(164, 0, 5, 3), Rect2(170, 0, 5, 3), Rect2(146, 0, 5, 4), Rect2(152, 0, 5, 3), Rect2(158, 0, 5, 3), Rect2(164, 0, 5, 3), Rect2(170, 0, 5, 3), Rect2(146, 0, 5, 4), Rect2(152, 0, 5, 3), Rect2(158, 0, 5, 3), Rect2(164, 0, 5, 3), Rect2(170, 0, 5, 3), Rect2(146, 0, 5, 4), Rect2(152, 0, 5, 3), Rect2(158, 0, 5, 3), Rect2(164, 0, 5, 3), Rect2(170, 0, 5, 3), Rect2(146, 0, 5, 4), Rect2(152, 0, 5, 3), Rect2(158, 0, 5, 3), Rect2(164, 0, 5, 3), Rect2(170, 0, 5, 3), Rect2(49, 0, 60, 30), Rect2(0, 0, 48, 48), Rect2(215, 92, 42, 42), Rect2(120, 0, 6, 6), Rect2(110, 0, 9, 12), Rect2(110, 0, 9, 12), Rect2(127, 0, 18, 30), Rect2(176, 0, 42, 42), Rect2(0, 49, 42, 42), Rect2(43, 49, 42, 42), Rect2(86, 49, 42, 42), Rect2(129, 49, 42, 42), Rect2(172, 49, 42, 42), Rect2(215, 49, 42, 42), Rect2(0, 92, 42, 42), Rect2(43, 92, 42, 42), Rect2(86, 92, 42, 42), Rect2(129, 92, 42, 42), Rect2(172, 92, 42, 42), Rect2(215, 92, 42, 42), Rect2(0, 135, 3, 5), Rect2(4, 135, 3, 4), Rect2(8, 135, 2, 3)])
+pivots = PackedVector2Array(1, 2, 1, 1.5, 1, 1.5, 1, 1.5, 1, 1.5, 1, 2, 1, 1.5, 1, 1.5, 1, 1.5, 1, 1.5, 1, 2, 1, 1.5, 1, 1.5, 1, 1.5, 1, 1.5, 1, 2, 1, 1.5, 1, 1.5, 1, 1.5, 1, 1.5, 1, 2, 1, 1.5, 1, 1.5, 1, 1.5, 1, 1.5, 30, 3, 24, 24, 21, 21, 3, 3, 4.5, 6, 4.5, 6, 9, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 1, 4, 1, 3, 1, 2)
+orders = PackedByteArray(1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 8, 8, 9, 9, 10, 10, 12, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
+far = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)

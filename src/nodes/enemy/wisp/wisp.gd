@@ -1,12 +1,6 @@
 class_name Wisp
 extends CharacterBody2D
 
-const FRAMES: Array[Texture2D] = [
-	preload("res://assets/sprites/enemy/wisp/wisp_wings_up.svg"),
-	preload("res://assets/sprites/enemy/wisp/wisp_wings_down.svg"),
-	preload("res://assets/sprites/enemy/wisp/wisp_dash.svg"),
-]
-
 const WORLD_MASK := 1 | 1024
 const PLAYER_MASK := 2
 const PLAYER_CHEST := Vector2(0.0, -14.0)
@@ -38,14 +32,11 @@ var hit_player := false
 var _has_home := false
 
 @onready var fsm: FSM = $FSM
-@onready var sprite: Sprite2D = $Sprite2D
 @onready var hit_area: Area2D = $HitArea
-@onready var overlay: Node2D = $Overlay
+@onready var aim_line: WispAimLine = $AimLine
 
 
 func _ready() -> void:
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.texture = FRAMES[0]
 	fsm.set_host(self)
 
 
@@ -55,6 +46,10 @@ func _physics_process(delta: float) -> void:
 		home = global_position
 		_has_home = true
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
+
+
+func state_name() -> StringName:
+	return fsm.current_state.state_name if fsm.current_state != null else &""
 
 
 func get_target() -> Player:
@@ -71,15 +66,6 @@ func target_point(target: Player) -> Vector2:
 func can_see(target: Player) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(global_position, target_point(target), 1, SwitchTarget.see_through_bodies(get_tree()))
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
-
-
-func face(direction_x: float) -> void:
-	if absf(direction_x) > 0.1:
-		sprite.flip_h = direction_x < 0.0
-
-
-func set_frame(frame: int) -> void:
-	sprite.texture = FRAMES[clampi(frame, 0, FRAMES.size() - 1)]
 
 
 func dash_end(direction: Vector2) -> Vector2:

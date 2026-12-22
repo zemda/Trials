@@ -1,14 +1,17 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp.gd" id="1_wisp"]
-[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_overlay.gd" id="2_overlay"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_view.gd" id="2_view"]
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_hover.gd" id="3_hover"]
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_aim.gd" id="4_aim"]
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_dash.gd" id="5_dash"]
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_recover.gd" id="6_recover"]
 [ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_states/wisp_return.gd" id="7_return"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="8_fsm"]
-[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://nodes/enemy/wisp/wisp_aim_line.gd" id="9_line"]
+[ext_resource type="Script" path="res://core/replay/pose/creature_replay_track.gd" id="10_replay"]
+[ext_resource type="Resource" path="res://assets/sprites/enemy/wisp/wisp_sheet.tres" id="11_sheet"]
+[ext_resource type="Resource" path="res://nodes/enemy/wisp/wisp_moments.tres" id="12_moments"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 5.0
@@ -25,8 +28,6 @@ script = ExtResource("1_wisp")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_body")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-
 [node name="HitArea" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
@@ -34,9 +35,6 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
 shape = SubResource("CircleShape2D_hit")
-
-[node name="Overlay" type="Node2D" parent="."]
-script = ExtResource("2_overlay")
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("8_fsm")
@@ -57,5 +55,14 @@ script = ExtResource("6_recover")
 [node name="state_return" type="Node" parent="FSM"]
 script = ExtResource("7_return")
 
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("2_view")
+sheet = ExtResource("11_sheet")
+moments = ExtResource("12_moments")
+
+[node name="AimLine" type="Node2D" parent="."]
+script = ExtResource("9_line")
+
 [node name="ReplayTrack" type="Node" parent="."]
-script = ExtResource("replay_track_script")
+script = ExtResource("10_replay")
+view = NodePath("../View")

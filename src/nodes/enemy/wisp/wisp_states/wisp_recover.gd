@@ -8,9 +8,6 @@ func _enter() -> void:
 	_elapsed = 0.0
 	_start_velocity = host.aim_direction * host.dash_speed * 0.25
 	host.aim_locked = false
-	host.sprite.modulate = Color(0.45, 0.45, 0.5)
-	host.set_frame(1)
-	host.overlay.queue_redraw()
 
 
 func update(delta: float) -> void:
@@ -18,8 +15,11 @@ func update(delta: float) -> void:
 	var left := clampf(1.0 - _elapsed / maxf(host.recover_time, 0.01), 0.0, 1.0)
 	host.velocity = _start_velocity * left * left
 	host.move_and_collide(host.velocity * delta)
-	host.set_frame(1)
 
 
 func _transition() -> int:
 	return states.RETURN if _elapsed >= host.recover_time else states.NONE
+
+
+func progress() -> float:
+	return clampf(_elapsed / maxf(host.recover_time, 0.01), 0.0, 1.0)
