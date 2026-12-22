@@ -24,11 +24,7 @@ const FALL_LIMIT := 4000.0
 @export_range(0.0, 400.0) var patrol_distance: float = 0.0
 @export_range(-1, 1, 2) var start_facing: int = 1
 @export_range(32.0, 800.0) var sight_range: float = 224.0
-@export var sees_behind: bool = true:
-	set(value):
-		sees_behind = value
-		if is_node_ready():
-			rig.show_blinkers(not value)
+@export var sees_behind: bool = true
 @export var one_way: bool = false
 @export_range(0.0, 32.0) var level_band: float = 12.0
 @export_range(0.2, 2.0) var windup_time: float = 0.6
@@ -39,11 +35,7 @@ const FALL_LIMIT := 4000.0
 @export_range(0, 20) var breaks_blocks: int = 4
 @export_range(0.0, 0.9) var block_slowdown: float = 0.15
 @export_range(0.5, 10.0) var stun_time: float = 2.5
-@export var lethal: bool = false:
-	set(value):
-		lethal = value
-		if is_node_ready():
-			rig.apply_look(value)
+@export var lethal: bool = false
 @export_range(0.0, 1500.0) var knockback_force: float = 420.0
 @export var returns_home: bool = true
 var home := Vector2.ZERO
@@ -53,7 +45,6 @@ var brake_x := INF
 var hits := 0
 var walls := 0
 var blocks_smashed := 0
-var tick_usec := 0
 
 var _started := false
 var _fall_limit := FALL_LIMIT
@@ -62,8 +53,6 @@ var _breaker: RamBlockBreaker
 
 @onready var back: AnimatableBody2D = $Back
 @onready var back_shape: CollisionShape2D = $Back/CollisionShape2D
-@onready var rig: RamRig = $Rig
-@onready var effects: RamEffects = $Effects
 
 
 func _ready() -> void:
@@ -73,23 +62,15 @@ func _ready() -> void:
 	charge_direction = facing
 	_sensors = RamSensors.new(self)
 	_breaker = RamBlockBreaker.new(self)
-	rig.setup(self)
-	rig.apply_look(lethal)
-	rig.show_blinkers(not sees_behind)
-	effects.setup(self)
 
 
 func _physics_process(delta: float) -> void:
-	var started := Time.get_ticks_usec()
 	if not _started:
 		_start()
 	fsm.step(delta)
 	if not is_dead():
 		if global_position.y > _fall_limit or _sensors.hazard_kills():
 			die()
-	rig.step(delta)
-	effects.step(delta)
-	tick_usec = Time.get_ticks_usec() - started
 
 
 func advance(delta: float) -> void:

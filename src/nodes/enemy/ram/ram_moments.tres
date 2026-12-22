@@ -1,0 +1,209 @@
+[gd_resource type="Resource" script_class="Moments" format=3]
+
+[ext_resource type="Script" path="res://core/creature/moment.gd" id="1_moment"]
+[ext_resource type="Script" path="res://core/creature/moments.gd" id="2_moments"]
+
+[sub_resource type="Resource" id="idle1"]
+script = ExtResource("1_moment")
+state = &"IDLE"
+takes = 1.6
+places = PackedVector2Array(8, -22.6, -10.5, -22.4, 18.5, -7.6, 0.1, 0, 0, 0.1, 0, 0)
+swing = PackedVector2Array(0.9, 0, 0.5, 0.5, 0.25, 0.3, 0, 0, 0, 0, 1, 0.4)
+beat = 0.24
+
+[sub_resource type="Resource" id="watch1"]
+script = ExtResource("1_moment")
+state = &"WATCH"
+takes = 0.12
+places = PackedVector2Array(8, -24.8, -10.5, -23.4, 17, -25, 0.36, 0, 0, 0.5, 0, 0)
+swing = PackedVector2Array(0.6, 0, 0.35, 0.5, 0.3, 0.2, 0, 0, 0, 0, 0.6, 0.3)
+beat = 0.36
+heed = 0.75
+
+[sub_resource type="Resource" id="bears1"]
+script = ExtResource("1_moment")
+state = &"BEARS"
+takes = 0.1
+places = PackedVector2Array(8, -24, -10.5, -23, 15.5, -28, 0.1, 0, 0, 0.3, 0, 0)
+swing = PackedVector2Array(0.6, 0, 0.35, 0.5, 0.3, 0.2, 0, 0, 0, 0, 0.6, 0.3)
+beat = 0.36
+heed = 0.85
+
+[sub_resource type="Resource" id="return1"]
+script = ExtResource("1_moment")
+state = &"RETURN"
+takes = 0.3
+places = PackedVector2Array(8, -23.8, -10.5, -23, 18, -18, 0.55, 0, 0, 0, 0, 0)
+swing = PackedVector2Array(1, 0, 1, 1.9, 1.3, 0.8, 0, 0, 0, 0, 0.5, 1)
+beat = -2
+
+[sub_resource type="Resource" id="windup1"]
+script = ExtResource("1_moment")
+state = &"WINDUP"
+takes = 0.06
+places = PackedVector2Array(8, -25.2, -10.5, -23.2, 16.5, -26.5, 0.12, 0, 0, -0.5, 0, 1)
+swing = PackedVector2Array(0.6, 0, 0.35, 0.5, 0.3, 0.2, 0, 0, 0, 0, 0, 0)
+beat = 0.4
+
+[sub_resource type="Resource" id="windup2"]
+script = ExtResource("1_moment")
+state = &"WINDUP"
+from = 0.1
+takes = 0.28
+places = PackedVector2Array(3, -23.2, -14, -19.4, 11.5, -21.4, 1.24, 0, 0, -0.7, 0, 1.3)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+beat = 0.4
+
+[sub_resource type="Resource" id="windup3"]
+script = ExtResource("1_moment")
+state = &"WINDUP"
+from = 0.72
+places = PackedVector2Array(3, -23.2, -14, -19.4, 11.5, -21.4, 1.24, 0, 0, -0.7, 0, 1.3)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+still = true
+
+[sub_resource type="Resource" id="windup_quick1"]
+script = ExtResource("1_moment")
+state = &"WINDUP_QUICK"
+takes = 0.03
+places = PackedVector2Array(3, -25, -13, -20.5, 10, -28, -0.25, 0, 0, -0.7, 0, 1.3)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 1.8
+
+[sub_resource type="Resource" id="windup_quick2"]
+script = ExtResource("1_moment")
+state = &"WINDUP_QUICK"
+from = 0.42
+takes = 0.03
+places = PackedVector2Array(4, -22.4, -13, -19.6, 13, -20.4, 1.24, 0, 0, -0.7, 0, 1.3)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 2.2
+
+[sub_resource type="Resource" id="windup_quick3"]
+script = ExtResource("1_moment")
+state = &"WINDUP_QUICK"
+from = 0.84
+places = PackedVector2Array(4, -22.4, -13, -19.6, 13, -20.4, 1.24, 0, 0, -0.7, 0, 1.3)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+still = true
+
+[sub_resource type="Resource" id="charge1"]
+script = ExtResource("1_moment")
+state = &"CHARGE"
+takes = 0.08
+places = PackedVector2Array(11, -22.6, -12.5, -23.2, 18.4, -19.8, 1.08, 0.05, 0, -0.8, 0, 0)
+swing = PackedVector2Array(3, 0.9, 3.2, -2.2, 1.6, 1.7, 0, 0, 0, 0, 0.9, 2.4)
+beat = -1
+
+[sub_resource type="Resource" id="skid1"]
+script = ExtResource("1_moment")
+state = &"SKID"
+places = PackedVector2Array(6, -20.8, -8.5, -26, 19, -15.5, 0.45, 0, 0, 0.4, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+beat = 0.4
+
+[sub_resource type="Resource" id="skid2"]
+script = ExtResource("1_moment")
+state = &"SKID"
+from = 0.04
+takes = 0.1
+places = PackedVector2Array(7, -22, -10.5, -22.4, 17, -20, 0.5, 0, 0, 0, 0, 0)
+swing = PackedVector2Array(0.6, 0, 0.35, 0.5, 0.3, 0.2, 0, 0, 0, 0, 1.1, 0)
+beat = 0.9
+
+[sub_resource type="Resource" id="stun1"]
+script = ExtResource("1_moment")
+state = &"STUN"
+takes = 0.1
+places = PackedVector2Array(5, -20.4, -11, -20.4, 12.5, -11, 1.16, 0.08, 0, -0.6, 0, 0)
+swing = PackedVector2Array(0.9, 0.4, 1.6, 0, 0.9, 0.7, 0, 0, 0, 0, 1.3, 0.5)
+beat = 1.1
+spread = 2.5
+
+[sub_resource type="Resource" id="stun2"]
+script = ExtResource("1_moment")
+state = &"STUN"
+from = 0.38
+takes = 0.22
+places = PackedVector2Array(5, -22.38, -11, -21.21, 13.85, -15.05, 0.935, 0.044, 0, -0.105, 0, 0)
+swing = PackedVector2Array(0.9, 0.4, 1.6, 0, 0.9, 0.7, 0, 0, 0, 0, 1.3, 0.5)
+beat = 1.1
+spread = 1.375
+
+[sub_resource type="Resource" id="stun3"]
+script = ExtResource("1_moment")
+state = &"STUN"
+from = 0.47
+takes = 0.1
+places = PackedVector2Array(5, -20.4, -11, -20.4, 12.5, -11, 1.16, 0.08, 0, -0.6, 0, 0)
+swing = PackedVector2Array(0.9, 0.4, 1.6, 0, 0.9, 0.7, 0, 0, 0, 0, 1.3, 0.5)
+beat = 1.1
+spread = 2.5
+
+[sub_resource type="Resource" id="stun4"]
+script = ExtResource("1_moment")
+state = &"STUN"
+from = 0.6
+takes = 0.26
+places = PackedVector2Array(5, -23.48, -11, -21.66, 14.6, -17.3, 0.81, 0.024, 0, 0.17, 0, 0)
+swing = PackedVector2Array(0.9, 0.4, 1.6, 0, 0.9, 0.7, 0, 0, 0, 0, 1.3, 0.5)
+beat = 1.1
+spread = 0.75
+
+[sub_resource type="Resource" id="stun5"]
+script = ExtResource("1_moment")
+state = &"STUN"
+from = 0.71
+takes = 0.1
+places = PackedVector2Array(5, -20.4, -11, -20.4, 12.5, -11, 1.16, 0.08, 0, -0.6, 0, 0)
+swing = PackedVector2Array(0.9, 0.4, 1.6, 0, 0.9, 0.7, 0, 0, 0, 0, 1.3, 0.5)
+beat = 1.1
+spread = 2.5
+
+[sub_resource type="Resource" id="stun6"]
+script = ExtResource("1_moment")
+state = &"STUN"
+from = 0.8
+takes = 0.3
+places = PackedVector2Array(5, -24.8, -11, -22.2, 15.5, -20, 0.66, 0, 0, 0.5, 0, 0)
+swing = PackedVector2Array(0.9, 0.4, 1.6, 0, 0.9, 0.7, 0, 0, 0, 0, 1.3, 0.5)
+beat = 1.1
+
+[sub_resource type="Resource" id="pressed1"]
+script = ExtResource("1_moment")
+state = &"PRESSED"
+places = PackedVector2Array(7, -18.4, -11, -18, 19, -8, 0.15, 0.2, 0, -0.9, 0, -1.4)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+beat = 1.2
+spread = 3.5
+
+[sub_resource type="Resource" id="pressed2"]
+script = ExtResource("1_moment")
+state = &"PRESSED"
+from = 0.45
+takes = 0.2
+places = PackedVector2Array(7, -20.5, -10.5, -20.8, 17, -14, 0.4, 0, 0, -0.2, 0, 0)
+swing = PackedVector2Array(0.6, 0, 0.35, 0.5, 0.3, 0.2, 0, 0, 0, 0, 1.2, 0)
+beat = 1.2
+spread = 2
+
+[sub_resource type="Resource" id="wake1"]
+script = ExtResource("1_moment")
+state = &"WAKE"
+takes = 0.1
+places = PackedVector2Array(8, -24, -10.5, -23, 17, -22, 0.42, 0, 0, 0.4, 0, 0)
+swing = PackedVector2Array(0.6, 0, 0.35, 0.5, 0.3, 0.2, 0, 0, 0, 0, 1, 0)
+beat = 0.8
+
+[sub_resource type="Resource" id="dead1"]
+script = ExtResource("1_moment")
+state = &"DEAD"
+places = PackedVector2Array(7.5, -9, -10.5, -8.4, 21.5, -6.8, 0.03, 0.1, 0, -0.7, 0, -1.7)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+beat = 1
+
+[resource]
+script = ExtResource("2_moments")
+springs = PackedVector4Array(6, 5, 0.5, 0.42, 4.6, 4.2, 0.45, 0.38, 2.7, 3.2, 0.42, 0.4, 3, 6, 0.42, 0.4, 2.6, 7, 0.22, 0.2, 2.9, 2, 0.9, 0.5, 4.4, 3.4, 0.85, 0.9, 6, 6, 0.3, 0.3, 6, 6, 0.3, 0.3, 6, 6, 0.3, 0.3)
+feels = PackedVector2Array(1, 1, 1, 1, 1, 1, 0, 0, -0.004, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+list = Array[ExtResource("1_moment")]([SubResource("idle1"), SubResource("watch1"), SubResource("bears1"), SubResource("return1"), SubResource("windup1"), SubResource("windup2"), SubResource("windup3"), SubResource("windup_quick1"), SubResource("windup_quick2"), SubResource("windup_quick3"), SubResource("charge1"), SubResource("skid1"), SubResource("skid2"), SubResource("stun1"), SubResource("stun2"), SubResource("stun3"), SubResource("stun4"), SubResource("stun5"), SubResource("stun6"), SubResource("pressed1"), SubResource("pressed2"), SubResource("wake1"), SubResource("dead1")])

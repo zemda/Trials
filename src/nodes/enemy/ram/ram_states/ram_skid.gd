@@ -41,6 +41,10 @@ func update(delta: float) -> void:
 		settle += 1
 
 
+func progress() -> float:
+	return clampf(float(settle) / SETTLE_TICKS, 0.0, 1.0)
+
+
 func _transition() -> int:
 	if crashed:
 		return states.STUN

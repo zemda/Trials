@@ -55,6 +55,11 @@ func _transition() -> int:
 	return states.NONE
 
 
+## share of it that is over, for whoever draws the host
+func progress() -> float:
+	return 0.0
+
+
 func is_busy() -> bool:
 	return is_exiting or is_entering
 

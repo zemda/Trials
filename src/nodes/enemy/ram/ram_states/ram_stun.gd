@@ -16,8 +16,8 @@ func update(delta: float) -> void:
 		host.velocity.x = 0.0
 
 
-func remaining() -> float:
-	return clampf(1.0 - float(ticks) / host.stun_ticks(), 0.0, 1.0)
+func progress() -> float:
+	return clampf(float(ticks) / host.stun_ticks(), 0.0, 1.0)
 
 
 func _transition() -> int:

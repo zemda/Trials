@@ -87,7 +87,7 @@ func _place(copy: Copy, at: float) -> bool:
 	var place := track.place_between(at)
 	if copy.pose != null:
 		copy.root.global_position = place
-		if row != copy.row:
+		if not copy.pose.play(_part, track, at) and row != copy.row:
 			copy.row = row
 			copy.pose.apply(track.rows, row * track.columns + RecordedTrack.POSE, _part.names)
 		return true

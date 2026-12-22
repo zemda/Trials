@@ -1,8 +1,9 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram.gd" id="1_ram"]
-[ext_resource type="Script" path="res://nodes/enemy/ram/ram_rig.gd" id="2_rig"]
-[ext_resource type="Script" path="res://nodes/enemy/ram/ram_effects.gd" id="3_effects"]
+[ext_resource type="Script" path="res://nodes/enemy/ram/ram_view.gd" id="2_view"]
+[ext_resource type="Resource" path="res://assets/sprites/enemy/ram/ram_sheet.tres" id="3_sheet"]
+[ext_resource type="Resource" path="res://nodes/enemy/ram/ram_moments.tres" id="3_moments"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="4_fsm"]
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_idle.gd" id="5_idle"]
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_return.gd" id="6_return"]
@@ -12,25 +13,13 @@
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_stun.gd" id="10_stun"]
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_wake.gd" id="11_wake"]
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_dead.gd" id="12_dead"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_leg.svg" id="13_leg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_torso.svg" id="14_torso"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_tail.svg" id="15_tail"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_head.svg" id="16_head"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_horn.svg" id="17_horn"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_eye.svg" id="18_eye"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/glow.svg" id="19_glow"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/stun_star.svg" id="20_star"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/ram/ram_blinker.svg" id="21_blinker"]
-[ext_resource type="Script" path="res://core/replay/pose/rig_replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://core/replay/pose/creature_replay_track.gd" id="replay_track_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(34, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
 size = Vector2(34, 6)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
-blend_mode = 1
 
 [node name="Ram" type="CharacterBody2D"]
 collision_layer = 8
@@ -57,93 +46,10 @@ position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_back")
 one_way_collision = true
 
-[node name="Rig" type="Node2D" parent="."]
-script = ExtResource("2_rig")
-
-[node name="FarHind" type="Sprite2D" parent="Rig"]
-modulate = Color(0.55, 0.55, 0.62, 1)
-position = Vector2(-8, -11)
-texture = ExtResource("13_leg")
-centered = false
-offset = Vector2(-2, -1)
-
-[node name="FarFront" type="Sprite2D" parent="Rig"]
-modulate = Color(0.55, 0.55, 0.62, 1)
-position = Vector2(16, -11)
-texture = ExtResource("13_leg")
-centered = false
-offset = Vector2(-2, -1)
-
-[node name="NearHind" type="Sprite2D" parent="Rig"]
-position = Vector2(-13, -11)
-texture = ExtResource("13_leg")
-centered = false
-offset = Vector2(-2, -1)
-
-[node name="NearFront" type="Sprite2D" parent="Rig"]
-position = Vector2(11, -11)
-texture = ExtResource("13_leg")
-centered = false
-offset = Vector2(-2, -1)
-
-[node name="Body" type="Node2D" parent="Rig"]
-position = Vector2(0, -25)
-
-[node name="Tail" type="Sprite2D" parent="Rig/Body"]
-position = Vector2(-20, -10)
-texture = ExtResource("15_tail")
-centered = false
-offset = Vector2(-5, -2)
-
-[node name="Torso" type="Sprite2D" parent="Rig/Body"]
-texture = ExtResource("14_torso")
-centered = false
-offset = Vector2(-23, -15)
-
-[node name="Neck" type="Node2D" parent="Rig/Body"]
-position = Vector2(16, -8)
-
-[node name="Head" type="Sprite2D" parent="Rig/Body/Neck"]
-texture = ExtResource("16_head")
-centered = false
-offset = Vector2(-10, -14)
-
-[node name="Horn" type="Sprite2D" parent="Rig/Body/Neck/Head"]
-texture = ExtResource("17_horn")
-centered = false
-offset = Vector2(-10, -14)
-
-[node name="Blinker" type="Sprite2D" parent="Rig/Body/Neck/Head"]
-visible = false
-texture = ExtResource("21_blinker")
-centered = false
-offset = Vector2(-10, -14)
-
-[node name="Eye" type="Sprite2D" parent="Rig/Body/Neck/Head"]
-position = Vector2(11, -1)
-texture = ExtResource("18_eye")
-centered = false
-
-[node name="Glow" type="Sprite2D" parent="Rig/Body/Neck/Head"]
-visible = false
-material = SubResource("CanvasItemMaterial_glow")
-position = Vector2(12, 0)
-scale = Vector2(3, 3)
-texture = ExtResource("19_glow")
-
-[node name="Stars" type="Node2D" parent="Rig"]
-
-[node name="Star1" type="Sprite2D" parent="Rig/Stars"]
-texture = ExtResource("20_star")
-
-[node name="Star2" type="Sprite2D" parent="Rig/Stars"]
-texture = ExtResource("20_star")
-
-[node name="Star3" type="Sprite2D" parent="Rig/Stars"]
-texture = ExtResource("20_star")
-
-[node name="Effects" type="Node2D" parent="."]
-script = ExtResource("3_effects")
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("2_view")
+sheet = ExtResource("3_sheet")
+moments = ExtResource("3_moments")
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("4_fsm")
@@ -176,4 +82,4 @@ script = ExtResource("12_dead")
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
-rig = NodePath("../Rig")
+view = NodePath("../View")

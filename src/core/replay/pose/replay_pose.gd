@@ -18,3 +18,8 @@ func build_copy(_root: Node2D) -> void:
 
 func apply(_rows: PackedInt32Array, _at: int, _names: NameTable) -> void:
 	pass
+
+
+## for a copy that moves by itself between the samples, the others are given each row once
+func play(_part: RecordingPart, _track: RecordedTrack, _at: float) -> bool:
+	return false
