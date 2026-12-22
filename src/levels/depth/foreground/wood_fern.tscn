@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_fern_a.svg" id="fern_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_fern_b.svg" id="fern_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_mound.svg" id="mound"]
+[ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="stalks"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="bend"]
+
+[sub_resource type="ShaderMaterial" id="Bend"]
+shader = ExtResource("bend")
+
+[node name="WoodFern" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-154, -151, 308, 151)
+parts = Array[Rect2]([Rect2(-142, -119, 44, 119), Rect2(-98, -148, 45, 148), Rect2(-53, -151, 45, 151), Rect2(-8, -146, 44, 146), Rect2(36, -147, 44, 147), Rect2(80, -108, 45, 108)])
+
+[node name="Left" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(-63.5, -16)
+script = ExtResource("stalks")
+variants = Array[Texture2D]([ExtResource("fern_a")])
+sway = 0.07
+reach = 400.0
+bend = 0.3
+
+[node name="Right" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(54, -16)
+script = ExtResource("stalks")
+variants = Array[Texture2D]([ExtResource("fern_b")])
+sway = 0.08
+reach = 400.0
+bend = 0.3
+
+[node name="Mound" type="Sprite2D" parent="."]
+texture = ExtResource("mound")
+centered = false
+offset = Vector2(-118, -30)

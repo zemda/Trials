@@ -1,72 +1,24 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
-[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/moon.svg" id="3_moon"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/far.svg" id="4_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/mist_far.svg" id="5_mist_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/mid.svg" id="6_mid"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/mist_near.svg" id="7_mist_near"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/dark_forest/near.svg" id="8_near"]
 [ext_resource type="Resource" path="res://levels/kit/kits/dark_forest.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/dark_forest.tscn" id="depth_res"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/forest_foreground.tscn" id="foreground_res"]
-
-[sub_resource type="Resource" id="Resource_moon"]
-script = ExtResource("2_layer")
-texture = ExtResource("3_moon")
-pinned_to_sky = true
-scroll = Vector2(0, 0)
-offset = Vector2(-156, -107)
-repeat = false
-
-[sub_resource type="Resource" id="Resource_far"]
-script = ExtResource("2_layer")
-texture = ExtResource("4_far")
-scroll = Vector2(0.05, 0.03)
-offset = Vector2(0, -144)
-
-[sub_resource type="Resource" id="Resource_mist_far"]
-script = ExtResource("2_layer")
-texture = ExtResource("5_mist_far")
-scroll = Vector2(0.08, 0.04)
-offset = Vector2(0, -44)
-drift = 3.0
-
-[sub_resource type="Resource" id="Resource_mid"]
-script = ExtResource("2_layer")
-texture = ExtResource("6_mid")
-scroll = Vector2(0.11, 0.055)
-offset = Vector2(0, -144)
-
-[sub_resource type="Resource" id="Resource_mist_near"]
-script = ExtResource("2_layer")
-texture = ExtResource("7_mist_near")
-scroll = Vector2(0.15, 0.075)
-offset = Vector2(0, 16)
-drift = 6.0
-
-[sub_resource type="Resource" id="Resource_near"]
-script = ExtResource("2_layer")
-texture = ExtResource("8_near")
-scroll = Vector2(0.2, 0.1)
-offset = Vector2(0, -204)
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/dark_forest_foreground.tscn" id="foreground_res"]
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.055, 0.08, 0.13, 1),
+&"horizon_color": Color(0.07, 0.11, 0.075, 1),
 &"milkyway_intensity": 0.0,
 &"parallax_strength": 0.97,
 &"scale_factor": 600.0,
 &"shooting_star_chance": 0.0,
 &"star_color": Color(0.8, 0.85, 1, 1),
-&"star_density": 0.025,
+&"star_density": 0.0,
 &"time_scale": 0.3,
-&"zenith_color": Color(0.004, 0.008, 0.02, 1)
+&"zenith_color": Color(0.012, 0.024, 0.016, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("Resource_moon"), SubResource("Resource_far"), SubResource("Resource_mist_far"), SubResource("Resource_mid"), SubResource("Resource_mist_near"), SubResource("Resource_near")])
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("foreground_res")

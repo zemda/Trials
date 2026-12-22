@@ -24,5 +24,7 @@ polygon = PackedVector2Array(-30.2144, 16.2971, -24.2225, 16.2971, -24.2225, 13.
 
 [node name="KitDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
 script = ExtResource("kitdress_script")
+key = &"spike"
 targets = [NodePath("../Sprite2D")]
+cell = Vector2i(36, 36)
 depth_plate = true

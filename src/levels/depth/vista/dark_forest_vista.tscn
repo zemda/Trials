@@ -1,0 +1,1512 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="1"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/deep.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/far.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/middle.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/boughs.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/old_b.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/giant.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/slim_a.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/old_a.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/slim_b.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/loop.svg" id="12"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="13"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="14"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="15"]
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_big.svg" id="17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_big_lid.svg" id="18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/none.svg" id="19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes.svg" id="20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_lid.svg" id="21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_mid.svg" id="22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_mid_lid.svg" id="23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_small.svg" id="24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_small_lid.svg" id="25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/moss_a.svg" id="26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/moss_b.svg" id="27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/moss_c.svg" id="28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/twig.svg" id="29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/leaf.svg" id="30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_far.svg" id="31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/eyes_far_lid.svg" id="32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/leg.svg" id="33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/gaze.svg" id="34"]
+
+[sub_resource type="Animation" id="Blink"]
+resource_name = "blink"
+length = 29.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eyes/T20:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.25695, 1.32695, 1.53695, 1.65695, 1.75695, 1.82695, 2.03695, 2.15695, 5.74026, 5.81026, 6.02026, 6.14026, 8.385, 8.455, 8.665, 8.785, 12.0305, 12.1005, 12.3105, 12.4305, 12.5305, 12.6005, 12.8105, 12.9305, 16.3404, 16.4104, 16.6204, 16.7404, 16.8404, 16.9104, 17.1204, 17.2404, 19.7576, 19.8276, 20.0376, 20.1576, 23.2773, 23.3473, 23.5573, 23.6773, 27.5956, 27.6656, 27.8756, 27.9956),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Eyes/T41:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.94564, 3.01564, 3.22564, 3.34564, 6.10672, 6.17672, 6.38672, 6.50672, 6.60672, 6.67672, 6.88672, 7.00672, 11.0377, 11.1077, 11.3177, 11.4377, 14.2541, 14.3241, 14.5341, 14.6541, 18.1755, 18.2455, 18.4555, 18.5755, 22.586, 22.656, 22.866, 22.986, 23.086, 23.156, 23.366, 23.486, 26.8241, 26.8941, 27.1041, 27.2241),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Eyes/T82:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.9815, 3.0515, 3.2615, 3.3815, 5.9202, 5.9902, 6.2002, 6.3202, 9.09542, 9.16542, 9.37542, 9.49542, 13.373, 13.443, 13.653, 13.773, 13.873, 13.943, 14.153, 14.273, 17.9308, 18.0008, 18.2108, 18.3308, 22.106, 22.176, 22.386, 22.506, 25.6203, 25.6903, 25.9003, 26.0203),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Eyes/T83:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.30696, 1.37696, 1.58696, 1.70696, 4.73117, 4.80117, 5.01117, 5.13117, 7.51164, 7.58164, 7.79164, 7.91164, 10.6708, 10.7408, 10.9508, 11.0708, 13.7868, 13.8568, 14.0668, 14.1868, 17.2259, 17.2959, 17.5059, 17.6259, 20.1371, 20.2071, 20.4171, 20.5371, 20.6371, 20.7071, 20.9171, 21.0371, 24.479, 24.549, 24.759, 24.879),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Eyes/T84:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.76324, 3.83324, 4.04324, 4.16324, 4.26324, 4.33324, 4.54324, 4.66324, 8.37558, 8.44558, 8.65558, 8.77558, 8.87558, 8.94558, 9.15558, 9.27558, 13.2829, 13.3529, 13.5629, 13.6829, 17.2608, 17.3308, 17.5408, 17.6608, 21.7071, 21.7771, 21.9871, 22.1071, 24.2477, 24.3177, 24.5277, 24.6477, 26.8685, 26.9385, 27.1485, 27.2685, 27.3685, 27.4385, 27.6485, 27.7685),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Eyes/T95:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.57593, 3.64593, 3.85593, 3.97593, 4.07593, 4.14593, 4.35593, 4.47593, 6.7475, 6.8175, 7.0275, 7.1475, 11.3561, 11.4261, 11.6361, 11.7561, 15.5973, 15.6673, 15.8773, 15.9973, 16.0973, 16.1673, 16.3773, 16.4973, 19.4142, 19.4842, 19.6942, 19.8142, 21.9491, 22.0191, 22.2291, 22.3491, 25.3067, 25.3767, 25.5867, 25.7067),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Eyes/T106:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3.00738, 3.07738, 3.28738, 3.40738, 6.8497, 6.9197, 7.1297, 7.2497, 7.3497, 7.4197, 7.6297, 7.7497, 10.5372, 10.6072, 10.8172, 10.9372, 11.0372, 11.1072, 11.3172, 11.4372, 14.1871, 14.2571, 14.4671, 14.5871, 18.5998, 18.6698, 18.8798, 18.9998, 21.0508, 21.1208, 21.3308, 21.4508, 23.9844, 24.0544, 24.2644, 24.3844, 27.395, 27.465, 27.675, 27.795),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Eyes/T107:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.17891, 2.24891, 2.45891, 2.57891, 5.48376, 5.55376, 5.76376, 5.88376, 8.12632, 8.19632, 8.40632, 8.52632, 12.922, 12.992, 13.202, 13.322, 17.2562, 17.3262, 17.5362, 17.6562, 21.8457, 21.9157, 22.1257, 22.2457, 26.3599, 26.4299, 26.6399, 26.7599),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Eyes/T128:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.44589, 2.51589, 2.72589, 2.84589, 5.5264, 5.5964, 5.8064, 5.9264, 8.7529, 8.8229, 9.0329, 9.1529, 12.6672, 12.7372, 12.9472, 13.0672, 13.1672, 13.2372, 13.4472, 13.5672, 16.2175, 16.2875, 16.4975, 16.6175, 20.4548, 20.5248, 20.7348, 20.8548, 20.9548, 21.0248, 21.2348, 21.3548, 23.2941, 23.3641, 23.5741, 23.6941, 26.746, 26.816, 27.026, 27.146),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Eyes/T129:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.59166, 1.66166, 1.87166, 1.99166, 4.62579, 4.69579, 4.90579, 5.02579, 5.12579, 5.19579, 5.40579, 5.52579, 7.75351, 7.82351, 8.03351, 8.15351, 10.7388, 10.8088, 11.0188, 11.1388, 15.5748, 15.6448, 15.8548, 15.9748, 16.0748, 16.1448, 16.3548, 16.4748, 19.0543, 19.1243, 19.3343, 19.4543, 23.7545, 23.8245, 24.0345, 24.1545, 26.528, 26.598, 26.808, 26.928),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="BlinkSet"]
+_data = {
+&"blink": SubResource("Blink")
+}
+
+[sub_resource type="Animation" id="BlinkFar"]
+resource_name = "blinkfar"
+length = 23.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tile/Eyes1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.98092, 2.05092, 2.26092, 2.38092, 5.20957, 5.27957, 5.48957, 5.60957, 9.8713, 9.9413, 10.1513, 10.2713, 13.4098, 13.4798, 13.6898, 13.8098, 16.0879, 16.1579, 16.3679, 16.4879, 19.1154, 19.1854, 19.3954, 19.5154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tile/Eyes2:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.58159, 1.65159, 1.86159, 1.98159, 5.08135, 5.15135, 5.36135, 5.48135, 9.0177, 9.0877, 9.2977, 9.4177, 13.0995, 13.1695, 13.3795, 13.4995, 15.8901, 15.9601, 16.1701, 16.2901, 19.0301, 19.1001, 19.3101, 19.4301, 19.5301, 19.6001, 19.8101, 19.9301),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tile/Eyes3:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.18401, 2.25401, 2.46401, 2.58401, 6.1875, 6.2575, 6.4675, 6.5875, 10.1666, 10.2366, 10.4466, 10.5666, 10.6666, 10.7366, 10.9466, 11.0666, 12.9149, 12.9849, 13.1949, 13.3149, 15.5648, 15.6348, 15.8448, 15.9648, 19.1613, 19.2313, 19.4413, 19.5613),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.12), Vector2(1, 0.12), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="BlinkFarSet"]
+_data = {
+&"blinkfar": SubResource("BlinkFar")
+}
+
+[sub_resource type="Animation" id="Walk"]
+resource_name = "walk"
+length = 160.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tile/LegA/Hip:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 5.7, 7, 8.4, 9.6, 10.3, 10.45, 10.8, 16, 22, 85, 85.7, 87, 88.4, 89.6, 90.3, 90.45, 90.8, 96, 102, 160),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1270), Vector2(0, -1270), Vector2(-3.84, -1270), Vector2(1.92, -1300), Vector2(11.52, -1310), Vector2(21.12, -1296), Vector2(24.96, -1270), Vector2(24.96, -1267.5), Vector2(26.88, -1270), Vector2(69.12, -1270), Vector2(96, -1270), Vector2(96, -1270), Vector2(99.84, -1270), Vector2(94.08, -1300), Vector2(84.48, -1310), Vector2(74.88, -1296), Vector2(71.04, -1270), Vector2(71.04, -1267.5), Vector2(69.12, -1270), Vector2(26.88, -1270), Vector2(0, -1270), Vector2(0, -1270)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tile/LegA/Hip:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 5.7, 7, 8.4, 9.6, 10.3, 10.45, 10.8, 16, 22, 85, 85.7, 87, 88.4, 89.6, 90.3, 90.45, 90.8, 96, 102, 160),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.00000, -0.00000, -0.00302, -0.00302, -0.03249, -0.05663, -0.05588, -0.05588, -0.05437, -0.02116, -0.00000, 0.00000, 0.00302, 0.00302, 0.03249, 0.05663, 0.05588, 0.05588, 0.05437, 0.02116, 0.00000, -0.00000]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tile/LegB/Hip:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 45, 45.7, 47, 48.4, 49.6, 50.3, 50.45, 50.8, 56, 62, 125, 125.7, 127, 128.4, 129.6, 130.3, 130.45, 130.8, 136, 142, 160),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1270), Vector2(0, -1270), Vector2(-4.16, -1270), Vector2(2.08, -1300), Vector2(12.48, -1310), Vector2(22.88, -1296), Vector2(27.04, -1270), Vector2(27.04, -1267.5), Vector2(29.12, -1270), Vector2(74.88, -1270), Vector2(104, -1270), Vector2(104, -1270), Vector2(108.16, -1270), Vector2(101.92, -1300), Vector2(91.52, -1310), Vector2(81.12, -1296), Vector2(76.96, -1270), Vector2(76.96, -1267.5), Vector2(74.88, -1270), Vector2(29.12, -1270), Vector2(0, -1270), Vector2(0, -1270)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tile/LegB/Hip:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 45, 45.7, 47, 48.4, 49.6, 50.3, 50.45, 50.8, 56, 62, 125, 125.7, 127, 128.4, 129.6, 130.3, 130.45, 130.8, 136, 142, 160),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.00000, -0.00000, -0.00328, -0.00328, -0.03520, -0.06134, -0.06052, -0.06052, -0.05889, -0.02293, -0.00000, 0.00000, 0.00328, 0.00328, 0.03520, 0.06134, 0.06052, 0.06052, 0.05889, 0.02293, 0.00000, -0.00000]
+}
+
+[sub_resource type="AnimationLibrary" id="WalkSet"]
+_data = {
+&"walk": SubResource("Walk")
+}
+
+[sub_resource type="Animation" id="Watch"]
+resource_name = "watch"
+length = 38.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tile/Gaze:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 7.2, 13, 13.12, 13.4, 20, 22.2, 38),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 0), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0), Vector2(1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="WatchSet"]
+_data = {
+&"watch": SubResource("Watch")
+}
+
+[node name="DarkForestVista" type="Node2D"]
+z_index = -5
+script = ExtResource("2")
+closed = true
+
+[node name="Deep" type="SubViewport" parent="."]
+script = ExtResource("1")
+structure = ExtResource("3")
+art_offset = Vector2(0, -820)
+stacked = false
+distant = true
+near_scale = 0.25
+far_scale = 0.25
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("1")
+structure = ExtResource("4")
+art_offset = Vector2(0, -1240)
+stacked = false
+near_scale = 0.43
+far_scale = 0.43
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("1")
+structure = ExtResource("5")
+art_offset = Vector2(0, -1662)
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("1")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="Boughs" type="Node2D" parent="Near"]
+
+[node name="Crown1" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2150, -2236)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(454, 996, 281, 81)
+
+[node name="Crown2" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2450, -2250)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 796, 367, 102)
+
+[node name="Crown3" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2790, -2262)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(454, 996, 281, 81)
+
+[node name="Crown4" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3090, -2240)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 796, 367, 102)
+
+[node name="Crown5" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3390, -2256)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(454, 996, 281, 81)
+
+[node name="Crown6" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3590, -2262)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 796, 367, 102)
+
+[node name="T1Ledge" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3, -337)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(153, 687, 147, 106)
+
+[node name="T1Step" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(11, -354)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(881, 996, 261, 61)
+
+[node name="T2Rope3" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(206, -463)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(109, 900, 390, 92)
+
+[node name="T2Break" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(388, -418)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(388, 170, 205, 140)
+
+[node name="T2Rope" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(428, -265)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(207, 574, 155, 109)
+
+[node name="T2Shelf" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(589, -210)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(915, 320, 147, 122)
+
+[node name="T2Rope4" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(587, -678)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(816, 452, 108, 115)
+
+[node name="T3Seesaw" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(735, -342)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(688, 900, 150, 91)
+
+[node name="T3Seesaw2" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(855, -390)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(514, 574, 116, 108)
+
+[node name="T3Left" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(713, -608)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(824, 0, 170, 155)
+
+[node name="T3Mid" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(820, -607)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(926, 452, 58, 113)
+
+[node name="T3Right" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(855, -620)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(538, 452, 72, 117)
+
+[node name="T4Gate" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(947, -283)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(632, 574, 197, 108)
+
+[node name="T4Block" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(1001, -690)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 452, 132, 120)
+
+[node name="T4Chain" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(1111, -661)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(688, 452, 126, 116)
+
+[node name="T5Ledge" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(1337, -511)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 170, 193, 148)
+
+[node name="T5Block" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(1511, -631)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(714, 687, 158, 103)
+
+[node name="T6Block" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(1748, -825)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(803, 796, 165, 97)
+
+[node name="T7Flag" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2052, -952)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(195, 170, 191, 147)
+
+[node name="T7Spike" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2209, -1128)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(986, 452, 119, 112)
+
+[node name="T7Top" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2201, -1807)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(364, 574, 148, 109)
+
+[node name="T8Seesaw" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2368, -1054)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(831, 574, 178, 107)
+
+[node name="T8Seesaw4" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2350, -1912)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(970, 796, 184, 95)
+
+[node name="T8Seesaw6" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2543, -1966)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(384, 320, 144, 127)
+
+[node name="T8Chain" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2554, -1062)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(252, 452, 154, 119)
+
+[node name="T9Top" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2772, -1841)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(605, 0, 217, 159)
+
+[node name="T9Rope5" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2904, -1085)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(736, 796, 65, 98)
+
+[node name="T9Rope6" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2954, -1082)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(922, 170, 170, 130)
+
+[node name="T9Ledge" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2954, -434)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(612, 452, 74, 117)
+
+[node name="T9Rail" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2962, -620)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(111, 996, 97, 84)
+
+[node name="T9Hook" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2951, -1967)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(996, 0, 137, 153)
+
+[node name="T9Rope10" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(2952, -502)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(302, 687, 241, 106)
+
+[node name="T10Rope7" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3183, -1109)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 687, 151, 107)
+
+[node name="T10Rope11" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3226, -586)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 320, 133, 130)
+
+[node name="T10Square" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3253, -2126)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(710, 170, 97, 139)
+
+[node name="T10Hook" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3304, -1153)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(530, 320, 201, 123)
+
+[node name="T10Rope12" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3337, -472)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(501, 900, 185, 92)
+
+[node name="T10Gate" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3323, -1973)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 574, 205, 111)
+
+[node name="T11Hook" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3600, -1112)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(733, 320, 180, 123)
+
+[node name="T11Rope13" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3513, -523)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(210, 996, 242, 83)
+
+[node name="T11Rope14" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3671, -579)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(657, 796, 77, 99)
+
+[node name="T11Rail" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(3694, -610)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 996, 109, 85)
+
+[node name="T13Rope8" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(4068, -1374)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(408, 452, 128, 118)
+
+[node name="T13Rope9" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(4159, -1315)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(135, 320, 247, 130)
+
+[node name="T13Gate" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(4158, -413)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(1025, 900, 76, 90)
+
+[node name="T14Gate" type="Sprite2D" parent="Near/Boughs"]
+position = Vector2(4513, -1220)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(545, 687, 81, 105)
+
+[node name="Trees" type="Node2D" parent="Near"]
+
+[node name="T1" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(26, 0)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-63, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1062, 126, 2304)
+
+[node name="T2" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(581, 0)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-142, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1488, 284, 2304)
+
+[node name="T3" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(867, 0)
+skew = 0.030005
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-46, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1112, 92, 2304)
+
+[node name="T4" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(1135, 0)
+skew = -0.012
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-78, -2260)
+region_enabled = true
+region_rect = Rect2(0, 176, 156, 2304)
+
+[node name="T5" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(1500, 0)
+skew = 0.014
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-78, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1062, 156, 2304)
+
+[node name="T6" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(1918, 0)
+skew = -0.035007
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-46, -2260)
+region_enabled = true
+region_rect = Rect2(0, 176, 92, 2304)
+
+[node name="T7" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(2204, 0)
+skew = 0.012
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-63, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1312, 126, 2304)
+
+[node name="T8" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(2539, 0)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-142, -2260)
+region_enabled = true
+region_rect = Rect2(0, 667, 284, 2304)
+
+[node name="T9" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(2970, 0)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-78, -2260)
+region_enabled = true
+region_rect = Rect2(0, 516, 156, 2304)
+
+[node name="T10" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(3348, 0)
+skew = -0.01
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-63, -2260)
+region_enabled = true
+region_rect = Rect2(0, 476, 126, 2304)
+
+[node name="T11" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(3722, 0)
+skew = 0.028004
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-51, -2260)
+region_enabled = true
+region_rect = Rect2(0, 912, 102, 2304)
+
+[node name="T12" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(3942, 0)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-142, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1052, 284, 2304)
+
+[node name="T13" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(4224, 0)
+skew = -0.040011
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-46, -2260)
+region_enabled = true
+region_rect = Rect2(0, 1452, 92, 2304)
+
+[node name="T14" type="Sprite2D" parent="Near/Trees"]
+texture_repeat = 2
+position = Vector2(4580, 0)
+skew = 0.020001
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-63, -2260)
+region_enabled = true
+region_rect = Rect2(0, 576, 126, 2304)
+
+[node name="Roots" type="Node2D" parent="Near"]
+
+[node name="T2Square" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(490, -549)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 900, 107, 94)
+
+[node name="T2LowA" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(523, -127)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(1117, 1083, 41, 39)
+
+[node name="T2LowB" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(606, -140)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(1072, 1083, 43, 41)
+
+[node name="T2Knob" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(517, -275)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(945, 1083, 67, 49)
+
+[node name="KneeA" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(157, -81)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(628, 687, 84, 103)
+
+[node name="KneeB" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(216, -109)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(809, 170, 111, 132)
+
+[node name="KneeC" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(340, -118)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(595, 170, 113, 139)
+
+[node name="KneeD" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(428, -102)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(134, 452, 116, 119)
+
+[node name="T8Knob" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(2487, -1966)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(816, 1083, 52, 50)
+
+[node name="T10Ledge" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(3321, -1903)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(870, 1083, 73, 50)
+
+[node name="T12Knob" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(3853, -581)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(422, 1083, 60, 52)
+
+[node name="T12KnobB" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(3988, -487)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(1014, 1083, 56, 46)
+
+[node name="FootGiant" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(297, -157)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 603, 168)
+
+[node name="FootT1" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(-84, -88)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(840, 900, 183, 91)
+
+[node name="FootT3" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(803, -68)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(737, 996, 142, 70)
+
+[node name="FootT4" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(980, -96)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(369, 796, 286, 101)
+
+[node name="Bank1" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(-90, -37)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1083, 420, 54)
+
+[node name="Bank2" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(236, -35)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(484, 1083, 330, 52)
+
+[node name="Bank3" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(760, -37)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1083, 420, 54)
+
+[node name="Bank4" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(812, -35)
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(484, 1083, 330, 52)
+
+[node name="Loop" type="Sprite2D" parent="Near/Roots"]
+position = Vector2(2426, -1058)
+texture = ExtResource("12")
+centered = false
+
+[node name="Eyes" type="Node2D" parent="Near" groups=["depth_full"]]
+
+[node name="T20" type="Node2D" parent="Near/Eyes"]
+position = Vector2(588, -379)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T20"]
+position = Vector2(22, 4)
+script = ExtResource("16")
+body = ExtResource("17")
+head = ExtResource("18")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T41" type="Node2D" parent="Near/Eyes"]
+position = Vector2(1114, -481)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T41"]
+position = Vector2(11, 6)
+script = ExtResource("16")
+body = ExtResource("20")
+head = ExtResource("21")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T82" type="Node2D" parent="Near/Eyes"]
+position = Vector2(2546, -1094)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T82"]
+position = Vector2(22, 4)
+script = ExtResource("16")
+body = ExtResource("17")
+head = ExtResource("18")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T83" type="Node2D" parent="Near/Eyes"]
+position = Vector2(2556, -1638)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T83"]
+position = Vector2(11, 6)
+script = ExtResource("16")
+body = ExtResource("20")
+head = ExtResource("21")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T84" type="Node2D" parent="Near/Eyes"]
+position = Vector2(2507, -2024)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T84"]
+position = Vector2(15, 5)
+script = ExtResource("16")
+body = ExtResource("22")
+head = ExtResource("23")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T95" type="Node2D" parent="Near/Eyes"]
+position = Vector2(2955, -821)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T95"]
+position = Vector2(11, 6)
+script = ExtResource("16")
+body = ExtResource("20")
+head = ExtResource("21")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T106" type="Node2D" parent="Near/Eyes"]
+position = Vector2(3346, -501)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T106"]
+position = Vector2(8, 6)
+script = ExtResource("16")
+body = ExtResource("24")
+head = ExtResource("25")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T107" type="Node2D" parent="Near/Eyes"]
+position = Vector2(3330, -2037)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T107"]
+position = Vector2(8, 6)
+script = ExtResource("16")
+body = ExtResource("24")
+head = ExtResource("25")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T128" type="Node2D" parent="Near/Eyes"]
+position = Vector2(3949, -1479)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T128"]
+position = Vector2(22, 4)
+script = ExtResource("16")
+body = ExtResource("17")
+head = ExtResource("18")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="T129" type="Node2D" parent="Near/Eyes"]
+position = Vector2(3959, -487)
+
+[node name="Pair" type="Node2D" parent="Near/Eyes/T129"]
+position = Vector2(11, 6)
+script = ExtResource("16")
+body = ExtResource("20")
+head = ExtResource("21")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="Blink" type="AnimationPlayer" parent="Near" groups=["depth_full"]]
+libraries = {
+&"": SubResource("BlinkSet")
+}
+autoplay = "blink"
+
+[node name="Moss" type="Node2D" parent="Near" groups=["depth_full"]]
+z_index = -1
+
+[node name="Moss1" type="Node2D" parent="Near/Moss"]
+position = Vector2(4224, -1221)
+script = ExtResource("15")
+texture = ExtResource("26")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss2" type="Node2D" parent="Near/Moss"]
+position = Vector2(3374, -1073)
+script = ExtResource("15")
+texture = ExtResource("27")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss3" type="Node2D" parent="Near/Moss"]
+position = Vector2(477, -407)
+script = ExtResource("15")
+texture = ExtResource("28")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss4" type="Node2D" parent="Near/Moss"]
+position = Vector2(3075, -465)
+script = ExtResource("15")
+texture = ExtResource("26")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss5" type="Node2D" parent="Near/Moss"]
+position = Vector2(3631, -505)
+script = ExtResource("15")
+texture = ExtResource("27")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss6" type="Node2D" parent="Near/Moss"]
+position = Vector2(143, -345)
+script = ExtResource("15")
+texture = ExtResource("28")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss7" type="Node2D" parent="Near/Moss"]
+position = Vector2(2270, -1774)
+script = ExtResource("15")
+texture = ExtResource("26")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss8" type="Node2D" parent="Near/Moss"]
+position = Vector2(2888, -1763)
+script = ExtResource("15")
+texture = ExtResource("27")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss9" type="Node2D" parent="Near/Moss"]
+position = Vector2(336, -445)
+script = ExtResource("15")
+texture = ExtResource("28")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss10" type="Node2D" parent="Near/Moss"]
+position = Vector2(2129, -874)
+script = ExtResource("15")
+texture = ExtResource("26")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss11" type="Node2D" parent="Near/Moss"]
+position = Vector2(1021, -253)
+script = ExtResource("15")
+texture = ExtResource("27")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Moss12" type="Node2D" parent="Near/Moss"]
+position = Vector2(3394, -425)
+script = ExtResource("15")
+texture = ExtResource("28")
+links = 5
+fold_shade = 0.25
+sway = 0.09
+push_radius = 16.0
+
+[node name="Twigs" type="Node2D" parent="Near" groups=["depth_full"]]
+
+[node name="Twig1" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(392, -414)
+amount = 1
+lifetime = 19.0
+preprocess = 6.6499999999999995
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Twig2" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(1392, -452)
+amount = 1
+lifetime = 23.0
+preprocess = 10.12
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Twig3" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(2094, -896)
+amount = 1
+lifetime = 21.0
+preprocess = 11.13
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Twig4" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(2866, -1008)
+amount = 1
+lifetime = 26.0
+preprocess = 16.12
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Twig5" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(3560, -512)
+amount = 1
+lifetime = 22.0
+preprocess = 15.62
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Twig6" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(4244, -1262)
+amount = 1
+lifetime = 24.0
+preprocess = 19.2
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Twig7" type="CPUParticles2D" parent="Near/Twigs"]
+position = Vector2(3250, -1806)
+amount = 1
+lifetime = 20.0
+preprocess = 17.8
+randomness = 0.0
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(6, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+angular_velocity_min = -150.0
+angular_velocity_max = -90.0
+texture = ExtResource("29")
+
+[node name="Leaves" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+amount = 15
+lifetime = 11.0
+preprocess = 11.0
+direction = Vector2(0.4, 1)
+spread = 35.0
+gravity = Vector2(1.5, 3)
+initial_velocity_min = 9.0
+initial_velocity_max = 22.0
+angular_velocity_min = -70.0
+angular_velocity_max = 70.0
+tangential_accel_min = -7.0
+tangential_accel_max = 7.0
+scale_amount_min = 0.8
+scale_amount_max = 1.3
+color = Color(1.5, 1.5, 1.3, 1)
+emission_shape = 3
+emission_rect_extents = Vector2(450, 280)
+texture = ExtResource("30")
+script = ExtResource("14")
+
+[node name="Dust" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+amount = 22
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, -0.2)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+color = Color(1.25, 1.3, 1, 1)
+script = ExtResource("14")
+
+[node name="Tile" type="Node2D" parent="Middle" groups=["depth_full"]]
+script = ExtResource("13")
+tile = Vector2(1536, 1000000)
+
+[node name="Eyes1" type="Node2D" parent="Middle/Tile"]
+position = Vector2(365, -590)
+
+[node name="Pair" type="Node2D" parent="Middle/Tile/Eyes1"]
+position = Vector2(7, 7)
+script = ExtResource("16")
+body = ExtResource("31")
+head = ExtResource("32")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="Eyes2" type="Node2D" parent="Middle/Tile"]
+position = Vector2(1251, -712)
+
+[node name="Pair" type="Node2D" parent="Middle/Tile/Eyes2"]
+position = Vector2(7, 7)
+script = ExtResource("16")
+body = ExtResource("31")
+head = ExtResource("32")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="Eyes3" type="Node2D" parent="Middle/Tile"]
+position = Vector2(865, -262)
+
+[node name="Pair" type="Node2D" parent="Middle/Tile/Eyes3"]
+position = Vector2(7, 7)
+script = ExtResource("16")
+body = ExtResource("31")
+head = ExtResource("32")
+body_flying = ExtResource("19")
+count = 1
+spread = 2.0
+shy = 120.0
+wing_color = Color(0, 0, 0, 0)
+stays = true
+
+[node name="BlinkFar" type="AnimationPlayer" parent="Middle" groups=["depth_full"]]
+libraries = {
+&"": SubResource("BlinkFarSet")
+}
+autoplay = "blinkfar"
+
+[node name="Leaves" type="CPUParticles2D" parent="Middle" groups=["depth_full"]]
+amount = 14
+lifetime = 13.0
+preprocess = 13.0
+direction = Vector2(0.4, 1)
+spread = 35.0
+gravity = Vector2(1, 2)
+initial_velocity_min = 6.0
+initial_velocity_max = 15.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+scale_amount_min = 0.5
+scale_amount_max = 0.8
+color = Color(1.5, 1.5, 1.3, 1)
+emission_shape = 3
+emission_rect_extents = Vector2(450, 280)
+texture = ExtResource("30")
+script = ExtResource("14")
+
+[node name="Tile" type="Node2D" parent="Far" groups=["depth_full"]]
+z_index = -1
+script = ExtResource("13")
+tile = Vector2(1280, 1000000)
+
+[node name="LegA" type="Node2D" parent="Far/Tile"]
+position = Vector2(196, 0)
+
+[node name="Hip" type="Node2D" parent="Far/Tile/LegA"]
+position = Vector2(0, -1270)
+
+[node name="Trunk" type="Sprite2D" parent="Far/Tile/LegA/Hip"]
+texture = ExtResource("33")
+centered = false
+offset = Vector2(-92, 0)
+
+[node name="LegB" type="Node2D" parent="Far/Tile"]
+position = Vector2(742, 0)
+
+[node name="Hip" type="Node2D" parent="Far/Tile/LegB"]
+position = Vector2(0, -1270)
+
+[node name="Trunk" type="Sprite2D" parent="Far/Tile/LegB/Hip"]
+texture = ExtResource("33")
+centered = false
+offset = Vector2(-92, 0)
+
+[node name="Walk" type="AnimationPlayer" parent="Far" groups=["depth_full"]]
+libraries = {
+&"": SubResource("WalkSet")
+}
+autoplay = "walk"
+
+[node name="Tile" type="Node2D" parent="Deep" groups=["depth_full"]]
+script = ExtResource("13")
+tile = Vector2(1024, 1000000)
+
+[node name="Gaze" type="Sprite2D" parent="Deep/Tile"]
+position = Vector2(838, -350)
+texture = ExtResource("34")
+
+[node name="Lids" type="Node2D" parent="Deep/Tile"]
+
+[node name="Watch" type="AnimationPlayer" parent="Deep" groups=["depth_full"]]
+libraries = {
+&"": SubResource("WatchSet")
+}
+autoplay = "watch"

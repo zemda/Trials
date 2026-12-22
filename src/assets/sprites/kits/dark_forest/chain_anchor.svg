@@ -1,49 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="11" viewBox="0 0 21 11" shape-rendering="crispEdges">
-<rect x="4" y="0" width="3" height="1" fill="#d9cfae"/>
-<rect x="17" y="0" width="2" height="1" fill="#d9cfae"/>
-<rect x="2" y="1" width="2" height="1" fill="#d9cfae"/>
-<rect x="4" y="1" width="3" height="1" fill="#1f160d"/>
-<rect x="7" y="1" width="9" height="1" fill="#d9cfae"/>
-<rect x="16" y="1" width="2" height="1" fill="#1f160d"/>
-<rect x="18" y="1" width="1" height="1" fill="#d9cfae"/>
-<rect x="1" y="2" width="1" height="1" fill="#d9cfae"/>
-<rect x="2" y="2" width="3" height="1" fill="#1f160d"/>
-<rect x="5" y="2" width="1" height="1" fill="#120c07"/>
-<rect x="6" y="2" width="6" height="1" fill="#1f160d"/>
-<rect x="12" y="2" width="1" height="1" fill="#120c07"/>
-<rect x="13" y="2" width="6" height="1" fill="#1f160d"/>
-<rect x="19" y="2" width="1" height="1" fill="#d9cfae"/>
-<rect x="0" y="3" width="1" height="1" fill="#d9cfae"/>
-<rect x="1" y="3" width="2" height="1" fill="#1f160d"/>
-<rect x="3" y="3" width="1" height="1" fill="#120c07"/>
-<rect x="4" y="3" width="6" height="1" fill="#1f160d"/>
-<rect x="10" y="3" width="1" height="1" fill="#120c07"/>
-<rect x="11" y="3" width="5" height="1" fill="#1f160d"/>
-<rect x="16" y="3" width="1" height="1" fill="#120c07"/>
-<rect x="17" y="3" width="3" height="1" fill="#1f160d"/>
-<rect x="20" y="3" width="1" height="1" fill="#d9cfae"/>
-<rect x="1" y="4" width="1" height="1" fill="#d9cfae"/>
-<rect x="2" y="4" width="4" height="1" fill="#1f160d"/>
-<rect x="6" y="4" width="1" height="1" fill="#120c07"/>
-<rect x="7" y="4" width="7" height="1" fill="#1f160d"/>
-<rect x="14" y="4" width="1" height="1" fill="#120c07"/>
-<rect x="15" y="4" width="4" height="1" fill="#1f160d"/>
-<rect x="19" y="4" width="1" height="1" fill="#d9cfae"/>
-<rect x="2" y="5" width="3" height="1" fill="#d9cfae"/>
-<rect x="5" y="5" width="10" height="1" fill="#1f160d"/>
-<rect x="15" y="5" width="4" height="1" fill="#d9cfae"/>
-<rect x="5" y="6" width="3" height="1" fill="#d9cfae"/>
-<rect x="8" y="6" width="4" height="1" fill="#1f160d"/>
-<rect x="12" y="6" width="3" height="1" fill="#d9cfae"/>
-<rect x="8" y="7" width="1" height="1" fill="#d9cfae"/>
-<rect x="9" y="7" width="3" height="1" fill="#78846f"/>
-<rect x="12" y="7" width="1" height="1" fill="#d9cfae"/>
-<rect x="9" y="8" width="1" height="1" fill="#78846f"/>
-<rect x="10" y="8" width="1" height="1" fill="#4d4f3e"/>
-<rect x="11" y="8" width="1" height="1" fill="#78846f"/>
-<rect x="9" y="9" width="1" height="1" fill="#78846f"/>
-<rect x="11" y="9" width="1" height="1" fill="#292416"/>
-<rect x="9" y="10" width="1" height="1" fill="#78846f"/>
-<rect x="10" y="10" width="1" height="1" fill="#4d4f3e"/>
-<rect x="11" y="10" width="1" height="1" fill="#78846f"/>
+<path fill="#ffe99c" d="M4 0h11v9h-11zM2 1h15v7h-15zM1 2h17v5h-17zM0 3h20v3h-20zM20 4h1v2h-1zM19 6h1v1h-1zM17 7h2v1h-2zM15 8h2v1h-2zM9 9h1v2h-1z"/>
+<path fill="#4a3a24" d="M4 3h2v4h-2zM8 3h1v3h-1zM11 3h1v3h-1zM14 3h2v3h-2zM3 4h1v3h-1zM16 4h2v3h-2zM2 5h1v2h-1zM18 5h2v1h-2z"/>
+<path fill="#7b6440" d="M4 1h2v2h-2zM7 1h2v2h-2zM10 1h2v2h-2zM2 2h2v2h-2zM16 2h1v2h-1zM1 3h1v3h-1zM17 3h1v1h-1zM2 4h1v1h-1zM18 4h1v1h-1z"/>
+<path fill="#c9ab6e" d="M7 2h1v5h-1zM10 2h1v9h-1zM13 2h1v5h-1zM9 8h1v1h-1z"/>
+<path fill="#0d0a06" d="M5 6h1v2h-1zM8 6h1v3h-1zM11 6h1v2h-1zM14 6h2v2h-2zM18 6h1v1h-1zM4 7h13v1h-13z"/>
+<path fill="#6b5230" d="M6 6h1v2h-1zM9 6h1v2h-1zM12 6h1v2h-1zM11 8h1v3h-1z"/>
+<path fill="#7f9a4a" d="M13 1h2v1h-2zM14 2h2v1h-2zM19 4h1v1h-1z"/>
 </svg>

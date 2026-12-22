@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_arch.svg" id="arch"]
+
+[node name="WoodRoot" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-147.5, -178, 295, 178)
+parts = Array[Rect2]([Rect2(-147.5, -93, 49, 93), Rect2(-98.5, -178, 49, 178), Rect2(-49.5, -150, 50, 108), Rect2(0.5, -147, 49, 147), Rect2(49.5, -130, 49, 130), Rect2(98.5, -99, 49, 99)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("arch")
+centered = false
+offset = Vector2(-147.5, -178)

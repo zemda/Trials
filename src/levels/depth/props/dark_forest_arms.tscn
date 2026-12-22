@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/depth/into_depth.gdshader" id="1"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/arm_a.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/arm_b.svg" id="4"]
+
+[sub_resource type="ShaderMaterial" id="IntoDepth"]
+shader = ExtResource("1")
+shader_parameter/plane_scale = 0.88
+
+[node name="DarkForestArms" type="Node2D"]
+z_index = -2
+script = ExtResource("2")
+depth_scale = 0.88
+
+[node name="Arm1" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(907, -346)
+rotation = 0.6423
+skew = -0.6423
+scale = Vector2(1.2488, 1)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm2" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(1049, -389)
+rotation = -0.2965
+skew = 0.2965
+scale = Vector2(1.0456, 1)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, -17)
+
+[node name="Arm3" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(2749, -1139)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm4" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(2733, -2128)
+rotation = 0.8020
+skew = -0.8020
+scale = Vector2(1.4382, 1)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, -17)
+
+[node name="Arm5" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(2865, -2187)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-35, -21)
+flip_h = true
+
+[node name="Arm6" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3015, -2154)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm7" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3021, -1133)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-35, -21)
+flip_h = true
+
+[node name="Arm8" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(1361, -682)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm9" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(539, -234)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm10" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(645, -268)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, -17)
+
+[node name="Arm11" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(324, -495)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm12" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(749, -710)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm13" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3320, -1181)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm14" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3488, -1153)
+rotation = -0.3825
+skew = 0.3825
+scale = Vector2(1.0779, 1)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm15" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3694, -1215)
+rotation = 0.3216
+skew = -0.3216
+scale = Vector2(1.054, 1)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm16" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4684, -1508)
+rotation = 0.4663
+skew = -0.4663
+scale = Vector2(1.1195, 1)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, -17)
+
+[node name="Arm17" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4950, -1423)
+rotation = -0.3227
+skew = 0.3227
+scale = Vector2(1.0544, 1)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-35, -21)
+flip_h = true
+
+[node name="Arm18" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3562, -537)
+rotation = -0.4501
+skew = 0.4501
+scale = Vector2(1.1106, 1)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm19" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3690, -594)
+rotation = 0.4071
+skew = -0.4071
+scale = Vector2(1.089, 1)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm20" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3918, -503)
+rotation = -0.2888
+skew = 0.2888
+scale = Vector2(1.0432, 1)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm21" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4057, -576)
+rotation = 0.4250
+skew = -0.4250
+scale = Vector2(1.0977, 1)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -21)
+
+[node name="Arm22" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4197, -589)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, -17)
+
+[node name="Arm23" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4426, -626)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-35, -21)
+flip_h = true
+
+[node name="Arm24" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4550, -512)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true
+
+[node name="Arm25" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(3424, -678)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-35, -21)
+flip_h = true
+
+[node name="Arm26" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+position = Vector2(4256, -662)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-27, -17)
+flip_h = true

@@ -7,8 +7,9 @@
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/dark_forest"
 plate_tint = Color(0.07, 0.06, 0.04, 1)
-exit_color = Color(0.561, 0.753, 0.314, 1)
+art_shade = Color(0.47, 0.42, 0.36, 1)
+exit_color = Color(0.624, 0.788, 0.416, 1)
 teleport_color = Color(0.643, 0.478, 1.000, 1)
-checkpoint_idle = Color(0.450, 0.353, 0.219, 1)
+checkpoint_idle = Color(0.281, 0.355, 0.187, 1)
 checkpoint_lit = Color(0.624, 0.788, 0.416, 1)
 block_skin = ExtResource("skin_res")
