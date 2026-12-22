@@ -11,11 +11,8 @@ const FLAG_GAP := 8
 var size: int
 var first_tick := 0
 var last_tick := -1
-var anim_names := PackedStringArray()
 
 var _positions := PackedVector2Array()
-var _anims := PackedByteArray()
-var _frames := PackedByteArray()
 var _flags := PackedByteArray()
 var _rig_states := PackedInt32Array()
 var _line_sizes := PackedByteArray()
@@ -25,8 +22,6 @@ var _lines := PackedVector2Array()
 func _init(ticks: int) -> void:
 	size = maxi(ticks, 2)
 	_positions.resize(size)
-	_anims.resize(size)
-	_frames.resize(size)
 	_flags.resize(size)
 	_rig_states.resize(size)
 	_line_sizes.resize(size)
@@ -47,7 +42,7 @@ func oldest() -> int:
 	return maxi(first_tick, last_tick - size + 1)
 
 
-func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown: bool, line: PackedVector2Array, rig_state: int = 0) -> void:
+func record(tick: int, pos: Vector2, flip: bool, shown: bool, line: PackedVector2Array, rig_state: int = 0) -> void:
 	var follows := last_tick >= 0 and tick == last_tick + 1
 	var flags := (FLAG_FLIP if flip else 0) | (FLAG_SHOWN if shown else 0)
 	if follows and _positions[last_tick % size].distance_to(pos) > JUMP:
@@ -59,8 +54,6 @@ func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown
 		first_tick = tick
 	var i := tick % size
 	_positions[i] = pos
-	_anims[i] = _anim_index(anim)
-	_frames[i] = clampi(frame, 0, 255)
 	_flags[i] = flags
 	_rig_states[i] = rig_state
 	var count := mini(line.size(), MAX_LINE)
@@ -72,14 +65,6 @@ func record(tick: int, pos: Vector2, anim: String, frame: int, flip: bool, shown
 
 func position_at(tick: int) -> Vector2:
 	return _positions[tick % size]
-
-
-func anim_at(tick: int) -> String:
-	return anim_names[_anims[tick % size]] if not anim_names.is_empty() else ""
-
-
-func frame_at(tick: int) -> int:
-	return _frames[tick % size]
 
 
 func flip_at(tick: int) -> bool:
@@ -108,15 +93,12 @@ func line_at(tick: int) -> PackedVector2Array:
 
 func grown(ticks: int) -> EchoTape:
 	var bigger := EchoTape.new(maxi(ticks, size))
-	bigger.anim_names = anim_names
 	if last_tick < 0:
 		return bigger
 	for tick in range(oldest(), last_tick + 1):
 		var i := tick % size
 		var j := tick % bigger.size
 		bigger._positions[j] = _positions[i]
-		bigger._anims[j] = _anims[i]
-		bigger._frames[j] = _frames[i]
 		bigger._flags[j] = _flags[i]
 		bigger._rig_states[j] = _rig_states[i]
 		bigger._line_sizes[j] = _line_sizes[i]
@@ -125,13 +107,3 @@ func grown(ticks: int) -> EchoTape:
 	bigger.first_tick = oldest()
 	bigger.last_tick = last_tick
 	return bigger
-
-
-func _anim_index(anim: String) -> int:
-	var idx := anim_names.find(anim)
-	if idx != -1:
-		return idx
-	if anim_names.size() >= 255:
-		return 0
-	anim_names.append(anim)
-	return anim_names.size() - 1

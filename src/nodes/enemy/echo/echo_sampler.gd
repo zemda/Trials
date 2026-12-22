@@ -2,18 +2,13 @@ class_name EchoSampler
 extends RefCounted
 
 var player: Player
-var frames: SpriteFrames
 
 var _hook: Node2D
-var _sprite: AnimatedSprite2D
 
 
 func _init(target: Player) -> void:
 	player = target
 	_hook = target.get_node_or_null("GrapplingHook")
-	_sprite = target.get_node_or_null("AnimatedSprite2D")
-	if _sprite != null:
-		frames = _sprite.sprite_frames
 
 
 func body_rect() -> Rect2:
@@ -24,11 +19,8 @@ func body_rect() -> Rect2:
 
 
 func record(tape: EchoTape, tick: int) -> void:
-	var anim := _sprite.animation as String if _sprite != null else ""
-	var frame := _sprite.frame if _sprite != null else 0
-	var flip := _sprite.flip_h if _sprite != null else false
 	var shown := player.visible and not player.is_dead
-	tape.record(tick, player.global_position, anim, frame, flip, shown, _line(), FigureState.of(player))
+	tape.record(tick, player.global_position, player.animated_sprite_2d.flip_h, shown, _line(), FigureState.of(player))
 
 
 func _line() -> PackedVector2Array:

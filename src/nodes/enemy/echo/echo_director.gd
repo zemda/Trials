@@ -154,7 +154,7 @@ func _wake(shrine: EchoShrine, start: int, appear: int) -> void:
 	for index in shrine.count:
 		var echo: Echo = ECHO_SCENE.instantiate()
 		add_child(echo)
-		echo.setup(shrine, index, start, appear, _sampler.frames)
+		echo.setup(shrine, index, start, appear)
 		_echoes.append(echo)
 		_overlay.show_markers()
 

@@ -1,7 +1,8 @@
 extends Node
 
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
-const ECHO_GROUP_SHADER := preload("res://assets/shaders/echo_group.gdshader")
+## so far outside of the view it is still stepped (px)
+const MARGIN := 64.0
 
 var rig: PlayerRig
 
@@ -16,8 +17,7 @@ var _trail_snaps: Array[RigSnapshot] = []
 
 
 func setup(slots: int) -> void:
-	_material = ShaderMaterial.new()
-	_material.shader = ECHO_GROUP_SHADER
+	_material = DoubleLook.material_for(self)
 	_group = TINTED_RIG.instantiate() as TintedRig
 	_group.z_index = 1
 	_group.material = _material
@@ -27,12 +27,11 @@ func setup(slots: int) -> void:
 	for i in slots:
 		_trail_poses[i] = RigPose.new()
 	_trail_has.resize(slots)
-	var trail_mat := ShaderMaterial.new()
-	trail_mat.shader = ECHO_GROUP_SHADER
+	var trail_mat := DoubleLook.material_for(self)
 	for j in Echo.TRAIL:
 		var snap := RigSnapshot.new()
 		snap.material = trail_mat
-		snap.self_modulate = Color(Echo.TRAIL_TINT, Echo.TRAIL_ALPHA[j])
+		snap.self_modulate.a = Echo.TRAIL_ALPHA[j]
 		snap.z_index = 0
 		snap.z_as_relative = false
 		snap.visible = false
@@ -62,6 +61,7 @@ func present(shake: Vector2, fraction: float) -> void:
 func apply(echo: Echo, tape: EchoTape, target: int, clock: int, first_clock: int,
 		shown_ticks: PackedInt32Array, pos_to: Vector2, visible_now: bool, cut: bool,
 		held: bool, line_points: PackedVector2Array, flash: float, dissolve: float, alpha: float) -> void:
+	visible_now = visible_now and DepthPlane.view_rect(get_viewport()).grow(MARGIN).has_point(tape.position_at(target))
 	_group.visible = visible_now
 	if echo.state == Echo.State.FORMING or echo.state == Echo.State.LIVE:
 		var slot := clock % _trail_poses.size()
@@ -74,7 +74,9 @@ func apply(echo: Echo, tape: EchoTape, target: int, clock: int, first_clock: int
 				_started = true
 			var dt := 1.0 / float(Engine.physics_ticks_per_second)
 			var figure := tape.rig_state_at(target)
-			RigStateCodec.apply(rig.input, figure, pos, flip, dt, fresh, _last_pos, _last_vel, line_points)
+			# on a rope the way up it is in the figure, the drawn line turns further off at its bends
+			var line := PackedVector2Array() if figure & RigStateCodec.BIT_ROPE != 0 else line_points
+			RigStateCodec.apply(rig.input, figure, pos, flip, dt, fresh, _last_pos, _last_vel, line)
 			FigureState.apply(rig.input, figure, pos)
 			_last_pos = pos
 			_last_vel = rig.input.velocity

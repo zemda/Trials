@@ -13,7 +13,6 @@ const PULSE_DEPTH := 0.25
 var _trail: RecallTrail
 var _rig: PlayerRig
 var _group: TintedRig
-var _sprite: Sprite2D
 var _mark := Sprite2D.new()
 var _last_pos := Vector2.ZERO
 var _last_vel := Vector2.ZERO
@@ -28,16 +27,10 @@ func _ready() -> void:
 	_mark.self_modulate = TINT
 	_mark.visible = false
 	add_child(_mark)
-	if GameOptions.rig_enabled():
-		_group = TINTED_RIG.instantiate()
-		_group.tint = TINT
-		add_child(_group)
-		_rig = _group.rig
-	else:
-		_sprite = Sprite2D.new()
-		_sprite.self_modulate = TINT
-		_sprite.visible = false
-		add_child(_sprite)
+	_group = TINTED_RIG.instantiate()
+	_group.tint = TINT
+	add_child(_group)
+	_rig = _group.rig
 	_trail.sampled.connect(_refresh)
 
 
@@ -50,7 +43,7 @@ func _refresh() -> void:
 	if not show_now:
 		_shown = false
 		_mark.visible = false
-		_set_visible(false)
+		_group.visible = false
 		return
 	var tick := _trail.past_tick()
 	var pos := _trail.tape.position_at(tick)
@@ -59,12 +52,9 @@ func _refresh() -> void:
 	_mark.global_position = pos + MARK_OFFSET
 	_mark.visible = true
 	_mark.self_modulate.a = TINT.a * pulse
-	_set_visible(true)
-	if _rig != null:
-		_group.self_modulate.a = TINT.a * pulse
-		_step_rig(tick, pos, flip)
-	else:
-		_show_sprite(tick, pos, flip)
+	_group.visible = true
+	_group.self_modulate.a = TINT.a * pulse
+	_step_rig(tick, pos, flip)
 	_shown = true
 
 
@@ -80,19 +70,3 @@ func _step_rig(tick: int, pos: Vector2, flip: bool) -> void:
 	_last_pos = pos
 	_last_vel = _rig.input.velocity
 	_rig.step(dt)
-
-
-func _show_sprite(tick: int, pos: Vector2, flip: bool) -> void:
-	var frames := _trail.sampler.frames
-	var anim := _trail.tape.anim_at(tick)
-	if frames != null and frames.has_animation(anim):
-		_sprite.texture = frames.get_frame_texture(anim, mini(_trail.tape.frame_at(tick), frames.get_frame_count(anim) - 1))
-	_sprite.flip_h = flip
-	_sprite.global_position = pos + Vector2(0.0, -16.0)
-
-
-func _set_visible(on: bool) -> void:
-	if _group != null:
-		_group.visible = on
-	if _sprite != null:
-		_sprite.visible = on

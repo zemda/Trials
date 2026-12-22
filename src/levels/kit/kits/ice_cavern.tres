@@ -8,6 +8,7 @@ script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/ice_cavern"
 plate_tint = Color(0.045, 0.095, 0.135, 1)
 art_shade = Color(0.42, 0.54, 0.6, 1)
+double_edge = Color(1.0, 0.302, 0.451, 1)
 exit_color = Color(0.361, 0.776, 0.961, 1)
 teleport_color = Color(0.706, 0.533, 1.000, 1)
 checkpoint_idle = Color(0.21, 0.44, 0.54, 1)

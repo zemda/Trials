@@ -4,6 +4,7 @@ extends Resource
 const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 ## what the player can use, the same blue as the slit of a hook
 const USE_LIGHT := Color("4a7dff")
+const DOUBLE_EDGE := Color(1.0, 0.165, 0.24)
 
 ## every picture in it replaces the classic art of the same name
 @export_dir var folder: String:
@@ -17,6 +18,8 @@ const USE_LIGHT := Color("4a7dff")
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)
 ## the same for art drawn for the map, which is dark already
 @export var art_shade := Color(0.6, 0.6, 0.65, 1.0)
+## edge of the player's figure where it is turned against him
+@export var double_edge := DOUBLE_EDGE
 ## glow, rim and ring of the level exit
 @export var exit_color := Color(0.5, 0.2, 0.75, 1.0)
 ## glow and rim of the mid-level teleports, kept apart from the exit's colour
@@ -59,6 +62,11 @@ static func dress_fill(item: CanvasItem) -> void:
 	if kit != null and kit.block_skin != null and kit.block_skin.fill != null:
 		item.use_parent_material = false
 		item.material = kit._black_fill()
+
+
+static func double_edge_of(node: Node) -> Color:
+	var kit := of(node)
+	return DOUBLE_EDGE if kit == null else kit.double_edge
 
 
 static func dust_of(node: Node) -> Color:
