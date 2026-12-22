@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/street/bench.svg" id="1_bench"]
+
+[node name="RiftBench" type="Sprite2D"]
+texture = ExtResource("1_bench")
+centered = false
+offset = Vector2(-25, -22)

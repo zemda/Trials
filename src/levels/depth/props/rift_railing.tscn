@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/street/railing.svg" id="1_railing"]
+
+[node name="RiftRailing" type="Sprite2D"]
+texture = ExtResource("1_railing")
+centered = false
+offset = Vector2(-33, -30)

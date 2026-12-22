@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PlaceLight" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/light/place_light.gd" id="1_light"]
+
+[resource]
+script = ExtResource("1_light")
+slope = Vector2(160, 190)
+light = Color(0.36, 0.28, 0.62, 1)
+shade = Color(0.09, 0.072, 0.165, 1)
+softness = 0.45
+edge_gain = 0.45
+haze_light = Color(0.13, 0.088, 0.245, 1)
+haze_shade = Color(0.042, 0.03, 0.098, 1)
+haze_density = 0.8
+mist_span = Vector2(700, 1500)
+mist_density = 0.5

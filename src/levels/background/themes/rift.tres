@@ -1,57 +1,22 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
-[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rift/nebula.svg" id="l_nebula"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rift/rubble_far.svg" id="l_rubble_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rift/ruins.svg" id="l_ruins"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rift/rubble_near.svg" id="l_rubble_near"]
 [ext_resource type="Resource" path="res://levels/kit/kits/rift.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/rift.tscn" id="depth_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/rift_foreground.tscn" id="foreground_res"]
-
-[sub_resource type="Resource" id="R_nebula"]
-script = ExtResource("2_layer")
-texture = ExtResource("l_nebula")
-scroll = Vector2(0.03, 0.03)
-offset = Vector2(0, -144)
-drift = 1.0
-
-[sub_resource type="Resource" id="R_rubble_far"]
-script = ExtResource("2_layer")
-texture = ExtResource("l_rubble_far")
-scroll = Vector2(0.05, 0.03)
-offset = Vector2(0, -90)
-drift = 2.0
-
-[sub_resource type="Resource" id="R_ruins"]
-script = ExtResource("2_layer")
-texture = ExtResource("l_ruins")
-scroll = Vector2(0.1, 0.055)
-offset = Vector2(0, -120)
-drift = 1.5
-
-[sub_resource type="Resource" id="R_rubble_near"]
-script = ExtResource("2_layer")
-texture = ExtResource("l_rubble_near")
-scroll = Vector2(0.17, 0.09)
-offset = Vector2(0, -80)
-drift = 4.0
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.045, 0.025, 0.1, 1),
-&"horizon_glow": Color(0.35, 0.2, 0.6, 0.12),
+&"horizon_color": Color(0.039, 0.027, 0.102, 1),
 &"milkyway_intensity": 0.0,
 &"parallax_strength": 0.97,
 &"shooting_star_chance": 0.0,
 &"star_density": 0.0,
 &"time_scale": 0.2,
-&"zenith_color": Color(0.004, 0.002, 0.014, 1)
+&"zenith_color": Color(0.012, 0.008, 0.039, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("R_nebula"), SubResource("R_rubble_far"), SubResource("R_ruins"), SubResource("R_rubble_near")])
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("foreground_res")

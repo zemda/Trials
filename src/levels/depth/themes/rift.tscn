@@ -2,38 +2,299 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/palette.svg" id="2_pal"]
-[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="4_support"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="5_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/rift_pillar.tscn" id="6_pillar"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/rift_hanger.tscn" id="7_hanger"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/fireflies.tscn" id="3_ff"]
+[ext_resource type="Resource" path="res://levels/depth/themes/rift_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/rift_vista.tscn" id="4_vista"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="5_support"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="6_plane"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_stones.tscn" id="7_stones"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="8_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="9_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_anchor.tscn" id="10_anchor"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_street_lamp.tscn" id="street_street_lamp"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_column.tscn" id="street_column"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_bench.tscn" id="street_bench"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_bollards.tscn" id="street_bollards"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_railing.tscn" id="street_railing"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_cobbles.tscn" id="street_cobbles"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_5.tscn" id="lump_5"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_9.tscn" id="lump_9"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_12.tscn" id="lump_12"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_13.tscn" id="lump_13"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_14.tscn" id="lump_14"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_15.tscn" id="lump_15"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_17.tscn" id="lump_17"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_21.tscn" id="lump_21"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_27.tscn" id="lump_27"]
 
-[sub_resource type="Resource" id="Pillars"]
-script = ExtResource("4_support")
-scene = ExtResource("6_pillar")
-caves = false
-min_length = 2
+[sub_resource type="Resource" id="Lump5"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_5")
+min_length = 5
+max_length = 5
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
 
-[sub_resource type="Resource" id="Hangers"]
-script = ExtResource("5_surface")
-scene = ExtResource("7_hanger")
-chance = 0.25
-salt = 4
+[sub_resource type="Resource" id="Lump9"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_9")
+min_length = 9
+max_length = 9
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump12"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_12")
+min_length = 11
+max_length = 12
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump13"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_13")
+min_length = 13
+max_length = 13
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump14"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_14")
+min_length = 14
+max_length = 14
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump15"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_15")
+min_length = 15
+max_length = 15
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump17"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_17")
+min_length = 16
+max_length = 17
+max_thickness = 45
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump21"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_21")
+min_length = 20
+max_length = 21
+max_drop = 1
+min_drop = -1
+spacing = 40
+centred = true
+
+[sub_resource type="Resource" id="Lump27"]
+script = ExtResource("5_support")
+scene = ExtResource("lump_27")
+min_length = 25
+max_drop = 1
+min_drop = -1
+spacing = 28
+centred = true
+
+[sub_resource type="Resource" id="StreetLamp"]
+script = ExtResource("9_surface")
+side = 1
+clearance = 7
+half_span = 1
+scene = ExtResource("street_street_lamp")
+chance = 0.17
+salt = 41
+keep_clear = 34.0
 caves = false
+
+[sub_resource type="Resource" id="Column"]
+script = ExtResource("9_surface")
+side = 1
+clearance = 5
+half_span = 1
+scene = ExtResource("street_column")
+chance = 0.12
+salt = 42
+keep_clear = 34.0
+caves = false
+
+[sub_resource type="Resource" id="Bench"]
+script = ExtResource("9_surface")
+side = 1
+clearance = 3
+half_span = 2
+scene = ExtResource("street_bench")
+chance = 0.24
+salt = 43
+keep_clear = 34.0
+caves = false
+
+[sub_resource type="Resource" id="Bollards"]
+script = ExtResource("9_surface")
+side = 1
+clearance = 3
+half_span = 2
+scene = ExtResource("street_bollards")
+chance = 0.3
+salt = 44
+keep_clear = 34.0
+caves = false
+
+[sub_resource type="Resource" id="Railing"]
+script = ExtResource("9_surface")
+side = 1
+clearance = 3
+half_span = 2
+scene = ExtResource("street_railing")
+chance = 0.24
+salt = 45
+keep_clear = 34.0
+caves = false
+
+[sub_resource type="Resource" id="Cobbles"]
+script = ExtResource("9_surface")
+side = 1
 clearance = 2
-max_thickness = 3
+half_span = 1
+scene = ExtResource("street_cobbles")
+chance = 0.2
+salt = 46
+keep_clear = 34.0
+caves = false
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(1, 0.95, 1.2, 1)
-rules = Array[Resource]([SubResource("Pillars"), SubResource("Hangers")])
+rules = Array[Resource]([SubResource("Lump5"), SubResource("Lump9"), SubResource("Lump12"), SubResource("Lump13"), SubResource("Lump14"), SubResource("Lump15"), SubResource("Lump17"), SubResource("Lump21"), SubResource("Lump27")])
 
 [node name="Dust" parent="Air" index="0"]
-color = Color(0.6, 0.5, 0.85, 0.28)
+color = Color(0.6, 0.5, 0.85, 0.2)
 
-[node name="Fireflies" parent="Air" index="1" instance=ExtResource("3_ff")]
-color = Color(0.7, 0.55, 1, 0.8)
+[node name="Street" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("8_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("StreetLamp"), SubResource("Column"), SubResource("Bench"), SubResource("Bollards"), SubResource("Railing"), SubResource("Cobbles")])
+
+[node name="Rails" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("6_plane")
+depth_scale = 0.94
+
+[node name="Anchor1" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(3384, 248)
+
+[node name="Anchor2" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(3656, 248)
+
+[node name="Anchor3" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(4072, 216)
+
+[node name="Anchor4" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(4808, 216)
+
+[node name="Anchor5" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(6584, 232)
+
+[node name="Anchor6" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(6584, 456)
+
+[node name="Loose" type="Node2D" parent="." groups=["depth_full"]]
+z_index = -2
+script = ExtResource("6_plane")
+depth_scale = 0.94
+
+[node name="Stones1" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(268, 216)
+
+[node name="Stones2" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(713, 258)
+
+[node name="Stones3" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(1184, 302)
+
+[node name="Stones4" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(1683, 235)
+
+[node name="Stones5" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(2165, 213)
+
+[node name="Stones6" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(2645, 147)
+
+[node name="Stones7" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(3243, 260)
+
+[node name="Stones8" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(4905, 252)
+
+[node name="Stones9" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(5914, 293)
+
+[node name="Stones10" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(6360, 235)
+
+[node name="Stones11" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(6798, 351)
+
+[node name="Stones12" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(7782, 730)
+
+[node name="Stones13" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(8275, 708)
+
+[node name="Stones14" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(8721, 756)
+
+[node name="Stones15" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(9159, 711)
+
+[node name="Stones16" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(9673, 741)
+
+[node name="Stones17" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(10119, 800)
+
+[node name="Stones18" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(11079, 852)
+
+[node name="Stones19" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(11531, 844)
+
+[node name="Stones20" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(11966, 715)
+
+[node name="Stones21" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(12551, 699)
+
+[node name="Stones22" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(13132, 641)
+
+[node name="Stones23" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(13721, 458)

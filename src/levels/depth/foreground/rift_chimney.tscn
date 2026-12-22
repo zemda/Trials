@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/front_chimney.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/front_cowl.svg" id="4_t"]
+
+[node name="RiftChimney" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-95.5, -235, 191, 235)
+parts = Array[Rect2]([Rect2(-95.5, -196, 38, 196), Rect2(-57.5, -198, 38, 198), Rect2(-19.5, -175, 39, 175), Rect2(19.5, -81, 38, 81), Rect2(57.5, -34, 38, 34), Rect2(15.5, -210, 52, 67), Rect2(-74, -235, 52, 42)])
+
+[node name="Hood" type="Node2D" parent="."]
+position = Vector2(-47.5, -195)
+script = ExtResource("3_s")
+reach = 0.1
+period = 5.3
+
+[node name="Sprite" type="Sprite2D" parent="Hood"]
+texture = ExtResource("4_t")
+centered = false
+offset = Vector2(-21, -34)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-95.5, -210)

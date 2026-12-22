@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="2_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/front_pavement.svg" id="3_t"]
+
+[node name="RiftPavement" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-106, -83, 212, 166)
+parts = Array[Rect2]([Rect2(-100, -45, 33, 95), Rect2(-67, -52, 34, 129), Rect2(-33, -50, 33, 127), Rect2(0, -59, 33, 129), Rect2(33, -65, 34, 119), Rect2(67, -77, 33, 118)])
+
+[node name="Rock" type="Node2D" parent="."]
+script = ExtResource("2_s")
+reach = 0.05
+period = 13.0
+
+[node name="Sprite" type="Sprite2D" parent="Rock"]
+texture = ExtResource("3_t")

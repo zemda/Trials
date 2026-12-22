@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/front_lamp.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="3_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/front_lantern.svg" id="4_t"]
+
+[node name="RiftLamp" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-85, -240, 170, 240)
+parts = Array[Rect2]([Rect2(-85, -173, 34, 173), Rect2(-51, -234, 34, 234), Rect2(-17, -240, 34, 240), Rect2(17, -236, 34, 236), Rect2(51, -104, 34, 89), Rect2(-12, -196, 84, 88)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-85, -240)
+
+[node name="Lantern" type="Node2D" parent="."]
+position = Vector2(30, -206)
+script = ExtResource("3_s")
+length = 12.0
+links = 2
+color = Color(0.118, 0.102, 0.165, 1)
+width = 4.0
+tip = ExtResource("4_t")
+sway = 0.16
+push_radius = 46.0

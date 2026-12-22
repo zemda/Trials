@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/street/column.svg" id="1_column"]
+
+[node name="RiftColumn" type="Sprite2D"]
+texture = ExtResource("1_column")
+centered = false
+offset = Vector2(-14, -61)

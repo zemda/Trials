@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/street/anchor.svg" id="1_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/street/arm.svg" id="2_arm"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/into_depth.gdshader" id="3_depth"]
+
+[sub_resource type="ShaderMaterial" id="IntoDepth"]
+shader = ExtResource("3_depth")
+shader_parameter/plane_scale = 0.94
+
+[node name="RiftAnchor" type="Node2D"]
+
+[node name="Wall" type="Sprite2D" parent="."]
+texture = ExtResource("1_wall")
+
+[node name="Side" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+texture = ExtResource("2_arm")
+
+[node name="Top" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+rotation = 1.5708
+texture = ExtResource("2_arm")

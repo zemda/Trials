@@ -1,0 +1,291 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3_swing"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="4_cloth"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="5_motes"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="6_tile"]
+[ext_resource type="Script" path="res://levels/depth/life/turner.gd" id="7_turner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/structure/sky.svg" id="10_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/structure/far.svg" id="11_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/structure/mid.svg" id="12_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/structure/near.svg" id="13_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/district.svg" id="14_district"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/minster.svg" id="15_minster"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/steps.svg" id="21_steps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/door.svg" id="22_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/clock_hand.svg" id="23_hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/rag_a.svg" id="rag_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/rag_b.svg" id="rag_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/rag_c.svg" id="rag_c"]
+
+[sub_resource type="Animation" id="Creak"]
+resource_name = "creak"
+length = 11.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Leaf:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.8, 1.5, 2.6, 3.3, 4.4, 4.8, 5.1, 6.9, 7.3, 8.1, 8.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 3, 2, 3, 2, 1, 2, 1, 2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="Door"]
+_data = {
+&"creak": SubResource("Creak")
+}
+
+[node name="RiftVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+closed = true
+calm = 0.78
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("10_sky")
+art_offset = Vector2(-430, -250)
+stacked = false
+distant = true
+near_scale = 0.015
+far_scale = 0.015
+
+[node name="Rag1" type="Node2D" parent="Sky" groups=["depth_full"]]
+position = Vector2(-231.1, -191.7)
+script = ExtResource("4_cloth")
+texture = ExtResource("rag_a")
+fold_shade = 0.25
+sway = 0.16
+push_radius = 0.0
+
+[node name="Rag2" type="Node2D" parent="Sky" groups=["depth_full"]]
+position = Vector2(-160.5, -130.9)
+script = ExtResource("4_cloth")
+texture = ExtResource("rag_c")
+fold_shade = 0.25
+sway = 0.13
+push_radius = 0.0
+
+[node name="Rag3" type="Node2D" parent="Sky" groups=["depth_full"]]
+position = Vector2(-86.6, -63.2)
+script = ExtResource("4_cloth")
+texture = ExtResource("rag_b")
+fold_shade = 0.25
+sway = 0.2
+push_radius = 0.0
+
+[node name="Rag4" type="Node2D" parent="Sky" groups=["depth_full"]]
+position = Vector2(-105.6, -229.5)
+script = ExtResource("4_cloth")
+texture = ExtResource("rag_b")
+fold_shade = 0.25
+sway = 0.15
+push_radius = 0.0
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("11_far")
+art_offset = Vector2(-256, -144)
+stacked = false
+near_scale = 0.43
+far_scale = 0.415
+
+[node name="District" type="Node2D" parent="Far"]
+position = Vector2(438, -330)
+script = ExtResource("3_swing")
+reach = 0.052
+period = 90.0
+
+[node name="City" type="Sprite2D" parent="Far/District"]
+texture = ExtResource("14_district")
+centered = false
+offset = Vector2(-348, -22)
+
+[node name="Minster" type="Node2D" parent="Far"]
+position = Vector2(5517, -250)
+script = ExtResource("3_swing")
+reach = 0.045
+period = 110.0
+
+[node name="City" type="Sprite2D" parent="Far/Minster"]
+texture = ExtResource("15_minster")
+centered = false
+offset = Vector2(-345, -32)
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("12_mid")
+art_offset = Vector2(-176, -96)
+stacked = false
+near_scale = 0.62
+far_scale = 0.595
+
+[node name="Tile" type="Node2D" parent="Middle" groups=["depth_full"]]
+script = ExtResource("6_tile")
+tile = Vector2(3584, 1000000)
+
+[node name="Step1" type="Node2D" parent="Middle/Tile"]
+position = Vector2(609, 116)
+script = ExtResource("3_swing")
+reach = 0.0100
+period = 7.3
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step1"]
+position = Vector2(96, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 0
+
+[node name="Step2" type="Node2D" parent="Middle/Tile"]
+position = Vector2(617, 108)
+script = ExtResource("3_swing")
+reach = 0.0142
+period = 9.1
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step2"]
+position = Vector2(103, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 1
+
+[node name="Step3" type="Node2D" parent="Middle/Tile"]
+position = Vector2(624, 99)
+script = ExtResource("3_swing")
+reach = 0.0184
+period = 6.4
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step3"]
+position = Vector2(110, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 2
+
+[node name="Step4" type="Node2D" parent="Middle/Tile"]
+position = Vector2(654, 88)
+script = ExtResource("3_swing")
+reach = 0.0226
+period = 8.2
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step4"]
+position = Vector2(96, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 3
+
+[node name="Step5" type="Node2D" parent="Middle/Tile"]
+position = Vector2(663, 80)
+script = ExtResource("3_swing")
+reach = 0.0268
+period = 10.3
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step5"]
+position = Vector2(103, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 4
+
+[node name="Step6" type="Node2D" parent="Middle/Tile"]
+position = Vector2(673, 70)
+script = ExtResource("3_swing")
+reach = 0.0310
+period = 7.7
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step6"]
+position = Vector2(110, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 5
+
+[node name="Step7" type="Node2D" parent="Middle/Tile"]
+position = Vector2(705, 62)
+script = ExtResource("3_swing")
+reach = 0.0352
+period = 9.6
+
+[node name="Stone" type="Sprite2D" parent="Middle/Tile/Step7"]
+position = Vector2(96, 0)
+texture = ExtResource("21_steps")
+centered = false
+hframes = 7
+frame = 6
+
+[node name="Clock" type="Node2D" parent="Middle/Tile"]
+position = Vector2(1880, 159)
+script = ExtResource("7_turner")
+speed = -0.55
+gust = -0.5
+
+[node name="Hand" type="Sprite2D" parent="Middle/Tile/Clock"]
+texture = ExtResource("23_hand")
+centered = false
+offset = Vector2(-1.5, -11)
+
+[node name="Dust" type="CPUParticles2D" parent="Middle" groups=["depth_full"]]
+amount = 40
+lifetime = 11.0
+preprocess = 11.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.15, -1)
+spread = 14.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6
+initial_velocity_max = 17
+color = Color(1.35, 1.2, 1.7, 1)
+script = ExtResource("5_motes")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("13_near")
+art_offset = Vector2(-96, -48)
+stacked = false
+near_scale = 0.82
+far_scale = 0.785
+
+[node name="Tile" type="Node2D" parent="Near" groups=["depth_full"]]
+script = ExtResource("6_tile")
+tile = Vector2(3200, 1000000)
+
+[node name="Door" type="Node2D" parent="Near/Tile"]
+position = Vector2(1759, 195)
+rotation = -0.0785
+
+[node name="Leaf" type="Sprite2D" parent="Near/Tile/Door"]
+texture = ExtResource("22_door")
+centered = false
+offset = Vector2(0, -3)
+hframes = 5
+frame = 1
+
+[node name="Hinge" type="AnimationPlayer" parent="Near/Tile/Door"]
+libraries = {
+&"": SubResource("Door")
+}
+autoplay = "creak"
+
+[node name="Dust" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+amount = 26
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.15, -1)
+spread = 14.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10
+initial_velocity_max = 26
+color = Color(1.5, 1.35, 1.9, 1)
+script = ExtResource("5_motes")

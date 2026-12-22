@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/gravity_well/gravity_well.tscn" id="17_wjdyy"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/dash_crystal/DashCrystal.tscn" id="18_losw2"]
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="19_oy70q"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_3.tscn" id="20_lump"]
 
 [sub_resource type="Curve2D" id="Curve2D_8stum"]
 _data = {
@@ -132,11 +133,19 @@ position = Vector2(9384, 780)
 position = Vector2(7568, 880)
 curve = SubResource("Curve2D_8stum")
 
+[node name="Lump" parent="Platforms/MovingPlatform/base" instance=ExtResource("20_lump")]
+z_index = -1
+position = Vector2(24, 16)
+
 [node name="MovingPlatform2" parent="Platforms" unique_id=960481246 instance=ExtResource("11_8eq2x")]
 position = Vector2(10576, 896)
 curve = SubResource("Curve2D_jfd6p")
 loop_speed = 0.5
 loop = true
+
+[node name="Lump" parent="Platforms/MovingPlatform2/base" instance=ExtResource("20_lump")]
+z_index = -1
+position = Vector2(24, 16)
 
 [node name="Blocks" type="Node" parent="." unique_id=1943397563]
 
@@ -405,3 +414,6 @@ strength = 1500.0
 [node name="GravityWell31" parent="." unique_id=485897901 instance=ExtResource("17_wjdyy")]
 position = Vector2(10920, 1000)
 strength = 1500.0
+
+[editable path="Platforms/MovingPlatform"]
+[editable path="Platforms/MovingPlatform2"]

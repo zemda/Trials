@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="1_strand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/stone_a.svg" id="2_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/stone_b.svg" id="3_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/stone_c.svg" id="4_c"]
+
+[node name="RiftStones" type="Node2D"]
+
+[node name="Big" type="Node2D" parent="."]
+position = Vector2(0, -160)
+script = ExtResource("1_strand")
+length = 150.0
+links = 4
+color = Color(0, 0, 0, 0)
+tip = ExtResource("2_a")
+sway = 0.1
+push_radius = 34.0
+
+[node name="Middle" type="Node2D" parent="."]
+position = Vector2(35, -162)
+script = ExtResource("1_strand")
+length = 128.0
+links = 4
+color = Color(0, 0, 0, 0)
+tip = ExtResource("3_b")
+sway = 0.1
+push_radius = 30.0
+
+[node name="Small" type="Node2D" parent="."]
+position = Vector2(-27, -154)
+script = ExtResource("1_strand")
+length = 170.0
+links = 4
+color = Color(0, 0, 0, 0)
+tip = ExtResource("4_c")
+sway = 0.1
+push_radius = 28.0
+
+[node name="Small2" type="Node2D" parent="."]
+position = Vector2(24, -118)
+script = ExtResource("1_strand")
+length = 140.0
+links = 4
+color = Color(0, 0, 0, 0)
+tip = ExtResource("4_c")
+sway = 0.1
+push_radius = 28.0
