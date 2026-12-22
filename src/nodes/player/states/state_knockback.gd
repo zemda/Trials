@@ -23,8 +23,10 @@ func update(delta: float) -> void:
 	if axis != 0.0:
 		player.velocity.x += axis * data.air_acceleration * delta * 0.5
 	if player.is_on_wall_only() and Input.is_action_just_pressed("move_up"):
-		player.velocity.x += player.get_wall_normal().x * data.speed
-		player.velocity.y += data.jump_velocity
+		var normal := player.get_wall_normal()
+		player.velocity.x += normal.x * data.speed
+		if player.jump.spend_wall(normal):
+			player.velocity.y += data.jump_velocity
 
 	apply_air_resistance(axis, delta)
 	player.update_animations(axis)

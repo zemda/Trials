@@ -96,7 +96,7 @@ func _teardown() -> void:
 
 func _slide_down_the_wall() -> void:
 	await release_inputs()
-	player().global_position = ORIGIN + Vector2(-12.0, 400.0)
+	player().teleport(ORIGIN + Vector2(-12.0, 400.0))
 	player().velocity = Vector2.ZERO
 	press("move_right")
 	press("move_up")

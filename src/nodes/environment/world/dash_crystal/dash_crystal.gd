@@ -42,6 +42,7 @@ func _physics_process(delta: float) -> void:
 	var abilities := _player.abilities
 	if abilities.has(PlayerAbilities.DASH) and not abilities.is_dash_charged() and overlaps_body(_player):
 		abilities.refill_dash()
+		_player.jump.forget_wall()
 		_regrow_left = respawn_time
 		_sprite.texture = EMPTY
 		_shatter()
