@@ -31,6 +31,7 @@ scale = Vector2(-33.3333, 33.3333)
 
 [node name="Town" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("6_town")
 art_offset = Vector2(1760, -850)
 stacked = false
@@ -40,6 +41,7 @@ far_scale = 0.43
 
 [node name="Dome" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("7_dome")
 art_offset = Vector2(2720, -1440)
 stacked = false

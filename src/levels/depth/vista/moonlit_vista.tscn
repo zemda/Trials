@@ -272,6 +272,7 @@ autoplay = &"drift"
 
 [node name="Valley" type="SubViewport" parent="."]
 script = ExtResource("plane")
+still = true
 structure = ExtResource("valley")
 art_offset = Vector2(-245, -500)
 stacked = false
@@ -329,6 +330,7 @@ autoplay = &"breathe"
 
 [node name="Meadow" type="SubViewport" parent="."]
 script = ExtResource("plane")
+still = true
 structure = ExtResource("meadow")
 art_offset = Vector2(-180, -745)
 stacked = false

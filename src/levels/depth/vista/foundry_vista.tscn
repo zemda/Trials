@@ -213,6 +213,7 @@ material = SubResource("Add")
 
 [node name="Hall" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("6_hall")
 art_offset = Vector2(-170, -160)
 stacked = false

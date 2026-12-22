@@ -14,6 +14,7 @@ region = Rect2(8, -400, 1136, 1560)
 
 [node name="Mist" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("4_mist")
 art_offset = Vector2(0, 89)
 stacked = false
@@ -27,6 +28,7 @@ head = ExtResource("6_skull")
 
 [node name="Crown" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("5_crown")
 art_offset = Vector2(-118, 290)
 stacked = false

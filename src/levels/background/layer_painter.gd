@@ -11,8 +11,17 @@ func _init() -> void:
 
 
 func paint(theme: BackgroundTheme, sky_parallax: float) -> void:
+	_paint_layers(theme, theme.layers_at(GameOptions.depth_quality()), sky_parallax)
+
+
+## the rain and the lightning alone, for what hides the backdrop
+func paint_weather(theme: BackgroundTheme, backdrop_height: float) -> void:
+	_paint_layers(theme, [], 0.0)
+	shader_material().set_shader_parameter(&"backdrop_height", backdrop_height)
+
+
+func _paint_layers(theme: BackgroundTheme, layers: Array[BackgroundLayer], sky_parallax: float) -> void:
 	var painted := shader_material()
-	var layers := theme.layers_at(GameOptions.depth_quality())
 	if layers.size() > MAX_LAYERS:
 		push_warning("%s has %d layers, only the first %d are drawn" % [theme.resource_path.get_file(), layers.size(), MAX_LAYERS])
 	var count := mini(layers.size(), MAX_LAYERS)

@@ -573,6 +573,7 @@ calm = 0.7
 
 [node name="Far" type="SubViewport" parent="."]
 script = ExtResource("2")
+still = true
 structure = ExtResource("3")
 art_offset = Vector2(-423, -397)
 stacked = false

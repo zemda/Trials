@@ -18,6 +18,7 @@ calm = 0.6
 
 [node name="Sky" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("6_sky")
 art_offset = Vector2(-446, -272)
 stacked = false
@@ -27,6 +28,7 @@ far_scale = 0.02
 
 [node name="Wall" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("7_wall")
 art_offset = Vector2(3552, -1992)
 stacked = false

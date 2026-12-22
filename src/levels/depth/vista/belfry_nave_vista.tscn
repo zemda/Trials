@@ -23,6 +23,7 @@ far_scale = 0.42
 
 [node name="Works" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("4_nave_works")
 art_offset = Vector2(4030, 620)
 stacked = false

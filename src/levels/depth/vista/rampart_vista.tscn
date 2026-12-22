@@ -33,6 +33,7 @@ script = ExtResource("view")
 
 [node name="Citadel" type="SubViewport" parent="."]
 script = ExtResource("plane")
+still = true
 structure = ExtResource("far")
 art_offset = Vector2(-240, -150)
 stacked = false
@@ -137,6 +138,7 @@ rect = Rect2(-28, -246, 343, 274)
 
 [node name="Breach" type="SubViewport" parent="."]
 script = ExtResource("plane")
+still = true
 structure = ExtResource("breach")
 art_offset = Vector2(-192, -100)
 stacked = false

@@ -41,6 +41,7 @@ calm = 0.6
 
 [node name="Cellar" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("8_cellar")
 art_offset = Vector2(-100, -880)
 stacked = false

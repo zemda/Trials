@@ -1,6 +1,9 @@
 class_name PlaceLight
 extends Resource
 
+## share of the light a still picture takes, it has no blocks to cast shadows on it
+const STILL_LIT := 0.6
+
 ## how far a shadow moves sideways and down per unit of depth, in px
 @export var slope := Vector2(150.0, 190.0)
 ## multiplies what the light reaches
@@ -34,6 +37,20 @@ extends Resource
 @export_range(0.0, 1.0) var beams_floor := 0.0
 ## px the beams wander to and fro
 @export var beams_drift := 0.0
+
+
+## what a still picture at this apparent size is multiplied by, half in the light and half behind the haze
+func light_on_still(scale: float) -> Color:
+	return shade.lerp(light, STILL_LIT) * (1.0 - _haze_at(scale))
+
+
+## and what is added to it
+func haze_on_still(scale: float) -> Color:
+	return haze_shade.lerp(haze_light, STILL_LIT) * _haze_at(scale)
+
+
+func _haze_at(scale: float) -> float:
+	return 1.0 - exp(-haze_density * (1.0 / scale - 1.0))
 
 
 ## the light a view at this height gets, white when nothing is taken away

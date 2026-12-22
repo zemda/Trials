@@ -22,6 +22,8 @@ const LAYS: Array[StringName] = [&"lay_0", &"lay_1"]
 @export var storey_shift := 0.0
 ## too far for the shadows of the other planes
 @export var distant := false
+## part of the picture that stays with depth off
+@export var still := false
 ## the blocks and things of the level shadow it, off for a hillside too far for that
 @export var level_shadows := true
 @export_range(0.01, 1.0, 0.005) var near_scale := 0.8
@@ -127,12 +129,17 @@ static func seen_from(thing: Node2D, world: Vector2) -> Vector2:
 func _paint(context: DepthContext) -> ShaderMaterial:
 	if structure == null:
 		return null
-	_tones = Sheet.shrink(structure)
 	var paint := _face(SHADER, context)
-	paint.set_shader_parameter(&"structure", structure)
-	paint.set_shader_parameter(&"lay", _lay())
-	paint.set_shader_parameter(&"tones", _tones)
+	draw_into(paint)
 	return paint
+
+
+## hands the drawing to a shader, as names of tones where it can be
+func draw_into(paint: ShaderMaterial, suffix := "") -> void:
+	_tones = Sheet.shrink(structure)
+	paint.set_shader_parameter("structure" + suffix, structure)
+	paint.set_shader_parameter("lay" + suffix, _lay())
+	paint.set_shader_parameter("tones" + suffix, _tones)
 
 
 ## how the drawing lies on the sheet, for the shaders

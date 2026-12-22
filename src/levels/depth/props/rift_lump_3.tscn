@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/lumps/lump_3.svg" id="1_lump"]
+[ext_resource type="Script" path="res://levels/depth/core/dressed_only.gd" id="2_dressed"]
 
 [node name="RiftLump3" type="Sprite2D"]
+script = ExtResource("2_dressed")
 texture = ExtResource("1_lump")
 centered = false
 offset = Vector2(-22, -2)

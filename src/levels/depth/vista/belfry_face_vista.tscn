@@ -168,6 +168,7 @@ autoplay = &"pass"
 
 [node name="Works" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("6_face_works")
 art_offset = Vector2(2270, 390)
 stacked = false

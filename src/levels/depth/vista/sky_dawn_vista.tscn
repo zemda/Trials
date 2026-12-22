@@ -142,6 +142,7 @@ autoplay = &"hoist"
 
 [node name="Towers" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("8_towers")
 art_offset = Vector2(0, -540)
 stacked = false
@@ -195,6 +196,7 @@ push_radius = 0.0
 
 [node name="Quarry" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("16_quarry")
 art_offset = Vector2(0, -790)
 stacked = false

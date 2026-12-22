@@ -53,6 +53,7 @@ calm = 0.75
 
 [node name="Glow" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("10_glow")
 storey_shift = 427
 distant = true
@@ -86,6 +87,7 @@ position = Vector2(972, 130)
 
 [node name="Geode" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("11_geode")
 storey_shift = 597
 distant = true

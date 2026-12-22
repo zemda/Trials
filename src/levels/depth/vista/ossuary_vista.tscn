@@ -581,6 +581,7 @@ closed = true
 
 [node name="Shelves" type="SubViewport" parent="."]
 script = ExtResource("plane")
+still = true
 structure = ExtResource("shelves")
 distant = true
 near_scale = 0.43
@@ -588,6 +589,7 @@ far_scale = 0.42
 
 [node name="Arches" type="SubViewport" parent="."]
 script = ExtResource("plane")
+still = true
 structure = ExtResource("arches")
 near_scale = 0.62
 far_scale = 0.611

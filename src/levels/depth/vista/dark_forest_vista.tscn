@@ -298,6 +298,7 @@ closed = true
 
 [node name="Deep" type="SubViewport" parent="."]
 script = ExtResource("1")
+still = true
 structure = ExtResource("3")
 art_offset = Vector2(0, -820)
 stacked = false
@@ -307,6 +308,7 @@ far_scale = 0.25
 
 [node name="Far" type="SubViewport" parent="."]
 script = ExtResource("1")
+still = true
 structure = ExtResource("4")
 art_offset = Vector2(0, -1240)
 stacked = false

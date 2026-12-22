@@ -339,6 +339,7 @@ calm = 0.7
 
 [node name="Stars" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("3_river")
 art_offset = Vector2(-420, -240)
 stacked = false
@@ -348,6 +349,7 @@ far_scale = 0.015
 
 [node name="Peaks" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("4_peaks")
 art_offset = Vector2(-360, -110)
 stacked = false

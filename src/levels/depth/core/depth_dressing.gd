@@ -29,6 +29,8 @@ var calm := Rect2():
 func _ready() -> void:
 	var quality := GameOptions.depth_quality() if quality_override < 0 else quality_override
 	var ground := get_parent().get_node_or_null("Map/base") as TileMapLayer
+	if quality == DepthQuality.OFF:
+		_leave_stills()
 	if quality == DepthQuality.OFF or ground == null:
 		queue_free()
 		return
@@ -76,6 +78,14 @@ func _ready() -> void:
 func _breathe() -> void:
 	if pacer != null:
 		await pacer.pace()
+
+
+func _leave_stills() -> void:
+	var background := get_parent().get_node_or_null("Background") as Background
+	for vista: Vista in find_children("*", "Vista", true, false):
+		var still := StillVista.of(vista, light if light != null else PlaceLight.new(), background)
+		if still != null:
+			get_parent().add_child.call_deferred(still)
 
 
 ## sheets of world behind the play plane cannot do without a light, everything else looks as drawn when there is none

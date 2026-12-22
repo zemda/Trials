@@ -12,6 +12,8 @@ const PLACES: Array[StringName] = [&"place_0", &"place_1", &"place_2", &"place_3
 @export var closed := false
 ## how much of the light is taken away right behind everything the player has to see
 @export_range(0.0, 1.0) var calm := 0.0
+## darkens the picture left with depth off, where faint things of the play plane would drown in it
+@export_range(0.0, 1.0) var still_light := 1.0
 
 ## from the nearest to the farthest
 var planes: Array[VistaPlane] = []

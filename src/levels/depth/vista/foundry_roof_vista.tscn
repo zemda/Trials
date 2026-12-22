@@ -90,6 +90,7 @@ region = Rect2(2976, -160, 1040, 288)
 
 [node name="Sky" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("3_roof_sky")
 art_offset = Vector2(-350, -250)
 stacked = false
@@ -99,6 +100,7 @@ distant = true
 
 [node name="Stacks" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("4_roof_stacks")
 art_offset = Vector2(440, -216)
 stacked = false
@@ -180,6 +182,7 @@ initial_velocity_max = 12
 
 [node name="Head" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")
+still = true
 structure = ExtResource("6_roof_head")
 art_offset = Vector2(1590, -180)
 stacked = false

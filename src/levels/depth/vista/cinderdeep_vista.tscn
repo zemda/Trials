@@ -141,6 +141,7 @@ calm = 0.65
 
 [node name="Lake" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("10_lake")
 art_offset = Vector2(-360, -220)
 stacked = false
@@ -216,6 +217,7 @@ rect = Rect2(0, 0, 60, 205)
 
 [node name="Pillars" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("11_pillars")
 art_offset = Vector2(-250, -150)
 stacked = false
@@ -250,6 +252,7 @@ rect = Rect2(-190, -260, 380, 320)
 
 [node name="Organ" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("12_organ")
 art_offset = Vector2(-170, -100)
 stacked = false

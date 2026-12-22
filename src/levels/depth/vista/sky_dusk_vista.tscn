@@ -26,6 +26,7 @@ region = Rect2(-10000, -10000, 14102, 20000)
 
 [node name="Sky" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("10_sky")
 art_offset = Vector2(-446, -272)
 stacked = false
@@ -41,6 +42,7 @@ start = 640.0
 
 [node name="City" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
+still = true
 structure = ExtResource("11_city")
 art_offset = Vector2(0, -640)
 stacked = false

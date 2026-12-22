@@ -1,20 +1,11 @@
 #include "res://assets/shaders/depth/place_light.gdshaderinc"
+#include "res://assets/shaders/depth/drawing.gdshaderinc"
 
 // a plane is drawn in its own texels, one texel is one world pixel on screen
 uniform float near_scale = 0.8;
 uniform vec2 view_center;
 // the sides of a sheet have this alpha and throw no shadow, they look different from everywhere
 const float SIDE = 0.75;
-
-// a drawing on a sheet, lay is its corner, the px every storey of it is moved on by so nothing comes twice in the same place,
-// and 1 when it comes again above and below plus 2 when its red only names a tone
-vec4 drawn(sampler2D drawing, vec4 lay, vec2 q) {
-	vec2 at = floor(q - lay.xy);
-	vec2 size = vec2(textureSize(drawing, 0));
-	float storey = floor(at.y / size.y);
-	at.x += storey * lay.z;
-	return storey != 0.0 && mod(lay.w, 2.0) < 0.5 ? vec4(0.0) : texelFetch(drawing, ivec2(mod(at, size)), 0);
-}
 
 bool solid(sampler2D drawing, vec4 lay, vec2 q) {
 	vec4 paint = drawn(drawing, lay, q);
