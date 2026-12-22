@@ -1,0 +1,477 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/giant/giant_crane.svg" id="3_giant_crane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/giant/giant_rope.svg" id="4_giant_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/giant/giant_hook.svg" id="5_giant_hook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/giant/giant_block.svg" id="6_giant_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/giant/giant_bank.svg" id="7_giant_bank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/structure/towers.svg" id="8_towers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/tower_scaffold_a.svg" id="9_tower_scaffold_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/tower_scaffold_b.svg" id="10_tower_scaffold_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/tower_scaffold_c.svg" id="11_tower_scaffold_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/tower_scaffold_d.svg" id="12_tower_scaffold_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/tower_crane.svg" id="13_tower_crane"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="14_strand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/bucket.svg" id="15_bucket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/structure/quarry.svg" id="16_quarry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/treadwheel.svg" id="17_treadwheel"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="18_swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/scaffold_a.svg" id="19_scaffold_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/scaffold_b.svg" id="20_scaffold_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/scaffold_c.svg" id="21_scaffold_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/scaffold_d.svg" id="22_scaffold_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/scaffold_e.svg" id="23_scaffold_e"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/ladder_a.svg" id="24_ladder_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/ladder_b.svg" id="25_ladder_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/ladder_c.svg" id="26_ladder_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/ladder_d.svg" id="27_ladder_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/ladder_e.svg" id="28_ladder_e"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/crane_a.svg" id="29_crane_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/crane_b.svg" id="30_crane_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/crane_c.svg" id="31_crane_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/load_timber.svg" id="32_load_timber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/load_block.svg" id="33_load_block"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/dawn_swifts.tscn" id="34_dawn_swifts"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="35_vista_motes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/structure/near.svg" id="36_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/near_ladder.svg" id="37_near_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/near_walkway.svg" id="38_near_walkway"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/near_scaffold.svg" id="39_near_scaffold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/things/near_braces.svg" id="40_near_braces"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="41_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/tarp_small.svg" id="42_tarp_small"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/tarp.svg" id="43_tarp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/swift.svg" id="44_swift"]
+
+[sub_resource type="Animation" id="Animation_hoist"]
+resource_name = "hoist"
+length = 78.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Load:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 46.0, 50.0, 74.0, 78.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(413, -470), Vector2(413, 70), Vector2(413, 70), Vector2(413, -470), Vector2(413, -470)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rope:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 46.0, 50.0, 74.0, 78.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 5, 8), Rect2(0, 0, 5, 548), Rect2(0, 0, 5, 548), Rect2(0, 0, 5, 8), Rect2(0, 0, 5, 8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Load/Block:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 50.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hoist"]
+_data = {
+&"hoist": SubResource("Animation_hoist")
+}
+
+[node name="SkyDawnVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+calm = 0.7
+
+[node name="Giant" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+stacked = false
+distant = true
+near_scale = 0.1
+far_scale = 0.1
+
+[node name="Crane" type="Sprite2D" parent="Giant"]
+position = Vector2(465, -400)
+texture = ExtResource("3_giant_crane")
+centered = false
+
+[node name="Rope" type="Sprite2D" parent="Giant"]
+texture_repeat = 2
+position = Vector2(471, -470)
+texture = ExtResource("4_giant_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 300)
+
+[node name="Load" type="Node2D" parent="Giant"]
+position = Vector2(413, -170)
+
+[node name="Hook" type="Sprite2D" parent="Giant/Load"]
+position = Vector2(53, 6)
+texture = ExtResource("5_giant_hook")
+centered = false
+
+[node name="Block" type="Sprite2D" parent="Giant/Load"]
+position = Vector2(13, 6)
+texture = ExtResource("6_giant_block")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Giant"]
+position = Vector2(-90, 10)
+texture = ExtResource("7_giant_bank")
+centered = false
+
+[node name="Hoist" type="AnimationPlayer" parent="Giant" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_hoist")
+}
+autoplay = &"hoist"
+
+[node name="Towers" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("8_towers")
+art_offset = Vector2(0, -540)
+stacked = false
+distant = true
+near_scale = 0.43
+far_scale = 0.418
+
+[node name="TowerScaffoldA" type="Sprite2D" parent="Towers"]
+position = Vector2(1708, -429)
+texture = ExtResource("9_tower_scaffold_a")
+centered = false
+
+[node name="TowerScaffoldB" type="Sprite2D" parent="Towers"]
+position = Vector2(2119, -478)
+texture = ExtResource("10_tower_scaffold_b")
+centered = false
+
+[node name="TowerScaffoldC" type="Sprite2D" parent="Towers"]
+position = Vector2(2055, -435)
+texture = ExtResource("11_tower_scaffold_c")
+centered = false
+
+[node name="TowerScaffoldD" type="Sprite2D" parent="Towers"]
+position = Vector2(2449, -511)
+texture = ExtResource("12_tower_scaffold_d")
+centered = false
+
+[node name="TowerCrane" type="Sprite2D" parent="Towers"]
+position = Vector2(2100, -545)
+texture = ExtResource("13_tower_crane")
+centered = false
+
+[node name="Bridge" type="Node2D" parent="Towers" groups=["depth_full"]]
+position = Vector2(2153, -318)
+script = ExtResource("14_strand")
+tied_to = Vector2(317, -14)
+length = 332.0
+links = 18
+rail = 6.0
+sway = 0.09
+push_radius = 0.0
+
+[node name="TowerLoad" type="Node2D" parent="Towers" groups=["depth_full"]]
+position = Vector2(2193, -536)
+script = ExtResource("14_strand")
+length = 34.0
+links = 3
+tip = ExtResource("15_bucket")
+sway = 0.04
+push_radius = 0.0
+
+[node name="Quarry" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("16_quarry")
+art_offset = Vector2(0, -790)
+stacked = false
+near_scale = 0.62
+far_scale = 0.595
+
+[node name="Treadwheel" type="Sprite2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(2556, -328)
+texture = ExtResource("17_treadwheel")
+script = ExtResource("18_swing")
+reach = 0.09
+period = 13.0
+
+[node name="ScaffoldA" type="Sprite2D" parent="Quarry"]
+position = Vector2(2591, -312)
+texture = ExtResource("19_scaffold_a")
+centered = false
+
+[node name="ScaffoldB" type="Sprite2D" parent="Quarry"]
+position = Vector2(3281, -341)
+texture = ExtResource("20_scaffold_b")
+centered = false
+
+[node name="ScaffoldC" type="Sprite2D" parent="Quarry"]
+position = Vector2(192, 463)
+texture = ExtResource("21_scaffold_c")
+centered = false
+
+[node name="ScaffoldD" type="Sprite2D" parent="Quarry"]
+position = Vector2(1597, 168)
+texture = ExtResource("22_scaffold_d")
+centered = false
+
+[node name="ScaffoldE" type="Sprite2D" parent="Quarry"]
+position = Vector2(2273, -65)
+texture = ExtResource("23_scaffold_e")
+centered = false
+
+[node name="LadderA" type="Sprite2D" parent="Quarry"]
+position = Vector2(2686, -297)
+texture = ExtResource("24_ladder_a")
+centered = false
+
+[node name="LadderB" type="Sprite2D" parent="Quarry"]
+position = Vector2(3460, -441)
+texture = ExtResource("25_ladder_b")
+centered = false
+
+[node name="LadderC" type="Sprite2D" parent="Quarry"]
+position = Vector2(390, 509)
+texture = ExtResource("26_ladder_c")
+centered = false
+
+[node name="LadderD" type="Sprite2D" parent="Quarry"]
+position = Vector2(1785, 189)
+texture = ExtResource("27_ladder_d")
+centered = false
+
+[node name="LadderE" type="Sprite2D" parent="Quarry"]
+position = Vector2(2059, -55)
+texture = ExtResource("28_ladder_e")
+centered = false
+
+[node name="CraneA" type="Sprite2D" parent="Quarry"]
+position = Vector2(2434, -555)
+texture = ExtResource("29_crane_a")
+centered = false
+
+[node name="CraneB" type="Sprite2D" parent="Quarry"]
+position = Vector2(2704, -323)
+texture = ExtResource("30_crane_b")
+centered = false
+
+[node name="CraneC" type="Sprite2D" parent="Quarry"]
+position = Vector2(3247, -547)
+texture = ExtResource("31_crane_c")
+centered = false
+
+[node name="LoadA" type="Node2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(2681, -524)
+script = ExtResource("14_strand")
+length = 24.0
+links = 3
+tip = ExtResource("32_load_timber")
+sway = 0.03
+push_radius = 0.0
+
+[node name="LoadB" type="Node2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(2943, -288)
+script = ExtResource("14_strand")
+length = 52.0
+links = 4
+tip = ExtResource("33_load_block")
+sway = 0.05
+push_radius = 0.0
+
+[node name="LoadC" type="Node2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(3251, -524)
+script = ExtResource("14_strand")
+length = 84.0
+links = 6
+tip = ExtResource("33_load_block")
+sway = 0.05
+push_radius = 0.0
+
+[node name="Trickle" type="CPUParticles2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(2136, 16)
+amount = 9
+lifetime = 1.1
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 14.0
+color = Color(0.8, 0.76, 0.7, 1)
+
+[node name="Trickle2" type="CPUParticles2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(1330, 120)
+amount = 9
+lifetime = 1.1
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 14.0
+color = Color(0.8, 0.76, 0.7, 1)
+
+[node name="Trickle3" type="CPUParticles2D" parent="Quarry" groups=["depth_full"]]
+position = Vector2(640, 452)
+amount = 9
+lifetime = 1.1
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 14.0
+color = Color(0.8, 0.76, 0.7, 1)
+
+[node name="Swifts" parent="Quarry" groups=["depth_full"] instance=ExtResource("34_dawn_swifts")]
+
+[node name="Motes" type="CPUParticles2D" parent="Quarry" groups=["depth_full"]]
+amount = 40
+lifetime = 11.0
+preprocess = 11.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 260)
+direction = Vector2(1, 0.25)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+color = Color(1.6, 1.45, 1.3, 1)
+script = ExtResource("35_vista_motes")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("36_near")
+art_offset = Vector2(0, -900)
+stacked = false
+near_scale = 0.82
+far_scale = 0.782
+
+[node name="NearLadder" type="Sprite2D" parent="Near"]
+position = Vector2(3119, -847)
+texture = ExtResource("37_near_ladder")
+centered = false
+
+[node name="NearLadder2" type="Sprite2D" parent="Near"]
+position = Vector2(4911, -847)
+texture = ExtResource("37_near_ladder")
+centered = false
+
+[node name="NearWalkway" type="Sprite2D" parent="Near"]
+position = Vector2(4747, -637)
+texture = ExtResource("38_near_walkway")
+centered = false
+
+[node name="NearScaffold" type="Sprite2D" parent="Near"]
+position = Vector2(4097, -672)
+texture = ExtResource("39_near_scaffold")
+centered = false
+
+[node name="NearBraces" type="Sprite2D" parent="Near"]
+position = Vector2(643, 602)
+texture = ExtResource("40_near_braces")
+centered = false
+
+[node name="Tarp" type="Node2D" parent="Near" groups=["depth_full"]]
+position = Vector2(4206, -640)
+script = ExtResource("41_cloth")
+texture = ExtResource("42_tarp_small")
+links = 7
+sway = 0.12
+push_radius = 12.0
+
+[node name="Line1" type="Node2D" parent="Near" groups=["depth_full"]]
+position = Vector2(392, 600)
+script = ExtResource("14_strand")
+length = 112.0
+links = 8
+tip = ExtResource("15_bucket")
+sway = 0.06
+push_radius = 12.0
+
+[node name="Line2" type="Node2D" parent="Near" groups=["depth_full"]]
+position = Vector2(1240, 600)
+script = ExtResource("14_strand")
+length = 122.0
+links = 8
+tip = ExtResource("15_bucket")
+sway = 0.06
+push_radius = 12.0
+
+[node name="Slack" type="Node2D" parent="Near" groups=["depth_full"]]
+position = Vector2(2118, 128)
+script = ExtResource("14_strand")
+tied_to = Vector2(96, 0)
+length = 150.0
+links = 12
+sway = 0.05
+push_radius = 12.0
+
+[node name="RoofTarp" type="Node2D" parent="Near" groups=["depth_full"]]
+position = Vector2(724, 604)
+script = ExtResource("41_cloth")
+texture = ExtResource("43_tarp")
+links = 7
+sway = 0.07
+push_radius = 12.0
+
+[node name="Trickle" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+position = Vector2(884, 574)
+amount = 9
+lifetime = 1.1
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 14.0
+color = Color(0.8, 0.76, 0.7, 1)
+
+[node name="Trickle2" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+position = Vector2(2500, 152)
+amount = 9
+lifetime = 1.1
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(3, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 210)
+initial_velocity_min = 2.0
+initial_velocity_max = 14.0
+color = Color(0.8, 0.76, 0.7, 1)
+
+[node name="Motes" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+amount = 24
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 260)
+direction = Vector2(1, 0.25)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 19.0
+color = Color(1.8, 1.6, 1.4, 1)
+script = ExtResource("35_vista_motes")

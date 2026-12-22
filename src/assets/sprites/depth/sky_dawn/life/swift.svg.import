@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c46tc6lv3fk5k"
-path="res://.godot/imported/streaks_far.svg-3094acaacff289b9d5cf4dc031fc8043.ctex"
+uid="uid://2xjhkyqhe5co"
+path="res://.godot/imported/swift.svg-b868843595eef77687fde7371c8cb1ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/sky_dawn/streaks_far.svg"
-dest_files=["res://.godot/imported/streaks_far.svg-3094acaacff289b9d5cf4dc031fc8043.ctex"]
+source_file="res://assets/sprites/depth/sky_dawn/life/swift.svg"
+dest_files=["res://.godot/imported/swift.svg-b868843595eef77687fde7371c8cb1ac.ctex"]
 
 [params]
 

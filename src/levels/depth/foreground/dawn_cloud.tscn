@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/front/cloud.svg" id="2_t"]
+
+[node name="DawnCloud" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-157, -40.5, 314, 81)
+parts = Array[Rect2]([Rect2(-157, -14.5, 52, 44), Rect2(-105, -38.5, 53, 73), Rect2(-52, -40.5, 52, 76), Rect2(0, -32.5, 52, 73), Rect2(52, -29.5, 53, 70), Rect2(105, 0.5, 52, 33)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-157, -40.5)

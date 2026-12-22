@@ -39,7 +39,8 @@ offset_top = -1720.0
 offset_right = 6736.0
 offset_bottom = 1768.0
 map_theme = ExtResource("bg_sky_dawn")
-zone_below = -520.0
+zone_theme = ExtResource("bg_sky_dawn")
+zone_below = 184.0
 backdrop_height = -700.0
 
 [node name="DebugUi" parent="." unique_id=757132905 instance=ExtResource("4_0qb8g")]

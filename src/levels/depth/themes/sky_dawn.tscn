@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Resource" path="res://levels/depth/themes/sky_dawn_light.tres" id="2_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/sky_dawn_vista.tscn" id="3_vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/structure/palette.svg" id="4_palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/structure/face_grooves.svg" id="5_face"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="6_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dawn_offcuts.tscn" id="7_offcuts"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dawn_wedges.tscn" id="8_wedges"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dawn_slab.tscn" id="9_slab"]
+
+[sub_resource type="Resource" id="Offcuts"]
+script = ExtResource("6_surface")
+side = 1
+min_thickness = 3
+half_span = 1
+scene = ExtResource("7_offcuts")
+chance = 0.13
+salt = 81
+keep_clear = 30.0
+
+[sub_resource type="Resource" id="Slab"]
+script = ExtResource("6_surface")
+side = 1
+min_thickness = 3
+half_span = 1
+scene = ExtResource("9_slab")
+chance = 0.1
+salt = 84
+keep_clear = 30.0
+
+[sub_resource type="Resource" id="Wedges"]
+script = ExtResource("6_surface")
+side = 1
+min_thickness = 3
+half_span = 1
+scene = ExtResource("8_wedges")
+chance = 0.09
+salt = 82
+keep_clear = 34.0
+
+[node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("2_light")
+
+[node name="Vista" parent="." instance=ExtResource("3_vista")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("4_palette")
+face_detail = ExtResource("5_face")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([SubResource("Wedges"), SubResource("Offcuts"), SubResource("Slab")])

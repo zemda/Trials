@@ -1,0 +1,217 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/swift.svg" id="1_swift"]
+
+[sub_resource type="AtlasTexture" id="spread"]
+atlas = ExtResource("1_swift")
+region = Rect2(0, 0, 9, 13)
+
+[sub_resource type="AtlasTexture" id="drawn"]
+atlas = ExtResource("1_swift")
+region = Rect2(9, 0, 9, 13)
+
+[sub_resource type="SpriteFrames" id="Wings"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("drawn")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("drawn")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("drawn")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("drawn")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("drawn")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("drawn")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}, {
+"duration": 1.0,
+"texture": SubResource("spread")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 14.0
+}]
+
+[sub_resource type="Curve2D" id="Way"]
+_data = {
+"points": PackedVector2Array(-24.7, 3.7, 24.7, -3.7, 2786, -176, -37.3, 14.3, 37.3, -14.3, 2900, -236, -35, 15.7, 35, -15.7, 3010, -262, -31, 28.3, 31, -28.3, 3110, -330, -1.7, 23.3, 1.7, -23.3, 3196, -432, 31, -5.3, -31, 5.3, 3120, -470, 25.3, -25.7, -25.3, 25.7, 3010, -400, -5, -34, 5, 34, 2968, -316, 1.3, -29, -1.3, 29, 3040, -196, 31.7, 2.3, -31.7, -2.3, 2960, -142, 27.3, 19.3, -27.3, -19.3, 2850, -210, 16.3, 0.7, -16.3, -0.7, 2796, -258, 1.7, -13.7, -1.7, 13.7, 2752, -214, -24.7, 3.7, 24.7, -3.7, 2786, -176)
+}
+point_count = 14
+
+[sub_resource type="Animation" id="Hunt"]
+resource_name = "hunt"
+length = 11.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Way/A:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 1.375, 2.75, 4.125, 5.5, 6.875, 8.25, 9.625, 11.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.1307, 0.2252, 0.3444, 0.5, 0.6307, 0.7252, 0.8444, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Way/B:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 1.375, 2.75, 4.125, 5.5, 6.875, 8.25, 9.625, 11.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.035, 0.1657, 0.2602, 0.3794, 0.535, 0.6657, 0.7602, 0.8794, 1.035]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Way/C:progress_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 1.375, 2.75, 4.125, 5.5, 6.875, 8.25, 9.625, 11.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.08, 0.2107, 0.3052, 0.4244, 0.58, 0.7107, 0.8052, 0.9244, 1.08]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Way/D:progress_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 1.375, 2.75, 4.125, 5.5, 6.875, 8.25, 9.625, 11.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.5, 0.6307, 0.7252, 0.8444, 1, 1.1307, 1.2252, 1.3444, 1.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Way/E:progress_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 1.375, 2.75, 4.125, 5.5, 6.875, 8.25, 9.625, 11.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.56, 0.6907, 0.7852, 0.9044, 1.06, 1.1907, 1.2852, 1.4044, 1.56]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"hunt": SubResource("Hunt")
+}
+
+[node name="DawnSwifts" type="Node2D"]
+
+[node name="Way" type="Path2D" parent="."]
+curve = SubResource("Way")
+
+[node name="A" type="PathFollow2D" parent="Way"]
+v_offset = -5.0
+
+[node name="Bird" type="AnimatedSprite2D" parent="Way/A"]
+sprite_frames = SubResource("Wings")
+animation = &"fly"
+autoplay = "fly"
+speed_scale = 1.0
+
+[node name="B" type="PathFollow2D" parent="Way"]
+v_offset = 7.0
+
+[node name="Bird" type="AnimatedSprite2D" parent="Way/B"]
+sprite_frames = SubResource("Wings")
+animation = &"fly"
+autoplay = "fly"
+speed_scale = 1.12
+
+[node name="C" type="PathFollow2D" parent="Way"]
+v_offset = -11.0
+
+[node name="Bird" type="AnimatedSprite2D" parent="Way/C"]
+sprite_frames = SubResource("Wings")
+animation = &"fly"
+autoplay = "fly"
+speed_scale = 0.93
+
+[node name="D" type="PathFollow2D" parent="Way"]
+v_offset = 4.0
+
+[node name="Bird" type="AnimatedSprite2D" parent="Way/D"]
+sprite_frames = SubResource("Wings")
+animation = &"fly"
+autoplay = "fly"
+speed_scale = 1.06
+
+[node name="E" type="PathFollow2D" parent="Way"]
+v_offset = -8.0
+
+[node name="Bird" type="AnimatedSprite2D" parent="Way/E"]
+sprite_frames = SubResource("Wings")
+animation = &"fly"
+autoplay = "fly"
+speed_scale = 0.97
+
+[node name="Hunt" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Library")
+}
+autoplay = &"hunt"

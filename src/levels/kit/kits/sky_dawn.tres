@@ -6,9 +6,10 @@
 [resource]
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/sky_dawn"
-plate_tint = Color(0.08, 0.07, 0.12, 1)
-exit_color = Color(0.910, 0.627, 0.565, 1)
+plate_tint = Color(0.075, 0.068, 0.066, 1)
+art_shade = Color(0.47, 0.41, 0.38, 1)
+exit_color = Color(0.957, 0.718, 0.549, 1)
 teleport_color = Color(0.518, 0.643, 1.000, 1)
-checkpoint_idle = Color(0.478, 0.376, 0.439, 1)
-checkpoint_lit = Color(0.922, 0.682, 0.627, 1)
+checkpoint_idle = Color(0.43, 0.323, 0.247, 1)
+checkpoint_lit = Color(0.957, 0.718, 0.549, 1)
 block_skin = ExtResource("skin_res")

@@ -2,54 +2,55 @@
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" uid="uid://cuocm8kwm1sid" path="res://assets/sprites/background/sky_dawn/glow.svg" id="3_glow"]
-[ext_resource type="Texture2D" uid="uid://c46tc6lv3fk5k" path="res://assets/sprites/background/sky_dawn/streaks_far.svg" id="4_streaks_far"]
-[ext_resource type="Texture2D" uid="uid://b1xap2lyj6e6u" path="res://assets/sprites/background/sky_dawn/streaks_near.svg" id="5_streaks_near"]
-[ext_resource type="Texture2D" uid="uid://bfljlpn73pk23" path="res://assets/sprites/background/sky_dawn/hills.svg" id="6_hills"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/sky_dawn/glow.svg" id="3_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/sky_dawn/streaks.svg" id="4_streaks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/sky_dawn/sea_far.svg" id="5_sea_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/sky_dawn/sea_near.svg" id="6_sea_near"]
 [ext_resource type="Resource" path="res://levels/kit/kits/sky_dawn.tres" id="kit_res"]
 
 [sub_resource type="Resource" id="Resource_glow"]
 script = ExtResource("2_layer")
 texture = ExtResource("3_glow")
-scroll = Vector2(0.04, 0.03)
-offset = Vector2(0, -50)
+scroll = Vector2(0.02, 0.03)
+offset = Vector2(-549, -139)
 repeat = false
 
-[sub_resource type="Resource" id="Resource_streaks_far"]
+[sub_resource type="Resource" id="Resource_streaks"]
 script = ExtResource("2_layer")
-texture = ExtResource("4_streaks_far")
-scroll = Vector2(0.06, 0.045)
-offset = Vector2(0, -200)
-drift = 2.0
+texture = ExtResource("4_streaks")
+scroll = Vector2(0.03, 0.035)
+offset = Vector2(0, -113)
+drift = 1.0
 
-[sub_resource type="Resource" id="Resource_streaks_near"]
+[sub_resource type="Resource" id="Resource_sea_far"]
 script = ExtResource("2_layer")
-texture = ExtResource("5_streaks_near")
-scroll = Vector2(0.09, 0.065)
-offset = Vector2(0, -120)
-drift = 5.0
+texture = ExtResource("5_sea_far")
+scroll = Vector2(0.05, 0.04)
+offset = Vector2(0, 35)
+drift = 1.5
 
-[sub_resource type="Resource" id="Resource_hills"]
+[sub_resource type="Resource" id="Resource_sea_near"]
 script = ExtResource("2_layer")
-texture = ExtResource("6_hills")
-scroll = Vector2(0.13, 0.095)
-offset = Vector2(0, -10)
+texture = ExtResource("6_sea_near")
+scroll = Vector2(0.075, 0.06)
+offset = Vector2(0, 66)
+drift = 2.5
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.13, 0.09, 0.17, 1),
-&"horizon_depth": 350.0,
-&"horizon_glow": Color(0.62, 0.34, 0.22, 0.5),
-&"horizon_top": -300.0,
+&"horizon_color": Color(0.223, 0.2, 0.235, 1),
+&"horizon_depth": 245.0,
+&"horizon_glow": Color(0, 0, 0, 0),
+&"horizon_top": -200.0,
 &"milkyway_intensity": 0.0,
 &"parallax_strength": 0.97,
-&"shooting_star_chance": 0.05,
-&"star_density": 0.006,
-&"star_twinkle_speed": 1.6,
+&"shooting_star_chance": 0.0,
+&"star_density": 0.004,
+&"star_twinkle_speed": 1.2,
 &"time_scale": 0.3,
-&"zenith_color": Color(0.012, 0.022, 0.07, 1)
+&"zenith_color": Color(0.055, 0.075, 0.141, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("Resource_glow"), SubResource("Resource_streaks_far"), SubResource("Resource_streaks_near"), SubResource("Resource_hills")])
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_glow"), SubResource("Resource_streaks"), SubResource("Resource_sea_far"), SubResource("Resource_sea_near")])

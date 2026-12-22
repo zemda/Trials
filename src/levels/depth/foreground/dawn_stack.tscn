@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/front/stack.svg" id="2_t"]
+
+[node name="DawnStack" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-128, -180, 256, 180)
+parts = Array[Rect2]([Rect2(-128, -180, 51, 180), Rect2(-77, -179, 51, 179), Rect2(-26, -174, 52, 174), Rect2(26, -121, 51, 121), Rect2(77, -94, 51, 94)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-128, -180)

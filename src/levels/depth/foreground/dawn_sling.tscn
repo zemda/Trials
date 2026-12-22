@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/front/sling.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3_s"]
+
+[node name="DawnSling" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-86.5, 0, 173, 200)
+parts = Array[Rect2]([Rect2(-82.5, 93, 28, 76), Rect2(-54.5, 78, 27, 93), Rect2(-27.5, 0, 27, 173), Rect2(-0.5, 0, 28, 174), Rect2(27.5, 88, 28, 108), Rect2(55.5, 100, 27, 78)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-82.5, -32)
+script = ExtResource("3_s")
+reach = 0.018
+period = 7.0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfljlpn73pk23"
-path="res://.godot/imported/hills.svg-18e1c480cb22b54d55aa90522f8e99e3.ctex"
+uid="uid://4qq6ahjnsh0t"
+path="res://.godot/imported/ledge_bracket.svg-b85087d4180e17452686ba63bc32e361.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/sky_dawn/hills.svg"
-dest_files=["res://.godot/imported/hills.svg-18e1c480cb22b54d55aa90522f8e99e3.ctex"]
+source_file="res://assets/sprites/depth/sky_dawn/props/ledge_bracket.svg"
+dest_files=["res://.godot/imported/ledge_bracket.svg-b85087d4180e17452686ba63bc32e361.ctex"]
 
 [params]
 

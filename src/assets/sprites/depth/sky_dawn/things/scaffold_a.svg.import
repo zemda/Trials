@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1xap2lyj6e6u"
-path="res://.godot/imported/streaks_near.svg-36816fe49133d63ec294f959c70aaf57.ctex"
+uid="uid://chqg3ce2jjq4y"
+path="res://.godot/imported/scaffold_a.svg-99389a4965f3986e75f682579d8789d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/sky_dawn/streaks_near.svg"
-dest_files=["res://.godot/imported/streaks_near.svg-36816fe49133d63ec294f959c70aaf57.ctex"]
+source_file="res://assets/sprites/depth/sky_dawn/things/scaffold_a.svg"
+dest_files=["res://.godot/imported/scaffold_a.svg-99389a4965f3986e75f682579d8789d3.ctex"]
 
 [params]
 

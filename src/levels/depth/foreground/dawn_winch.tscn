@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/front/winch.svg" id="2_t"]
+
+[node name="DawnWinch" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-102.5, -235, 205, 235)
+parts = Array[Rect2]([Rect2(-102.5, -233, 41, 233), Rect2(-61.5, -235, 41, 235), Rect2(-20.5, -182, 41, 182), Rect2(20.5, -185, 41, 185), Rect2(61.5, -209, 41, 209)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-102.5, -235)

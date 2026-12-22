@@ -1,22 +1,93 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/light_layer.tscn" id="2_light"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/light_shaft.tscn" id="3_shaft"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/lamp.tscn" id="4_lamp"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="98_fg"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/sky_dawn.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/rope.svg" id="2_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/hook_block.svg" id="3_hook_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/island_sling.svg" id="4_island_sling"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/slab_bracket.svg" id="5_slab_bracket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/ledge_bracket.svg" id="6_ledge_bracket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/shelf_bracket.svg" id="7_shelf_bracket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/crate_shelf.svg" id="8_crate_shelf"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_dawn_foreground.tscn" id="98_fg"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
-[node name="Light" parent="." instance=ExtResource("2_light")]
-
-[node name="ShaftStart" parent="Light" instance=ExtResource("3_shaft")]
-position = Vector2(420, 790)
-
-[node name="ShaftHall" parent="Light" instance=ExtResource("3_shaft")]
-position = Vector2(700, 740)
-
-[node name="LampStart" parent="Light" instance=ExtResource("4_lamp")]
-position = Vector2(220, 800)
-
 [node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]
+
+[node name="Clouds" parent="ForegroundSet" index="3"]
+bounds = Array[Rect2]([Rect2(2400, -1500, 3700, 1150)])
+
+[node name="Slings" parent="ForegroundSet" index="4"]
+bounds = Array[Rect2]([Rect2(2400, -1500, 3700, 1150)])
+
+[node name="Carriers" type="Node2D" parent="."]
+z_index = -2
+
+[node name="CliffHookRope" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(3670, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 476)
+
+[node name="CliffHookBlock" type="Sprite2D" parent="Carriers"]
+position = Vector2(3665, -663)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="LastHookRope" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(5574, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 92)
+
+[node name="LastHookBlock" type="Sprite2D" parent="Carriers"]
+position = Vector2(5569, -1047)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="IslandRopeL" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(5698, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 82)
+
+[node name="IslandRopeR" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(5705, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 82)
+
+[node name="IslandSling" type="Sprite2D" parent="Carriers"]
+position = Vector2(5555, -1062)
+texture = ExtResource("4_island_sling")
+centered = false
+
+[node name="SlabBracket" type="Sprite2D" parent="Carriers"]
+position = Vector2(3213, 62)
+texture = ExtResource("5_slab_bracket")
+centered = false
+
+[node name="LedgeBracket" type="Sprite2D" parent="Carriers"]
+position = Vector2(3476, -162)
+texture = ExtResource("6_ledge_bracket")
+centered = false
+
+[node name="UpperLedgeBracket" type="Sprite2D" parent="Carriers"]
+position = Vector2(3542, -370)
+texture = ExtResource("7_shelf_bracket")
+centered = false
+
+[node name="CrateShelf" type="Sprite2D" parent="Carriers"]
+position = Vector2(2512, 261)
+texture = ExtResource("8_crate_shelf")
+centered = false
+
+[editable path="ForegroundSet"]
