@@ -49,6 +49,7 @@ func disable_controls() -> void:
 func place(at: Vector2, shown: bool) -> void:
 	var player := get_player()
 	player.teleport(at)
+	_move_body_now(player)
 	player.visible = shown
 	player.velocity = Vector2.ZERO
 	player.is_dead = false
@@ -65,6 +66,14 @@ func park() -> void:
 	if _controls_on:
 		_controls_on = false
 		_apply_controls.call_deferred()
+
+
+# a kinematic body moved while switched off keeps its old place for a tick, areas there would see it
+func _move_body_now(player: Player) -> void:
+	var body := player.get_rid()
+	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_STATIC)
+	PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM, player.global_transform)
+	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_KINEMATIC)
 
 
 # zero smoothing, the camera's interpolation reset would otherwise carry it a tick past the player
