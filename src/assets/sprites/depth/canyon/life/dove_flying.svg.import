@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy2hikh3plo6x"
-path="res://.godot/imported/near.svg-a836608ebfaf01a54f940d9cfa4d8a07.ctex"
+uid="uid://dig124l1q1wtc"
+path="res://.godot/imported/dove_flying.svg-8de1b194951de0fdae54e123fffee5ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/canyon/near.svg"
-dest_files=["res://.godot/imported/near.svg-a836608ebfaf01a54f940d9cfa4d8a07.ctex"]
+source_file="res://assets/sprites/depth/canyon/life/dove_flying.svg"
+dest_files=["res://.godot/imported/dove_flying.svg-8de1b194951de0fdae54e123fffee5ce.ctex"]
 
 [params]
 

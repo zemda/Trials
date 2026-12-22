@@ -7,8 +7,10 @@
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/canyon"
 plate_tint = Color(0.1, 0.06, 0.04, 1)
-exit_color = Color(0.878, 0.439, 0.188, 1)
+art_shade = Color(0.42, 0.42, 0.52, 1)
+exit_color = Color(0.847, 0.392, 0.18, 1)
 teleport_color = Color(0.267, 0.769, 0.706, 1)
-checkpoint_idle = Color(0.478, 0.235, 0.125, 1)
-checkpoint_lit = Color(0.894, 0.522, 0.310, 1)
+checkpoint_idle = Color(0.381, 0.176, 0.081, 1)
+checkpoint_lit = Color(0.847, 0.392, 0.18, 1)
+dust = Color(1, 0.72, 0.55, 1)
 block_skin = ExtResource("skin_res")

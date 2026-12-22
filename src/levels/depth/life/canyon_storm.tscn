@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dust.svg" id="1_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dust_front.svg" id="2_near"]
+
+[sub_resource type="Animation" id="March"]
+resource_name = "march"
+length = 112
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Far:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 88.571, 88.621, 92.476, 112),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-60, 0), Vector2(1800, 0), Vector2(-470, 0), Vector2(-470, 0), Vector2(-60, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Near:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 83.75, 83.8, 101.167, 112),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-210, 14), Vector2(1800, 14), Vector2(-470, 14), Vector2(-470, 14), Vector2(-210, 14)]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"march": SubResource("March")
+}
+
+[node name="CanyonStorm" type="Node2D"]
+
+[node name="Far" type="Sprite2D" parent="."]
+position = Vector2(-60, 0)
+texture = ExtResource("1_far")
+centered = false
+offset = Vector2(-1180, -210)
+
+[node name="Foot" type="ColorRect" parent="Far"]
+offset_left = -1090.0
+offset_right = -70.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.1412, 0.1216, 0.2196, 0.75)
+
+[node name="Near" type="Sprite2D" parent="."]
+position = Vector2(-210, 14)
+texture = ExtResource("2_near")
+centered = false
+offset = Vector2(-1040, -120)
+
+[node name="Foot" type="ColorRect" parent="Near"]
+offset_left = -950.0
+offset_right = -70.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.1137, 0.102, 0.1961, 0.75)
+
+[node name="March" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Library")
+}
+autoplay = "march"

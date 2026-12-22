@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1iqevt3w3ran"
-path="res://.godot/imported/mid.svg-3127644d97edbce8724e9725e3ca5feb.ctex"
+uid="uid://kryij2la6hjh"
+path="res://.godot/imported/needle.svg-f52d6a795d03ca5ad342abadbd0c9485.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/canyon/mid.svg"
-dest_files=["res://.godot/imported/mid.svg-3127644d97edbce8724e9725e3ca5feb.ctex"]
+source_file="res://assets/sprites/depth/canyon/needle.svg"
+dest_files=["res://.godot/imported/needle.svg-f52d6a795d03ca5ad342abadbd0c9485.ctex"]
 
 [params]
 

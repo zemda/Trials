@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_eave.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="3_s"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="4_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_bush.svg" id="5_t"]
+
+[sub_resource type="ShaderMaterial" id="Bend"]
+shader = ExtResource("4_b")
+
+[node name="CanyonEave" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-179, 0, 358, 170)
+parts = Array[Rect2]([Rect2(-179, 0, 60, 72), Rect2(-119, 0, 59, 114), Rect2(-60, 0, 80, 120), Rect2(20, 0, 99, 80), Rect2(119, 0, 60, 43), Rect2(-24, 74, 140, 92)])
+
+[node name="Bush" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(46, 72)
+scale = Vector2(1, -1)
+script = ExtResource("3_s")
+variants = Array[Texture2D]([ExtResource("5_t")])
+sway = 0.16
+reach = 180.0
+bend = 0.5
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-179, -32)

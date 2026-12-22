@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_jars.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_lizard.svg" id="3_t"]
+
+[sub_resource type="Animation" id="Slip"]
+resource_name = "slip"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/Lizard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.62, 1.05, 1.2, 1.42, 1.52, 1.95, 2.12, 2.3, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(52, -58), Vector2(52, -58), Vector2(55, -88), Vector2(55, -88), Vector2(67, -87), Vector2(85, -70), Vector2(91, -60), Vector2(91, -60), Vector2(103, -38), Vector2(112, -10), Vector2(117, 34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/Lizard:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.62, 1.05, 1.2, 1.42, 1.52, 1.95, 2.12, 2.3, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.361, -1.361, -1.292, -1.292, -0.05, 0.85, 1, 1, 1.15, 1.3, 1.4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite/Lizard:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.495, 0.54, 0.585, 1.05, 1.095, 1.14, 1.185, 1.23, 1.275, 1.32, 1.365, 1.41, 1.455, 1.5, 1.95, 1.995, 2.04, 2.085, 2.13, 2.175, 2.22, 2.265, 2.31, 2.355, 2.4, 2.445, 2.49),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite/Lizard:show_behind_parent")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="Ways"]
+_data = {
+&"slip": SubResource("Slip")
+}
+
+[node name="CanyonJars" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-131, -157, 262, 157)
+parts = Array[Rect2]([Rect2(-122, -156, 128, 156), Rect2(6, -86, 112, 86), Rect2(-131, -20, 262, 20)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-131, -157)
+
+[node name="Lizard" type="Sprite2D" parent="Sprite"]
+show_behind_parent = true
+position = Vector2(52, -58)
+rotation = -1.361
+texture = ExtResource("3_t")
+hframes = 3
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-20, -120, 120, 120)
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Ways")
+}
+
+[connection signal="screen_entered" from="Seen" to="Player" method="play" binds= ["slip"]]

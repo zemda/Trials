@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vtq0lxb6uyce"
-path="res://.godot/imported/birds.svg-7b238404d4affed834198131ad8820ff.ctex"
+uid="uid://cprqocfj4livu"
+path="res://.godot/imported/front_bush.svg-85eb101185da67b7c814caf51d04be4b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/canyon/birds.svg"
-dest_files=["res://.godot/imported/birds.svg-7b238404d4affed834198131ad8820ff.ctex"]
+source_file="res://assets/sprites/depth/canyon/front_bush.svg"
+dest_files=["res://.godot/imported/front_bush.svg-85eb101185da67b7c814caf51d04be4b.ctex"]
 
 [params]
 

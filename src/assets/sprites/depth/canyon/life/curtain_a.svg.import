@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv6j56jwv63ec"
-path="res://.godot/imported/far.svg-7891ecad1428047f4b4cbfbca94b0285.ctex"
+uid="uid://bg15wh8eygsb"
+path="res://.godot/imported/curtain_a.svg-3be1e45f219a729eba7e64e4c4a5271a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/canyon/far.svg"
-dest_files=["res://.godot/imported/far.svg-7891ecad1428047f4b4cbfbca94b0285.ctex"]
+source_file="res://assets/sprites/depth/canyon/life/curtain_a.svg"
+dest_files=["res://.godot/imported/curtain_a.svg-3be1e45f219a729eba7e64e4c4a5271a.ctex"]
 
 [params]
 

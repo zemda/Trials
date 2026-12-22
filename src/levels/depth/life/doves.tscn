@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="1_flock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dove.svg" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dove_head.svg" id="3_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dove_flying.svg" id="4_flying"]
+
+[node name="Doves" type="Node2D"]
+script = ExtResource("1_flock")
+body = ExtResource("2_body")
+head = ExtResource("3_head")
+body_flying = ExtResource("4_flying")
+wing_color = Color(0.72, 0.72, 0.86, 1)

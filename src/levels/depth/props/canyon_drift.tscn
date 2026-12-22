@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/drift_a.svg" id="1_drift_a"]
+
+[node name="CanyonDrift" type="Sprite2D"]
+texture = ExtResource("1_drift_a")
+centered = false
+offset = Vector2(-23, -6)

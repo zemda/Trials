@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/props/canyon_needle.tscn" id="1_needle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/needle_cap.svg" id="2_cap"]
+
+[node name="CanyonPost" type="Node2D"]
+
+[node name="Needle" parent="." instance=ExtResource("1_needle")]
+
+[node name="Cap" type="Sprite2D" parent="."]
+modulate = Color(0.72, 0.72, 0.76, 1)
+texture = ExtResource("2_cap")
+centered = false
+offset = Vector2(-30, -26)

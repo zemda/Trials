@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/jar_b.svg" id="1_jar_b"]
+
+[node name="CanyonJar" type="Sprite2D"]
+texture = ExtResource("1_jar_b")
+centered = false
+offset = Vector2(-10, -16)

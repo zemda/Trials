@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="3_tile"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="4_motes"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="5_cloth"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="6_strand"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/doves.tscn" id="7_doves"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/canyon_sand.tscn" id="8_sand"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/canyon_vultures.tscn" id="9_vultures"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/canyon_storm.tscn" id="9_storm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/sky.svg" id="10_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/mesas.svg" id="11_mesas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/city.svg" id="12_city"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/arch.svg" id="13_arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/curtain_a.svg" id="14_wide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/curtain_b.svg" id="15_narrow"]
+
+[node name="CanyonVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+calm = 0.65
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("10_sky")
+art_offset = Vector2(-110, -290)
+stacked = false
+distant = true
+near_scale = 0.02
+far_scale = 0.02
+
+[node name="Storm" parent="Sky" groups=["depth_full"] instance=ExtResource("9_storm")]
+position = Vector2(0, 105)
+
+[node name="Mesas" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("11_mesas")
+art_offset = Vector2(0, -248)
+stacked = false
+near_scale = 0.43
+far_scale = 0.415
+
+[node name="Tile" type="Node2D" parent="Mesas" groups=["depth_full"]]
+script = ExtResource("3_tile")
+tile = Vector2(1280, 1000000)
+
+[node name="Vultures" parent="Mesas/Tile" instance=ExtResource("9_vultures")]
+position = Vector2(176, -118)
+
+[node name="Vultures2" parent="Mesas/Tile" instance=ExtResource("9_vultures")]
+position = Vector2(960, -250)
+
+[node name="City" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("12_city")
+art_offset = Vector2(0, -196)
+stacked = false
+near_scale = 0.62
+far_scale = 0.59
+
+[node name="Tile" type="Node2D" parent="City" groups=["depth_full"]]
+script = ExtResource("3_tile")
+tile = Vector2(3072, 1000000)
+
+[node name="Bridge" type="Node2D" parent="City/Tile"]
+position = Vector2(2515, 206)
+script = ExtResource("6_strand")
+tied_to = Vector2(188, 13)
+length = 201.0
+links = 15
+color = Color(0.8, 0.72, 0.64, 1)
+width = 2.0
+rail = 10.0
+sway = 0.12
+push_radius = 0.0
+
+[node name="Curtain" type="Node2D" parent="City/Tile"]
+position = Vector2(1799.5, -13)
+script = ExtResource("5_cloth")
+texture = ExtResource("15_narrow")
+sway = 0.17
+push_radius = 0.0
+
+[node name="Curtain2" type="Node2D" parent="City/Tile"]
+position = Vector2(1952, -9)
+script = ExtResource("5_cloth")
+texture = ExtResource("14_wide")
+sway = 0.15
+push_radius = 0.0
+
+[node name="Curtain3" type="Node2D" parent="City/Tile"]
+position = Vector2(2111.5, -9)
+script = ExtResource("5_cloth")
+texture = ExtResource("14_wide")
+sway = 0.15
+push_radius = 0.0
+
+[node name="Curtain4" type="Node2D" parent="City/Tile"]
+position = Vector2(1836, 141)
+script = ExtResource("5_cloth")
+texture = ExtResource("14_wide")
+sway = 0.15
+push_radius = 0.0
+
+[node name="Doves" parent="City/Tile" instance=ExtResource("7_doves")]
+position = Vector2(628, 11)
+count = 5
+
+[node name="Doves2" parent="City/Tile" instance=ExtResource("7_doves")]
+position = Vector2(1004, 84)
+count = 2
+spread = 12.0
+shy = 80.0
+
+[node name="Doves3" parent="City/Tile" instance=ExtResource("7_doves")]
+position = Vector2(2168, -64)
+count = 4
+spread = 12.0
+
+[node name="Doves4" parent="City/Tile" instance=ExtResource("7_doves")]
+position = Vector2(2300, 665)
+count = 4
+
+[node name="Doves5" parent="City/Tile" instance=ExtResource("7_doves")]
+position = Vector2(2718, 31)
+count = 4
+
+[node name="Sand" parent="City/Tile" instance=ExtResource("8_sand")]
+position = Vector2(2489, 43)
+
+[node name="Motes" type="CPUParticles2D" parent="City" groups=["depth_full"]]
+amount = 34
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, -0.12)
+spread = 16.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+color = Color(1.5, 1.35, 1.2, 1)
+script = ExtResource("4_motes")
+
+[node name="Arch" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("13_arch")
+near_scale = 0.82
+far_scale = 0.81
+level_shadows = false
+
+[node name="Tile" type="Node2D" parent="Arch" groups=["depth_full"]]
+script = ExtResource("3_tile")
+
+[node name="Sand" parent="Arch/Tile" instance=ExtResource("8_sand")]
+position = Vector2(106, -86)
+
+[node name="Sand2" parent="Arch/Tile" instance=ExtResource("8_sand")]
+position = Vector2(1211, -446)
+
+[node name="Motes" type="CPUParticles2D" parent="Arch" groups=["depth_full"]]
+amount = 24
+lifetime = 7.0
+preprocess = 7.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, -0.12)
+spread = 16.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 14.0
+initial_velocity_max = 36.0
+color = Color(1.7, 1.45, 1.25, 1)
+script = ExtResource("4_motes")
