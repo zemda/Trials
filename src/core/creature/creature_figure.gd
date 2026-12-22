@@ -47,6 +47,14 @@ func lay(part: int, how: Transform2D) -> void:
 	RenderingServer.canvas_item_set_transform(_items[part], how)
 
 
+## one more part for whoever draws it himself, it is shown and cut with the others
+func add_part() -> RID:
+	var item := new_item(_whole)
+	RenderingServer.canvas_item_set_draw_index(item, _items.size())
+	_items.append(item)
+	return item
+
+
 func place(part: int, at: Vector2, turn := 0.0, size := Vector2.ONE) -> void:
 	RenderingServer.canvas_item_set_transform(_items[part], Transform2D(turn, size, 0.0, at))
 
