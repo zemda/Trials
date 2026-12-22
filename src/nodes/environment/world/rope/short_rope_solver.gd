@@ -26,7 +26,7 @@ func step(delta: float) -> void:
 
 	var held_links := _held_links()
 	if _held() and _swing.taut:
-		var direction := (Rope.hands_of(_swing.holder) - anchor).normalized()
+		var direction := (_swing.hands_at() - anchor).normalized()
 		for i in range(1, held_links + 1):
 			points[i] = anchor + direction * (i * _spacing)
 

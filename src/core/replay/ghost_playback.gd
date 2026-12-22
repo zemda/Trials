@@ -15,6 +15,7 @@ var _rig_time: float = -1.0
 var _rig_last_pos: Vector2 = Vector2.ZERO
 var _rig_last_vel: Vector2 = Vector2.ZERO
 var _world: GhostWorldPlayback
+var _lines: GhostLines
 var _manual_time: float = -1.0
 var _time_before_tick: float = 0.0
 
@@ -44,6 +45,7 @@ func setup(tape: GhostTape, player: Player, level: Node = null) -> void:
 		_add_sprite(player.animated_sprite_2d)
 	if level != null:
 		_world = GhostWorldPlayback.new(level, self, tape.paths())
+		_add_lines(player, level)
 	visible = false
 
 
@@ -86,6 +88,18 @@ func _add_sprite(source: AnimatedSprite2D) -> void:
 	add_child(_sprite)
 
 
+func _add_lines(player: Player, level: Node) -> void:
+	_lines = GhostLines.new(player, level)
+	if _rig == null:
+		_lines.top_level = true
+		_lines.modulate = TINT
+		add_child(_lines)
+		return
+	# in front of his body and behind his fists
+	_rig.view.add_child(_lines)
+	_rig.view.move_child(_lines, 0)
+
+
 func _show(t: float, fade: float) -> void:
 	var part := _tape.part_at(t)
 	var at := part.sample_at(t) if part != null else 0.0
@@ -98,6 +112,8 @@ func _show(t: float, fade: float) -> void:
 		global_position = part.player.place_between(at)
 	if _rig != null:
 		_rig_group.visible = visible
+	if _lines != null:
+		_lines.show_at(part if visible else null, t)
 	if visible and _rig != null:
 		_step_rig(part, t)
 	elif visible:

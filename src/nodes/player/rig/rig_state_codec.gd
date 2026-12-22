@@ -69,6 +69,10 @@ static func decode_dir(packed: int) -> Vector2:
 	return Vector2.from_angle(angle)
 
 
+static func hook_of(packed: int) -> MotionInput.Hook:
+	return ((packed >> SHIFT_HOOK) & 3) as MotionInput.Hook
+
+
 static func ability_of(packed: int) -> StringName:
 	var code := (packed >> SHIFT_ABILITY) & 7
 	return PlayerSense.ABILITIES[code - 1] if code > 0 and code <= PlayerSense.ABILITIES.size() else &""
@@ -88,7 +92,7 @@ static func apply(into: MotionInput, packed: int, pos: Vector2, flip_h: bool, de
 	into.steer = facing
 	into.ability = ability_of(packed)
 	into.on_rope = (packed & BIT_ROPE) != 0
-	into.hook = ((packed >> SHIFT_HOOK) & 3) as MotionInput.Hook
+	into.hook = hook_of(packed)
 	var dir := decode_dir(packed)
 	if line.size() >= 2:
 		var seg := line[1] - line[0]

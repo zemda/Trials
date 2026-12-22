@@ -8,9 +8,13 @@ const LEANS_ON := 18
 const WARDS := 20
 const LOOKS := 21
 const CLIMBS := 25
+## he took or let go of the rope on this very tick, not between two samples
+const GRIP_CHANGED := 26
 
 ## a recording keeps one direction of a rope, to about where the fists are on it
 const FISTS := 18.0
+## what the two bits of a side stand for, damaged ones too
+const SIDES: Array[float] = [0.0, -1.0, 1.0, 0.0]
 const HEAD := Vector2(0.0, -25.0)
 const WAYS := 16
 
@@ -28,13 +32,14 @@ static func of(player: Player) -> int:
 			| _side(against) << LEANS_ON \
 			| int(player.ward.is_up()) << WARDS \
 			| posmod(roundi(way.angle() / TAU * WAYS), WAYS) << LOOKS \
-			| int(climbs) << CLIMBS
+			| int(climbs) << CLIMBS \
+			| int(player.rope_changed_at == Engine.get_physics_frames()) << GRIP_CHANGED
 
 
 ## goes over what RigStateCodec.apply filled in
 static func apply(into: MotionInput, state: int, place: Vector2) -> void:
-	into.steer = [0.0, -1.0, 1.0][(state >> STEERS) & 3]
-	var leans: float = [0.0, -1.0, 1.0][(state >> LEANS_ON) & 3]
+	into.steer = SIDES[(state >> STEERS) & 3]
+	var leans := SIDES[(state >> LEANS_ON) & 3]
 	into.wall_face = NAN
 	if leans != 0.0:
 		into.wall = leans
@@ -45,10 +50,14 @@ static func apply(into: MotionInput, state: int, place: Vector2) -> void:
 	if not into.on_rope:
 		return
 	# the codec takes any slide along the rope for climbing and hangs him higher than he does
-	if (state >> CLIMBS) & 1 == 0:
+	if not has(state, CLIMBS):
 		into.climbed = 0.0
 	into.rope_grip = place + Vector2(0.0, -Rope.GRIP_HEIGHT)
 	into.hold_straight(into.rope_grip, into.rope_grip + into.rope_up * 32.0)
+
+
+static func has(state: int, bit: int) -> bool:
+	return (state >> bit) & 1 != 0
 
 
 static func _side(direction: float) -> int:

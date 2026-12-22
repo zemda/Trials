@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://d0h4y34kt2yf0" path="res://nodes/grappling_hook/hook_line.gd" id="5_line"]
+[ext_resource type="Texture2D" uid="uid://46tts5076mla" path="res://assets/sprites/player/grapple/hook_rope.svg" id="6_rope"]
+
+[node name="HookLine" type="Node2D"]
+z_index = 2
+script = ExtResource("5_line")
+
+[node name="Rope" type="Line2D" parent="."]
+z_index = -2
+texture_repeat = 2
+width = 4.0
+texture = ExtResource("6_rope")
+texture_mode = 1
+joint_mode = 2

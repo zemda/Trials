@@ -44,6 +44,7 @@ func _ready() -> void:
 	_player = get_parent() as CharacterBody2D
 	_player.player_death.connect(_on_player_death)
 	_bends = RopeBends.new(wrap_mask)
+	_line.held_path = get_rope_points
 	fsm.set_host(self)
 
 

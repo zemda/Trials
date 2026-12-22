@@ -13,7 +13,13 @@ const KNOCKBACK_FORCE := 100.0
 var is_dead: bool = false
 ## nothing kills, pushes or knocks the player back while set
 var untouchable := false
-var is_attached_to_rope := false
+var is_attached_to_rope := false:
+	set(value):
+		if value != is_attached_to_rope:
+			rope_changed_at = Engine.get_physics_frames()
+		is_attached_to_rope = value
+## the tick he last took or let go of a rope
+var rope_changed_at := -1
 var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
 var _rope_grab_time_left: float = 0.0

@@ -26,6 +26,9 @@ const WHIP_WAVE := 2.5
 const FRONT := 3
 const ROPE_Z := 2
 
+## the held rope from the hand out, in the world
+var held_path := Callable()
+
 # _flying, _attached or _retracting while the rope is shown
 var _shape := Callable()
 var _time := 0.0
@@ -43,8 +46,8 @@ var _puff_normal := Vector2.UP
 var _puff_time := -1.0
 var _shift := Vector2.ZERO
 var _fraction := 1.0
+var _driven := false
 
-@onready var _hook: GrapplingHook = get_parent()
 @onready var _rope: Line2D = $Rope
 
 
@@ -65,6 +68,14 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESET_PHYSICS_INTERPOLATION:
 		_origin_before_tick = global_position
 		drop_leftovers()
+
+
+## a recording steps it with advance() and it lies flat among the parts of a figure
+func drive() -> void:
+	_driven = true
+	z_index = 0
+	_rope.z_index = 0
+	_rope.show_behind_parent = true
 
 
 func is_drawing() -> bool:
@@ -95,8 +106,8 @@ func missed(at: Vector2, normal: Vector2) -> void:
 func retract() -> void:
 	if _shape == _flying and is_instance_valid(_anchor):
 		_path = [global_position, _anchor.global_position]
-	elif _shape == _attached and _hook.get_rope_points().size() >= 2:
-		_path.assign(_hook.get_rope_points())
+	elif _shape == _attached and (held_path.call() as PackedVector2Array).size() >= 2:
+		_path.assign(held_path.call())
 	else:
 		return
 	_anchor = null
@@ -126,6 +137,8 @@ func drop_leftovers() -> void:
 func _begin(shape: Callable) -> void:
 	_shape = shape
 	_time = 0.0
+	if _driven:
+		return
 	z_index = FRONT if shape == _attached else 0
 	_rope.z_index = ROPE_Z - z_index
 	set_process(true)
@@ -138,6 +151,12 @@ func _remember_tick() -> void:
 
 
 func _process(delta: float) -> void:
+	advance(delta)
+	if not is_drawing():
+		set_process(false)
+
+
+func advance(delta: float) -> void:
 	_time += delta
 	if _puff_time >= 0.0:
 		_puff_time += delta
@@ -149,8 +168,6 @@ func _process(delta: float) -> void:
 	_rope.points = points
 	_rope.visible = points.size() >= 2
 	queue_redraw()
-	if not is_drawing():
-		set_process(false)
 
 
 func _update_view() -> void:
@@ -177,7 +194,7 @@ func _flying() -> PackedVector2Array:
 
 
 func _attached() -> PackedVector2Array:
-	var world := _hook.get_rope_points()
+	var world: PackedVector2Array = held_path.call()
 	if world.size() < 2:
 		return PackedVector2Array()
 	var path := PackedVector2Array([Vector2.ZERO])

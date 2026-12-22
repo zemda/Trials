@@ -88,7 +88,7 @@ func distance_to(point: Vector2) -> float:
 
 
 func _held() -> bool:
-	return _swing.holder != null
+	return _swing.is_held()
 
 
 func _held_links() -> int:

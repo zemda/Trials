@@ -37,6 +37,14 @@ func grab(player: Player, length: float) -> void:
 		_slack_velocity = player.velocity
 
 
+func is_held() -> bool:
+	return holder != null
+
+
+func hands_at() -> Vector2:
+	return Rope.hands_of(holder)
+
+
 func let_go() -> void:
 	holder = null
 	taut = false
@@ -76,7 +84,7 @@ func free_length() -> float:
 
 func grip_position() -> Vector2:
 	var pivot := _pivot()
-	var hands := Rope.hands_of(holder)
+	var hands := hands_at()
 	if taut:
 		return pivot + (hands - pivot).normalized() * free_length()
 	return hands

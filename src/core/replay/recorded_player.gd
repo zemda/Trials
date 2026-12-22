@@ -5,7 +5,7 @@ extends RecordedTrack
 enum { ANIMATION = POSE, FIGURE }
 
 ## the state of the figure in bits that change together
-const FIGURE_BITS: Array[int] = [9, 7, 5, 5]
+const FIGURE_BITS: Array[int] = [9, 7, 5, 6]
 
 
 func _init() -> void:

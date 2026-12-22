@@ -9,8 +9,6 @@ const LONG_ROPE_LINKS := 10
 const REACH_GLOW := Color(0.55, 1.0, 0.8)
 const REACH_GLOW_TIME := 0.1
 const REACH_GLOW_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
-## a dark edge either side of the links, so the rope reads over the white player it hangs in front of
-const EDGE_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT]
 
 @export_range(1, 100) var segment_count: int = 5
 @export_range(1.0, 100.0) var segment_spacing: float = 6.0
@@ -59,21 +57,8 @@ func _draw() -> void:
 	if _reach_glow > 0.0:
 		var glow := Color(REACH_GLOW, 0.7 * _reach_glow)
 		for shift in REACH_GLOW_OFFSETS:
-			_draw_links(points, shift, glow)
-	for shift in EDGE_OFFSETS:
-		_draw_links(points, shift, Color.BLACK)
-	_draw_links(points, Vector2.ZERO, Color.WHITE)
-	draw_set_transform(Vector2.ZERO)
-
-
-func _draw_links(points: PackedVector2Array, shift: Vector2, colour: Color) -> void:
-	var half_size := _link_texture.get_size() / 2.0
-	for i in segment_count:
-		var start := to_local(points[i])
-		var link := to_local(points[i + 1]) - start
-		var angle := 0.0 if link.is_zero_approx() else link.angle() - PI / 2.0
-		draw_set_transform(start + LINK_SPRITE_OFFSET.rotated(angle), angle + PI)
-		draw_texture(_link_texture, -half_size + shift, colour)
+			RopePainter.paint_links(self, points, _link_texture, shift, glow)
+	RopePainter.paint(self, points, _link_texture)
 
 
 func _update_reach_glow(delta: float) -> void:
@@ -137,7 +122,7 @@ func is_in_reach(player: Player) -> bool:
 
 
 func is_held() -> bool:
-	return _swing.holder != null
+	return _swing.is_held()
 
 
 func is_taut() -> bool:
@@ -224,6 +209,10 @@ func is_asleep() -> bool:
 
 func nudge(per_tick: PackedVector2Array) -> void:
 	_solver.nudge(per_tick)
+
+
+func link_texture() -> Texture2D:
+	return _link_texture
 
 
 func is_long() -> bool:
