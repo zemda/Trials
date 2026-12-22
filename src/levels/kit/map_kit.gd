@@ -13,6 +13,8 @@ const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 				textures[StringName(file.get_basename())] = load(value.path_join(file))
 ## what the back plates of static objects are multiplied with
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)
+## the same for art drawn for the map, which is dark already
+@export var art_shade := Color(0.6, 0.6, 0.65, 1.0)
 ## glow, rim and ring of the level exit
 @export var exit_color := Color(0.5, 0.2, 0.75, 1.0)
 ## glow and rim of the mid-level teleports, kept apart from the exit's colour
@@ -30,8 +32,9 @@ var _fill_material: ShaderMaterial
 
 ## the kit of the level a node is in, null for classic looks
 static func of(node: Node) -> MapKit:
-	var level := LevelManager.of(node)
-	return null if level == null else level.kit()
+	while node != null and not node.has_method(&"kit"):
+		node = node.get_parent()
+	return null if node == null else node.call(&"kit")
 
 
 ## art drawn in black gets the kit's block fill behind its colours, classic when the level has no block skin

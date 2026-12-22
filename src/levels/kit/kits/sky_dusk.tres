@@ -6,9 +6,10 @@
 [resource]
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/sky_dusk"
-plate_tint = Color(0.08, 0.05, 0.09, 1)
+plate_tint = Color(0.09, 0.055, 0.05, 1)
+art_shade = Color(0.46, 0.36, 0.36, 1)
 exit_color = Color(0.910, 0.502, 0.235, 1)
 teleport_color = Color(0.784, 0.416, 0.910, 1)
-checkpoint_idle = Color(0.450, 0.316, 0.389, 1)
-checkpoint_lit = Color(0.922, 0.576, 0.349, 1)
+checkpoint_idle = Color(0.41, 0.226, 0.106, 1)
+checkpoint_lit = Color(0.910, 0.502, 0.235, 1)
 block_skin = ExtResource("skin_res")
