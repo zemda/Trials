@@ -16,6 +16,7 @@ var _since_shot: float = INF
 var _winding_up: bool = false
 var _windup_left: float = 0.0
 var _next_plan_frame: int = 0
+var _planned_arc: float = 0.0
 var _cue: WindupCue
 
 
@@ -73,6 +74,7 @@ func try_fire() -> void:
 	elif _host.shoot_windup <= 0.0:
 		fire(plan.target, plan.arc)
 	else:
+		_planned_arc = plan.arc
 		_start_windup()
 
 
@@ -111,6 +113,18 @@ func plan_shot() -> Dictionary:
 		if ShotPlanner.arrives(points, target):
 			return {"target": target, "arc": arc}
 	return {}
+
+
+## the speed the shot it winds up for will leave with, if he goes on like this
+func expected_launch() -> Vector2:
+	var player := _host.get_player()
+	if player == null or not _winding_up:
+		return Vector2.ZERO
+	var from := _host.global_position
+	var target := player.global_position + LeadSolver.CHEST_OFFSET + player.velocity * _windup_left
+	var tick := 1.0 / Engine.physics_ticks_per_second
+	target.x += player.velocity.x * Projectile.flight_ticks(from, target, _planned_arc, shot_gravity, tick) * tick * _host.aim_lead
+	return Projectile.launch_velocity(from, target, _planned_arc, shot_gravity, tick)
 
 
 func lead_target(player: Player, arc: float) -> Vector2:
