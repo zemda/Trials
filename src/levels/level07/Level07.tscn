@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" path="res://nodes/enemy/echo/EchoShrine.tscn" id="18_fxmce"]
 [ext_resource type="PackedScene" path="res://levels/level07/level07_depth.tscn" id="99_depth"]
 [ext_resource type="Resource" path="res://levels/background/themes/foundry.tres" id="bg_foundry"]
-[ext_resource type="Resource" path="res://levels/background/themes/night.tres" id="bg_zone_night"]
+[ext_resource type="Resource" path="res://levels/background/themes/foundry_roof.tres" id="bg_zone_foundry_roof"]
 
 [node name="Level07" type="Node2D" unique_id=372862130 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_sf5fg")
@@ -43,7 +43,7 @@ offset_top = -2600.0
 offset_right = 4800.0
 offset_bottom = 1560.0
 map_theme = ExtResource("bg_foundry")
-zone_theme = ExtResource("bg_zone_night")
+zone_theme = ExtResource("bg_zone_foundry_roof")
 zone_rect = Rect2(2960, -2000, 1240, 2128)
 backdrop_height = -100.0
 

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/wheel.svg" id="2_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/arms.svg" id="3_arms"]
+
+[sub_resource type="Animation" id="Turning_turn"]
+resource_name = "turn"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arms:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1.0472]
+}
+
+[sub_resource type="AnimationLibrary" id="Turning_clips"]
+_data = {
+&"turn": SubResource("Turning_turn")
+}
+
+[node name="FoundryWheel" type="Node2D"]
+script = ExtResource("1_foreground_fade")
+area = Rect2(-167, -147, 333, 147)
+parts = Array[Rect2]([Rect2(-152, -101, 61, 101), Rect2(-91, -129, 61, 129), Rect2(-30, -132, 60, 132), Rect2(30, -129, 61, 129), Rect2(91, -101, 61, 101)])
+
+[node name="Rim" type="Sprite2D" parent="."]
+texture = ExtResource("2_wheel")
+centered = false
+offset = Vector2(-152, -132)
+
+[node name="Arms" type="Sprite2D" parent="."]
+texture = ExtResource("3_arms")
+position = Vector2(0, 20)
+
+[node name="Turning" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Turning_clips")
+}
+autoplay = &"turn"

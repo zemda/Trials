@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/heap.svg" id="2_heap"]
+
+[node name="FoundryHeap" type="Node2D"]
+script = ExtResource("1_foreground_fade")
+area = Rect2(-142, -136, 284, 136)
+parts = Array[Rect2]([Rect2(-142, -73, 47, 73), Rect2(-95, -75, 48, 75), Rect2(-47, -133, 47, 133), Rect2(0, -136, 47, 136), Rect2(47, -123, 48, 123), Rect2(95, -21, 47, 21)])
+
+[node name="Heap" type="Sprite2D" parent="."]
+texture = ExtResource("2_heap")
+centered = false
+offset = Vector2(-142, -136)

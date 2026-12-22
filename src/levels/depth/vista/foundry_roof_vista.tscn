@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_sky.svg" id="3_roof_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_stacks.svg" id="4_roof_stacks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/smoke.svg" id="5_smoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_head.svg" id="6_roof_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/skip.svg" id="7_skip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/flame.svg" id="8_flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_top.svg" id="9_roof_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/sheave.svg" id="10_sheave"]
+
+[sub_resource type="CanvasItemMaterial" id="Puffs"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="Skips_climb"]
+resource_name = "climb"
+length = 40
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Skip:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 18, 20, 38, 40),
+"transitions": PackedFloat32Array(-1.6, 1, -1.6, 1, 1),
+"update": 0,
+"values": [Vector2(1973.6475, 465.9484), Vector2(2137.6475, -34.0516), Vector2(2137.6475, -34.0516), Vector2(1973.6475, 465.9484), Vector2(1973.6475, 465.9484)]
+}
+
+[sub_resource type="AnimationLibrary" id="Skips_clips"]
+_data = {
+&"climb": SubResource("Skips_climb")
+}
+
+[sub_resource type="Animation" id="Flames_blow"]
+resource_name = "blow"
+length = 0.72
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Flare:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5, 0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="Flames_clips"]
+_data = {
+&"blow": SubResource("Flames_blow")
+}
+
+[sub_resource type="Animation" id="Hoist_turn"]
+resource_name = "turn"
+length = 5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Edge/Sheave:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1.0472]
+}
+
+[sub_resource type="AnimationLibrary" id="Hoist_clips"]
+_data = {
+&"turn": SubResource("Hoist_turn")
+}
+
+[node name="FoundryRoofVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+region = Rect2(2976, -160, 1040, 288)
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("3_roof_sky")
+art_offset = Vector2(-350, -250)
+stacked = false
+near_scale = 0.03
+far_scale = 0.03
+distant = true
+
+[node name="Stacks" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("4_roof_stacks")
+art_offset = Vector2(440, -216)
+stacked = false
+near_scale = 0.3
+far_scale = 0.3
+distant = true
+
+[node name="SmokeTall" type="CPUParticles2D" parent="Stacks" groups=["depth_full"]]
+position = Vector2(1003, -194)
+amount = 10
+lifetime = 11
+preprocess = 11
+material = SubResource("Puffs")
+texture = ExtResource("5_smoke")
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(1, -0.42)
+spread = 7
+gravity = Vector2(1.4, 0.6)
+anim_speed_min = 1
+anim_speed_max = 1
+initial_velocity_min = 12
+initial_velocity_max = 15
+
+[node name="SmokeLeft" type="CPUParticles2D" parent="Stacks" groups=["depth_full"]]
+position = Vector2(642, -172)
+amount = 9
+lifetime = 10
+preprocess = 10
+material = SubResource("Puffs")
+texture = ExtResource("5_smoke")
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(1, -0.42)
+spread = 7
+gravity = Vector2(1.4, 0.6)
+anim_speed_min = 1
+anim_speed_max = 1
+initial_velocity_min = 11.2
+initial_velocity_max = 14
+
+[node name="SmokeRight" type="CPUParticles2D" parent="Stacks" groups=["depth_full"]]
+position = Vector2(1332, -156)
+amount = 9
+lifetime = 12
+preprocess = 12
+material = SubResource("Puffs")
+texture = ExtResource("5_smoke")
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(1, -0.42)
+spread = 7
+gravity = Vector2(1.4, 0.6)
+anim_speed_min = 1
+anim_speed_max = 1
+initial_velocity_min = 10.4
+initial_velocity_max = 13
+
+[node name="SmokeShort" type="CPUParticles2D" parent="Stacks" groups=["depth_full"]]
+position = Vector2(736, -121)
+amount = 6
+lifetime = 8
+preprocess = 8
+material = SubResource("Puffs")
+texture = ExtResource("5_smoke")
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(1, -0.42)
+spread = 7
+gravity = Vector2(1.4, 0.6)
+anim_speed_min = 1
+anim_speed_max = 1
+initial_velocity_min = 9.6
+initial_velocity_max = 12
+
+[node name="Head" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("6_roof_head")
+art_offset = Vector2(1590, -180)
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Skip" type="Sprite2D" parent="Head"]
+texture = ExtResource("7_skip")
+position = Vector2(2106, 90)
+rotation = -1.2539
+offset = Vector2(0, -10)
+
+[node name="Flare" type="Sprite2D" parent="Head"]
+texture = ExtResource("8_flame")
+position = Vector2(2218, -151)
+rotation = 0.3
+centered = false
+offset = Vector2(-16, -58)
+hframes = 6
+
+[node name="Edge" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("9_roof_top")
+art_offset = Vector2(2530, -150)
+stacked = false
+near_scale = 0.88
+far_scale = 0.875
+
+[node name="Sheave" type="Sprite2D" parent="Edge"]
+texture = ExtResource("10_sheave")
+position = Vector2(2798, -82)
+
+[node name="Skips" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Skips_clips")
+}
+autoplay = &"climb"
+
+[node name="Flames" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Flames_clips")
+}
+autoplay = &"blow"
+
+[node name="Hoist" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Hoist_clips")
+}
+autoplay = &"turn"

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/steam.svg" id="2_steam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/bend.svg" id="3_bend"]
+
+[sub_resource type="Animation" id="Steam_blow"]
+resource_name = "blow"
+length = 9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Leak:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.425, 0.5, 0.575, 0.65, 0.725, 0.8, 0.875, 0.95, 1.025, 1.1, 1.175, 1.25, 1.325, 1.4, 1.475, 1.55, 1.625, 1.7, 1.775, 1.85, 1.925, 2, 2.075, 2.15, 2.225, 2.3, 2.375, 2.45, 3.4, 3.475, 3.55, 3.625, 3.7, 3.775, 3.85, 3.925, 4, 4.075, 4.15, 4.225, 4.3, 4.375, 4.45, 4.525, 4.6, 4.675, 4.75, 4.825, 4.9, 4.975, 5.05, 5.125, 5.2, 5.275, 5.35, 5.425, 5.5, 5.575, 5.65, 5.725, 5.8, 5.875, 5.95, 6.025, 6.1, 6.175, 6.25, 6.325, 6.4, 6.475, 6.55, 6.625, 6.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="Steam_clips"]
+_data = {
+&"blow": SubResource("Steam_blow")
+}
+
+[node name="FoundryBend" type="Node2D"]
+script = ExtResource("1_foreground_fade")
+area = Rect2(-166, 0, 333, 234)
+parts = Array[Rect2]([Rect2(-87, 0, 30, 186), Rect2(-57, 0, 31, 191), Rect2(-26, 38, 30, 176), Rect2(4, 38, 30, 180), Rect2(34, 0, 31, 188), Rect2(65, 0, 30, 177), Rect2(-128, 171, 66, 44)])
+
+[node name="Leak" type="Sprite2D" parent="." groups=["depth_full"]]
+texture = ExtResource("2_steam")
+position = Vector2(-61.6872, 175.0566)
+rotation = -0.42
+scale = Vector2(-1, 1)
+centered = false
+offset = Vector2(0, -42)
+hframes = 7
+vframes = 3
+
+[node name="Bend" type="Sprite2D" parent="."]
+texture = ExtResource("3_bend")
+centered = false
+offset = Vector2(-87, -32)
+
+[node name="Steam" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Steam_clips")
+}
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="." groups=["depth_full"]]
+rect = Rect2(-96, 0, 192, 218)
+
+[connection signal="screen_entered" from="Seen" to="Steam" method="play" binds= [&"blow"]]
+[connection signal="screen_exited" from="Seen" to="Steam" method="stop"]

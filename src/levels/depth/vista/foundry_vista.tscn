@@ -1,0 +1,466 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/far.svg" id="3_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/pour_glow.svg" id="4_pour_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/fire_glow.svg" id="5_fire_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/hall.svg" id="6_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/wheel_arms.svg" id="7_wheel_arms"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/belt.svg" id="8_belt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/skip.svg" id="9_skip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/flame.svg" id="10_flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/steam.svg" id="11_steam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/mach.svg" id="12_mach"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/chain.svg" id="13_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/ladle.svg" id="14_ladle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/ladle_gear.svg" id="15_ladle_gear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/spill.svg" id="16_spill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/girder.svg" id="17_girder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/trolley.svg" id="18_trolley"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/hook.svg" id="19_hook"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="20_swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/wall.svg" id="21_wall"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Belts_run"]
+resource_name = "run"
+length = 2.1818
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hall/WheelArms:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.1818),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1.0472]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hall/BeltOver:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.1818),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(96, 0, 129, 6), Rect2(0, 0, 129, 6)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hall/BeltUnder:region_rect")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.1818),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 129, 6), Rect2(96, 0, 129, 6)]
+}
+
+[sub_resource type="AnimationLibrary" id="Belts_clips"]
+_data = {
+&"run": SubResource("Belts_run")
+}
+
+[sub_resource type="Animation" id="Skips_climb"]
+resource_name = "climb"
+length = 40
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hall/Skip:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 18, 20, 38, 40),
+"transitions": PackedFloat32Array(-1.6, 1, -1.6, 1, 1),
+"update": 0,
+"values": [Vector2(1973.6475, 465.9484), Vector2(2137.6475, -34.0516), Vector2(2137.6475, -34.0516), Vector2(1973.6475, 465.9484), Vector2(1973.6475, 465.9484)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hall/FirstSkip:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 18, 22, 38, 40),
+"transitions": PackedFloat32Array(1, -1.6, 1, -1.6, 1, 1),
+"update": 0,
+"values": [Vector2(984.058, 367.1417), Vector2(984.058, 367.1417), Vector2(818.058, -44.8583), Vector2(818.058, -44.8583), Vector2(984.058, 367.1417), Vector2(984.058, 367.1417)]
+}
+
+[sub_resource type="AnimationLibrary" id="Skips_clips"]
+_data = {
+&"climb": SubResource("Skips_climb")
+}
+
+[sub_resource type="Animation" id="Flames_blow"]
+resource_name = "blow"
+length = 0.72
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hall/Flame:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Far/FlameGlow:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.48, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(0.9, 0.9, 0.9, 1), Color(1, 1, 1, 1), Color(0.8, 0.8, 0.8, 1), Color(0.95, 0.95, 0.95, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Flames_clips"]
+_data = {
+&"blow": SubResource("Flames_blow")
+}
+
+[sub_resource type="Animation" id="Leaks_blow"]
+resource_name = "blow"
+length = 14
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hall/SteamPipe:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.485, 0.57, 0.655, 0.74, 0.825, 0.91, 0.995, 1.08, 1.165, 1.25, 1.335, 1.42, 1.505, 1.59, 1.675, 1.76, 1.845, 1.93, 2.015, 2.1, 2.185, 2.27, 2.355, 2.44, 2.525, 2.61, 2.695, 2.78, 2.865, 2.95, 3.035, 3.12, 3.205, 3.29, 3.375, 3.46, 3.545, 3.63, 3.715, 3.8, 3.885, 3.97, 4.055, 4.14, 7.2, 7.285, 7.37, 7.455, 7.54, 7.625, 7.71, 7.795, 7.88, 7.965, 8.05, 8.135, 8.22, 8.305, 8.39, 8.475, 8.56, 8.645, 8.73, 8.815, 8.9, 8.985, 9.07, 9.155, 9.24, 9.325, 9.41, 9.495, 9.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hall/SteamHammer:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.6, 2.685, 2.77, 2.855, 2.94, 3.025, 3.11, 3.195, 3.28, 3.365, 3.45, 3.535, 3.62, 3.705, 3.79, 3.875, 3.96, 4.045, 4.13, 4.215, 4.3, 4.385, 4.47, 4.555, 4.64, 4.725, 4.81, 4.895, 4.98, 5.065, 5.15, 5.235, 5.32, 5.405, 5.49, 5.575, 5.66, 5.745, 5.83, 5.915, 6, 6.085, 6.17, 6.255, 6.34, 10.8, 10.885, 10.97, 11.055, 11.14, 11.225, 11.31, 11.395, 11.48, 11.565, 11.65, 11.735, 11.82, 11.905, 11.99, 12.075, 12.16, 12.245, 12.33, 12.415, 12.5, 12.585, 12.67, 12.755, 12.84, 12.925, 13.01, 13.095, 13.18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hall/SteamCatcher:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.485, 1.57, 1.655, 1.74, 1.825, 1.91, 1.995, 2.08, 2.165, 2.25, 2.335, 2.42, 2.505, 2.59, 2.675, 2.76, 2.845, 2.93, 3.015, 3.1, 3.185, 3.27, 3.355, 3.44, 3.525, 3.61, 3.695, 3.78, 3.865, 3.95, 4.035, 4.12, 4.205, 4.29, 4.375, 4.46, 4.545, 4.63, 4.715, 4.8, 4.885, 4.97, 5.055, 5.14, 8.8, 8.885, 8.97, 9.055, 9.14, 9.225, 9.31, 9.395, 9.48, 9.565, 9.65, 9.735, 9.82, 9.905, 9.99, 10.075, 10.16, 10.245, 10.33, 10.415, 10.5, 10.585, 10.67, 10.755, 10.84, 10.925, 11.01, 11.095, 11.18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="Leaks_clips"]
+_data = {
+&"blow": SubResource("Leaks_blow")
+}
+
+[node name="FoundryVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+closed = true
+calm = 0.6
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("3_far")
+art_offset = Vector2(-300, -230)
+stacked = false
+near_scale = 0.43
+far_scale = 0.42
+distant = true
+
+[node name="PourGlow" type="Sprite2D" parent="Far" groups=["depth_full"]]
+texture = ExtResource("4_pour_glow")
+position = Vector2(1340, 262)
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0)
+
+[node name="FlameGlow" type="Sprite2D" parent="Far" groups=["depth_full"]]
+texture = ExtResource("5_fire_glow")
+position = Vector2(1016, 190)
+material = SubResource("Add")
+
+[node name="Hall" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("6_hall")
+art_offset = Vector2(-170, -160)
+stacked = false
+near_scale = 0.62
+far_scale = 0.59
+
+[node name="WheelArms" type="Sprite2D" parent="Hall"]
+texture = ExtResource("7_wheel_arms")
+position = Vector2(440, 118)
+
+[node name="BeltOver" type="Sprite2D" parent="Hall"]
+texture_repeat = 2
+texture = ExtResource("8_belt")
+position = Vector2(429, 31)
+rotation = -0.1244
+centered = false
+offset = Vector2(0, -3)
+region_enabled = true
+region_rect = Rect2(0, 0, 129, 6)
+
+[node name="BeltUnder" type="Sprite2D" parent="Hall"]
+texture_repeat = 2
+texture = ExtResource("8_belt")
+position = Vector2(517, 161)
+rotation = -1.0584
+centered = false
+offset = Vector2(0, -3)
+region_enabled = true
+region_rect = Rect2(0, 0, 129, 6)
+
+[node name="Skip" type="Sprite2D" parent="Hall"]
+texture = ExtResource("9_skip")
+position = Vector2(2036, 270)
+rotation = -1.2539
+offset = Vector2(0, -10)
+
+[node name="FirstSkip" type="Sprite2D" parent="Hall"]
+texture = ExtResource("9_skip")
+position = Vector2(900, 158)
+rotation = 1.1878
+offset = Vector2(0, -10)
+
+[node name="Flame" type="Sprite2D" parent="Hall"]
+texture = ExtResource("10_flame")
+position = Vector2(1417, 314)
+rotation = 0.35
+centered = false
+offset = Vector2(-16, -58)
+hframes = 6
+
+[node name="FlameSparks" type="CPUParticles2D" parent="Hall" groups=["depth_full"]]
+position = Vector2(1424, 304)
+amount = 12
+lifetime = 1.3
+preprocess = 1.3
+lifetime_randomness = 0.4
+direction = Vector2(0, -1)
+scale_amount_max = 2
+spread = 38
+gravity = Vector2(10, 70)
+initial_velocity_min = 34
+initial_velocity_max = 74
+color = Color(0.6, 0.36, 0.11, 0.75)
+
+[node name="TapSparks" type="CPUParticles2D" parent="Hall" groups=["depth_full"]]
+position = Vector2(2272, 339)
+amount = 10
+lifetime = 0.8
+preprocess = 0.8
+lifetime_randomness = 0.4
+direction = Vector2(0, -1)
+scale_amount_max = 2
+spread = 60
+gravity = Vector2(0, 150)
+initial_velocity_min = 24
+initial_velocity_max = 64
+color = Color(0.6, 0.36, 0.11, 0.75)
+
+[node name="FirstTapSparks" type="CPUParticles2D" parent="Hall" groups=["depth_full"]]
+position = Vector2(750, 338)
+amount = 10
+lifetime = 0.8
+preprocess = 0.8
+lifetime_randomness = 0.4
+direction = Vector2(0, -1)
+scale_amount_max = 2
+spread = 60
+gravity = Vector2(0, 150)
+initial_velocity_min = 24
+initial_velocity_max = 64
+color = Color(0.6, 0.36, 0.11, 0.75)
+
+[node name="SteamPipe" type="Sprite2D" parent="Hall" groups=["depth_full"]]
+texture = ExtResource("11_steam")
+position = Vector2(556, 292)
+rotation = -0.45
+scale = Vector2(1, 1)
+centered = false
+offset = Vector2(0, -42)
+hframes = 7
+vframes = 3
+
+[node name="SteamHammer" type="Sprite2D" parent="Hall" groups=["depth_full"]]
+texture = ExtResource("11_steam")
+position = Vector2(1741, 340)
+rotation = -0.3
+scale = Vector2(1, 1)
+centered = false
+offset = Vector2(0, -42)
+hframes = 7
+vframes = 3
+
+[node name="SteamCatcher" type="Sprite2D" parent="Hall" groups=["depth_full"]]
+texture = ExtResource("11_steam")
+position = Vector2(2398, 250)
+rotation = 0.45
+scale = Vector2(-1, 1)
+centered = false
+offset = Vector2(0, -42)
+hframes = 7
+vframes = 3
+
+[node name="Yard" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("12_mach")
+art_offset = Vector2(-130, -140)
+stacked = false
+near_scale = 0.74
+far_scale = 0.715
+
+[node name="Ladle" type="Node2D" parent="Yard"]
+position = Vector2(2660, 326)
+
+[node name="Chain" type="Sprite2D" parent="Yard/Ladle"]
+texture_repeat = 2
+texture = ExtResource("13_chain")
+position = Vector2(-7, -516)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 384)
+
+[node name="Pot" type="Sprite2D" parent="Yard/Ladle"]
+texture = ExtResource("14_ladle")
+hframes = 8
+
+[node name="Gear" type="Sprite2D" parent="Yard/Ladle"]
+texture = ExtResource("15_ladle_gear")
+position = Vector2(-34, -142)
+centered = false
+
+[node name="Spill" type="Sprite2D" parent="Yard/Ladle" groups=["depth_full"]]
+visible = false
+texture = ExtResource("16_spill")
+position = Vector2(-96, 37)
+centered = false
+hframes = 4
+
+[node name="Drops" type="CPUParticles2D" parent="Yard/Ladle" groups=["depth_full"]]
+position = Vector2(-20, -46)
+amount = 9
+lifetime = 1.6
+lifetime_randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(44, 1)
+direction = Vector2(0, -1)
+spread = 70
+gravity = Vector2(0, 130)
+initial_velocity_min = 6
+initial_velocity_max = 30
+scale_amount_max = 2
+color = Color(0.6, 0.36, 0.11, 0.75)
+
+[node name="Splash" type="CPUParticles2D" parent="Yard/Ladle" groups=["depth_full"]]
+position = Vector2(-84, 104)
+emitting = false
+amount = 34
+lifetime = 1
+lifetime_randomness = 0.4
+direction = Vector2(0, -1)
+spread = 64
+gravity = Vector2(0, 190)
+initial_velocity_min = 40
+initial_velocity_max = 130
+scale_amount_max = 2
+color = Color(0.6, 0.36, 0.11, 0.75)
+
+[node name="Girder" type="Sprite2D" parent="Yard"]
+texture = ExtResource("17_girder")
+position = Vector2(2150, 188)
+centered = false
+
+[node name="Trolley" type="Sprite2D" parent="Yard"]
+texture = ExtResource("18_trolley")
+position = Vector2(2660, 212)
+offset = Vector2(0, 16)
+
+[node name="HookStart" type="Sprite2D" parent="Yard"]
+texture = ExtResource("19_hook")
+position = Vector2(92, 60)
+offset = Vector2(0, 75)
+script = ExtResource("20_swing")
+reach = 0.05
+period = 5.2
+
+[node name="HookFerry" type="Sprite2D" parent="Yard"]
+texture = ExtResource("19_hook")
+position = Vector2(1012, 372)
+offset = Vector2(0, 75)
+script = ExtResource("20_swing")
+reach = 0.06
+period = 4.6
+
+[node name="HookHammer" type="Sprite2D" parent="Yard"]
+texture = ExtResource("19_hook")
+position = Vector2(1846, 366)
+offset = Vector2(0, 75)
+script = ExtResource("20_swing")
+reach = 0.05
+period = 5.6
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("21_wall")
+art_offset = Vector2(-60, -140)
+stacked = false
+near_scale = 0.88
+far_scale = 0.862
+
+[node name="Belts" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Belts_clips")
+}
+autoplay = &"run"
+
+[node name="Skips" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Skips_clips")
+}
+autoplay = &"climb"
+
+[node name="Flames" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Flames_clips")
+}
+autoplay = &"blow"
+
+[node name="Leaks" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Leaks_clips")
+}
+autoplay = &"blow"
