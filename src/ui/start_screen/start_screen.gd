@@ -7,16 +7,18 @@ const TITLE_SIDE := 206.0
 const TITLE_ROWS := 138.0
 # the moon and the name, nothing near hangs over them
 const TITLE_CALM := Rect2(0.0, 0.0, 230.0, 120.0)
-const DIMMED := 0.8
+# keeps the tip of the hill off the marks
+const PAGE_ASIDE := 10.0
 const TITLE_DELAY := 0.3
 const TITLE_FADE := 0.6
+const MENU_IN := 0.3
+const MENU_OUT := 0.12
 
 @onready var world: WorldWindow = $World
-@onready var scrim: ColorRect = $Scrim
 @onready var main_container = $Control/CenterContainer
 @onready var settings_container = $Control/SettingsContainer
-@onready var stats_container = $Control/StatsContainer
-@onready var leaderboard_container = $Control/TaloLeaderboardContainer
+@onready var stats_container: MenuPage = $Control/StatsContainer
+@onready var leaderboard_container: MenuPage = $Control/TaloLeaderboardContainer
 @onready var level_select = $Control/LevelSelect
 @onready var saved_run_prompt: SavedRunPrompt = $Control/SavedRunPrompt
 @onready var control = $Control
@@ -32,11 +34,10 @@ const TITLE_FADE := 0.6
 
 @onready var version_label = $Control/VersionLabel
 
-var _in_start_screen_context: bool = true
-
 var _buttons: Array = []
 var _current_button_index: int = 0
 var _in_main_menu: bool = false
+var _menu_fade: Tween
 
 
 func _ready() -> void:
@@ -54,21 +55,14 @@ func _ready() -> void:
 	
 	show_main_menu()
 	
-	settings_container.settings_closed.connect(_on_settings_closed)
-	
-	settings_container.visible = false
-	stats_container.visible = false
-	leaderboard_container.visible = false
-	
-	stats_container.back_pressed.connect(_on_back_from_stats_pressed)
-	leaderboard_container.back_pressed.connect(_on_back_from_leaderboard_pressed)
-	level_select.back_pressed.connect(_on_back_from_level_select_pressed)
+	for page: MenuPage in [settings_container, stats_container, leaderboard_container, level_select]:
+		page.back_pressed.connect(show_main_menu)
 	level_select.level_focused.connect(world.visit)
 	level_select.level_chosen.connect(_on_level_chosen)
 	level_select.run_continued.connect(_continue_run)
 	saved_run_prompt.continued.connect(_continue_run)
 	saved_run_prompt.started_over.connect(_start_new_game)
-	saved_run_prompt.closed.connect(_on_prompt_closed)
+	saved_run_prompt.back_pressed.connect(_on_prompt_closed)
 	
 	version_label.text = VersionInfo.get_full_version_string()
 	
@@ -124,114 +118,62 @@ func _update_button_focus() -> void:
 
 
 func show_main_menu() -> void:
-	main_container.visible = true
 	version_label.visible = true
 	_in_main_menu = true
 	world.come_close(TITLE_ANCHOR, TITLE_ZOOM, TITLE_SIDE, TITLE_ROWS, TITLE_CALM)
 	world.visit(LevelCatalog.levels[0])
-	_dim(0.0)
 	
-	leaderboard_container.visible = false
-	stats_container.visible = false
-	settings_container.visible = false
-	level_select.visible = false
-	
-	var tween = create_tween()
-	tween.tween_property(main_container, "modulate", Color(1, 1, 1, 1), 0.3).from(Color(1, 1, 1, 0))
+	main_container.visible = true
+	main_container.modulate.a = 0.0
+	_fade_menu(1.0, MENU_IN)
 	
 	_current_button_index = 0
 	_update_button_focus()
 
 
-func hide_main_menu() -> void:
+# makes room for a page beside the world
+func hide_main_menu(aside := PAGE_ASIDE) -> void:
+	version_label.visible = false
 	_in_main_menu = false
-	
-	var tween = create_tween()
-	tween.tween_property(main_container, "modulate", Color(1, 1, 1, 0), 0.12)
-	tween.tween_callback(func(): main_container.visible = false)
+	world.aside = aside
+	world.step_back()
+	_fade_menu(0.0, MENU_OUT).tween_callback(main_container.hide)
 
 
-func _dim(to: float) -> void:
-	create_tween().tween_property(scrim, "color:a", to, 0.3)
+# one at a time, a fade out still running must not hide the menu that is back
+func _fade_menu(alpha: float, seconds: float) -> Tween:
+	if _menu_fade != null:
+		_menu_fade.kill()
+	_menu_fade = create_tween()
+	_menu_fade.tween_property(main_container, "modulate:a", alpha, seconds)
+	return _menu_fade
 
 
 func show_settings() -> void:
-	_in_start_screen_context = true
-	_in_main_menu = false
-	
 	hide_main_menu()
-	hide_stats()
-	hide_leaderboard()
-	version_label.visible = false
-	_dim(DIMMED)
 	settings_container.show_settings()
 
 
-func _on_settings_closed() -> void:
-	if _in_start_screen_context:
-		await get_tree().create_timer(0.1).timeout
-		show_main_menu()
-
-
 func show_stats() -> void:
-	_in_main_menu = false
 	GameManager.load_times()
-	
 	hide_main_menu()
-	stats_container.visible = true
-	stats_container.update_stats()
-	version_label.visible = false
-	_dim(DIMMED)
-	
-	var tween = create_tween()
-	tween.tween_property(stats_container, "position", Vector2.ZERO, 0.3).from(Vector2(-get_viewport().get_visible_rect().size.x, 0))
+	stats_container.open()
 
 
 func show_leaderboard() -> void:
-	_in_main_menu = false
 	GameManager.load_times()
-	
 	hide_main_menu()
-	
-	leaderboard_container.position = Vector2(-get_viewport().get_visible_rect().size.x, 0)
-	leaderboard_container.visible = true
-	leaderboard_container.initialize()
-	version_label.visible = false
-	_dim(DIMMED)
-	
-	var tween = create_tween()
-	tween.tween_property(leaderboard_container, "position", Vector2.ZERO, 0.3)
+	leaderboard_container.open()
 
 
-func hide_stats() -> void:
-	var tween = create_tween()
-	tween.tween_property(stats_container, "position", Vector2(-get_viewport().get_visible_rect().size.x, 0), 0.3)
-	tween.tween_callback(func(): stats_container.visible = false)
-
-
-func hide_leaderboard() -> void:
-	var tween = create_tween()
-	tween.tween_property(leaderboard_container, "position", Vector2(-get_viewport().get_visible_rect().size.x, 0), 0.3)
-	tween.tween_callback(func(): leaderboard_container.visible = false)
+func show_level_select() -> void:
+	hide_main_menu(0.0)
+	level_select.open()
 
 
 func hide_all_screens() -> void:
 	_in_main_menu = false
-	main_container.visible = false
-	settings_container.visible = false
-	stats_container.visible = false
-	leaderboard_container.visible = false
-	level_select.visible = false
 	control.visible = false
-	
-	_in_start_screen_context = false
-
-
-func show_level_select() -> void:
-	hide_main_menu()
-	version_label.visible = false
-	world.step_back()
-	level_select.open()
 
 
 # the full run and the level left last, other levels ask when they are picked
@@ -266,8 +208,7 @@ func _on_new_game_pressed() -> void:
 	if saved == null:
 		_start_new_game()
 		return
-	_in_main_menu = false
-	main_container.visible = false
+	hide_main_menu()
 	saved_run_prompt.ask(saved)
 
 
@@ -291,17 +232,3 @@ func _on_level_chosen(path: String) -> void:
 
 func _on_quit_pressed() -> void:
 	GameManager.quit_game()
-
-
-func _on_back_from_stats_pressed() -> void:
-	hide_stats()
-	show_main_menu()
-
-
-func _on_back_from_leaderboard_pressed() -> void:
-	hide_leaderboard()
-	show_main_menu()
-
-
-func _on_back_from_level_select_pressed() -> void:
-	show_main_menu()

@@ -1,12 +1,10 @@
 class_name RunSummary
 extends VBoxContainer
 
-const ROW := preload("res://ui/end_screen/summary/SummaryRow.tscn")
+const ROW_SCENE := preload("res://ui/end_screen/summary/SummaryRow.tscn")
 const COUNT_END := 0.45
 const ROWS_START := 0.25
-const ROOMY_ROWS := 8
-const TIGHT_ROW_GAP := -4
-const KEY_STEP := 24.0
+const ROW_STEP := 14
 
 ## keyed by the staging animation, 0 hides the table
 @export_range(0.0, 1.0) var reveal := 1.0:
@@ -15,11 +13,11 @@ const KEY_STEP := 24.0
 		if is_node_ready():
 			_show_reveal()
 
+@export var max_rows := 8
+
 @onready var _total: Label = %Total
 @onready var _run_best: Label = %RunBest
 @onready var _sum_of_bests: Label = %SumOfBests
-@export var max_rows_height := 104.0
-
 @onready var _scroll: ScrollContainer = %RowsScroll
 @onready var _rows: VBoxContainer = %Rows
 @onready var _footer: Control = %Footer
@@ -37,18 +35,18 @@ func show_session(session: RunSession, total: TotalTime) -> void:
 	var record := session.record
 	_total_time = record.run_time
 	for result in record.levels:
-		var row: SummaryRow = ROW.instantiate()
+		var row: SummaryRow = ROW_SCENE.instantiate()
 		_rows.add_child(row)
 		row.show_result(result)
-	if record.levels.size() > ROOMY_ROWS:
-		_rows.add_theme_constant_override("separation", TIGHT_ROW_GAP)
-	_scroll.custom_minimum_size.y = minf(_rows.get_combined_minimum_size().y, max_rows_height)
 	_run_best.visible = session.mode == RunSession.Mode.FULL_RUN
 	_run_best.text = _run_best_text(session)
+	_run_best.theme_type_variation = &"RecordLabel" if session.ranks_run_time() and record.beat_run_best() else &"Label"
 	_sum_of_bests.text = "total " + total.describe()
 	_deaths.text = "deaths %d" % record.deaths()
 	_note.text = _note_text(session)
 	_note.visible = _note.text != ""
+	var shown := mini(record.levels.size(), max_rows - int(_note.visible))
+	_scroll.custom_minimum_size.y = shown * ROW_STEP - _rows.get_theme_constant(&"separation")
 	_show_reveal()
 
 
@@ -81,18 +79,18 @@ func _show_reveal() -> void:
 
 
 func _scroll_with_keys(event: InputEvent) -> void:
-	var step := 0.0
+	var step := 0
 	if event.is_action_pressed(&"ui_down"):
-		step = KEY_STEP
+		step = ROW_STEP
 	elif event.is_action_pressed(&"ui_up"):
-		step = -KEY_STEP
+		step = -ROW_STEP
 	elif event.is_action_pressed(&"ui_page_down"):
-		step = _scroll.size.y
+		step = int(_scroll.size.y)
 	elif event.is_action_pressed(&"ui_page_up"):
-		step = -_scroll.size.y
-	if step == 0.0:
+		step = -int(_scroll.size.y)
+	if step == 0:
 		return
 	var before := _scroll.scroll_vertical
-	_scroll.scroll_vertical += int(step)
+	_scroll.scroll_vertical += step
 	if _scroll.scroll_vertical != before:
 		_scroll.accept_event()

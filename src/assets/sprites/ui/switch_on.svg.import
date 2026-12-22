@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp7ndqw8vj4c5"
-path="res://.godot/imported/sky_dawn.svg-7e7335db0a779e66f44def037932fbfa.ctex"
+uid="uid://cjsc3wbiwjcyh"
+path="res://.godot/imported/switch_on.svg-506bee9dc0c648cf7f3caba6920adda5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/end_screen/sky_dawn.svg"
-dest_files=["res://.godot/imported/sky_dawn.svg-7e7335db0a779e66f44def037932fbfa.ctex"]
+source_file="res://assets/sprites/ui/switch_on.svg"
+dest_files=["res://.godot/imported/switch_on.svg-506bee9dc0c648cf7f3caba6920adda5.ctex"]
 
 [params]
 

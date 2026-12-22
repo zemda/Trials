@@ -1,230 +1,93 @@
-extends Control
+extends MenuPage
 
-@onready var level_select_option = $PanelContainer/MarginContainer/VBoxContainer/LevelSelectContainer/LevelSelectOption
-@onready var leaderboard_entries_container = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/EntriesContainer
-@onready var refresh_button = $PanelContainer/MarginContainer/VBoxContainer/LevelSelectContainer/RefreshButton
-@onready var loading_label = $PanelContainer/MarginContainer/VBoxContainer/LoadingLabel
-@onready var back_button = $PanelContainer/MarginContainer/VBoxContainer/BackButton
+const SHOWN := 10
+const RANK_WIDTH := 28.0
+## a new board holds one entry that is no time
+const NO_TIME := 999000.0
+## the boards to pick from open no higher than the page
+const PICK_SIZE := Vector2i(236, 180)
 
-signal back_pressed
+var _fetch_count := 0
 
-var _fetch_count: int = 0
+@onready var _option: OptionButton = $VBoxContainer/Board/Option
+@onready var _entries: GridContainer = $VBoxContainer/Body/Entries
+@onready var _message: Label = $VBoxContainer/Body/Message
+@onready var _refresh_button: Button = $Footer/RefreshButton
 
 
 func _ready() -> void:
-	refresh_button.pressed.connect(_on_refresh_pressed)
-	level_select_option.item_selected.connect(_on_level_selected)
-	back_button.pressed.connect(_on_back_pressed)
-	MenuKeys.attach(self).back_requested.connect(_on_back_pressed)
+	super()
+	_option.item_selected.connect(_load.unbind(1))
+	_refresh_button.pressed.connect(_load)
+	_option.get_popup().max_size = PICK_SIZE
 
 
-func initialize() -> void:
-	level_select_option.grab_focus()
-	_populate_level_select()
-	
-	for child in leaderboard_entries_container.get_children():
-		child.queue_free()
-		
-	_refresh_leaderboard()
+func open() -> void:
+	_option.clear()
+	for board: Dictionary in LeaderboardManager.get_all_leaderboards():
+		_option.add_item(board.name)
+	super()
+	_option.grab_focus()
+	_load()
 
 
-func _populate_level_select() -> void:
-	level_select_option.clear()
-	
-	var leaderboards = LeaderboardManager.get_all_leaderboards()
-	
-	for i in range(leaderboards.size()):
-		level_select_option.add_item(leaderboards[i].name, i)
+func show_entries(entries: Array[TaloLeaderboardEntry], own: TaloLeaderboardEntry) -> void:
+	var times := entries.filter(func(entry: TaloLeaderboardEntry) -> bool: return entry.score < NO_TIME).slice(0, SHOWN)
+	if times.is_empty():
+		say("No entries found. Be the first to complete!")
+		return
+	_clear()
+	var me := Talo.current_alias.identifier if Talo.current_alias != null else ""
+	_add_row("Rank", "Player", "Time", &"CaptionLabel")
+	for entry: TaloLeaderboardEntry in times:
+		var player := entry.player_alias.identifier
+		_add_entry(entry, Nickname.from_id(player), &"HighlightLabel" if player == me else &"Label")
+	if own != null and own.position >= SHOWN and me != "":
+		_add_entry(own, Nickname.from_id(me) + " (You)", &"HighlightLabel")
 
 
-func _refresh_leaderboard() -> void:
-	loading_label.visible = true
-	
-	for child in leaderboard_entries_container.get_children():
-		child.queue_free()
-	
-	var selected_id = level_select_option.get_selected_id()
-	var leaderboard_name = ""
-	
-	var leaderboards = LeaderboardManager.get_all_leaderboards()
-	if selected_id >= 0 and selected_id < leaderboards.size():
-		leaderboard_name = leaderboards[selected_id].id
-	else:
-		leaderboard_name = LeaderboardManager.GAME_COMPLETION_LEADERBOARD
-	
-	call_deferred("_fetch_leaderboard_entries", leaderboard_name)
+func say(words: String) -> void:
+	_clear()
+	_message.text = words
 
 
-func _on_refresh_pressed() -> void:
-	_refresh_leaderboard()
-
-
-func _on_level_selected(_index: int) -> void:
-	_refresh_leaderboard()
-
-
-func _fetch_leaderboard_entries(leaderboard_name: String) -> void:
+func _load() -> void:
 	_fetch_count += 1
 	var fetch := _fetch_count
-	var entries = []
-	
-	if Talo.identity_check() == OK:
-		var res = await Talo.leaderboards.get_entries(leaderboard_name, 0)
-		if fetch != _fetch_count:
-			return
-		if res == null:
-			_add_leaderboard_message("Could not load the leaderboard. Try Refresh.")
-			loading_label.visible = false
-			return
-		entries = res.entries
-		
-		var player_res = await Talo.leaderboards.get_entries_for_current_player(leaderboard_name, 0)
-		if fetch != _fetch_count:
-			return
-		var player_position = -1
-		var player_score = 0.0
-		
-		if player_res and player_res.entries.size() > 0:
-			player_position = player_res.entries[0].position
-			player_score = player_res.entries[0].score
-		
-		_populate_leaderboard_entries(entries, player_position, player_score)
-	else:
-		_add_leaderboard_message("Player not authenticated. Please restart the game.")
-	
-	loading_label.visible = false
-
-
-func _populate_leaderboard_entries(entries: Array, player_position: int, player_score: float) -> void:
-	if entries.size() == 0 or (entries.size() == 1 and entries[0].score > 999000):
-		_add_leaderboard_message("No entries found. Be the first to complete!")
+	var board: String = LeaderboardManager.get_all_leaderboards()[_option.selected].id
+	say("Loading leaderboard data...")
+	if Talo.identity_check() != OK:
+		say("Player not authenticated. Please restart the game.")
 		return
-	
-	
-	var header = HBoxContainer.new()
-	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
-	var rank_header = Label.new()
-	rank_header.text = "Rank"
-	rank_header.custom_minimum_size = Vector2(50, 0)
-	
-	var player_header = Label.new()
-	player_header.text = "Player"
-	player_header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
-	var time_header = Label.new()
-	time_header.text = "Time"
-	time_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	time_header.custom_minimum_size = Vector2(100, 0)
-	
-	header.add_child(rank_header)
-	header.add_child(player_header)
-	header.add_child(time_header)
-	
-	leaderboard_entries_container.add_child(header)
-	
-	var separator = HSeparator.new()
-	separator.custom_minimum_size = Vector2(0, 4)
-	leaderboard_entries_container.add_child(separator)
-	
-	var current_player_id = ""
-	if Talo.current_alias != null:
-		current_player_id = Talo.current_alias.identifier
-	
-	var filtered_entries = []
-	for entry in entries:
-		if entry.score < 999000:
-			filtered_entries.append(entry)
-	
-	if filtered_entries.size() == 0:
-		_add_leaderboard_message("No entries found. Be the first to complete!")
+	var found := await Talo.leaderboards.get_entries(board, 0)
+	if fetch != _fetch_count:
 		return
-	
-	for i in range(min(10, filtered_entries.size())):
-		var entry = filtered_entries[i]
-		
-		var entry_container = HBoxContainer.new()
-		entry_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		entry_container.custom_minimum_size = Vector2(0, 20)
-		
-		var rank_label = Label.new()
-		rank_label.text = "#" + str(entry.position + 1)
-		rank_label.custom_minimum_size = Vector2(50, 0)
-		
-		var player_label = Label.new()
-		player_label.text = Nickname.from_id(entry.player_alias.identifier)
-		player_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		
-		var time_label = Label.new()
-		time_label.text = format_time(entry.score)
-		time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		time_label.custom_minimum_size = Vector2(100, 0)
-		
-		if current_player_id != "" and entry.player_alias.identifier == current_player_id:
-			rank_label.theme_type_variation = &"HighlightLabel"
-			player_label.theme_type_variation = &"HighlightLabel"
-			time_label.theme_type_variation = &"HighlightLabel"
-		
-		entry_container.add_child(rank_label)
-		entry_container.add_child(player_label)
-		entry_container.add_child(time_label)
-		
-		leaderboard_entries_container.add_child(entry_container)
-	
-	if player_position >= 10 and player_position >= 0 and current_player_id != "":
-		var player_separator = HSeparator.new()
-		player_separator.custom_minimum_size = Vector2(0, 4)
-		leaderboard_entries_container.add_child(player_separator)
-		
-		var player_container = HBoxContainer.new()
-		player_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		player_container.custom_minimum_size = Vector2(0, 20)
-		
-		var rank_label = Label.new()
-		rank_label.text = "#" + str(player_position + 1)
-		rank_label.custom_minimum_size = Vector2(50, 0)
-		rank_label.theme_type_variation = &"HighlightLabel"
-		
-		var player_label = Label.new()
-		player_label.text = Nickname.from_id(current_player_id) + " (You)"
-		player_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		player_label.theme_type_variation = &"HighlightLabel"
-		
-		var time_label = Label.new()
-		time_label.text = format_time(player_score)
-		time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		time_label.custom_minimum_size = Vector2(100, 0)
-		time_label.theme_type_variation = &"HighlightLabel"
-		
-		player_container.add_child(rank_label)
-		player_container.add_child(player_label)
-		player_container.add_child(time_label)
-		
-		leaderboard_entries_container.add_child(player_container)
+	if found == null:
+		say("Could not load the leaderboard. Try Refresh.")
+		return
+	var own := await Talo.leaderboards.get_entries_for_current_player(board, 0)
+	if fetch == _fetch_count:
+		show_entries(found.entries, own.entries[0] if own != null and not own.entries.is_empty() else null)
 
 
-func _add_leaderboard_message(message: String) -> void:
-	var message_label = Label.new()
-	message_label.text = message
-	message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	message_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	message_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	message_label.custom_minimum_size = Vector2(0, 80)
-	
-	leaderboard_entries_container.add_child(message_label)
+func _clear() -> void:
+	_message.text = ""
+	for child in _entries.get_children():
+		_entries.remove_child(child)
+		child.queue_free()
 
 
-func format_time(time_seconds: float) -> String:
-	if time_seconds <= 0:
-		return "--:--:--"
-		
-	var minutes = floor(time_seconds / 60)
-	var seconds = fmod(time_seconds, 60)
-	var milliseconds = fmod(time_seconds * 100, 100)
-	
-	return "%02d:%02d.%02d" % [minutes, seconds, milliseconds]
+func _add_entry(entry: TaloLeaderboardEntry, player: String, look: StringName) -> void:
+	_add_row("#%d" % (entry.position + 1), player, TimeFormat.best(entry.score), look)
 
 
-func _on_back_pressed() -> void:
-	emit_signal("back_pressed")
+func _add_row(rank: String, player: String, time: String, look: StringName) -> void:
+	for words: String in [rank, player, time]:
+		var label := Label.new()
+		label.theme_type_variation = look
+		label.text = words
+		_entries.add_child(label)
+	var row := _entries.get_children().slice(-3)
+	row[0].custom_minimum_size.x = RANK_WIDTH
+	row[1].size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row[2].horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

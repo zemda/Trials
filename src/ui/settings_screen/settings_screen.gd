@@ -1,8 +1,4 @@
-extends Control
-
-signal settings_closed
-
-var _closing := false
+extends MenuPage
 
 @onready var _tabs: TabContainer = $VBoxContainer/TabContainer
 @onready var _keybinds: KeybindPanel = $VBoxContainer/TabContainer/Controls
@@ -10,35 +6,22 @@ var _closing := false
 
 
 func _ready() -> void:
-	visible = false
-	$VBoxContainer/BottomButtons/ApplyButton.pressed.connect(_on_apply_pressed)
-	$VBoxContainer/BottomButtons/ResetButton.pressed.connect(_on_reset_pressed)
-	$VBoxContainer/BottomButtons/BackButton.pressed.connect(hide_settings)
-	var keys := MenuKeys.attach(self)
-	keys.back_requested.connect(hide_settings)
+	super()
+	$Footer/ApplyButton.pressed.connect(_on_apply_pressed)
+	$Footer/ResetButton.pressed.connect(_on_reset_pressed)
 	keys.tab_stepped.connect(_step_tab)
-	keys.is_blocked = func() -> bool: return _keybinds.is_capturing()
+	keys.is_blocked = _keybinds.is_capturing
 
 
 func show_settings() -> void:
 	for panel in _panels:
 		panel.show_saved()
-	visible = true
-	modulate.a = 0
-	create_tween().tween_property(self, "modulate:a", 1.0, 0.2)
+	open()
 	_focus_current_tab()
 
 
 func hide_settings() -> void:
-	if _closing:
-		return
-	_closing = true
-	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 0.2)
-	await tween.finished
-	visible = false
-	_closing = false
-	settings_closed.emit()
+	close()
 
 
 func _step_tab(direction: int) -> void:

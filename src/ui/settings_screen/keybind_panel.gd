@@ -1,9 +1,9 @@
 class_name KeybindPanel
 extends SettingsPanel
 
-const NAME_WIDTH := 110
-const SLOT_WIDTH := 92
+const SLOT_WIDTH := 48.0
 const SLOTS := 3
+const ASKING := "Press a key..."
 const FIXED_NAMES := {
 	"move_left": "Move left",
 	"move_right": "Move right",
@@ -25,7 +25,9 @@ var _button_to_change: Button = null
 var _binding_index_to_change := -1
 var _original_button_text := ""
 
-@onready var _table: HBoxContainer = $Layout/Scroll/Table
+@onready var _table: GridContainer = $Layout/Scroll/Table
+@onready var _hint: Label = $Layout/Hint
+@onready var _hint_text := _hint.text
 
 
 static func action_names() -> Dictionary:
@@ -114,41 +116,40 @@ func _cancel_change() -> void:
 		_button_to_change = null
 	_action_to_change = ""
 	_binding_index_to_change = -1
+	_say(_hint_text, &"PageHint")
+
+
+func _say(words: String, look: StringName) -> void:
+	_hint.text = words
+	_hint.theme_type_variation = look
 
 
 func _rebuild_rows(focus_action := "", focus_index := 0) -> void:
 	for child in _table.get_children():
 		_table.remove_child(child)
 		child.queue_free()
-	var grid := GridContainer.new()
-	grid.columns = SLOTS + 1
-	grid.add_theme_constant_override("h_separation", 4)
-	grid.add_theme_constant_override("v_separation", 2)
 	for action: String in action_names():
 		var events := InputMap.action_get_events(action)
-		grid.add_child(_make_name(action))
+		var title := FocusMarkedLabel.new()
+		title.label = action_names()[action]
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_CHAR
+		_table.add_child(title)
 		for i in SLOTS:
 			var slot := _make_slot(action, events[i] if i < events.size() else null, i)
-			grid.add_child(slot)
+			title.add_widget(slot)
+			_table.add_child(slot)
+			slot.custom_minimum_size.x = minf(slot.get_minimum_size().x, SLOT_WIDTH)
+			slot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			if action == focus_action and i == focus_index:
 				slot.grab_focus.call_deferred()
-	_table.add_child(grid)
-
-
-func _make_name(action: String) -> Label:
-	var label := Label.new()
-	label.text = action_names()[action]
-	label.custom_minimum_size = Vector2(NAME_WIDTH, 0)
-	label.clip_text = true
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	return label
 
 
 func _make_slot(action: String, event: InputEvent, index: int) -> Button:
 	var button := Button.new()
+	button.theme_type_variation = &"KeySlot" if event != null else &"EmptyKeySlot"
 	button.text = InputBinding.label(event) if event != null else "-"
-	button.custom_minimum_size = Vector2(SLOT_WIDTH, 0)
-	button.clip_text = true
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.pressed.connect(_on_slot_pressed.bind(action, button, index))
 	button.gui_input.connect(_on_slot_input.bind(action, index))
 	return button
@@ -169,4 +170,5 @@ func _on_slot_pressed(action: String, button: Button, index: int) -> void:
 	_button_to_change = button
 	_binding_index_to_change = index
 	_original_button_text = button.text
-	button.text = "Press a key..."
+	button.text = "..."
+	_say(ASKING, &"PageText")

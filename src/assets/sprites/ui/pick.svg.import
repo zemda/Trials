@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqv7ldqwidonc"
-path="res://.godot/imported/mid_peaks.svg-e08bfd63d74e9e1b07a3d88579cdb00f.ctex"
+uid="uid://48rpgac6agr7"
+path="res://.godot/imported/pick.svg-9d4fbd394668c522909108b8c2618769.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/end_screen/mid_peaks.svg"
-dest_files=["res://.godot/imported/mid_peaks.svg-e08bfd63d74e9e1b07a3d88579cdb00f.ctex"]
+source_file="res://assets/sprites/ui/pick.svg"
+dest_files=["res://.godot/imported/pick.svg-9d4fbd394668c522909108b8c2618769.ctex"]
 
 [params]
 

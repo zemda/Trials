@@ -29,14 +29,12 @@ class Shooter extends Node:
 		var screen := await EndScreenFixture.open(get_tree(), session)
 		await _frames(40)
 		var staging: AnimationPlayer = screen.get_node("%Staging")
-		var sunrise: AnimationPlayer = screen.get_node("Vignette/Sunrise")
 		var clock := 0.0
 		var shots := args.slice(2)
 		for i in shots.size():
 			var at := float(shots[i])
 			if staging.is_playing():
 				staging.advance(at - clock)
-			sunrise.seek(at, true)
 			clock = at
 			if args[1] == "reward" and i == shots.size() - 1:
 				screen.get_node("Vignette").chest.pressed.emit()

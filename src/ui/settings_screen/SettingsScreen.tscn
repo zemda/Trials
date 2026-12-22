@@ -1,66 +1,44 @@
-[gd_scene load_steps=6 format=3 uid="uid://di5pg5ab0mckm"]
+[gd_scene format=3 uid="uid://di5pg5ab0mckm"]
 
-[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://ui/menu_page/MenuPage.tscn" id="1_page"]
 [ext_resource type="Script" uid="uid://cm57ldxjndo0h" path="res://ui/settings_screen/settings_screen.gd" id="2_ivsrf"]
 [ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="3_fmb"]
-
 [ext_resource type="PackedScene" path="res://ui/settings_screen/AudioPanel.tscn" id="4_audio"]
 [ext_resource type="PackedScene" path="res://ui/settings_screen/VideoPanel.tscn" id="5_video"]
 [ext_resource type="PackedScene" path="res://ui/settings_screen/KeybindPanel.tscn" id="6_keys"]
+[ext_resource type="Script" path="res://ui/focus_marked_tabs.gd" id="7_tabs"]
 
-[node name="SettingsScreen" type="Control" groups=["ui_screen"]]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_theme")
+[node name="SettingsScreen" groups=["ui_screen"] instance=ExtResource("1_page")]
 physics_interpolation_mode = 2
 script = ExtResource("2_ivsrf")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 8.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 6
+[node name="VBoxContainer" parent="." index="0"]
+offset_bottom = -38.0
 
-[node name="TabContainer" type="TabContainer" parent="VBoxContainer"]
+[node name="Title" parent="VBoxContainer" index="0"]
+text = "Settings"
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" index="1"]
 layout_mode = 2
 size_flags_vertical = 3
-tab_alignment = 1
 current_tab = 0
+script = ExtResource("7_tabs")
 
-[node name="Audio" parent="VBoxContainer/TabContainer" instance=ExtResource("4_audio")]
+[node name="Audio" parent="VBoxContainer/TabContainer" index="0" instance=ExtResource("4_audio")]
 layout_mode = 2
 
-[node name="Video" parent="VBoxContainer/TabContainer" instance=ExtResource("5_video")]
+[node name="Video" parent="VBoxContainer/TabContainer" index="1" instance=ExtResource("5_video")]
 layout_mode = 2
 
-[node name="Controls" parent="VBoxContainer/TabContainer" instance=ExtResource("6_keys")]
+[node name="Controls" parent="VBoxContainer/TabContainer" index="2" instance=ExtResource("6_keys")]
 layout_mode = 2
 
-[node name="BottomButtons" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="ResetButton" type="Button" parent="VBoxContainer/BottomButtons"]
-layout_mode = 2
-script = ExtResource("3_fmb")
-label = "Reset"
-
-[node name="ApplyButton" type="Button" parent="VBoxContainer/BottomButtons"]
+[node name="ApplyButton" type="Button" parent="Footer" index="1"]
 layout_mode = 2
 script = ExtResource("3_fmb")
 label = "Apply"
 
-[node name="BackButton" type="Button" parent="VBoxContainer/BottomButtons"]
+[node name="ResetButton" type="Button" parent="Footer" index="2"]
 layout_mode = 2
 script = ExtResource("3_fmb")
-label = "Back"
+label = "Reset"

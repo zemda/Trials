@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8s13cdk8y1em"
-path="res://.godot/imported/player_sitting.svg-8ca327744c9bad01d3963157178563cc.ctex"
+uid="uid://nlg28jte2ukk"
+path="res://.godot/imported/arrow_down.svg-c6a00fde679ef277328e182294ec47d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/end_screen/player_sitting.svg"
-dest_files=["res://.godot/imported/player_sitting.svg-8ca327744c9bad01d3963157178563cc.ctex"]
+source_file="res://assets/sprites/ui/arrow_down.svg"
+dest_files=["res://.godot/imported/arrow_down.svg-c6a00fde679ef277328e182294ec47d4.ctex"]
 
 [params]
 

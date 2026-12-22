@@ -1,20 +1,23 @@
 class_name RewardChest
 extends TextureButton
+## takes the keys, what one sees of it stands in the world
 
 signal opened
 
-const HOP := 3.0
-const HOP_TIME := 0.12
+## null until the world has come
+var picture: RewardPicture:
+	set(value):
+		picture = value
+		_refresh()
 
 var _opened := false
-
-@onready var _hint: CanvasItem = $Hint
-@onready var _puff: CPUParticles2D = $Puff
 
 
 func _ready() -> void:
 	pressed.connect(_open)
 	mouse_entered.connect(_focus_on_hover)
+	focus_entered.connect(_refresh)
+	focus_exited.connect(_refresh)
 	set_available(false)
 
 
@@ -26,7 +29,12 @@ func set_available(available: bool) -> void:
 	disabled = _opened or not available
 	focus_mode = Control.FOCUS_NONE if disabled else Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_ARROW if disabled else Control.CURSOR_POINTING_HAND
-	_hint.visible = not disabled
+	_refresh()
+
+
+func _refresh() -> void:
+	if is_instance_valid(picture):
+		picture.present(_opened, has_focus(), not disabled)
 
 
 func _focus_on_hover() -> void:
@@ -39,9 +47,6 @@ func _open() -> void:
 		return
 	_opened = true
 	set_available(false)
-	_puff.restart()
-	var rest := position.y
-	var hop := create_tween()
-	hop.tween_property(self, "position:y", rest - HOP, HOP_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	hop.tween_property(self, "position:y", rest, HOP_TIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	if is_instance_valid(picture):
+		picture.burst()
 	opened.emit()

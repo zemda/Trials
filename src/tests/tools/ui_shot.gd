@@ -62,14 +62,12 @@ class Shooter extends Node:
 	func _stats(holder: Node, _name: String) -> void:
 		var screen: Control = load("res://ui/containers/stats_container.tscn").instantiate()
 		holder.add_child(screen)
-		screen.visible = true
-		screen.update_stats()
+		screen.open()
 
 	func _leaderboard(holder: Node, _name: String) -> void:
 		var screen: Control = load("res://ui/containers/talo_leaderboard_container.tscn").instantiate()
 		holder.add_child(screen)
-		screen.visible = true
-		screen.initialize()
+		screen.open()
 
 	func _level_select(holder: Node, _name: String) -> void:
 		var screen: Control = load("res://ui/start_screen/level_select/LevelSelect.tscn").instantiate()

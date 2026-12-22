@@ -1,81 +1,104 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/settings_screen/video_panel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://ui/focus_marked_label.gd" id="2_fml"]
 
 [node name="Video" type="MarginContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 110
-theme_override_constants/margin_right = 110
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 3
 script = ExtResource("1_panel")
 
 [node name="Video" type="GridContainer" parent="."]
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/h_separation = 40
+size_flags_vertical = 0
+theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 2
 columns = 2
 
-[node name="FullscreenLabel" type="Label" parent="Video"]
+[node name="FullscreenLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Fullscreen"
+script = ExtResource("2_fml")
+label = "Fullscreen"
+widgets = [NodePath("../FullscreenButton")]
 
 [node name="FullscreenButton" type="CheckButton" parent="Video"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 
-[node name="VSyncLabel" type="Label" parent="Video"]
+[node name="VSyncLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "VSync"
+script = ExtResource("2_fml")
+label = "VSync"
+widgets = [NodePath("../VSyncButton")]
 
 [node name="VSyncButton" type="CheckButton" parent="Video"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 
-[node name="GhostLabel" type="Label" parent="Video"]
+[node name="GhostLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Best-run ghost"
+script = ExtResource("2_fml")
+label = "Best-run ghost"
+widgets = [NodePath("../GhostButton")]
 
 [node name="GhostButton" type="CheckButton" parent="Video"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 
-[node name="RigLabel" type="Label" parent="Video"]
+[node name="RigLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Animated player"
+script = ExtResource("2_fml")
+label = "Animated player"
+widgets = [NodePath("../RigButton")]
 
 [node name="RigButton" type="CheckButton" parent="Video"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 
-[node name="ShakeLabel" type="Label" parent="Video"]
+[node name="ShakeLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Screen shake"
+script = ExtResource("2_fml")
+label = "Screen shake"
+widgets = [NodePath("../ShakeButton")]
 
 [node name="ShakeButton" type="CheckButton" parent="Video"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 
-[node name="SmoothLabel" type="Label" parent="Video"]
+[node name="SmoothLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Smooth motion"
+script = ExtResource("2_fml")
+label = "Smooth motion"
+widgets = [NodePath("../SmoothButton")]
 
 [node name="SmoothButton" type="CheckButton" parent="Video"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 
-[node name="DepthLabel" type="Label" parent="Video"]
+[node name="DepthLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Level depth"
+script = ExtResource("2_fml")
+label = "Level depth"
+widgets = [NodePath("../DepthOption")]
 
 [node name="DepthOption" type="OptionButton" parent="Video"]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 2
 
-[node name="ResolutionLabel" type="Label" parent="Video"]
+[node name="ResolutionLabel" type="Label" parent="Video" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
-text = "Resolution"
+script = ExtResource("2_fml")
+label = "Resolution"
+widgets = [NodePath("../ResolutionOption")]
 
 [node name="ResolutionOption" type="OptionButton" parent="Video"]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 2

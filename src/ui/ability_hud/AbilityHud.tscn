@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://ui/ability_hud/ability_hud.gd" id="1_hud"]
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="2_theme"]
 
-[node name="AbilityHud" type="CanvasLayer"]
+[node name="AbilityHud" type="CanvasLayer" groups=["ability_hud"]]
 layer = 0
 script = ExtResource("1_hud")
 

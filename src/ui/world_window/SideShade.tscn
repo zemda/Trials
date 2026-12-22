@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="shade"]
+offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
+colors = PackedColorArray(0.008, 0.01, 0.016, 0, 0.008, 0.01, 0.016, 0.62, 0.008, 0.01, 0.016, 0.8, 0.008, 0.01, 0.016, 0.86)
+
+[sub_resource type="GradientTexture2D" id="shade_texture"]
+gradient = SubResource("shade")
+width = 284
+height = 1
+
+[node name="Shade" type="TextureRect"]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -284.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("shade_texture")
+expand_mode = 1

@@ -5,6 +5,12 @@ const SLOT_FRAME: StyleBox = preload("res://ui/ability_hud/slot_frame.tres")
 const CARD_HOLD := 2.5
 const CARD_FADE := 0.4
 
+## a page stands in its place
+var covered := false:
+	set(value):
+		covered = value
+		_refresh()
+
 var _player: Player
 var _abilities: PlayerAbilities
 var _slots := {}
@@ -38,7 +44,7 @@ func _ready() -> void:
 
 
 func _refresh() -> void:
-	visible = _abilities.has_any() and _player.visible
+	visible = _abilities.has_any() and _player.visible and not covered
 	for def in AbilityCatalog.main().defs:
 		var slot: PanelContainer = _slots[def.id]
 		slot.visible = _abilities.has(def.id)

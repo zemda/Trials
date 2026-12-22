@@ -1,60 +1,46 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://ui/menu_page/MenuPage.tscn" id="1_page"]
 [ext_resource type="Script" path="res://ui/start_screen/saved_run/saved_run_prompt.gd" id="2_prompt"]
 [ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="3_fmb"]
 
-[node name="SavedRunPrompt" type="Control"]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_theme")
+[node name="SavedRunPrompt" instance=ExtResource("1_page")]
 script = ExtResource("2_prompt")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="Choices" type="VBoxContainer" parent="VBoxContainer" index="1"]
 layout_mode = 2
-theme_override_constants/separation = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 2
 
-[node name="Title" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Info" type="Label" parent="VBoxContainer/Choices"]
 layout_mode = 2
-theme_type_variation = &"HeadingLabel"
-horizontal_alignment = 1
+theme_type_variation = &"PageText"
 
-[node name="Info" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Gap" type="Control" parent="VBoxContainer/Choices"]
+custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
-horizontal_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="ContinueButton" type="Button" parent="VBoxContainer/Choices"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../BackButton")
+focus_neighbor_top = NodePath("../../../Footer/BackButton")
+alignment = 0
 script = ExtResource("3_fmb")
 label = "Continue"
 
-[node name="StartOverButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="StartOverButton" type="Button" parent="VBoxContainer/Choices"]
 layout_mode = 2
+alignment = 0
 script = ExtResource("3_fmb")
 label = "Start over"
 
-[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Gap2" type="Control" parent="VBoxContainer/Choices"]
+custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../ContinueButton")
-script = ExtResource("3_fmb")
-label = "Back"
 
-[node name="Note" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Note" type="Label" parent="VBoxContainer/Choices"]
 layout_mode = 2
-theme_type_variation = &"HudCaption"
+theme_type_variation = &"PageText"
 text = "starting over drops the saved run"
-horizontal_alignment = 1
+
+[node name="BackButton" parent="Footer" index="0"]
+focus_neighbor_bottom = NodePath("../../VBoxContainer/Choices/ContinueButton")

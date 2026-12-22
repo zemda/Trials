@@ -1,9 +1,8 @@
-extends Control
+extends MenuPage
 
 signal level_focused(level: LevelInfo)
 signal level_chosen(path: String)
 signal run_continued(run: SavedRun)
-signal back_pressed
 
 const LOCKED_TEXT := "locked"
 const SAVED_TEXT := " (in progress)"
@@ -11,29 +10,25 @@ const SAVED_TEXT := " (in progress)"
 var _picked_path := ""
 var _picked_button: Button
 
-@onready var _panel: Control = $Panel
+@onready var _column: Control = $VBoxContainer
+@onready var _footer: Control = $Footer
 @onready var _prompt: SavedRunPrompt = $SavedRunPrompt
-@onready var _levels: GridContainer = $Panel/ScrollContainer/LevelsGrid
-@onready var _total: Label = $Panel/Footer/TotalLabel
-@onready var _back_button: FocusMarkedButton = $Panel/Footer/BackButton
+@onready var _levels: GridContainer = $VBoxContainer/ScrollContainer/LevelsGrid
+@onready var _total: Label = $Footer/TotalLabel
 
 
 func _ready() -> void:
-	_back_button.pressed.connect(back_pressed.emit)
-	var keys := MenuKeys.attach(self)
-	keys.back_requested.connect(back_pressed.emit)
+	super()
 	keys.is_blocked = _prompt.is_visible
 	_prompt.continued.connect(run_continued.emit)
 	_prompt.started_over.connect(func() -> void: level_chosen.emit(_picked_path))
-	_prompt.closed.connect(_on_prompt_closed)
+	_prompt.back_pressed.connect(_on_prompt_closed)
 
 
 func open() -> void:
 	var first_open := _fill()
 	_total.text = "Total " + GameManager.total_time().describe()
-	visible = true
-	modulate.a = 0.0
-	create_tween().tween_property(self, "modulate:a", 1.0, 0.2)
+	super()
 	if first_open != null:
 		first_open.grab_focus()
 
@@ -45,13 +40,18 @@ func _pick(path: String, button: Button) -> void:
 		return
 	_picked_path = path
 	_picked_button = button
-	_panel.visible = false
+	_show_list(false)
 	_prompt.ask(saved)
 
 
 func _on_prompt_closed() -> void:
-	_panel.visible = true
+	_show_list(true)
 	_picked_button.grab_focus()
+
+
+func _show_list(shown: bool) -> void:
+	_column.visible = shown
+	_footer.visible = shown
 
 
 func _is_unlocked(path: String) -> bool:

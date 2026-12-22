@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/end_screen/vignette/reward_picture.gd" id="1_picture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/chest_closed.svg" id="2_closed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/chest_open.svg" id="3_open"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/chest_focus.svg" id="4_focus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/end_screen/chest_hint.svg" id="5_hint"]
+
+[sub_resource type="Gradient" id="puff"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.82, 0.36, 1, 1, 0.82, 0.36, 0)
+
+[sub_resource type="Animation" id="bob"]
+resource_name = "bob"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hint:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-4, -24), Vector2(-4, -25), Vector2(-4, -26), Vector2(-4, -25)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"bob": SubResource("bob")
+}
+
+[node name="RewardPicture" type="Node2D"]
+z_index = 5
+script = ExtResource("1_picture")
+
+[node name="Chest" type="Node2D" parent="."]
+
+[node name="Closed" type="Sprite2D" parent="Chest"]
+position = Vector2(0, -8)
+texture = ExtResource("2_closed")
+
+[node name="Open" type="Sprite2D" parent="Chest"]
+visible = false
+position = Vector2(0, -8)
+texture = ExtResource("3_open")
+
+[node name="Outline" type="Sprite2D" parent="Chest"]
+visible = false
+position = Vector2(0, -8)
+texture = ExtResource("4_focus")
+
+[node name="Hint" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-4, -24)
+texture = ExtResource("5_hint")
+centered = false
+
+[node name="Puff" type="CPUParticles2D" parent="."]
+position = Vector2(0, -8)
+emitting = false
+amount = 14
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 70)
+initial_velocity_min = 25.0
+initial_velocity_max = 45.0
+damping_min = 20.0
+damping_max = 40.0
+color_ramp = SubResource("puff")
+
+[node name="Bob" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"bob"

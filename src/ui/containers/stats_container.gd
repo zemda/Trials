@@ -1,62 +1,48 @@
-extends Control
+extends MenuPage
 
-@onready var levels_grid = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/LevelsGrid
-@onready var best_run_label = $PanelContainer/MarginContainer/VBoxContainer/BestRunLabel
-@onready var back_button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton
-@onready var reset_stats_button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ResetStatsButton
-
-signal back_pressed
+@onready var _total: Label = $VBoxContainer/Total
+@onready var _first: GridContainer = $VBoxContainer/Times/First
+@onready var _second: GridContainer = $VBoxContainer/Times/Second
+@onready var _reset_button: Button = $Footer/ResetStatsButton
 
 
 func _ready() -> void:
-	back_button.pressed.connect(_on_back_pressed)
-	MenuKeys.attach(self).back_requested.connect(_on_back_pressed)
-	reset_stats_button.pressed.connect(_on_reset_stats_pressed)
+	super()
+	_reset_button.pressed.connect(_on_reset_pressed)
 
 
-func update_stats() -> void:
+func open() -> void:
+	_fill()
+	super()
 	back_button.grab_focus()
-	for i in range(levels_grid.get_child_count()):
-		levels_grid.get_child(i).queue_free()
-	
-	best_run_label.text = "Total Time: " + GameManager.total_time().describe()
-	
+
+
+func _fill() -> void:
+	for half: GridContainer in [_first, _second]:
+		for child in half.get_children():
+			half.remove_child(child)
+			child.queue_free()
+	_total.text = "Total Time: " + GameManager.total_time().describe()
 	var times := GameManager.get_all_level_times()
-	for key in times:
-		var level := LevelCatalog.find(key)
-		_add_stats_entry(level.title if level != null else key.get_file().get_basename(), times[key])
+	times.sort()
+	for path in times:
+		var level := LevelCatalog.find(path)
+		_add_row(level.title if level != null else path.get_file().get_basename(), times[path])
 
 
-func _add_stats_entry(level_name: String, time: float) -> void:
-	var name_label = Label.new()
-	name_label.text = level_name
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
-	var time_label = Label.new()
-	time_label.text = format_time(time)
-	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	time_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
-	levels_grid.add_child(name_label)
-	levels_grid.add_child(time_label)
+func _add_row(level: String, time: float) -> void:
+	var half := _first if _first.get_child_count() < LevelCatalog.levels.size() else _second
+	var title := Label.new()
+	title.theme_type_variation = &"PageText"
+	title.text = level
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	half.add_child(title)
+	var best := Label.new()
+	best.text = TimeFormat.best(time)
+	half.add_child(best)
 
 
-func format_time(time_seconds: float) -> String:
-	if time_seconds <= 0:
-		return "--:--:--"
-		
-	var minutes = floor(time_seconds / 60)
-	var seconds = fmod(time_seconds, 60)
-	var milliseconds = fmod(time_seconds * 100, 100)
-	
-	return "%02d:%02d.%02d" % [minutes, seconds, milliseconds]
-
-
-func _on_back_pressed() -> void:
-	emit_signal("back_pressed")
-
-
-func _on_reset_stats_pressed() -> void:
+func _on_reset_pressed() -> void:
 	GameManager.reset_best_times()
-	update_stats()
-	
+	_fill()
+	back_button.grab_focus()

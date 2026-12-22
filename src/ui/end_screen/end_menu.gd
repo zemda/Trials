@@ -1,5 +1,5 @@
 class_name EndMenu
-extends HBoxContainer
+extends GridContainer
 
 signal play_again_pressed
 signal level_select_pressed
@@ -30,7 +30,7 @@ func arm(with_leaderboard: bool) -> void:
 	_leaderboard.visible = with_leaderboard
 	_armed = true
 	if reward != null:
-		for button in _buttons():
+		for button: Button in [_play_again, _level_select]:
 			button.focus_neighbor_top = button.get_path_to(reward)
 		reward.focus_neighbor_bottom = reward.get_path_to(_play_again)
 	reopen()

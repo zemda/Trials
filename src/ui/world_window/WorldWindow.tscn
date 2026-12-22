@@ -11,15 +11,7 @@
 [ext_resource type="Shader" path="res://ui/world_window/world_dark.gdshader" id="7_shader"]
 [ext_resource type="Shader" path="res://ui/world_window/dark_line.gdshader" id="8_line"]
 [ext_resource type="PackedScene" path="res://ui/title_word/HeartLight.tscn" id="9_heart"]
-
-[sub_resource type="Gradient" id="shade"]
-offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
-colors = PackedColorArray(0.008, 0.01, 0.016, 0, 0.008, 0.01, 0.016, 0.62, 0.008, 0.01, 0.016, 0.8, 0.008, 0.01, 0.016, 0.86)
-
-[sub_resource type="GradientTexture2D" id="shade_texture"]
-gradient = SubResource("shade")
-width = 284
-height = 1
+[ext_resource type="PackedScene" path="res://ui/world_window/SideShade.tscn" id="10_shade"]
 
 [sub_resource type="WorldBoundaryShape2D" id="plain"]
 
@@ -52,18 +44,8 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Shade" type="TextureRect" parent="."]
+[node name="Shade" parent="." instance=ExtResource("10_shade")]
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -284.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("shade_texture")
-expand_mode = 1
 
 [node name="Stage" type="SubViewport" parent="."]
 physics_interpolation_mode = 2

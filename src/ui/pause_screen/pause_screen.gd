@@ -129,8 +129,8 @@ func hide_pause_screen(animation: bool = true) -> void:
 	_is_paused = false
 	_restart_prompt.visible = false
 	if _settings_container.visible:
-		_settings_container.hide_settings()
 		_in_pause_screen_context = false
+		_settings_container.hide_settings()
 	
 	if animation:
 		_fade(0.0).tween_callback(_control_node.hide)
@@ -167,11 +167,13 @@ func _on_guide_pressed() -> void:
 
 func _on_settings_pressed() -> void:
 	_control_node.visible = false
+	get_tree().set_group(&"ability_hud", &"covered", true)
 	_settings_container.show_settings()
 	_in_pause_screen_context = true
 
 
 func _on_settings_closed() -> void:
+	get_tree().set_group(&"ability_hud", &"covered", false)
 	if _in_pause_screen_context:
 		_control_node.visible = true
 		_current_button_index = _buttons.find(_settings_button)

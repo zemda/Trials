@@ -7,6 +7,10 @@ extends Button
 		_refresh()
 
 
+static func marked(words: String, focused: bool) -> String:
+	return "> %s <" % words if focused else "  %s  " % words
+
+
 func _init() -> void:
 	focus_entered.connect(_refresh)
 	focus_exited.connect(_refresh)
@@ -17,4 +21,4 @@ func _ready() -> void:
 
 
 func _refresh() -> void:
-	text = "> %s <" % label if has_focus() else "  %s  " % label
+	text = marked(label, has_focus())

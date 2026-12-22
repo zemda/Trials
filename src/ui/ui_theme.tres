@@ -1,8 +1,13 @@
-[gd_resource type="Theme" load_steps=14 format=3]
+[gd_resource type="Theme" format=3]
 
 [ext_resource type="FontFile" uid="uid://bomkcxytw7yvr" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_font"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/slider_grabber.svg" id="2_grabber"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/slider_grabber_lit.svg" id="3_grabber_lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/switch_off.svg" id="4_off"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/switch_on.svg" id="5_on"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/arrow_down.svg" id="6_arrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/pick.svg" id="7_pick"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/no_pick.svg" id="8_no_pick"]
 
 [sub_resource type="StyleBoxEmpty" id="row"]
 content_margin_left = 6.0
@@ -10,40 +15,34 @@ content_margin_top = 1.0
 content_margin_right = 6.0
 content_margin_bottom = 1.0
 
+[sub_resource type="StyleBoxEmpty" id="row_label"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+
 [sub_resource type="StyleBoxEmpty" id="none"]
 
-[sub_resource type="StyleBoxFlat" id="outline"]
-content_margin_left = 6.0
-content_margin_top = 1.0
-content_margin_right = 6.0
-content_margin_bottom = 1.0
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.62, 0.62, 0.64, 1)
+[sub_resource type="StyleBoxEmpty" id="foot_text"]
+content_margin_right = 14.0
 
-[sub_resource type="StyleBoxFlat" id="field"]
-content_margin_left = 6.0
+[sub_resource type="StyleBoxEmpty" id="page_text"]
+content_margin_left = 14.0
 content_margin_top = 1.0
-content_margin_right = 6.0
 content_margin_bottom = 1.0
-bg_color = Color(0.1, 0.1, 0.12, 0.85)
-border_width_bottom = 1
-border_color = Color(0.32, 0.32, 0.35, 1)
+
+[sub_resource type="StyleBoxEmpty" id="page_title"]
+content_margin_left = 14.0
+
+[sub_resource type="StyleBoxEmpty" id="value"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxFlat" id="popup"]
-content_margin_left = 4.0
+content_margin_left = 6.0
 content_margin_top = 4.0
-content_margin_right = 4.0
+content_margin_right = 6.0
 content_margin_bottom = 4.0
-bg_color = Color(0.05, 0.05, 0.07, 0.96)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.32, 0.32, 0.35, 1)
+bg_color = Color(0.016, 0.019, 0.03, 0.97)
 
 [sub_resource type="StyleBoxFlat" id="track"]
 content_margin_top = 1.0
@@ -70,13 +69,16 @@ bg_color = Color(0.4, 0.4, 0.43, 1)
 bg_color = Color(0.7, 0.7, 0.72, 1)
 
 [sub_resource type="StyleBoxFlat" id="tab_line"]
-content_margin_left = 10.0
-content_margin_top = 2.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
 draw_center = false
 border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
+border_color = Color(0.4, 0.4, 0.43, 1)
+expand_margin_left = -14.0
+expand_margin_right = -14.0
+expand_margin_bottom = 1.0
 
 [resource]
 default_font = ExtResource("1_font")
@@ -102,16 +104,29 @@ Button/styles/focus = SubResource("row")
 Button/styles/hover = SubResource("row")
 Button/styles/normal = SubResource("row")
 Button/styles/pressed = SubResource("row")
+CaptionLabel/base_type = &"Label"
+CaptionLabel/colors/font_color = Color(0.32, 0.32, 0.35, 1)
 CheckButton/colors/font_color = Color(0.62, 0.62, 0.64, 1)
 CheckButton/colors/font_focus_color = Color(1, 1, 1, 1)
 CheckButton/colors/font_hover_color = Color(1, 1, 1, 1)
 CheckButton/font_sizes/font_size = 12
-CheckButton/styles/focus = SubResource("outline")
+CheckButton/icons/checked = ExtResource("5_on")
+CheckButton/icons/unchecked = ExtResource("4_off")
+CheckButton/styles/disabled = SubResource("none")
+CheckButton/styles/focus = SubResource("none")
+CheckButton/styles/hover = SubResource("none")
+CheckButton/styles/hover_pressed = SubResource("none")
+CheckButton/styles/normal = SubResource("none")
+CheckButton/styles/pressed = SubResource("none")
 DisplayLabel/base_type = &"Label"
 DisplayLabel/colors/font_color = Color(1, 0.96, 0.86, 1)
 DisplayLabel/colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
 DisplayLabel/constants/outline_size = 4
 DisplayLabel/font_sizes/font_size = 32
+EmptyKeySlot/base_type = &"KeySlot"
+EmptyKeySlot/colors/font_color = Color(0.32, 0.32, 0.35, 1)
+FootText/base_type = &"Label"
+FootText/styles/normal = SubResource("foot_text")
 HSlider/icons/grabber = ExtResource("2_grabber")
 HSlider/icons/grabber_highlight = ExtResource("3_grabber_lit")
 HSlider/styles/grabber_area = SubResource("fill")
@@ -136,6 +151,11 @@ HudLabel/colors/font_color = Color(1, 0.96, 0.86, 1)
 HudLabel/colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
 HudLabel/constants/outline_size = 2
 HudLabel/font_sizes/font_size = 16
+KeySlot/base_type = &"Button"
+KeySlot/styles/focus = SubResource("value")
+KeySlot/styles/hover = SubResource("value")
+KeySlot/styles/normal = SubResource("value")
+KeySlot/styles/pressed = SubResource("value")
 Label/colors/font_color = Color(0.62, 0.62, 0.64, 1)
 Label/font_sizes/font_size = 12
 LockedLabel/base_type = &"Label"
@@ -145,24 +165,51 @@ OptionButton/colors/font_focus_color = Color(1, 1, 1, 1)
 OptionButton/colors/font_hover_color = Color(1, 1, 1, 1)
 OptionButton/colors/font_pressed_color = Color(1, 1, 1, 1)
 OptionButton/font_sizes/font_size = 12
-OptionButton/styles/focus = SubResource("outline")
-OptionButton/styles/hover = SubResource("field")
-OptionButton/styles/normal = SubResource("field")
-OptionButton/styles/pressed = SubResource("field")
+OptionButton/constants/arrow_margin = 0
+OptionButton/constants/h_separation = 5
+OptionButton/constants/modulate_arrow = 1
+OptionButton/icons/arrow = ExtResource("6_arrow")
+OptionButton/styles/focus = SubResource("none")
+OptionButton/styles/hover = SubResource("value")
+OptionButton/styles/normal = SubResource("value")
+OptionButton/styles/pressed = SubResource("value")
+PageHint/base_type = &"PageText"
+PageHint/colors/font_color = Color(0.4, 0.4, 0.43, 1)
+PageHint/font_sizes/font_size = 10
+PageText/base_type = &"Label"
+PageText/styles/normal = SubResource("page_text")
+PageTitle/base_type = &"TitleLabel"
+PageTitle/styles/normal = SubResource("page_title")
 PanelContainer/styles/panel = SubResource("none")
 PopupMenu/colors/font_color = Color(0.62, 0.62, 0.64, 1)
 PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/constants/h_separation = 4
+PopupMenu/constants/item_start_padding = 0
+PopupMenu/constants/v_separation = 4
 PopupMenu/font_sizes/font_size = 12
+PopupMenu/icons/checked = ExtResource("7_pick")
+PopupMenu/icons/radio_checked = ExtResource("7_pick")
+PopupMenu/icons/radio_unchecked = ExtResource("8_no_pick")
+PopupMenu/icons/unchecked = ExtResource("8_no_pick")
 PopupMenu/styles/hover = SubResource("none")
 PopupMenu/styles/panel = SubResource("popup")
 ProgressBar/styles/background = SubResource("track")
 ProgressBar/styles/fill = SubResource("fill")
+RecordLabel/base_type = &"Label"
+RecordLabel/colors/font_color = Color(1, 0.82, 0.36, 1)
+RowCaption/base_type = &"RowLabel"
+RowCaption/colors/font_color = Color(0.32, 0.32, 0.35, 1)
+RowLabel/base_type = &"Label"
+RowLabel/styles/normal = SubResource("row_label")
+RowLabelLit/base_type = &"RowLabel"
+RowLabelLit/colors/font_color = Color(1, 1, 1, 1)
 TabContainer/colors/font_hovered_color = Color(1, 1, 1, 1)
 TabContainer/colors/font_selected_color = Color(1, 1, 1, 1)
 TabContainer/colors/font_unselected_color = Color(0.62, 0.62, 0.64, 1)
+TabContainer/constants/side_margin = 0
 TabContainer/font_sizes/font_size = 12
 TabContainer/styles/panel = SubResource("none")
-TabContainer/styles/tab_focus = SubResource("outline")
+TabContainer/styles/tab_focus = SubResource("none")
 TabContainer/styles/tab_hovered = SubResource("row")
 TabContainer/styles/tab_selected = SubResource("tab_line")
 TabContainer/styles/tab_unselected = SubResource("row")

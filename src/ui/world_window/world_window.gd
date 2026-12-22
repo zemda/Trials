@@ -1,6 +1,9 @@
 class_name WorldWindow
 extends Control
 
+## a world is in place, still in the dark
+signal placed(world: Diorama)
+
 const DIORAMA := preload("res://ui/world_window/Diorama.tscn")
 const LEVEL_ZOOM := 0.6
 const DARK_PAN := 0.35
@@ -15,6 +18,9 @@ const SHADING := 0.2
 const ENTRANCE := 140.0
 ## and is seen this long when he leaves it
 const PARTING := 0.35
+
+## px the picture gives way to the writing beside it
+@export var aside := 0.0
 
 var _asked: LevelInfo
 var _world: Diorama
@@ -60,7 +66,7 @@ func visit(level: LevelInfo) -> void:
 		_wanderer.wait_outside(ENTRANCE)
 	_asked = level
 	if not _is_close:
-		_camera.frame(level.view.anchor, LEVEL_ZOOM, DARK_PAN)
+		_camera.frame(anchor_of(level), LEVEL_ZOOM, DARK_PAN)
 	_dark.close()
 	_rest.start()
 
@@ -80,7 +86,12 @@ func step_back() -> void:
 	_dark.rows = LIST_ROWS
 	_keep_calm(_list_side())
 	if _asked != null:
-		_camera.frame(_asked.view.anchor, LEVEL_ZOOM, LIGHT_PAN)
+		_camera.frame(anchor_of(_asked), LEVEL_ZOOM, LIGHT_PAN)
+
+
+## where he stands in the view
+func anchor_of(level: LevelInfo) -> Vector2:
+	return level.view.anchor + Vector2.LEFT * aside
 
 
 ## the entrance ends at once
@@ -171,6 +182,7 @@ func _place(level: LevelInfo, parts: Diorama.Parts) -> void:
 		_world.word.heart_beat.connect(_wanderer.heart.beat)
 	_set_down()
 	_stage.add_child(_world)
+	placed.emit(_world)
 
 
 func _set_down() -> void:

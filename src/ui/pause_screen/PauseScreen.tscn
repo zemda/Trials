@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://ui/pause_screen/guide/GuidePrompt.tscn" id="4_guide"]
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="5_menu"]
 [ext_resource type="PackedScene" path="res://ui/pause_screen/restart/RestartPrompt.tscn" id="6_restart"]
+[ext_resource type="PackedScene" path="res://ui/world_window/SideShade.tscn" id="7_shade"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cag2w"]
 bg_color = Color(0, 0, 0, 0.560784)
@@ -94,8 +95,10 @@ horizontal_alignment = 1
 [node name="RestartPrompt" parent="." instance=ExtResource("6_restart")]
 
 [node name="SettingsScreen" parent="." instance=ExtResource("3_6l4r2")]
-visible = false
 
-[connection signal="settings_closed" from="SettingsScreen" to="." method="_on_settings_closed"]
+[node name="Shade" parent="SettingsScreen" index="0" instance=ExtResource("7_shade")]
+layout_mode = 1
+
+[connection signal="back_pressed" from="SettingsScreen" to="." method="_on_settings_closed"]
 
 [node name="GuidePrompt" parent="." instance=ExtResource("4_guide")]
