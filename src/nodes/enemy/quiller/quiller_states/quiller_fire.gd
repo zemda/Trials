@@ -15,5 +15,9 @@ func update(_delta: float) -> void:
 	_ticks += 1
 
 
+func progress() -> float:
+	return clampf(float(_ticks) / _reload, 0.0, 1.0)
+
+
 func _transition() -> int:
 	return states.WATCH if _ticks >= _reload else states.NONE

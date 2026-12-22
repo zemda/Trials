@@ -12,37 +12,35 @@ func _enter() -> void:
 	_ticks = 0
 	_total = host.ticks_of(host.aim_time)
 	_lock_at = _total - host.ticks_of(host.lock_time)
-	host.sprite.play(&"aim")
-	host.cue.begin(host.sprite)
 	_track()
 
 
 func _exit() -> void:
-	host.cue.end()
 	host.aim_line.clear()
-	host.sprite.play(&"idle")
 
 
 func update(_delta: float) -> void:
 	_ticks += 1
-	if not _locked():
+	if is_locked():
+		host.aim_line.show_line(host.muzzle(), host.aim_direction)
+	else:
 		_track()
-	var progress := float(_ticks) / _total
-	host.cue.show_progress(progress, host.aim_direction)
-	if _locked():
-		host.aim_line.show_line(host.muzzle(), host.aim_direction, float(_ticks - _lock_at) / (_total - _lock_at))
+
+
+func progress() -> float:
+	return clampf(float(_ticks) / _total, 0.0, 1.0)
+
+
+func is_locked() -> bool:
+	return _ticks >= _lock_at
 
 
 func _transition() -> int:
 	if _ticks >= _total:
 		return states.FIRE
-	if not _locked() and not host.sees_target():
+	if not is_locked() and not host.sees_target():
 		return states.WATCH
 	return states.NONE
-
-
-func _locked() -> bool:
-	return _ticks >= _lock_at
 
 
 func _track() -> void:

@@ -1,12 +1,15 @@
 class_name QuillerAimLine
 extends Node2D
+## where the shot will go. quiet, from the tip of the bolt to where it ends
 
-const COLOR := Color(1.0, 0.4, 0.25)
+const DEADLY := Color(0.361, 0.949, 0.69)
 const REACH := 400.0
+const QUIET := 0.42
+## it turns to its deadly colour on the last stretch (px)
+const LAST := 56.0
 
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
-var _fade: float = 0.0
 
 
 func _init() -> void:
@@ -14,13 +17,16 @@ func _init() -> void:
 	top_level = true
 
 
-## draws from a point along a direction up to the first wall, fade 0..1 brightens it
-func show_line(from: Vector2, direction: Vector2, fade: float) -> void:
+## along a direction up to the first wall
+func show_line(from: Vector2, direction: Vector2) -> void:
 	var query := PhysicsRayQueryParameters2D.create(from, from + direction * REACH, 1)
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	_from = from
-	_to = hit.get("position", from + direction * REACH)
-	_fade = fade
+	var to: Vector2 = hit.get("position", from + direction * REACH)
+	var tip := from + direction * minf(Quiller.TIP + 1.0, from.distance_to(to))
+	if visible and tip == _from and to == _to:
+		return
+	_from = tip
+	_to = to
 	visible = true
 	queue_redraw()
 
@@ -30,4 +36,6 @@ func clear() -> void:
 
 
 func _draw() -> void:
-	draw_line(_from, _to, Color(COLOR, 0.25 + 0.5 * _fade), 1.0)
+	var quiet := Color(MapKit.edge_of(get_parent()), QUIET)
+	var turns := _to.move_toward(_from, LAST)
+	draw_polyline_colors([_from, turns, _to], [quiet, quiet, DEADLY], 1.0)

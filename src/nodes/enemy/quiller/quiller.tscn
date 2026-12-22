@@ -7,10 +7,11 @@
 [ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_states/quiller_aim.gd" id="5_aim"]
 [ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_states/quiller_fire.gd" id="6_fire"]
 [ext_resource type="Script" path="res://nodes/enemy/components/player_vision.gd" id="7_vision"]
-[ext_resource type="Script" path="res://nodes/enemy/components/windup_cue.gd" id="8_cue"]
+[ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_view.gd" id="8_view"]
 [ext_resource type="Script" path="res://nodes/enemy/quiller/quiller_aim_line.gd" id="9_line"]
-[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="10_replay"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/quiller/quiller_shield.svg" id="11_shield"]
+[ext_resource type="Script" path="res://core/replay/pose/creature_replay_track.gd" id="10_replay"]
+[ext_resource type="Resource" path="res://assets/sprites/enemy/quiller/quiller_sheet.tres" id="11_sheet"]
+[ext_resource type="Resource" path="res://nodes/enemy/quiller/quiller_moments.tres" id="12_moments"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 radius = 7.0
@@ -20,16 +21,6 @@ height = 26.0
 collision_layer = 8
 script = ExtResource("1_quiller")
 bolt_scene = ExtResource("2_bolt")
-
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -14)
-scale = Vector2(2, 2)
-
-[node name="Shield" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(0, -14)
-scale = Vector2(2, 2)
-texture = ExtResource("11_shield")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -13)
@@ -58,12 +49,14 @@ collision_mask = 2
 [node name="WallDetection" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -14)
 
-[node name="Cue" type="Node2D" parent="."]
-position = Vector2(0, -14)
-script = ExtResource("8_cue")
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("8_view")
+sheet = ExtResource("11_sheet")
+moments = ExtResource("12_moments")
 
 [node name="AimLine" type="Node2D" parent="."]
 script = ExtResource("9_line")
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("10_replay")
+view = NodePath("../View")

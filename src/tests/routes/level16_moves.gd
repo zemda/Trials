@@ -100,10 +100,10 @@ func is_shot_close(range_px := WARD_RANGE) -> bool:
 
 ## jumps `lead` ticks into one of the quiller's aims it has seen begin, so it locks on the player in the air, and waits for the bolt to stick; wards what is already on its way
 func bait_a_peg(archer: Quiller, lead: int) -> Bolt:
-	var aiming := archer.sprite.animation == &"aim"
+	var aiming := archer.is_aiming()
 	var began := -1
 	for i in 600:
-		var now := archer.sprite.animation == &"aim"
+		var now := archer.is_aiming()
 		if now and not aiming:
 			began = Engine.get_physics_frames()
 		aiming = now
@@ -283,7 +283,7 @@ func bait_by_recall(archer: Quiller, edge_x: float, delay: int) -> Bolt:
 	var older := bolts()
 	if not await run_and_jump_at(edge_x, 1):
 		return null
-	if not await until(func() -> bool: return archer.sprite.animation == &"aim", 40):
+	if not await until(func() -> bool: return archer.is_aiming(), 40):
 		fail("the quiller does not aim")
 		return null
 	var began := Engine.get_physics_frames()

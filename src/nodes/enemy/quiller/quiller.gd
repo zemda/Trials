@@ -1,12 +1,12 @@
 class_name Quiller
 extends Enemy
 
-const KIT_KEY: StringName = &"quiller"
-const SHIELD_KIT_KEY: StringName = &"quiller_shield"
-const FRAME_SIZE := Vector2i(12, 14)
+## it is freed in the same tick
+signal died
+
 const MUZZLE := Vector2(0.0, -14.0)
-const IDLE_FRAMES := 2
-const AIM_FRAME := 2
+## how far ahead of the muzzle the tip of a bolt lies on the bow (px)
+const TIP := 12.0
 
 @export var bolt_scene: PackedScene
 @export_range(0.1, 2.0) var aim_time: float = 0.6
@@ -19,23 +19,36 @@ const AIM_FRAME := 2
 @export var shielded: bool = false
 
 var aim_direction := Vector2.RIGHT
+## 1 or -1
+var facing := 1.0
+## so many shots its board has stopped
+var stopped := 0
 
-@onready var cue: WindupCue = $Cue
 @onready var aim_line: QuillerAimLine = $AimLine
-@onready var _shield: Sprite2D = $Shield
 
 
 func _ready() -> void:
 	super._ready()
 	stay_in_place = true
-	sprite.sprite_frames = _frames()
-	sprite.play(&"idle")
-	_shield.texture = MapKit.texture_for(self, SHIELD_KIT_KEY, _shield.texture)
-	_shield.visible = shielded
+
+
+func state_name() -> StringName:
+	return fsm.current_state.state_name if fsm.current_state != null else &""
+
+
+func is_aiming() -> bool:
+	return state_name() == &"AIM"
+
+
+func is_locked() -> bool:
+	return is_aiming() and (fsm.current_state as QuillerAim).is_locked()
 
 
 func shot_down() -> void:
-	if not shielded:
+	if shielded:
+		stopped += 1
+	elif not is_queued_for_deletion():
+		died.emit()
 		queue_free()
 
 
@@ -49,8 +62,7 @@ func sees_target() -> bool:
 
 
 func face(point: Vector2) -> void:
-	sprite.flip_h = point.x < global_position.x
-	_shield.flip_h = sprite.flip_h
+	facing = -1.0 if point.x < global_position.x else 1.0
 
 
 func ticks_of(seconds: float) -> int:
@@ -63,23 +75,3 @@ func fire_bolt() -> void:
 	bolt.global_position = muzzle()
 	bolt.reset_physics_interpolation()
 	bolt.launch_straight(aim_direction, bolt_speed, muzzle())
-
-
-func _frames() -> SpriteFrames:
-	var sheet := MapKit.texture_for(self, KIT_KEY, preload("res://assets/sprites/enemy/quiller/quiller.svg"))
-	var frames := SpriteFrames.new()
-	frames.remove_animation(&"default")
-	frames.add_animation(&"idle")
-	frames.set_animation_speed(&"idle", 1.5)
-	for i in IDLE_FRAMES:
-		frames.add_frame(&"idle", _cell(sheet, i))
-	frames.add_animation(&"aim")
-	frames.add_frame(&"aim", _cell(sheet, AIM_FRAME))
-	return frames
-
-
-func _cell(sheet: Texture2D, index: int) -> AtlasTexture:
-	var cell := AtlasTexture.new()
-	cell.atlas = sheet
-	cell.region = Rect2(Vector2(FRAME_SIZE.x * index, 0), Vector2(FRAME_SIZE))
-	return cell

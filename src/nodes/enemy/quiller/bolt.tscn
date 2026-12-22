@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/quiller/bolt.svg" id="2_art"]
 [ext_resource type="AudioStream" uid="uid://dcf6l27v1iou1" path="res://assets/effects_sounds/laserShoot.wav" id="3_snd"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="4_replay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/quiller/bolt_tip.svg" id="5_tip"]
 
 [sub_resource type="CircleShape2D" id="tip"]
 radius = 2.0
@@ -16,11 +17,15 @@ collision_layer = 128
 collision_mask = 3
 script = ExtResource("1_bolt")
 gravity = 0.0
-color = Color(0.85, 0.8, 0.7, 1)
+color = Color(0.361, 0.949, 0.69, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_art")
 offset = Vector2(-8, 0)
+
+[node name="Tip" type="Sprite2D" parent="Sprite2D"]
+texture = ExtResource("5_tip")
+offset = Vector2(-1, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("tip")

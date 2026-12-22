@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oc30rrvwithu"
-path="res://.godot/imported/bolt.svg-bbe9af5a639c578f4315e2e5acc644be.ctex"
+uid="uid://dq060lv3apcbv"
+path="res://.godot/imported/bolt_tip.svg-416ff17ce1169a4feb7cdedaf8fb7401.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/kits/pale_chapel/bolt.svg"
-dest_files=["res://.godot/imported/bolt.svg-bbe9af5a639c578f4315e2e5acc644be.ctex"]
+source_file="res://assets/sprites/enemy/quiller/bolt_tip.svg"
+dest_files=["res://.godot/imported/bolt_tip.svg-416ff17ce1169a4feb7cdedaf8fb7401.ctex"]
 
 [params]
 
