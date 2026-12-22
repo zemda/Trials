@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/post.svg" id="2_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/post_cap.svg" id="3_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/post_foot.svg" id="4_f"]
+
+[node name="OssuaryPost" type="Node2D"]
+script = ExtResource("1_s")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_b")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 80)
+
+[node name="Cap" type="Sprite2D" parent="."]
+texture = ExtResource("3_c")
+centered = false
+offset = Vector2(-13, 0)
+
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("4_f")
+centered = false
+offset = Vector2(-17, -13)

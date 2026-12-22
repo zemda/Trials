@@ -2,58 +2,120 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/palette.svg" id="2_pal"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/wall_rock.svg" id="3_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/wall.svg" id="3_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/wall_erosion.svg" id="4_erosion"]
+[ext_resource type="Resource" path="res://levels/depth/themes/ossuary_light.tres" id="5_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/ossuary_vista.tscn" id="6_vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/face_stones.svg" id="7_stones"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface_rule"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_pillar.tscn" id="ossuary_pillar"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_urn.tscn" id="ossuary_urn"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_candelabra.tscn" id="ossuary_candelabra"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_stubs.tscn" id="ossuary_stubs"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_heap.tscn" id="ossuary_heap"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_post.tscn" id="ossuary_post"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_coffin.tscn" id="ossuary_coffin"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_spine.tscn" id="ossuary_spine"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_hand.tscn" id="ossuary_hand"]
 
 [sub_resource type="Resource" id="Pillars"]
 script = ExtResource("support_rule")
 scene = ExtResource("ossuary_pillar")
-chance = 1.0
-salt = 0
+centred = true
+outdoors = false
+
+[sub_resource type="Resource" id="Posts"]
+script = ExtResource("support_rule")
+scene = ExtResource("ossuary_post")
+min_length = 1
+max_length = 1
+max_drop = 40
+centred = true
 outdoors = false
 
 [sub_resource type="Resource" id="Urns"]
 script = ExtResource("surface_rule")
 scene = ExtResource("ossuary_urn")
-chance = 0.14
+chance = 0.06
 salt = 4
 side = 1
 outdoors = false
 clearance = 3
+keep_clear = 26.0
 
-[sub_resource type="Resource" id="Candelabra"]
+[sub_resource type="Resource" id="Stubs"]
 script = ExtResource("surface_rule")
-scene = ExtResource("ossuary_candelabra")
-chance = 0.04
+scene = ExtResource("ossuary_stubs")
+chance = 0.08
 salt = 5
 side = 1
 outdoors = false
-clearance = 5
+clearance = 2
+half_span = 1
+keep_clear = 30.0
+
+[sub_resource type="Resource" id="Heaps"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_heap")
+chance = 0.1
+salt = 7
+side = 1
+outdoors = false
+clearance = 3
+half_span = 2
+keep_clear = 40.0
 
 [sub_resource type="Resource" id="Coffins"]
 script = ExtResource("surface_rule")
 scene = ExtResource("ossuary_coffin")
-chance = 0.08
+chance = 0.05
 salt = 6
 side = 1
 outdoors = false
 clearance = 5
 half_span = 1
+keep_clear = 30.0
+
+[sub_resource type="Resource" id="Spines"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_spine")
+chance = 0.045
+salt = 13
+outdoors = false
+clearance = 9
+keep_clear = 40.0
+
+[sub_resource type="Resource" id="Hands"]
+script = ExtResource("surface_rule")
+scene = ExtResource("ossuary_hand")
+chance = 0.03
+salt = 12
+outdoors = false
+clearance = 3
+keep_clear = 32.0
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("5_light")
+
+[node name="Vista" parent="." instance=ExtResource("6_vista")]
 
 [node name="BackWall" parent="." index="0"]
-wall_texture = ExtResource("3_rock")
+wall_texture = ExtResource("3_wall")
+erosion = ExtResource("4_erosion")
+reach = 32
+ragged = 0.2
+brightness = 0.55
+rim_color = Color(0.5, 0.47, 0.38, 1)
+calm = 0.6
 fog_color = Color(0.03, 0.028, 0.026, 1)
 
 [node name="Thickness" parent="." index="1"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("7_stones")
 
 [node name="Structure" parent="." index="3"]
-modulate = Color(0.95, 0.95, 1, 1)
-rules = Array[Resource]([SubResource("Pillars"), SubResource("Urns"), SubResource("Candelabra"), SubResource("Coffins")])
+modulate = Color(1, 1, 1, 1)
+rules = Array[Resource]([SubResource("Pillars"), SubResource("Posts"), SubResource("Urns"), SubResource("Stubs"), SubResource("Heaps"), SubResource("Coffins"), SubResource("Spines"), SubResource("Hands")])
+
+[node name="Drips" parent="." index="4"]
+rules = Array[Resource]([])

@@ -3,6 +3,7 @@
 name: Level 13
 origin: 0,-18
 abilities: dash, glide, slam
+depth: res://levels/level13/level13_depth.tscn
 background.map_theme: res://levels/background/themes/ossuary.tres
 
 map:

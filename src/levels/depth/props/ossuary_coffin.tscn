@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/coffin.svg" id="1_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/coffin.svg" id="1_t"]
 
 [node name="OssuaryCoffin" type="Node2D"]
 

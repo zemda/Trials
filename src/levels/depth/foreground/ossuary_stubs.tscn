@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/front/stubs.svg" id="2_t"]
+
+[node name="OssuaryStubs" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-134, -89, 268, 89)
+parts = Array[Rect2]([Rect2(-134, -50, 54, 50), Rect2(-80, -69, 53, 69), Rect2(-27, -89, 54, 89), Rect2(27, -71, 53, 71), Rect2(80, -53, 54, 53)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-134, -89)

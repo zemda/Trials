@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/front/arch.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="3_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/front/web.svg" id="web"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/front/web_b.svg" id="web_b"]
+
+[node name="OssuaryArch" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-156, 0, 312, 198)
+parts = Array[Rect2]([Rect2(-156, 0, 52, 113), Rect2(-104, 0, 52, 115), Rect2(-52, 0, 52, 110), Rect2(0, 0, 52, 107), Rect2(52, 0, 52, 123), Rect2(104, 0, 52, 125), Rect2(-115, 74, 78, 124), Rect2(-16, 62, 60, 92), Rect2(62, 84, 60, 92)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-156, -32)
+
+[node name="Web1" type="Node2D" parent="." groups=["depth_full"]]
+show_behind_parent = true
+position = Vector2(-76, 74)
+script = ExtResource("3_c")
+texture = ExtResource("web")
+links = 5
+fold_shade = 0.35
+sway = 0.14
+push_radius = 96.0
+
+[node name="Web2" type="Node2D" parent="." groups=["depth_full"]]
+show_behind_parent = true
+position = Vector2(14, 62)
+script = ExtResource("3_c")
+texture = ExtResource("web_b")
+links = 5
+fold_shade = 0.35
+sway = 0.14
+push_radius = 96.0
+
+[node name="Web3" type="Node2D" parent="." groups=["depth_full"]]
+show_behind_parent = true
+position = Vector2(92, 84)
+script = ExtResource("3_c")
+texture = ExtResource("web_b")
+links = 5
+fold_shade = 0.35
+sway = 0.14
+push_radius = 96.0

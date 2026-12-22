@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/ossuary.tscn" id="1_theme"]
+[ext_resource type="Script" path="res://levels/depth/back_wall/wall_window.gd" id="2_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/hall.svg" id="3_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/pit.svg" id="4_pit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/rotunda.svg" id="5_rotunda"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_rat.tscn" id="6_rat"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/ossuary_foreground.tscn" id="7_front"]
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Hall" type="Sprite2D" parent="."]
+position = Vector2(2464, 358)
+texture = ExtResource("3_hall")
+script = ExtResource("2_window")
+
+[node name="Pit" type="Sprite2D" parent="."]
+position = Vector2(3936, 482)
+texture = ExtResource("4_pit")
+script = ExtResource("2_window")
+
+[node name="Rotunda" type="Sprite2D" parent="."]
+position = Vector2(7632, 664)
+texture = ExtResource("5_rotunda")
+script = ExtResource("2_window")
+
+[node name="Rats" type="Node2D" parent="." groups=["depth_full"]]
+z_index = -1
+
+[node name="Rat" parent="Rats" instance=ExtResource("6_rat")]
+position = Vector2(660, 480)
+
+[node name="Rat2" parent="Rats" instance=ExtResource("6_rat")]
+position = Vector2(7452, 992)
+
+[node name="Rat3" parent="Rats" instance=ExtResource("6_rat")]
+position = Vector2(9704, -64)
+
+[node name="ForegroundSet" parent="." instance=ExtResource("7_front")]

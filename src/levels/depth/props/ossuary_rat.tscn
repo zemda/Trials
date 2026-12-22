@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/rat.svg" id="rat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/rat_skull.svg" id="skull"]
+
+[sub_resource type="Animation" id="Sit"]
+resource_name = "sit"
+length = 3.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rat:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rat:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.5, 1.7, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rat:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skull:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Run"]
+resource_name = "run"
+length = 1.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rat:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2, 0), Vector2(70, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rat:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.48, 0.54, 0.6, 0.66),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rat:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skull:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.56, 0.66, 0.8, 0.95, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.09, -0.05, 0.025, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="Clips"]
+_data = {
+&"run": SubResource("Run"),
+&"sit": SubResource("Sit")
+}
+
+[node name="OssuaryRat" type="Node2D"]
+
+[node name="Rat" type="Sprite2D" parent="."]
+texture = ExtResource("rat")
+centered = false
+offset = Vector2(-17, -13)
+hframes = 4
+
+[node name="Skull" type="Sprite2D" parent="."]
+position = Vector2(76, 0)
+texture = ExtResource("skull")
+centered = false
+offset = Vector2(-17, -39)
+
+[node name="Flee" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Clips")
+}
+autoplay = &"sit"
+
+[node name="Near" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(200, -20)
+rect = Rect2(-20, -20, 40, 40)
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(36, -16)
+rect = Rect2(-50, -24, 110, 48)
+enable_node_path = NodePath("../Flee")
+
+[connection signal="screen_entered" from="Near" to="Flee" method="play" binds= [&"run"]]
+[connection signal="screen_exited" from="Seen" to="Flee" method="play" binds= [&"sit"]]

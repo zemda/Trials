@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/support.gd" id="1_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/pillar_body.svg" id="2_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/pillar_cap.svg" id="3_c"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/pillar_foot.svg" id="4_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/column.svg" id="2_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/column_cap.svg" id="3_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/props/column_foot.svg" id="4_f"]
 
 [node name="OssuaryPillar" type="Node2D"]
 script = ExtResource("1_s")
@@ -12,16 +12,16 @@ script = ExtResource("1_s")
 texture_repeat = 2
 texture = ExtResource("2_b")
 centered = false
-offset = Vector2(-6, 0)
+offset = Vector2(-11, 0)
 region_enabled = true
-region_rect = Rect2(0, 0, 12, 48)
+region_rect = Rect2(0, 0, 22, 96)
 
 [node name="Cap" type="Sprite2D" parent="."]
 texture = ExtResource("3_c")
 centered = false
-offset = Vector2(-9, 0)
+offset = Vector2(-19, 0)
 
 [node name="Foot" type="Sprite2D" parent="."]
 texture = ExtResource("4_f")
 centered = false
-offset = Vector2(-8, -4)
+offset = Vector2(-17, -10)

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/hanger.gd" id="1_h"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/spine.svg" id="2_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/spine_hand.svg" id="3_t"]
+
+[node name="OssuaryHand" type="Node2D"]
+script = ExtResource("1_h")
+segment = ExtResource("2_s")
+tip = ExtResource("3_t")
+min_segments = 2
+max_segments = 4
+sway = 0.07
+push_radius = 16.0
