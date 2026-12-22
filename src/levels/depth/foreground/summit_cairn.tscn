@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/front_cairn.svg" id="2_t"]
+
+[node name="SummitCairn" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-102, -176, 204, 176)
+parts = Array[Rect2]([Rect2(-102, -35, 34, 35), Rect2(-68, -128, 34, 128), Rect2(-34, -176, 34, 176), Rect2(0, -170, 34, 170), Rect2(34, -77, 34, 77), Rect2(68, -11, 34, 11)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-102, -176)

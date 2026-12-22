@@ -2,11 +2,78 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_summit.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/face_slate.svg" id="2_face"]
+[ext_resource type="Resource" path="res://levels/depth/themes/summit_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/summit_vista.tscn" id="4_vista"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="5_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="6_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/summit_tuft.tscn" id="7_tuft"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/summit_drift_a.tscn" id="8_drift"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/summit_drift_b.tscn" id="9_drift"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/summit_stones_a.tscn" id="10_stones"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/summit_stones_b.tscn" id="11_stones"]
+
+[sub_resource type="Resource" id="Stones"]
+script = ExtResource("6_surface")
+side = 1
+scene = ExtResource("10_stones")
+chance = 0.035
+salt = 21
+keep_clear = 30.0
+caves = false
+
+[sub_resource type="Resource" id="LowStones"]
+script = ExtResource("6_surface")
+side = 1
+scene = ExtResource("11_stones")
+chance = 0.05
+salt = 22
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="Drifts"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 2
+scene = ExtResource("8_drift")
+chance = 0.14
+salt = 23
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="LowDrifts"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 1
+scene = ExtResource("9_drift")
+chance = 0.45
+salt = 24
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="Tufts"]
+script = ExtResource("6_surface")
+side = 1
+scene = ExtResource("7_tuft")
+chance = 0.3
+salt = 25
+keep_clear = 14.0
+caves = false
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("2_face")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(0.9, 1, 1.15, 1)
+rules = Array[Resource]([])
+
+[node name="Growth" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("5_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("Stones"), SubResource("LowStones"), SubResource("Drifts"), SubResource("LowDrifts"), SubResource("Tufts")])

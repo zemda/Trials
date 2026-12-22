@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/front_drums.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/front_drum.svg" id="3_d"]
+
+[sub_resource type="Animation" id="Turn"]
+resource_name = "turn"
+length = 2.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.175, 0.35, 0.525, 0.7, 0.875, 1.05, 1.225, 1.4, 1.575, 1.75, 1.925, 2.1, 2.275, 2.45, 2.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="Turning"]
+_data = {
+&"turn": SubResource("Turn")
+}
+
+[sub_resource type="Animation" id="Pushed"]
+resource_name = "pushed"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Drum1/Turn:speed_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 01, 0.14, 6),
+"transitions": PackedFloat32Array(1, 1, 0.3, 1),
+"update": 0,
+"values": [1.0, 1.0, 9.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Drum2/Turn:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.28, 6),
+"transitions": PackedFloat32Array(1, 1, 0.3, 1),
+"update": 0,
+"values": [0.8, 0.8, 10.5, 0.8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Drum3/Turn:speed_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.281, 0.42, 6),
+"transitions": PackedFloat32Array(1, 1, 0.3, 1),
+"update": 0,
+"values": [1.1, 1.1, 9.5, 1.1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Drum4/Turn:speed_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.421, 0.56, 6),
+"transitions": PackedFloat32Array(1, 1, 0.3, 1),
+"update": 0,
+"values": [0.9, 0.9, 11.0, 0.9]
+}
+
+[sub_resource type="AnimationLibrary" id="Pushing"]
+_data = {
+&"pushed": SubResource("Pushed")
+}
+
+[node name="SummitDrums" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-120, -122, 240, 122)
+parts = Array[Rect2]([Rect2(-120, -107, 40, 107), Rect2(-80, -122, 40, 122), Rect2(-40, -122, 40, 122), Rect2(0, -121, 40, 121), Rect2(40, -116, 40, 116), Rect2(80, -106, 40, 106)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-120, -122)
+
+[node name="Drum1" type="Sprite2D" parent="."]
+position = Vector2(-79, -47)
+texture = ExtResource("3_d")
+vframes = 16
+frame = 0
+
+[node name="Turn" type="AnimationPlayer" parent="Drum1"]
+libraries = {
+&"": SubResource("Turning")
+}
+autoplay = &"turn"
+speed_scale = 1.0
+
+[node name="Drum2" type="Sprite2D" parent="."]
+position = Vector2(-31, -47)
+texture = ExtResource("3_d")
+vframes = 16
+frame = 5
+
+[node name="Turn" type="AnimationPlayer" parent="Drum2"]
+libraries = {
+&"": SubResource("Turning")
+}
+autoplay = &"turn"
+speed_scale = 0.8
+
+[node name="Drum3" type="Sprite2D" parent="."]
+position = Vector2(31, -47)
+texture = ExtResource("3_d")
+vframes = 16
+frame = 10
+
+[node name="Turn" type="AnimationPlayer" parent="Drum3"]
+libraries = {
+&"": SubResource("Turning")
+}
+autoplay = &"turn"
+speed_scale = 1.1
+
+[node name="Drum4" type="Sprite2D" parent="."]
+position = Vector2(79, -47)
+texture = ExtResource("3_d")
+vframes = 16
+frame = 15
+
+[node name="Turn" type="AnimationPlayer" parent="Drum4"]
+libraries = {
+&"": SubResource("Turning")
+}
+autoplay = &"turn"
+speed_scale = 0.9
+
+[node name="Passing" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-100, -76, 200, 58)
+
+[node name="Push" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Pushing")
+}
+
+[connection signal="screen_entered" from="Passing" to="Push" method="play" binds= [&"pushed"]]

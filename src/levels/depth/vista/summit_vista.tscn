@@ -1,0 +1,1949 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/river.svg" id="3_river"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/peaks.svg" id="4_peaks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/plume.svg" id="5_plume"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/slide.svg" id="6_slide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/bank_far.svg" id="7_bank_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/ridge.svg" id="8_ridge"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="9_vista_tile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/bank_a.svg" id="10_bank_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/bank_b.svg" id="11_bank_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/way.svg" id="12_way"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/flags.svg" id="13_flags"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="14_vista_motes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/rocks.svg" id="15_rocks"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="16_strand"]
+
+[sub_resource type="Gradient" id="Billows"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Plume"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="Powder"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Animation" id="Animation_drift"]
+resource_name = "drift"
+length = 300.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 300.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1240, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_drift"]
+_data = {
+&"drift": SubResource("Animation_drift")
+}
+
+[sub_resource type="Animation" id="Animation_valley"]
+resource_name = "valley"
+length = 230.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 230.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1536, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_valley"]
+_data = {
+&"valley": SubResource("Animation_valley")
+}
+
+[sub_resource type="Animation" id="Animation_slides"]
+resource_name = "slides"
+length = 50.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlideWest:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(5.0, 8.6, 11.8, 14.6, 17.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(190, 58), Vector2(186, 96), Vector2(181, 146), Vector2(176, 188), Vector2(168, 218)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlideWest:emission_rect_extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(5.0, 8.6, 11.8, 14.6, 17.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 1), Vector2(7, 3), Vector2(11, 5), Vector2(15, 6), Vector2(22, 4)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SlideWest:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 5.0, 18.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SlideMiddle:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(21.0, 24.6, 27.8, 30.6, 33.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(715, 48), Vector2(702, 88), Vector2(691, 130), Vector2(682, 168), Vector2(672, 218)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SlideMiddle:emission_rect_extents")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(21.0, 24.6, 27.8, 30.6, 33.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 1), Vector2(7, 3), Vector2(11, 5), Vector2(15, 6), Vector2(22, 4)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SlideMiddle:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 21.0, 34.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SlideEast:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(37.0, 40.6, 43.8, 46.6, 49.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1309, 46), Vector2(1303, 88), Vector2(1297, 130), Vector2(1292, 172), Vector2(1286, 214)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SlideEast:emission_rect_extents")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(37.0, 40.6, 43.8, 46.6, 49.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 1), Vector2(7, 3), Vector2(11, 5), Vector2(15, 6), Vector2(22, 4)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SlideEast:emitting")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 37.0, 50.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_slides"]
+_data = {
+&"slides": SubResource("Animation_slides")
+}
+
+[sub_resource type="Animation" id="Animation_flutter2"]
+resource_name = "flutter2"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Part1:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Part2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flutter2"]
+_data = {
+&"flutter2": SubResource("Animation_flutter2")
+}
+
+[sub_resource type="Animation" id="Animation_flutter3"]
+resource_name = "flutter3"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Part1:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Part2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Part3:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flutter3"]
+_data = {
+&"flutter3": SubResource("Animation_flutter3")
+}
+
+[sub_resource type="Animation" id="Animation_flutter4"]
+resource_name = "flutter4"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Part1:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Part2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Part3:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Part4:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flutter4"]
+_data = {
+&"flutter4": SubResource("Animation_flutter4")
+}
+
+[node name="SummitVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+calm = 0.7
+
+[node name="Stars" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("3_river")
+art_offset = Vector2(-420, -240)
+stacked = false
+distant = true
+near_scale = 0.015
+far_scale = 0.015
+
+[node name="Peaks" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("4_peaks")
+art_offset = Vector2(-360, -110)
+stacked = false
+distant = true
+near_scale = 0.14
+far_scale = 0.14
+
+[node name="PlumeWest" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Plume")
+position = Vector2(196, -10)
+amount = 34
+texture = ExtResource("5_plume")
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.45
+emission_shape = 3
+emission_rect_extents = Vector2(4, 3)
+direction = Vector2(-1, 0.14)
+spread = 7.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="PlumeMiddle" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Plume")
+position = Vector2(741, -6)
+amount = 36
+texture = ExtResource("5_plume")
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.45
+emission_shape = 3
+emission_rect_extents = Vector2(4, 3)
+direction = Vector2(-1, 0.14)
+spread = 7.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 6.6
+initial_velocity_max = 13.2
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="PlumeEast" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Plume")
+position = Vector2(1376, -12)
+amount = 34
+texture = ExtResource("5_plume")
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.45
+emission_shape = 3
+emission_rect_extents = Vector2(4, 3)
+direction = Vector2(-1, 0.14)
+spread = 7.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 6.3
+initial_velocity_max = 12.6
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="PlumeLast" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Plume")
+position = Vector2(1600, 80)
+amount = 24
+texture = ExtResource("5_plume")
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.45
+emission_shape = 3
+emission_rect_extents = Vector2(4, 3)
+direction = Vector2(-1, 0.14)
+spread = 7.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 4.8
+initial_velocity_max = 9.6
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="SlideWest" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Powder")
+position = Vector2(190, 58)
+emitting = false
+amount = 54
+texture = ExtResource("6_slide")
+lifetime = 6.0
+lifetime_randomness = 0.4
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 0.6
+initial_velocity_max = 2.6
+color_initial_ramp = SubResource("Billows")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="SlideMiddle" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Powder")
+position = Vector2(715, 48)
+emitting = false
+amount = 54
+texture = ExtResource("6_slide")
+lifetime = 6.0
+lifetime_randomness = 0.4
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 0.6
+initial_velocity_max = 2.6
+color_initial_ramp = SubResource("Billows")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="SlideEast" type="CPUParticles2D" parent="Peaks" groups=["depth_full"]]
+material = SubResource("Powder")
+position = Vector2(1309, 46)
+emitting = false
+amount = 54
+texture = ExtResource("6_slide")
+lifetime = 6.0
+lifetime_randomness = 0.4
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(-0.5, 0.35)
+initial_velocity_min = 0.6
+initial_velocity_max = 2.6
+color_initial_ramp = SubResource("Billows")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Slides" type="AnimationPlayer" parent="Peaks" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_slides")
+}
+autoplay = &"slides"
+
+[node name="Drift" type="Node2D" parent="Peaks" groups=["depth_full"]]
+
+[node name="Bank1" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(-300, 196)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank2" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(120, 214)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank3" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(470, 190)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank4" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(840, 206)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank5" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(940, 196)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank6" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(1360, 214)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank7" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(1710, 190)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank8" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(2080, 206)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Bank9" type="Sprite2D" parent="Peaks/Drift" groups=["depth_full"]]
+position = Vector2(2180, 196)
+texture = ExtResource("7_bank_far")
+centered = false
+
+[node name="Wind" type="AnimationPlayer" parent="Peaks/Drift" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_drift")
+}
+autoplay = &"drift"
+
+[node name="Ridge" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("8_ridge")
+art_offset = Vector2(0, 460)
+stacked = false
+distant = true
+near_scale = 0.44
+far_scale = 0.44
+
+[node name="Tile" type="Node2D" parent="Ridge" groups=["depth_full"]]
+script = ExtResource("9_vista_tile")
+tile = Vector2(1536, 1000000)
+
+[node name="Valley" type="Node2D" parent="Ridge/Tile"]
+position = Vector2(0, 0)
+
+[node name="Drift" type="Node2D" parent="Ridge/Tile/Valley"]
+
+[node name="Bank1" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(-1596, 668)
+texture = ExtResource("10_bank_a")
+centered = false
+
+[node name="Bank2" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(-836, 690)
+texture = ExtResource("11_bank_b")
+centered = false
+
+[node name="Bank3" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(-406, 660)
+texture = ExtResource("11_bank_b")
+centered = false
+
+[node name="Bank4" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(-60, 668)
+texture = ExtResource("10_bank_a")
+centered = false
+
+[node name="Bank5" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(700, 690)
+texture = ExtResource("11_bank_b")
+centered = false
+
+[node name="Bank6" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(1130, 660)
+texture = ExtResource("11_bank_b")
+centered = false
+
+[node name="Bank7" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(1476, 668)
+texture = ExtResource("10_bank_a")
+centered = false
+
+[node name="Bank8" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(2236, 690)
+texture = ExtResource("11_bank_b")
+centered = false
+
+[node name="Bank9" type="Sprite2D" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+position = Vector2(2666, 660)
+texture = ExtResource("11_bank_b")
+centered = false
+
+[node name="Wind" type="AnimationPlayer" parent="Ridge/Tile/Valley/Drift" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_valley")
+}
+autoplay = &"valley"
+
+[node name="Way" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Way1" type="Sprite2D" parent="Way"]
+position = Vector2(-180, 1029)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 341, 192, 271)
+
+[node name="Way2" type="Sprite2D" parent="Way"]
+position = Vector2(12, 972)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(662, 1597, 81, 328)
+
+[node name="Way3" type="Sprite2D" parent="Way"]
+position = Vector2(93, 995)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(861, 1282, 114, 305)
+
+[node name="Way4" type="Sprite2D" parent="Way"]
+position = Vector2(207, 944)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(611, 665, 111, 356)
+
+[node name="Way5" type="Sprite2D" parent="Way"]
+position = Vector2(318, 1010)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(268, 1292, 47, 279)
+
+[node name="Way6" type="Sprite2D" parent="Way"]
+position = Vector2(365, 937)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1597, 90, 339)
+
+[node name="Way7" type="Sprite2D" parent="Way"]
+position = Vector2(455, 884)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(222, 1597, 94, 370)
+
+[node name="Way8" type="Sprite2D" parent="Way"]
+position = Vector2(549, 902)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(967, 1597, 82, 309)
+
+[node name="Way9" type="Sprite2D" parent="Way"]
+position = Vector2(631, 854)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(722, 996, 139, 336)
+
+[node name="Way10" type="Sprite2D" parent="Way"]
+position = Vector2(770, 832)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(315, 1111, 41, 338)
+
+[node name="Way11" type="Sprite2D" parent="Way"]
+position = Vector2(1416, 750)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(591, 1440, 6, 3)
+
+[node name="Way12" type="Sprite2D" parent="Way"]
+position = Vector2(1539, 713)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(159, 1926, 30, 40)
+
+[node name="Way13" type="Sprite2D" parent="Way"]
+position = Vector2(848, 753)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(90, 1926, 69, 41)
+
+[node name="Way14" type="Sprite2D" parent="Way"]
+position = Vector2(811, 794)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(750, 631, 150, 365)
+
+[node name="Way15" type="Sprite2D" parent="Way"]
+position = Vector2(961, 817)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(1052, 579, 76, 298)
+
+[node name="Way16" type="Sprite2D" parent="Way"]
+position = Vector2(1037, 782)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(807, 0, 279, 322)
+
+[node name="Way17" type="Sprite2D" parent="Way"]
+position = Vector2(1316, 782)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(519, 1111, 72, 333)
+
+[node name="Way18" type="Sprite2D" parent="Way"]
+position = Vector2(1388, 753)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(900, 933, 188, 349)
+
+[node name="Way19" type="Sprite2D" parent="Way"]
+position = Vector2(1576, 778)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(784, 1624, 40, 338)
+
+[node name="Way20" type="Sprite2D" parent="Way"]
+position = Vector2(1616, 819)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(975, 1282, 127, 315)
+
+[node name="Way21" type="Sprite2D" parent="Way"]
+position = Vector2(1743, 877)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(1052, 322, 69, 257)
+
+[node name="Way22" type="Sprite2D" parent="Way"]
+position = Vector2(1812, 893)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1315, 97, 264)
+
+[node name="Way23" type="Sprite2D" parent="Way"]
+position = Vector2(1909, 893)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(191, 699, 115, 239)
+
+[node name="Way24" type="Sprite2D" parent="Way"]
+position = Vector2(2024, 874)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(97, 1315, 75, 272)
+
+[node name="Way25" type="Sprite2D" parent="Way"]
+position = Vector2(2099, 776)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(77, 963, 102, 352)
+
+[node name="Way26" type="Sprite2D" parent="Way"]
+position = Vector2(2201, 738)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(592, 1597, 70, 364)
+
+[node name="Way27" type="Sprite2D" parent="Way"]
+position = Vector2(2271, 675)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(356, 1111, 78, 426)
+
+[node name="Way28" type="Sprite2D" parent="Way"]
+position = Vector2(2349, 727)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(191, 938, 124, 354)
+
+[node name="Way29" type="Sprite2D" parent="Way"]
+position = Vector2(2473, 718)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(489, 665, 122, 326)
+
+[node name="Way30" type="Sprite2D" parent="Way"]
+position = Vector2(2595, 669)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(126, 612, 65, 351)
+
+[node name="Way31" type="Sprite2D" parent="Way"]
+position = Vector2(2660, 705)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(807, 322, 245, 309)
+
+[node name="Way32" type="Sprite2D" parent="Way"]
+position = Vector2(2905, 669)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(90, 1597, 132, 329)
+
+[node name="Way33" type="Sprite2D" parent="Way"]
+position = Vector2(3037, 598)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(459, 1111, 60, 395)
+
+[node name="Way34" type="Sprite2D" parent="Way"]
+position = Vector2(3097, 621)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(852, 1597, 74, 374)
+
+[node name="Way35" type="Sprite2D" parent="Way"]
+position = Vector2(3171, 650)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(459, 1597, 133, 329)
+
+[node name="Way36" type="Sprite2D" parent="Way"]
+position = Vector2(3304, 619)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(926, 1587, 41, 360)
+
+[node name="Way37" type="Sprite2D" parent="Way"]
+position = Vector2(3345, 643)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(592, 1111, 102, 329)
+
+[node name="Way38" type="Sprite2D" parent="Way"]
+position = Vector2(3447, 637)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(743, 1597, 41, 358)
+
+[node name="Way39" type="Sprite2D" parent="Way"]
+position = Vector2(3488, 609)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(1088, 877, 40, 399)
+
+[node name="Way40" type="Sprite2D" parent="Way"]
+position = Vector2(3528, 662)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 341, 297, 358)
+
+[node name="Way41" type="Sprite2D" parent="Way"]
+position = Vector2(3825, 634)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(316, 1597, 50, 370)
+
+[node name="Way42" type="Sprite2D" parent="Way"]
+position = Vector2(3875, 676)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 612, 126, 324)
+
+[node name="Way43" type="Sprite2D" parent="Way"]
+position = Vector2(4159, 603)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(315, 1537, 95, 46)
+
+[node name="Way44" type="Sprite2D" parent="Way"]
+position = Vector2(4001, 671)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(315, 699, 131, 313)
+
+[node name="Way45" type="Sprite2D" parent="Way"]
+position = Vector2(4132, 649)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 936, 77, 333)
+
+[node name="Way46" type="Sprite2D" parent="Way"]
+position = Vector2(4209, 649)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(900, 631, 108, 302)
+
+[node name="Way47" type="Sprite2D" parent="Way"]
+position = Vector2(4317, 589)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(489, 341, 261, 324)
+
+[node name="Way48" type="Sprite2D" parent="Way"]
+position = Vector2(4578, 508)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(366, 1587, 93, 379)
+
+[node name="Way49" type="Sprite2D" parent="Way"]
+position = Vector2(4671, 571)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(179, 1292, 89, 297)
+
+[node name="Way50" type="Sprite2D" parent="Way"]
+position = Vector2(4760, 515)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(1049, 1597, 61, 343)
+
+[node name="Way51" type="Sprite2D" parent="Way"]
+position = Vector2(4821, 540)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(784, 1332, 68, 292)
+
+[node name="Way52" type="Sprite2D" parent="Way"]
+position = Vector2(4889, 508)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(1086, 0, 41, 294)
+
+[node name="Way53" type="Sprite2D" parent="Way"]
+position = Vector2(5181, 238)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1269, 63, 46)
+
+[node name="Way54" type="Sprite2D" parent="Way"]
+position = Vector2(5111, 284)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(434, 1506, 203, 75)
+
+[node name="Way55" type="Sprite2D" parent="Way"]
+position = Vector2(5080, 359)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(316, 1021, 381, 90)
+
+[node name="Way56" type="Sprite2D" parent="Way"]
+position = Vector2(5461, 388)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(519, 1444, 209, 61)
+
+[node name="Way57" type="Sprite2D" parent="Way"]
+position = Vector2(4930, 449)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 807, 341)
+
+[node name="Way58" type="Sprite2D" parent="Way"]
+position = Vector2(5737, 521)
+texture = ExtResource("12_way")
+centered = false
+region_enabled = true
+region_rect = Rect2(446, 699, 43, 286)
+
+[node name="FlagsGate" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(305, 955)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsGate"]
+position = Vector2(8, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(42, 426, 42, 198)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsGate"]
+position = Vector2(50, 24)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(341, 510, 58, 114)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsGate" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter2")
+}
+autoplay = &"flutter2"
+speed_scale = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsGate"]
+rect = Rect2(0, 0, 112, 56)
+
+[node name="FlagsRow" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(1216, 777)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsRow"]
+position = Vector2(8, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 426, 42, 204)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsRow"]
+position = Vector2(50, 25)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(399, 510, 71, 114)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsRow" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter2")
+}
+autoplay = &"flutter2"
+speed_scale = 0.9
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsRow"]
+rect = Rect2(0, 0, 124, 59)
+
+[node name="FlagsGap" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(1780, 871)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsGap"]
+position = Vector2(10, 7)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(424, 0, 41, 168)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsGap"]
+position = Vector2(51, 24)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(301, 354, 170, 156)
+vframes = 6
+
+[node name="Part3" type="Sprite2D" parent="Way/FlagsGap"]
+position = Vector2(221, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(424, 168, 50, 162)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsGap" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter3")
+}
+autoplay = &"flutter3"
+speed_scale = 1.1
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsGap"]
+rect = Rect2(0, 0, 274, 56)
+
+[node name="FlagsLone" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(2750, 709)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsLone"]
+position = Vector2(8, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(301, 510, 40, 126)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsLone"]
+position = Vector2(48, 21)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(226, 528, 71, 102)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsLone" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter2")
+}
+autoplay = &"flutter2"
+speed_scale = 0.95
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsLone"]
+rect = Rect2(0, 0, 122, 50)
+
+[node name="FlagsHouseL" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(3206, 619)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsHouseL"]
+position = Vector2(7, 39)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(298, 0, 75, 174)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsHouseL"]
+position = Vector2(82, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(85, 360, 45, 252)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsHouseL" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter2")
+}
+autoplay = &"flutter2"
+speed_scale = 1.05
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsHouseL"]
+rect = Rect2(0, 0, 130, 88)
+
+[node name="FlagsHouseR" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(3322, 619)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsHouseR"]
+position = Vector2(8, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(131, 306, 51, 300)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsHouseR"]
+position = Vector2(59, 41)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(301, 174, 66, 180)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsHouseR" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter2")
+}
+autoplay = &"flutter2"
+speed_scale = 0.88
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsHouseR"]
+rect = Rect2(0, 0, 128, 90)
+
+[node name="FlagsTower" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(4366, 585)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsTower"]
+position = Vector2(7, 38)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(367, 234, 55, 108)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsTower"]
+position = Vector2(62, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(245, 0, 53, 246)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsTower" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter2")
+}
+autoplay = &"flutter2"
+speed_scale = 1.12
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsTower"]
+rect = Rect2(0, 0, 118, 73)
+
+[node name="FlagsShrineL" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(5028, 233)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsShrineL"]
+position = Vector2(5, 194)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(131, 0, 54, 306)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsShrineL"]
+position = Vector2(59, 136)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(85, 0, 46, 360)
+vframes = 6
+
+[node name="Part3" type="Sprite2D" parent="Way/FlagsShrineL"]
+position = Vector2(146, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(46, 0, 39, 420)
+vframes = 6
+
+[node name="Part4" type="Sprite2D" parent="Way/FlagsShrineL"]
+position = Vector2(105, 73)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 46, 426)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsShrineL" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter4")
+}
+autoplay = &"flutter4"
+speed_scale = 0.92
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsShrineL"]
+rect = Rect2(0, 0, 188, 280)
+
+[node name="FlagsShrineR" type="Node2D" parent="Way" groups=["depth_full"]]
+position = Vector2(5202, 233)
+
+[node name="Part1" type="Sprite2D" parent="Way/FlagsShrineR"]
+position = Vector2(6, 3)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(182, 306, 44, 288)
+vframes = 6
+
+[node name="Part2" type="Sprite2D" parent="Way/FlagsShrineR"]
+position = Vector2(41, 51)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(185, 0, 60, 288)
+vframes = 6
+
+[node name="Part3" type="Sprite2D" parent="Way/FlagsShrineR"]
+position = Vector2(85, 99)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(373, 0, 51, 234)
+vframes = 6
+
+[node name="Part4" type="Sprite2D" parent="Way/FlagsShrineR"]
+position = Vector2(136, 125)
+texture = ExtResource("13_flags")
+centered = false
+region_enabled = true
+region_rect = Rect2(226, 288, 75, 240)
+vframes = 6
+
+[node name="Flutter" type="AnimationPlayer" parent="Way/FlagsShrineR" groups=["depth_full"]]
+libraries = {
+&"": SubResource("AnimationLibrary_flutter4")
+}
+autoplay = &"flutter4"
+speed_scale = 1.04
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Way/FlagsShrineR"]
+rect = Rect2(0, 0, 214, 202)
+
+[node name="Motes" type="CPUParticles2D" parent="Way" groups=["depth_full"]]
+amount = 60
+lifetime = 11.0
+preprocess = 11.0
+emission_shape = 3
+emission_rect_extents = Vector2(470, 280)
+direction = Vector2(-1, 0.42)
+spread = 16.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+color = Color(1.5, 1.48, 1.62, 1)
+script = ExtResource("14_vista_motes")
+
+[node name="Rocks" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="RockStart1" type="Sprite2D" parent="Rocks"]
+position = Vector2(-12, 1505)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(910, 915, 234, 53)
+
+[node name="RockStart2" type="Sprite2D" parent="Rocks"]
+position = Vector2(-42, 1558)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1190, 341, 128)
+
+[node name="RockSteps1" type="Sprite2D" parent="Rocks"]
+position = Vector2(702, 1505)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1023, 374, 621, 78)
+
+[node name="RockSteps2" type="Sprite2D" parent="Rocks"]
+position = Vector2(661, 1583)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1023, 328, 687, 46)
+
+[node name="RockSteps3" type="Sprite2D" parent="Rocks"]
+position = Vector2(633, 1629)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 444, 761, 61)
+
+[node name="RockYard1" type="Sprite2D" parent="Rocks"]
+position = Vector2(1581, 1336)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 328, 1023, 116)
+
+[node name="RockYard2" type="Sprite2D" parent="Rocks"]
+position = Vector2(1534, 1452)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 257, 1113, 71)
+
+[node name="RockGap1" type="Sprite2D" parent="Rocks"]
+position = Vector2(2759, 1336)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1360, 952, 126, 68)
+
+[node name="RockGap2" type="Sprite2D" parent="Rocks"]
+position = Vector2(2744, 1404)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1552, 0, 206, 52)
+
+[node name="RockGap3" type="Sprite2D" parent="Rocks"]
+position = Vector2(2703, 1456)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(357, 1103, 269, 65)
+
+[node name="RockSaw1" type="Sprite2D" parent="Rocks"]
+position = Vector2(3072, 1111)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1486, 952, 77, 48)
+
+[node name="RockSaw2" type="Sprite2D" parent="Rocks"]
+position = Vector2(3044, 1159)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1568, 712, 181, 84)
+
+[node name="RockSaw3" type="Sprite2D" parent="Rocks"]
+position = Vector2(3019, 1243)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1141, 968, 219, 144)
+
+[node name="RockSaw4" type="Sprite2D" parent="Rocks"]
+position = Vector2(2999, 1387)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(912, 1195, 246, 117)
+
+[node name="RockPost1" type="Sprite2D" parent="Rocks"]
+position = Vector2(3200, 1336)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1623, 1020, 110, 74)
+
+[node name="RockPost2" type="Sprite2D" parent="Rocks"]
+position = Vector2(3154, 1410)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(910, 808, 232, 107)
+
+[node name="RockLong1" type="Sprite2D" parent="Rocks"]
+position = Vector2(3339, 1209)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1552, 117)
+
+[node name="RockLong2" type="Sprite2D" parent="Rocks"]
+position = Vector2(3322, 1326)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 117, 1590, 80)
+
+[node name="RockLong3" type="Sprite2D" parent="Rocks"]
+position = Vector2(3294, 1406)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 197, 1633, 60)
+
+[node name="RockAfter1" type="Sprite2D" parent="Rocks"]
+position = Vector2(4925, 1336)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1501, 1286, 104, 52)
+
+[node name="RockAfter2" type="Sprite2D" parent="Rocks"]
+position = Vector2(4835, 1388)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(580, 766, 289, 73)
+
+[node name="RockCrack1" type="Sprite2D" parent="Rocks"]
+position = Vector2(5078, 1209)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1425, 639, 273, 73)
+
+[node name="RockCrack2" type="Sprite2D" parent="Rocks"]
+position = Vector2(5039, 1282)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(880, 688, 366, 120)
+
+[node name="RockClimb1" type="Sprite2D" parent="Rocks"]
+position = Vector2(5644, 1209)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1182, 523, 569, 116)
+
+[node name="RockClimb2" type="Sprite2D" parent="Rocks"]
+position = Vector2(5575, 1325)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 505, 677, 85)
+
+[node name="RockOne1" type="Sprite2D" parent="Rocks"]
+position = Vector2(6201, 956)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1574, 871, 132, 85)
+
+[node name="RockOne2" type="Sprite2D" parent="Rocks"]
+position = Vector2(6150, 1041)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(357, 1047, 253, 56)
+
+[node name="RockOne3" type="Sprite2D" parent="Rocks"]
+position = Vector2(6117, 1097)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(268, 679, 312, 272)
+
+[node name="RockTwo1" type="Sprite2D" parent="Rocks"]
+position = Vector2(6397, 1083)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1590, 113, 136, 82)
+
+[node name="RockTwo2" type="Sprite2D" parent="Rocks"]
+position = Vector2(6358, 1165)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1364, 777, 193, 120)
+
+[node name="RockTwo3" type="Sprite2D" parent="Rocks"]
+position = Vector2(6336, 1285)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(708, 1120, 225, 75)
+
+[node name="RockThree1" type="Sprite2D" parent="Rocks"]
+position = Vector2(6567, 956)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1441, 712, 99, 62)
+
+[node name="RockThree2" type="Sprite2D" parent="Rocks"]
+position = Vector2(6509, 1018)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(695, 1296, 217, 42)
+
+[node name="RockThree3" type="Sprite2D" parent="Rocks"]
+position = Vector2(6469, 1060)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(626, 839, 284, 281)
+
+[node name="RockFour1" type="Sprite2D" parent="Rocks"]
+position = Vector2(6699, 1040)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1513, 1020, 110, 78)
+
+[node name="RockFour2" type="Sprite2D" parent="Rocks"]
+position = Vector2(6652, 1118)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1552, 52, 205, 61)
+
+[node name="RockHigh1" type="Sprite2D" parent="Rocks"]
+position = Vector2(6837, 731)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1363, 1179, 149, 87)
+
+[node name="RockHigh2" type="Sprite2D" parent="Rocks"]
+position = Vector2(6805, 818)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(933, 968, 208, 214)
+
+[node name="RockHigh3" type="Sprite2D" parent="Rocks"]
+position = Vector2(6764, 1032)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(357, 951, 261, 96)
+
+[node name="RockSpring1" type="Sprite2D" parent="Rocks"]
+position = Vector2(7031, 942)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(341, 1296, 354, 40)
+
+[node name="RockSpring2" type="Sprite2D" parent="Rocks"]
+position = Vector2(6995, 982)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 590, 428, 89)
+
+[node name="RockSpring3" type="Sprite2D" parent="Rocks"]
+position = Vector2(6941, 1071)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(677, 523, 505, 72)
+
+[node name="RockWind1" type="Sprite2D" parent="Rocks"]
+position = Vector2(7479, 731)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1671, 438, 65, 40)
+
+[node name="RockWind2" type="Sprite2D" parent="Rocks"]
+position = Vector2(7394, 771)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1246, 712, 195, 65)
+
+[node name="RockWind3" type="Sprite2D" parent="Rocks"]
+position = Vector2(7361, 836)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(580, 688, 300, 78)
+
+[node name="RockStep1" type="Sprite2D" parent="Rocks"]
+position = Vector2(7637, 815)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1644, 374, 96, 64)
+
+[node name="RockStep2" type="Sprite2D" parent="Rocks"]
+position = Vector2(7575, 879)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(708, 1195, 197, 65)
+
+[node name="RockLast1" type="Sprite2D" parent="Rocks"]
+position = Vector2(7778, 505)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1605, 1286, 95, 47)
+
+[node name="RockLast2" type="Sprite2D" parent="Rocks"]
+position = Vector2(7711, 552)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1144, 906, 207, 61)
+
+[node name="RockLast3" type="Sprite2D" parent="Rocks"]
+position = Vector2(7679, 613)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 679, 268, 299)
+
+[node name="RockLow1" type="Sprite2D" parent="Rocks"]
+position = Vector2(2612, 1477)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1633, 195, 127, 60)
+
+[node name="RockLow2" type="Sprite2D" parent="Rocks"]
+position = Vector2(2562, 1537)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1349, 1112, 225, 67)
+
+[node name="RockPit1" type="Sprite2D" parent="Rocks"]
+position = Vector2(2944, 1421)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1671, 1127, 74, 50)
+
+[node name="RockPit2" type="Sprite2D" parent="Rocks"]
+position = Vector2(2886, 1471)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1557, 796, 197, 75)
+
+[node name="RockLost1" type="Sprite2D" parent="Rocks"]
+position = Vector2(5381, 1449)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1158, 1277, 207, 58)
+
+[node name="RockLost2" type="Sprite2D" parent="Rocks"]
+position = Vector2(5322, 1507)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(428, 595, 337, 71)
+
+[node name="RockFloor1" type="Sprite2D" parent="Rocks"]
+position = Vector2(251, 1674)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1278, 452, 393, 68)
+
+[node name="RockFloor2" type="Sprite2D" parent="Rocks"]
+position = Vector2(203, 1742)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1113, 257, 513, 61)
+
+[node name="Pier1" type="Sprite2D" parent="Rocks"]
+position = Vector2(5199, 1026)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1740, 328, 15, 103)
+
+[node name="Pier2" type="Sprite2D" parent="Rocks"]
+position = Vector2(5231, 1026)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(910, 968, 15, 103)
+
+[node name="Pier3" type="Sprite2D" parent="Rocks"]
+position = Vector2(2069, 1181)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1733, 1066, 26, 61)
+
+[node name="Pier4" type="Sprite2D" parent="Rocks"]
+position = Vector2(2269, 1181)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1540, 712, 26, 61)
+
+[node name="Pier5" type="Sprite2D" parent="Rocks"]
+position = Vector2(5661, 1040)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1733, 977, 19, 89)
+
+[node name="Pier6" type="Sprite2D" parent="Rocks"]
+position = Vector2(5740, 1040)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1740, 431, 19, 89)
+
+[node name="Pier7" type="Sprite2D" parent="Rocks"]
+position = Vector2(5088, 1125)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1722, 871, 35, 106)
+
+[node name="NeedleA1" type="Sprite2D" parent="Rocks"]
+position = Vector2(399, 1424)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1626, 257, 128, 71)
+
+[node name="NeedleA2" type="Sprite2D" parent="Rocks"]
+position = Vector2(353, 1495)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1351, 906, 217, 46)
+
+[node name="NeedleA3" type="Sprite2D" parent="Rocks"]
+position = Vector2(317, 1541)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1122, 639, 303, 44)
+
+[node name="NeedleA4" type="Sprite2D" parent="Rocks"]
+position = Vector2(214, 1585)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(761, 452, 517, 71)
+
+[node name="NeedleB1" type="Sprite2D" parent="Rocks"]
+position = Vector2(1154, 1177)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(626, 1120, 79, 57)
+
+[node name="NeedleB2" type="Sprite2D" parent="Rocks"]
+position = Vector2(1116, 1234)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1360, 1020, 153, 80)
+
+[node name="NeedleB3" type="Sprite2D" parent="Rocks"]
+position = Vector2(1099, 1314)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1141, 1112, 208, 75)
+
+[node name="NeedleB4" type="Sprite2D" parent="Rocks"]
+position = Vector2(1024, 1389)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(765, 595, 357, 93)
+
+[node name="NeedleC1" type="Sprite2D" parent="Rocks"]
+position = Vector2(1503, 1171)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1122, 595, 54, 40)
+
+[node name="NeedleC2" type="Sprite2D" parent="Rocks"]
+position = Vector2(1472, 1211)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1365, 1266, 136, 69)
+
+[node name="NeedleC3" type="Sprite2D" parent="Rocks"]
+position = Vector2(1434, 1280)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1158, 1187, 205, 90)
+
+[node name="NeedleC4" type="Sprite2D" parent="Rocks"]
+position = Vector2(1357, 1370)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 978, 357, 118)
+
+[node name="NeedleD1" type="Sprite2D" parent="Rocks"]
+position = Vector2(4881, 1048)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1703, 977, 26, 40)
+
+[node name="NeedleD2" type="Sprite2D" parent="Rocks"]
+position = Vector2(4824, 1088)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1574, 956, 129, 64)
+
+[node name="NeedleD3" type="Sprite2D" parent="Rocks"]
+position = Vector2(4772, 1152)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1142, 808, 222, 98)
+
+[node name="NeedleD4" type="Sprite2D" parent="Rocks"]
+position = Vector2(4716, 1250)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(341, 1190, 367, 106)
+
+[node name="NeedleE1" type="Sprite2D" parent="Rocks"]
+position = Vector2(5475, 1157)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1574, 1098, 97, 64)
+
+[node name="NeedleE2" type="Sprite2D" parent="Rocks"]
+position = Vector2(5424, 1221)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(1512, 1179, 210, 107)
+
+[node name="NeedleE3" type="Sprite2D" parent="Rocks"]
+position = Vector2(5360, 1328)
+texture = ExtResource("15_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1096, 357, 94)
+
+[node name="Bridge" type="Node2D" parent="Rocks" groups=["depth_full"]]
+position = Vector2(1222, 1206)
+script = ExtResource("16_strand")
+tied_to = Vector2(287, -6)
+length = 300.0
+links = 20
+color = Color(0.3, 0.29, 0.33, 1)
+width = 2.0
+rail = 13.0
+sway = 0.1
+push_radius = 0.0

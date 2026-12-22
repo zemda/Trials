@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byebfysj5qs6y"
-path="res://.godot/imported/peaks.svg-6a9db0f4583ba500be1f19e0f66b6bc3.ctex"
+uid="uid://doixpahsd7o2a"
+path="res://.godot/imported/face_slate.svg-b679521de843cc4cbcc292324f8d53f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/summit/peaks.svg"
-dest_files=["res://.godot/imported/peaks.svg-6a9db0f4583ba500be1f19e0f66b6bc3.ctex"]
+source_file="res://assets/sprites/depth/summit/structure/face_slate.svg"
+dest_files=["res://.godot/imported/face_slate.svg-b679521de843cc4cbcc292324f8d53f5.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8ao3rd7rv8sx"
-path="res://.godot/imported/cloud_near.svg-d466084dd15948d6151ae2a678fac22c.ctex"
+uid="uid://dr8c4gvb6khrf"
+path="res://.godot/imported/bank_a.svg-704c89110e2f09ed9767add50f156b1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/background/summit/cloud_near.svg"
-dest_files=["res://.godot/imported/cloud_near.svg-d466084dd15948d6151ae2a678fac22c.ctex"]
+source_file="res://assets/sprites/depth/summit/life/bank_a.svg"
+dest_files=["res://.godot/imported/bank_a.svg-704c89110e2f09ed9767add50f156b1c.ctex"]
 
 [params]
 

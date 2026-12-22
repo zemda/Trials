@@ -1,52 +1,26 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
-[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" uid="uid://byebfysj5qs6y" path="res://assets/sprites/background/summit/peaks.svg" id="3_peaks"]
-[ext_resource type="Texture2D" uid="uid://dbg2t5e1bd3pp" path="res://assets/sprites/background/summit/cloud_far.svg" id="4_far"]
-[ext_resource type="Texture2D" uid="uid://b8ao3rd7rv8sx" path="res://assets/sprites/background/summit/cloud_near.svg" id="5_near"]
 [ext_resource type="Resource" path="res://levels/kit/kits/summit.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/summit.tscn" id="depth_res"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_foreground.tscn" id="foreground_res"]
-
-[sub_resource type="Resource" id="Resource_peaks"]
-script = ExtResource("2_layer")
-texture = ExtResource("3_peaks")
-scroll = Vector2(0.06, 0.04)
-offset = Vector2(0, -82)
-
-[sub_resource type="Resource" id="Resource_far"]
-script = ExtResource("2_layer")
-texture = ExtResource("4_far")
-scroll = Vector2(0.1, 0.07)
-offset = Vector2(0, -10)
-drift = 1.5
-
-[sub_resource type="Resource" id="Resource_near"]
-script = ExtResource("2_layer")
-texture = ExtResource("5_near")
-scroll = Vector2(0.18, 0.12)
-offset = Vector2(0, 75)
-drift = 3.0
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/summit_foreground.tscn" id="foreground_res"]
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.03, 0.035, 0.07, 1),
-&"horizon_depth": 520.0,
-&"horizon_glow": Color(0.3, 0.3, 0.4, 0.15),
-&"horizon_top": -500.0,
-&"milkyway_intensity": 0.3,
-&"milkyway_style": 1,
-&"parallax_strength": 0.96,
-&"shooting_star_chance": 0.3,
+&"horizon_color": Color(0.149, 0.141, 0.227, 1),
+&"horizon_depth": 420.0,
+&"horizon_glow": Color(0, 0, 0, 0),
+&"horizon_top": -240.0,
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.985,
+&"shooting_star_chance": 0.2,
 &"star_density": 0.02,
 &"star_twinkle_speed": 1.6,
 &"time_scale": 0.3,
-&"zenith_color": Color(0.002, 0.004, 0.015, 1)
+&"zenith_color": Color(0.012, 0.016, 0.047, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("Resource_peaks"), SubResource("Resource_far"), SubResource("Resource_near")])
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("foreground_res")
