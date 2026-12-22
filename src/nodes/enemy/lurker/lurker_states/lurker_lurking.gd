@@ -12,13 +12,11 @@ func _enter() -> void:
 	_drop = false
 	host._gravity_enabled = false
 	host.velocity = Vector2.ZERO
-	host.create_motion_tween().tween_property(host.sprite, "rotation_degrees", 180, 0.3)
 
 
 func _exit() -> void:
 	host._gravity_enabled = true
 	host.velocity.y = 10
-	host.create_motion_tween().tween_property(host.sprite, "rotation_degrees", 0, 0.3)
 
 
 func update(delta: float) -> void:

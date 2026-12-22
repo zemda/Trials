@@ -42,6 +42,21 @@ func is_winding_up() -> bool:
 	return _winding_up
 
 
+## share of the windup that is over
+func windup_progress() -> float:
+	return 1.0 - _windup_left / _host.shoot_windup if _winding_up else 0.0
+
+
+## seconds until the shot it winds up for
+func windup_left() -> float:
+	return _windup_left if _winding_up else 0.0
+
+
+## share of the cooldown that is over
+func cooldown_progress() -> float:
+	return minf(_since_shot / _host._shoot_cooldown, 1.0)
+
+
 func can_fire() -> bool:
 	var player := _host.get_player()
 	if not is_loaded() or _host.projectile_scene == null or player == null:
@@ -108,7 +123,8 @@ func cancel_windup() -> void:
 	if not _winding_up:
 		return
 	_winding_up = false
-	_cue.end()
+	if _cue != null:
+		_cue.end()
 
 
 func _load_traits(player: Player) -> void:
@@ -129,6 +145,9 @@ func _hold_fire() -> void:
 func _start_windup() -> void:
 	_winding_up = true
 	_windup_left = _host.shoot_windup
+	# a body that warns by itself has no sprite
+	if _host.sprite == null:
+		return
 	if _cue == null:
 		_cue = WindupCue.new()
 		_host.add_child(_cue)
@@ -145,7 +164,7 @@ func _update_windup(delta: float) -> void:
 		return
 	_windup_left -= delta
 	if _windup_left > 0.0:
-		_show_windup(1.0 - _windup_left / _host.shoot_windup)
+		_show_windup(windup_progress())
 		return
 	cancel_windup()
 	var plan := plan_shot()
@@ -156,6 +175,8 @@ func _update_windup(delta: float) -> void:
 
 
 func _show_windup(progress: float) -> void:
+	if _cue == null:
+		return
 	var player := _host.get_player()
 	var toward := (player.global_position - _host.global_position).normalized() if player != null else Vector2.ZERO
 	_cue.show_progress(progress, toward)

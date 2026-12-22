@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jxviqlqd7oou"
-path="res://.godot/imported/slime_idle_spritesheet_monochrome.png-b5f2c02f1dd077ec93b99997132fe7b1.ctex"
+uid="uid://dgx4j7snamn8l"
+path="res://.godot/imported/lurker.png-93bbe391673088cd8311743c04c52e3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemy/slime/slime_idle_spritesheet_monochrome.png"
-dest_files=["res://.godot/imported/slime_idle_spritesheet_monochrome.png-b5f2c02f1dd077ec93b99997132fe7b1.ctex"]
+source_file="res://assets/sprites/enemy/lurker/lurker.png"
+dest_files=["res://.godot/imported/lurker.png-93bbe391673088cd8311743c04c52e3d.ctex"]
 
 [params]
 

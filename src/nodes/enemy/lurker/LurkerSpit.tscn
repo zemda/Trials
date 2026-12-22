@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" uid="uid://v1oqu883jhhh" path="res://nodes/projectile/Projectile.tscn" id="1_shot"]
+
+[node name="Projectile" instance=ExtResource("1_shot")]
+z_index = 1
+color = Color(0.361, 0.949, 0.69, 1)

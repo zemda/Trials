@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if weapon != null:
 		weapon.update(delta)
-	if velocity.x != 0.0:
+	if velocity.x != 0.0 and sprite != null:
 		sprite.flip_h = velocity.x < 0.0
 	if debug_draw and DebugTools.enabled():
 		queue_redraw()
@@ -92,13 +92,6 @@ func shot_down() -> void:
 ## True while it shoots down from a ceiling with a fixed arc
 func is_hanging() -> bool:
 	return false
-
-
-func create_motion_tween() -> Tween:
-	var tween := create_tween()
-	if is_physics_interpolated_and_enabled():
-		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	return tween
 
 
 func _draw() -> void:

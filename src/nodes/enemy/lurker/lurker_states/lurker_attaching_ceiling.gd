@@ -20,7 +20,6 @@ func update(_delta: float) -> void:
 	host.velocity.y = -host.jump_speed * 1.2
 	if absf(host.global_position.x - ceiling.x) > 5.0:
 		host.velocity.x = (ceiling.x - host.global_position.x) * 3.0
-	host.create_motion_tween().tween_property(host.sprite, "rotation_degrees", 180, 0.3)
 
 
 func _exit() -> void:

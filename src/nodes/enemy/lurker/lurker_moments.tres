@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="Moments" format=3]
+
+[ext_resource type="Script" path="res://core/creature/moment.gd" id="1_moment"]
+[ext_resource type="Script" path="res://core/creature/moments.gd" id="2_moments"]
+
+[sub_resource type="Resource" id="lurking1"]
+script = ExtResource("1_moment")
+state = &"LURKING"
+takes = 0.9
+places = PackedVector2Array(2.6, -4.6, 1.22, 0.12, 21.9, 21.9, 0, 0, 0.08, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0.04, 0.6, 0, 0, 1, 0, 0, 0, 0, 0)
+beat = 0.23
+
+[sub_resource type="Resource" id="watch1"]
+script = ExtResource("1_moment")
+state = &"WATCH"
+takes = 0.5
+places = PackedVector2Array(2.6, -5, 1, 0.05, 21.6, 21.6, 0, 0, 0.12, -0.05, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0)
+beat = 0.36
+heed = 1
+
+[sub_resource type="Resource" id="windup1"]
+script = ExtResource("1_moment")
+state = &"WINDUP"
+takes = 0.02
+places = PackedVector2Array(2.8, -4, 1.45, 0, 22.3, 22.3, 0, 0, 0.1, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 2
+
+[sub_resource type="Resource" id="windup2"]
+script = ExtResource("1_moment")
+state = &"WINDUP"
+from = 0.14
+takes = 0.1
+places = PackedVector2Array(-1, -4.2, -0.22, 0.8, 10.4, 14.8, 1, 0, 1, -0.8, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 1.7
+
+[sub_resource type="Resource" id="windup3"]
+script = ExtResource("1_moment")
+state = &"WINDUP"
+from = 0.74
+places = PackedVector2Array(-1, -4.2, -0.22, 0.8, 10.4, 14.8, 1, 0, 1, -0.8, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 1.7
+still = true
+
+[sub_resource type="Resource" id="spent1"]
+script = ExtResource("1_moment")
+state = &"SPENT"
+places = PackedVector2Array(4.4, -4, 0.35, 1, 10.4, 14.8, 0, 0, 0.6, -0.5, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 3
+
+[sub_resource type="Resource" id="spent2"]
+script = ExtResource("1_moment")
+state = &"SPENT"
+from = 0.024
+takes = 0.03
+places = PackedVector2Array(3, -4.2, 1.1, 0.7, 22, 22, 0, 0, 0.1, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+haste = 2.2
+
+[sub_resource type="Resource" id="spent3"]
+script = ExtResource("1_moment")
+state = &"SPENT"
+from = 0.09
+takes = 0.3
+places = PackedVector2Array(2.8, -4.2, 1.25, 0.34, 21.9, 21.9, 0, 0, 0.1, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0.22, 0.5, 0, 0, 2.2, 0, 0, 0, 0, 0)
+beat = 1.55
+
+[sub_resource type="Resource" id="spent4"]
+script = ExtResource("1_moment")
+state = &"SPENT"
+from = 0.42
+takes = 0.5
+places = PackedVector2Array(2.7, -4.4, 1.22, 0.24, 21.9, 21.9, 0, 0, 0.1, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0.14, 0.5, 0, 0, 1.6, 0, 0, 0, 0, 0)
+beat = 1
+
+[sub_resource type="Resource" id="spent5"]
+script = ExtResource("1_moment")
+state = &"SPENT"
+from = 0.72
+takes = 0.6
+places = PackedVector2Array(2.6, -4.8, 1.05, 0.1, 21.7, 21.7, 0, 0, 0.12, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0)
+beat = 0.5
+heed = 0.9
+
+[sub_resource type="Resource" id="astray1"]
+script = ExtResource("1_moment")
+state = &"ASTRAY"
+takes = 0.3
+places = PackedVector2Array(2.6, -4.4, 0.9, 0.2, 10.4, 14.8, 0, 0, 1, -0.8, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+beat = 0.5
+
+[resource]
+script = ExtResource("2_moments")
+springs = PackedVector4Array(4.2, 4.6, 0.38, 0.4, 3.4, 8, 0.38, 0.35, 5, 5, 0.5, 0.5, 9, 2, 0.9, 0.6, 3, 3, 0.7, 0.7, 2.8, 1.7, 0.8, 0.2)
+feels = PackedVector2Array(1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+list = Array[ExtResource("1_moment")]([SubResource("lurking1"), SubResource("watch1"), SubResource("windup1"), SubResource("windup2"), SubResource("windup3"), SubResource("spent1"), SubResource("spent2"), SubResource("spent3"), SubResource("spent4"), SubResource("spent5"), SubResource("astray1")])

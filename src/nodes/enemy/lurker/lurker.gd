@@ -23,7 +23,6 @@ func _physics_process(delta: float) -> void:
 	if not _has_home:
 		home = global_position
 	super._physics_process(delta)
-	sprite.play(&"run" if velocity != Vector2.ZERO else &"idle")
 
 
 func is_hanging() -> bool:
