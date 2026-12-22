@@ -8,6 +8,7 @@ script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/pale_chapel"
 plate_tint = Color(0.062, 0.062, 0.066, 1)
 art_shade = Color(0.44, 0.44, 0.46, 1)
+double_edge = Color(0.925, 0.392, 0.58, 1)
 exit_color = Color(0.941, 0.475, 0.608, 1)
 teleport_color = Color(0.941, 0.769, 0.392, 1)
 checkpoint_idle = Color(0.44, 0.23, 0.29, 1)

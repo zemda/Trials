@@ -1,6 +1,6 @@
 class_name Shade
 extends Node2D
-## a pale copy of the player that moves where a mirror through this node would show them
+## the player's figure that moves where a mirror through this node would show them
 
 const KIT_KEY: StringName = &"shade_mark"
 const TILE := 16.0
@@ -40,6 +40,8 @@ func _ready() -> void:
 	if axis == LEVEL:
 		_hurt.scale.y = -1.0
 		_view.mirror(Transform2D(0.0, Vector2(1.0, -1.0), 0.0, Vector2(0.0, 2.0 * axis_y())))
+	else:
+		_view.mirror(Transform2D(0.0, Vector2(-1.0, 1.0), 0.0, Vector2(2.0 * global_position.x, 0.0)))
 	var mark := Sprite2D.new()
 	mark.texture = MapKit.texture_for(self, KIT_KEY, MARK)
 	mark.position = Vector2(0.0, -16.0)
@@ -57,12 +59,8 @@ func _physics_process(_delta: float) -> void:
 			_view.hide_pose()
 	if not _active:
 		return
-	var spot := spot_of(_player.global_position)
-	_hurt.global_position = spot
-	if axis == LEVEL:
-		_view.show_pose(_player.global_position, _player.animated_sprite_2d.flip_h, RigStateCodec.pack_player(_player), _player.animated_sprite_2d)
-	else:
-		_view.show_pose(spot, not _player.animated_sprite_2d.flip_h, RigStateCodec.mirrored(RigStateCodec.pack_player(_player)), _player.animated_sprite_2d)
+	_hurt.global_position = spot_of(_player.global_position)
+	_view.follow(_player)
 	if kills_on_touch and body_rect().intersects(Rect2(_player.global_position + BODY_CENTRE - BODY / 2.0, BODY)):
 		_player.die()
 
