@@ -41,13 +41,17 @@ func sample_at(time: float) -> int:
 	return int(part().sample_at(time))
 
 
+## the end of the wait he is in at `time`
+func moves_again_at(time: float) -> float:
+	var track := player()
+	var i := sample_at(time)
+	while i + 1 < track.size() and track.place_at(i + 1) == track.place_at(i) and lines[i + 1] == lines[i]:
+		i += 1
+	return part().start + i * part().interval
+
+
 func line_at(time: float) -> PackedVector2Array:
 	return lines[sample_at(time)]
-
-
-func is_still_at(time: float) -> bool:
-	var i := sample_at(time)
-	return i + 1 < player().size() and player().place_at(i) == player().place_at(i + 1) and lines[i].is_empty()
 
 
 ## the shot whose aim is shown at `time`, from `lead` seconds before it is fired until the hook lets go

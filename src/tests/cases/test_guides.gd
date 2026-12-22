@@ -75,7 +75,7 @@ func test_show_me_the_way_plays_the_leg_and_hands_back_on_a_key() -> void:
 	await _frames(90)
 	var playback: GuidePlayback = level.find_children("*", "GuidePlayback", false, false).front()
 	check(playback != null and playback.time > 1.0 and playback.figure().visible, "the guide figure plays")
-	for i in 120:
+	for i in 900:
 		if playback.figure().global_position.distance_to(level.player_start_point.global_position) > 16.0:
 			break
 		await get_tree().process_frame

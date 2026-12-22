@@ -7,8 +7,8 @@ const GROUP := &"guide_playback"
 const LINE_COLOUR := Color(0.55, 0.8, 1.0, 0.7)
 const AIM_TEXTURE := preload("res://assets/sprites/guide/aim_marker.svg")
 const AIM_LEAD := 0.35
-## standing still plays this many times faster, the world is frozen so waiting shows nothing
-const STILL_SPEED := 4.0
+## the rest of a longer wait is skipped, this much shows the rhythm before he goes
+const WAIT_SHOWN := 3.0
 
 var leg: GuideLeg
 var time := 0.0
@@ -38,7 +38,7 @@ func figure() -> GhostPlayback:
 func _process(delta: float) -> void:
 	if leg == null:
 		return
-	time = minf(time + delta * (STILL_SPEED if leg.is_still_at(time) else 1.0), leg.duration())
+	time = minf(maxf(time + delta, leg.moves_again_at(time) - WAIT_SHOWN), leg.duration())
 	_show(time)
 	if time >= leg.duration():
 		set_process(false)
