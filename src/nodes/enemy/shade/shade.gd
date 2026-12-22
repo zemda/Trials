@@ -6,6 +6,8 @@ const KIT_KEY: StringName = &"shade_mark"
 const TILE := 16.0
 const BODY := Vector2(14.0, 31.0)
 const BODY_CENTRE := Vector2(0.0, -13.0)
+# spikes and pits lie that far outside of the room
+const SUNK := 48.0
 const PRESSERS: StringName = &"plate_pressers"
 const SILVER: ShaderMaterial = preload("res://assets/shaders/silver_material.tres")
 const MARK: Texture2D = preload("res://assets/sprites/world/shade/mark.svg")
@@ -107,19 +109,15 @@ func _silver_hazards() -> void:
 	if axis == LEVEL:
 		half.size.y /= 2.0
 		half.position.y = axis_y() if shade_side > 0 else axis_y() - half.size.y
+		half = half.grow_individual(SUNK, 0.0, SUNK, 0.0)
 	else:
 		half.size.x /= 2.0
 		half.position.x = global_position.x if shade_side > 0 else global_position.x - half.size.x
+		half = half.grow_individual(0.0, SUNK, 0.0, SUNK)
 	for node in get_tree().get_nodes_in_group("hazards"):
 		var hazard := node as Area2D
-		if hazard != null and _spans(half, hazard.global_position):
+		if hazard != null and half.has_point(hazard.global_position):
 			_paint_silver(hazard.get_parent())
-
-
-func _spans(half: Rect2, point: Vector2) -> bool:
-	if axis == LEVEL:
-		return point.y >= half.position.y and point.y <= half.end.y
-	return point.x >= half.position.x and point.x <= half.end.x
 
 
 func _paint_silver(node: Node) -> void:
