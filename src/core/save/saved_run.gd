@@ -3,7 +3,7 @@ extends RefCounted
 ## a run that can go on later, what was played so far and where it stands
 
 ## goes up with every change to what is saved, runs from before are dropped
-const VERSION := 1
+const VERSION := 2
 const FULL_RUN_PLACE := "run"
 
 var session: RunSession

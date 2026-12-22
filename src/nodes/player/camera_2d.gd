@@ -8,6 +8,11 @@ extends Camera2D
 var _player: Player
 var _lead: CameraLead
 
+# view of the last two ticks, what a 120 hz display draws lies halfway between them
+var _last_center := Vector2.ZERO
+var _older_center := Vector2.ZERO
+var _new_center := Vector2.ZERO
+
 var _shake_strength: float = 0.0
 var _shake_duration: float = 0.0
 var _shake_left: float = 0.0
@@ -21,6 +26,14 @@ func _ready() -> void:
 	position_smoothing_speed = base_smoothing_speed
 	drag_horizontal_enabled = true
 	drag_vertical_enabled = true
+	get_tree().physics_frame.connect(_on_tick_start)
+
+
+# ahead of every node, so the aim holds still for the whole tick
+func _on_tick_start() -> void:
+	if can_process():
+		_older_center = _last_center
+		_last_center = _new_center
 
 
 ## straight to the player, no glide from where it was
@@ -30,6 +43,9 @@ func cut() -> void:
 	reset_physics_interpolation()
 	reset_smoothing()
 	force_update_scroll()
+	_new_center = get_screen_center_position()
+	_last_center = _new_center
+	_older_center = _new_center
 	position_smoothing_enabled = smoothing
 
 
@@ -42,6 +58,14 @@ func shake(strength: float, duration: float) -> void:
 	_shake_strength = strength
 	_shake_duration = duration
 	_shake_left = duration
+	# the jitter moves the aim, so a replayed run needs the same one
+	_shake_rng.seed = hash([strength, duration])
+
+
+## what the mouse points at, by the ticks since the drawn view depends on the frame rate
+func mouse_world() -> Vector2:
+	var from_center := get_viewport().get_mouse_position() - get_viewport_rect().size * 0.5
+	return (_older_center + _last_center) * 0.5 + from_center / zoom
 
 
 func _shake_offset(delta: float) -> Vector2:
@@ -53,6 +77,8 @@ func _shake_offset(delta: float) -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	# before the new offset, which the engine may or may not have applied yet
+	_new_center = get_screen_center_position()
 	# with smooth motion the engine would also smooth on every parent move, twice per tick in all
 	set_notify_transform(not is_physics_interpolated_and_enabled())
 	_lead.update(delta, get_viewport_rect().size / zoom)

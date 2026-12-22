@@ -227,7 +227,8 @@ func screen_rect() -> Rect2:
 
 func point_mouse_at(world: Vector2) -> void:
 	var viewport := get_viewport()
-	_mouse_at = viewport.get_screen_transform() * viewport.get_canvas_transform() * world
+	var camera: PlayerCamera = player().camera
+	_mouse_at = viewport.get_screen_transform() * (viewport.get_mouse_position() + (world - camera.mouse_world()) * camera.zoom)
 	var motion := InputEventMouseMotion.new()
 	motion.position = _mouse_at
 	motion.global_position = _mouse_at

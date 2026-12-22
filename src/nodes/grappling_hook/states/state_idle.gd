@@ -14,7 +14,7 @@ func update(_delta: float) -> void:
 	_is_button_held = Input.is_action_pressed("grapple")
 	if _is_button_held and host.can_grapple():
 		if not _was_button_held:
-			host.create_hook(host.global_position, host.get_global_mouse_position())
+			host.create_hook(host.global_position, host.aim_point())
 	elif _was_button_held and (not host.hooked or not host.can_grapple()):
 		host.cleanup_current_hook()
 

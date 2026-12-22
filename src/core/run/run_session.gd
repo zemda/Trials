@@ -9,6 +9,8 @@ var mode: Mode
 var route: PackedStringArray
 var record := RunRecord.new()
 var clock := RunClock.new()
+## every level of the run draws its luck from this
+var _dice := randi()
 var _unranked_reason := ""
 
 
@@ -37,6 +39,7 @@ static func from_save(data: Dictionary) -> RunSession:
 	session.clock.time = data.clock.time
 	session.clock.level_start = data.clock.level_start
 	session._unranked_reason = data.unranked_reason
+	session._dice = data.dice
 	return session
 
 
@@ -47,7 +50,12 @@ func to_save() -> Dictionary:
 		"record": record.to_save(),
 		"clock": {"time": clock.time, "level_start": clock.level_start},
 		"unranked_reason": _unranked_reason,
+		"dice": _dice,
 	}
+
+
+func dice_for(path: String) -> int:
+	return hash([_dice, path])
 
 
 func first_level() -> String:

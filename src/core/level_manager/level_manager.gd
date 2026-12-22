@@ -42,6 +42,9 @@ func _validate_property(property: Dictionary) -> void:
 
 
 func _enter_tree() -> void:
+	# ahead of the children, some roll in their _ready
+	if GameManager.session != null:
+		seed(GameManager.session.dice_for(scene_file_path))
 	DepthSpawner.spawn(self)
 
 
@@ -187,7 +190,7 @@ func _recreate_nodes() -> void:
 	if setback() > 0.0:
 		await get_tree().create_timer(setback(), true, true).timeout
 	GameManager.show_loading_screen(false)
-	create_tween().tween_callback(_respawn)
+	create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_callback(_respawn)
 
 
 func _respawn() -> void:

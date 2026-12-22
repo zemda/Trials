@@ -29,7 +29,8 @@ func goto_scene(path: String) -> void:
 	# deferred so the leaving scene's coroutines on this process_frame still find the tree
 	get_tree().change_scene_to_node.call_deferred(next)
 	await get_tree().scene_changed
-	await get_tree().process_frame
+	# input comes on after one tick of the level, whatever the frame rate
+	await get_tree().physics_frame
 	_finish()
 	scene_loaded.emit()
 

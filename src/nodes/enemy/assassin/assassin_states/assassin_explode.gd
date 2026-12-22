@@ -51,9 +51,7 @@ func _detonate() -> void:
 	_break_blocks()
 	if player != null:
 		_shake_camera(player, offset.length())
-	# the swell is tweened per frame, so it is drawn as is
-	host.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	var tween: Tween = host.create_tween()
+	var tween: Tween = host.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(host, "scale", Vector2(1.8, 1.8), 0.2)
 	tween.tween_property(host, "scale", Vector2(0.1, 0.1), 0.1)
 	tween.tween_callback(host.queue_free)

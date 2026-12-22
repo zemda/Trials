@@ -21,6 +21,8 @@ var _warn_ticks: int = 1
 var _delay_ticks: int = 1
 var _dropped: int = 0
 var _warning_particles: CPUParticles2D = null
+# drawn per frame, the shared dice would run ahead on a fast display
+var _shake_rng := RandomNumberGenerator.new()
 
 @onready var _base: TileMapLayer = $base
 
@@ -63,7 +65,7 @@ func _process(_delta: float) -> void:
 	if _state == State.INTACT:
 		return
 	var shake := lerpf(initial_shake_intensity, max_shake_intensity, float(_dropped) / platform_length)
-	_base.position = Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
+	_base.position = Vector2(_shake_rng.randf_range(-shake, shake), _shake_rng.randf_range(-shake, shake))
 
 
 func _on_body_entered(body: Node2D) -> void:

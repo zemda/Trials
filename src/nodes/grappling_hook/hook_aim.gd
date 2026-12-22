@@ -22,7 +22,7 @@ func get_target() -> HookPoint:
 
 func _physics_process(_delta: float) -> void:
 	if can_aim():
-		aim_from(_hook.global_position, _hook.get_global_mouse_position())
+		aim_from(_hook.global_position, _hook.aim_point())
 	elif not is_flying():
 		_aim_at(null, HookPoint.Aim.NONE)
 		_light(null)

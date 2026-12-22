@@ -52,6 +52,11 @@ func _exit_tree() -> void:
 	cleanup_current_hook()
 
 
+## the one point the marker lights and the shot flies at
+func aim_point() -> Vector2:
+	return (_player as Player).camera.mouse_world()
+
+
 func _physics_process(_delta: float) -> void:
 	if not hooked:
 		return
