@@ -77,6 +77,7 @@ offset_bottom = 607.0
 map_theme = ExtResource("bg_sky_dusk")
 zone_theme = ExtResource("bg_shaft_cave")
 zone_rect = Rect2(4078, -2600, 1000, 2800)
+zone_bounds = Array[Rect2]([Rect2(4102, -2216, 450, 1456)])
 backdrop_height = -100.0
 
 [node name="DebugUi" parent="." instance=ExtResource("2_8pjc3")]

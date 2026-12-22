@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/front_arch.svg" id="2_t"]
+
+[node name="DuskArch" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-167.5, 0, 335, 204)
+parts = Array[Rect2]([Rect2(-167.5, 0, 56, 204), Rect2(-111.5, 0, 56, 200), Rect2(-55.5, 0, 56, 137), Rect2(0.5, 0, 55, 88), Rect2(55.5, 0, 56, 56), Rect2(111.5, 0, 56, 25)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-167.5, -32)

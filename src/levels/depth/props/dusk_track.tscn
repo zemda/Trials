@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/track.svg" id="1_track"]
+
+[node name="DuskTrack" type="Line2D"]
+texture_repeat = 2
+width = 9.0
+texture = ExtResource("1_track")
+texture_mode = 1
+begin_cap_mode = 1
+end_cap_mode = 1

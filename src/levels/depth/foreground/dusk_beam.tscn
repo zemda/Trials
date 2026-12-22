@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/front_beam.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/front_fray.svg" id="4_e"]
+
+[node name="DuskBeam" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-99.5, 0, 199, 185)
+parts = Array[Rect2]([Rect2(-99.5, 124, 33, 61), Rect2(-66.5, 79, 33, 100), Rect2(-33.5, 36, 34, 91), Rect2(0.5, 0, 33, 89), Rect2(33.5, 0, 33, 111), Rect2(66.5, 0, 33, 153)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-99.5, -32)
+
+[node name="Rope" type="Node2D" parent="."]
+position = Vector2(-14.5, 111)
+script = ExtResource("3_r")
+length = 66.0
+links = 6
+color = Color(0.24, 0.132, 0.1, 1)
+width = 3.5
+tip = ExtResource("4_e")
+sway = 0.16
+push_radius = 40.0

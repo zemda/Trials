@@ -8,7 +8,8 @@
 [resource]
 script = ExtResource("1_skin")
 fill = ExtResource("2_fill")
-deep = Color(0.027, 0.016, 0.039, 1)
+deep = Color(0.036, 0.02, 0.024, 1)
+outline = Color(0.957, 0.784, 0.627, 1)
 reach = 4
 lip = ExtResource("3_lip")
 lip_above = 1

@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="3_tile"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="4_motes"]
+[ext_resource type="Script" path="res://levels/depth/life/strider.gd" id="5_strider"]
+[ext_resource type="Script" path="res://levels/depth/life/turner.gd" id="6_turner"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="7_cloth"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="8_strand"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="9_flock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/sky.svg" id="10_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/city.svg" id="11_city"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/viaduct.svg" id="12_viaduct"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/near.svg" id="13_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/colossus.svg" id="14_colossus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/sails.svg" id="15_sails"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/flag.svg" id="16_flag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/pennant.svg" id="17_pennant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/weight.svg" id="18_weight"]
+
+[node name="SkyDuskVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(-10000, -10000, 14102, 20000)
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("10_sky")
+art_offset = Vector2(-446, -272)
+stacked = false
+distant = true
+near_scale = 0.02
+far_scale = 0.02
+
+[node name="Strider" type="Node2D" parent="Sky" groups=["depth_full"]]
+position = Vector2(-446, 116)
+script = ExtResource("5_strider")
+body = ExtResource("14_colossus")
+start = 640.0
+
+[node name="City" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("11_city")
+art_offset = Vector2(0, -640)
+stacked = false
+near_scale = 0.42
+far_scale = 0.405
+
+[node name="Tile" type="Node2D" parent="City" groups=["depth_full"]]
+script = ExtResource("3_tile")
+tile = Vector2(1280, 1000000)
+
+[node name="Sails" type="Sprite2D" parent="City/Tile"]
+position = Vector2(470, -380)
+texture = ExtResource("15_sails")
+script = ExtResource("6_turner")
+
+[node name="Viaduct" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("12_viaduct")
+art_offset = Vector2(0, -900)
+stacked = false
+near_scale = 0.62
+far_scale = 0.585
+
+[node name="Tile" type="Node2D" parent="Viaduct" groups=["depth_full"]]
+script = ExtResource("3_tile")
+tile = Vector2(1536, 1000000)
+
+[node name="Bridge" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(760, -466)
+script = ExtResource("8_strand")
+tied_to = Vector2(94, -2)
+length = 104.0
+links = 7
+width = 2.0
+rail = 11.0
+sway = 0.1
+push_radius = 0.0
+
+[node name="Bridge2" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(936, -468)
+script = ExtResource("8_strand")
+tied_to = Vector2(178, 38)
+length = 202.0
+links = 13
+width = 2.0
+rail = 11.0
+sway = 0.12
+push_radius = 0.0
+
+[node name="Bridge3" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(1194, -430)
+script = ExtResource("8_strand")
+tied_to = Vector2(70, -28)
+length = 86.0
+links = 7
+width = 2.0
+rail = 11.0
+sway = 0.1
+push_radius = 0.0
+
+[node name="Crane" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(590, -618)
+script = ExtResource("8_strand")
+length = 104.0
+links = 6
+tip = ExtResource("18_weight")
+sway = 0.05
+push_radius = 0.0
+
+[node name="Rope" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(756, -426)
+script = ExtResource("8_strand")
+length = 76.0
+links = 6
+sway = 0.14
+push_radius = 0.0
+
+[node name="Rope2" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(1274, -422)
+script = ExtResource("8_strand")
+length = 58.0
+links = 5
+sway = 0.14
+push_radius = 0.0
+
+[node name="Flag" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(182, -464)
+script = ExtResource("7_cloth")
+texture = ExtResource("16_flag")
+sway = 0.16
+push_radius = 0.0
+
+[node name="Flag2" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(646, -464)
+script = ExtResource("7_cloth")
+texture = ExtResource("16_flag")
+sway = 0.16
+push_radius = 0.0
+
+[node name="Pennant" type="Node2D" parent="Viaduct/Tile"]
+position = Vector2(912, -466)
+script = ExtResource("7_cloth")
+texture = ExtResource("17_pennant")
+sway = 0.2
+links = 4
+push_radius = 0.0
+
+[node name="Rooks" parent="Viaduct/Tile" instance=ExtResource("9_flock")]
+position = Vector2(250, -492)
+
+[node name="Rooks2" parent="Viaduct/Tile" instance=ExtResource("9_flock")]
+position = Vector2(270, -178)
+count = 4
+
+[node name="Motes" type="CPUParticles2D" parent="Viaduct" groups=["depth_full"]]
+amount = 46
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, -0.3)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 16.0
+color = Color(1.7, 1.5, 1.3, 1)
+script = ExtResource("4_motes")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("13_near")
+art_offset = Vector2(0, -1000)
+stacked = false
+near_scale = 0.82
+far_scale = 0.77
+
+[node name="Tile" type="Node2D" parent="Near" groups=["depth_full"]]
+script = ExtResource("3_tile")
+tile = Vector2(2048, 1000000)
+
+[node name="Crane" type="Node2D" parent="Near/Tile"]
+position = Vector2(806, -500)
+script = ExtResource("8_strand")
+length = 118.0
+links = 7
+tip = ExtResource("18_weight")
+sway = 0.05
+
+[node name="Line" type="Node2D" parent="Near/Tile"]
+position = Vector2(452, -360)
+script = ExtResource("8_strand")
+tied_to = Vector2(222, -80)
+length = 262.0
+links = 12
+sway = 0.1
+
+[node name="Pennant" type="Node2D" parent="Near/Tile"]
+position = Vector2(722, -438)
+script = ExtResource("7_cloth")
+texture = ExtResource("17_pennant")
+sway = 0.2
+links = 4
+
+[node name="Rooks" parent="Near/Tile" instance=ExtResource("9_flock")]
+position = Vector2(676, -443)
+count = 4
+
+[node name="Motes" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+amount = 30
+lifetime = 8.0
+preprocess = 8.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, -0.3)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+color = Color(1.9, 1.6, 1.4, 1)
+script = ExtResource("4_motes")

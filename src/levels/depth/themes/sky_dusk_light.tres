@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PlaceLight" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/light/place_light.gd" id="1_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/beams.svg" id="2_beams"]
+
+[resource]
+script = ExtResource("1_light")
+slope = Vector2(260, 130)
+light = Color(0.52, 0.25, 0.17, 1)
+shade = Color(0.12, 0.075, 0.135, 1)
+softness = 0.2
+edge_gain = 0.45
+haze_light = Color(0.33, 0.112, 0.1, 1)
+haze_shade = Color(0.1, 0.04, 0.09, 1)
+haze_density = 0.62
+mist_span = Vector2(-640, -40)
+mist_density = 0.9
+beams = ExtResource("2_beams")
+beams_span = 900.0
+beams_floor = 0.2
+beams_drift = 40.0

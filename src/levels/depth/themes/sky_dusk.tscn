@@ -2,12 +2,98 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_sky_dusk.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/face_masonry.svg" id="2_face"]
+[ext_resource type="Resource" path="res://levels/depth/themes/sky_dusk_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/sky_dusk_vista.tscn" id="4_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/dusk_tower_vista.tscn" id="4_tower"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="5_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="6_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_rubble.tscn" id="7_rubble"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_thistle.tscn" id="8_thistle"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_grass.tscn" id="9_grass"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="10_support"]
+[ext_resource type="Script" path="res://levels/depth/props/anchor_rule.gd" id="11_anchor"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_trestle.tscn" id="12_trestle"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_post.tscn" id="13_post"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_jib.tscn" id="14_jib"]
+[ext_resource type="Script" path="res://levels/depth/props/track_rule.gd" id="15_way"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dusk_track.tscn" id="16_track"]
+
+[sub_resource type="Resource" id="Trestles"]
+script = ExtResource("10_support")
+scene = ExtResource("12_trestle")
+min_length = 2
+max_thickness = 8
+max_drop = 60
+min_drop = 3
+spacing = 10
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Posts"]
+script = ExtResource("10_support")
+scene = ExtResource("13_post")
+min_length = 1
+max_length = 1
+max_thickness = 10
+max_drop = 60
+spacing = 7
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Jibs"]
+script = ExtResource("11_anchor")
+scene = ExtResource("14_jib")
+caves = false
+
+[sub_resource type="Resource" id="Tracks"]
+script = ExtResource("15_way")
+scene = ExtResource("16_track")
+
+[sub_resource type="Resource" id="Rubble"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 1
+scene = ExtResource("7_rubble")
+chance = 0.35
+salt = 11
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="Thistles"]
+script = ExtResource("6_surface")
+side = 1
+scene = ExtResource("8_thistle")
+chance = 0.1
+salt = 12
+keep_clear = 14.0
+caves = false
+
+[sub_resource type="Resource" id="Grass"]
+script = ExtResource("6_surface")
+side = 1
+scene = ExtResource("9_grass")
+chance = 0.5
+salt = 13
+keep_clear = 14.0
+caves = false
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
+
+[node name="Tower" parent="." instance=ExtResource("4_tower")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("2_face")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(1.15, 0.95, 1.15, 1)
-modulate = Color(2, 1, 0.9, 1)
+rules = Array[Resource]([SubResource("Trestles"), SubResource("Posts"), SubResource("Jibs"), SubResource("Tracks")])
+
+[node name="Growth" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("5_props")
+depth_scale = 0.94
+rules = Array[Resource]([SubResource("Rubble"), SubResource("Thistles"), SubResource("Grass")])
