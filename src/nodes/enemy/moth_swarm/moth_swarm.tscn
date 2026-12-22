@@ -1,13 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm.gd" id="1_swarm"]
-[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_cloud.gd" id="2_cloud"]
+[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_view.gd" id="2_view"]
+[ext_resource type="Resource" path="res://assets/sprites/enemy/moth/moths_sheet.tres" id="2_sheet"]
+[ext_resource type="Resource" path="res://nodes/enemy/moth_swarm/moth_moments.tres" id="2_moments"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_drift.gd" id="4_drift"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_drawn.gd" id="5_drawn"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_orbit.gd" id="6_orbit"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_return.gd" id="7_return"]
-[ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_replay_track.gd" id="8_replay"]
+[ext_resource type="Script" path="res://core/replay/pose/creature_replay_track.gd" id="8_replay"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_core"]
 radius = 20.0
@@ -21,9 +23,6 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Core"]
 shape = SubResource("CircleShape2D_core")
-
-[node name="Cloud" type="MultiMeshInstance2D" parent="."]
-script = ExtResource("2_cloud")
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("3_fsm")
@@ -41,5 +40,11 @@ script = ExtResource("6_orbit")
 [node name="state_return" type="Node" parent="FSM"]
 script = ExtResource("7_return")
 
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("2_view")
+sheet = ExtResource("2_sheet")
+moments = ExtResource("2_moments")
+
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("8_replay")
+view = NodePath("../View")

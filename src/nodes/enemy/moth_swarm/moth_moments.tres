@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Moments" format=3]
+
+[ext_resource type="Script" path="res://core/creature/moment.gd" id="1_moment"]
+[ext_resource type="Script" path="res://core/creature/moments.gd" id="2_moments"]
+
+[sub_resource type="Resource" id="loose1"]
+script = ExtResource("1_moment")
+state = &"LOOSE"
+takes = 1.8
+places = PackedVector2Array(1.25, 0, 1.4, 2, 0, 0, 0, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="hunt1"]
+script = ExtResource("1_moment")
+state = &"HUNT"
+takes = 0.15
+places = PackedVector2Array(1, 0.12, 4.6, 7, 0, 0, 29, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+heed = 1
+
+[sub_resource type="Resource" id="called1"]
+script = ExtResource("1_moment")
+state = &"CALLED"
+takes = 0.3
+places = PackedVector2Array(1, 0.1, 3.4, 5, 0, 0, 29, 0)
+swing = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+heed = 1
+
+[resource]
+script = ExtResource("2_moments")
+springs = PackedVector4Array(2.4, 1.6, 0.4, 0.4, 1.5, 1.5, 0.7, 0.7, 1.6, 1.6, 0.55, 0.55, 2, 2, 0.9, 0.9)
+feels = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+list = Array[ExtResource("1_moment")]([SubResource("loose1"), SubResource("hunt1"), SubResource("called1")])

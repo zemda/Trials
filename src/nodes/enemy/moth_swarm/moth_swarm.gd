@@ -12,8 +12,6 @@ const LIGHT_GROUP := &"light_source"
 @export_range(10.0, 400.0, 1.0, "or_greater") var draw_speed: float = 90.0
 ## the dense middle that kills, the loose moths outside it do nothing
 @export_range(4.0, 64.0, 0.5) var core_radius: float = 20.0
-@export_range(8.0, 128.0, 0.5) var edge_radius: float = 44.0
-@export_range(1, 64) var moth_count: int = 14
 @export_range(8.0, 128.0, 0.5) var orbit_radius: float = 40.0
 ## radians per second round a light
 @export_range(0.2, 8.0, 0.1) var orbit_speed: float = 1.8
@@ -23,12 +21,10 @@ var home := Vector2.ZERO
 var light: Node2D
 
 @onready var fsm: FSM = $FSM
-@onready var cloud: MothCloud = $Cloud
 
 
 func _ready() -> void:
 	home = global_position
-	cloud.setup(moth_count, edge_radius)
 	($Core/CollisionShape2D.shape as CircleShape2D).radius = core_radius
 	fsm.set_host(self)
 
