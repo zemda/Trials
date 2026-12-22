@@ -1,5 +1,6 @@
 extends Control
 
+signal level_focused(level: LevelInfo)
 signal level_chosen(path: String)
 signal run_continued(run: SavedRun)
 signal back_pressed
@@ -10,16 +11,15 @@ const SAVED_TEXT := " (in progress)"
 var _picked_path := ""
 var _picked_button: Button
 
-@onready var _panel: Control = $PanelContainer
+@onready var _panel: Control = $Panel
 @onready var _prompt: SavedRunPrompt = $SavedRunPrompt
-@onready var _levels: GridContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/LevelsGrid
-@onready var _total: Label = $PanelContainer/MarginContainer/VBoxContainer/TotalLabel
-@onready var _back_button: FocusMarkedButton = $PanelContainer/MarginContainer/VBoxContainer/BackButton
+@onready var _levels: GridContainer = $Panel/ScrollContainer/LevelsGrid
+@onready var _total: Label = $Panel/Footer/TotalLabel
+@onready var _back_button: FocusMarkedButton = $Panel/Footer/BackButton
 
 
 func _ready() -> void:
 	_back_button.pressed.connect(back_pressed.emit)
-	_back_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var keys := MenuKeys.attach(self)
 	keys.back_requested.connect(back_pressed.emit)
 	keys.is_blocked = _prompt.is_visible
@@ -63,16 +63,20 @@ func _fill() -> Button:
 		_levels.remove_child(child)
 		child.queue_free()
 	var first_open: Button = null
-	for level in LevelCatalog.levels:
+	for i in LevelCatalog.levels.size():
+		var level := LevelCatalog.levels[i]
 		var unlocked := _is_unlocked(level.path)
 		var button := FocusMarkedButton.new()
-		button.label = level.title
+		button.label = "%02d" % (i + 1)
+		if unlocked:
+			button.label += "  " + level.place
 		if GameManager.saves.find(SavedRun.short_name(level.path)) != null:
 			button.label += SAVED_TEXT
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.disabled = not unlocked
 		button.focus_mode = Control.FOCUS_ALL if unlocked else Control.FOCUS_NONE
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.focus_entered.connect(level_focused.emit.bind(level))
 		button.pressed.connect(_pick.bind(level.path, button))
 		_levels.add_child(button)
 

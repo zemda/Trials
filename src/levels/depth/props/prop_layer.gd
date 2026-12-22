@@ -11,9 +11,10 @@ var _claimed := {}
 func build(context: DepthContext) -> void:
 	_context = context
 	for rule in rules:
-		pacer = FramePacer.new(self)
+		pacer = FramePacer.new(self) if context.pacer == null else context.pacer
 		await rule.place(context, self)
-		await get_tree().process_frame
+		if context.pacer == null:
+			await get_tree().process_frame
 
 
 ## false when another prop of this layer already took one of the spots, otherwise they are taken now

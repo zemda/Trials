@@ -109,6 +109,7 @@ func _run() -> void:
 			print("CASE %s %.2fs (%d tests)" % [case_name, case_elapsed_ms / 1000.0, ran_in_case])
 
 	_report()
+	await SceneChanger.stop_loading()
 	get_tree().quit(0 if _failures.is_empty() else 1)
 
 

@@ -17,6 +17,8 @@ const TURNS := 16
 const JUMP := 32.0
 
 var level: Node
+## px of the view that must stay free too
+var calm := Rect2()
 # where everything stands when the level starts, pieces are placed by it so that every load looks the same
 var _homes: Array[Rect2] = []
 var _things: Array[SeenThing] = []
@@ -125,7 +127,8 @@ func _note_homes() -> void:
 
 # gathers what is in the view once per frame, however many pieces ask
 func _look() -> void:
-	var view := DepthPlane.view_rect(get_viewport()).grow(FOLLOW_MARGIN)
+	var shown := DepthPlane.view_rect(get_viewport())
+	var view := shown.grow(FOLLOW_MARGIN)
 	var frame := Engine.get_process_frames()
 	var jumped := view.position.distance_to(_seen_view.position) > JUMP
 	if frame == _seen_frame and not jumped:
@@ -146,6 +149,9 @@ func _look() -> void:
 		var middle := _middle_of(node)
 		if view.has_point(middle):
 			_seen.append(Rect2(middle, Vector2.ZERO))
+	if calm.has_area():
+		var px := shown.size / get_viewport().get_visible_rect().size
+		_seen.append(Rect2(shown.position + calm.position * px, calm.size * px))
 	_in_view = _seen.size()
 	if _player != null:
 		var way := (_player.velocity * AHEAD).limit_length(REACH)

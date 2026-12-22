@@ -31,6 +31,16 @@ static func shrink(drawing: Texture2D) -> PackedColorArray:
 	return sheet.tones
 
 
+static func shrink_all(scene: PackedScene) -> void:
+	var state := scene.get_state()
+	for node in state.get_node_count():
+		if state.get_node_instance(node) != null:
+			shrink_all(state.get_node_instance(node))
+		for property in state.get_node_property_count(node):
+			if state.get_node_property_name(node, property) == &"structure":
+				shrink(state.get_node_property_value(node, property))
+
+
 static func _of(path: String) -> Sheet:
 	var place := path.get_basename() + SUFFIX
 	var sheet: Sheet = load(place) if ResourceLoader.exists(place) else null

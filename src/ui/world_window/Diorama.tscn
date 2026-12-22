@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/world_window/diorama.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="2_back"]
+
+[node name="Diorama" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" parent="." instance=ExtResource("2_back")]
+z_index = -5
+
+[node name="Map" type="Node" parent="."]

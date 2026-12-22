@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/world_window/world_window.gd" id="1_window"]
+[ext_resource type="Script" path="res://ui/world_window/stage_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://ui/world_window/wanderer.gd" id="3_wanderer"]
+[ext_resource type="PackedScene" path="res://nodes/player/rig/tinted_rig.tscn" id="4_rig"]
+
+[ext_resource type="Script" path="res://ui/world_window/world_dark.gd" id="5_dark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/world_window/plain.svg" id="6_plain"]
+
+[ext_resource type="Shader" path="res://ui/world_window/world_dark.gdshader" id="7_shader"]
+[ext_resource type="Shader" path="res://ui/world_window/dark_line.gdshader" id="8_line"]
+[ext_resource type="PackedScene" path="res://ui/title_word/HeartLight.tscn" id="9_heart"]
+
+[sub_resource type="Gradient" id="shade"]
+offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
+colors = PackedColorArray(0.008, 0.01, 0.016, 0, 0.008, 0.01, 0.016, 0.62, 0.008, 0.01, 0.016, 0.8, 0.008, 0.01, 0.016, 0.86)
+
+[sub_resource type="GradientTexture2D" id="shade_texture"]
+gradient = SubResource("shade")
+width = 284
+height = 1
+
+[sub_resource type="WorldBoundaryShape2D" id="plain"]
+
+[sub_resource type="RectangleShape2D" id="step"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="dark"]
+shader = ExtResource("7_shader")
+
+[sub_resource type="ShaderMaterial" id="line"]
+shader = ExtResource("8_line")
+
+[node name="WorldWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_window")
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -284.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("shade_texture")
+expand_mode = 1
+
+[node name="Stage" type="SubViewport" parent="."]
+physics_interpolation_mode = 2
+disable_3d = true
+handle_input_locally = false
+gui_disable_input = true
+canvas_item_default_texture_filter = 0
+size_2d_override_stretch = true
+
+[node name="Plain" type="StaticBody2D" parent="Stage"]
+
+[node name="Shape" type="CollisionShape2D" parent="Stage/Plain"]
+shape = SubResource("plain")
+
+[node name="Step" type="CollisionShape2D" parent="Stage/Plain"]
+shape = SubResource("step")
+disabled = true
+
+[node name="Camera" type="Camera2D" parent="Stage" node_paths=PackedStringArray("wanderer")]
+script = ExtResource("2_camera")
+wanderer = NodePath("../Wanderer")
+
+[node name="Wanderer" type="Node2D" parent="Stage" node_paths=PackedStringArray("step") groups=["Player"]]
+script = ExtResource("3_wanderer")
+step = NodePath("../Plain/Step")
+
+[node name="Figure" parent="Stage/Wanderer" instance=ExtResource("4_rig")]
+z_index = 50
+
+[node name="HeartLight" parent="Stage/Wanderer" node_paths=PackedStringArray("rig") instance=ExtResource("9_heart")]
+z_index = 51
+rig = NodePath("../Figure/Rig")
+
+[node name="Dark" type="Node2D" parent="Stage" node_paths=PackedStringArray("wanderer")]
+visibility_layer = 2
+z_index = 40
+script = ExtResource("5_dark")
+wanderer = NodePath("../Wanderer")
+
+[node name="Black" type="ColorRect" parent="Stage/Dark"]
+material = SubResource("dark")
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+mouse_filter = 2
+color = Color(0.008, 0.01, 0.016, 1)
+
+[node name="Line" type="Sprite2D" parent="Stage/Dark"]
+material = SubResource("line")
+texture_repeat = 2
+position = Vector2(0, 1)
+texture = ExtResource("6_plain")
+region_enabled = true
+region_rect = Rect2(0, 0, 1440, 8)
+offset = Vector2(0, -2)
+
+[node name="Rest" type="Timer" parent="."]
+wait_time = 0.11
+one_shot = true

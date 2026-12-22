@@ -1,6 +1,8 @@
 [gd_resource type="Theme" load_steps=14 format=3]
 
 [ext_resource type="FontFile" uid="uid://bomkcxytw7yvr" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/slider_grabber.svg" id="2_grabber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/slider_grabber_lit.svg" id="3_grabber_lit"]
 
 [sub_resource type="StyleBoxEmpty" id="row"]
 content_margin_left = 6.0
@@ -110,11 +112,8 @@ DisplayLabel/colors/font_color = Color(1, 0.96, 0.86, 1)
 DisplayLabel/colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
 DisplayLabel/constants/outline_size = 4
 DisplayLabel/font_sizes/font_size = 32
-GameTitleLabel/base_type = &"Label"
-GameTitleLabel/colors/font_color = Color(1, 1, 1, 1)
-GameTitleLabel/colors/font_outline_color = Color(0.3, 0.3, 0.34, 1)
-GameTitleLabel/constants/outline_size = 3
-GameTitleLabel/font_sizes/font_size = 48
+HSlider/icons/grabber = ExtResource("2_grabber")
+HSlider/icons/grabber_highlight = ExtResource("3_grabber_lit")
 HSlider/styles/grabber_area = SubResource("fill")
 HSlider/styles/grabber_area_highlight = SubResource("fill_lit")
 HSlider/styles/slider = SubResource("track")
@@ -126,8 +125,8 @@ HeadingLabel/font_sizes/font_size = 24
 HighlightLabel/base_type = &"Label"
 HighlightLabel/colors/font_color = Color(1, 1, 1, 1)
 HudCaption/base_type = &"Label"
-HudCaption/colors/font_color = Color(0.84, 0.82, 0.96, 0.7)
-HudCaption/colors/font_outline_color = Color(0.05, 0.04, 0.14, 1)
+HudCaption/colors/font_color = Color(0.82, 0.86, 0.94, 0.7)
+HudCaption/colors/font_outline_color = Color(0.03, 0.04, 0.08, 1)
 HudCaption/constants/outline_size = 2
 HudCaption/font_sizes/font_size = 8
 HudWarning/base_type = &"HudCaption"

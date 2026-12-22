@@ -64,6 +64,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	super()
 	if _ground != null:
 		_ground.material = _plain
 	for cover in _covers:

@@ -14,6 +14,8 @@ func _focused_in(root: Node) -> bool:
 
 
 func test_start_screen_opens_and_closes_its_screens_with_keys() -> void:
+	# a menu left by the case before takes the keys first
+	get_tree().unload_current_scene()
 	var start: Node = START_SCENE.instantiate()
 	add_child(start)
 	await _wait(5)

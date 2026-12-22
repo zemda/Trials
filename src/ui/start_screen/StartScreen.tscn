@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b0hjee3bw5mrw"]
+[gd_scene format=3 uid="uid://b0hjee3bw5mrw"]
 
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="1_a2roq"]
 [ext_resource type="Script" path="res://ui/focus_marked_button.gd" id="20_fmb"]
@@ -10,46 +10,21 @@
 [ext_resource type="PackedScene" path="res://ui/start_screen/level_select/LevelSelect.tscn" id="7_lvsel"]
 
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="8_menu"]
-[ext_resource type="PackedScene" uid="uid://gwtcddpvpmdy" path="res://levels/background/background.tscn" id="9_bg"]
-[ext_resource type="Script" path="res://ui/start_screen/backdrop_camera.gd" id="10_cam"]
-[ext_resource type="Script" path="res://ui/start_screen/title_figure.gd" id="11_fig"]
-[ext_resource type="PackedScene" uid="uid://fsxe3pnrpvr5" path="res://levels/level_tile_map.tscn" id="21_tiles"]
-[ext_resource type="PackedScene" path="res://nodes/player/rig/player_rig.tscn" id="12_rig"]
-[ext_resource type="Resource" path="res://levels/background/themes/moonlit.tres" id="bg_moonlit"]
+[ext_resource type="PackedScene" path="res://ui/world_window/WorldWindow.tscn" id="9_world"]
 [ext_resource type="PackedScene" path="res://ui/start_screen/saved_run/SavedRunPrompt.tscn" id="13_prompt"]
 
 [node name="StartScreen" type="CanvasLayer" groups=["ui_screen"]]
 physics_interpolation_mode = 2
 script = ExtResource("1_j518t")
 
-[node name="Backdrop" type="SubViewportContainer" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-stretch = true
-
-[node name="SubViewport" type="SubViewport" parent="Backdrop"]
-handle_input_locally = false
-size = Vector2i(496, 288)
-render_target_update_mode = 4
-
-[node name="Background" parent="Backdrop/SubViewport" instance=ExtResource("9_bg")]
-offset_left = -807.0
-offset_bottom = 598.0
-map_theme = ExtResource("bg_moonlit")
-backdrop_height = -100.0
-
-[node name="Camera2D" type="Camera2D" parent="Backdrop/SubViewport"]
-position = Vector2(0, -100)
-script = ExtResource("10_cam")
+[node name="World" parent="." instance=ExtResource("9_world")]
 
 [node name="Scrim" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0, 0, 0, 0.4)
+color = Color(0.01, 0.014, 0.024, 0)
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -64,47 +39,21 @@ theme = ExtResource("1_a2roq")
 visible = false
 layout_mode = 1
 
-[node name="Header" type="Control" parent="Control"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TitleLabel" type="Label" parent="Control/Header"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 14.0
-offset_bottom = 66.0
-grow_horizontal = 2
-theme_type_variation = &"GameTitleLabel"
-text = "Trials"
-horizontal_alignment = 1
-
-[node name="Figure" type="Node2D" parent="Control/Header"]
-position = Vector2(248, 105)
-script = ExtResource("11_fig")
-
-[node name="Ledge" parent="Control/Header/Figure" instance=ExtResource("21_tiles")]
-position = Vector2(-40, 3)
-
-[node name="Rig" parent="Control/Header/Figure" instance=ExtResource("12_rig")]
-
 [node name="CenterContainer" type="CenterContainer" parent="Control"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 11
+anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 96.0
-grow_horizontal = 2
+offset_left = -194.0
+offset_top = 88.0
+offset_bottom = -16.0
+grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("8_menu")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer"]
-custom_minimum_size = Vector2(200, 120)
+custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_constants/separation = 3
 
@@ -114,6 +63,7 @@ layout_mode = 2
 theme_type_variation = &"HudCaption"
 text = "a saved run does not fit this version any more and was removed"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="NewGameButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
@@ -156,17 +106,24 @@ layout_mode = 1
 
 [node name="SavedRunPrompt" parent="Control" instance=ExtResource("13_prompt")]
 layout_mode = 1
-offset_top = 96.0
+anchors_preset = 11
+anchor_left = 1.0
+offset_left = -194.0
+offset_top = 88.0
+offset_bottom = -16.0
+grow_horizontal = 0
 
 [node name="VersionLabel" type="Label" parent="Control"]
 modulate = Color(0.45, 0.45, 0.48, 1)
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -194.0
 offset_top = -16.0
-grow_horizontal = 2
+grow_horizontal = 0
 grow_vertical = 0
 theme_type_variation = &"HighlightLabel"
 text = "v0.1.0"

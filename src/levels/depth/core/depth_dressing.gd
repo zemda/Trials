@@ -3,7 +3,6 @@ extends Node2D
 
 signal dressed
 
-const GRID_MARGIN := 24
 const FULL_ONLY := &"depth_full"
 const REVEAL_TIME := 0.5
 
@@ -12,8 +11,18 @@ const REVEAL_TIME := 0.5
 ## Forces a quality instead of the player's setting, -1 follows the setting.
 @export var quality_override := -1
 @export var light: PlaceLight
+## cells round the ground
+@export var grid_margin := 24
 
+## with one the layers share its frames and show together at the end
+var pacer: FramePacer
 var context: DepthContext
+## px of the view that near things leave free, as where a list stands
+var calm := Rect2():
+	set(value):
+		calm = value
+		if context != null and context.watch != null:
+			context.watch.calm = value
 
 
 ## builds one layer per frame, a big level takes a hundred milliseconds of rules and masks
@@ -30,9 +39,10 @@ func _ready() -> void:
 	context = DepthContext.new()
 	context.level = get_parent() as Node2D
 	context.ground = ground
-	context.grid = SolidGrid.from_layer(ground, GRID_MARGIN)
+	context.grid = SolidGrid.from_layer(ground, grid_margin)
 	context.back_scale = back_scale
 	context.quality = quality
+	context.pacer = pacer
 	context.player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:
@@ -42,17 +52,30 @@ func _ready() -> void:
 		layer.hide()
 	if not context.level.is_node_ready():
 		await context.level.ready
+	await _breathe()
 	context.watch = ForegroundWatch.new()
 	context.watch.level = context.level
+	context.watch.calm = calm
 	add_child(context.watch)
 	_let_light_in(layers)
 	for layer: DepthLayer in layers:
 		layer.prepare(context)
+		await _breathe()
 	for layer: DepthLayer in layers:
 		await layer.build(context)
-		_reveal(layer)
-		await get_tree().process_frame
+		await _breathe()
+		if pacer == null:
+			_reveal(layer)
+			await get_tree().process_frame
+	if pacer != null:
+		for layer: DepthLayer in layers:
+			layer.show()
 	dressed.emit()
+
+
+func _breathe() -> void:
+	if pacer != null:
+		await pacer.pace()
 
 
 ## sheets of world behind the play plane cannot do without a light, everything else looks as drawn when there is none

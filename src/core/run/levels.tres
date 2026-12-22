@@ -1,126 +1,285 @@
-[gd_resource type="Resource" script_class="LevelList" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="LevelList" format=3]
 
 [ext_resource type="Script" path="res://core/run/level_list.gd" id="1"]
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="2"]
+[ext_resource type="Script" path="res://core/run/level_view.gd" id="3"]
+
+[sub_resource type="Resource" id="view_01"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/moonlit.tres"
+ground = "res://ui/world_window/grounds/ledge.tscn"
+spot = Vector2(308, -240)
+word = "res://ui/title_word/TitleWord.tscn"
+anchor = Vector2(164, 128)
+backdrop_height = -100.0
 
 [sub_resource type="Resource" id="info_01"]
 script = ExtResource("2")
 path = "res://levels/level01/Level01.tscn"
 title = "Level 01"
+place = "Grave Moon"
+view = SubResource("view_01")
 board = "level_time_Level01"
+
+[sub_resource type="Resource" id="view_02"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/sky_dusk.tres"
+spot = Vector2(2515, -523)
+backdrop_height = -100.0
 
 [sub_resource type="Resource" id="info_02"]
 script = ExtResource("2")
 path = "res://levels/level02/Level02.tscn"
 title = "Level 02"
+place = "The Broken Viaduct"
+view = SubResource("view_02")
 board = "level_time_Level02"
+
+[sub_resource type="Resource" id="view_03"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/sunset_coast.tres"
+spot = Vector2(1480, -717)
+backdrop_height = -100.0
 
 [sub_resource type="Resource" id="info_03"]
 script = ExtResource("2")
 path = "res://levels/level03/Level03.tscn"
 title = "Level 03"
+place = "Ship Graveyard"
+view = SubResource("view_03")
 board = "level_time_Level03"
+
+[sub_resource type="Resource" id="view_04"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/dark_forest.tres"
+spot = Vector2(3037, -1097)
+backdrop_height = -100.0
 
 [sub_resource type="Resource" id="info_04"]
 script = ExtResource("2")
 path = "res://levels/level04/Level04.tscn"
 title = "Level 04"
+place = "The Watching Wood"
+view = SubResource("view_04")
 board = "level_time_Level04"
+
+[sub_resource type="Resource" id="view_05"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/observatory.tres"
+depth = "res://levels/level05/level05_depth.tscn"
+spot = Vector2(6120, -1497)
+backdrop_height = -1560.0
 
 [sub_resource type="Resource" id="info_05"]
 script = ExtResource("2")
 path = "res://levels/level05/Level05.tscn"
 title = "Level 05"
+place = "Drowned Observatory"
+view = SubResource("view_05")
 board = "level_time_Level05"
+
+[sub_resource type="Resource" id="view_06"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/storm.tres"
+spot = Vector2(233, -3479)
+backdrop_height = -300.0
 
 [sub_resource type="Resource" id="info_06"]
 script = ExtResource("2")
 path = "res://levels/level06/Level06.tscn"
 title = "Level 06"
+place = "The Iron Light"
+view = SubResource("view_06")
 board = "level_time_Level06"
+
+[sub_resource type="Resource" id="view_07"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/foundry.tres"
+depth = "res://levels/level07/level07_depth.tscn"
+spot = Vector2(3600, 265)
+backdrop_height = -100.0
 
 [sub_resource type="Resource" id="info_07"]
 script = ExtResource("2")
 path = "res://levels/level07/Level07.tscn"
 title = "Level 07"
+place = "The Works"
+view = SubResource("view_07")
 board = "level_time_Level07"
+
+[sub_resource type="Resource" id="view_08"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/sky_dawn.tres"
+depth = "res://levels/level08/level08_depth.tscn"
+spot = Vector2(4700, -250)
+backdrop_height = -700.0
 
 [sub_resource type="Resource" id="info_08"]
 script = ExtResource("2")
 path = "res://levels/level08/Level08.tscn"
 title = "Level 08"
+place = "Quarry of Clouds"
+view = SubResource("view_08")
 board = "level_time_Level08"
+
+[sub_resource type="Resource" id="view_09"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/crystal_grotto.tres"
+depth = "res://levels/level09/level09_depth.tscn"
+spot = Vector2(560, 848)
 
 [sub_resource type="Resource" id="info_09"]
 script = ExtResource("2")
 path = "res://levels/level09/Level09.tscn"
 title = "Level 09"
+place = "Crystal Mine"
+view = SubResource("view_09")
 board = "level_time_Level09"
+
+[sub_resource type="Resource" id="view_10"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/canyon.tres"
+spot = Vector2(570, 117)
 
 [sub_resource type="Resource" id="info_10"]
 script = ExtResource("2")
 path = "res://levels/level10/Level10.tscn"
 title = "Level 10"
+place = "Carved Canyon"
+view = SubResource("view_10")
 board = "level_time_Level10"
+
+[sub_resource type="Resource" id="view_11"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/ice_cavern.tres"
+ground = "res://ui/world_window/grounds/room.tscn"
+spot = Vector2(2064, 704)
 
 [sub_resource type="Resource" id="info_11"]
 script = ExtResource("2")
 path = "res://levels/level11/Level11.tscn"
 title = "Level 11"
+place = "The Frozen Beast"
+view = SubResource("view_11")
 board = "level_time_Level11"
+
+[sub_resource type="Resource" id="view_12"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/summit.tres"
+spot = Vector2(2833, 1038)
 
 [sub_resource type="Resource" id="info_12"]
 script = ExtResource("2")
 path = "res://levels/level12/Level12.tscn"
 title = "Level 12"
+place = "Pilgrims' Peak"
+view = SubResource("view_12")
 board = "level_time_Level12"
+
+[sub_resource type="Resource" id="view_18"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/rift.tres"
+spot = Vector2(233, 393)
 
 [sub_resource type="Resource" id="info_18"]
 script = ExtResource("2")
 path = "res://levels/level18/Level18.tscn"
 title = "Level 18"
+place = "Violet Rift"
+view = SubResource("view_18")
 board = "level_time_Level18"
+
+[sub_resource type="Resource" id="view_17"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/cinderdeep.tres"
+spot = Vector2(2800, 500)
 
 [sub_resource type="Resource" id="info_17"]
 script = ExtResource("2")
 path = "res://levels/level17/Level17.tscn"
 title = "Level 17"
+place = "Mountain's Lungs"
+view = SubResource("view_17")
 board = "level_time_Level17"
+
+[sub_resource type="Resource" id="view_16"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/rampart.tres"
+spot = Vector2(233, 393)
 
 [sub_resource type="Resource" id="info_16"]
 script = ExtResource("2")
 path = "res://levels/level16/Level16.tscn"
 title = "Level 16"
+place = "The Fallen Wall"
+view = SubResource("view_16")
 board = "level_time_Level16"
+
+[sub_resource type="Resource" id="view_19"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/pale_chapel.tres"
+spot = Vector2(400, 285)
 
 [sub_resource type="Resource" id="info_19"]
 script = ExtResource("2")
 path = "res://levels/level19/Level19.tscn"
 title = "Level 19"
+place = "Mirror Chapel"
+view = SubResource("view_19")
 board = "level_time_Level19"
+
+[sub_resource type="Resource" id="view_14"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/blackwater.tres"
+spot = Vector2(430, 1850)
 
 [sub_resource type="Resource" id="info_14"]
 script = ExtResource("2")
 path = "res://levels/level14/Level14.tscn"
 title = "Level 14"
+place = "The Sunken Village"
+view = SubResource("view_14")
 board = "level_time_Level14"
+
+[sub_resource type="Resource" id="view_13"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/ossuary.tres"
+depth = "res://levels/level13/level13_depth.tscn"
+spot = Vector2(2833, 462)
 
 [sub_resource type="Resource" id="info_13"]
 script = ExtResource("2")
 path = "res://levels/level13/Level13.tscn"
 title = "Level 13"
+place = "The Bone Cellar"
+view = SubResource("view_13")
 board = "level_time_Level13"
+
+[sub_resource type="Resource" id="view_20"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/eclipse.tres"
+spot = Vector2(233, 1033)
 
 [sub_resource type="Resource" id="info_20"]
 script = ExtResource("2")
 path = "res://levels/level20/Level20.tscn"
 title = "Level 20"
+place = "Black Sun Keep"
+view = SubResource("view_20")
 board = "level_time_Level20"
+
+[sub_resource type="Resource" id="view_15"]
+script = ExtResource("3")
+theme = "res://levels/background/themes/belfry.tres"
+depth = "res://levels/level15/level15_depth.tscn"
+spot = Vector2(9600, 1720)
 
 [sub_resource type="Resource" id="info_15"]
 script = ExtResource("2")
 path = "res://levels/level15/Level15.tscn"
 title = "Level 15"
+place = "The Last Bell"
+view = SubResource("view_15")
 board = "level_time_Level15"
 
 [resource]

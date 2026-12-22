@@ -21,6 +21,8 @@ var front_mask: Texture2D
 ## apparent size of the back of the wall, 0 when the light finds none
 var wall_scale := 0.0
 var windows: Array[WallWindow] = []
+## null when each layer takes frames of its own
+var pacer: FramePacer
 
 var _zones: Array[Rect2] = []
 var _walled_outside := false

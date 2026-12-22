@@ -22,6 +22,25 @@ func load_ahead(path: String) -> void:
 		_loader_path = path
 
 
+func is_loading_ahead() -> bool:
+	return _loader_path != "" and _loader.is_alive()
+
+
+## something smaller on the same thread, null when a scene change cuts in
+func load_aside(job: Callable) -> Variant:
+	while _loader.is_started() and not is_changing_scene():
+		await get_tree().process_frame
+	if is_changing_scene() or _is_quitting:
+		return null
+	if _loader.start(job) != OK or not _loader.is_started():
+		return job.call()
+	while _loader.is_alive():
+		await get_tree().process_frame
+		if is_changing_scene() or _is_quitting:
+			return null
+	return _join()
+
+
 # quitting while the loader runs can leave the process running for good
 func stop_loading() -> void:
 	_is_quitting = true
@@ -31,7 +50,7 @@ func stop_loading() -> void:
 	if _loader.is_alive():
 		push_warning("SceneChanger: quitting while %s still loads" % _loader_path)
 	elif _loader.is_started():
-		_loader.wait_to_finish()
+		_join()
 
 
 func goto_scene(path: String) -> void:
@@ -76,14 +95,21 @@ func _load(path: String) -> PackedScene:
 
 func _take_loaded() -> PackedScene:
 	LoadingScreen.show_loading_screen(false)
-	var needs := ResourceLoader.get_dependencies(_loader_path)
+	var needs := ResourceLoader.get_dependencies(_loader_path) if _loader_path != "" else PackedStringArray()
 	await get_tree().process_frame
 	while _loader.is_alive():
 		LoadingScreen.update_progress(_progress(needs))
 		await get_tree().process_frame
 	_loader_path = ""
 	# stop_loading may have joined it already
-	return _loader.wait_to_finish() as PackedScene if _loader.is_started() else null
+	return _join() as PackedScene if _loader.is_started() else null
+
+
+# a thread holds on to what it returned
+func _join() -> Variant:
+	var result: Variant = _loader.wait_to_finish()
+	_loader = Thread.new()
+	return result
 
 
 func _progress(needs: PackedStringArray) -> float:

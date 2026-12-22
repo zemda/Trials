@@ -97,6 +97,8 @@ func _ready() -> void:
 
 func build(context: DepthContext) -> void:
 	_context = context
+	# what does not belong in this view is gone at once, not in front of the player
+	_view = Rect2(Vector2.INF, Vector2.ZERO)
 
 
 func _process(delta: float) -> void:

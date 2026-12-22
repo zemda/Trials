@@ -1,6 +1,8 @@
 class_name EndScreen
 extends Node
 
+const WORLD_WINDOW := preload("res://ui/world_window/WorldWindow.tscn")
+
 @export var leaderboard_scene: PackedScene
 
 @onready var _vignette: Vignette = $Vignette
@@ -14,6 +16,7 @@ extends Node
 @onready var _ui: Control = %UI
 
 var _session: RunSession
+var _world: WorldWindow
 
 
 func _ready() -> void:
@@ -25,7 +28,7 @@ func _ready() -> void:
 	_vignette.chest.focus_neighbor_top = _vignette.chest.get_path_to(_rows_scroll)
 	_menu.play_again_pressed.connect(GameManager.restart_game)
 	_menu.main_menu_pressed.connect(GameManager.go_to_main_menu)
-	_menu.level_select_pressed.connect(_level_select.open)
+	_menu.level_select_pressed.connect(_open_level_select)
 	_menu.leaderboard_pressed.connect(_show_leaderboard)
 	_level_select.back_pressed.connect(_close_level_select)
 	_level_select.level_chosen.connect(_play_level)
@@ -57,21 +60,36 @@ func _on_reward_opened() -> void:
 	_rick_roll.launch()
 
 
+func _open_level_select() -> void:
+	# the one who walks through the list takes his place
+	GameManager.delete_player()
+	_world = WORLD_WINDOW.instantiate()
+	_ui.add_child(_world)
+	_ui.move_child(_world, _level_select.get_index())
+	_level_select.level_focused.connect(_world.visit)
+	_level_select.open()
+
+
 func _close_level_select() -> void:
+	_world.queue_free()
 	_level_select.visible = false
 	_menu.reopen()
 
 
 func _play_level(path: String) -> void:
-	_menu.lock()
-	_level_select.visible = false
+	await _leave_level_select(path)
 	GameManager.start_single_level(path)
 
 
 func _continue_run(run: SavedRun) -> void:
+	await _leave_level_select(run.scene)
+	GameManager.continue_run(run)
+
+
+func _leave_level_select(scene: String) -> void:
 	_menu.lock()
 	_level_select.visible = false
-	GameManager.continue_run(run)
+	await _world.leave(scene)
 
 
 func _show_leaderboard() -> void:
