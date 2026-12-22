@@ -34,6 +34,12 @@ script = ExtResource("9_cool")
 visibility_layer = 2
 script = ExtResource("2_column")
 
+[node name="Smoke" type="ColorRect" parent="Column"]
+visible = false
+z_index = -1
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
 [node name="Scald" parent="." instance=ExtResource("3_hazard")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scald"]

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/front_balcony.svg" id="2_t"]
+
+[node name="EclipseBalcony" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(0, -76.5, 214, 153)
+parts = Array[Rect2]([Rect2(0, -76.5, 30, 153), Rect2(30, -76.5, 61, 137), Rect2(91, -57.5, 61, 86), Rect2(152, -76.5, 62, 105)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-32, -76.5)

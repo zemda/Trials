@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/fg_banner.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="3_c"]
 
 [node name="EclipseBanner" type="Node2D"]
 script = ExtResource("1_f")
 area = Rect2(-30, 0, 60, 110)
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Cloth" type="Node2D" parent="."]
+script = ExtResource("3_c")
 texture = ExtResource("2_t")
-centered = false
-offset = Vector2(-30, 0)
+sway = 0.09
+push_radius = 16.0

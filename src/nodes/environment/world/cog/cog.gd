@@ -85,4 +85,5 @@ func _draw() -> void:
 	if not ferris:
 		return
 	for i in platforms:
+		draw_line(Vector2.ZERO, platform_position(i), Color.BLACK, 4.0)
 		draw_line(Vector2.ZERO, platform_position(i), SPOKE_COLOR, 2.0)

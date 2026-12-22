@@ -3,6 +3,7 @@ extends PhaseBinding
 ## lumen blocks are solid while their cell is inside the radius of a lit lantern
 
 const KIT_KEY: StringName = &"lumen"
+const GHOST_KEY: StringName = &"lumen_ghost"
 const SOLID_ART: Texture2D = preload("res://assets/sprites/world/lumen_block/solid.svg")
 const GHOST_ART: Texture2D = preload("res://assets/sprites/world/lumen_block/ghost.svg")
 const TILE := 16
@@ -52,7 +53,8 @@ func _physics_process(_delta: float) -> void:
 
 func _skin(block: PhaseBlock) -> Array[Texture2D]:
 	var solid := MapKit.texture_for(block, KIT_KEY, SOLID_ART)
-	return [solid, GHOST_ART, GHOST_ART, GHOST_ART, solid, GHOST_ART]
+	var ghost := MapKit.texture_for(block, GHOST_KEY, GHOST_ART)
+	return [solid, ghost, ghost, ghost, solid, ghost]
 
 
 func _split(block: PhaseBlock) -> void:

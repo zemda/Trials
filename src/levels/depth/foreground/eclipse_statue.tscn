@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/front_statue.svg" id="2_t"]
+
+[node name="EclipseStatue" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(0, -111.5, 174, 223)
+parts = Array[Rect2]([Rect2(0, -43.5, 9, 155), Rect2(9, -108.5, 41, 220), Rect2(50, -111.5, 42, 217), Rect2(92, -66.5, 41, 155), Rect2(133, -62.5, 41, 22)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-32, -111.5)

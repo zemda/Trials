@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/front_lamp.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="3_c"]
+
+[node name="EclipseLamp" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-42, 0, 84, 200)
+parts = Array[Rect2]([Rect2(-10, 0, 20, 116), Rect2(-42, 116, 84, 84)])
+
+[node name="Lamp" type="Node2D" parent="."]
+position = Vector2(0, -32)
+script = ExtResource("3_c")
+texture = ExtResource("2_t")
+links = 5
+fold_shade = 0.1
+sway = 0.09
+push_radius = 60.0

@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="3_tile"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="4_motes"]
+[ext_resource type="Script" path="res://levels/depth/life/circler.gd" id="5_circler"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="6_swing"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="7_cloth"]
+[ext_resource type="Script" path="res://levels/depth/life/eclipse_disc.gd" id="8_disc"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/eclipse_disc.gdshader" id="9_disc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/sky.svg" id="10_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/spires.svg" id="10_spires"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/sun.svg" id="10_sun"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/wall.svg" id="11_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/bridges.svg" id="12_bridges"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/arcade.svg" id="13_arcade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/black_sun.svg" id="14_sun"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/link.svg" id="15_link"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/banner.svg" id="16_banner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/rag.svg" id="17_rag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/skull.svg" id="18_skull"]
+
+[sub_resource type="ShaderMaterial" id="Disc"]
+shader = ExtResource("9_disc")
+shader_parameter/radius = 46.0
+shader_parameter/dark = Color(0.075, 0.058, 0.04, 1)
+
+[node name="EclipseVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(0, 1160, 1152, 6360)
+closed = true
+calm = 0.7
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("10_sky")
+art_offset = Vector2(-507, -230)
+stacked = false
+distant = true
+near_scale = 0.01
+far_scale = 0.01
+
+[node name="Sun" type="Sprite2D" parent="Sky"]
+material = SubResource("Disc")
+position = Vector2(-165, 6)
+texture = ExtResource("10_sun")
+script = ExtResource("8_disc")
+span = Vector2(7100, 1700)
+start = Vector2(57, 42)
+end = Vector2(3.4, 2.4)
+
+[node name="Outside" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("10_spires")
+art_offset = Vector2(-160, 0)
+stacked = false
+distant = true
+near_scale = 0.2
+far_scale = 0.2
+
+[node name="Circler" type="Node2D" parent="Outside" groups=["depth_full"]]
+script = ExtResource("5_circler")
+head = ExtResource("18_skull")
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("11_wall")
+art_offset = Vector2(-215, 400)
+stacked = false
+near_scale = 0.46
+far_scale = 0.445
+
+[node name="Bridges" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("12_bridges")
+storey_shift = 384.0
+near_scale = 0.64
+far_scale = 0.6
+
+[node name="Tile" type="Node2D" parent="Bridges" groups=["depth_full"]]
+script = ExtResource("3_tile")
+
+[node name="Rag" type="Node2D" parent="Bridges/Tile"]
+position = Vector2(262, 44)
+script = ExtResource("7_cloth")
+texture = ExtResource("17_rag")
+sway = 0.12
+push_radius = 0.0
+
+[node name="Rag2" type="Node2D" parent="Bridges/Tile"]
+position = Vector2(560, 42)
+script = ExtResource("7_cloth")
+texture = ExtResource("17_rag")
+sway = 0.14
+push_radius = 0.0
+
+[node name="Banner" type="Node2D" parent="Bridges/Tile"]
+position = Vector2(712, 452)
+script = ExtResource("7_cloth")
+texture = ExtResource("16_banner")
+sway = 0.1
+push_radius = 0.0
+
+[node name="BlackSun" type="Node2D" parent="Bridges"]
+position = Vector2(192, 2106)
+script = ExtResource("6_swing")
+
+[node name="Chain" type="Sprite2D" parent="Bridges/BlackSun"]
+texture_repeat = 2
+texture = ExtResource("15_link")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 190)
+
+[node name="Disc" type="Sprite2D" parent="Bridges/BlackSun"]
+texture = ExtResource("14_sun")
+centered = false
+offset = Vector2(-84, 184)
+
+[node name="Motes" type="CPUParticles2D" parent="Bridges" groups=["depth_full"]]
+amount = 60
+lifetime = 11.0
+preprocess = 11.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, 0.4)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 11.0
+color = Color(2, 2, 2, 1)
+script = ExtResource("4_motes")
+
+[node name="Arcade" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("13_arcade")
+storey_shift = 256.0
+near_scale = 0.84
+far_scale = 0.785
+
+[node name="Tile" type="Node2D" parent="Arcade" groups=["depth_full"]]
+script = ExtResource("3_tile")
+
+[node name="Banner" type="Node2D" parent="Arcade/Tile"]
+position = Vector2(320, 204)
+script = ExtResource("7_cloth")
+texture = ExtResource("16_banner")
+sway = 0.08
+
+[node name="Banner2" type="Node2D" parent="Arcade/Tile"]
+position = Vector2(64, 736)
+script = ExtResource("7_cloth")
+texture = ExtResource("16_banner")
+sway = 0.08
+
+[node name="Rag" type="Node2D" parent="Arcade/Tile"]
+position = Vector2(700, 14)
+script = ExtResource("7_cloth")
+texture = ExtResource("17_rag")
+sway = 0.12
+
+[node name="Rag2" type="Node2D" parent="Arcade/Tile"]
+position = Vector2(470, 14)
+script = ExtResource("7_cloth")
+texture = ExtResource("17_rag")
+sway = 0.12
+
+[node name="Motes" type="CPUParticles2D" parent="Arcade" groups=["depth_full"]]
+amount = 40
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, 0.4)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 16.0
+color = Color(2.4, 2.4, 2.4, 1)
+script = ExtResource("4_motes")

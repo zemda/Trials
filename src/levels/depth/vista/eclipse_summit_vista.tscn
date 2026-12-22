@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/circler.gd" id="3_circler"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/mist.svg" id="4_mist"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/crown.svg" id="5_crown"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/skull.svg" id="6_skull"]
+
+[node name="EclipseSummitVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(8, -400, 1136, 1560)
+
+[node name="Mist" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("4_mist")
+art_offset = Vector2(0, 89)
+stacked = false
+distant = true
+near_scale = 0.05
+far_scale = 0.05
+
+[node name="Circler" type="Node2D" parent="Mist" groups=["depth_full"]]
+script = ExtResource("3_circler")
+head = ExtResource("6_skull")
+
+[node name="Crown" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("5_crown")
+art_offset = Vector2(-118, 290)
+stacked = false
+near_scale = 0.72
+far_scale = 0.72

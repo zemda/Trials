@@ -31,6 +31,7 @@ const SLAM_REACH: float = 8.0
 
 var art: Node2D
 var _column: VentColumn
+var _smoke: ColorRect
 var _hiss: CPUParticles2D
 var _plume: CPUParticles2D
 var _primed := false
@@ -49,6 +50,9 @@ func _setup() -> void:
 	var half := width * TILE * 0.5
 	_column.size = Vector2(width * TILE, height * TILE)
 	_column.position = Vector2(0.0, -LIP - height * TILE * 0.5)
+	_smoke = $Column/Smoke
+	_smoke.position = -_column.size * 0.5
+	_smoke.size = _column.size
 	var strip: TextureRect = $Art/Grate
 	strip.texture = $KitDress.texture(strip.texture)
 	strip.position = Vector2(-half, -LIP)
@@ -152,7 +156,13 @@ func _apply_pose() -> void:
 	_state().pose()
 	_hiss.emitting = state == Stage.WARN
 	_plume.emitting = state == Stage.ERUPT
+	_smoke.visible = state in [Stage.ERUPT, Stage.COOL]
+	_smoke.modulate.a = _strength()
 	queue_redraw()
+
+
+func _strength() -> float:
+	return 1.0 if state == Stage.ERUPT else 0.4
 
 
 func _draw() -> void:
@@ -164,7 +174,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-half, -LIP - TILE, width * TILE, TILE), haze)
 	if state not in [Stage.ERUPT, Stage.COOL]:
 		return
-	var fade := 1.0 if state == Stage.ERUPT else 0.4
+	var fade := _strength()
 	var top := -LIP - height * TILE
 	var scald := -LIP - scald_tiles * TILE
 	draw_rect(Rect2(-half, top, width * TILE, height * TILE), Color(0.8, 0.76, 0.74, 0.06 * fade))

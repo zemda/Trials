@@ -1,50 +1,99 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="2_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_banner.tscn" id="fg_banner"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_column.tscn" id="fg_column"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_ash.tscn" id="fg_ash"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_statue.tscn" id="2_statue"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_statue_far.tscn" id="3_statue"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_balcony.tscn" id="4_rail"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_balcony_far.tscn" id="5_rail"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_candles.tscn" id="6_candles"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/eclipse_lamp.tscn" id="7_lamp"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="8_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="9_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/front_flakes.svg" id="10_flakes"]
 
-[sub_resource type="Resource" id="EclipseBanner"]
-script = ExtResource("2_surface")
-scene = ExtResource("fg_banner")
-chance = 0.2
-salt = 31
-clearance = 8
-min_thickness = 3
-half_span = 2
-
-[sub_resource type="Resource" id="EclipseColumn"]
-script = ExtResource("2_surface")
-scene = ExtResource("fg_column")
-chance = 0.15
-salt = 32
-side = 1
-clearance = 17
-min_thickness = 5
-half_span = 2
-
-[sub_resource type="Resource" id="EclipseAsh"]
-script = ExtResource("2_surface")
-scene = ExtResource("fg_ash")
-chance = 0.3
-salt = 33
-side = 1
-clearance = 4
-min_thickness = 3
-half_span = 4
+[sub_resource type="ShaderMaterial" id="Flakes"]
+shader = ExtResource("9_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(7, 24)
+shader_parameter/flutter = 30.0
+shader_parameter/size_range = Vector2(0.8, 2.4)
 
 [node name="EclipseForeground" type="Node2D"]
 
-[node name="Front" type="Node2D" parent="."]
+[node name="Statues" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30
-script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("EclipseBanner"), SubResource("EclipseColumn"), SubResource("EclipseAsh")])
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("2_statue")
+far_scene = ExtResource("3_statue")
+count = 4
+period = 1700.0
+period_across = 200.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.85, 1.05)
+mirrors = false
+drift = 0.0
+seed_value = 15
 
-[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
+[node name="Balconies" type="Node2D" parent="."]
 z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_rail")
+far_scene = ExtResource("5_rail")
+count = 4
+period = 1500.0
+period_across = 200.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.8, 1)
+mirrors = false
+drift = 0.0
+seed_value = 18
 
-[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
-color = Color(0.85, 0.75, 0.55, 0.2)
+[node name="Candles" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("6_candles")
+count = 2
+period = 1100.0
+period_across = 200.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.8, 1)
+mirrors = false
+drift = 0.0
+seed_value = 1
+
+[node name="Lamps" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("7_lamp")
+count = 3
+period = 1300.0
+period_across = 200.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.1)
+mirrors = false
+drift = 0.0
+seed_value = 2
+
+[node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Flakes")
+texture = ExtResource("10_flakes")
+script = ExtResource("8_flakes")

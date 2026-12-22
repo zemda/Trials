@@ -2,16 +2,31 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/palette.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/face_masonry.svg" id="2_face"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="4_support"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="5_surface"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_pillar.tscn" id="6_pillar"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_hanger.tscn" id="7_hanger"]
+[ext_resource type="Resource" path="res://levels/depth/themes/eclipse_light.tres" id="8_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/eclipse_vista.tscn" id="9_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/eclipse_summit_vista.tscn" id="9_summit"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_railing.tscn" id="10_railing"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_rubble.tscn" id="11_rubble"]
 
 [sub_resource type="Resource" id="Pillars"]
 script = ExtResource("4_support")
 scene = ExtResource("6_pillar")
 caves = false
 min_length = 2
+
+[sub_resource type="Resource" id="ShaftPillars"]
+script = ExtResource("4_support")
+scene = ExtResource("6_pillar")
+caves = false
+min_length = 2
+max_length = 8
+max_drop = 40
+min_drop = 30
 
 [sub_resource type="Resource" id="Hangers"]
 script = ExtResource("5_surface")
@@ -22,14 +37,40 @@ caves = false
 clearance = 2
 max_thickness = 3
 
+[sub_resource type="Resource" id="Railings"]
+script = ExtResource("5_surface")
+side = 1
+half_span = 2
+scene = ExtResource("10_railing")
+chance = 0.4
+salt = 11
+keep_clear = 44.0
+caves = false
+
+[sub_resource type="Resource" id="Rubble"]
+script = ExtResource("5_surface")
+side = 1
+half_span = 1
+scene = ExtResource("11_rubble")
+chance = 0.3
+salt = 12
+keep_clear = 28.0
+caves = false
+
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("8_light")
+
+[node name="Vista" parent="." instance=ExtResource("9_vista")]
+
+[node name="Summit" parent="." instance=ExtResource("9_summit")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("2_face")
 
 [node name="Structure" parent="." index="1"]
 modulate = Color(1.1, 1, 0.9, 1)
-rules = Array[Resource]([SubResource("Pillars"), SubResource("Hangers")])
+rules = Array[Resource]([SubResource("Pillars"), SubResource("ShaftPillars"), SubResource("Hangers"), SubResource("Railings"), SubResource("Rubble")])
 
 [node name="Dust" parent="Air" index="0"]
 color = Color(0.7, 0.62, 0.5, 0.3)
