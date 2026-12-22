@@ -3,9 +3,9 @@ extends Node
 signal scene_loaded
 signal scene_load_failed(path: String)
 
-const MAX_LOAD_MSEC := 10000
-
 var _loading_path := ""
+# not a task of the worker pool, godot 4.8 locks up for good when one compiles a script that preloads a scene
+var _loader := Thread.new()
 
 
 func is_changing_scene() -> bool:
@@ -41,17 +41,19 @@ func _finish() -> void:
 
 
 func _load(path: String) -> PackedScene:
-	if ResourceLoader.load_threaded_request(path) != OK:
-		return null
-	var started := Time.get_ticks_msec()
-	var progress := []
-	while Time.get_ticks_msec() - started < MAX_LOAD_MSEC:
+	# a browser may refuse the thread
+	if _loader.start(ResourceLoader.load.bind(path)) != OK:
+		return load(path) as PackedScene
+	var needs := ResourceLoader.get_dependencies(path)
+	await get_tree().process_frame
+	while _loader.is_alive():
+		LoadingScreen.update_progress(_progress(needs))
 		await get_tree().process_frame
-		match ResourceLoader.load_threaded_get_status(path, progress):
-			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-				LoadingScreen.update_progress(progress[0])
-			ResourceLoader.THREAD_LOAD_LOADED:
-				return ResourceLoader.load_threaded_get(path) as PackedScene
-			_:
-				return null
-	return null
+	return _loader.wait_to_finish() as PackedScene
+
+
+func _progress(needs: PackedStringArray) -> float:
+	var found := 0
+	for need in needs:
+		found += int(ResourceLoader.has_cached(need.get_slice("::", 0)))
+	return found / maxf(needs.size(), 1.0)
