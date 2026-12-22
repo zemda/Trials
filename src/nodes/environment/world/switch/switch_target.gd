@@ -39,6 +39,7 @@ var _total: int = 1
 var _cool: int = 0
 var _struck: int = 0
 var _ring: Sprite2D
+var _plain := RING
 var _glyph: Sprite2D
 var _halo: Sprite2D
 var _trigger: SwitchTrigger
@@ -79,7 +80,8 @@ func _ready() -> void:
 	_halo.z_index = 1
 	add_child(_halo)
 	_ring = Sprite2D.new()
-	_ring.texture = RING
+	_plain = MapKit.texture_for(self, &"switch_target", RING)
+	_ring.texture = _plain
 	_ring.z_index = 1
 	add_child(_ring)
 	_glyph = Sprite2D.new()
@@ -203,7 +205,7 @@ func _paint_halo() -> void:
 
 
 func _paint_struck() -> void:
-	_ring.texture = STRUCK if _struck > 0 else RING
+	_ring.texture = STRUCK if _struck > 0 else _plain
 	var jolt := Vector2(1, 0) if _struck > STRUCK_TICKS / 2.0 else Vector2.ZERO
 	_ring.position = jolt
 	_glyph.position = jolt

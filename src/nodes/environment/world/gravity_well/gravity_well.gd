@@ -5,7 +5,6 @@ const CORE_TEXTURE: Texture2D = preload("res://assets/sprites/world/gravity_well
 const MIN_DISTANCE: float = 1.0
 const RING_COUNT: int = 4
 const RING_CYCLE: float = 2.4
-const RING_COLOR := Color(0.55, 0.38, 0.85)
 
 ## pull reach in px
 @export var radius: float = 96.0
@@ -15,6 +14,7 @@ const RING_COLOR := Color(0.55, 0.38, 0.85)
 @export var core_radius: float = 5.0
 
 var _clock: float = 0.0
+var _edge := Color.WHITE
 
 
 func force_at(point: Vector2, _frame: int) -> Vector2:
@@ -26,6 +26,7 @@ func force_at(point: Vector2, _frame: int) -> Vector2:
 
 
 func _ready() -> void:
+	_edge = MapKit.edge_of(self)
 	($Core/Sprite2D as Sprite2D).texture = $KitDress.texture(CORE_TEXTURE)
 	var shape := CircleShape2D.new()
 	shape.radius = core_radius
@@ -41,9 +42,9 @@ func _draw() -> void:
 	for i in RING_COUNT:
 		var phase := fposmod(_clock / RING_CYCLE + float(i) / RING_COUNT, 1.0)
 		var ring := radius * (1.0 - phase)
-		var color := RING_COLOR
+		var color := _edge
 		color.a = sin(phase * PI) * 0.45
 		draw_arc(Vector2.ZERO, ring, 0.0, TAU, 48, color, 1.0)
-	var edge := RING_COLOR
+	var edge := _edge
 	edge.a = 0.12
 	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, edge, 1.0)

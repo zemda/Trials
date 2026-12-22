@@ -21,6 +21,7 @@ const FRONT_BAND: float = 40.0
 const STREAK_COLOR := Color(0.85, 0.95, 1.0)
 const FADE_STEPS: int = 16
 const LEAF := preload("res://assets/sprites/world/wind/wind_leaf.svg")
+const KIT_KEY := &"wind_leaf"
 const LEAF_SIZE: float = 9.0
 const LEAF_FRAMES: int = 4
 const LEAF_SPEED: float = 0.55
@@ -28,6 +29,7 @@ const LEAF_SPEED: float = 0.55
 static var _shades: PackedColorArray = PackedColorArray()
 
 var _zone: WindZone = null
+var _leaf: Texture2D = LEAF
 var _flow: float = 0.0
 var _drift: float = 0.0
 var _clock: float = 0.0
@@ -48,6 +50,7 @@ func setup(zone: WindZone) -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_leaf = MapKit.texture_for(self, KIT_KEY, LEAF)
 	_seed()
 
 
@@ -214,4 +217,4 @@ func _draw_leaves(magnitude: float, center: Vector2, extent: float, width: float
 		var pos := center + _zone.dir * (along - extent * 0.5) + side * (across - width * 0.5 + sway)
 		pos.y += sin(_clock * 0.9 + wobble * 2.0) * 2.0 * (1.0 - minf(gust, 1.0))
 		var frame := posmod(floori(_spin * pace + wobble), LEAF_FRAMES)
-		draw_texture_rect_region(LEAF, Rect2((pos - half).round(), half * 2.0), Rect2(frame * LEAF_SIZE, 0.0, LEAF_SIZE, LEAF_SIZE), Color(1.0, 1.0, 1.0, fade * (0.6 + 0.4 * minf(gust, 1.0))))
+		draw_texture_rect_region(_leaf, Rect2((pos - half).round(), half * 2.0), Rect2(frame * LEAF_SIZE, 0.0, LEAF_SIZE, LEAF_SIZE), Color(1.0, 1.0, 1.0, fade * (0.6 + 0.4 * minf(gust, 1.0))))

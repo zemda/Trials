@@ -4,7 +4,7 @@ extends Area2D
 enum Mode { SET_SPEED, PAUSE }
 
 const SPEED_GLYPH: Texture2D = preload("res://assets/sprites/world/tide/tide_gate_speed.svg")
-const ARMED := Color(0.3, 1.0, 0.75)
+const ARMED := MapKit.USE_LIGHT
 const SPENT := Color(0.32, 0.32, 0.4)
 const FILL_TOP := -32.0
 

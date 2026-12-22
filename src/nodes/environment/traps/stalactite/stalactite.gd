@@ -32,10 +32,11 @@ var _cast_shape := ConvexPolygonShape2D.new()
 func _setup() -> void:
 	body = $Body
 	sprite = $Body/Sprite2D
-	MapKit.dress_fill(sprite)
+	MapKit.dress(sprite, &"stalactite")
 	_cast_shape.points = PackedVector2Array([Vector2(-6.0, 2.0), Vector2(6.0, 2.0), Vector2(0.0, SPRITE_SIZE.y)])
 	_dust = _make_dust(4, 0.55, Vector2(6.0, 24.0), Vector2.DOWN, 40.0, Color(0.75, 0.75, 0.78, 0.9), Vector2(5.0, 1.0))
 	_dust.top_level = true
+	_dust.modulate = MapKit.dust_of(self)
 	add_child(_dust)
 
 
@@ -131,6 +132,7 @@ func _spawn_debris(at: Vector2) -> void:
 	chunks.color_ramp = null
 	var puff := _make_dust(10, 0.7, Vector2(20.0, 80.0), Vector2.UP, 80.0, Color(0.7, 0.7, 0.75, 0.9), Vector2(7.0, 1.0))
 	for particles: CPUParticles2D in [chunks, puff]:
+		particles.modulate = MapKit.dust_of(self)
 		particles.add_to_group("debris")
 		host.add_child(particles)
 		_burst(particles, at)

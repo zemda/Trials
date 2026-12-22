@@ -5,7 +5,6 @@ enum Mode { CYCLE, RIDE }
 
 const STOP_TEXTURE: Texture2D = preload("res://assets/sprites/world/rail_hook/rail_hook_stop.svg")
 const JOINT_TEXTURE: Texture2D = preload("res://assets/sprites/world/rail_hook/rail_hook_joint.svg")
-const RAIL_EDGE := Color(1.0, 1.0, 1.0)
 const RAIL_CORE := Color(0.0, 0.0, 0.0)
 const RAIL_WIDTH := 4.0
 const RAIL_CORE_WIDTH := 2.0
@@ -40,6 +39,7 @@ var _distance := 0.0
 var _ride_speed := 0.0
 var _anchors: Array[Area2D] = []
 var _input: SwitchInput = null
+var _edge := Color.WHITE
 
 @onready var _carriage: AnimatableBody2D = $Carriage
 @onready var _underside: CollisionShape2D = $Carriage/Shape
@@ -49,6 +49,7 @@ var _input: SwitchInput = null
 
 
 func _ready() -> void:
+	_edge = MapKit.edge_of(self)
 	process_physics_priority = -20
 	_point.add_to_group("ride_hook")
 	_point.area_entered.connect(_on_area_entered)
@@ -199,7 +200,7 @@ func _draw() -> void:
 	var line := route.duplicate()
 	if loop:
 		line.append(route[0])
-	draw_polyline(line, RAIL_EDGE, RAIL_WIDTH)
+	draw_polyline(line, _edge, RAIL_WIDTH)
 	draw_polyline(line, RAIL_CORE, RAIL_CORE_WIDTH)
 	var corners := route.duplicate()
 	if not loop:
@@ -207,15 +208,15 @@ func _draw() -> void:
 		for end in [[route[0], route[1]], [route[-1], route[-2]]]:
 			_draw_stop(end[0], end[1])
 	for corner in corners:
-		draw_texture(JOINT_TEXTURE, (corner - JOINT_TEXTURE.get_size() / 2.0).round())
+		draw_texture(JOINT_TEXTURE, (corner - JOINT_TEXTURE.get_size() / 2.0).round(), _edge)
 
 
 # bumper sits past the turn so the carriage never hides it
 func _draw_stop(end: Vector2, inner: Vector2) -> void:
 	var out := (end - inner).normalized() if end != inner else Vector2.RIGHT
 	var stop := (end + out * (CARRIAGE_HALF + STOP_TEXTURE.get_width() / 2.0)).round()
-	draw_line(end, stop, RAIL_EDGE, RAIL_WIDTH)
+	draw_line(end, stop, _edge, RAIL_WIDTH)
 	draw_line(end, stop, RAIL_CORE, RAIL_CORE_WIDTH)
 	draw_set_transform(stop, out.angle())
-	draw_texture(STOP_TEXTURE, -(STOP_TEXTURE.get_size() / 2.0).round())
+	draw_texture(STOP_TEXTURE, -(STOP_TEXTURE.get_size() / 2.0).round(), _edge)
 	draw_set_transform(Vector2.ZERO)

@@ -2,6 +2,8 @@ class_name MapKit
 extends Resource
 
 const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
+## what the player can use, the same blue as the slit of a hook
+const USE_LIGHT := Color("4a7dff")
 
 ## every picture in it replaces the classic art of the same name
 @export_dir var folder: String:
@@ -22,6 +24,10 @@ const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
 ## cloth of a checkpoint not reached yet and of the one just lit
 @export var checkpoint_idle := Color(0.45, 0.45, 0.5, 1.0)
 @export var checkpoint_lit := Color(1.0, 0.8, 0.45, 1.0)
+## tint of the grey dust that crushers and falling stones raise
+@export var dust := Color.WHITE
+## colours of the rising water: glint_a, glint_b, bubble_color, foam_color, calm_color
+@export var tide: Dictionary[StringName, Color] = {}
 ## how the solid blocks of the map are drawn, the depth theme's own skin when empty
 @export var block_skin: TileSkin
 
@@ -37,12 +43,36 @@ static func of(node: Node) -> MapKit:
 	return null if node == null else node.call(&"kit")
 
 
+## the light line round the ground, what is drawn in ink takes it too
+func edge_color() -> Color:
+	return Color.WHITE if block_skin == null else block_skin.outline
+
+
+static func edge_of(node: Node) -> Color:
+	var kit := of(node)
+	return Color.WHITE if kit == null else kit.edge_color()
+
+
 ## art drawn in black gets the kit's block fill behind its colours, classic when the level has no block skin
 static func dress_fill(item: CanvasItem) -> void:
 	var kit := of(item)
 	if kit != null and kit.block_skin != null and kit.block_skin.fill != null:
 		item.use_parent_material = false
 		item.material = kit._black_fill()
+
+
+static func dust_of(node: Node) -> Color:
+	var kit := of(node)
+	return kit.dust if kit != null else Color.WHITE
+
+
+## the kit's own picture for the key, else the black of the classic one is filled
+static func dress(sprite: Sprite2D, key: StringName) -> void:
+	var kit := of(sprite)
+	if kit != null and kit.has(key):
+		sprite.texture = kit.textures[key]
+	else:
+		dress_fill(sprite)
 
 
 ## the kit's art for the key of a node in a level, the classic one when the level has no kit or the kit no such art
@@ -61,4 +91,5 @@ func _black_fill() -> ShaderMaterial:
 		_fill_material.shader = BLACK_FILL
 		_fill_material.set_shader_parameter("fill", block_skin.fill)
 		_fill_material.set_shader_parameter("tint", block_skin.tint)
+		_fill_material.set_shader_parameter("edge", edge_color())
 	return _fill_material

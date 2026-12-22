@@ -36,7 +36,7 @@ func _ready() -> void:
 	rectangle.size = Vector2(SIZE, SIZE)
 	shape.shape = rectangle
 	add_child(shape)
-	MapKit.dress_fill($Sprite2D)
+	MapKit.dress($Sprite2D as Sprite2D, &"cracked_block")
 
 
 func break_block() -> void:
@@ -73,7 +73,7 @@ func _spawn_debris() -> void:
 	burst.gravity = Vector2(0.0, 300.0)
 	burst.initial_velocity_min = 40.0
 	burst.initial_velocity_max = 120.0
-	burst.texture = DEBRIS
+	burst.texture = MapKit.texture_for(self, &"cracked_debris", DEBRIS)
 	burst.add_to_group("debris")
 	parent.add_child(burst)
 	burst.global_position = global_position

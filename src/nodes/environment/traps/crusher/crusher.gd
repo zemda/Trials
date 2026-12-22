@@ -68,8 +68,9 @@ func _setup() -> void:
 	_fit_art(px)
 	_impact_dust = _make_dust(14, 0.7, Vector2(30.0, 110.0), Vector2.UP, 75.0, Color(0.8, 0.8, 0.84, 0.9), Vector2(px.x * 0.5, 1.0))
 	_warn_dust = _make_dust(4, 0.6, Vector2(4.0, 20.0), Vector2.DOWN, 30.0, Color(0.7, 0.7, 0.74, 0.8), Vector2(px.x * 0.4, 1.0))
-	for particles in [_impact_dust, _warn_dust]:
+	for particles: CPUParticles2D in [_impact_dust, _warn_dust]:
 		particles.top_level = true
+		particles.modulate = MapKit.dust_of(self)
 		add_child(particles)
 
 

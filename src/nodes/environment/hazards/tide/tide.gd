@@ -30,6 +30,7 @@ func _ready() -> void:
 	add_to_group("tide")
 	var material := _rect.material.duplicate() as ShaderMaterial
 	_rect.material = material
+	_dress(material)
 	visual.setup(material)
 	_origin_y = global_position.y
 	_surface = _origin_y
@@ -49,6 +50,16 @@ func _ready() -> void:
 	fsm.change_state_to(fsm.states.WAITING)
 	if start_on_ready:
 		start()
+
+
+func _dress(material: ShaderMaterial) -> void:
+	var kit := MapKit.of(self)
+	if kit == null:
+		return
+	material.set_shader_parameter(&"crest_color", kit.edge_color())
+	material.set_shader_parameter(&"depth_tex", kit.textures.get(&"tide_depth", material.get_shader_parameter(&"depth_tex")))
+	for part in kit.tide:
+		material.set_shader_parameter(part, kit.tide[part])
 
 
 func surface_y() -> float:

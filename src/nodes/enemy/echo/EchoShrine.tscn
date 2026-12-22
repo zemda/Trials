@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://nodes/enemy/echo/echo_shrine.gd" id="1_shrine"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/echo/echo_shrine.svg" id="2_gate"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/echo/echo_shrine_eye.svg" id="3_eye"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/echo/echo_shrine_pip.svg" id="4_pip"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="9_replay"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="10_dress"]
 
 [node name="EchoShrine" type="Node2D"]
 z_index = -1
@@ -26,3 +27,8 @@ texture = ExtResource("4_pip")
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("9_replay")
+
+[node name="KitDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("10_dress")
+key = &"echo_shrine"
+targets = [NodePath("../Gate")]

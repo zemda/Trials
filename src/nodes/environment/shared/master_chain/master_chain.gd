@@ -44,7 +44,10 @@ func create_chain() -> void:
 
 func link_tint() -> Color:
 	var solid := segment_settings_resource != null and segment_settings_resource.collision_layer == SOLID_LAYER
-	return Color.SLATE_GRAY if solid else Color.LIGHT_SKY_BLUE
+	var kit := MapKit.of(self)
+	if kit == null:
+		return Color.SLATE_GRAY if solid else Color.LIGHT_SKY_BLUE
+	return kit.edge_color().darkened(0.55 if solid else 0.2)
 
 
 static func _new_anchor() -> StaticBody2D:
