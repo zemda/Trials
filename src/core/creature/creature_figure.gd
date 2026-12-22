@@ -4,19 +4,23 @@ extends RefCounted
 
 static var _raw: CanvasItemMaterial
 
+## the number of the body in what it draws, see creature_skin.gdshader
+var band := 0
+
 var _whole: RID
 var _items: Array[RID] = []
+var _sheet: CreatureSheet
 
 
 func _init(skin: CreatureSkin, sheet: CreatureSheet) -> void:
-	var band := skin.next_band()
+	band = skin.next_band()
 	_whole = new_item(skin.get_canvas_item())
+	_sheet = sheet
 	for i in sheet.names.size():
 		var item := new_item(_whole)
 		RenderingServer.canvas_item_set_draw_index(item, i)
-		RenderingServer.canvas_item_add_texture_rect_region(item, Rect2(-sheet.pivots[i], sheet.cuts[i].size), sheet.picture.get_rid(), sheet.cuts[i],
-				Color(0.5 if sheet.far[i] else 1.0, 1.0, (band * 32 + sheet.orders[i]) / 255.0))
 		_items.append(item)
+		wear(i, i)
 
 
 ## data for the shader of the skin, no light may fall on it before
@@ -29,6 +33,14 @@ static func new_item(parent: RID) -> RID:
 	RenderingServer.canvas_item_set_material(item, _raw.get_rid())
 	RenderingServer.canvas_item_set_default_texture_filter(item, RenderingServer.CANVAS_ITEM_TEXTURE_FILTER_NEAREST)
 	return item
+
+
+## a part shows another picture of the sheet, those after the last name belong to no part
+func wear(part: int, picture: int) -> void:
+	var cut := _sheet.cuts[picture]
+	RenderingServer.canvas_item_clear(_items[part])
+	RenderingServer.canvas_item_add_texture_rect_region(_items[part], Rect2(-_sheet.pivots[picture], cut.size), _sheet.picture.get_rid(), cut,
+			Color(0.5 if _sheet.far[picture] else 1.0, 1.0, (band * 32 + _sheet.orders[picture]) / 255.0))
 
 
 func lay(part: int, how: Transform2D) -> void:
@@ -74,8 +86,12 @@ func show(on: bool) -> void:
 
 ## it stands somewhere else at once, nothing is blended from where it was
 func cut() -> void:
-	for item in _items:
-		RenderingServer.canvas_item_reset_physics_interpolation(item)
+	for part in _items.size():
+		cut_part(part)
+
+
+func cut_part(part: int) -> void:
+	RenderingServer.canvas_item_reset_physics_interpolation(_items[part])
 
 
 func _notification(what: int) -> void:
