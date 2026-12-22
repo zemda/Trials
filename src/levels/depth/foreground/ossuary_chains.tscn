@@ -18,4 +18,4 @@ tip = ExtResource("4_t")
 min_segments = 3
 max_segments = 6
 sway = 0.03
-push_strength = 0.0
+push_radius = 0.0

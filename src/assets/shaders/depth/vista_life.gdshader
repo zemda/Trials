@@ -1,0 +1,16 @@
+shader_type canvas_item;
+
+#include "res://assets/shaders/depth/vista_plane.gdshaderinc"
+
+varying vec2 texel;
+
+void vertex() {
+	texel = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+void fragment() {
+	if (COLOR.a < 0.3) {
+		discard;
+	}
+	COLOR = vec4(COLOR.a < 0.9 ? COLOR.rgb : placed(COLOR.rgb, floor(texel) + 0.5, depth_of(near_scale), false), 1.0);
+}

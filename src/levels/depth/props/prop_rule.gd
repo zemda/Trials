@@ -8,6 +8,8 @@ extends Resource
 @export var salt := 0
 @export var caves := true
 @export var outdoors := true
+## px around the spot that must be free of hazards, hooks and checkpoints, 0 for any spot.
+@export var keep_clear := 0.0
 
 
 @abstract func place(context: DepthContext, into: PropLayer) -> void
@@ -18,6 +20,8 @@ func picked(cell: Vector2i) -> bool:
 
 
 func allowed(context: DepthContext, world: Vector2) -> bool:
+	if keep_clear > 0.0 and context.watch.covers(Rect2(world, Vector2.ZERO).grow(keep_clear)):
+		return false
 	return caves if context.is_walled(world) else outdoors
 
 

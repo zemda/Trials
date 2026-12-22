@@ -23,7 +23,7 @@ tip = ExtResource("5_k")
 min_segments = 2
 max_segments = 3
 sway = 0.03
-push_strength = 0.0
+push_radius = 0.0
 
 [node name="RightChain" type="Node2D" parent="."]
 position = Vector2(48, 23)
@@ -33,4 +33,4 @@ tip = ExtResource("5_k")
 min_segments = 2
 max_segments = 3
 sway = 0.03
-push_strength = 0.0
+push_radius = 0.0

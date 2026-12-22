@@ -1,0 +1,50 @@
+class_name PlaceLight
+extends Resource
+
+## how far a shadow moves sideways and down per unit of depth, in px
+@export var slope := Vector2(150.0, 190.0)
+## multiplies what the light reaches
+@export var light := Color(1.0, 1.0, 1.0)
+## multiplies what lies in shadow
+@export var shade := Color(0.4, 0.4, 0.4)
+@export_range(0.01, 0.5) var softness := 0.12
+## how bright the sides of the front blocks get where they face the light
+@export_range(0.0, 2.0) var edge_gain := 0.5
+@export_group("Haze")
+## what everything fades to with depth, in the light and out of it
+@export var haze_light := Color(0.2, 0.2, 0.2)
+@export var haze_shade := Color(0.1, 0.1, 0.1)
+@export var haze_density := 0.9
+## world heights between which mist thickens, and how thick it gets
+@export var mist_span := Vector2(1.0e6, 2.0e6)
+@export var mist_density := 0.0
+@export_group("Beams")
+## one row, cuts the light into beams across the way it falls, none lets it in everywhere
+@export var beams: Texture2D
+## world px the row covers before it repeats
+@export var beams_span := 1024.0
+## what still arrives between the beams
+@export_range(0.0, 1.0) var beams_floor := 0.0
+## px the beams wander to and fro
+@export var beams_drift := 0.0
+
+
+func apply(target: ShaderMaterial, context: DepthContext) -> void:
+	target.set_shader_parameter(&"front_mask", context.grid.to_texture())
+	target.set_shader_parameter(&"front_origin", context.grid.world_origin)
+	target.set_shader_parameter(&"front_cell", float(SolidGrid.TILE))
+	target.set_shader_parameter(&"front_depth", 1.0 / context.back_scale - 1.0)
+	target.set_shader_parameter(&"light_slope", slope)
+	target.set_shader_parameter(&"light_tint", light)
+	target.set_shader_parameter(&"shade_tint", shade)
+	target.set_shader_parameter(&"light_soft", softness)
+	target.set_shader_parameter(&"haze_light", haze_light)
+	target.set_shader_parameter(&"haze_shade", haze_shade)
+	target.set_shader_parameter(&"haze_density", haze_density)
+	target.set_shader_parameter(&"mist_span", mist_span)
+	target.set_shader_parameter(&"mist_density", mist_density)
+	if beams != null:
+		target.set_shader_parameter(&"beams", beams)
+		target.set_shader_parameter(&"beams_span", beams_span)
+		target.set_shader_parameter(&"beams_floor", beams_floor)
+		target.set_shader_parameter(&"beams_drift", beams_drift)

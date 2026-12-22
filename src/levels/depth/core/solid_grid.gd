@@ -8,6 +8,7 @@ var size := Vector2i.ZERO
 var world_origin := Vector2.ZERO
 
 var _solid := PackedByteArray()
+var _texture: ImageTexture
 
 
 static func from_layer(layer: TileMapLayer, margin: int) -> SolidGrid:
@@ -72,7 +73,9 @@ func floor_under(point: Vector2, limit: float) -> float:
 
 
 func to_texture() -> ImageTexture:
-	return ImageTexture.create_from_image(to_image(_solid))
+	if _texture == null:
+		_texture = ImageTexture.create_from_image(to_image(_solid))
+	return _texture
 
 
 func to_image(bytes: PackedByteArray) -> Image:

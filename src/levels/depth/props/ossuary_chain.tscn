@@ -11,4 +11,3 @@ shade = Color(0.8, 0.8, 0.84, 1)
 min_segments = 2
 max_segments = 6
 sway = 0.05
-push_strength = 0.7

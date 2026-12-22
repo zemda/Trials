@@ -23,5 +23,8 @@ func build(context: DepthContext) -> void:
 	shader_material.set_shader_parameter("face_detail", face_detail)
 	shader_material.set_shader_parameter("seam_every", seam_every)
 	shader_material.set_shader_parameter("light_radius", light_radius)
+	if context.light != null:
+		context.light.apply(shader_material, context)
+		shader_material.set_shader_parameter("place_gain", context.light.edge_gain)
 	if context.quality == DepthQuality.SIMPLE:
 		shader_material.set_shader_parameter("max_cells", simple_cells)

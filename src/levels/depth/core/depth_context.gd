@@ -12,6 +12,7 @@ var back_scale := 0.88
 var quality := DepthQuality.FULL
 var player: Node2D
 var watch: ForegroundWatch
+var light: PlaceLight
 
 var _zones: Array[Rect2] = []
 var _walled_outside := false

@@ -11,6 +11,7 @@ const REVEAL_TIME := 0.5
 @export_range(0.7, 1.0, 0.01) var back_scale := 0.88
 ## Forces a quality instead of the player's setting, -1 follows the setting.
 @export var quality_override := -1
+@export var light: PlaceLight
 
 var context: DepthContext
 
@@ -32,6 +33,7 @@ func _ready() -> void:
 	context.grid = SolidGrid.from_layer(ground, GRID_MARGIN)
 	context.back_scale = back_scale
 	context.quality = quality
+	context.light = light
 	context.player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:

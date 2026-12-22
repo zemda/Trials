@@ -41,6 +41,16 @@ func push(i: int, velocity: Vector2, delta: float) -> void:
 	previous[i] -= velocity * delta
 
 
+## Moves points out of a circle, they keep a share of the speed this gives them.
+func push_out(center: Vector2, radius: float, share: float) -> void:
+	for i in points.size():
+		var away := points[i] - center
+		if pinned[i] == 0 and away.length_squared() < radius * radius:
+			var out := center + (away.normalized() if away != Vector2.ZERO else Vector2.DOWN) * radius
+			previous[i] += (out - points[i]) * (1.0 - share)
+			points[i] = out
+
+
 func teleport(offset: Vector2) -> void:
 	for i in points.size():
 		points[i] += offset

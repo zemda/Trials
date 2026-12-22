@@ -2,6 +2,7 @@ shader_type canvas_item;
 render_mode skip_vertex_transform, blend_mix;
 
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
+#include "res://assets/shaders/depth/place_light.gdshaderinc"
 
 uniform sampler2D solid_mask : filter_nearest;
 uniform vec2 grid_origin;
@@ -15,6 +16,8 @@ uniform float seam_every = 0.0;
 uniform vec2 light_pos = vec2(1e9);
 uniform float light_radius = 96.0;
 uniform float light_depth = 40.0;
+// faces turned to the light of the place shine by this much
+uniform float place_gain = 0.0;
 
 const int MAX_CELLS = 24;
 uniform int max_cells : hint_range(1, 24) = 24;
@@ -114,5 +117,10 @@ void fragment() {
 		}
 	}
 
-	COLOR = vec4(texelFetch(palette, ivec2(band, min(row, ramp.y - 1)), 0).rgb, 1.0);
+	vec3 color = texelFetch(palette, ivec2(band, min(row, ramp.y - 1)), 0).rgb;
+	if (place_gain > 0.0 && dot(normal, light_slope) < 0.0) {
+		float reached = light_at(floor(q) + 0.5 + normal, t * front_depth);
+		color += light_tint * place_gain * stepped(reached, 3.0, dither(floor(q))) * (detail.a > 0.5 ? detail.r : 0.7);
+	}
+	COLOR = vec4(color, 1.0);
 }
