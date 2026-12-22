@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/front/side_far.svg" id="2_art"]
+
+[node name="MineCrystalsFar" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(0, -106, 194, 212)
+parts = Array[Rect2]([Rect2(0, -88, 13, 179), Rect2(13, -106, 45, 209), Rect2(58, -104, 46, 210), Rect2(104, -63, 45, 155), Rect2(149, -65, 45, 74)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_art")
+centered = false
+offset = Vector2(-32, -106)

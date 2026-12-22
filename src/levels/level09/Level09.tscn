@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/dash_crystal/DashCrystal.tscn" id="19_4o70l"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="20_aiha2"]
 [ext_resource type="Resource" path="res://levels/background/themes/crystal_grotto.tres" id="bg_crystal_grotto"]
+[ext_resource type="Resource" path="res://levels/background/themes/crystal_shaft.tres" id="bg_crystal_shaft"]
 
 [node name="Level09" type="Node2D" unique_id=82893412 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_p3jnj")
@@ -43,6 +44,9 @@ offset_top = -4696.0
 offset_right = 7280.0
 offset_bottom = 1608.0
 map_theme = ExtResource("bg_crystal_grotto")
+zone_theme = ExtResource("bg_crystal_shaft")
+zone_rect = Rect2(2000, -6000, 7000, 9000)
+zone_bounds = Array[Rect2]([Rect2(6048, -4096, 432, 4864), Rect2(4336, 480, 960, 260), Rect2(5520, 480, 528, 260)])
 
 [node name="DebugUi" parent="." unique_id=647840255 instance=ExtResource("4_lqagu")]
 

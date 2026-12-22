@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/palette_crystal_grotto.svg" id="2_pal"]
+[ext_resource type="Resource" path="res://levels/depth/themes/crystal_grotto_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/crystal_grotto_vista.tscn" id="4_vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/wall_hewn.svg" id="5_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/face_rock.svg" id="6_face"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="7_support"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mine_prop.tscn" id="8_prop"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="9_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mine_worms.tscn" id="10_worms"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mine_worms_few.tscn" id="11_worms"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mine_lamp.tscn" id="12_lamp"]
+[ext_resource type="PackedScene" path="res://levels/depth/air/mine_drip.tscn" id="13_drip"]
+
+[sub_resource type="Resource" id="PitProps"]
+script = ExtResource("7_support")
+scene = ExtResource("8_prop")
+min_length = 6
+max_thickness = 400
+max_drop = 6
+min_drop = 4
+spacing = 8
+keep_clear = 24.0
+
+[sub_resource type="Resource" id="Lamps"]
+script = ExtResource("9_surface")
+scene = ExtResource("12_lamp")
+chance = 0.07
+salt = 5
+clearance = 9
+keep_clear = 40.0
+
+[sub_resource type="Resource" id="Worms"]
+script = ExtResource("9_surface")
+scene = ExtResource("10_worms")
+chance = 0.2
+salt = 9
+clearance = 5
+half_span = 2
+
+[sub_resource type="Resource" id="WormsFew"]
+script = ExtResource("9_surface")
+scene = ExtResource("11_worms")
+chance = 0.12
+salt = 4
+clearance = 5
+half_span = 1
+
+[sub_resource type="Resource" id="Drips"]
+script = ExtResource("9_surface")
+scene = ExtResource("13_drip")
+chance = 0.04
+salt = 3
+clearance = 4
+
+[node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." index="0" instance=ExtResource("4_vista")]
+
+[node name="BackWall" parent="." index="1"]
+wall_texture = ExtResource("5_wall")
+reach = 28
+brightness = 1.15
+rim_color = Color(0.42, 0.28, 0.4, 1)
+calm = 0.6
+
+[node name="Thickness" parent="." index="2"]
+palette = ExtResource("2_pal")
+face_detail = ExtResource("6_face")
+
+[node name="Structure" parent="." index="4"]
+rules = Array[Resource]([SubResource("PitProps"), SubResource("Lamps")])
+
+[node name="Drips" parent="." index="5" groups=["depth_full"]]
+rules = Array[Resource]([SubResource("Worms"), SubResource("WormsFew"), SubResource("Drips")])

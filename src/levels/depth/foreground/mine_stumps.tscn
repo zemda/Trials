@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/front/stumps.svg" id="2_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/front/stumps_glow.svg" id="3_glow"]
+
+[sub_resource type="Animation" id="Flare"]
+resource_name = "flare"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.1, 2.1, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 0.6, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.12), Color(1, 1, 1, 0.12), Color(1, 1, 1, 1), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0.12)]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"flare": SubResource("Flare")
+}
+
+[node name="MineStumps" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-89, -186, 178, 186)
+parts = Array[Rect2]([Rect2(-89, -183, 36, 183), Rect2(-53, -186, 35, 186), Rect2(-18, -173, 36, 173), Rect2(18, -120, 35, 120), Rect2(53, -118, 36, 118)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_art")
+centered = false
+offset = Vector2(-89, -186)
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.12)
+texture = ExtResource("3_glow")
+centered = false
+offset = Vector2(-89, -186)
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-89, -186, 178, 186)
+
+[node name="Flare" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Library")
+}
+
+[connection signal="screen_entered" from="Seen" to="Flare" method="play" binds= [&"flare"]]

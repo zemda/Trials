@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/hanger.gd" id="1_hang"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/rope.svg" id="2_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/lantern.svg" id="3_lamp"]
+
+[node name="MineLamp" type="Node2D"]
+script = ExtResource("1_hang")
+segment = ExtResource("2_rope")
+tip = ExtResource("3_lamp")
+min_segments = 3
+max_segments = 6
+sway = 0.05
+push_radius = 15.0

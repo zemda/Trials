@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/air/drip_spot.tscn" id="1_spot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/drip.svg" id="2_drop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/splash.svg" id="3_splash"]
+
+[node name="MineDrip" instance=ExtResource("1_spot")]
+drop_texture = ExtResource("2_drop")
+splash_texture = ExtResource("3_splash")

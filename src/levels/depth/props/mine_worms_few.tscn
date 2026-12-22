@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/worms_b.svg" id="2_worms"]
+
+[node name="MineWormsFew" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-25, 0, 50, 34)
+faded_alpha = 0.0
+margin = 34.0
+fade_speed = 5.0
+return_speed = 0.7
+
+[node name="Threads" type="Sprite2D" parent="."]
+texture = ExtResource("2_worms")
+centered = false
+offset = Vector2(-25, 0)

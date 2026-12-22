@@ -6,9 +6,11 @@
 [resource]
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/crystal_grotto"
-plate_tint = Color(0.05, 0.06, 0.12, 1)
-exit_color = Color(0.275, 0.831, 0.784, 1)
+plate_tint = Color(0.07, 0.05, 0.11, 1)
+art_shade = Color(0.46, 0.41, 0.52, 1)
+exit_color = Color(0.902, 0.384, 0.761, 1)
 teleport_color = Color(0.894, 0.392, 0.769, 1)
-checkpoint_idle = Color(0.135, 0.405, 0.450, 1)
-checkpoint_lit = Color(0.380, 0.855, 0.816, 1)
+checkpoint_idle = Color(0.406, 0.173, 0.342, 1)
+checkpoint_lit = Color(0.902, 0.384, 0.761, 1)
+dust = Color(0.88, 0.7, 0.95, 1)
 block_skin = ExtResource("skin_res")

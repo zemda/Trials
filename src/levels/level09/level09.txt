@@ -4,6 +4,9 @@ name: Level 09
 origin: 0,-256
 depth: res://levels/level09/level09_depth.tscn
 background.map_theme: res://levels/background/themes/crystal_grotto.tres
+background.zone_theme: res://levels/background/themes/crystal_shaft.tres
+background.zone_rect: Rect2(2000, -6000, 7000, 9000)
+background.zone_bounds: Array[Rect2]([Rect2(6048, -4096, 432, 4864), Rect2(4336, 480, 960, 260), Rect2(5520, 480, 528, 260)])
 phase.mode: 1
 phase.beat: 18
 phase.warn: 7
