@@ -1,0 +1,70 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_3deb7"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ap6d0"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_ji34j"]
+
+[node name="B05TheRoadOfRoofs" type="Node2D" unique_id=1177723946]
+
+[node name="Tiles" parent="." unique_id=43917167 instance=ExtResource("1_3deb7")]
+tile_map_data = PackedByteArray("AABlAAAAAQAAAAMAAABmAAAAAQABAAMAAABnAAAAAQABAAMAAABoAAAAAQABAAMAAABpAAAAAQABAAMAAABqAAAAAQABAAMAAABrAAAAAQABAAMAAABsAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1975187621]
+offset_top = -172.0
+offset_right = 1616.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1434729388]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=692413991]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_ap6d0")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.5"
+
+[node name="Checkpoint" parent="." unique_id=239476860 instance=ExtResource("3_ji34j")]
+position = Vector2(64, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=2017870841]
+
+[node name="2_5 m barn asleep" type="Marker2D" parent="Pieces" unique_id=1968398418]
+editor_description = "2.5 m barn asleep: x 293, u -15.5. roof u 0. on its feet, 5 t to the next"
+position = Vector2(352, 248)
+gizmo_extents = 16.0
+
+[node name="2_5 m hut asleep" type="Marker2D" parent="Pieces" unique_id=452648764]
+editor_description = "2.5 m hut asleep: x 308.5, u -15.5. roof u 0. on its feet, 5 t to the next"
+position = Vector2(600, 248)
+gizmo_extents = 16.0
+
+[node name="2_5 m inn asleep" type="Marker2D" parent="Pieces" unique_id=2100848283]
+editor_description = "2.5 m inn asleep: x 326, u -15.5. roof u 0. on its feet, 5 t to the next"
+position = Vector2(880, 248)
+gizmo_extents = 16.0
+
+[node name="2_5 m hut asleep 2" type="Marker2D" parent="Pieces" unique_id=191397551]
+editor_description = "2.5 m hut asleep: x 343.5, u -15.5. roof u 0. on its feet, 5 t to the next"
+position = Vector2(1160, 248)
+gizmo_extents = 16.0
+
+[node name="2_5 m barn asleep 2" type="Marker2D" parent="Pieces" unique_id=453373354]
+editor_description = "2.5 m barn asleep: x 359, u -15.5. roof u 0. on its feet, 5 t to the next"
+position = Vector2(1408, 248)
+gizmo_extents = 16.0
+
+[node name="2_5 k calf trots beside" type="Marker2D" parent="Pieces" unique_id=1789363332]
+editor_description = "2.5 k calf trots beside: x 285, u -15.5. roof u -3. 4 t, its back carries him, gamble, bolts 1.5 s after he gets on"
+position = Vector2(224, 248)
+gizmo_extents = 16.0
+
+[node name="2_5 F gamble lights" type="Marker2D" parent="Pieces" unique_id=1480450080]
+editor_description = "2.5 F gamble lights: x 372, u 0. two lights, the pier ahead and the first barn"
+position = Vector2(1616, 0)
+gizmo_extents = 16.0

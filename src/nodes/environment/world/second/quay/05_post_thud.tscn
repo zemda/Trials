@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/thud.tscn" id="thud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_puff.svg" id="05_puff"]
+
+[node name="Thud" instance=ExtResource("thud")]
+shake_strength = 5
+shake_time = 0.35
+
+[node name="Dust" parent="."]
+amount = 30
+texture = ExtResource("05_puff")
+color = Color(0.29, 0.38, 0.32, 0.7)
+initial_velocity_max = 300
+scale_amount_max = 2

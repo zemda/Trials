@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/14_passage.svg" id="14_passage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/people/14_porter.svg" id="14_porter"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="PorterCaughtPose"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Porter:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="PorterCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("PorterCaughtPose")
+}
+
+[node name="Passage" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Wall" type="Sprite2D" parent="Behind"]
+position = Vector2(-76.09, -76.09)
+texture = ExtResource("14_passage")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Porter" type="Sprite2D" parent="Behind"]
+position = Vector2(-63.05, -70.66)
+texture = ExtResource("14_porter")
+centered = false
+hframes = 4
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="PorterCaught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("PorterCaughtPoseLibrary")
+}
+
+[node name="PorterCaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-87, -95)
+rect = Rect2(0, 0, 122, 118)
+enable_node_path = NodePath("../PorterCaught")

@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/07_pier.svg" id="07_pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/07_beam.svg" id="07_beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/07_spire.svg" id="07_spire"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="Animation" id="RoofSwingsPose"]
+length = 5.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Roof:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.325, 0.65, 0.975, 1.3, 1.625, 1.95, 2.275, 2.6, 2.925, 3.25, 3.575, 3.9, 4.225, 4.55, 4.875, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0698, 0.0832, 0.0945, 0.1021, 0.1047, 0.1021, 0.0945, 0.0832, 0.0698, 0.0565, 0.0451, 0.0376, 0.0349, 0.0376, 0.0451, 0.0565, 0.0698]
+}
+
+[sub_resource type="AnimationLibrary" id="RoofSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("RoofSwingsPose")
+}
+
+[sub_resource type="ShaderMaterial" id="CrumbsPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.427, 0.353, 0.267, 1)
+
+[node name="Tower" type="Node2D"]
+z_index = -3
+
+[node name="Pier" type="Sprite2D" parent="."]
+position = Vector2(-71, -679)
+texture = ExtResource("07_pier")
+centered = false
+
+[node name="Beam" type="Sprite2D" parent="."]
+position = Vector2(18, -393)
+texture = ExtResource("07_beam")
+centered = false
+
+[node name="Beam2" type="Sprite2D" parent="."]
+position = Vector2(18, -585)
+texture = ExtResource("07_beam")
+centered = false
+
+[node name="Roof" type="Node2D" parent="."]
+position = Vector2(150, -800)
+
+[node name="Spire" type="Sprite2D" parent="Roof"]
+position = Vector2(-86, -231)
+texture = ExtResource("07_spire")
+centered = false
+
+[node name="RoofSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RoofSwingsPoseLibrary")
+}
+
+[node name="RoofSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-120, -1070)
+rect = Rect2(0, 0, 541, 541)
+enable_node_path = NodePath("../RoofSwings")
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsPaint")
+count = 26
+quad = Rect2(0, 0, 1, 1)
+salt = 51
+area = Rect2(0, -700, 280, 60)
+
+[node name="CaughtPaint" type="Node" parent="Crumbs"]
+script = ExtResource("caught_paint")

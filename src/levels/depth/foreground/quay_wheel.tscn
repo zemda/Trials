@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/front/wheel.svg" id="wheel"]
+
+[node name="QuayWheel" type="Node2D"]
+script = ExtResource("foreground_fade")
+faded_alpha = 1.0
+area = Rect2(-84, -138, 168, 200)
+parts = Array[Rect2]([Rect2(-84, -63, 22, 68), Rect2(-62, -118, 22, 120), Rect2(-40, -116, 22, 178), Rect2(-18, -114, 22, 176), Rect2(4, -138, 22, 165), Rect2(26, -111, 22, 109), Rect2(48, -111, 22, 79), Rect2(70, -110, 14, 67)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+modulate = Color(0.34, 0.34, 0.34, 1)
+position = Vector2(0, 0)
+texture = ExtResource("wheel")
+centered = false
+offset = Vector2(-84, -138)

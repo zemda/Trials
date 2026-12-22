@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/sea_wall.gdshader" id="sea_wall"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="wave"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_boat.svg" id="07_boat"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/07_sea.ogg" id="07_sea"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("sea_wall")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.012, 0.043, 0.031, 1, 0.024, 0.082, 0.059, 1, 0.039, 0.129, 0.094, 1, 0.063, 0.2, 0.141, 1, 0.098, 0.298, 0.212, 1, 0.153, 0.424, 0.306, 1, 0.271, 0.58, 0.431, 1, 0.51, 0.776, 0.635, 1)
+shader_parameter/brightness = 0.85
+shader_parameter/thin = 60
+
+[sub_resource type="Animation" id="RidesPose"]
+length = 1.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boat:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.95, 1.4, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-190, -20), Vector2(-184, -34), Vector2(-192, -14), Vector2(-198, 2), Vector2(-190, -20)]
+}
+
+[sub_resource type="AnimationLibrary" id="RidesPoseLibrary"]
+_data = {
+&"caught": SubResource("RidesPose")
+}
+
+[node name="Sea" instance=ExtResource("wave")]
+z_index = -1
+
+[node name="Water" parent="."]
+material = SubResource("Glass")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")
+
+[node name="Boat" type="Sprite2D" parent="."]
+position = Vector2(-190, -20)
+texture = ExtResource("07_boat")
+centered = false
+modulate = Color(0.435, 0.561, 0.51, 1)
+
+[node name="Rides" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RidesPoseLibrary")
+}
+
+[node name="RidesSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-222, -58)
+rect = Rect2(0, 0, 254, 168)
+enable_node_path = NodePath("../Rides")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("07_sea")
+volume_db = 2.0
+max_distance = 760
+attenuation = 1.6
+bus = &"SFX"

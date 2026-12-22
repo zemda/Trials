@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_c30sj"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_x7k2t"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_dh0kg"]
+[ext_resource type="Resource" path="res://levels/background/themes/breaker_quay.tres" id="4_xxc0k"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_6p5uk"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_53ybn"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/quay_law.tscn" id="7_0us5p"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/01_dry_harbour.tscn" id="8_0qmlr"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/02_customs_arch.tscn" id="9_1fn26"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/03_crate.tscn" id="10_yq340"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/04_thrown_pavement.tscn" id="11_v02ct"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/05_lamp_post.tscn" id="12_0qhtq"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/06_house_front.tscn" id="13_vnjdp"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/07_china_shop.tscn" id="14_htiu3"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/08_coach.tscn" id="15_wxs1u"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/09_glass_roof_or_hall.tscn" id="16_s5peo"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/10_crane_yard.tscn" id="17_n2rbq"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/11_pilots_house.tscn" id="18_60oe5"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/12_gate.tscn" id="19_taci3"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/13_three_beams.tscn" id="20_mrooe"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/14_piano.tscn" id="21_i8i54"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/15_coming_stone.tscn" id="22_u16xv"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/16_dock.tscn" id="23_mlf0g"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/17_crane.tscn" id="24_20lul"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/18_breaking_quay.tscn" id="25_g6v7o"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship_cat.tscn" id="26_cat21"]
+
+[node name="Level21Quay" type="Node2D" unique_id=1694653160 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_c30sj")
+camera_limit_left = 0.0
+camera_limit_right = 17856.0
+camera_limit_top = -2080.0
+camera_limit_bottom = 128.0
+level_name = "Level21Quay"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 516.0
+abilities = 7
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1223807727]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=722354917 instance=ExtResource("2_x7k2t")]
+
+[node name="Background" parent="." unique_id=498541412 instance=ExtResource("3_dh0kg")]
+z_index = -5
+offset_left = -832.0
+offset_top = -2680.0
+offset_right = 18656.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_xxc0k")
+
+[node name="DebugUi" parent="." unique_id=1213334158 instance=ExtResource("5_6p5uk")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1392671010]
+position = Vector2(88, -8)
+
+[node name="Map" type="Node" parent="." unique_id=275432447]
+
+[node name="base" parent="Map" unique_id=1259992714 groups=["Wrappable"] instance=ExtResource("6_53ybn")]
+
+[node name="AirLaw" parent="." unique_id=1530392454 instance=ExtResource("7_0us5p")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=599292234]
+
+[node name="B01DryHarbour" parent="Beats" unique_id=145328833 instance=ExtResource("8_0qmlr")]
+
+[node name="B02CustomsArch" parent="Beats" unique_id=1341553671 instance=ExtResource("9_1fn26")]
+position = Vector2(1280, 0)
+
+[node name="B03Crate" parent="Beats" unique_id=214281388 instance=ExtResource("10_yq340")]
+position = Vector2(2176, 0)
+
+[node name="B04ThrownPavement" parent="Beats" unique_id=792331479 instance=ExtResource("11_v02ct")]
+position = Vector2(3072, -288)
+
+[node name="B05LampPost" parent="Beats" unique_id=474161003 instance=ExtResource("12_0qhtq")]
+position = Vector2(4224, -432)
+
+[node name="B06HouseFront" parent="Beats" unique_id=709095932 instance=ExtResource("13_vnjdp")]
+position = Vector2(5088, -432)
+
+[node name="B07ChinaShop" parent="Beats" unique_id=1985077808 instance=ExtResource("14_htiu3")]
+position = Vector2(6080, -432)
+
+[node name="B08Coach" parent="Beats" unique_id=1375325302 instance=ExtResource("15_wxs1u")]
+position = Vector2(7168, -432)
+
+[node name="B09GlassRoofOrHall" parent="Beats" unique_id=1329955003 instance=ExtResource("16_s5peo")]
+position = Vector2(8768, -432)
+
+[node name="B10CraneYard" parent="Beats" unique_id=983522828 instance=ExtResource("17_n2rbq")]
+position = Vector2(10240, -240)
+
+[node name="B11PilotsHouse" parent="Beats" unique_id=1165785070 instance=ExtResource("18_60oe5")]
+position = Vector2(11040, -640)
+
+[node name="B12Gate" parent="Beats" unique_id=1253891439 instance=ExtResource("19_taci3")]
+position = Vector2(11616, -640)
+
+[node name="B13ThreeBeams" parent="Beats" unique_id=668470462 instance=ExtResource("20_mrooe")]
+position = Vector2(12544, -640)
+
+[node name="B14Piano" parent="Beats" unique_id=1324782255 instance=ExtResource("21_i8i54")]
+position = Vector2(13216, -1248)
+
+[node name="B15ComingStone" parent="Beats" unique_id=1999601796 instance=ExtResource("22_u16xv")]
+position = Vector2(13984, -736)
+
+[node name="B16Dock" parent="Beats" unique_id=212384518 instance=ExtResource("23_mlf0g")]
+position = Vector2(15008, -880)
+
+[node name="B17Crane" parent="Beats" unique_id=241312344 instance=ExtResource("24_20lul")]
+position = Vector2(16064, -1184)
+
+[node name="B18BreakingQuay" parent="Beats" unique_id=1287872040 instance=ExtResource("25_g6v7o")]
+position = Vector2(16736, -384)
+
+[node name="ShipCat" parent="." unique_id=278654355 instance=ExtResource("26_cat21")]
+position = Vector2(408, 0)

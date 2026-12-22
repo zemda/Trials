@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/house_window.tscn" id="house_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_window.svg" id="11_window"]
+
+[node name="Window" instance=ExtResource("house_window")]
+
+[node name="Art" parent="."]
+texture = ExtResource("11_window")

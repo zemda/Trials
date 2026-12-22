@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/04_slab_b.svg" id="04_slab_b"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/04_paver.svg" id="04_paver"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="ShaderMaterial" id="CrumbsPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+
+[sub_resource type="Animation" id="HangsPose"]
+length = 2.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paver:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 11.49]
+}
+
+[sub_resource type="AnimationLibrary" id="HangsPoseLibrary"]
+_data = {
+&"caught": SubResource("HangsPose")
+}
+
+[node name="Slab" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(7, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsPaint")
+count = 24
+quad = Rect2(0, 0, 1, 1)
+salt = 31
+area = Rect2(-50, 8, 100, 7)
+
+[node name="CaughtPaint" type="Node" parent="Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-64, -12)
+texture = ExtResource("04_slab_b")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Paver" type="Sprite2D" parent="."]
+position = Vector2(17, -7)
+texture = ExtResource("04_paver")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="Hangs" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("HangsPoseLibrary")
+}
+before = 0.7
+
+[node name="HangsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-7, -31)
+rect = Rect2(0, 0, 116, 144)
+enable_node_path = NodePath("../Hangs")

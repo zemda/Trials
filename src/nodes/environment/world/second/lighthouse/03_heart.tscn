@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/03_heart.ogg" id="03_heart"]
+
+[node name="Heart" type="AudioStreamPlayer2D"]
+stream = ExtResource("03_heart")
+volume_db = 2
+autoplay = true
+max_distance = 190
+attenuation = 1.2
+bus = &"SFX"
+
+[connection signal="finished" from="." to="." method="play"]

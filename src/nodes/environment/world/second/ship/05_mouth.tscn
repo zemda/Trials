@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_mouth.svg" id="05_mouth"]
+
+[node name="Mouth" type="Node2D"]
+z_index = -1
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-70, -104)
+texture = ExtResource("05_mouth")
+centered = false

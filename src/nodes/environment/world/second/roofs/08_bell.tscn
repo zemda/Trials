@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/top.tscn" id="top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/08_yoke.svg" id="08_yoke"]
+
+[node name="Yoke" instance=ExtResource("top")]
+
+[node name="Art" parent="."]
+visible = false
+
+[node name="Edge" parent="."]
+visible = false
+
+[node name="Bell" type="Sprite2D" parent="."]
+position = Vector2(-56, -9)
+texture = ExtResource("08_yoke")
+centered = false

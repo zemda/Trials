@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/whipping.gdshader" id="whipping"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_rungs.svg" id="07_rungs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_streaming.svg" id="07_streaming"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_hugging.svg" id="07_hugging"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/07_ladder.ogg" id="07_ladder"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="Whips"]
+shader = ExtResource("whipping")
+shader_parameter/clock = 0
+shader_parameter/piece = ExtResource("07_rungs")
+shader_parameter/way = Vector3(-46, 52, 34)
+shader_parameter/swings = 11
+shader_parameter/wave = 240
+shader_parameter/seconds = 1.6
+
+[sub_resource type="Animation" id="ManCaughtPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(101.8, 141.3), Vector2(108.9, 141.3), Vector2(113.2, 141.3), Vector2(112.3, 141.3), Vector2(106.6, 141.3), Vector2(99.5, 141.3), Vector2(95.2, 141.3), Vector2(96.1, 141.3), Vector2(101.8, 141.3)]
+}
+
+[sub_resource type="AnimationLibrary" id="ManCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("ManCaughtPose")
+}
+
+[sub_resource type="Animation" id="ManKicksPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ManKicksPoseLibrary"]
+_data = {
+&"caught": SubResource("ManKicksPose")
+}
+
+[sub_resource type="Animation" id="Man2CaughtPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(77.1, 339.1), Vector2(75.3, 339.1), Vector2(77.7, 339.1), Vector2(82.8, 339.1), Vector2(87.6, 339.1), Vector2(89.5, 339.1), Vector2(87.1, 339.1), Vector2(82, 339.1), Vector2(77.1, 339.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Man2CaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("Man2CaughtPose")
+}
+
+[sub_resource type="Animation" id="Man2KicksPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Man2KicksPoseLibrary"]
+_data = {
+&"caught": SubResource("Man2KicksPose")
+}
+
+[sub_resource type="Animation" id="Man3CaughtPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man3:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(52.4, 450), Vector2(53.6, 450), Vector2(51.6, 450), Vector2(47.7, 450), Vector2(44, 450), Vector2(42.9, 450), Vector2(44.8, 450), Vector2(48.8, 450), Vector2(52.4, 450)]
+}
+
+[sub_resource type="AnimationLibrary" id="Man3CaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("Man3CaughtPose")
+}
+
+[sub_resource type="Animation" id="Man3KicksPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man3:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Man3KicksPoseLibrary"]
+_data = {
+&"caught": SubResource("Man3KicksPose")
+}
+
+[node name="TornLadder" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Ladder" type="ColorRect" parent="Behind"]
+material = SubResource("Whips")
+mouse_filter = 2
+offset_right = 190
+offset_bottom = 560
+scale = Vector2(1.087, 1.087)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Ladder"]
+script = ExtResource("caught_paint")
+
+[node name="Man" type="Sprite2D" parent="Behind"]
+position = Vector2(101.8, 141.3)
+texture = ExtResource("07_streaming")
+centered = false
+hframes = 4
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="ManCaught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManCaughtPoseLibrary")
+}
+
+[node name="ManCaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(71, 117)
+rect = Rect2(0, 0, 130, 122)
+enable_node_path = NodePath("../ManCaught")
+
+[node name="ManKicks" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManKicksPoseLibrary")
+}
+
+[node name="ManKicksSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(71, 117)
+rect = Rect2(0, 0, 130, 122)
+enable_node_path = NodePath("../ManKicks")
+
+[node name="Man2" type="Sprite2D" parent="Behind"]
+position = Vector2(77.1, 339.1)
+texture = ExtResource("07_hugging")
+centered = false
+hframes = 4
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="Man2Caught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Man2CaughtPoseLibrary")
+}
+
+[node name="Man2CaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(51, 315)
+rect = Rect2(0, 0, 128, 130)
+enable_node_path = NodePath("../Man2Caught")
+
+[node name="Man2Kicks" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Man2KicksPoseLibrary")
+}
+before = 0.5
+
+[node name="Man2KicksSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(51, 315)
+rect = Rect2(0, 0, 128, 130)
+enable_node_path = NodePath("../Man2Kicks")
+
+[node name="Man3" type="Sprite2D" parent="Behind"]
+position = Vector2(52.4, 450)
+texture = ExtResource("07_streaming")
+centered = false
+hframes = 4
+vframes = 4
+flip_h = true
+scale = Vector2(1.087, 1.087)
+
+[node name="Man3Caught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Man3CaughtPoseLibrary")
+}
+
+[node name="Man3CaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-45, 426)
+rect = Rect2(0, 0, 187, 122)
+enable_node_path = NodePath("../Man3Caught")
+
+[node name="Man3Kicks" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Man3KicksPoseLibrary")
+}
+before = 0.9
+
+[node name="Man3KicksSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-45, 426)
+rect = Rect2(0, 0, 187, 122)
+enable_node_path = NodePath("../Man3Kicks")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("07_ladder")
+volume_db = 3.0
+max_distance = 900
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(90, 300)

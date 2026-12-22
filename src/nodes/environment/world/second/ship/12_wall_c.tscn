@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/bursting_load.tscn" id="bursting_load"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_wall_c.svg" id="12_wall_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/splinter.svg" id="splinter"]
+
+[node name="Wall" instance=ExtResource("bursting_load")]
+
+[node name="Art" parent="."]
+texture = null
+
+[node name="Planks" type="Sprite2D" parent="Art"]
+position = Vector2(-14, -6)
+texture = ExtResource("12_wall_c")
+centered = false
+offset = Vector2(11, 0)
+
+[node name="Splinters" parent="."]
+texture = ExtResource("splinter")

@@ -1,0 +1,453 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/jaw.gd" id="jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_cage.svg" id="11_cage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_rail.svg" id="11_rail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_ladder.svg" id="11_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_keeper.svg" id="11_keeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_flame.svg" id="11_flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_shine.svg" id="11_shine"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/last_lamp.gd" id="last_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_foot.svg" id="11_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_drum.svg" id="11_drum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_glass.svg" id="11_glass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/11_glare.svg" id="11_glare"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/11_light.ogg" id="11_light"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/lamp_shine.gd" id="lamp_shine"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/11_clockwork.ogg" id="11_clockwork"]
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/11_crest.gdshader" id="11_crest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/mouth/11_teeth_far.svg" id="11_teeth_far"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/11_beam.gdshader" id="11_beam"]
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/11_teeth.gdshader" id="11_teeth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/mouth/11_teeth_mid.svg" id="11_teeth_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/mouth/11_teeth_near.svg" id="11_teeth_near"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/11_mouth.ogg" id="11_mouth"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/11_shut.ogg" id="11_shut"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/11_roar.ogg" id="11_roar"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/leap_sound.gd" id="leap_sound"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="BurnsPose"]
+length = 0.44
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Match:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 3.49]
+}
+
+[sub_resource type="AnimationLibrary" id="BurnsPoseLibrary"]
+_data = {
+&"caught": SubResource("BurnsPose")
+}
+
+[sub_resource type="Animation" id="SeesPose"]
+length = 1.92
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ladder:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.48, 0.54, 0.6, 0.66, 0.72, 0.78, 0.84, 0.9, 0.96, 1.02, 1.08, 1.14, 1.2, 1.26, 1.32, 1.38, 1.44, 1.5, 1.56, 1.62, 1.68, 1.74, 1.8, 1.86, 1.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.1571, -0.1571, -0.1571, -0.157, -0.1538, -0.1407, -0.1126, -0.0664, -0.0009, 0.0835, 0.1847, 0.2993, 0.4227, 0.5494, 0.6727, 0.7858, 0.8812, 0.9515, 0.9898, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948, 0.9948]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Keeper:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.48, 0.54, 0.6, 0.66, 0.72, 0.78, 0.84, 0.9, 0.96, 1.02, 1.08, 1.14, 1.2, 1.26, 1.32, 1.38, 1.44, 1.5, 1.56, 1.62, 1.68, 1.74, 1.8, 1.86, 1.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(107.3, -105.7), Vector2(107.3, -105.7), Vector2(107.3, -105.7), Vector2(107.3, -105.7), Vector2(107.6, -105.7), Vector2(109, -105.9), Vector2(112, -106.3), Vector2(116.9, -106.8), Vector2(123.9, -107), Vector2(132.9, -106.6), Vector2(143.6, -105.2), Vector2(155.5, -102.2), Vector2(167.9, -97.6), Vector2(179.9, -91.3), Vector2(190.7, -83.7), Vector2(199.7, -75.6), Vector2(206.3, -67.3), Vector2(212.4, -56.9), Vector2(218.5, -44.3), Vector2(224.5, -29.6), Vector2(230.6, -12.7), Vector2(236.7, 6.3), Vector2(242.8, 27.5), Vector2(248.9, 50.9), Vector2(255, 76.4), Vector2(261.1, 104.1), Vector2(267.2, 133.9), Vector2(273.3, 165.9), Vector2(279.3, 200.1), Vector2(285.4, 236.4), Vector2(291.5, 274.9), Vector2(297.6, 315.5), Vector2(303.7, 358.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Keeper:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.92),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 23.49, 23.49]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Keeper:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.92, 1.92),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.001, 0.001, 1.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Match:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.48, 0.54, 0.6, 0.66, 0.72, 0.78, 0.84, 0.9, 0.96, 1.02, 1.08, 1.14, 1.2, 1.26, 1.32, 1.38, 1.44, 1.5, 1.56, 1.62, 1.68, 1.74, 1.8, 1.86, 1.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(78.3, -136.7), Vector2(78.3, -136.7), Vector2(78.8, -136.6), Vector2(80.3, -134.6), Vector2(81.9, -130.2), Vector2(83.5, -123.5), Vector2(85, -114.4), Vector2(86.6, -102.9), Vector2(88.1, -89), Vector2(89.7, -72.8), Vector2(91.3, -54.2), Vector2(92.8, -33.2), Vector2(94.4, -9.8), Vector2(95.9, 15.9), Vector2(97.5, 44), Vector2(99.1, 74.5), Vector2(100.6, 107.4), Vector2(102.2, 142.6), Vector2(103.7, 180.2), Vector2(105.3, 220.2), Vector2(106.9, 262.6), Vector2(108.4, 307.4), Vector2(110, 354.5), Vector2(111.5, 404), Vector2(113.1, 455.9), Vector2(114.7, 510.1), Vector2(116.2, 566.7), Vector2(117.8, 625.7), Vector2(119.3, 687.1), Vector2(120.9, 750.9), Vector2(122.5, 817), Vector2(124, 885.5), Vector2(125.6, 956.4)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Match:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.62, 1.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="SeesPoseLibrary"]
+_data = {
+&"caught": SubResource("SeesPose")
+}
+
+[sub_resource type="RectangleShape2D" id="Touch"]
+size = Vector2(20, 160)
+
+[sub_resource type="FastNoiseLite" id="CellNoise"]
+noise_type = 5
+frequency = 0.25
+fractal_type = 0
+seed = 11
+
+[sub_resource type="NoiseTexture2D" id="Cells"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("CellNoise")
+
+[sub_resource type="ShaderMaterial" id="CrestPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_crest")
+shader_parameter/clock = 0.0
+shader_parameter/tones = PackedColorArray(0.012, 0.035, 0.027, 1, 0.02, 0.075, 0.055, 1, 0.035, 0.122, 0.09, 1, 0.059, 0.192, 0.145, 1, 0.102, 0.29, 0.22, 1, 0.165, 0.416, 0.314, 1, 0.271, 0.549, 0.424, 1, 0.486, 0.729, 0.596, 1)
+shader_parameter/cells = SubResource("Cells")
+
+[sub_resource type="ShaderMaterial" id="ShaftPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_beam")
+shader_parameter/clock = 0.0
+
+[sub_resource type="ShaderMaterial" id="UpperMidPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_teeth")
+shader_parameter/is_near = false
+shader_parameter/rest = 146.0
+shader_parameter/past = 190.0
+shader_parameter/bend = 70.0
+shader_parameter/early = 1.25
+
+[sub_resource type="ShaderMaterial" id="LowerMidPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_teeth")
+shader_parameter/is_near = false
+shader_parameter/way = -1.0
+shader_parameter/shift = 34.0
+shader_parameter/rest = 150.0
+shader_parameter/past = 190.0
+shader_parameter/bend = 70.0
+shader_parameter/early = 1.25
+
+[sub_resource type="ShaderMaterial" id="UpperFarPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_teeth")
+shader_parameter/is_near = false
+shader_parameter/rest = 96.0
+shader_parameter/past = 150.0
+shader_parameter/bend = 52.0
+shader_parameter/early = 1.6
+shader_parameter/gum = 460.0
+
+[sub_resource type="ShaderMaterial" id="LowerFarPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_teeth")
+shader_parameter/is_near = false
+shader_parameter/way = -1.0
+shader_parameter/shift = -26.0
+shader_parameter/rest = 100.0
+shader_parameter/past = 150.0
+shader_parameter/bend = 52.0
+shader_parameter/early = 1.6
+shader_parameter/gum = 460.0
+
+[sub_resource type="ShaderMaterial" id="UpperNearPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_teeth")
+shader_parameter/is_near = true
+shader_parameter/rest = 222.0
+shader_parameter/past = 90.0
+shader_parameter/bend = 110.0
+shader_parameter/early = 1.0
+
+[sub_resource type="ShaderMaterial" id="LowerNearPaint"]
+resource_local_to_scene = true
+shader = ExtResource("11_teeth")
+shader_parameter/is_near = true
+shader_parameter/way = -1.0
+shader_parameter/shift = 58.0
+shader_parameter/rest = 226.0
+shader_parameter/past = 90.0
+shader_parameter/bend = 110.0
+shader_parameter/early = 1.0
+
+[node name="LampAndJaw" type="Node2D"]
+script = ExtResource("jaw")
+
+[node name="Cage" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("11_cage")
+centered = false
+offset = Vector2(-196, -218)
+z_index = -2
+
+[node name="Rail" type="Sprite2D" parent="."]
+position = Vector2(154, 0)
+texture = ExtResource("11_rail")
+centered = false
+offset = Vector2(-46, -35)
+z_index = -2
+
+[node name="Ladder" type="Sprite2D" parent="."]
+position = Vector2(124, 0)
+texture = ExtResource("11_ladder")
+centered = false
+offset = Vector2(-15, -141)
+z_index = -2
+
+[node name="Keeper" type="Sprite2D" parent="."]
+position = Vector2(107.2615, -105.6827)
+texture = ExtResource("11_keeper")
+centered = false
+offset = Vector2(-55, -62)
+hframes = 6
+vframes = 4
+z_index = -2
+modulate = Color(0.74, 0.78, 0.74, 1)
+
+[node name="Match" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("11_flame")
+centered = false
+offset = Vector2(-6, -16)
+hframes = 4
+vframes = 1
+z_index = -2
+
+[node name="Glow" type="Sprite2D" parent="Match"]
+position = Vector2(0, -7)
+texture = ExtResource("11_shine")
+centered = false
+offset = Vector2(-128, -128)
+material = SubResource("Add")
+scale = Vector2(0.3, 0.3)
+modulate = Color(1, 0.72, 0.34, 0.42)
+
+[node name="Burns" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("BurnsPoseLibrary")
+}
+
+[node name="BurnsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-152, -159)
+rect = Rect2(0, 0, 304, 304)
+enable_node_path = NodePath("../Burns")
+
+[node name="Sees" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SeesPoseLibrary")
+}
+begins_at = 4088.0
+
+[node name="Lamp" type="Area2D" parent="."]
+script = ExtResource("last_lamp")
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Lamp"]
+position = Vector2(0, -72)
+shape = SubResource("Touch")
+
+[node name="Foot" type="Sprite2D" parent="Lamp"]
+position = Vector2(0, 0)
+texture = ExtResource("11_foot")
+centered = false
+offset = Vector2(-58, -142)
+z_index = -1
+light_mask = 0
+modulate = Color(0.86, 0.86, 0.86, 1)
+
+[node name="Drum" type="Sprite2D" parent="Lamp"]
+position = Vector2(0, -134)
+texture = ExtResource("11_drum")
+centered = false
+offset = Vector2(-56, -42)
+z_index = -1
+modulate = Color(0.78, 0.78, 0.78, 1)
+
+[node name="Lens" type="Sprite2D" parent="Lamp"]
+position = Vector2(0, -134)
+texture = ExtResource("11_glass")
+centered = false
+offset = Vector2(-35, -35)
+z_index = -1
+light_mask = 0
+
+[node name="Beam" type="Sprite2D" parent="Lamp/Lens"]
+position = Vector2(0, 0)
+texture = ExtResource("11_glare")
+centered = false
+offset = Vector2(-112, -112)
+physics_interpolation_mode = 2
+self_modulate = Color(1, 1, 1, 0.66)
+material = SubResource("Add")
+light_mask = 0
+
+[node name="Turns" type="RemoteTransform2D" parent="Lamp/Lens/Beam"]
+remote_path = NodePath("../../../Drum")
+update_position = false
+update_scale = false
+
+[node name="Whump" type="AudioStreamPlayer2D" parent="Lamp"]
+stream = ExtResource("11_light")
+volume_db = -7.0
+bus = &"SFX"
+
+[node name="Shine" type="PointLight2D" parent="Lamp" node_paths=PackedStringArray("lamp")]
+script = ExtResource("lamp_shine")
+position = Vector2(0, -134)
+color = Color(1, 0.84, 0.52, 1)
+energy = 0.0
+texture = ExtResource("11_shine")
+texture_scale = 2.2
+range_z_min = -3
+range_z_max = 60
+lamp = NodePath("..")
+full = 1.7
+
+[node name="Clockwork" type="AudioStreamPlayer2D" parent="Lamp/Shine"]
+stream = ExtResource("11_clockwork")
+volume_db = 4.0
+max_distance = 900.0
+bus = &"SFX"
+
+[node name="Rows" type="Node2D" parent="."]
+top_level = true
+
+[node name="Crest" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_far")
+centered = false
+z_index = -4
+material = SubResource("CrestPaint")
+
+[node name="CaughtPaint" type="Node" parent="Rows/Crest"]
+script = ExtResource("caught_paint")
+
+[node name="Shaft" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_far")
+centered = false
+z_index = -4
+material = SubResource("ShaftPaint")
+
+[node name="CaughtPaint" type="Node" parent="Rows/Shaft"]
+script = ExtResource("caught_paint")
+
+[node name="UpperMid" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_mid")
+centered = false
+z_index = -3
+material = SubResource("UpperMidPaint")
+
+[node name="LowerMid" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_mid")
+centered = false
+z_index = -3
+material = SubResource("LowerMidPaint")
+
+[node name="UpperFar" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_far")
+centered = false
+z_index = -3
+material = SubResource("UpperFarPaint")
+
+[node name="LowerFar" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_far")
+centered = false
+z_index = -3
+material = SubResource("LowerFarPaint")
+
+[node name="UpperNear" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_near")
+centered = false
+z_index = 90
+material = SubResource("UpperNearPaint")
+
+[node name="LowerNear" type="Sprite2D" parent="Rows"]
+position = Vector2(0, 0)
+texture = ExtResource("11_teeth_near")
+centered = false
+z_index = 90
+material = SubResource("LowerNearPaint")
+
+[node name="Groan" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("11_mouth")
+volume_db = -80.0
+max_distance = 1000.0
+attenuation = 0.0001
+bus = &"SFX"
+
+[node name="Slam" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_shut")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Roar" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("lamp")]
+script = ExtResource("leap_sound")
+stream = ExtResource("11_roar")
+volume_db = -6.0
+max_distance = 2000.0
+attenuation = 0.0001
+bus = &"SFX"
+lamp = NodePath("../Lamp")

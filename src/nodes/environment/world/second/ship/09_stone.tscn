@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/rope.svg" id="rope"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/quay/hoist_rope.gd" id="hoist_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_stone.svg" id="09_stone"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+
+[node name="Stone" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(5, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Rope" type="Sprite2D" parent="."]
+script = ExtResource("hoist_rope")
+position = Vector2(-2, -42)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(0, -319)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 319)
+length = 319
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-52, -46)
+texture = ExtResource("09_stone")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")

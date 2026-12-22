@@ -1,0 +1,297 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/quay/runaway_coach.gd" id="runaway_coach"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_horse.svg" id="08_horse"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_traces.svg" id="08_traces"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_man.svg" id="08_man"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_coach.svg" id="08_coach"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_wheel.svg" id="08_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_wheel_small.svg" id="08_wheel_small"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/08_gallop.ogg" id="08_gallop"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[sub_resource type="ShaderMaterial" id="SprayRigTeamPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/lasts = 0.5
+shader_parameter/gravity = 300
+shader_parameter/tone = Color(0.624, 0.769, 0.675, 1)
+
+[sub_resource type="Animation" id="GallopsPose"]
+length = 1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig/Team/Far1:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3328, 0.3333, 0.4998, 0.5, 0.8328, 0.8333, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.51, 11.49, -0.49, 3.48, 3.51, 11.49, -0.49, 3.48]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig/Team/Far2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1245, 0.125, 0.4998, 0.5, 0.6245, 0.625, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [8.51, 11.49, -0.49, 8.48, 8.51, 11.49, -0.49, 8.48]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Team/Near2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2078, 0.2083, 0.4998, 0.5, 0.7078, 0.7083, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [6.51, 11.49, -0.49, 6.48, 6.51, 11.49, -0.49, 6.48]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Team/Near1:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4995, 0.5, 0.4998, 0.5, 0.9995, 1, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 11.49, -0.49, -0.52, -0.49, 11.49, -0.49, -0.52]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/Body:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.0833, 0.1667, 0.25, 0.3333, 0.4167, 0.5, 0.5833, 0.6667, 0.75, 0.8333, 0.9167, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0117, 0.0381, 0.0366, 0.0075, -0.0235, -0.0306, -0.0117, 0.0102, 0.0118, -0.0075, -0.0248, -0.0178, 0.0117]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/Body/Man:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 7.49]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rig/Body/Rear:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 20.4204]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rig/Body/Front:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 27.646]
+}
+
+[sub_resource type="AnimationLibrary" id="GallopsPoseLibrary"]
+_data = {
+&"caught": SubResource("GallopsPose")
+}
+
+[sub_resource type="Animation" id="LeavesPose"]
+length = 5.37
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.0909, 5.37),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(450.24, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig/Body:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 5.37),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-242, -63), Vector2(-252, -63), Vector2(-252, -63)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/Team:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.4245, 4.9745, 5.37),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/Body:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.4505, 4.4545, 5.37),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="LeavesPoseLibrary"]
+_data = {
+&"caught": SubResource("LeavesPose")
+}
+
+[node name="Coach" type="Area2D" groups=["hazards"]]
+script = ExtResource("runaway_coach")
+collision_layer = 4
+collision_mask = 0
+z_index = -1
+size = Vector2i(9, 7)
+travel = Vector2(90, 0)
+speed = 22
+ending = 3
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+inset = 8
+
+[node name="Rig" type="Node2D" parent="."]
+
+[node name="Team" type="Node2D" parent="Rig"]
+
+[node name="Far1" type="Sprite2D" parent="Rig/Team"]
+position = Vector2(-66, -46)
+texture = ExtResource("08_horse")
+centered = false
+hframes = 4
+vframes = 3
+modulate = Color(0.62, 0.68, 0.66, 1)
+
+[node name="Far2" type="Sprite2D" parent="Rig/Team"]
+position = Vector2(-160, -46)
+texture = ExtResource("08_horse")
+centered = false
+hframes = 4
+vframes = 3
+modulate = Color(0.62, 0.68, 0.66, 1)
+
+[node name="Traces" type="Sprite2D" parent="Rig/Team"]
+position = Vector2(-208, -8)
+texture = ExtResource("08_traces")
+centered = false
+
+[node name="Near2" type="Sprite2D" parent="Rig/Team"]
+position = Vector2(-152, -40)
+texture = ExtResource("08_horse")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="Near1" type="Sprite2D" parent="Rig/Team"]
+position = Vector2(-54, -40)
+texture = ExtResource("08_horse")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="Body" type="Node2D" parent="Rig"]
+position = Vector2(-252, -63)
+
+[node name="Man" type="Sprite2D" parent="Rig/Body"]
+position = Vector2(65, -26)
+texture = ExtResource("08_man")
+centered = false
+hframes = 4
+vframes = 2
+
+[node name="Box" type="Sprite2D" parent="Rig/Body"]
+position = Vector2(0, 0)
+texture = ExtResource("08_coach")
+centered = false
+
+[node name="Rear" type="Sprite2D" parent="Rig/Body"]
+position = Vector2(46, 92)
+texture = ExtResource("08_wheel")
+centered = true
+
+[node name="Front" type="Sprite2D" parent="Rig/Body"]
+position = Vector2(112, 97)
+texture = ExtResource("08_wheel_small")
+centered = true
+
+[node name="Spray" type="MultiMeshInstance2D" parent="Rig/Team"]
+script = ExtResource("caught_swarm")
+material = SubResource("SprayRigTeamPaint")
+count = 46
+quad = Rect2(0, 0, 1.7, 1.7)
+salt = 81
+area = Rect2(-140, 38, 190, 10)
+
+[node name="CaughtPaint" type="Node" parent="Rig/Team/Spray"]
+script = ExtResource("caught_paint")
+
+[node name="Gallops" type="AnimationPlayer" parent="."]
+script = ExtResource("room_caught")
+libraries = {
+&"": SubResource("GallopsPoseLibrary")
+}
+
+[node name="Leaves" type="AnimationPlayer" parent="."]
+script = ExtResource("room_caught")
+libraries = {
+&"": SubResource("LeavesPoseLibrary")
+}
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Hoofs" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("08_gallop")
+volume_db = 3.0
+max_distance = 1000
+bus = &"SFX"
+position = Vector2(40, 0)

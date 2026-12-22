@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/side/lining.svg" id="lining"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_hold_lamp.svg" id="05_hold_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_crate_a.svg" id="02_crate_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_cask.svg" id="02_cask"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/04_sacks.svg" id="04_sacks"]
+
+[node name="Inside" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Dark" type="ColorRect" parent="Behind"]
+mouse_filter = 2
+color = Color(0.082, 0.043, 0.024, 1)
+offset_left = -8
+offset_top = -104
+offset_right = 322
+offset_bottom = 20
+
+[node name="Lining" type="Sprite2D" parent="Behind"]
+position = Vector2(-8, -104)
+texture = ExtResource("lining")
+centered = false
+region_enabled = true
+region_rect = Rect2(40, 60, 330, 124)
+texture_repeat = 2
+modulate = Color(2.6, 2.1, 1.7, 1)
+
+[node name="Lamp1" type="Sprite2D" parent="Behind"]
+position = Vector2(50, -100)
+texture = ExtResource("05_hold_lamp")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Lamp2" type="Sprite2D" parent="Behind"]
+position = Vector2(206, -100)
+texture = ExtResource("05_hold_lamp")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Crate" type="Sprite2D" parent="Behind"]
+position = Vector2(132, -28)
+texture = ExtResource("02_crate_a")
+centered = true
+modulate = Color(0.722, 0.659, 0.596, 1)
+scale = Vector2(1.087, 1.087)
+
+[node name="Cask" type="Sprite2D" parent="Behind"]
+position = Vector2(186, -27)
+texture = ExtResource("02_cask")
+centered = true
+modulate = Color(0.722, 0.659, 0.596, 1)
+scale = Vector2(1.087, 1.087)
+
+[node name="Cask2" type="Sprite2D" parent="Behind"]
+position = Vector2(28, -27)
+texture = ExtResource("02_cask")
+centered = true
+modulate = Color(0.722, 0.659, 0.596, 1)
+scale = Vector2(1.087, 1.087)
+
+[node name="Sacks" type="Sprite2D" parent="Behind"]
+position = Vector2(262, -14)
+texture = ExtResource("04_sacks")
+centered = true
+modulate = Color(0.722, 0.659, 0.596, 1)
+scale = Vector2(1.087, 1.087)

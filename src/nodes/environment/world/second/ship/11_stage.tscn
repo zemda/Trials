@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/11_stage.svg" id="11_stage"]
+
+[node name="Stage" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.94
+
+[node name="Posts" type="Sprite2D" parent="Behind"]
+position = Vector2(-101.06, -97.87)
+texture = ExtResource("11_stage")
+centered = false
+offset = Vector2(0, 6)
+scale = Vector2(1.0638, 1.0638)

@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_fisherman.svg" id="02_fisherman"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_boat.svg" id="02_boat"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/02_rope.ogg" id="02_rope"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="FishermanCaughtPose"]
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fisherman:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="FishermanCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("FishermanCaughtPose")
+}
+
+[sub_resource type="Animation" id="HeldSwingsPose"]
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Held:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1125, 0.225, 0.3375, 0.45, 0.5625, 0.675, 0.7875, 0.9, 1.0125, 1.125, 1.2375, 1.35, 1.4625, 1.575, 1.6875, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0108, 0.0126, 0.0324, 0.0456, 0.0503, 0.0456, 0.0324, 0.0126, -0.0108, -0.0342, -0.054, -0.0673, -0.0719, -0.0673, -0.054, -0.0342, -0.0108]
+}
+
+[sub_resource type="AnimationLibrary" id="HeldSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("HeldSwingsPose")
+}
+
+[node name="Fisherman" type="Node2D"]
+z_index = -1
+
+[node name="Fisherman" type="Sprite2D" parent="."]
+position = Vector2(-50, -82)
+texture = ExtResource("02_fisherman")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="FishermanCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("FishermanCaughtPoseLibrary")
+}
+
+[node name="FishermanCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-74, -106)
+rect = Rect2(0, 0, 158, 133)
+enable_node_path = NodePath("../FishermanCaught")
+
+[node name="Held" type="Node2D" parent="."]
+position = Vector2(57, -77)
+rotation = -0.62
+
+[node name="Boat" type="Sprite2D" parent="Held"]
+position = Vector2(-3, -25)
+texture = ExtResource("02_boat")
+centered = false
+
+[node name="HeldSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("HeldSwingsPoseLibrary")
+}
+
+[node name="HeldSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-62, -196)
+rect = Rect2(0, 0, 238, 238)
+enable_node_path = NodePath("../HeldSwings")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("02_rope")
+volume_db = 5.0
+max_distance = 700
+attenuation = 1.6
+bus = &"SFX"

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/07_deep.gdshader" id="07_deep"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Deep"]
+shader = ExtResource("07_deep")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.008, 0.031, 0.024, 1, 0.024, 0.078, 0.059, 1, 0.043, 0.137, 0.102, 1, 0.078, 0.227, 0.169, 1, 0.125, 0.329, 0.263, 1)
+
+[node name="Deep" type="ColorRect"]
+material = SubResource("Deep")
+z_index = -1
+offset_left = -384
+offset_top = 88
+offset_right = 1344
+offset_bottom = 330
+mouse_filter = 2
+
+[node name="CaughtPaint" type="Node" parent="."]
+script = ExtResource("caught_paint")

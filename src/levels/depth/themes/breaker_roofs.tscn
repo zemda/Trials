@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/still_depth.tscn" id="theme"]
+[ext_resource type="Resource" path="res://levels/depth/themes/breaker_roofs_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/breaker_roofs_vista.tscn" id="vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/props/courses.svg" id="courses"]
+
+[node name="Depth" instance=ExtResource("theme")]
+light = ExtResource("light")
+
+[node name="Thickness" parent="." index="0"]
+face_detail = ExtResource("courses")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/front/side_long.svg" id="2_side"]
+
+[node name="GulletShipSide" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-178, -172, 356, 172)
+parts = Array[Rect2]([Rect2(-178, -126, 59, 126), Rect2(-119, -136, 59, 136), Rect2(-60, -172, 60, 172), Rect2(0, -102, 59, 102), Rect2(59, -98, 59, 98), Rect2(118, -157, 60, 157)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_side")
+centered = false
+offset = Vector2(-178, -182)

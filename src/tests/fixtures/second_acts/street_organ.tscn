@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://tests/fixtures/second_acts/street_organ.svg" id="art"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/law/waltz.ogg" id="waltz"]
+
+[node name="StreetOrgan" type="Sprite2D"]
+z_index = -1
+texture = ExtResource("art")
+offset = Vector2(0, -28)
+
+[node name="Waltz" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("waltz")
+volume_db = 8.0
+max_distance = 900.0
+bus = &"SFX"
+script = ExtResource("clock_sound")

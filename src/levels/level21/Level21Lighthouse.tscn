@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_o846q"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_en0m0"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_8jlpq"]
+[ext_resource type="Resource" path="res://levels/background/themes/breaker_lighthouse.tres" id="4_wo84t"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_l3m7e"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_00xxl"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/lighthouse/lighthouse_law.tscn" id="7_1db1o"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/lighthouse/07_tower_falls.tscn" id="8_tlff3"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/01_dropping_stairs.tscn" id="9_bidad"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/02_falling_stones.tscn" id="10_43nib"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/03_keepers_room.tscn" id="11_3mv2n"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/04_clock_weight.tscn" id="12_mrgxo"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/05_stones_and_jets.tscn" id="13_0p4gu"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/06_chain.tscn" id="14_v1j76"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/07_lying_tower.tscn" id="15_ot5fs"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/08_thunder.tscn" id="16_4kxg8"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/09_two_boughs.tscn" id="17_ns5t4"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/10_nine_boughs.tscn" id="18_mrw82"]
+[ext_resource type="PackedScene" path="res://levels/level21/lighthouse/11_lamp.tscn" id="19_tfu5k"]
+
+[node name="Level21Lighthouse" type="Node2D" unique_id=1115071979 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_o846q")
+camera_limit_left = -416.0
+camera_limit_right = 4656.0
+camera_limit_top = -5520.0
+camera_limit_bottom = 416.0
+level_name = "Level21Lighthouse"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 516.0
+abilities = 39
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1231921345]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=2001692185 instance=ExtResource("2_en0m0")]
+
+[node name="Background" parent="." unique_id=1940463457 instance=ExtResource("3_8jlpq")]
+z_index = -5
+offset_left = -1216.0
+offset_top = -6120.0
+offset_right = 5280.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_wo84t")
+
+[node name="DebugUi" parent="." unique_id=303275196 instance=ExtResource("5_l3m7e")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=724647274]
+position = Vector2(56, -8)
+
+[node name="Map" type="Node" parent="." unique_id=1082484437]
+
+[node name="base" parent="Map" unique_id=339898910 groups=["Wrappable"] instance=ExtResource("6_00xxl")]
+
+[node name="AirLaw" parent="." unique_id=1425366655 instance=ExtResource("7_1db1o")]
+
+[node name="TowerLiesDown" parent="." unique_id=1511257772 instance=ExtResource("8_tlff3")]
+position = Vector2(192, -3088)
+size = Vector2i(24, 8)
+way_out = Vector2(44, -5)
+turn = 70.0
+
+[node name="Beats" type="Node2D" parent="." unique_id=50733286]
+
+[node name="B01DroppingStairs" parent="Beats" unique_id=554173128 instance=ExtResource("9_bidad")]
+
+[node name="B02FallingStones" parent="Beats" unique_id=654000935 instance=ExtResource("10_43nib")]
+position = Vector2(0, -256)
+
+[node name="B03KeepersRoom" parent="Beats" unique_id=1098860386 instance=ExtResource("11_3mv2n")]
+position = Vector2(0, -832)
+
+[node name="B04ClockWeight" parent="Beats" unique_id=1467078429 instance=ExtResource("12_mrgxo")]
+position = Vector2(0, -832)
+
+[node name="B05StonesAndJets" parent="Beats" unique_id=51042589 instance=ExtResource("13_0p4gu")]
+position = Vector2(0, -1312)
+
+[node name="B06Chain" parent="Beats" unique_id=1578372723 instance=ExtResource("14_v1j76")]
+position = Vector2(0, -2048)
+
+[node name="B07LyingTower" parent="Beats" unique_id=72270560 instance=ExtResource("15_ot5fs")]
+position = Vector2(960, -3008)
+
+[node name="B08Thunder" parent="Beats" unique_id=624834326 instance=ExtResource("16_4kxg8")]
+position = Vector2(2304, -3008)
+
+[node name="B09TwoBoughs" parent="Beats" unique_id=1323704141 instance=ExtResource("17_ns5t4")]
+position = Vector2(2688, -3296)
+
+[node name="B10NineBoughs" parent="Beats" unique_id=135273338 instance=ExtResource("18_mrw82")]
+position = Vector2(3152, -3616)
+
+[node name="B11Lamp" parent="Beats" unique_id=783177769 instance=ExtResource("19_tfu5k")]
+position = Vector2(3952, -5056)

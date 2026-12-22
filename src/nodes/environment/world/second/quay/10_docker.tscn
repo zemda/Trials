@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/rope.svg" id="rope"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/quay/hoist_rope.gd" id="hoist_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/10_weight.svg" id="10_weight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/10_docker.svg" id="10_docker"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/10_docker.ogg" id="10_docker_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="ManCaughtPose"]
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ManCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("ManCaughtPose")
+}
+
+[node name="Docker" type="Node2D"]
+script = ExtResource("wreck_piece")
+z_index = -2
+size = Vector2i(1, 1)
+travel = Vector2(0, -21)
+speed = 21
+passable = true
+
+[node name="Rope" type="Sprite2D" parent="."]
+script = ExtResource("hoist_rope")
+position = Vector2(-2, -2)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(0, -528)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 528)
+length = 528
+
+[node name="Weight" type="Sprite2D" parent="."]
+position = Vector2(-22, -6)
+texture = ExtResource("10_weight")
+centered = false
+
+[node name="Man" type="Sprite2D" parent="."]
+position = Vector2(-32, -90)
+texture = ExtResource("10_docker")
+centered = false
+hframes = 8
+vframes = 2
+
+[node name="ManCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManCaughtPoseLibrary")
+}
+
+[node name="ManCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-56, -114)
+rect = Rect2(0, 0, 112, 140)
+enable_node_path = NodePath("../ManCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("10_docker_")
+volume_db = 8.0
+max_distance = 760
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(0, -50)

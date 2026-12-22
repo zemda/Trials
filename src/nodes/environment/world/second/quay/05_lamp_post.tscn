@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/top.gd" id="top"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_post.svg" id="05_post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_post_edge.svg" id="05_post_edge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_lantern.svg" id="05_lantern"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/slate.svg" id="slate"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard_area"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/05_post_thud.tscn" id="05_post_thud"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/05_post.ogg" id="05_post_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[sub_resource type="ShaderMaterial" id="ShardsPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/kinds = 3
+shader_parameter/gravity = 520
+shader_parameter/ground = 2
+shader_parameter/thrown = Vector2(60, 210)
+shader_parameter/fan = 2.4
+shader_parameter/aim = 0.35
+shader_parameter/dark = Color(0.29, 0.416, 0.333, 1)
+shader_parameter/pale = Color(0.812, 0.878, 0.784, 1)
+shader_parameter/ember = Color(0.725, 0.604, 0.306, 1)
+
+[sub_resource type="Animation" id="BreaksPose"]
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Edge:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.66, 0.7, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.55), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lantern:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.689, 0.69, 0.7262, 0.7625, 0.7987, 0.835, 0.8712, 0.9075, 0.9437, 0.98, 1.0162, 1.0525, 1.0888, 1.125, 1.1612, 1.1975, 1.2338, 1.27, 1.271, 1.3029, 1.3348, 1.3667, 1.3986, 1.4305, 1.4624, 1.4943, 1.5262, 1.5581, 1.59, 1.6, 1.85, 2.2, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(100, -4), Vector2(100, -4), Vector2(100, -4), Vector2(105.44, -11.52), Vector2(110.88, -18.3), Vector2(116.31, -24.35), Vector2(121.75, -29.67), Vector2(127.19, -34.24), Vector2(132.62, -38.08), Vector2(138.06, -41.19), Vector2(143.5, -43.56), Vector2(148.94, -45.19), Vector2(154.38, -46.09), Vector2(159.81, -46.25), Vector2(165.25, -45.67), Vector2(170.69, -44.36), Vector2(176.12, -42.32), Vector2(181.56, -39.53), Vector2(187, -36.02), Vector2(187, -36.02), Vector2(190.06, -36.1), Vector2(193.12, -35.6), Vector2(196.19, -34.54), Vector2(199.25, -32.9), Vector2(202.31, -30.7), Vector2(205.37, -27.93), Vector2(208.44, -24.58), Vector2(211.5, -20.67), Vector2(214.56, -16.18), Vector2(217.62, -11.13), Vector2(217.62, -11.13), Vector2(230.62, -9.9), Vector2(237.62, -11.7), Vector2(238.62, -11.4)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lantern:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.69, 1.27, 1.59, 1.85, 2.2, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 2.6, 3.7, 4, 3.62, 3.66]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lantern/Glass:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.689, 0.69, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 1, 1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shards:material:shader_parameter/clock")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.69, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 1.91]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Shards:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.688, 0.69, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="BreaksPoseLibrary"]
+_data = {
+&"caught": SubResource("BreaksPose")
+}
+
+[node name="LampPost" type="StaticBody2D"]
+script = ExtResource("top")
+collision_mask = 0
+z_index = -1
+size = Vector2i(15, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-120, -12)
+texture = ExtResource("05_post")
+centered = false
+
+[node name="Edge" type="Sprite2D" parent="."]
+position = Vector2(-120, -12)
+texture = ExtResource("05_post_edge")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Lantern" type="Node2D" parent="."]
+position = Vector2(100, -4)
+z_index = 1
+
+[node name="Glass" type="Sprite2D" parent="Lantern"]
+position = Vector2(0, 0)
+texture = ExtResource("05_lantern")
+centered = false
+offset = Vector2(0, -19)
+hframes = 2
+vframes = 1
+
+[node name="Shards" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("ShardsPaint")
+count = 22
+quad = Rect2(-2, -1.5, 4, 3)
+salt = 9
+area = Rect2(-8, -8, 20, 14)
+texture = ExtResource("slate")
+position = Vector2(112, -10)
+z_index = 2
+
+[node name="Crush" parent="." instance=ExtResource("hazard_area")]
+
+[node name="Shape" type="CollisionShape2D" parent="Crush"]
+script = ExtResource("fitted_shape")
+inset = 5
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Thud" parent="." instance=ExtResource("05_post_thud")]
+process_mode = 1
+
+[node name="Breaks" type="AnimationPlayer" parent="."]
+script = ExtResource("room_caught")
+libraries = {
+&"": SubResource("BreaksPoseLibrary")
+}
+
+[node name="Falls" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("05_post_")
+volume_db = -5
+max_distance = 900
+bus = &"SFX"
+position = Vector2(60, 0)
+loops = false
+rings_out = true

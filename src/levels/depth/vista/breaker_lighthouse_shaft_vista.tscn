@@ -1,0 +1,663 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_1.svg" id="middle_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_2.svg" id="middle_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_3.svg" id="middle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_4.svg" id="middle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_5.svg" id="middle_5"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/rope.svg" id="rope"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/jump_light.gd" id="jump_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/well_1.svg" id="well_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/weight.svg" id="weight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/stone_1.svg" id="stone_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/stone_2.svg" id="stone_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/stone_3.svg" id="stone_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_1.svg" id="near_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_2.svg" id="near_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_3.svg" id="near_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_4.svg" id="near_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_5.svg" id="near_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_6.svg" id="near_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/room.svg" id="room"]
+
+[sub_resource type="ShaderMaterial" id="Leak1MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 96
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak2MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 130
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak3MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 84
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak4MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 118
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak5MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 96
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak6MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 130
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak7MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 84
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak8MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 118
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak9MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 96
+shader_parameter/speed = 70
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach1MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach2MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 74
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach3MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach4MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach5MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach6MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach7MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Breach8MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 150
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="Animation" id="RopeSwingsPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rope:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0334, 0.0617, 0.0806, 0.0873, 0.0806, 0.0617, 0.0334, 0, -0.0334, -0.0617, -0.0806, -0.0873, -0.0806, -0.0617, -0.0334, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="RopeSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("RopeSwingsPose")
+}
+
+[sub_resource type="Animation" id="WeightSwingsPose"]
+length = 5.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Weight:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45, 2.8, 3.15, 3.5, 3.85, 4.2, 4.55, 4.9, 5.25, 5.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0174, 0.0321, 0.0419, 0.0454, 0.0419, 0.0321, 0.0174, 0, -0.0174, -0.0321, -0.0419, -0.0454, -0.0419, -0.0321, -0.0174, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="WeightSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("WeightSwingsPose")
+}
+
+[sub_resource type="Animation" id="StonesFallPose"]
+length = 8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stone1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(42, -2440), Vector2(42, 140)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stone2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6.6667, 6.6677, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(152, -2010), Vector2(152, 140), Vector2(152, -2440), Vector2(152, -2010)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stone3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5.3333, 5.3343, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(84, -1580), Vector2(84, 140), Vector2(84, -2440), Vector2(84, -1580)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stone4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 4.001, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(26, -1150), Vector2(26, 140), Vector2(26, -2440), Vector2(26, -1150)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stone5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.6667, 2.6677, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(178, -720), Vector2(178, 140), Vector2(178, -2440), Vector2(178, -720)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stone6:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.3333, 1.3343, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(134, -290), Vector2(134, 140), Vector2(134, -2440), Vector2(134, -290)]
+}
+
+[sub_resource type="AnimationLibrary" id="StonesFallPoseLibrary"]
+_data = {
+&"caught": SubResource("StonesFallPose")
+}
+
+[node name="Vista" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(-112, -3272, 592, 3392)
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Middle1" type="Sprite2D" parent="Middle"]
+position = Vector2(-101, -2112)
+texture = ExtResource("middle_1")
+centered = false
+
+[node name="Middle2" type="Sprite2D" parent="Middle"]
+position = Vector2(-101, -1632)
+texture = ExtResource("middle_2")
+centered = false
+
+[node name="Middle3" type="Sprite2D" parent="Middle"]
+position = Vector2(-101, -1152)
+texture = ExtResource("middle_3")
+centered = false
+
+[node name="Middle4" type="Sprite2D" parent="Middle"]
+position = Vector2(-101, -672)
+texture = ExtResource("middle_4")
+centered = false
+
+[node name="Middle5" type="Sprite2D" parent="Middle"]
+position = Vector2(-101, -192)
+texture = ExtResource("middle_5")
+centered = false
+
+[node name="Leak1" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak1MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 40
+area = Rect2(0, 0, 18, 2)
+position = Vector2(12, -204)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak1"]
+script = ExtResource("caught_paint")
+
+[node name="Leak2" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak2MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 41
+area = Rect2(0, 0, 18, 2)
+position = Vector2(139, -295)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak2"]
+script = ExtResource("caught_paint")
+
+[node name="Leak3" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak3MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 42
+area = Rect2(0, 0, 18, 2)
+position = Vector2(59, -429)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak3"]
+script = ExtResource("caught_paint")
+
+[node name="Leak4" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak4MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 43
+area = Rect2(0, 0, 18, 2)
+position = Vector2(10, -602)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak4"]
+script = ExtResource("caught_paint")
+
+[node name="Leak5" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak5MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 44
+area = Rect2(0, 0, 18, 2)
+position = Vector2(62, -789)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak5"]
+script = ExtResource("caught_paint")
+
+[node name="Leak6" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak6MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 45
+area = Rect2(0, 0, 18, 2)
+position = Vector2(147, -904)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak6"]
+script = ExtResource("caught_paint")
+
+[node name="Leak7" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak7MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 46
+area = Rect2(0, 0, 18, 2)
+position = Vector2(9, -1022)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak7"]
+script = ExtResource("caught_paint")
+
+[node name="Leak8" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak8MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 47
+area = Rect2(0, 0, 18, 2)
+position = Vector2(123, -1341)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak8"]
+script = ExtResource("caught_paint")
+
+[node name="Leak9" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak9MiddlePaint")
+count = 26
+quad = Rect2(0, 0, 1, 3)
+salt = 48
+area = Rect2(0, 0, 18, 2)
+position = Vector2(19, -1455)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak9"]
+script = ExtResource("caught_paint")
+
+[node name="Breach1" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach1MiddlePaint")
+count = 70
+quad = Rect2(0, 0, 1, 4)
+salt = 60
+area = Rect2(0, 0, 36.8, 2)
+position = Vector2(142, -372)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach1"]
+script = ExtResource("caught_paint")
+
+[node name="Breach2" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach2MiddlePaint")
+count = 102
+quad = Rect2(0, 0, 1, 4)
+salt = 61
+area = Rect2(0, 0, 62.4, 2)
+position = Vector2(46, -19)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach2"]
+script = ExtResource("caught_paint")
+
+[node name="Breach3" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach3MiddlePaint")
+count = 82
+quad = Rect2(0, 0, 1, 4)
+salt = 62
+area = Rect2(0, 0, 46.4, 2)
+position = Vector2(118, -872)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach3"]
+script = ExtResource("caught_paint")
+
+[node name="Breach4" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach4MiddlePaint")
+count = 98
+quad = Rect2(0, 0, 1, 4)
+salt = 63
+area = Rect2(0, 0, 59.2, 2)
+position = Vector2(70, -719)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach4"]
+script = ExtResource("caught_paint")
+
+[node name="Breach5" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach5MiddlePaint")
+count = 116
+quad = Rect2(0, 0, 1, 4)
+salt = 64
+area = Rect2(0, 0, 73.6, 2)
+position = Vector2(12, -1065)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach5"]
+script = ExtResource("caught_paint")
+
+[node name="Breach6" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach6MiddlePaint")
+count = 64
+quad = Rect2(0, 0, 1, 4)
+salt = 65
+area = Rect2(0, 0, 32, 2)
+position = Vector2(146, -1244)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach6"]
+script = ExtResource("caught_paint")
+
+[node name="Breach7" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach7MiddlePaint")
+count = 54
+quad = Rect2(0, 0, 1, 4)
+salt = 66
+area = Rect2(0, 0, 24, 2)
+position = Vector2(5, -1547)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach7"]
+script = ExtResource("caught_paint")
+
+[node name="Breach8" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Breach8MiddlePaint")
+count = 104
+quad = Rect2(0, 0, 1, 4)
+salt = 67
+area = Rect2(0, 0, 64, 2)
+position = Vector2(116, -1791)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Breach8"]
+script = ExtResource("caught_paint")
+
+[node name="Rope" type="Sprite2D" parent="Middle"]
+position = Vector2(43, -743)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RopeSwings" type="AnimationPlayer" parent="Middle"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RopeSwingsPoseLibrary")
+}
+
+[node name="RopeSwingsSeen" type="VisibleOnScreenEnabler2D" parent="Middle"]
+position = Vector2(-97, -883)
+rect = Rect2(0, 0, 281, 281)
+enable_node_path = NodePath("../RopeSwings")
+
+[node name="JumpLight" type="CanvasModulate" parent="Middle"]
+script = ExtResource("jump_light")
+on_foot = Color(0.35, 0.367, 0.378, 1)
+
+[node name="Well" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.72
+far_scale = 0.72
+
+[node name="Well1" type="Sprite2D" parent="Well"]
+position = Vector2(-86, -656)
+texture = ExtResource("well_1")
+centered = false
+
+[node name="Weight" type="Sprite2D" parent="Well"]
+modulate = Color(2.2, 2.2, 2.2, 1)
+position = Vector2(104, -604)
+texture = ExtResource("weight")
+centered = false
+offset = Vector2(-50, -8)
+
+[node name="WeightSwings" type="AnimationPlayer" parent="Well"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("WeightSwingsPoseLibrary")
+}
+
+[node name="WeightSwingsSeen" type="VisibleOnScreenEnabler2D" parent="Well"]
+position = Vector2(-240, -948)
+rect = Rect2(0, 0, 688, 688)
+enable_node_path = NodePath("../WeightSwings")
+
+[node name="Stone1" type="Sprite2D" parent="Well"]
+position = Vector2(42, -2440)
+texture = ExtResource("stone_1")
+centered = true
+
+[node name="Stone2" type="Sprite2D" parent="Well"]
+position = Vector2(152, -2440)
+texture = ExtResource("stone_2")
+centered = true
+
+[node name="Stone3" type="Sprite2D" parent="Well"]
+position = Vector2(84, -2440)
+texture = ExtResource("stone_3")
+centered = true
+
+[node name="Stone4" type="Sprite2D" parent="Well"]
+position = Vector2(26, -2440)
+texture = ExtResource("stone_2")
+centered = true
+
+[node name="Stone5" type="Sprite2D" parent="Well"]
+position = Vector2(178, -2440)
+texture = ExtResource("stone_1")
+centered = true
+
+[node name="Stone6" type="Sprite2D" parent="Well"]
+position = Vector2(134, -2440)
+texture = ExtResource("stone_3")
+centered = true
+
+[node name="StonesFall" type="AnimationPlayer" parent="Well"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("StonesFallPoseLibrary")
+}
+
+[node name="StonesFallSeen" type="VisibleOnScreenEnabler2D" parent="Well"]
+position = Vector2(2, -2464)
+rect = Rect2(0, 0, 248, 2778)
+enable_node_path = NodePath("../StonesFall")
+
+[node name="JumpLight" type="CanvasModulate" parent="Well"]
+script = ExtResource("jump_light")
+on_foot = Color(0.35, 0.367, 0.378, 1)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.82
+far_scale = 0.82
+
+[node name="Near1" type="Sprite2D" parent="Near"]
+position = Vector2(-72, -2752)
+texture = ExtResource("near_1")
+centered = false
+
+[node name="Near2" type="Sprite2D" parent="Near"]
+position = Vector2(-72, -2272)
+texture = ExtResource("near_2")
+centered = false
+
+[node name="Near3" type="Sprite2D" parent="Near"]
+position = Vector2(-72, -1792)
+texture = ExtResource("near_3")
+centered = false
+
+[node name="Near4" type="Sprite2D" parent="Near"]
+position = Vector2(-72, -1312)
+texture = ExtResource("near_4")
+centered = false
+
+[node name="Near5" type="Sprite2D" parent="Near"]
+position = Vector2(-72, -832)
+texture = ExtResource("near_5")
+centered = false
+
+[node name="Near6" type="Sprite2D" parent="Near"]
+position = Vector2(-72, -352)
+texture = ExtResource("near_6")
+centered = false
+
+[node name="Room" type="Sprite2D" parent="Near"]
+position = Vector2(222, -800)
+texture = ExtResource("room")
+centered = false
+
+[node name="JumpLight" type="CanvasModulate" parent="Near"]
+script = ExtResource("jump_light")
+on_foot = Color(0.35, 0.367, 0.378, 1)

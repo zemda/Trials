@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/sea_wall.gdshader" id="sea_wall"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="wave"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("sea_wall")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.012, 0.043, 0.031, 1, 0.024, 0.082, 0.059, 1, 0.035, 0.129, 0.09, 1, 0.055, 0.196, 0.137, 1, 0.086, 0.29, 0.204, 1, 0.133, 0.408, 0.29, 1, 0.22, 0.541, 0.392, 1, 0.376, 0.69, 0.525, 1)
+shader_parameter/frays = 7
+
+[node name="SeaFalls" instance=ExtResource("wave")]
+
+[node name="Water" parent="."]
+material = SubResource("Glass")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")

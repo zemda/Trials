@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/air_law.gd" id="law"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/second_back.gd" id="back"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/air_time.gd" id="time"]
+
+[node name="AirLaw" type="Node2D"]
+script = ExtResource("law")
+
+[node name="SecondBack" type="Node" parent="."]
+script = ExtResource("back")
+
+[node name="AirTime" type="Node" parent="."]
+script = ExtResource("time")

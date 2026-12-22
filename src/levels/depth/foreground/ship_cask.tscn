@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/front/cask.svg" id="cask"]
+
+[node name="ShipCask" type="Node2D"]
+script = ExtResource("foreground_fade")
+area = Rect2(-65, -137, 147, 137)
+parts = Array[Rect2]([Rect2(-65, -137, 24, 137), Rect2(-41, -133, 25, 133), Rect2(-16, -119, 24, 119), Rect2(8, -125, 25, 125), Rect2(33, -126, 24, 126), Rect2(57, -127, 25, 72)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("cask")
+centered = false
+offset = Vector2(-65, -137)

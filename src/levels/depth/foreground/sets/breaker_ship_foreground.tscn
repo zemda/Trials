@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ship_shrouds.tscn" id="ship_shrouds"]
+[ext_resource type="Script" path="res://levels/depth/foreground/air_edge_layer.gd" id="air_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ship_cask.tscn" id="ship_cask"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ship_carriage.tscn" id="ship_carriage"]
+
+[node name="BreakerShipForeground" type="Node2D"]
+
+[node name="Shrouds" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(1391, -417.7, 5004.3, -1083)
+piece_scene = ExtResource("ship_shrouds")
+count = 2
+period = 30000
+period_across = 30000
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Cask" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(10884.3, -816.3)
+piece_scene = ExtResource("ship_cask")
+count = 1
+period = 30000
+period_across = 30000
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Carriage" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(2017.7, -279, 4304.3, -80, 7124.3, -695)
+piece_scene = ExtResource("ship_carriage")
+count = 3
+period = 30000
+period_across = 30000
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3

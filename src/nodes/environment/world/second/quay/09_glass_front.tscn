@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/09_glass_front.gdshader" id="09_glass_front"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/sea.tscn" id="sea"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Front"]
+shader = ExtResource("09_glass_front")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.024, 0.078, 0.059, 1, 0.043, 0.149, 0.114, 1, 0.078, 0.251, 0.192, 1, 0.149, 0.384, 0.302, 1, 0.282, 0.557, 0.451, 1, 0.486, 0.745, 0.639, 1, 0.871, 0.965, 0.918, 1)
+
+[node name="GlassFront" instance=ExtResource("sea")]
+
+[node name="Water" parent="."]
+material = SubResource("Front")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")

@@ -1,0 +1,44 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_t027v"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_bvb7i"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/houses/inn.tscn" id="4_tsmi8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/front_clock.tscn" id="5_j8f1m"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/key_sign.tscn" id="7_761nr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/03_wave.tscn" id="8_1ca8356"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_post.tscn" id="9_1ff3b9a"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="10_384bfe9"]
+
+[node name="B14Inn" type="Node2D" unique_id=1370906818]
+
+[node name="Tiles" parent="." unique_id=2111776028 instance=ExtResource("1_t027v")]
+tile_map_data = PackedByteArray("AAABABQAAQACAAEAAAAAABQAAQABAAEAAAABABMAAQACAAEAAAAAABMAAQABAAEAAAABABIAAQACAAEAAAAAABIAAQABAAEAAAABABEAAQACAAEAAAAAABEAAQABAAEAAAABABAAAQACAAEAAAAAABAAAQABAAEAAAABAA8AAQACAAEAAAAAAA8AAQABAAEAAAABAA4AAQACAAEAAAAAAA4AAQABAAEAAAABAA0AAQACAAEAAAAAAA0AAQABAAEAAAABAAwAAQACAAEAAAAAAAwAAQABAAEAAAABAAsAAQACAAEAAAAAAAsAAQABAAEAAAABAAoAAQACAAEAAAAAAAoAAQABAAEAAAABAAkAAQACAAEAAAAAAAkAAQABAAEAAAABAAgAAQACAAEAAAAAAAgAAQABAAEAAAABAAcAAQACAAEAAAAAAAcAAQABAAEAAAABAAYAAQACAAEAAAAAAAYAAQABAAEAAAABAAUAAQACAAEAAAAAAAUAAQABAAEAAAABAAQAAQACAAEAAAAAAAQAAQABAAEAAAABAAMAAQACAAEAAAAAAAMAAQABAAEAAAABAAIAAQACAAEAAAAAAAIAAQABAAEAAAABAAEAAQACAAEAAAAAAAEAAQABAAEAAAABAAAAAQACAAAAAAAAAAAAAQABAAAAAAD//xQA/////////////xMA/////////////xIA/////////////xEA/////////////xAA/////////////w8A/////////////w4A/////////////w0A/////////////wwA/////////////wsA/////////////woA/////////////wkA/////////////wgA/////////////wcA/////////////wYA/////////////wUA/////////////wQA/////////////wMA/////////////wIA/////////////wEA/////////////wAA//////////8AADQAAQABAAIAAAAAABUAAQABAAEAAAAAABYAAQABAAEAAAAAABcAAQABAAEAAAAAABgAAQABAAEAAAAAABkAAQABAAEAAAAAABoAAQABAAEAAAAAABsAAQABAAEAAAAAABwAAQABAAEAAAAAAB0AAQABAAEAAAAAAB4AAQABAAEAAAAAAB8AAQABAAEAAAAAACAAAQABAAEAAAAAACEAAQABAAEAAAAAACIAAQABAAEAAAAAACMAAQABAAEAAAAAACQAAQABAAEAAAAAACUAAQABAAEAAAAAACYAAQABAAEAAAAAACcAAQABAAEAAAAAACgAAQABAAEAAAAAACkAAQABAAEAAAAAACoAAQABAAEAAAAAACsAAQABAAEAAAAAACwAAQABAAEAAAAAAC0AAQABAAEAAAAAAC4AAQABAAEAAAAAAC8AAQABAAEAAAAAADAAAQABAAEAAAAAADEAAQABAAEAAAAAADIAAQABAAEAAAAAADMAAQABAAEAAAABADQAAQACAAEAAAABABUAAQACAAEAAAABABYAAQACAAEAAAABABcAAQACAAEAAAABABgAAQACAAEAAAABABkAAQACAAEAAAABABoAAQACAAEAAAABABsAAQACAAEAAAABABwAAQACAAEAAAABAB0AAQACAAEAAAABAB4AAQACAAEAAAABAB8AAQACAAEAAAABACAAAQACAAEAAAABACEAAQACAAEAAAABACIAAQACAAEAAAABACMAAQACAAEAAAABACQAAQACAAEAAAABACUAAQACAAEAAAABACYAAQACAAEAAAABACcAAQACAAEAAAABACgAAQACAAEAAAABACkAAQACAAEAAAABACoAAQACAAEAAAABACsAAQACAAEAAAABACwAAQACAAEAAAABAC0AAQACAAEAAAABAC4AAQACAAEAAAABAC8AAQACAAEAAAABADAAAQACAAEAAAABADEAAQACAAEAAAABADIAAQACAAEAAAABADMAAQACAAEAAAD//zQA/////////////xUA/////////////xYA/////////////xcA/////////////xgA/////////////xkA/////////////xoA/////////////xsA/////////////xwA/////////////x0A/////////////x4A/////////////x8A/////////////yAA/////////////yEA/////////////yIA/////////////yMA/////////////yQA/////////////yUA/////////////yYA/////////////ycA/////////////ygA/////////////ykA/////////////yoA/////////////ysA/////////////ywA/////////////y0A/////////////y4A/////////////y8A/////////////zAA/////////////zEA/////////////zIA/////////////zMA//////////8=")
+
+[node name="Entry" type="Marker2D" parent="." unique_id=501486670]
+position = Vector2(-88, -8)
+
+[node name="Checkpoint" parent="." unique_id=53850062 instance=ExtResource("3_bvb7i")]
+position = Vector2(-104, -20)
+
+[node name="House" parent="." unique_id=1627624296 instance=ExtResource("4_tsmi8")]
+position = Vector2(232, -184)
+
+[node name="FrontClock" parent="." unique_id=1099209720 instance=ExtResource("5_j8f1m")]
+position = Vector2(232, -104)
+size = Vector2i(51, 47)
+
+[node name="Wave" parent="." unique_id=710536847 instance=ExtResource("8_1ca8356")]
+speed = 1.8
+delay = 7.778
+position = Vector2(8, 238)
+size = Vector2i(40, 100)
+
+[node name="KeySign" parent="." unique_id=369665657 instance=ExtResource("7_761nr")]
+position = Vector2(-72, -72)
+
+[node name="SignPost" parent="." unique_id=566477074 instance=ExtResource("9_1ff3b9a")]
+position = Vector2(-134, 0)
+
+[node name="CatSeat" parent="." unique_id=1955896254 instance=ExtResource("10_384bfe9")]
+position = Vector2(8, 0)
+is_first = true

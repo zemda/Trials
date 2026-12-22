@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/dust_ring.gdshader" id="dust_ring"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/keg.tscn" id="keg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/06_keg.svg" id="06_keg"]
+
+[sub_resource type="ShaderMaterial" id="Dust"]
+resource_local_to_scene = true
+shader = ExtResource("dust_ring")
+
+[node name="Keg" instance=ExtResource("keg")]
+
+[node name="Body" parent="."]
+texture = ExtResource("06_keg")
+centered = false
+offset = Vector2(-26, -30)
+
+[node name="Air" parent="."]
+material = SubResource("Dust")

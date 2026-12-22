@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_chain.svg" id="06_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_anchor.svg" id="06_anchor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_ring.svg" id="06_ring"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/06_chain.ogg" id="06_chain_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[node name="Ring" instance=ExtResource("ring")]
+
+[node name="Chain" type="Sprite2D" parent="."]
+position = Vector2(32, -7)
+texture = ExtResource("06_chain")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 700, 14)
+texture_repeat = 2
+z_index = -1
+
+[node name="Anchor" type="Sprite2D" parent="."]
+position = Vector2(716, -47)
+texture = ExtResource("06_anchor")
+centered = false
+z_index = -1
+
+[node name="Art" parent="."]
+position = Vector2(0, 0)
+centered = false
+offset = Vector2(-19, -19)
+texture = ExtResource("06_ring")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("06_chain_")
+volume_db = -5.0
+max_distance = 1100
+attenuation = 1.6
+bus = &"SFX"

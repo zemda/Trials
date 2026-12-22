@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/03_papers.gdshader" id="03_papers"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="PapersPaint"]
+shader = ExtResource("03_papers")
+shader_parameter/clock = 0
+
+[node name="Papers" type="MultiMeshInstance2D"]
+script = ExtResource("caught_swarm")
+material = SubResource("PapersPaint")
+z_index = -2
+count = 7
+area = Rect2(-24, -16, 48, 32)
+quad = Rect2(-4, -6, 8, 12)
+salt = 4
+
+[node name="CaughtPaint" type="Node" parent="."]
+script = ExtResource("caught_paint")
+before = 2

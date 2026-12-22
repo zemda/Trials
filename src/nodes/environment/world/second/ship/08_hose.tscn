@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/08_pump.svg" id="08_pump"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/whipping.gdshader" id="whipping"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/08_hose.svg" id="08_hose"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/08_nozzle.svg" id="08_nozzle"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/08_hose_man.svg" id="08_hose_man"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/08_hose.ogg" id="08_hose_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="LineWhips"]
+shader = ExtResource("whipping")
+shader_parameter/clock = 0
+shader_parameter/piece = ExtResource("08_hose")
+shader_parameter/way = Vector3(27, 66, 50)
+shader_parameter/swings = 13
+shader_parameter/wave = 150
+shader_parameter/seconds = 1.1
+shader_parameter/held = 0
+shader_parameter/torn = 0
+
+[sub_resource type="ShaderMaterial" id="JetBehindNozzleMouthPaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 130
+shader_parameter/speed = 300
+shader_parameter/spread = 2.5
+shader_parameter/slant = 0
+shader_parameter/quicker = 0.15
+shader_parameter/pale = Color(0.365, 0.373, 0.306, 1)
+shader_parameter/deep = Color(0.169, 0.196, 0.149, 1)
+
+[sub_resource type="ShaderMaterial" id="SprayBehindNozzleMouthPaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 230
+shader_parameter/speed = 300
+shader_parameter/spread = 27
+shader_parameter/slant = 0
+shader_parameter/quicker = 0.15
+shader_parameter/pale = Color(0.365, 0.373, 0.306, 1)
+shader_parameter/deep = Color(0.169, 0.196, 0.149, 1)
+
+[sub_resource type="Animation" id="NozzleSwingsPose"]
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Nozzle:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1375, 0.275, 0.4125, 0.55, 0.6875, 0.825, 0.9625, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-95.7, -64.9), Vector2(-95.7, -55.1), Vector2(-95.7, -44.9), Vector2(-95.7, -40.2), Vector2(-95.7, -43.8), Vector2(-95.7, -53.6), Vector2(-95.7, -63.8), Vector2(-95.7, -68.5), Vector2(-95.7, -64.9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Nozzle:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1375, 0.275, 0.4125, 0.55, 0.6875, 0.825, 0.9625, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.134, -0.0915, -0.3325, -0.727, -0.9867, -1.019, -0.826, -0.4452, -0.134]
+}
+
+[sub_resource type="AnimationLibrary" id="NozzleSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("NozzleSwingsPose")
+}
+
+[sub_resource type="Animation" id="ManCaughtPose"]
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1375, 0.275, 0.4125, 0.55, 0.6875, 0.825, 0.9625, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-103.3, -90.8), Vector2(-103.3, -83.8), Vector2(-103.3, -82.9), Vector2(-103.3, -88.6), Vector2(-103.3, -97.7), Vector2(-103.3, -104.7), Vector2(-103.3, -105.6), Vector2(-103.3, -99.9), Vector2(-103.3, -90.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="ManCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("ManCaughtPose")
+}
+
+[sub_resource type="Animation" id="ManKicksPose"]
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ManKicksPoseLibrary"]
+_data = {
+&"caught": SubResource("ManKicksPose")
+}
+
+[sub_resource type="Animation" id="Man2CaughtPose"]
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1375, 0.275, 0.4125, 0.55, 0.6875, 0.825, 0.9625, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-23.9, -91.1), Vector2(-23.9, -94.2), Vector2(-23.9, -94.2), Vector2(-23.9, -91.3), Vector2(-23.9, -87.1), Vector2(-23.9, -84.1), Vector2(-23.9, -84), Vector2(-23.9, -86.9), Vector2(-23.9, -91.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Man2CaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("Man2CaughtPose")
+}
+
+[sub_resource type="Animation" id="Man2KicksPose"]
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Man2KicksPoseLibrary"]
+_data = {
+&"caught": SubResource("Man2KicksPose")
+}
+
+[node name="Hose" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Pump" type="Sprite2D" parent="Behind"]
+position = Vector2(90.221, -82.612)
+texture = ExtResource("08_pump")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Line" type="ColorRect" parent="Behind"]
+material = SubResource("LineWhips")
+mouse_filter = 2
+offset_left = -95.656
+offset_top = 108.7
+offset_right = 104.344
+offset_bottom = 278.7
+rotation = -1.5708
+scale = Vector2(1.087, 1.087)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Line"]
+script = ExtResource("caught_paint")
+
+[node name="Nozzle" type="Sprite2D" parent="Behind"]
+position = Vector2(-95.7, -64.9)
+texture = ExtResource("08_nozzle")
+centered = false
+offset = Vector2(-36, -10)
+scale = Vector2(1.087, 1.087)
+
+[node name="Mouth" type="Node2D" parent="Behind/Nozzle"]
+position = Vector2(-29, 0)
+rotation = 1.2915
+
+[node name="Jet" type="MultiMeshInstance2D" parent="Behind/Nozzle/Mouth"]
+script = ExtResource("caught_swarm")
+material = SubResource("JetBehindNozzleMouthPaint")
+count = 190
+quad = Rect2(-1, -3, 2, 7)
+salt = 82
+area = Rect2(-1, 0, 2, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Nozzle/Mouth/Jet"]
+script = ExtResource("caught_paint")
+
+[node name="Spray" type="MultiMeshInstance2D" parent="Behind/Nozzle/Mouth"]
+script = ExtResource("caught_swarm")
+material = SubResource("SprayBehindNozzleMouthPaint")
+count = 300
+quad = Rect2(0, -1, 1, 3)
+salt = 83
+area = Rect2(-1, 0, 2, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Nozzle/Mouth/Spray"]
+script = ExtResource("caught_paint")
+
+[node name="NozzleSwings" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("NozzleSwingsPoseLibrary")
+}
+
+[node name="NozzleSwingsSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-157, -130)
+rect = Rect2(0, 0, 123, 151)
+enable_node_path = NodePath("../NozzleSwings")
+
+[node name="Man" type="Sprite2D" parent="Behind"]
+position = Vector2(-103.3, -90.8)
+texture = ExtResource("08_hose_man")
+centered = false
+hframes = 4
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="ManCaught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManCaughtPoseLibrary")
+}
+
+[node name="ManCaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-127, -130)
+rect = Rect2(0, 0, 120, 151)
+enable_node_path = NodePath("../ManCaught")
+
+[node name="ManKicks" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManKicksPoseLibrary")
+}
+
+[node name="ManKicksSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-127, -130)
+rect = Rect2(0, 0, 120, 151)
+enable_node_path = NodePath("../ManKicks")
+
+[node name="Man2" type="Sprite2D" parent="Behind"]
+position = Vector2(-23.9, -91.1)
+texture = ExtResource("08_hose_man")
+centered = false
+hframes = 4
+vframes = 4
+flip_h = true
+scale = Vector2(1.087, 1.087)
+
+[node name="Man2Caught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Man2CaughtPoseLibrary")
+}
+
+[node name="Man2CaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-120, -118)
+rect = Rect2(0, 0, 192, 138)
+enable_node_path = NodePath("../Man2Caught")
+
+[node name="Man2Kicks" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Man2KicksPoseLibrary")
+}
+before = 0.42
+
+[node name="Man2KicksSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-120, -118)
+rect = Rect2(0, 0, 192, 138)
+enable_node_path = NodePath("../Man2Kicks")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("08_hose_")
+volume_db = 1.0
+max_distance = 900
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(-60, -60)

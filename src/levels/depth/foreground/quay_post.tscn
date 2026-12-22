@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/front/post.svg" id="post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/front/end.svg" id="end"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="EndSwingsPose"]
+length = 2.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("End:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1812, 0.3625, 0.5437, 0.725, 0.9062, 1.0875, 1.2688, 1.45, 1.6312, 1.8125, 1.9937, 2.175, 2.3562, 2.5375, 2.7188, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.1571, -0.0836, -0.0213, 0.0203, 0.0349, 0.0203, -0.0213, -0.0836, -0.1571, -0.2306, -0.2928, -0.3345, -0.3491, -0.3345, -0.2928, -0.2306, -0.1571]
+}
+
+[sub_resource type="AnimationLibrary" id="EndSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("EndSwingsPose")
+}
+
+[node name="QuayPost" type="Node2D"]
+script = ExtResource("foreground_fade")
+faded_alpha = 1.0
+area = Rect2(-61, -182, 122, 182)
+parts = Array[Rect2]([Rect2(-61, -145, 24, 145), Rect2(-37, -180, 25, 180), Rect2(-12, -182, 24, 182), Rect2(12, -181, 25, 181), Rect2(37, -122, 24, 122)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+modulate = Color(0.34, 0.34, 0.34, 1)
+position = Vector2(0, 0)
+texture = ExtResource("post")
+centered = false
+offset = Vector2(-61, -182)
+
+[node name="End" type="Sprite2D" parent="."]
+modulate = Color(0.34, 0.34, 0.34, 1)
+position = Vector2(38, -54)
+texture = ExtResource("end")
+centered = false
+offset = Vector2(-14, -2)
+
+[node name="EndSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("EndSwingsPoseLibrary")
+}
+before = 0.4
+
+[node name="EndSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-80, -172)
+rect = Rect2(0, 0, 235, 235)
+enable_node_path = NodePath("../EndSwings")

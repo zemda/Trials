@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/04_sweep.svg" id="04_sweep"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/04_blown.ogg" id="04_blown"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="SweepCaughtPose"]
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sweep:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="SweepCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("SweepCaughtPose")
+}
+
+[node name="Sweep" type="Node2D"]
+z_index = -1
+
+[node name="Sweep" type="Sprite2D" parent="."]
+position = Vector2(-8, -48)
+texture = ExtResource("04_sweep")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="SweepCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SweepCaughtPoseLibrary")
+}
+
+[node name="SweepCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-32, -72)
+rect = Rect2(0, 0, 140, 132)
+enable_node_path = NodePath("../SweepCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("04_blown")
+volume_db = 5.0
+max_distance = 800
+attenuation = 1.6
+bus = &"SFX"

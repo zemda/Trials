@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/embers.gdshader" id="embers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/flames.svg" id="flames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/heat.svg" id="heat"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/hull.svg" id="hull"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/planks.svg" id="planks"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+
+[sub_resource type="ShaderMaterial" id="Embers"]
+shader = ExtResource("embers")
+shader_parameter/clock = 0
+shader_parameter/flames = ExtResource("flames")
+shader_parameter/rise = 46
+shader_parameter/ramp = PackedColorArray(0.094, 0.047, 0.024, 1, 0.196, 0.094, 0.035, 1, 0.337, 0.176, 0.059, 1, 0.486, 0.286, 0.098, 1, 0.62, 0.412, 0.173, 1, 0.722, 0.549, 0.29, 1)
+
+[sub_resource type="ShaderMaterial" id="DebrisPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/gravity = 112
+shader_parameter/ground = 84
+shader_parameter/thrown = Vector2(70, 300)
+shader_parameter/fan = 2.3
+
+[node name="Ship" type="Node2D"]
+
+[node name="Fire" type="Sprite2D" parent="."]
+position = Vector2(-290, -432)
+texture = ExtResource("heat")
+centered = false
+material = SubResource("Embers")
+
+[node name="CaughtPaint" type="Node" parent="Fire"]
+script = ExtResource("caught_paint")
+
+[node name="Hull" type="Sprite2D" parent="."]
+position = Vector2(-290, -432)
+texture = ExtResource("hull")
+centered = false
+
+[node name="Debris" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("DebrisPaint")
+count = 64
+quad = Rect2(-19.5, -7.5, 39, 15)
+salt = 2
+area = Rect2(-18, -14, 36, 28)
+texture = ExtResource("planks")
+position = Vector2(-6, -84)
+
+[node name="CaughtPaint" type="Node" parent="Debris"]
+script = ExtResource("caught_paint")
+before = 1.25

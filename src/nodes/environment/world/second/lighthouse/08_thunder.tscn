@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/lighthouse/08_bolt.tscn" id="08_bolt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/08_rod.svg" id="08_rod"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/08_chips.svg" id="08_chips"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/08_oar.svg" id="08_oar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/08_boatman.svg" id="08_boatman"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/struck.gd" id="struck"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/08_boatman.ogg" id="08_boatman_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/struck_sound.gd" id="struck_sound"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/keg.tscn" id="keg"]
+
+[sub_resource type="ShaderMaterial" id="ChipsPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0.37
+shader_parameter/gravity = 620.0
+shader_parameter/ground = 6.0
+shader_parameter/thrown = Vector2(230, 560)
+shader_parameter/fan = 2.0
+shader_parameter/dark = Color(0.043, 0.082, 0.067, 1)
+shader_parameter/pale = Color(0.373, 0.541, 0.439, 1)
+shader_parameter/ember = Color(0.839, 0.925, 0.753, 1)
+
+[sub_resource type="Animation" id="ThrownPose"]
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Behind/Boatman:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Behind/Boatman:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.077, 0.154, 0.231, 0.308, 0.385, 0.462, 0.539, 0.616, 0.693, 0.77, 0.82, 0.88, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-44, 175), Vector2(-46.8, 148), Vector2(-49.3, 127.1), Vector2(-51.3, 112.4), Vector2(-52.6, 103.9), Vector2(-53, 101.6), Vector2(-52.6, 105.4), Vector2(-51.3, 115.4), Vector2(-49.3, 131.5), Vector2(-46.8, 153.8), Vector2(-44, 182.3), Vector2(-44, 177), Vector2(-44, 182), Vector2(-44, 182)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Behind/Oar:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.8, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-90, 186), Vector2(-97.8, 132.1), Vector2(-105.6, 99.3), Vector2(-113.4, 87.7), Vector2(-121.2, 97.2), Vector2(-131.6, 142.8), Vector2(-142, 186), Vector2(-147.2, 186)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Behind/Oar:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.5, -3.3, -3.3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Chips:material:shader_parameter/clock")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.001, 1.1]
+}
+
+[sub_resource type="AnimationLibrary" id="ThrownPoseLibrary"]
+_data = {
+&"caught": SubResource("ThrownPose")
+}
+
+[node name="Thunder" instance=ExtResource("08_bolt")]
+size = Vector2i(2, 24)
+
+[node name="Look" parent="."]
+overhead = 240.0
+
+[node name="Rod" type="Sprite2D" parent="."]
+position = Vector2(-52, 110)
+texture = ExtResource("08_rod")
+centered = false
+
+[node name="Chips" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("ChipsPaint")
+count = 54
+quad = Rect2(-5, -4, 10, 8)
+salt = 21
+area = Rect2(-22, -8, 44, 8)
+position = Vector2(0, 192)
+texture = ExtResource("08_chips")
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = 0
+depth_scale = 0.94
+
+[node name="Oar" type="Sprite2D" parent="Behind"]
+position = Vector2(-74, 152)
+texture = ExtResource("08_oar")
+centered = true
+scale = Vector2(1.0638, 1.0638)
+
+[node name="Boatman" type="Sprite2D" parent="Behind"]
+position = Vector2(-44, 192)
+texture = ExtResource("08_boatman")
+centered = false
+offset = Vector2(-64, -62)
+hframes = 6
+vframes = 4
+scale = Vector2(1.0638, 1.0638)
+
+[node name="Thrown" type="AnimationPlayer" parent="." node_paths=PackedStringArray("bolt")]
+script = ExtResource("struck")
+libraries = {
+&"": SubResource("ThrownPoseLibrary")
+}
+before = 0.37
+bolt = NodePath("..")
+
+[node name="Cry" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("bolt")]
+script = ExtResource("struck_sound")
+stream = ExtResource("08_boatman_")
+volume_db = 3.0
+max_distance = 900.0
+attenuation = 1.6
+bus = &"SFX"
+bolt = NodePath("..")
+position = Vector2(-44, 132)
+
+[node name="Keg" parent="." instance=ExtResource("keg")]
+position = Vector2(0, 176)
+waits = true
+
+[node name="Body" parent="Keg" index="0"]
+visible = false
+
+[connection signal="struck" from="." to="Keg" method="go_off"]
+
+[editable path="Keg"]

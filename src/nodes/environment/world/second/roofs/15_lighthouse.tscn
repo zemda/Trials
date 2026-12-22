@@ -1,0 +1,1008 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/15_room.svg" id="15_room"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/15_keeper.svg" id="15_keeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/15_tower.svg" id="15_tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/15_foot.svg" id="15_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/15_pane.svg" id="15_pane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/15_wall.svg" id="15_wall"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/burst.wav" id="crash"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/caught_inside.gd" id="caught_inside"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/15_wind.ogg" id="15_wind"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Gradient" id="Fade150"]
+colors = PackedColorArray(0.95, 0.8, 0.45, 0.34, 0.95, 0.8, 0.45, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo150"]
+gradient = SubResource("Fade150")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Animation" id="ComesPose"]
+length = 2.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Before/Tower:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.7, 0.95, 1.2, 1.5, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(558.8, -62), Vector2(468.5, -52.5), Vector2(327.9, -39.5), Vector2(187, -25), Vector2(65.6, -15.4), Vector2(-6.6, -11), Vector2(-9, -15), Vector2(-13.8, -13)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Before/Tower:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.7, 0.95, 1.2, 1.5, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.25, 0.25), Vector2(0.35, 0.35), Vector2(0.5, 0.5), Vector2(0.74, 0.74), Vector2(1.1, 1.1), Vector2(1.5, 1.5), Vector2(2.3, 2.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Before/Tower/Room:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.1, 1.1), Vector2(1, 1), Vector2(0.95, 0.95)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Before/Tower/Room/Keeper:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.35, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.3, 3.7, 7.2]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Before/Tower:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.7, 0.95, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.05, 0.1, 0.07, 0), Color(0.1, 0.18, 0.14, 0.8), Color(0.28, 0.4, 0.33, 1), Color(0.55, 0.68, 0.6, 1), Color(0.85, 0.92, 0.87, 1), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Before/Tower/Pane1:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.15, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1.6, 1.6, 1.6, 1), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Before/Tower/Pane2:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.35, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1.6, 1.6, 1.6, 1), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Before/Tower/Pane3:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.55, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1.6, 1.6, 1.6, 1), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Before/Tower/Pane4:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.75, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1.6, 1.6, 1.6, 1), Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Before/Tower/Chunks/Chunk1:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-38, 61), Vector2(-38, 61), Vector2(-69, 83), Vector2(-122, 168), Vector2(-196, 395)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Before/Tower/Chunks/Chunk1:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1.7, 1.7), Vector2(2.3, 2.3)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Before/Tower/Chunks/Chunk1:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.27, 0.90, 1.80]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Before/Tower/Chunks/Chunk1:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.7, 0.7, 0.7, 1), Color(0.3, 0.3, 0.3, 1), Color(0.1, 0.1, 0.1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Before/Tower/Chunks/Chunk2:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(33, 157), Vector2(33, 157), Vector2(36, 179), Vector2(33, 207), Vector2(28, 278)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Before/Tower/Chunks/Chunk2:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Before/Tower/Chunks/Chunk2:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.31, -1.04, -2.07]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Before/Tower/Chunks/Chunk2:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Before/Tower/Chunks/Chunk3:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(94, -5), Vector2(94, -5), Vector2(105, -3), Vector2(94, 45), Vector2(76, 148)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Before/Tower/Chunks/Chunk3:scale")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Before/Tower/Chunks/Chunk3:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.32, -1.07, -2.14]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Before/Tower/Chunks/Chunk3:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Before/Tower/Chunks/Chunk4:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(42, -107), Vector2(42, -107), Vector2(67, -203), Vector2(110, -319), Vector2(172, -378)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Before/Tower/Chunks/Chunk4:scale")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1.7, 1.7), Vector2(2.3, 2.3)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Before/Tower/Chunks/Chunk4:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.28, -0.92, -1.84]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Before/Tower/Chunks/Chunk4:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.7, 0.7, 0.7, 1), Color(0.3, 0.3, 0.3, 1), Color(0.1, 0.1, 0.1, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Before/Tower/Chunks/Chunk5:position")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(131, 34), Vector2(131, 34), Vector2(146, 41), Vector2(131, 84), Vector2(106, 179)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Before/Tower/Chunks/Chunk5:scale")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Before/Tower/Chunks/Chunk5:rotation")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.15, 0.49, 0.98]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Before/Tower/Chunks/Chunk5:modulate")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Before/Tower/Chunks/Chunk6:position")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-84, -45), Vector2(-84, -45), Vector2(-95, -48), Vector2(-84, 5), Vector2(-66, 116)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Before/Tower/Chunks/Chunk6:scale")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Before/Tower/Chunks/Chunk6:rotation")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.33, 1.09, 2.19]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Before/Tower/Chunks/Chunk6:modulate")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Before/Tower/Chunks/Chunk7:position")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(49, 40), Vector2(49, 40), Vector2(79, 47), Vector2(131, 107), Vector2(204, 298)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Before/Tower/Chunks/Chunk7:scale")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1.7, 1.7), Vector2(2.3, 2.3)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Before/Tower/Chunks/Chunk7:rotation")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.25, -0.84, -1.67]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Before/Tower/Chunks/Chunk7:modulate")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.7, 0.7, 0.7, 1), Color(0.3, 0.3, 0.3, 1), Color(0.1, 0.1, 0.1, 1)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Before/Tower/Chunks/Chunk8:position")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(121, -72), Vector2(121, -72), Vector2(135, -78), Vector2(121, -22), Vector2(98, 94)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Before/Tower/Chunks/Chunk8:scale")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Before/Tower/Chunks/Chunk8:rotation")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.12, -0.41, -0.82]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Before/Tower/Chunks/Chunk8:modulate")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Before/Tower/Chunks/Chunk9:position")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(90, 112), Vector2(90, 112), Vector2(100, 128), Vector2(90, 162), Vector2(73, 242)]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Before/Tower/Chunks/Chunk9:scale")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Before/Tower/Chunks/Chunk9:rotation")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.22, -0.73, -1.45]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Before/Tower/Chunks/Chunk9:modulate")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Before/Tower/Chunks/Chunk10:position")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-58, 145), Vector2(-58, 145), Vector2(-103, 226), Vector2(-180, 412), Vector2(-288, 781)]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Before/Tower/Chunks/Chunk10:scale")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1.7, 1.7), Vector2(2.3, 2.3)]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Before/Tower/Chunks/Chunk10:rotation")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.34, 1.13, 2.27]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Before/Tower/Chunks/Chunk10:modulate")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.7, 0.7, 0.7, 1), Color(0.3, 0.3, 0.3, 1), Color(0.1, 0.1, 0.1, 1)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Before/Tower/Chunks/Chunk11:position")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-37, -114), Vector2(-37, -114), Vector2(-42, -125), Vector2(-37, -64), Vector2(-28, 61)]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Before/Tower/Chunks/Chunk11:scale")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Before/Tower/Chunks/Chunk11:rotation")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.16, -0.53, -1.06]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Before/Tower/Chunks/Chunk11:modulate")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Before/Tower/Chunks/Chunk12:position")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(8, -26), Vector2(8, -26), Vector2(8, -26), Vector2(8, 24), Vector2(8, 131)]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Before/Tower/Chunks/Chunk12:scale")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Before/Tower/Chunks/Chunk12:rotation")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.15, 0.51, 1.02]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Before/Tower/Chunks/Chunk12:modulate")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("Before/Tower/Chunks/Chunk13:position")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-105, 26), Vector2(-105, 26), Vector2(-183, 23), Vector2(-316, 66), Vector2(-505, 234)]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("Before/Tower/Chunks/Chunk13:scale")
+tracks/58/interp = 1
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1.7, 1.7), Vector2(2.3, 2.3)]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Before/Tower/Chunks/Chunk13:rotation")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.15, -0.50, -1.00]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("Before/Tower/Chunks/Chunk13:modulate")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.7, 0.7, 0.7, 1), Color(0.3, 0.3, 0.3, 1), Color(0.1, 0.1, 0.1, 1)]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("Before/Tower/Chunks/Chunk14:position")
+tracks/61/interp = 1
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(91, -131), Vector2(91, -131), Vector2(101, -144), Vector2(91, -81), Vector2(74, 47)]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("Before/Tower/Chunks/Chunk14:scale")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.5, 0.5), Vector2(0.28, 0.28)]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("Before/Tower/Chunks/Chunk14:rotation")
+tracks/63/interp = 1
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.35, -1.18, -2.36]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("Before/Tower/Chunks/Chunk14:modulate")
+tracks/64/interp = 1
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.32, 1.6, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 1.1, 0.8, 1), Color(1, 0.8, 0.55, 1), Color(0.4, 0.3, 0.2, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="ComesPoseLibrary"]
+_data = {
+&"caught": SubResource("ComesPose")
+}
+
+[node name="Lighthouse" type="Node2D"]
+
+[node name="Before" type="Node2D" parent="."]
+
+[node name="Tower" type="Node2D" parent="Before"]
+position = Vector2(560, 40)
+scale = Vector2(0.303, 0.303)
+modulate = Color(0.039, 0.094, 0.071, 0)
+z_index = -3
+
+[node name="Room" type="Node2D" parent="Before/Tower"]
+position = Vector2(6, -50)
+
+[node name="Things" type="Sprite2D" parent="Before/Tower/Room"]
+position = Vector2(-150, -110)
+texture = ExtResource("15_room")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Before/Tower/Room"]
+position = Vector2(-6, 65)
+texture = SubResource("Halo150")
+
+[node name="Keeper" type="Sprite2D" parent="Before/Tower/Room"]
+position = Vector2(-34, 30)
+texture = ExtResource("15_keeper")
+centered = false
+hframes = 8
+vframes = 1
+
+[node name="Foot" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(-380, 368)
+texture = ExtResource("15_foot")
+centered = false
+
+[node name="Head" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(-380, -1168)
+texture = ExtResource("15_foot")
+centered = false
+flip_v = true
+
+[node name="Wall" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(-380, -400)
+texture = ExtResource("15_tower")
+centered = false
+
+[node name="Pane1" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(-201, -332)
+texture = ExtResource("15_pane")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Pane2" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(152, -256)
+texture = ExtResource("15_pane")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Pane3" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(-248, 57)
+texture = ExtResource("15_pane")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Pane4" type="Sprite2D" parent="Before/Tower"]
+position = Vector2(188, 150)
+texture = ExtResource("15_pane")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Chunks" type="Node2D" parent="Before/Tower"]
+position = Vector2(0, 0)
+
+[node name="Chunk1" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(-38, 61)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 0
+
+[node name="Chunk2" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(33, 157)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 1
+
+[node name="Chunk3" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(94, -5)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 2
+
+[node name="Chunk4" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(42, -107)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 3
+
+[node name="Chunk5" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(131, 34)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 4
+
+[node name="Chunk6" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(-84, -45)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 5
+
+[node name="Chunk7" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(49, 40)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 6
+
+[node name="Chunk8" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(121, -72)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 7
+
+[node name="Chunk9" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(90, 112)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 8
+
+[node name="Chunk10" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(-58, 145)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 9
+
+[node name="Chunk11" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(-37, -114)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 10
+
+[node name="Chunk12" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(8, -26)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 11
+
+[node name="Chunk13" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(-105, 26)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 12
+
+[node name="Chunk14" type="Sprite2D" parent="Before/Tower/Chunks"]
+position = Vector2(91, -131)
+texture = ExtResource("15_wall")
+hframes = 7
+vframes = 2
+frame = 13
+
+[node name="Crash" type="AudioStreamPlayer2D" parent="Before"]
+stream = ExtResource("crash")
+volume_db = 4.0
+max_distance = 1100.0
+bus = &"SFX"
+
+[node name="Comes" type="AnimationPlayer" parent="." node_paths=PackedStringArray("before_him", "crash")]
+script = ExtResource("caught_inside")
+before_him = NodePath("../Before")
+crash = NodePath("../Before/Crash")
+breaks_at = 1.2
+lasts = 1.95
+libraries = {
+&"": SubResource("ComesPoseLibrary")
+}
+begins_at = 0
+inside = Rect2(14950, -280, 700, 900)
+
+[node name="Wind" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("15_wind")
+volume_db = 9
+max_distance = 760
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(0, 200)

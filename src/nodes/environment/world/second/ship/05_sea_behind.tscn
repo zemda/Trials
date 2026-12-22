@@ -1,0 +1,537 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/sea_wall.gdshader" id="sea_wall"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_fish.svg" id="05_fish"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_eye.svg" id="05_eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_swallowed.svg" id="05_swallowed"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("sea_wall")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.007, 0.025, 0.018, 1, 0.014, 0.048, 0.034, 1, 0.02, 0.075, 0.052, 1, 0.032, 0.114, 0.08, 1, 0.05, 0.168, 0.118, 1, 0.077, 0.237, 0.168, 1, 0.127, 0.314, 0.227, 1, 0.218, 0.4, 0.305, 1)
+shader_parameter/crest = Color(0.184, 0.353, 0.275, 1)
+shader_parameter/hangs_over = 130
+shader_parameter/high = 500
+shader_parameter/thin = 90
+shader_parameter/brightness = 0.86
+shader_parameter/ends = 24
+
+[sub_resource type="Animation" id="LeftClosesPose"]
+length = 5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-10, 0), Vector2(80, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Left/Water:offset_left")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-190.0, -280.0]
+}
+
+[sub_resource type="AnimationLibrary" id="LeftClosesPoseLibrary"]
+_data = {
+&"caught": SubResource("LeftClosesPose")
+}
+
+[sub_resource type="Animation" id="RightClosesPose"]
+length = 5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Right:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(872, 0), Vector2(782, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right/Water:offset_left")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-243.0, -333.0]
+}
+
+[sub_resource type="AnimationLibrary" id="RightClosesPoseLibrary"]
+_data = {
+&"caught": SubResource("RightClosesPose")
+}
+
+[sub_resource type="Animation" id="Fish1SwimsPose"]
+length = 5.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish1:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.325, 0.65, 0.975, 1.3, 1.625, 1.95, 2.275, 2.6, 2.925, 3.25, 3.575, 3.9, 4.225, 4.55, 4.875, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-74, -210), Vector2(-77.5, -201.5), Vector2(-87.5, -198), Vector2(-102.4, -201.5), Vector2(-120, -210), Vector2(-137.6, -218.5), Vector2(-152.5, -222), Vector2(-162.5, -218.5), Vector2(-166, -210), Vector2(-162.5, -201.5), Vector2(-152.5, -198), Vector2(-137.6, -201.5), Vector2(-120, -210), Vector2(-102.4, -218.5), Vector2(-87.5, -222), Vector2(-77.5, -218.5), Vector2(-74, -210)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.444, 2.756, 5.044, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish1:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7995, 0.8, 1.5995, 1.6, 2.3995, 2.4, 3.1995, 3.2, 3.9995, 4, 4.7995),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Fish1SwimsPoseLibrary"]
+_data = {
+&"caught": SubResource("Fish1SwimsPose")
+}
+
+[sub_resource type="Animation" id="Fish2SwimsPose"]
+length = 5.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.325, 0.65, 0.975, 1.3, 1.625, 1.95, 2.275, 2.6, 2.925, 3.25, 3.575, 3.9, 4.225, 4.55, 4.875, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-100, -196), Vector2(-103.8, -184.7), Vector2(-114.6, -180), Vector2(-130.9, -184.7), Vector2(-150, -196), Vector2(-169.1, -207.3), Vector2(-185.4, -212), Vector2(-196.2, -207.3), Vector2(-200, -196), Vector2(-196.2, -184.7), Vector2(-185.4, -180), Vector2(-169.1, -184.7), Vector2(-150, -196), Vector2(-130.9, -207.3), Vector2(-114.6, -212), Vector2(-103.8, -207.3), Vector2(-100, -196)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish2:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.444, 2.756, 5.044, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7995, 0.8, 1.5995, 1.6, 2.3995, 2.4, 3.1995, 3.2, 3.9995, 4, 4.7995),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Fish2SwimsPoseLibrary"]
+_data = {
+&"caught": SubResource("Fish2SwimsPose")
+}
+
+[sub_resource type="Animation" id="Fish3SwimsPose"]
+length = 5.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish3:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.325, 0.65, 0.975, 1.3, 1.625, 1.95, 2.275, 2.6, 2.925, 3.25, 3.575, 3.9, 4.225, 4.55, 4.875, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-52, -226), Vector2(-55, -217.5), Vector2(-63.7, -214), Vector2(-76.7, -217.5), Vector2(-92, -226), Vector2(-107.3, -234.5), Vector2(-120.3, -238), Vector2(-129, -234.5), Vector2(-132, -226), Vector2(-129, -217.5), Vector2(-120.3, -214), Vector2(-107.3, -217.5), Vector2(-92, -226), Vector2(-76.7, -234.5), Vector2(-63.7, -238), Vector2(-55, -234.5), Vector2(-52, -226)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish3:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.444, 2.756, 5.044, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish3:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7995, 0.8, 1.5995, 1.6, 2.3995, 2.4, 3.1995, 3.2, 3.9995, 4, 4.7995),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Fish3SwimsPoseLibrary"]
+_data = {
+&"caught": SubResource("Fish3SwimsPose")
+}
+
+[sub_resource type="Animation" id="Fish4SwimsPose"]
+length = 6.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish4:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8, 3.2, 3.6, 4, 4.4, 4.8, 5.2, 5.6, 6, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-130, -60), Vector2(-133, -53.6), Vector2(-141.7, -51), Vector2(-154.7, -53.6), Vector2(-170, -60), Vector2(-185.3, -66.4), Vector2(-198.3, -69), Vector2(-207, -66.4), Vector2(-210, -60), Vector2(-207, -53.6), Vector2(-198.3, -51), Vector2(-185.3, -53.6), Vector2(-170, -60), Vector2(-154.7, -66.4), Vector2(-141.7, -69), Vector2(-133, -66.4), Vector2(-130, -60)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish4:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.008, 3.392, 6.208, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish4:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7995, 0.8, 1.5995, 1.6, 2.3995, 2.4, 3.1995, 3.2, 3.9995, 4, 4.7995, 4.8, 5.5995, 5.6, 6.3995),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Fish4SwimsPoseLibrary"]
+_data = {
+&"caught": SubResource("Fish4SwimsPose")
+}
+
+[sub_resource type="Animation" id="Fish5SwimsPose"]
+length = 7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish5:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4375, 0.875, 1.3125, 1.75, 2.1875, 2.625, 3.0625, 3.5, 3.9375, 4.375, 4.8125, 5.25, 5.6875, 6.125, 6.5625, 7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-10, -290), Vector2(-13.8, -277.3), Vector2(-24.6, -272), Vector2(-40.9, -277.3), Vector2(-60, -290), Vector2(-79.1, -302.7), Vector2(-95.4, -308), Vector2(-106.2, -302.7), Vector2(-110, -290), Vector2(-106.2, -277.3), Vector2(-95.4, -272), Vector2(-79.1, -277.3), Vector2(-60, -290), Vector2(-40.9, -302.7), Vector2(-24.6, -308), Vector2(-13.8, -302.7), Vector2(-10, -290)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish5:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.29, 3.71, 6.79, 7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish5:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7995, 0.8, 1.5995, 1.6, 2.3995, 2.4, 3.1995, 3.2, 3.9995, 4, 4.7995, 4.8, 5.5995, 5.6, 6.3995),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49, -0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Fish5SwimsPoseLibrary"]
+_data = {
+&"caught": SubResource("Fish5SwimsPose")
+}
+
+[sub_resource type="Animation" id="LooksPose"]
+length = 7.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eye:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 7.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 23.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="LooksPoseLibrary"]
+_data = {
+&"caught": SubResource("LooksPose")
+}
+
+[sub_resource type="Animation" id="GoesPose"]
+length = 2.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Swallowed:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 19.49]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Swallowed:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="GoesPoseLibrary"]
+_data = {
+&"caught": SubResource("GoesPose")
+}
+
+[node name="SeaBehind" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Left" type="Node2D" parent="Behind"]
+position = Vector2(-10, 0)
+scale = Vector2(1, 1)
+
+[node name="Water" type="ColorRect" parent="Behind/Left"]
+material = SubResource("Glass")
+mouse_filter = 2
+offset_left = -190
+offset_top = -900
+offset_right = 130
+offset_bottom = 20
+
+[node name="CaughtPaint" type="Node" parent="Behind/Left/Water"]
+script = ExtResource("caught_paint")
+
+[node name="LeftCloses" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("LeftClosesPoseLibrary")
+}
+begins_at = 2470
+
+[node name="Right" type="Node2D" parent="Behind"]
+position = Vector2(872, 0)
+scale = Vector2(-1, 1)
+
+[node name="Water" type="ColorRect" parent="Behind/Right"]
+material = SubResource("Glass")
+mouse_filter = 2
+offset_left = -243
+offset_top = -900
+offset_right = 130
+offset_bottom = 20
+
+[node name="CaughtPaint" type="Node" parent="Behind/Right/Water"]
+script = ExtResource("caught_paint")
+
+[node name="RightCloses" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RightClosesPoseLibrary")
+}
+begins_at = 2470
+
+[node name="Fish1" type="Sprite2D" parent="Behind/Left"]
+position = Vector2(-120, -210)
+texture = ExtResource("05_fish")
+centered = true
+hframes = 8
+vframes = 1
+
+[node name="Fish1Swims" type="AnimationPlayer" parent="Behind/Left"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Fish1SwimsPoseLibrary")
+}
+
+[node name="Fish1SwimsSeen" type="VisibleOnScreenEnabler2D" parent="Behind/Left"]
+position = Vector2(-190, -246)
+rect = Rect2(0, 0, 170, 86)
+enable_node_path = NodePath("../Fish1Swims")
+
+[node name="Fish2" type="Sprite2D" parent="Behind/Left"]
+position = Vector2(-150, -196)
+texture = ExtResource("05_fish")
+centered = true
+hframes = 8
+vframes = 1
+
+[node name="Fish2Swims" type="AnimationPlayer" parent="Behind/Left"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Fish2SwimsPoseLibrary")
+}
+before = 0.5
+
+[node name="Fish2SwimsSeen" type="VisibleOnScreenEnabler2D" parent="Behind/Left"]
+position = Vector2(-224, -236)
+rect = Rect2(0, 0, 178, 94)
+enable_node_path = NodePath("../Fish2Swims")
+
+[node name="Fish3" type="Sprite2D" parent="Behind/Left"]
+position = Vector2(-92, -226)
+texture = ExtResource("05_fish")
+centered = true
+hframes = 8
+vframes = 1
+
+[node name="Fish3Swims" type="AnimationPlayer" parent="Behind/Left"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Fish3SwimsPoseLibrary")
+}
+before = 1.1
+
+[node name="Fish3SwimsSeen" type="VisibleOnScreenEnabler2D" parent="Behind/Left"]
+position = Vector2(-156, -262)
+rect = Rect2(0, 0, 158, 86)
+enable_node_path = NodePath("../Fish3Swims")
+
+[node name="Fish4" type="Sprite2D" parent="Behind/Left"]
+position = Vector2(-170, -60)
+texture = ExtResource("05_fish")
+centered = true
+hframes = 8
+vframes = 1
+
+[node name="Fish4Swims" type="AnimationPlayer" parent="Behind/Left"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Fish4SwimsPoseLibrary")
+}
+before = 2
+
+[node name="Fish4SwimsSeen" type="VisibleOnScreenEnabler2D" parent="Behind/Left"]
+position = Vector2(-234, -93)
+rect = Rect2(0, 0, 158, 80)
+enable_node_path = NodePath("../Fish4Swims")
+
+[node name="Fish5" type="Sprite2D" parent="Behind/Left"]
+position = Vector2(-60, -290)
+texture = ExtResource("05_fish")
+centered = true
+hframes = 8
+vframes = 1
+
+[node name="Fish5Swims" type="AnimationPlayer" parent="Behind/Left"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("Fish5SwimsPoseLibrary")
+}
+before = 3
+
+[node name="Fish5SwimsSeen" type="VisibleOnScreenEnabler2D" parent="Behind/Left"]
+position = Vector2(-134, -332)
+rect = Rect2(0, 0, 178, 98)
+enable_node_path = NodePath("../Fish5Swims")
+
+[node name="Eye" type="Sprite2D" parent="Behind/Left"]
+position = Vector2(-128, -150)
+texture = ExtResource("05_eye")
+centered = false
+hframes = 6
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="Looks" type="AnimationPlayer" parent="Behind/Left"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("LooksPoseLibrary")
+}
+begins_at = 2470
+
+[node name="Swallowed" type="Sprite2D" parent="Behind"]
+position = Vector2(-34, -62)
+texture = ExtResource("05_swallowed")
+centered = false
+hframes = 5
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="Goes" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("GoesPoseLibrary")
+}
+begins_at = 2470

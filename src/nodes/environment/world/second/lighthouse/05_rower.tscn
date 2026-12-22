@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/05_rower.svg" id="05_rower"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/05_rower.ogg" id="05_rower_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="SplintersPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.549, 0.506, 0.329, 1)
+shader_parameter/lasts = 0.9
+
+[sub_resource type="Animation" id="ManCaughtPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ManCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("ManCaughtPose")
+}
+
+[node name="Rower" type="Node2D"]
+z_index = -2
+
+[node name="Splinters" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("SplintersPaint")
+count = 12
+quad = Rect2(0, 0, 1, 1)
+salt = 5
+area = Rect2(-26, 2, 26, 6)
+
+[node name="CaughtPaint" type="Node" parent="Splinters"]
+script = ExtResource("caught_paint")
+
+[node name="Man" type="Sprite2D" parent="."]
+position = Vector2(-116, -10)
+texture = ExtResource("05_rower")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="ManCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManCaughtPoseLibrary")
+}
+
+[node name="ManCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-140, -34)
+rect = Rect2(0, 0, 174, 176)
+enable_node_path = NodePath("../ManCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("05_rower_")
+volume_db = 9
+max_distance = 520
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(-60, 0)

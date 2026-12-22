@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_sparks.gdshader" id="caught_sparks"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="BehindPaint"]
+shader = ExtResource("caught_sparks")
+shader_parameter/clock = 0
+
+[sub_resource type="ShaderMaterial" id="BeforePaint"]
+shader = ExtResource("caught_sparks")
+shader_parameter/clock = 0
+shader_parameter/cold = 1
+shader_parameter/drift = Vector2(-34, -74)
+
+[node name="Sparks" type="Node2D"]
+
+[node name="Behind" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("BehindPaint")
+count = 84
+quad = Rect2(-0.5, -1, 1, 2)
+salt = 11
+z_index = -4
+
+[node name="CaughtPaint" type="Node" parent="Behind"]
+script = ExtResource("caught_paint")
+
+[node name="Before" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("BeforePaint")
+count = 9
+quad = Rect2(-0.5, -1, 1, 2)
+salt = 12
+z_index = 6
+
+[node name="CaughtPaint" type="Node" parent="Before"]
+script = ExtResource("caught_paint")

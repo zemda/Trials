@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/front/pots.svg" id="pots"]
+
+[node name="RoofsPots" type="Node2D"]
+script = ExtResource("foreground_fade")
+area = Rect2(-83, -236, 166, 276)
+parts = Array[Rect2]([Rect2(-83, -172, 22, 212), Rect2(-61, -174, 22, 214), Rect2(-39, -174, 22, 214), Rect2(-17, -223, 22, 263), Rect2(5, -236, 22, 276), Rect2(27, -218, 22, 258), Rect2(49, -158, 22, 198), Rect2(71, -119, 12, 159)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("pots")
+centered = false
+offset = Vector2(-83, -236)

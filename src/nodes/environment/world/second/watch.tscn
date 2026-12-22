@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="shrine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/crane_driver.svg" id="art"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/tick.wav" id="tick"]
+
+[node name="Watch" instance=ExtResource("shrine")]
+ability = 32
+taken_tint = Color(1, 1, 1, 0)
+bob_height = 0.0
+
+[node name="Base" parent="." index="0"]
+position = Vector2(4, -7)
+texture = ExtResource("art")
+
+[node name="Icon" parent="." index="1"]
+position = Vector2(-13, -13)
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(-8, -8)
+
+[node name="KitDress" parent="." index="3"]
+targets = []
+
+[node name="Tick" type="AudioStreamPlayer2D" parent="." index="4"]
+stream = ExtResource("tick")
+bus = &"SFX"
+
+[connection signal="taken" from="." to="Tick" method="play"]

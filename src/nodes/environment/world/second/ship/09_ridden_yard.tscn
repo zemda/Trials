@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship/09_yard.tscn" id="09_yard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_rider.svg" id="09_rider"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="RidesPose"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spar/Rider:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="RidesPoseLibrary"]
+_data = {
+&"caught": SubResource("RidesPose")
+}
+
+[node name="RiddenYard" instance=ExtResource("09_yard")]
+
+[node name="Rider" type="Sprite2D" parent="Spar"]
+position = Vector2(-48, -40)
+texture = ExtResource("09_rider")
+centered = false
+hframes = 4
+vframes = 4
+
+[node name="Rides" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RidesPoseLibrary")
+}
+
+[node name="RidesSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-72, -64)
+rect = Rect2(0, 0, 140, 108)
+enable_node_path = NodePath("../Rides")

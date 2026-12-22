@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/wave/town.svg" id="town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/wave/pale.svg" id="pale"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/wave/eye.svg" id="eye"]
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/deep_wave.gdshader" id="deep_wave"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/wave/swimmer.svg" id="swimmer"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/jump_light.gd" id="jump_light"]
+
+[sub_resource type="ShaderMaterial" id="WavePaint"]
+shader = ExtResource("deep_wave")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.02, 1, 0.016, 0.047, 0.035, 1, 0.027, 0.078, 0.059, 1, 0.043, 0.122, 0.09, 1, 0.063, 0.169, 0.125, 1, 0.09, 0.227, 0.169, 1, 0.125, 0.298, 0.224, 1, 0.176, 0.384, 0.294, 1, 0.251, 0.486, 0.38, 1, 0.439, 0.635, 0.533, 1)
+shader_parameter/corner = Vector2(-440, -1110)
+shader_parameter/shines = PackedVector4Array(720, -330, 0.003, 0.0067, 1010, -640, 0.0059, 0.0053, 250, -240, 0.0077, 0.0059, 560, -800, 0.0024, 0.0167, 420, 0, 0.0091, 0.0053, -370, -300, 0.0111, 0.0024)
+shader_parameter/strong = PackedFloat32Array(0.36, 0.26, 0.2, 0.16, 0.14, 0.16)
+shader_parameter/drowned = ExtResource("town")
+shader_parameter/pale = ExtResource("pale")
+shader_parameter/eye = ExtResource("eye")
+shader_parameter/pale_at = Vector4(-250, -1000, 1280, 1320)
+shader_parameter/eye_at = Vector4(238, -676, 180, 160)
+shader_parameter/looks = 8
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="Animation" id="SwimmerStrokesPose"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Swimmer:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="SwimmerStrokesPoseLibrary"]
+_data = {
+&"caught": SubResource("SwimmerStrokesPose")
+}
+
+[sub_resource type="Animation" id="SwimmerWayPose"]
+length = 12.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Swimmer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8, 3.2, 3.6, 4, 4.4, 4.8, 5.2, 5.6, 6, 6.4, 6.8, 7.2, 7.6, 8, 8.4, 8.8, 9.2, 9.6, 10, 10.4, 10.8, 11.2, 11.6, 12, 12.4, 12.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(560, -452), Vector2(565.07, -447.03), Vector2(569.95, -442.81), Vector2(574.44, -439.99), Vector2(578.38, -439), Vector2(581.62, -439.99), Vector2(584.02, -442.81), Vector2(585.5, -447.03), Vector2(586, -452), Vector2(585.5, -456.97), Vector2(584.02, -461.19), Vector2(581.62, -464.01), Vector2(578.38, -465), Vector2(574.44, -464.01), Vector2(569.95, -461.19), Vector2(565.07, -456.97), Vector2(560, -452), Vector2(554.93, -447.03), Vector2(550.05, -442.81), Vector2(545.56, -439.99), Vector2(541.62, -439), Vector2(538.38, -439.99), Vector2(535.98, -442.81), Vector2(534.5, -447.03), Vector2(534, -452), Vector2(534.5, -456.97), Vector2(535.98, -461.19), Vector2(538.38, -464.01), Vector2(541.62, -465), Vector2(545.56, -464.01), Vector2(550.05, -461.19), Vector2(554.93, -456.97), Vector2(560, -452)]
+}
+
+[sub_resource type="AnimationLibrary" id="SwimmerWayPoseLibrary"]
+_data = {
+&"caught": SubResource("SwimmerWayPose")
+}
+
+[node name="Vista" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+closed = true
+
+[node name="Wave" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.16
+far_scale = 0.16
+distant = true
+
+[node name="Water" type="ColorRect" parent="Wave"]
+material = SubResource("WavePaint")
+offset_left = -440
+offset_top = -1110
+offset_right = 1100
+offset_bottom = 320
+
+[node name="CaughtPaint" type="Node" parent="Wave/Water"]
+script = ExtResource("caught_paint")
+
+[node name="Swimmer" type="Sprite2D" parent="Wave"]
+position = Vector2(560, -452)
+texture = ExtResource("swimmer")
+centered = true
+hframes = 8
+vframes = 2
+rotation = -0.35
+modulate = Color(0.62, 0.68, 0.66, 1)
+material = SubResource("Plain")
+
+[node name="SwimmerStrokes" type="AnimationPlayer" parent="Wave"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SwimmerStrokesPoseLibrary")
+}
+
+[node name="SwimmerStrokesSeen" type="VisibleOnScreenEnabler2D" parent="Wave"]
+position = Vector2(510, -489)
+rect = Rect2(0, 0, 172, 134)
+enable_node_path = NodePath("../SwimmerStrokes")
+
+[node name="SwimmerWay" type="AnimationPlayer" parent="Wave"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SwimmerWayPoseLibrary")
+}
+
+[node name="SwimmerWaySeen" type="VisibleOnScreenEnabler2D" parent="Wave"]
+position = Vector2(510, -489)
+rect = Rect2(0, 0, 172, 134)
+enable_node_path = NodePath("../SwimmerWay")
+
+[node name="JumpLight" type="CanvasModulate" parent="Wave"]
+script = ExtResource("jump_light")
+on_foot = Color(0.5, 0.525, 0.54, 1)

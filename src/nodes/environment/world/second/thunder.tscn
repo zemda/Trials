@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/bolt.tscn" id="bolt"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/keg.tscn" id="keg"]
+
+[node name="Thunder" instance=ExtResource("bolt")]
+size = Vector2i(2, 24)
+
+[node name="Keg" parent="." instance=ExtResource("keg")]
+position = Vector2(0, 176)
+waits = true
+
+[node name="Body" parent="Keg" index="0"]
+visible = false
+
+[connection signal="struck" from="." to="Keg" method="go_off"]
+
+[editable path="Keg"]

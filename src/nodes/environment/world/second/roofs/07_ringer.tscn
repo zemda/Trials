@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/rope.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/07_ringer.svg" id="07_ringer"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_pose"]
+
+[sub_resource type="Animation" id="PullsPose"]
+length = 3.1111
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pull:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2593, 0.5185, 0.7778, 1.037, 1.2963, 1.5556, 1.8148, 2.0741, 2.3333, 2.5926, 2.8519, 3.1111),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -14), Vector2(0, -12.12), Vector2(0, -7), Vector2(0, -0), Vector2(0, 7), Vector2(0, 12.12), Vector2(0, 14), Vector2(0, 12.12), Vector2(0, 7), Vector2(0, 0), Vector2(0, -7), Vector2(0, -12.12), Vector2(0, -14)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pull/Man:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.1111),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="PullsPoseLibrary"]
+_data = {
+&"caught": SubResource("PullsPose")
+}
+
+[node name="Ringer" type="Node2D"]
+z_index = -2
+
+[node name="Pull" type="Node2D" parent="."]
+
+[node name="Rope" type="Sprite2D" parent="Pull"]
+position = Vector2(-2, 0)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(0, -296)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 296)
+
+[node name="Man" type="Sprite2D" parent="Pull"]
+position = Vector2(-40, -2)
+texture = ExtResource("07_ringer")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="Pulls" type="AnimationPlayer" parent="."]
+script = ExtResource("room_pose")
+libraries = {
+&"": SubResource("PullsPoseLibrary")
+}

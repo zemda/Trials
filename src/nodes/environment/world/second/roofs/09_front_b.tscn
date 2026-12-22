@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/front.tscn" id="front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_front_b.svg" id="09_front_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_splint.svg" id="09_splint"]
+
+[node name="Front" instance=ExtResource("front")]
+
+[node name="Art" parent="."]
+texture = ExtResource("09_front_b")
+offset_left = -72
+offset_top = -8
+offset_right = 64
+offset_bottom = 17
+script = null
+
+[node name="Splinters" parent="."]
+texture = ExtResource("09_splint")

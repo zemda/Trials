@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_mast.svg" id="13_mast"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/13_timber.ogg" id="13_timber"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[node name="Mast" type="Node2D"]
+z_index = -2
+
+[node name="Wood" type="Sprite2D" parent="."]
+position = Vector2(-30, -1262)
+texture = ExtResource("13_mast")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 60, 1700)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("13_timber")
+volume_db = 3.0
+max_distance = 1500
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(0, -640)

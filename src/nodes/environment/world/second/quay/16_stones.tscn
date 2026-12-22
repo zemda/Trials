@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard_area"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/16_chain.svg" id="16_chain"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/quay/hoist_rope.gd" id="hoist_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/16_sling.svg" id="16_sling"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/16_stones.svg" id="16_stones"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/17_chain.ogg" id="17_chain"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[node name="Stones" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = 1
+size = Vector2i(10, 2)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+
+[node name="Crush" parent="." instance=ExtResource("hazard_area")]
+
+[node name="Shape" type="CollisionShape2D" parent="Crush"]
+script = ExtResource("fitted_shape")
+inset = 5
+
+[node name="Chain" type="Sprite2D" parent="."]
+script = ExtResource("hoist_rope")
+position = Vector2(-5, -76)
+texture = ExtResource("16_chain")
+centered = false
+offset = Vector2(0, -460)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 460)
+length = 460
+z_index = -1
+
+[node name="Sling" type="Sprite2D" parent="."]
+position = Vector2(-80, -78)
+texture = ExtResource("16_sling")
+centered = false
+z_index = -1
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-80, -16)
+texture = ExtResource("16_stones")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("17_chain")
+volume_db = -2.0
+max_distance = 1000
+attenuation = 1.6
+bus = &"SFX"

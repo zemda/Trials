@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/town/gable_d.svg" id="gable_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/her.svg" id="her"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/him.svg" id="him"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_slates.gdshader" id="caught_slates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/slate.svg" id="slate"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/bead.svg" id="bead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/glass.svg" id="glass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/hat.svg" id="hat"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="ShaderMaterial" id="SlatesPaint"]
+shader = ExtResource("caught_slates")
+shader_parameter/clock = 0
+
+[sub_resource type="ShaderMaterial" id="WinePaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/gravity = 240
+shader_parameter/ground = 306
+shader_parameter/thrown = Vector2(16, 74)
+shader_parameter/fan = 1.5
+shader_parameter/aim = 0.55
+shader_parameter/dark = Color(0.208, 0.078, 0.102, 1)
+shader_parameter/pale = Color(0.561, 0.353, 0.333, 1)
+shader_parameter/ember = Color(0.561, 0.353, 0.333, 1)
+
+[sub_resource type="Animation" id="CaughtPose"]
+length = 5.76
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Her:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 71.49]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Him:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 71.49]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Him:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64, 0.72, 0.8, 0.88, 0.96, 1.04, 1.12, 1.2, 1.28, 1.36, 1.44, 1.52, 1.6, 1.68, 1.76, 1.84, 1.92, 2, 2.08, 2.16, 2.24, 2.32, 2.4, 2.48, 2.56, 2.64, 2.72, 2.8, 2.88, 2.96, 3.04, 3.12, 3.2, 3.28, 3.36, 3.44, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(73.47, 44.9), Vector2(74.41, 46.02), Vector2(74.66, 47.86), Vector2(74.21, 50.42), Vector2(73.07, 53.7), Vector2(71.24, 57.69), Vector2(70.16, 60.76), Vector2(71.52, 60.97), Vector2(72.12, 62.13), Vector2(72.48, 63.7), Vector2(73.6, 64.64), Vector2(74.93, 65.53), Vector2(75.99, 66.86), Vector2(77, 68.41), Vector2(78.63, 69.47), Vector2(80.07, 70.89), Vector2(81.37, 72.63), Vector2(83.23, 73.95), Vector2(84.81, 75.71), Vector2(86.6, 77.42), Vector2(88.55, 79.13), Vector2(90.28, 81.22), Vector2(92.53, 82.95), Vector2(94.36, 85.27), Vector2(96.81, 87.1), Vector2(98.83, 89.55), Vector2(102.13, 91.63), Vector2(105.71, 95.71), Vector2(109.13, 102.38), Vector2(109.6, 110.76), Vector2(107.24, 117.46), Vector2(103.63, 120.72), Vector2(101.29, 121.94), Vector2(99.05, 123.2), Vector2(99.2, 122.17), Vector2(98.96, 121.81), Vector2(98.19, 121.95), Vector2(97.62, 121.9), Vector2(97.13, 121.85), Vector2(96.73, 121.8), Vector2(96.45, 121.76), Vector2(96.29, 121.74), Vector2(96.24, 121.73), Vector2(96.32, 121.74), Vector2(96.52, 121.77), Vector2(96.84, 121.81), Vector2(97.26, 121.87), Vector2(97.78, 121.92), Vector2(98.38, 121.97), Vector2(99.03, 122.01), Vector2(99.73, 122.03), Vector2(100.44, 122.04), Vector2(101.16, 122.03), Vector2(101.84, 122), Vector2(102.48, 121.95), Vector2(103.05, 121.9), Vector2(103.54, 121.85), Vector2(103.94, 121.8), Vector2(104.22, 121.76), Vector2(104.39, 121.74), Vector2(104.43, 121.73), Vector2(104.35, 121.74), Vector2(104.15, 121.77), Vector2(103.83, 121.81), Vector2(103.41, 121.87), Vector2(102.89, 121.92), Vector2(102.29, 121.97), Vector2(101.64, 122.01), Vector2(100.94, 122.03), Vector2(100.23, 122.04), Vector2(99.52, 122.03), Vector2(98.83, 122), Vector2(98.19, 121.95)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hat:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(95, 22), Vector2(99.06, 22.34), Vector2(103.24, 22.77), Vector2(107.54, 22.85), Vector2(111.96, 22.39), Vector2(116.5, 21.49), Vector2(121.16, 20.55), Vector2(125.94, 20.11), Vector2(130.84, 20.78), Vector2(135.86, 23.05), Vector2(141, 27.21), Vector2(146.26, 33.21), Vector2(151.64, 40.76), Vector2(157.14, 49.34), Vector2(162.76, 58.32), Vector2(168.5, 67.19), Vector2(174.36, 75.59), Vector2(180.34, 83.45), Vector2(186.44, 91.02), Vector2(192.66, 98.76), Vector2(199, 107.28), Vector2(205.46, 117.14), Vector2(212.04, 128.76), Vector2(218.74, 142.28)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hat:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.55, -0.146, 0.222, 0.526, 0.747, 0.882, 0.941, 0.95, 0.942, 0.952, 1.014, 1.152, 1.377, 1.683, 2.054, 2.458, 2.862, 3.228, 3.529, 3.746, 3.877, 3.934, 3.942, 3.933]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Glass:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(64, 21), Vector2(67, 19.4), Vector2(70, 20.2), Vector2(73, 23.4), Vector2(76, 29), Vector2(79, 37), Vector2(82, 47.4), Vector2(85, 60.2), Vector2(88, 75.4), Vector2(91, 93), Vector2(94, 113), Vector2(97, 135.4), Vector2(100, 160.2), Vector2(103, 187.4), Vector2(106, 217), Vector2(109, 249), Vector2(112, 283.4), Vector2(115, 320.2), Vector2(118, 359.4)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Glass:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.9, 1.42, 1.94, 2.46, 2.98, 3.5, 4.02, 4.54, 5.06, 5.58, 6.1, 6.62, 7.14, 7.66, 8.18, 8.7, 9.22, 9.74, 10.26]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Wine:material:shader_parameter/clock")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.2, 5.96]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Slates:material:shader_parameter/clock")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 5.76]
+}
+
+[sub_resource type="AnimationLibrary" id="CaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("CaughtPose")
+}
+
+[node name="Couple" type="Node2D"]
+
+[node name="House" type="Sprite2D" parent="."]
+position = Vector2(-109, -40)
+texture = ExtResource("gable_d")
+centered = false
+
+[node name="Her" type="Sprite2D" parent="."]
+position = Vector2(0, -44)
+texture = ExtResource("her")
+centered = false
+hframes = 12
+vframes = 6
+
+[node name="Him" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("him")
+centered = false
+offset = Vector2(-40, -46)
+hframes = 12
+vframes = 6
+
+[node name="Slates" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("SlatesPaint")
+count = 11
+quad = Rect2(-4, -1.5, 8, 3)
+salt = 5
+area = Rect2(0, 0, 0, 0)
+texture = ExtResource("slate")
+
+[node name="Wine" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("WinePaint")
+count = 15
+quad = Rect2(-1, -1, 2, 2)
+salt = 4
+area = Rect2(-2, -2, 4, 4)
+texture = ExtResource("bead")
+position = Vector2(67, 19)
+
+[node name="Glass" type="Sprite2D" parent="."]
+position = Vector2(64, 21)
+texture = ExtResource("glass")
+centered = true
+
+[node name="Hat" type="Sprite2D" parent="."]
+position = Vector2(95, 22)
+texture = ExtResource("hat")
+centered = true
+
+[node name="Caught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("CaughtPoseLibrary")
+}
+round_from = 2.88
+begins_at = 2872

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/ship_cat.gd" id="ship_cat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/cat.svg" id="cat"]
+
+[node name="ShipCat" type="Sprite2D"]
+texture = ExtResource("cat")
+centered = false
+offset = Vector2(-27, -38)
+hframes = 12
+vframes = 4
+script = ExtResource("ship_cat")

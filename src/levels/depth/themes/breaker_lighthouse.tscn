@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://levels/depth/themes/breaker_lighthouse_light.tres" id="breaker_lighthouse_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/still_depth.tscn" id="still_depth"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/breaker_lighthouse_vista.tscn" id="breaker_lighthouse_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/breaker_lighthouse_shaft_vista.tscn" id="breaker_lighthouse_shaft_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/breaker_lighthouse_fallen_vista.tscn" id="breaker_lighthouse_fallen_vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/props/flags.svg" id="flags"]
+
+[node name="Depth" instance=ExtResource("still_depth")]
+light = ExtResource("breaker_lighthouse_light")
+
+[node name="Thickness" parent="." index="0"]
+face_detail = ExtResource("flags")
+
+[node name="Vista" parent="." instance=ExtResource("breaker_lighthouse_vista")]
+
+[node name="ShaftVista" parent="." instance=ExtResource("breaker_lighthouse_shaft_vista")]
+
+[node name="FallenVista" parent="." instance=ExtResource("breaker_lighthouse_fallen_vista")]

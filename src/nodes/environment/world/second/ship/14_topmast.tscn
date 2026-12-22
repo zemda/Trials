@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/ship/diving_mast.gd" id="diving_mast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_topmast.svg" id="14_topmast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_lookout.svg" id="14_lookout"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/14_mast.ogg" id="14_mast"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]
+
+[sub_resource type="Animation" id="WoodLookoutCaughtPose"]
+length = 0.92
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wood/Lookout:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.92),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="WoodLookoutCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("WoodLookoutCaughtPose")
+}
+
+[sub_resource type="Animation" id="WoodSwingsPose"]
+length = 1.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wood:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1187, 0.2375, 0.3562, 0.475, 0.5938, 0.7125, 0.8312, 0.95, 1.0687, 1.1875, 1.3062, 1.425, 1.5437, 1.6625, 1.7812, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0214, 0.0395, 0.0516, 0.0558, 0.0516, 0.0395, 0.0214, 0, -0.0214, -0.0395, -0.0516, -0.0558, -0.0516, -0.0395, -0.0214, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="WoodSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("WoodSwingsPose")
+}
+
+[node name="Topmast" instance=ExtResource("ring")]
+script = ExtResource("diving_mast")
+
+[node name="Art" parent="."]
+texture = null
+
+[node name="Wood" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Tip" type="Sprite2D" parent="Wood"]
+position = Vector2(-55, -28)
+texture = ExtResource("14_topmast")
+centered = false
+offset = Vector2(11, 11)
+
+[node name="Lookout" type="Sprite2D" parent="Wood"]
+position = Vector2(-28, 22)
+texture = ExtResource("14_lookout")
+centered = false
+offset = Vector2(6, 0)
+hframes = 4
+vframes = 2
+
+[node name="WoodLookoutCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("WoodLookoutCaughtPoseLibrary")
+}
+
+[node name="WoodLookoutCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-139, -139)
+rect = Rect2(0, 0, 277, 277)
+enable_node_path = NodePath("../WoodLookoutCaught")
+
+[node name="WoodSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("WoodSwingsPoseLibrary")
+}
+
+[node name="WoodSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-203, -203)
+rect = Rect2(0, 0, 406, 406)
+enable_node_path = NodePath("../WoodSwings")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("piece_sound")
+stream = ExtResource("14_mast")
+volume_db = -5.0
+max_distance = 1400
+attenuation = 1.6
+bus = &"SFX"
+before = 3.98
+loops = false

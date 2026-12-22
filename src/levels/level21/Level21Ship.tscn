@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_nhgi4"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_vd0ib"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_ftqm2"]
+[ext_resource type="Resource" path="res://levels/background/themes/breaker_ship.tres" id="4_afk5u"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_pgjet"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_n3k6w"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship/ship_law.tscn" id="7_kdybs"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/01_gun_port.tscn" id="8_xfexk"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/02_small_stack.tscn" id="9_qwa80"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/03_shy_plank.tscn" id="10_3pjna"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/04_closing_hatches.tscn" id="11_5i6md"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/05_hole_in_the_sea.tscn" id="12_0brld"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/06_magazine.tscn" id="13_hl71q"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/07_twice_from_one_keg.tscn" id="14_vgjsk"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/08_hatch_covers.tscn" id="15_hnynd"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/09_splinters_or_bilge.tscn" id="16_lsodq"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/10_shot_and_front.tscn" id="17_ysvvf"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/11_loose_cannon.tscn" id="18_cg44t"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/12_behind_the_ball.tscn" id="19_co71n"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/13_ship.tscn" id="20_hfroy"]
+[ext_resource type="PackedScene" path="res://levels/level21/ship/14_masthead.tscn" id="21_fw637"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship_cat.tscn" id="22_cat22"]
+
+[node name="Level21Ship" type="Node2D" unique_id=1877539252 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_nhgi4")
+camera_limit_left = -416.0
+camera_limit_right = 12832.0
+camera_limit_top = -2960.0
+camera_limit_bottom = 416.0
+level_name = "Level21Ship"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 516.0
+abilities = 39
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=885848765]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1288911695 instance=ExtResource("2_vd0ib")]
+
+[node name="Background" parent="." unique_id=1924555015 instance=ExtResource("3_ftqm2")]
+z_index = -5
+offset_left = -1216.0
+offset_top = -3560.0
+offset_right = 13632.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_afk5u")
+
+[node name="DebugUi" parent="." unique_id=1810433988 instance=ExtResource("5_pgjet")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=114046541]
+position = Vector2(56, -8)
+
+[node name="Map" type="Node" parent="." unique_id=1482706394]
+
+[node name="base" parent="Map" unique_id=1943923257 groups=["Wrappable"] instance=ExtResource("6_n3k6w")]
+
+[node name="AirLaw" parent="." unique_id=977634988 instance=ExtResource("7_kdybs")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=247931409]
+
+[node name="B01GunPort" parent="Beats" unique_id=187899370 instance=ExtResource("8_xfexk")]
+
+[node name="B02SmallStack" parent="Beats" unique_id=1898798191 instance=ExtResource("9_qwa80")]
+position = Vector2(544, 0)
+
+[node name="B03ShyPlank" parent="Beats" unique_id=1980625423 instance=ExtResource("10_3pjna")]
+position = Vector2(1376, -256)
+
+[node name="B04ClosingHatches" parent="Beats" unique_id=1482229118 instance=ExtResource("11_5i6md")]
+position = Vector2(2080, -544)
+
+[node name="B05HoleInTheSea" parent="Beats" unique_id=1127499822 instance=ExtResource("12_0brld")]
+position = Vector2(2624, 96)
+
+[node name="B06Magazine" parent="Beats" unique_id=214403288 instance=ExtResource("13_hl71q")]
+position = Vector2(3744, 32)
+
+[node name="B07TwiceFromOneKeg" parent="Beats" unique_id=864756444 instance=ExtResource("14_vgjsk")]
+position = Vector2(4448, -288)
+
+[node name="B08HatchCovers" parent="Beats" unique_id=1038199328 instance=ExtResource("15_hnynd")]
+position = Vector2(5152, -928)
+
+[node name="B09SplintersOrBilge" parent="Beats" unique_id=2052107123 instance=ExtResource("16_lsodq")]
+position = Vector2(6208, -960)
+
+[node name="B10ShotAndFront" parent="Beats" unique_id=1371849668 instance=ExtResource("17_ysvvf")]
+position = Vector2(7360, -960)
+
+[node name="B11LooseCannon" parent="Beats" unique_id=404185479 instance=ExtResource("18_cg44t")]
+position = Vector2(8864, -1088)
+
+[node name="B12BehindTheBall" parent="Beats" unique_id=1911175887 instance=ExtResource("19_co71n")]
+position = Vector2(9120, -1088)
+
+[node name="B13Ship" parent="Beats" unique_id=1979175107 instance=ExtResource("20_hfroy")]
+position = Vector2(11104, -1088)
+
+[node name="B14Masthead" parent="Beats" unique_id=1560927368 instance=ExtResource("21_fw637")]
+position = Vector2(11488, -2384)
+
+[node name="ShipCat" parent="." unique_id=1650381127 instance=ExtResource("22_cat22")]
+position = Vector2(168, 0)

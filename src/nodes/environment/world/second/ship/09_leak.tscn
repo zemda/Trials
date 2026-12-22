@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_leak.svg" id="09_leak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_carpenter.svg" id="09_carpenter"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/09_leak.ogg" id="09_leak_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="HoldsPose"]
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Carpenter:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="HoldsPoseLibrary"]
+_data = {
+&"caught": SubResource("HoldsPose")
+}
+
+[sub_resource type="ShaderMaterial" id="JetBehindGapPaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 58.5
+shader_parameter/speed = 230
+shader_parameter/spread = 1.6
+shader_parameter/slant = 5
+shader_parameter/quicker = 0.2
+shader_parameter/pale = Color(0.463, 0.6, 0.541, 1)
+shader_parameter/deep = Color(0.184, 0.298, 0.247, 1)
+
+[sub_resource type="ShaderMaterial" id="SprayBehindGapPaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 130
+shader_parameter/speed = 230
+shader_parameter/spread = 13
+shader_parameter/slant = 30
+shader_parameter/quicker = 0.2
+shader_parameter/pale = Color(0.463, 0.6, 0.541, 1)
+shader_parameter/deep = Color(0.184, 0.298, 0.247, 1)
+
+[sub_resource type="ShaderMaterial" id="JetBehindGap2Paint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 45
+shader_parameter/speed = 230
+shader_parameter/spread = 1.6
+shader_parameter/slant = 5
+shader_parameter/quicker = 0.2
+shader_parameter/pale = Color(0.463, 0.6, 0.541, 1)
+shader_parameter/deep = Color(0.184, 0.298, 0.247, 1)
+
+[sub_resource type="ShaderMaterial" id="SprayBehindGap2Paint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 100
+shader_parameter/speed = 230
+shader_parameter/spread = 13
+shader_parameter/slant = 30
+shader_parameter/quicker = 0.2
+shader_parameter/pale = Color(0.463, 0.6, 0.541, 1)
+shader_parameter/deep = Color(0.184, 0.298, 0.247, 1)
+
+[sub_resource type="ShaderMaterial" id="JetBehindGap3Paint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 54
+shader_parameter/speed = 230
+shader_parameter/spread = 1.6
+shader_parameter/slant = 5
+shader_parameter/quicker = 0.2
+shader_parameter/pale = Color(0.463, 0.6, 0.541, 1)
+shader_parameter/deep = Color(0.184, 0.298, 0.247, 1)
+
+[sub_resource type="ShaderMaterial" id="SprayBehindGap3Paint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 120
+shader_parameter/speed = 230
+shader_parameter/spread = 13
+shader_parameter/slant = 30
+shader_parameter/quicker = 0.2
+shader_parameter/pale = Color(0.463, 0.6, 0.541, 1)
+shader_parameter/deep = Color(0.184, 0.298, 0.247, 1)
+
+[node name="Leak" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Rib" type="Sprite2D" parent="Behind"]
+position = Vector2(-21.74, -117.396)
+texture = ExtResource("09_leak")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Carpenter" type="Sprite2D" parent="Behind"]
+position = Vector2(-60.872, -76.09)
+texture = ExtResource("09_carpenter")
+centered = false
+hframes = 4
+vframes = 4
+scale = Vector2(1.087, 1.087)
+
+[node name="Holds" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("HoldsPoseLibrary")
+}
+
+[node name="HoldsSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-85, -100)
+rect = Rect2(0, 0, 126, 124)
+enable_node_path = NodePath("../Holds")
+
+[node name="Gap" type="Node2D" parent="Behind"]
+position = Vector2(14.131, -80.438)
+rotation = 1.8151
+scale = Vector2(1.087, 1.087)
+
+[node name="Jet" type="MultiMeshInstance2D" parent="Behind/Gap"]
+script = ExtResource("caught_swarm")
+material = SubResource("JetBehindGapPaint")
+count = 90
+quad = Rect2(0, -1, 1, 3)
+salt = 90
+area = Rect2(-2, 0, 4, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Gap/Jet"]
+script = ExtResource("caught_paint")
+
+[node name="Spray" type="MultiMeshInstance2D" parent="Behind/Gap"]
+script = ExtResource("caught_swarm")
+material = SubResource("SprayBehindGapPaint")
+count = 130
+quad = Rect2(0, -1, 1, 3)
+salt = 95
+area = Rect2(-2, 0, 4, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Gap/Spray"]
+script = ExtResource("caught_paint")
+
+[node name="Gap2" type="Node2D" parent="Behind"]
+position = Vector2(14.131, -54.35)
+rotation = 1.6057
+scale = Vector2(1.087, 1.087)
+
+[node name="Jet" type="MultiMeshInstance2D" parent="Behind/Gap2"]
+script = ExtResource("caught_swarm")
+material = SubResource("JetBehindGap2Paint")
+count = 90
+quad = Rect2(0, -1, 1, 3)
+salt = 91
+area = Rect2(-2, 0, 4, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Gap2/Jet"]
+script = ExtResource("caught_paint")
+
+[node name="Spray" type="MultiMeshInstance2D" parent="Behind/Gap2"]
+script = ExtResource("caught_swarm")
+material = SubResource("SprayBehindGap2Paint")
+count = 130
+quad = Rect2(0, -1, 1, 3)
+salt = 96
+area = Rect2(-2, 0, 4, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Gap2/Spray"]
+script = ExtResource("caught_paint")
+
+[node name="Gap3" type="Node2D" parent="Behind"]
+position = Vector2(14.131, -30.436)
+rotation = 1.4661
+scale = Vector2(1.087, 1.087)
+
+[node name="Jet" type="MultiMeshInstance2D" parent="Behind/Gap3"]
+script = ExtResource("caught_swarm")
+material = SubResource("JetBehindGap3Paint")
+count = 90
+quad = Rect2(0, -1, 1, 3)
+salt = 92
+area = Rect2(-2, 0, 4, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Gap3/Jet"]
+script = ExtResource("caught_paint")
+
+[node name="Spray" type="MultiMeshInstance2D" parent="Behind/Gap3"]
+script = ExtResource("caught_swarm")
+material = SubResource("SprayBehindGap3Paint")
+count = 130
+quad = Rect2(0, -1, 1, 3)
+salt = 97
+area = Rect2(-2, 0, 4, 1)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Gap3/Spray"]
+script = ExtResource("caught_paint")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("09_leak_")
+volume_db = 5.0
+max_distance = 700
+attenuation = 1.6
+bus = &"SFX"

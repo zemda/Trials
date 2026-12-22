@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/flap.tscn" id="flap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_door_shut.svg" id="11_door_shut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_door_loose.svg" id="11_door_loose"]
+
+[node name="Door" instance=ExtResource("flap")]
+
+[node name="Shut" parent="."]
+texture = ExtResource("11_door_shut")
+
+[node name="Loose" parent="."]
+texture = ExtResource("11_door_loose")

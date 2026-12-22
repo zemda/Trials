@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_gun_b.svg" id="05_gun_b"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(32, 48)
+
+[node name="GunUpright" type="StaticBody2D"]
+z_index = -1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(16, -24)
+shape = SubResource("Box")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-26, -66)
+texture = ExtResource("05_gun_b")
+centered = false

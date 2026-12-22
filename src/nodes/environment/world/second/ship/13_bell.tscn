@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/scrap.gd" id="scrap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_bell.svg" id="13_bell"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="ArtSwingsPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0935, 0.1728, 0.2258, 0.2444, 0.2258, 0.1728, 0.0935, 0, -0.0935, -0.1728, -0.2258, -0.2444, -0.2258, -0.1728, -0.0935, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="ArtSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("ArtSwingsPose")
+}
+
+[node name="Bell" type="Node2D"]
+script = ExtResource("scrap")
+z_index = -3
+
+[node name="Art" type="Node2D" parent="."]
+
+[node name="Picture" type="Sprite2D" parent="Art"]
+position = Vector2(-24, -20)
+texture = ExtResource("13_bell")
+centered = false
+offset = Vector2(7, 3)
+
+[node name="ArtSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ArtSwingsPoseLibrary")
+}
+
+[node name="ArtSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-57, -57)
+rect = Rect2(0, 0, 113, 113)
+enable_node_path = NodePath("../ArtSwings")

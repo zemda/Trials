@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/rope.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/bale.svg" id="bale"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard_area"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+
+[node name="Bale" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(4, 3)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+
+[node name="Rope" type="Sprite2D" parent="."]
+position = Vector2(-2, -20)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(0, -112)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 112)
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-32, -24)
+texture = ExtResource("bale")
+centered = false
+
+[node name="Crush" parent="." instance=ExtResource("hazard_area")]
+
+[node name="Shape" type="CollisionShape2D" parent="Crush"]
+script = ExtResource("fitted_shape")
+inset = 5
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")

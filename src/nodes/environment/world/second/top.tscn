@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/top.gd" id="piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="art"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="mark"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/thud.tscn" id="thud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/plank.svg" id="body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/plank_edge.svg" id="edge"]
+
+[node name="Top" type="StaticBody2D"]
+collision_mask = 0
+z_index = -1
+script = ExtResource("piece")
+size = Vector2i(14, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+one_way_collision = true
+one_way_collision_margin = 6.0
+script = ExtResource("shape")
+
+[node name="Art" type="NinePatchRect" parent="."]
+texture = ExtResource("body")
+patch_margin_left = 16
+patch_margin_top = 5
+patch_margin_right = 16
+patch_margin_bottom = 5
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Edge" type="NinePatchRect" parent="."]
+texture = ExtResource("edge")
+patch_margin_left = 16
+patch_margin_top = 5
+patch_margin_right = 16
+patch_margin_bottom = 5
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Crush" parent="." instance=ExtResource("hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="Crush"]
+script = ExtResource("shape")
+inset = 5
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")
+
+[node name="Thud" parent="." instance=ExtResource("thud")]
+process_mode = 1

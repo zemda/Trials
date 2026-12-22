@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_eave.svg" id="11_eave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_couple.svg" id="11_couple"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/11_couple.ogg" id="11_couple_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="PairCaughtPose"]
+length = 2.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pair:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="PairCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("PairCaughtPose")
+}
+
+[node name="Couple" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.82
+
+[node name="Eave" type="Sprite2D" parent="Behind"]
+position = Vector2(-43.9, -93.9)
+texture = ExtResource("11_eave")
+centered = false
+scale = Vector2(1.2195, 1.2195)
+
+[node name="Pair" type="Sprite2D" parent="Behind"]
+position = Vector2(0, -92.7)
+texture = ExtResource("11_couple")
+centered = false
+hframes = 4
+vframes = 4
+scale = Vector2(1.2195, 1.2195)
+
+[node name="PairCaught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("PairCaughtPoseLibrary")
+}
+
+[node name="PairCaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-24, -117)
+rect = Rect2(0, 0, 176, 124)
+enable_node_path = NodePath("../PairCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("11_couple_")
+volume_db = 13
+max_distance = 560
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(0, -40)

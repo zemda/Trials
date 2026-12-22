@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/05_shatter.gdshader" id="05_shatter"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_paint.gd" id="room_paint"]
+
+[sub_resource type="ShaderMaterial" id="LeftPaint"]
+shader = ExtResource("05_shatter")
+shader_parameter/clock = 0
+shader_parameter/first = 0.75
+shader_parameter/every = 3.6667
+
+[sub_resource type="ShaderMaterial" id="RightPaint"]
+shader = ExtResource("05_shatter")
+shader_parameter/clock = 0
+shader_parameter/first = 2.58
+shader_parameter/every = 3.6667
+
+[node name="Shatter" type="Node2D"]
+z_index = 1
+
+[node name="Left" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("LeftPaint")
+count = 60
+quad = Rect2(0, 0, 1, 1)
+salt = 64
+area = Rect2(-46, -4, 92, 4)
+position = Vector2(64, 0)
+
+[node name="RoomPaint" type="Node" parent="Left"]
+script = ExtResource("room_paint")
+
+[node name="Right" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("RightPaint")
+count = 60
+quad = Rect2(0, 0, 1, 1)
+salt = 224
+area = Rect2(-46, -4, 92, 4)
+position = Vector2(224, 0)
+
+[node name="RoomPaint" type="Node" parent="Right"]
+script = ExtResource("room_paint")

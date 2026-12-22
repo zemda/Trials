@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/thrown_house.gd" id="script"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/jump_clock.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fall_mark.gd" id="mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/next_man.svg" id="man"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/key_x.svg" id="key"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/burst.wav" id="thud"]
+
+[node name="ThrownHouse" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+size = Vector2i(49, 35)
+inner = Vector2i(21, 21)
+
+[node name="View" parent="." instance=ExtResource("rest")]
+glide = 12.0
+
+[node name="Frame" type="Node2D" parent="."]
+
+[node name="Mark" type="Node2D" parent="Frame"]
+z_index = 1
+script = ExtResource("mark")
+
+[node name="Man" type="Sprite2D" parent="Frame/Mark"]
+self_modulate = Color(1, 1, 1, 0.8)
+texture = ExtResource("man")
+offset = Vector2(0, -0.5)
+
+[node name="Back" type="Node2D" parent="Frame"]
+z_index = 1
+script = ExtResource("mark")
+back = true
+path_color = Color(1, 1, 1, 0.22)
+
+[node name="Man" type="Sprite2D" parent="Frame/Back"]
+self_modulate = Color(1, 1, 1, 0.4)
+texture = ExtResource("man")
+offset = Vector2(0, -0.5)
+
+[node name="Key" type="Sprite2D" parent="Frame/Back"]
+position = Vector2(0, -34)
+texture = ExtResource("key")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("track")
+part = NodePath("../Frame")
+
+[node name="Thud" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("thud")
+volume_db = -8.0
+pitch_scale = 0.6
+max_distance = 1200.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="View" to="Frame/Mark" method="watch" binds= [true] unbinds=1]
+[connection signal="body_exited" from="View" to="Frame/Mark" method="watch" binds= [false] unbinds=1]
+[connection signal="body_entered" from="View" to="Frame/Back" method="watch" binds= [true] unbinds=1]
+[connection signal="body_exited" from="View" to="Frame/Back" method="watch" binds= [false] unbinds=1]

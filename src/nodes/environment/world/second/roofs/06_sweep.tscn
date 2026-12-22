@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_ladder.svg" id="06_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_sweep.svg" id="06_sweep"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="CaughtPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tips/Man:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="CaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("CaughtPose")
+}
+
+[sub_resource type="Animation" id="TipsSwingsPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tips:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.4189, -0.3988, -0.3819, -0.3705, -0.3665, -0.3705, -0.3819, -0.3988, -0.4189, -0.4389, -0.4559, -0.4672, -0.4712, -0.4672, -0.4559, -0.4389, -0.4189]
+}
+
+[sub_resource type="AnimationLibrary" id="TipsSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("TipsSwingsPose")
+}
+
+[node name="Sweep" type="Node2D"]
+z_index = -1
+
+[node name="Tips" type="Node2D" parent="."]
+
+[node name="Ladder" type="Sprite2D" parent="Tips"]
+position = Vector2(-8, -99)
+texture = ExtResource("06_ladder")
+centered = false
+
+[node name="Man" type="Sprite2D" parent="Tips"]
+position = Vector2(-74, -96)
+texture = ExtResource("06_sweep")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="Caught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("CaughtPoseLibrary")
+}
+
+[node name="CaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-145, -145)
+rect = Rect2(0, 0, 290, 290)
+enable_node_path = NodePath("../Caught")
+
+[node name="TipsSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("TipsSwingsPoseLibrary")
+}
+before = 0.4
+
+[node name="TipsSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-145, -145)
+rect = Rect2(0, 0, 290, 290)
+enable_node_path = NodePath("../TipsSwings")

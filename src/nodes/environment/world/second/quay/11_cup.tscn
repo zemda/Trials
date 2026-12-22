@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_cup.svg" id="11_cup"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="fitted_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_chip.svg" id="11_chip"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/splinters.gd" id="splinters"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/11_cup.ogg" id="11_cup_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]
+
+[node name="Cup" type="Node2D"]
+script = ExtResource("wreck_piece")
+z_index = -1
+size = Vector2i(1, 1)
+passable = true
+
+[node name="Art" type="TextureRect" parent="."]
+script = ExtResource("fitted_art")
+texture = ExtResource("11_cup")
+expand_mode = 1
+stretch_mode = 3
+mouse_filter = 2
+
+[node name="Splinters" type="Node2D" parent="."]
+script = ExtResource("splinters")
+texture = ExtResource("11_chip")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("piece_sound")
+stream = ExtResource("11_cup_")
+volume_db = -2.0
+max_distance = 600
+attenuation = 1.6
+bus = &"SFX"
+before = 0.02
+loops = false
+process_mode = 1

@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_house.svg" id="07_house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_arm.svg" id="07_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_sign.svg" id="07_sign"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="SwingsPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign/Pot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.3308, -0.2297, -0.2019, -0.2316, -0.2801, -0.3116, -0.315, -0.3097, -0.3308, -0.4034, -0.5227, -0.6508, -0.7339, -0.7308, -0.6359, -0.4834, -0.3308]
+}
+
+[sub_resource type="AnimationLibrary" id="SwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("SwingsPose")
+}
+
+[node name="House" type="Node2D"]
+z_index = 1
+
+[node name="Front" type="Sprite2D" parent="."]
+position = Vector2(0, -308)
+texture = ExtResource("07_house")
+centered = false
+
+[node name="Sign" type="Node2D" parent="."]
+position = Vector2(-58, -124)
+
+[node name="Arm" type="Sprite2D" parent="Sign"]
+position = Vector2(-14, -10)
+texture = ExtResource("07_arm")
+centered = false
+
+[node name="Pot" type="Sprite2D" parent="Sign"]
+position = Vector2(0, 0)
+texture = ExtResource("07_sign")
+centered = false
+offset = Vector2(-36, -10)
+
+[node name="Swings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SwingsPoseLibrary")
+}
+before = 0.9
+
+[node name="SwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-154, -220)
+rect = Rect2(0, 0, 191, 191)
+enable_node_path = NodePath("../Swings")

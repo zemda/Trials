@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/lighthouse_chain.tscn" id="lighthouse_chain"]
+[ext_resource type="Script" path="res://levels/depth/foreground/air_edge_layer.gd" id="air_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/lighthouse_railing.tscn" id="lighthouse_railing"]
+
+[node name="BreakerLighthouseForeground" type="Node2D"]
+
+[node name="Chain" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(-20, -586.7, 308, -1576.7)
+piece_scene = ExtResource("lighthouse_chain")
+count = 2
+period = 30000
+period_across = 30000
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Railing" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(374.7, -294.7, -90.7, -1294.7)
+piece_scene = ExtResource("lighthouse_railing")
+count = 2
+period = 30000
+period_across = 30000
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3

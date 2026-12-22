@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/scrap.gd" id="scrap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_crate_a.svg" id="02_crate_a"]
+
+[node name="Crate" type="Node2D"]
+script = ExtResource("scrap")
+z_index = -3
+
+[node name="Art" type="Node2D" parent="."]
+
+[node name="Picture" type="Sprite2D" parent="Art"]
+position = Vector2(-38, -34)
+texture = ExtResource("02_crate_a")
+centered = false

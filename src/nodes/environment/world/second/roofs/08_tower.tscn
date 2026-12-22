@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/tower.tscn" id="tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/08_tower.svg" id="08_tower"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/08_fall.ogg" id="08_fall"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[node name="Tower" instance=ExtResource("tower")]
+
+[node name="Art" parent="."]
+texture = ExtResource("08_tower")
+offset_left = -313
+offset_top = -63
+offset_right = 328
+offset_bottom = 63
+script = null
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("08_fall")
+volume_db = -1.0
+max_distance = 1300
+attenuation = 1.6
+bus = &"SFX"
+loops = false
+position = Vector2(240, 0)

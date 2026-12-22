@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/air_law.tscn" id="air_law"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/breaker_roofs/rain.tscn" id="rain"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/breaker/roofs.ogg" id="storm"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/weather_sound.gd" id="weather_sound"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/first.ogg" id="first"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/breaker/still.ogg" id="still"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/still_sound.gd" id="still_sound"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/back_ring.gd" id="back_ring"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/back.wav" id="back"]
+
+[node name="AirLaw" instance=ExtResource("air_law")]
+
+[node name="Rain" parent="." instance=ExtResource("rain")]
+
+[node name="Storm" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("weather_sound")
+stream = ExtResource("storm")
+max_distance = 1000000
+attenuation = 0.001
+panning_strength = 0
+bus = &"SFX"
+
+[node name="First" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("first")
+volume_db = -6.0
+loops = false
+max_distance = 1000000
+attenuation = 0.001
+panning_strength = 0
+bus = &"SFX"
+
+[node name="Still" type="AudioStreamPlayer" parent="."]
+script = ExtResource("still_sound")
+stream = ExtResource("still")
+bus = &"SFX"
+
+[node name="BackRing" type="Node2D" parent="."]
+script = ExtResource("back_ring")
+z_index = -4
+
+[node name="Sound" type="AudioStreamPlayer" parent="BackRing"]
+stream = ExtResource("back")
+volume_db = 3.0
+bus = &"SFX"

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/plumb.gd" id="plumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/11_pan.svg" id="11_pan"]
+
+[node name="Pan" type="Node2D"]
+script = ExtResource("plumb")
+high = 29
+
+[node name="Chain" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 60)
+width = 1
+default_color = Color(0.353, 0.322, 0.22, 1)
+
+[node name="Thing" type="Node2D" parent="."]
+position = Vector2(0, 60)
+
+[node name="Art" type="Sprite2D" parent="Thing"]
+position = Vector2(-10, -3)
+texture = ExtResource("11_pan")
+centered = false

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="EmbersPaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = -250
+shader_parameter/speed = 120
+shader_parameter/spread = 26
+shader_parameter/quicker = 0.6
+shader_parameter/pale = Color(0.784, 0.537, 0.29, 1)
+shader_parameter/deep = Color(0.361, 0.165, 0.055, 1)
+
+[node name="Updraught" type="Node2D"]
+z_index = -2
+
+[node name="Embers" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("EmbersPaint")
+count = 44
+quad = Rect2(0, 0, 1, 2)
+salt = 81
+area = Rect2(-42, 0, 84, 1)
+
+[node name="CaughtPaint" type="Node" parent="Embers"]
+script = ExtResource("caught_paint")

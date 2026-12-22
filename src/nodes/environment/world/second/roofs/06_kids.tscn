@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite_string.svg" id="06_kite_string"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite_kids.svg" id="06_kite_kids"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite.svg" id="06_kite"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/06_kite.ogg" id="06_kite_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="BothCaughtPose"]
+length = 2.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Both:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="BothCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("BothCaughtPose")
+}
+
+[sub_resource type="Animation" id="KiteCaughtPose"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Kite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="KiteCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("KiteCaughtPose")
+}
+
+[node name="Kids" type="Node2D"]
+z_index = -1
+
+[node name="String" type="Sprite2D" parent="."]
+position = Vector2(75, -141)
+texture = ExtResource("06_kite_string")
+centered = false
+
+[node name="Both" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("06_kite_kids")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="BothCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("BothCaughtPoseLibrary")
+}
+
+[node name="BothCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-24, -24)
+rect = Rect2(0, 0, 148, 140)
+enable_node_path = NodePath("../BothCaught")
+
+[node name="Kite" type="Sprite2D" parent="."]
+position = Vector2(146, -174)
+texture = ExtResource("06_kite")
+centered = false
+hframes = 8
+vframes = 2
+
+[node name="KiteCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("KiteCaughtPoseLibrary")
+}
+
+[node name="KiteCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(122, -198)
+rect = Rect2(0, 0, 152, 152)
+enable_node_path = NodePath("../KiteCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("06_kite_")
+volume_db = 3.0
+max_distance = 760
+attenuation = 1.6
+bus = &"SFX"

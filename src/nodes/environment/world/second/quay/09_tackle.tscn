@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/09_tackle.svg" id="09_tackle"]
+
+[node name="Tackle" type="Node2D"]
+z_index = -2
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-30, -82)
+texture = ExtResource("09_tackle")
+centered = false

@@ -1,0 +1,63 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_bq8yy"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_8k4bl"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/room_clock.tscn" id="5_17f01"]
+[ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="7_pji60"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship/14_nest.tscn" id="8_110c192"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship/14_topmast.tscn" id="9_2d2725a"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship/14_steeple.tscn" id="10_1a57c42"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="11_2aacaf1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="12_fall"]
+
+[sub_resource type="RectangleShape2D" id="Fall"]
+size = Vector2(400, 40)
+
+[node name="B14Masthead" type="Node2D" unique_id=103802551]
+
+[node name="Tiles" parent="." unique_id=1842164427 instance=ExtResource("1_bq8yy")]
+tile_map_data = PackedByteArray(0, 0, 226, 255, 26, 0, 1, 0, 1, 0, 3, 0, 0, 0, 227, 255, 26, 0, 255, 255, 255, 255, 255, 255, 255, 255, 225, 255, 26, 0, 255, 255, 255, 255, 255, 255, 255, 255)
+
+[node name="Steeple" parent="." unique_id=1211587793 instance=ExtResource("10_1a57c42")]
+position = Vector2(846, -210)
+
+[node name="Entry" type="Marker2D" parent="." unique_id=856066947]
+position = Vector2(56, -8)
+
+[node name="Checkpoint" parent="." unique_id=991157514 instance=ExtResource("3_8k4bl")]
+position = Vector2(72, -20)
+
+[node name="Nest" parent="." unique_id=24079381 instance=ExtResource("8_110c192")]
+position = Vector2(104, 8)
+size = Vector2i(9, 1)
+travel = Vector2(0, 0)
+
+[node name="RoomClock" parent="." unique_id=879078201 instance=ExtResource("5_17f01")]
+position = Vector2(560, -528)
+size = Vector2i(90, 54)
+gives_back = true
+
+[node name="Ring" parent="." unique_id=1425100249 instance=ExtResource("9_2d2725a")]
+position = Vector2(104, -152)
+travel = Vector2(64, -22)
+speed = 17.0
+
+[node name="Threshold" parent="." unique_id=810688591 instance=ExtResource("7_pji60")]
+position = Vector2(856, -270)
+size = Vector2i(3, 27)
+
+[node name="CatSeat" parent="." unique_id=834762076 instance=ExtResource("11_2aacaf1")]
+position = Vector2(104, -168)
+height = 0
+
+[node name="FallLeft" parent="." instance=ExtResource("12_fall")]
+position = Vector2(-180, 60)
+
+[node name="Shape" type="CollisionShape2D" parent="FallLeft"]
+shape = SubResource("Fall")
+
+[node name="FallRight" parent="." instance=ExtResource("12_fall")]
+position = Vector2(576, 84)
+
+[node name="Shape" type="CollisionShape2D" parent="FallRight"]
+shape = SubResource("Fall")

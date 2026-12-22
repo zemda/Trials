@@ -1,0 +1,337 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_flight.svg" id="07_flight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_bed.svg" id="07_bed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_wardrobe.svg" id="07_wardrobe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_chest.svg" id="07_chest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_table.svg" id="07_table"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_portrait.svg" id="07_portrait"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_chair.svg" id="07_chair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_struck.svg" id="06_struck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_keeper.svg" id="06_keeper"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
+
+[sub_resource type="Animation" id="FallPose"]
+length = 2.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stair:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1163, 0.1167, 0.2079, 0.2083, 0.2746, 0.275, 0.3329, 0.3333, 0.3829, 0.3833, 0.4246, 0.425, 0.4746, 0.475, 0.5246, 0.525, 0.5746, 0.575, 0.6246, 0.625, 0.6829, 0.6833, 0.7579, 0.7583, 0.8996, 0.9, 1.0079, 1.0083, 1.1663, 1.1667, 1.2579, 1.2583, 1.3413, 1.3417, 1.4163, 1.4167, 1.4996, 1.5, 1.5913, 1.5917, 1.7329, 1.7333, 1.9829, 1.9833, 2.1496, 2.15, 2.2746, 2.275),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 6, 6, 7, 7, 8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bed:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-16, -112), Vector2(-13.3, -112.9), Vector2(-10.7, -112.8), Vector2(-8, -111.5), Vector2(-5.3, -109.1), Vector2(-2.7, -105.7), Vector2(-0, -101.2), Vector2(2.7, -95.6), Vector2(5.3, -88.9), Vector2(8, -81.1), Vector2(10.7, -72.2), Vector2(13.3, -62.2), Vector2(16, -51.2), Vector2(18.4, -45.5), Vector2(20.2, -51), Vector2(22, -55.3), Vector2(23.7, -58.6), Vector2(25.5, -60.7), Vector2(27.2, -61.8), Vector2(29, -61.8), Vector2(30.8, -60.7), Vector2(32.5, -58.5), Vector2(34.3, -55.2), Vector2(36, -50.9), Vector2(37.8, -45.4), Vector2(39.6, -38.9), Vector2(41.3, -31.2), Vector2(42.8, -36), Vector2(43.9, -42.5), Vector2(45.1, -45.5), Vector2(46.3, -46.6), Vector2(47.4, -46.5), Vector2(48.6, -45.4), Vector2(49.8, -43.2), Vector2(50.9, -39.9), Vector2(51.8, -40.1), Vector2(52.5, -44.1), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33), Vector2(52.9, -33)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bed:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0746, 0.075, 0.1496, 0.15, 0.2246, 0.225, 0.2996, 0.3, 0.3746, 0.375, 0.4413, 0.4417, 0.4913, 0.4917, 0.5413, 0.5417, 0.5913, 0.5917, 0.6413, 0.6417, 0.6913, 0.6917, 0.7413, 0.7417, 0.7913, 0.7917, 0.8413, 0.8417, 0.8913, 0.8917, 0.9163, 0.9167, 0.9413, 0.9417, 0.9663, 0.9667, 0.9913, 0.9917, 1.0163, 1.0167, 1.0413, 1.0417, 1.0746, 1.075, 1.0996, 1.1, 1.1246, 1.125, 1.1496, 1.15, 1.1579, 1.1583, 1.1663, 1.1667, 1.1746, 1.175, 1.1829, 1.1833, 1.1996, 1.2, 1.2079, 1.2083, 1.2163, 1.2167),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 0, 0, 23, 23, 22, 22, 21, 21, 20, 20, 19, 19, 18, 18, 17, 17, 16, 16, 15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 23, 23, 22, 22, 21, 21, 20, 20, 19, 19, 18, 18, 12]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wardrobe:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(102.4, -147.2), Vector2(104.7, -146.5), Vector2(107.1, -144.7), Vector2(109.4, -141.9), Vector2(111.8, -137.9), Vector2(114.1, -132.9), Vector2(116.5, -126.8), Vector2(118.8, -119.6), Vector2(121.2, -111.3), Vector2(123.5, -101.9), Vector2(125.9, -91.4), Vector2(128.2, -79.8), Vector2(130.6, -67.2), Vector2(132.9, -53.4), Vector2(135.3, -39), Vector2(136.8, -46.2), Vector2(138.4, -52.4), Vector2(139.9, -57.5), Vector2(141.4, -61.5), Vector2(143, -64.3), Vector2(144.5, -66.1), Vector2(146.1, -66.9), Vector2(147.6, -66.5), Vector2(149.2, -65), Vector2(150.7, -62.5), Vector2(152.3, -58.8), Vector2(153.8, -54.1), Vector2(155.4, -48.3), Vector2(156.9, -41.4), Vector2(158.5, -33.4), Vector2(159.6, -42), Vector2(160.7, -45.7), Vector2(161.7, -47.6), Vector2(162.7, -48.4), Vector2(163.7, -48.2), Vector2(164.8, -46.8), Vector2(165.8, -44.4), Vector2(166.8, -40.9), Vector2(167.8, -36.3), Vector2(168.6, -45), Vector2(169.3, -46.5), Vector2(169.9, -46.7), Vector2(170.6, -45.7), Vector2(171.3, -43.7), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29), Vector2(172, -29)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wardrobe:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.0746, 0.075, 0.2163, 0.2167, 0.3579, 0.3583, 0.4746, 0.475, 0.5163, 0.5167, 0.5496, 0.55, 0.5829, 0.5833, 0.6163, 0.6167, 0.6579, 0.6583, 0.6913, 0.6917, 0.7246, 0.725, 0.7579, 0.7583, 0.7996, 0.8, 0.8329, 0.8333, 0.8663, 0.8667, 0.8996, 0.9, 0.9413, 0.9417, 0.9746, 0.975, 0.9996, 1, 1.0246, 1.025, 1.0496, 1.05, 1.0746, 1.075, 1.0996, 1.1, 1.1246, 1.125, 1.1496, 1.15, 1.1663, 1.1667, 1.1913, 1.1917, 1.2163, 1.2167, 1.2413, 1.2417, 1.2663, 1.2667, 1.2829, 1.2833, 1.2996, 1.3, 1.3163, 1.3167, 1.3329, 1.3333, 1.3496, 1.35, 1.3663, 1.3667, 1.3746, 1.375, 1.3913, 1.3917, 1.4079, 1.4083, 1.4246, 1.425, 1.4413, 1.4417, 1.4579, 1.4583, 1.4663, 1.4667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 18]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Chest:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(32, -176), Vector2(33.2, -175.3), Vector2(34.3, -173.5), Vector2(35.5, -170.7), Vector2(36.7, -166.7), Vector2(37.9, -161.7), Vector2(39, -155.6), Vector2(40.2, -148.4), Vector2(41.4, -140.1), Vector2(42.6, -130.7), Vector2(43.7, -120.2), Vector2(44.9, -108.6), Vector2(46.1, -96), Vector2(47.3, -82.2), Vector2(48.4, -67.4), Vector2(49.6, -51.5), Vector2(50.8, -34.4), Vector2(51.9, -19), Vector2(52.7, -27.9), Vector2(53.5, -35.8), Vector2(54.3, -42.6), Vector2(55, -48.2), Vector2(55.8, -52.8), Vector2(56.6, -56.3), Vector2(57.4, -58.7), Vector2(58.1, -60.1), Vector2(58.9, -60.3), Vector2(59.7, -59.5), Vector2(60.5, -57.5), Vector2(61.2, -54.5), Vector2(62, -50.4), Vector2(62.8, -45.1), Vector2(63.6, -38.8), Vector2(64.3, -31.5), Vector2(65.1, -23), Vector2(65.8, -18.2), Vector2(66.3, -23), Vector2(66.8, -26), Vector2(67.4, -27.9), Vector2(67.9, -28.7), Vector2(68.4, -28.4), Vector2(68.9, -27.1), Vector2(69.4, -24.7), Vector2(69.9, -21.1), Vector2(70.3, -21), Vector2(70.7, -23.2), Vector2(71, -23.2), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17), Vector2(71.2, -17)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Chest:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.0163, 0.0167, 0.0913, 0.0917, 0.1746, 0.175, 0.2579, 0.2583, 0.3413, 0.3417, 0.4246, 0.425, 0.5163, 0.5167, 0.5829, 0.5833, 0.6246, 0.625, 0.6579, 0.6583, 0.6996, 0.7, 0.7413, 0.7417, 0.7829, 0.7833, 0.8246, 0.825, 0.8579, 0.8583, 0.8996, 0.9, 0.9413, 0.9417, 0.9829, 0.9833, 1.0163, 1.0167, 1.0579, 1.0583, 1.0996, 1.1, 1.1413, 1.1417, 1.1746, 1.175, 1.1996, 1.2, 1.2246, 1.225, 1.2496, 1.25, 1.2746, 1.275, 1.2996, 1.3, 1.3246, 1.325, 1.3579, 1.3583, 1.3829, 1.3833, 1.4079, 1.4083, 1.4329, 1.4333, 1.4579, 1.4583, 1.4663, 1.4667, 1.4746, 1.475, 1.4913, 1.4917, 1.4996, 1.5, 1.5079, 1.5083, 1.5246, 1.525, 1.5329, 1.5333, 1.5496, 1.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Table:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(28.8, -54.4), Vector2(30.9, -55.3), Vector2(33.1, -55.1), Vector2(35.2, -53.9), Vector2(37.3, -51.5), Vector2(39.5, -48.1), Vector2(41.6, -43.6), Vector2(43.7, -38), Vector2(45.9, -31.3), Vector2(48, -23.5), Vector2(49.6, -25.9), Vector2(51, -29.1), Vector2(52.4, -30.9), Vector2(53.8, -31.6), Vector2(55.2, -31.3), Vector2(56.6, -29.8), Vector2(58, -27.3), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27), Vector2(58.4, -27)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Table:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.0163, 0.0167, 0.0663, 0.0667, 0.1079, 0.1083, 0.1579, 0.1583, 0.1996, 0.2, 0.2496, 0.25, 0.2996, 0.3, 0.3246, 0.325, 0.3413, 0.3417, 0.3579, 0.3583, 0.3746, 0.375, 0.3913, 0.3917, 0.4079, 0.4083, 0.4246, 0.425, 0.4413, 0.4417, 0.4579, 0.4583, 0.4746, 0.475, 0.4913, 0.4917, 0.5079, 0.5083, 0.5246, 0.525, 0.5413, 0.5417),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 6]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Portrait:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(182.4, -176), Vector2(183.3, -175.3), Vector2(184.1, -173.5), Vector2(185, -170.7), Vector2(185.8, -166.7), Vector2(186.7, -161.7), Vector2(187.5, -155.6), Vector2(188.4, -148.4), Vector2(189.2, -140.1), Vector2(190.1, -130.7), Vector2(190.9, -120.2), Vector2(191.8, -108.6), Vector2(192.6, -96), Vector2(193.5, -82.2), Vector2(194.3, -67.4), Vector2(195.2, -51.5), Vector2(196.1, -34.4), Vector2(196.9, -18), Vector2(197.5, -26.9), Vector2(198, -34.8), Vector2(198.6, -41.6), Vector2(199.2, -47.2), Vector2(199.7, -51.8), Vector2(200.3, -55.3), Vector2(200.8, -57.7), Vector2(201.4, -59.1), Vector2(202, -59.3), Vector2(202.5, -58.5), Vector2(203.1, -56.5), Vector2(203.7, -53.5), Vector2(204.2, -49.4), Vector2(204.8, -44.1), Vector2(205.4, -37.8), Vector2(205.9, -30.5), Vector2(206.5, -22), Vector2(207, -12.4), Vector2(207.5, -18.1), Vector2(207.8, -22), Vector2(208.2, -24.7), Vector2(208.6, -26.4), Vector2(209, -26.9), Vector2(209.3, -26.4), Vector2(209.7, -24.8), Vector2(210.1, -22.1), Vector2(210.4, -18.3), Vector2(210.8, -13.4), Vector2(211.1, -19.1), Vector2(211.3, -21), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11), Vector2(211.6, -11)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Portrait:frame")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.0163, 0.0167, 0.0996, 0.1, 0.1913, 0.1917, 0.2829, 0.2833, 0.3663, 0.3667, 0.4579, 0.4583, 0.5496, 0.55, 0.6329, 0.6333, 0.7163, 0.7167, 0.7913, 0.7917, 0.8746, 0.875, 0.9579, 0.9583, 1.0413, 1.0417, 1.1163, 1.1167, 1.1913, 1.1917, 1.2329, 1.2333, 1.2746, 1.275, 1.3163, 1.3167, 1.3579, 1.3583, 1.3996, 1.4, 1.4413, 1.4417, 1.4829, 1.4833, 1.5163, 1.5167, 1.5413, 1.5417, 1.5663, 1.5667, 1.5913, 1.5917, 1.5996, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2, 2, 1, 1, 0, 0, 15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 4]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Chair:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(153.6, -83.2), Vector2(155, -84.7), Vector2(156.4, -85), Vector2(157.8, -84.3), Vector2(159.1, -82.5), Vector2(160.5, -79.6), Vector2(161.9, -75.6), Vector2(163.3, -70.5), Vector2(164.7, -64.3), Vector2(166.1, -57.1), Vector2(167.5, -48.7), Vector2(168.9, -39.3), Vector2(170.2, -28.8), Vector2(171.6, -20), Vector2(172.5, -25.6), Vector2(173.5, -30.1), Vector2(174.4, -33.4), Vector2(175.3, -35.8), Vector2(176.2, -37), Vector2(177.1, -37.1), Vector2(178, -36.1), Vector2(178.9, -34.1), Vector2(179.9, -30.9), Vector2(180.8, -26.7), Vector2(181.7, -22), Vector2(182.3, -24.5), Vector2(182.9, -25.7), Vector2(183.5, -25.8), Vector2(184.1, -24.8), Vector2(184.7, -22.8), Vector2(185.3, -19.6), Vector2(185.9, -17), Vector2(186.3, -18.7), Vector2(186.7, -19.4), Vector2(187.1, -18.9), Vector2(187.5, -17.4), Vector2(187.9, -14.8), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10), Vector2(188, -10)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Chair:frame")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.0163, 0.0167, 0.0496, 0.05, 0.0746, 0.075, 0.1079, 0.1083, 0.1413, 0.1417, 0.1746, 0.175, 0.2079, 0.2083, 0.2413, 0.2417, 0.2663, 0.2667, 0.2996, 0.3, 0.3329, 0.3333, 0.3663, 0.3667, 0.3996, 0.4, 0.4329, 0.4333, 0.5246, 0.525, 0.6413, 0.6417, 0.7579, 0.7583, 0.8246, 0.825, 0.8496, 0.85, 0.8829, 0.8833, 0.9079, 0.9083, 0.9413, 0.9417, 0.9746, 0.975, 0.9996, 1, 1.0329, 1.0333, 1.0496, 1.05, 1.0663, 1.0667, 1.0746, 1.075, 1.0913, 1.0917, 1.1079, 1.1083, 1.1163, 1.1167, 1.1329, 1.1333, 1.1496, 1.15, 1.1663, 1.1667, 1.1746, 1.175, 1.1913, 1.1917, 1.2079, 1.2083),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 23, 23, 22, 22, 21, 21, 20, 20, 19, 19, 18, 18, 17, 17, 16, 16, 15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 23, 23, 22, 22, 21, 21, 20, 20, 19, 19, 18, 18, 17, 17, 18]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Chair2:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.067, 0.1, 0.133, 0.167, 0.2, 0.233, 0.267, 0.3, 0.333, 0.367, 0.4, 0.433, 0.467, 0.5, 0.533, 0.567, 0.6, 0.633, 0.667, 0.7, 0.733, 0.767, 0.8, 0.833, 0.867, 0.9, 0.933, 0.967, 1, 1.033, 1.067, 1.1, 1.133, 1.167, 1.2, 1.233, 1.267, 1.3, 1.333, 1.367, 1.4, 1.433, 1.467, 1.5, 1.533, 1.567, 1.6, 1.633, 1.667, 1.7, 1.733, 1.767, 1.8, 1.833, 1.867, 1.9, 1.933, 1.967, 2, 2.033, 2.067, 2.1, 2.133, 2.167, 2.2, 2.233, 2.267, 2.3, 2.333, 2.367, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-86.4, -67.2), Vector2(-81.6, -68.7), Vector2(-76.8, -69), Vector2(-72, -68.3), Vector2(-67.2, -66.5), Vector2(-62.4, -63.6), Vector2(-57.6, -59.6), Vector2(-52.8, -54.5), Vector2(-48, -48.3), Vector2(-43.2, -41.1), Vector2(-38.4, -32.7), Vector2(-33.6, -23.3), Vector2(-29.6, -21.5), Vector2(-26.4, -25.7), Vector2(-23.3, -28.8), Vector2(-20.1, -30.8), Vector2(-16.9, -31.7), Vector2(-13.8, -31.5), Vector2(-10.6, -30.2), Vector2(-7.4, -27.9), Vector2(-4.3, -24.4), Vector2(-1.1, -19.9), Vector2(2.1, -14.3), Vector2(4.4, -22), Vector2(6.5, -25), Vector2(8.6, -25.7), Vector2(10.7, -25.3), Vector2(12.8, -23.8), Vector2(14.9, -21.2), Vector2(17, -17.6), Vector2(18.5, -19), Vector2(19.9, -19.8), Vector2(21.3, -19.4), Vector2(22.7, -18), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13), Vector2(23.7, -13)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Chair2:frame")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.0079, 0.0083, 0.0496, 0.05, 0.0829, 0.0833, 0.1246, 0.125, 0.1579, 0.1583, 0.1996, 0.2, 0.2329, 0.2333, 0.2746, 0.275, 0.3079, 0.3083, 0.3496, 0.35, 0.3829, 0.3833, 0.4496, 0.45, 0.5079, 0.5083, 0.5663, 0.5667, 0.6246, 0.625, 0.6913, 0.6917, 0.7496, 0.75, 0.7663, 0.7667, 0.7829, 0.7833, 0.7996, 0.8, 0.8163, 0.8167, 0.8329, 0.8333, 0.8496, 0.85, 0.8663, 0.8667, 0.8829, 0.8833, 0.8996, 0.9, 0.9163, 0.9167, 0.9413, 0.9417, 0.9579, 0.9583, 0.9746, 0.975, 0.9913, 0.9917, 0.9996, 1, 1.0163, 1.0167, 1.0246, 1.025, 1.0413, 1.0417, 1.0579, 1.0583, 1.0663, 1.0667, 1.0829, 1.0833, 1.0996, 1.1, 1.1079, 1.1083),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Flung:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.0167, 0.0333, 0.05, 0.0667, 0.0833, 0.1, 0.1167, 0.1333, 0.15, 0.1667, 0.1833, 0.2, 0.2167, 0.2333, 0.25, 0.2667, 0.2833, 0.3, 0.3167, 0.3333, 0.35, 0.3667, 0.3833, 0.4, 0.4167, 0.4333, 0.45, 0.4667, 0.4833, 0.5, 0.5167, 0.5333, 0.55, 0.5667, 0.5833, 0.6, 0.6167, 0.6333, 0.65, 0.6667, 0.6833, 0.7, 0.7167, 0.7333, 0.75, 0.7667, 0.7833, 0.8, 0.8167, 0.8333, 0.85, 0.8667, 0.8833, 0.9, 0.9167, 0.9333, 0.95, 0.9667, 0.9833, 1, 1.0167, 1.0333, 1.05, 1.0667, 1.0833, 1.1, 1.1167, 1.1333, 1.15, 1.1667, 1.1833, 1.2, 1.2167, 1.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(54.4, -134.4), Vector2(56.9, -134.8), Vector2(59.4, -134.9), Vector2(61.9, -134.7), Vector2(64.4, -134.2), Vector2(66.9, -133.5), Vector2(69.4, -132.5), Vector2(71.9, -131.2), Vector2(74.4, -129.7), Vector2(76.9, -127.9), Vector2(79.4, -125.8), Vector2(81.9, -123.4), Vector2(84.4, -120.8), Vector2(86.9, -117.9), Vector2(89.4, -114.7), Vector2(91.9, -111.3), Vector2(94.4, -107.6), Vector2(96.9, -103.6), Vector2(99.4, -99.3), Vector2(101.9, -94.8), Vector2(104.4, -90), Vector2(106.9, -84.9), Vector2(109.4, -79.5), Vector2(111.9, -73.9), Vector2(114.4, -68), Vector2(116.9, -61.8), Vector2(119.4, -55.4), Vector2(121.9, -48.7), Vector2(124.4, -41.7), Vector2(126.9, -34.4), Vector2(129.4, -26.9), Vector2(131.9, -19.1), Vector2(134.4, -13), Vector2(141.6, -21.5), Vector2(148.8, -29.8), Vector2(156.1, -37.8), Vector2(163.3, -45.5), Vector2(170.5, -52.9), Vector2(177.7, -60.1), Vector2(185, -66.9), Vector2(192.2, -73.6), Vector2(199.4, -79.9), Vector2(206.6, -86), Vector2(213.9, -91.8), Vector2(221.1, -97.3), Vector2(228.3, -102.6), Vector2(235.5, -107.6), Vector2(242.7, -112.3), Vector2(250, -116.7), Vector2(257.2, -120.9), Vector2(264.4, -124.8), Vector2(271.6, -128.4), Vector2(278.9, -131.7), Vector2(286.1, -134.8), Vector2(293.3, -137.6), Vector2(300.5, -140.2), Vector2(307.8, -142.4), Vector2(315, -144.4), Vector2(322.2, -146.1), Vector2(329.4, -147.6), Vector2(336.7, -148.7), Vector2(343.9, -149.6), Vector2(351.1, -150.3), Vector2(358.3, -150.6), Vector2(365.5, -150.7), Vector2(372.8, -150.5), Vector2(380, -150.1), Vector2(387.2, -149.3), Vector2(394.4, -148.3), Vector2(401.7, -147.1), Vector2(408.9, -145.5), Vector2(416.1, -143.7), Vector2(423.3, -141.6), Vector2(430.6, -139.2), Vector2(0, -6000)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Flung:frame")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Man:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.219, 1.2333, 1.25, 1.2667, 1.2833, 1.3, 1.3167, 1.3333, 1.35, 1.3667, 1.3833, 1.4, 1.4167, 1.4333, 1.45, 1.4667, 1.4833, 1.5, 1.5167, 1.5333, 1.55, 1.5667, 1.5833, 1.6, 1.6167, 1.6333, 1.65, 1.6667, 1.6833, 1.7, 1.7167, 1.7333, 1.75, 1.7667, 1.7833, 1.8, 1.8167, 1.8333, 1.85, 1.8667, 1.8833, 1.9, 1.9167, 1.9333, 1.95, 1.9667, 1.9833, 2, 2.0167, 2.0333, 2.05, 2.0667, 2.0833, 2.1, 2.1167, 2.1333, 2.15, 2.1667, 2.1833, 2.2, 2.2167, 2.2333, 2.25, 2.2667, 2.2833, 2.3, 2.3167, 2.3333, 2.35, 2.3667, 2.3833, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -6000), Vector2(0, -6000), Vector2(432, -138.7), Vector2(432, -138.7), Vector2(444.6, -132.8), Vector2(444.6, -132.8), Vector2(444.6, -132.8), Vector2(444.6, -132.8), Vector2(444.6, -132.8), Vector2(458.1, -129.2), Vector2(458.1, -129.2), Vector2(458.1, -129.2), Vector2(458.1, -129.2), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(512, -138.7), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(499.4, -132.8), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(485.9, -129.2), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128), Vector2(472, -128)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Man:frame")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.1005, 2.2, 2.2005, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 23.49, -0.49, 23.49, -0.49, 3.8]
+}
+
+[sub_resource type="AnimationLibrary" id="FallPoseLibrary"]
+_data = {
+&"caught": SubResource("FallPose")
+}
+
+[node name="Things" type="Node2D"]
+z_index = -2
+
+[node name="Stair" type="Sprite2D" parent="."]
+position = Vector2(472, -208)
+texture = ExtResource("07_flight")
+centered = false
+offset = Vector2(-80, -44)
+hframes = 5
+vframes = 3
+
+[node name="Bed" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_bed")
+centered = false
+offset = Vector2(-48, -48)
+hframes = 6
+vframes = 4
+
+[node name="Wardrobe" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_wardrobe")
+centered = false
+offset = Vector2(-48, -48)
+hframes = 6
+vframes = 4
+
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_chest")
+centered = false
+offset = Vector2(-32, -32)
+hframes = 6
+vframes = 4
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_table")
+centered = false
+offset = Vector2(-32, -32)
+hframes = 6
+vframes = 4
+
+[node name="Portrait" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_portrait")
+centered = false
+offset = Vector2(-26, -26)
+hframes = 4
+vframes = 4
+
+[node name="Chair" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_chair")
+centered = false
+offset = Vector2(-26, -26)
+hframes = 6
+vframes = 4
+
+[node name="Chair2" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("07_chair")
+centered = false
+offset = Vector2(-26, -26)
+hframes = 6
+vframes = 4
+
+[node name="Flung" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("06_struck")
+centered = false
+offset = Vector2(-52, -52)
+hframes = 4
+vframes = 4
+
+[node name="Man" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("06_keeper")
+centered = false
+offset = Vector2(-28, -18)
+hframes = 6
+vframes = 4
+
+[node name="Fall" type="AnimationPlayer" parent="."]
+script = ExtResource("room_caught")
+libraries = {
+&"": SubResource("FallPoseLibrary")
+}

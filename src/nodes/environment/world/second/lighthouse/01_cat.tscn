@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship_cat.tscn" id="ship_cat"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/shaft_cat.gd" id="shaft_cat"]
+
+[node name="ShaftCat" instance=ExtResource("ship_cat")]
+script = ExtResource("shaft_cat")

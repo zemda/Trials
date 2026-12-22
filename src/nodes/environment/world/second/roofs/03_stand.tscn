@@ -1,0 +1,239 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/03_stand.svg" id="03_stand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/tuba.svg" id="tuba"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/accordion.svg" id="accordion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/violin.svg" id="violin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/clarinet.svg" id="clarinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/bass.svg" id="bass"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/waltz_sound.tscn" id="waltz_sound"]
+
+[sub_resource type="Animation" id="TubaPlaysPose"]
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tuba:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 39.49]
+}
+
+[sub_resource type="AnimationLibrary" id="TubaPlaysPoseLibrary"]
+_data = {
+&"caught": SubResource("TubaPlaysPose")
+}
+
+[sub_resource type="Animation" id="AccordionPlaysPose"]
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Accordion:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 39.49]
+}
+
+[sub_resource type="AnimationLibrary" id="AccordionPlaysPoseLibrary"]
+_data = {
+&"caught": SubResource("AccordionPlaysPose")
+}
+
+[sub_resource type="Animation" id="ViolinPlaysPose"]
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Violin:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 39.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ViolinPlaysPoseLibrary"]
+_data = {
+&"caught": SubResource("ViolinPlaysPose")
+}
+
+[sub_resource type="Animation" id="ClarinetPlaysPose"]
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Clarinet:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 39.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ClarinetPlaysPoseLibrary"]
+_data = {
+&"caught": SubResource("ClarinetPlaysPose")
+}
+
+[sub_resource type="Animation" id="BassPlaysPose"]
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bass:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 39.49]
+}
+
+[sub_resource type="AnimationLibrary" id="BassPlaysPoseLibrary"]
+_data = {
+&"caught": SubResource("BassPlaysPose")
+}
+
+[node name="Stand" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(8, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-131, -76)
+texture = ExtResource("03_stand")
+centered = false
+
+[node name="Tuba" type="Sprite2D" parent="."]
+position = Vector2(-78, -66)
+texture = ExtResource("tuba")
+centered = false
+hframes = 10
+vframes = 4
+modulate = Color(1.2, 0.98, 1.5, 1)
+
+[node name="TubaPlays" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("TubaPlaysPoseLibrary")
+}
+
+[node name="TubaPlaysSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-102, -90)
+rect = Rect2(0, 0, 100, 108)
+enable_node_path = NodePath("../TubaPlays")
+
+[node name="Accordion" type="Sprite2D" parent="."]
+position = Vector2(-53, -66)
+texture = ExtResource("accordion")
+centered = false
+hframes = 10
+vframes = 4
+modulate = Color(1.2, 0.98, 1.5, 1)
+
+[node name="AccordionPlays" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("AccordionPlaysPoseLibrary")
+}
+before = 0.13
+
+[node name="AccordionPlaysSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-77, -90)
+rect = Rect2(0, 0, 100, 108)
+enable_node_path = NodePath("../AccordionPlays")
+
+[node name="Violin" type="Sprite2D" parent="."]
+position = Vector2(-24, -66)
+texture = ExtResource("violin")
+centered = false
+hframes = 10
+vframes = 4
+modulate = Color(1.2, 0.98, 1.5, 1)
+
+[node name="ViolinPlays" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ViolinPlaysPoseLibrary")
+}
+before = 0.26
+
+[node name="ViolinPlaysSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-48, -90)
+rect = Rect2(0, 0, 100, 108)
+enable_node_path = NodePath("../ViolinPlays")
+
+[node name="Clarinet" type="Sprite2D" parent="."]
+position = Vector2(1, -66)
+texture = ExtResource("clarinet")
+centered = false
+hframes = 10
+vframes = 4
+modulate = Color(1.2, 0.98, 1.5, 1)
+
+[node name="ClarinetPlays" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ClarinetPlaysPoseLibrary")
+}
+before = 0.39
+
+[node name="ClarinetPlaysSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-23, -90)
+rect = Rect2(0, 0, 100, 108)
+enable_node_path = NodePath("../ClarinetPlays")
+
+[node name="Bass" type="Sprite2D" parent="."]
+position = Vector2(27, -66)
+texture = ExtResource("bass")
+centered = false
+hframes = 10
+vframes = 4
+modulate = Color(1.2, 0.98, 1.5, 1)
+
+[node name="BassPlays" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("BassPlaysPoseLibrary")
+}
+before = 0.52
+
+[node name="BassPlaysSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(3, -90)
+rect = Rect2(0, 0, 100, 108)
+enable_node_path = NodePath("../BassPlays")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Waltz" parent="." instance=ExtResource("waltz_sound")]

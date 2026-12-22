@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="1_gamble"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/loose_cannon.gd" id="2_cannon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/gun_carriage.svg" id="3_carriage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/gun_barrel.svg" id="4_barrel"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="5_track"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/skull_smoke.tscn" id="6_smoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/smoke.svg" id="7_puff"]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="8_shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="9_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/grating.svg" id="10_grating"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/splinter.svg" id="11_splinter"]
+
+[sub_resource type="Gradient" id="Gradient_blast"]
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[node name="LooseCannon" instance=ExtResource("1_gamble")]
+script = ExtResource("2_cannon")
+mark = ExtResource("6_smoke")
+
+[node name="Carriage" type="Sprite2D" parent="."]
+position = Vector2(0, 48)
+texture = ExtResource("3_carriage")
+
+[node name="Barrel" type="Node2D" parent="."]
+position = Vector2(0, 40)
+
+[node name="Art" type="Sprite2D" parent="Barrel"]
+position = Vector2(0, -12)
+texture = ExtResource("4_barrel")
+
+[node name="Blast" type="CPUParticles2D" parent="Barrel"]
+z_index = 5
+position = Vector2(0, -52)
+emitting = false
+amount = 26
+texture = ExtResource("7_puff")
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 40.0
+initial_velocity_max = 260.0
+damping_min = 200.0
+damping_max = 300.0
+scale_amount_min = 1.0
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_blast")
+
+[node name="Grating" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Grating"]
+script = ExtResource("8_shape")
+
+[node name="Art" type="TextureRect" parent="Grating"]
+mouse_filter = 2
+texture = ExtResource("10_grating")
+stretch_mode = 1
+script = ExtResource("9_art")
+
+[node name="ReplayTrack" type="Node" parent="Grating"]
+script = ExtResource("5_track")
+
+[node name="Splinters" type="CPUParticles2D" parent="."]
+z_index = 5
+emitting = false
+amount = 40
+texture = ExtResource("11_splinter")
+lifetime = 1.6
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 120.0
+initial_velocity_max = 460.0
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+angle_max = 360.0
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("5_track")
+part = NodePath("../Barrel")

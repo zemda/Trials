@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/03_slot.svg" id="03_slot"]
+
+[node name="Slot" type="Node2D"]
+z_index = 1
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-20, -24)
+texture = ExtResource("03_slot")
+centered = false

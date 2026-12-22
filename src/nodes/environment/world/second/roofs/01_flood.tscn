@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/roofs/flood.gdshader" id="flood"]
+[ext_resource type="Shader" path="res://assets/shaders/second/roofs/drift.gdshader" id="drift"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_drift.svg" id="01_drift"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("flood")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.012, 0.035, 0.031, 1, 0.02, 0.063, 0.051, 1, 0.035, 0.102, 0.078, 1, 0.055, 0.157, 0.122, 1, 0.086, 0.235, 0.18, 1, 0.141, 0.337, 0.259, 1, 0.243, 0.478, 0.384, 1, 0.408, 0.659, 0.557, 1)
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(5920, 120)
+
+[sub_resource type="ShaderMaterial" id="DriftPaint"]
+shader = ExtResource("drift")
+shader_parameter/clock = 0
+shader_parameter/reach = Vector2(-440, 5480)
+
+[node name="Flood" type="Area2D" groups=["hazards"]]
+collision_layer = 4
+collision_mask = 0
+z_index = 2
+
+[node name="Drift" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("DriftPaint")
+count = 78
+quad = Rect2(-22, -22, 44, 36)
+salt = 7
+area = Rect2(0, 0, 0, 0)
+texture = ExtResource("01_drift")
+
+[node name="CaughtPaint" type="Node" parent="Drift"]
+script = ExtResource("caught_paint")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(2520, 68)
+shape = SubResource("Box")
+
+[node name="Water" type="ColorRect" parent="."]
+material = SubResource("Glass")
+mouse_filter = 2
+offset_left = -440
+offset_top = -14
+offset_right = 5480
+offset_bottom = 380
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")

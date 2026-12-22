@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/quay_net.tscn" id="quay_net"]
+[ext_resource type="Script" path="res://levels/depth/foreground/air_edge_layer.gd" id="air_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/quay_rig.tscn" id="quay_rig"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/quay_post.tscn" id="quay_post"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/quay_wheel.tscn" id="quay_wheel"]
+
+[node name="BreakerQuayForeground" type="Node2D"]
+
+[node name="Nets" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(654, -342, 1983, -335.3, 5111, -678.3, 8534.3, -678.3, 12631, -846.7, 15851, -1455.3)
+piece_scene = ExtResource("quay_net")
+count = 6
+period = 30000
+period_across = 30000
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Rigs" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(1576.3, -312, 3027.3, -539.3, 5824.3, -658, 11031, -830, 13864.3, -1004, 16564.3, -653.3)
+piece_scene = ExtResource("quay_rig")
+count = 6
+period = 30000
+period_across = 30000
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Posts" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(1133, 169.3)
+piece_scene = ExtResource("quay_post")
+count = 1
+period = 30000
+period_across = 30000
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Wheels" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(11571, -386.7)
+piece_scene = ExtResource("quay_wheel")
+count = 1
+period = 30000
+period_across = 30000
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3

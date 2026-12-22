@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_roof_c.svg" id="06_roof_c"]
+
+[node name="Roof" type="Node2D"]
+z_index = -4
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-114, -64)
+texture = ExtResource("06_roof_c")
+centered = false

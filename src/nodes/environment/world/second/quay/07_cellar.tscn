@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_vault.svg" id="07_vault"]
+
+[node name="Cellar" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.88
+
+[node name="Art" type="Sprite2D" parent="Behind"]
+position = Vector2(0, -15.9096)
+texture = ExtResource("07_vault")
+centered = false
+scale = Vector2(1.1364, 1.1364)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 132)

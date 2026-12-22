@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/breaker_roofs.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/kit/kits/breaker_roofs.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/breaker_roofs_foreground.tscn" id="foreground_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/breaker_roofs.tres" id="sound_res"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/still/swell.svg" id="swell"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/still/town.svg" id="town"]
+
+[sub_resource type="Resource" id="flat_0"]
+script = ExtResource("layer_script")
+texture = ExtResource("swell")
+scroll = Vector2(0.05, 0.02)
+offset = Vector2(-700, -170)
+
+[sub_resource type="Resource" id="flat_1"]
+script = ExtResource("layer_script")
+texture = ExtResource("town")
+scroll = Vector2(0.18, 0.04)
+offset = Vector2(-620, -60)
+
+[resource]
+script = ExtResource("1_theme")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.071, 0.227, 0.149, 1),
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.84,
+&"shooting_star_chance": 0.0,
+&"star_density": 0.0,
+&"time_scale": 0.0,
+&"zenith_color": Color(0.008, 0.024, 0.016, 1)
+})
+depth_scene = ExtResource("depth_res")
+flat_layers = Array[ExtResource("layer_script")]([SubResource("flat_0"), SubResource("flat_1")])
+foreground = ExtResource("foreground_res")
+kit = ExtResource("kit_res")
+sound = ExtResource("sound_res")

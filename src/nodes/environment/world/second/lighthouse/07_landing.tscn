@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_landing.svg" id="07_landing"]
+
+[node name="Landing" type="Node2D"]
+z_index = -2
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-40, -56)
+texture = ExtResource("07_landing")
+centered = false

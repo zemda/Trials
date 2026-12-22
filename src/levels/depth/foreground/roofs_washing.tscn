@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/front/washing.svg" id="washing"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="SpriteSwingsPose"]
+length = 4.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2875, 0.575, 0.8625, 1.15, 1.4375, 1.725, 2.0125, 2.3, 2.5875, 2.875, 3.1625, 3.45, 3.7375, 4.025, 4.3125, 4.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.01, 0.0185, 0.0242, 0.0262, 0.0242, 0.0185, 0.01, 0, -0.01, -0.0185, -0.0242, -0.0262, -0.0242, -0.0185, -0.01, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="SpriteSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("SpriteSwingsPose")
+}
+
+[node name="RoofsWashing" type="Node2D"]
+script = ExtResource("foreground_fade")
+area = Rect2(-340.6, -76, 681.2, 182)
+parts = Array[Rect2]([Rect2(-340.6, -72, 29.2, 17), Rect2(-318.6, -59, 29.2, 17), Rect2(-296.6, -45, 29.2, 16), Rect2(-274.6, -33, 29.2, 15), Rect2(-252.6, -21, 29.2, 59), Rect2(-230.6, -11, 29.2, 62), Rect2(-208.6, -1, 29.2, 62), Rect2(-186.6, 7, 29.2, 64), Rect2(-164.6, 15, 29.2, 66), Rect2(-142.6, 18, 29.2, 71), Rect2(-120.6, 27, 29.2, 64), Rect2(-98.6, 28, 29.2, 64), Rect2(-76.6, 32, 29.2, 68), Rect2(-54.6, 38, 29.2, 63), Rect2(-32.6, 36, 29.2, 66), Rect2(11.4, 36, 29.2, 70), Rect2(33.4, 33, 29.2, 72), Rect2(55.4, 33, 29.2, 67), Rect2(77.4, 28, 29.2, 71), Rect2(99.4, 24, 29.2, 74), Rect2(121.4, 16, 29.2, 79), Rect2(143.4, 10, 29.2, 79), Rect2(165.4, 0, 29.2, 81), Rect2(187.4, -7, 29.2, 80), Rect2(209.4, -19, 29.2, 80), Rect2(231.4, -28, 29.2, 79), Rect2(253.4, -41, 29.2, 16), Rect2(275.4, -54, 29.2, 17), Rect2(297.4, -68, 29.2, 18), Rect2(319.4, -76, 21.2, 12)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("washing")
+centered = false
+offset = Vector2(-337, -76)
+
+[node name="SpriteSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SpriteSwingsPoseLibrary")
+}
+before = 0.7
+
+[node name="SpriteSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-376, -376)
+rect = Rect2(0, 0, 752, 752)
+enable_node_path = NodePath("../SpriteSwings")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="wave"]
+
+[node name="Sea" instance=ExtResource("wave")]
+z_index = -1
+size = Vector2i(60, 40)
+travel = Vector2(0, -70)
+lurks = false

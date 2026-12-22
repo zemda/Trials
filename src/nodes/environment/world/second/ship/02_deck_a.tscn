@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_deck_a.svg" id="02_deck_a"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+
+[sub_resource type="ShaderMaterial" id="CrumbsPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.42, 0.271, 0.149, 1)
+
+[node name="Deck" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(7, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsPaint")
+count = 14
+quad = Rect2(0, 0, 1, 1)
+salt = 37
+area = Rect2(-49, 5, 98, 4)
+
+[node name="CaughtPaint" type="Node" parent="Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-68, -10)
+texture = ExtResource("02_deck_a")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")

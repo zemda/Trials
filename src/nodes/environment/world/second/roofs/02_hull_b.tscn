@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/planes/depth_piece.gd" id="depth_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_hull_shade.svg" id="02_hull_shade"]
+[ext_resource type="Script" path="res://nodes/environment/world/planes/plane_art.gd" id="plane_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_hull_b.svg" id="02_hull_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_line.svg" id="01_line"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/02_rush.ogg" id="02_rush"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/plane_sound.gd" id="plane_sound"]
+
+[node name="Hull" type="StaticBody2D"]
+script = ExtResource("depth_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(6, 1)
+travel = Vector2(0, 0)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(-63, -8)
+texture = ExtResource("02_hull_shade")
+centered = false
+
+[node name="Art" type="Node2D" parent="." node_paths=PackedStringArray("edge", "shadow")]
+script = ExtResource("plane_art")
+edge = NodePath("Edge")
+shadow = NodePath("../Shadow")
+
+[node name="Body" type="Sprite2D" parent="Art"]
+position = Vector2(-60, -8)
+texture = ExtResource("02_hull_b")
+centered = false
+
+[node name="Edge" type="Sprite2D" parent="Art"]
+position = Vector2(-48, -8)
+texture = ExtResource("01_line")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("plane_sound")
+stream = ExtResource("02_rush")
+volume_db = -6.0
+max_distance = 1500
+attenuation = 1.6
+bus = &"SFX"
+before = 1.05

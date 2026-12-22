@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_joists.svg" id="01_joists"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_irons.svg" id="01_irons"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_hanger.svg" id="01_hanger"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/01_host.ogg" id="01_host"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="ManCaughtPose"]
+length = 2.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ManCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("ManCaughtPose")
+}
+
+[node name="Host" type="Node2D"]
+z_index = -2
+
+[node name="Joists" type="Sprite2D" parent="."]
+position = Vector2(-10, -112)
+texture = ExtResource("01_joists")
+centered = false
+
+[node name="Irons" type="Sprite2D" parent="."]
+position = Vector2(40, -2)
+texture = ExtResource("01_irons")
+centered = false
+
+[node name="Man" type="Sprite2D" parent="."]
+position = Vector2(27, 31)
+texture = ExtResource("01_hanger")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="ManCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ManCaughtPoseLibrary")
+}
+
+[node name="ManCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(3, 7)
+rect = Rect2(0, 0, 108, 140)
+enable_node_path = NodePath("../ManCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("01_host")
+volume_db = 7
+max_distance = 520
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(60, 70)

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/roofs_washing.tscn" id="roofs_washing"]
+[ext_resource type="Script" path="res://levels/depth/foreground/air_edge_layer.gd" id="air_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/roofs_pots.tscn" id="roofs_pots"]
+
+[node name="BreakerRoofsForeground" type="Node2D"]
+
+[node name="Washing" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(2974.7, -496, 9909.3, -583, 14613.3, -496)
+piece_scene = ExtResource("roofs_washing")
+count = 3
+period = 30000
+period_across = 30000
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3
+
+[node name="Pots" type="Node2D" parent="."]
+script = ExtResource("air_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+spots = PackedVector2Array(369.3, 248.7, 4805.3, -113.3, 8611, -108.3, 11737.7, -75, 15686.7, 1.7)
+piece_scene = ExtResource("roofs_pots")
+count = 5
+period = 30000
+period_across = 30000
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.94, 1.04)
+mirrors = false
+drift = 0
+seed_value = 3

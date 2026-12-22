@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/10_glow.svg" id="10_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/10_lamp.svg" id="10_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/10_dog.svg" id="10_dog"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/10_dog.ogg" id="10_dog_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="CanvasItemMaterial" id="Adds"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="CaughtPose"]
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flies:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.225, 0.45, 0.675, 0.9, 1.125, 1.35, 1.575, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0254, 0.0097, -0.0116, -0.0262, -0.0254, -0.0097, 0.0116, 0.0262, 0.0254]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flies/Dog:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 19.49]
+}
+
+[sub_resource type="AnimationLibrary" id="CaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("CaughtPose")
+}
+
+[sub_resource type="ShaderMaterial" id="CrumbsPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.416, 0.447, 0.392, 1)
+
+[node name="Lamp" instance=ExtResource("ring")]
+
+[node name="Art" parent="."]
+visible = false
+
+[node name="Flies" type="Node2D" parent="."]
+position = Vector2(-1, -5)
+
+[node name="Glow" type="Sprite2D" parent="Flies"]
+position = Vector2(-14.28, -47.37)
+texture = ExtResource("10_glow")
+centered = false
+material = SubResource("Adds")
+
+[node name="Art" type="Sprite2D" parent="Flies"]
+position = Vector2(-13, -17)
+texture = ExtResource("10_lamp")
+centered = false
+
+[node name="Dog" type="Sprite2D" parent="Flies"]
+position = Vector2(194.54, 3.89)
+texture = ExtResource("10_dog")
+centered = false
+hframes = 5
+vframes = 4
+
+[node name="Caught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("CaughtPoseLibrary")
+}
+
+[node name="CaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-318, -322)
+rect = Rect2(0, 0, 633, 633)
+enable_node_path = NodePath("../Caught")
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsPaint")
+count = 12
+quad = Rect2(0, 0, 1, 1)
+salt = 62
+area = Rect2(150, 0, 60, 40)
+
+[node name="CaughtPaint" type="Node" parent="Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("10_dog_")
+volume_db = 2.0
+max_distance = 700
+attenuation = 1.6
+bus = &"SFX"

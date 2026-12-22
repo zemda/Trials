@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/plank.tscn" id="plank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_gulls.svg" id="06_gulls"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_pose"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/06_gulls.ogg" id="06_gulls_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[sub_resource type="Animation" id="BeatsPose"]
+length = 1.54
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bird:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.54),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="BeatsPoseLibrary"]
+_data = {
+&"caught": SubResource("BeatsPose")
+}
+
+[node name="Gull" instance=ExtResource("plank")]
+
+[node name="Art" parent="."]
+visible = false
+
+[node name="Bird" type="Sprite2D" parent="."]
+position = Vector2(-72, -88)
+texture = ExtResource("06_gulls")
+centered = false
+hframes = 4
+vframes = 4
+flip_h = true
+
+[node name="Beats" type="AnimationPlayer" parent="."]
+script = ExtResource("room_pose")
+libraries = {
+&"": SubResource("BeatsPoseLibrary")
+}
+before = 0.77
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("06_gulls_")
+volume_db = 4.0
+max_distance = 700
+attenuation = 1.6
+bus = &"SFX"

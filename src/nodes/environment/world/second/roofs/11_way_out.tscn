@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/way_out.tscn" id="way_out"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_way_out_shut.svg" id="11_way_out_shut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_way_out_loose.svg" id="11_way_out_loose"]
+
+[sub_resource type="Gradient" id="Fade112"]
+colors = PackedColorArray(0.95, 0.8, 0.45, 0.62, 0.95, 0.8, 0.45, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo112"]
+gradient = SubResource("Fade112")
+width = 112
+height = 112
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="WayOut" instance=ExtResource("way_out")]
+
+[node name="Shut" parent="."]
+texture = ExtResource("11_way_out_shut")
+
+[node name="Loose" parent="."]
+texture = ExtResource("11_way_out_loose")
+
+[node name="Glow" parent="."]
+texture = SubResource("Halo112")
+z_index = -1

@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_chocks.svg" id="10_chocks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_boat_far.svg" id="10_boat_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_coxswain.svg" id="10_coxswain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_rower.svg" id="10_rower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_boat.svg" id="10_boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_oar.svg" id="10_oar"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="cat_seat"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/10_rowers.ogg" id="10_rowers"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="RowsPose"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Coxswain:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 11.49]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rower:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Oar:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.1706, 1.2025, 1.4471, 1.8737, 2.1955, 2.3129, 2.295, 2.1848, 1.9976, 1.7517, 1.4926, 1.2824, 1.1706]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Oar:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.706, 1), Vector2(0.606, 1), Vector2(0.507, 1), Vector2(0.503, 1), Vector2(0.62, 1), Vector2(0.767, 1), Vector2(0.868, 1), Vector2(0.899, 1), Vector2(0.876, 1), Vector2(0.834, 1), Vector2(0.8, 1), Vector2(0.767, 1), Vector2(0.706, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rower2:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Oar2:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.1706, 1.2025, 1.4471, 1.8737, 2.1955, 2.3129, 2.295, 2.1848, 1.9976, 1.7517, 1.4926, 1.2824, 1.1706]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Oar2:scale")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.706, 1), Vector2(0.606, 1), Vector2(0.507, 1), Vector2(0.503, 1), Vector2(0.62, 1), Vector2(0.767, 1), Vector2(0.868, 1), Vector2(0.899, 1), Vector2(0.876, 1), Vector2(0.834, 1), Vector2(0.8, 1), Vector2(0.767, 1), Vector2(0.706, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rower3:frame")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Oar3:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.1706, 1.2025, 1.4471, 1.8737, 2.1955, 2.3129, 2.295, 2.1848, 1.9976, 1.7517, 1.4926, 1.2824, 1.1706]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Oar3:scale")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.706, 1), Vector2(0.606, 1), Vector2(0.507, 1), Vector2(0.503, 1), Vector2(0.62, 1), Vector2(0.767, 1), Vector2(0.868, 1), Vector2(0.899, 1), Vector2(0.876, 1), Vector2(0.834, 1), Vector2(0.8, 1), Vector2(0.767, 1), Vector2(0.706, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="RowsPoseLibrary"]
+_data = {
+&"caught": SubResource("RowsPose")
+}
+
+[sub_resource type="Animation" id="ThrownPose"]
+length = 12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boat:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.16, 0.3, 0.45, 0.6, 0.8, 1, 1.2, 1.3, 1.45, 1.66, 2, 2.6, 4, 7, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -52.2), Vector2(0, -52.2), Vector2(39.1, -87.8), Vector2(93.9, -132.7), Vector2(152.6, -174.3), Vector2(211.3, -209.2), Vector2(289.6, -245.2), Vector2(367.8, -269.1), Vector2(446.1, -281.1), Vector2(485.2, -282.6), Vector2(543.9, -281.3), Vector2(626.1, -279.4), Vector2(660.4, -276.7), Vector2(687, -272.4), Vector2(702.9, -264.5), Vector2(712.7, -254.6), Vector2(719.8, -248.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Boat:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.16, 0.3, 0.45, 0.6, 0.8, 1, 1.2, 1.3, 1.45, 1.66, 2, 2.6, 4, 7, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, -0.1417, -0.34, -0.325, -0.31, -0.2567, -0.17, -0.0833, -0.04, -0.0186, 0.0114, 0.06, 0.068, 0.0867, 0.1057, 0.12]
+}
+
+[sub_resource type="AnimationLibrary" id="ThrownPoseLibrary"]
+_data = {
+&"caught": SubResource("ThrownPose")
+}
+
+[node name="Longboat" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Chocks" type="Sprite2D" parent="Behind"]
+position = Vector2(-81.525, -34.784)
+texture = ExtResource("10_chocks")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Boat" type="Node2D" parent="Behind"]
+position = Vector2(0, -52.176)
+scale = Vector2(1.087, 1.087)
+
+[node name="Far" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(-106, -18)
+texture = ExtResource("10_boat_far")
+centered = false
+
+[node name="Coxswain" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(-99, -58)
+texture = ExtResource("10_coxswain")
+centered = false
+hframes = 4
+vframes = 3
+flip_h = true
+
+[node name="Rower" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(-46, -53)
+texture = ExtResource("10_rower")
+centered = false
+hframes = 4
+vframes = 4
+flip_h = true
+
+[node name="Rower2" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(-6, -53)
+texture = ExtResource("10_rower")
+centered = false
+hframes = 4
+vframes = 4
+flip_h = true
+
+[node name="Rower3" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(34, -53)
+texture = ExtResource("10_rower")
+centered = false
+hframes = 4
+vframes = 4
+flip_h = true
+
+[node name="Near" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(-106, -18)
+texture = ExtResource("10_boat")
+centered = false
+
+[node name="Oar" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(-30, -9)
+texture = ExtResource("10_oar")
+centered = false
+offset = Vector2(-36, -7)
+
+[node name="Oar2" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(10, -9)
+texture = ExtResource("10_oar")
+centered = false
+offset = Vector2(-36, -7)
+
+[node name="Oar3" type="Sprite2D" parent="Behind/Boat"]
+position = Vector2(50, -9)
+texture = ExtResource("10_oar")
+centered = false
+offset = Vector2(-36, -7)
+
+[node name="Rows" type="AnimationPlayer" parent="Behind/Boat"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RowsPoseLibrary")
+}
+
+[node name="RowsSeen" type="VisibleOnScreenEnabler2D" parent="Behind/Boat"]
+position = Vector2(-173, -113)
+rect = Rect2(0, 0, 327, 209)
+enable_node_path = NodePath("../Rows")
+
+[node name="CatSeat" parent="Behind/Boat" instance=ExtResource("cat_seat")]
+position = Vector2(84, -12)
+
+[node name="Thrown" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ThrownPoseLibrary")
+}
+begins_at = 7496
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Behind/Boat"]
+script = ExtResource("clock_sound")
+stream = ExtResource("10_rowers")
+volume_db = 2.0
+max_distance = 1100
+attenuation = 1.6
+bus = &"SFX"

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/sea_wall.gdshader" id="sea_wall"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="wave"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/03_roar.ogg" id="03_roar"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/wave_sound.gd" id="wave_sound"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("sea_wall")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.012, 0.035, 0.031, 1, 0.02, 0.063, 0.051, 1, 0.035, 0.102, 0.078, 1, 0.055, 0.157, 0.122, 1, 0.086, 0.235, 0.18, 1, 0.141, 0.337, 0.259, 1, 0.243, 0.478, 0.384, 1, 0.408, 0.659, 0.557, 1)
+shader_parameter/hangs_over = 150
+shader_parameter/high = 416
+shader_parameter/thin = 110
+shader_parameter/ends = 60
+
+[node name="Wave" instance=ExtResource("wave")]
+comes_in = 0.8
+
+[node name="Water" parent="."]
+material = SubResource("Glass")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("wave_sound")
+stream = ExtResource("03_roar")
+volume_db = 1.0
+max_distance = 2200
+attenuation = 1.6
+bus = &"SFX"

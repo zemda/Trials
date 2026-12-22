@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/load.tscn" id="load"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_door.svg" id="09_door"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/09_door.ogg" id="09_door_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]
+
+[node name="Door" instance=ExtResource("load")]
+
+[node name="Art" parent="."]
+texture = ExtResource("09_door")
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("piece_sound")
+stream = ExtResource("09_door_")
+volume_db = -3.0
+max_distance = 700
+attenuation = 1.6
+bus = &"SFX"
+before = 1

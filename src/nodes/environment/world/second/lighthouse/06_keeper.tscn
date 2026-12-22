@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_keeper.svg" id="06_keeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_struck.svg" id="06_struck"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
+
+[sub_resource type="Animation" id="HeldPose"]
+length = 4.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Man:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.8, 2.801, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -90), Vector2(0, -851.6), Vector2(0, -6000), Vector2(0, -6000)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flung:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.799, 2.8, 2.875, 2.95, 3.025, 3.1, 3.175, 3.25, 3.325, 3.4, 3.475, 3.55, 3.625, 3.7, 3.775, 3.85, 3.925, 4, 4.075, 4.15, 4.225, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -6000), Vector2(0, -6000), Vector2(-10, -817.6), Vector2(-35.2, -821.9), Vector2(-55, -821.4), Vector2(-70.6, -816.1), Vector2(-82.8, -805.9), Vector2(-92.5, -790.9), Vector2(-100, -771), Vector2(-106, -746.3), Vector2(-110.7, -716.8), Vector2(-114.4, -682.4), Vector2(-117.3, -643.2), Vector2(-119.6, -599.2), Vector2(-121.4, -550.3), Vector2(-122.8, -496.6), Vector2(-123.9, -438), Vector2(-124.8, -374.6), Vector2(-125.5, -306.4), Vector2(-126, -233.3), Vector2(-126.4, -155.4), Vector2(-126.8, -72.7), Vector2(-127, 14.9)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Man:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.0995, 1.1, 2.1995, 2.2, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, 23.49, -0.49, 23.49, -0.49, 23.49]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flung:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.8, 4, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.49, -0.49, 15.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="HeldPoseLibrary"]
+_data = {
+&"caught": SubResource("HeldPose")
+}
+
+[node name="Keeper" type="Node2D"]
+z_index = -1
+
+[node name="Man" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("06_keeper")
+centered = false
+offset = Vector2(-28, -18)
+hframes = 6
+vframes = 4
+
+[node name="Flung" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("06_struck")
+centered = false
+offset = Vector2(-52, -52)
+hframes = 4
+vframes = 4
+
+[node name="Held" type="AnimationPlayer" parent="."]
+script = ExtResource("room_caught")
+libraries = {
+&"": SubResource("HeldPoseLibrary")
+}

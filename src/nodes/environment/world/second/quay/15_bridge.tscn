@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/15_stub.svg" id="15_stub"]
+
+[node name="Bridge" type="Node2D"]
+
+[node name="Bank1" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Stub1" type="Sprite2D" parent="Bank1"]
+position = Vector2(21.74, -4.35)
+texture = ExtResource("15_stub")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Bank2" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Stub2" type="Sprite2D" parent="Bank2"]
+position = Vector2(508.72, -160.88)
+texture = ExtResource("15_stub")
+centered = false
+scale = Vector2(1.087, 1.087)
+flip_h = true

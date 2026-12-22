@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/window.tscn" id="window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_pane.svg" id="09_pane"]
+
+[node name="Pane" instance=ExtResource("window")]
+
+[node name="Art" parent="."]
+texture = ExtResource("09_pane")
+offset_left = -41
+offset_top = -26
+offset_right = 41
+offset_bottom = 29
+script = null

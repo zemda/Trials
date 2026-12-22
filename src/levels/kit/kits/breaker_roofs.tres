@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapKit" format=3]
+
+[ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/breaker_roofs/block_skin.tres" id="skin_res"]
+
+[resource]
+script = ExtResource("1_kit")
+folder = "res://assets/sprites/kits/breaker"
+plate_tint = Color(0.056, 0.075, 0.065, 1)
+art_shade = Color(0.42, 0.47, 0.43, 1)
+exit_color = Color(0.953, 0.937, 0.69, 1)
+teleport_color = Color(0.627, 0.549, 0.902, 1)
+checkpoint_idle = Color(0.429, 0.422, 0.31, 1)
+checkpoint_lit = Color(0.953, 0.937, 0.69, 1)
+block_skin = ExtResource("skin_res")

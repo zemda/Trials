@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/load.tscn" id="load"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/12_gate.svg" id="12_gate"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/12_gate.ogg" id="12_gate_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]
+
+[node name="Gate" instance=ExtResource("load")]
+
+[node name="Art" parent="."]
+visible = false
+
+[node name="Grate" type="Sprite2D" parent="."]
+position = Vector2(-28, -126)
+texture = ExtResource("12_gate")
+centered = false
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("piece_sound")
+stream = ExtResource("12_gate_")
+volume_db = -2.0
+max_distance = 1200
+attenuation = 1.6
+bus = &"SFX"
+before = 0.9
+loops = false

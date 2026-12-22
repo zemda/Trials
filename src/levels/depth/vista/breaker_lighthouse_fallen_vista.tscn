@@ -1,0 +1,474 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_rain.gdshader" id="caught_rain"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/lamp_room.svg" id="lamp_room"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_4.svg" id="middle_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/middle_3.svg" id="middle_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_5.svg" id="near_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/shaft/near_4.svg" id="near_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/fallen/end_middle.svg" id="end_middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/fallen/end_near.svg" id="end_near"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/rope.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/open/flight.svg" id="flight"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/jump_light.gd" id="jump_light"]
+
+[sub_resource type="ShaderMaterial" id="RainFarPaint"]
+shader = ExtResource("caught_rain")
+shader_parameter/clock = 0
+shader_parameter/fall = Vector2(60, 330)
+shader_parameter/tone = Color(0.173, 0.353, 0.259, 1)
+
+[sub_resource type="ShaderMaterial" id="CrumbsFarLampRoomPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.235, 0.416, 0.322, 1)
+shader_parameter/lasts = 1.1
+shader_parameter/gravity = 240
+
+[sub_resource type="Animation" id="LampRoomFliesPose"]
+length = 20
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LampRoom:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 5, 7, 10, 15, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1190, -1560), Vector2(1193, -1592), Vector2(1199, -1645), Vector2(1208, -1750), Vector2(1165, -1905), Vector2(1070, -2215), Vector2(960, -2790), Vector2(860, -3400)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LampRoom/Piece:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 5, 7, 10, 15, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.075, 0.15, 0.25, 0.35, 0.5, 0.75, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="LampRoomFliesPoseLibrary"]
+_data = {
+&"caught": SubResource("LampRoomFliesPose")
+}
+
+[sub_resource type="ShaderMaterial" id="Leak3MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 151.0351
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak4MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 200.3176
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak5MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 148.568
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="Leak7MiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 201.4731
+shader_parameter/speed = 90
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="Animation" id="RopeSwingsPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rope:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0601, 0.1111, 0.1451, 0.1571, 0.1451, 0.1111, 0.0601, 0, -0.0601, -0.1111, -0.1451, -0.1571, -0.1451, -0.1111, -0.0601, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="RopeSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("RopeSwingsPose")
+}
+
+[sub_resource type="ShaderMaterial" id="PoursMiddlePaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = 152.6204
+shader_parameter/speed = 110
+shader_parameter/pale = Color(0.353, 0.612, 0.478, 1)
+shader_parameter/deep = Color(0.11, 0.271, 0.196, 1)
+
+[sub_resource type="ShaderMaterial" id="RainMiddlePaint"]
+shader = ExtResource("caught_rain")
+shader_parameter/clock = 0
+shader_parameter/fall = Vector2(82, 450)
+shader_parameter/tone = Color(0.247, 0.447, 0.341, 1)
+
+[sub_resource type="ShaderMaterial" id="CrumblesNearPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.302, 0.478, 0.361, 1)
+shader_parameter/lasts = 0.9
+
+[sub_resource type="ShaderMaterial" id="CrumbsMiddleWallPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.235, 0.416, 0.322, 1)
+shader_parameter/lasts = 1.1
+shader_parameter/gravity = 240
+
+[sub_resource type="Animation" id="WallFliesPose"]
+length = 80
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wall:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.5, 5.5, 8, 11, 15, 20, 27, 36, 50, 80),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2476, -2600), Vector2(2469.24, -2615.44), Vector2(2462.95, -2629.82), Vector2(2454.32, -2649.55), Vector2(2444.16, -2672.77), Vector2(2433.34, -2697.5), Vector2(2422.67, -2721.9), Vector2(2411.57, -2747.28), Vector2(2401.49, -2770.32), Vector2(2392.24, -2791.44), Vector2(2385.49, -2806.88), Vector2(2380.76, -2817.7), Vector2(2378.32, -2823.26)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wall/Piece:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.5, 5.5, 8, 11, 15, 20, 27, 36, 50, 80),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.035, 0.07, 0.1225, 0.1925, 0.28, 0.385, 0.525, 0.7, 0.945, 1.26, 1.75, 2.8]
+}
+
+[sub_resource type="AnimationLibrary" id="WallFliesPoseLibrary"]
+_data = {
+&"caught": SubResource("WallFliesPose")
+}
+
+[sub_resource type="ShaderMaterial" id="CrumbsMiddleFlightPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.235, 0.416, 0.322, 1)
+shader_parameter/lasts = 1.1
+shader_parameter/gravity = 240
+
+[sub_resource type="Animation" id="FlightFliesPose"]
+length = 80
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flight:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.5, 5.5, 8, 11, 15, 20, 27, 36, 50, 80),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1904, -2960), Vector2(1909.79, -2979.3), Vector2(1915.18, -2997.27), Vector2(1922.58, -3021.94), Vector2(1931.29, -3050.96), Vector2(1940.56, -3081.88), Vector2(1949.71, -3112.38), Vector2(1959.23, -3144.09), Vector2(1967.87, -3172.9), Vector2(1975.79, -3199.3), Vector2(1981.58, -3218.6), Vector2(1985.64, -3232.13), Vector2(1987.72, -3239.08)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flight/Piece:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.5, 5.5, 8, 11, 15, 20, 27, 36, 50, 80),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.03, -0.06, -0.105, -0.165, -0.24, -0.33, -0.45, -0.6, -0.81, -1.08, -1.5, -2.4]
+}
+
+[sub_resource type="AnimationLibrary" id="FlightFliesPoseLibrary"]
+_data = {
+&"caught": SubResource("FlightFliesPose")
+}
+
+[node name="Vista" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(512, -6000, 4400, 3290)
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.43
+far_scale = 0.43
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.82
+far_scale = 0.82
+
+[node name="Rain" type="MultiMeshInstance2D" parent="Far"]
+script = ExtResource("caught_swarm")
+material = SubResource("RainFarPaint")
+count = 150
+quad = Rect2(0, 0, 1, 4)
+salt = 3
+
+[node name="CaughtPaint" type="Node" parent="Far/Rain"]
+script = ExtResource("caught_paint")
+
+[node name="LampRoom" type="Node2D" parent="Far"]
+position = Vector2(1190, -1560)
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="Far/LampRoom"]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsFarLampRoomPaint")
+count = 22
+quad = Rect2(0, 0, 1, 1)
+salt = 71
+area = Rect2(-36, 15.6, 72, 26)
+
+[node name="CaughtPaint" type="Node" parent="Far/LampRoom/Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Piece" type="Sprite2D" parent="Far/LampRoom"]
+position = Vector2(0, 0)
+texture = ExtResource("lamp_room")
+centered = true
+rotation = 0
+
+[node name="LampRoomFlies" type="AnimationPlayer" parent="Far"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("LampRoomFliesPoseLibrary")
+}
+begins_at = 2150
+
+[node name="Lying4" type="Sprite2D" parent="Middle"]
+position = Vector2(672, -2124)
+texture = ExtResource("middle_4")
+centered = false
+rotation = 1.5708
+
+[node name="Lying3" type="Sprite2D" parent="Middle"]
+position = Vector2(1152, -2124)
+texture = ExtResource("middle_3")
+centered = false
+rotation = 1.5708
+
+[node name="Lying5" type="Sprite2D" parent="Near"]
+position = Vector2(832, -2748)
+texture = ExtResource("near_5")
+centered = false
+rotation = 1.5708
+
+[node name="Lying4" type="Sprite2D" parent="Near"]
+position = Vector2(1312, -2748)
+texture = ExtResource("near_4")
+centered = false
+rotation = 1.5708
+
+[node name="End" type="Sprite2D" parent="Middle"]
+position = Vector2(1392, -2124)
+texture = ExtResource("end_middle")
+centered = false
+rotation = 1.5708
+
+[node name="End" type="Sprite2D" parent="Near"]
+position = Vector2(1772, -2748)
+texture = ExtResource("end_near")
+centered = false
+rotation = 1.5708
+
+[node name="Leak3" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak3MiddlePaint")
+count = 54
+quad = Rect2(0, 0, 1, 4)
+salt = 82
+area = Rect2(0, 0, 44, 2)
+position = Vector2(438, -1943)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak3"]
+script = ExtResource("caught_paint")
+
+[node name="Leak4" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak4MiddlePaint")
+count = 54
+quad = Rect2(0, 0, 1, 4)
+salt = 83
+area = Rect2(0, 0, 44, 2)
+position = Vector2(611, -1992)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak4"]
+script = ExtResource("caught_paint")
+
+[node name="Leak5" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak5MiddlePaint")
+count = 54
+quad = Rect2(0, 0, 1, 4)
+salt = 84
+area = Rect2(0, 0, 44, 2)
+position = Vector2(798, -1941)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak5"]
+script = ExtResource("caught_paint")
+
+[node name="Leak7" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("Leak7MiddlePaint")
+count = 54
+quad = Rect2(0, 0, 1, 4)
+salt = 86
+area = Rect2(0, 0, 44, 2)
+position = Vector2(1031, -1993)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Leak7"]
+script = ExtResource("caught_paint")
+
+[node name="Rope" type="Sprite2D" parent="Middle"]
+position = Vector2(743, -1980)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RopeSwings" type="AnimationPlayer" parent="Middle"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RopeSwingsPoseLibrary")
+}
+
+[node name="RopeSwingsSeen" type="VisibleOnScreenEnabler2D" parent="Middle"]
+position = Vector2(603, -2120)
+rect = Rect2(0, 0, 281, 281)
+enable_node_path = NodePath("../RopeSwings")
+
+[node name="Pours" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("PoursMiddlePaint")
+count = 150
+quad = Rect2(0, 0, 1, 5)
+salt = 90
+area = Rect2(0, 0, 104, 2)
+position = Vector2(1066, -1945)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Pours"]
+script = ExtResource("caught_paint")
+
+[node name="Rain" type="MultiMeshInstance2D" parent="Middle"]
+script = ExtResource("caught_swarm")
+material = SubResource("RainMiddlePaint")
+count = 130
+quad = Rect2(0, 0, 1, 5)
+salt = 4
+
+[node name="CaughtPaint" type="Node" parent="Middle/Rain"]
+script = ExtResource("caught_paint")
+
+[node name="Crumbles" type="MultiMeshInstance2D" parent="Near"]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumblesNearPaint")
+count = 60
+quad = Rect2(0, 0, 1, 1)
+salt = 91
+area = Rect2(900, -2670, 800, 6)
+
+[node name="CaughtPaint" type="Node" parent="Near/Crumbles"]
+script = ExtResource("caught_paint")
+
+[node name="Wall" type="Node2D" parent="Middle"]
+position = Vector2(2476, -2600)
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="Middle/Wall"]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsMiddleWallPaint")
+count = 30
+quad = Rect2(0, 0, 1, 1)
+salt = 72
+area = Rect2(-72, 26.4, 144, 44)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Wall/Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Piece" type="Sprite2D" parent="Middle/Wall"]
+position = Vector2(0, 0)
+texture = ExtResource("wall")
+centered = true
+rotation = 0
+
+[node name="WallFlies" type="AnimationPlayer" parent="Middle"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("WallFliesPoseLibrary")
+}
+begins_at = 3480
+
+[node name="Flight" type="Node2D" parent="Middle"]
+position = Vector2(1904, -2960)
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="Middle/Flight"]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsMiddleFlightPaint")
+count = 30
+quad = Rect2(0, 0, 1, 1)
+salt = 73
+area = Rect2(-78, 27.6, 156, 46)
+
+[node name="CaughtPaint" type="Node" parent="Middle/Flight/Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Piece" type="Sprite2D" parent="Middle/Flight"]
+position = Vector2(0, 0)
+texture = ExtResource("flight")
+centered = true
+rotation = 0
+
+[node name="FlightFlies" type="AnimationPlayer" parent="Middle"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("FlightFliesPoseLibrary")
+}
+begins_at = 3480
+
+[node name="JumpLight" type="CanvasModulate" parent="Far"]
+script = ExtResource("jump_light")
+on_foot = Color(0.4, 0.42, 0.432, 1)
+
+[node name="JumpLight" type="CanvasModulate" parent="Middle"]
+script = ExtResource("jump_light")
+on_foot = Color(0.4, 0.42, 0.432, 1)
+
+[node name="JumpLight" type="CanvasModulate" parent="Near"]
+script = ExtResource("jump_light")
+on_foot = Color(0.4, 0.42, 0.432, 1)

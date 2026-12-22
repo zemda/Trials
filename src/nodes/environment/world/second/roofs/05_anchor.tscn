@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/05_anchor.svg" id="05_anchor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/05_hooked.svg" id="05_hooked"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/05_chain.ogg" id="05_chain"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="HookedCaughtPose"]
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hooked:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="HookedCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("HookedCaughtPose")
+}
+
+[node name="Ring" instance=ExtResource("ring")]
+
+[node name="Anchor" type="Sprite2D" parent="."]
+position = Vector2(7, -80)
+texture = ExtResource("05_anchor")
+centered = false
+z_index = -1
+
+[node name="Hooked" type="Sprite2D" parent="."]
+position = Vector2(133, -10)
+texture = ExtResource("05_hooked")
+centered = false
+hframes = 6
+vframes = 4
+
+[node name="HookedCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("HookedCaughtPoseLibrary")
+}
+
+[node name="HookedCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(109, -34)
+rect = Rect2(0, 0, 118, 126)
+enable_node_path = NodePath("../HookedCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("05_chain")
+volume_db = 5.0
+max_distance = 800
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(90, -30)

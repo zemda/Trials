@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/house_glass.svg" id="art"]
+
+[sub_resource type="RectangleShape2D" id="pane"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="shards"]
+size = Vector2(44, 22)
+
+[node name="HouseGlass" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Pane" type="CollisionShape2D" parent="."]
+shape = SubResource("pane")
+
+[node name="Shards" type="Area2D" parent="." groups=["hazards"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Shards"]
+shape = SubResource("shards")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("art")

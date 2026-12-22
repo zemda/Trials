@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_trap.svg" id="07_trap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_keeper.svg" id="07_keeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_boy.svg" id="07_boy"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="Animation" id="SwaysPose"]
+length = 2.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Keeper/Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 11.49]
+}
+
+[sub_resource type="AnimationLibrary" id="SwaysPoseLibrary"]
+_data = {
+&"caught": SubResource("SwaysPose")
+}
+
+[sub_resource type="Animation" id="ReachesPose"]
+length = 2.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boy/Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 11.49]
+}
+
+[sub_resource type="AnimationLibrary" id="ReachesPoseLibrary"]
+_data = {
+&"caught": SubResource("ReachesPose")
+}
+
+[node name="Shop" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.87
+
+[node name="Trap" type="Sprite2D" parent="Behind"]
+position = Vector2(563.206, -52.8724)
+texture = ExtResource("07_trap")
+centered = false
+scale = Vector2(1.1494, 1.1494)
+
+[node name="Keeper" type="Node2D" parent="Behind"]
+position = Vector2(245.9716, -5.747)
+scale = Vector2(1.1494, 1.1494)
+
+[node name="Art" type="Sprite2D" parent="Behind/Keeper"]
+position = Vector2(-42, -126)
+texture = ExtResource("07_keeper")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="Boy" type="Node2D" parent="Behind"]
+position = Vector2(434.4732, -6.8964)
+scale = Vector2(1.1494, 1.1494)
+
+[node name="Art" type="Sprite2D" parent="Behind/Boy"]
+position = Vector2(-50, -54)
+texture = ExtResource("07_boy")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="Sways" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("SwaysPoseLibrary")
+}
+before = 0.5
+
+[node name="SwaysSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(180, -156)
+rect = Rect2(0, 0, 136, 180)
+enable_node_path = NodePath("../Sways")
+
+[node name="Reaches" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("ReachesPoseLibrary")
+}
+before = 1.3
+
+[node name="ReachesSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(360, -85)
+rect = Rect2(0, 0, 160, 104)
+enable_node_path = NodePath("../Reaches")

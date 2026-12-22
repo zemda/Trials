@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/05_jet.gdshader" id="05_jet"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = ExtResource("05_jet")
+shader_parameter/clock = 0
+shader_parameter/slug = 96
+shader_parameter/walls = Vector2(-192, 480)
+shader_parameter/tones = PackedColorArray(0.024, 0.09, 0.059, 1, 0.043, 0.173, 0.125, 1, 0.082, 0.29, 0.22, 1, 0.137, 0.439, 0.329, 1, 0.22, 0.6, 0.463, 1, 0.373, 0.733, 0.596, 1, 0.608, 0.863, 0.753, 1, 0.886, 0.973, 0.925, 1)
+
+[node name="Jet" type="Area2D" groups=["hazards"]]
+script = ExtResource("wreck_piece")
+collision_layer = 4
+collision_mask = 0
+z_index = -1
+size = Vector2i(6, 2)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+inset = 8
+
+[node name="Flow" type="Node2D" parent="."]
+
+[node name="Water" type="ColorRect" parent="Flow"]
+material = SubResource("Water")
+offset_left = -276
+offset_top = -16
+offset_right = 48
+offset_bottom = 16
+mouse_filter = 2
+
+[node name="CaughtPaint" type="Node" parent="Flow/Water"]
+script = ExtResource("caught_paint")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+shape = 2

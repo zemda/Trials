@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_slab_b.svg" id="01_slab_b"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/01_slab.ogg" id="01_slab"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]
+
+[sub_resource type="ShaderMaterial" id="CrumbsPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.298, 0.384, 0.341, 1)
+
+[node name="Slab" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(3, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsPaint")
+count = 5
+quad = Rect2(0, 0, 1, 1)
+salt = 35
+area = Rect2(-18, 8, 36, 10)
+
+[node name="CaughtPaint" type="Node" parent="Crumbs"]
+script = ExtResource("caught_paint")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-32, -12)
+texture = ExtResource("01_slab_b")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("piece_sound")
+stream = ExtResource("01_slab")
+volume_db = -1.0
+max_distance = 620
+attenuation = 1.6
+bus = &"SFX"
+before = 1.25
+loops = false

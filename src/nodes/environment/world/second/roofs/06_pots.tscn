@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/shard.tscn" id="shard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_pots.svg" id="06_pots"]
+
+[node name="Pots" instance=ExtResource("shard")]
+
+[node name="Art" parent="."]
+texture = ExtResource("06_pots")
+offset_left = -31
+offset_top = -24
+offset_right = 35
+offset_bottom = 18
+script = null

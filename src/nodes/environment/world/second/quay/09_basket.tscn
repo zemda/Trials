@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/09_basket.svg" id="09_basket"]
+
+[node name="Basket" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Art" type="Sprite2D" parent="Behind"]
+position = Vector2(-28.3, -41.3)
+texture = ExtResource("09_basket")
+centered = false
+scale = Vector2(1.087, 1.087)

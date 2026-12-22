@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="art"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="mark"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/load.svg" id="body"]
+
+[node name="Load" type="StaticBody2D"]
+collision_mask = 0
+z_index = -1
+script = ExtResource("piece")
+size = Vector2i(3, 3)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("shape")
+
+[node name="Art" type="NinePatchRect" parent="."]
+texture = ExtResource("body")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Crush" parent="." instance=ExtResource("hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="Crush"]
+script = ExtResource("shape")
+inset = 5
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")

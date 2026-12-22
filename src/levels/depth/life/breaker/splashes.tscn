@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_splash.gdshader" id="caught_splash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/splash.svg" id="splash"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Paint"]
+shader = ExtResource("caught_splash")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.725, 0.816, 0.729, 1)
+
+[node name="Splashes" type="MultiMeshInstance2D"]
+script = ExtResource("caught_swarm")
+material = SubResource("Paint")
+texture = ExtResource("splash")
+quad = Rect2(-4, -5, 9, 6)
+
+[node name="CaughtPaint" type="Node" parent="."]
+script = ExtResource("caught_paint")

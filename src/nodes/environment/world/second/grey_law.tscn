@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/air_law.tscn" id="law"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/storm.gd" id="storm"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/storm.ogg" id="roar"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/stillness.ogg" id="hum"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/shut.wav" id="shut"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/back.wav" id="back_sound"]
+
+[node name="AirLaw" instance=ExtResource("law")]
+
+[node name="Storm" type="Node2D" parent="."]
+script = ExtResource("storm")
+
+[node name="Roar" type="AudioStreamPlayer" parent="Storm"]
+stream = ExtResource("roar")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Hum" type="AudioStreamPlayer" parent="Storm"]
+stream = ExtResource("hum")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="Shut" type="AudioStreamPlayer" parent="Storm"]
+stream = ExtResource("shut")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="Back" type="AudioStreamPlayer" parent="Storm"]
+stream = ExtResource("back_sound")
+volume_db = -5.0
+bus = &"SFX"

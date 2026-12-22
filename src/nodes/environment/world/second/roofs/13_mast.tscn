@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/bursting_load.tscn" id="bursting_load"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/13_mast.svg" id="13_mast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_splint.svg" id="09_splint"]
+
+[node name="Mast" instance=ExtResource("bursting_load")]
+z_index = 0
+size = Vector2i(2, 3)
+
+[node name="Art" parent="."]
+texture = ExtResource("13_mast")
+region_rect = Rect2(0, 48, 32, 48)
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
+
+[node name="Crush" parent="."]
+collision_layer = 0
+
+[node name="Splinters" parent="."]
+texture = ExtResource("09_splint")
+drift = Vector2(190, -40)

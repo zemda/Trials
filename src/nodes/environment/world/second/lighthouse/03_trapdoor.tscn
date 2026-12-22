@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/03_trapdoor.svg" id="03_trapdoor"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(64, 16)
+
+[node name="Trapdoor" type="StaticBody2D"]
+z_index = -1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Box")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-38, -12)
+texture = ExtResource("03_trapdoor")
+centered = false

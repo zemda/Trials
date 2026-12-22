@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/shard.tscn" id="shard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/07_arm.svg" id="07_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/07_bell.svg" id="07_bell"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_pose"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/07_bell.ogg" id="07_bell_"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[sub_resource type="Animation" id="SwingsPose"]
+length = 3.1111
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arm:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1944, 0.3889, 0.5833, 0.7778, 0.9722, 1.1667, 1.3611, 1.5556, 1.75, 1.9444, 2.1389, 2.3333, 2.5278, 2.7222, 2.9167, 3.1111),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.3614, 0.2616, 0.1562, 0.0472, -0.0629, -0.1715, -0.2762, -0.3751, -0.4668, -0.3751, -0.2762, -0.1715, -0.0629, 0.0472, 0.1562, 0.2616, 0.3614]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1944, 0.3889, 0.5833, 0.7778, 0.9722, 1.1667, 1.3611, 1.5556, 1.75, 1.9444, 2.1389, 2.3333, 2.5278, 2.7222, 2.9167, 3.1111),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.2378, 0.2093, 0.1763, 0.0914, 0.0045, -0.0825, -0.1676, -0.2492, -0.3258, -0.3001, -0.2686, -0.1881, -0.1036, -0.0169, 0.0702, 0.1557, 0.2378]
+}
+
+[sub_resource type="AnimationLibrary" id="SwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("SwingsPose")
+}
+
+[node name="Bell" instance=ExtResource("shard")]
+
+[node name="Art" parent="."]
+visible = false
+
+[node name="Arm" type="Node2D" parent="."]
+position = Vector2(0, -33)
+
+[node name="Rod" type="Sprite2D" parent="Arm"]
+position = Vector2(-5, -140)
+texture = ExtResource("07_arm")
+centered = false
+
+[node name="Body" type="Node2D" parent="."]
+position = Vector2(0, -33)
+
+[node name="Bronze" type="Sprite2D" parent="Body"]
+position = Vector2(-44, -8)
+texture = ExtResource("07_bell")
+centered = false
+
+[node name="Swings" type="AnimationPlayer" parent="."]
+script = ExtResource("room_pose")
+libraries = {
+&"": SubResource("SwingsPoseLibrary")
+}
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("07_bell_")
+volume_db = 5.0
+max_distance = 900
+attenuation = 1.6
+bus = &"SFX"

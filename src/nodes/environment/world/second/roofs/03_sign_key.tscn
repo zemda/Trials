@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/03_sign_key.svg" id="03_sign_key"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(32, 320)
+
+[node name="Key" type="StaticBody2D"]
+z_index = -1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -160)
+shape = SubResource("Box")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-16, -168)
+texture = ExtResource("03_sign_key")
+centered = false

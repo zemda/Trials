@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Shader" path="res://assets/shaders/second/roofs/bore.gdshader" id="bore"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/13_barn.svg" id="13_barn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/13_farmer.svg" id="13_farmer"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/13_rush.ogg" id="13_rush"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="Behind"]
+shader = ExtResource("bore")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.188, 0.424, 0.306, 1, 0.45, 0.61, 0.5, 1)
+shader_parameter/deep = 30
+
+[sub_resource type="Gradient" id="Fade160"]
+colors = PackedColorArray(0.95, 0.8, 0.45, 0.4, 0.95, 0.8, 0.45, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo160"]
+gradient = SubResource("Fade160")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Front"]
+shader = ExtResource("bore")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.188, 0.424, 0.306, 1, 0.45, 0.61, 0.5, 1)
+shader_parameter/level = 50
+shader_parameter/late = 7.3
+
+[sub_resource type="Animation" id="FarmerCaughtPose"]
+length = 0.96
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Farmer:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 11.49]
+}
+
+[sub_resource type="AnimationLibrary" id="FarmerCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("FarmerCaughtPose")
+}
+
+[node name="Roof" type="StaticBody2D"]
+script = ExtResource("wreck_piece")
+collision_mask = 0
+z_index = -1
+size = Vector2i(9, 1)
+passable = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Water" type="ColorRect" parent="."]
+offset_left = -290
+offset_top = -14
+offset_right = 170
+offset_bottom = 170
+mouse_filter = 2
+z_index = -1
+material = SubResource("Behind")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(-113, -28)
+texture = SubResource("Halo160")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-130, -20)
+texture = ExtResource("13_barn")
+centered = false
+
+[node name="Wash" type="ColorRect" parent="."]
+offset_left = -290
+offset_top = -14
+offset_right = 170
+offset_bottom = 170
+mouse_filter = 2
+material = SubResource("Front")
+
+[node name="CaughtPaint" type="Node" parent="Wash"]
+script = ExtResource("caught_paint")
+
+[node name="Farmer" type="Sprite2D" parent="."]
+position = Vector2(-145, -55)
+texture = ExtResource("13_farmer")
+centered = false
+hframes = 6
+vframes = 2
+
+[node name="FarmerCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("FarmerCaughtPoseLibrary")
+}
+
+[node name="FarmerCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-169, -79)
+rect = Rect2(0, 0, 140, 140)
+enable_node_path = NodePath("../FarmerCaught")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Rush" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("13_rush")
+volume_db = 2.0
+max_distance = 1100
+attenuation = 1.6
+bus = &"SFX"

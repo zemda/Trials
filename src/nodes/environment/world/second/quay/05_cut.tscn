@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_cut.svg" id="05_cut"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Water1BehindPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/lasts = 0.36
+shader_parameter/gravity = 560
+shader_parameter/tone = Color(0.435, 0.608, 0.502, 1)
+
+[sub_resource type="ShaderMaterial" id="Water2BehindPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/lasts = 0.36
+shader_parameter/gravity = 560
+shader_parameter/tone = Color(0.235, 0.373, 0.298, 1)
+
+[node name="Cut" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.88
+
+[node name="Art" type="Sprite2D" parent="Behind"]
+position = Vector2(-181.824, -15.9096)
+texture = ExtResource("05_cut")
+centered = false
+scale = Vector2(1.1364, 1.1364)
+
+[node name="Water1" type="MultiMeshInstance2D" parent="Behind"]
+script = ExtResource("caught_swarm")
+material = SubResource("Water1BehindPaint")
+count = 34
+quad = Rect2(0, 0, 1.6, 4)
+salt = 60
+area = Rect2(0, 0, 16, 6)
+position = Vector2(42, 44)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Water1"]
+script = ExtResource("caught_paint")
+
+[node name="Water2" type="MultiMeshInstance2D" parent="Behind"]
+script = ExtResource("caught_swarm")
+material = SubResource("Water2BehindPaint")
+count = 20
+quad = Rect2(0, 0, 1.6, 4)
+salt = 61
+area = Rect2(0, 0, 26, 6)
+position = Vector2(52, 44)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Water2"]
+script = ExtResource("caught_paint")

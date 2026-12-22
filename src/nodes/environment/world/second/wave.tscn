@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wave.gd" id="piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="mark"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="water"]
+[ext_resource type="Shader" path="res://assets/shaders/second/wave.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("shader")
+
+[node name="Wave" type="Area2D" groups=["hazards", "drowns"]]
+collision_layer = 4
+collision_mask = 0
+z_index = 5
+script = ExtResource("piece")
+size = Vector2i(40, 40)
+travel = Vector2(200, 0)
+speed = 3.0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("shape")
+inset = 6
+hangs_by = Vector2(1, 0.5)
+
+[node name="Water" type="ColorRect" parent="."]
+material = SubResource("water")
+mouse_filter = 2
+script = ExtResource("water")
+hangs_by = Vector2(1, 0.5)
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")
+shape = 1

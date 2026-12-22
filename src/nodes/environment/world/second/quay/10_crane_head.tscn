@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/10_crane_head.svg" id="10_crane_head"]
+
+[node name="CraneHead" type="Node2D"]
+z_index = -2
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-36, -40)
+texture = ExtResource("10_crane_head")
+centered = false

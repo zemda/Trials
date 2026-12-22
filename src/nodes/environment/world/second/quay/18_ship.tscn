@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_dark.svg" id="18_dark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_side.svg" id="18_side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_burnt.svg" id="18_burnt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_port.svg" id="18_port"]
+
+[node name="Ship" type="Node2D"]
+
+[node name="Deck" type="Sprite2D" parent="."]
+position = Vector2(992, -286)
+texture = ExtResource("18_dark")
+centered = false
+
+[node name="Side" type="Sprite2D" parent="."]
+position = Vector2(995, -128)
+texture = ExtResource("18_side")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 32, 160, 547)
+z_index = 1
+
+[node name="Above" type="Sprite2D" parent="."]
+position = Vector2(995, -640)
+texture = ExtResource("18_side")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 128)
+z_index = 1
+
+[node name="Burnt" type="Sprite2D" parent="."]
+position = Vector2(995, -512)
+texture = ExtResource("18_burnt")
+centered = false
+z_index = 1
+
+[node name="Skin" type="Sprite2D" parent="."]
+position = Vector2(950, -640)
+texture = ExtResource("18_side")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 42, 1056)
+flip_h = true
+z_index = -1
+
+[node name="Port" type="Sprite2D" parent="."]
+position = Vector2(972, -344)
+texture = ExtResource("18_port")
+centered = false
+z_index = 1

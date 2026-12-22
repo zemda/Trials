@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+
+[node name="Pool" type="Area2D" groups=["hazards"]]
+script = ExtResource("wreck_piece")
+collision_layer = 4
+collision_mask = 0
+z_index = -1
+size = Vector2i(5, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+inset = 8

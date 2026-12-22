@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/plumb.gd" id="plumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/12_soap.svg" id="12_soap"]
+
+[node name="Soap" type="Node2D"]
+script = ExtResource("plumb")
+high = 12
+
+[node name="Chain" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 60)
+width = 0
+default_color = Color(0.227, 0.227, 0.18, 1)
+
+[node name="Thing" type="Node2D" parent="."]
+position = Vector2(0, 60)
+
+[node name="Art" type="Sprite2D" parent="Thing"]
+position = Vector2(-8, -2)
+texture = ExtResource("12_soap")
+centered = false

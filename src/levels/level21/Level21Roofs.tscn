@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_t8hl6"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_umk8p"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_oyrvm"]
+[ext_resource type="Resource" path="res://levels/background/themes/breaker_roofs.tres" id="4_tpkx6"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_hyp7t"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_02v6g"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/roofs_law.tscn" id="7_7t5x3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/front_clock.tscn" id="8_tu1cu"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="9_qqgqn"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/01_crash.tscn" id="10_6qgeg"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/02_hulls.tscn" id="11_uietk"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/03_bandstand.tscn" id="12_o74k5"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/04_five_roofs.tscn" id="13_irpch"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/05_small_chain.tscn" id="14_miqkv"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/06_chimneys_or_gulls.tscn" id="15_unyid"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/07_bell_tower.tscn" id="16_qfd1c"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/08_falling_tower.tscn" id="17_6c806"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/09_gables.tscn" id="18_lrl2q"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/10_street_lamps.tscn" id="19_p2qc0"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/11_soup_house.tscn" id="20_nu7se"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/12_barber_house.tscn" id="21_fjxeq"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/13_barn_roof.tscn" id="22_fn5m8"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/14_inn.tscn" id="23_akaxl"]
+[ext_resource type="PackedScene" path="res://levels/level21/roofs/15_into_the_lighthouse.tscn" id="24_pgru3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship_cat.tscn" id="26_cat3a"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/03_wave.tscn" id="27_wav3a"]
+
+[node name="Level21Roofs" type="Node2D" unique_id=966388362 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_t8hl6")
+camera_limit_left = -416.0
+camera_limit_right = 16288.0
+camera_limit_top = -1520.0
+camera_limit_bottom = 416.0
+level_name = "Level21Roofs"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 516.0
+abilities = 39
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1159228868]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1464274067 instance=ExtResource("2_umk8p")]
+
+[node name="Background" parent="." unique_id=943653259 instance=ExtResource("3_oyrvm")]
+z_index = -5
+offset_left = -1216.0
+offset_top = -2120.0
+offset_right = 17088.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_tpkx6")
+
+[node name="DebugUi" parent="." unique_id=2572964 instance=ExtResource("5_hyp7t")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=2016634033]
+position = Vector2(56, -8)
+
+[node name="Map" type="Node" parent="." unique_id=280790031]
+
+[node name="base" parent="Map" unique_id=636174218 groups=["Wrappable"] instance=ExtResource("6_02v6g")]
+
+[node name="AirLaw" parent="." unique_id=1146211231 instance=ExtResource("7_7t5x3")]
+
+[node name="HarbourFront" parent="." unique_id=1530027721 instance=ExtResource("8_tu1cu")]
+position = Vector2(4216, -336)
+size = Vector2i(151, 40)
+
+[node name="HarbourWave" parent="." unique_id=1530027722 instance=ExtResource("27_wav3a")]
+position = Vector2(3136, -240)
+size = Vector2i(40, 52)
+travel = Vector2(130, 0)
+speed = 9.5
+delay = 2.21
+
+[node name="GableFront" parent="." unique_id=1279832209 instance=ExtResource("8_tu1cu")]
+position = Vector2(9776, -416)
+size = Vector2i(134, 38)
+
+[node name="GableWave" parent="." unique_id=830154967 instance=ExtResource("27_wav3a")]
+position = Vector2(8872, -312)
+size = Vector2i(40, 51)
+travel = Vector2(130, 0)
+speed = 7.0
+delay = 2.857
+
+[node name="Beats" type="Node2D" parent="." unique_id=161918054]
+
+[node name="B01Crash" parent="Beats" unique_id=1104724939 instance=ExtResource("10_6qgeg")]
+
+[node name="B02Hulls" parent="Beats" unique_id=111896858 instance=ExtResource("11_uietk")]
+position = Vector2(672, 0)
+
+[node name="B03Bandstand" parent="Beats" unique_id=1784093584 instance=ExtResource("12_o74k5")]
+position = Vector2(1696, -144)
+
+[node name="B04FiveRoofs" parent="Beats" unique_id=1118166343 instance=ExtResource("13_irpch")]
+position = Vector2(3136, -272)
+
+[node name="B05SmallChain" parent="Beats" unique_id=792796532 instance=ExtResource("14_miqkv")]
+position = Vector2(4768, -368)
+
+[node name="B06ChimneysOrGulls" parent="Beats" unique_id=1699690129 instance=ExtResource("15_unyid")]
+position = Vector2(5472, -368)
+
+[node name="B07BellTower" parent="Beats" unique_id=536513554 instance=ExtResource("16_qfd1c")]
+position = Vector2(7328, -368)
+
+[node name="B08FallingTower" parent="Beats" unique_id=627265490 instance=ExtResource("17_6c806")]
+position = Vector2(7808, -944)
+
+[node name="B09Gables" parent="Beats" unique_id=1087006600 instance=ExtResource("18_lrl2q")]
+position = Vector2(8928, -336)
+
+[node name="B10StreetLamps" parent="Beats" unique_id=450515623 instance=ExtResource("19_p2qc0")]
+position = Vector2(9952, -336)
+
+[node name="B11SoupHouse" parent="Beats" unique_id=1672230323 instance=ExtResource("20_nu7se")]
+position = Vector2(11136, -400)
+
+[node name="B12BarberHouse" parent="Beats" unique_id=1431056382 instance=ExtResource("21_fjxeq")]
+position = Vector2(11968, -304)
+
+[node name="B13BarnRoof" parent="Beats" unique_id=855497223 instance=ExtResource("22_fn5m8")]
+position = Vector2(12704, -208)
+
+[node name="B14Inn" parent="Beats" unique_id=1370906818 instance=ExtResource("23_akaxl")]
+position = Vector2(14912, -336)
+
+[node name="B15IntoTheLighthouse" parent="Beats" unique_id=1002700929 instance=ExtResource("24_pgru3")]
+position = Vector2(15616, -224)
+
+[node name="ShipCat" parent="." unique_id=278654357 instance=ExtResource("26_cat3a")]
+position = Vector2(410, 0)

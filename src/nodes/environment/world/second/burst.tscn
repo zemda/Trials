@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/burst.gd" id="burst"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/burst.wav" id="sound"]
+
+[node name="Burst" type="Node2D"]
+script = ExtResource("burst")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sound")
+max_distance = 1200.0
+attenuation = 0.5
+bus = &"SFX"

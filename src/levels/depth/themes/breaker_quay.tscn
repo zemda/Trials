@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/still_depth.tscn" id="theme"]
+[ext_resource type="Resource" path="res://levels/depth/themes/breaker_quay_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/breaker_quay_vista.tscn" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/props/swarm_rule.gd" id="swarm"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/breaker/splashes.tscn" id="splashes"]
+
+[sub_resource type="Resource" id="Splashes"]
+script = ExtResource("swarm")
+scene = ExtResource("splashes")
+chance = 0.8
+
+[node name="Depth" instance=ExtResource("theme")]
+light = ExtResource("light")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([SubResource("Splashes")])

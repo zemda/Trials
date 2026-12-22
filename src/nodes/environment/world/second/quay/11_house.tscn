@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_window.svg" id="11_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_clock.svg" id="11_clock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_pendulum.svg" id="11_pendulum"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_pilot.svg" id="11_pilot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_table.svg" id="11_table"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/11_clock.ogg" id="11_clock_"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="Animation" id="PendulumSwingsPose"]
+length = 1.54
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pendulum:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0963, 0.1925, 0.2888, 0.385, 0.4813, 0.5775, 0.6738, 0.77, 0.8662, 0.9625, 1.0588, 1.155, 1.2512, 1.3475, 1.4438, 1.54),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.1135, 0.2098, 0.2741, 0.2967, 0.2741, 0.2098, 0.1135, 0, -0.1135, -0.2098, -0.2741, -0.2967, -0.2741, -0.2098, -0.1135, -0]
+}
+
+[sub_resource type="AnimationLibrary" id="PendulumSwingsPoseLibrary"]
+_data = {
+&"caught": SubResource("PendulumSwingsPose")
+}
+
+[sub_resource type="Animation" id="PilotCaughtPose"]
+length = 2.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pilot:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="PilotCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("PilotCaughtPose")
+}
+
+[node name="House" type="Node2D"]
+z_index = -3
+
+[node name="Window" type="Sprite2D" parent="."]
+position = Vector2(-12, -84)
+texture = ExtResource("11_window")
+centered = false
+
+[node name="Clock" type="Sprite2D" parent="."]
+position = Vector2(239, -77)
+texture = ExtResource("11_clock")
+centered = false
+
+[node name="Pendulum" type="Sprite2D" parent="."]
+position = Vector2(256, -46)
+texture = ExtResource("11_pendulum")
+centered = false
+offset = Vector2(-7, -3)
+
+[node name="PendulumSwings" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("PendulumSwingsPoseLibrary")
+}
+
+[node name="PendulumSwingsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(204, -98)
+rect = Rect2(0, 0, 104, 104)
+enable_node_path = NodePath("../PendulumSwings")
+
+[node name="Pilot" type="Sprite2D" parent="."]
+position = Vector2(136, -74)
+texture = ExtResource("11_pilot")
+centered = false
+hframes = 8
+vframes = 2
+
+[node name="PilotCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("PilotCaughtPoseLibrary")
+}
+
+[node name="PilotCaughtSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(112, -98)
+rect = Rect2(0, 0, 124, 124)
+enable_node_path = NodePath("../PilotCaught")
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(150, -42)
+texture = ExtResource("11_table")
+centered = false
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("11_clock_")
+volume_db = 12
+max_distance = 460
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(256, -60)

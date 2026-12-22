@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/sea_wall.gdshader" id="sea_wall"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/sea.tscn" id="sea"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/01_sea.ogg" id="01_sea"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("sea_wall")
+shader_parameter/clock = 0
+shader_parameter/tones = PackedColorArray(0.012, 0.043, 0.031, 1, 0.024, 0.082, 0.059, 1, 0.039, 0.129, 0.094, 1, 0.063, 0.2, 0.141, 1, 0.098, 0.298, 0.212, 1, 0.153, 0.424, 0.306, 1, 0.271, 0.58, 0.431, 1, 0.51, 0.776, 0.635, 1)
+
+[node name="Sea" instance=ExtResource("sea")]
+
+[node name="Water" parent="."]
+material = SubResource("Glass")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("01_sea")
+volume_db = 8
+max_distance = 640
+attenuation = 1.6
+bus = &"SFX"

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/tower_falls.gd" id="tower_falls"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/07_break.ogg" id="07_break"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/07_hit.ogg" id="07_hit"]
+
+[node name="TowerFalls" type="Node2D"]
+script = ExtResource("tower_falls")
+
+[node name="Break" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("07_break")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("07_hit")
+volume_db = -9.0
+bus = &"SFX"

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/load.tscn" id="load"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/splinters.gd" id="splinters"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/burst.tscn" id="burst"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/rubble.svg" id="chip"]
+
+[node name="BurstingLoad" instance=ExtResource("load")]
+travel = Vector2(0, 0)
+ending = 3
+
+[node name="Splinters" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("splinters")
+texture = ExtResource("chip")
+
+[node name="Burst" parent="." instance=ExtResource("burst")]
+process_mode = 1

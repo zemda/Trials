@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/06_chain.gdshader" id="06_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_chain.svg" id="06_chain_"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_weight.svg" id="06_weight"]
+
+[sub_resource type="ShaderMaterial" id="ChainPaint"]
+shader = ExtResource("06_chain")
+shader_parameter/wheel_at = -3104
+
+[node name="Weight" type="Node2D"]
+script = ExtResource("wreck_piece")
+z_index = -3
+size = Vector2i(3, 6)
+travel = Vector2(0, 60)
+speed = 17
+
+[node name="Chain" type="Sprite2D" parent="."]
+position = Vector2(-7, -1240)
+texture = ExtResource("06_chain_")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 1188)
+material = SubResource("ChainPaint")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-34, -60)
+texture = ExtResource("06_weight")
+centered = false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.21, 0.25, 0.26, 1),
+&"horizon_depth": 700.0,
+&"horizon_top": -200.0,
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.95,
+&"shooting_star_chance": 0.0,
+&"star_density": 0.0,
+&"time_scale": 0.1,
+&"zenith_color": Color(0.1, 0.12, 0.13, 1)
+})

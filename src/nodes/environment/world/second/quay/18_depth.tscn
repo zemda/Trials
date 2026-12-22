@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard_area"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/near/flood.svg" id="flood"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+
+[sub_resource type="RectangleShape2D" id="under"]
+size = Vector2(840, 48)
+
+[sub_resource type="Animation" id="BackRunsPose"]
+length = 9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Back:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 834, 110), Rect2(480, 0, 834, 110)]
+}
+
+[sub_resource type="AnimationLibrary" id="BackRunsPoseLibrary"]
+_data = {
+&"caught": SubResource("BackRunsPose")
+}
+
+[sub_resource type="Animation" id="FrontRunsPose"]
+length = 6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(170, 0, 834, 110), Rect2(650, 0, 834, 110)]
+}
+
+[sub_resource type="AnimationLibrary" id="FrontRunsPoseLibrary"]
+_data = {
+&"caught": SubResource("FrontRunsPose")
+}
+
+[node name="Depth" type="Node2D"]
+
+[node name="Water" parent="." instance=ExtResource("hazard_area")]
+
+[node name="Shape" type="CollisionShape2D" parent="Water"]
+position = Vector2(420, 58)
+shape = SubResource("under")
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(0, -34)
+texture = ExtResource("flood")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 834, 110)
+z_index = -2
+
+[node name="BackRuns" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("BackRunsPoseLibrary")
+}
+
+[node name="BackRunsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-24, -58)
+rect = Rect2(0, 0, 528, 158)
+enable_node_path = NodePath("../BackRuns")
+
+[node name="Front" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("flood")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(170, 0, 834, 110)
+z_index = 2
+flip_h = true
+
+[node name="FrontRuns" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("FrontRunsPoseLibrary")
+}
+
+[node name="FrontRunsSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-504, -32)
+rect = Rect2(0, 0, 1008, 158)
+enable_node_path = NodePath("../FrontRuns")

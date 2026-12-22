@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/02_hole.svg" id="02_hole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/02_rim.svg" id="02_rim"]
+
+[node name="Hole" type="Node2D"]
+z_index = 1
+
+[node name="Inside" type="Sprite2D" parent="."]
+position = Vector2(-54, -4)
+texture = ExtResource("02_hole")
+centered = false
+z_index = -4
+
+[node name="Rim" type="Sprite2D" parent="."]
+position = Vector2(-60, -10)
+texture = ExtResource("02_rim")
+centered = false

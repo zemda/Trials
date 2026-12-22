@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/loose_ship.gd" id="1_ship"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/sinew.gd" id="2_sinew"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/whaler.svg" id="3_hull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/sinew.svg" id="4_strand"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/crash.gd" id="5_crash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/puffs.svg" id="6_puffs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/splinters.svg" id="7_splinters"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/pulse/crash.wav" id="8_boom"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_grown.gd" id="s_grown"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_hanging.gd" id="s_hanging"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_stern.gd" id="s_stern"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_bow.gd" id="s_bow"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_lying.gd" id="s_lying"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_sliding.gd" id="s_sliding"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="s_fsm"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="CanvasItemMaterial" id="PuffSheet"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="SplinterSheet"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Grow"]
+_data = [Vector2(0, 0.5), 0.0, 3.0, 0, 0, Vector2(1, 1.6), 0.4, 0.0, 0, 0]
+max_value = 2.0
+point_count = 2
+
+[sub_resource type="Gradient" id="Thin"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[node name="LooseShip" type="AnimatableBody2D"]
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_ship")
+
+[node name="Picture" type="Sprite2D" parent="."]
+texture = ExtResource("3_hull")
+centered = false
+offset = Vector2(-314, -256)
+
+[node name="Hull" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-214, -144, 197, -144, 196, -60, 184, 0, -178, 0, -196, -40)
+
+[node name="Bow" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-216, -160, -196, -156, -176, -144, -214, -144)
+
+[node name="Cabin" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(66, -192, 190, -192, 190, -144, 66, -144)
+
+[node name="Strands" type="Node2D" parent="."]
+
+[node name="Sinew1" type="Sprite2D" parent="Strands"]
+position = Vector2(-176, -26)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(-196, 2)
+
+[node name="Sinew2" type="Sprite2D" parent="Strands"]
+position = Vector2(-160, -14)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(-172, 2)
+
+[node name="Sinew3" type="Sprite2D" parent="Strands"]
+position = Vector2(-140, -30)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(-150, 2)
+
+[node name="Sinew4" type="Sprite2D" parent="Strands"]
+position = Vector2(-112, -12)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(-122, 2)
+
+[node name="Sinew5" type="Sprite2D" parent="Strands"]
+position = Vector2(-60, -18)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(-52, 2)
+
+[node name="Sinew6" type="Sprite2D" parent="Strands"]
+position = Vector2(20, -14)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(30, 2)
+
+[node name="Sinew7" type="Sprite2D" parent="Strands"]
+position = Vector2(74, -22)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(70, 2)
+
+[node name="Sinew8" type="Sprite2D" parent="Strands"]
+position = Vector2(112, -12)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(124, 2)
+
+[node name="Sinew9" type="Sprite2D" parent="Strands"]
+position = Vector2(146, -30)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(150, 2)
+
+[node name="Sinew10" type="Sprite2D" parent="Strands"]
+position = Vector2(172, -16)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(182, 2)
+
+[node name="Sinew11" type="Sprite2D" parent="Strands"]
+position = Vector2(186, -34)
+texture = ExtResource("4_strand")
+centered = false
+offset = Vector2(-5, 0)
+script = ExtResource("2_sinew")
+root = Vector2(206, 2)
+
+[node name="Crash" type="Node2D" parent="."]
+top_level = true
+z_index = 2
+script = ExtResource("5_crash")
+
+[node name="Dust" type="CPUParticles2D" parent="Crash"]
+material = SubResource("PuffSheet")
+emitting = false
+amount = 26
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.96
+texture = ExtResource("6_puffs")
+emission_shape = 3
+emission_rect_extents = Vector2(46, 4)
+direction = Vector2(0, -1)
+spread = 82.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 24.0
+initial_velocity_max = 118.0
+damping_min = 60.0
+damping_max = 110.0
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Grow")
+color_ramp = SubResource("Thin")
+anim_offset_max = 1.0
+
+[node name="Splinters" type="CPUParticles2D" parent="Crash"]
+material = SubResource("SplinterSheet")
+emitting = false
+amount = 18
+lifetime = 0.95
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("7_splinters")
+emission_shape = 3
+emission_rect_extents = Vector2(26, 3)
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 760)
+initial_velocity_min = 120.0
+initial_velocity_max = 330.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+angle_max = 360.0
+anim_offset_max = 1.0
+
+[node name="Boom" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_boom")
+bus = &"SFX"
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1100.0
+
+[connection signal="struck" from="." to="Crash" method="burst"]
+[connection signal="struck" from="." to="Boom" method="play" unbinds=1]
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("s_fsm")
+default_state_path = NodePath("State_Grown")
+steps_itself = false
+
+[node name="State_Grown" type="Node" parent="FSM"]
+script = ExtResource("s_grown")
+
+[node name="State_Hanging" type="Node" parent="FSM"]
+script = ExtResource("s_hanging")
+
+[node name="State_Stern" type="Node" parent="FSM"]
+script = ExtResource("s_stern")
+
+[node name="State_Bow" type="Node" parent="FSM"]
+script = ExtResource("s_bow")
+
+[node name="State_Lying" type="Node" parent="FSM"]
+script = ExtResource("s_lying")
+
+[node name="State_Sliding" type="Node" parent="FSM"]
+script = ExtResource("s_sliding")
+[connection signal="corked" from="." to="Sound" method="say" binds=[&"ring_shut"]]

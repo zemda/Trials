@@ -1,0 +1,330 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/thrown_house.tscn" id="thrown_house"]
+[ext_resource type="Shader" path="res://assets/shaders/second/roofs/house.gdshader" id="house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_soup_shape.svg" id="11_soup_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/house/11_soup.svg" id="11_soup"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/house_rooms.gd" id="house_rooms"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_lamp.tscn" id="11_lamp"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_shirt.tscn" id="11_shirt"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_stockings.tscn" id="11_stockings"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_ham.tscn" id="11_ham"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_onions.tscn" id="11_onions"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_pan.tscn" id="11_pan"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_apple.tscn" id="11_apple"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_mug.tscn" id="11_mug"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_wool.tscn" id="11_wool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/11_family.svg" id="11_family"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/11_cup.svg" id="11_cup"]
+[ext_resource type="Shader" path="res://assets/shaders/second/roofs/house_edge.gdshader" id="house_edge"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="level_tile_map"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_way_out.tscn" id="11_way_out"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_door.tscn" id="11_door"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_window.tscn" id="11_window"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/11_groan.ogg" id="11_groan"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/roofs/house_groan.gd" id="house_groan"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/11_supper.ogg" id="11_supper"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="Rooms"]
+shader = ExtResource("house")
+shader_parameter/shape = ExtResource("11_soup_shape")
+shader_parameter/rooms = 2
+shader_parameter/half_width = 184
+resource_local_to_scene = true
+
+[sub_resource type="Animation" id="FamilyCaughtPose"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Family:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 23.49]
+}
+
+[sub_resource type="AnimationLibrary" id="FamilyCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("FamilyCaughtPose")
+}
+
+[sub_resource type="Animation" id="CupCaughtPose"]
+length = 0.62
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cup:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.62),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 15.49]
+}
+
+[sub_resource type="AnimationLibrary" id="CupCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("CupCaughtPose")
+}
+
+[sub_resource type="ShaderMaterial" id="Edge"]
+shader = ExtResource("house_edge")
+
+[node name="HouseSoup" instance=ExtResource("thrown_house")]
+
+[node name="Clock" parent="."]
+size = Vector2i(51, 35)
+inner = Vector2i(21, 21)
+
+[node name="Rooms" type="Sprite2D" parent="Frame" node_paths=PackedStringArray("lamps", "hanging")]
+script = ExtResource("house_rooms")
+z_index = -2
+material = SubResource("Rooms")
+texture = ExtResource("11_soup")
+lamps = [NodePath("Lamp"), NodePath("Lamp2"), NodePath("Lamp3"), NodePath("Lamp4")]
+power = PackedFloat32Array(1, 0.85, 1.1, 0.95)
+hanging = [NodePath("Shirt"), NodePath("Stockings"), NodePath("Shirt2"), NodePath("Stockings2"), NodePath("Ham"), NodePath("Onions"), NodePath("Ham2"), NodePath("Pan"), NodePath("Onions2"), NodePath("Apple"), NodePath("Mug"), NodePath("Wool"), NodePath("Mug2"), NodePath("Apple2"), NodePath("Wool2")]
+
+[node name="Lamp" parent="Frame/Rooms" instance=ExtResource("11_lamp")]
+position = Vector2(-92, -146)
+long = 46
+room = Rect2(-159, -159, 142, 142)
+before = 0
+takes = 1.9
+
+[node name="Lamp2" parent="Frame/Rooms" instance=ExtResource("11_lamp")]
+position = Vector2(80, -146)
+long = 40
+room = Rect2(17, -159, 142, 142)
+before = 0.7
+takes = 2.29
+
+[node name="Lamp3" parent="Frame/Rooms" instance=ExtResource("11_lamp")]
+position = Vector2(-92, 30)
+long = 52
+room = Rect2(-159, 17, 142, 142)
+before = 1.4
+takes = 2.03
+
+[node name="Lamp4" parent="Frame/Rooms" instance=ExtResource("11_lamp")]
+position = Vector2(86, 30)
+long = 46
+room = Rect2(17, 17, 142, 142)
+before = 2.1
+takes = 2.42
+
+[node name="Shirt" parent="Frame/Rooms" instance=ExtResource("11_shirt")]
+position = Vector2(26, -140)
+long = 0
+room = Rect2(12, -164, 152, 152)
+before = 0
+takes = 1.2
+sways = 5
+
+[node name="Stockings" parent="Frame/Rooms" instance=ExtResource("11_stockings")]
+position = Vector2(50, -139)
+long = 0
+room = Rect2(12, -164, 152, 152)
+before = 0.37
+takes = 1.53
+sways = 5
+
+[node name="Shirt2" parent="Frame/Rooms" instance=ExtResource("11_shirt")]
+position = Vector2(118, -139)
+long = 0
+room = Rect2(12, -164, 152, 152)
+before = 0.74
+takes = 1.31
+sways = 5
+
+[node name="Stockings2" parent="Frame/Rooms" instance=ExtResource("11_stockings")]
+position = Vector2(142, -140)
+long = 0
+room = Rect2(12, -164, 152, 152)
+before = 1.11
+takes = 1.64
+sways = 5
+
+[node name="Ham" parent="Frame/Rooms" instance=ExtResource("11_ham")]
+position = Vector2(92, 24)
+long = 10
+room = Rect2(12, 12, 152, 152)
+before = 1.48
+takes = 1.42
+sways = 5
+
+[node name="Onions" parent="Frame/Rooms" instance=ExtResource("11_onions")]
+position = Vector2(108, 24)
+long = 6
+room = Rect2(12, 12, 152, 152)
+before = 1.85
+takes = 1.2
+sways = 5
+
+[node name="Ham2" parent="Frame/Rooms" instance=ExtResource("11_ham")]
+position = Vector2(124, 24)
+long = 14
+room = Rect2(12, 12, 152, 152)
+before = 2.22
+takes = 1.53
+sways = 5
+
+[node name="Pan" parent="Frame/Rooms" instance=ExtResource("11_pan")]
+position = Vector2(148, 24)
+long = 8
+room = Rect2(12, 12, 152, 152)
+before = 2.59
+takes = 1.31
+sways = 5
+
+[node name="Onions2" parent="Frame/Rooms" instance=ExtResource("11_onions")]
+position = Vector2(34, 24)
+long = 12
+room = Rect2(12, 12, 152, 152)
+before = 2.96
+takes = 1.64
+sways = 5
+
+[node name="Apple" parent="Frame/Rooms" instance=ExtResource("11_apple")]
+position = Vector2(-70, 90)
+long = 230
+room = Rect2(-164, 12, 152, 152)
+before = 3.33
+takes = 1.42
+sways = 5
+lags = 14
+
+[node name="Mug" parent="Frame/Rooms" instance=ExtResource("11_mug")]
+position = Vector2(-112, 84)
+long = 230
+room = Rect2(-164, 12, 152, 152)
+before = 3.7
+takes = 1.2
+sways = 5
+lags = 14
+
+[node name="Wool" parent="Frame/Rooms" instance=ExtResource("11_wool")]
+position = Vector2(-84, -80)
+long = 230
+room = Rect2(-164, -164, 152, 152)
+before = 4.07
+takes = 1.53
+sways = 5
+lags = 14
+
+[node name="Mug2" parent="Frame/Rooms" instance=ExtResource("11_mug")]
+position = Vector2(70, -88)
+long = 230
+room = Rect2(12, -164, 152, 152)
+before = 4.44
+takes = 1.31
+sways = 5
+lags = 14
+
+[node name="Apple2" parent="Frame/Rooms" instance=ExtResource("11_apple")]
+position = Vector2(100, 96)
+long = 230
+room = Rect2(12, 12, 152, 152)
+before = 4.81
+takes = 1.64
+sways = 5
+lags = 14
+
+[node name="Wool2" parent="Frame/Rooms" instance=ExtResource("11_wool")]
+position = Vector2(66, 80)
+long = 230
+room = Rect2(12, 12, 152, 152)
+before = 5.18
+takes = 1.42
+sways = 5
+lags = 14
+
+[node name="RoomsSeen" type="VisibleOnScreenEnabler2D" parent="Frame"]
+position = Vector2(-264, -264)
+rect = Rect2(0, 0, 528, 528)
+enable_node_path = NodePath("../Rooms")
+
+[node name="Line" type="Line2D" parent="Frame"]
+z_index = -2
+points = PackedVector2Array(10, -146, 60, -139, 110, -138, 166, -147)
+width = 1
+default_color = Color(0.353, 0.322, 0.22, 1)
+
+[node name="Family" type="Sprite2D" parent="Frame"]
+position = Vector2(-166, 102)
+texture = ExtResource("11_family")
+centered = false
+hframes = 6
+vframes = 4
+z_index = -1
+
+[node name="FamilyCaught" type="AnimationPlayer" parent="Frame"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("FamilyCaughtPoseLibrary")
+}
+
+[node name="FamilyCaughtSeen" type="VisibleOnScreenEnabler2D" parent="Frame"]
+position = Vector2(-190, 78)
+rect = Rect2(0, 0, 196, 120)
+enable_node_path = NodePath("../FamilyCaught")
+
+[node name="Cup" type="Sprite2D" parent="Frame"]
+position = Vector2(-52, 126)
+texture = ExtResource("11_cup")
+centered = false
+hframes = 8
+vframes = 2
+z_index = -1
+
+[node name="CupCaught" type="AnimationPlayer" parent="Frame"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("CupCaughtPoseLibrary")
+}
+before = 0.05
+begins_at = 11170
+
+[node name="Walls" parent="Frame" instance=ExtResource("level_tile_map")]
+use_parent_material = false
+material = SubResource("Edge")
+position = Vector2(-184, -184)
+tile_map_data = PackedByteArray("AAAWABYAAQAHAAMAAAAVABYAAQABAAMAAAAUABYAAQABAAMAAAATABYAAQABAAMAAAASABYAAQABAAMAAAARABYAAQABAAMAAAAQABYAAQABAAMAAAAPABYAAQABAAMAAAAOABYAAQABAAMAAAANABYAAQABAAMAAAAMABYAAQABAAMAAAALABYAAQAIAAMAAAAKABYAAQABAAMAAAAJABYAAQABAAMAAAAIABYAAQABAAMAAAAHABYAAQABAAMAAAAGABYAAQABAAMAAAAFABYAAQABAAMAAAAEABYAAQABAAMAAAADABYAAQABAAMAAAACABYAAQABAAMAAAABABYAAQABAAMAAAAAABYAAQAAAAMAAAAWABUAAQADAAEAAAALABUAAQADAAEAAAAWABQAAQADAAEAAAALABQAAQADAAEAAAAWABMAAQADAAEAAAALABMAAQADAAEAAAAWABIAAQADAAEAAAALABIAAQADAAEAAAAAABIAAQADAAIAAAAWABEAAQADAAEAAAALABEAAQADAAEAAAAAABEAAQADAAEAAAAWABAAAQADAAEAAAALABAAAQADAAEAAAAAABAAAQADAAEAAAAWAA8AAQADAAEAAAALAA8AAQADAAEAAAAAAA8AAQADAAEAAAAWAA4AAQADAAEAAAALAA4AAQADAAEAAAAAAA4AAQADAAEAAAAWAA0AAQADAAEAAAALAA0AAQADAAEAAAAAAA0AAQADAAEAAAAWAAwAAQADAAEAAAALAAwAAQADAAEAAAAAAAwAAQADAAEAAAAWAAsAAQAHAAQAAAAVAAsAAQABAAMAAAAUAAsAAQABAAMAAAATAAsAAQABAAMAAAASAAsAAQABAAMAAAARAAsAAQABAAMAAAAQAAsAAQABAAMAAAAPAAsAAQABAAMAAAAOAAsAAQABAAMAAAANAAsAAQABAAMAAAAMAAsAAQABAAMAAAALAAsAAQAIAAQAAAAKAAsAAQABAAMAAAAJAAsAAQAAAAMAAAAFAAsAAQACAAMAAAAEAAsAAQABAAMAAAADAAsAAQABAAMAAAACAAsAAQABAAMAAAABAAsAAQABAAMAAAAAAAsAAQAEAAQAAAAWAAoAAQADAAEAAAALAAoAAQADAAEAAAAAAAoAAQADAAEAAAAWAAkAAQADAAEAAAALAAkAAQADAAEAAAAAAAkAAQADAAEAAAAWAAgAAQADAAEAAAALAAgAAQADAAEAAAAAAAgAAQADAAEAAAAWAAcAAQADAAEAAAALAAcAAQADAAEAAAAAAAcAAQADAAEAAAAWAAYAAQADAAEAAAALAAYAAQADAAAAAAAAAAYAAQADAAEAAAAWAAUAAQADAAEAAAAAAAUAAQADAAEAAAAWAAQAAQADAAEAAAAAAAQAAQADAAEAAAAWAAMAAQADAAEAAAAAAAMAAQADAAEAAAAWAAIAAQADAAEAAAALAAIAAQADAAIAAAAAAAIAAQADAAEAAAAWAAEAAQADAAEAAAALAAEAAQADAAEAAAAAAAEAAQADAAEAAAAWAAAAAQAHAAAAAAAVAAAAAQABAAMAAAAUAAAAAQABAAMAAAATAAAAAQAAAAMAAAAPAAAAAQACAAMAAAAOAAAAAQABAAMAAAANAAAAAQABAAMAAAAMAAAAAQABAAMAAAALAAAAAQAIAAAAAAAKAAAAAQABAAMAAAAJAAAAAQABAAMAAAAIAAAAAQABAAMAAAAHAAAAAQABAAMAAAAGAAAAAQABAAMAAAAFAAAAAQABAAMAAAAEAAAAAQABAAMAAAADAAAAAQABAAMAAAACAAAAAQABAAMAAAABAAAAAQABAAMAAAAAAAAAAQAEAAAAAAA=")
+
+[node name="WayOut" parent="Frame" instance=ExtResource("11_way_out")]
+position = Vector2(96, -176)
+
+[node name="Flap" parent="Frame" instance=ExtResource("11_door")]
+position = Vector2(0, -112)
+rotation = 1.5708
+
+[node name="Flap2" parent="Frame" instance=ExtResource("11_door")]
+position = Vector2(-64, 0)
+
+[node name="HouseWindow" parent="Frame" instance=ExtResource("11_window")]
+position = Vector2(-176, 144)
+rotation = 1.5708
+
+[node name="Groan" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("house_groan")
+stream = ExtResource("11_groan")
+volume_db = 3
+max_distance = 1200
+bus = &"SFX"
+
+[node name="Supper" type="AudioStreamPlayer2D" parent="Frame"]
+script = ExtResource("clock_sound")
+stream = ExtResource("11_supper")
+volume_db = 0.0
+max_distance = 800
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(-92, 130)

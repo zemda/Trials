@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_mast.svg" id="02_mast"]
+
+[node name="Mast" type="Node2D"]
+script = ExtResource("wreck_piece")
+z_index = -2
+size = Vector2i(1, 14)
+travel = Vector2(0, 0)
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-20, -122)
+texture = ExtResource("02_mast")
+centered = false

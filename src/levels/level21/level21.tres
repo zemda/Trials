@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LevelInfo" format=3]
+
+[ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
+[ext_resource type="Script" path="res://core/game/layered_music.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/breaker_standing.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/breaker_moving.ogg" id="4"]
+[ext_resource type="Script" path="res://core/run/level_view.gd" id="5"]
+
+[sub_resource type="AudioStreamSynchronized" id="Music"]
+script = ExtResource("2")
+stream_count = 2
+stream_0/stream = ExtResource("3")
+stream_1/stream = ExtResource("4")
+stream_1/volume = -80.0
+
+[sub_resource type="Resource" id="View"]
+script = ExtResource("5")
+theme = "res://levels/background/themes/breaker_quay.tres"
+spot = Vector2(600, 0)
+
+[resource]
+script = ExtResource("1")
+path = "res://levels/level21/Level21Quay.tscn"
+acts = PackedStringArray("res://levels/level21/Level21Ship.tscn", "res://levels/level21/Level21Roofs.tscn", "res://levels/level21/Level21Lighthouse.tscn")
+title = "Level 21"
+place = "Breaker"
+view = SubResource("View")
+board = "level_time_Level21"
+music = SubResource("Music")
+hit_stays = true

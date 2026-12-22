@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/sea.tscn" id="sea"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/12_fire_front.gdshader" id="12_fire_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/petals.svg" id="petals"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/12_roar.ogg" id="12_roar"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="Fire"]
+shader = ExtResource("12_fire_front")
+shader_parameter/clock = 0
+shader_parameter/petals = ExtResource("petals")
+shader_parameter/ramp = PackedColorArray(0.036, 0.036, 0.031, 1, 0.092, 0.056, 0.041, 1, 0.173, 0.087, 0.046, 1, 0.275, 0.127, 0.056, 1, 0.398, 0.184, 0.071, 1, 0.53, 0.26, 0.097, 1, 0.673, 0.357, 0.138, 1, 0.816, 0.489, 0.209, 1, 0.938, 0.653, 0.347, 1)
+shader_parameter/ends = true
+shader_parameter/corner = 140
+shader_parameter/wide = 60
+shader_parameter/hot = 230
+
+[node name="Fire" instance=ExtResource("sea")]
+
+[node name="Water" parent="."]
+material = SubResource("Fire")
+
+[node name="CaughtPaint" type="Node" parent="Water"]
+script = ExtResource("caught_paint")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("12_roar")
+volume_db = 4.0
+max_distance = 1500
+attenuation = 1.6
+bus = &"SFX"

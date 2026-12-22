@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/watch.tscn" id="watch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/10_crane_driver.svg" id="10_crane_driver"]
+
+[node name="Watch" instance=ExtResource("watch")]
+
+[node name="Base" parent="."]
+position = Vector2(-5, -14)
+texture = ExtResource("10_crane_driver")
+
+[node name="Icon" parent="."]
+position = Vector2(-7, -20)
+
+[node name="KitDress" parent="."]
+key = &""

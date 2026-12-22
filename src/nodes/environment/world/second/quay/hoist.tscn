@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/gallows.svg" id="gallows"]
+
+[node name="Hoist" type="Sprite2D"]
+z_index = -1
+texture = ExtResource("gallows")
+centered = false
+offset = Vector2(-96, -188)

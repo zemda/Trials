@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_room_shot.svg" id="12_room_shot"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/glass_fire.gdshader" id="glass_fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/petals.svg" id="petals"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_gun.svg" id="12_gun"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_gunner.svg" id="12_gunner"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/12_match.ogg" id="12_match"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="FlashPaint"]
+shader = ExtResource("glass_fire")
+shader_parameter/clock = 0
+shader_parameter/petals = ExtResource("petals")
+shader_parameter/ramp = PackedColorArray(0.033, 0.033, 0.028, 1, 0.085, 0.052, 0.038, 1, 0.16, 0.08, 0.042, 1, 0.254, 0.118, 0.052, 1, 0.367, 0.169, 0.066, 1, 0.489, 0.24, 0.089, 1, 0.621, 0.329, 0.127, 1, 0.753, 0.452, 0.193, 1, 0.866, 0.602, 0.32, 1)
+shader_parameter/radius = 58
+shader_parameter/seed = 5
+shader_parameter/exposure = 1.6
+shader_parameter/period = 6
+shader_parameter/open = true
+
+[sub_resource type="Animation" id="GunnerCaughtPose"]
+length = 0.8667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gunner:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.49, 7.49]
+}
+
+[sub_resource type="AnimationLibrary" id="GunnerCaughtPoseLibrary"]
+_data = {
+&"caught": SubResource("GunnerCaughtPose")
+}
+
+[node name="Shot" type="Node2D"]
+
+[node name="Room" type="Node2D" parent="."]
+modulate = Color(0.62, 0.6, 0.64, 1)
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.94
+
+[node name="Wall" type="Sprite2D" parent="Room"]
+position = Vector2(127.62, -110.64)
+texture = ExtResource("12_room_shot")
+centered = false
+scale = Vector2(1.0638, 1.0638)
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -3
+depth_scale = 0.94
+
+[node name="Flash" type="Polygon2D" parent="Behind"]
+position = Vector2(62, -48)
+material = SubResource("FlashPaint")
+polygon = PackedVector2Array(-70, -96, 96, -96, 96, 96, -70, 96)
+
+[node name="CaughtPaint" type="Node" parent="Behind/Flash"]
+script = ExtResource("caught_paint")
+
+[node name="Gun" type="Sprite2D" parent="Behind"]
+position = Vector2(-107.83, -111.83)
+texture = ExtResource("12_gun")
+centered = false
+offset = Vector2(0, 32)
+scale = Vector2(1.0638, 1.0638)
+
+[node name="Gunner" type="Sprite2D" parent="Behind"]
+position = Vector2(-139.62, -92.15)
+texture = ExtResource("12_gunner")
+centered = false
+offset = Vector2(8, 13)
+hframes = 4
+vframes = 2
+scale = Vector2(1.0638, 1.0638)
+
+[node name="GunnerCaught" type="AnimationPlayer" parent="Behind"]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("GunnerCaughtPoseLibrary")
+}
+
+[node name="GunnerCaughtSeen" type="VisibleOnScreenEnabler2D" parent="Behind"]
+position = Vector2(-156, -103)
+rect = Rect2(0, 0, 131, 124)
+enable_node_path = NodePath("../GunnerCaught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("12_match")
+volume_db = 1.0
+max_distance = 620
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(-46, -73)

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_sm1qi"]
+
+[node name="B03Quay" type="Node2D" unique_id=1990680983]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1787907479]
+offset_top = -448.0
+offset_right = 736.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1837338331]
+position = Vector2(672, -8)
+
+[node name="Number" type="Label" parent="." unique_id=624673823]
+z_index = -4
+offset_left = 632.0
+offset_top = -120.0
+offset_right = 632.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("1_sm1qi")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.3"
+
+[node name="2-3 3 strip 1 deck 22" type="Marker2D" parent="." unique_id=1758941417]
+editor_description = "deck x 22 to 28, strip runs left"
+position = Vector2(496, -56)
+
+[node name="2-3 3 strip 1 deck 1" type="Marker2D" parent="." unique_id=1388550088]
+editor_description = "deck x 1 to 8, strip runs left"
+position = Vector2(168, -56)
+
+[node name="2-3 3 strip 2 deck 14" type="Marker2D" parent="." unique_id=303684834]
+editor_description = "deck x 14 to 19, strip runs right"
+position = Vector2(360, -168)
+
+[node name="2-3 3 strip 3 deck 24" type="Marker2D" parent="." unique_id=2100194253]
+editor_description = "deck x 24 to 29, strip runs left"
+position = Vector2(520, -280)

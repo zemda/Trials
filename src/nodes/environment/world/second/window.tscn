@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/topple.gd" id="piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="art"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lane_mark.gd" id="mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/window.svg" id="body"]
+
+[node name="Window" type="Node2D"]
+z_index = -1
+script = ExtResource("piece")
+size = Vector2i(6, 1)
+
+[node name="Art" type="NinePatchRect" parent="."]
+texture = ExtResource("body")
+patch_margin_left = 4
+patch_margin_right = 4
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")
+color = Color(1, 1, 1, 0.9)
+path_color = Color(1, 1, 1, 0.35)

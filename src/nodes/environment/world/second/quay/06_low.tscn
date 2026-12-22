@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/top.gd" id="top"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard_area"]
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/swung_wall.gdshader" id="swung_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_faces.svg" id="06_faces"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_low.svg" id="06_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_low_edge.svg" id="06_low_edge"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/05_post_thud.tscn" id="05_post_thud"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/06_front.ogg" id="06_front"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+
+[sub_resource type="ShaderMaterial" id="Faces"]
+shader = ExtResource("swung_wall")
+shader_parameter/faces = ExtResource("06_faces")
+shader_parameter/foot = Vector2(506, 76)
+
+[sub_resource type="Animation" id="LandsPose"]
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Edge:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="LandsPoseLibrary"]
+_data = {
+&"caught": SubResource("LandsPose")
+}
+
+[node name="Front" type="StaticBody2D"]
+script = ExtResource("top")
+collision_mask = 0
+z_index = -1
+size = Vector2i(8, 1)
+passable = true
+kills = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+one_way_collision = true
+one_way_collision_margin = 6
+
+[node name="Crush" parent="." instance=ExtResource("hazard_area")]
+
+[node name="Shape" type="CollisionShape2D" parent="Crush"]
+script = ExtResource("fitted_shape")
+inset = 2
+
+[node name="Faces" type="ColorRect" parent="."]
+material = SubResource("Faces")
+z_index = -1
+offset_left = -442
+offset_top = -76
+offset_right = 154
+offset_bottom = 76
+mouse_filter = 2
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-68, -24)
+texture = ExtResource("06_low")
+centered = false
+
+[node name="Edge" type="Sprite2D" parent="."]
+position = Vector2(-68, -24)
+texture = ExtResource("06_low_edge")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+
+[node name="Lands" type="AnimationPlayer" parent="."]
+script = ExtResource("room_caught")
+libraries = {
+&"": SubResource("LandsPoseLibrary")
+}
+
+[node name="Thud" parent="." instance=ExtResource("05_post_thud")]
+process_mode = 1
+shake_strength = 0
+visible = true
+
+[node name="Falls" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("room_sound")
+stream = ExtResource("06_front")
+volume_db = -6.0
+max_distance = 1300
+bus = &"SFX"
+position = Vector2(-150, 0)
+loops = false
+rings_out = true

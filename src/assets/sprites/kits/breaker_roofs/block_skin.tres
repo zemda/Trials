@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TileSkin" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/skin/tile_skin.gd" id="1_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/breaker_roofs/skin/block.svg" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/breaker_roofs/skin/block_under.svg" id="under"]
+
+[resource]
+script = ExtResource("1_skin")
+fill = ExtResource("2_fill")
+tint = Color(0.8, 0.8, 0.8, 1)
+deep = Color(0.020, 0.024, 0.020, 1)
+core = 0.36
+reach = 4
+outline = Color(0.886, 0.933, 0.886, 1)
+under = ExtResource("under")
+glow = 0.12

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/lightning.gd" id="lightning"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/08_trunk.svg" id="08_trunk"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/storm_bolt.gd" id="storm_bolt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/08_light.svg" id="08_light"]
+[ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/bolt_drops.gdshader" id="bolt_drops"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/08_strike.ogg" id="08_strike"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/struck_sound.gd" id="struck_sound"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/struck.gd" id="struck"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="DropsPaint"]
+resource_local_to_scene = true
+shader = ExtResource("bolt_drops")
+shader_parameter/clock = 0.0
+
+[sub_resource type="Animation" id="FlashPose"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Look:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.16, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1.9, 1.8, 1.7, 1), Color(1.6, 1.55, 1.5, 1), Color(1.2, 1.2, 1.2, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="FlashPoseLibrary"]
+_data = {
+&"caught": SubResource("FlashPose")
+}
+
+[node name="Bolt" type="Area2D" groups=["hazards"]]
+script = ExtResource("lightning")
+collision_layer = 4
+collision_mask = 0
+z_index = -1
+size = Vector2i(2, 20)
+travel = Vector2(0, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+
+[node name="Leader" type="Sprite2D" parent="."]
+position = Vector2(0, -160)
+texture = ExtResource("08_trunk")
+centered = false
+offset = Vector2(-24, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(128, 0, 48, 320)
+visible = false
+
+[node name="Look" type="Node2D" parent="."]
+script = ExtResource("storm_bolt")
+
+[node name="Light" type="Sprite2D" parent="Look"]
+position = Vector2(0, -160)
+texture = ExtResource("08_light")
+centered = false
+offset = Vector2(-112, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 320)
+material = SubResource("Add")
+
+[node name="Drops" type="MultiMeshInstance2D" parent="Look"]
+script = ExtResource("caught_swarm")
+material = SubResource("DropsPaint")
+count = 70
+quad = Rect2(0, 0, 1, 5)
+salt = 8
+area = Rect2(-105, -300, 210, 600)
+
+[node name="CaughtPaint" type="Node" parent="Look/Drops"]
+script = ExtResource("caught_paint")
+
+[node name="Trunk" type="Sprite2D" parent="Look"]
+position = Vector2(0, -160)
+texture = ExtResource("08_trunk")
+centered = false
+offset = Vector2(-64, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 320)
+
+[node name="Thunder" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("bolt")]
+script = ExtResource("struck_sound")
+stream = ExtResource("08_strike")
+volume_db = -15.0
+max_distance = 2400.0
+attenuation = 1.6
+bus = &"SFX"
+bolt = NodePath("..")
+
+[node name="Flash" type="AnimationPlayer" parent="." node_paths=PackedStringArray("bolt")]
+script = ExtResource("struck")
+libraries = {
+&"": SubResource("FlashPoseLibrary")
+}
+before = 0.5
+bolt = NodePath("..")

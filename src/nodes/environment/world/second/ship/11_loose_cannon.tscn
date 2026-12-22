@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/loose_cannon.tscn" id="loose_cannon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/11_carriage.svg" id="11_carriage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/11_barrel.svg" id="11_barrel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/11_grating.svg" id="11_grating"]
+
+[node name="LooseCannon" instance=ExtResource("loose_cannon")]
+
+[node name="Carriage" parent="."]
+texture = ExtResource("11_carriage")
+offset = Vector2(0, -10)
+
+[node name="Art" parent="Barrel"]
+texture = ExtResource("11_barrel")
+
+[node name="Art" parent="Grating"]
+texture = null
+
+[node name="Lid" type="Sprite2D" parent="Grating/Art"]
+position = Vector2(0, -3)
+texture = ExtResource("11_grating")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 288, 22)

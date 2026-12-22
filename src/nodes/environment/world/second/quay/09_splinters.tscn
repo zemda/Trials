@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/shard.tscn" id="shard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/09_splinters.svg" id="09_splinters"]
+
+[node name="Splinters" instance=ExtResource("shard")]
+
+[node name="Art" parent="."]
+visible = false
+
+[node name="Glass" type="Sprite2D" parent="."]
+position = Vector2(-22, -30)
+texture = ExtResource("09_splinters")
+centered = false

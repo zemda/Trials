@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/top.tscn" id="top"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/splinters.gd" id="splinters"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/front.svg" id="body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/rubble.svg" id="chip"]
+
+[node name="Front" instance=ExtResource("top")]
+kills = true
+
+[node name="Art" parent="."]
+texture = ExtResource("body")
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
+axis_stretch_horizontal = 1
+
+[node name="Shape" parent="Crush"]
+inset = 2
+
+[node name="Splinters" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("splinters")
+texture = ExtResource("chip")

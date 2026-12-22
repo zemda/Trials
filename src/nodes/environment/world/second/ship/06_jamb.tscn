@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/06_jamb.svg" id="06_jamb"]
+
+[node name="Jamb" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Art" type="Sprite2D" parent="Behind"]
+position = Vector2(-43.48, -106.52)
+texture = ExtResource("06_jamb")
+centered = false
+scale = Vector2(1.087, 1.087)

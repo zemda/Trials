@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/bursting_load.tscn" id="bursting_load"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_edge.svg" id="09_edge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_splint.svg" id="09_splint"]
+
+[node name="Edge" instance=ExtResource("bursting_load")]
+
+[node name="Art" parent="."]
+texture = ExtResource("09_edge")
+offset_left = -88
+offset_top = -24
+offset_right = 88
+offset_bottom = 24
+script = null
+
+[node name="Splinters" parent="."]
+texture = ExtResource("09_splint")

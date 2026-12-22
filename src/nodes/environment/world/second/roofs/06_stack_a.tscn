@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_flue.svg" id="06_flue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_crown.svg" id="06_crown"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_saw.svg" id="06_saw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_roof_a.svg" id="06_roof_a"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="CrumbsPaint"]
+shader = ExtResource("caught_crumbs")
+shader_parameter/clock = 0
+shader_parameter/tone = Color(0.427, 0.353, 0.267, 1)
+
+[node name="Stack" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -4
+depth_scale = 0.92
+
+[node name="Flue" type="Sprite2D" parent="Behind"]
+position = Vector2(-27.17, -91.3)
+texture = ExtResource("06_flue")
+centered = false
+scale = Vector2(1.087, 1.087)
+
+[node name="Crown" type="Sprite2D" parent="."]
+position = Vector2(-29, -32)
+texture = ExtResource("06_crown")
+centered = false
+z_index = 1
+
+[node name="Saw" type="Sprite2D" parent="."]
+position = Vector2(-26, -7)
+texture = ExtResource("06_saw")
+centered = false
+z_index = 1
+
+[node name="Roof" type="Sprite2D" parent="."]
+position = Vector2(-108, 205)
+texture = ExtResource("06_roof_a")
+centered = false
+z_index = 1
+
+[node name="Crumbs" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("CrumbsPaint")
+count = 18
+quad = Rect2(0, 0, 1, 1)
+salt = 40
+area = Rect2(-26, -30, 52, 40)
+
+[node name="CaughtPaint" type="Node" parent="Crumbs"]
+script = ExtResource("caught_paint")

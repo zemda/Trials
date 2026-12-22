@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_thorns.svg" id="09_thorns"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+
+[node name="Thorns" type="Area2D" groups=["hazards"]]
+script = ExtResource("wreck_piece")
+collision_layer = 4
+collision_mask = 0
+z_index = -1
+size = Vector2i(2, 2)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("fitted_shape")
+inset = 8
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-24, -24)
+texture = ExtResource("09_thorns")
+centered = false
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("landing_mark")
+shape = 2

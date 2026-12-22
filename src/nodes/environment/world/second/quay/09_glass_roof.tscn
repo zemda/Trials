@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/09_glass_roof.svg" id="09_glass_roof"]
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/09_glass_bits.gdshader" id="09_glass_bits"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/09_glass.ogg" id="09_glass"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+
+[sub_resource type="ShaderMaterial" id="PanesPaint"]
+shader = ExtResource("09_glass_bits")
+shader_parameter/clock = 0
+shader_parameter/thrown = Vector2(60, 170)
+
+[sub_resource type="ShaderMaterial" id="BitsPaint"]
+shader = ExtResource("09_glass_bits")
+shader_parameter/clock = 0
+
+[node name="GlassRoof" type="Node2D"]
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(80, -56)
+texture = ExtResource("09_glass_roof")
+centered = false
+region_enabled = true
+region_rect = Rect2(88, 0, 648, 56)
+
+[node name="Panes" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("PanesPaint")
+count = 39
+quad = Rect2(-8, -8, 16, 16)
+salt = 5
+area = Rect2(86, -26, 628, 18)
+
+[node name="CaughtPaint" type="Node" parent="Panes"]
+script = ExtResource("caught_paint")
+
+[node name="Bits" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("BitsPaint")
+count = 85
+quad = Rect2(-3, -3, 6, 6)
+salt = 9
+area = Rect2(86, -30, 628, 22)
+
+[node name="CaughtPaint" type="Node" parent="Bits"]
+script = ExtResource("caught_paint")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("clock_sound")
+stream = ExtResource("09_glass")
+volume_db = 4.0
+max_distance = 1300
+attenuation = 1.6
+bus = &"SFX"
+position = Vector2(300, -20)

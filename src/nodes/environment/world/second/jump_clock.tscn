@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/room_clock.tscn" id="clock"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/jump_clock.gd" id="script"]
+
+[node name="JumpClock" instance=ExtResource("clock")]
+script = ExtResource("script")
+gives_back = true
