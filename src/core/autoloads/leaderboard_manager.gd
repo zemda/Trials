@@ -7,22 +7,6 @@ const TOTAL_LEADERBOARD = "total_sum_of_bests"
 signal entry_submitted(leaderboard_name: String, time_seconds: float)
 
 
-func _ready() -> void:
-	if not RunEnv.is_offline():
-		# deferred since talo stores the session token after the signal
-		Talo.players.identified.connect(_ensure_all_leaderboards_exist.unbind(1), CONNECT_DEFERRED | CONNECT_ONE_SHOT)
-
-
-func _ensure_all_leaderboards_exist() -> void:
-	for leaderboard in get_all_leaderboards():
-		var res := await Talo.leaderboards.get_entries(leaderboard["id"], 0)
-		if res == null:
-			if await Talo.is_offline():
-				return
-		elif res.entries.is_empty():
-			await Talo.leaderboards.add_entry(leaderboard["id"], 999999.0)
-
-
 func submit_level_time(level_path: String, time_seconds: float) -> void:
 	var level := LevelCatalog.find(level_path)
 	if level == null or not GameManager.session.is_ranked():
