@@ -2,11 +2,26 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_storm.svg" id="2_pal"]
+[ext_resource type="Resource" path="res://levels/depth/themes/storm_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/storm_vista.tscn" id="4_vista"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="5_support"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/storm_strut.tscn" id="6_strut"]
+
+[sub_resource type="Resource" id="Struts"]
+script = ExtResource("5_support")
+scene = ExtResource("6_strut")
+caves = false
+min_length = 2
+max_drop = 50
+spacing = 10
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(0.9, 1, 1.1, 1)
+rules = Array[Resource]([SubResource("Struts")])

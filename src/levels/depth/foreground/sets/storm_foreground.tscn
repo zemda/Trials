@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/storm_vent.tscn" id="2_vent"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/storm_vent_far.tscn" id="3_vent"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/storm_rail.tscn" id="4_rail"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/storm_rail_far.tscn" id="5_rail"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/storm_spout.tscn" id="6_spout"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="8_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="9_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/front/flakes.svg" id="10_flakes"]
+
+[sub_resource type="ShaderMaterial" id="Flakes"]
+shader = ExtResource("9_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(150, 110)
+shader_parameter/flutter = 8.0
+shader_parameter/size_range = Vector2(0.8, 2.0)
+
+[node name="StormForeground" type="Node2D"]
+
+[node name="Vents" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("2_vent")
+far_scene = ExtResource("3_vent")
+count = 3
+period = 1100.0
+period_across = 400.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.8, 0.95)
+mirrors = false
+drift = 0.0
+seed_value = 299
+
+[node name="Rails" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_rail")
+far_scene = ExtResource("5_rail")
+count = 3
+period = 1100.0
+period_across = 400.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.05)
+mirrors = false
+drift = 0.0
+seed_value = 140
+
+[node name="Spouts" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("6_spout")
+count = 3
+period = 1100.0
+period_across = 200.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1)
+mirrors = false
+drift = 0.0
+seed_value = 588
+
+[node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Flakes")
+texture = ExtResource("10_flakes")
+script = ExtResource("8_flakes")

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/front/rail_far.svg" id="2"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/front/flag.svg" id="4"]
+
+[sub_resource type="Animation" id="Flutter_blow"]
+resource_name = "blow"
+length = 0.56
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flag:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.385, 0.42, 0.455, 0.49, 0.525),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="Flutter_clips"]
+_data = {
+&"blow": SubResource("Flutter_blow")
+}
+
+[node name="StormRailFar" type="Node2D"]
+script = ExtResource("1")
+area = Rect2(0, -106, 199, 202)
+parts = Array[Rect2]([Rect2(0, -62, 40, 142), Rect2(40, -60, 40, 122), Rect2(80, -62, 39, 111), Rect2(119, -60, 40, 108), Rect2(159, -106, 40, 154), Rect2(85, -100, 92, 46)])
+
+[node name="Gallery" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-72, -106)
+
+[node name="Flag" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-3, -18)
+hframes = 4
+vframes = 4
+position = Vector2(177, -84)
+scale = Vector2(-1, 1)
+script = ExtResource("3")
+reach = 0.1
+period = 5.3
+
+[node name="Flutter" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Flutter_clips")
+}
+autoplay = &"blow"
