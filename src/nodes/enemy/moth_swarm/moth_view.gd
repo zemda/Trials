@@ -31,6 +31,8 @@ const FALLS_APART := 1.5
 const FEELS := 70.0
 const OFF := 4.0
 const FLAT := 10.0
+## pictures of their wings a second, at home and when they fly for him
+const FLAPS := Vector2(24.0, 60.0)
 
 var _swarm: Swarm
 var _flock: MothFlock
@@ -45,6 +47,7 @@ var _tick := 0
 var _inner := Basis.IDENTITY
 var _outer := Basis.IDENTITY
 var _ran := 0.0
+var _flaps := 0.0
 ## the last it saw of him, and where he fell
 var _seen := Vector2.ZERO
 var _spot := Vector2.ZERO
@@ -167,7 +170,7 @@ func _move(delta: float) -> void:
 	var shape := _shape(head)
 	_swarm.gather(_flock.who(Does.FILLS), _middle(), shape * _inner, _air)
 	_swarm.gather(_flock.who(Does.GATHERS), _middle(), shape * _outer, _air)
-	_swarm.circle(_flock.who(Does.DANCES), now.place, Vector2(8.0, 10.0), Vector2(46.0, 42.0), 1.0, _air)
+	_swarm.circle(_flock.who(Does.DANCES), now.place, Vector2(3.0, 4.0), Vector2(54.0, 48.0), 1.0, _air)
 	_swarm.stream(_flock.who(Does.STREAMS), _path, _tick % TAIL, head, 11.0, 3.4, _tick * 0.07, _air)
 	if moment.state == &"CALLED":
 		_swarm.circle(_flock.who(Does.SURROUNDS), now.place + _flame(), Vector2(9.0, 8.0), Vector2(36.0, 27.0), 3.0, _lit)
@@ -197,6 +200,8 @@ func _flame() -> Vector2:
 
 func _draw_them(delta: float) -> void:
 	_ran += weights.at[Weight.ROLL].y * delta
+	_flaps += delta * (FLAPS.x if moment.state == &"LOOSE" else FLAPS.y)
+	figure.light.move(_middle())
 	if _flock.is_reseated:
 		_flock.is_reseated = false
 		_picture.seat(_flock.up)
@@ -205,4 +210,4 @@ func _draw_them(delta: float) -> void:
 		room = room.merge(Rect2(now.place + _flame(), Vector2.ZERO).grow(56.0))
 	elif since < STAYS + FALLS_APART + 1.0:
 		room = room.merge(Rect2(_spot, Vector2.ZERO).grow(70.0))
-	_picture.lay(_swarm, now.place, _middle(), Vector2.ZERO if _over > 0.0 else speed * delta, weights.at[Weight.CLOSED].x, _heading(), _tick, _ran, room)
+	_picture.lay(_swarm, now.place, _middle(), Vector2.ZERO if _over > 0.0 else speed * delta, weights.at[Weight.CLOSED].x, _heading(), _flaps, _ran, room)

@@ -9,6 +9,7 @@ static var _raw: CanvasItemMaterial
 
 ## the number of the body in what it draws, see creature_skin.gdshader
 var band := 0
+var light: CreatureLight
 
 var _whole: RID
 var _items: Array[RID] = []
@@ -24,6 +25,7 @@ func _init(skin: CreatureSkin, sheet: CreatureSheet) -> void:
 		RenderingServer.canvas_item_set_draw_index(item, i)
 		_items.append(item)
 		wear(i, i)
+	light = CreatureLight.new(skin, sheet, _whole, _items)
 
 
 ## data for the shader of the skin, no light may fall on it before
@@ -80,16 +82,20 @@ func leg(first: int, hip: Vector2, foot: Vector2, bones: Vector2, bend: Vector2,
 ## 1 it is found at once in every map, 0 its flesh hides in the dark
 func stand_out(share: float) -> void:
 	RenderingServer.canvas_item_set_modulate(_whole, Color(lerpf(0.96, 1.0, share), 1.0, 1.0))
+	light.shine(share)
 
 
 ## drawn like what is far away, for a dead one
 func fade(on: bool) -> void:
 	RenderingServer.canvas_item_set_modulate(_whole, Color(0.5, 1.0, 1.0) if on else Color.WHITE)
+	light.shine(0.0 if on else 1.0)
 
 
 ## all of it red, a warning. only bone and flesh with a light of its own can do that
 func burn(on: bool) -> void:
 	RenderingServer.canvas_item_set_modulate(_whole, Color(BURNS, 1.0, 1.0) if on else Color.WHITE)
+	if on:
+		light.flare()
 
 
 ## all of it larger round a point, only to the eye
@@ -108,6 +114,7 @@ func show(on: bool) -> void:
 ## it stands somewhere else at once, nothing is blended from where it was
 func cut() -> void:
 	RenderingServer.canvas_item_reset_physics_interpolation(_whole)
+	light.cut()
 	for part in _items.size():
 		cut_part(part)
 

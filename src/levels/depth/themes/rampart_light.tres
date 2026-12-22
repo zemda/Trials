@@ -9,6 +9,7 @@ light = Color(0.55, 0.17, 0.142, 1)
 shade = Color(0.05, 0.06, 0.08, 1)
 softness = 0.2
 edge_gain = 0.45
+on_creatures = Color(0.5, 0.54, 0.6, 1)
 haze_light = Color(0.09, 0.105, 0.135, 1)
 haze_shade = Color(0.045, 0.058, 0.08, 1)
 haze_density = 1.15

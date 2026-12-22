@@ -3,6 +3,7 @@ extends Resource
 
 ## share of the light a still picture takes, it has no blocks to cast shadows on it
 const STILL_LIT := 0.6
+const LIFE_SATURATION := 0.45
 
 ## how far a shadow moves sideways and down per unit of depth, in px
 @export var slope := Vector2(150.0, 190.0)
@@ -15,6 +16,8 @@ const STILL_LIT := 0.6
 @export_range(0.0, 2.0) var edge_gain := 0.5
 ## falls on creatures instead of the light and the edge of the map, for one whose backdrop has the colour they would get
 @export var on_creatures := Color.TRANSPARENT
+## the light creatures carry, none is the opposite of the light of the map
+@export var life := Color.TRANSPARENT
 @export_group("Daylight")
 ## what is left of the light and its colour, from the first height of the span to the second, none leaves all of it
 @export var daylight: Gradient
@@ -47,6 +50,10 @@ func light_on_still(scale: float) -> Color:
 ## and what is added to it
 func haze_on_still(scale: float) -> Color:
 	return haze_shade.lerp(haze_light, STILL_LIT) * _haze_at(scale)
+
+
+func life_color() -> Color:
+	return life if life.a > 0.0 else Color.from_hsv(fposmod(light.h + 0.5, 1.0), minf(light.s, LIFE_SATURATION), 1.0)
 
 
 func _haze_at(scale: float) -> float:

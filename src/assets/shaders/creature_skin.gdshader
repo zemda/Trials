@@ -1,15 +1,17 @@
 shader_type canvas_item;
 /* the parts of a creature are data: red says what a cell is made of, green how light it is,
    blue is the number of the body times 32 and the order of the part in it. here they get the light and the edge of the map.
-   red is 60 for flesh, down to 58 it hides in the dark, 68 for flesh with a light of its own, 100 for bone, 130 for rope and crumbs,
+   red is 60 for flesh, down to 58 it hides in the dark, 68 for flesh with a light of its own, 88 for what glows, 100 for bone, 114 for wings that catch the moon, 130 for rope and crumbs,
    144 to 159 for broken ground, 170 for water, 180 for glass, 224 for what is dark, 240 for mint. half of it is far away or dead,
-   68 and 100 burn at 64 and 94 */
+   68, 88 and 100 burn at 64, 83 and 94 */
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec3 light = vec3(0.45, 0.45, 0.45);
 uniform vec3 shade = vec3(0.09, 0.09, 0.09);
 uniform vec3 edge = vec3(1.0, 1.0, 1.0);
-/* what the dusk of the map takes, given back to the mint */
+/* the light creatures carry in this map, what is pale on them leans to it and so away from the edge of the map */
+uniform vec3 life = vec3(1.0, 1.0, 1.0);
+/* what the dusk of the map takes, given back to the mint and most of it to wings */
 uniform vec3 dusk = vec3(1.0, 1.0, 1.0);
 /* the ground of the map, for what is made of it */
 uniform sampler2D fill : repeat_enable, filter_nearest, hint_default_black;
@@ -35,18 +37,32 @@ vec3 hide(int level) {
 	return light * (level == 3 ? 0.88 : 1.25);
 }
 
-vec3 bone(int level) {
-	if (level <= 0) { return edge * 0.12 + shade * 0.3; }
-	if (level == 1) { return edge * 0.36 + light * 0.1; }
-	if (level == 2) { return edge * 0.62 + 0.08; }
-	if (level == 3) { return edge * 0.5 + 0.46; }
+vec3 pale_as(vec3 hue, int level) {
+	if (level <= 0) { return hue * 0.12 + shade * 0.3; }
+	if (level == 1) { return hue * 0.36 + light * 0.1; }
+	if (level == 2) { return hue * 0.62 + 0.08; }
+	if (level == 3) { return hue * 0.5 + 0.46; }
 	return vec3(0.995);
+}
+
+vec3 bone(int level) {
+	return pale_as(mix(edge, life, 0.4), level);
+}
+
+vec3 wing(int level) {
+	return min(pale_as(mix(edge, life, 0.75), level) * mix(vec3(1.0), dusk, 0.8), 1.0);
+}
+
+/* white where it is brightest */
+vec3 glow(int level) {
+	return level > 3 ? mix(life, vec3(1.0), 0.75) : life * (0.55 + 0.15 * float(level));
 }
 
 /* 3 for its bright surface */
 vec3 water(float tone) {
-	vec3 deep = edge * 0.48 + light * 0.25;
-	return tone > 0.0 ? mix(deep, edge, tone / 3.0) : deep * (1.0 + 0.25 * tone);
+	vec3 hue = mix(edge, life, 0.6);
+	vec3 deep = hue * 0.48 + light * 0.25;
+	return tone > 0.0 ? mix(deep, hue, tone / 3.0) : deep * (1.0 + 0.25 * tone);
 }
 
 /* flesh with a light of its own is lighter than the others and half as deep in the colour of the map */
@@ -86,7 +102,7 @@ void fragment() {
 		vec4 lit = NEAR(-1.0, -1.0);
 		bool far = stuff < 55;
 		int whole = far ? stuff * 2 : stuff;
-		bool burns = (whole > 61 && whole < 65) || (whole > 91 && whole < 96);
+		bool burns = (whole > 61 && whole < 65) || (whole > 81 && whole < 85) || (whole > 91 && whole < 96);
 		if (stuff < 40 || (stuff > 54 && stuff < 80)) {
 			bool shines = burns || (whole > 65 && whole < 72);
 			float v = 0.75 + tone - (far ? 1.0 : 0.0) + (shines ? 1.0 : 0.0);
@@ -101,7 +117,7 @@ void fragment() {
 			}
 			bool other = lit.a > 0.5 && BODY(lit) < BODY(here);
 			if (min(min(right.a, left.a), min(down.a, up.a)) < 0.5 || other) {
-				paint.rgb = (shines ? mix(bone(2), bone(3), 0.5) : light * 0.62 + edge * 0.3) * (far ? 0.75 : 1.0);
+				paint.rgb = (shines ? mix(bone(2), bone(3), 0.5) : light * 0.62 + edge * 0.18) * (far ? 0.75 : 1.0);
 			}
 			if ((lit.a < 0.5 || other) && !far) {
 				bool covered = other || NEAR(-4.0, -4.0).a + NEAR(-6.0, -6.0).a + NEAR(-9.0, -9.0).a + NEAR(-13.0, -13.0).a > 0.5;
@@ -110,13 +126,14 @@ void fragment() {
 				}
 			}
 			paint.rgb *= mix(HIDDEN, 1.0, clamp(far ? float(stuff - 29) : float(stuff - 58) * 0.5, 0.0, 1.0));
-		} else if (stuff < 110) {
+		} else if (stuff < 120) {
 			vec4 low = NEAR(1.0, 1.0);
 			float v = 3.0 + tone - (far ? 1.0 : 0.0);
 			v += abs(lit.b - here.b) + abs(lit.r - here.r) > 0.003 ? 1.0 : 0.0;
 			v -= abs(low.b - here.b) + abs(low.r - here.r) > 0.003 ? 1.0 : 0.0;
 			v -= abs(down.b - here.b) + abs(down.r - here.r) > 0.003 ? 0.7 : 0.0;
-			paint = vec4(bone(clamp(int(floor(v + 0.5)), 0, 4)), 1.0);
+			int level = clamp(int(floor(v + 0.5)), 0, 4);
+			paint = vec4(stuff > 110 ? wing(level) : stuff > 85 && stuff < 90 ? glow(level) : bone(level), 1.0);
 		} else if (stuff > 119 && stuff < 140) {
 			paint = vec4((edge * 0.42 + light * 0.25) * (1.0 + 0.25 * tone), 1.0);
 		} else if (stuff > 143 && stuff < 160) {

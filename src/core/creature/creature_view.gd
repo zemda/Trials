@@ -145,6 +145,7 @@ func step(delta: float) -> void:
 	if moment.still:
 		weights.hush()
 	_follow(delta)
+	figure.light.step(sin(TAU * _beat), delta)
 
 
 func rest() -> void:

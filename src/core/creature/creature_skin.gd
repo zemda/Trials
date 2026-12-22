@@ -8,10 +8,17 @@ const NAME := "CreatureSkin"
 const BANDS := 8
 ## how far outside the view a body still moves (px)
 const MARGIN := Vector2(210.0, 120.0)
+## how far outside a body its shader draws, and how far it looks (px)
+const LINE := 2.0
+const REACH := 14.0
 ## how bright flesh in full light is in every map, 45 steps of lightness
 const LIT := 0.1455
 
 var crumbs: Crumbs
+## its bodies light and darken what is behind them, those of a ghost do not
+var lit := true
+## the colour of that light
+var life := Color.WHITE
 
 var _bodies := 0
 var _view := Rect2()
@@ -38,12 +45,15 @@ static func for_ghost(root: CanvasItem) -> CreatureSkin:
 	skin.z_as_relative = false
 	skin.z_index = GhostWorldPlayback.Z_INDEX
 	skin.visibility_layer = PlayShapes.SHADOWLESS
+	skin.lit = false
 	root.add_child(skin)
 	skin.dress(root)
 	return skin
 
 
 func _ready() -> void:
+	fit_margin = LINE
+	clear_margin = REACH
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	global_transform = Transform2D.IDENTITY
 	crumbs = Crumbs.new(self)
@@ -66,13 +76,16 @@ func dress(place: Node) -> void:
 	if kit != null and kit.block_skin != null:
 		_give(look, &"fill_tint", kit.block_skin.tint)
 		look.set_shader_parameter(&"fill", kit.block_skin.fill)
-	var depth := level.depth()
-	if depth != null and depth.light != null:
-		var own := depth.light.on_creatures
-		_give(look, &"light", own if own.a > 0.0 else _lit(_lit(depth.light.light).lerp(_lit(MapKit.edge_of(place)), 0.5)))
-		_give(look, &"shade", depth.light.shade)
-	if level.map_theme() != null:
-		_give(look, &"dusk", Color.WHITE / level.map_theme().light_tint)
+	var theme := level.map_theme()
+	if theme != null:
+		_give(look, &"dusk", Color.WHITE / theme.light_tint)
+	var light := level.place_light
+	if light != null:
+		var line := theme.kit.edge_color() if theme != null and theme.kit != null else Color.WHITE
+		_give(look, &"light", light.on_creatures if light.on_creatures.a > 0.0 else _lit(_lit(light.light).lerp(_lit(line), 0.5)))
+		_give(look, &"shade", light.shade)
+		life = light.life_color()
+		_give(look, &"life", life)
 
 
 ## the hue of the map, as bright in all of them

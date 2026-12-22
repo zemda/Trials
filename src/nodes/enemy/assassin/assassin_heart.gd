@@ -53,6 +53,8 @@ func race(now: CreatureInput, distance: float) -> void:
 func step(delta: float) -> bool:
 	_phase += _beats * delta
 	var beat := _phase >= 1.0
+	if beat:
+		_figure.light.flare()
 	_phase = fposmod(_phase, 1.0)
 	var after := _phase / _beats
 	var large := after < FIRST or _beats < RACES and after > SECOND.x and after < SECOND.y

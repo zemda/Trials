@@ -26,6 +26,9 @@ const KEEPS := &"keeps"
 @export var respawn_delay: float = 0.6
 @export var abilities: int = 0
 
+## the light of the map, it stays when depth is off
+var place_light: PlaceLight
+
 var _player: Player
 var _pathfinder_manager: PathfinderManager
 var _current_checkpoint: NodePath
@@ -51,6 +54,8 @@ func _enter_tree() -> void:
 	if GameManager.session != null:
 		seed(GameManager.session.dice_for(scene_file_path))
 	DepthSpawner.spawn(self)
+	if depth() != null:
+		place_light = depth().light
 
 
 func _ready() -> void:

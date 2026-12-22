@@ -73,13 +73,13 @@ func gather(who: PackedInt32Array, middle: Vector2, turned: Basis, air: OpenAir)
 	_pull(who, Flight.FIRM)
 
 
-## each on its own way round a place, a floor throws it back
+## each on its own way round a place, the nearer to it the more there are. a floor throws them back
 func circle(who: PackedInt32Array, middle: Vector2, least: Vector2, most: Vector2, quick: float, air: OpenAir) -> void:
 	var from := air.from
 	var to := air.to
 	for i in who:
 		var way := _go_on(i, quick)
-		var goal := middle + Vector2.from_angle(way.x) * least.lerp(most, way.y)
+		var goal := middle + Vector2.from_angle(way.x) * least.lerp(most, way.y * way.y)
 		goals[i] = (goal.clamp(from, to) * 2.0 - goal).clamp(from, to)
 	_pull(who, Flight.LOOSE)
 

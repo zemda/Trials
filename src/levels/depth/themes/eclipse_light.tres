@@ -12,6 +12,7 @@ script = ExtResource("1_light")
 slope = Vector2(120, 200)
 light = Color(0.5, 0.385, 0.21, 1)
 shade = Color(0.05, 0.046, 0.046, 1)
+on_creatures = Color(0.5, 0.54, 0.59, 1)
 haze_light = Color(0.21, 0.162, 0.088, 1)
 haze_shade = Color(0.04, 0.037, 0.037, 1)
 haze_density = 1.1

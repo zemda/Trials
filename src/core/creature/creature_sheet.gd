@@ -11,3 +11,14 @@ extends Resource
 @export var orders := PackedByteArray()
 ## 1 for what is on the far side of the body
 @export var far := PackedByteArray()
+@export_group("Light")
+## the part its own light comes from, how far that reaches (px) and how bright it is
+@export var glow_from := ""
+@export var glow_reach := 44.0
+@export_range(0.0, 1.0) var glow := 0.0
+## none is the light of creatures in the map
+@export var glow_tint := Color.TRANSPARENT
+## the part round which the wall behind it is darker, half of how far (px) and how much
+@export var dark_from := ""
+@export var dark_size := Vector2(48.0, 32.0)
+@export_range(0.0, 1.0) var dark := 0.0
