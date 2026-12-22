@@ -91,7 +91,7 @@ func bite_offset() -> Vector2:
 
 
 func carry_velocity() -> Vector2:
-	return _hold.carry_velocity if hooked else Vector2.ZERO
+	return _hold.carry_velocity if get_anchor() != null and hooked else Vector2.ZERO
 
 
 func pivot() -> Vector2:

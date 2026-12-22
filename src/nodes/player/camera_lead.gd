@@ -19,6 +19,11 @@ func _init(player: Player, hook: GrapplingHook) -> void:
 	_hook = hook
 
 
+func reset() -> void:
+	offset = Vector2.ZERO
+	_target = Vector2.ZERO
+
+
 func update(delta: float, view: Vector2) -> void:
 	var carry := _hook.carry_velocity()
 	if carry != Vector2.ZERO:

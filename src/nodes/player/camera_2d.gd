@@ -27,6 +27,7 @@ func _ready() -> void:
 	drag_horizontal_enabled = true
 	drag_vertical_enabled = true
 	get_tree().physics_frame.connect(_on_tick_start)
+	GameManager.level_loaded.connect(_lead.reset)
 
 
 # ahead of every node, so the aim holds still for the whole tick
