@@ -6,6 +6,7 @@ const PLAYER_GROUP := &"Player"
 const LIMIT_MARGIN := 8.0
 
 var level: Node2D
+var background: Background
 var ground: TileMapLayer
 var grid: SolidGrid
 var back_scale := 0.88
@@ -13,6 +14,13 @@ var quality := DepthQuality.FULL
 var player: Node2D
 var watch: ForegroundWatch
 var light: PlaceLight
+## null when nothing in the play plane throws a shadow
+var shapes: PlayShapes
+## what the light has to get past, the blocks and maybe a back wall
+var front_mask: Texture2D
+## apparent size of the back of the wall, 0 when the light finds none
+var wall_scale := 0.0
+var windows: Array[WallWindow] = []
 
 var _zones: Array[Rect2] = []
 var _walled_outside := false
@@ -27,10 +35,18 @@ func is_seen(surface: Vector2, away: Vector2i) -> bool:
 	return surface.y > manager.camera_limit_top + LIMIT_MARGIN if away == Vector2i.UP else surface.y < manager.camera_limit_bottom - LIMIT_MARGIN
 
 
-func read_background(background: Background) -> void:
+func read_background(from: Background) -> void:
+	background = from
 	_zones = background.bounded_zones()
 	_walled_outside = background.map_theme.kind == BackgroundTheme.Kind.WALLS
 	_walled_inside = background.zone_theme.kind == BackgroundTheme.Kind.WALLS
+
+
+## around all that may have a back wall
+func walled_area() -> Rect2:
+	if _walled_outside or _zones.is_empty():
+		return ScreenQuad.EVERYWHERE
+	return _zones.reduce(func(all: Rect2, zone: Rect2) -> Rect2: return all.merge(zone))
 
 
 func is_walled(world: Vector2) -> bool:

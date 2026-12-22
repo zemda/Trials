@@ -7,12 +7,15 @@ var first_cell := Vector2i.ZERO
 var size := Vector2i.ZERO
 var world_origin := Vector2.ZERO
 
+var _margin := 0
 var _solid := PackedByteArray()
+var _edges: Dictionary[Vector2i, Array] = {}
 var _texture: ImageTexture
 
 
 static func from_layer(layer: TileMapLayer, margin: int) -> SolidGrid:
 	var grid := SolidGrid.new()
+	grid._margin = margin
 	var used := layer.get_used_rect().grow(margin)
 	grid.first_cell = used.position
 	grid.size = used.size
@@ -44,6 +47,19 @@ func cell_rect(cell: Vector2i) -> Rect2:
 
 func cells() -> Rect2i:
 	return Rect2i(first_cell, size)
+
+
+## the solid cells with none above them or none below, row by row
+func edge(away: Vector2i) -> Array[Vector2i]:
+	if not _edges.has(away):
+		var found: Array[Vector2i] = []
+		var at := _solid.find(255)
+		while at >= 0:
+			if _solid[at + away.y * size.x] == 0:
+				found.append(first_cell + Vector2i(at % size.x, floori(float(at) / size.x)))
+			at = _solid.find(255, at + 1)
+		_edges[away] = found
+	return _edges[away]
 
 
 ## free cells from one on before the next solid one, -1 when there is none within limit
@@ -78,18 +94,29 @@ func to_texture() -> ImageTexture:
 	return _texture
 
 
+## red are the solid cells, green and blue two more things to know of every cell
+func to_texture_with(green: PackedByteArray, blue: PackedByteArray) -> ImageTexture:
+	var bytes := PackedByteArray()
+	bytes.resize(_solid.size() * 3)
+	for i in _solid.size():
+		bytes[3 * i] = _solid[i]
+		bytes[3 * i + 1] = green[i]
+		bytes[3 * i + 2] = blue[i]
+	return ImageTexture.create_from_image(Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGB8, bytes))
+
+
 func to_image(bytes: PackedByteArray) -> Image:
 	return Image.create_from_data(size.x, size.y, false, Image.FORMAT_R8, bytes)
 
 
-## steps to the nearest solid (or open) cell, capped at limit
+## steps to the nearest solid (or open) cell, capped at limit, the ground goes on below its lowest row
 func steps_from(solid: bool, limit: int) -> PackedInt32Array:
 	var count := size.x * size.y
 	var steps := PackedInt32Array()
 	steps.resize(count)
 	steps.fill(limit)
 	var queue := PackedInt32Array()
-	for i in count:
+	for i in count - size.x * _margin:
 		if (_solid[i] != 0) == solid:
 			steps[i] = 0
 			queue.append(i)

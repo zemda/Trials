@@ -1,5 +1,6 @@
 extends TrialsTest
 
+const VISTAS := "res://levels/depth/vista"
 const LEVELS: Array[String] = [
 	"res://levels/level01/Level01.tscn",
 	"res://levels/level02/Level02.tscn",
@@ -14,6 +15,19 @@ const LEVELS: Array[String] = [
 	"res://levels/level11/Level11.tscn",
 	"res://levels/level12/Level12.tscn",
 ]
+
+
+func test_sheets_are_stored_small() -> void:
+	for file in DirAccess.get_files_at(VISTAS):
+		if not file.ends_with(".tscn"):
+			continue
+		var vista := (load(VISTAS.path_join(file)) as PackedScene).instantiate()
+		for plane: VistaPlane in vista.find_children("*", "VistaPlane", true, false):
+			if plane.structure != null:
+				var drawing := plane.structure.resource_path
+				var place := drawing.get_basename() + Sheet.SUFFIX
+				check(ResourceLoader.exists(place) and (load(place) as Sheet).source == FileAccess.get_md5(drawing), "%s has a stored sheet made from it, one run of its level makes it" % drawing)
+		vista.free()
 
 
 func _dressed(path: String, quality: int) -> Node:

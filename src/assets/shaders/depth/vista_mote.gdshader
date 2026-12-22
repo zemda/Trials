@@ -14,5 +14,5 @@ void fragment() {
 	if (COLOR.a * light_at(texel / near_scale, depth) < 0.35) {
 		discard;
 	}
-	COLOR = vec4(through_air(COLOR.rgb * light_tint, depth, 1.0, 0.0), 1.0);
+	COLOR = vec4(through_air(COLOR.rgb * light_tint * daylight, depth, 1.0, 0.0), 1.0);
 }

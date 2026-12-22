@@ -7,8 +7,10 @@ const BODILESS: Array[StringName] = [&"storable", &"switch_triggers", &"echo_shr
 const PLAYER_SIZE := Vector2(16.0, 32.0)
 ## ground and ropes further from the player than this may pass behind a piece
 const REACH := 240.0
+## seconds ahead of him for which that holds, else pieces come in for a moment only
+const AHEAD := 0.5
 ## things this close to the view are followed every frame
-const FOLLOW_MARGIN := 128.0
+const FOLLOW_MARGIN := 192.0
 ## frames until a thing far from the view is looked at again
 const TURNS := 16
 ## a view that moves further than this between two looks wakes the whole level
@@ -25,8 +27,8 @@ var _ropes: Array[Rope] = []
 var _solid_cells := {}
 var _landings: LandingSpots
 var _tree_changed := true
-var _player: Node2D
-# what is in the view, then the ground and ropes around the player
+var _player: CharacterBody2D
+# the player, what else is in the view, then the ground and ropes around him
 var _seen: Array[Rect2] = []
 var _in_view := 0
 var _seen_view := Rect2()
@@ -52,6 +54,13 @@ func covers(area: Rect2) -> bool:
 	return _homes.any(area.intersects)
 
 
+## everything in the level that starts in sight and every edge to land on
+func must_see() -> Array[Rect2]:
+	var seen := _homes.filter(func(home: Rect2) -> bool: return home.position.is_finite())
+	_landings.collect_all(seen)
+	return seen
+
+
 func covers_ground(area: Rect2) -> bool:
 	var first := _cell_of(area.position)
 	var last := _cell_of(area.end)
@@ -72,11 +81,12 @@ func hides(area: Rect2) -> bool:
 
 
 ## px between a rect near the view and what the player must see, land on or grab, at most limit
-func gap(area: Rect2, limit: float) -> float:
+func gap(area: Rect2, limit: float, bodies_only := false) -> float:
 	_look()
 	var around := area.grow(limit)
 	var nearest := limit
-	for seen in _seen:
+	for i in _in_view if bodies_only else _seen.size():
+		var seen := _seen[i]
 		if around.intersects(seen):
 			nearest = minf(nearest, (seen.position - area.end).max(area.position - seen.end).max(Vector2.ZERO).length())
 	return nearest
@@ -88,7 +98,7 @@ func _mark_tree_changed() -> void:
 
 func _refresh() -> void:
 	_tree_changed = false
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as CharacterBody2D
 	_bodiless.clear()
 	for group in BODILESS:
 		for node in get_tree().get_nodes_in_group(group):
@@ -105,6 +115,8 @@ func _note_homes() -> void:
 	for rope in _ropes:
 		for point in rope.point_positions():
 			_homes.append(Rect2(point, Vector2.ZERO).grow(SeenThing.SLACK))
+	for cog: Cog in level.find_children("*", "Cog", true, false):
+		_homes.append(Rect2(cog.global_position, Vector2.ZERO).grow(cog.radius + Cog.RIM))
 	for rail: RailHook in level.find_children("*", "RailHook", true, false):
 		for step in ceili(rail.route_length() / SolidGrid.TILE) + 1:
 			var point := rail.to_global(rail.point_at(step * SolidGrid.TILE))
@@ -124,6 +136,8 @@ func _look() -> void:
 		_refresh()
 	_wake(view.grow(TURNS * JUMP), jumped)
 	_seen.clear()
+	if _player != null:
+		_seen.append(Rect2(_player.global_position - Vector2(PLAYER_SIZE.x * 0.5, PLAYER_SIZE.y), PLAYER_SIZE))
 	for thing in _awake:
 		if thing.bounds.intersects(view):
 			thing.update()
@@ -134,7 +148,8 @@ func _look() -> void:
 			_seen.append(Rect2(middle, Vector2.ZERO))
 	_in_view = _seen.size()
 	if _player != null:
-		_look_around(_player.global_position)
+		var way := (_player.velocity * AHEAD).limit_length(REACH)
+		_look_around(Rect2(_player.global_position, Vector2.ZERO).expand(_player.global_position + way))
 
 
 # what is far from the view sleeps, a share of the level is asked again every frame
@@ -151,10 +166,8 @@ func _wake(around: Rect2, all: bool) -> void:
 		thing.awake = near
 
 
-func _look_around(feet: Vector2) -> void:
-	_seen.append(Rect2(feet - Vector2(PLAYER_SIZE.x * 0.5, PLAYER_SIZE.y), PLAYER_SIZE))
-	_in_view += 1
-	var near := Rect2(feet, Vector2.ZERO).grow(REACH)
+func _look_around(path: Rect2) -> void:
+	var near := path.grow(REACH)
 	_landings.collect(near, _seen)
 	for rope in _ropes:
 		var hanging := Rect2(rope.global_position, Vector2.ZERO)
@@ -180,8 +193,9 @@ func _forget(thing: SeenThing) -> void:
 	_awake.erase(thing)
 
 
+# tiles that only cover a room carry nobody
 func _track_ground(layer: TileMapLayer) -> void:
-	if layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
+	if not layer.collision_enabled or layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
 		return
 	for cell in layer.get_used_cells():
 		_solid_cells[_cell_of(layer.to_global(layer.map_to_local(cell)))] = true

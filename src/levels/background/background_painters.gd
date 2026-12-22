@@ -66,13 +66,16 @@ func use_tint(outside: Color, inside: Color, zones: Array[Rect2]) -> void:
 	_tints = PackedColorArray([outside, inside])
 	if outside == Color.WHITE and inside == Color.WHITE:
 		if _tint != null:
-			_drop(_tint)
+			_drop(_tint.get_parent())
 			_tint = null
 		return
 	if _tint == null:
 		_tint = CanvasModulate.new()
 		_tint.name = "LightTint"
-		_host.add_child(_tint, false, Node.INTERNAL_MODE_BACK)
+		# below a plain node it still tints while the host hides
+		var apart := Node.new()
+		apart.add_child(_tint)
+		_host.add_child(apart, false, Node.INTERNAL_MODE_BACK)
 
 
 func show(view_center: Vector2, seconds: float) -> void:

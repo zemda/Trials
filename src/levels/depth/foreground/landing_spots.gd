@@ -33,5 +33,11 @@ func collect(area: Rect2, into: Array[Rect2]) -> void:
 				into.append(Rect2(from, row * SolidGrid.TILE - EDGE, to - from, 2.0 * EDGE))
 
 
+func collect_all(into: Array[Rect2]) -> void:
+	for row in _runs:
+		for run: Vector2i in _runs[row]:
+			into.append(Rect2(run.x * SolidGrid.TILE, row * SolidGrid.TILE - EDGE, (run.y + 1 - run.x) * SolidGrid.TILE, 2.0 * EDGE))
+
+
 static func _is_top(solid: Dictionary, cell: Vector2i) -> bool:
 	return solid.has(cell) and not solid.has(cell + Vector2i.UP)

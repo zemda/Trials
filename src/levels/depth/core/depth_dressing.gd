@@ -33,7 +33,6 @@ func _ready() -> void:
 	context.grid = SolidGrid.from_layer(ground, GRID_MARGIN)
 	context.back_scale = back_scale
 	context.quality = quality
-	context.light = light
 	context.player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:
@@ -46,11 +45,28 @@ func _ready() -> void:
 	context.watch = ForegroundWatch.new()
 	context.watch.level = context.level
 	add_child(context.watch)
+	_let_light_in(layers)
+	for layer: DepthLayer in layers:
+		layer.prepare(context)
 	for layer: DepthLayer in layers:
 		await layer.build(context)
 		_reveal(layer)
 		await get_tree().process_frame
 	dressed.emit()
+
+
+## sheets of world behind the play plane cannot do without a light, everything else looks as drawn when there is none
+func _let_light_in(layers: Array[Node]) -> void:
+	context.light = light
+	if light == null and layers.any(func(layer: Node) -> bool: return layer is Vista):
+		context.light = PlaceLight.new()
+	context.front_mask = context.grid.to_texture()
+	context.windows.assign(find_children("*", "WallWindow", true, false))
+	if context.light == null or context.quality < DepthQuality.FULL:
+		return
+	context.shapes = PlayShapes.new()
+	context.shapes.setup(context, [self, context.ground, context.level.get_node_or_null("Background")])
+	add_child(context.shapes)
 
 
 # the loading screen is gone while layers still build

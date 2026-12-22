@@ -119,8 +119,10 @@ void fragment() {
 
 	vec3 color = texelFetch(palette, ivec2(band, min(row, ramp.y - 1)), 0).rgb;
 	if (place_gain > 0.0 && dot(normal, light_slope) < 0.0) {
-		float reached = light_at(floor(q) + 0.5 + normal, t * front_depth);
-		color += light_tint * place_gain * stepped(reached, 3.0, dither(floor(q))) * (detail.a > 0.5 ? detail.r : 0.7);
+		// q lies right on the edge of a block, half a px out of it rounding cannot tip over
+		vec2 spot = floor(q + 0.5 * normal) + 0.5;
+		float reached = light_at(spot + normal, t * front_depth);
+		color += light_tint * daylight * place_gain * stepped(reached, 3.0, dither(spot)) * (detail.a > 0.5 ? detail.r : 0.7);
 	}
 	COLOR = vec4(color, 1.0);
 }

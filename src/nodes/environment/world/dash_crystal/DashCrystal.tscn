@@ -10,6 +10,7 @@ radius = 9.0
 script = ExtResource("1_crystal")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+visibility_layer = 2
 physics_interpolation_mode = 2
 texture = ExtResource("2_full")
 

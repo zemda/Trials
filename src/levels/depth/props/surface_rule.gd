@@ -18,28 +18,25 @@ enum Side { UNDER_CEILING, ON_GROUND }
 
 func place(context: DepthContext, into: PropLayer) -> void:
 	var grid := context.grid
-	var area := grid.cells()
 	var away := Vector2i.DOWN if side == Side.UNDER_CEILING else Vector2i.UP
-	for y in range(area.position.y, area.end.y):
+	for cell in grid.edge(away):
+		if not picked(cell) or not _fits(grid, cell, away):
+			continue
 		if not await into.pacer.pace():
 			return
-		for x in range(area.position.x, area.end.x):
-			var cell := Vector2i(x, y)
-			if not _fits(grid, cell, away) or not picked(cell):
-				continue
-			var rect := grid.cell_rect(cell)
-			var anchor := Vector2(rect.get_center().x, rect.end.y if away == Vector2i.DOWN else rect.position.y)
-			if not context.is_seen(anchor, away) or not allowed(context, anchor + Vector2(away)) or not into.claim(_footprint(cell)):
-				continue
-			var prop := into.spawn(scene, anchor)
-			if span_max > 0:
-				prop.set("length", float(grid.free_cells(cell + away, away, span_max) * SolidGrid.TILE))
-			_keep_if_clear(prop)
+		var rect := grid.cell_rect(cell)
+		var anchor := Vector2(rect.get_center().x, rect.end.y if away == Vector2i.DOWN else rect.position.y)
+		if not context.is_seen(anchor, away) or not allowed(context, anchor + Vector2(away)) or not into.claim(_footprint(cell)):
+			continue
+		var prop := into.spawn(scene, anchor)
+		if span_max > 0:
+			prop.set("length", float(grid.free_cells(cell + away, away, span_max) * SolidGrid.TILE))
+		_keep_if_clear(prop)
 
 
 func _fits(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
-	return grid.is_solid(cell) and _clear(grid, cell, away) and _thin(grid, cell, away) and _deep(grid, cell, away) \
-		and _spans(grid, cell, away) and _faces_play(grid, cell, away)
+	return _clear(grid, cell, away) and _thin(grid, cell, away) and _deep(grid, cell, away) and _spans(grid, cell, away) \
+		and _faces_play(grid, cell, away)
 
 
 func _clear(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:

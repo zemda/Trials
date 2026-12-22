@@ -8,5 +8,6 @@ func _init() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	z_as_relative = false
+	visibility_layer = PlayShapes.SHADOWLESS
 	fit_margin = 6.0
 	clear_margin = 6.0

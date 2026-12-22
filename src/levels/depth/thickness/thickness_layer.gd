@@ -11,6 +11,8 @@ const SHADER := preload("res://assets/shaders/depth/thickness.gdshader")
 ## Cells the face march walks per pixel on the simple quality.
 @export_range(1, 24) var simple_cells := 10
 
+var _light: PlaceLight
+
 
 func build(context: DepthContext) -> void:
 	light_source = context.player
@@ -24,7 +26,14 @@ func build(context: DepthContext) -> void:
 	shader_material.set_shader_parameter("seam_every", seam_every)
 	shader_material.set_shader_parameter("light_radius", light_radius)
 	if context.light != null:
-		context.light.apply(shader_material, context)
+		_light = context.light
+		_light.apply(shader_material, context)
 		shader_material.set_shader_parameter("place_gain", context.light.edge_gain)
 	if context.quality == DepthQuality.SIMPLE:
 		shader_material.set_shader_parameter("max_cells", simple_cells)
+
+
+func _follow_view() -> void:
+	super()
+	if _light != null and _light.daylight != null:
+		shader_material.set_shader_parameter("daylight", _light.daylight_at(view_rect(get_viewport()).get_center().y))

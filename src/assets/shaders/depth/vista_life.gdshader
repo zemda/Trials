@@ -12,5 +12,5 @@ void fragment() {
 	if (COLOR.a < 0.3) {
 		discard;
 	}
-	COLOR = vec4(COLOR.a < 0.9 ? COLOR.rgb : placed(COLOR.rgb, floor(texel) + 0.5, depth_of(near_scale), false), 1.0);
+	COLOR = vec4(COLOR.a < 0.9 ? COLOR.rgb * daylight : placed(COLOR.rgb, floor(texel) + 0.5, depth_of(near_scale), false), 1.0);
 }

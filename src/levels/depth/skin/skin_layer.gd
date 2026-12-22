@@ -12,6 +12,8 @@ const PIECE := 16
 
 var _skin: TileSkin
 var _ground: TileMapLayer
+# tiles without a body that hide a room, they look like the ground around it
+var _covers: Array[TileMapLayer] = []
 var _grid: SolidGrid
 var _plain: Material
 var _material := ShaderMaterial.new()
@@ -39,6 +41,9 @@ func build(context: DepthContext) -> void:
 	_material.set_shader_parameter("core", _skin.core)
 	_material.set_shader_parameter("outline", _skin.outline)
 	_ground.material = _material
+	_covers.assign(_ground.get_parent().find_children("*", "TileMapLayer", true, false).filter(func(layer: TileMapLayer) -> bool: return not layer.collision_enabled))
+	for cover in _covers:
+		cover.material = _material
 
 
 func _ready() -> void:
@@ -61,6 +66,8 @@ func _physics_process(_delta: float) -> void:
 func _exit_tree() -> void:
 	if _ground != null:
 		_ground.material = _plain
+	for cover in _covers:
+		cover.material = _plain
 
 
 func _draw() -> void:

@@ -7,6 +7,8 @@ const GROUND_SLACK := 3.0
 
 ## What this piece covers, in its own space.
 @export var area := Rect2(-16.0, 0.0, 32.0, 64.0)
+## The same in smaller rects when much of the area is open, empty when it is full.
+@export var parts: Array[Rect2] = []
 @export_range(0.0, 1.0) var faded_alpha := 0.2
 @export var margin := 14.0
 @export var fade_speed := 8.0

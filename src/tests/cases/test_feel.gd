@@ -21,6 +21,8 @@ func test_effects_emit_on_landing() -> void:
 
 func test_death_burst_and_light_shake() -> void:
 	GameOptions.set_screen_shake_enabled(true)
+	# the camera of a ride before still looks ahead
+	GameManager.delete_player()
 	await load_level(LEVEL)
 	var fx := player().get_node("PlayerEffects") as PlayerEffects
 	var camera: Camera2D = player().get_node("Camera2D")

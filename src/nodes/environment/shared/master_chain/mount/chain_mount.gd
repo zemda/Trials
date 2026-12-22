@@ -69,6 +69,11 @@ func _ready() -> void:
 	_holder.visible = not to_ceiling
 
 
+## where something has to hold it up, not finite when it hangs from a ceiling
+func holder_top() -> Vector2:
+	return _holder.global_position + Vector2(0.0, _holder.offset.y) if _holder.visible else Vector2.INF
+
+
 func _dress_rod(hung: Node) -> void:
 	_rod.texture = MapKit.texture_for(self, link_key, LINK_TEXTURE)
 	var spacing: Variant = hung.get(&"segment_spacing")

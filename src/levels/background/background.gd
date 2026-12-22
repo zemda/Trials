@@ -167,6 +167,8 @@ static var _sky_clock_frame: int = -1
 		_update_scenery()
 
 var _painters: BackgroundPainters
+# how much of the view closed vistas fill
+var _covered := 0.0
 var _sky_overrides: Dictionary[StringName, Variant] = {}
 
 
@@ -189,6 +191,12 @@ func _process(delta: float) -> void:
 
 static func get_sky_time() -> float:
 	return _sky_clock
+
+
+## it rests while closed vistas side by side fill the whole view
+func cover(more: float) -> void:
+	_covered += more
+	visible = _covered < 0.999
 
 
 func has_scenery() -> bool:

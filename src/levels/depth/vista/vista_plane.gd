@@ -4,20 +4,31 @@ extends SubViewport
 
 const SHADER := preload("res://assets/shaders/depth/vista_plane.gdshader")
 const LIFE_SHADER := preload("res://assets/shaders/depth/vista_life.gdshader")
+## px it is drawn past the view when things move on it, their shadows fade out there as in the shader
+const EDGE := 24.0
+const ASLEEP := Vector2i(2, 2)
 const CASTERS: Array[StringName] = [&"caster_0", &"caster_1"]
 const CASTER_BASES: Array[StringName] = [&"caster_base_0", &"caster_base_1"]
 const CASTER_SCALES: Array[StringName] = [&"caster_scale_0", &"caster_scale_1"]
+const DRAWINGS: Array[StringName] = [&"drawing_0", &"drawing_1"]
+const LAYS: Array[StringName] = [&"lay_0", &"lay_1"]
 
 ## repeats sideways, none leaves only what lives on the plane
 @export var structure: Texture2D
 @export var art_offset := Vector2.ZERO
 ## the art comes again above and below
 @export var stacked := true
+## px every storey of a stacked sheet is moved on by, a multiple of the distance of its columns
+@export var storey_shift := 0.0
 ## too far for the shadows of the other planes
 @export var distant := false
+## the blocks and things of the level shadow it, off for a hillside too far for that
+@export var level_shadows := true
 @export_range(0.01, 1.0, 0.005) var near_scale := 0.8
 ## apparent size of its back, the difference is how thick it is
 @export_range(0.01, 1.0, 0.005) var far_scale := 0.78
+## of its cut edges, the light comes on top
+@export var side_tone := Color(0.5, 0.5, 0.5)
 
 ## texel in the upper left corner
 var base := Vector2.ZERO
@@ -25,10 +36,14 @@ var base := Vector2.ZERO
 var _sheet: ColorRect
 var _materials: Array[ShaderMaterial] = []
 var _casters: Array[VistaPlane] = []
+var _tones := PackedColorArray()
+var _lively := false
+var _margin := 0.0
 var _center := Vector2.ZERO
 
 
 func _init() -> void:
+	size = ASLEEP
 	disable_3d = true
 	transparent_bg = true
 	gui_disable_input = true
@@ -41,21 +56,18 @@ func _init() -> void:
 ## the casters are the planes in front of it that shadow it
 func build(context: DepthContext, casters: Array[VistaPlane]) -> void:
 	_casters = casters
+	_lively = get_child_count() > 0
+	for caster in casters:
+		caster._margin = EDGE if caster._lively else 0.0
 	var life := _material(LIFE_SHADER, context)
 	for item: CanvasItem in find_children("*", "CanvasItem", true, false):
 		if item is VistaMotes:
 			item.material = _material(VistaMotes.MOTE, context)
 		elif item.material == null:
 			item.material = life
-	if structure == null:
+	var paint := _paint(context)
+	if paint == null:
 		return
-	var paint := _material(SHADER, context)
-	paint.set_shader_parameter(&"structure", structure)
-	paint.set_shader_parameter(&"art_offset", art_offset)
-	paint.set_shader_parameter(&"stacked", stacked)
-	paint.set_shader_parameter(&"far_scale", far_scale)
-	if context.quality == DepthQuality.SIMPLE:
-		paint.set_shader_parameter(&"max_steps", 0)
 	_sheet = ColorRect.new()
 	_sheet.material = paint
 	add_child(_sheet)
@@ -66,20 +78,28 @@ func depth() -> float:
 	return 1.0 / near_scale - 1.0
 
 
-## looks at the part of the sheet behind the view, the figure throws a shadow on it
-func follow(center: Vector2, half: Vector2i, figure: Vector3) -> void:
+## looks at the part of the sheet behind the view, half is half the size of the view
+func follow(center: Vector2, half: Vector2, daylight: Color) -> void:
 	_center = center
-	size = half * 2
-	base = (center * near_scale).floor() - Vector2(half)
+	size = size.max(Vector2i(((half + Vector2.ONE * _margin) * 2.0).ceil()) + Vector2i.ONE)
+	base = (center * near_scale - half).floor() - Vector2.ONE * _margin
 	canvas_transform = Transform2D(0.0, -base)
 	if _sheet != null:
 		_sheet.position = base
 		_sheet.size = size
 	for each in _materials:
 		each.set_shader_parameter(&"view_center", center)
-		each.set_shader_parameter(&"figure", figure)
+		each.set_shader_parameter(&"daylight", daylight)
 		for i in _casters.size():
 			each.set_shader_parameter(CASTER_BASES[i], _casters[i].base)
+
+
+## keeps no picture while it is not seen
+func wake(awake: bool) -> void:
+	render_target_update_mode = UPDATE_ALWAYS if awake else UPDATE_DISABLED
+	process_mode = PROCESS_MODE_INHERIT if awake else PROCESS_MODE_DISABLED
+	if not awake:
+		size = ASLEEP
 
 
 ## the point of the sheet in the middle of the view
@@ -87,18 +107,55 @@ func middle() -> Vector2:
 	return _center * near_scale
 
 
+## the middle of the view in the world
+func view_center() -> Vector2:
+	return _center
+
+
 ## the point of the sheet that is seen behind a point of the play plane
 func behind(world: Vector2) -> Vector2:
 	return world - _center * (1.0 - near_scale)
+
+
+## what draws the sheet itself, null when there are only things on it
+func _paint(context: DepthContext) -> ShaderMaterial:
+	if structure == null:
+		return null
+	_tones = Sheet.shrink(structure)
+	var paint := _face(SHADER, context)
+	paint.set_shader_parameter(&"structure", structure)
+	paint.set_shader_parameter(&"lay", _lay())
+	paint.set_shader_parameter(&"tones", _tones)
+	return paint
+
+
+## how the drawing lies on the sheet, for the shaders
+func _lay() -> Vector4:
+	return Vector4(art_offset.x, art_offset.y, storey_shift, float(stacked) + (0.0 if _tones.is_empty() else 2.0))
+
+
+## for what is as thick as the sheet
+func _face(shader: Shader, context: DepthContext) -> ShaderMaterial:
+	var fresh := _material(shader, context)
+	fresh.set_shader_parameter(&"far_scale", far_scale)
+	fresh.set_shader_parameter(&"side_tone", side_tone)
+	if context.quality == DepthQuality.SIMPLE:
+		fresh.set_shader_parameter(&"max_steps", 0)
+	return fresh
 
 
 func _material(shader: Shader, context: DepthContext) -> ShaderMaterial:
 	var fresh := ShaderMaterial.new()
 	fresh.shader = shader
 	context.light.apply(fresh, context)
+	if not level_shadows:
+		fresh.set_shader_parameter(&"front_mask", null)
+		fresh.set_shader_parameter(&"shapes", null)
 	fresh.set_shader_parameter(&"near_scale", near_scale)
 	for i in _casters.size():
 		fresh.set_shader_parameter(CASTERS[i], _casters[i].get_texture())
 		fresh.set_shader_parameter(CASTER_SCALES[i], _casters[i].near_scale)
+		fresh.set_shader_parameter(DRAWINGS[i], _casters[i].structure)
+		fresh.set_shader_parameter(LAYS[i], _casters[i]._lay())
 	_materials.append(fresh)
 	return fresh

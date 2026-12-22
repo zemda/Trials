@@ -10,6 +10,11 @@ extends Resource
 @export_range(0.01, 0.5) var softness := 0.12
 ## how bright the sides of the front blocks get where they face the light
 @export_range(0.0, 2.0) var edge_gain := 0.5
+@export_group("Daylight")
+## what is left of the light and its colour, from the first height of the span to the second, none leaves all of it
+@export var daylight: Gradient
+## heights of the view between which it goes
+@export var daylight_span := Vector2(0.0, -4000.0)
 @export_group("Haze")
 ## what everything fades to with depth, in the light and out of it
 @export var haze_light := Color(0.2, 0.2, 0.2)
@@ -29,11 +34,20 @@ extends Resource
 @export var beams_drift := 0.0
 
 
+## the light a view at this height gets, white when nothing is taken away
+func daylight_at(height: float) -> Color:
+	return Color.WHITE if daylight == null else daylight.sample(clampf(inverse_lerp(daylight_span.x, daylight_span.y, height), 0.0, 1.0))
+
+
 func apply(target: ShaderMaterial, context: DepthContext) -> void:
-	target.set_shader_parameter(&"front_mask", context.grid.to_texture())
+	target.set_shader_parameter(&"front_mask", context.front_mask)
 	target.set_shader_parameter(&"front_origin", context.grid.world_origin)
 	target.set_shader_parameter(&"front_cell", float(SolidGrid.TILE))
 	target.set_shader_parameter(&"front_depth", 1.0 / context.back_scale - 1.0)
+	if context.wall_scale > 0.0:
+		target.set_shader_parameter(&"wall_depth", 1.0 / context.wall_scale - 1.0)
+	if context.shapes != null:
+		context.shapes.lay_on(target)
 	target.set_shader_parameter(&"light_slope", slope)
 	target.set_shader_parameter(&"light_tint", light)
 	target.set_shader_parameter(&"shade_tint", shade)

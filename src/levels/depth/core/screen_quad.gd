@@ -2,7 +2,7 @@
 class_name ScreenQuad
 extends DepthLayer
 
-const FAR_AWAY := 1.0e6
+const EVERYWHERE := Rect2(-1.0e6, -1.0e6, 2.0e6, 2.0e6)
 const CHEST_HEIGHT := 14.0
 
 var shader_material := ShaderMaterial.new()
@@ -12,7 +12,7 @@ var light_source: Node2D
 func _ready() -> void:
 	super()
 	material = shader_material
-	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, Rect2(-FAR_AWAY, -FAR_AWAY, 2.0 * FAR_AWAY, 2.0 * FAR_AWAY))
+	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, EVERYWHERE)
 
 
 func _process(_delta: float) -> void:

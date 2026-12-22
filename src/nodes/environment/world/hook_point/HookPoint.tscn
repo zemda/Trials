@@ -29,6 +29,7 @@ position = Vector2(8, 2.5)
 shape = SubResource("RectangleShape2D_6xtir")
 
 [node name="Art" type="Node2D" parent="."]
+visibility_layer = 2
 position = Vector2(1, 0)
 
 [node name="Rail" type="Sprite2D" parent="Art"]

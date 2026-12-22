@@ -31,6 +31,7 @@ script = ExtResource("8_erupt")
 script = ExtResource("9_cool")
 
 [node name="Column" type="Node2D" parent="."]
+visibility_layer = 2
 script = ExtResource("2_column")
 
 [node name="Scald" parent="." instance=ExtResource("3_hazard")]

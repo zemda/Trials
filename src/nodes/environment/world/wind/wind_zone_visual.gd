@@ -43,6 +43,7 @@ var _colors: PackedColorArray = PackedColorArray()
 
 func setup(zone: WindZone) -> void:
 	_zone = zone
+	visibility_layer = PlayShapes.SHADOWLESS
 
 
 func _ready() -> void:

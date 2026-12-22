@@ -4,67 +4,61 @@ extends ScreenQuad
 
 const SHADER := preload("res://assets/shaders/depth/vista.gdshader")
 const PLANES: Array[StringName] = [&"plane_0", &"plane_1", &"plane_2", &"plane_3", &"plane_4"]
-const SHIFTS: Array[StringName] = [&"shift_0", &"shift_1", &"shift_2", &"shift_3", &"shift_4"]
-const FIGURE_SIZE := 9.0
+const PLACES: Array[StringName] = [&"place_0", &"place_1", &"place_2", &"place_3", &"place_4"]
 
 ## world rectangle it shows in, its edges belong under solid ground
-@export var region := Rect2(-1.0e6, -1.0e6, 2.0e6, 2.0e6)
+@export var region := EVERYWHERE
+## nothing shows through its farthest sheet, the background rests while it fills the view
+@export var closed := false
+## how much of the light is taken away right behind everything the player has to see
+@export_range(0.0, 1.0) var calm := 0.0
 
 ## from the nearest to the farthest
 var planes: Array[VistaPlane] = []
 
-var _player: Node2D
-var _player_before_tick := Vector2.ZERO
-var _margin := Vector2.ZERO
-var _half := Vector2i.ZERO
+var _light: PlaceLight
 var _awake := false
-
-
-func _init() -> void:
-	process_physics_priority = -1
-
-
-func _physics_process(_delta: float) -> void:
-	if is_instance_valid(_player):
-		_player_before_tick = _player.global_position
+var _background: Background
+# how much of the view it fills
+var _share := 0.0
 
 
 func build(context: DepthContext) -> void:
-	_player = context.player
-	if context.light == null:
-		context.light = PlaceLight.new()
+	_light = context.light
+	_background = context.background if closed else null
 	for child in get_children():
 		if child is VistaPlane:
 			planes.push_front(child)
 	for i in planes.size():
 		var casters := planes.slice(i if planes[i].distant else maxi(i - 2, 0), i)
 		planes[i].build(context, casters)
-		for caster in casters:
-			_margin = _margin.max((context.light.slope * (planes[i].depth() - caster.depth()) * caster.near_scale).abs())
 		shader_material.set_shader_parameter(PLANES[i], planes[i].get_texture())
+		_draw_after_the_others(planes[i])
+	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, region)
 	shader_material.shader = SHADER
 	shader_material.set_shader_parameter(&"region", Vector4(region.position.x, region.position.y, region.end.x, region.end.y))
 	shader_material.set_shader_parameter(&"solid_mask", context.grid.to_texture())
 	shader_material.set_shader_parameter(&"grid_origin", context.grid.world_origin)
 	shader_material.set_shader_parameter(&"cell_size", float(SolidGrid.TILE))
+	if calm > 0.0:
+		shader_material.set_shader_parameter(&"calm", calm)
+		shader_material.set_shader_parameter(&"calm_mask", CalmMask.paint(context.grid, context.watch.must_see()))
 
 
 func _follow_view() -> void:
 	super()
-	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
-	_wake(visible and region.intersects(view))
+	var view := view_rect(get_viewport())
+	_wake(not planes.is_empty() and is_visible_in_tree() and region.intersects(view))
+	_cover(view.intersection(region).get_area() / view.get_area() if _awake and modulate.a >= 1.0 else 0.0)
 	if not _awake:
 		return
 	var center := view.get_center()
-	_half = _half.max(Vector2i((view.size * 0.5 + _margin).ceil()) + Vector2i.ONE)
-	var figure := Vector3(FAR_AWAY, FAR_AWAY, 0.0)
-	if is_instance_valid(_player):
-		var fraction := Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0
-		var feet := _player_before_tick.lerp(_player.global_position, fraction)
-		figure = Vector3(feet.x, feet.y - CHEST_HEIGHT, FIGURE_SIZE)
+	var daylight := _light.daylight_at(center.y)
 	for i in planes.size():
-		planes[i].follow(center, _half, figure)
-		shader_material.set_shader_parameter(SHIFTS[i], center * planes[i].near_scale - planes[i].base)
+		planes[i].follow(center, view.size * 0.5, daylight)
+		var base := planes[i].base
+		var middle := planes[i].middle()
+		shader_material.set_shader_parameter(PLACES[i], Vector4(base.x, base.y, middle.x, middle.y))
 
 
 func _wake(awake: bool) -> void:
@@ -72,5 +66,17 @@ func _wake(awake: bool) -> void:
 		return
 	_awake = awake
 	for plane in planes:
-		plane.render_target_update_mode = SubViewport.UPDATE_ALWAYS if awake else SubViewport.UPDATE_DISABLED
-		plane.process_mode = Node.PROCESS_MODE_INHERIT if awake else Node.PROCESS_MODE_DISABLED
+		plane.wake(awake)
+
+
+func _cover(share: float) -> void:
+	if share == _share or _background == null:
+		return
+	_background.cover(share - _share)
+	_share = share
+
+
+## the engine draws viewports in the order they were switched on, a shadow of this frame needs its caster drawn first
+func _draw_after_the_others(plane: VistaPlane) -> void:
+	RenderingServer.viewport_set_active(plane.get_viewport_rid(), false)
+	RenderingServer.viewport_set_active(plane.get_viewport_rid(), true)
