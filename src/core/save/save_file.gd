@@ -10,22 +10,33 @@ const BLOCK_BYTES := 16
 
 
 static func write(path: String, value: Variant) -> bool:
-	var raw := var_to_bytes(value)
-	var packed := raw.compress(FileAccess.COMPRESSION_ZSTD)
-	var temp := path + TEMP
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	var file := FileAccess.open_encrypted_with_pass(temp, FileAccess.WRITE, BestTimes.KEY)
+	return replace(path, _store.bind(var_to_bytes(value)))
+
+
+## save writes beside the file, which gives way only to a complete one
+static func replace(path: String, save: Callable) -> bool:
+	return save.call(path + TEMP) == OK and DirAccess.rename_absolute(path + TEMP, path) == OK
+
+
+## the file, or the one that was about to take its place
+static func newest(path: String) -> String:
+	return path if FileAccess.file_exists(path) else path + TEMP
+
+
+static func _store(path: String, raw: PackedByteArray) -> Error:
+	var packed := raw.compress(FileAccess.COMPRESSION_ZSTD)
+	var file := FileAccess.open_encrypted_with_pass(path, FileAccess.WRITE, BestTimes.KEY)
 	if file == null:
-		return false
+		return FileAccess.get_open_error()
 	file.store_32(raw.size())
 	file.store_buffer(packed)
 	file.close()
 	# a full disk shows only in the size
-	var written := FileAccess.open(temp, FileAccess.READ)
+	var written := FileAccess.open(path, FileAccess.READ)
 	if written == null or written.get_length() < HEADER_BYTES + ceili(float(SIZE_BYTES + packed.size()) / BLOCK_BYTES) * BLOCK_BYTES:
-		return false
-	written.close()
-	return DirAccess.rename_absolute(temp, path) == OK
+		return ERR_FILE_CANT_WRITE
+	return OK
 
 
 ## null when neither the file nor one that was about to replace it can be read

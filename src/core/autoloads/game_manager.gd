@@ -113,10 +113,12 @@ func finish_scene(scene: String) -> void:
 		saves.advance(next)
 		load_level(next)
 		return
-	saves.finish()
+	# a finished run goes only once its time is on disk
 	if session.has_run_time():
 		_complete_game()
+		saves.finish()
 	else:
+		saves.finish()
 		go_to_main_menu()
 
 

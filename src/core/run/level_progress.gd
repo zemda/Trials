@@ -10,8 +10,9 @@ var _config := ConfigFile.new()
 
 func _init(file: String = DEFAULT_FILE) -> void:
 	_file = file
-	if FileAccess.file_exists(_file):
-		_config.load(_file)
+	var found := SaveFile.newest(_file)
+	if FileAccess.file_exists(found):
+		_config.load(found)
 
 
 func has_reached(path: String) -> bool:
@@ -22,7 +23,8 @@ func mark_reached(path: String) -> void:
 	if has_reached(path):
 		return
 	_config.set_value(SECTION, path, true)
-	_config.save(_file)
+	if not SaveFile.replace(_file, _config.save):
+		push_error("LevelProgress: cannot save " + _file)
 
 
 func mark_finished(path: String) -> void:

@@ -17,10 +17,11 @@ func _init(file: String = DEFAULT_FILE) -> void:
 
 
 func reload() -> void:
-	if not FileAccess.file_exists(_file):
+	var found := SaveFile.newest(_file)
+	if not FileAccess.file_exists(found):
 		return
 	var loaded := ConfigFile.new()
-	if loaded.load_encrypted_pass(_file, KEY) != OK:
+	if loaded.load_encrypted_pass(found, KEY) != OK:
 		push_error("BestTimes: cannot read " + _file)
 		return
 	_config = loaded
@@ -54,8 +55,9 @@ func offer_run(time: float) -> bool:
 
 func forget() -> void:
 	_config = ConfigFile.new()
-	if FileAccess.file_exists(_file):
-		DirAccess.remove_absolute(_file)
+	for file: String in [_file, _file + SaveFile.TEMP]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)
 
 
 # older saves also hold an "initialized" flag in each section
@@ -71,6 +73,6 @@ func _offer(section: String, key: String, time: float) -> bool:
 	if best > 0.0 and time >= best:
 		return false
 	_config.set_value(section, key, time)
-	if _config.save_encrypted_pass(_file, KEY) != OK:
+	if not SaveFile.replace(_file, _config.save_encrypted_pass.bind(KEY)):
 		push_error("BestTimes: cannot save " + _file)
 	return true
