@@ -1,0 +1,284 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/belfry.tscn" id="1_belfry"]
+[ext_resource type="Script" path="res://levels/depth/back_wall/wall_window.gd" id="2_wall_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/arch_vault.svg" id="3_arch_vault"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/arch_shaft.svg" id="4_arch_shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/arch_stair.svg" id="5_arch_stair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/arch_frame.svg" id="6_arch_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/floor_top.svg" id="7_floor_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/floor_low.svg" id="8_floor_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/rope_low.svg" id="9_rope_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/hall.svg" id="10_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/hour_low.svg" id="11_hour_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/nave.svg" id="12_nave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/breach.svg" id="13_breach"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_rod.tscn" id="14_belfry_rod"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_bar.tscn" id="15_belfry_bar"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_foot.tscn" id="16_belfry_foot"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_pier.tscn" id="17_belfry_pier"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_corbel.tscn" id="18_belfry_corbel"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/belfry_foreground.tscn" id="19_belfry_foreground"]
+
+[sub_resource type="Animation" id="clear"]
+resource_name = "clear"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ForegroundSet/Frames:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="BeamFades"]
+_data = {
+&"clear": SubResource("clear")
+}
+
+[node name="Depth" instance=ExtResource("1_belfry")]
+
+[node name="ArchVault" type="Sprite2D" parent="."]
+position = Vector2(560, 819)
+texture = ExtResource("3_arch_vault")
+script = ExtResource("2_wall_window")
+
+[node name="ArchShaft" type="Sprite2D" parent="."]
+position = Vector2(1370, 700)
+texture = ExtResource("4_arch_shaft")
+script = ExtResource("2_wall_window")
+
+[node name="ArchStair" type="Sprite2D" parent="."]
+position = Vector2(2160, 440)
+texture = ExtResource("5_arch_stair")
+script = ExtResource("2_wall_window")
+
+[node name="ArchFrame" type="Sprite2D" parent="."]
+position = Vector2(2864, 440)
+texture = ExtResource("6_arch_frame")
+script = ExtResource("2_wall_window")
+
+[node name="FloorTop" type="Sprite2D" parent="."]
+position = Vector2(3632, 470)
+texture = ExtResource("7_floor_top")
+script = ExtResource("2_wall_window")
+
+[node name="FloorLow" type="Sprite2D" parent="."]
+position = Vector2(3632, 664)
+texture = ExtResource("8_floor_low")
+script = ExtResource("2_wall_window")
+
+[node name="FloorLow2" type="Sprite2D" parent="."]
+position = Vector2(3632, 808)
+texture = ExtResource("8_floor_low")
+script = ExtResource("2_wall_window")
+
+[node name="FloorLow3" type="Sprite2D" parent="."]
+position = Vector2(3632, 952)
+texture = ExtResource("8_floor_low")
+script = ExtResource("2_wall_window")
+
+[node name="FloorLow4" type="Sprite2D" parent="."]
+position = Vector2(3632, 1096)
+texture = ExtResource("8_floor_low")
+script = ExtResource("2_wall_window")
+
+[node name="FloorLow5" type="Sprite2D" parent="."]
+position = Vector2(3632, 1240)
+texture = ExtResource("8_floor_low")
+script = ExtResource("2_wall_window")
+
+[node name="RopeLow" type="Sprite2D" parent="."]
+position = Vector2(4160, 1234)
+texture = ExtResource("9_rope_low")
+script = ExtResource("2_wall_window")
+
+[node name="RopeLow2" type="Sprite2D" parent="."]
+position = Vector2(4460, 1234)
+texture = ExtResource("9_rope_low")
+script = ExtResource("2_wall_window")
+
+[node name="RopeLow3" type="Sprite2D" parent="."]
+position = Vector2(4760, 1234)
+texture = ExtResource("9_rope_low")
+script = ExtResource("2_wall_window")
+
+[node name="Hall" type="Sprite2D" parent="."]
+position = Vector2(5286, 1077)
+texture = ExtResource("10_hall")
+script = ExtResource("2_wall_window")
+
+[node name="Hall2" type="Sprite2D" parent="."]
+position = Vector2(5714, 1077)
+texture = ExtResource("10_hall")
+script = ExtResource("2_wall_window")
+
+[node name="Hall3" type="Sprite2D" parent="."]
+position = Vector2(6142, 1077)
+texture = ExtResource("10_hall")
+script = ExtResource("2_wall_window")
+
+[node name="Hall4" type="Sprite2D" parent="."]
+position = Vector2(6570, 1077)
+texture = ExtResource("10_hall")
+script = ExtResource("2_wall_window")
+
+[node name="HourLow" type="Sprite2D" parent="."]
+position = Vector2(7136, 1238)
+texture = ExtResource("11_hour_low")
+script = ExtResource("2_wall_window")
+
+[node name="HourLow2" type="Sprite2D" parent="."]
+position = Vector2(7440, 1238)
+texture = ExtResource("11_hour_low")
+script = ExtResource("2_wall_window")
+
+[node name="HourLow3" type="Sprite2D" parent="."]
+position = Vector2(7450, 1412)
+texture = ExtResource("11_hour_low")
+script = ExtResource("2_wall_window")
+
+[node name="Nave" type="Sprite2D" parent="."]
+position = Vector2(8280, 1600)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="Nave2" type="Sprite2D" parent="."]
+position = Vector2(8624, 1600)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="Nave3" type="Sprite2D" parent="."]
+position = Vector2(8950, 1600)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="Breach" type="Sprite2D" parent="."]
+position = Vector2(9590.91, 1594.89)
+texture = ExtResource("13_breach")
+script = ExtResource("2_wall_window")
+
+[node name="Carriers" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Rod" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(1208, 432)
+length = 332
+
+[node name="Rod2" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(1336, 432)
+length = 236
+
+[node name="Rod3" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(1464, 432)
+length = 140
+
+[node name="Rod4" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(1560, 432)
+length = 12
+
+[node name="Rod5" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(2056, 192)
+length = 340
+
+[node name="Rod6" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(2296, 192)
+length = 292
+
+[node name="Rod7" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(2712, 192)
+length = 244
+
+[node name="Rod8" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(2952, 192)
+length = 196
+
+[node name="Rod9" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(9752, 1360)
+length = 60
+
+[node name="Bar" parent="Carriers" instance=ExtResource("15_belfry_bar")]
+position = Vector2(8232, 1376)
+length = 432
+
+[node name="Bar2" parent="Carriers" instance=ExtResource("15_belfry_bar")]
+position = Vector2(8328, 1376)
+length = 432
+
+[node name="Bar3" parent="Carriers" instance=ExtResource("15_belfry_bar")]
+position = Vector2(8568, 1376)
+length = 432
+
+[node name="Bar4" parent="Carriers" instance=ExtResource("15_belfry_bar")]
+position = Vector2(8680, 1376)
+length = 432
+
+[node name="Bar5" parent="Carriers" instance=ExtResource("15_belfry_bar")]
+position = Vector2(8920, 1376)
+length = 432
+
+[node name="Bar6" parent="Carriers" instance=ExtResource("15_belfry_bar")]
+position = Vector2(9016, 1376)
+length = 432
+
+[node name="Foot" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5164, 1343)
+
+[node name="Foot2" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5432, 1343)
+
+[node name="Foot3" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5480, 1343)
+
+[node name="Foot4" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5688, 1343)
+
+[node name="Foot5" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5736, 1343)
+
+[node name="Foot6" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5944, 1343)
+
+[node name="Foot7" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(5992, 1343)
+
+[node name="Foot8" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(6248, 1343)
+
+[node name="Foot9" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(6616, 1343)
+
+[node name="Foot10" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(6680, 1343)
+
+[node name="Foot11" parent="Carriers" instance=ExtResource("16_belfry_foot")]
+position = Vector2(6744, 1343)
+
+[node name="Pier" parent="Carriers" instance=ExtResource("17_belfry_pier")]
+position = Vector2(7672, 1344)
+length = 128
+
+[node name="Corbel" parent="Carriers" instance=ExtResource("18_belfry_corbel")]
+position = Vector2(9408, 1440)
+
+[node name="Corbel2" parent="Carriers" instance=ExtResource("18_belfry_corbel")]
+position = Vector2(9548, 1440)
+
+[node name="ForegroundSet" parent="." instance=ExtResource("19_belfry_foreground")]
+
+[node name="PendulumHall" type="VisibleOnScreenNotifier2D" parent="." groups=["depth_full"]]
+position = Vector2(5805, 1100)
+rect = Rect2(-262, -400, 524, 800)
+
+[node name="BeamFade" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("BeamFades")
+}
+
+[connection signal="screen_entered" from="PendulumHall" to="BeamFade" method="play" binds= [&"clear"]]
+[connection signal="screen_exited" from="PendulumHall" to="BeamFade" method="play_backwards" binds= [&"clear"]]

@@ -1,39 +1,80 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface_rule"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/belfry_rope.tscn" id="belfry_rope"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/belfry_gear_teeth.tscn" id="belfry_gear_teeth"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="1_flakes"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="2_view_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/belfry_dial.tscn" id="3_belfry_dial"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/belfry_frame.tscn" id="4_belfry_frame"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/belfry_wheel.tscn" id="5_belfry_wheel"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/belfry_wheel_far.tscn" id="6_belfry_wheel_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/front/flakes.svg" id="7_flakes"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="8_flakes"]
 
-[sub_resource type="Resource" id="Ropes"]
-script = ExtResource("surface_rule")
-scene = ExtResource("belfry_rope")
-chance = 0.28
-salt = 31
-clearance = 8
-min_thickness = 2
-half_span = 2
-
-[sub_resource type="Resource" id="Teeth"]
-script = ExtResource("surface_rule")
-scene = ExtResource("belfry_gear_teeth")
-chance = 0.3
-salt = 32
-side = 1
-clearance = 4
-min_thickness = 2
-half_span = 6
+[sub_resource type="ShaderMaterial" id="Flakes"]
+shader = ExtResource("1_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(5, 26)
+shader_parameter/flutter = 22
+shader_parameter/size_range = Vector2(0.7, 1.8)
 
 [node name="BelfryForeground" type="Node2D"]
 
-[node name="Front" type="Node2D" parent="."]
+[node name="Dials" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30
-script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("Ropes"), SubResource("Teeth")])
+texture_filter = 2
+script = ExtResource("2_view_edge_layer")
+depth_scale = 1.5
+piece_scene = ExtResource("3_belfry_dial")
+count = 5
+period = 1300
+period_across = 200
+grows = 1
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.8, 1)
+mirrors = false
+drift = 0
+seed_value = 18
 
-[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
+[node name="Frames" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30
+texture_filter = 2
+script = ExtResource("2_view_edge_layer")
+depth_scale = 1.5
+piece_scene = ExtResource("4_belfry_frame")
+count = 4
+period = 1500
+period_across = 200
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.8, 1)
+mirrors = false
+drift = 0
+seed_value = 14
 
-[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
-color = Color(0.85, 0.7, 0.45, 0.18)
+[node name="Wheels" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("2_view_edge_layer")
+depth_scale = 1.5
+piece_scene = ExtResource("5_belfry_wheel")
+far_scene = ExtResource("6_belfry_wheel_far")
+count = 6
+period = 1500
+period_across = 300
+grows = 2
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.85, 1.05)
+mirrors = false
+drift = 0
+seed_value = 7
+
+[node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Flakes")
+texture = ExtResource("7_flakes")
+script = ExtResource("8_flakes")
+count = 8

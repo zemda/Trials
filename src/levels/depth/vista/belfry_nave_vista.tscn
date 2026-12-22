@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/nave_wall.svg" id="3_nave_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/nave_works.svg" id="4_nave_works"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="5_vista_motes"]
+
+[node name="BelfryNaveVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+region = Rect2(6856, 0, 3080, 1872)
+closed = true
+calm = 0.45
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("3_nave_wall")
+art_offset = Vector2(2660, 350)
+stacked = false
+near_scale = 0.43
+far_scale = 0.42
+
+[node name="Works" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("4_nave_works")
+art_offset = Vector2(4030, 620)
+stacked = false
+near_scale = 0.62
+far_scale = 0.595
+
+[node name="Motes" type="CPUParticles2D" parent="Works" groups=["depth_full"]]
+amount = 34
+lifetime = 9
+preprocess = 9
+emission_shape = 3
+emission_rect_extents = Vector2(300, 200)
+direction = Vector2(1, 0.4)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 9
+color = Color(1.7, 1.2, 0.95, 1)
+script = ExtResource("5_vista_motes")

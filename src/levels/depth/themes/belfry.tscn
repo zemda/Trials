@@ -1,57 +1,51 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/cave_depth.tscn" id="1_theme"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/palette.svg" id="2_pal"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/wall_rock.svg" id="3_rock"]
-[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface_rule"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_truss.tscn" id="belfry_truss"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_rope.tscn" id="belfry_rope"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_bell.tscn" id="belfry_bell"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_gear.tscn" id="belfry_gear"]
+[ext_resource type="Resource" path="res://levels/depth/themes/belfry_light.tres" id="2_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/belfry_loft_vista.tscn" id="3_loft"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/belfry_face_vista.tscn" id="4_face"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/belfry_nave_vista.tscn" id="5_nave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/wall.svg" id="6_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/wall_erosion.svg" id="7_erosion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/palette.svg" id="8_palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/face_detail.svg" id="9_detail"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="10_surface"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/belfry_straw.tscn" id="11_straw"]
 
-[sub_resource type="Resource" id="Trusses"]
-script = ExtResource("support_rule")
-scene = ExtResource("belfry_truss")
-chance = 1.0
-salt = 0
-outdoors = false
-
-[sub_resource type="Resource" id="Ropes"]
-script = ExtResource("surface_rule")
-scene = ExtResource("belfry_rope")
-chance = 0.08
-salt = 1
-outdoors = false
-clearance = 5
-
-[sub_resource type="Resource" id="Bells"]
-script = ExtResource("surface_rule")
-scene = ExtResource("belfry_bell")
-chance = 0.035
-salt = 2
-outdoors = false
-clearance = 6
-
-[sub_resource type="Resource" id="Gears"]
-script = ExtResource("surface_rule")
-scene = ExtResource("belfry_gear")
-chance = 0.1
-salt = 3
+[sub_resource type="Resource" id="Straw"]
+script = ExtResource("10_surface")
 side = 1
+half_span = 2
+scene = ExtResource("11_straw")
+chance = 0.4
+salt = 35
 outdoors = false
-clearance = 3
-half_span = 1
+keep_clear = 26.0
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("2_light")
+
+[node name="LoftVista" parent="." instance=ExtResource("3_loft")]
+
+[node name="FaceVista" parent="." instance=ExtResource("4_face")]
+
+[node name="NaveVista" parent="." instance=ExtResource("5_nave")]
 
 [node name="BackWall" parent="." index="0"]
-wall_texture = ExtResource("3_rock")
-fog_color = Color(0.05, 0.03, 0.02, 1)
+wall_texture = ExtResource("6_wall")
+erosion = ExtResource("7_erosion")
+reach = 64
+ragged = 0.0
+brightness = 1.0
+rim_color = Color(0.62, 0.47, 0.36, 1)
+calm = 0.45
 
 [node name="Thickness" parent="." index="1"]
-palette = ExtResource("2_pal")
+palette = ExtResource("8_palette")
+face_detail = ExtResource("9_detail")
 
 [node name="Structure" parent="." index="3"]
-modulate = Color(1, 0.95, 0.85, 1)
-rules = Array[Resource]([SubResource("Trusses"), SubResource("Ropes"), SubResource("Bells"), SubResource("Gears")])
+rules = Array[Resource]([SubResource("Straw")])
+
+[node name="Drips" parent="." index="4"]
+rules = Array[Resource]([])

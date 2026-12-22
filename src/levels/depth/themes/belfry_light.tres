@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PlaceLight" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/light/place_light.gd" id="1_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/beams.svg" id="2_beams"]
+
+[resource]
+script = ExtResource("1_light")
+slope = Vector2(120, 78)
+light = Color(0.92, 0.6, 0.5, 1)
+shade = Color(0.12, 0.072, 0.1, 1)
+haze_light = Color(0.24, 0.112, 0.125, 1)
+haze_shade = Color(0.075, 0.038, 0.06, 1)
+haze_density = 0.8
+beams = ExtResource("2_beams")
+beams_span = 2048.0
+beams_floor = 0.36
+beams_drift = 30.0

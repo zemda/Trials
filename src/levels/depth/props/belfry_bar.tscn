@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="1_support"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/bar.svg" id="2_bar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/bar_foot.svg" id="3_bar_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/rod_plate.svg" id="4_rod_plate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/bar_clamp.svg" id="5_bar_clamp"]
+
+[node name="BelfryBar" type="Node2D"]
+script = ExtResource("1_support")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_bar")
+centered = false
+offset = Vector2(-6, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 64)
+
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("3_bar_foot")
+centered = false
+offset = Vector2(-14, -13)
+
+[node name="Cap" type="Sprite2D" parent="."]
+texture = ExtResource("4_rod_plate")
+centered = false
+offset = Vector2(-15, 0)
+
+[node name="Upper" type="Sprite2D" parent="."]
+position = Vector2(0, 72)
+texture = ExtResource("5_bar_clamp")
+centered = false
+offset = Vector2(-9, -5)
+
+[node name="Lower" type="Sprite2D" parent="."]
+position = Vector2(0, 296)
+texture = ExtResource("5_bar_clamp")
+centered = false
+offset = Vector2(-9, -5)

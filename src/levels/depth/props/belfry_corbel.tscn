@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/corbel.svg" id="1_corbel"]
+
+[node name="BelfryCorbel" type="Sprite2D"]
+texture = ExtResource("1_corbel")
+centered = false
+offset = Vector2(-22, 0)

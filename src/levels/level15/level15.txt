@@ -6,6 +6,8 @@ name: Level 15
 
 origin: 0,0
 
+depth: res://levels/level15/level15_depth.tscn
+
 abilities: dash, glide, slam
 
 background.map_theme: res://levels/background/themes/belfry.tres

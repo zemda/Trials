@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/loft_wall.svg" id="3_loft_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/loft_works.svg" id="4_loft_works"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="5_swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/pendulum.svg" id="6_pendulum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_low.svg" id="7_wheel_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_great.svg" id="8_wheel_great"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_shaft.svg" id="9_wheel_shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/gloom.svg" id="10_gloom"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="11_strand"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="12_rooks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/daw_body.svg" id="13_daw_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/daw_head.svg" id="14_daw_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/daw_flying.svg" id="15_daw_flying"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="16_vista_motes"]
+
+[sub_resource type="CanvasItemMaterial" id="Shade"]
+blend_mode = 3
+
+[sub_resource type="Animation" id="ClockworkGo"]
+resource_name = "go"
+length = 16
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Great:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10, 10.81, 10.9, 11, 11.81, 11.9, 12, 12.81, 12.9, 13, 13.81, 13.9, 14, 14.81, 14.9, 15, 15.81, 15.9, 16),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.07985, 0.06545, 0.06545, 0.1453, 0.1309, 0.1309, 0.21075, 0.19635, 0.19635, 0.2762, 0.2618, 0.2618, 0.34165, 0.32725, 0.32725, 0.4071, 0.3927, 0.3927, 0.47255, 0.45815, 0.45815, 0.538, 0.5236, 0.5236, 0.60345, 0.58905, 0.58905, 0.6689, 0.6545, 0.6545, 0.73435, 0.71995, 0.71995, 0.7998, 0.7854, 0.7854, 0.86525, 0.85085, 0.85085, 0.9307, 0.9163, 0.9163, 0.99615, 0.98175, 0.98175, 1.0616, 1.0472]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shaft:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10, 10.81, 10.9, 11, 11.81, 11.9, 12, 12.81, 12.9, 13, 13.81, 13.9, 14, 14.81, 14.9, 15, 15.81, 15.9, 16),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0, -0.47909, -0.3927, -0.3927, -0.87179, -0.7854, -0.7854, -1.26449, -1.1781, -1.1781, -1.65719, -1.5708, -1.5708, -2.04989, -1.9635, -1.9635, -2.44259, -2.35619, -2.35619, -2.83529, -2.74889, -2.74889, -3.22799, -3.14159, -3.14159, -3.62069, -3.53429, -3.53429, -4.01338, -3.92699, -3.92699, -4.40608, -4.31969, -4.31969, -4.79878, -4.71239, -4.71239, -5.19148, -5.10509, -5.10509, -5.58418, -5.49779, -5.49779, -5.97688, -5.89049, -5.89049, -6.36958, -6.28319]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Low:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10, 10.81, 10.9, 11, 11.81, 11.9, 12, 12.81, 12.9, 13, 13.81, 13.9, 14, 14.81, 14.9, 15, 15.81, 15.9, 16),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0, -0.19164, -0.15708, -0.15708, -0.34872, -0.31416, -0.31416, -0.5058, -0.47124, -0.47124, -0.66288, -0.62832, -0.62832, -0.81996, -0.7854, -0.7854, -0.97704, -0.94248, -0.94248, -1.13411, -1.09956, -1.09956, -1.29119, -1.25664, -1.25664, -1.44827, -1.41372, -1.41372, -1.60535, -1.5708, -1.5708, -1.76243, -1.72788, -1.72788, -1.91951, -1.88496, -1.88496, -2.07659, -2.04204, -2.04204, -2.23367, -2.19911, -2.19911, -2.39075, -2.35619, -2.35619, -2.54783, -2.51327]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Dust:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 7.96, 15.96),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="ClockworkGoLibrary"]
+_data = {
+&"go": SubResource("ClockworkGo")
+}
+
+[node name="BelfryLoftVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+region = Rect2(0, 0, 3872, 1872)
+closed = true
+calm = 0.45
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("3_loft_wall")
+art_offset = Vector2(-110, -70)
+stacked = false
+near_scale = 0.43
+far_scale = 0.42
+
+[node name="Works" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("4_loft_works")
+art_offset = Vector2(-10, 0)
+stacked = false
+near_scale = 0.62
+far_scale = 0.595
+
+[node name="Pendulum" type="Node2D" parent="Works"]
+position = Vector2(350, 176)
+script = ExtResource("5_swing")
+reach = 0.12
+period = 4
+
+[node name="Bob" type="Sprite2D" parent="Works/Pendulum"]
+position = Vector2(0, 0)
+texture = ExtResource("6_pendulum")
+centered = false
+offset = Vector2(-48, 0)
+
+[node name="Train" type="Node2D" parent="Works"]
+position = Vector2(851, 419)
+
+[node name="Low" type="Sprite2D" parent="Works/Train"]
+position = Vector2(-133, 204)
+texture = ExtResource("7_wheel_low")
+
+[node name="Great" type="Sprite2D" parent="Works/Train"]
+position = Vector2(0, 0)
+texture = ExtResource("8_wheel_great")
+
+[node name="Shaft" type="Sprite2D" parent="Works/Train"]
+position = Vector2(164, -116)
+texture = ExtResource("9_wheel_shaft")
+
+[node name="Gloom" type="Sprite2D" parent="Works/Train"]
+position = Vector2(40, 70)
+texture = ExtResource("10_gloom")
+material = SubResource("Shade")
+
+[node name="Dust" type="CPUParticles2D" parent="Works/Train" groups=["depth_full"]]
+position = Vector2(0, -128)
+emitting = false
+amount = 40
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.62
+randomness = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(-194, 0, -107, 0, -43, 0, 45, 0, 109, 0, 173, 0)
+direction = Vector2(0, 1)
+spread = 9
+gravity = Vector2(0, 64)
+initial_velocity_min = 0
+initial_velocity_max = 22
+scale_amount_min = 1
+scale_amount_max = 2.2
+color = Color(0.42, 0.27, 0.2, 0.75)
+
+[node name="Clockwork" type="AnimationPlayer" parent="Works/Train"]
+libraries = {
+&"": SubResource("ClockworkGoLibrary")
+}
+autoplay = &"go"
+
+[node name="BellRope" type="Node2D" parent="Works" groups=["depth_full"]]
+position = Vector2(2262, 232)
+script = ExtResource("11_strand")
+length = 560
+links = 16
+color = Color(0.36, 0.22, 0.17, 0.75)
+width = 2
+sway = 0.03
+push_radius = 0
+
+[node name="Jackdaws" parent="Works" groups=["depth_full"] instance=ExtResource("12_rooks")]
+position = Vector2(1688, 416)
+body = ExtResource("13_daw_body")
+head = ExtResource("14_daw_head")
+body_flying = ExtResource("15_daw_flying")
+count = 3
+spread = 19
+shy = 150
+wing_color = Color(0.11, 0.08, 0.1, 0.75)
+
+[node name="Motes" type="CPUParticles2D" parent="Works" groups=["depth_full"]]
+amount = 26
+lifetime = 9
+preprocess = 9
+emission_shape = 3
+emission_rect_extents = Vector2(300, 200)
+direction = Vector2(1, 0.4)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 9
+color = Color(1.7, 1.2, 0.95, 1)
+script = ExtResource("16_vista_motes")

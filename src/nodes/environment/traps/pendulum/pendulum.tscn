@@ -22,6 +22,11 @@ texture = ExtResource("2_tex")
 script = ExtResource("kitdress_script")
 key = &"rail_cap"
 
+[node name="BallDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("kitdress_script")
+key = &"spiked_ball"
+targets = [NodePath("../Ball/Sprite2D")]
+
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
 part = NodePath("../Ball")

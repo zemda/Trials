@@ -1,0 +1,278 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/face_wall.svg" id="3_face_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/hand_hour.svg" id="4_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/hand_minute.svg" id="5_hand_minute"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/face_works.svg" id="6_face_works"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_side.svg" id="7_wheel_side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_face.svg" id="8_wheel_face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_pinion.svg" id="9_wheel_pinion"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="10_rooks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/daw_body.svg" id="11_daw_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/daw_head.svg" id="12_daw_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/daw_flying.svg" id="13_daw_flying"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="14_vista_motes"]
+
+[sub_resource type="Animation" id="HourPass"]
+resource_name = "pass"
+length = 600
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MinuteHand:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.81, 9.9, 10, 19.81, 19.9, 20, 29.81, 29.9, 30, 39.81, 39.9, 40, 49.81, 49.9, 50, 59.81, 59.9, 60, 69.81, 69.9, 70, 79.81, 79.9, 80, 89.81, 89.9, 90, 99.81, 99.9, 100, 109.81, 109.9, 110, 119.81, 119.9, 120, 129.81, 129.9, 130, 139.81, 139.9, 140, 149.81, 149.9, 150, 159.81, 159.9, 160, 169.81, 169.9, 170, 179.81, 179.9, 180, 189.81, 189.9, 190, 199.81, 199.9, 200, 209.81, 209.9, 210, 219.81, 219.9, 220, 229.81, 229.9, 230, 239.81, 239.9, 240, 249.81, 249.9, 250, 259.81, 259.9, 260, 269.81, 269.9, 270, 279.81, 279.9, 280, 289.81, 289.9, 290, 299.81, 299.9, 300, 309.81, 309.9, 310, 319.81, 319.9, 320, 329.81, 329.9, 330, 339.81, 339.9, 340, 349.81, 349.9, 350, 359.81, 359.9, 360, 369.81, 369.9, 370, 379.81, 379.9, 380, 389.81, 389.9, 390, 399.81, 399.9, 400, 409.81, 409.9, 410, 419.81, 419.9, 420, 429.81, 429.9, 430, 439.81, 439.9, 440, 449.81, 449.9, 450, 459.81, 459.9, 460, 469.81, 469.9, 470, 479.81, 479.9, 480, 489.81, 489.9, 490, 499.81, 499.9, 500, 509.81, 509.9, 510, 519.81, 519.9, 520, 529.81, 529.9, 530, 539.81, 539.9, 540, 549.81, 549.9, 550, 559.81, 559.9, 560, 569.81, 569.9, 570, 579.81, 579.9, 580, 589.81, 589.9, 590, 599.81, 599.9, 600),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.32645, -1.32645, -1.45386, -1.43117, -1.43117, -1.55858, -1.53589, -1.53589, -1.6633, -1.64061, -1.64061, -1.76802, -1.74533, -1.74533, -1.87274, -1.85005, -1.85005, -1.97746, -1.95477, -1.95477, -2.08218, -2.05949, -2.05949, -2.1869, -2.16421, -2.16421, -2.29162, -2.26893, -2.26893, -2.39634, -2.37365, -2.37365, -2.50106, -2.47837, -2.47837, -2.60578, -2.58309, -2.58309, -2.7105, -2.68781, -2.68781, -2.81522, -2.79253, -2.79253, -2.91994, -2.89725, -2.89725, -3.02466, -3.00197, -3.00197, -3.12938, -3.10669, -3.10669, -3.2341, -3.21141, -3.21141, -3.33881, -3.31613, -3.31613, -3.44353, -3.42085, -3.42085, -3.54825, -3.52557, -3.52557, -3.65297, -3.63028, -3.63028, -3.75769, -3.735, -3.735, -3.86241, -3.83972, -3.83972, -3.96713, -3.94444, -3.94444, -4.07185, -4.04916, -4.04916, -4.17657, -4.15388, -4.15388, -4.28129, -4.2586, -4.2586, -4.38601, -4.36332, -4.36332, -4.49073, -4.46804, -4.46804, -4.59545, -4.57276, -4.57276, -4.70017, -4.67748, -4.67748, -4.80489, -4.7822, -4.7822, -4.90961, -4.88692, -4.88692, -5.01433, -4.99164, -4.99164, -5.11905, -5.09636, -5.09636, -5.22377, -5.20108, -5.20108, -5.32849, -5.3058, -5.3058, -5.43321, -5.41052, -5.41052, -5.53793, -5.51524, -5.51524, -5.64265, -5.61996, -5.61996, -5.74737, -5.72468, -5.72468, -5.85209, -5.8294, -5.8294, -5.95681, -5.93412, -5.93412, -6.06153, -6.03884, -6.03884, -6.16625, -6.14356, -6.14356, -6.27097, -6.24828, -6.24828, -6.37569, -6.353, -6.353, -6.48041, -6.45772, -6.45772, -6.58513, -6.56244, -6.56244, -6.68985, -6.66716, -6.66716, -6.79457, -6.77188, -6.77188, -6.89929, -6.8766, -6.8766, -7.00401, -6.98132, -6.98132, -7.10873, -7.08604, -7.08604, -7.21345, -7.19076, -7.19076, -7.31817, -7.29548, -7.29548, -7.42289, -7.4002, -7.4002, -7.52761, -7.50492, -7.50492, -7.63232, -7.60964]
+}
+
+[sub_resource type="AnimationLibrary" id="HourPassLibrary"]
+_data = {
+&"pass": SubResource("HourPass")
+}
+
+[sub_resource type="Animation" id="ClockworkGo"]
+resource_name = "go"
+length = 10
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.12776, 0.10472, 0.10472, 0.23248, 0.20944, 0.20944, 0.3372, 0.31416, 0.31416, 0.44192, 0.41888, 0.41888, 0.54664, 0.5236, 0.5236, 0.65136, 0.62832, 0.62832, 0.75608, 0.73304, 0.73304, 0.8608, 0.83776, 0.83776, 0.96552, 0.94248, 0.94248, 1.07024, 1.0472]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pinion:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0, -0.38327, -0.31416, -0.31416, -0.69743, -0.62832, -0.62832, -1.01159, -0.94248, -0.94248, -1.32575, -1.25664, -1.25664, -1.63991, -1.5708, -1.5708, -1.95407, -1.88496, -1.88496, -2.26823, -2.19911, -2.19911, -2.58239, -2.51327, -2.51327, -2.89655, -2.82743, -2.82743, -3.21071, -3.14159]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Left:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0, -0.12776, -0.10472, -0.10472, -0.23248, -0.20944, -0.20944, -0.3372, -0.31416, -0.31416, -0.44192, -0.41888, -0.41888, -0.54664, -0.5236, -0.5236, -0.65136, -0.62832, -0.62832, -0.75608, -0.73304, -0.73304, -0.8608, -0.83776, -0.83776, -0.96552, -0.94248, -0.94248, -1.07024, -1.0472]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Right:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.81, 0.9, 1, 1.81, 1.9, 2, 2.81, 2.9, 3, 3.81, 3.9, 4, 4.81, 4.9, 5, 5.81, 5.9, 6, 6.81, 6.9, 7, 7.81, 7.9, 8, 8.81, 8.9, 9, 9.81, 9.9, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.12776, 0.10472, 0.10472, 0.23248, 0.20944, 0.20944, 0.3372, 0.31416, 0.31416, 0.44192, 0.41888, 0.41888, 0.54664, 0.5236, 0.5236, 0.65136, 0.62832, 0.62832, 0.75608, 0.73304, 0.73304, 0.8608, 0.83776, 0.83776, 0.96552, 0.94248, 0.94248, 1.07024, 1.0472]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Dust1:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 9.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Dust2:emitting")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 9.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Dust3:emitting")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 9.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="ClockworkGoLibrary"]
+_data = {
+&"go": SubResource("ClockworkGo")
+}
+
+[node name="BelfryFaceVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_vista")
+region = Rect2(3872, 0, 2984, 1872)
+closed = true
+calm = 0.45
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("3_face_wall")
+art_offset = Vector2(1440, 190)
+stacked = false
+near_scale = 0.43
+far_scale = 0.42
+
+[node name="HourHand" type="Sprite2D" parent="Wall"]
+position = Vector2(2507, 395)
+texture = ExtResource("4_hand_hour")
+rotation = 0.9425
+centered = false
+offset = Vector2(-16, -92)
+
+[node name="MinuteHand" type="Sprite2D" parent="Wall"]
+position = Vector2(2507, 395)
+texture = ExtResource("5_hand_minute")
+rotation = -1.3265
+centered = false
+offset = Vector2(-12, -140)
+
+[node name="Hour" type="AnimationPlayer" parent="Wall"]
+libraries = {
+&"": SubResource("HourPassLibrary")
+}
+autoplay = &"pass"
+
+[node name="Works" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("6_face_works")
+art_offset = Vector2(2270, 390)
+stacked = false
+near_scale = 0.62
+far_scale = 0.595
+
+[node name="Left" type="Sprite2D" parent="Works"]
+position = Vector2(3115, 772)
+texture = ExtResource("7_wheel_side")
+
+[node name="Middle" type="Sprite2D" parent="Works"]
+position = Vector2(3560, 806)
+texture = ExtResource("8_wheel_face")
+
+[node name="Right" type="Sprite2D" parent="Works"]
+position = Vector2(4084, 770)
+texture = ExtResource("7_wheel_side")
+
+[node name="Pinion" type="Sprite2D" parent="Works"]
+position = Vector2(3695, 776)
+texture = ExtResource("9_wheel_pinion")
+
+[node name="Dust1" type="CPUParticles2D" parent="Works" groups=["depth_full"]]
+position = Vector2(3090, 581)
+emitting = false
+amount = 48
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.62
+randomness = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(-203, 0, -112, 0, -44, 0, 46, 0, 114, 0, 182, 0)
+direction = Vector2(0, 1)
+spread = 9
+gravity = Vector2(0, 64)
+initial_velocity_min = 0
+initial_velocity_max = 22
+scale_amount_min = 1
+scale_amount_max = 2.2
+color = Color(0.42, 0.27, 0.2, 0.75)
+
+[node name="Dust2" type="CPUParticles2D" parent="Works" groups=["depth_full"]]
+position = Vector2(3600, 581)
+emitting = false
+amount = 48
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.62
+randomness = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(-203, 0, -112, 0, -44, 0, 46, 0, 114, 0, 182, 0)
+direction = Vector2(0, 1)
+spread = 9
+gravity = Vector2(0, 64)
+initial_velocity_min = 0
+initial_velocity_max = 22
+scale_amount_min = 1
+scale_amount_max = 2.2
+color = Color(0.1, 0.062, 0.058, 0.75)
+
+[node name="Dust3" type="CPUParticles2D" parent="Works" groups=["depth_full"]]
+position = Vector2(4110, 581)
+emitting = false
+amount = 48
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.62
+randomness = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(-203, 0, -112, 0, -44, 0, 46, 0, 114, 0, 182, 0)
+direction = Vector2(0, 1)
+spread = 9
+gravity = Vector2(0, 64)
+initial_velocity_min = 0
+initial_velocity_max = 22
+scale_amount_min = 1
+scale_amount_max = 2.2
+color = Color(0.42, 0.27, 0.2, 0.75)
+
+[node name="Clockwork" type="AnimationPlayer" parent="Works"]
+libraries = {
+&"": SubResource("ClockworkGoLibrary")
+}
+autoplay = &"go"
+
+[node name="Jackdaws" parent="Works" groups=["depth_full"] instance=ExtResource("10_rooks")]
+position = Vector2(3802, 631)
+body = ExtResource("11_daw_body")
+head = ExtResource("12_daw_head")
+body_flying = ExtResource("13_daw_flying")
+count = 4
+spread = 19
+shy = 200
+wing_color = Color(0.11, 0.08, 0.1, 0.75)
+
+[node name="Motes" type="CPUParticles2D" parent="Works" groups=["depth_full"]]
+amount = 26
+lifetime = 9
+preprocess = 9
+emission_shape = 3
+emission_rect_extents = Vector2(300, 200)
+direction = Vector2(1, 0.4)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 9
+color = Color(1.7, 1.2, 0.95, 1)
+script = ExtResource("14_vista_motes")

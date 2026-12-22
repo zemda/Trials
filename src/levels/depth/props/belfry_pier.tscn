@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="1_support"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/pier.svg" id="2_pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/pier_belt.svg" id="3_pier_belt"]
+
+[node name="BelfryPier" type="Node2D"]
+script = ExtResource("1_support")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_pier")
+centered = false
+offset = Vector2(-18, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 64)
+
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("3_pier_belt")
+centered = false
+offset = Vector2(-22, -14)
+
+[node name="Cap" type="Sprite2D" parent="."]
+texture = ExtResource("3_pier_belt")
+centered = false
+offset = Vector2(-22, 0)

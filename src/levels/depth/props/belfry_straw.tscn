@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="1_s"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="2_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/straw_a.svg" id="3_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/straw_b.svg" id="4_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/straw_c.svg" id="5_t"]
+
+[sub_resource type="ShaderMaterial" id="Bend"]
+shader = ExtResource("2_b")
+
+[node name="BelfryStraw" type="Sprite2D"]
+material = SubResource("Bend")
+script = ExtResource("1_s")
+variants = Array[Texture2D]([ExtResource("3_t"), ExtResource("4_t"), ExtResource("5_t")])
+sway = 0.1
+reach = 30.0
+bend = 1.1

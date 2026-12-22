@@ -7,8 +7,9 @@
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/belfry"
 plate_tint = Color(0.07, 0.05, 0.035, 1)
-exit_color = Color(0.941, 0.753, 0.376, 1)
+art_shade = Color(0.5, 0.4, 0.34, 1)
+exit_color = Color(0.863, 0.635, 0.227, 1)
 teleport_color = Color(0.392, 0.580, 0.941, 1)
-checkpoint_idle = Color(0.450, 0.357, 0.204, 1)
-checkpoint_lit = Color(0.949, 0.788, 0.467, 1)
+checkpoint_idle = Color(0.388, 0.286, 0.102, 1)
+checkpoint_lit = Color(0.863, 0.635, 0.227, 1)
 block_skin = ExtResource("skin_res")

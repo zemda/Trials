@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_foreground_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/front/frame.svg" id="2_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/front/daw.svg" id="3_daw"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="4_strand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/front/fray.svg" id="5_fray"]
+
+[sub_resource type="Animation" id="LookLook"]
+resource_name = "look"
+length = 9.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Daw:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9, 2.5, 4.3, 4.55, 4.8, 5.05, 7.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 2, 0, 2, 0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="LookLookLibrary"]
+_data = {
+&"look": SubResource("LookLook")
+}
+
+[node name="BelfryFrame" type="Node2D"]
+script = ExtResource("1_foreground_fade")
+area = Rect2(-131, 0, 262, 143)
+parts = Array[Rect2]([Rect2(-131, 0, 44, 136), Rect2(-87, 0, 43, 139), Rect2(-44, 24, 44, 82), Rect2(0, 74, 44, 46), Rect2(44, 0, 43, 134), Rect2(87, 0, 44, 143)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_frame")
+centered = false
+offset = Vector2(-131, -32)
+
+[node name="Daw" type="Sprite2D" parent="."]
+position = Vector2(-39, 35)
+texture = ExtResource("3_daw")
+centered = false
+hframes = 3
+
+[node name="Rope" type="Node2D" parent="."]
+position = Vector2(65, 124)
+script = ExtResource("4_strand")
+length = 18
+links = 2
+color = Color(0.2, 0.125, 0.085, 1)
+width = 3.5
+tip = ExtResource("5_fray")
+sway = 0.14
+push_radius = 36
+
+[node name="Look" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("LookLookLibrary")
+}
+autoplay = &"look"
