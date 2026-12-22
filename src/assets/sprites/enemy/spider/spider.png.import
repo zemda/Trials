@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbvrkt0tivavq"
-path="res://.godot/imported/spider_head_lethal.svg-b466cadd31616d376741befd554853ed.ctex"
+uid="uid://kv5rw8176egd"
+path="res://.godot/imported/spider.png-9503fbe6965b2383e9added52db883ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemy/spider/spider_head_lethal.svg"
-dest_files=["res://.godot/imported/spider_head_lethal.svg-b466cadd31616d376741befd554853ed.ctex"]
+source_file="res://assets/sprites/enemy/spider/spider.png"
+dest_files=["res://.godot/imported/spider.png-9503fbe6965b2383e9added52db883ef.ctex"]
 
 [params]
 
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

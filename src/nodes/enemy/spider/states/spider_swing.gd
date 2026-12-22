@@ -55,7 +55,6 @@ func update(delta: float) -> void:
 	body.reach_swinging(spider.body_speed, spider.swing_angle_now, amplitude)
 	spider.legs.update_free(body.targets, body.hub, 20.0, delta, spider.senses.near_tiles(body.hub))
 	body.place_hips()
-	body.look_at_player()
 	body.pick_sides(false, false, delta)
 
 

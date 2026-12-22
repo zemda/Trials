@@ -1,7 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://nodes/enemy/spider/spider.gd" id="1_spider"]
-[ext_resource type="Script" path="res://nodes/enemy/spider/spider_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://nodes/enemy/spider/spider_view.gd" id="2_view"]
+[ext_resource type="Resource" path="res://assets/sprites/enemy/spider/spider_sheet.tres" id="3_sheet"]
+[ext_resource type="Resource" path="res://nodes/enemy/spider/spider_moments.tres" id="3_moments"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
 [ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_stand.gd" id="4_stand"]
 [ext_resource type="Script" path="res://nodes/enemy/spider/states/spider_walk.gd" id="5_walk"]
@@ -18,9 +20,10 @@
 [node name="Spider" type="Node2D" groups=["storable"]]
 script = ExtResource("1_spider")
 
-[node name="Visual" type="Node2D" parent="."]
-z_index = 2
-script = ExtResource("2_visual")
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("2_view")
+sheet = ExtResource("3_sheet")
+moments = ExtResource("3_moments")
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("3_fsm")
@@ -59,3 +62,4 @@ script = ExtResource("13_swing")
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
+view = NodePath("../View")

@@ -55,7 +55,6 @@ func _move_legs(rate: float, delta: float) -> void:
 	var body := spider.body
 	spider.legs.update_free(body.targets, body.hub, rate, delta, spider.senses.near_tiles(body.hub))
 	body.place_hips()
-	body.look_at_player()
 	body.pick_sides(false, false, delta)
 
 

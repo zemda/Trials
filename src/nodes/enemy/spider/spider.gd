@@ -115,7 +115,6 @@ var _yoyo_ticks := 1
 var _yoyo_offset := 0
 var _omega := 0.0
 
-@onready var visual: SpiderVisual = $Visual
 @onready var fsm: FSM = $FSM
 
 
@@ -145,7 +144,6 @@ func _physics_process(delta: float) -> void:
 	fsm.step(delta)
 	_update_silk(delta)
 	_touch_player()
-	visual.capture(self)
 
 
 func _start() -> void:
@@ -318,11 +316,6 @@ func state_name() -> StringName:
 
 func mode_name() -> String:
 	return mode.name
-
-
-## Whether it braces for a trip on the thread.
-func bracing() -> bool:
-	return fsm.current_state is SpiderBraceState
 
 
 ## Hip, knee and foot of every leg at this tick, as the legs are drawn.

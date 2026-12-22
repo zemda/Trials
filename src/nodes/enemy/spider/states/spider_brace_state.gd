@@ -21,6 +21,10 @@ func _told() -> bool:
 	return spider.state_ticks >= spider._ticks(spider.warn_time)
 
 
+func progress() -> float:
+	return clampf(float(spider.state_ticks) / maxi(spider._ticks(spider.warn_time), 1), 0.0, 1.0)
+
+
 func _grow_probe(delta: float, way: Vector2, depth: float) -> void:
 	var speed := maxf(PROBE_SPEED, depth / maxf(spider.warn_time * 0.5, 0.05))
 	_probe = minf(_probe + speed * delta, depth)

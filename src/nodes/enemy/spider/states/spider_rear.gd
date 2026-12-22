@@ -9,7 +9,7 @@ func _enter() -> void:
 	_abseil = spider.mode as SpiderAbseilMode
 	spider.thread_anchor_point = _abseil.anchor_above(spider)
 	_limit = spider.body_center.distance_to(spider.thread_anchor_point)
-	spider.silk.attach(SpiderSilk.PROBE, spider.body.hub, spider.body.hub, Vector2.ZERO, true)
+	spider.silk.attach(SpiderSilk.PROBE, spider.body.hub, spider.body.hub)
 
 
 func update(delta: float) -> void:

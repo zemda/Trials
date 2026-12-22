@@ -5,7 +5,7 @@ extends SpiderBraceState
 func _enter() -> void:
 	super()
 	_limit = spider.mode.reach(spider)
-	spider.silk.attach(SpiderSilk.PROBE, spider.body.hub, spider.body_center, Vector2.ZERO, true)
+	spider.silk.attach(SpiderSilk.PROBE, spider.body.hub, spider.body_center)
 
 
 func update(delta: float) -> void:

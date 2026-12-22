@@ -1,9 +1,7 @@
 class_name SpiderBody
 extends RefCounted
-## The body as it is drawn: its pose, the springs it sways on, where it looks and where its free feet reach.
+## Its pose, the springs it sways on and where its free feet reach.
 
-const EYES := Vector2(2.0, -1.5)
-const LOOK_RANGE := 170.0
 const TURN_TIME := 0.24
 const FOLDED: Array[Vector2] = [Vector2(9, 7), Vector2(4, 9), Vector2(-3, 9), Vector2(-8, 7), Vector2(8, -4), Vector2(3, -6), Vector2(-2, -6), Vector2(-7, -4)]
 const SPREAD: Array[Vector2] = [Vector2(17, 11), Vector2(7, 17), Vector2(-6, 17), Vector2(-15, 12), Vector2(15, -9), Vector2(6, -14), Vector2(-5, -14), Vector2(-13, -9)]
@@ -19,7 +17,6 @@ const GRIP := 0.65
 var hub := Vector2.ZERO
 var angle := 0.0
 var facing := 1.0
-var look := Vector2.ZERO
 var crouch := 0.0
 var rear := 0.0
 var targets := PackedVector2Array()
@@ -73,7 +70,6 @@ func walk(delta: float, moving: bool) -> void:
 	angle = spider.body_angle + _pitch * facing
 	_apply_rear()
 	place_hips()
-	look_at_player()
 	pick_sides(false, false, delta)
 
 
@@ -109,7 +105,6 @@ func _brace(delta: float, shiver: float, heave: bool) -> void:
 	place_hips()
 	_reach_raised()
 	_legs.update_free(targets, hub, 18.0, delta, true)
-	look_at_player()
 	pick_sides(false, true, delta)
 
 
@@ -149,18 +144,6 @@ func pick_sides(force: bool, bracing: bool, delta: float) -> void:
 	var along := Vector2.from_angle(angle)
 	var normal := _spider.surface_normal
 	_legs.pick_sides(along * face(), hub, Vector2(along.y, -along.x), bracing, _spider.body_center - normal * Spider.BODY_HEIGHT, normal, force, delta)
-
-
-func look_at_player() -> void:
-	var player := _spider.player
-	var wanted := Vector2.ZERO
-	if player != null:
-		var xf := transform()
-		var to_player := player.global_position + Spider.PLAYER_CHEST - xf * EYES
-		if to_player.length() < LOOK_RANGE:
-			var local := xf.basis_xform_inv(to_player)
-			wanted = local.normalized() * minf(1.0, local.length() / 12.0)
-	look = look.move_toward(wanted, 0.2)
 
 
 func plant_on_targets() -> void:

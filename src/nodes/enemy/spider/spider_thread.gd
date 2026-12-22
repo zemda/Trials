@@ -25,7 +25,6 @@ var from := PackedVector2Array()
 var to := PackedVector2Array()
 var mid := PackedVector2Array()
 var alpha := PackedFloat32Array()
-var bead := PackedByteArray()
 ## Outward normal of the surface each strand is stuck to at `from`, zero where it is not stuck to one.
 var blob := PackedVector2Array()
 
@@ -40,7 +39,6 @@ func _init() -> void:
 	to.resize(COUNT)
 	mid.resize(COUNT)
 	alpha.resize(COUNT)
-	bead.resize(COUNT)
 	blob.resize(COUNT)
 	_mid_speed.resize(COUNT)
 
@@ -49,14 +47,13 @@ func is_on(k: int) -> bool:
 	return alpha[k] > 0.0
 
 
-func attach(k: int, start: Vector2, end: Vector2, normal := Vector2.ZERO, with_bead := false) -> void:
+func attach(k: int, start: Vector2, end: Vector2, normal := Vector2.ZERO) -> void:
 	from[k] = start
 	to[k] = end
 	mid[k] = (start + end) * 0.5
 	_mid_speed[k] = Vector2.ZERO
 	alpha[k] = 1.0
 	blob[k] = normal
-	bead[k] = 1 if with_bead else 0
 
 
 func hold(k: int, start: Vector2, end: Vector2) -> void:
@@ -129,9 +126,3 @@ static func point_at(start: Vector2, middle: Vector2, end: Vector2, t: float) ->
 	var control := middle * 2.0 - (start + end) * 0.5
 	var u := 1.0 - t
 	return start * (u * u) + control * (2.0 * u * t) + end * (t * t)
-
-
-static func curve(start: Vector2, middle: Vector2, end: Vector2, points: PackedVector2Array) -> void:
-	var count := points.size()
-	for i in count:
-		points[i] = point_at(start, middle, end, float(i) / (count - 1))
