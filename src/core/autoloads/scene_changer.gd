@@ -17,7 +17,8 @@ func is_changing_scene() -> bool:
 
 
 func load_ahead(path: String) -> void:
-	if not _is_quitting and _loader.start(ResourceLoader.load.bind(path)) == OK:
+	# a build without threads says ok and starts nothing
+	if not _is_quitting and _loader.start(ResourceLoader.load.bind(path)) == OK and _loader.is_started():
 		_loader_path = path
 
 
