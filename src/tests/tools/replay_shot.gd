@@ -34,6 +34,8 @@ class Shooter extends Node:
 		var camera := get_viewport().get_camera_2d()
 		camera.top_level = true
 		camera.position_smoothing_enabled = false
+		camera.drag_horizontal_enabled = false
+		camera.drag_vertical_enabled = false
 		camera.global_position = focus.global_position
 		camera.reset_physics_interpolation()
 		var debug_ui := level.get_node_or_null("DebugUi")
