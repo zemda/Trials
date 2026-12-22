@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PlaceLight" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/light/place_light.gd" id="1_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/structure/beams.svg" id="2_beams"]
+
+[sub_resource type="Gradient" id="Descent"]
+offsets = PackedFloat32Array(0, 0.6, 0.86, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.96, 0.97, 0.98, 1, 0.92, 0.92, 0.94, 1, 1, 0.86, 0.9, 1)
+
+[resource]
+script = ExtResource("1_light")
+slope = Vector2(150, 190)
+light = Color(0.7, 0.705, 0.705, 1)
+shade = Color(0.057, 0.059, 0.065, 1)
+haze_light = Color(0.19, 0.196, 0.2, 1)
+haze_shade = Color(0.05, 0.053, 0.058, 1)
+haze_density = 1.0
+beams = ExtResource("2_beams")
+beams_span = 1024.0
+beams_floor = 0.334
+beams_drift = 20.0
+softness = 0.14
+edge_gain = 0.36
+daylight = SubResource("Descent")
+daylight_span = Vector2(240, 4368)

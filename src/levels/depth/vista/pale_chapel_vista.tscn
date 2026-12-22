@@ -1,0 +1,374 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="motes"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="cloth"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/structure/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/structure/nave.svg" id="nave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/structure/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/eye.svg" id="eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/mouth.svg" id="mouth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/pane.svg" id="pane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/censer.svg" id="censer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/smoke.svg" id="smoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/bell.svg" id="bell"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/sheet0.svg" id="sheet0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/sheet1.svg" id="sheet1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/sheet2.svg" id="sheet2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/sheet3.svg" id="sheet3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/sheet4.svg" id="sheet4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/robe0.svg" id="robe0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/robe1.svg" id="robe1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/robe2.svg" id="robe2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/robe3.svg" id="robe3"]
+
+[sub_resource type="Animation" id="Eye"]
+length = 11
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.64, 0.82, 1.15, 1.24, 1.33, 1.45, 2.3, 3.9, 3.97, 4.07, 4.15, 6.2, 9.4, 9.47, 9.58, 9.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 2, 3, 4, 5, 6, 9, 1, 9, 7, 8, 9, 1, 9, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="EyeLibrary"]
+_data = {
+&"live": SubResource("Eye")
+}
+
+[sub_resource type="Animation" id="Mouth"]
+length = 4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.95, 1.3, 1.7, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="MouthLibrary"]
+_data = {
+&"live": SubResource("Mouth")
+}
+
+[sub_resource type="Animation" id="Panes"]
+length = 9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pane0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.6625, 1.925, 2.1875, 2.45, 2.7125, 2.975, 3.2375, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(104, 366), Vector2(104, 366), Vector2(106.9, 369.6), Vector2(108.7, 377.6), Vector2(108.8, 389), Vector2(107, 403.5), Vector2(104.1, 420.9), Vector2(101.1, 440.8), Vector2(99.3, 463.2), Vector2(99.2, 488)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pane0:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.86, 1.97, 2.08, 2.19, 2.3, 2.41, 2.52, 2.63, 2.74, 2.85, 2.96, 3.07, 3.18, 3.29, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pane0:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.4, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pane1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.6, 5.8625, 6.125, 6.3875, 6.65, 6.9125, 7.175, 7.4375, 7.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(316, 392), Vector2(316, 392), Vector2(313.1, 394.8), Vector2(311.3, 401.1), Vector2(311.2, 410.1), Vector2(313, 421.5), Vector2(315.9, 435.2), Vector2(318.9, 450.9), Vector2(320.7, 468.5), Vector2(320.8, 488)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pane1:frame")
+tracks/4/interp = 0
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5.95, 6.06, 6.17, 6.28, 6.39, 6.5, 6.61, 6.72, 6.83, 6.94, 7.05, 7.16, 7.27, 7.38, 7.49, 7.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pane1:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5.6, 7.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="PanesLibrary"]
+_data = {
+&"live": SubResource("Panes")
+}
+
+[sub_resource type="CanvasItemMaterial" id="Puffs"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="PaleChapelVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+region = Rect2(-8, -8, 1296, 4624)
+closed = true
+calm = 0.62
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("far")
+art_offset = Vector2(-240, -150)
+stacked = false
+distant = true
+near_scale = 0.43
+far_scale = 0.43
+
+[node name="Eye" type="Sprite2D" parent="Far" groups=["depth_full"]]
+position = Vector2(649, 1390)
+texture = ExtResource("eye")
+centered = false
+hframes = 10
+
+[node name="Life" type="AnimationPlayer" parent="Far/Eye"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("EyeLibrary")
+}
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="Far/Eye"]
+position = Vector2(0, 271)
+rect = Rect2(0, 0, 88, 60)
+
+[node name="Mouth" type="Sprite2D" parent="Far" groups=["depth_full"]]
+position = Vector2(632, 1530)
+texture = ExtResource("mouth")
+centered = false
+hframes = 6
+
+[node name="Life" type="AnimationPlayer" parent="Far/Mouth"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("MouthLibrary")
+}
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="Far/Mouth"]
+position = Vector2(0, 265)
+rect = Rect2(0, 0, 76, 60)
+
+[node name="Panes" type="Node2D" parent="Far" groups=["depth_full"]]
+
+[node name="Pane0" type="Sprite2D" parent="Far/Panes"]
+visible = false
+position = Vector2(0, 0)
+texture = ExtResource("pane")
+centered = false
+hframes = 8
+
+[node name="Pane1" type="Sprite2D" parent="Far/Panes"]
+visible = false
+position = Vector2(0, 0)
+texture = ExtResource("pane")
+centered = false
+hframes = 8
+
+[node name="Life" type="AnimationPlayer" parent="Far/Panes"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("PanesLibrary")
+}
+autoplay = &"live"
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Far/Panes"]
+rect = Rect2(90, 300, 260, 200)
+enable_node_path = NodePath("../Life")
+
+[node name="Nave" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("nave")
+art_offset = Vector2(-145, -99)
+stacked = false
+near_scale = 0.62
+far_scale = 0.61
+
+[node name="Censer" type="Node2D" parent="Nave" groups=["depth_full"]]
+position = Vector2(240, 200)
+script = ExtResource("swing")
+reach = 0.3
+period = 14.0
+
+[node name="Body" type="Sprite2D" parent="Nave/Censer"]
+position = Vector2(-71, 0)
+texture = ExtResource("censer")
+centered = false
+
+[node name="Smoke" type="CPUParticles2D" parent="Nave/Censer"]
+material = SubResource("Puffs")
+position = Vector2(0, 330)
+amount = 16
+texture = ExtResource("smoke")
+lifetime = 6.5
+preprocess = 6.5
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(34, 22)
+direction = Vector2(0.3, -1)
+spread = 16.0
+gravity = Vector2(0.6, -1)
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Bell0" type="Node2D" parent="Nave" groups=["depth_full"]]
+position = Vector2(823, 33)
+script = ExtResource("swing")
+reach = 0.34
+period = 2.9
+
+[node name="Body" type="Sprite2D" parent="Nave/Bell0"]
+position = Vector2(-42, -7)
+texture = ExtResource("bell")
+centered = false
+
+[node name="Bell1" type="Node2D" parent="Nave" groups=["depth_full"]]
+position = Vector2(823, 307)
+script = ExtResource("swing")
+reach = 0.3
+period = 3.3
+
+[node name="Body" type="Sprite2D" parent="Nave/Bell1"]
+position = Vector2(-42, -7)
+texture = ExtResource("bell")
+centered = false
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("wall")
+art_offset = Vector2(-4, 6)
+stacked = false
+near_scale = 0.88
+far_scale = 0.87
+
+[node name="Sheet0" type="Node2D" parent="Wall"]
+position = Vector2(50, 25)
+script = ExtResource("cloth")
+texture = ExtResource("sheet0")
+sway = 0.02
+push_radius = 34.0
+
+[node name="Sheet1" type="Node2D" parent="Wall"]
+position = Vector2(65, 25)
+script = ExtResource("cloth")
+texture = ExtResource("sheet1")
+sway = 0.02
+push_radius = 34.0
+
+[node name="Sheet2" type="Node2D" parent="Wall"]
+position = Vector2(80, 25)
+script = ExtResource("cloth")
+texture = ExtResource("sheet2")
+sway = 0.02
+push_radius = 34.0
+
+[node name="Sheet3" type="Node2D" parent="Wall"]
+position = Vector2(95, 25)
+script = ExtResource("cloth")
+texture = ExtResource("sheet3")
+sway = 0.02
+push_radius = 34.0
+
+[node name="Sheet4" type="Node2D" parent="Wall"]
+position = Vector2(110, 25)
+script = ExtResource("cloth")
+texture = ExtResource("sheet4")
+sway = 0.02
+push_radius = 34.0
+
+[node name="Robe0" type="Node2D" parent="Wall"]
+position = Vector2(257, 2294)
+script = ExtResource("cloth")
+texture = ExtResource("robe0")
+sway = 0.03
+push_radius = 16.0
+
+[node name="Robe1" type="Node2D" parent="Wall"]
+position = Vector2(292, 2292)
+script = ExtResource("cloth")
+texture = ExtResource("robe1")
+sway = 0.03
+push_radius = 16.0
+
+[node name="Robe2" type="Node2D" parent="Wall"]
+position = Vector2(366, 2292)
+script = ExtResource("cloth")
+texture = ExtResource("robe2")
+sway = 0.03
+push_radius = 16.0
+
+[node name="Robe3" type="Node2D" parent="Wall"]
+position = Vector2(405, 2291)
+script = ExtResource("cloth")
+texture = ExtResource("robe3")
+sway = 0.03
+push_radius = 16.0
+
+[node name="Dust" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+amount = 30
+lifetime = 11.0
+preprocess = 11.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.4, 1)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color = Color(1.7, 1.7, 1.66, 1)
+script = ExtResource("motes")
+
+[connection signal="screen_entered" from="Far/Eye/Seen" to="Far/Eye/Life" method="play" binds=[&"live"]]
+[connection signal="screen_entered" from="Far/Mouth/Seen" to="Far/Mouth/Life" method="play" binds=[&"live"]]

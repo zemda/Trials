@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/front/pew.svg" id="2_t"]
+
+[node name="PaleChapelPew" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-119.5, -183, 239, 183)
+parts = Array[Rect2]([Rect2(-119.5, -183, 40, 183), Rect2(-79.5, -183, 40, 183), Rect2(-39.5, -137, 40, 137), Rect2(0.5, -151, 39, 151), Rect2(39.5, -128, 40, 128), Rect2(79.5, -123, 40, 123)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-119.5, -183)
