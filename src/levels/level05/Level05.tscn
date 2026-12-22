@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="23_xk226"]
 [ext_resource type="PackedScene" path="res://nodes/environment/hazards/tide/Tide.tscn" id="24_40ujp"]
 [ext_resource type="PackedScene" path="res://levels/level05/level05_depth.tscn" id="99_depth"]
-[ext_resource type="Resource" path="res://levels/background/themes/night.tres" id="bg_night"]
+[ext_resource type="Resource" path="res://levels/background/themes/observatory.tres" id="bg_observatory"]
 
 [node name="Level05" type="Node2D" unique_id=15973108 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ngxff")
@@ -48,9 +48,10 @@ offset_left = -832.0
 offset_top = -2760.0
 offset_right = 8112.0
 offset_bottom = 1096.0
-map_theme = ExtResource("bg_night")
-zone_below = -1175.0
-backdrop_height = -1250.0
+map_theme = ExtResource("bg_observatory")
+zone_below = -2400.0
+zone_bounds = Array[Rect2]([Rect2(-400, -1288, 5744, 2200), Rect2(5344, -1240, 2400, 2200)])
+backdrop_height = -1560.0
 
 [node name="DebugUi" parent="." unique_id=391271726 instance=ExtResource("4_5khmk")]
 

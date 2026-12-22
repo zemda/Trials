@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/vane_stand.svg" id="2_vane_stand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/vane_plate.svg" id="3_vane_plate"]
+
+[sub_resource type="Animation" id="Gusts"]
+resource_name = "gusts"
+length = 13
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plate:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.7, 4.4, 5.6, 6.7, 8.4, 9.8, 11.4, 13),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.9, 1), Vector2(0.97, 1), Vector2(0.7, 1), Vector2(0.8, 1), Vector2(0.62, 1), Vector2(0.86, 1), Vector2(0.98, 1), Vector2(0.92, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="GustsLibrary"]
+_data = {
+&"gusts": SubResource("Gusts")
+}
+
+[node name="ObservatoryVane" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-117, -176, 234, 176)
+parts = Array[Rect2]([Rect2(-70, -69, 35, 69), Rect2(-35, -172, 35, 172), Rect2(0, -172, 35, 172), Rect2(35, -73, 35, 73), Rect2(-105, -143, 54, 55), Rect2(-51, -160, 54, 76), Rect2(3, -160, 54, 76), Rect2(57, -174, 54, 79)])
+
+[node name="Stand" type="Sprite2D" parent="."]
+texture = ExtResource("2_vane_stand")
+centered = false
+offset = Vector2(-70, -172)
+
+[node name="Plate" type="Sprite2D" parent="."]
+position = Vector2(0, -114)
+texture = ExtResource("3_vane_plate")
+centered = false
+offset = Vector2(-105, -60)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("GustsLibrary")
+}
+autoplay = &"gusts"

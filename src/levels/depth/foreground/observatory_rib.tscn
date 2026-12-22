@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="2_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/rib.svg" id="3_rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/weed_a.svg" id="4_weed_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/weed_b.svg" id="5_weed_b"]
+
+[node name="ObservatoryRib" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-154, 0, 308, 176)
+parts = Array[Rect2]([Rect2(-154, 0, 51, 45), Rect2(-103, 0, 52, 52), Rect2(-51, 0, 51, 68), Rect2(0, 6, 51, 86), Rect2(51, 27, 52, 87), Rect2(103, 55, 51, 52), Rect2(-57, 54, 22, 76), Rect2(29.5, 72, 25, 104)])
+
+[node name="Weed" type="Node2D" parent="."]
+position = Vector2(-46, 54)
+script = ExtResource("2_cloth")
+texture = ExtResource("5_weed_b")
+fold_shade = 0.12
+sway = 0.06
+push_radius = 70.0
+
+[node name="Weed2" type="Node2D" parent="."]
+position = Vector2(42, 72)
+script = ExtResource("2_cloth")
+texture = ExtResource("4_weed_a")
+fold_shade = 0.12
+sway = 0.08
+push_radius = 70.0
+
+[node name="Rib" type="Sprite2D" parent="."]
+texture = ExtResource("3_rib")
+centered = false
+offset = Vector2(-154, -32)

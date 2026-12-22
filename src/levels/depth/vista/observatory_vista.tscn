@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/observatory_comet.tscn" id="3_comet"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/observatory_pages.tscn" id="4_pages"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/observatory_drip.tscn" id="5_drip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/town.svg" id="6_town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/dome.svg" id="7_dome"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/colonnade.svg" id="8_colonnade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/telescope.svg" id="9_telescope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/dome_edge.svg" id="10_edge"]
+[ext_resource type="Script" path="res://levels/depth/life/seeker.gd" id="11_seeker"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="12_far"]
+
+[node name="ObservatoryVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(4700, -2800, 2900, 1600)
+calm = 0.6
+
+[node name="Sky" type="Node2D" parent="."]
+physics_interpolation_mode = 2
+show_behind_parent = true
+script = ExtResource("12_far")
+depth_scale = 0.03
+
+[node name="Comet" parent="Sky" instance=ExtResource("3_comet")]
+position = Vector2(13930, -1200)
+scale = Vector2(-33.3333, 33.3333)
+
+[node name="Town" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("6_town")
+art_offset = Vector2(1760, -850)
+stacked = false
+distant = true
+near_scale = 0.43
+far_scale = 0.43
+
+[node name="Dome" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("7_dome")
+art_offset = Vector2(2720, -1440)
+stacked = false
+near_scale = 0.62
+far_scale = 0.605
+
+[node name="Telescope" type="Sprite2D" parent="Dome" node_paths=PackedStringArray("target")]
+position = Vector2(3674, -1026)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_telescope")
+centered = false
+offset = Vector2(-152, -84)
+script = ExtResource("11_seeker")
+target = NodePath("../../Sky/Comet/Comet")
+reach = Vector2(-52, -28)
+
+[node name="DomeEdge" type="Sprite2D" parent="Dome"]
+position = Vector2(3550, -1154)
+texture = ExtResource("10_edge")
+centered = false
+
+[node name="Pages" parent="Dome" groups=["depth_full"] instance=ExtResource("4_pages")]
+position = Vector2(3486, -1017)
+
+[node name="Colonnade" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("8_colonnade")
+art_offset = Vector2(3560, -1700)
+stacked = false
+near_scale = 0.82
+far_scale = 0.805
+
+[node name="Drip" parent="Colonnade" groups=["depth_full"] instance=ExtResource("5_drip")]
+position = Vector2(4884, -1106)
+
+[node name="Drip2" parent="Colonnade" groups=["depth_full"] instance=ExtResource("5_drip")]
+position = Vector2(5467, -1102)
+scale = Vector2(1, 0.95)

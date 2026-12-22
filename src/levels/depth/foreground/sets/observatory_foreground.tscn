@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/observatory_globe.tscn" id="2_globe"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/observatory_desk.tscn" id="3_desk"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/observatory_ledge.tscn" id="4_ledge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/observatory_ledge_far.tscn" id="5_ledge_far"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/observatory_rib.tscn" id="6_rib"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/observatory_vane.tscn" id="7_vane"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="8_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="9_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/scraps.svg" id="10_scraps"]
+
+[sub_resource type="ShaderMaterial" id="Scraps"]
+shader = ExtResource("9_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(16, 11)
+shader_parameter/flutter = 26.0
+shader_parameter/size_range = Vector2(0.45, 1)
+
+[node name="ObservatoryForeground" type="Node2D"]
+
+[node name="Globes" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("2_globe")
+count = 2
+period = 1700.0
+period_across = 200.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.85, 1)
+mirrors = false
+drift = 0.0
+seed_value = 29
+
+[node name="Desks" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("3_desk")
+count = 2
+period = 1500.0
+period_across = 160.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.05)
+mirrors = false
+drift = 0.0
+seed_value = 10
+
+[node name="Ledges" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_ledge")
+far_scene = ExtResource("5_ledge_far")
+count = 5
+period = 1500.0
+period_across = 400.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.85, 1.05)
+mirrors = false
+drift = 0.0
+seed_value = 17
+
+[node name="Ribs" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("6_rib")
+count = 2
+period = 1600.0
+period_across = 200.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.85, 1)
+mirrors = false
+drift = 0.0
+outdoors = false
+seed_value = 28
+
+[node name="Vanes" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("7_vane")
+count = 2
+period = 1600.0
+period_across = 200.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.85, 1)
+mirrors = false
+drift = 0.0
+caves = false
+seed_value = 9
+
+[node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Scraps")
+texture = ExtResource("10_scraps")
+script = ExtResource("8_flakes")
+count = 9
+picture = 16.0

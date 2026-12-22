@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/props/pad.svg" id="1_pad"]
+
+[node name="ObservatoryPad" type="Sprite2D"]
+texture = ExtResource("1_pad")
+centered = false
+offset = Vector2(-36, 0)

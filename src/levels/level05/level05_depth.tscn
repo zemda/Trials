@@ -1,59 +1,124 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/fireflies.tscn" id="2_ff"]
-[ext_resource type="Script" path="res://levels/depth/back_wall/back_wall_layer.gd" id="3_wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/wall_rock.svg" id="4_rock"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/wall_erosion.svg" id="5_eros"]
-[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="6_props"]
-[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="7_support"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="8_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/girder.tscn" id="9_girder"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/vine.tscn" id="11_vine"]
-[ext_resource type="PackedScene" path="res://levels/depth/air/drip_spot.tscn" id="12_drip"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="98_fg"]
-
-[sub_resource type="Resource" id="Girders"]
-script = ExtResource("7_support")
-scene = ExtResource("9_girder")
-outdoors = false
-
-[sub_resource type="Resource" id="Vines"]
-script = ExtResource("8_surface")
-scene = ExtResource("11_vine")
-chance = 0.07
-salt = 2
-outdoors = false
-clearance = 3
-
-[sub_resource type="Resource" id="Drips"]
-script = ExtResource("8_surface")
-scene = ExtResource("12_drip")
-chance = 0.04
-salt = 3
-outdoors = false
-clearance = 3
+[ext_resource type="PackedScene" path="res://levels/depth/themes/observatory.tscn" id="1_theme"]
+[ext_resource type="Script" path="res://levels/depth/back_wall/wall_window.gd" id="2_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/windows/triple.svg" id="3_triple"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/windows/lancet.svg" id="4_lancet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/windows/low.svg" id="5_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/windows/oculus.svg" id="6_oculus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/windows/shelf.svg" id="7_shelf"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/observatory_post.tscn" id="8_post"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/observatory_foreground.tscn" id="9_front"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
-[node name="Fireflies" parent="Air" index="1" instance=ExtResource("2_ff")]
-color = Color(0.6, 0.85, 1, 0.8)
-
-[node name="BackWall" type="Node2D" parent="." index="3"]
-z_index = -4
-script = ExtResource("3_wall")
-wall_texture = ExtResource("4_rock")
-erosion = ExtResource("5_eros")
-
-[node name="CaveStructure" type="Node2D" parent="." index="4"]
+[node name="Carriers" type="Node2D" parent="."]
 z_index = -2
-script = ExtResource("6_props")
-depth_scale = 0.94
-rules = Array[Resource]([SubResource("Girders"), SubResource("Vines")])
 
-[node name="Drips" type="Node2D" parent="." index="5" groups=["depth_full"]]
-z_index = -1
-script = ExtResource("6_props")
-rules = Array[Resource]([SubResource("Drips")])
+[node name="Post" parent="Carriers" instance=ExtResource("8_post")]
+position = Vector2(5452, -1846)
+length = 598.0
 
-[node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]
+[node name="Post2" parent="Carriers" instance=ExtResource("8_post")]
+position = Vector2(5540, -1846)
+length = 598.0
+
+[node name="Post3" parent="Carriers" instance=ExtResource("8_post")]
+position = Vector2(5916, -2006)
+length = 758.0
+
+[node name="Post4" parent="Carriers" instance=ExtResource("8_post")]
+position = Vector2(6004, -2006)
+length = 758.0
+
+[node name="Hall" type="Sprite2D" parent="."]
+position = Vector2(1100, -560)
+script = ExtResource("2_window")
+broken = Vector2(440, 120)
+
+[node name="Hall2" type="Sprite2D" parent="."]
+position = Vector2(1580, -560)
+script = ExtResource("2_window")
+broken = Vector2(300, 140)
+
+[node name="Press" type="Sprite2D" parent="."]
+position = Vector2(4040, -30)
+script = ExtResource("2_window")
+broken = Vector2(400, 100)
+
+[node name="FirstRoom" type="Sprite2D" parent="."]
+position = Vector2(312, -290)
+texture = ExtResource("3_triple")
+script = ExtResource("2_window")
+
+[node name="Corridor" type="Sprite2D" parent="."]
+position = Vector2(770, -240)
+texture = ExtResource("6_oculus")
+script = ExtResource("2_window")
+
+[node name="Kennel" type="Sprite2D" parent="."]
+position = Vector2(824, -52)
+texture = ExtResource("5_low")
+script = ExtResource("2_window")
+
+[node name="Passage" type="Sprite2D" parent="."]
+position = Vector2(2400, -146)
+texture = ExtResource("4_lancet")
+script = ExtResource("2_window")
+
+[node name="Pit" type="Sprite2D" parent="."]
+position = Vector2(2496, 176)
+texture = ExtResource("5_low")
+script = ExtResource("2_window")
+
+[node name="Gallery" type="Sprite2D" parent="."]
+position = Vector2(3130, 188)
+texture = ExtResource("5_low")
+script = ExtResource("2_window")
+
+[node name="Gallery2" type="Sprite2D" parent="."]
+position = Vector2(3480, 188)
+texture = ExtResource("5_low")
+script = ExtResource("2_window")
+
+[node name="Clockwork" type="Sprite2D" parent="."]
+position = Vector2(4672, 150)
+texture = ExtResource("5_low")
+script = ExtResource("2_window")
+
+[node name="Clockwork2" type="Sprite2D" parent="."]
+position = Vector2(4840, 150)
+texture = ExtResource("5_low")
+script = ExtResource("2_window")
+
+[node name="Shaft" type="Sprite2D" parent="."]
+position = Vector2(4944, -90)
+texture = ExtResource("4_lancet")
+script = ExtResource("2_window")
+
+[node name="ShelfRight" type="Sprite2D" parent="."]
+position = Vector2(5290, -560)
+texture = ExtResource("7_shelf")
+script = ExtResource("2_window")
+
+[node name="Chamber" type="Sprite2D" parent="."]
+position = Vector2(5070, -640)
+texture = ExtResource("6_oculus")
+script = ExtResource("2_window")
+
+[node name="Tower" type="Sprite2D" parent="."]
+position = Vector2(4948, -900)
+texture = ExtResource("4_lancet")
+script = ExtResource("2_window")
+
+[node name="Tower2" type="Sprite2D" parent="."]
+position = Vector2(4796, -1090)
+texture = ExtResource("4_lancet")
+script = ExtResource("2_window")
+
+[node name="Tower3" type="Sprite2D" parent="."]
+position = Vector2(4948, -1060)
+texture = ExtResource("4_lancet")
+script = ExtResource("2_window")
+
+[node name="ForegroundSet" parent="." instance=ExtResource("9_front")]

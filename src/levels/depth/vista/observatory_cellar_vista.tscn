@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="4_motes"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/observatory_planets.tscn" id="6_planets"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/observatory_drip.tscn" id="7_drip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/cellar.svg" id="8_cellar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/instruments.svg" id="9_instruments"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/deep_sea.svg" id="10_sea"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/deep_town.svg" id="11_town"]
+
+[sub_resource type="Animation" id="Drift"]
+resource_name = "drift"
+length = 160.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sea:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 160),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(640, 0, 3840, 1000), Rect2(0, 0, 3840, 1000)]
+}
+
+[sub_resource type="AnimationLibrary" id="DriftLibrary"]
+_data = {
+&"drift": SubResource("Drift")
+}
+
+[node name="ObservatoryCellarVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(-200, -1288, 5544, 2200)
+closed = true
+calm = 0.6
+
+[node name="Cellar" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("8_cellar")
+art_offset = Vector2(-100, -880)
+stacked = false
+near_scale = 0.45
+far_scale = 0.44
+
+[node name="Sea" type="Sprite2D" parent="Cellar"]
+modulate = Color(0.76, 0.76, 0.76, 1)
+z_index = -2
+texture_repeat = 2
+position = Vector2(-640, -880)
+texture = ExtResource("10_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1000)
+
+[node name="Town" type="Sprite2D" parent="Cellar"]
+modulate = Color(0.76, 0.76, 0.76, 1)
+z_index = -1
+texture_repeat = 2
+position = Vector2(-704, -400)
+texture = ExtResource("11_town")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4224, 520)
+
+[node name="Drift" type="AnimationPlayer" parent="Cellar" groups=["depth_full"]]
+libraries = {
+&"": SubResource("DriftLibrary")
+}
+autoplay = &"drift"
+
+[node name="Instruments" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+structure = ExtResource("9_instruments")
+art_offset = Vector2(48, -500)
+stacked = false
+near_scale = 0.64
+far_scale = 0.625
+
+[node name="Planets" parent="Instruments" groups=["depth_full"] instance=ExtResource("6_planets")]
+position = Vector2(2566, 66)
+
+[node name="Drip" parent="Instruments" groups=["depth_full"] instance=ExtResource("7_drip")]
+position = Vector2(2499, 107)
+scale = Vector2(1, 0.56)
+
+[node name="Motes" type="CPUParticles2D" parent="Instruments" groups=["depth_full"]]
+amount = 26
+lifetime = 11.0
+preprocess = 11.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 260)
+direction = Vector2(1, -0.3)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+color = Color(1.3, 1.5, 1.2, 1)
+script = ExtResource("4_motes")

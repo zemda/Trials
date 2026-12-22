@@ -2,9 +2,10 @@
 name: Level 05
 origin: -2,-135
 depth: res://levels/level05/level05_depth.tscn
-background.map_theme: res://levels/background/themes/night.tres
-background.zone_below: -1175
-background.backdrop_height: -1250
+background.map_theme: res://levels/background/themes/observatory.tres
+background.zone_below: -2400
+background.zone_bounds: Array[Rect2]([Rect2(-400, -1288, 5744, 2200), Rect2(5344, -1240, 2400, 2200)])
+background.backdrop_height: -1560
 
 map:
 ############################################################################################################################################################################################################################################################################################################################

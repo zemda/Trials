@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="2_stalks"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="3_bend"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/desk.svg" id="4_desk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/page_a.svg" id="5_page_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/front/page_b.svg" id="6_page_b"]
+
+[sub_resource type="ShaderMaterial" id="Bend"]
+shader = ExtResource("3_bend")
+
+[node name="ObservatoryDesk" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-86, -157, 172, 157)
+parts = Array[Rect2]([Rect2(-86, -105, 34, 49), Rect2(-52, -108, 35, 70), Rect2(-17, -101, 34, 101), Rect2(17, -108, 35, 70), Rect2(52, -105, 34, 49), Rect2(-46, -153, 104, 50)])
+
+[node name="Leaf" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(0, -89)
+script = ExtResource("2_stalks")
+variants = Array[Texture2D]([ExtResource("6_page_b")])
+sway = 0.13
+reach = 200.0
+bend = 0.5
+
+[node name="Leaf2" type="Sprite2D" parent="."]
+material = SubResource("Bend")
+position = Vector2(0, -89)
+script = ExtResource("2_stalks")
+variants = Array[Texture2D]([ExtResource("5_page_a")])
+sway = 0.1
+reach = 200.0
+bend = 0.42
+
+[node name="Desk" type="Sprite2D" parent="."]
+texture = ExtResource("4_desk")
+centered = false
+offset = Vector2(-86, -108)

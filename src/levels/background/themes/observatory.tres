@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/observatory/hills.svg" id="3_hills"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/observatory/sea_far.svg" id="4_sea_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/observatory/sea_near.svg" id="5_sea_near"]
+[ext_resource type="Resource" path="res://levels/kit/kits/night.tres" id="kit_res"]
+
+[sub_resource type="Resource" id="Resource_hills"]
+script = ExtResource("2_layer")
+texture = ExtResource("3_hills")
+scroll = Vector2(0.03, 0.03)
+offset = Vector2(0, -58)
+
+[sub_resource type="Resource" id="Resource_sea_far"]
+script = ExtResource("2_layer")
+texture = ExtResource("4_sea_far")
+scroll = Vector2(0.035, 0.03)
+offset = Vector2(0, 11)
+drift = 0.8
+
+[sub_resource type="Resource" id="Resource_sea_near"]
+script = ExtResource("2_layer")
+texture = ExtResource("5_sea_near")
+scroll = Vector2(0.07, 0.045)
+offset = Vector2(0, 66)
+drift = -1.5
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_color1": Color(0.1, 0.3, 0.42, 1),
+&"aurora_color2": Color(0.24, 0.78, 0.36, 1),
+&"aurora_frequency": 0.379,
+&"aurora_intensity": 0.55,
+&"aurora_speed": 0.7,
+&"horizon_color": Color(0.039, 0.102, 0.212, 1),
+&"horizon_depth": 420.0,
+&"horizon_top": -340.0,
+&"milkyway_color": Color(0.36, 0.46, 0.7, 0.2),
+&"milkyway_intensity": 0.3,
+&"milkyway_scale_factor": 1.0,
+&"milkyway_style": 1,
+&"parallax_strength": 0.97,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.6,
+&"shooting_star_speed": 1.31,
+&"star_color": Color(1, 1, 1, 1),
+&"star_density": 0.04,
+&"star_twinkle_speed": 1.4,
+&"time_scale": 0.3,
+&"zenith_color": Color(0.004, 0.012, 0.051, 1)
+})
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_hills"), SubResource("Resource_sea_far"), SubResource("Resource_sea_near")])

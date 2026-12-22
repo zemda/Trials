@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/planet_a.svg" id="1_inner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/planet_b.svg" id="2_middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/planet_c.svg" id="3_outer"]
+
+[sub_resource type="Animation" id="Inner"]
+resource_name = "round"
+length = 23
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Inner:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4375, 2.875, 4.3125, 5.75, 7.1875, 8.625, 10.0625, 11.5, 12.9375, 14.375, 15.8125, 17.25, 18.6875, 20.125, 21.5625, 23),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(58.5234, 10.7036), Vector2(31.0088, 16.1076), Vector2(-1.2265, 19.0593), Vector2(-33.2751, 19.1094), Vector2(-60.2579, 16.2503), Vector2(-78.067, 10.9173), Vector2(-83.991, 3.9221), Vector2(-77.1282, -3.6701), Vector2(-58.5234, -10.7036), Vector2(-31.0088, -16.1076), Vector2(1.2265, -19.0593), Vector2(33.2751, -19.1094), Vector2(60.2579, -16.2503), Vector2(78.067, -10.9173), Vector2(83.991, -3.9221), Vector2(77.1282, 3.6701), Vector2(58.5234, 10.7036)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Inner:z_index")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 8.5715, 20.0715),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, -1, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="InnerLibrary"]
+_data = {
+&"round": SubResource("Inner")
+}
+
+[sub_resource type="Animation" id="Middle"]
+resource_name = "round"
+length = 41
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5625, 5.125, 7.6875, 10.25, 12.8125, 15.375, 17.9375, 20.5, 23.0625, 25.625, 28.1875, 30.75, 33.3125, 35.875, 38.4375, 41),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-131.4846, -1.3475), Vector2(-108.1763, -13.3793), Vector2(-68.3991, -23.3741), Vector2(-18.2088, -29.8104), Vector2(34.7536, -31.7084), Vector2(82.4251, -28.7791), Vector2(117.5481, -21.4684), Vector2(134.7755, -10.8893), Vector2(131.4846, 1.3475), Vector2(108.1763, 13.3793), Vector2(68.3991, 23.3741), Vector2(18.2088, 29.8104), Vector2(-34.7536, 31.7084), Vector2(-82.4251, 28.7791), Vector2(-117.5481, 21.4684), Vector2(-134.7755, 10.8893), Vector2(-131.4846, -1.3475)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Middle:z_index")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 18.8138, 39.3138),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [-1, 1, -1]
+}
+
+[sub_resource type="AnimationLibrary" id="MiddleLibrary"]
+_data = {
+&"round": SubResource("Middle")
+}
+
+[sub_resource type="Animation" id="Outer"]
+resource_name = "round"
+length = 67
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Outer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.1875, 8.375, 12.5625, 16.75, 20.9375, 25.125, 29.3125, 33.5, 37.6875, 41.875, 46.0625, 50.25, 54.4375, 58.625, 62.8125, 67),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(105.3311, -41.0541), Vector2(157.8273, -31.8323), Vector2(186.2957, -17.7643), Vector2(186.4023, -0.9919), Vector2(158.1308, 15.9316), Vector2(105.7853, 30.4295), Vector2(37.335, 40.2949), Vector2(-36.7992, 44.0257), Vector2(-105.3311, 41.0541), Vector2(-157.8273, 31.8323), Vector2(-186.2957, 17.7643), Vector2(-186.4023, 0.9919), Vector2(-158.1308, -15.9316), Vector2(-105.7853, -30.4295), Vector2(-37.335, -40.2949), Vector2(36.7992, -44.0257), Vector2(105.3311, -41.0541)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Outer:z_index")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10.4841, 43.9841),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [-1, 1, -1]
+}
+
+[sub_resource type="AnimationLibrary" id="OuterLibrary"]
+_data = {
+&"round": SubResource("Outer")
+}
+
+[node name="ObservatoryPlanets" type="Node2D"]
+
+[node name="Inner" type="Sprite2D" parent="."]
+position = Vector2(58.5234, 10.7036)
+texture = ExtResource("1_inner")
+
+[node name="Middle" type="Sprite2D" parent="."]
+position = Vector2(-131.4846, -1.3475)
+texture = ExtResource("2_middle")
+
+[node name="Outer" type="Sprite2D" parent="."]
+position = Vector2(105.3311, -41.0541)
+texture = ExtResource("3_outer")
+
+[node name="InnerWay" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("InnerLibrary")
+}
+autoplay = &"round"
+
+[node name="MiddleWay" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("MiddleLibrary")
+}
+autoplay = &"round"
+
+[node name="OuterWay" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("OuterLibrary")
+}
+autoplay = &"round"

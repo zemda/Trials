@@ -2,7 +2,7 @@ class_name DepthPlane
 extends Node2D
 
 ## Apparent size against the play plane: below 1 sits behind it, above 1 in front.
-@export_range(0.5, 2.0, 0.01) var depth_scale := 1.0
+@export_range(0.01, 2.0, 0.01) var depth_scale := 1.0
 
 
 static func view_rect(viewport: Viewport) -> Rect2:

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/comet.svg" id="1_comet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/comet_image.svg" id="2_image"]
+
+[sub_resource type="Gradient" id="Cooling"]
+offsets = PackedFloat32Array(0, 0.12, 0.35, 0.7, 1)
+colors = PackedColorArray(0.94, 0.91, 0.77, 1, 0.8, 0.82, 0.64, 1, 0.5, 0.65, 0.53, 1, 0.25, 0.42, 0.4, 1, 0.08, 0.18, 0.27, 1)
+
+[sub_resource type="Animation" id="Wander"]
+resource_name = "wander"
+length = 60.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Comet:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 15, 30, 45, 60),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -179), Vector2(13, -181), Vector2(26, -179), Vector2(13, -177), Vector2(0, -179)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Image:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 15, 30, 45, 60),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(13, 0), Vector2(26, 0), Vector2(13, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="WanderLibrary"]
+_data = {
+&"wander": SubResource("Wander")
+}
+
+[sub_resource type="Animation" id="Ripple"]
+resource_name = "ripple"
+length = 1.6
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Image:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="RippleLibrary"]
+_data = {
+&"ripple": SubResource("Ripple")
+}
+
+[node name="ObservatoryComet" type="Node2D"]
+
+[node name="Image" type="Sprite2D" parent="."]
+texture = ExtResource("2_image")
+centered = false
+offset = Vector2(-60, 0)
+vframes = 4
+
+[node name="Comet" type="Sprite2D" parent="."]
+position = Vector2(0, -179)
+texture = ExtResource("1_comet")
+centered = false
+offset = Vector2(-46, -124)
+
+[node name="Dust" type="CPUParticles2D" parent="Comet" groups=["depth_full"]]
+amount = 34
+lifetime = 18.0
+preprocess = 18.0
+local_coords = true
+direction = Vector2(0.95, -0.31)
+spread = 6.0
+gravity = Vector2(0, 0.2)
+initial_velocity_min = 11.0
+initial_velocity_max = 21.0
+color_ramp = SubResource("Cooling")
+
+[node name="Wander" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("WanderLibrary")
+}
+autoplay = &"wander"
+
+[node name="Ripples" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("RippleLibrary")
+}
+autoplay = &"ripple"

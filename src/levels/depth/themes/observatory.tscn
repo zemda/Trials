@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Resource" path="res://levels/depth/themes/observatory_light.tres" id="2_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/observatory_vista.tscn" id="3_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/observatory_cellar_vista.tscn" id="4_cellar"]
+[ext_resource type="Script" path="res://levels/depth/back_wall/back_wall_layer.gd" id="5_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/wall.svg" id="6_slate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/wall_erosion.svg" id="7_erosion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/palette.svg" id="8_palette"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="9_support"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/observatory_column.tscn" id="10_column"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/observatory_bracket.tscn" id="11_bracket"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/observatory_pad.tscn" id="12_pad"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/face_slate.svg" id="13_face"]
+
+[sub_resource type="Resource" id="Columns"]
+script = ExtResource("9_support")
+scene = ExtResource("10_column")
+min_length = 5
+max_length = 12
+max_drop = 34
+min_drop = 10
+centred = true
+caves = false
+keep_clear = 1.0
+
+[sub_resource type="Resource" id="Brackets"]
+script = ExtResource("9_support")
+scene = ExtResource("11_bracket")
+min_length = 7
+max_length = 34
+max_thickness = 8
+max_drop = 1
+min_drop = -1
+spacing = 8
+centred = true
+outdoors = false
+keep_clear = 26.0
+
+[sub_resource type="Resource" id="LongBrackets"]
+script = ExtResource("9_support")
+scene = ExtResource("11_bracket")
+min_length = 36
+max_length = 40
+max_thickness = 8
+max_drop = 1
+min_drop = -1
+spacing = 8
+centred = true
+outdoors = false
+keep_clear = 26.0
+
+[sub_resource type="Resource" id="Pads"]
+script = ExtResource("9_support")
+scene = ExtResource("12_pad")
+min_length = 7
+max_length = 40
+max_thickness = 8
+max_drop = 2
+spacing = 8
+centred = true
+outdoors = false
+keep_clear = 26.0
+
+[node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("2_light")
+
+[node name="Vista" parent="." instance=ExtResource("3_vista")]
+
+[node name="CellarVista" parent="." instance=ExtResource("4_cellar")]
+
+[node name="BackWall" type="Node2D" parent="."]
+z_index = -4
+script = ExtResource("5_wall")
+wall_texture = ExtResource("6_slate")
+erosion = ExtResource("7_erosion")
+reach = 12
+ragged = 0.2
+brightness = 0.84
+rim_color = Color(0.5, 0.6, 0.55, 1)
+calm = 0.6
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("8_palette")
+face_detail = ExtResource("13_face")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([SubResource("Columns"), SubResource("Brackets"), SubResource("LongBrackets"), SubResource("Pads")])
