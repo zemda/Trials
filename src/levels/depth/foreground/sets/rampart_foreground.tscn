@@ -1,70 +1,95 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="2_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
-[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="3_edge"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_banner.tscn" id="4_edge"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_banner.tscn" id="banner"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_rubble.tscn" id="rubble"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_post.tscn" id="post"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rampart_wheel.tscn" id="2_wheel"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rampart_shields.tscn" id="3_shields"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rampart_beam.tscn" id="4_beam"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/rampart_blocks.tscn" id="8_blocks"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="5_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="6_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/scraps.svg" id="7_flakes"]
 
-[sub_resource type="Resource" id="Banners"]
-script = ExtResource("2_surface")
-scene = ExtResource("banner")
-chance = 0.3
-salt = 12
-clearance = 8
-min_thickness = 3
-half_span = 3
-
-[sub_resource type="Resource" id="Rubble"]
-script = ExtResource("2_surface")
-scene = ExtResource("rubble")
-chance = 0.3
-salt = 13
-side = 1
-clearance = 6
-min_thickness = 3
-half_span = 5
-
-[sub_resource type="Resource" id="Posts"]
-script = ExtResource("2_surface")
-scene = ExtResource("post")
-chance = 0.14
-salt = 16
-side = 1
-clearance = 15
-min_thickness = 5
-half_span = 2
+[sub_resource type="ShaderMaterial" id="Flakes"]
+shader = ExtResource("6_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(34, 13)
+shader_parameter/flutter = 20.0
+shader_parameter/size_range = Vector2(0.7, 2.2)
 
 [node name="RampartForeground" type="Node2D"]
 
-[node name="Edge" type="Node2D" parent="."]
+[node name="Stones" type="Node2D" parent="."]
 z_index = 30
-script = ExtResource("3_edge")
-depth_scale = 1.2
-piece_scene = ExtResource("4_edge")
-count = 16
-period = 1300.0
-period_across = 680.0
-band = Vector2(0, 0)
-size_range = Vector2(0.8, 1.15)
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("8_blocks")
+count = 2
+period = 1200.0
+period_across = 110.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.15)
+mirrors = false
 drift = 0.0
-seed_value = 9
+seed_value = 2
 
-[node name="Front" type="Node2D" parent="."]
+[node name="Shields" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 30
-script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("Banners"), SubResource("Rubble"), SubResource("Posts")])
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("3_shields")
+count = 2
+period = 1400.0
+period_across = 160.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.1)
+mirrors = false
+drift = 0.0
+seed_value = 28
 
-[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
+[node name="Wheels" type="Node2D" parent="."]
 z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("2_wheel")
+count = 2
+period = 1500.0
+period_across = 160.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.1)
+mirrors = false
+drift = 0.0
+seed_value = 31
 
-[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
-color = Color(0.8, 0.5, 0.45, 0.14)
+[node name="Beams" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_beam")
+count = 2
+period = 1300.0
+period_across = 160.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.15)
+mirrors = false
+drift = 0.0
+seed_value = 3
 
-[node name="Embers" parent="Air" instance=ExtResource("fg_motes")]
-color = Color(1, 0.4, 0.2, 0.55)
-gravity = Vector2(0, -8)
-scale_amount_max = 2.0
+[node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Flakes")
+texture = ExtResource("7_flakes")
+script = ExtResource("5_flakes")

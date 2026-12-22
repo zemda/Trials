@@ -2,62 +2,50 @@
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/moon.svg" id="t0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/far.svg" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/smoke_far.svg" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/mid.svg" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/smoke_near.svg" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/near.svg" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/moon.svg" id="3_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/smoke_high.svg" id="4_high"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/field.svg" id="5_field"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/rampart/smoke_low.svg" id="6_low"]
 [ext_resource type="Resource" path="res://levels/kit/kits/rampart.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/rampart.tscn" id="depth_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/rampart_foreground.tscn" id="foreground_res"]
 
-[sub_resource type="Resource" id="L0"]
+[sub_resource type="Resource" id="Moon"]
 script = ExtResource("2_layer")
-texture = ExtResource("t0")
-pinned_to_sky = true
-scroll = Vector2(0, 0)
-offset = Vector2(-172, -125)
+texture = ExtResource("3_moon")
+scroll = Vector2(0.006, 0.01)
+offset = Vector2(-292, -374)
 repeat = false
 
-[sub_resource type="Resource" id="L1"]
+[sub_resource type="Resource" id="SmokeHigh"]
 script = ExtResource("2_layer")
-texture = ExtResource("t1")
-scroll = Vector2(0.05, 0.03)
-offset = Vector2(0, -144)
+texture = ExtResource("4_high")
+scroll = Vector2(0.02, 0.02)
+offset = Vector2(0, -262)
+drift = 3.0
 
-[sub_resource type="Resource" id="L2"]
+[sub_resource type="Resource" id="Field"]
 script = ExtResource("2_layer")
-texture = ExtResource("t2")
-scroll = Vector2(0.08, 0.04)
-offset = Vector2(0, -44)
-drift = 4.0
+texture = ExtResource("5_field")
+scroll = Vector2(0.2, 0.2)
+offset = Vector2(0, -72)
 
-[sub_resource type="Resource" id="L3"]
+[sub_resource type="Resource" id="SmokeLow"]
 script = ExtResource("2_layer")
-texture = ExtResource("t3")
-scroll = Vector2(0.11, 0.055)
-offset = Vector2(0, -144)
-
-[sub_resource type="Resource" id="L4"]
-script = ExtResource("2_layer")
-texture = ExtResource("t4")
-scroll = Vector2(0.15, 0.075)
-offset = Vector2(0, 16)
-drift = 8.0
-
-[sub_resource type="Resource" id="L5"]
-script = ExtResource("2_layer")
-texture = ExtResource("t5")
-scroll = Vector2(0.2, 0.1)
-offset = Vector2(0, -204)
+texture = ExtResource("6_low")
+scroll = Vector2(0.24, 0.2)
+offset = Vector2(0, -150)
+drift = 7.0
+full_depth_only = true
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.17, 0.07, 0.07, 1),
+&"horizon_color": Color(0.106, 0.102, 0.133, 1),
+&"horizon_depth": 300.0,
+&"horizon_top": -260.0,
 &"milkyway_intensity": 0.0,
 &"parallax_strength": 0.97,
 &"scale_factor": 600.0,
@@ -65,8 +53,8 @@ params = Dictionary[StringName, Variant]({
 &"star_color": Color(0.8, 0.85, 1, 1),
 &"star_density": 0.0,
 &"time_scale": 0.3,
-&"zenith_color": Color(0.012, 0.006, 0.01, 1)
+&"zenith_color": Color(0.02, 0.027, 0.043, 1)
 })
-layers = Array[ExtResource("2_layer")]([SubResource("L0"), SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5")])
+layers = Array[ExtResource("2_layer")]([SubResource("Moon"), SubResource("SmokeHigh"), SubResource("Field"), SubResource("SmokeLow")])
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("foreground_res")

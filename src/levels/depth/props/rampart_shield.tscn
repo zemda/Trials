@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/props/shield.svg" id="4_t"]
+
+[node name="RampartShield" type="Node2D"]
+
+[node name="Shield" type="Sprite2D" parent="."]
+texture = ExtResource("4_t")
+centered = false
+offset = Vector2(-13.5, -28)

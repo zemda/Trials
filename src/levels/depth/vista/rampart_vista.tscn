@@ -1,0 +1,364 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="tile"]
+[ext_resource type="Script" path="res://levels/depth/life/strider.gd" id="strider"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="cloth"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="strand"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="rooks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/structure/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/structure/breach.svg" id="breach"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/structure/near.svg" id="near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/siege_a.svg" id="siege_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/siege_b.svg" id="siege_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/siege_c.svg" id="siege_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/siege_d.svg" id="siege_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/banner_a.svg" id="banner_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/banner_b.svg" id="banner_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/banner_c.svg" id="banner_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/rag.svg" id="rag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/smoke_far.svg" id="smoke_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/smoke_mid.svg" id="smoke_mid"]
+
+[sub_resource type="CanvasItemMaterial" id="Puffs"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="RampartVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+
+[node name="Citadel" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("far")
+art_offset = Vector2(-240, -150)
+stacked = false
+near_scale = 0.43
+far_scale = 0.415
+
+[node name="Siege" type="Node2D" parent="Citadel" groups=["depth_full"]]
+position = Vector2(0, 59)
+script = ExtResource("strider")
+body = ExtResource("siege_a")
+speed = 0.3
+path = Vector2(296, 616)
+start = 24.0
+hip_height = 0.0
+stride = 100000.0
+hips = Array[float]([])
+
+[node name="Siege2" type="Node2D" parent="Citadel" groups=["depth_full"]]
+position = Vector2(0, 24)
+script = ExtResource("strider")
+body = ExtResource("siege_b")
+speed = 0.4
+path = Vector2(1376.5, 1696.5)
+start = 24.0
+hip_height = 0.0
+stride = 100000.0
+hips = Array[float]([])
+
+[node name="Siege3" type="Node2D" parent="Citadel" groups=["depth_full"]]
+position = Vector2(0, -23)
+script = ExtResource("strider")
+body = ExtResource("siege_c")
+speed = 0.5
+path = Vector2(2024.5, 2344.5)
+start = 24.0
+hip_height = 0.0
+stride = 100000.0
+hips = Array[float]([])
+
+[node name="Smoke" type="CPUParticles2D" parent="Citadel" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(912, 100)
+amount = 15
+texture = ExtResource("smoke_far")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 14.6
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Citadel/Smoke"]
+rect = Rect2(-28, -226, 319, 254)
+
+[node name="Smoke2" type="CPUParticles2D" parent="Citadel" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(1498, 140)
+amount = 15
+texture = ExtResource("smoke_far")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 14.2
+initial_velocity_max = 17.2
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Citadel/Smoke2"]
+rect = Rect2(-28, -256, 356, 284)
+
+[node name="Smoke3" type="CPUParticles2D" parent="Citadel" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(2704, 124)
+amount = 15
+texture = ExtResource("smoke_far")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 13.4
+initial_velocity_max = 16.4
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Citadel/Smoke3"]
+rect = Rect2(-28, -246, 343, 274)
+
+[node name="Breach" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("breach")
+art_offset = Vector2(-192, -100)
+stacked = false
+near_scale = 0.62
+far_scale = 0.59
+
+[node name="Smoke" type="CPUParticles2D" parent="Breach" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(672, 188)
+amount = 15
+texture = ExtResource("smoke_mid")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 14.2
+initial_velocity_max = 17.2
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Breach/Smoke"]
+rect = Rect2(-32, -264, 372, 296)
+
+[node name="Smoke2" type="CPUParticles2D" parent="Breach" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(1766, 38)
+amount = 15
+texture = ExtResource("smoke_mid")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 8.5
+initial_velocity_max = 10.3
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Breach/Smoke2"]
+rect = Rect2(-32, -184, 274, 216)
+
+[node name="Smoke3" type="CPUParticles2D" parent="Breach" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(2808, -8)
+amount = 15
+texture = ExtResource("smoke_mid")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 7.8
+initial_velocity_max = 9.5
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Breach/Smoke3"]
+rect = Rect2(-32, -174, 262, 206)
+
+[node name="Smoke4" type="CPUParticles2D" parent="Breach" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(3722, 176)
+amount = 15
+texture = ExtResource("smoke_mid")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.42, -1)
+spread = 5.0
+gravity = Vector2(1.1, 0)
+initial_velocity_min = 14.2
+initial_velocity_max = 17.2
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Breach/Smoke4"]
+rect = Rect2(-32, -264, 372, 296)
+
+[node name="Tile" type="Node2D" parent="Breach" groups=["depth_full"]]
+script = ExtResource("tile")
+tile = Vector2(4096, 1000000)
+
+[node name="BridgeRope" type="Node2D" parent="Breach/Tile"]
+position = Vector2(655, -13)
+script = ExtResource("strand")
+tied_to = Vector2(109, 53)
+length = 127.3
+links = 9
+color = Color(0.42, 0.34, 0.3, 1)
+width = 2.0
+sway = 0.08
+push_radius = 0.0
+
+[node name="Banner" type="Node2D" parent="Breach/Tile"]
+position = Vector2(216, 92)
+script = ExtResource("cloth")
+texture = ExtResource("banner_a")
+links = 6
+sway = 0.13
+push_radius = 0.0
+
+[node name="Banner2" type="Node2D" parent="Breach/Tile"]
+position = Vector2(1226, 88)
+script = ExtResource("cloth")
+texture = ExtResource("banner_b")
+links = 5
+sway = 0.13
+push_radius = 0.0
+
+[node name="Banner3" type="Node2D" parent="Breach/Tile"]
+position = Vector2(1604, 34)
+script = ExtResource("cloth")
+texture = ExtResource("banner_a")
+links = 6
+sway = 0.13
+push_radius = 0.0
+
+[node name="Banner4" type="Node2D" parent="Breach/Tile"]
+position = Vector2(2398, 42)
+script = ExtResource("cloth")
+texture = ExtResource("banner_b")
+links = 5
+sway = 0.13
+push_radius = 0.0
+
+[node name="Banner5" type="Node2D" parent="Breach/Tile"]
+position = Vector2(3272, -34)
+script = ExtResource("cloth")
+texture = ExtResource("banner_c")
+links = 6
+sway = 0.13
+push_radius = 0.0
+
+[node name="Rag" type="Node2D" parent="Breach/Tile"]
+position = Vector2(536, 32)
+script = ExtResource("cloth")
+texture = ExtResource("rag")
+links = 4
+sway = 0.2
+push_radius = 0.0
+
+[node name="Rooks" parent="Breach/Tile" instance=ExtResource("rooks")]
+position = Vector2(1357, 41)
+count = 5
+
+[node name="Rooks2" parent="Breach/Tile" instance=ExtResource("rooks")]
+position = Vector2(2692, -21)
+count = 4
+
+[node name="Siege" type="Sprite2D" parent="Breach" groups=["depth_full"]]
+position = Vector2(3977, -104)
+texture = ExtResource("siege_d")
+centered = false
+
+[node name="Rope" type="Node2D" parent="Breach/Siege"]
+position = Vector2(189, 56)
+script = ExtResource("strand")
+tied_to = Vector2(96, 42)
+length = 110.0
+links = 9
+color = Color(0.42, 0.34, 0.3, 1)
+width = 2.0
+sway = 0.08
+push_radius = 0.0
+
+[node name="Outwork" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("near")
+art_offset = Vector2(-96, -50)
+stacked = false
+near_scale = 0.82
+far_scale = 0.775
+
+[node name="Tile" type="Node2D" parent="Outwork" groups=["depth_full"]]
+script = ExtResource("tile")
+tile = Vector2(4096, 1000000)
+
+[node name="Banner" type="Node2D" parent="Outwork/Tile"]
+position = Vector2(1066, 134)
+script = ExtResource("cloth")
+texture = ExtResource("banner_c")
+links = 7
+sway = 0.16
+push_radius = 20.0
+
+[node name="Banner2" type="Node2D" parent="Outwork/Tile"]
+position = Vector2(1230, 215)
+script = ExtResource("cloth")
+texture = ExtResource("banner_b")
+links = 5
+sway = 0.12
+push_radius = 20.0
+
+[node name="Banner3" type="Node2D" parent="Outwork/Tile"]
+position = Vector2(2394, 209)
+script = ExtResource("cloth")
+texture = ExtResource("banner_b")
+links = 5
+sway = 0.12
+push_radius = 20.0
+
+[node name="Banner4" type="Node2D" parent="Outwork/Tile"]
+position = Vector2(3741, 121)
+script = ExtResource("cloth")
+texture = ExtResource("banner_a")
+links = 6
+sway = 0.13
+push_radius = 0.0
+
+[node name="Rooks" parent="Outwork/Tile" instance=ExtResource("rooks")]
+position = Vector2(2436, 208)
+count = 4
+shy = 110.0

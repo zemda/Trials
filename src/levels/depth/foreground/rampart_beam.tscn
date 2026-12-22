@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/beam.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/puffs.svg" id="3_p"]
+
+[sub_resource type="CanvasItemMaterial" id="Frames"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Opens"]
+_data = [Vector2(0, 0.5), 0.0, 0.9, 0, 0, Vector2(1, 1.25), 0.4, 0.0, 0, 0]
+point_count = 2
+
+[node name="RampartBeam" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-126, -110, 252, 110)
+parts = Array[Rect2]([Rect2(-126, -86, 50, 86), Rect2(-76, -77, 51, 77), Rect2(-25, -69, 50, 69), Rect2(25, -80, 51, 80), Rect2(76, -79, 50, 79), Rect2(50, -110, 50, 40)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-126, -86)
+
+[node name="Smoke" type="CPUParticles2D" parent="." groups=["depth_full"]]
+material = SubResource("Frames")
+position = Vector2(60, -66)
+amount = 7
+texture = ExtResource("3_p")
+lifetime = 3.4
+preprocess = 3.4
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 7.0
+direction = Vector2(0.5, -1)
+spread = 9.0
+gravity = Vector2(4, 0)
+initial_velocity_min = 11.0
+initial_velocity_max = 15.0
+scale_amount_curve = SubResource("Opens")
+anim_speed_min = 1.0
+anim_speed_max = 1.0

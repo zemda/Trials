@@ -2,38 +2,93 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_rampart.svg" id="2_pal"]
-[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="3_props"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="4_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/banner.tscn" id="5_banner"]
-[ext_resource type="PackedScene" path="res://levels/depth/props/merlon.tscn" id="6_merlon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/face_masonry.svg" id="2_face"]
+[ext_resource type="Resource" path="res://levels/depth/themes/rampart_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/rampart_vista.tscn" id="4_vista"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="5_props"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="6_surface"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="7_support"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rampart_shore.tscn" id="8_shore"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rampart_post.tscn" id="9_post"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rampart_helmet.tscn" id="10_helmet"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rampart_ash.tscn" id="11_ash"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rampart_shield.tscn" id="12_shield"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/rampart_rubble.tscn" id="13_rubble"]
 
-[sub_resource type="Resource" id="Banners"]
-script = ExtResource("4_surface")
-scene = ExtResource("5_banner")
-chance = 0.35
-salt = 21
-clearance = 4
-half_span = 1
+[sub_resource type="Resource" id="Shores"]
+script = ExtResource("7_support")
+scene = ExtResource("8_shore")
+min_length = 5
+max_drop = 15
+spacing = 12
+centred = true
+caves = false
 
-[sub_resource type="Resource" id="Merlons"]
-script = ExtResource("4_surface")
-scene = ExtResource("6_merlon")
-chance = 0.45
-salt = 22
+[sub_resource type="Resource" id="Posts"]
+script = ExtResource("7_support")
+scene = ExtResource("9_post")
+min_length = 1
+max_length = 4
+max_drop = 15
+min_drop = 2
+spacing = 8
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Helmets"]
+script = ExtResource("6_surface")
 side = 1
-clearance = 3
-half_span = 2
+half_span = 1
+scene = ExtResource("10_helmet")
+chance = 0.3
+salt = 31
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="Ash"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 1
+scene = ExtResource("11_ash")
+chance = 0.22
+salt = 32
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="Shields"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 1
+scene = ExtResource("12_shield")
+chance = 0.16
+salt = 33
+keep_clear = 26.0
+caves = false
+
+[sub_resource type="Resource" id="Rubble"]
+script = ExtResource("6_surface")
+side = 1
+half_span = 1
+scene = ExtResource("13_rubble")
+chance = 0.3
+salt = 34
+keep_clear = 26.0
+caves = false
 
 [node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")
+face_detail = ExtResource("2_face")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(1.1, 0.95, 0.95, 1)
+rules = Array[Resource]([SubResource("Shores"), SubResource("Posts")])
 
-[node name="Ruins" type="Node2D" parent="." index="2"]
+[node name="Fallen" type="Node2D" parent="."]
 z_index = -2
-script = ExtResource("3_props")
+script = ExtResource("5_props")
 depth_scale = 0.94
-rules = Array[Resource]([SubResource("Banners"), SubResource("Merlons")])
+rules = Array[Resource]([SubResource("Helmets"), SubResource("Ash"), SubResource("Shields"), SubResource("Rubble")])

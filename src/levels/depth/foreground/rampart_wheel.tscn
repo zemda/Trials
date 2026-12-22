@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/wheel.svg" id="2_t"]
+
+[node name="RampartWheel" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-144, -119, 288, 119)
+parts = Array[Rect2]([Rect2(-144, -97, 48, 97), Rect2(-96, -115, 48, 115), Rect2(-48, -119, 48, 119), Rect2(0, -119, 48, 119), Rect2(48, -113, 48, 113), Rect2(96, -97, 48, 97)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-144, -119)
