@@ -1,6 +1,9 @@
 class_name Crusher
 extends Trap
 
+signal slam_started
+signal slam_landed
+
 enum Mode { TRIGGERED, CYCLE }
 enum State { IDLE, WARN, SLAM, REST, RETURN }
 
@@ -154,6 +157,7 @@ func begin_slam() -> void:
 	slam_started_ticks.append(_tick)
 	if slam_started_ticks.size() > SLAM_HISTORY:
 		slam_started_ticks.pop_front()
+	slam_started.emit()
 
 
 func begin_return() -> void:
@@ -174,6 +178,7 @@ func slam_step() -> bool:
 		_since_impact = 0
 		_burst(_impact_dust, face_point(), body.global_rotation)
 		_shake_near(face_point(), 5.0, 0.35)
+	slam_landed.emit()
 	return true
 
 

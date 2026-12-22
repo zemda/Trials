@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/crusher.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="2_hazard"]
@@ -11,7 +11,12 @@
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_rest.gd" id="9_rest"]
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/states/crusher_return.gd" id="10_return"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
-[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/crusher_replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://nodes/environment/traps/crusher/spike_press.gd" id="11_press"]
+
+[sub_resource type="Gradient" id="Gradient_splinter"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Crusher" type="Node2D"]
 script = ExtResource("1_script")
@@ -64,6 +69,32 @@ stretch_mode = 1
 script = ExtResource("kitdress_script")
 key = &"crusher_shell"
 
-[node name="ReplayTrack" type="Node" parent="."]
+[node name="ReplayTrack" type="Node" parent="." node_paths=PackedStringArray("press")]
 script = ExtResource("replay_track_script")
 part = NodePath("../Body")
+press = NodePath("../SpikePress")
+
+[node name="SpikePress" type="Node" parent="." node_paths=PackedStringArray("crusher", "splinters")]
+script = ExtResource("11_press")
+crusher = NodePath("..")
+splinters = NodePath("Splinters")
+
+[node name="Splinters" type="CPUParticles2D" parent="SpikePress"]
+z_index = 1
+emitting = false
+amount = 20
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.95
+local_coords = false
+use_fixed_seed = true
+emission_shape = 3
+emission_rect_extents = Vector2(26, 1)
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_splinter")
