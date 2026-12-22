@@ -262,7 +262,7 @@ func _place_cursor() -> void:
 
 func _frames(count: int) -> void:
 	for i in count:
-		await get_tree().process_frame
+		await get_tree().physics_frame
 
 
 class Shooter extends Node:
