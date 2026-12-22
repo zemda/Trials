@@ -31,7 +31,8 @@ const SLAM_REACH: float = 8.0
 
 var art: Node2D
 var _column: VentColumn
-var _smoke: ColorRect
+var _breath: TextureRect
+var _haze: ColorRect
 var _hiss: CPUParticles2D
 var _plume: CPUParticles2D
 var _primed := false
@@ -50,9 +51,16 @@ func _setup() -> void:
 	var half := width * TILE * 0.5
 	_column.size = Vector2(width * TILE, height * TILE)
 	_column.position = Vector2(0.0, -LIP - height * TILE * 0.5)
-	_smoke = $Column/Smoke
-	_smoke.position = -_column.size * 0.5
-	_smoke.size = _column.size
+	_breath = $Column/Breath
+	_breath.texture = MapKit.texture_for(self, &"vent_breath", _breath.texture)
+	_breath.position = -_column.size * 0.5
+	_breath.size = _column.size
+	_breath.set_instance_shader_parameter(&"extent", _column.size)
+	_breath.set_instance_shader_parameter(&"scald", scald_tiles * TILE)
+	_haze = $Haze
+	_haze.position = Vector2(-half, -LIP - TILE)
+	_haze.size = Vector2(width * TILE, TILE)
+	_haze.color = Color(heat_tint * 0.4, 0.3)
 	var strip: TextureRect = $Art/Grate
 	strip.texture = $KitDress.texture(strip.texture)
 	strip.position = Vector2(-half, -LIP)
@@ -74,6 +82,8 @@ func _setup() -> void:
 	_plume.damping_min = 20.0
 	_plume.damping_max = 60.0
 	_plume.gravity = Vector2.ZERO
+	_plume.modulate = MapKit.dust_of(self)
+	_plume.z_index = _breath.z_index - 1
 	_hiss.gravity = Vector2(0.0, -10.0)
 
 
@@ -151,36 +161,13 @@ func _launch_slammer() -> void:
 func _apply_pose() -> void:
 	if art == null:
 		return
+	var heat := _heat()
 	art.position = Vector2.ZERO
-	art.modulate = Color.WHITE.lerp(heat_tint, _heat())
+	art.modulate = Color.WHITE.lerp(heat_tint, heat)
 	_state().pose()
 	_hiss.emitting = state == Stage.WARN
 	_plume.emitting = state == Stage.ERUPT
-	_smoke.visible = state in [Stage.ERUPT, Stage.COOL]
-	_smoke.modulate.a = _strength()
-	queue_redraw()
-
-
-func _strength() -> float:
-	return 1.0 if state == Stage.ERUPT else 0.4
-
-
-func _draw() -> void:
-	if fsm == null or fsm.current_state == null:
-		return
-	var half := width * TILE * 0.5
-	if state == Stage.WARN:
-		var haze := Color(heat_tint.r * 0.4, heat_tint.g * 0.4, heat_tint.b * 0.4, 0.3 * _heat())
-		draw_rect(Rect2(-half, -LIP - TILE, width * TILE, TILE), haze)
-	if state not in [Stage.ERUPT, Stage.COOL]:
-		return
-	var fade := _strength()
-	var top := -LIP - height * TILE
-	var scald := -LIP - scald_tiles * TILE
-	draw_rect(Rect2(-half, top, width * TILE, height * TILE), Color(0.8, 0.76, 0.74, 0.06 * fade))
-	draw_rect(Rect2(-half, scald, width * TILE, scald_tiles * TILE), Color(0.95, 0.35, 0.12, 0.28 * fade))
-	for i in width * 2:
-		var x := -half + (i + 0.5) * TILE * 0.5
-		var offset := fmod(float(_tick) * 4.0 + i * 37.0, 90.0)
-		var y := -LIP - offset
-		draw_line(Vector2(x, y), Vector2(x, maxf(top, y - 26.0)), Color(0.85, 0.8, 0.78, 0.22 * fade), 1.0)
+	_haze.visible = state == Stage.WARN
+	_haze.modulate.a = heat
+	_breath.visible = state in [Stage.ERUPT, Stage.COOL]
+	_breath.set_instance_shader_parameter(&"heat", heat)

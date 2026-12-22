@@ -10,6 +10,23 @@
 [ext_resource type="Script" path="res://nodes/environment/traps/vent/states/vent_erupt.gd" id="8_erupt"]
 [ext_resource type="Script" path="res://nodes/environment/traps/vent/states/vent_cool.gd" id="9_cool"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="10_dress"]
+[ext_resource type="Shader" path="res://assets/shaders/vent_breath.gdshader" id="11_breath"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/vent_breath.svg" id="12_tones"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+noise_type = 5
+frequency = 0.125
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoisePicture"]
+width = 64
+height = 64
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="Breath"]
+shader = ExtResource("11_breath")
+shader_parameter/noise = SubResource("NoisePicture")
 
 [node name="Vent" type="Node2D"]
 script = ExtResource("1_script")
@@ -34,11 +51,18 @@ script = ExtResource("9_cool")
 visibility_layer = 2
 script = ExtResource("2_column")
 
-[node name="Smoke" type="ColorRect" parent="Column"]
+[node name="Breath" type="TextureRect" parent="Column"]
 visible = false
 z_index = -1
+texture_filter = 1
+material = SubResource("Breath")
 mouse_filter = 2
-color = Color(0, 0, 0, 0.5)
+texture = ExtResource("12_tones")
+expand_mode = 1
+
+[node name="Haze" type="ColorRect" parent="."]
+visible = false
+mouse_filter = 2
 
 [node name="Scald" parent="." instance=ExtResource("3_hazard")]
 
