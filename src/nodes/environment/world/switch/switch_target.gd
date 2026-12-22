@@ -50,6 +50,9 @@ func _init() -> void:
 	collision_mask = 0
 	add_to_group("switch_targets")
 	add_to_group("switch_triggers")
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
+	add_to_group(LevelManager.KEEPS)
 
 
 func _enter_tree() -> void:
@@ -57,10 +60,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
-	if _trigger != null:
-		_trigger.unbind()
-	else:
-		SwitchLink.bump()
+	SwitchLink.bump()
 
 
 func _ready() -> void:
@@ -85,7 +85,7 @@ func _ready() -> void:
 	_glyph = Sprite2D.new()
 	_glyph.z_index = 1
 	add_child(_glyph)
-	_trigger = SwitchTrigger.new(self, _paint, restore, changed.emit)
+	_trigger = SwitchTrigger.new(self, _paint, changed.emit)
 	_trigger.bind(_glyph)
 	if hung:
 		var mount := CHAIN_MOUNT.instantiate() as ChainMount
@@ -94,8 +94,6 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if _trigger.is_player_dead():
-		return
 	_trigger.refresh_look()
 	if _cool > 0:
 		_cool -= 1
@@ -175,11 +173,11 @@ func snapshot_on() -> bool:
 	return _trigger.snap if _trigger != null else false
 
 
-func take_snapshot() -> void:
+func keep() -> void:
 	_trigger.take_snapshot(mode != Mode.TIMED)
 
 
-func restore() -> void:
+func reset() -> void:
 	_left = 0
 	_cool = 0
 	_struck = 0

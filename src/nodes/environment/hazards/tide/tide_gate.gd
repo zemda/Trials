@@ -27,22 +27,14 @@ func _ready() -> void:
 	shape.size = size
 	$Shape.shape = shape
 	body_entered.connect(_on_body_entered)
-	var player := GameManager.get_player()
-	if player:
-		player.player_death.connect(_rearm)
+	add_to_group(LevelManager.RESETS)
 	if mode == Mode.SET_SPEED:
 		_glyph.texture = SPEED_GLYPH
 	_post.position = Vector2(0.0, size.y * 0.5)
 	_stand_on_floor()
 
 
-func _exit_tree() -> void:
-	var player := GameManager.get_player()
-	if player and player.player_death.is_connected(_rearm):
-		player.player_death.disconnect(_rearm)
-
-
-func _rearm() -> void:
+func reset() -> void:
 	_used = false
 	_drain = 0.0
 	_flash = 0.0

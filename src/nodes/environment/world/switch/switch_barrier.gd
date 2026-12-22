@@ -34,10 +34,8 @@ var _input: SwitchInput
 var _len: int = 0
 var _max: int = 0
 var _across: int = 16
-@export_storage var _snap_wanted: bool = false
 var _first: bool = true
 var _nav_last: bool = false
-var _player: Player = null
 var _shape := RectangleShape2D.new()
 var _collision: CollisionShape2D
 var _body := Sprite2D.new()
@@ -56,6 +54,8 @@ func _init() -> void:
 	collision_mask = 0
 	add_to_group("switch_driven")
 	add_to_group("nav_blockers")
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	_query.shape = _query_shape
 	_query.collision_mask = BODY_MASK
 
@@ -66,8 +66,6 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	SwitchLink.bump()
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(restore):
-		_player.player_death.disconnect(restore)
 	if _nav_last:
 		_nav_last = false
 		_refresh_nav()
@@ -103,19 +101,13 @@ func _ready() -> void:
 	_apply_length()
 	_nav_last = is_nav_solid()
 	_refresh_nav()
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(restore)
 
 
 func _physics_process(_delta: float) -> void:
-	if _player != null and _player.is_dead:
-		return
 	var want := _input.wanted()
 	var goal := _max if want == extends_when_on else 0
 	if _first:
 		_first = false
-		_snap_wanted = _input.snapshot()
 		_set_length(goal)
 	elif _len < goal:
 		if not _blocked(_len + 1):
@@ -142,21 +134,15 @@ func length_px() -> float:
 	return _len * 16.0 / maxi(1, step_ticks)
 
 
-func take_snapshot() -> void:
-	if _input != null:
-		_snap_wanted = _input.snapshot()
-
-
-func restore() -> void:
+func reset() -> void:
 	if _input == null:
 		return
 	# a continued run gets here before the first tick
-	if _first:
-		_first = false
-		_snap_wanted = _input.snapshot()
-	_set_length(_max if _snap_wanted == extends_when_on else 0)
+	_first = false
+	var want := _input.snapshot()
+	_set_length(_max if want == extends_when_on else 0)
 	_update_nav()
-	_paint(_snap_wanted)
+	_paint(want)
 
 
 func cable_anchor() -> Vector2:

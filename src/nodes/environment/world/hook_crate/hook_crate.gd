@@ -18,7 +18,6 @@ const PLAYER_GAP := 1.0
 @export_storage var home := Vector2.ZERO
 
 var _hook: Node2D = null
-var _player: Player = null
 var _aim := HookPoint.Aim.NONE
 var _last_pull := 0.0
 var _fall_limit := INF
@@ -36,20 +35,14 @@ func _init() -> void:
 func _ready() -> void:
 	process_physics_priority = -15
 	home = global_position
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(_on_player_death)
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
+	add_to_group(LevelManager.KEEPS)
 	var level := _level()
 	if level != null:
 		_fall_limit = level.respawn_height + FALL_MARGIN
 	_reticle.layout = _place_lock
-	_bind_checkpoints.call_deferred()
 	set_process(false)
-
-
-func _exit_tree() -> void:
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(_on_player_death):
-		_player.player_death.disconnect(_on_player_death)
 
 
 func is_pulled() -> bool:
@@ -81,14 +74,12 @@ func return_home() -> void:
 	reset_physics_interpolation()
 
 
-func take_snapshot() -> void:
+func keep() -> void:
 	if is_resting():
 		home = global_position
 
 
 func _physics_process(delta: float) -> void:
-	if _player != null and _player.is_dead:
-		return
 	_on_player = _on_player and _player_below()
 	velocity.y = 0.0 if _on_player else minf(velocity.y + GRAVITY * delta, MAX_FALL)
 	var pull := _pull_direction()
@@ -142,20 +133,8 @@ func _pull_limit() -> float:
 	return minf(pull_speed, sqrt(2.0 * friction * maxf(room, 0.0)))
 
 
-func _on_player_death() -> void:
+func reset() -> void:
 	return_home()
-
-
-func _bind_checkpoints() -> void:
-	if not is_inside_tree():
-		return
-	for node in get_tree().get_nodes_in_group("checkpoints"):
-		if node.has_signal("checkpoint_activated") and not node.checkpoint_activated.is_connected(_on_checkpoint):
-			node.checkpoint_activated.connect(_on_checkpoint)
-
-
-func _on_checkpoint(_checkpoint: Node) -> void:
-	take_snapshot()
 
 
 func set_aim(state: HookPoint.Aim, _world_spot := Vector2.ZERO) -> void:

@@ -41,6 +41,9 @@ var _trigger: SwitchTrigger
 func _init() -> void:
 	process_physics_priority = -10
 	add_to_group("switch_triggers")
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
+	add_to_group(LevelManager.KEEPS)
 	_shape.size = SENSOR
 	_query.shape = _shape
 	_query.collide_with_areas = false
@@ -51,10 +54,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
-	if _trigger != null:
-		_trigger.unbind()
-	else:
-		SwitchLink.bump()
+	SwitchLink.bump()
 
 
 func _ready() -> void:
@@ -72,13 +72,11 @@ func _ready() -> void:
 	_glyph.position = Vector2(-3, 2)
 	_glyph.z_index = 1
 	add_child(_glyph)
-	_trigger = SwitchTrigger.new(self, _paint, restore, changed.emit)
+	_trigger = SwitchTrigger.new(self, _paint, changed.emit)
 	_trigger.bind(_glyph)
 
 
 func _physics_process(_delta: float) -> void:
-	if _trigger.is_player_dead():
-		return
 	_trigger.refresh_look()
 	var pressed := _is_pressed()
 	if heavy:
@@ -102,7 +100,7 @@ func snapshot_on() -> bool:
 	return _trigger.snap if _trigger != null else false
 
 
-func take_snapshot() -> void:
+func keep() -> void:
 	_trigger.take_snapshot(latch)
 
 
@@ -110,7 +108,7 @@ func heavy_press() -> void:
 	_slammed = true
 
 
-func restore() -> void:
+func reset() -> void:
 	_slammed = false
 	_linger_ticks = 0
 	if _trigger.on != _trigger.snap:

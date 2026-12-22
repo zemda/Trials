@@ -44,16 +44,11 @@ func _ready() -> void:
 		return
 	TideMask.bake(parent, material)
 	_player = GameManager.get_player()
-	if _player:
-		_player.player_death.connect(_on_player_death)
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	fsm.change_state_to(fsm.states.WAITING)
 	if start_on_ready:
 		start()
-
-
-func _exit_tree() -> void:
-	if _player and _player.player_death.is_connected(_on_player_death):
-		_player.player_death.disconnect(_on_player_death)
 
 
 func surface_y() -> float:
@@ -141,7 +136,7 @@ func catch() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _player == null or is_idle() or _player.is_dead or _level.busy():
+	if _player == null or is_idle() or _level.busy():
 		return
 	fsm.tick(delta)
 
@@ -150,7 +145,7 @@ func is_idle() -> bool:
 	return fsm.current_state == fsm.state_list[fsm.states.IDLE]
 
 
-func _on_player_death() -> void:
+func reset() -> void:
 	if not is_idle():
 		fsm.change_state_to(fsm.states.RESETTING)
 	current_speed = speed

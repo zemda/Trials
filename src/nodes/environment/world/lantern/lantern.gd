@@ -51,7 +51,7 @@ func _ready() -> void:
 	_halo.texture = LightDisc.texture()
 	_halo.scale = Vector2.ONE * LightDisc.scale_for(HALO_RADIUS)
 	_player = GameManager.get_player()
-	_player.player_death.connect(extinguish)
+	add_to_group(LevelManager.RESETS)
 	body_entered.connect(_on_body_entered)
 	PlayerGlow.ensure(_player)
 	_paint()
@@ -82,6 +82,10 @@ func extinguish() -> void:
 	set_physics_process(false)
 	set_process(false)
 	_paint()
+
+
+func reset() -> void:
+	extinguish()
 
 
 func hit_by_hook() -> void:

@@ -117,8 +117,3 @@ static func _number(tree: SceneTree, world: World2D) -> Dictionary:
 			taken.clear()
 		next = (next + 1) % GLYPHS.size()
 	return out
-
-
-static func take_snapshot(tree: SceneTree) -> void:
-	tree.call_group("switch_triggers", "take_snapshot")
-	tree.call_group("switch_driven", "take_snapshot")

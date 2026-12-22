@@ -39,7 +39,6 @@ var _cycle_ticks: int = 1
 var _ramp_ticks: int = 0
 var _phase_ticks: int = 0
 var _build_ticks: int = 0
-var _player: Player = null
 
 
 static func any() -> bool:
@@ -88,9 +87,6 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	super()
 	_zones.erase(self)
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(_restart_cycle):
-		_player.player_death.disconnect(_restart_cycle)
-	_player = null
 
 
 func _ready() -> void:
@@ -103,15 +99,13 @@ func _ready() -> void:
 	_phase_ticks = roundi(phase * tps)
 	_build_ticks = mini(roundi(BUILD_UP_SECONDS * tps), _cycle_ticks - _on_ticks)
 	_base = Engine.get_physics_frames()
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(_restart_cycle)
+	add_to_group(LevelManager.RESETS)
 	var visual := WindZoneVisual.new()
 	visual.setup(self)
 	add_child(visual)
 
 
-func _restart_cycle() -> void:
+func reset() -> void:
 	_base = Engine.get_physics_frames()
 
 

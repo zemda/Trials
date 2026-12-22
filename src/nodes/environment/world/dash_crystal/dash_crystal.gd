@@ -25,7 +25,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	_player = GameManager.get_player()
-	_player.player_death.connect(restore)
+	add_to_group(LevelManager.RESETS)
 
 
 func _process(delta: float) -> void:
@@ -52,7 +52,7 @@ func is_ready() -> bool:
 	return _regrow_left <= 0.0
 
 
-func restore() -> void:
+func reset() -> void:
 	_regrow_left = 0.0
 	_sprite.texture = FULL
 

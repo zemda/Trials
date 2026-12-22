@@ -26,7 +26,6 @@ const RIM := 8.0
 
 var _ticks := 0
 var _parts: Array[Node2D] = []
-var _player: Player
 
 
 func _ready() -> void:
@@ -45,8 +44,8 @@ func _ready() -> void:
 		_parts.append(wheel)
 		add_child(wheel)
 		wheel.build(radius, teeth)
-	_player = GameManager.get_player()
-	_player.player_death.connect(_restart)
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	if hung:
 		var mount := CHAIN_MOUNT.instantiate() as ChainMount
 		mount.holder_drop += radius + RIM
@@ -55,8 +54,6 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if _player.is_dead:
-		return
 	_ticks += 1
 	_pose()
 
@@ -79,7 +76,7 @@ func _pose() -> void:
 	queue_redraw()
 
 
-func _restart() -> void:
+func reset() -> void:
 	_ticks = 0
 	_pose()
 

@@ -9,8 +9,6 @@ const LOOP_SPEED_REFERENCE_FPS := 120.0
 @export_range(0.1, 1000.0) var not_loop_speed: float = 0.5: set = set_not_loop_speed
 @export var loop: bool = false
 
-var _player: Player = null
-
 @onready var _path_follow: PathFollow2D = $PathFollow2D
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -27,15 +25,7 @@ func _ready() -> void:
 	TilePlatformBuilder.build($base, platform_length)
 	MapKit.dress_fill($base)
 
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(_restart)
-
-
-func _exit_tree() -> void:
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(_restart):
-		_player.player_death.disconnect(_restart)
-	_player = null
+	add_to_group(LevelManager.RESETS)
 
 
 func _physics_process(delta: float) -> void:
@@ -52,7 +42,7 @@ func get_progress() -> float:
 	return _path_follow.progress
 
 
-func _restart() -> void:
+func reset() -> void:
 	_path_follow.progress = 0.0
 	if not loop:
 		_animation_player.seek(0.0, true)

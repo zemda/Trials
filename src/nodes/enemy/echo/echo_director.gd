@@ -72,7 +72,7 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	_sampler = EchoSampler.new(_player)
-	_player.player_death.connect(_on_player_death)
+	add_to_group(LevelManager.RESETS)
 	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):
 		if get_parent().is_ancestor_of(checkpoint):
 			_checkpoints.append(checkpoint)
@@ -83,8 +83,6 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_player) and _player.player_death.is_connected(_on_player_death):
-		_player.player_death.disconnect(_on_player_death)
 	for checkpoint in _checkpoints:
 		if is_instance_valid(checkpoint) and checkpoint.checkpoint_activated.is_connected(_on_checkpoint_activated):
 			checkpoint.checkpoint_activated.disconnect(_on_checkpoint_activated)
@@ -225,7 +223,7 @@ func _flare_ward_at(point: Vector2) -> void:
 		nearest.flare()
 
 
-func _on_player_death() -> void:
+func reset() -> void:
 	for echo in _echoes:
 		echo.vanish()
 		echo.queue_free()

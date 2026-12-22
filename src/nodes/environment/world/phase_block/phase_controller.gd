@@ -33,6 +33,9 @@ func _init() -> void:
 	super()
 	process_physics_priority = 900
 	add_to_group("phase_controller")
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
+	add_to_group(LevelManager.KEEPS)
 
 
 func _ready() -> void:
@@ -40,7 +43,6 @@ func _ready() -> void:
 	_checkpoint_group = start_group
 	register_existing()
 	_bind_player()
-	_bind_checkpoints.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -79,8 +81,6 @@ func ticks_to_swap() -> int:
 func _physics_process(_delta: float) -> void:
 	if _player == null:
 		_bind_player()
-		return
-	if _player.is_dead:
 		return
 	if _restore_pending:
 		_restore_pending = false
@@ -124,7 +124,6 @@ func _bind_player() -> void:
 	_unbind_player()
 	_player = found
 	_player.jumped.connect(_on_jumped)
-	_player.player_death.connect(_on_death)
 
 
 func _unbind_player() -> void:
@@ -132,15 +131,7 @@ func _unbind_player() -> void:
 		return
 	if _player.jumped.is_connected(_on_jumped):
 		_player.jumped.disconnect(_on_jumped)
-	if _player.player_death.is_connected(_on_death):
-		_player.player_death.disconnect(_on_death)
 	_player = null
-
-
-func _bind_checkpoints() -> void:
-	for node in get_tree().get_nodes_in_group("checkpoints"):
-		if node.has_signal("checkpoint_activated") and not node.checkpoint_activated.is_connected(_on_checkpoint):
-			node.checkpoint_activated.connect(_on_checkpoint)
 
 
 func _on_jumped() -> void:
@@ -153,9 +144,9 @@ func _on_jumped() -> void:
 	set_state(1 - group)
 
 
-func _on_death() -> void:
+func reset() -> void:
 	_restore_pending = true
 
 
-func _on_checkpoint(_checkpoint: Node) -> void:
+func keep() -> void:
 	_checkpoint_group = group

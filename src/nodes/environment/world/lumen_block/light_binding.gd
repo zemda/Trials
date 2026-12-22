@@ -8,7 +8,6 @@ const GHOST_ART: Texture2D = preload("res://assets/sprites/world/lumen_block/gho
 const TILE := 16
 
 var _blocks: Dictionary[PhaseBlock, bool] = {}
-var _player: Player
 var _instant := true
 
 
@@ -19,8 +18,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	register_existing()
-	_player = GameManager.get_player()
-	_player.player_death.connect(_on_death)
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 
 
 func register(block: PhaseBlock) -> void:
@@ -36,8 +35,6 @@ func register(block: PhaseBlock) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if _player.is_dead:
-		return
 	var lanterns := get_tree().get_nodes_in_group("light_source")
 	for block in _blocks:
 		var lit := false
@@ -75,5 +72,5 @@ func _forget(block: PhaseBlock) -> void:
 	_blocks.erase(block)
 
 
-func _on_death() -> void:
+func reset() -> void:
 	_instant = true

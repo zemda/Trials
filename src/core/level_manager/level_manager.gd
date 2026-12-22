@@ -6,6 +6,12 @@ signal progressed
 
 const STORABLE := &"storable"
 const DEBRIS := &"debris"
+## level objects in it have reset(), called at the moment of death
+const RESETS := &"resets"
+## no physics ticks between death and respawn
+const STANDS_STILL := &"stands_still"
+## keep() sets what a checkpoint keeps where that is not the live value
+const KEEPS := &"keeps"
 
 @export var camera_limit_left: float = 0
 @export var camera_limit_right: float = 10000
@@ -26,6 +32,8 @@ var _current_checkpoint: NodePath
 var _original_nodes_data: Array[StorableRecord] = []
 var _kept_at_start := {}
 var _kept := {}
+var _keep_pending := false
+var _stopped: Array[Node] = []
 ## for the dice of the next try, 0 until a save asks for it
 var _next_seed := 0
 var _is_recreating_nodes: bool = false
@@ -133,12 +141,45 @@ func _store_initial_level_state() -> void:
 
 
 func _on_player_death() -> void:
+	_go_back()
 	if _is_completed:
 		return
 	GameAnalytics.track_player_death(level_name, _player.global_position)
 	GameManager.session.record.add_death()
 	if not _is_recreating_nodes:
 		_recreate_nodes()
+
+
+# the marked variables first, then the objects show them
+func _go_back() -> void:
+	# the player can die in the tick a checkpoint is taken
+	if _keep_pending:
+		_capture_kept()
+	KeptState.apply(self, _kept_at_start)
+	KeptState.apply(self, _kept)
+	# reset() may switch its own physics on or off
+	_move_again()
+	for node in _own(RESETS):
+		node.reset()
+	_stand_still()
+
+
+func _stand_still() -> void:
+	for node in _own(STANDS_STILL):
+		if node.is_physics_processing():
+			node.set_physics_process(false)
+			_stopped.append(node)
+
+
+func _move_again() -> void:
+	for node in _stopped:
+		if is_instance_valid(node):
+			node.set_physics_process(true)
+	_stopped.clear()
+
+
+func _own(group: StringName) -> Array[Node]:
+	return get_tree().get_nodes_in_group(group).filter(is_ancestor_of)
 
 
 func _recreate_nodes() -> void:
@@ -154,6 +195,7 @@ func _respawn() -> void:
 		seed(_next_seed)
 		_next_seed = 0
 	_place_player_at_start(false)
+	_move_again()
 	if _pathfinder_manager:
 		_pathfinder_manager.unregister_characters()
 	for node in get_tree().get_nodes_in_group(DEBRIS):
@@ -201,25 +243,16 @@ func load_state(state: Dictionary) -> void:
 func _come_back() -> void:
 	_is_recreating_nodes = true
 	_player.is_dead = true
+	_stand_still()
 	GameManager.show_loading_screen(false)
 	# some objects join the level late
 	await get_tree().physics_frame
-	KeptState.apply(self, _kept)
+	_go_back()
 	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
 		flag.restore_look()
-	_reset_objects()
 	_recreate_nodes()
 	await progressed
 	_player.camera.cut()
-
-
-# what a death does to them, without one
-func _reset_objects() -> void:
-	for connection: Dictionary in _player.player_death.get_connections():
-		var reset: Callable = connection.callable
-		var object := reset.get_object() as Node
-		if object != null and is_ancestor_of(object):
-			reset.call()
 
 
 func _on_checkpoint_activated(checkpoint: Checkpoint) -> void:
@@ -227,14 +260,21 @@ func _on_checkpoint_activated(checkpoint: Checkpoint) -> void:
 	if previous and previous != checkpoint:
 		previous.set_as_completed()
 	_current_checkpoint = get_path_to(checkpoint)
-	SwitchLink.take_snapshot(get_tree())
+	get_tree().call_group(KEEPS, &"keep")
+	_keep_pending = true
 	_keep_state.call_deferred()
 
 
-# deferred, other objects take their snapshot on the same signal
+# deferred, other objects hear of the checkpoint on the same signal and saving rolls dice
 func _keep_state() -> void:
-	_kept = KeptState.changes_since(_kept_at_start, self)
+	if _keep_pending:
+		_capture_kept()
 	progressed.emit()
+
+
+func _capture_kept() -> void:
+	_keep_pending = false
+	_kept = KeptState.changes_since(_kept_at_start, self)
 
 
 func is_completed() -> bool:

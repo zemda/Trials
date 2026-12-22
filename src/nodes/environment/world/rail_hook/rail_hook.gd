@@ -39,9 +39,7 @@ var _tick := 0
 var _distance := 0.0
 var _ride_speed := 0.0
 var _anchors: Array[Area2D] = []
-var _player: Player = null
 var _input: SwitchInput = null
-@export_storage var _snap_active := false
 
 @onready var _carriage: AnimatableBody2D = $Carriage
 @onready var _underside: CollisionShape2D = $Carriage/Shape
@@ -56,17 +54,15 @@ func _ready() -> void:
 	_point.area_entered.connect(_on_area_entered)
 	_point.area_exited.connect(_on_area_exited)
 	_path = RoutePath.new(points if points.size() >= 2 else PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), loop)
-	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(restore)
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	if channel != "":
 		_input = SwitchInput.new(self)
 		_input.channel = channel
 		add_to_group("switch_driven")
 		SwitchLink.bump()
 		active = _input.wanted()
-		_snap_active = _input.snapshot()
-	reset()
+	_rewind()
 	_tint()
 	queue_redraw()
 
@@ -74,30 +70,23 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if _input != null:
 		SwitchLink.bump()
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(restore):
-		_player.player_death.disconnect(restore)
 
 
 func set_active(value: bool) -> void:
 	active = value
 
 
-func take_snapshot() -> void:
+func reset() -> void:
 	if _input != null:
-		_snap_active = _input.snapshot()
-
-
-func restore() -> void:
-	if _input != null:
-		active = _snap_active
-	reset()
+		active = _input.snapshot()
+	_rewind()
 
 
 func cable_anchor() -> Vector2:
 	return to_global(_path.corners[0])
 
 
-func reset() -> void:
+func _rewind() -> void:
 	_tick = 0
 	_ride_speed = 0.0
 	_anchors.clear()
@@ -156,8 +145,6 @@ func point_at(distance: float) -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
-	if _player == null or _player.is_dead:
-		return
 	if _input != null and _input.wanted() != active:
 		active = not active
 	var ridden := is_ridden()

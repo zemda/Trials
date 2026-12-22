@@ -23,7 +23,8 @@ var _hazards: Array[Area2D] = []
 
 func _ready() -> void:
 	_player = GameManager.get_player()
-	_player.player_death.connect(_on_player_death)
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	_collect_hazards(self)
 	_setup()
 	if fsm != null:
@@ -34,13 +35,8 @@ func _ready() -> void:
 	_sync_lethal(true)
 
 
-func _exit_tree() -> void:
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(_on_player_death):
-		_player.player_death.disconnect(_on_player_death)
-
-
 func _physics_process(_delta: float) -> void:
-	if not active or _player == null or _player.is_dead:
+	if not active or _player == null:
 		_sync_lethal(false)
 		return
 	_tick += 1
@@ -108,10 +104,6 @@ func _on_active_changed() -> void:
 
 func _on_deactivated() -> void:
 	pass
-
-
-func _on_player_death() -> void:
-	reset()
 
 
 func _collect_hazards(node: Node) -> void:

@@ -10,14 +10,12 @@ var _glyph: Sprite2D
 var _player: Player = null
 var _look: int = -1
 var _on_paint: Callable
-var _on_restore: Callable
 var _on_changed: Callable
 
 
-func _init(host: Node2D, on_paint: Callable, on_restore: Callable, on_changed: Callable) -> void:
+func _init(host: Node2D, on_paint: Callable, on_changed: Callable) -> void:
 	_host = host
 	_on_paint = on_paint
-	_on_restore = on_restore
 	_on_changed = on_changed
 	cables = SwitchCables.new(host)
 
@@ -25,23 +23,11 @@ func _init(host: Node2D, on_paint: Callable, on_restore: Callable, on_changed: C
 func bind(glyph: Sprite2D) -> void:
 	_glyph = glyph
 	_player = GameManager.get_player()
-	if _player != null:
-		_player.player_death.connect(_on_restore)
 	_on_paint.call()
-
-
-func unbind() -> void:
-	SwitchLink.bump()
-	if _player != null and is_instance_valid(_player) and _player.player_death.is_connected(_on_restore):
-		_player.player_death.disconnect(_on_restore)
 
 
 func has_player() -> bool:
 	return _player != null
-
-
-func is_player_dead() -> bool:
-	return _player != null and _player.is_dead
 
 
 func set_on(value: bool) -> void:
