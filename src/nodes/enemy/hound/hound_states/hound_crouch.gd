@@ -30,7 +30,3 @@ func progress() -> float:
 
 func _transition() -> int:
 	return states.LUNGE if ticks >= total() else states.NONE
-
-
-func pose(rig: HoundRig, _moved: float, _accel: float) -> void:
-	rig.pose_crouch(progress(), true)

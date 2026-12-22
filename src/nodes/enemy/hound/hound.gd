@@ -23,12 +23,6 @@ const IMPACT_KEEP := 0.35
 @export_range(0.0, 3.0) var recover_time: float = 0.45
 @export_range(0.0, 1000.0) var knockback_force: float = 240.0
 @export_range(0.0, 0.5) var jump_windup: float = 0.08
-@export var accent: Color = Color(0.36, 1.0, 0.62):
-	set(value):
-		accent = value
-		if is_node_ready():
-			rig.apply_accent(value)
-			route_line.queue_redraw()
 
 static var _budget_frame := -1
 static var _budget_used := 0
@@ -43,19 +37,14 @@ var pack_goal := Pathfinder.NO_CELL
 var plan_count := 0
 var plan_usec := 0
 var plan_worst_usec := 0
-var tick_usec := 0
 var catches := 0
 var alerted := false
 
 var _has_home := false
-var _tick_started := 0
 var _lunge := HoundLungeSolver.new(self)
 var _wake_in := -1.0
 var _radius := 7.0
 
-@onready var rig: HoundRig = $Rig
-@onready var route_line: HoundRouteLine = $RouteLine
-@onready var effects: HoundEffects = $Effects
 @onready var hunt: HoundHunt = $FSM/state_hunt
 
 
@@ -66,14 +55,9 @@ func _ready() -> void:
 	var circle := collision.shape as CircleShape2D
 	if circle != null:
 		_radius = circle.radius * absf(collision.scale.y)
-	rig.setup(self, _radius)
-	rig.apply_accent(accent)
-	route_line.setup(self)
-	effects.setup(self)
 
 
 func _physics_process(delta: float) -> void:
-	_tick_started = Time.get_ticks_usec()
 	if not _has_home:
 		home = global_position
 		_has_home = true
@@ -83,13 +67,6 @@ func _physics_process(delta: float) -> void:
 		apply_gravity(delta)
 	move_and_slide()
 	_update_facing()
-
-
-func late_step(delta: float) -> void:
-	rig.step(delta)
-	effects.step(delta)
-	route_line.refresh()
-	tick_usec = Time.get_ticks_usec() - _tick_started
 
 
 func radius() -> float:
@@ -104,8 +81,21 @@ func is_asleep() -> bool:
 	return fsm != null and fsm.current_state is HoundSleep
 
 
+func is_hunting() -> bool:
+	return fsm != null and fsm.current_state is HoundHunt
+
+
 func is_harmful() -> bool:
 	return fsm != null and fsm.current_state is HoundLunge
+
+
+func has_bitten() -> bool:
+	return is_harmful() and (fsm.current_state as HoundLunge).hit
+
+
+## the first of its pack to notice him, the others get up after it
+func calls() -> bool:
+	return pack != &"" and not alerted
 
 
 func stagger(push: Vector2) -> void:

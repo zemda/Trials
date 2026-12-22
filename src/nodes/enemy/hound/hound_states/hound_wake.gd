@@ -23,7 +23,3 @@ func progress() -> float:
 
 func _transition() -> int:
 	return states.HUNT if progress() >= 1.0 else states.NONE
-
-
-func pose(rig: HoundRig, _moved: float, _accel: float) -> void:
-	rig.pose_wake(progress())

@@ -13,7 +13,3 @@ func update(_delta: float) -> void:
 
 func _transition() -> int:
 	return states.WAKE if host.wants_to_wake() else states.NONE
-
-
-func pose(rig: HoundRig, _moved: float, _accel: float) -> void:
-	rig.pose_sleep()

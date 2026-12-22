@@ -10,6 +10,8 @@ const SKID_SPEED := 90.0
 const SKID_DECEL := 1500.0
 const SPACING := 14.0
 const SPACING_SLOWDOWN := 0.8
+## a jump that starts no further behind it than this is no reason to turn (px)
+const STEPS_BACK := 36.0
 
 var unreachable := false
 var skidding := false
@@ -48,6 +50,10 @@ func _exit() -> void:
 func windup_progress() -> float:
 	var total := _windup_total()
 	return float(_windup_ticks) / total if total > 0 and _windup_ticks > 0 else 0.0
+
+
+func progress() -> float:
+	return windup_progress()
 
 
 func update(delta: float) -> void:
@@ -287,14 +293,14 @@ func destination() -> Vector2:
 	return _destination
 
 
-func pose(rig: HoundRig, moved: float, accel: float) -> void:
-	if not host.is_on_floor():
-		rig.pose_air(false)
-	elif skidding:
-		rig.pose_skid()
-	elif windup_progress() > 0.0:
-		rig.pose_crouch(windup_progress(), false)
-	elif rig.moving():
-		rig.pose_run(moved, accel)
-	else:
-		rig.pose_stand(unreachable and not is_navigating())
+## the jump it is in the middle of, gathers for, or only steps back for while it faces its way. null without one
+func jump_at_hand(faces: float) -> NavStep:
+	if route == null or skidding:
+		return null
+	for index in range(_step_index, route.steps.size()):
+		var step := route.steps[index]
+		if step.is_flight():
+			var way: float = (step.launch_position.x - host.global_position.x) * faces
+			var back := way < 0.0 and way > -STEPS_BACK and step.launch_velocity.x * faces > 0.0
+			return step if _launched or _windup_ticks > 0 or back else null
+	return null
