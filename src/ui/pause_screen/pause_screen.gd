@@ -18,6 +18,7 @@ const SAVE_FAILED := "saving failed, this run is not saved"
 
 var _buttons: Array = []
 var _guide: GuideLeg
+var _fade_tween: Tween
 var _current_button_index: int = 0
 var _is_paused: bool = false
 var _in_pause_screen_context: bool = false
@@ -95,8 +96,7 @@ func show_pause_screen() -> void:
 			func(button: Button) -> bool: return button.visible)
 	
 	_control_node.modulate.a = 0
-	var tween = create_tween()
-	tween.tween_property(_control_node, "modulate:a", 1.0, 0.2)
+	_fade(1.0)
 	
 	_current_button_index = 0
 	_update_button_focus()
@@ -133,11 +133,20 @@ func hide_pause_screen(animation: bool = true) -> void:
 		_in_pause_screen_context = false
 	
 	if animation:
-		var tween = create_tween()
-		tween.tween_property(_control_node, "modulate:a", 0.0, 0.2)
-		await tween.finished
-	
+		_fade(0.0).tween_callback(_control_node.hide)
+		return
+	if _fade_tween:
+		_fade_tween.kill()
 	_control_node.visible = false
+
+
+# one at a time, a fade out still running must not hide the menu that is back
+func _fade(alpha: float) -> Tween:
+	if _fade_tween:
+		_fade_tween.kill()
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_control_node, "modulate:a", alpha, 0.2)
+	return _fade_tween
 
 
 func _on_continue_pressed() -> void:
