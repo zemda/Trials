@@ -31,7 +31,7 @@ const STRUCK_TICKS := 8
 ## Hangs from the block above on a rod, or from an anchor block in open air
 @export var hung: bool = false
 
-static var _clear_by_world: Dictionary = {}
+static var _clear: Array[RID] = []
 static var _clear_version := -1
 
 var _left: int = 0
@@ -149,18 +149,14 @@ func hit(source: StringName) -> bool:
 	return true
 
 
-static func see_through_bodies(tree: SceneTree, world: World2D = null) -> Array[RID]:
+static func see_through_bodies(tree: SceneTree) -> Array[RID]:
 	if _clear_version != SwitchLink.version:
 		_clear_version = SwitchLink.version
-		_clear_by_world.clear()
-	if not _clear_by_world.has(world):
-		var bodies: Array[RID] = []
+		_clear = []
 		for target in tree.get_nodes_in_group("switch_targets"):
-			if target.see_through and (world == null or target.get_world_2d() == world):
-				bodies.append(target.get_rid())
-		_clear_by_world[world] = bodies
-	var cached: Array[RID] = _clear_by_world[world]
-	return cached
+			if target.see_through:
+				_clear.append(target.get_rid())
+	return _clear
 
 
 func is_on() -> bool:
