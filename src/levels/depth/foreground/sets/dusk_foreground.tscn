@@ -76,3 +76,4 @@ texture_filter = 2
 material = SubResource("Flakes")
 texture = ExtResource("10_flakes")
 script = ExtResource("8_flakes")
+clearing = 24.0

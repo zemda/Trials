@@ -39,6 +39,7 @@ func _physics_process(_delta: float) -> void:
 			for puff in _landing_dust:
 				puff.amount = amount
 			_raise_dust(_landing_dust, _player.global_position)
+			_player.landed.emit(_air_fall_speed)
 	elif not on_floor and _was_on_floor:
 		if _player.velocity.y < -MIN_JUMP_SPEED:
 			jump_count += 1

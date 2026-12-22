@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/dusk_jib.tscn" id="14_jib"]
 [ext_resource type="Script" path="res://levels/depth/props/track_rule.gd" id="15_way"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/dusk_track.tscn" id="16_track"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/chips.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Trestles"]
 script = ExtResource("10_support")
@@ -97,3 +99,6 @@ z_index = -2
 script = ExtResource("5_props")
 depth_scale = 0.94
 rules = Array[Resource]([SubResource("Rubble"), SubResource("Thistles"), SubResource("Grass")])
+
+[node name="Chips" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")

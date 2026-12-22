@@ -25,6 +25,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_17.tscn" id="lump_17"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_21.tscn" id="lump_21"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/rift_lump_27.tscn" id="lump_27"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/crumbs.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Lump5"]
 script = ExtResource("5_support")
@@ -298,3 +300,12 @@ position = Vector2(13132, 641)
 
 [node name="Stones23" parent="Loose" instance=ExtResource("7_stones")]
 position = Vector2(13721, 458)
+
+[node name="Crumbs" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+lifetime = 1.8
+gravity = Vector2(0, -45)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+damping_min = 25.0
+damping_max = 40.0

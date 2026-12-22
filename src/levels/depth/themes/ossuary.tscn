@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_coffin.tscn" id="ossuary_coffin"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_spine.tscn" id="ossuary_spine"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_hand.tscn" id="ossuary_hand"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/bones.svg" id="bones"]
 
 [sub_resource type="Resource" id="Pillars"]
 script = ExtResource("support_rule")
@@ -119,3 +121,7 @@ rules = Array[Resource]([SubResource("Pillars"), SubResource("Posts"), SubResour
 
 [node name="Drips" parent="." index="4"]
 rules = Array[Resource]([])
+
+[node name="Bones" parent="." instance=ExtResource("landing")]
+texture = ExtResource("bones")
+amount = 6

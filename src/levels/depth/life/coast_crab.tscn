@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="flock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/crab.svg" id="crab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/crab_eyes.svg" id="eyes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/crab_run.svg" id="run"]
+
+[node name="CoastCrab" type="Node2D"]
+script = ExtResource("flock")
+body = ExtResource("crab")
+head = ExtResource("eyes")
+body_flying = ExtResource("run")
+count = 1
+spread = 8.0
+shy = 88.0
+stays = true
+hole = Vector2(20, 9)
+looks = 3
+sight = 260.0
+beats = 4
+body_corner = Vector2(-6, -7)
+head_corner = Vector2(-3, -8)
+flying_corner = Vector2(-6, -7)

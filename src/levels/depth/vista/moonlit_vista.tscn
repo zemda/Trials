@@ -370,6 +370,7 @@ body_flying = ExtResource("owl_flying")
 count = 1
 shy = 180.0
 wing_color = Color(0.62, 0.62, 0.64, 1)
+looks = 5
 
 [node name="Owl2" type="Node2D" parent="Meadow" groups=["depth_full"]]
 position = Vector2(1262, -673)
@@ -380,6 +381,7 @@ body_flying = ExtResource("owl_flying")
 count = 1
 shy = 110.0
 wing_color = Color(0.62, 0.62, 0.64, 1)
+looks = 5
 
 [node name="Stones" type="SubViewport" parent="."]
 script = ExtResource("plane")

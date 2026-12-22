@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/observatory_bracket.tscn" id="11_bracket"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/observatory_pad.tscn" id="12_pad"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/face_slate.svg" id="13_face"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/drops.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Columns"]
 script = ExtResource("9_support")
@@ -87,3 +89,7 @@ face_detail = ExtResource("13_face")
 
 [node name="Structure" parent="." index="2"]
 rules = Array[Resource]([SubResource("Columns"), SubResource("Brackets"), SubResource("LongBrackets"), SubResource("Pads")])
+
+[node name="Drops" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+lifetime = 0.7

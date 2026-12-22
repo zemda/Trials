@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/shields.svg" id="2_t"]
-[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3_w"]
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="3_w"]
 [ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="4_c"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/crow_head.svg" id="5_h"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/front/ribbon.svg" id="6_r"]
@@ -29,15 +29,9 @@ push_radius = 0.0
 [node name="Crow" type="Node2D" parent="."]
 position = Vector2(-3, -101)
 script = ExtResource("3_w")
-reach = 0.15
-period = 8.3
-
-[node name="Head" type="Node2D" parent="Crow"]
-script = ExtResource("3_w")
-reach = 0.11
-period = 3.1
-
-[node name="Sprite" type="Sprite2D" parent="Crow/Head"]
-texture = ExtResource("5_h")
-centered = false
-offset = Vector2(-13, -21)
+head = ExtResource("5_h")
+count = 1
+spread = 0.0
+shy = 0.0
+looks = 5
+head_corner = Vector2(-17, -21)

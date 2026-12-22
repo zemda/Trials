@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="8_props"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="9_surface"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/dark_forest_fern.tscn" id="10_fern"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/leaves.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Ferns"]
 script = ExtResource("9_surface")
@@ -38,3 +40,13 @@ z_index = -2
 script = ExtResource("8_props")
 depth_scale = 0.94
 rules = Array[Resource]([SubResource("Ferns")])
+
+[node name="Leaves" parent="." instance=ExtResource("landing")]
+amount = 8
+texture = ExtResource("pieces")
+lifetime = 1.6
+gravity = Vector2(12, 110)
+initial_velocity_min = 35.0
+initial_velocity_max = 90.0
+damping_min = 45.0
+damping_max = 60.0

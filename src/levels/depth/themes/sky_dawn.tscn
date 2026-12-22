@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/dawn_offcuts.tscn" id="7_offcuts"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/dawn_wedges.tscn" id="8_wedges"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/dawn_slab.tscn" id="9_slab"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="10_landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/life/chips.svg" id="11_chips"]
 
 [sub_resource type="Resource" id="Offcuts"]
 script = ExtResource("6_surface")
@@ -51,3 +53,6 @@ face_detail = ExtResource("5_face")
 
 [node name="Structure" parent="." index="2"]
 rules = Array[Resource]([SubResource("Wedges"), SubResource("Offcuts"), SubResource("Slab")])
+
+[node name="Chips" parent="." instance=ExtResource("10_landing")]
+texture = ExtResource("11_chips")

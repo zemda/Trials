@@ -17,7 +17,7 @@ shader_parameter/pictures = 4
 shader_parameter/field = Vector2(1100, 760)
 shader_parameter/wind = Vector2(16, 11)
 shader_parameter/flutter = 26.0
-shader_parameter/size_range = Vector2(0.45, 1)
+shader_parameter/size_range = Vector2(0.55, 1.6)
 
 [node name="ObservatoryForeground" type="Node2D"]
 
@@ -117,3 +117,4 @@ texture = ExtResource("10_scraps")
 script = ExtResource("8_flakes")
 count = 9
 picture = 16.0
+clearing = 24.0

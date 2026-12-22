@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/canyon_jars.tscn" id="17_jars"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/canyon_jar.tscn" id="18_jar"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/canyon_grass.tscn" id="19_grass"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/grains.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Columns"]
 script = ExtResource("5_support")
@@ -160,3 +162,12 @@ position = Vector2(4658, 118)
 
 [node name="Gallows" parent="Cliff" instance=ExtResource("13_gallows")]
 position = Vector2(4926, -18)
+
+[node name="Grains" parent="." instance=ExtResource("landing")]
+amount = 14
+texture = ExtResource("pieces")
+lifetime = 0.8
+spread = 66.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 55.0
+initial_velocity_max = 135.0

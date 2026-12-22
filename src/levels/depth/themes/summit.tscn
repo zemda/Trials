@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/summit_drift_b.tscn" id="9_drift"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/summit_stones_a.tscn" id="10_stones"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/summit_stones_b.tscn" id="11_stones"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/life/powder.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Stones"]
 script = ExtResource("6_surface")
@@ -77,3 +79,14 @@ z_index = -2
 script = ExtResource("5_props")
 depth_scale = 0.94
 rules = Array[Resource]([SubResource("Stones"), SubResource("LowStones"), SubResource("Drifts"), SubResource("LowDrifts"), SubResource("Tufts")])
+
+[node name="Powder" parent="." instance=ExtResource("landing")]
+amount = 9
+texture = ExtResource("pieces")
+lifetime = 1.4
+spread = 75.0
+gravity = Vector2(10, 60)
+initial_velocity_min = 25.0
+initial_velocity_max = 80.0
+damping_min = 50.0
+damping_max = 70.0

@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/mine_worms_few.tscn" id="11_worms"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/mine_lamp.tscn" id="12_lamp"]
 [ext_resource type="PackedScene" path="res://levels/depth/air/mine_drip.tscn" id="13_drip"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/shards.svg" id="pieces"]
 
 [sub_resource type="Resource" id="PitProps"]
 script = ExtResource("7_support")
@@ -76,3 +78,6 @@ rules = Array[Resource]([SubResource("PitProps"), SubResource("Lamps")])
 
 [node name="Drips" parent="." index="5" groups=["depth_full"]]
 rules = Array[Resource]([SubResource("Worms"), SubResource("WormsFew"), SubResource("Drips")])
+
+[node name="Shards" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")

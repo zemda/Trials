@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_post.tscn" id="10_post"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_mast.tscn" id="11_mast"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/moonlit_grass.tscn" id="12_grass"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/blades.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Stones"]
 script = ExtResource("7_support")
@@ -67,3 +69,10 @@ z_index = -2
 script = ExtResource("5_props")
 depth_scale = 0.94
 rules = Array[Resource]([SubResource("Grass")])
+
+[node name="Blades" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+lifetime = 1.1
+gravity = Vector2(0, 260)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0

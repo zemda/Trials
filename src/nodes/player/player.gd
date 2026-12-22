@@ -3,6 +3,8 @@ class_name Player
 
 signal player_death
 signal jumped
+## with the px/s he fell
+signal landed(speed: float)
 
 const KNOCKBACK_FORCE := 100.0
 

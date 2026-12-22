@@ -14,6 +14,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/houses.svg" id="13_houses"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/life/boat.svg" id="14_boat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/near.svg" id="15_near"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="16_landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/life/rings.svg" id="17_rings"]
+
+[sub_resource type="CanvasItemMaterial" id="Spreading"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [node name="BlackwaterVista" type="Node2D"]
 light_mask = 0
@@ -46,6 +54,22 @@ art_offset = Vector2(0, 120)
 stacked = false
 near_scale = 0.6
 far_scale = 0.6
+
+[node name="Rings" parent="Water" instance=ExtResource("16_landing")]
+position = Vector2(0, -19)
+z_index = 0
+material = SubResource("Spreading")
+amount = 1
+texture = ExtResource("17_rings")
+lifetime = 1.4
+emission_shape = 0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 0.0
+bounds = Array[Rect2]([Rect2(-1000000, 384, 2000000, 356), Rect2(-1000000, 1034, 2000000, 286)])
 
 [node name="Houses" type="SubViewport" parent="."]
 script = ExtResource("2_vista_plane")

@@ -577,6 +577,7 @@ _data = {
 z_index = -5
 script = ExtResource("vista")
 calm = 0.78
+closed = true
 
 [node name="Shelves" type="SubViewport" parent="."]
 script = ExtResource("plane")

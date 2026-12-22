@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/cinder_chips.tscn" id="10_chips"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/cinder_chips_few.tscn" id="11_chips"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/cinder_chips_small.tscn" id="12_chips"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/life/ash.svg" id="ash"]
 
 [sub_resource type="Resource" id="Hair"]
 script = ExtResource("8_surface")
@@ -82,3 +84,14 @@ direction = Vector2(0.3, 1)
 initial_velocity_min = 9.0
 initial_velocity_max = 21.0
 color = Color(0.66, 0.6, 0.58, 0.34)
+
+[node name="Ash" parent="." instance=ExtResource("landing")]
+amount = 14
+texture = ExtResource("ash")
+lifetime = 1.7
+spread = 78.0
+gravity = Vector2(9, -14)
+initial_velocity_min = 22.0
+initial_velocity_max = 76.0
+damping_min = 45.0
+damping_max = 70.0

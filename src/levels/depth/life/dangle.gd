@@ -60,6 +60,4 @@ func settle() -> void:
 
 
 func _player_here() -> Vector2:
-	var chest := _player.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT
-	var plane := get_viewport() as VistaPlane
-	return to_local(plane.behind(chest) if plane != null else chest)
+	return VistaPlane.seen_from(self, _player.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT)

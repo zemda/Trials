@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/face_ice.svg" id="2_face"]
 [ext_resource type="Resource" path="res://levels/depth/themes/ice_cavern_light.tres" id="3_light"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/ice_cavern_vista.tscn" id="4_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/powder.svg" id="pieces"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 light = ExtResource("3_light")
@@ -20,3 +22,14 @@ rules = Array[Resource]([])
 
 [node name="Dust" parent="Air" index="0"]
 color = Color(0.45, 0.72, 0.82, 0.3)
+
+[node name="Powder" parent="." instance=ExtResource("landing")]
+amount = 9
+texture = ExtResource("pieces")
+lifetime = 1.4
+spread = 75.0
+gravity = Vector2(10, 60)
+initial_velocity_min = 25.0
+initial_velocity_max = 80.0
+damping_min = 50.0
+damping_max = 70.0

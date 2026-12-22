@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/bracket.svg" id="bracket"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/boom.svg" id="boom"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/yard.svg" id="yard"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/splinters.svg" id="pieces"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/coast_crab.tscn" id="crab"]
 
 [sub_resource type="Resource" id="Piles"]
 script = ExtResource("support")
@@ -51,6 +54,14 @@ caves = false
 clearance = 3
 max_thickness = 5
 keep_clear = 30.0
+
+[sub_resource type="Resource" id="Crabs"]
+script = ExtResource("surface")
+scene = ExtResource("crab")
+keep_clear = 24.0
+side = 1
+max_thickness = 5
+half_span = 1
 
 [node name="Depth" instance=ExtResource("theme")]
 light = ExtResource("light")
@@ -135,7 +146,7 @@ centered = false
 z_index = -1
 script = ExtResource("layer")
 depth_scale = 0.97
-rules = Array[Resource]([SubResource("Weed")])
+rules = Array[Resource]([SubResource("Weed"), SubResource("Crabs")])
 
 [node name="Bridges" type="Node2D" parent="."]
 z_index = -2
@@ -378,3 +389,9 @@ color = Color(0.15, 0.13, 0.11, 1)
 width = 1.0
 sway = 0.02
 push_radius = 0.0
+
+[node name="Splinters" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+gravity = Vector2(0, 520)
+initial_velocity_min = 50.0
+initial_velocity_max = 120.0

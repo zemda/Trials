@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/rampart_ash.tscn" id="11_ash"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/rampart_shield.tscn" id="12_shield"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/rampart_rubble.tscn" id="13_rubble"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/life/flakes.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Shores"]
 script = ExtResource("7_support")
@@ -92,3 +94,13 @@ z_index = -2
 script = ExtResource("5_props")
 depth_scale = 0.94
 rules = Array[Resource]([SubResource("Helmets"), SubResource("Ash"), SubResource("Shields"), SubResource("Rubble")])
+
+[node name="Flakes" parent="." instance=ExtResource("landing")]
+amount = 8
+texture = ExtResource("pieces")
+lifetime = 1.3
+gravity = Vector2(8, 70)
+initial_velocity_min = 30.0
+initial_velocity_max = 75.0
+damping_min = 45.0
+damping_max = 60.0

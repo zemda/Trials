@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsmhxg0hmr027"
-path="res://.godot/imported/gull.svg-9f1f1dec4294b5f193132b7b3e2a2f7f.ctex"
+uid="uid://b2evphabjikos"
+path="res://.godot/imported/rings.svg-0d172682d513f976b11b886f22879522.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/depth/storm/front/gull.svg"
-dest_files=["res://.godot/imported/gull.svg-9f1f1dec4294b5f193132b7b3e2a2f7f.ctex"]
+source_file="res://assets/sprites/depth/blackwater/life/rings.svg"
+dest_files=["res://.godot/imported/rings.svg-0d172682d513f976b11b886f22879522.ctex"]
 
 [params]
 

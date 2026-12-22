@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/vista/eclipse_summit_vista.tscn" id="9_summit"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_railing.tscn" id="10_railing"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/eclipse_rubble.tscn" id="11_rubble"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/flakes.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Pillars"]
 script = ExtResource("4_support")
@@ -74,3 +76,10 @@ rules = Array[Resource]([SubResource("Pillars"), SubResource("ShaftPillars"), Su
 
 [node name="Dust" parent="Air" index="0"]
 color = Color(0.7, 0.62, 0.5, 0.3)
+
+[node name="Flakes" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+lifetime = 1.1
+gravity = Vector2(0, 240)
+initial_velocity_min = 40.0
+initial_velocity_max = 85.0

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/palette.svg" id="4_palette"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/face_brick.svg" id="5_face_brick"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/foundry_roof_vista.tscn" id="6_foundry_roof_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/scale.svg" id="pieces"]
 
 [sub_resource type="Animation" id="Round_pour"]
 resource_name = "pour"
@@ -144,3 +146,7 @@ libraries = {
 &"": SubResource("Round_clips")
 }
 autoplay = &"pour"
+
+[node name="Scale" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+lifetime = 0.8

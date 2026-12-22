@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/face_detail.svg" id="9_detail"]
 [ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="10_surface"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/belfry_straw.tscn" id="11_straw"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/stalks.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Straw"]
 script = ExtResource("10_surface")
@@ -49,3 +51,10 @@ rules = Array[Resource]([SubResource("Straw")])
 
 [node name="Drips" parent="." index="4"]
 rules = Array[Resource]([])
+
+[node name="Stalks" parent="." instance=ExtResource("landing")]
+texture = ExtResource("pieces")
+lifetime = 1.1
+gravity = Vector2(0, 260)
+initial_velocity_min = 45.0
+initial_velocity_max = 100.0

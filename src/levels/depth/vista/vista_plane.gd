@@ -117,6 +117,12 @@ func behind(world: Vector2) -> Vector2:
 	return world - _center * (1.0 - near_scale)
 
 
+## where a thing sees a point of the play plane, be the thing on a sheet or in front of the level
+static func seen_from(thing: Node2D, world: Vector2) -> Vector2:
+	var plane := thing.get_viewport() as VistaPlane
+	return thing.to_local(plane.behind(world) if plane != null else world)
+
+
 ## what draws the sheet itself, null when there are only things on it
 func _paint(context: DepthContext) -> ShaderMaterial:
 	if structure == null:

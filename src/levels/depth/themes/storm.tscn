@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://levels/depth/vista/storm_vista.tscn" id="4_vista"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="5_support"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/storm_strut.tscn" id="6_strut"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/drops.svg" id="pieces"]
 
 [sub_resource type="Resource" id="Struts"]
 script = ExtResource("5_support")
@@ -25,3 +27,11 @@ palette = ExtResource("2_pal")
 
 [node name="Structure" parent="." index="1"]
 rules = Array[Resource]([SubResource("Struts")])
+
+[node name="Drops" parent="." instance=ExtResource("landing")]
+amount = 11
+texture = ExtResource("pieces")
+lifetime = 0.6
+spread = 62.0
+initial_velocity_min = 50.0
+initial_velocity_max = 140.0
