@@ -1,13 +1,380 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_sunset_coast.svg" id="2_pal"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_sunset_coast.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/face_planks.svg" id="planks"]
+[ext_resource type="Resource" path="res://levels/depth/themes/sunset_coast_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/coast_vista.tscn" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support"]
+[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="surface"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="strand"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_pile.tscn" id="pile"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_spar.tscn" id="spar"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_trestle.tscn" id="trestle"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_mast.tscn" id="mast"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_weed.tscn" id="weed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/bracket.svg" id="bracket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/boom.svg" id="boom"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/yard.svg" id="yard"]
 
-[node name="Depth" instance=ExtResource("1_theme")]
+[sub_resource type="Resource" id="Piles"]
+script = ExtResource("support")
+scene = ExtResource("pile")
+min_length = 2
+max_length = 4
+max_thickness = 14
+max_drop = 35
+min_drop = 17
+spacing = 12
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Trestles"]
+script = ExtResource("support")
+scene = ExtResource("trestle")
+min_length = 5
+max_length = 8
+max_thickness = 14
+max_drop = 10
+min_drop = 2
+spacing = 14
+centred = true
+caves = false
+
+[sub_resource type="Resource" id="Weed"]
+script = ExtResource("surface")
+scene = ExtResource("weed")
+chance = 0.42
+salt = 5
+caves = false
+clearance = 3
+max_thickness = 5
+keep_clear = 30.0
+
+[node name="Depth" instance=ExtResource("theme")]
+light = ExtResource("light")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]
 
 [node name="Thickness" parent="." index="0"]
-palette = ExtResource("2_pal")
+palette = ExtResource("palette")
+face_detail = ExtResource("planks")
 
 [node name="Structure" parent="." index="1"]
-modulate = Color(1.3, 1, 0.85, 1)
-modulate = Color(1.9, 1.15, 0.8, 1)
+rules = Array[Resource]([SubResource("Piles"), SubResource("Trestles")])
+
+[node name="Spar1" parent="Structure" instance=ExtResource("spar")]
+position = Vector2(408, -560)
+length = 544.0
+
+[node name="Spar2" parent="Structure" instance=ExtResource("spar")]
+position = Vector2(648, -688)
+length = 672.0
+
+[node name="Spar3" parent="Structure" instance=ExtResource("spar")]
+position = Vector2(1936, -944)
+length = 800.0
+
+[node name="Spar4" parent="Structure" instance=ExtResource("spar")]
+position = Vector2(1936, -352)
+length = 208.0
+
+[node name="Spar5" parent="Structure" instance=ExtResource("spar")]
+position = Vector2(2608, -976)
+length = 832.0
+
+[node name="Spar6" parent="Structure" instance=ExtResource("spar")]
+position = Vector2(2960, -1168)
+length = 1024.0
+
+[node name="Pile1" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(496, -144)
+length = 128.0
+
+[node name="Pile2" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(2736, -976)
+length = 208.0
+
+[node name="Pile3" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(2736, -752)
+length = 176.0
+
+[node name="Pile4" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(2062, -1029)
+length = 885.0
+
+[node name="Pile5" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(3272, -720)
+length = 576.0
+
+[node name="Pile6" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(3224, -1216)
+length = 1072.0
+
+[node name="Pile7" parent="Structure" instance=ExtResource("pile")]
+position = Vector2(3272, -1168)
+length = 1024.0
+
+[node name="Tower" parent="Structure" instance=ExtResource("trestle")]
+position = Vector2(3248, -992)
+length = 848.0
+
+[node name="Bracket" type="Sprite2D" parent="Structure"]
+position = Vector2(2943, -896)
+texture = ExtResource("bracket")
+centered = false
+
+[node name="RailEnd" type="Sprite2D" parent="Structure"]
+position = Vector2(2972, -645)
+scale = Vector2(-1, 1)
+texture = ExtResource("boom")
+centered = false
+
+[node name="Weed" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("layer")
+depth_scale = 0.97
+rules = Array[Resource]([SubResource("Weed")])
+
+[node name="Bridges" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Mast" parent="Bridges" instance=ExtResource("pile")]
+position = Vector2(987, -773)
+length = 693.0
+
+[node name="Mast2" parent="Bridges" instance=ExtResource("pile")]
+position = Vector2(1568, -826)
+length = 682.0
+
+[node name="Mast3" parent="Bridges" instance=ExtResource("pile")]
+position = Vector2(2413, -535)
+length = 391.0
+
+[node name="LastMast" parent="Bridges" instance=ExtResource("mast")]
+position = Vector2(3655, -1423)
+length = 1279.0
+
+[node name="Yard" type="Sprite2D" parent="Bridges"]
+position = Vector2(3361, -1486)
+texture = ExtResource("yard")
+centered = false
+
+[node name="Boom" type="Sprite2D" parent="Bridges"]
+position = Vector2(1952, -1006)
+texture = ExtResource("boom")
+centered = false
+
+[node name="Rope1" type="Node2D" parent="Bridges"]
+position = Vector2(720, -723)
+script = ExtResource("strand")
+tied_to = Vector2(65, 1)
+length = 67.3
+links = 4
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope2" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(785, -722, 865, -722)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope3" type="Node2D" parent="Bridges"]
+position = Vector2(865, -722)
+script = ExtResource("strand")
+tied_to = Vector2(106, -50)
+length = 121.3
+links = 7
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope4" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(971, -772, 1003, -772)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope5" type="Node2D" parent="Bridges"]
+position = Vector2(1003, -772)
+script = ExtResource("strand")
+tied_to = Vector2(148, 90)
+length = 179.3
+links = 11
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope6" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(1151, -682, 1183, -682)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope7" type="Node2D" parent="Bridges"]
+position = Vector2(1183, -682)
+script = ExtResource("strand")
+tied_to = Vector2(102, -57)
+length = 120.9
+links = 7
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope8" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(1285, -739, 1317, -739)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope9" type="Node2D" parent="Bridges"]
+position = Vector2(1317, -739)
+script = ExtResource("strand")
+tied_to = Vector2(99, -43)
+length = 111.7
+links = 7
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope10" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(1416, -782, 1448, -782)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope11" type="Node2D" parent="Bridges"]
+position = Vector2(1448, -782)
+script = ExtResource("strand")
+tied_to = Vector2(56, -43)
+length = 73.1
+links = 4
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope12" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(1504, -825, 1632, -825)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope13" type="Node2D" parent="Bridges"]
+position = Vector2(1632, -825)
+script = ExtResource("strand")
+tied_to = Vector2(272, -141)
+length = 317.1
+links = 20
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope14" type="Node2D" parent="Bridges"]
+position = Vector2(1952, -360)
+script = ExtResource("strand")
+tied_to = Vector2(58, -26)
+length = 65.5
+links = 4
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope15" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(2010, -386, 2090, -386)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope16" type="Node2D" parent="Bridges"]
+position = Vector2(2090, -386)
+script = ExtResource("strand")
+tied_to = Vector2(99, -54)
+length = 116.2
+links = 7
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope17" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(2189, -440, 2221, -440)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope18" type="Node2D" parent="Bridges"]
+position = Vector2(2221, -440)
+script = ExtResource("strand")
+tied_to = Vector2(110, -54)
+length = 126.2
+links = 8
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope19" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(2331, -494, 2363, -494)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope20" type="Node2D" parent="Bridges"]
+position = Vector2(2363, -494)
+script = ExtResource("strand")
+tied_to = Vector2(34, -40)
+length = 54.1
+links = 3
+color = Color(0.15, 0.13, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Rope21" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(2397, -534, 2429, -534)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope22" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(3522, -1462, 3515, -1421)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope23" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(3526, -1462, 3533, -1421)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope24" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(3381, -1474, 3374, -1468)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope25" type="Line2D" parent="Bridges"]
+points = PackedVector2Array(3385, -1474, 3392, -1468)
+width = 2.0
+default_color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Rope26" type="Node2D" parent="Bridges"]
+position = Vector2(3656, -1556)
+script = ExtResource("strand")
+tied_to = Vector2(-270, 80)
+length = 287.2
+links = 18
+color = Color(0.15, 0.13, 0.11, 1)
+width = 1.0
+sway = 0.03
+push_radius = 0.0
+
+[node name="Rope27" type="Node2D" parent="Bridges"]
+position = Vector2(3656, -1556)
+script = ExtResource("strand")
+tied_to = Vector2(33, 138)
+length = 143.3
+links = 9
+color = Color(0.15, 0.13, 0.11, 1)
+width = 1.0
+sway = 0.02
+push_radius = 0.0

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="flock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/gull_body.svg" id="gull_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/gull_head.svg" id="gull_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/gull_flying.svg" id="gull_flying"]
+
+[node name="CoastGulls" type="Node2D"]
+script = ExtResource("flock")
+body = ExtResource("gull_body")
+head = ExtResource("gull_head")
+body_flying = ExtResource("gull_flying")
+wing_color = Color(0.62, 0.63, 0.62, 1)

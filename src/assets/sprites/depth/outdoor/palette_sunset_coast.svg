@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="6" height="4" viewBox="0 0 6 4" shape-rendering="crispEdges">
-<rect x="0" y="0" width="1" height="1" fill="#0b0809"/>
-<rect x="1" y="0" width="1" height="1" fill="#090708"/>
-<rect x="2" y="0" width="1" height="1" fill="#080607"/>
-<rect x="3" y="0" width="1" height="1" fill="#070506"/>
-<rect x="4" y="0" width="1" height="1" fill="#060405"/>
-<rect x="5" y="0" width="1" height="1" fill="#050404"/>
-<rect x="0" y="1" width="1" height="1" fill="#1f1513"/>
-<rect x="1" y="1" width="1" height="1" fill="#1b1211"/>
-<rect x="2" y="1" width="1" height="1" fill="#18100f"/>
-<rect x="3" y="1" width="1" height="1" fill="#150e0d"/>
-<rect x="4" y="1" width="1" height="1" fill="#120c0b"/>
-<rect x="5" y="1" width="1" height="1" fill="#0f0a09"/>
-<rect x="0" y="2" width="1" height="1" fill="#33211b"/>
-<rect x="1" y="2" width="1" height="1" fill="#2d1d18"/>
-<rect x="2" y="2" width="1" height="1" fill="#281a15"/>
-<rect x="3" y="2" width="1" height="1" fill="#231712"/>
-<rect x="4" y="2" width="1" height="1" fill="#1e1310"/>
-<rect x="5" y="2" width="1" height="1" fill="#19100d"/>
-<rect x="0" y="3" width="1" height="1" fill="#573a2e"/>
-<rect x="1" y="3" width="1" height="1" fill="#4e3429"/>
-<rect x="2" y="3" width="1" height="1" fill="#452e24"/>
-<rect x="3" y="3" width="1" height="1" fill="#3c2820"/>
-<rect x="4" y="3" width="1" height="1" fill="#34221b"/>
-<rect x="5" y="3" width="1" height="1" fill="#2b1d17"/>
+<path fill="#1b1714" d="M0 0h1v1h-1z"/>
+<path fill="#181512" d="M1 0h1v1h-1z"/>
+<path fill="#151311" d="M2 0h1v1h-1z"/>
+<path fill="#12100f" d="M3 0h1v1h-1z"/>
+<path fill="#0f0e0e" d="M4 0h1v1h-1z"/>
+<path fill="#0c0c0c" d="M5 0h1v1h-1z"/>
+<path fill="#1a1d1d" d="M0 1h1v1h-1z"/>
+<path fill="#171a1a" d="M1 1h1v1h-1z"/>
+<path fill="#141717" d="M2 1h1v1h-1z"/>
+<path fill="#111415" d="M3 1h1v1h-1z"/>
+<path fill="#0e1112" d="M4 1h1v1h-1z"/>
+<path fill="#0b0e0f" d="M5 1h1v1h-1z"/>
+<path fill="#302f2c" d="M0 2h1v1h-1z"/>
+<path fill="#2b2a28" d="M1 2h1v1h-1z"/>
+<path fill="#262624" d="M2 2h1v1h-1z"/>
+<path fill="#20211f" d="M3 2h1v1h-1z"/>
+<path fill="#1b1d1b" d="M4 2h1v1h-1z"/>
+<path fill="#161817" d="M5 2h1v1h-1z"/>
+<path fill="#59473a" d="M0 3h1v1h-1z"/>
+<path fill="#4f3f34" d="M1 3h1v1h-1z"/>
+<path fill="#45372d" d="M2 3h1v1h-1z"/>
+<path fill="#3b2f27" d="M3 3h1v1h-1z"/>
+<path fill="#312720" d="M4 3h1v1h-1z"/>
+<path fill="#271f1a" d="M5 3h1v1h-1z"/>
 </svg>

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/boom.svg" id="2_t"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="3_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/net_a.svg" id="4_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/net_b.svg" id="5_b"]
+
+[node name="CoastNet" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-125.5, 0, 265, 198)
+parts = Array[Rect2]([Rect2(-125.5, 2, 50, 38), Rect2(-75.5, 0, 50, 53), Rect2(-25.5, 29, 51, 45), Rect2(25.5, 0, 50, 80), Rect2(75.5, 59, 50, 30), Rect2(-78.5, 28, 150, 170), Rect2(43.5, 54, 96, 124)])
+
+[node name="Net" type="Node2D" parent="."]
+position = Vector2(-6.5, 31.202)
+script = ExtResource("3_c")
+texture = ExtResource("4_a")
+links = 7
+fold_shade = 0.2
+sway = 0.3
+push_radius = 0.0
+
+[node name="Net2" type="Node2D" parent="."]
+position = Vector2(85.5, 63.068)
+script = ExtResource("3_c")
+texture = ExtResource("5_b")
+links = 5
+fold_shade = 0.2
+sway = 0.36
+push_radius = 0.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-125.5, -32)
