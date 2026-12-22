@@ -4,7 +4,9 @@ extends Node2D
 signal finished
 
 const GROUP := &"guide_playback"
-const LINE_COLOUR := Color(0.55, 0.8, 1.0, 0.7)
+## members get follow_guide(figure) when a guide starts
+const WATCHERS := &"guide_watchers"
+const AIM_COLOUR := Color(0.55, 0.8, 1.0, 0.7)
 const AIM_TEXTURE := preload("res://assets/sprites/guide/aim_marker.svg")
 const AIM_LEAD := 0.35
 ## the rest of a longer wait is skipped, this much shows the rhythm before he goes
@@ -26,9 +28,10 @@ func play(guide_leg: GuideLeg, player: Player, level: Node = null) -> void:
 	_figure.setup(GhostTape.new([leg.recording]), player, level if level != null else get_parent())
 	_aim = Sprite2D.new()
 	_aim.texture = AIM_TEXTURE
-	_aim.modulate = LINE_COLOUR
+	_aim.modulate = AIM_COLOUR
 	add_child(_aim)
 	_show(0.0)
+	get_tree().call_group(WATCHERS, &"follow_guide", _figure)
 
 
 func figure() -> GhostPlayback:
@@ -51,12 +54,3 @@ func _show(at: float) -> void:
 	_aim.visible = shot >= 0
 	if shot >= 0:
 		_aim.global_position = leg.shot_targets[shot]
-	queue_redraw()
-
-
-func _draw() -> void:
-	if leg == null:
-		return
-	var line := leg.line_at(time)
-	if line.size() >= 2:
-		draw_polyline(line, LINE_COLOUR, 1.0)

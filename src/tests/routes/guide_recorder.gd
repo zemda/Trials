@@ -85,26 +85,17 @@ func _physics_process(_delta: float) -> void:
 		_leg.shot_times.append(t)
 		_leg.shot_targets.append(player.get_global_mouse_position())
 		_leg.shot_ends.append(INF)
-	var line := _line(player)
-	if line.is_empty() and not _leg.shot_times.is_empty() and t >= _leg.shot_times[-1] + SHOT_GRACE:
+	if not _is_line_out(player) and not _leg.shot_times.is_empty() and t >= _leg.shot_times[-1] + SHOT_GRACE:
 		_close_shot(_leg, t)
 	if _ticks % _ticks_per_sample == 0:
 		_recorder.sample()
-		_leg.lines.append(line)
 	_ticks += 1
 
 
-func _line(player: Player) -> PackedVector2Array:
-	var hook := player.get_node("GrapplingHook")
-	if hook.is_hooked():
-		return hook.get_rope_points()
-	for anchor: Node2D in get_tree().get_nodes_in_group("grapple_anchor"):
-		if not anchor.is_queued_for_deletion():
-			return PackedVector2Array([hook.global_position, anchor.global_position])
-	for rope: Rope in _ropes:
-		if rope.is_held():
-			return rope.point_positions()
-	return PackedVector2Array()
+func _is_line_out(player: Player) -> bool:
+	return (player.get_node("GrapplingHook") as GrapplingHook).is_hooked() \
+			or get_tree().get_nodes_in_group("grapple_anchor").any(func(anchor: Node) -> bool: return not anchor.is_queued_for_deletion()) \
+			or _ropes.any(func(rope: Rope) -> bool: return rope.is_held())
 
 
 func _close_shot(leg: GuideLeg, at: float) -> void:

@@ -5,6 +5,7 @@ extends Node2D
 ## after he let go it swings on for so long, then it fades and the live one is left
 const LINGER := 2.0
 const FADE_TIME := 0.5
+const SHAPE_ONLY := preload("res://nodes/environment/world/rope/ghost_rope.tres")
 
 var rope: Rope
 
@@ -52,6 +53,7 @@ static func hung_from(ropes: Array[Rope], hands: Vector2, up: Vector2) -> Rope:
 
 func _init(live: Rope, grip: RecordedGrip, player: Player) -> void:
 	rope = live
+	material = SHAPE_ONLY
 	_grip = grip
 	_moves_first = player.is_greater_than(rope)
 	_swing = RecordedSwing.new(rope, _grip)
