@@ -6,9 +6,11 @@
 [resource]
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/ice_cavern"
-plate_tint = Color(0.05, 0.09, 0.14, 1)
-exit_color = Color(0.549, 0.784, 0.941, 1)
+plate_tint = Color(0.045, 0.095, 0.135, 1)
+art_shade = Color(0.42, 0.54, 0.6, 1)
+exit_color = Color(0.361, 0.776, 0.961, 1)
 teleport_color = Color(0.706, 0.533, 1.000, 1)
-checkpoint_idle = Color(0.290, 0.478, 0.627, 1)
-checkpoint_lit = Color(0.616, 0.816, 0.949, 1)
+checkpoint_idle = Color(0.21, 0.44, 0.54, 1)
+checkpoint_lit = Color(0.361, 0.776, 0.961, 1)
+dust = Color(0.72, 0.92, 1, 1)
 block_skin = ExtResource("skin_res")

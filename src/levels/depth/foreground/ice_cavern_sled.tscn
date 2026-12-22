@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/front/sled.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/front/flap.svg" id="3_t"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="4_c"]
+
+[node name="IceCavernSled" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-156, -140, 312, 140)
+parts = Array[Rect2]([Rect2(-156, -49, 52, 49), Rect2(-104, -116, 52, 116), Rect2(-52, -109, 52, 109), Rect2(0, -140, 52, 140), Rect2(52, -139, 52, 139), Rect2(104, -105, 52, 105)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-156, -140)
+
+[node name="Flap" type="Node2D" parent="." groups=["depth_full"]]
+position = Vector2(62, -76)
+script = ExtResource("4_c")
+texture = ExtResource("3_t")
+links = 5
+fold_shade = 0.35
+sway = 0.3
+push_radius = 40.0

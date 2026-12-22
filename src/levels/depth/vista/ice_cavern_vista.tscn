@@ -1,0 +1,690 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="motes"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="strand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/structure/beast.svg" id="beast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/structure/falls.svg" id="falls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/structure/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/eye.svg" id="eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/heart.svg" id="heart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/strain0.svg" id="strain0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/strain1.svg" id="strain1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/strain2.svg" id="strain2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/bubble.svg" id="bubble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/piton.svg" id="piton"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/lantern.svg" id="lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/frayed.svg" id="frayed"]
+
+[sub_resource type="Animation" id="Eye"]
+length = 25.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.75, 2.35, 3, 3.7, 4.7, 4.85, 7.4, 7.55, 8.6, 8.68, 8.8, 8.9, 9.8, 9.95, 13.8, 14.6, 15.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 3, 1, 3, 5, 8, 9, 10, 11, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="EyeLibrary"]
+_data = {
+&"live": SubResource("Eye")
+}
+
+[sub_resource type="Animation" id="Heart"]
+length = 5.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.18, 0.26, 0.34, 0.42, 0.62, 0.76, 0.9, 1.02, 1.12, 1.34, 1.6, 1.95, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 4, 3, 2, 3, 4, 3, 2, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="HeartLibrary"]
+_data = {
+&"live": SubResource("Heart")
+}
+
+[sub_resource type="Animation" id="Strain"]
+length = 9.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Strain0:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 6, 6.1, 6.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Strain1:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.25, 1.35, 1.45, 1.55, 1.65, 1.75, 1.85, 1.95, 2.05, 2.15, 2.25, 7.6, 7.7, 7.8, 7.9, 8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Strain2:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 5.45, 5.55, 5.65, 5.75, 5.85, 5.95, 6.05, 6.15, 6.25, 6.35, 6.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="StrainLibrary"]
+_data = {
+&"live": SubResource("Strain")
+}
+
+[sub_resource type="CanvasItemMaterial" id="Beads"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="IceCavernVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+closed = true
+calm = 0.7
+
+[node name="Beast" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("beast")
+art_offset = Vector2(-250, -325)
+stacked = false
+distant = true
+near_scale = 0.43
+far_scale = 0.43
+
+[node name="Eye" type="Sprite2D" parent="Beast" groups=["depth_full"]]
+position = Vector2(738, 203)
+texture = ExtResource("eye")
+centered = false
+hframes = 12
+
+[node name="Life" type="AnimationPlayer" parent="Beast/Eye"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("EyeLibrary")
+}
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="Beast/Eye"]
+rect = Rect2(255.5, -363, 60, 700)
+
+[node name="Heart" type="Sprite2D" parent="Beast" groups=["depth_full"]]
+position = Vector2(1327, -216)
+texture = ExtResource("heart")
+centered = false
+hframes = 6
+
+[node name="Life" type="AnimationPlayer" parent="Beast/Heart"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("HeartLibrary")
+}
+autoplay = &"live"
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Beast/Heart"]
+rect = Rect2(0, 0, 230, 190)
+enable_node_path = NodePath("../Life")
+
+[node name="Hand" type="Node2D" parent="Beast" groups=["depth_full"]]
+
+[node name="Strain0" type="Sprite2D" parent="Beast/Hand"]
+position = Vector2(-88, -24)
+texture = ExtResource("strain0")
+centered = false
+hframes = 10
+
+[node name="Strain1" type="Sprite2D" parent="Beast/Hand"]
+position = Vector2(-157, 127)
+texture = ExtResource("strain1")
+centered = false
+hframes = 10
+
+[node name="Strain2" type="Sprite2D" parent="Beast/Hand"]
+position = Vector2(-131, 155)
+texture = ExtResource("strain2")
+centered = false
+hframes = 10
+
+[node name="Life" type="AnimationPlayer" parent="Beast/Hand"]
+root_node = NodePath("..")
+libraries = {
+&"": SubResource("StrainLibrary")
+}
+autoplay = &"live"
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Beast/Hand"]
+rect = Rect2(-160, -30, 200, 240)
+enable_node_path = NodePath("../Life")
+
+[node name="Breath" type="CPUParticles2D" parent="Beast" groups=["depth_full"]]
+material = SubResource("Beads")
+position = Vector2(716, 315)
+amount = 9
+texture = ExtResource("bubble")
+lifetime = 13.0
+preprocess = 13.0
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(7, 2)
+direction = Vector2(0, -1)
+spread = 9.0
+gravity = Vector2(0, -0.6)
+initial_velocity_min = 8.399999999999999
+initial_velocity_max = 12.0
+anim_offset_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Beast/Breath"]
+rect = Rect2(-31, -214.7, 62, 222.7)
+
+[node name="Bubbles" type="CPUParticles2D" parent="Beast" groups=["depth_full"]]
+material = SubResource("Beads")
+position = Vector2(300, 300)
+amount = 10
+texture = ExtResource("bubble")
+lifetime = 15.0
+preprocess = 15.0
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(60, 2)
+direction = Vector2(0, -1)
+spread = 9.0
+gravity = Vector2(0, -0.6)
+initial_velocity_min = 7.699999999999999
+initial_velocity_max = 11.0
+anim_offset_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Beast/Bubbles"]
+rect = Rect2(-84, -240.5, 168, 248.5)
+
+[node name="Bubbles2" type="CPUParticles2D" parent="Beast" groups=["depth_full"]]
+material = SubResource("Beads")
+position = Vector2(2215, 330)
+amount = 10
+texture = ExtResource("bubble")
+lifetime = 16.0
+preprocess = 16.0
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(40, 2)
+direction = Vector2(0, -1)
+spread = 9.0
+gravity = Vector2(0, -0.6)
+initial_velocity_min = 8.399999999999999
+initial_velocity_max = 12.0
+anim_offset_max = 1.0
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Beast/Bubbles2"]
+rect = Rect2(-64, -276.8, 128, 284.8)
+
+[node name="Falls" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("falls")
+art_offset = Vector2(-164, -354)
+stacked = false
+near_scale = 0.62
+far_scale = 0.61
+
+[node name="Frost" type="CPUParticles2D" parent="Falls" groups=["depth_full"]]
+amount = 46
+lifetime = 12.0
+preprocess = 12.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.4, 1)
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.1
+initial_velocity_max = 7.0
+color = Color(1.6, 1.6, 1.6, 1)
+script = ExtResource("motes")
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("wall")
+art_offset = Vector2(0, -372)
+stacked = false
+near_scale = 0.88
+far_scale = 0.87
+
+[node name="Frost" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+amount = 34
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.4, 1)
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.3
+initial_velocity_max = 11.0
+color = Color(1.9, 1.9, 1.9, 1)
+script = ExtResource("motes")
+
+[node name="Line" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3390, -150)
+script = ExtResource("strand")
+tied_to = Vector2(144, -1)
+length = 147.1
+links = 11
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line"]
+position = Vector2(136, -8)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line2" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3534, -151)
+script = ExtResource("strand")
+tied_to = Vector2(129, 1)
+length = 133.1
+links = 10
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line2"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line2"]
+position = Vector2(121, -6)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line3" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3663, -150)
+script = ExtResource("strand")
+tied_to = Vector2(88, -1)
+length = 90.5
+links = 6
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line3"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line3"]
+position = Vector2(80, -8)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Rope" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3751, -151)
+script = ExtResource("strand")
+length = 26.0
+links = 2
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("frayed")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Rope"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line4" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3844, -151)
+script = ExtResource("strand")
+tied_to = Vector2(94, 1)
+length = 97.4
+links = 7
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line4"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line4"]
+position = Vector2(86, -6)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line5" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3938, -150)
+script = ExtResource("strand")
+tied_to = Vector2(84, -1)
+length = 86.6
+links = 6
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line5"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line5"]
+position = Vector2(76, -8)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line6" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(4022, -151)
+script = ExtResource("strand")
+tied_to = Vector2(120, 1)
+length = 123.8
+links = 9
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line6"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line6"]
+position = Vector2(112, -6)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Rope2" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(4142, -150)
+script = ExtResource("strand")
+length = 24.0
+links = 2
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("frayed")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Rope2"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Lantern" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3793, -155)
+script = ExtResource("strand")
+length = 9.0
+links = 2
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("lantern")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Lantern"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line7" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(1925, -253)
+script = ExtResource("strand")
+tied_to = Vector2(131, -2)
+length = 133.1
+links = 10
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line7"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line7"]
+position = Vector2(123, -9)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Line8" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(2056, -255)
+script = ExtResource("strand")
+tied_to = Vector2(151, 2)
+length = 153.6
+links = 11
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+sway = 0.03
+push_radius = 13.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Line8"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Piton2" type="Sprite2D" parent="Wall/Line8"]
+position = Vector2(143, -5)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Rope3" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(1813, -188)
+script = ExtResource("strand")
+length = 128.0
+links = 11
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("frayed")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Rope3"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Rope4" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(1795, 88)
+script = ExtResource("strand")
+length = 118.0
+links = 10
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("frayed")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Rope4"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Rope5" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(4492, 65)
+script = ExtResource("strand")
+length = 96.0
+links = 8
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("frayed")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Rope5"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Lantern2" type="Node2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(757, 493)
+script = ExtResource("strand")
+length = 10.0
+links = 2
+color = Color(0.29, 0.22, 0.17, 0.75)
+width = 2.0
+tip = ExtResource("lantern")
+sway = 0.04
+push_radius = 14.0
+
+[node name="Piton" type="Sprite2D" parent="Wall/Lantern2"]
+position = Vector2(-8, -7)
+texture = ExtResource("piton")
+centered = false
+
+[node name="Powder" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(993, 472)
+amount = 9
+lifetime = 1.72
+preprocess = 1.72
+randomness = 0.9
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(2, 62)
+initial_velocity_max = 9.0
+scale_amount_max = 1.6
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Wall/Powder"]
+rect = Rect2(-17, -6, 34, 116)
+
+[node name="Powder2" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(1176, 440)
+amount = 9
+lifetime = 1.93
+preprocess = 1.93
+randomness = 0.9
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(7, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(2, 62)
+initial_velocity_max = 9.0
+scale_amount_max = 1.6
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Wall/Powder2"]
+rect = Rect2(-19, -6, 38, 142)
+
+[node name="Powder3" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(1815, -150)
+amount = 9
+lifetime = 2.33
+preprocess = 2.33
+randomness = 0.9
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(2, 62)
+initial_velocity_max = 9.0
+scale_amount_max = 1.6
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Wall/Powder3"]
+rect = Rect2(-17, -6, 34, 202)
+
+[node name="Powder4" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(2376, -299)
+amount = 9
+lifetime = 1.85
+preprocess = 1.85
+randomness = 0.9
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(2, 62)
+initial_velocity_max = 9.0
+scale_amount_max = 1.6
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Wall/Powder4"]
+rect = Rect2(-18, -6, 36, 132)
+
+[node name="Powder5" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(3133, -231)
+amount = 9
+lifetime = 1.72
+preprocess = 1.72
+randomness = 0.9
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(2, 62)
+initial_velocity_max = 9.0
+scale_amount_max = 1.6
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Wall/Powder5"]
+rect = Rect2(-17, -6, 34, 116)
+
+[node name="Powder6" type="CPUParticles2D" parent="Wall" groups=["depth_full"]]
+position = Vector2(4092, -155)
+amount = 9
+lifetime = 0.99
+preprocess = 0.99
+randomness = 0.9
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(2, 62)
+initial_velocity_max = 9.0
+scale_amount_max = 1.6
+color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Wall/Powder6"]
+rect = Rect2(-16, -6, 32, 46)
+
+[connection signal="screen_entered" from="Beast/Eye/Seen" to="Beast/Eye/Life" method="play" binds=[&"live"]]
+[connection signal="screen_exited" from="Beast/Eye/Seen" to="Beast/Eye/Life" method="stop"]

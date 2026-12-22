@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ice_cavern_sled.tscn" id="2_sled"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ice_cavern_curtain.tscn" id="3_curtain"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ice_cavern_drift.tscn" id="4_drift"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ice_cavern_flank.tscn" id="5_flank"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/ice_cavern_flank_far.tscn" id="6_flank"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="7_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="8_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/front/scraps.svg" id="9_flakes"]
+
+[sub_resource type="ShaderMaterial" id="Flakes"]
+shader = ExtResource("8_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(16, 12)
+shader_parameter/flutter = 22.0
+shader_parameter/size_range = Vector2(0.6, 1.6)
+
+[node name="IceCavernForeground" type="Node2D"]
+
+[node name="Drifts" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_drift")
+count = 2
+period = 1200.0
+period_across = 110.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(1, 1.2)
+mirrors = false
+drift = 0.0
+seed_value = 17
+
+[node name="Sleds" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("2_sled")
+count = 2
+period = 1500.0
+period_across = 160.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.1)
+mirrors = false
+drift = 0.0
+seed_value = 5
+
+[node name="Curtains" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("3_curtain")
+count = 2
+period = 1300.0
+period_across = 160.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.2)
+mirrors = false
+drift = 0.0
+seed_value = 16
+
+[node name="Flanks" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("5_flank")
+far_scene = ExtResource("6_flank")
+count = 4
+period = 1500.0
+period_across = 400.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.1)
+mirrors = false
+drift = 0.0
+seed_value = 39
+
+[node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+material = SubResource("Flakes")
+texture = ExtResource("9_flakes")
+script = ExtResource("7_flakes")

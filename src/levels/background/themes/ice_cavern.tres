@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bs8tcm4cwky3q" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
 [ext_resource type="Resource" path="res://levels/kit/kits/ice_cavern.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/ice_cavern.tscn" id="depth_res"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cave_foreground.tscn" id="foreground_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/ice_cavern_foreground.tscn" id="foreground_res"]
 
 [resource]
 script = ExtResource("1_theme")
