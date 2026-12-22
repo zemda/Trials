@@ -2,6 +2,8 @@ class_name Flock
 extends Node2D
 ## Creatures that sit in a row, look up at the player and leave when he comes by. They are back once nobody looks, or once he is gone when they only hide.
 
+signal flew_up
+
 const BEAT := 17.0
 const LIFT := 190.0
 const FALL := 60.0
@@ -73,6 +75,7 @@ func _physics_process(delta: float) -> void:
 	_calm = 0.0 if gap < shy else _calm + delta
 	if _calm == 0.0 or (_fright > 0.0 and not (stays and _calm > RELIEVED)):
 		if _fright == 0.0:
+			flew_up.emit()
 			_away = 1.0 if him.x < count * spread * 0.5 else -1.0
 		_fright += delta
 	else:
@@ -162,6 +165,8 @@ func _settle() -> void:
 
 
 func _player_here() -> Vector2:
+	if not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
 	if not is_instance_valid(_player):
 		return Vector2.INF
 	return VistaPlane.seen_from(self, _player.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT)

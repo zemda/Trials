@@ -1,6 +1,8 @@
 class_name CrackedBlock
 extends StaticBody2D
 
+signal broke
+
 const SIZE := 16.0
 const DEBRIS := preload("res://assets/sprites/world/cracked_block_debris.svg")
 const SHAKE_RANGE := 260.0
@@ -8,6 +10,8 @@ const SHAKE_RANGE := 260.0
 ## An Assassin blast within its blast radius of the block centre breaks it
 @export var breaks_from_blast: bool = true
 @export var breaks_from_dash: bool = true
+## his own dash, the one above is that of the enemies
+@export var breaks_from_his_dash: bool = false
 @export var breaks_from_projectile: bool = true
 @export var breaks_from_slam: bool = true
 
@@ -45,7 +49,17 @@ func break_block() -> void:
 	_broken = true
 	_spawn_debris()
 	_shake_camera()
+	broke.emit()
 	queue_free()
+
+
+## he goes on through it in the same tick
+func hit_by_dash(_place: Vector2, _way: float) -> bool:
+	if not breaks_from_his_dash:
+		return false
+	collision_layer = 0
+	break_block()
+	return true
 
 
 func nav_cells(tile_map: TileMapLayer) -> Array[Vector2i]:

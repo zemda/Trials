@@ -1,6 +1,8 @@
 class_name GaitFoot
 extends RefCounted
 
+signal set_down
+
 const PEAK_EARLY := 0.8
 ## below 1 it is clear of the ground sooner and comes down steeper
 const ROUND := 0.6
@@ -73,6 +75,7 @@ func swing(amount: float) -> void:
 		goal = hold
 		hold = reached
 		_come_down()
+		set_down.emit()
 		return
 	var up := _lift * pow(sin(PI * pow(progress, PEAK_EARLY)), ROUND)
 	position = _from.lerp(goal.follow(), _along(progress)) - Vector2(0.0, up)

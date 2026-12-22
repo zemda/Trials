@@ -1,7 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/wind/wind_zone.gd" id="1"]
+[ext_resource type="Script" path="res://nodes/environment/world/wind/wind_sound.gd" id="2"]
 
 [node name="WindZone" type="Node2D"]
 z_index = -1
 script = ExtResource("1")
+
+[node name="Sound" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("2")
+key = &"wind"
+reach = 400.0

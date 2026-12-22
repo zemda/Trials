@@ -27,10 +27,10 @@ func _line() -> PackedVector2Array:
 	if _hook != null and _hook.hooked:
 		return _hook.get_rope_points()
 	if player.is_attached_to_rope:
-		for node in player.get_tree().get_nodes_in_group(Rope.GROUP):
-			var rope := node as Rope
+		for node in player.get_tree().get_nodes_in_group(Climbable.GROUP):
+			var rope := node as Climbable
 			if rope != null and rope.is_held():
-				var line := PackedVector2Array([Rope.hands_of(player)])
+				var line := PackedVector2Array([Climbable.hands_of(player)])
 				var bends := rope.bend_points()
 				for i in range(bends.size() - 1, -1, -1):
 					line.append(bends[i])

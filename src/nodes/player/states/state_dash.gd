@@ -1,8 +1,11 @@
 extends PlayerState
 
+const MOST_AT_ONCE := 6
+
 var direction := Vector2.RIGHT
 var _speed := 0.0
 var _ticks_left := 0
+var _ahead := KinematicCollision2D.new()
 
 
 func _enter() -> void:
@@ -17,13 +20,15 @@ func _enter() -> void:
 	player.animated_sprite_2d.play("dash")
 
 
-func update(_delta: float) -> void:
+func update(delta: float) -> void:
 	_ticks_left -= 1
 	if Input.is_action_just_pressed("grapple") and player.can_grapple():
 		_ticks_left = 0
 	player.velocity = direction * _speed
 	if _ticks_left <= 0:
 		player.velocity *= player.movement_data.dash_end_momentum
+	else:
+		_break_ahead(delta)
 	player.props.push()
 
 
@@ -42,6 +47,16 @@ func _transition() -> int:
 	if player.abilities.wants_glide():
 		return states.GLIDE
 	return states.JUMP
+
+
+## what breaks under him does not stop him
+func _break_ahead(delta: float) -> void:
+	for i in MOST_AT_ONCE:
+		if not player.test_move(player.global_transform, player.velocity * delta, _ahead):
+			return
+		var hit := _ahead.get_collider()
+		if not hit.has_method(&"hit_by_dash") or not hit.hit_by_dash(player.body_rect().get_center(), direction.x):
+			return
 
 
 func _aim() -> Vector2:

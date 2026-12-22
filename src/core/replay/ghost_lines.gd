@@ -19,8 +19,9 @@ var _time := -1.0
 func _init(player: Player, level: Node) -> void:
 	_player = player
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for rope: Rope in level.get_tree().get_nodes_in_group(Rope.GROUP):
-		if level.is_ancestor_of(rope):
+	for node in level.get_tree().get_nodes_in_group(Climbable.GROUP):
+		var rope := node as Rope
+		if rope != null and level.is_ancestor_of(rope):
 			_ropes.append(rope)
 	_hook = GhostHook.new((player.get_node("GrapplingHook") as GrapplingHook).wrap_mask)
 	add_child(_hook)

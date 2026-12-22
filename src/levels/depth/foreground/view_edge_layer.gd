@@ -54,6 +54,8 @@ const ENDLESS := 100000.0
 ## World rectangles the pieces stay inside, empty leaves them free.
 @export var bounds: Array[Rect2] = []
 @export var seed_value := 1
+## Where the pieces are rooted, one for each, instead of places by chance. The period has to be longer than the level.
+@export var spots := PackedVector2Array()
 
 var _pieces: Array[ForegroundFade] = []
 var _spots := PackedVector2Array()
@@ -91,6 +93,8 @@ func _ready() -> void:
 		_presence.append(1.0)
 		_vary(i)
 		add_child(piece)
+	if not spots.is_empty():
+		_spots = spots
 	set_process(drift != 0.0)
 	super()
 
@@ -107,7 +111,7 @@ func _process(delta: float) -> void:
 
 func _follow_view() -> void:
 	super()
-	var view := view_rect(get_viewport())
+	var view := _picture * view_rect(get_viewport())
 	var moved := view.get_center() - _view.get_center()
 	# nothing that showed is still there
 	var elsewhere := not view.intersects(_view)
@@ -129,7 +133,7 @@ func _vary(i: int) -> void:
 	var size := rng.randf_range(size_range.x, size_range.y)
 	var mirrored := i % 2 == 1 if grows == Grows.FROM_SIDES else mirrors and rng.randf() < 0.5
 	_pieces[i].scale = Vector2(-size if mirrored else size, size)
-	_shifts[i] = rng.randf_range(-0.5, 0.5)
+	_shifts[i] = rng.randf_range(-0.5, 0.5) if spots.is_empty() else 0.0
 
 
 func _place(i: int, view: Rect2, elsewhere: bool) -> void:
@@ -180,7 +184,7 @@ func _window(i: int, half: Vector2) -> Rect2:
 
 func _shade(i: int, view: Rect2, delta: float) -> void:
 	var piece := _pieces[i]
-	var covered := piece.global_transform * piece.area
+	var covered := _picture * (piece.global_transform * piece.area)
 	var in_view := _context != null and covered.intersects(view)
 	var alpha := 1.0
 	if _context == null or not covered.intersects(view.grow(RETURN)):
@@ -238,7 +242,7 @@ func _room(piece: ForegroundFade, shown: Rect2, bodies_only := false, slide := V
 		return room
 	room = RETURN
 	for part in piece.parts:
-		var spot := piece.global_transform * part
+		var spot := _picture * (piece.global_transform * part)
 		var seen := Rect2(spot.position + slide, spot.size).intersection(shown)
 		if seen.has_area():
 			room = minf(room, _context.watch.gap(seen, room, bodies_only))

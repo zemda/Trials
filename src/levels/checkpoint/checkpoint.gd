@@ -3,12 +3,14 @@ class_name Checkpoint
 
 signal checkpoint_activated(checkpoint: Checkpoint)
 
-const REACH := Vector2(48.0, 64.0)
+## how far past its catch he may be reported and still count
+const SLACK := Vector2(35.0, 46.0)
 
 @export_storage var _is_active := false
 @export_storage var _is_latest_checkpoint := false
 
 @onready var _flag: CheckpointFlag = $Flag
+@onready var _catch: CollisionShape2D = $CollisionShape2D
 
 
 func _init() -> void:
@@ -35,12 +37,13 @@ func pole_base_offset() -> Vector2:
 func _on_body_entered(body: Node2D) -> void:
 	if not body is Player or _is_active:
 		return
-	var offset := body.global_position - global_position
-	if absf(offset.x) <= REACH.x and absf(offset.y) <= REACH.y:
-		_activate()
+	var reach := (_catch.shape as RectangleShape2D).size / 2.0 + SLACK
+	var offset := (body.global_position - _catch.global_position).abs()
+	if offset.x <= reach.x and offset.y <= reach.y:
+		take()
 
 
-func _activate() -> void:
+func take() -> void:
 	_is_active = true
 	_is_latest_checkpoint = true
 	checkpoint_activated.emit(self)

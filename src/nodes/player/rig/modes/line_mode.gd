@@ -16,6 +16,15 @@ extends RigMode
 ## cells, the hand from its shoulder and outwards
 @export var balance := Vector2(5.5, -3.0)
 @export var legs: Array[Vector2] = [Vector2(0.8, 8.8), Vector2(-0.8, 9.4)]
+@export_group("Climbing fast", "fast_")
+## up to here the arms do it alone (px/s), then the legs push against the line in turns
+@export var fast_from := 100.0
+@export var fast_at := 128.0
+## cells, x towards the line
+@export var fast_pushed: Array[Vector2] = [Vector2(2.4, 9.8), Vector2(2.6, 9.6)]
+@export var fast_drawn: Array[Vector2] = [Vector2(0.6, 4.4), Vector2(3.6, 4.0)]
+@export var fast_lean := 0.16
+@export var fast_roll := 0.06
 
 ## the least he still weighs, so being flung does not turn him over
 const LIGHT := 250.0
@@ -34,6 +43,8 @@ const AHEAD := 0.06
 var _pull := RigSpringVector.new(5.0, 1.0)
 var _beside := RigSpring.new(3.5, 0.9)
 var _fists := HandOverHand.new()
+## from one fist to the other as they pull
+var _heave := RigSpring.new(3.4, 0.5)
 var _facing := 1.0
 var _one_hand := false
 ## the side of the line the body hangs on
@@ -47,6 +58,7 @@ func _enter() -> void:
 	_side = _facing
 	_beside.snap(0.0)
 	_fists.reset()
+	_heave.snap(0.0)
 	_pull.snap(input.acceleration.limit_length(HARDEST_PULL))
 
 
@@ -73,6 +85,21 @@ func pose(intent: RigIntent, input: MotionInput, body: RigBody, delta: float) ->
 	intent.foot_damping = 0.35
 	for i in 2:
 		intent.foot_targets[i] = legs[i].rotated(intent.tilt * _facing) * RigPose.CELL
+	_push_with_legs(intent, input, delta)
+
+
+func _push_with_legs(intent: RigIntent, input: MotionInput, delta: float) -> void:
+	var fast := smoothstep(fast_from, fast_at, absf(input.climbed) / delta)
+	var heave := _heave.step(fast if _fists.places[0] > _fists.places[1] else -fast, delta)
+	if fast == 0.0:
+		return
+	for i in 2:
+		var drawn := clampf(0.5 + (heave if i == 0 else -heave) * 0.5, 0.0, 1.0)
+		var foot := fast_pushed[i].lerp(fast_drawn[i], drawn) * Vector2(-_side * _facing, 1.0) * RigPose.CELL
+		intent.foot_targets[i] = intent.foot_targets[i].lerp(foot.rotated(intent.tilt * _facing), fast)
+	intent.foot_follow = lerpf(intent.foot_follow, 7.0, fast)
+	intent.foot_damping = lerpf(intent.foot_damping, 0.6, fast)
+	intent.tilt += (fast_lean * _side + fast_roll * heave * _facing) * fast
 
 
 func _hold_line(intent: RigIntent, input: MotionInput, body: RigBody, way: Vector2) -> void:

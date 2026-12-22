@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_wake.gd" id="11_wake"]
 [ext_resource type="Script" path="res://nodes/enemy/ram/ram_states/ram_dead.gd" id="12_dead"]
 [ext_resource type="Script" path="res://core/replay/pose/creature_replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(34, 40)
@@ -83,3 +85,23 @@ script = ExtResource("12_dead")
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
 view = NodePath("../View")
+
+[node name="Breath" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[node name="Crash" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+echo = 0.6
+
+[node name="Hooves" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"ram_charge"
+on = false
+reach = 1100.0
+
+[connection signal="entered" from="FSM/state_windup" to="Breath" method="say" binds=[&"ram_windup"]]
+[connection signal="entered" from="FSM/state_charge" to="Hooves" method="turn" binds=[true]]
+[connection signal="exited" from="FSM/state_charge" to="Hooves" method="turn" binds=[false]]
+[connection signal="hit_wall" from="." to="Crash" method="say" binds=[&"ram_crash"]]

@@ -2,6 +2,7 @@ class_name SwitchBarrier
 extends StaticBody2D
 
 signal moved(length: int)
+signal stopped
 
 enum Dir { DOWN, RIGHT, UP, LEFT }
 
@@ -213,6 +214,8 @@ func _set_length(value: int) -> void:
 	_len = value
 	_apply_length()
 	moved.emit(_len)
+	if not is_moving():
+		stopped.emit()
 
 
 func _apply_length() -> void:

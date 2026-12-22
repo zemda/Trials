@@ -1,6 +1,9 @@
 extends Area2D
 class_name HookPoint
 
+## it will tear under him
+signal frayed
+
 enum Aim { NONE, LOCKED, UNREACHABLE }
 
 const MODULE_WIDTH := 14
@@ -16,6 +19,8 @@ const SHIVER_RATE := 16.0
 
 ## how likely it breaks each time it is let go, 0 never does
 @export_range(0.0, 1.0) var one_time_use_chance: float = 0.0
+## s a marked one holds him before it tears under him, 0 only when he lets go
+@export var tears_after := 0.0
 @export_range(1, 100) var x_scale: int = 1
 
 @export_category("Visual Settings")
@@ -60,6 +65,7 @@ var _spot_x := 0.0
 var _flash := 0.0
 var _jolt := 0.0
 var _shiver_time := 0.0
+var _held_for := 0.0
 
 @onready var _art: Node2D = $Art
 @onready var _rail: Sprite2D = $Art/Rail
@@ -87,6 +93,7 @@ func _ready() -> void:
 	_build_art()
 	_update_shader_parameters()
 	set_process(false)
+	set_physics_process(false)
 
 
 func _add_replay_track() -> void:
@@ -227,6 +234,10 @@ func _handle_anchor_entered(anchor: Area2D) -> void:
 	if _marked_for_removal:
 		_shiver_time = 0.0
 		_set_glow("warning", 1.0)
+		_held_for = 0.0
+		set_physics_process(tears_after > 0.0)
+		if tears_after > 0.0:
+			frayed.emit()
 
 
 func _on_area_exited(area: Area2D) -> void:
@@ -236,10 +247,19 @@ func _on_area_exited(area: Area2D) -> void:
 
 func _handle_anchor_exited() -> void:
 	_current_anchor = null
+	set_physics_process(false)
 	if _marked_for_removal:
 		_break()
 	else:
 		set_process(true)
+
+
+func _physics_process(delta: float) -> void:
+	_held_for += delta
+	if _held_for >= tears_after:
+		# letting go is what breaks it
+		set_physics_process(false)
+		GameManager.get_player().hook.let_go()
 
 
 # stays in the tree, a replay draws its copy from it

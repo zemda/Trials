@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://levels/checkpoint/checkpoint_flag.gd" id="2_flag"]
 [ext_resource type="Shader" uid="uid://cgcwc0rl7bxm3" path="res://assets/shaders/checkpoint_flag.gdshader" id="3_shader"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i2kyq"]
 size = Vector2(26, 36)
@@ -97,3 +98,8 @@ key = &"checkpoint"
 [node name="GlowDress" type="Node" parent="Flag"]
 script = ExtResource("kitdress_script")
 key = &"checkpoint_glow"
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="checkpoint_activated" from="." to="Sound" method="say" binds=[&"checkpoint"] unbinds=1]

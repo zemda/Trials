@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/lantern/lantern.gd" id="1_lantern"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/lantern.svg" id="2_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/flame.svg" id="3_flame"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_halo"]
 blend_mode = 1
@@ -36,3 +38,17 @@ position = Vector2(0, -14)
 [node name="Touch" type="CollisionShape2D" parent="."]
 position = Vector2(0, -14)
 shape = SubResource("CircleShape2D_touch")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[node name="Burn" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"lantern"
+on = false
+reach = 360.0
+
+[connection signal="caught_fire" from="." to="Sound" method="say" binds=[&"lantern_lit"]]
+[connection signal="caught_fire" from="." to="Burn" method="turn" binds=[true]]
+[connection signal="went_out" from="." to="Sound" method="say" binds=[&"lantern_out"]]
+[connection signal="went_out" from="." to="Burn" method="turn" binds=[false]]

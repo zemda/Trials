@@ -102,6 +102,15 @@ func _let_light_in(layers: Array[Node]) -> void:
 	add_child(context.shapes)
 
 
+## shows the same dressing through a mirror, for a hall that hangs upside down
+func hang(picture: Transform2D) -> void:
+	context.watch.hang(picture)
+	if context.shapes != null:
+		context.shapes.hang(picture)
+	for plane: DepthPlane in find_children("*", "DepthPlane", true, false):
+		plane.hang(picture)
+
+
 # the loading screen is gone while layers still build
 func _reveal(layer: DepthLayer) -> void:
 	var alpha := layer.modulate.a

@@ -9,6 +9,8 @@ enum Kind { SKY, WALLS }
 @export var params: Dictionary[StringName, Variant] = {}
 ## silhouettes in front of a sky, back to front
 @export var layers: Array[BackgroundLayer] = []
+## in front of those, only with depth off, for what its vistas would show
+@export var flat_layers: Array[BackgroundLayer] = []
 ## alpha sets how heavy it is
 @export var rain := Color(0.0, 0.0, 0.0, 0.0)
 ## alpha sets how bright the flashes are
@@ -17,6 +19,8 @@ enum Kind { SKY, WALLS }
 @export var light_tint := Color.WHITE
 ## how the level's objects look in this map, none keeps the classic art
 @export var kit: MapKit
+## how the level sounds in this map, none leaves it silent
+@export var sound: SoundKit
 ## the depth dressing of levels in this map, none when the map has none
 @export var depth_scene: PackedScene
 ## the foreground set added to that dressing
@@ -29,8 +33,12 @@ func apply(target: ShaderMaterial) -> void:
 
 
 func has_layers() -> bool:
-	return not layers.is_empty() or rain.a > 0.0 or lightning.a > 0.0
+	var flat := not flat_layers.is_empty() and GameOptions.depth_quality() == DepthQuality.OFF
+	return flat or not layers.is_empty() or rain.a > 0.0 or lightning.a > 0.0
 
 
 func layers_at(depth_quality: int) -> Array[BackgroundLayer]:
-	return layers.filter(func(layer: BackgroundLayer) -> bool: return depth_quality == DepthQuality.FULL or not layer.full_depth_only)
+	var drawn := layers.duplicate()
+	if depth_quality == DepthQuality.OFF:
+		drawn.append_array(flat_layers)
+	return drawn.filter(func(layer: BackgroundLayer) -> bool: return depth_quality == DepthQuality.FULL or not layer.full_depth_only)

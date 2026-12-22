@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/hook.svg" id="19_hook"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="20_swing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/wall.svg" id="21_wall"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="CanvasItemMaterial" id="Add"]
 blend_mode = 1
@@ -178,6 +180,57 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hall/SteamPipe/Sound")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.4, 7.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [&"steam"],
+"method": &"say"
+}, {
+"args": [&"steam"],
+"method": &"say"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall/SteamHammer/Sound")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.6, 10.8),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [&"hammer"],
+"method": &"say"
+}, {
+"args": [&"hammer"],
+"method": &"say"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hall/SteamCatcher/Sound")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.4, 8.8),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [&"steam"],
+"method": &"say"
+}, {
+"args": [&"steam"],
+"method": &"say"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="Leaks_clips"]
@@ -465,3 +518,25 @@ libraries = {
 &"": SubResource("Leaks_clips")
 }
 autoplay = &"blow"
+
+[node name="Sound" type="Node2D" parent="Hall/SteamPipe"]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Sound" type="Node2D" parent="Hall/SteamHammer"]
+script = ExtResource("sound_cue")
+reach = 2000.0
+
+[node name="Sound" type="Node2D" parent="Hall/SteamCatcher"]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Sound" type="Node2D" parent="Yard/Ladle"]
+script = ExtResource("sound_cue")
+reach = 1300.0
+
+[node name="Hoist" type="VisibleOnScreenNotifier2D" parent="Yard/Ladle"]
+script = ExtResource("sound_loop")
+reach = 900.0
+key = &"trolley"
+full_speed = 50.0

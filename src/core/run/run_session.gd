@@ -9,8 +9,11 @@ var mode: Mode
 var route: PackedStringArray
 var record := RunRecord.new()
 var clock := RunClock.new()
+var tries := TryBook.new()
 ## ability flags the player brings into the next act
 var carried := 0
+## what an act leaves for a later one of its level
+var keepsakes := {}
 ## every level of the run draws its luck from this
 var _dice := randi()
 var _unranked_reason := ""
@@ -40,7 +43,9 @@ static func from_save(data: Dictionary) -> RunSession:
 	session.record = RunRecord.from_save(data.record)
 	session.clock.time = data.clock.time
 	session.clock.level_start = data.clock.level_start
+	session.tries = TryBook.from_save(data.tries)
 	session.carried = data.carried
+	session.keepsakes = data.keepsakes
 	session._unranked_reason = data.unranked_reason
 	session._dice = data.dice
 	return session
@@ -52,7 +57,9 @@ func to_save() -> Dictionary:
 		"route": route,
 		"record": record.to_save(),
 		"clock": {"time": clock.time, "level_start": clock.level_start},
+		"tries": tries.to_save(),
 		"carried": carried,
+		"keepsakes": keepsakes,
 		"unranked_reason": _unranked_reason,
 		"dice": _dice,
 	}
@@ -70,7 +77,9 @@ func finish_level(level: String, best: float, best_run: float) -> void:
 	record.add_level(level, clock.level_time(), best)
 	record.set_run_time(clock.time, best_run)
 	clock.start_level()
+	tries = TryBook.new()
 	carried = 0
+	keepsakes.clear()
 
 
 func restarted() -> RunSession:

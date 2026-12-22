@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxribcxoh3va8" path="res://levels/teleport_area/teleport_area.gd" id="1_0l5dm"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3vofe"]
 radius = 19.0263
@@ -36,3 +37,8 @@ targets = [NodePath("../Art/Frame")]
 script = ExtResource("kitdress_script")
 key = &"teleport_surface"
 targets = [NodePath("../Art/Surface")]
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="arrived" from="." to="Sound" method="say_at" binds=[&"teleport"]]

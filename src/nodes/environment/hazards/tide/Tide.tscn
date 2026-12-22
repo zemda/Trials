@@ -18,6 +18,8 @@
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/states/tide_delay.gd" id="s_delay"]
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/states/tide_rising.gd" id="s_rising"]
 [ext_resource type="Script" path="res://nodes/environment/hazards/tide/tide_replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tide"]
 shader = ExtResource("2")
@@ -74,3 +76,18 @@ script = ExtResource("s_rising")
 script = ExtResource("replay_track_script")
 water = NodePath("../Visual")
 everywhere = true
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[node name="Water" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"tide"
+on = false
+reach = 1100.0
+spread = Vector2(20000, 0)
+
+[connection signal="started" from="." to="Sound" method="say" binds=[&"tide_start"]]
+[connection signal="entered" from="FSM/state_rising" to="Water" method="turn" binds=[true]]
+[connection signal="exited" from="FSM/state_rising" to="Water" method="turn" binds=[false]]

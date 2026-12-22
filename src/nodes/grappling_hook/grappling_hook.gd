@@ -1,6 +1,12 @@
 class_name GrapplingHook
 extends Node2D
 
+signal thrown
+signal bit(at: Vector2, target: Node2D)
+## normal is zero when the rope was too short
+signal missed(at: Vector2, normal: Vector2)
+signal released
+
 class Hold:
 	var holder: Node2D = null
 	var offset := Vector2.ZERO
@@ -117,6 +123,7 @@ func create_hook(start_pos: Vector2, target_pos: Vector2) -> void:
 	get_tree().root.add_child(anchor)
 	_take(anchor)
 	anchor.shoot(start_pos, target_pos)
+	thrown.emit()
 	_line.shot(anchor, anchor.get_direction())
 
 
@@ -138,11 +145,14 @@ func cleanup_current_hook() -> void:
 		anchor.hit_hookable.disconnect(_on_anchor_bit)
 		anchor.failed.disconnect(cleanup_current_hook)
 		anchor.missed.disconnect(_line.missed)
+		anchor.missed.disconnect(missed.emit)
 		anchor.carried.disconnect(_on_anchor_carried)
 		anchor.queue_free()
 	else:
 		_line.anchor_lost()
 	var hold := _hold
+	if hold != null:
+		released.emit()
 	_hold = null
 	_anchor = null
 	_rope_points = PackedVector2Array()
@@ -215,6 +225,7 @@ func _take(anchor: GrappleAnchor) -> void:
 	anchor.hit_hookable.connect(_on_anchor_bit)
 	anchor.failed.connect(cleanup_current_hook)
 	anchor.missed.connect(_line.missed)
+	anchor.missed.connect(missed.emit)
 	anchor.carried.connect(_on_anchor_carried)
 
 
@@ -229,6 +240,7 @@ func _on_anchor_bit(_at: Vector2, target: Node2D) -> void:
 		_hold.holder = target
 		_hold.pulling = target.is_in_group("hook_pullable") and _player.is_on_floor()
 		target.hook_attached(self)
+	bit.emit(_hook_position, target)
 
 
 # the anchor can stop a few px inside the surface, the first surface met from the hand is where the rope ends

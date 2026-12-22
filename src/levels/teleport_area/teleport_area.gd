@@ -1,5 +1,7 @@
 extends Area2D
 
+signal arrived(at: Vector2)
+
 const ELECTRIC := preload("res://assets/shaders/electric_ring.gdshader")
 const BALL := preload("res://assets/shaders/center_ball.gdshader")
 
@@ -83,6 +85,7 @@ func _teleport(player: Player) -> void:
 	tween.tween_callback(func() -> void:
 		player.teleport(target)
 		GameManager.enable_player_input()
+		arrived.emit(target)
 	)
 	tween.tween_property(flash, "scale", Vector2.ZERO, fade_time * 0.4)
 	tween.tween_callback(func() -> void:

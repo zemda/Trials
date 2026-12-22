@@ -31,9 +31,21 @@ func _open_menu() -> Node:
 func _walk_into_exit() -> void:
 	await physics_frames(10)
 	player().velocity = Vector2.ZERO
-	player().global_position = get_tree().current_scene.get_node("LevelDoneArea").global_position
+	_leave_scene()
 	if not await scene_loaded_within():
 		return
+
+
+# an act is left through the threshold that leads on, a jaw is closed by its signal
+func _leave_scene() -> void:
+	for node: Node in get_tree().get_nodes_in_group("level_exit"):
+		if node is Jaw:
+			(node as Jaw).area_level_completed.emit()
+			return
+		if node is Threshold and (node as Threshold).way_out == Vector2.ZERO:
+			player().global_position = (node as Threshold).global_position
+			return
+	player().global_position = get_tree().current_scene.get_node("LevelDoneArea").global_position
 
 
 func _unranked_tag() -> Label:

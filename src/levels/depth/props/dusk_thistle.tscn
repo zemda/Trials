@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="1_s"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="2_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/thistle.svg" id="3_t"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="ShaderMaterial" id="Bend"]
 shader = ExtResource("2_b")
@@ -13,3 +14,8 @@ script = ExtResource("1_s")
 variants = Array[Texture2D]([ExtResource("3_t")])
 sway = 0.12
 bend = 0.45
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="brushed" from="." to="Sound" method="say_by" binds=[&"grass"]]

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/planes/depth_piece.gd" id="depth"]
+[ext_resource type="Script" path="res://nodes/environment/world/planes/plane_art.gd" id="plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="art"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/plank.svg" id="body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/plank_edge.svg" id="edge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/plank_shadow.svg" id="shadow"]
+
+[node name="Hull" type="StaticBody2D"]
+collision_mask = 0
+z_index = -1
+script = ExtResource("depth")
+size = Vector2i(5, 1)
+passable = true
+travel = Vector2(0, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+one_way_collision = true
+script = ExtResource("shape")
+
+[node name="Shadow" type="NinePatchRect" parent="."]
+texture = ExtResource("shadow")
+patch_margin_left = 16
+patch_margin_top = 5
+patch_margin_right = 16
+patch_margin_bottom = 5
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Art" type="Node2D" parent="." node_paths=PackedStringArray("edge", "shadow")]
+script = ExtResource("plane")
+edge = NodePath("Edge")
+shadow = NodePath("../Shadow")
+
+[node name="Body" type="NinePatchRect" parent="Art"]
+texture = ExtResource("body")
+patch_margin_left = 16
+patch_margin_top = 5
+patch_margin_right = 16
+patch_margin_bottom = 5
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Edge" type="NinePatchRect" parent="Art"]
+texture = ExtResource("edge")
+patch_margin_left = 16
+patch_margin_top = 5
+patch_margin_right = 16
+patch_margin_bottom = 5
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")

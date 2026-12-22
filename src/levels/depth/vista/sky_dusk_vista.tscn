@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/flag.svg" id="16_flag"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/pennant.svg" id="17_pennant"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/weight.svg" id="18_weight"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_call.gd" id="sound_call"]
 
 [node name="SkyDuskVista" type="Node2D"]
 z_index = -5
@@ -223,3 +225,15 @@ initial_velocity_min = 8.0
 initial_velocity_max = 22.0
 color = Color(1.9, 1.6, 1.4, 1)
 script = ExtResource("4_motes")
+
+[node name="Sound" type="Node2D" parent="Sky/Strider"]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Groan" type="Node2D" parent="City/Tile/Sails"]
+script = ExtResource("sound_call")
+reach = 2200.0
+key = &"mill"
+wait = Vector2(6, 13)
+
+[connection signal="stepped" from="Sky/Strider" to="Sky/Strider/Sound" method="say_at" binds=[&"giant"]]

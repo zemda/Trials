@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/near.svg" id="15_near"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="16_landing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/life/rings.svg" id="17_rings"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_call.gd" id="sound_call"]
 
 [sub_resource type="CanvasItemMaterial" id="Spreading"]
 particles_animation = true
@@ -300,3 +302,26 @@ links = 5
 color = Color(0.3, 0.3, 0.3, 1)
 sway = 0.06
 push_radius = 16.0
+
+[node name="Sound" type="Node2D" parent="Houses/Tile/Boat"]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Sound" type="Node2D" parent="Houses/Tile/Boat2"]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Call" type="Node2D" parent="Houses/Tile/Heron"]
+script = ExtResource("sound_call")
+reach = 1400.0
+key = &"heron"
+wait = Vector2(20, 45)
+
+[node name="Call" type="Node2D" parent="Houses/Tile/Heron2"]
+script = ExtResource("sound_call")
+reach = 1400.0
+key = &"heron"
+wait = Vector2(20, 45)
+
+[connection signal="turned" from="Houses/Tile/Boat" to="Houses/Tile/Boat/Sound" method="say" binds=[&"creak", 0.5]]
+[connection signal="turned" from="Houses/Tile/Boat2" to="Houses/Tile/Boat2/Sound" method="say" binds=[&"creak", 0.5]]

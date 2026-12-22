@@ -1,5 +1,6 @@
 shader_type canvas_item;
 
+#include "res://assets/shaders/upright.gdshaderinc"
 
 uniform float time_scale : hint_range(0.1, 5.0) = 0.3;
 uniform float scale_factor : hint_range(0.01, 1000.0) = 600.0;
@@ -37,7 +38,7 @@ uniform vec4 horizon_glow : source_color = vec4(0.0);
 varying flat vec2 view_center;
 
 void vertex() {
-	view_center = (inverse(SCREEN_MATRIX * CANVAS_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xy;
+	view_center = upright((inverse(SCREEN_MATRIX * CANVAS_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xy);
 }
 
 float hash(vec2 p) {

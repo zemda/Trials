@@ -6,6 +6,8 @@ signal transition_to(state_index: int)
 signal transition_to_default
 signal transition_to_last
 signal state_exiting_tree(state: FSMState)
+signal entered
+signal exited
 
 var state_name: StringName
 var state_index: int
@@ -22,6 +24,7 @@ func enter() -> void:
 	_enter()
 	is_entering = false
 	state_active = true
+	entered.emit()
 
 
 func _enter() -> void:
@@ -33,6 +36,7 @@ func exit() -> void:
 	_exit()
 	is_exiting = false
 	state_active = false
+	exited.emit()
 
 
 func _exit() -> void:

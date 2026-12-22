@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_orbit.gd" id="6_orbit"]
 [ext_resource type="Script" path="res://nodes/enemy/moth_swarm/moth_swarm_states/moth_return.gd" id="7_return"]
 [ext_resource type="Script" path="res://core/replay/pose/creature_replay_track.gd" id="8_replay"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_core"]
 radius = 20.0
@@ -48,3 +49,8 @@ moments = ExtResource("2_moments")
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("8_replay")
 view = NodePath("../View")
+
+[node name="Wings" type="VisibleOnScreenNotifier2D" parent="Core"]
+script = ExtResource("sound_loop")
+key = &"moths"
+reach = 1100.0

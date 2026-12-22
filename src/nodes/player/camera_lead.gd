@@ -8,6 +8,8 @@ const MAX_SHARE := 0.3
 const WALKING := 20.0
 
 var offset := Vector2.ZERO
+## of the ground that carries him, whoever moves it says so every tick
+var ride := Vector2.ZERO
 
 var _player: Player
 var _hook: GrapplingHook
@@ -28,8 +30,10 @@ func stop() -> void:
 	_target = Vector2.ZERO
 
 
-func update(delta: float, view: Vector2) -> void:
-	var carry := _hook.carry_velocity()
+## the offset is in the picture, where a hall that hangs upside down has its down on top
+func update(delta: float, view: Vector2, picture := Transform2D.IDENTITY) -> void:
+	var carry := picture.basis_xform(_hook.carry_velocity() + ride)
+	ride = Vector2.ZERO
 	if carry != Vector2.ZERO:
 		var reach := view * MAX_SHARE
 		_target = (carry * SECONDS_AHEAD).clamp(-reach, reach)

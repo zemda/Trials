@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/front/strings.svg" id="art"]
+
+[node name="HeartStrings" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-39, 0, 102, 222)
+parts = Array[Rect2]([Rect2(-39, 0, 27, 222), Rect2(-12, 0, 32, 222), Rect2(20, 0, 32, 207), Rect2(52, 11, 11, 97)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-76, -32)

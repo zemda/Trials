@@ -21,6 +21,9 @@ var _is_new_level := false
 func _ready() -> void:
 	MenuKeys.register()
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# a level listed after one that was finished opens too
+	for level in _results.best.level_times():
+		progress.mark_finished(level)
 	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
 	add_child(_players)
 	add_child(saves)

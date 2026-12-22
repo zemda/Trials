@@ -76,6 +76,13 @@ func build(context: DepthContext, casters: Array[VistaPlane]) -> void:
 	move_child(_sheet, 0)
 
 
+## moves what stands on the sheet, what is painted by its structure stays
+func shift(by: Vector2) -> void:
+	for child in get_children():
+		if child is Node2D or child is Control:
+			child.position += by
+
+
 func depth() -> float:
 	return 1.0 / near_scale - 1.0
 
@@ -117,6 +124,11 @@ func view_center() -> Vector2:
 ## the point of the sheet that is seen behind a point of the play plane
 func behind(world: Vector2) -> Vector2:
 	return world - _center * (1.0 - near_scale)
+
+
+## the point of the play plane that is seen in front of a point of the sheet
+func in_front(point: Vector2) -> Vector2:
+	return point + _center * (1.0 - near_scale)
 
 
 ## where a thing sees a point of the play plane, be the thing on a sheet or in front of the level

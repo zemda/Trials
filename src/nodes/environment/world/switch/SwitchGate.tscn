@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/switch/switch_barrier.gd" id="1"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 [ext_resource type="Script" path="res://nodes/environment/world/switch/barrier_replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [node name="SwitchGate" type="StaticBody2D"]
 script = ExtResource("1")
@@ -17,3 +19,14 @@ key = &"gate_housing"
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[node name="Rattle" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"gate"
+on = false
+
+[connection signal="moved" from="." to="Rattle" method="stir" unbinds=1]
+[connection signal="stopped" from="." to="Sound" method="say" binds=[&"gate_stop"]]

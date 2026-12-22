@@ -8,6 +8,10 @@ const PLACES: Array[StringName] = [&"place_0", &"place_1", &"place_2", &"place_3
 
 ## world rectangle it shows in, its edges belong under solid ground
 @export var region := EVERYWHERE
+## px along its edges that something in the level hides, it sleeps until more of it is seen
+@export var hidden_edge := 0.0
+## where its sheets were laid out from, moves them with the place they were made for
+@export var home := Vector2.ZERO
 ## nothing shows through its farthest sheet, the background rests while it fills the view
 @export var closed := false
 ## how much of the light is taken away right behind everything the player has to see
@@ -33,6 +37,7 @@ func build(context: DepthContext) -> void:
 			planes.push_front(child)
 	for i in planes.size():
 		var casters := planes.slice(i if planes[i].distant else maxi(i - 2, 0), i)
+		planes[i].shift(home * planes[i].near_scale)
 		planes[i].build(context, casters)
 		shader_material.set_shader_parameter(PLANES[i], planes[i].get_texture())
 		_draw_after_the_others(planes[i])
@@ -49,8 +54,8 @@ func build(context: DepthContext) -> void:
 
 func _follow_view() -> void:
 	super()
-	var view := view_rect(get_viewport())
-	_wake(not planes.is_empty() and is_visible_in_tree() and region.intersects(view))
+	var view := _picture * view_rect(get_viewport())
+	_wake(not planes.is_empty() and is_visible_in_tree() and region.grow(-hidden_edge).intersects(view))
 	_cover(view.intersection(region).get_area() / view.get_area() if _awake and modulate.a >= 1.0 else 0.0)
 	if not _awake:
 		return

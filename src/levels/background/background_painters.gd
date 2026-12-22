@@ -14,6 +14,7 @@ var _walls: Array[WallPainter] = []
 var _zones: Array[Rect2] = []
 var _tint: CanvasModulate
 var _tints := PackedColorArray([Color.WHITE, Color.WHITE])
+var _picture := Transform2D.IDENTITY
 
 
 func _init(host: ColorRect) -> void:
@@ -78,8 +79,19 @@ func use_tint(outside: Color, inside: Color, zones: Array[Rect2]) -> void:
 		_host.add_child(apart, false, Node.INTERNAL_MODE_BACK)
 
 
+func hang(picture: Transform2D) -> void:
+	_picture = picture
+	var painted: Array[Material] = [sky_material]
+	if _layers != null:
+		painted.append(_layers.material)
+	for walls in _walls:
+		painted.append(walls.material)
+	for one: ShaderMaterial in painted:
+		one.set_shader_parameter(&"mirror_sum", picture.origin.y)
+
+
 func show(view_center: Vector2, seconds: float) -> void:
-	var rect := _host.get_global_rect()
+	var rect := _picture * _host.get_global_rect()
 	sky_material.set_shader_parameter(&"sky_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
 	sky_material.set_shader_parameter(&"sky_time", seconds)
 	if _layers != null:
@@ -89,7 +101,7 @@ func show(view_center: Vector2, seconds: float) -> void:
 	if not _walls.is_empty():
 		_fit_walls(rect)
 	if _tint != null:
-		_tint.color = _tints[0].lerp(_tints[1], smoothstep(-TINT_BLEND, TINT_BLEND, ZoneArea.depth_in(_zones, view_center)))
+		_tint.color = _tints[0].lerp(_tints[1], smoothstep(-TINT_BLEND, TINT_BLEND, ZoneArea.depth_in(_zones, _picture * view_center)))
 
 
 func _use_layers(theme: BackgroundTheme, sky_parallax: float) -> void:
@@ -109,7 +121,7 @@ func _use_layers(theme: BackgroundTheme, sky_parallax: float) -> void:
 # whatever walls hide the whole view get drawn by the host alone, so the view is filled once
 func _fit_walls(rect: Rect2) -> void:
 	var viewport := _host.get_viewport()
-	var view := viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	var view := _picture * (viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect())
 	var top := -1
 	if rect.encloses(view.grow(VIEW_MARGIN)):
 		for i in _walls.size():

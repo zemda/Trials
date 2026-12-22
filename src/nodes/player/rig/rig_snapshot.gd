@@ -3,12 +3,14 @@ extends RigGroup
 
 
 var pose := RigPose.new()
+## draws it onto a canvas
+var painter := RigPainter.paint
 var _canvas: _DrawCanvas
 
 
 func _init() -> void:
 	_canvas = _DrawCanvas.new()
-	_canvas.pose = pose
+	_canvas.snapshot = self
 	add_child(_canvas)
 
 
@@ -18,12 +20,11 @@ func set_pose(from: RefCounted) -> void:
 
 
 class _DrawCanvas extends Node2D:
-	var pose: RigPose
+	var snapshot: RigSnapshot
 
 	func _init() -> void:
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	func _draw() -> void:
-		if pose != null:
-			RigPainter.paint(self, pose)
+		snapshot.painter.call(self, snapshot.pose)

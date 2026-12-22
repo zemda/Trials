@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://246xwods8bnq" path="res://assets/sprites/world/plank/plank.png" id="1_ul5wt"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yxfdg"]
 size = Vector2(48.0333, 2.9916)
@@ -27,3 +28,8 @@ targets = [NodePath("../Sprite2D")]
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="rocked" from="." to="Sound" method="say_by" binds=[&"creak"]]

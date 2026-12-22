@@ -1,6 +1,9 @@
 class_name Lantern
 extends Area2D
 
+signal caught_fire
+signal went_out
+
 const KIT_KEY: StringName = &"lantern"
 const BODY: Texture2D = preload("res://assets/sprites/world/lantern/lantern.svg")
 const FLAME_MAX := Vector2(0.85, 0.8)
@@ -61,6 +64,7 @@ func _physics_process(_delta: float) -> void:
 	_left -= 1
 	if _left <= 0:
 		extinguish()
+		went_out.emit()
 		return
 	_paint()
 
@@ -71,10 +75,13 @@ func _process(delta: float) -> void:
 
 
 func light() -> void:
+	var was_lit := is_lit()
 	_left = _total
 	set_physics_process(true)
 	set_process(true)
 	_paint()
+	if not was_lit:
+		caught_fire.emit()
 
 
 func extinguish() -> void:

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="map"]
+[ext_resource type="Script" path="res://levels/room/room_tiles.gd" id="script"]
+
+[node name="Tiles" instance=ExtResource("map")]
+script = ExtResource("script")

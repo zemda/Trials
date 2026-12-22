@@ -53,3 +53,17 @@ func point_at(distance: float) -> Vector2:
 			var weight := 0.0 if span <= 0.0 else clampf((distance - before) / span, 0.0, 1.0)
 			return corners[i].lerp(corners[(i + 1) % corners.size()], weight)
 	return corners[0] if not corners.is_empty() else Vector2.ZERO
+
+
+## how far along the route its nearest point is
+func nearest(point: Vector2) -> float:
+	var best := INF
+	var found := 0.0
+	for i in _lengths.size():
+		var from := corners[i]
+		var on_leg := Geometry2D.get_closest_point_to_segment(point, from, corners[(i + 1) % corners.size()])
+		var off := on_leg.distance_squared_to(point)
+		if off < best:
+			best = off
+			found = (_lengths[i - 1] if i > 0 else 0.0) + from.distance_to(on_leg)
+	return found

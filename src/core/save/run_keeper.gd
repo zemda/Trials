@@ -113,6 +113,13 @@ func keep_ghost(level: String, time: float) -> void:
 		SavedGhost.offer(level, time, _run.recording)
 
 
+## null when there is nothing to show
+func cut_tries() -> BackgroundJob:
+	if _run == null or _run.session.tries.dearest == null:
+		return null
+	return _run.recording.cut_tries(_run.session.tries.dearest)
+
+
 ## the scene is done, the run stands before the next one
 func advance(next_scene: String) -> void:
 	if _run == null:

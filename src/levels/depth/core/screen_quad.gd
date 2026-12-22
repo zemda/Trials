@@ -17,7 +17,12 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(light_source):
-		shader_material.set_shader_parameter("light_pos", light_source.global_position + Vector2.UP * CHEST_HEIGHT)
+		shader_material.set_shader_parameter("light_pos", _picture * (light_source.global_position + Vector2.UP * CHEST_HEIGHT))
+
+
+func hang(picture: Transform2D) -> void:
+	super(picture)
+	shader_material.set_shader_parameter("mirror_sum", picture.origin.y)
 
 
 func _draw() -> void:

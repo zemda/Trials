@@ -2,9 +2,14 @@ class_name Stalks
 extends Sprite2D
 ## Grass or reeds that stand on the ground: the wind leans them, whoever runs through bends them.
 
+signal brushed(force: float)
+
 const STIFFNESS := 120.0
 const DAMPING := 6.0
 const RUN := 160.0
+const RUSTLE_TICKS := 14
+
+static var _rustled := 0
 
 ## one is picked by the place
 @export var variants: Array[Texture2D] = []
@@ -49,4 +54,12 @@ func _brushed(delta: float) -> float:
 	var away := global_position - _player.global_position
 	if absf(away.y) > reach or absf(away.x) > reach:
 		return 0.0
+	_rustle(minf(absf(run) / RUN, 1.0))
 	return (1.0 - absf(away.x) / reach) * (clampf(run / RUN, -1.0, 1.0) + 0.4 * signf(away.x))
+
+
+func _rustle(force: float) -> void:
+	var tick := Engine.get_physics_frames()
+	if force > 0.2 and tick - _rustled >= RUSTLE_TICKS:
+		_rustled = tick
+		brushed.emit(force)

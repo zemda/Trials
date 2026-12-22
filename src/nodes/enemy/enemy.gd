@@ -36,6 +36,7 @@ var _gravity_enabled: bool = true
 @onready var fsm: FSM = $FSM
 @onready var sprite: AnimatedSprite2D = get_node_or_null("Sprite2D")
 @onready var vision: PlayerVision = get_node_or_null("Vision")
+@onready var feet: SoundLoop = get_node_or_null("Feet")
 
 
 func _ready() -> void:
@@ -53,6 +54,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if weapon != null:
 		weapon.update(delta)
+	if feet != null:
+		feet.turn(is_on_floor())
 	if velocity.x != 0.0 and sprite != null:
 		sprite.flip_h = velocity.x < 0.0
 	if debug_draw and DebugTools.enabled():

@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://nodes/enemy/lurker/lurker_view.gd" id="view_script"]
 [ext_resource type="Resource" path="res://assets/sprites/enemy/lurker/lurker_sheet.tres" id="sheet"]
 [ext_resource type="Resource" path="res://nodes/enemy/lurker/lurker_moments.tres" id="moments"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oc2r3"]
 radius = 6.28117
@@ -69,3 +70,9 @@ position = Vector2(0, -1)
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
 view = NodePath("../View")
+
+[node name="Feet" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"patter"
+reach = 1100.0
+full_speed = 140.0

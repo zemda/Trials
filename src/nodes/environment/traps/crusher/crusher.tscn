@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/crusher_replay_track.gd" id="replay_track_script"]
 [ext_resource type="Script" path="res://nodes/environment/traps/crusher/spike_press.gd" id="11_press"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="Gradient" id="Gradient_splinter"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -98,3 +100,23 @@ initial_velocity_max = 150.0
 scale_amount_min = 1.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_splinter")
+
+[node name="Latch" type="Node2D" parent="Body"]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[node name="Blow" type="Node2D" parent="Body"]
+script = ExtResource("sound_cue")
+reach = 1100.0
+echo = 0.6
+
+[node name="Rise" type="VisibleOnScreenNotifier2D" parent="Body"]
+script = ExtResource("sound_loop")
+key = &"crusher_rise"
+on = false
+reach = 1100.0
+
+[connection signal="entered" from="FSM/state_warn" to="Body/Latch" method="say" binds=[&"crusher_warn"]]
+[connection signal="entered" from="FSM/state_rest" to="Body/Blow" method="say" binds=[&"crusher_hit"]]
+[connection signal="entered" from="FSM/state_return" to="Body/Rise" method="turn" binds=[true]]
+[connection signal="exited" from="FSM/state_return" to="Body/Rise" method="turn" binds=[false]]

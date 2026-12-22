@@ -4,6 +4,13 @@ extends Node
 
 signal sampled
 signal charge_changed(charged: bool)
+## he goes back in this tick and still stands where he leaves
+signal leaving
+
+## a floor in this group does not give the charge back
+const NO_GROUND := &"no_ground"
+## get_depth() for half a px, it only tells what is left after he was pushed out
+const TOUCHING := 0.01
 
 ## how far back recall goes
 @export var seconds := 1.0
@@ -43,7 +50,7 @@ func _physics_process(delta: float) -> void:
 		clear()
 		return
 	_buffer_left = buffer if Input.is_action_just_pressed(AbilityInputs.RECALL) else maxf(_buffer_left - delta, 0.0)
-	if not charged and _tick > _spent_until and _player.is_on_floor():
+	if not charged and _tick > _spent_until and _stands_on_ground():
 		charged = true
 	sampler.record(tape, _tick)
 	_velocities[_tick % tape.size] = _player.velocity
@@ -73,7 +80,8 @@ func past_velocity() -> Vector2:
 
 ## true when the spot is inside a solid, a closed gate for one
 func past_is_blocked() -> bool:
-	return _player.test_move(Transform2D(0.0, past_position()), Vector2.ZERO, null, 0.0, true)
+	var hit := KinematicCollision2D.new()
+	return _player.test_move(Transform2D(0.0, past_position()), Vector2.ZERO, hit, 0.0, true) and hit.get_depth() > TOUCHING
 
 
 ## the press is used up but the charge is not
@@ -88,10 +96,20 @@ func past_flip() -> bool:
 
 ## the charge is back once the player stands on the ground after the blink
 func spend(blink_ticks: int) -> void:
+	leaving.emit()
 	charged = false
 	_buffer_left = 0.0
 	_spent_until = _tick + blink_ticks
 	clear()
+
+
+func _stands_on_ground() -> bool:
+	if not _player.is_on_floor():
+		return false
+	for i in _player.get_slide_collision_count():
+		if (_player.get_slide_collision(i).get_collider() as Node).is_in_group(NO_GROUND):
+			return false
+	return true
 
 
 func clear() -> void:

@@ -19,6 +19,8 @@
 [ext_resource type="Script" path="res://nodes/player/states/state_slam.gd" id="24_slam"]
 [ext_resource type="Script" path="res://nodes/player/states/state_slam_land.gd" id="25_land"]
 [ext_resource type="Script" path="res://nodes/player/states/state_recall.gd" id="26_recall"]
+[ext_resource type="Script" path="res://nodes/player/states/state_carried.gd" id="27_carried"]
+[ext_resource type="Script" path="res://nodes/player/states/state_hauled.gd" id="27_hauled"]
 [ext_resource type="Script" path="res://nodes/player/recall/recall_trail.gd" id="27_trail"]
 [ext_resource type="Script" path="res://nodes/player/recall/recall_ghost.gd" id="28_ghost"]
 [ext_resource type="Script" path="res://nodes/player/ward/ward.gd" id="32_ward"]
@@ -32,6 +34,8 @@
 [ext_resource type="PackedScene" path="res://nodes/player/rig/player_rig.tscn" id="31_rig"]
 [ext_resource type="AudioStream" uid="uid://c816wcjs7ipo2" path="res://assets/effects_sounds/player/jump_brackeysgamesitch.wav" id="13_j4qgx"]
 [ext_resource type="Script" path="res://nodes/player/player_effects.gd" uid="uid://dvpwuwegtpgh" id="99_fx"]
+[ext_resource type="Script" path="res://nodes/player/player_sounds.gd" id="36_sounds"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="37_loop"]
 [ext_resource type="AudioStream" uid="uid://cd2b00yud1quq" path="res://assets/effects_sounds/player/hurt_brackeysgamesitch.wav" id="14_2xyxk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g3yig"]
@@ -233,6 +237,12 @@ script = ExtResource("25_land")
 [node name="state_recall" type="Node" parent="FSM"]
 script = ExtResource("26_recall")
 
+[node name="state_carried" type="Node" parent="FSM"]
+script = ExtResource("27_carried")
+
+[node name="state_hauled" type="Node" parent="FSM"]
+script = ExtResource("27_hauled")
+
 [node name="GrapplingHook" parent="." instance=ExtResource("10_wpntg")]
 position = Vector2(0, -13)
 
@@ -244,7 +254,25 @@ target_position = Vector2(0, 5)
 collision_mask = 112
 script = ExtResource("30_props")
 
-[node name="Sounds" type="Node2D" parent="."]
+[node name="Sounds" type="Node2D" parent="." node_paths=PackedStringArray("rig", "hook")]
+script = ExtResource("36_sounds")
+rig = NodePath("../Rig")
+hook = NodePath("../GrapplingHook")
+
+[node name="Slide" type="VisibleOnScreenNotifier2D" parent="Sounds"]
+script = ExtResource("37_loop")
+key = &"slide"
+on = false
+
+[node name="Glide" type="VisibleOnScreenNotifier2D" parent="Sounds"]
+script = ExtResource("37_loop")
+key = &"glide"
+on = false
+
+[node name="Air" type="VisibleOnScreenNotifier2D" parent="Sounds"]
+script = ExtResource("37_loop")
+key = &"rush"
+on = false
 
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="Sounds"]
 stream = ExtResource("13_j4qgx")
@@ -294,3 +322,10 @@ player_sprite = NodePath("../AnimatedSprite2D")
 [node name="AbilityHud" parent="." instance=ExtResource("29_hud")]
 
 [connection signal="area_entered" from="HazardDetector" to="." method="_on_hazard_detector_area_entered"]
+[connection signal="area_entered" from="HazardDetector" to="Sounds" method="_on_hazard_met"]
+[connection signal="entered" from="FSM/state_dash" to="Sounds" method="say" binds=[&"dash"]]
+[connection signal="entered" from="FSM/state_glide" to="Sounds" method="start_glide"]
+[connection signal="exited" from="FSM/state_glide" to="Sounds" method="stop_glide"]
+[connection signal="entered" from="FSM/state_slam_windup" to="Sounds" method="say" binds=[&"slam_up"]]
+[connection signal="entered" from="FSM/state_slam_land" to="Sounds" method="land_slam"]
+[connection signal="entered" from="FSM/state_recall" to="Sounds" method="say" binds=[&"recall"]]

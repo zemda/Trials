@@ -42,10 +42,9 @@ func aim_from(from: Vector2, target: Vector2) -> void:
 	var hit := predict(from, target)
 	if not hit.is_empty() and hit.collider.is_in_group("Hookable"):
 		_aim_at(hit.collider as HookPoint, HookPoint.Aim.LOCKED, hit.position)
-		_light(hit.collider if not hit.collider is HookPoint and hit.collider.has_method("set_aim") else null)
 	else:
 		_aim_at(_aimed_point(from, target), HookPoint.Aim.UNREACHABLE)
-		_light(null)
+	_light(hit.collider if _shows_aim(hit) else null, hit.get("position", Vector2.ZERO))
 
 
 # same ray the anchor's flight casts
@@ -86,10 +85,14 @@ func _aim_at(point: HookPoint, state: HookPoint.Aim, spot := Vector2.ZERO) -> vo
 		point.set_aim(state, spot)
 
 
-# lights a hookable that is not a hook point, a crate
-func _light(node: Node2D) -> void:
+# a crate it holds on to, a bell it only strikes
+func _shows_aim(hit: Dictionary) -> bool:
+	return not hit.is_empty() and not hit.collider is HookPoint and hit.collider.has_method("set_aim")
+
+
+func _light(node: Node2D, spot := Vector2.ZERO) -> void:
 	if is_instance_valid(_other) and _other != node:
 		_other.set_aim(HookPoint.Aim.NONE)
 	_other = node
 	if node != null:
-		node.set_aim(HookPoint.Aim.LOCKED)
+		node.set_aim(HookPoint.Aim.LOCKED, spot)

@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_slam_land.gd" id="16_slam_land"]
 [ext_resource type="Script" path="res://nodes/player/rig/rig_view.gd" id="10_view"]
 [ext_resource type="Script" path="res://nodes/player/rig/modes/state_fly.gd" id="18_fly"]
+[ext_resource type="Script" path="res://nodes/player/rig/modes/state_hauled.gd" id="20_hauled"]
 [ext_resource type="Script" path="res://nodes/player/rig/spine/habit_settings.gd" id="20_habits"]
 [ext_resource type="Script" path="res://nodes/player/rig/gestures/throw_gesture.gd" id="21_throw"]
 [ext_resource type="Script" path="res://nodes/player/rig/gestures/hold_line_gesture.gd" id="22_hold_line"]
@@ -81,6 +82,9 @@ script = ExtResource("16_slam_land")
 
 [node name="state_fly" type="Node" parent="Modes"]
 script = ExtResource("18_fly")
+
+[node name="state_hauled" type="Node" parent="Modes"]
+script = ExtResource("20_hauled")
 
 [node name="Gestures" type="Node" parent="."]
 

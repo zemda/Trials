@@ -36,4 +36,4 @@ func build(context: DepthContext) -> void:
 func _follow_view() -> void:
 	super()
 	if _light != null and _light.daylight != null:
-		shader_material.set_shader_parameter("daylight", _light.daylight_at(view_rect(get_viewport()).get_center().y))
+		shader_material.set_shader_parameter("daylight", _light.daylight_at((_picture * view_center(get_viewport())).y))

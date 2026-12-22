@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cplv2dequt4sm" path="res://nodes/environment/world/moving_platform/moving_platform.gd" id="1_suuvb"]
 [ext_resource type="PackedScene" uid="uid://fsxe3pnrpvr5" path="res://levels/level_tile_map.tscn" id="2_7yu8l"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="Animation" id="Animation_eyibi"]
 length = 0.001
@@ -64,3 +65,8 @@ use_kinematic_bodies = true
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
 part = NodePath("../base")
+
+[node name="Rumble" type="VisibleOnScreenNotifier2D" parent="PathFollow2D"]
+script = ExtResource("sound_loop")
+key = &"platform"
+full_speed = 60.0

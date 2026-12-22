@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/reeds_a.svg" id="3_reeds_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/reeds_b.svg" id="4_reeds_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/reeds_c.svg" id="5_reeds_c"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="ShaderMaterial" id="Bend"]
 shader = ExtResource("2_stalks")
@@ -15,3 +16,8 @@ script = ExtResource("1_stalks")
 variants = Array[Texture2D]([ExtResource("3_reeds_a"), ExtResource("4_reeds_b"), ExtResource("5_reeds_c")])
 reach = 34.0
 bend = 0.6
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="brushed" from="." to="Sound" method="say_by" binds=[&"reeds"]]

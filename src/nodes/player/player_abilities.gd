@@ -11,7 +11,12 @@ const SLAM: StringName = &"slam"
 const RECALL: StringName = &"recall"
 const WARD: StringName = &"ward"
 
+## what he wears is too heavy to jump with
+var is_laden := false
+
 var _flags: int = 0
+# what he wears lends them, no save keeps them
+var _lent: int = 0
 var _suppressed: int = 0
 var _dash_charged: bool = true
 var _dash_buffer_left: float = 0.0
@@ -30,7 +35,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _flags == 0:
+	_jump_locked = _jump_locked and Input.is_action_pressed("move_up")
+	if not has_any():
 		return
 	var data := _player.movement_data
 	if has(DASH):
@@ -42,7 +48,6 @@ func _physics_process(delta: float) -> void:
 		_slam_buffer_left = _buffered(_slam_buffer_left, AbilityInputs.SLAM, data.slam_buffer, delta)
 	if has(GLIDE):
 		_jump_pressed_ago = 0.0 if Input.is_action_just_pressed("move_up") else _jump_pressed_ago + delta
-		_jump_locked = _jump_locked and Input.is_action_pressed("move_up")
 
 
 func granted_flags() -> int:
@@ -64,8 +69,13 @@ func grant(flag: int) -> bool:
 	return true
 
 
+func lend(flags: int, on: bool) -> void:
+	_lent = _lent | flags if on else _lent & ~flags
+	changed.emit()
+
+
 func has(id: StringName) -> bool:
-	return _suppressed == 0 and (_flags & AbilityCatalog.flag(id)) != 0
+	return _suppressed == 0 and ((_flags | _lent) & AbilityCatalog.flag(id)) != 0
 
 
 ## zones that switch every ability off count in and out, the hook, ropes and jumps are not abilities
@@ -83,7 +93,7 @@ func is_charged(id: StringName) -> bool:
 
 
 func has_any() -> bool:
-	return _flags != 0
+	return (_flags | _lent) != 0
 
 
 func is_dash_charged() -> bool:
@@ -147,7 +157,7 @@ func land_from_glide() -> bool:
 
 
 func is_jump_locked() -> bool:
-	return _jump_locked
+	return _jump_locked or is_laden
 
 
 func _buffered(left: float, action: StringName, window: float, delta: float) -> float:

@@ -8,8 +8,16 @@ const MAX_STEP := 32.0
 @export_range(1, 100.0) var max_smoothing_speed: float = 15.0
 @export_range(1, 100.0) var velocity_threshold: float = 300.0
 
+## the halls of a level that can turn over, there the camera follows by hand
+var halls: HallMirror = null:
+	set(value):
+		halls = value
+		_follow = null if value == null else CameraFollow.new(self, _player, value)
+		_leave_to_engine(value == null)
+
 var _player: Player
 var _lead: CameraLead
+var _follow: CameraFollow
 # middle of the view without the lead
 var _center := Vector2.ZERO
 
@@ -27,10 +35,8 @@ var _shake_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	_player = get_parent() as Player
 	_lead = CameraLead.new(_player, _player.get_node("GrapplingHook"))
-	position_smoothing_enabled = true
 	position_smoothing_speed = base_smoothing_speed
-	drag_horizontal_enabled = true
-	drag_vertical_enabled = true
+	_leave_to_engine(true)
 	get_tree().physics_frame.connect(_on_tick_start)
 	GameManager.level_loaded.connect(_lead.reset)
 
@@ -44,15 +50,35 @@ func _on_tick_start() -> void:
 
 ## straight to the player, no glide from where it was
 func cut() -> void:
-	var smoothing := position_smoothing_enabled
-	position_smoothing_enabled = false
-	reset_physics_interpolation()
-	reset_smoothing()
-	force_update_scroll()
+	if _follow != null:
+		_follow.cut()
+	else:
+		var smoothing := position_smoothing_enabled
+		position_smoothing_enabled = false
+		reset_physics_interpolation()
+		reset_smoothing()
+		force_update_scroll()
+		position_smoothing_enabled = smoothing
 	_new_center = get_screen_center_position()
 	_last_center = _new_center
 	_older_center = _new_center
-	position_smoothing_enabled = smoothing
+
+
+## stays on that point, it pans there and back
+func rest_on(point: Vector2) -> void:
+	_rest(true, point)
+
+
+func follow() -> void:
+	_rest(false, Vector2.ZERO)
+
+
+func _rest(on: bool, place: Vector2) -> void:
+	# the switch steps the view at once, so the place has to stand before it
+	position = place
+	top_level = on
+	drag_horizontal_enabled = not on
+	drag_vertical_enabled = not on
 
 
 func shake(strength: float, duration: float) -> void:
@@ -68,6 +94,11 @@ func shake(strength: float, duration: float) -> void:
 	_shake_rng.seed = hash([strength, duration])
 
 
+## the view goes ahead of the ground he rides on, to be called every tick
+func ride(velocity: Vector2) -> void:
+	_lead.ride = velocity
+
+
 func stop_leading() -> void:
 	_lead.stop()
 
@@ -76,6 +107,17 @@ func stop_leading() -> void:
 func mouse_world() -> Vector2:
 	var from_center := get_viewport().get_mouse_position() - get_viewport_rect().size * 0.5
 	return (_older_center + _last_center) * 0.5 + from_center / zoom
+
+
+func _leave_to_engine(on: bool) -> void:
+	position_smoothing_enabled = on
+	drag_horizontal_enabled = on
+	drag_vertical_enabled = on
+	limit_enabled = on
+	top_level = not on
+	zoom = zoom.abs()
+	position = Vector2.ZERO
+	offset = Vector2.ZERO
 
 
 func _shake_offset(delta: float) -> Vector2:
@@ -90,13 +132,25 @@ func _physics_process(delta: float) -> void:
 	# before the new offset, which the engine may or may not have applied yet
 	_new_center = get_screen_center_position()
 	# with smooth motion the engine would also smooth on every parent move, twice per tick in all
-	set_notify_transform(not is_physics_interpolated_and_enabled())
-	_lead.update(delta, get_viewport_rect().size / zoom)
-	offset = _within_limits(_lead.offset) + _shake_offset(delta)
+	set_notify_transform(_follow != null or not is_physics_interpolated_and_enabled())
+	_lead.update(delta, get_viewport_rect().size / zoom.abs(), Transform2D.IDENTITY if halls == null else halls.picture())
+	if _follow == null:
+		offset = _within_limits(_lead.offset) + _shake_offset(delta)
 	var speed_ratio := clampf(_player.velocity.length() / velocity_threshold, 0.0, 1.0)
 	if _player.velocity.y > 200:
 		speed_ratio = clampf(speed_ratio * 1.5, 0.0, 1.0)
 	position_smoothing_speed = lerpf(base_smoothing_speed, max_smoothing_speed, speed_ratio)
+	if _follow != null:
+		_step_by_hand(delta)
+
+
+func _step_by_hand(delta: float) -> void:
+	var over := zoom.y < 0.0
+	_follow.step(_lead.offset, _shake_offset(delta), delta)
+	if zoom.y < 0.0 != over:
+		_new_center = halls.flip * _new_center
+		_last_center = halls.flip * _last_center
+		_older_center = halls.flip * _older_center
 
 
 # the engine adds the offset after its limits, so a lead may only use the room left between the view and them

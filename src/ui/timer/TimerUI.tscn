@@ -5,7 +5,7 @@
 [ext_resource type="StyleBox" path="res://ui/timer/hud_panel.tres" id="3_panel"]
 [ext_resource type="PackedScene" path="res://ui/timer/level_tag/LevelTag.tscn" id="4_tag"]
 
-[node name="TimerUi" type="Control" groups=["ui_screen"]]
+[node name="TimerUi" type="Control" groups=["ui_screen", "hud"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

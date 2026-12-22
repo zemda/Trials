@@ -11,6 +11,12 @@ extends RefCounted
 ##   background.<property>: value         optional override on the Background node
 ##   background.map_theme: res://levels/background/themes/night.tres   the map setting, zone_theme too
 ##   depth: res://levels/level07/level07_depth.tscn   optional, replaces the depth dressing of the map setting, added as 'Depth'
+##   turn: x,y,w,h;x,y,w,h       optional, parts of the map in world cells that can turn over, closed by rock all around.
+##                               They are written again upside down below the map; a C or F right under a ceiling belongs
+##                               to the copy. Only spikes, saws, exits, hook points and scene= pieces can stand in them
+##   frame: x,y,w,h;x,y,w,h      optional, what the camera shows of them, default: each part
+##   quarter: x,y,w,h>x,y;...    optional, the first rectangle is written again at the second cell with its right side
+##                               down, a nerve in a wall of it leads there
 ##   map:                        ASCII rows, one character per cell, up to 'objects:' or the end
 ##   objects:
 ##   @x,y key=value key=value    parameters for the object at WORLD cell x,y
@@ -19,7 +25,7 @@ extends RefCounted
 ##   ' ' or '.' empty    # solid tile
 ##   ^  spikes: a straight line of at least 4 cells touching solid on one side; every 4 cells become
 ##      one spikes.tscn and need 4 free cells above the floor (the sprite is 64 px tall)
-##   S  player start (exactly one)    C  checkpoint    F  level end (at least one)
+##   S  player start (exactly one)    C  checkpoint    F  level end (at least one, or a threshold among the objects)
 ##   H  hook point (a run of H is one hook, x_scale = run length)
 ##   d  destructible platform and m  moving platform (run length = platform_length; m needs path=)
 ##   R  rope, c chain, w seesaw: hang down from the cell's top edge centre
@@ -50,8 +56,9 @@ extends RefCounted
 ##      U  shade, N  null shroud (size= zone like %); l, Q, V and U stand on the cell's bottom edge
 ##
 ## A piece without a map character is placed on an empty cell by an object line naming its scene:
-##   @x,y scene=res://....tscn [anchor=centre|bottom|area] key=value
-## It is added to 'Objects', in the cell's centre by default, anchors as in ANCHORS.
+##   @x,y scene=res://....tscn [anchor=centre|bottom|area|side] key=value
+## It is added to 'Objects', in the cell's centre by default, anchors as in ANCHORS. On a side it grows out of the
+## solid tile next to the cell, its own up points into the tile.
 ##
 ## Objects: a run (H, d, m) is addressed by its LEFT cell. Every key=value must be an exported property
 ## of the object's scene, plus rotation and scale; values use Godot syntax (3, 0.4, true, Color(1,0,0,1), "text").
@@ -118,6 +125,7 @@ const ANCHORS := {"l": "bottom", "Q": "bottom", "V": "bottom", "U": "bottom", "J
 		"M": "bottom", "E": "bottom", "e": "bottom", "N": "area"}
 ## the char of the pieces placed by scene=, never on the map
 const SCENE_CHAR := "@"
+const OTHER_ENDS: Array[String] = ["res://levels/threshold/threshold.tscn"]
 const SCENE_CONTAINER := "Objects"
 ## the char of the blocks that follow a binding other than the phase controller
 const LUMEN_CHAR := "u"
@@ -150,6 +158,7 @@ var _map_size := Vector2i.ZERO
 var _map_line := 0
 var _objects := {}
 var _entities: Array[Dictionary] = []
+var _halls: LevelHalls
 var _counters := {}
 
 
@@ -161,6 +170,10 @@ static func build(text: String, script_path: String = "") -> Dictionary:
 
 func _run(text: String, script_path: String) -> PackedScene:
 	_parse(text)
+	_halls = LevelHalls.from_header(_header)
+	if not _halls.is_empty():
+		_halls.prepare(_grid, _origin.y + _map_size.y)
+	errors.append_array(_halls.errors)
 	if not errors.is_empty():
 		return null
 	_check_map()
@@ -294,7 +307,7 @@ func _check_map() -> void:
 		errors.append("the map has no player start 'S'")
 	elif starts.size() > 1:
 		_cell_err(starts[1], "second player start 'S' (first at (%d,%d))" % [starts[0].x, starts[0].y])
-	if ends == 0:
+	if ends == 0 and not _objects.values().any(func(object: Dictionary) -> bool: return object["params"].get("scene") in OTHER_ENDS):
 		errors.append("the map has no level end 'F'")
 	var tides: Array[Vector2i] = []
 	for cell: Vector2i in _grid:
@@ -451,7 +464,6 @@ func _construct(script_path: String) -> Node2D:
 	pathfinder.add_to_group("pathfinder_manager", true)
 	_add(root, pathfinder, root, "Pathfinder")
 
-	var done: Area2D = load(DONE_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	var map := Node.new()
 	_add(root, map, root, "Map")
 	var base: TileMapLayer = load(TILE_MAP_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
@@ -476,25 +488,17 @@ func _construct(script_path: String) -> Node2D:
 
 	_place_phase_blocks(root)
 
-	var first_end := true
 	for entity in _entities:
 		var ch: String = entity["char"]
 		var cell: Vector2i = entity["cell"]
 		if ch == "S":
 			start.position = _centre(cell)
 		elif ch == "F":
-			if first_end:
-				first_end = false
-				_add(root, done, root, "LevelDoneArea")
-				done.position = _centre(cell)
-				_style_exit(done)
-				_apply_params(done, entity, [])
-			else:
-				var extra: Area2D = load(DONE_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-				_add(root, extra, root, "LevelDoneArea")
-				extra.position = _centre(cell)
-				_style_exit(extra)
-				_apply_params(extra, entity, [])
+			var done: Area2D = load(DONE_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+			_add(root, done, root, "LevelDoneArea")
+			done.position = _centre(cell)
+			_style_exit(done)
+			_apply_params(done, entity, [])
 		elif ch == "^":
 			_place_spikes(root, containers["Spikes"], entity)
 		elif ch == SCENE_CHAR:
@@ -502,11 +506,20 @@ func _construct(script_path: String) -> Node2D:
 		else:
 			_place_object(root, containers, entity)
 	root.set("player_start_point", start)
+	if not _halls.is_empty():
+		_halls.errors.clear()
+		_halls.write(root, base, _camera_rect(root))
+		errors.append_array(_halls.errors)
 	return root
 
 
+func _camera_rect(root: Node2D) -> Rect2:
+	var corner := Vector2(root.get("camera_limit_left"), root.get("camera_limit_top"))
+	return Rect2(corner, Vector2(root.get("camera_limit_right"), root.get("camera_limit_bottom")) - corner)
+
+
 func _apply_header(root: Node2D, bounds: Rect2) -> void:
-	var allowed := ["name", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom", "depth"]
+	var allowed := ["name", "origin", "respawn_height", "camera.left", "camera.right", "camera.top", "camera.bottom", "depth", "turn", "frame", "quarter"]
 	for key: String in _header:
 		if not allowed.has(key) and not key.begins_with("background.") and not key.begins_with("phase."):
 			_err(_header[key][1], "unknown header key '%s'" % key)
@@ -715,8 +728,8 @@ func _place_scene(root: Node, container: Node, entity: Dictionary) -> void:
 	if not ResourceLoader.exists(path, "PackedScene"):
 		_err(line, "scene '%s' does not exist" % path)
 		return
-	if not anchor in ["centre", "bottom", "area"]:
-		_err(line, "unknown anchor '%s' (centre, bottom or area)" % anchor)
+	if not anchor in ["centre", "bottom", "area", "side"]:
+		_err(line, "unknown anchor '%s' (centre, bottom, area or side)" % anchor)
 		return
 	var instance: Node = load(path).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	var node := instance as Node2D
@@ -729,6 +742,17 @@ func _place_scene(root: Node, container: Node, entity: Dictionary) -> void:
 		node.set("debug_draw", false)
 	_apply_params(node, entity, ["scene", "anchor"])
 	node.position = _area_centre(node, entity["cell"]) if anchor == "area" else _anchored(entity["cell"], anchor)
+	if anchor == "side":
+		_grow_from_side(node, entity["cell"], line)
+
+
+func _grow_from_side(node: Node2D, cell: Vector2i, line: int) -> void:
+	for side: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		if _is_solid(cell + side):
+			node.position += Vector2(side) * TILE / 2.0
+			node.rotation = Vector2(side).angle() + PI / 2.0
+			return
+	_err(line, "nothing solid next to cell (%d,%d) to grow from" % [cell.x, cell.y])
 
 
 func _apply_params(node: Node, entity: Dictionary, extra_keys: Array) -> void:

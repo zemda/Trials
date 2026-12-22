@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="3_hazard"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
 [ext_resource type="Script" path="res://nodes/environment/traps/rail_saw/rail_saw_replay_track.gd" id="replay_track_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [node name="RailSaw" type="Node2D"]
 script = ExtResource("1_script")
@@ -25,3 +26,8 @@ key = &"rail_cap"
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("replay_track_script")
 part = NodePath("../Blade")
+
+[node name="Whine" type="VisibleOnScreenNotifier2D" parent="Blade"]
+script = ExtResource("sound_loop")
+key = &"saw"
+reach = 1100.0

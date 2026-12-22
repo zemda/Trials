@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/planes/depth_piece.gd" id="depth"]
+[ext_resource type="Script" path="res://nodes/environment/world/planes/plane_art.gd" id="plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="shape"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_art.gd" id="art"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/shard_body.svg" id="body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/shard.svg" id="edge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/second/shard_shadow.svg" id="shadow"]
+
+[node name="Mine" type="Area2D" groups=["hazards"]]
+collision_layer = 4
+collision_mask = 0
+z_index = -1
+script = ExtResource("depth")
+size = Vector2i(3, 3)
+travel = Vector2(0, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+script = ExtResource("shape")
+inset = 11
+
+[node name="Shadow" type="NinePatchRect" parent="."]
+texture = ExtResource("shadow")
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Art" type="Node2D" parent="." node_paths=PackedStringArray("edge", "shadow")]
+script = ExtResource("plane")
+edge = NodePath("Edge")
+shadow = NodePath("../Shadow")
+
+[node name="Body" type="NinePatchRect" parent="Art"]
+texture = ExtResource("body")
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Edge" type="NinePatchRect" parent="Art"]
+texture = ExtResource("edge")
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
+mouse_filter = 2
+script = ExtResource("art")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")
+shape = 2

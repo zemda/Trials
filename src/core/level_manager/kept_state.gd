@@ -22,6 +22,11 @@ static func capture(level: Node) -> Dictionary:
 	return kept
 
 
+## one node's variables
+static func of(node: Node) -> Dictionary:
+	return _values_of(node, _marks_of(node.get_script()))
+
+
 ## what is not the same as in an earlier capture
 static func changes_since(start: Dictionary, level: Node) -> Dictionary:
 	var kept := capture(level)

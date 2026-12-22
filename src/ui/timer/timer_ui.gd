@@ -1,5 +1,10 @@
 extends Control
 
+var covered := false:
+	set(value):
+		covered = value
+		visible = not covered
+
 @onready var run_time_label = $Right/Panel/VBoxContainer/RunTimeLabel
 @onready var best_run_time_label = $Right/Panel/VBoxContainer/BestRunTimeLabel
 @onready var unranked_label: Label = $Right/UnrankedLabel

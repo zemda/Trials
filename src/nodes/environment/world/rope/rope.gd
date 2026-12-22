@@ -1,8 +1,6 @@
 class_name Rope
-extends Node2D
+extends Climbable
 
-const GROUP := &"ropes"
-const GRIP_HEIGHT := 15.0
 const LINK_TEXTURE := preload("res://assets/sprites/player/hook/link.png")
 const LINK_SPRITE_OFFSET := Vector2(-0.5, 4.0)
 const LONG_ROPE_LINKS := 10
@@ -91,24 +89,6 @@ func _shown_points() -> PackedVector2Array:
 	return shown
 
 
-static func find_in_reach(player: Player) -> Rope:
-	var nearest: Rope = null
-	var nearest_distance := INF
-	for node in player.get_tree().get_nodes_in_group(GROUP):
-		var rope := node as Rope
-		if rope == null or rope.is_held() or not rope.is_in_reach(player):
-			continue
-		var distance := rope._solver.distance_to(hands_of(player))
-		if distance < nearest_distance:
-			nearest_distance = distance
-			nearest = rope
-	return nearest
-
-
-static func hands_of(player: Player) -> Vector2:
-	return player.global_position + Vector2(0.0, -GRIP_HEIGHT)
-
-
 func is_in_reach(player: Player) -> bool:
 	if min_held_length() > max_held_length():
 		return false
@@ -119,6 +99,10 @@ func is_in_reach(player: Player) -> bool:
 		if centre.clamp(body.position, body.end).distance_squared_to(centre) <= radius_squared:
 			return true
 	return false
+
+
+func distance_to(hands: Vector2) -> float:
+	return _solver.distance_to(hands)
 
 
 func is_held() -> bool:

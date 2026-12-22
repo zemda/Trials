@@ -1,6 +1,8 @@
 shader_type canvas_item;
 render_mode skip_vertex_transform, blend_mix;
 
+#include "res://assets/shaders/upright.gdshaderinc"
+
 uniform sampler2D wall_tex : filter_nearest, repeat_enable;
 uniform sampler2D far_tex : filter_nearest, repeat_enable;
 uniform sampler2D near_tex : filter_nearest, repeat_enable;
@@ -33,10 +35,10 @@ varying flat vec2 ndc_scale;
 
 void vertex() {
 	mat4 to_world = inverse(SCREEN_MATRIX * CANVAS_MATRIX);
-	world = (to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
-	cam = (to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy;
+	VERTEX = (to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
+	world = upright(VERTEX);
+	cam = upright((to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy);
 	ndc_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
-	VERTEX = world;
 }
 
 float hash(vec2 p) {

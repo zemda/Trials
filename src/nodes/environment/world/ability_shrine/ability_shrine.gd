@@ -1,11 +1,13 @@
 class_name AbilityShrine
 extends Area2D
 
-const TAKEN_TINT := Color(0.45, 0.45, 0.5, 0.6)
-const BOB_HEIGHT := 2.0
+signal taken
+
 const BOB_SPEED := 2.5
 
 @export var ability: int = 1
+@export var taken_tint := Color(0.45, 0.45, 0.5, 0.6)
+@export var bob_height := 2.0
 
 var _player: Player
 var _clock := 0.0
@@ -36,7 +38,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	_icon.position = _icon_rest + Vector2(0.0, sin(_clock * BOB_SPEED) * BOB_HEIGHT)
+	_icon.position = _icon_rest + Vector2(0.0, sin(_clock * BOB_SPEED) * bob_height)
 
 
 func is_taken() -> bool:
@@ -44,9 +46,9 @@ func is_taken() -> bool:
 
 
 func _refresh() -> void:
-	_icon.modulate = TAKEN_TINT if is_taken() else Color.WHITE
+	_icon.modulate = taken_tint if is_taken() else Color.WHITE
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player and not body.is_dead:
-		body.abilities.grant(ability)
+	if body is Player and not body.is_dead and body.abilities.grant(ability):
+		taken.emit()

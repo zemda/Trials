@@ -1,6 +1,8 @@
 class_name Spring
 extends Area2D
 
+signal launched
+
 const PAD_HEIGHT := 12.0
 const PLATE := 3.0
 const COIL_REST := 6.0
@@ -53,6 +55,7 @@ func _on_body_entered(body: Node2D) -> void:
 	body.launch(along + (velocity - dir * velocity.dot(dir)) if keep_sideways_speed else along)
 	body.reset_physics_interpolation()
 	_play_feedback(dir)
+	launched.emit()
 
 
 func _play_feedback(dir: Vector2) -> void:

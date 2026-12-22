@@ -46,6 +46,9 @@ static func open(tree: SceneTree, session: RunSession) -> EndScreen:
 static func _played(session: RunSession) -> RunSession:
 	var run_time := 0.0
 	for i in session.route.size():
+		# the acts of a level share its row
+		if LevelCatalog.level_of(session.route[i]) != session.route[i]:
+			continue
 		var time: float = TIMES[i % TIMES.size()]
 		for death in DEATHS[i % DEATHS.size()]:
 			session.record.add_death()

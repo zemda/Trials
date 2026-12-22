@@ -22,17 +22,16 @@ const WAYS := 16
 static func of(player: Player) -> int:
 	var against := -player.get_wall_normal().x if player.is_on_floor() and player.is_on_wall() else 0.0
 	var way := player.camera.mouse_world() - player.global_position - HEAD
-	var climbs := player.is_attached_to_rope and Input.get_axis(&"climb_rope_up", &"climb_rope_down") != 0.0
 	var bits := RigStateCodec.pack_player(player)
 	var rope := PlayerSense.held_rope(player) if player.is_attached_to_rope else null
 	if rope != null:
-		bits = RigStateCodec.pointing(bits, PlayerSense.up_along_rope(rope, Rope.hands_of(player), FISTS))
+		bits = RigStateCodec.pointing(bits, PlayerSense.up_along_rope(rope, Climbable.hands_of(player), FISTS))
 	return bits \
 			| _side(Input.get_axis(&"move_left", &"move_right")) << STEERS \
 			| _side(against) << LEANS_ON \
 			| int(player.ward.is_up()) << WARDS \
 			| posmod(roundi(way.angle() / TAU * WAYS), WAYS) << LOOKS \
-			| int(climbs) << CLIMBS \
+			| int(rope != null and rope.is_climbed()) << CLIMBS \
 			| int(player.rope_changed_at == Engine.get_physics_frames()) << GRIP_CHANGED
 
 
@@ -52,7 +51,7 @@ static func apply(into: MotionInput, state: int, place: Vector2) -> void:
 	# the codec takes any slide along the rope for climbing and hangs him higher than he does
 	if not has(state, CLIMBS):
 		into.climbed = 0.0
-	into.rope_grip = place + Vector2(0.0, -Rope.GRIP_HEIGHT)
+	into.rope_grip = place + Vector2(0.0, -Climbable.GRIP_HEIGHT)
 	into.hold_straight(into.rope_grip, into.rope_grip + into.rope_up * 32.0)
 
 

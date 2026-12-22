@@ -114,3 +114,20 @@ func test_the_corpse_is_gone_when_control_returns() -> void:
 	check(corpses.size() == 1, "death leaves one corpse (got %d)" % corpses.size())
 	await physics_frames(ceili(level.respawn_delay * Engine.physics_ticks_per_second) + 2)
 	check(not is_instance_valid(corpses[0]), "the corpse is freed by the respawn")
+
+
+func test_a_pause_right_after_a_death_waits_with_the_respawn() -> void:
+	var level: LevelManager = await load_level("res://levels/level01/Level01.tscn")
+	level.respawn_delay = 0.1
+	player().die()
+	await physics_frames(2)
+	await tap_key(KEY_P)
+	check(get_tree().paused, "P pauses while he falls")
+	await physics_frames(12)
+	check(not LoadingScreen.is_shown(), "the pause menu is not covered")
+	check(player().is_dead, "the respawn waits for the end of the pause")
+	await tap_key(KEY_P)
+	check(not get_tree().paused, "P closes the pause again")
+	await physics_frames(12)
+	check(not player().is_dead and GameManager.is_player_input_enabled(), "he wakes once the pause is closed")
+	get_tree().paused = false

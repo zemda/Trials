@@ -1,6 +1,7 @@
 extends Node
 
 var _screen: CanvasLayer
+var _dark: Dark
 var _shown := false
 
 
@@ -20,11 +21,24 @@ func show_loading_screen(show_progress: bool = true, title: String = "") -> void
 	_screen.show_loading_screen(show_progress, title)
 
 
+## the light around the player goes out instead, done when nothing can be seen any more
+func go_dark(dark := Dark.new()) -> Dark:
+	_shown = true
+	_dark = dark
+	add_child(_dark)
+	await _dark.close()
+	return _dark
+
+
 func hide_loading_screen() -> void:
 	if not _shown:
 		return
 	_shown = false
-	_screen.hide_loading_screen()
+	if _dark == null:
+		_screen.hide_loading_screen()
+		return
+	_dark.open()
+	_dark = null
 
 
 func update_progress(value: float) -> void:

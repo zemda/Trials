@@ -39,6 +39,7 @@ func build(context: DepthContext) -> void:
 	_material.set_shader_parameter("tint", _skin.tint)
 	_material.set_shader_parameter("deep", _skin.deep)
 	_material.set_shader_parameter("core", _skin.core)
+	_material.set_shader_parameter("glow", _skin.glow)
 	_material.set_shader_parameter("outline", _skin.outline)
 	_ground.material = _material
 	_covers.assign(_ground.get_parent().find_children("*", "TileMapLayer", true, false).filter(func(layer: TileMapLayer) -> bool: return not layer.collision_enabled))

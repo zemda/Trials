@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/camera_rest/camera_rest.gd" id="script"]
+
+[node name="CameraRest" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("script")
+
+[node name="Shape" type="CollisionShape2D" parent="."]

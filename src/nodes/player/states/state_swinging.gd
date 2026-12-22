@@ -1,11 +1,11 @@
 extends PlayerState
 
-var _rope: Rope = null
+var _rope: Climbable = null
 
 
 func _enter() -> void:
 	# entered only when attach_rope was pressed with a rope in reach
-	_rope = Rope.find_in_reach(player)
+	_rope = Climbable.find_in_reach(player)
 	if _rope:
 		_rope.grab(player)
 		player.abilities.refill_dash()
@@ -28,6 +28,9 @@ func update(delta: float) -> void:
 	var axis := input_axis()
 	var climb_axis := Input.get_axis("climb_rope_up", "climb_rope_down")
 	player.velocity = _rope.swing(axis, climb_axis, delta)
+	if not _rope.is_held():
+		_rope = null
+		player.is_attached_to_rope = false
 	if axis:
 		player.update_sprite_flip(axis)
 	player.update_animations(0)

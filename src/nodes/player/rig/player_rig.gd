@@ -3,6 +3,11 @@ extends Node2D
 ## Draws the player as a procedural figure over the unchanged physics body. Each tick it reads the body after it moved,
 ## lets the active mode and the gestures say what they want, steps the springs and limbs and hands the pose to the view.
 
+signal stepped
+
+## off for a death that keeps him standing
+var goes_limp := true
+
 ## after the player, its states and its hook have all moved it this tick
 const AFTER_PLAYER := 100
 const DEFAULT_CORPSE_LIFE := 0.6
@@ -42,6 +47,8 @@ func _ready() -> void:
 		process_physics_priority = AFTER_PLAYER
 		sense = PlayerSense.new(_player)
 		player_sprite.self_modulate.a = 0.0
+		for foot in body.legs.stepper.feet:
+			foot.set_down.connect(stepped.emit)
 		_restart()
 	else:
 		set_physics_process(false)
@@ -135,7 +142,7 @@ func wanted_mode() -> StringName:
 
 
 func spawn_limp_body() -> void:
-	if _player == null:
+	if _player == null or not goes_limp:
 		return
 	var limp := LimpBody.new()
 	var level := get_tree().current_scene as LevelManager

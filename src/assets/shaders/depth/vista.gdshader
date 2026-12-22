@@ -24,10 +24,10 @@ uniform float calm = 0.0;
 
 void vertex() {
 	mat4 to_world = view_to_world(SCREEN_MATRIX, CANVAS_MATRIX);
-	view_world = (to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
-	view_center = (to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy;
+	view_world = clamp(upright((to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy), region.xy, region.zw);
+	VERTEX = upright(view_world);
+	view_center = upright((to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy);
 	view_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
-	VERTEX = view_world;
 }
 
 // moves by whole pixels of the screen, so its texels never change their width, and never samples right between two of them

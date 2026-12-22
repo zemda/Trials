@@ -75,6 +75,17 @@ func finish() -> Dictionary[String, Array]:
 	return scenes
 
 
+## in the background, a scene can have many parts
+func cut_tries(scene: TryBook.Scene) -> BackgroundJob:
+	flush()
+	var files := PackedStringArray()
+	for i in _parts.get(scene.path, 0):
+		files.append(_file(scene.path, i))
+	var job := BackgroundJob.new()
+	job.start(TryCutter.new(scene.from, scene.to).cut.bind(files, _id))
+	return job
+
+
 func remove_leftovers() -> void:
 	var counted := PackedStringArray()
 	for scene in _parts:

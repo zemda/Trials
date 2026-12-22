@@ -71,6 +71,12 @@ static func paint(canvas: CanvasItem, pose: RigPose, layout := _passing) -> void
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
+## only the fists that hold something, for a figure whose ropes run over it
+static func paint_held(canvas: CanvasItem, pose: RigPose) -> void:
+	_passing.read(pose)
+	paint_fists(canvas, pose, _passing)
+
+
 ## the layout has to have read this pose
 static func paint_fists(canvas: CanvasItem, pose: RigPose, layout: RigLayout) -> void:
 	for side in 2:

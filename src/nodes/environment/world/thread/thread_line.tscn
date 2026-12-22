@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/thread/thread_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://nodes/environment/world/thread/thread_ladder.gd" id="2_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="3_cord"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord_steep.svg" id="4_steep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/knot.svg" id="5_knot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/ball.svg" id="6_ball"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="7_hum"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+resource_local_to_scene = true
+size = Vector2(100, 6)
+
+[node name="ThreadLine" type="StaticBody2D"]
+z_index = 1
+collision_layer = 64
+collision_mask = 0
+physics_interpolation_mode = 2
+script = ExtResource("1_line")
+flat_cord = ExtResource("3_cord")
+knotted_cord = ExtResource("4_steep")
+
+[node name="Box" type="CollisionShape2D" parent="."]
+shape = SubResource("Box")
+one_way_collision = true
+one_way_collision_margin = 6.0
+
+[node name="Cord" type="Line2D" parent="."]
+texture_repeat = 2
+width = 6.0
+texture = ExtResource("3_cord")
+texture_mode = 1
+
+[node name="KnotLeft" type="Sprite2D" parent="."]
+texture = ExtResource("5_knot")
+
+[node name="KnotRight" type="Sprite2D" parent="."]
+texture = ExtResource("5_knot")
+flip_h = true
+
+[node name="Ball" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("6_ball")
+
+[node name="Ladder" type="Node2D" parent="."]
+script = ExtResource("2_ladder")
+
+[node name="Hum" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_hum")
+bus = &"SFX"

@@ -35,6 +35,7 @@ var _seen: Array[Rect2] = []
 var _in_view := 0
 var _seen_view := Rect2()
 var _seen_frame := -1
+var _picture := Transform2D.IDENTITY
 
 
 func _ready() -> void:
@@ -73,6 +74,12 @@ func covers_ground(area: Rect2) -> bool:
 	return false
 
 
+## the areas asked for lie in the picture, what is seen may stand in a hall that hangs upside down
+func hang(picture: Transform2D) -> void:
+	_picture = picture
+	_seen_frame = -1
+
+
 ## true when something the player must see is inside a rect near the view right now
 func hides(area: Rect2) -> bool:
 	_look()
@@ -85,6 +92,7 @@ func hides(area: Rect2) -> bool:
 ## px between a rect near the view and what the player must see, land on or grab, at most limit
 func gap(area: Rect2, limit: float, bodies_only := false) -> float:
 	_look()
+	area = _picture * area
 	var around := area.grow(limit)
 	var nearest := limit
 	for i in _in_view if bodies_only else _seen.size():
@@ -106,7 +114,7 @@ func _refresh() -> void:
 		for node in get_tree().get_nodes_in_group(group):
 			if node is Node2D and not node is CollisionObject2D:
 				_bodiless.append(node)
-	_ropes.assign(get_tree().get_nodes_in_group(Rope.GROUP))
+	_ropes.assign(get_tree().get_nodes_in_group(Climbable.GROUP).filter(func(node: Node) -> bool: return node is Rope))
 
 
 func _note_homes() -> void:

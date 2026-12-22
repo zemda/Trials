@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d0if2gsmeasuk" path="res://assets/sprites/world/hook_point/hook_point_glint.svg" id="6_glint"]
 [ext_resource type="Script" path="res://nodes/environment/shared/aim_lock_reticle.gd" id="7_reticle"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="kitdress_script"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xtir"]
 size = Vector2(14, 5)
@@ -102,3 +103,8 @@ key = &"hook_cap_fragile"
 [node name="MountDress" type="Node" parent="."]
 script = ExtResource("kitdress_script")
 key = &"hook_mount"
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="frayed" from="." to="Sound" method="say" binds=[&"fray"]]

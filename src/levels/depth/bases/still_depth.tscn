@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/core/depth_dressing.gd" id="1_dress"]
+[ext_resource type="Script" path="res://levels/depth/thickness/thickness_layer.gd" id="2_thick"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/props/sides.svg" id="3_sides"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/props/joints.svg" id="4_joints"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="5_props"]
+[ext_resource type="Script" path="res://levels/depth/skin/skin_layer.gd" id="6_skin"]
+
+[node name="StillTheme" type="Node2D"]
+script = ExtResource("1_dress")
+
+[node name="Thickness" type="Node2D" parent="."]
+z_index = -3
+script = ExtResource("2_thick")
+palette = ExtResource("3_sides")
+face_detail = ExtResource("4_joints")
+
+[node name="Skin" type="Node2D" parent="."]
+script = ExtResource("6_skin")
+enabled = true
+
+[node name="Structure" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("5_props")
+depth_scale = 0.94

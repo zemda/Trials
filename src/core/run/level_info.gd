@@ -11,6 +11,8 @@ extends Resource
 @export var board: String
 ## none keeps the usual track
 @export var music: AudioStream
+## what killed him stays in the picture until it is black, only then all goes back
+@export var hit_stays := false
 
 
 func scenes() -> PackedStringArray:

@@ -1,3 +1,4 @@
+#include "res://assets/shaders/upright.gdshaderinc"
 varying vec2 view_world;
 varying flat vec2 view_center;
 varying flat vec2 view_scale;

@@ -6,7 +6,11 @@
 [ext_resource type="Resource" path="res://core/abilities/defs/slam.tres" id="4"]
 [ext_resource type="Resource" path="res://core/abilities/defs/recall.tres" id="5"]
 [ext_resource type="Resource" path="res://core/abilities/defs/ward.tres" id="6"]
+[ext_resource type="Resource" path="res://core/abilities/defs/second_back.tres" id="7"]
+[ext_resource type="Resource" path="res://core/abilities/defs/heartbeat.tres" id="8"]
+[ext_resource type="Resource" path="res://core/abilities/defs/reel.tres" id="9"]
+[ext_resource type="Resource" path="res://core/abilities/defs/handbell.tres" id="10"]
 
 [resource]
 script = ExtResource("1")
-defs = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")]
+defs = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")]

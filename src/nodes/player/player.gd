@@ -20,6 +20,10 @@ var is_attached_to_rope := false:
 		is_attached_to_rope = value
 ## the tick he last took or let go of a rope
 var rope_changed_at := -1
+## somebody else moves him, see carry()
+var is_carried := false
+## the hook key pulls the string in his back, he has no hook
+var owns_string := false
 var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
 var _rope_grab_time_left: float = 0.0
@@ -125,12 +129,19 @@ func launch(new_velocity: Vector2) -> void:
 		fsm.change_state_to(fsm.states["JUMP"])
 
 
+## somebody else moves him from now on, launch() gives him back
+func carry(new_velocity: Vector2) -> void:
+	_end_knockback()
+	fsm.change_state_to(fsm.states["CARRIED"])
+	velocity = new_velocity
+
+
 func is_hooked() -> bool:
 	return hook.hooked
 
 
 func can_grapple() -> bool:
-	return not is_dead and fsm.current_state.state_name != &"SWINGING"
+	return not is_dead and not is_carried and not owns_string and fsm.current_state.state_name not in [&"SWINGING", &"HAULED"]
 
 
 func wants_to_grab_rope() -> bool:
@@ -138,7 +149,7 @@ func wants_to_grab_rope() -> bool:
 		return false
 	if not Input.is_action_just_pressed("attach_rope") and _rope_grab_time_left <= 0.0:
 		return false
-	return Rope.find_in_reach(self) != null
+	return Climbable.find_in_reach(self) != null
 
 
 func update_animations(input_axis: float) -> void:

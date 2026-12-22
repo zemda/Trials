@@ -2,7 +2,7 @@ class_name PlayerSense
 extends RefCounted
 ## reads a live player, its hook and the rope it holds into a MotionInput, once per physics tick after they moved
 
-const ABILITIES: Array[StringName] = [&"DASH", &"GLIDE", &"SLAM_WINDUP", &"SLAM", &"SLAM_LAND"]
+const ABILITIES: Array[StringName] = [&"DASH", &"GLIDE", &"SLAM_WINDUP", &"SLAM", &"SLAM_LAND", &"HAULED"]
 const PUSH_FROM_HAZARD := 140.0
 const PUSH_KEEP := 0.5
 ## as much of a rope as hands get to, the rest is a straight line to where it hangs
@@ -21,7 +21,7 @@ var _last_velocity := Vector2.ZERO
 var _fresh := true
 var _death_push := Vector2.ZERO
 var _died := false
-var _rope: Rope
+var _rope: Climbable
 var _rope_held := 0.0
 var _rope_line := PackedVector2Array()
 
@@ -77,7 +77,7 @@ func _read_rope(into: MotionInput) -> void:
 		if _rope == null:
 			return
 		_rope_held = _rope.held_length()
-	into.rope_grip = Rope.hands_of(_player)
+	into.rope_grip = Climbable.hands_of(_player)
 	into.rope_up = up_along_rope(_rope, into.rope_grip)
 	_trace_rope(into.rope_grip)
 	into.line = _rope_line
@@ -95,15 +95,15 @@ func _trace_rope(grip: Vector2) -> void:
 	_rope_line[near + 1] = _rope.point_at(0)
 
 
-static func held_rope(player: Player) -> Rope:
-	for node in player.get_tree().get_nodes_in_group(Rope.GROUP):
-		var rope := node as Rope
+static func held_rope(player: Player) -> Climbable:
+	for node in player.get_tree().get_nodes_in_group(Climbable.GROUP):
+		var rope := node as Climbable
 		if rope != null and rope.is_held():
 			return rope
 	return null
 
 
-static func up_along_rope(rope: Rope, grip: Vector2, past := 3.0) -> Vector2:
+static func up_along_rope(rope: Climbable, grip: Vector2, past := 3.0) -> Vector2:
 	var corner := rope.corner_above()
 	if corner != Vector2.INF:
 		return (corner - grip).normalized()

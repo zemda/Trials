@@ -23,10 +23,10 @@ uniform vec3 light_color : source_color = vec3(0.09, 0.085, 0.13);
 
 void vertex() {
 	mat4 to_world = view_to_world(SCREEN_MATRIX, CANVAS_MATRIX);
-	view_world = (to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
-	view_center = (to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy;
+	VERTEX = (to_world * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
+	view_world = upright(VERTEX);
+	view_center = upright((to_world * vec4(0.0, 0.0, 0.0, 1.0)).xy);
 	view_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
-	VERTEX = view_world;
 }
 
 float raw_cover(vec2 w) {

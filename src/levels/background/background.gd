@@ -166,6 +166,8 @@ static var _sky_clock_frame: int = -1
 		scenery_seed = value
 		_update_scenery()
 
+@onready var _home := position
+
 var _painters: BackgroundPainters
 # how much of the view closed vistas fill
 var _covered := 0.0
@@ -201,6 +203,13 @@ func cover(more: float) -> void:
 
 func has_scenery() -> bool:
 	return _painters != null and _painters.has_walls()
+
+
+## shows the same scenery through a mirror, for a hall that hangs upside down
+func hang(picture: Transform2D) -> void:
+	position = picture * _home
+	scale.y = picture.y.y
+	_painters.hang(picture)
 
 
 func zones() -> Array[Rect2]:

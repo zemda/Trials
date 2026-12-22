@@ -53,3 +53,17 @@ extends Resource
 @export_range(100.0, 800.0, 10.0) var slam_bounce_speed: float = 440.0
 ## a spring launches a slamming player this many times faster
 @export_range(1.0, 2.5, 0.05) var slam_spring_boost: float = 1.35
+
+
+## seconds from the take-off back to the same height
+func full_jump_time() -> float:
+	return -2.0 * jump_velocity / _gravity()
+
+
+## px above the take-off, `time` seconds after it
+func jump_height_after(time: float) -> float:
+	return -(jump_velocity + _gravity() * time / 2.0) * time
+
+
+func _gravity() -> float:
+	return float(ProjectSettings.get_setting("physics/2d/default_gravity")) * gravity_scale

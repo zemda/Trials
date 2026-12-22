@@ -30,7 +30,7 @@ static func pack_player(player: Player) -> int:
 		bits |= BIT_ROPE
 		var rope := PlayerSense.held_rope(player)
 		if rope != null:
-			dir = PlayerSense.up_along_rope(rope, Rope.hands_of(player))
+			dir = PlayerSense.up_along_rope(rope, Climbable.hands_of(player))
 			has_dir = true
 	var hook_node := player.get_node_or_null("GrapplingHook") as Node2D
 	if hook_node != null:

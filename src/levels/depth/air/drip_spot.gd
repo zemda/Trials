@@ -1,6 +1,8 @@
 class_name DripSpot
 extends Node2D
 
+signal splashed(at: Vector2)
+
 const WORLD_LAYER := 1
 
 @export var drop_texture: Texture2D
@@ -58,6 +60,7 @@ func _process(delta: float) -> void:
 			_drop.visible = false
 			_splash_left = splash_time
 			_wait = _rng.randf_range(min_wait, max_wait)
+			splashed.emit(_splash.global_position)
 		return
 	_wait -= delta
 	if _wait <= 0.0:

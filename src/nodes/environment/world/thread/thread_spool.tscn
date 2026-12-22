@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/thread/thread_spool.gd" id="1_spool"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_line.tscn" id="2_line"]
+
+[node name="ThreadSpool" type="Node2D"]
+script = ExtResource("1_spool")
+
+[node name="Thread1" parent="." instance=ExtResource("2_line")]
+
+[node name="Thread2" parent="." instance=ExtResource("2_line")]
+
+[node name="Thread3" parent="." instance=ExtResource("2_line")]
+
+[node name="Thread4" parent="." instance=ExtResource("2_line")]

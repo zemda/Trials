@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/abilities/ability_shrine.svg" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_dash.svg" id="3_icon"]
 [ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="4_dress"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_touch"]
 size = Vector2(20, 32)
@@ -28,3 +29,8 @@ shape = SubResource("RectangleShape2D_touch")
 script = ExtResource("4_dress")
 key = &"ability_shrine"
 targets = [NodePath("../Base")]
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="taken" from="." to="Sound" method="say" binds=[&"checkpoint"]]

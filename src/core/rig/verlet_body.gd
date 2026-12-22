@@ -37,6 +37,11 @@ func tie(a: int, b: int, length: float) -> void:
 	_join(a, b, maxf(points[a].distance_to(points[b]), length), length)
 
 
+## a line that is paid out or reeled in
+func set_stick_length(length: float) -> void:
+	_length.fill(length)
+
+
 ## which counts links and ties in the order they were made. a stiff one does not only pull
 func stretch(which: int, length: float, stiff: bool) -> void:
 	_tie[which] = 0.0 if stiff else length

@@ -11,7 +11,7 @@ func test_lighting_one_flag_leaves_the_others_alone() -> void:
 	await physics_frames(1)
 	var other_flag: ShaderMaterial = other.find_children("*", "ColorRect", false, false)[0].material
 	var before: Color = other_flag.get_shader_parameter("glow_color")
-	lit._activate()
+	lit.take()
 	await physics_frames(40)
 	check(other_flag.get_shader_parameter("glow_color") == before, "lighting one flag recoloured another")
 	lit.free()

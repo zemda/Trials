@@ -4,9 +4,23 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/bird.svg" id="2_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/bird_head.svg" id="3_head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/bird_flying.svg" id="4_flying"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_call.gd" id="sound_call"]
 
 [node name="Rooks" type="Node2D"]
 script = ExtResource("1_flock")
 body = ExtResource("2_body")
 head = ExtResource("3_head")
 body_flying = ExtResource("4_flying")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Call" type="Node2D" parent="."]
+script = ExtResource("sound_call")
+reach = 900.0
+key = &"rook"
+wait = Vector2(9, 26)
+
+[connection signal="flew_up" from="." to="Sound" method="say" binds=[&"rooks"]]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/run/level_list.gd" id="1"]
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="2"]
 [ext_resource type="Script" path="res://core/run/level_view.gd" id="3"]
+[ext_resource type="Resource" path="res://levels/level21/level21.tres" id="4"]
 
 [sub_resource type="Resource" id="view_01"]
 script = ExtResource("3")
@@ -285,4 +286,4 @@ board = "level_time_Level15"
 
 [resource]
 script = ExtResource("1")
-levels = Array[ExtResource("2")]([SubResource("info_01"), SubResource("info_02"), SubResource("info_03"), SubResource("info_04"), SubResource("info_05"), SubResource("info_06"), SubResource("info_07"), SubResource("info_08"), SubResource("info_09"), SubResource("info_10"), SubResource("info_11"), SubResource("info_12"), SubResource("info_13"), SubResource("info_14"), SubResource("info_15"), SubResource("info_16"), SubResource("info_17"), SubResource("info_18"), SubResource("info_19"), SubResource("info_20")])
+levels = Array[ExtResource("2")]([SubResource("info_01"), SubResource("info_02"), SubResource("info_03"), SubResource("info_04"), SubResource("info_05"), SubResource("info_06"), SubResource("info_07"), SubResource("info_08"), SubResource("info_09"), SubResource("info_10"), SubResource("info_11"), SubResource("info_12"), SubResource("info_13"), SubResource("info_14"), SubResource("info_15"), SubResource("info_16"), SubResource("info_17"), SubResource("info_18"), SubResource("info_19"), SubResource("info_20"), ExtResource("4")])

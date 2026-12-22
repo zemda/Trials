@@ -6,7 +6,7 @@ signal progressed
 
 const STORABLE := &"storable"
 const DEBRIS := &"debris"
-## level objects in it have reset(), called at the moment of death
+## level objects in it have reset(), called at the moment of death or, where the hit stays, once the picture is black
 const RESETS := &"resets"
 ## no physics ticks between death and respawn
 const STANDS_STILL := &"stands_still"
@@ -39,6 +39,7 @@ var _keep_pending := false
 var _stopped: Array[Node] = []
 ## for the dice of the next try, 0 until a save asks for it
 var _next_seed := 0
+var _hit_shown := false
 var _is_recreating_nodes: bool = false
 var _is_completed: bool = false
 
@@ -54,6 +55,7 @@ func _enter_tree() -> void:
 	if GameManager.session != null:
 		seed(GameManager.session.dice_for(scene_file_path))
 	DepthSpawner.spawn(self)
+	LevelSound.spawn(self)
 	if depth() != null:
 		place_light = depth().light
 
@@ -146,13 +148,22 @@ func _store_initial_level_state() -> void:
 
 
 func _on_player_death() -> void:
-	_go_back()
+	_hit_shown = _hit_stays()
+	if _hit_shown:
+		_stand_still()
+	else:
+		_go_back()
 	if _is_completed:
 		return
 	GameAnalytics.track_player_death(level_name, _player.global_position)
 	GameManager.session.record.add_death()
 	if not _is_recreating_nodes:
 		_recreate_nodes()
+
+
+func _hit_stays() -> bool:
+	var info := LevelCatalog.find(scene_file_path)
+	return info != null and info.hit_stays
 
 
 # the marked variables first, then the objects show them
@@ -190,8 +201,11 @@ func _own(group: StringName) -> Array[Node]:
 func _recreate_nodes() -> void:
 	_is_recreating_nodes = true
 	if setback() > 0.0:
-		await get_tree().create_timer(setback(), true, true).timeout
+		await get_tree().create_timer(setback(), false, true).timeout
 	GameManager.show_loading_screen(false)
+	if _hit_shown:
+		_hit_shown = false
+		_go_back()
 	create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_callback(_respawn)
 
 
@@ -280,6 +294,12 @@ func _keep_state() -> void:
 func _capture_kept() -> void:
 	_keep_pending = false
 	_kept = KeptState.changes_since(_kept_at_start, self)
+
+
+## for what is won between two checkpoints and outlives a death
+func keep_now(node: Node) -> void:
+	_kept[String(get_path_to(node))] = KeptState.of(node)
+	progressed.emit()
 
 
 func is_completed() -> bool:

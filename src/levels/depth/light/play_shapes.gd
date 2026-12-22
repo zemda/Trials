@@ -12,6 +12,7 @@ const FADE := 24.0
 var _slope := Vector2.ZERO
 var _level: Node2D
 var _targets: Array[ShaderMaterial] = []
+var _picture := Transform2D.IDENTITY
 
 
 func _init() -> void:
@@ -33,6 +34,11 @@ func setup(context: DepthContext, shadowless: Array[Node]) -> void:
 			node.visibility_layer = SHADOWLESS
 
 
+## see DepthDressing.hang
+func hang(picture: Transform2D) -> void:
+	_picture = picture
+
+
 func lay_on(target: ShaderMaterial) -> void:
 	target.set_shader_parameter(&"shapes", get_texture())
 	_targets.append(target)
@@ -47,12 +53,12 @@ func _exit_tree() -> void:
 
 
 func _follow_view() -> void:
-	var view := DepthPlane.view_rect(_level.get_viewport())
+	var view := _picture * DepthPlane.view_rect(_level.get_viewport())
 	var half := view.size * 0.5
 	var before := (half + _slope).max(Vector2.ZERO) * REACH_DEPTH + Vector2.ONE * FADE
 	var behind := (half - _slope).max(Vector2.ZERO) * REACH_DEPTH + Vector2.ONE * FADE
 	size = size.max(Vector2i((view.size + before + behind).ceil()) + Vector2i.ONE)
 	var base := (view.position - before).floor()
-	canvas_transform = Transform2D(0.0, -base)
+	canvas_transform = Transform2D(0.0, -base) * _picture
 	for target in _targets:
 		target.set_shader_parameter(&"shapes_base", base)

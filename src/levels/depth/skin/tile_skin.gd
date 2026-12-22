@@ -10,6 +10,8 @@ extends Resource
 @export_range(0.0, 1.0) var core := 0.3
 ## How far into the rock the fill shows before it fades out, in cells.
 @export var reach := 3
+## Paint this much redder than blue is lamplight, it shows however deep it lies. 1 for none.
+@export_range(0.0, 1.0) var glow := 1.0
 @export var outline := Color.WHITE
 ## 16 px wide variants side by side, placed on every walkable top edge.
 @export var lip: Texture2D

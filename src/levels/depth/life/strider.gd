@@ -2,6 +2,8 @@ class_name Strider
 extends Node2D
 ## Something huge that walks along the horizon. A foot stays where it stands until the body has gone past it.
 
+signal stepped(at: Vector2)
+
 const STANCE := 0.72
 
 @export var body: Texture2D
@@ -27,7 +29,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var before := (path.x + _gone) / stride
 	_gone = fposmod(_gone + speed * delta, path.y - path.x)
+	var step := (path.x + _gone) / stride
+	for i in hips.size():
+		var offset := i / float(hips.size())
+		if floorf(step + offset) > floorf(before + offset):
+			stepped.emit(to_global(Vector2(path.x + _gone + hips[i], 0.0)))
 	queue_redraw()
 
 

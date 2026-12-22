@@ -3,8 +3,14 @@
 [ext_resource type="Script" path="res://levels/depth/air/drip_spot.gd" id="1_d"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/drip.svg" id="2_d"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/splash.svg" id="3_s"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="DripSpot" type="Node2D"]
 script = ExtResource("1_d")
 drop_texture = ExtResource("2_d")
 splash_texture = ExtResource("3_s")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="splashed" from="." to="Sound" method="say_at" binds=[&"drip"]]

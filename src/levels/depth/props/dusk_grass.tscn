@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/grass_a.svg" id="3_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/grass_b.svg" id="4_t"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/grass_c.svg" id="5_t"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="ShaderMaterial" id="Bend"]
 shader = ExtResource("2_b")
@@ -13,3 +14,8 @@ shader = ExtResource("2_b")
 material = SubResource("Bend")
 script = ExtResource("1_s")
 variants = Array[Texture2D]([ExtResource("3_t"), ExtResource("4_t"), ExtResource("5_t")])
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="brushed" from="." to="Sound" method="say_by" binds=[&"grass"]]
