@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/mouth.tscn" id="d1_mouth"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/road_lips.gd" id="d2_road_lips"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/hanging_lid.gd" id="d3_hanging_lid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_post_low.svg" id="d4_09_post_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_lip.svg" id="d5_09_lip"]
+
+[node name="RoadLips" instance=ExtResource("d1_mouth")]
+wide = 10.25
+throat = 3.0
+
+[node name="Look" parent="." index="2"]
+script = ExtResource("d2_road_lips")
+
+[node name="PostLeft" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-97, -2)
+texture = ExtResource("d4_09_post_low")
+centered = false
+
+[node name="PostRight" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(67, -2)
+texture = ExtResource("d4_09_post_low")
+centered = false
+flip_h = true
+
+[node name="Left" type="Sprite2D" parent="Look"]
+position = Vector2(-82, 10)
+texture = ExtResource("d5_09_lip")
+centered = false
+offset = Vector2(-6, -18)
+script = ExtResource("d3_hanging_lid")
+squeezed = Vector2(0.5, 0.4)
+
+[node name="Right" type="Sprite2D" parent="Look"]
+position = Vector2(82, 10)
+texture = ExtResource("d5_09_lip")
+centered = false
+scale = Vector2(-1, 1)
+offset = Vector2(-6, -18)
+script = ExtResource("d3_hanging_lid")
+squeezed = Vector2(0.5, 0.4)

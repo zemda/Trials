@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
+
+[node name="CeilingMask" instance=ExtResource("mask")]
+open_for = 1.5
+
+[node name="Look" parent="." index="0"]
+position = Vector2(28, 28)
+rotation = -0.785398
+thick = 80.0
+
+[node name="Face" parent="." index="1"]
+position = Vector2(0, 0)
+rotation = 0.5

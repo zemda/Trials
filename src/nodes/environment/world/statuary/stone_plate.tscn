@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="plate"]
+
+[node name="StonePlate" instance=ExtResource("plate")]
+by_player = false
+by_enemies = false
+by_stone = true
+cable = false
+
+[connection signal="strained" from="." to="Sound" method="say" binds=[&"creak"]]

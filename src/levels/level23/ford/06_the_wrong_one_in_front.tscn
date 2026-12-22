@@ -1,0 +1,65 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_s37ha"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_evudf"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_xo107"]
+
+[node name="B06TheWrongOneInFront" type="Node2D" unique_id=210349819]
+
+[node name="Tiles" parent="." unique_id=169100161 instance=ExtResource("1_s37ha")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAEAAAAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQACAAMAAAAiAPL/AQAAAAMAAAAjAPL/AQABAAMAAAAkAPL/AQABAAMAAAAlAPL/AQABAAMAAAAmAPL/AQABAAMAAAAnAPL/AQABAAMAAAAoAPL/AQABAAMAAAApAPL/AQABAAMAAAAqAPL/AQABAAMAAAArAPL/AQABAAMAAAAsAPL/AQABAAMAAAAtAPL/AQABAAMAAAAuAPL/AQABAAMAAAAvAPL/AQABAAMAAAAwAPL/AQABAAMAAAAxAPL/AQABAAMAAAAyAPL/AQABAAMAAAAzAPL/AQABAAMAAAA0APL/AQABAAMAAAA1APL/AQABAAMAAAA2APL/AQABAAMAAAA3APL/AQABAAMAAAA4APL/AQABAAMAAAA5APL/AQABAAMAAAA6APL/AQABAAMAAAA7APL/AQABAAMAAAA8APL/AQABAAMAAAA9APL/AQABAAMAAAA+APL/AQABAAMAAAA/APL/AQABAAMAAABAAPL/AQABAAMAAABBAPL/AQABAAMAAABCAPL/AQABAAMAAABDAPL/AQABAAMAAABEAPL/AQABAAMAAABFAPL/AQABAAMAAABGAPL/AQABAAMAAABHAPL/AQABAAMAAABIAPL/AQABAAMAAABJAPL/AQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=621163354]
+offset_top = -172.0
+offset_right = 1184.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=917338885]
+position = Vector2(32, -8)
+
+[node name="Number" type="Label" parent="." unique_id=369273468]
+z_index = -4
+offset_left = -8.0
+offset_top = -120.0
+offset_right = -8.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_evudf")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "3.6"
+
+[node name="Checkpoint" parent="." unique_id=339906512 instance=ExtResource("3_xo107")]
+position = Vector2(32, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=911845984]
+
+[node name="3_6 m inn" type="Marker2D" parent="Pieces" unique_id=106097612]
+editor_description = "3.6 m inn: x 220, u -15.5. roof u 0. 16 t, stroll 0, pasture x 220 to 238, a small deck on its ridge at u +3, stands wrong"
+position = Vector2(320, 248)
+gizmo_extents = 16.0
+
+[node name="3_6 m barn" type="Marker2D" parent="Pieces" unique_id=960990285]
+editor_description = "3.6 m barn: x 238, u -15.5. roof u 0. 12 t, stroll 0, pasture x 220 to 238"
+position = Vector2(608, 248)
+gizmo_extents = 16.0
+
+[node name="3_6 b gable bell of the inn" type="Marker2D" parent="Pieces" unique_id=993383848]
+editor_description = "3.6 b gable bell of the inn: x 227, u 4. its own, the inn steps back"
+position = Vector2(432, -64)
+gizmo_extents = 16.0
+
+[node name="3_6 b sheaf bell" type="Marker2D" parent="Pieces" unique_id=407779107]
+editor_description = "3.6 b sheaf bell: x 220, u 6. reach 40 t, the barn walks to 20"
+position = Vector2(320, -96)
+gizmo_extents = 16.0
+
+[node name="3_6 b jug bell" type="Marker2D" parent="Pieces" unique_id=1428307337]
+editor_description = "3.6 b jug bell: x 238, u 6. reach 40 t, the inn comes out at 38"
+position = Vector2(608, -96)
+gizmo_extents = 16.0
+
+[node name="3_6 F planks" type="Marker2D" parent="Pieces" unique_id=853168779]
+editor_description = "3.6 F planks: x 239, u 14. the road is planks from x 234 to 244, no pillar under it"
+position = Vector2(624, -224)
+gizmo_extents = 16.0

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/vein_thread.gd" id="1_thread"]
+[ext_resource type="Shader" path="res://assets/shaders/vein.gdshader" id="2_vein"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/vein_skin.svg" id="3_skin"]
+
+[sub_resource type="ShaderMaterial" id="Skin"]
+resource_local_to_scene = true
+shader = ExtResource("2_vein")
+shader_parameter/thick = 2.2
+
+[node name="VeinThread" type="Line2D"]
+texture_repeat = 2
+material = SubResource("Skin")
+width = 14.0
+texture = ExtResource("3_skin")
+texture_mode = 1
+script = ExtResource("1_thread")

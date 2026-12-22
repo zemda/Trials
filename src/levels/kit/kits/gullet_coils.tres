@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapKit" format=3]
+
+[ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/gullet_coils/block_skin.tres" id="skin_res"]
+
+[resource]
+script = ExtResource("1_kit")
+folder = "res://assets/sprites/kits/gullet"
+plate_tint = Color(0.062, 0.058, 0.1, 1)
+art_shade = Color(0.47, 0.45, 0.6, 1)
+exit_color = Color(1, 0.886, 0.549, 1)
+teleport_color = Color(0.78, 0.62, 0.9, 1)
+checkpoint_idle = Color(0.7, 0.55, 0.47, 1)
+checkpoint_lit = Color(1, 0.886, 0.549, 1)
+block_skin = ExtResource("skin_res")

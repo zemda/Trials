@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane_0"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="beast_sheet_1"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/draught/far.svg" id="far_3"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="beast_sheet_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/draught/far_thin.svg" id="far_thin_5"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit_by_beat_6"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/sways_after.gd" id="sways_after_7"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/vapour.gdshader" id="vapour_8"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/creeping_vapour.gd" id="creeping_vapour_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/draught/middle.svg" id="middle_10"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/cloth.gdshader" id="cloth_11"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/hangs_down.gd" id="hangs_down_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/rag_small.svg" id="rag_small_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/rag.svg" id="rag_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/lantern.svg" id="lantern_15"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista_16"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("beast_sheet_1")
+shader_parameter/heat = ExtResource("heat_2")
+shader_parameter/deep = Vector2(220, 316)
+shader_parameter/strength = 0.92
+
+[sub_resource type="ShaderMaterial" id="Vapour"]
+shader = ExtResource("vapour_8")
+shader_parameter/dense = 0.5
+
+[sub_resource type="ShaderMaterial" id="MiddleWreck"]
+shader = ExtResource("beast_sheet_1")
+shader_parameter/heat = ExtResource("heat_2")
+shader_parameter/strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="Large"]
+shader = ExtResource("cloth_11")
+shader_parameter/flutter = 7
+shader_parameter/quick = 7.5
+
+[sub_resource type="ShaderMaterial" id="Small"]
+shader = ExtResource("cloth_11")
+shader_parameter/flutter = 6
+shader_parameter/quick = 9
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[node name="Draught" type="Node2D"]
+z_index = -5
+script = ExtResource("vista_16")
+region = Rect2(2600, 0, 2000, 600)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(1075.2, 72)
+texture = ExtResource("far_3")
+script = ExtResource("beast_sheet_4")
+thin = ExtResource("far_thin_5")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit_by_beat_6")
+
+[node name="Sways" type="Node" parent="Far/Skin"]
+script = ExtResource("sways_after_7")
+lag = 2.4
+delay = 0.1
+
+[node name="Vapour" type="Node2D" parent="Far" node_paths=PackedStringArray("floor_side", "ceiling_side")]
+script = ExtResource("creeping_vapour_9")
+floor_side = NodePath("Low")
+ceiling_side = NodePath("High")
+
+[node name="Low" type="ColorRect" parent="Far/Vapour"]
+material = SubResource("Vapour")
+instance_shader_parameters/side = 1.0
+offset_left = 495.2
+offset_top = 218
+offset_right = 1655.2
+offset_bottom = 280
+
+[node name="High" type="ColorRect" parent="Far/Vapour"]
+material = SubResource("Vapour")
+instance_shader_parameters/side = -1.0
+offset_left = 495.2
+offset_top = -40
+offset_right = 1655.2
+offset_bottom = 22
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Wreck" type="Sprite2D" parent="Middle"]
+material = SubResource("MiddleWreck")
+position = Vector2(1792, 120)
+texture = ExtResource("middle_10")
+script = ExtResource("beast_sheet_4")
+
+[node name="Sways" type="Node" parent="Middle/Wreck"]
+script = ExtResource("sways_after_7")
+lag = 1.68
+delay = 0.05
+
+[node name="Sail1" type="Node2D" parent="Middle"]
+position = Vector2(2382, 182)
+script = ExtResource("hangs_down_12")
+over = 0.24
+delay = 0.05
+pace = 1.2
+way = -1
+sway = 0.03
+period = 2.3
+
+[node name="Body" type="Sprite2D" parent="Middle/Sail1"]
+material = SubResource("Small")
+rotation = -0.12
+texture = ExtResource("rag_small_13")
+centered = false
+offset = Vector2(-165, -54)
+script = ExtResource("beast_sheet_4")
+
+[node name="Sail2" type="Node2D" parent="Middle"]
+position = Vector2(2110, 112)
+script = ExtResource("hangs_down_12")
+over = 0.24
+delay = 0.12
+pace = 1.2
+way = -1
+sway = 0.03
+period = 2.7
+
+[node name="Body" type="Sprite2D" parent="Middle/Sail2"]
+material = SubResource("Large")
+rotation = -0.12
+texture = ExtResource("rag_14")
+centered = false
+offset = Vector2(-211, -74)
+script = ExtResource("beast_sheet_4")
+
+[node name="Sail3" type="Node2D" parent="Middle"]
+position = Vector2(1842, 194)
+script = ExtResource("hangs_down_12")
+over = 0.24
+delay = 0.19
+pace = 1.2
+way = -1
+sway = 0.03
+period = 3.1
+
+[node name="Body" type="Sprite2D" parent="Middle/Sail3"]
+material = SubResource("Small")
+rotation = -0.12
+texture = ExtResource("rag_small_13")
+centered = false
+offset = Vector2(-165, -54)
+script = ExtResource("beast_sheet_4")
+
+[node name="Sail4" type="Node2D" parent="Middle"]
+position = Vector2(1564, 136)
+script = ExtResource("hangs_down_12")
+over = 0.24
+delay = 0.26
+pace = 1.2
+way = -1
+sway = 0.03
+period = 3.5
+
+[node name="Body" type="Sprite2D" parent="Middle/Sail4"]
+material = SubResource("Large")
+rotation = -0.12
+texture = ExtResource("rag_14")
+centered = false
+offset = Vector2(-211, -74)
+script = ExtResource("beast_sheet_4")
+
+[node name="Lamp1" type="Node2D" parent="Middle"]
+position = Vector2(2127, 37)
+script = ExtResource("hangs_down_12")
+over = 2.662
+delay = 0.1
+pace = 0.95
+way = 1
+sway = 0.1
+period = 4.3
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp1"]
+material = SubResource("Plain")
+rotation = 0.24
+texture = ExtResource("lantern_15")
+centered = false
+offset = Vector2(-4, -1)
+
+[node name="Lamp2" type="Node2D" parent="Middle"]
+position = Vector2(1852, 192)
+script = ExtResource("hangs_down_12")
+over = 2.662
+delay = 0.19
+pace = 1.05
+way = 1
+sway = 0.1
+period = 5
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp2"]
+material = SubResource("Plain")
+rotation = 0.24
+texture = ExtResource("lantern_15")
+centered = false
+offset = Vector2(-4, -1)
+
+[node name="Lamp3" type="Node2D" parent="Middle"]
+position = Vector2(1580, 37)
+script = ExtResource("hangs_down_12")
+over = 2.662
+delay = 0.28
+pace = 1.15
+way = 1
+sway = 0.1
+period = 5.7
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp3"]
+material = SubResource("Plain")
+rotation = 0.24
+texture = ExtResource("lantern_15")
+centered = false
+offset = Vector2(-4, -1)

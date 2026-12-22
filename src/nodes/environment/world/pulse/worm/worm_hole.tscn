@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm_hole.gd" id="1_hole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_hole.svg" id="2_flesh"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="3_cue"]
+
+[node name="WormHole" type="Sprite2D"]
+z_index = 1
+texture = ExtResource("2_flesh")
+centered = false
+offset = Vector2(-30, -54)
+script = ExtResource("1_hole")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("3_cue")
+
+[connection signal="strained" from="." to="Sound" method="say" binds=[&"head_out"]]

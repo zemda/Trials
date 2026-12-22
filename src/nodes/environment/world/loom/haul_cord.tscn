@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/haul_cord.gd" id="1_cord"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/loop.svg" id="2_loop"]
+
+[sub_resource type="RectangleShape2D" id="Near"]
+size = Vector2(56, 72)
+
+[node name="HaulCord" type="Node2D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_cord")
+
+[node name="Loop" type="Sprite2D" parent="."]
+texture = ExtResource("2_loop")
+
+[node name="Near" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Near"]
+shape = SubResource("Near")
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-24, -320, 48, 352)
+
+[connection signal="body_entered" from="Near" to="." method="_on_near_body_entered"]
+[connection signal="body_exited" from="Near" to="." method="_on_near_body_exited"]
+[connection signal="screen_entered" from="Seen" to="." method="set_process" binds=[true]]
+[connection signal="screen_exited" from="Seen" to="." method="set_process" binds=[false]]

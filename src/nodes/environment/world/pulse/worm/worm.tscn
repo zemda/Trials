@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm.gd" id="1_worm"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm_leg.tscn" id="2_leg"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm_plate.tscn" id="3_plate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_head.svg" id="4_head"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="5_hazard"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="6_fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/states/state_crawl.gd" id="7_crawl"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/states/state_yield.gd" id="8_yield"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/states/state_turn.gd" id="9_turn"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/states/state_crumble.gd" id="10_crumble"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="loop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_glints.svg" id="glints"]
+
+[sub_resource type="RectangleShape2D" id="Bite"]
+size = Vector2(38, 40)
+
+[sub_resource type="Gradient" id="Fades"]
+colors = PackedColorArray(1, 0.95, 0.86, 0.95, 0.86, 0.78, 1, 0)
+
+[node name="Worm" type="Node2D"]
+z_index = -1
+script = ExtResource("1_worm")
+leg_scene = ExtResource("2_leg")
+plate_scene = ExtResource("3_plate")
+
+[node name="Picture" type="Node2D" parent="."]
+
+[node name="Shine" type="Line2D" parent="Picture"]
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 8.0
+gradient = SubResource("Fades")
+texture = ExtResource("glints")
+texture_mode = 1
+
+[node name="Plates" type="Node2D" parent="Picture"]
+
+[node name="Head" type="Node2D" parent="Picture"]
+
+[node name="Skull" type="Sprite2D" parent="Picture/Head"]
+offset = Vector2(4, -26)
+texture = ExtResource("4_head")
+hframes = 4
+
+[node name="Eye" type="Polygon2D" parent="Picture/Head"]
+visible = false
+z_index = 4096
+z_as_relative = false
+color = Color(1, 0.78, 0.36, 1)
+polygon = PackedVector2Array(4, -35, 9, -34, 9, -30, 4, -31)
+
+[node name="HazardArea" parent="Picture/Head" instance=ExtResource("5_hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="Picture/Head/HazardArea"]
+position = Vector2(1, -23)
+shape = SubResource("Bite")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("6_fsm")
+default_state_path = NodePath("state_crawl")
+steps_itself = false
+
+[node name="state_crawl" type="Node" parent="FSM"]
+script = ExtResource("7_crawl")
+
+[node name="state_yield" type="Node" parent="FSM"]
+script = ExtResource("8_yield")
+
+[node name="state_turn" type="Node" parent="FSM"]
+script = ExtResource("9_turn")
+
+[node name="state_crumble" type="Node" parent="FSM"]
+script = ExtResource("10_crumble")
+
+[node name="Plates" type="VisibleOnScreenNotifier2D" parent="Picture/Head"]
+script = ExtResource("loop")
+key = &"worm"
+reach = 1100.0

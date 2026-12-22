@@ -1,0 +1,30 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_nrohg"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_okvw4"]
+
+[node name="B01OnTheLastBack" type="Node2D" unique_id=777843442]
+
+[node name="Tiles" parent="." unique_id=787191860 instance=ExtResource("1_nrohg")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=417903601]
+offset_top = -172.0
+offset_right = 928.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1357870431]
+position = Vector2(128, -216)
+
+[node name="Number" type="Label" parent="." unique_id=1298569019]
+z_index = -4
+offset_left = 88.0
+offset_top = -120.0
+offset_right = 88.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_okvw4")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "4.1"
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1625442544]

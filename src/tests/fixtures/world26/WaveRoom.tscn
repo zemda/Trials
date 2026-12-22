@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="level"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="tiles"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="box"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/dark_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/leap_mark.tscn" id="leap"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/air/either_air_law.gd" id="law"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/front_clock.tscn" id="front"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/air/cue_clock.tscn" id="cue"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/top.tscn" id="top"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="exit"]
+
+[sub_resource type="RectangleShape2D" id="kill8"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="kill9"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="kill10"]
+size = Vector2(80, 32)
+
+[node name="WaveRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("level")
+camera_limit_left = -160
+camera_limit_right = 1136
+camera_limit_top = -480
+camera_limit_bottom = 96
+level_name = "WaveRoom"
+player_start_point = NodePath("Start")
+respawn_height = 640
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(80, -8)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("tiles")]
+
+[node name="Dark" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -640.0
+offset_top = -960.0
+offset_right = 1760.0
+offset_bottom = 640.0
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="Box1" type="StaticBody2D" parent="."]
+position = Vector2(-320, -480)
+script = ExtResource("box")
+size = Vector2(8, 40)
+
+[node name="Box2" type="StaticBody2D" parent="."]
+position = Vector2(-192, 0)
+script = ExtResource("box")
+size = Vector2(25, 9)
+
+[node name="Box3" type="StaticBody2D" parent="."]
+position = Vector2(304, 0)
+script = ExtResource("box")
+size = Vector2(8, 9)
+
+[node name="Box4" type="StaticBody2D" parent="."]
+position = Vector2(528, 0)
+script = ExtResource("box")
+size = Vector2(8, 9)
+
+[node name="Box5" type="StaticBody2D" parent="."]
+position = Vector2(736, 0)
+script = ExtResource("box")
+size = Vector2(24, 9)
+
+[node name="Box6" type="StaticBody2D" parent="."]
+position = Vector2(864, -128)
+script = ExtResource("box")
+size = Vector2(4, 8)
+
+[node name="Box7" type="StaticBody2D" parent="."]
+position = Vector2(1120, -480)
+script = ExtResource("box")
+size = Vector2(6, 40)
+
+[node name="Kill8" parent="." instance=ExtResource("hazard")]
+position = Vector2(208, 32)
+
+[node name="Shape" type="CollisionShape2D" parent="Kill8"]
+position = Vector2(48, 16)
+shape = SubResource("kill8")
+
+[node name="Grey" type="ColorRect" parent="Kill8"]
+offset_right = 96
+offset_bottom = 32
+color = Color(0.8, 0.25, 0.2, 1)
+
+[node name="Kill9" parent="." instance=ExtResource("hazard")]
+position = Vector2(432, 32)
+
+[node name="Shape" type="CollisionShape2D" parent="Kill9"]
+position = Vector2(48, 16)
+shape = SubResource("kill9")
+
+[node name="Grey" type="ColorRect" parent="Kill9"]
+offset_right = 96
+offset_bottom = 32
+color = Color(0.8, 0.25, 0.2, 1)
+
+[node name="Kill10" parent="." instance=ExtResource("hazard")]
+position = Vector2(656, 32)
+
+[node name="Shape" type="CollisionShape2D" parent="Kill10"]
+position = Vector2(40, 16)
+shape = SubResource("kill10")
+
+[node name="Grey" type="ColorRect" parent="Kill10"]
+offset_right = 80
+offset_bottom = 32
+color = Color(0.8, 0.25, 0.2, 1)
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+goal = Rect2(880, -140, 48, 20)
+
+[node name="A" parent="Stage" instance=ExtResource("leap")]
+position = Vector2(852.8, 0)
+half_width = 16.0
+
+[node name="PuppetA" parent="Stage" instance=ExtResource("puppet")]
+
+[node name="Law" type="Node2D" parent="." node_paths=PackedStringArray("stages")]
+script = ExtResource("law")
+stages = [NodePath("../Stage")]
+comes_on = true
+
+[node name="Front" parent="." instance=ExtResource("front")]
+position = Vector2(400, -200)
+size = Vector2i(90, 44)
+
+[node name="Wave" parent="." instance=ExtResource("wave")]
+position = Vector2(-160, -240)
+size = Vector2i(40, 30)
+travel = Vector2(64, 0)
+speed = 13.5
+lurks = false
+
+[node name="Cue" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("cue")]
+z_index = 5
+position = Vector2(400, -200)
+size = Vector2i(90, 44)
+stage = NodePath("../Stage")
+
+[node name="Lower" parent="Cue" instance=ExtResource("top")]
+position = Vector2(416, 80)
+size = Vector2i(6, 1)
+foot = Vector2(-3, 0)
+delay = 0.6
+falls_for = 1.4
+
+[node name="Upper" parent="Cue" instance=ExtResource("top")]
+position = Vector2(576, 80)
+size = Vector2i(6, 1)
+foot = Vector2(-13, 0)
+delay = 0.6
+falls_for = 1.4
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(1056, -16)

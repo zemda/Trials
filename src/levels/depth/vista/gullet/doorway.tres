@@ -1,0 +1,11 @@
+[gd_resource type="GradientTexture2D" format=3]
+
+[sub_resource type="Gradient" id="Dark"]
+offsets = PackedFloat32Array(0, 0.38, 0.62, 1)
+colors = PackedColorArray(0.055, 0.027, 0.043, 0, 0.055, 0.027, 0.043, 1, 0.055, 0.027, 0.043, 1, 0.055, 0.027, 0.043, 0)
+interpolation_mode = 2
+
+[resource]
+gradient = SubResource("Dark")
+width = 96
+height = 8

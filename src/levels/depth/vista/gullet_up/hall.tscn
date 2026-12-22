@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/far_thin.svg" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/far.svg" id="far"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/vault.tres" id="vault"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/rolls_after.gd" id="rolls_after"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/middle.svg" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/near_thin.svg" id="near_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/near.svg" id="near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/standing_thin.svg" id="standing_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/standing.svg" id="standing"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/door.tres" id="door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/lying_thin.svg" id="lying_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/lying.svg" id="lying"]
+
+[sub_resource type="ShaderMaterial" id="HallFarSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("far_thin")
+shader_parameter/from = Vector2(390.4, 664)
+shader_parameter/strength = 0.75
+
+[sub_resource type="ShaderMaterial" id="HallMiddleSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("middle_thin")
+shader_parameter/from = Vector2(450, 868)
+shader_parameter/strength = 0.75
+
+[sub_resource type="ShaderMaterial" id="HallNearSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("near_thin")
+shader_parameter/from = Vector2(463.6, 668)
+shader_parameter/strength = 0.75
+
+[sub_resource type="ShaderMaterial" id="Fold4Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("standing_thin")
+shader_parameter/from = Vector2(135, 700)
+shader_parameter/strength = 0.8
+
+[sub_resource type="ShaderMaterial" id="Fold5Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("lying_thin")
+shader_parameter/from = Vector2(240, 490)
+shader_parameter/strength = 0.8
+
+[node name="Hall" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(1952, -4856, 1360, 536)
+closed = false
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="HallFar" type="Sprite2D" parent="Far"]
+material = SubResource("HallFarSkin")
+position = Vector2(768, -1378)
+texture = ExtResource("far")
+region_enabled = true
+region_rect = Rect2(-173, -103, 1322, 810)
+
+[node name="Lit" type="Node" parent="Far/HallFar"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("vault")
+
+[node name="Rolls" type="Node" parent="Far/HallFar"]
+script = ExtResource("rolls_after")
+lag = 34
+delay = 0.1
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="HallMiddle" type="Sprite2D" parent="Middle"]
+material = SubResource("HallMiddleSkin")
+position = Vector2(1280.5, -2296)
+texture = ExtResource("middle")
+region_enabled = true
+region_rect = Rect2(-125, -75, 1375, 958)
+
+[node name="Lit" type="Node" parent="Middle/HallMiddle"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("vault")
+
+[node name="Rolls" type="Node" parent="Middle/HallMiddle"]
+script = ExtResource("rolls_after")
+lag = 14
+delay = 0.05
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.72
+far_scale = 0.71
+
+[node name="HallNear" type="Sprite2D" parent="Near"]
+material = SubResource("HallNearSkin")
+position = Vector2(1843.5, -3306)
+texture = ExtResource("near")
+region_enabled = true
+region_rect = Rect2(-72, -44, 1303, 696)
+
+[node name="Lit" type="Node" parent="Near/HallNear"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("vault")
+
+[node name="Rolls" type="Node" parent="Near/HallNear"]
+script = ExtResource("rolls_after")
+lag = 5
+delay = 0
+
+[node name="Door" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.86
+far_scale = 0.85
+
+[node name="Fold4" type="Sprite2D" parent="Door"]
+material = SubResource("Fold4Skin")
+position = Vector2(2713, -4108)
+texture = ExtResource("standing")
+centered = false
+
+[node name="Lit" type="Node" parent="Door/Fold4"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("door")
+
+[node name="Fold5" type="Sprite2D" parent="Door"]
+material = SubResource("Fold5Skin")
+position = Vector2(1569, -4271)
+texture = ExtResource("lying")
+centered = false
+
+[node name="Lit" type="Node" parent="Door/Fold5"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("door")

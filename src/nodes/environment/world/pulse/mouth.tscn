@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/mouth.gd" id="1_mouth"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/mouth_look.gd" id="2_look"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/mouth_chew.gd" id="3_chew"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[node name="Mouth" type="StaticBody2D" groups=["sounds_like_ground"]]
+collision_mask = 0
+script = ExtResource("1_mouth")
+
+[node name="Lips" type="CollisionShape2D" parent="."]
+
+[node name="Near" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Near"]
+
+[node name="Look" type="Node2D" parent="."]
+script = ExtResource("2_look")
+
+[node name="Chew" type="Node" parent="."]
+script = ExtResource("3_chew")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1100.0
+
+[connection signal="gaped" from="." to="Sound" method="say_either" binds=[&"mouth_open", &"ring_open"]]
+[connection signal="closed" from="." to="Sound" method="say" binds=[&"ring_shut"]]
+[connection signal="snapped" from="." to="Sound" method="say" binds=[&"snap"]]
+[connection signal="trembled" from="." to="Sound" method="say_either" binds=[&"teeth", &"tremble"]]
+[connection signal="took" from="Chew" to="Sound" method="say" binds=[&"swallow"]]
+[connection signal="spat" from="Chew" to="Sound" method="say" binds=[&"throw_off"]]

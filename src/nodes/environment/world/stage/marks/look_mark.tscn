@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/marks/stand_mark.gd" id="mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_eye.svg" id="sign"]
+
+[node name="Mark" type="Node2D" node_paths=PackedStringArray("eye")]
+z_index = -1
+script = ExtResource("mark")
+looks = 1
+eye = NodePath("Sign")
+
+[node name="Sign" type="Sprite2D" parent="."]
+texture_filter = 2
+position = Vector2(0, -34)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("sign")

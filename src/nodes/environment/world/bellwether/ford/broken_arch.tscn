@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/broken_arch.svg" id="arch"]
+
+[node name="BrokenArch" type="Sprite2D"]
+z_index = -3
+texture_filter = 1
+texture = ExtResource("arch")
+centered = false
+offset = Vector2(-124, -72)

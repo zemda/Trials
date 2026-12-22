@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_sr64r"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_j5sqr"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_lh8om"]
+[ext_resource type="Resource" path="res://levels/background/themes/gullet_coils.tres" id="4_jiwoq"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_8jnf2"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_p2msd"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="7_ibnvx"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="8_ukw2g"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/heartbeat.tscn" id="9_tl582"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/01_crabs_run.tscn" id="10_dg3y2"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/02_road.tscn" id="11_bjxji"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/03_five_bones.tscn" id="12_7fwfq"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/04_window.tscn" id="13_hjf3k"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/05_cut.tscn" id="14_pkbdp"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/06_behind_the_ribs.tscn" id="15_mawoj"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/07_lantern_or_bones.tscn" id="16_1a62s"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/08_eye.tscn" id="17_fv1aa"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/09_neck.tscn" id="18_16llm"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/10_two_halves.tscn" id="19_y2vl3"]
+[ext_resource type="PackedScene" path="res://levels/level22/coils/11_slit.tscn" id="20_hexy0"]
+
+[node name="Level22Coils" type="Node2D" unique_id=45596853 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_sr64r")
+camera_limit_left = -1216.0
+camera_limit_right = 12896.0
+camera_limit_top = -992.0
+camera_limit_bottom = 256.0
+level_name = "Level 22 Coils"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 416.0
+abilities = 67
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1006765647]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=798572022 instance=ExtResource("2_j5sqr")]
+
+[node name="Background" parent="." unique_id=343472744 instance=ExtResource("3_lh8om")]
+z_index = -5
+offset_left = -2016.0
+offset_top = -1592.0
+offset_right = 13696.0
+offset_bottom = 856.0
+map_theme = ExtResource("4_jiwoq")
+
+[node name="DebugUi" parent="." unique_id=896046934 instance=ExtResource("5_8jnf2")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1089111583]
+position = Vector2(-1128, -8)
+
+[node name="Map" type="Node" parent="." unique_id=1557815556]
+
+[node name="base" parent="Map" unique_id=548635159 groups=["Wrappable"] instance=ExtResource("6_p2msd")]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1583238891]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=745261738 instance=ExtResource("7_ibnvx")]
+position = Vector2(9064, -596)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=1457563132 instance=ExtResource("7_ibnvx")]
+position = Vector2(9064, -308)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=831331919 instance=ExtResource("7_ibnvx")]
+position = Vector2(4968, -276)
+
+[node name="Checkpoint4" parent="Checkpoints" unique_id=384506340 instance=ExtResource("7_ibnvx")]
+position = Vector2(6760, -276)
+
+[node name="Checkpoint5" parent="Checkpoints" unique_id=1312722538 instance=ExtResource("7_ibnvx")]
+position = Vector2(-1112, -20)
+
+[node name="Checkpoint6" parent="Checkpoints" unique_id=227949197 instance=ExtResource("7_ibnvx")]
+position = Vector2(1544, -20)
+
+[node name="Checkpoint7" parent="Checkpoints" unique_id=902270096 instance=ExtResource("7_ibnvx")]
+position = Vector2(4600, -20)
+
+[node name="Checkpoint8" parent="Checkpoints" instance=ExtResource("7_ibnvx")]
+position = Vector2(11768, -596)
+
+[node name="LevelDoneArea" parent="." unique_id=1557500080 instance=ExtResource("8_ukw2g")]
+position = Vector2(12792, -840)
+scale_factor = 0.3
+
+[node name="Heartbeat" parent="." unique_id=504506986 instance=ExtResource("9_tl582")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=1383049302]
+
+[node name="B01CrabsRun" parent="Beats" unique_id=246660706 instance=ExtResource("10_dg3y2")]
+position = Vector2(-1152, 0)
+
+[node name="B02Road" parent="Beats" unique_id=554362803 instance=ExtResource("11_bjxji")]
+position = Vector2(352, 0)
+
+[node name="B03FiveBones" parent="Beats" unique_id=683753779 instance=ExtResource("12_7fwfq")]
+position = Vector2(1504, 0)
+
+[node name="B04Window" parent="Beats" unique_id=564589587 instance=ExtResource("13_hjf3k")]
+position = Vector2(3392, 0)
+
+[node name="B05Cut" parent="Beats" unique_id=814098430 instance=ExtResource("14_pkbdp")]
+position = Vector2(4544, 0)
+
+[node name="B06BehindTheRibs" parent="Beats" unique_id=1194113754 instance=ExtResource("15_mawoj")]
+position = Vector2(4928, -256)
+
+[node name="B07LanternOrBones" parent="Beats" unique_id=1725415196 instance=ExtResource("16_1a62s")]
+position = Vector2(6720, -256)
+
+[node name="B08Eye" parent="Beats" unique_id=1639379775 instance=ExtResource("17_fv1aa")]
+position = Vector2(7872, -288)
+
+[node name="B09Neck" parent="Beats" unique_id=168796177 instance=ExtResource("18_16llm")]
+position = Vector2(9568, -240)
+
+[node name="B10TwoHalves" parent="Beats" unique_id=2022835638 instance=ExtResource("19_y2vl3")]
+position = Vector2(9120, -576)
+
+[node name="B11Slit" parent="Beats" unique_id=1539053983 instance=ExtResource("20_hexy0")]
+position = Vector2(11872, -576)

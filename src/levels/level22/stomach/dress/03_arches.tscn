@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_low.svg" id="23_bone_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_high.svg" id="23_bone_high"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_far.svg" id="23_bone_far"]
+
+[node name="Arches" type="Node2D"]
+
+[node name="Low" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(248, -482)
+texture = ExtResource("23_bone_low")
+centered = false
+
+[node name="High" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(680, -338)
+texture = ExtResource("23_bone_high")
+centered = false
+
+[node name="Far" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1112, -482)
+texture = ExtResource("23_bone_far")
+centered = false

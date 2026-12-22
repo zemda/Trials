@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/cocoon/cocoon.gd" id="1_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cocoon.svg" id="2_skin"]
+
+[node name="Cocoon" type="Node2D"]
+script = ExtResource("1_c")
+
+[node name="String" type="Line2D" parent="."]
+points = PackedVector2Array(0, -34, 0, -20)
+width = 2.0
+default_color = Color(0.5, 0.49, 0.54, 1)
+
+[node name="Shell" type="Node2D" parent="."]
+position = Vector2(0, -20)
+
+[node name="Skin" type="Sprite2D" parent="Shell"]
+position = Vector2(-14, 0)
+texture = ExtResource("2_skin")
+centered = false
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-18, -36, 36, 76)

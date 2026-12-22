@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask.gd" id="mask"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_look.gd" id="mask_look"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_lids/lids_open.gd" id="open"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_lids/lids_shut.gd" id="shut"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_lids/lids_stir.gd" id="stir"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_lids/lids_blind.gd" id="blind"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/turning_replay_track.gd" id="replay_track"]
+
+[node name="Mask" type="Node2D" node_paths=PackedStringArray("look", "lids")]
+z_index = -1
+script = ExtResource("mask")
+look = NodePath("Look")
+lids = NodePath("Lids")
+
+[node name="Look" type="Node2D" parent="."]
+scale = Vector2(-1, 1)
+script = ExtResource("mask_look")
+
+[node name="Face" type="Node2D" parent="."]
+position = Vector2(0, -56)
+
+[node name="Bronze" type="Polygon2D" parent="Face"]
+color = Color(0.4, 0.31, 0.17, 1)
+polygon = PackedVector2Array(-16, -24, 16, -24, 22, -10, 20, 8, 8, 24, -8, 24, -20, 8, -22, -10)
+
+[node name="Eyes" type="Node2D" parent="Face"]
+
+[node name="Left" type="Polygon2D" parent="Face/Eyes"]
+color = Color(1, 0.9, 0.5, 1)
+polygon = PackedVector2Array(-16, -6, -10, -10, -4, -6, -10, -2)
+
+[node name="Right" type="Polygon2D" parent="Face/Eyes"]
+color = Color(1, 0.9, 0.5, 1)
+polygon = PackedVector2Array(4, -6, 10, -10, 16, -6, 10, -2)
+
+[node name="Shut" type="Node2D" parent="Face"]
+visible = false
+
+[node name="Left" type="Polygon2D" parent="Face/Shut"]
+color = Color(0.12, 0.09, 0.05, 1)
+polygon = PackedVector2Array(-16, -7, -4, -7, -4, -5, -16, -5)
+
+[node name="Right" type="Polygon2D" parent="Face/Shut"]
+color = Color(0.12, 0.09, 0.05, 1)
+polygon = PackedVector2Array(4, -7, 16, -7, 16, -5, 4, -5)
+
+[node name="Lids" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("Lids_Open")
+steps_itself = false
+
+[node name="Lids_Open" type="Node" parent="Lids"]
+script = ExtResource("open")
+
+[node name="Lids_Shut" type="Node" parent="Lids"]
+script = ExtResource("shut")
+
+[node name="Lids_Stir" type="Node" parent="Lids"]
+script = ExtResource("stir")
+
+[node name="Lids_Blind" type="Node" parent="Lids"]
+script = ExtResource("blind")
+
+[node name="LidsTrack" type="Node" parent="."]
+script = ExtResource("replay_track")
+part = NodePath("../Face/Shut")

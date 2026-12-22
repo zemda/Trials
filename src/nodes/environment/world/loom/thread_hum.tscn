@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/thread_hum.gd" id="1_hum"]
+
+[node name="ThreadHum" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_hum")
+
+[node name="Shape" type="CollisionShape2D" parent="."]

@@ -1,0 +1,74 @@
+class_name Bell
+extends Area2D
+
+signal struck
+
+const PUSH := 5.2
+# radians, speed
+const WIND := Vector2(0.035, 1.1)
+const DIM := Color(0.75, 0.75, 0.75)
+const LIT := Color(1.9, 1.9, 1.9)
+
+## calls houses over from the row behind
+@export var deep := false
+## only houses of this emblem hear it
+@export var emblem: Emblem
+@export_range(64.0, 1600.0, 16.0) var reach := 640.0
+## x of two masts for its rope, a post when 0
+@export var masts := Vector2.ZERO
+## px over the ground, 0 hangs from something of its own
+@export var hangs := 88.0
+## its post stands on its right
+@export var post_right := false
+
+var _swing := RigSpring.new(0.85, 0.07)
+var _tongue := RigSpring.new(1.3, 0.1)
+var _time := 0.0
+
+@onready var _wave: BellWave = $Wave
+@onready var _line: BellLine = $Line
+@onready var _body: Node2D = $Body
+@onready var _clapper: Node2D = $Body/Clapper
+@onready var _slit: CanvasItem = $Body/Slit
+@onready var _mark: Sprite2D = $Body/Emblem
+
+
+func _ready() -> void:
+	_line.masts = masts
+	_line.feet = hangs
+	_line.scale.x = -1.0 if post_right else 1.0
+	if emblem != null:
+		_mark.texture = emblem.art
+	var sight: VisibleOnScreenNotifier2D = $Sight
+	set_physics_process(false)
+	sight.screen_entered.connect(set_physics_process.bind(true))
+	sight.screen_exited.connect(set_physics_process.bind(false))
+	set_aim(HookPoint.Aim.NONE)
+
+
+func _physics_process(delta: float) -> void:
+	_time += delta
+	_swing.step(sin(_time * WIND.y) * WIND.x, delta)
+	_tongue.step(-_swing.value, delta)
+	_body.rotation = _swing.value
+	_clapper.rotation = _tongue.value
+
+
+func hit_by_hook() -> void:
+	_push(PUSH)
+	_wave.ring(reach, deep, emblem)
+	struck.emit()
+
+
+func ring() -> void:
+	_swing.velocity += PUSH
+	_wave.ring(reach, deep, emblem)
+
+
+func _push(hard: float) -> void:
+	var player := GameManager.get_player()
+	_swing.velocity += hard * (-1.0 if player != null and player.global_position.x < global_position.x else 1.0)
+
+
+func set_aim(state: HookPoint.Aim, _spot := Vector2.ZERO) -> void:
+	_slit.modulate = LIT if state == HookPoint.Aim.LOCKED else DIM

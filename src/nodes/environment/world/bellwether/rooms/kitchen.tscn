@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/kitchen.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/cook.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/ladle.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/reader.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/table.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/plates.svg" id="7"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="gFire"]
+colors = PackedColorArray(1, 0.5, 0.16, 0.42, 1, 0.5, 0.16, 0)
+
+[sub_resource type="GradientTexture2D" id="tFire"]
+gradient = SubResource("gFire")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="gCandle"]
+colors = PackedColorArray(1, 0.62, 0.26, 0.34, 1, 0.62, 0.26, 0)
+
+[sub_resource type="GradientTexture2D" id="tCandle"]
+gradient = SubResource("gCandle")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Kitchen" type="Node2D" node_paths=PackedStringArray("slides", "swings", "moon")]
+script = ExtResource("1")
+slides = [NodePath("Plates")]
+swings = [NodePath("Ladle")]
+moon = NodePath("Moon")
+
+[node name="Walls" type="Sprite2D" parent="."]
+position = Vector2(-124, 12)
+texture = ExtResource("2")
+centered = false
+
+[node name="Cook" type="Sprite2D" parent="."]
+position = Vector2(-48, 106)
+texture = ExtResource("3")
+centered = false
+flip_h = true
+
+[node name="Ladle" type="Sprite2D" parent="."]
+position = Vector2(-38, 121)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-22, -2)
+flip_h = true
+
+[node name="Reader" type="Sprite2D" parent="."]
+position = Vector2(52, 108)
+texture = ExtResource("5")
+centered = false
+flip_h = true
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(-21, 112)
+texture = ExtResource("6")
+centered = false
+
+[node name="Plates" type="Sprite2D" parent="."]
+position = Vector2(-21, 104)
+texture = ExtResource("7")
+centered = false
+
+[node name="Fire" type="Sprite2D" parent="."]
+material = SubResource("add")
+position = Vector2(-75, 114)
+scale = Vector2(1.875, 1.40625)
+texture = SubResource("tFire")
+
+[node name="Candle" type="Sprite2D" parent="."]
+material = SubResource("add")
+position = Vector2(43, 104)
+scale = Vector2(0.9375, 0.71875)
+texture = SubResource("tCandle")
+
+[node name="Moon" type="Polygon2D" parent="."]
+color = Color(0.62, 0.74, 0.86, 0.1)
+polygon = PackedVector2Array(-22, 12, 6, 12, 34, 112, -10, 112)

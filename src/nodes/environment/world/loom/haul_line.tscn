@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/haul_line.gd" id="1_haul"]
+
+[node name="HaulLine" type="Node2D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_haul")

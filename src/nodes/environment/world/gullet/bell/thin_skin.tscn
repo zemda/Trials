@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/bell/thin_skin.gd" id="skin"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_skin_7.svg" id="whole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_shreds.svg" id="shreds"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_flake.svg" id="flake"]
+
+[node name="ThinSkin" type="StaticBody2D" groups=["sounds_like_ground"]]
+collision_mask = 0
+script = ExtResource("skin")
+whole = ExtResource("whole")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Whole" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("whole")
+
+[node name="Shreds" type="Node2D" parent="."]
+visible = false
+z_index = 1
+
+[node name="Left" type="Sprite2D" parent="Shreds"]
+texture = ExtResource("shreds")
+centered = false
+offset = Vector2(-3, -12)
+
+[node name="Right" type="Sprite2D" parent="Shreds"]
+scale = Vector2(-1, 1)
+texture = ExtResource("shreds")
+centered = false
+offset = Vector2(-3, -12)
+
+[node name="Flakes" type="CPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 22
+texture = ExtResource("flake")
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(50, 6)
+direction = Vector2(0, 1)
+spread = 60.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 40.0
+initial_velocity_max = 220.0
+angle_max = 360.0
+scale_amount_min = 0.7
+color = Color(0.72, 0.36, 0.38, 1)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 900.0
+
+[connection signal="tore" from="." to="Sound" method="say" binds=[&"skin"]]

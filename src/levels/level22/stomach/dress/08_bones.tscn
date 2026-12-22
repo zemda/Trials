@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_rib_floor.svg" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_rib_roof.svg" id="roof"]
+
+[node name="Bones" type="Node2D"]
+z_index = 1
+
+[node name="Rib1" type="Sprite2D" parent="."]
+position = Vector2(-1702, -274)
+texture = ExtResource("floor")
+centered = false
+flip_h = false
+
+[node name="Rib2" type="Sprite2D" parent="."]
+position = Vector2(-1462, -354)
+texture = ExtResource("roof")
+centered = false
+flip_h = true
+
+[node name="Rib3" type="Sprite2D" parent="."]
+position = Vector2(-950, -274)
+texture = ExtResource("floor")
+centered = false
+flip_h = true
+
+[node name="Rib4" type="Sprite2D" parent="."]
+position = Vector2(-662, -354)
+texture = ExtResource("roof")
+centered = false
+flip_h = false
+
+[node name="Rib5" type="Sprite2D" parent="."]
+position = Vector2(-374, -274)
+texture = ExtResource("floor")
+centered = false
+flip_h = false

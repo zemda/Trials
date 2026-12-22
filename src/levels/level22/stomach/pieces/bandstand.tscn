@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/waltz_soaked.ogg" id="waltz"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.svg" id="halo"]
+[ext_resource type="Script" path="res://levels/depth/air/flicker.gd" id="flicker"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/lake/lake_float.tscn" id="float"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_stand.svg" id="stand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/tuba.svg" id="tuba"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/bass.svg" id="bass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/accordion.svg" id="accordion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/clarinet.svg" id="clarinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/violin.svg" id="violin"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Play"]
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tuba:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9995, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 39.49, -0.49]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bass:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.9995, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 39.49, -0.49]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Accordion:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.9995, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 39.49, -0.49]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Clarinet:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9995, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 39.49, -0.49]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Violin:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.9995, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.49, 39.49, -0.49]
+}
+
+[sub_resource type="AnimationLibrary" id="Tunes"]
+_data = {
+&"play": SubResource("Play")
+}
+
+[node name="Bandstand" instance=ExtResource("float")]
+
+[node name="Wood" type="Sprite2D" parent="Look" index="1"]
+texture = ExtResource("stand")
+centered = false
+offset = Vector2(-118, -102)
+
+[node name="Halo" type="Sprite2D" parent="Look" index="2"]
+material = SubResource("Add")
+position = Vector2(6, -44)
+scale = Vector2(2.6, 1.7)
+texture = ExtResource("halo")
+script = ExtResource("flicker")
+base_alpha = 0.4
+
+[node name="Band" type="Node2D" parent="Look" index="3"]
+modulate = Color(2, 1.28, 1.35, 1)
+position = Vector2(0, -11)
+
+[node name="Tuba" type="Sprite2D" parent="Look/Band" index="0"]
+position = Vector2(-74, 0)
+texture = ExtResource("tuba")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Bass" type="Sprite2D" parent="Look/Band" index="1"]
+position = Vector2(-46, 0)
+texture = ExtResource("bass")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Accordion" type="Sprite2D" parent="Look/Band" index="2"]
+position = Vector2(6, 0)
+texture = ExtResource("accordion")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Clarinet" type="Sprite2D" parent="Look/Band" index="3"]
+position = Vector2(30, 0)
+texture = ExtResource("clarinet")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Violin" type="Sprite2D" parent="Look/Band" index="4"]
+position = Vector2(63, 0)
+texture = ExtResource("violin")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Play" type="AnimationPlayer" parent="Look" index="4"]
+root_node = NodePath("../Band")
+libraries/ = SubResource("Tunes")
+autoplay = &"play"
+
+[node name="Waltz" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("waltz")
+volume_db = -2.0
+autoplay = true
+max_distance = 1300.0
+attenuation = 1.6
+bus = &"SFX"

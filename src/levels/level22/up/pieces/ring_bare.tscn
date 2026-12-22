@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="d1_muscle_ring"]
+
+[node name="Ring" instance=ExtResource("d1_muscle_ring")]
+daylight = false
+
+[node name="Left" parent="." index="2"]
+visible = false
+
+[node name="Right" parent="." index="3"]
+visible = false

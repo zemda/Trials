@@ -1,0 +1,91 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_33t1r"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_melra"]
+[ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_v6mnm"]
+
+[node name="B08TheWoodEnds" type="Node2D" unique_id=1604721307]
+
+[node name="Tiles" parent="." unique_id=2005891905 instance=ExtResource("1_33t1r")]
+tile_map_data = PackedByteArray("AADTAP7/AQAAAAAAAADTAP//AQAAAAEAAADTAAAAAQAAAAEAAADTAAEAAQAAAAEAAADTAAIAAQAAAAEAAADTAAMAAQAAAAEAAADTAAQAAQAAAAEAAADTAAUAAQAAAAEAAADTAAYAAQAAAAEAAADTAAcAAQAAAAEAAADTAAgAAQAAAAEAAADTAAkAAQAAAAEAAADTAAoAAQAAAAEAAADTAAsAAQAAAAEAAADTAAwAAQAAAAEAAADTAA0AAQAAAAEAAADTAA4AAQAAAAEAAADTAA8AAQAAAAEAAADTABAAAQAAAAIAAADUAP7/AQABAAAAAADUAP//AQABAAEAAADUAAAAAQABAAEAAADUAAEAAQABAAEAAADUAAIAAQABAAEAAADUAAMAAQABAAEAAADUAAQAAQABAAEAAADUAAUAAQABAAEAAADUAAYAAQABAAEAAADUAAcAAQABAAEAAADUAAgAAQABAAEAAADUAAkAAQABAAEAAADUAAoAAQABAAEAAADUAAsAAQABAAEAAADUAAwAAQABAAEAAADUAA0AAQABAAEAAADUAA4AAQABAAEAAADUAA8AAQABAAEAAADUABAAAQABAAIAAADVAP7/AQABAAAAAADVAP//AQABAAEAAADVAAAAAQABAAEAAADVAAEAAQABAAEAAADVAAIAAQABAAEAAADVAAMAAQABAAEAAADVAAQAAQABAAEAAADVAAUAAQABAAEAAADVAAYAAQABAAEAAADVAAcAAQABAAEAAADVAAgAAQABAAEAAADVAAkAAQABAAEAAADVAAoAAQABAAEAAADVAAsAAQABAAEAAADVAAwAAQABAAEAAADVAA0AAQABAAEAAADVAA4AAQABAAEAAADVAA8AAQABAAEAAADVABAAAQABAAIAAADWAP7/AQABAAAAAADWAP//AQABAAEAAADWAAAAAQABAAEAAADWAAEAAQABAAEAAADWAAIAAQABAAEAAADWAAMAAQABAAEAAADWAAQAAQABAAEAAADWAAUAAQABAAEAAADWAAYAAQABAAEAAADWAAcAAQABAAEAAADWAAgAAQABAAEAAADWAAkAAQABAAEAAADWAAoAAQABAAEAAADWAAsAAQABAAEAAADWAAwAAQABAAEAAADWAA0AAQABAAEAAADWAA4AAQABAAEAAADWAA8AAQABAAEAAADWABAAAQABAAIAAADXAP7/AQABAAAAAADXAP//AQABAAEAAADXAAAAAQABAAEAAADXAAEAAQABAAEAAADXAAIAAQABAAEAAADXAAMAAQABAAEAAADXAAQAAQABAAEAAADXAAUAAQABAAEAAADXAAYAAQABAAEAAADXAAcAAQABAAEAAADXAAgAAQABAAEAAADXAAkAAQABAAEAAADXAAoAAQABAAEAAADXAAsAAQABAAEAAADXAAwAAQABAAEAAADXAA0AAQABAAEAAADXAA4AAQABAAEAAADXAA8AAQABAAEAAADXABAAAQABAAIAAADYAP7/AQACAAAAAADYAP//AQACAAEAAADYAAAAAQACAAEAAADYAAEAAQACAAEAAADYAAIAAQACAAEAAADYAAMAAQACAAEAAADYAAQAAQACAAEAAADYAAUAAQACAAEAAADYAAYAAQACAAEAAADYAAcAAQACAAEAAADYAAgAAQACAAEAAADYAAkAAQACAAEAAADYAAoAAQACAAEAAADYAAsAAQACAAEAAADYAAwAAQACAAEAAADYAA0AAQACAAEAAADYAA4AAQACAAEAAADYAA8AAQACAAEAAADYABAAAQACAAIAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1889196423]
+offset_top = -172.0
+offset_right = 3472.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2061860191]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=206799459]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_melra")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "4.8"
+
+[node name="Threshold" parent="." unique_id=872446010 instance=ExtResource("4_v6mnm")]
+position = Vector2(3440, -64)
+size = Vector2i(4, 4)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=519702788]
+
+[node name="4_8 m barn" type="Marker2D" parent="Pieces" unique_id=1429145681]
+editor_description = "4.8 m barn: x 643, u -15.5. roof u 0. roof x 637 to 649. "
+position = Vector2(416, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 2" type="Marker2D" parent="Pieces" unique_id=1976573410]
+editor_description = "4.8 m barn: x 663, u -15.5. roof u 0. roof x 657 to 669. "
+position = Vector2(736, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 3" type="Marker2D" parent="Pieces" unique_id=1258826883]
+editor_description = "4.8 m barn: x 683, u -15.5. roof u 0. roof x 677 to 689. "
+position = Vector2(1056, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 4" type="Marker2D" parent="Pieces" unique_id=334474988]
+editor_description = "4.8 m barn: x 703, u -15.5. roof u 0. roof x 697 to 709. "
+position = Vector2(1376, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 5" type="Marker2D" parent="Pieces" unique_id=626132705]
+editor_description = "4.8 m barn: x 723, u -15.5. roof u 0. roof x 717 to 729. "
+position = Vector2(1696, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 6" type="Marker2D" parent="Pieces" unique_id=213377030]
+editor_description = "4.8 m barn: x 743, u -15.5. roof u 0. roof x 737 to 749. "
+position = Vector2(2016, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 7" type="Marker2D" parent="Pieces" unique_id=1067909635]
+editor_description = "4.8 m barn: x 763, u -15.5. roof u 0. roof x 757 to 769. "
+position = Vector2(2336, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 m barn 8" type="Marker2D" parent="Pieces" unique_id=614681186]
+editor_description = "4.8 m barn: x 783, u -15.5. roof u 0. roof x 777 to 789. "
+position = Vector2(2656, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 ~ shallows end" type="Marker2D" parent="Pieces" unique_id=1863907223]
+editor_description = "4.8 ~ shallows end: x 605, u -12. houses go under behind him at 12 t/s, 12 t behind his first step"
+position = Vector2(-192, 192)
+gizmo_extents = 16.0
+
+[node name="4_8 k calf swims" type="Marker2D" parent="Pieces" unique_id=185088293]
+editor_description = "4.8 k calf swims: x 809, u -15.5. roof u -3. x 807 to 811, shifts up to 3 t to meet him"
+position = Vector2(3072, 248)
+gizmo_extents = 16.0
+
+[node name="4_8 F chapel" type="Marker2D" parent="Pieces" unique_id=1024596754]
+editor_description = "4.8 F chapel: x 819, u 8. like a mountain, between them the calf"
+position = Vector2(3232, -128)
+gizmo_extents = 16.0

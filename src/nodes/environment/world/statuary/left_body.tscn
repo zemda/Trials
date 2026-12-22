@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/left_body.gd" id="left"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_body.tscn" id="stone"]
+
+[node name="LeftBody" type="Node2D" node_paths=PackedStringArray("stones")]
+script = ExtResource("left")
+stones = [NodePath("One"), NodePath("Other")]
+
+[node name="One" parent="." instance=ExtResource("stone")]
+there = false
+sleeps = false
+
+[node name="Other" parent="." instance=ExtResource("stone")]
+there = false
+sleeps = false
+
+[node name="Bait" type="Marker2D" parent="One" groups=["stone_bait"]]
+position = Vector2(0, -18)
+
+[node name="Bait" type="Marker2D" parent="Other" groups=["stone_bait"]]
+position = Vector2(0, -18)

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="d1_muscle_ring"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/road_ring.gd" id="d2_road_ring"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/hanging_lid.gd" id="d3_hanging_lid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/ring_8x2.svg" id="d4_ring_8x2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_post.svg" id="d5_09_post"]
+
+[node name="RoadRing" instance=ExtResource("d1_muscle_ring")]
+script = ExtResource("d2_road_ring")
+wide = 8
+thick = 2
+daylight = false
+lips_for = Vector2(8, 2)
+
+[node name="Left" parent="." index="2"]
+position = Vector2(-64, -16)
+texture = ExtResource("d4_ring_8x2")
+offset = Vector2(-8, -22)
+script = ExtResource("d3_hanging_lid")
+falls = 81.0
+squeezed = Vector2(1, 0.36)
+
+[node name="Right" parent="." index="3"]
+position = Vector2(64, -16)
+texture = ExtResource("d4_ring_8x2")
+offset = Vector2(-8, -22)
+script = ExtResource("d3_hanging_lid")
+falls = 81.0
+squeezed = Vector2(1, 0.36)
+
+[node name="PostLeft" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-79, -27)
+texture = ExtResource("d5_09_post")
+centered = false
+
+[node name="PostRight" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(49, -27)
+texture = ExtResource("d5_09_post")
+centered = false
+flip_h = true

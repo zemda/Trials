@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane_0"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="beast_sheet_1"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/nerves/far.svg" id="far_3"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="beast_sheet_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/nerves/far_thin.svg" id="far_thin_5"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit_by_beat_6"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/sways_after.gd" id="sways_after_7"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/vapour.gdshader" id="vapour_8"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/creeping_vapour.gd" id="creeping_vapour_9"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/nerve_light.tres" id="nerve_light_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/nerves/middle.svg" id="middle_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/nerves/middle_thin.svg" id="middle_thin_12"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista_13"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("beast_sheet_1")
+shader_parameter/heat = ExtResource("heat_2")
+shader_parameter/deep = Vector2(294, 270)
+shader_parameter/strength = 0.92
+
+[sub_resource type="ShaderMaterial" id="Vapour"]
+shader = ExtResource("vapour_8")
+shader_parameter/dense = 0.45
+
+[sub_resource type="ShaderMaterial" id="MiddleTrees"]
+shader = ExtResource("beast_sheet_1")
+shader_parameter/heat = ExtResource("nerve_light_10")
+shader_parameter/deep = Vector2(120, 266)
+shader_parameter/strength = 1
+
+[node name="Nerves" type="Node2D"]
+z_index = -5
+script = ExtResource("vista_13")
+region = Rect2(3680, -1900, 1984, 708)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(1401.6, -475.2)
+texture = ExtResource("far_3")
+script = ExtResource("beast_sheet_4")
+thin = ExtResource("far_thin_5")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit_by_beat_6")
+
+[node name="Sways" type="Node" parent="Far/Skin"]
+script = ExtResource("sways_after_7")
+lag = 2.4
+delay = 0.1
+
+[node name="Vapour" type="Node2D" parent="Far" node_paths=PackedStringArray("floor_side", "ceiling_side")]
+script = ExtResource("creeping_vapour_9")
+floor_side = NodePath("Low")
+ceiling_side = NodePath("High")
+
+[node name="Low" type="ColorRect" parent="Far/Vapour"]
+material = SubResource("Vapour")
+instance_shader_parameters/side = 1.0
+offset_left = 791.6
+offset_top = -361.2
+offset_right = 2011.6
+offset_bottom = -299.2
+
+[node name="High" type="ColorRect" parent="Far/Vapour"]
+material = SubResource("Vapour")
+instance_shader_parameters/side = -1.0
+offset_left = 791.6
+offset_top = -651.2
+offset_right = 2011.6
+offset_bottom = -589.2
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Trees" type="Sprite2D" parent="Middle"]
+material = SubResource("MiddleTrees")
+position = Vector2(2336, -792)
+texture = ExtResource("middle_11")
+script = ExtResource("beast_sheet_4")
+thin = ExtResource("middle_thin_12")
+
+[node name="Lit" type="Node" parent="Middle/Trees"]
+script = ExtResource("lit_by_beat_6")
+
+[node name="Sways" type="Node" parent="Middle/Trees"]
+script = ExtResource("sways_after_7")
+lag = 1.6
+delay = 0.05

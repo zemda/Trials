@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/muscle_ring.gd" id="1_ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/ring_lip.svg" id="2_lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/day_beam.svg" id="3_beam"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="RectangleShape2D" id="Shape_shut"]
+size = Vector2(80, 32)
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="MuscleRing" type="StaticBody2D" groups=["sounds_like_ground"]]
+collision_mask = 0
+script = ExtResource("1_ring")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("Shape_shut")
+
+[node name="Light" type="Sprite2D" parent="."]
+z_index = -1
+material = SubResource("Add")
+position = Vector2(0, -36)
+texture = ExtResource("3_beam")
+centered = false
+offset = Vector2(-64, 0)
+
+[node name="Left" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("2_lip")
+centered = false
+offset = Vector2(-46, -34)
+
+[node name="Right" type="Sprite2D" parent="."]
+z_index = -1
+scale = Vector2(-1, 1)
+texture = ExtResource("2_lip")
+centered = false
+offset = Vector2(-46, -34)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="turned" from="." to="Sound" method="say_either" binds=[&"ring_shut", &"ring_open"]]
+[connection signal="trembled" from="." to="Sound" method="say" binds=[&"tremble"]]

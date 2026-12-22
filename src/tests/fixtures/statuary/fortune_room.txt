@@ -1,0 +1,43 @@
+name: Fortune Room
+origin: 0,-30
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam
+
+map:
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+##############
+##############
+##############
+
+
+
+
+
+
+
+
+                                                                                                                                                                      S                                                                                                             C       F
+                                                                                                                                                                #########################################                                                           ###########################
+                                                                                                                                                                #########################################                                                           ###########################
+                                                                                                                                                                #########################################                                                           ###########################
+                                                                                                                                                                #########################################                                                           ###########################
+objects:
+@176,-1 scene=res://nodes/environment/world/statuary/fortune.tscn anchor=centre ahead=Vector2(99.5,0) behind=Vector2(-170.5,-12)
+@1,-29 scene=res://nodes/player/gaze/gaze.tscn anchor=centre

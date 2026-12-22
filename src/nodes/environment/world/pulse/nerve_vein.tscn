@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/nerve_vein.gd" id="1_vein"]
+[ext_resource type="Shader" path="res://assets/shaders/nerve_vein.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/nerve_thread.svg" id="3_thread"]
+
+[sub_resource type="ShaderMaterial" id="Light"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+
+[node name="NerveVein" type="Line2D"]
+z_index = 1
+material = SubResource("Light")
+texture_repeat = 2
+width = 5.0
+texture = ExtResource("3_thread")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("1_vein")

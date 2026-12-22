@@ -1,0 +1,29 @@
+name: Blink Room
+origin: 0,-16
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam
+
+map:
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#                           F
+#                         #####
+#                         #####
+#                         #####
+#                         #####
+#                         #####
+#  S                      #####
+######################### #####
+######################### #####
+######################### #####
+######################### #####
+objects:
+@18,-2 scene=res://nodes/environment/world/statuary/blink.tscn anchor=centre size=Vector2i(3,4) looking=-1
+@1,-15 scene=res://nodes/player/gaze/gaze.tscn anchor=centre

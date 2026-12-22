@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/front/painted_front.gd" id="front"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/front/states/state_whole.gd" id="whole"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/front/states/state_torn.gd" id="torn"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/front/states/state_comes.gd" id="comes"]
+
+[node name="PaintedFront" type="StaticBody2D"]
+z_index = -1
+collision_mask = 0
+script = ExtResource("front")
+
+[node name="Upper" type="CollisionShape2D" parent="."]
+
+[node name="Lower" type="CollisionShape2D" parent="."]
+
+[node name="Shreds" type="CPUParticles2D" parent="."]
+z_index = 2
+emitting = false
+amount = 26
+lifetime = 1.1
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 30)
+spread = 40.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 60.0
+initial_velocity_max = 260.0
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+color = Color(0.5, 0.47, 0.42, 1)
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_whole")
+steps_itself = false
+
+[node name="state_whole" type="Node" parent="FSM"]
+script = ExtResource("whole")
+
+[node name="state_torn" type="Node" parent="FSM"]
+script = ExtResource("torn")
+
+[node name="state_comes" type="Node" parent="FSM"]
+script = ExtResource("comes")

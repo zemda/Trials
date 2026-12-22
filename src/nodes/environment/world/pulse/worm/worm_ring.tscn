@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="1_base"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm_ring.gd" id="2_ring"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_curtain.svg" id="flesh"]
+
+[node name="WormRing" instance=ExtResource("1_base")]
+z_index = -1
+script = ExtResource("2_ring")
+wide = 4
+thick = 6
+daylight = false
+
+[node name="Left" parent="." index="2"]
+visible = false
+
+[node name="Right" parent="." index="3"]
+visible = false
+
+[node name="Flesh" type="Node2D" parent="."]
+
+[node name="Curtain" type="NinePatchRect" parent="Flesh"]
+offset_right = 56.0
+offset_bottom = 206.0
+mouse_filter = 2
+texture = ExtResource("flesh")
+patch_margin_left = 14
+patch_margin_right = 14
+patch_margin_bottom = 34
+axis_stretch_horizontal = 2
+
+[node name="Rim" type="Polygon2D" parent="Flesh"]
+visible = false
+z_index = 4096
+z_as_relative = false
+color = Color(0.95, 0.5, 0.52, 0.8)
+polygon = PackedVector2Array(-0.5, 0.82, 0.5, 0.82, 0.5, 1, -0.5, 1)
+
+[node name="Bite" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1100.0
+
+[connection signal="bit" from="." to="Bite" method="say" binds=[&"worm_cut"]]

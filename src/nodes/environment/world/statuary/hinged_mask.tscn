@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_hinge.gd" id="mask_hinge"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="hook_point"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/turning_replay_track.gd" id="replay_track"]
+
+[node name="HingedMask" instance=ExtResource("mask")]
+
+[node name="Pin" type="Polygon2D" parent="." index="0"]
+color = Color(0.2, 0.17, 0.13, 1)
+polygon = PackedVector2Array(-2, -128, 2, -128, 2, -78, -2, -78)
+
+[node name="Ring" parent="." index="4" instance=ExtResource("hook_point")]
+position = Vector2(-7, -40)
+
+[node name="Hinge" type="Node" parent="." index="5" node_paths=PackedStringArray("mask", "ring")]
+script = ExtResource("mask_hinge")
+mask = NodePath("..")
+ring = NodePath("../Ring")
+
+[node name="FaceTrack" type="Node" parent="." index="6"]
+script = ExtResource("replay_track")
+part = NodePath("../Face")

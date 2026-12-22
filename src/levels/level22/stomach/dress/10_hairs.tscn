@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/gust_hairs.gd" id="hairs"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="stalks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/05_tuft.svg" id="tuft"]
+
+[sub_resource type="ShaderMaterial" id="Hair"]
+shader = ExtResource("stalks")
+shader_parameter/plant = false
+
+[node name="Hairs" type="Node2D"]
+z_index = -1
+script = ExtResource("hairs")
+
+[node name="Near" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-1480, -344, 1420, 368)
+
+[node name="Tuft1" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-606, -159)
+rotation = -0.220
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft2" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-594, -159)
+rotation = 0.100
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft3" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-578, -159)
+rotation = 0.260
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft4" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-1019, -161)
+rotation = 3.342
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft5" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-1006, -161)
+rotation = 3.022
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft6" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-998, -161)
+rotation = 2.842
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft7" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-133, -319)
+rotation = 3.322
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft8" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-112, -319)
+rotation = 3.042
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft9" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-1346, -1)
+rotation = 0.120
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft10" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-1329, -1)
+rotation = -0.200
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft11" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-1106, -1)
+rotation = 0.100
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft12" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-918, -1)
+rotation = -0.150
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft13" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-734, -1)
+rotation = 0.200
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft14" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-716, -1)
+rotation = -0.100
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft15" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-487, -1)
+rotation = 0.050
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft16" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-272, -1)
+rotation = -0.200
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft17" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-255, -1)
+rotation = 0.150
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft18" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-1284, -319)
+rotation = 3.242
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft19" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-884, -319)
+rotation = 2.962
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft20" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-866, -319)
+rotation = 3.242
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft21" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-541, -319)
+rotation = 3.342
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft22" type="Sprite2D" parent="."]
+material = SubResource("Hair")
+position = Vector2(-236, -319)
+rotation = 3.042
+scale = Vector2(1, 1)
+texture = ExtResource("tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true

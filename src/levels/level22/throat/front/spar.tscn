@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/front/spar.svg" id="spar"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/swings_on_beat.gd" id="swings"]
+
+[node name="Spar" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-20, -42, 289, 122)
+parts = Array[Rect2]([Rect2(-20, -42, 48, 122), Rect2(28, -38, 48, 118), Rect2(76, -30, 48, 110), Rect2(124, -25, 48, 63), Rect2(172, -10, 48, 52), Rect2(220, -2, 49, 49)])
+
+[node name="Swings" type="Node2D" parent="."]
+script = ExtResource("swings")
+jerk = 0.012
+reach = 0.004
+period = 4.0
+
+[node name="Sprite" type="Sprite2D" parent="Swings"]
+texture = ExtResource("spar")
+centered = false
+offset = Vector2(-20, -110)

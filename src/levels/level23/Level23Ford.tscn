@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_601ft"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_fqyvu"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_4wxi4"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="4_wije2"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_h7iii"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_1emc8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="7_yeqnf"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/01_deaf.tscn" id="8_pkswq"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/02_something_else.tscn" id="9_tfr8y"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/03_at_your_feet.tscn" id="10_xchav"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/04_hand_or_hut.tscn" id="11_r0wq3"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/05_let_it_knock.tscn" id="12_07bnm"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/06_the_wrong_one_in_front.tscn" id="13_5gygj"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/07_from_hand_to_hand.tscn" id="14_h6rha"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/08_the_clap.tscn" id="15_o1lve"]
+[ext_resource type="PackedScene" path="res://levels/level23/ford/09_the_mill.tscn" id="16_fe656"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_rows.gd" id="rows"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="barn"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/sheaf.tres" id="sheaf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="hut"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/key.tres" id="key"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/cue.gd" id="cue"]
+
+[node name="Level23Ford" type="Node2D" unique_id=1762933239 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_601ft")
+camera_limit_left = -112.0
+camera_limit_right = 7440.0
+camera_limit_top = 228.0
+camera_limit_bottom = 708.0
+level_name = "Level23Ford"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=129060978]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1044519812 instance=ExtResource("2_fqyvu")]
+
+[node name="Background" parent="." unique_id=830829131 instance=ExtResource("3_4wxi4")]
+z_index = -5
+offset_left = -800.0
+offset_top = -716.0
+offset_right = 8272.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_wije2")
+
+[node name="DebugUi" parent="." unique_id=756590551 instance=ExtResource("5_h7iii")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=307033498]
+position = Vector2(16, 488)
+
+[node name="Map" type="Node" parent="." unique_id=372079946]
+
+[node name="base" parent="Map" unique_id=1211696835 groups=["Wrappable"] instance=ExtResource("6_1emc8")]
+
+[node name="Handbell" parent="." unique_id=394377221 instance=ExtResource("7_yeqnf")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=890221032]
+
+[node name="B01Deaf" parent="Beats" unique_id=1055411551 instance=ExtResource("8_pkswq")]
+position = Vector2(-112, 400)
+
+[node name="B02SomethingElse" parent="Beats" unique_id=980593239 instance=ExtResource("9_tfr8y")]
+position = Vector2(688, 400)
+
+[node name="B03AtYourFeet" parent="Beats" unique_id=180918229 instance=ExtResource("10_xchav")]
+position = Vector2(1392, 400)
+
+[node name="B04HandOrHut" parent="Beats" unique_id=2098132961 instance=ExtResource("11_r0wq3")]
+position = Vector2(2000, 400)
+
+[node name="B05LetItKnock" parent="Beats" unique_id=768328398 instance=ExtResource("12_07bnm")]
+position = Vector2(2752, 400)
+
+[node name="B06TheWrongOneInFront" parent="Beats" unique_id=210349819 instance=ExtResource("13_5gygj")]
+position = Vector2(3200, 400)
+
+[node name="B07FromHandToHand" parent="Beats" unique_id=1659428357 instance=ExtResource("14_h6rha")]
+position = Vector2(4384, 400)
+
+[node name="B08TheClap" parent="Beats" unique_id=2086874585 instance=ExtResource("15_o1lve")]
+position = Vector2(5952, 400)
+
+[node name="B09TheMill" parent="Beats" unique_id=1464772723 instance=ExtResource("16_fe656")]
+position = Vector2(6864, 400)
+
+[node name="Rows" type="Node" parent="."]
+script = ExtResource("rows")
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="Barn" parent="Houses" instance=ExtResource("barn")]
+position = Vector2(16, 648)
+pasture = Vector2(16, 528)
+stroll = 0.0
+asleep = true
+emblem = ExtResource("sheaf")
+
+[node name="Hut" parent="Houses" instance=ExtResource("hut")]
+position = Vector2(2256, 648)
+row = 211.0
+pasture = Vector2(2256, 2560)
+stroll = 0.0
+emblem = ExtResource("key")
+
+[node name="GetsUp" type="Node" parent="Houses" node_paths=PackedStringArray("stands_on")]
+script = ExtResource("cue")
+stands_on = NodePath("../Barn")
+after = 0.7
+
+[connection signal="fired" from="Houses/GetsUp" to="Houses/Barn" method="set_off"]

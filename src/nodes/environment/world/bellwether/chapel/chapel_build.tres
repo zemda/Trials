@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HouseBuild" format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_build.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/thigh.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/shin.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/foot.svg" id="4"]
+
+[resource]
+script = ExtResource("1")
+thigh = ExtResource("2")
+shin = ExtResource("3")
+foot = ExtResource("4")
+stands = 392.0
+hips = 208.0
+depth = 208.0
+upper = 216.0
+lower = 218.0

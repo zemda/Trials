@@ -1,0 +1,311 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver.gd" id="1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_leg.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_leg_short.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_leg_wide.tscn" id="4"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_body.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/abdomen.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/feeler_upper.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/feeler_lower.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/head.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/jaw.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/eyes.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/eye_glow.svg" id="12"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_bonds.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="14"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="15"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_fray.gd" id="16"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_blow.gd" id="17"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/wood.wav" id="18"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="19"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_away.gd" id="20"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_comes.gd" id="21"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_hangs.gd" id="22"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_aims.gd" id="23"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_strikes.gd" id="24"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_sags.gd" id="25"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_pulls.gd" id="26"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_spent.gd" id="27"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_falls.gd" id="28"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_lies.gd" id="29"]
+
+[sub_resource type="CanvasItemMaterial" id="Glow"]
+blend_mode = 1
+
+[node name="Weaver" type="Node2D"]
+z_index = -1
+script = ExtResource("1")
+
+[node name="Line" type="Line2D" parent="."]
+points = PackedVector2Array(0, -560, 0, -288)
+width = 1.5
+default_color = Color(0.62, 0.57, 0.53, 1)
+
+[node name="Legs" type="Node2D" parent="."]
+
+[node name="LowLeft" parent="Legs" instance=ExtResource("3")]
+hip = Vector2(-1.9, 1.7)
+hold = Vector2(-6.8, -3.2)
+upper = 7.5
+lower = 8.5
+bends = Vector2(-1, -0.6)
+tucks = Vector2(-1, 3.9)
+bends_tied = Vector2(-1, 0.2)
+
+[node name="LowRight" parent="Legs" instance=ExtResource("3")]
+hip = Vector2(1.9, 1.7)
+hold = Vector2(6.8, -3.2)
+upper = 7.5
+lower = 8.5
+bends = Vector2(1, -0.6)
+tucks = Vector2(1, 3.9)
+bends_tied = Vector2(1, 0.2)
+
+[node name="HighLeft" parent="Legs" instance=ExtResource("2")]
+modulate = Color(0.62, 0.62, 0.66, 1)
+hip = Vector2(-1.7, 0.4)
+hold = Vector2(-16, -26)
+upper = 10.5
+lower = 12.5
+bends = Vector2(-1, 0.2)
+tucks = Vector2(-1.7, -2.7)
+bends_tied = Vector2(-1, -0.5)
+
+[node name="HighRight" parent="Legs" instance=ExtResource("2")]
+modulate = Color(0.62, 0.62, 0.66, 1)
+hip = Vector2(1.7, 0.4)
+hold = Vector2(16, -26)
+upper = 10.5
+lower = 12.5
+bends = Vector2(1, 0.2)
+tucks = Vector2(1.7, -2.7)
+bends_tied = Vector2(1, -0.5)
+
+[node name="DeepLeft" parent="Legs" instance=ExtResource("2")]
+hip = Vector2(-2, 1.3)
+hold = Vector2(-22, -5.5)
+upper = 11.0
+lower = 12.5
+bends = Vector2(-0.3, -1)
+tucks = Vector2(-1.6, 3.2)
+bends_tied = Vector2(-1, 0.5)
+
+[node name="DeepRight" parent="Legs" instance=ExtResource("2")]
+hip = Vector2(2, 1.3)
+hold = Vector2(22, -5.5)
+upper = 11.0
+lower = 12.5
+bends = Vector2(0.3, -1)
+tucks = Vector2(1.6, 3.2)
+bends_tied = Vector2(1, 0.5)
+
+[node name="WideLeft" parent="Legs" instance=ExtResource("4")]
+hip = Vector2(-2, 0.9)
+hold = Vector2(-22, -14.5)
+upper = 14.0
+lower = 10.5
+bends = Vector2(0, -1)
+tucks = Vector2(-2.3, -1)
+bends_tied = Vector2(-1, 0)
+
+[node name="WideRight" parent="Legs" instance=ExtResource("4")]
+hip = Vector2(2, 0.9)
+hold = Vector2(22, -14.5)
+upper = 14.0
+lower = 10.5
+bends = Vector2(0, -1)
+tucks = Vector2(2.3, -1)
+bends_tied = Vector2(1, 0)
+
+[node name="Body" type="Node2D" parent="."]
+script = ExtResource("5")
+
+[node name="Back" type="Sprite2D" parent="Body"]
+position = Vector2(0, 18)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-60, -82)
+
+[node name="Head" type="Node2D" parent="Body"]
+position = Vector2(0, 26)
+
+[node name="FeelerLeft" type="Sprite2D" parent="Body/Head"]
+position = Vector2(-15, 11)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-4, -6)
+
+[node name="Lower" type="Sprite2D" parent="Body/Head/FeelerLeft"]
+position = Vector2(13, 0)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-4, -6)
+
+[node name="FeelerRight" type="Sprite2D" parent="Body/Head"]
+position = Vector2(15, 11)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-4, -6)
+
+[node name="Lower" type="Sprite2D" parent="Body/Head/FeelerRight"]
+position = Vector2(13, 0)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-4, -6)
+
+[node name="Face" type="Sprite2D" parent="Body/Head"]
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-40, -26)
+
+[node name="JawLeft" type="Sprite2D" parent="Body/Head"]
+position = Vector2(-7.5, 12)
+scale = Vector2(-1, 1)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-9, -4)
+
+[node name="JawRight" type="Sprite2D" parent="Body/Head"]
+position = Vector2(7.5, 12)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-9, -4)
+
+[node name="Eyes" type="Node2D" parent="Body/Head"]
+
+[node name="Lights" type="Sprite2D" parent="Body/Head/Eyes"]
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-40, -26)
+
+[node name="Glow" type="Sprite2D" parent="Body/Head/Eyes"]
+material = SubResource("Glow")
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-40, -28)
+
+[node name="Bonds" type="Node2D" parent="Body" node_paths=PackedStringArray("weaver")]
+z_index = 1
+script = ExtResource("13")
+weaver = NodePath("../..")
+
+[node name="Rope1" type="Line2D" parent="Body/Bonds"]
+visible = false
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 12, 0, 24, 0, 36, 0, 48, 0, 60, 0, 72, 0, 84, 0, 96, 0)
+width = 6.0
+texture = ExtResource("14")
+texture_mode = 1
+
+[node name="Rope2" type="Line2D" parent="Body/Bonds"]
+visible = false
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 12, 0, 24, 0, 36, 0, 48, 0, 60, 0, 72, 0, 84, 0, 96, 0)
+width = 6.0
+texture = ExtResource("14")
+texture_mode = 1
+
+[node name="Rope3" type="Line2D" parent="Body/Bonds"]
+visible = false
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 12, 0, 24, 0, 36, 0, 48, 0, 60, 0, 72, 0, 84, 0, 96, 0)
+width = 6.0
+texture = ExtResource("14")
+texture_mode = 1
+
+[node name="Rope4" type="Line2D" parent="Body/Bonds"]
+visible = false
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 12, 0, 24, 0, 36, 0, 48, 0, 60, 0, 72, 0, 84, 0, 96, 0)
+width = 6.0
+texture = ExtResource("14")
+texture_mode = 1
+
+[node name="Twang" type="AudioStreamPlayer2D" parent="Body"]
+stream = ExtResource("15")
+pitch_scale = 0.6
+
+[node name="Fray" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("16")
+
+[node name="Snap" type="AudioStreamPlayer2D" parent="Fray"]
+stream = ExtResource("15")
+volume_db = -9.0
+pitch_scale = 1.7
+
+[node name="Blow" type="CPUParticles2D" parent="."]
+z_index = 2
+emitting = false
+amount = 14
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(9, 1)
+direction = Vector2(0, -1)
+spread = 48.0
+gravity = Vector2(0, 620)
+initial_velocity_min = 70.0
+initial_velocity_max = 190.0
+scale_amount_min = 1.0
+scale_amount_max = 2.6
+color = Color(0.79, 0.71, 0.61, 1)
+script = ExtResource("17")
+
+[node name="Thud" type="AudioStreamPlayer2D" parent="Blow"]
+stream = ExtResource("18")
+volume_db = -4.0
+pitch_scale = 0.55
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("19")
+default_state_path = NodePath("state_away")
+steps_itself = false
+
+[node name="state_away" type="Node" parent="FSM"]
+script = ExtResource("20")
+bright = 0.0
+
+[node name="state_comes" type="Node" parent="FSM"]
+script = ExtResource("21")
+
+[node name="state_hangs" type="Node" parent="FSM"]
+script = ExtResource("22")
+
+[node name="state_aims" type="Node" parent="FSM"]
+script = ExtResource("23")
+gape = 0.6
+pants = 0.5
+
+[node name="state_strikes" type="Node" parent="FSM"]
+script = ExtResource("24")
+gape = 1.0
+
+[node name="state_sags" type="Node" parent="FSM"]
+script = ExtResource("25")
+gape = 0.9
+pants = 0.9
+
+[node name="state_pulls" type="Node" parent="FSM"]
+script = ExtResource("26")
+gape = 0.4
+pants = 0.5
+
+[node name="state_spent" type="Node" parent="FSM"]
+script = ExtResource("27")
+gape = 0.35
+pants = 1.3
+
+[node name="state_falls" type="Node" parent="FSM"]
+script = ExtResource("28")
+gape = 1.0
+bright = 0.5
+pants = 0.0
+
+[node name="state_lies" type="Node" parent="FSM"]
+script = ExtResource("29")
+gape = 0.2
+bright = 0.0
+pants = 0.0

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/palette.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.svg" id="2_face"]
+[ext_resource type="Resource" path="res://levels/depth/themes/flies_light.tres" id="3_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/flies_vista.tscn" id="4_vista"]
+
+[node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Vista" parent="." instance=ExtResource("4_vista")]
+home = Vector2(0, -1184)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("2_pal")
+face_detail = ExtResource("2_face")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.95, 0.75, 0.5, 0.28)

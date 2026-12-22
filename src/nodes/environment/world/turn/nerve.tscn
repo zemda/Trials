@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/turn/nerve.gd" id="1_nerve"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/turn/nerve_knot.svg" id="2_knot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/turn/nerve_veins.svg" id="3_veins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/turn/nerve_cord.svg" id="3_cord"]
+[ext_resource type="Script" path="res://nodes/environment/shared/aim_lock_reticle.gd" id="4_reticle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/hook_point/hook_point_lock.svg" id="5_lock"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="CircleShape2D" id="Circle_bite"]
+radius = 14.0
+
+[node name="Nerve" type="Area2D"]
+z_index = 1
+collision_mask = 0
+script = ExtResource("1_nerve")
+
+[node name="Bite" type="CollisionShape2D" parent="."]
+position = Vector2(0, 15)
+shape = SubResource("Circle_bite")
+
+[node name="Veins" type="Sprite2D" parent="."]
+texture = ExtResource("3_veins")
+offset = Vector2(0, -20)
+
+[node name="Cord" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("3_cord")
+centered = false
+offset = Vector2(-6, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 0)
+
+[node name="Knot" type="Sprite2D" parent="."]
+position = Vector2(0, 15)
+texture = ExtResource("2_knot")
+
+[node name="Lock" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, 15)
+z_index = 1
+script = ExtResource("4_reticle")
+
+[node name="TopLeft" type="Sprite2D" parent="Lock"]
+texture = ExtResource("5_lock")
+centered = false
+
+[node name="TopRight" type="Sprite2D" parent="Lock"]
+texture = ExtResource("5_lock")
+centered = false
+flip_h = true
+
+[node name="BottomLeft" type="Sprite2D" parent="Lock"]
+texture = ExtResource("5_lock")
+centered = false
+flip_v = true
+
+[node name="BottomRight" type="Sprite2D" parent="Lock"]
+texture = ExtResource("5_lock")
+centered = false
+flip_h = true
+flip_v = true
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="struck" from="." to="Sound" method="say" binds=[&"nerve"]]
+[connection signal="thudded" from="." to="Sound" method="say" binds=[&"nerve_dull"]]

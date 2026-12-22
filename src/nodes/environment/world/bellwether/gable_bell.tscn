@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="1_bell"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/gable_bell.gd" id="2_gable"]
+
+[node name="GableBell" instance=ExtResource("1_bell")]
+physics_interpolation_mode = 2
+script = ExtResource("2_gable")

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
+
+[node name="HallMask" instance=ExtResource("mask")]
+open_for = 2.0
+begins_at = 2.0
+
+[node name="Look" parent="." index="0"]
+thick = 256.0
+far = 2048.0

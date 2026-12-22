@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/woven_house.gd" id="1_house"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/woven_leg.gd" id="2_leg"]
+
+[node name="WovenHouse" type="AnimatableBody2D"]
+collision_layer = 64
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_house")
+
+[node name="Roof" type="CollisionShape2D" parent="."]
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="Leg1" type="Node2D" parent="."]
+script = ExtResource("2_leg")
+
+[node name="Leg2" type="Node2D" parent="."]
+script = ExtResource("2_leg")
+
+[node name="Leg3" type="Node2D" parent="."]
+script = ExtResource("2_leg")
+
+[node name="Leg4" type="Node2D" parent="."]
+script = ExtResource("2_leg")

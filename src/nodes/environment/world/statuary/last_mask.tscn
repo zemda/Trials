@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_break.gd" id="mask_break"]
+
+[node name="LastMask" instance=ExtResource("mask")]
+open_for = 1.5
+shut_for = 2.5
+begins_at = 1.5
+blinded_for = 2.0
+
+[node name="Look" parent="." index="0"]
+thick = 224.0
+
+[node name="Face" parent="." index="1"]
+position = Vector2(0, -80)
+scale = Vector2(2.6, 2.6)
+
+[node name="RightHalf" type="Polygon2D" parent="Face" index="0"]
+color = Color(0.4, 0.31, 0.17, 1)
+polygon = PackedVector2Array(1, -24, 16, -24, 22, -10, 20, 8, 8, 24, 1, 24, -3, 10, 4, 0, -2, -12)
+
+[node name="Bronze" parent="Face" index="1"]
+polygon = PackedVector2Array(-16, -24, 0, -24, -3, -12, 3, 0, -4, 10, 0, 24, -8, 24, -20, 8, -22, -10)
+
+[node name="Break" type="Node" parent="." index="4" node_paths=PackedStringArray("mask", "first", "rest")]
+script = ExtResource("mask_break")
+mask = NodePath("..")
+first = [NodePath("../Face/RightHalf"), NodePath("../Face/Eyes/Right"), NodePath("../Face/Shut/Right")]
+rest = [NodePath("../Face/Bronze"), NodePath("../Face/Eyes"), NodePath("../Face/Shut/Left")]

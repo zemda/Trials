@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/dance/far_thin.svg" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/dance/far.svg" id="far"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/day_deep.tres" id="day"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/dance/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/dance/middle.svg" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/standing_thin.svg" id="standing_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/standing.svg" id="standing"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/door.tres" id="door"]
+
+[sub_resource type="ShaderMaterial" id="DanceFarSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("far_thin")
+shader_parameter/from = Vector2(271.6, 1040)
+shader_parameter/strength = 0.58
+
+[sub_resource type="ShaderMaterial" id="DanceMiddleSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("middle_thin")
+shader_parameter/from = Vector2(231.6, 1353.5)
+shader_parameter/strength = 0.58
+
+[sub_resource type="ShaderMaterial" id="Fold2Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("standing_thin")
+shader_parameter/from = Vector2(135, 700)
+shader_parameter/strength = 0.46
+
+[sub_resource type="ShaderMaterial" id="Fold3Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("standing_thin")
+shader_parameter/from = Vector2(135, 700)
+shader_parameter/strength = 0.46
+
+[node name="Dance" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(2992, -3776, 320, 1664)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="DanceFar" type="Sprite2D" parent="Far"]
+material = SubResource("DanceFarSkin")
+position = Vector2(433, -1476)
+texture = ExtResource("far")
+region_enabled = true
+region_rect = Rect2(-173, -103, 1025, 1186)
+centered = false
+
+[node name="Lit" type="Node" parent="Far/DanceFar"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("day")
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="DanceMiddle" type="Sprite2D" parent="Middle"]
+material = SubResource("DanceMiddleSkin")
+position = Vector2(1162, -2200)
+texture = ExtResource("middle")
+region_enabled = true
+region_rect = Rect2(-125, -75, 829, 1457)
+centered = false
+
+[node name="Lit" type="Node" parent="Middle/DanceMiddle"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("day")
+
+[node name="Door" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.86
+far_scale = 0.85
+
+[node name="Fold2" type="Sprite2D" parent="Door"]
+material = SubResource("Fold2Skin")
+position = Vector2(2438, -2195)
+texture = ExtResource("standing")
+centered = false
+
+[node name="Lit" type="Node" parent="Door/Fold2"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("door")
+
+[node name="Fold3" type="Sprite2D" parent="Door"]
+material = SubResource("Fold3Skin")
+position = Vector2(2713, -3324)
+texture = ExtResource("standing")
+centered = false
+
+[node name="Lit" type="Node" parent="Door/Fold3"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("door")

@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/phase_block/phase_block.gd" id="2_block"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loom_beat.gd" id="3_beat"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="4_needles"]
+
+[node name="B03Floor" type="Node2D" unique_id=1632943305]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=926161122]
+offset_top = -304.0
+offset_right = 704.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=168038807]
+position = Vector2(576, -8)
+
+[node name="Needles" type="Node2D" parent="."]
+
+[node name="Needles1" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(16, 208)
+
+[node name="Needles2" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(80, 208)
+
+[node name="Needles3" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(144, 208)
+
+[node name="Needles4" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(208, 208)
+
+[node name="Needles5" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(272, 208)
+
+[node name="Needles6" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(336, 208)
+
+[node name="Needles7" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(400, 208)
+
+[node name="Needles8" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(464, 208)
+
+[node name="Needles9" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(528, 208)
+
+[node name="Needles10" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(592, 208)
+
+[node name="Needles11" parent="Needles" instance=ExtResource("4_needles")]
+position = Vector2(656, 208)
+
+[node name="Warp" type="Node2D" parent="."]
+
+[node name="Field1" type="StaticBody2D" parent="Warp"]
+position = Vector2(32, 184)
+script = ExtResource("2_block")
+group = 0
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field2" type="StaticBody2D" parent="Warp"]
+position = Vector2(96, 184)
+script = ExtResource("2_block")
+group = 1
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field3" type="StaticBody2D" parent="Warp"]
+position = Vector2(160, 184)
+script = ExtResource("2_block")
+group = 0
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field4" type="StaticBody2D" parent="Warp"]
+position = Vector2(224, 184)
+script = ExtResource("2_block")
+group = 1
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field5" type="StaticBody2D" parent="Warp"]
+position = Vector2(288, 184)
+script = ExtResource("2_block")
+group = 0
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field6" type="StaticBody2D" parent="Warp"]
+position = Vector2(352, 184)
+script = ExtResource("2_block")
+group = 1
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field7" type="StaticBody2D" parent="Warp"]
+position = Vector2(416, 184)
+script = ExtResource("2_block")
+group = 0
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field8" type="StaticBody2D" parent="Warp"]
+position = Vector2(480, 184)
+script = ExtResource("2_block")
+group = 1
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field9" type="StaticBody2D" parent="Warp"]
+position = Vector2(544, 184)
+script = ExtResource("2_block")
+group = 0
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field10" type="StaticBody2D" parent="Warp"]
+position = Vector2(608, 184)
+script = ExtResource("2_block")
+group = 1
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)
+
+[node name="Field11" type="StaticBody2D" parent="Warp"]
+position = Vector2(672, 184)
+script = ExtResource("2_block")
+group = 0
+binding_script = ExtResource("3_beat")
+cells = Vector2i(4, 1)

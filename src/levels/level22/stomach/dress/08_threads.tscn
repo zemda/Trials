@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://nodes/environment/world/gullet/nerve_threads.tres" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_roots.svg" id="roots"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_sprigs.svg" id="sprigs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_wound.svg" id="wound"]
+
+[node name="Threads" type="Node2D"]
+material = ExtResource("light")
+
+[node name="Floor1" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-1920, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+flip_h = false
+
+[node name="Roof1" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-1883, -352)
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+flip_h = true
+
+[node name="Floor2" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-1608, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+flip_h = true
+
+[node name="Roof2" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-1571, -352)
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+flip_h = false
+
+[node name="Floor3" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-1296, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+flip_h = false
+
+[node name="Roof3" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-1259, -352)
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+flip_h = true
+
+[node name="Floor4" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-984, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+flip_h = true
+
+[node name="Roof4" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-947, -352)
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+flip_h = false
+
+[node name="Floor5" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-672, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+flip_h = false
+
+[node name="Roof5" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-635, -352)
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+flip_h = true
+
+[node name="Floor6" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-360, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+flip_h = true
+
+[node name="Roof6" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-323, -352)
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+flip_h = false
+
+[node name="Wound1" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = 1
+position = Vector2(-1702, -274)
+texture = ExtResource("wound")
+centered = false
+flip_h = false
+flip_v = true
+
+[node name="Wound2" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = 1
+position = Vector2(-1462, -354)
+texture = ExtResource("wound")
+centered = false
+flip_h = true
+
+[node name="Wound3" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = 1
+position = Vector2(-950, -274)
+texture = ExtResource("wound")
+centered = false
+flip_h = true
+flip_v = true
+
+[node name="Wound4" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = 1
+position = Vector2(-662, -354)
+texture = ExtResource("wound")
+centered = false
+flip_h = false
+
+[node name="Wound5" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = 1
+position = Vector2(-374, -274)
+texture = ExtResource("wound")
+centered = false
+flip_h = false
+flip_v = true
+
+[node name="Sprig1" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1640, -44)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 56, 44)
+
+[node name="Sprig2" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1560, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig3" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1390, -44)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(56, 0, 56, 44)
+
+[node name="Sprig4" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1290, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(168, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig5" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1230, -44)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 56, 44)
+
+[node name="Sprig6" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-880, -44)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(168, 0, 56, 44)
+
+[node name="Sprig7" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-800, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(56, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig8" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-740, -44)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 56, 44)
+
+[node name="Sprig9" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-560, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig10" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-300, -44)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(56, 0, 56, 44)
+
+[node name="Sprig11" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-190, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig12" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1010, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig13" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-430, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(168, 0, 56, 44)
+flip_v = true
+
+[node name="Sprig14" type="Sprite2D" parent="."]
+use_parent_material = true
+z_index = -1
+position = Vector2(-1840, -352)
+texture = ExtResource("sprigs")
+centered = false
+region_enabled = true
+region_rect = Rect2(56, 0, 56, 44)
+flip_v = true

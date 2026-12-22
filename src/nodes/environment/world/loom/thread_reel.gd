@@ -1,0 +1,161 @@
+class_name ThreadReel
+extends Hauler
+## X winds him back along his newest thread to where it began. A flat one throws him on along its line, a ladder throws him up. Once until he has stood again.
+
+## the ability and its key
+const ACTION := &"reel"
+## px under which he is at a place
+const NEAR := 0.5
+## share of the way he should make in a tick, under it something is in his way
+const STUCK := 0.25
+const STUCK_TIME := 0.05
+
+@export var spool: ThreadSpool
+@export var speed := 600.0
+## share of his way to the side a ladder leaves him, the rest of the speed goes up
+@export_range(0.0, 1.0) var sideways := 0.5
+## seconds it goes tight before it takes him
+@export var tight_time := 0.1
+## seconds a press is remembered
+@export var buffer := 0.1
+## px around his body that still touch a thread
+@export var reach := 12.0
+## px between the middle of his body and an edge he passes
+@export var beside := 8.0
+@export var dyed := Color(0.72, 0.47, 0.86)
+
+var _line: ThreadLine
+var _asked := 0.0
+var _spent := false
+var _time := 0.0
+var _stuck := 0.0
+var _start := Vector2.ZERO
+var _target := Vector2.ZERO
+var _way := Vector2.ZERO
+var _arrives := Vector2.ZERO
+var _before := Vector2.ZERO
+
+@onready var _player: Player = GameManager.get_player()
+@onready var _glow: Sprite2D = $Glow
+
+
+func _ready() -> void:
+	add_to_group(LevelManager.RESETS)
+	# after the spool
+	process_physics_priority = 15
+
+
+func reset() -> void:
+	_asked = 0.0
+	_spent = false
+
+
+func is_pulling() -> bool:
+	return _line != null
+
+
+func pull(delta: float) -> Vector2:
+	var feet := _feet()
+	_line.tighten(feet - ThreadSpool.BACK, dyed, delta)
+	_time += delta
+	if _time < tight_time:
+		var left := 1.0 - _time / tight_time
+		return (_start + _arrives * _time * left * left - feet) / delta
+	var way := _target - feet
+	if way.dot(_way) <= NEAR:
+		var thrown := _throw()
+		_player.jump.launch()
+		_let_line_go()
+		return thrown
+	_stuck = _stuck + delta if (feet - _before).dot(_way) < speed * delta * STUCK else 0.0
+	_before = feet
+	if _stuck > STUCK_TIME:
+		_let_line_go()
+		return Vector2.ZERO
+	return way.normalized() * minf(speed, way.length() / delta)
+
+
+func _throw() -> Vector2:
+	if _way.y > 0.0 or not _line.climbs(_start, _target):
+		return _way * speed
+	var aside := _way.x * sideways
+	return Vector2(aside, -sqrt(1.0 - aside * aside)) * speed
+
+
+func let_go() -> void:
+	if _line != null:
+		_let_line_go()
+
+
+func _physics_process(delta: float) -> void:
+	# a level started on its own has him one tick later
+	if not is_instance_valid(_player) or not _player.is_node_ready():
+		return
+	_asked = buffer if Input.is_action_just_pressed(ACTION) else maxf(_asked - delta, 0.0)
+	_spent = _spent and not _player.is_on_floor()
+	var line := _ready_line()
+	_show_end(line)
+	if _asked > 0.0 and line != null and _touches(line) and can_haul(_player):
+		_take(line)
+
+
+func _ready_line() -> ThreadLine:
+	if _spent or is_pulling() or not _player.abilities.has(ACTION):
+		return null
+	var line := spool.newest()
+	return line if line != null and line.holds and line.way in [ThreadLine.Way.LOOSE, ThreadLine.Way.TIED] else null
+
+
+func _take(line: ThreadLine) -> void:
+	_asked = 0.0
+	_time = 0.0
+	_stuck = 0.0
+	_line = line
+	spool.give_away(line)
+	_start = _nearest(line)
+	_target = line.began
+	# the body passes beside the upper one, over the lower one
+	if _start.y > _target.y:
+		_target += Vector2(signf(_start.x - _target.x) * beside, -1.0)
+	else:
+		_target.y -= 1.0
+		if line.way == ThreadLine.Way.TIED:
+			_start.x += signf(_target.x - _start.x) * beside
+	_way = (_target - _start).normalized()
+	_arrives = Vector2.ZERO if _player.is_on_floor() else _player.velocity
+	_before = _start
+	haul(_player)
+
+
+func _let_line_go() -> void:
+	_spent = true
+	_line.roll_up()
+	_line = null
+
+
+func _touches(line: ThreadLine) -> bool:
+	if line.way == ThreadLine.Way.LOOSE:
+		return true
+	var at := _nearest(line)
+	return at.distance_to(line.began) >= spool.shortest and _player.body_rect().grow(reach).has_point(at)
+
+
+## his place on the thread
+func _nearest(line: ThreadLine) -> Vector2:
+	if line.way == ThreadLine.Way.LOOSE:
+		return _feet()
+	return Geometry2D.get_closest_point_to_segment(_feet(), line.left, line.right)
+
+
+func _feet() -> Vector2:
+	var body := _player.body_rect()
+	return Vector2(body.get_center().x, body.end.y)
+
+
+func _show_end(line: ThreadLine) -> void:
+	_glow.visible = line != null
+	if line == null:
+		return
+	var end := line.right if line.began == line.left else line.left
+	_glow.global_position = end
+	_glow.modulate = Color(dyed, 1.0 if _touches(line) else 0.45)

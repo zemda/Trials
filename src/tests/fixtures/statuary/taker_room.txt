@@ -1,0 +1,38 @@
+name: Taker Room
+origin: -2,-16
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam
+
+map:
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                                                                                     #
+#                       #########################   ############    ###############   #
+#                                                                                     #
+#                                                                                     #
+#                                               ##                                    #
+#                                               ##                                    #
+#   S                  C                        ##    C                             F #
+#######################################################################################
+#               #######################################################################
+#               #######################################################################
+#               #######################################################################
+#               #######################################################################
+#               #######################################################################
+#######################################################################################
+#######################################################################################
+#######################################################################################
+objects:
+@0,5 scene=res://nodes/environment/world/statuary/taker.tscn anchor=bottom leash=Vector2(0,192)
+@18,-1 scene=res://nodes/enemy/stone_figure/stone_figure.tscn anchor=bottom wakes=100000
+@18,-4 scene=res://nodes/environment/world/statuary/owl.tscn anchor=bottom
+@28,-1 scene=res://nodes/environment/world/statuary/taker.tscn anchor=bottom leash=Vector2(96,240)
+@57,-7 scene=res://nodes/environment/world/statuary/taker.tscn anchor=bottom leash=Vector2(96,200)
+@-1,-15 scene=res://nodes/player/gaze/gaze.tscn anchor=centre

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/heart_clock.gd" id="1_beat"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/heart_glow.gd" id="2_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart_glow.svg" id="3_halo"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/pulse/beat.wav" id="4_knock"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/heart.wav" id="big"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/heart_music.gd" id="music"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="HeartClock" type="Node2D"]
+script = ExtResource("1_beat")
+
+[node name="Glow" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
+z_index = 4
+material = SubResource("Add")
+texture = ExtResource("3_halo")
+script = ExtResource("2_glow")
+
+[node name="Knock" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_knock")
+bus = &"SFX"
+
+[node name="Big" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("big")
+bus = &"SFX"
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("music")
+
+[connection signal="beat" from="." to="Knock" method="play"]
+[connection signal="struck" from="." to="Big" method="play"]

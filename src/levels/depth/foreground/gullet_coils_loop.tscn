@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/front/loop.svg" id="2_t"]
+
+[node name="GulletCoilsLoop" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-179, 0, 359, 201)
+parts = Array[Rect2]([Rect2(-179, 0, 59, 133), Rect2(-120, 0, 60, 186), Rect2(-60, 71, 60, 130), Rect2(0, 83, 60, 118), Rect2(60, 0, 60, 188), Rect2(120, 0, 60, 145)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-179, -32)

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="checkpoint"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/flag_side.gd" id="flag_side"]
+
+[node name="TurnedFlag" instance=ExtResource("checkpoint")]
+
+[node name="FlagSide" type="Node" parent="."]
+script = ExtResource("flag_side")

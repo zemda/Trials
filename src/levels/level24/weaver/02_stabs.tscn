@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+
+[node name="B02Stabs" type="Node2D" unique_id=2078312550]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=24212473]
+offset_top = -192.0
+offset_right = 704.0
+offset_bottom = 288.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1651322864]
+position = Vector2(128, -8)

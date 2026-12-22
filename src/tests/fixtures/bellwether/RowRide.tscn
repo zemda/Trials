@@ -1,0 +1,594 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fixtures/bellwether/row_ride.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="e2"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="e3"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="e4"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="e5"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="e6"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_rows.gd" id="e7"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="e8"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="e9"]
+[ext_resource type="Script" path="res://tests/fixtures/bellwether/grey_box.gd" id="e10"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="e11"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="e12"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/gable_bell.tscn" id="e13"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/calf.tres" id="e14"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/walking_house.tscn" id="e15"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/house_run.gd" id="e16"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="e17"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="e18"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/sliding_land.gd" id="e19"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="e20"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="e21"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/land_things.gd" id="e22"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/dyke.gd" id="e23"]
+
+[node name="RowRide" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("e1")
+camera_limit_right = 8400.0
+camera_limit_top = 228.0
+camera_limit_bottom = 708.0
+level_name = "Row ride"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="TimerUi" parent="Timer" instance=ExtResource("e2")]
+
+[node name="Background" parent="." instance=ExtResource("e4")]
+z_index = -5
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 9000.0
+offset_bottom = 1016.0
+map_theme = ExtResource("e3")
+
+[node name="DebugUi" parent="." instance=ExtResource("e5")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(64, 392)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" groups=["Wrappable"] instance=ExtResource("e6")]
+
+[node name="Starts" type="Node2D" parent="."]
+
+[node name="Rows" type="Node" parent="."]
+script = ExtResource("e7")
+
+[node name="Handbell" parent="." instance=ExtResource("e8")]
+
+[node name="Beats" type="Node2D" parent="."]
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="TwoFront" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = 0.0
+
+[node name="TwoBehind" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = 211.0
+
+[node name="Floor1" type="StaticBody2D" parent="Beats/TwoFront"]
+position = Vector2(0, 400)
+script = ExtResource("e10")
+size = Vector2(128, 192)
+
+[node name="Flag2" parent="Beats/TwoFront" instance=ExtResource("e11")]
+position = Vector2(64, 380)
+
+[node name="TwoBarn" parent="Houses" instance=ExtResource("e12")]
+position = Vector2(256, 648)
+row = 0.0
+pasture = Vector2(256, 2816)
+stroll = 0.0
+trot = 205.0
+takes_along = true
+
+[node name="Gable" parent="Houses/TwoBarn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("e13")]
+position = Vector2(86, -64)
+house = NodePath("../..")
+
+[node name="TwoCalf" parent="Houses" instance=ExtResource("e15")]
+position = Vector2(496, 648)
+row = 0.0
+build = ExtResource("e14")
+pasture = Vector2(256, 3296)
+stroll = 0.0
+trot = 205.0
+
+[node name="TwoBarnRun" type="Node" parent="Beats" node_paths=PackedStringArray("house", "rider_on")]
+script = ExtResource("e16")
+house = NodePath("../../Houses/TwoBarn")
+rider_on = NodePath("../../Houses/TwoBarn")
+after = 0.7
+to = 2816.0
+changes = PackedFloat32Array()
+
+[node name="TwoCalfRun" type="Node" parent="Beats" node_paths=PackedStringArray("house", "rider_on")]
+script = ExtResource("e16")
+house = NodePath("../../Houses/TwoCalf")
+rider_on = NodePath("../../Houses/TwoBarn")
+after = 0.1
+to = 2944.0
+changes = PackedFloat32Array(448.0, 960.0, 1472.0, 1728.0, 2272.0)
+
+[node name="Kills3" type="Area2D" parent="Beats/TwoFront"]
+position = Vector2(672, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills4" type="Area2D" parent="Beats/TwoFront"]
+position = Vector2(928, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills5" type="Area2D" parent="Beats/TwoBehind"]
+position = Vector2(936, 232)
+script = ExtResource("e10")
+size = Vector2(48, 152)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills6" type="Area2D" parent="Beats/TwoBehind"]
+position = Vector2(1184, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills7" type="Area2D" parent="Beats/TwoFront"]
+position = Vector2(1448, 232)
+script = ExtResource("e10")
+size = Vector2(48, 152)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills8" type="Area2D" parent="Beats/TwoBehind"]
+position = Vector2(1440, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills9" type="Area2D" parent="Beats/TwoFront"]
+position = Vector2(1696, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills10" type="Area2D" parent="Beats/TwoBehind"]
+position = Vector2(1952, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills11" type="Area2D" parent="Beats/TwoFront"]
+position = Vector2(2184, 232)
+script = ExtResource("e10")
+size = Vector2(48, 152)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills12" type="Area2D" parent="Beats/TwoBehind"]
+position = Vector2(2224, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills13" type="Area2D" parent="Beats/TwoFront"]
+position = Vector2(2528, 176)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Floor14" type="StaticBody2D" parent="Beats/TwoFront"]
+position = Vector2(2992, 400)
+script = ExtResource("e10")
+size = Vector2(192, 192)
+
+[node name="Flag15" parent="Beats/TwoFront" instance=ExtResource("e11")]
+position = Vector2(3056, 380)
+
+[node name="TwoLead" parent="Beats" node_paths=PackedStringArray("leads") instance=ExtResource("e17")]
+between = Vector2(128, 2992)
+leads = NodePath("../../Houses/TwoBarn")
+
+[node name="Two" type="Marker2D" parent="Starts"]
+position = Vector2(64, 392)
+
+[node name="ChurchFront" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = 0.0
+fills = Vector2(3952, 4208)
+
+[node name="ChurchBehind" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = 211.0
+
+[node name="Floor16" type="StaticBody2D" parent="Beats/ChurchFront"]
+position = Vector2(3504, 400)
+script = ExtResource("e10")
+size = Vector2(160, 192)
+
+[node name="Flag17" parent="Beats/ChurchFront" instance=ExtResource("e11")]
+position = Vector2(3568, 380)
+
+[node name="ChurchBarn" parent="Houses" instance=ExtResource("e12")]
+position = Vector2(3792, 648)
+row = 0.0
+pasture = Vector2(3792, 4336)
+stroll = 0.0
+
+[node name="Gable" parent="Houses/ChurchBarn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("e13")]
+position = Vector2(86, -64)
+house = NodePath("../..")
+
+[node name="Church" type="StaticBody2D" parent="Beats/ChurchFront"]
+position = Vector2(3952, 144)
+script = ExtResource("e10")
+size = Vector2(256, 504)
+shown = false
+
+[node name="Stone18" type="ColorRect" parent="Beats/ChurchFront"]
+offset_left = 3952
+offset_top = 144
+offset_right = 4208
+offset_bottom = 304
+mouse_filter = 2
+color = Color(0.17, 0.2, 0.21, 1)
+
+[node name="Stone19" type="ColorRect" parent="Beats/ChurchFront"]
+offset_left = 3952
+offset_top = 432
+offset_right = 4208
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.17, 0.2, 0.21, 1)
+
+[node name="Stone20" type="ColorRect" parent="Beats/ChurchFront"]
+offset_left = 3952
+offset_top = 304
+offset_right = 3976.0
+offset_bottom = 432
+mouse_filter = 2
+color = Color(0.17, 0.2, 0.21, 1)
+
+[node name="Stone21" type="ColorRect" parent="Beats/ChurchFront"]
+offset_left = 4032
+offset_top = 304
+offset_right = 4056.0
+offset_bottom = 432
+mouse_filter = 2
+color = Color(0.17, 0.2, 0.21, 1)
+
+[node name="Stone22" type="ColorRect" parent="Beats/ChurchFront"]
+offset_left = 4112
+offset_top = 304
+offset_right = 4136.0
+offset_bottom = 432
+mouse_filter = 2
+color = Color(0.17, 0.2, 0.21, 1)
+
+[node name="Stone23" type="ColorRect" parent="Beats/ChurchFront"]
+offset_left = 4184.0
+offset_top = 304
+offset_right = 4208.0
+offset_bottom = 432
+mouse_filter = 2
+color = Color(0.17, 0.2, 0.21, 1)
+
+[node name="ChurchBell" parent="Beats/ChurchBehind" instance=ExtResource("e18")]
+position = Vector2(4336, 256)
+reach = 640.0
+
+[node name="Kills24" type="Area2D" parent="Beats/ChurchBehind"]
+position = Vector2(4080, 336)
+script = ExtResource("e10")
+size = Vector2(24, 48)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Floor25" type="StaticBody2D" parent="Beats/ChurchFront"]
+position = Vector2(4560, 400)
+script = ExtResource("e10")
+size = Vector2(160, 192)
+
+[node name="Flag26" parent="Beats/ChurchFront" instance=ExtResource("e11")]
+position = Vector2(4624, 380)
+
+[node name="ChurchView" parent="Beats" instance=ExtResource("e17")]
+between = Vector2(3472, 4560)
+left = 3536
+
+[node name="Church" type="Marker2D" parent="Starts"]
+position = Vector2(3568, 392)
+
+[node name="Land" type="Node" parent="Beats"]
+script = ExtResource("e19")
+
+[node name="LastInn" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e20")]
+position = Vector2(5488, 648)
+pasture = Vector2(5488, 5488)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="LastBarn" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(5808, 648)
+pasture = Vector2(5808, 5808)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="LastHut" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e21")]
+position = Vector2(6088, 648)
+pasture = Vector2(6088, 6088)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="FlagA" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(6384, 648)
+pasture = Vector2(6384, 6384)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="A1" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(6704, 648)
+pasture = Vector2(6704, 6704)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="A2" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(7024, 648)
+pasture = Vector2(7024, 7024)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="A3" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(7344, 648)
+pasture = Vector2(7344, 7344)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="A4" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(7664, 648)
+pasture = Vector2(7664, 7664)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="FlagB" parent="Houses" node_paths=PackedStringArray("land") instance=ExtResource("e12")]
+position = Vector2(7984, 648)
+pasture = Vector2(7984, 7984)
+stroll = 0.0
+land = NodePath("../../Beats/Land")
+
+[node name="Flag27" parent="Houses/FlagA/Deck" instance=ExtResource("e11")]
+position = Vector2(-32, -20)
+
+[node name="Flag28" parent="Houses/FlagB/Deck" instance=ExtResource("e11")]
+position = Vector2(-32, -20)
+
+[node name="Wood" type="Node2D" parent="Beats" node_paths=PackedStringArray("land", "starts_on", "stops_on")]
+script = ExtResource("e22")
+land = NodePath("../Land")
+starts_on = NodePath("../../Houses/A1")
+stops_on = NodePath("../../Houses/FlagB")
+period = 1344
+ends = 6256
+
+[node name="Kills29" type="Area2D" parent="Beats/Wood"]
+position = Vector2(7872, 364.8)
+script = ExtResource("e10")
+size = Vector2(32, 288)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Kills30" type="Area2D" parent="Beats/Wood"]
+position = Vector2(7200, 256)
+script = ExtResource("e10")
+size = Vector2(32, 128)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Dykes" type="Node2D" parent="Beats" node_paths=PackedStringArray("land", "starts_on", "stops_on")]
+script = ExtResource("e22")
+land = NodePath("../Land")
+starts_on = NodePath("../../Houses/LastInn")
+stops_on = NodePath("../../Houses/FlagA")
+period = 1280
+ends = 5168
+
+[node name="Dyke" type="Node2D" parent="Beats/Dykes" node_paths=PackedStringArray("land")]
+position = Vector2(6480, 648)
+script = ExtResource("e23")
+land = NodePath("../../Land")
+
+[node name="Bank" type="Polygon2D" parent="Beats/Dykes/Dyke"]
+polygon = PackedVector2Array(-70, 0, -34, -56, 34, -56, 70, 0)
+color = Color(0.2, 0.23, 0.22, 1)
+z_index = -1
+
+[node name="Black" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = -110.0
+
+[node name="BlackTrees" type="Node2D" parent="Beats/Black" node_paths=PackedStringArray("land")]
+script = ExtResource("e22")
+land = NodePath("../../Land")
+period = 2400
+ends = 4400
+
+[node name="Trunk31" type="Polygon2D" parent="Beats/Black/BlackTrees"]
+position = Vector2(4497.11, 648)
+polygon = PackedVector2Array(-8, 0, -5, -155, -30, -215, 0, -175, 34, -235, 5, -155, 8, 0)
+color = Color(0.03, 0.0345, 0.0345, 1)
+
+[node name="Trunk32" type="Polygon2D" parent="Beats/Black/BlackTrees"]
+position = Vector2(5064.94, 648)
+polygon = PackedVector2Array(-9, 0, -5, -106, -32, -166, 0, -126, 36, -186, 5, -106, 9, 0)
+color = Color(0.03, 0.0345, 0.0345, 1)
+
+[node name="Trunk33" type="Polygon2D" parent="Beats/Black/BlackTrees"]
+position = Vector2(5403.16, 648)
+polygon = PackedVector2Array(-10, 0, -6, -137, -38, -197, 0, -157, 43, -217, 6, -137, 10, 0)
+color = Color(0.03, 0.0345, 0.0345, 1)
+
+[node name="Trunk34" type="Polygon2D" parent="Beats/Black/BlackTrees"]
+position = Vector2(5936.24, 648)
+polygon = PackedVector2Array(-11, 0, -7, -171, -42, -231, 0, -191, 47, -251, 7, -171, 11, 0)
+color = Color(0.03, 0.0345, 0.0345, 1)
+
+[node name="Trunk35" type="Polygon2D" parent="Beats/Black/BlackTrees"]
+position = Vector2(6560.75, 648)
+polygon = PackedVector2Array(-7, 0, -5, -198, -28, -258, 0, -218, 32, -278, 5, -198, 7, 0)
+color = Color(0.03, 0.0345, 0.0345, 1)
+
+[node name="Near" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = 260.0
+
+[node name="NearTrees" type="Node2D" parent="Beats/Near" node_paths=PackedStringArray("land")]
+script = ExtResource("e22")
+land = NodePath("../../Land")
+period = 2720
+ends = 4400
+
+[node name="Trunk36" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(4507.2, 648)
+polygon = PackedVector2Array(-9, 0, -5, -295, -32, -355, 0, -315, 36, -375, 5, -295, 9, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk37" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(4865.73, 648)
+polygon = PackedVector2Array(-9, 0, -6, -257, -35, -317, 0, -277, 40, -337, 6, -257, 9, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk38" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(5098.56, 648)
+polygon = PackedVector2Array(-9, 0, -6, -241, -35, -301, 0, -261, 40, -321, 6, -241, 9, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk39" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(5436.64, 648)
+polygon = PackedVector2Array(-4, 0, -3, -294, -16, -354, 0, -314, 18, -374, 3, -294, 4, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk40" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(5764.77, 648)
+polygon = PackedVector2Array(-9, 0, -6, -297, -34, -357, 0, -317, 39, -377, 6, -297, 9, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk41" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(6103.47, 648)
+polygon = PackedVector2Array(-11, 0, -7, -204, -40, -264, 0, -224, 45, -284, 7, -204, 11, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk42" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(6418.8, 648)
+polygon = PackedVector2Array(-7, 0, -5, -308, -27, -368, 0, -328, 31, -388, 5, -308, 7, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk43" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(6732.81, 648)
+polygon = PackedVector2Array(-5, 0, -3, -154, -18, -214, 0, -174, 20, -234, 3, -154, 5, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Trunk44" type="Polygon2D" parent="Beats/Near/NearTrees"]
+position = Vector2(6935.01, 648)
+polygon = PackedVector2Array(-11, 0, -7, -212, -41, -272, 0, -232, 47, -292, 7, -212, 11, 0)
+color = Color(0.13, 0.1495, 0.1495, 1)
+
+[node name="Far" type="Node2D" parent="Beats"]
+script = ExtResource("e9")
+row = 620.0
+
+[node name="FarTrees" type="Node2D" parent="Beats/Far" node_paths=PackedStringArray("land")]
+script = ExtResource("e22")
+land = NodePath("../../Land")
+period = 3680
+ends = 4400
+
+[node name="Trunk45" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(4585.89, 648)
+polygon = PackedVector2Array(-6, 0, -4, -274, -23, -334, 0, -294, 26, -354, 4, -274, 6, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk46" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(4945.55, 648)
+polygon = PackedVector2Array(-7, 0, -4, -291, -24, -351, 0, -311, 28, -371, 4, -291, 7, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk47" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(5395, 648)
+polygon = PackedVector2Array(-11, 0, -7, -313, -39, -373, 0, -333, 45, -393, 7, -313, 11, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk48" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(5874.36, 648)
+polygon = PackedVector2Array(-10, 0, -6, -382, -38, -442, 0, -402, 43, -462, 6, -382, 10, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk49" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(6230.57, 648)
+polygon = PackedVector2Array(-5, 0, -3, -353, -19, -413, 0, -373, 22, -433, 3, -353, 5, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk50" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(6699.44, 648)
+polygon = PackedVector2Array(-11, 0, -7, -287, -39, -347, 0, -307, 45, -367, 7, -287, 11, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk51" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(7057.05, 648)
+polygon = PackedVector2Array(-6, 0, -3, -346, -21, -406, 0, -366, 23, -426, 3, -346, 6, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk52" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(7437.26, 648)
+polygon = PackedVector2Array(-6, 0, -4, -174, -23, -234, 0, -194, 26, -254, 4, -174, 6, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="Trunk53" type="Polygon2D" parent="Beats/Far/FarTrees"]
+position = Vector2(7903.47, 648)
+polygon = PackedVector2Array(-11, 0, -7, -180, -42, -240, 0, -200, 47, -260, 7, -180, 11, 0)
+color = Color(0.2, 0.23, 0.23, 1)
+
+[node name="GallopView" parent="Beats" instance=ExtResource("e17")]
+between = Vector2(5040, 8560)
+leads_him = true
+
+[node name="Gallop" type="Marker2D" parent="Starts"]
+position = Vector2(5456, 360)
+
+[node name="Fall" type="Marker2D" parent="Starts"]
+position = Vector2(5456, 184)
+
+[node name="Thorns" type="Marker2D" parent="Starts"]
+position = Vector2(6336, 392)

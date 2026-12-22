@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_qcjs8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/ford/broken_arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/jug.tres" id="jug"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/sheaf.tres" id="sheaf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+
+[node name="B01Deaf" type="Node2D" unique_id=1055411551]
+
+[node name="Tiles" parent="." unique_id=2099287425 instance=ExtResource("1_qcjs8")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=169674927]
+offset_top = -172.0
+offset_right = 800.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=766316537]
+position = Vector2(128, 88)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=20537957]
+
+[node name="JugArch" parent="Pieces" instance=ExtResource("arch")]
+position = Vector2(384, -96)
+scale = Vector2(-1, 1)
+
+[node name="Jug" parent="Pieces" instance=ExtResource("bell")]
+position = Vector2(384, -96)
+emblem = ExtResource("jug")
+hangs = 0.0
+
+[node name="SheafArch" parent="Pieces" instance=ExtResource("arch")]
+position = Vector2(640, -96)
+
+[node name="Sheaf" parent="Pieces" instance=ExtResource("bell")]
+position = Vector2(640, -96)
+emblem = ExtResource("sheaf")
+hangs = 0.0
+
+[node name="View" parent="Pieces" instance=ExtResource("view")]
+between = Vector2(-432, 272)
+left = -112
+
+[node name="ViewPier" parent="Pieces" instance=ExtResource("view")]
+between = Vector2(272, 672)
+left = 48

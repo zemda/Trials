@@ -1,0 +1,41 @@
+name: View Room
+origin: 88,-24
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam
+
+map:
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           ##
+#                                           G
+#
+#
+#          S                                                  F
+#################################################################
+#################################################################
+#################################################################
+#################################################################
+objects:
+@132,-4 tiles=4 channel="a"
+@103,-1 scene=res://nodes/enemy/stone_figure/stone_figure.tscn anchor=bottom leash=Vector2(48,400)
+@107,-1 scene=res://nodes/environment/world/statuary/stone_plate.tscn anchor=bottom tiles=3 channel="a"
+@140,-1 scene=res://nodes/enemy/stone_figure/stone_figure.tscn anchor=bottom leash=Vector2(128,0)
+@123,-8 scene=res://nodes/environment/world/statuary/still_view.tscn anchor=centre middle=Vector2(-8,-8)
+@89,-23 scene=res://nodes/player/gaze/gaze.tscn anchor=centre

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ymmsa"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="cp"]
+
+[node name="B04TheyHearItToo" type="Node2D" unique_id=1634781194]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1357301922]
+offset_left = -128.0
+offset_top = -224.0
+offset_right = 704.0
+offset_bottom = 256.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=493186622]
+position = Vector2(288, -24)
+
+[node name="Number" type="Label" parent="." unique_id=864956797]
+z_index = -4
+offset_left = 248.0
+offset_top = -136.0
+offset_right = 248.0
+offset_bottom = -136.0
+theme_override_fonts/font = ExtResource("2_ymmsa")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "5.4"
+
+[node name="Checkpoint" parent="." instance=ExtResource("cp")]
+position = Vector2(288, -36)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=795851516]
+
+[node name="5_4 h hands clap" type="Marker2D" parent="Pieces" unique_id=1744702068]
+editor_description = "5.4 h hands clap: x 50, u 1. on each stroke, left and right of the pulpit, white until 2.9 s"
+position = Vector2(288, -16)
+gizmo_extents = 16.0

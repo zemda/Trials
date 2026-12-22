@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/prompter/prompter.gd" id="prompter"]
+
+[node name="Prompter" type="Node2D"]
+script = ExtResource("prompter")
+
+[node name="Card" type="Sprite2D" parent="."]
+visible = false
+z_index = 5
+texture_filter = 2
+scale = Vector2(0.5, 0.5)

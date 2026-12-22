@@ -1,0 +1,464 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/face_detail.svg" id="face"]
+[ext_resource type="Resource" path="res://levels/level22/Level22CoilsLight.tres" id="light"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/moor.svg" id="moor"]
+[ext_resource type="Script" path="res://levels/depth/life/strider.gd" id="strider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/house.svg" id="house"]
+[ext_resource type="Script" path="res://levels/depth/life/turns_to_beat.gd" id="turns"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/house_turned.svg" id="house_turned"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/coil_hide.gdshader" id="coil_hide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/gorge/far_thin.svg" id="gorge_far_thin"]
+[ext_resource type="Script" path="res://levels/depth/vista/sheet_sprite.gd" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/gorge/far.svg" id="gorge_far"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/wall/far_thin.svg" id="wall_far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/wall/far.svg" id="wall_far"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/lamp_beam.gdshader" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/gorge/middle_thin.svg" id="gorge_middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/gorge/middle.svg" id="gorge_middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/ring/helix_thin.svg" id="ring_helix_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/ring/helix.svg" id="ring_helix"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/knot/middle_thin.svg" id="knot_middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/knot/middle.svg" id="knot_middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/lamp/room_thin.svg" id="lamp_room_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/lamp/room.svg" id="lamp_room"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/lids.gdshader" id="lids"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/lids_thin.svg" id="eye_lids_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/lids.svg" id="eye_lids"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/iris.gdshader" id="iris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/iris_thin.svg" id="eye_iris_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/iris.svg" id="eye_iris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/socket_thin.svg" id="eye_socket_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/eye/socket.svg" id="eye_socket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/ribs/fence_thin.svg" id="ribs_fence_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/ribs/fence.svg" id="ribs_fence"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/near/pillar_thin.svg" id="near_pillar_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/near/pillar.svg" id="near_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/top/far_thin.svg" id="top_far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/top/far.svg" id="top_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/top/loops_thin.svg" id="top_loops_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/top/loops.svg" id="top_loops"]
+
+[sub_resource type="Gradient" id="Heat"]
+offsets = PackedFloat32Array(0, 0.2, 0.44, 0.68, 0.87, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.1, 0.012, 0.036, 1, 0.31, 0.04, 0.085, 1, 0.56, 0.1, 0.145, 1, 0.76, 0.225, 0.24, 1, 0.88, 0.4, 0.37, 1)
+
+[sub_resource type="GradientTexture1D" id="HeatRamp"]
+gradient = SubResource("Heat")
+width = 64
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="GorgeFarHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("gorge_far_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(950, 280)
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="WallFarHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("wall_far_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(1130, 340)
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="BeamBehindLight"]
+shader = ExtResource("beam")
+shader_parameter/box = Vector2(900, 420)
+shader_parameter/power = 0.42
+shader_parameter/behind = 1.0
+shader_parameter/reach = 420
+
+[sub_resource type="ShaderMaterial" id="GorgeMiddleHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("gorge_middle_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(1274, 257)
+shader_parameter/strength = 0.9
+
+[sub_resource type="ShaderMaterial" id="RingHelixHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("ring_helix_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(260, 320)
+shader_parameter/strength = 0.9
+
+[sub_resource type="ShaderMaterial" id="KnotMiddleHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("knot_middle_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(450, 280)
+shader_parameter/strength = 0.9
+
+[sub_resource type="ShaderMaterial" id="LampRoomHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("lamp_room_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(430, 280)
+shader_parameter/strength = 0.85
+
+[sub_resource type="ShaderMaterial" id="BeamLight"]
+shader = ExtResource("beam")
+shader_parameter/box = Vector2(1160, 560)
+shader_parameter/power = 0.8
+shader_parameter/behind = 0.0
+shader_parameter/reach = 520
+
+[sub_resource type="ShaderMaterial" id="EyeLidsHide"]
+shader = ExtResource("lids")
+shader_parameter/thin = ExtResource("eye_lids_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(150, 125)
+shader_parameter/strength = 0.8
+shader_parameter/reach = 150.0
+
+[sub_resource type="ShaderMaterial" id="EyeIrisHide"]
+shader = ExtResource("iris")
+shader_parameter/thin = ExtResource("eye_iris_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(260, 260)
+shader_parameter/strength = 0.8
+
+[sub_resource type="ShaderMaterial" id="EyeSocketHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("eye_socket_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(540, 320)
+shader_parameter/strength = 0.9
+
+[sub_resource type="ShaderMaterial" id="RibsFenceHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("ribs_fence_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(860, 310)
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="NearPillarHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("near_pillar_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(210, 410)
+shader_parameter/strength = 0.8
+
+[sub_resource type="ShaderMaterial" id="TopFarHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("top_far_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(460, 340)
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="TopLoopsHide"]
+shader = ExtResource("coil_hide")
+shader_parameter/thin = ExtResource("top_loops_thin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(1025, 350)
+shader_parameter/strength = 0.9
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Vista" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(-1232, -1000, 10704, 1300)
+closed = true
+
+[node name="Outside" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+distant = true
+near_scale = 0.14
+far_scale = 0.135
+
+[node name="Sky" type="ColorRect" parent="Vista/Outside"]
+material = SubResource("Plain")
+offset_left = 250.0
+offset_top = -500.0
+offset_right = 2108.0
+offset_bottom = -200.0
+color = Color(0.1, 0.104, 0.137, 1)
+
+[node name="Moor" type="Sprite2D" parent="Vista/Outside"]
+material = SubResource("Plain")
+position = Vector2(1180, -46)
+texture = ExtResource("moor")
+
+[node name="MoorLeft" type="Sprite2D" parent="Vista/Outside"]
+material = SubResource("Plain")
+position = Vector2(566, -46)
+texture = ExtResource("moor")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(4, 0, 616, 330)
+
+[node name="MoorRight" type="Sprite2D" parent="Vista/Outside"]
+material = SubResource("Plain")
+position = Vector2(1794, -46)
+texture = ExtResource("moor")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 616, 330)
+
+[node name="Ground" type="ColorRect" parent="Vista/Outside"]
+material = SubResource("Plain")
+offset_left = 250.0
+offset_top = 118.0
+offset_right = 2108.0
+offset_bottom = 278.0
+color = Color(0.038, 0.038, 0.071, 1)
+
+[node name="House" type="Node2D" parent="Vista/Outside"]
+material = SubResource("Plain")
+position = Vector2(1180, 40)
+script = ExtResource("strider")
+body = ExtResource("house")
+speed = 15.0
+path = Vector2(-150, 150)
+start = 90.0
+hip_height = 78.0
+upper = 46.0
+lower = 58.0
+stride = 40.0
+lift = 13.0
+hips = Array[float]([-15.0, 13.0, -6.0, 19.0])
+color = Color(0.03, 0.03, 0.055, 1)
+foot_color = Color(0.05, 0.05, 0.085, 1)
+
+[node name="Turns" type="Node" parent="Vista/Outside/House"]
+script = ExtResource("turns")
+turned = ExtResource("house_turned")
+
+[node name="Far" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="GorgeAgain" type="Sprite2D" parent="Vista/Far"]
+material = SubResource("GorgeFarHide")
+script = ExtResource("sheet")
+position = Vector2(-1476, -18)
+texture = ExtResource("gorge_far")
+flip_h = true
+
+[node name="Lit" type="Node" parent="Vista/Far/GorgeAgain"]
+script = ExtResource("lit")
+
+[node name="Gorge" type="Sprite2D" parent="Vista/Far"]
+material = SubResource("GorgeFarHide")
+script = ExtResource("sheet")
+position = Vector2(423, -18)
+texture = ExtResource("gorge_far")
+
+[node name="Wall" type="Sprite2D" parent="Vista/Far"]
+material = SubResource("WallFarHide")
+script = ExtResource("sheet")
+position = Vector2(2101, -90)
+texture = ExtResource("wall_far")
+
+[node name="Lit" type="Node" parent="Vista/Far/Wall"]
+script = ExtResource("lit")
+
+[node name="BeamBehind" type="ColorRect" parent="Vista/Far"]
+material = SubResource("BeamBehindLight")
+offset_left = 1745.0
+offset_top = -275.0
+offset_right = 2645.0
+offset_bottom = 145.0
+
+[node name="Middle" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Arches" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("GorgeMiddleHide")
+script = ExtResource("sheet")
+position = Vector2(740, -30)
+texture = ExtResource("gorge_middle")
+
+[node name="Lit" type="Node" parent="Vista/Middle/Arches"]
+script = ExtResource("lit")
+
+[node name="FirstCoil" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("RingHelixHide")
+script = ExtResource("sheet")
+position = Vector2(-540, -30)
+texture = ExtResource("ring_helix")
+flip_h = true
+
+[node name="Helix" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("RingHelixHide")
+script = ExtResource("sheet")
+position = Vector2(1970, -30)
+texture = ExtResource("ring_helix")
+
+[node name="Lit" type="Node" parent="Vista/Middle/Helix"]
+script = ExtResource("lit")
+
+[node name="Knot" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("KnotMiddleHide")
+script = ExtResource("sheet")
+position = Vector2(2480, -25)
+texture = ExtResource("knot_middle")
+
+[node name="Lit" type="Node" parent="Vista/Middle/Knot"]
+script = ExtResource("lit")
+
+[node name="LampRoom" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("LampRoomHide")
+script = ExtResource("sheet")
+position = Vector2(3650, -145)
+texture = ExtResource("lamp_room")
+
+[node name="Lit" type="Node" parent="Vista/Middle/LampRoom"]
+script = ExtResource("lit")
+
+[node name="Beam" type="ColorRect" parent="Vista/Middle"]
+material = SubResource("BeamLight")
+offset_left = 3075.0
+offset_top = -403.0
+offset_right = 4235.0
+offset_bottom = 157.0
+
+[node name="TrunkBesideEye" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(4584, -325)
+texture = ExtResource("near_pillar")
+
+[node name="Lids" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("EyeLidsHide")
+script = ExtResource("sheet")
+position = Vector2(4216, -165)
+texture = ExtResource("eye_lids")
+
+[node name="Lit" type="Node" parent="Vista/Middle/Lids"]
+script = ExtResource("lit")
+
+[node name="Iris" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("EyeIrisHide")
+script = ExtResource("sheet")
+position = Vector2(4216, -165)
+texture = ExtResource("eye_iris")
+
+[node name="Lit" type="Node" parent="Vista/Middle/Iris"]
+script = ExtResource("lit")
+
+[node name="Socket" type="Sprite2D" parent="Vista/Middle"]
+material = SubResource("EyeSocketHide")
+script = ExtResource("sheet")
+position = Vector2(4216, -165)
+texture = ExtResource("eye_socket")
+
+[node name="Lit" type="Node" parent="Vista/Middle/Socket"]
+script = ExtResource("lit")
+
+[node name="Near" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+near_scale = 0.72
+far_scale = 0.7
+
+[node name="Fence" type="Sprite2D" parent="Vista/Near"]
+material = SubResource("RibsFenceHide")
+script = ExtResource("sheet")
+position = Vector2(4327, -238)
+texture = ExtResource("ribs_fence")
+region_enabled = true
+region_rect = Rect2(0, 0, 1664, 620)
+
+[node name="Lit" type="Node" parent="Vista/Near/Fence"]
+script = ExtResource("lit")
+
+[node name="Pillar" type="Sprite2D" parent="Vista/Near"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(2333, -43)
+texture = ExtResource("near_pillar")
+
+[node name="Lit" type="Node" parent="Vista/Near/Pillar"]
+script = ExtResource("lit")
+
+[node name="Pillar2" type="Sprite2D" parent="Vista/Near"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(5486, -216)
+texture = ExtResource("near_pillar")
+flip_h = true
+
+[node name="TrunkLeft" type="Sprite2D" parent="Vista/Near"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(6790, -392)
+texture = ExtResource("near_pillar")
+
+[node name="TrunkRight" type="Sprite2D" parent="Vista/Near"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(6998, -392)
+texture = ExtResource("near_pillar")
+flip_h = true
+
+[node name="Top" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(9472, -1000, 3440, 1300)
+closed = true
+
+[node name="Far" type="SubViewport" parent="Top"]
+script = ExtResource("plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="Backbone" type="Sprite2D" parent="Top/Far"]
+material = SubResource("TopFarHide")
+script = ExtResource("sheet")
+position = Vector2(3255, -210)
+texture = ExtResource("top_far")
+
+[node name="Lit" type="Node" parent="Top/Far/Backbone"]
+script = ExtResource("lit")
+
+[node name="Middle" type="SubViewport" parent="Top"]
+script = ExtResource("plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Loops" type="Sprite2D" parent="Top/Middle"]
+material = SubResource("TopLoopsHide")
+script = ExtResource("sheet")
+position = Vector2(5425, -350)
+texture = ExtResource("top_loops")
+
+[node name="Lit" type="Node" parent="Top/Middle/Loops"]
+script = ExtResource("lit")
+
+[node name="Near" type="SubViewport" parent="Top"]
+script = ExtResource("plane")
+near_scale = 0.72
+far_scale = 0.7
+
+[node name="TrunkLeft" type="Sprite2D" parent="Top/Near"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(6790, -392)
+texture = ExtResource("near_pillar")
+
+[node name="TrunkRight" type="Sprite2D" parent="Top/Near"]
+material = SubResource("NearPillarHide")
+script = ExtResource("sheet")
+position = Vector2(6998, -392)
+texture = ExtResource("near_pillar")
+flip_h = true
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])

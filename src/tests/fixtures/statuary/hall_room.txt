@@ -1,0 +1,40 @@
+name: Hall Room
+origin: -6,-17
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam, recall, ward
+
+map:
+########################################################################################################################################
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#                                                                                                                                      #
+#  S  C                                                                                                                         F      #
+########################################################################################################################################
+########################################################################################################################################
+########################################################################################################################################
+########################################################################################################################################
+########################################################################################################################################
+########################################################################################################################################
+
+objects:
+@4,-1 scene=res://nodes/environment/world/statuary/look_column.tscn anchor=bottom
+@17,-1 scene=res://nodes/environment/world/statuary/look_column.tscn anchor=bottom
+@30,-1 scene=res://nodes/environment/world/statuary/look_column.tscn anchor=bottom
+@43,-1 scene=res://nodes/environment/world/statuary/look_column.tscn anchor=bottom
+@56,-1 scene=res://nodes/environment/world/statuary/look_column.tscn anchor=bottom
+@80,-1 scene=res://nodes/environment/world/statuary/turned_flag.tscn anchor=bottom
+@112,-1 scene=res://nodes/environment/world/statuary/hall_mask.tscn anchor=bottom
+@-4,-15 scene=res://nodes/player/gaze/gaze.tscn anchor=centre
+@-3,-15 scene=res://nodes/environment/world/statuary/stone_creep.tscn anchor=centre

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/tongue.tscn" id="1"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/wet_tongue.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_10_tongue.svg" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_10_tip.svg" id="tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_10_lips.svg" id="lips"]
+
+[node name="WetTongue" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Skin" type="Line2D" parent="."]
+texture_repeat = 2
+width = 11.0
+texture = ExtResource("skin")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Tip" type="Sprite2D" parent="."]
+texture = ExtResource("tip")
+centered = false
+offset = Vector2(-7, -8)
+
+[node name="LipLeft" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("lips")
+centered = false
+offset = Vector2(-48, -34)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 46)
+
+[node name="LipRight" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("lips")
+centered = false
+offset = Vector2(0, -34)
+region_enabled = true
+region_rect = Rect2(48, 0, 48, 46)
+
+[connection signal="shivered" from="." to="Sound" method="say" binds=[&"quiver"]]
+[connection signal="chewed" from="." to="Sound" method="say" binds=[&"swallow"]]

@@ -1,0 +1,46 @@
+name: Clasp Room
+origin: -72,-14
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam, recall
+
+map:
+##################################################################################
+#           #                                 #                                  #
+#           #                                 #                                  #
+#           #                                 #                                  #
+#           #                                 #                                  #
+#           #                                 #                                  #
+#           #                                 #                                  #
+#           #                                 #                                  #
+#           #                                 #                                  #
+#                                                                                #
+#                                                                                #
+#                                                                                #
+#                                                                                #
+#  F                                                                    C   S    #
+################################   ##################     ########################
+####################                  ###############     ########################
+####################                  ###############     ########################
+####################                  ###############     ########################
+####################                  ###############     ########################
+####################                  ###############     ########################
+##################################################################################
+##################################################################################
+##################################################################################
+##################################################################################
+##################################################################################
+##################################################################################
+##################################################################################
+##################################################################################
+
+objects:
+@-17,5 scene=res://nodes/environment/world/statuary/stone_plate.tscn anchor=bottom channel=one tiles=5 latch=true
+@-17,4 scene=res://nodes/environment/world/statuary/clasp_chain.tscn anchor=bottom channel=one points=PackedVector2Array(0,16,0,-128,-144,-128,-144,-96)
+@-26,-1 scene=res://nodes/environment/world/statuary/spears.tscn anchor=bottom channel=one tiles=2 height=80.0 delay=0.45
+@-39,5 scene=res://nodes/environment/world/statuary/stone_plate.tscn anchor=bottom channel=two tiles=3 latch=true
+@-42,5 scene=res://nodes/environment/world/statuary/stone_plate.tscn anchor=bottom channel=three tiles=3 latch=true
+@-50,5 scene=res://nodes/enemy/stone_figure/stone_figure.tscn anchor=bottom leash=Vector2(20,144)
+@-39,4 scene=res://nodes/environment/world/statuary/clasp_chain.tscn anchor=bottom channel=two points=PackedVector2Array(0,16,0,-64)
+@-60,-1 scene=res://nodes/environment/world/statuary/spears.tscn anchor=bottom channel="two,three" tiles=2 height=80.0 delay=0.2
+@2,-8 scene=res://nodes/player/gaze/gaze.tscn anchor=centre 
+@3,-8 scene=res://nodes/environment/world/statuary/left_body.tscn anchor=centre 

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="1_gamble"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_gamble.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/skull_smoke.tscn" id="3_lint"]
+
+[node name="ShuttleGamble" instance=ExtResource("1_gamble")]
+script = ExtResource("2_script")
+mouth = Vector2(3, 2)
+mark = ExtResource("3_lint")

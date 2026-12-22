@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/beast/belly_light.gd" id="light"]
+[ext_resource type="Shader" path="res://nodes/environment/world/beast/belly_light.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+
+[node name="BellyLight" type="ColorRect"]
+z_index = 15
+material = SubResource("Glass")
+mouse_filter = 2
+script = ExtResource("light")

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/gullet_coils_loop.tscn" id="loop"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/gullet_coils_hump.tscn" id="hump"]
+
+[node name="CoilsFront" type="Node2D"]
+
+[node name="Loops" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("loop")
+count = 2
+period = 1700.0
+period_across = 200.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.1)
+mirrors = false
+drift = 0.0
+bounds = Array[Rect2]([Rect2(250, -400, 700, 700)])
+seed_value = 3
+
+[node name="Humps" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("hump")
+count = 2
+period = 1900.0
+period_across = 200.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.1)
+mirrors = false
+drift = 0.0
+bounds = Array[Rect2]([Rect2(250, -400, 700, 700), Rect2(12050, -560, 500, 300)])
+seed_value = 5

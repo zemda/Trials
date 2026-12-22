@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_plate.tscn" id="plate"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/plate_lamps.gd" id="lamps"]
+
+[node name="StoneDisc" instance=ExtResource("plate")]
+latch = true
+tiles = 6
+needs = 3
+
+[node name="Lamps" type="Node2D" parent="."]
+position = Vector2(0, -96)
+script = ExtResource("lamps")
+
+[connection signal="weighed" from="." to="Lamps" method="show_weight"]
+[connection signal="changed" from="." to="Lamps" method="show_on"]

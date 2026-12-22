@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fixtures/bellwether/row_ride.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="e2"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="e3"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="e4"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="e5"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="e6"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_rows.gd" id="e7"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="e8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="e9"]
+[ext_resource type="Script" path="res://tests/fixtures/bellwether/grey_box.gd" id="e10"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="e11"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="e12"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="e13"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="e14"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/palm_print.tscn" id="e15"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/boards/thick_boards.tscn" id="e16"]
+
+[node name="Ford" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("e1")
+camera_limit_right = 2400.0
+camera_limit_top = 228.0
+camera_limit_bottom = 708.0
+level_name = "The ford"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="TimerUi" parent="Timer" instance=ExtResource("e2")]
+
+[node name="Background" parent="." instance=ExtResource("e4")]
+z_index = -5
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 9000.0
+offset_bottom = 1016.0
+map_theme = ExtResource("e3")
+
+[node name="DebugUi" parent="." instance=ExtResource("e5")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(64, 392)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" groups=["Wrappable"] instance=ExtResource("e6")]
+
+[node name="Starts" type="Node2D" parent="."]
+
+[node name="Rows" type="Node" parent="."]
+script = ExtResource("e7")
+
+[node name="Handbell" parent="." instance=ExtResource("e8")]
+
+[node name="Beats" type="Node2D" parent="."]
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="Barn" parent="Houses" instance=ExtResource("e9")]
+position = Vector2(64, 648)
+row = 0.0
+pasture = Vector2(64, 64)
+stroll = 0.0
+
+[node name="Floor1" type="StaticBody2D" parent="Beats"]
+position = Vector2(208, 400)
+script = ExtResource("e10")
+size = Vector2(160, 248)
+
+[node name="Flag2" parent="Beats" instance=ExtResource("e11")]
+position = Vector2(240, 380)
+
+[node name="Jug" parent="Beats" instance=ExtResource("e12")]
+position = Vector2(640, 304)
+reach = 640.0
+masts = Vector2(550, 730)
+
+[node name="Away" parent="Beats" instance=ExtResource("e13")]
+position = Vector2(512, 592)
+lifts = 192.0
+stands = 56.0
+lies = 3.2
+
+[node name="ElseView" parent="Beats" instance=ExtResource("e14")]
+between = Vector2(192, 912)
+left = 144.0
+
+[node name="Else" type="Marker2D" parent="Starts"]
+position = Vector2(240, 392)
+
+[node name="Floor3" type="StaticBody2D" parent="Beats"]
+position = Vector2(912, 400)
+script = ExtResource("e10")
+size = Vector2(192, 248)
+
+[node name="Flag4" parent="Beats" instance=ExtResource("e11")]
+position = Vector2(944, 380)
+
+[node name="Toward" parent="Beats" instance=ExtResource("e13")]
+position = Vector2(1344, 592)
+lifts = 192.0
+stands = 56.0
+hears = Vector2(-320, 128)
+
+[node name="FeetView" parent="Beats" instance=ExtResource("e14")]
+between = Vector2(912, 1520)
+left = 848.0
+
+[node name="Feet" type="Marker2D" parent="Starts"]
+position = Vector2(944, 392)
+
+[node name="Floor5" type="StaticBody2D" parent="Beats"]
+position = Vector2(1520, 400)
+script = ExtResource("e10")
+size = Vector2(48, 248)
+
+[node name="Crushed" parent="Beats" instance=ExtResource("e15")]
+position = Vector2(1088, 408)
+scale = Vector2(-1, 1)
+
+[node name="Floor6" type="StaticBody2D" parent="Beats"]
+position = Vector2(1680, 400)
+script = ExtResource("e10")
+size = Vector2(128, 248)
+
+[node name="Flag7" parent="Beats" instance=ExtResource("e11")]
+position = Vector2(1712, 380)
+
+[node name="Knocks" parent="Beats" instance=ExtResource("e13")]
+position = Vector2(1584, 496)
+lifts = 104.0
+stands = 152.0
+hears = Vector2(0, 272)
+
+[node name="Hatch" parent="Beats" instance=ExtResource("e16")]
+position = Vector2(1832, 408)
+
+[node name="Floor8" type="StaticBody2D" parent="Beats"]
+position = Vector2(1856, 400)
+script = ExtResource("e10")
+size = Vector2(80, 32)
+
+[node name="Floor9" type="StaticBody2D" parent="Beats"]
+position = Vector2(1936, 80)
+script = ExtResource("e10")
+size = Vector2(64, 352)
+
+[node name="Floor10" type="StaticBody2D" parent="Beats"]
+position = Vector2(1808, 496)
+script = ExtResource("e10")
+size = Vector2(240, 152)
+
+[node name="Floor11" type="StaticBody2D" parent="Beats"]
+position = Vector2(2048, 448)
+script = ExtResource("e10")
+size = Vector2(48, 200)
+
+[node name="Floor12" type="StaticBody2D" parent="Beats"]
+position = Vector2(2128, 400)
+script = ExtResource("e10")
+size = Vector2(272, 248)
+
+[node name="Flag13" parent="Beats" instance=ExtResource("e11")]
+position = Vector2(2192, 380)
+
+[node name="KnockView" parent="Beats" instance=ExtResource("e14")]
+between = Vector2(1680, 2128)
+left = 1536.0
+
+[node name="Knock" type="Marker2D" parent="Starts"]
+position = Vector2(1712, 392)

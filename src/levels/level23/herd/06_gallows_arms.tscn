@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_lc1w2"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_nn4vv"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_cwabd"]
+
+[node name="B06GallowsArms" type="Node2D" unique_id=850634547]
+
+[node name="Tiles" parent="." unique_id=1137417242 instance=ExtResource("1_lc1w2")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1003354724]
+offset_top = -172.0
+offset_right = 1376.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2021601174]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=657919731]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_nn4vv")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.6"
+
+[node name="Checkpoint" parent="." unique_id=505056477 instance=ExtResource("3_cwabd")]
+position = Vector2(64, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=97091297]
+
+[node name="2_6 o ring may break" type="Marker2D" parent="Pieces" unique_id=855238525]
+editor_description = "2.6 o ring may break: x 394, u 8. short way"
+position = Vector2(352, -128)
+gizmo_extents = 16.0
+
+[node name="2_6 m hut" type="Marker2D" parent="Pieces" unique_id=1250218296]
+editor_description = "2.6 m hut: x 416, u -15.5. roof u 0. 9 t, pasture x 406 to 416, short way"
+position = Vector2(704, 248)
+gizmo_extents = 16.0
+
+[node name="2_6 o ring holds" type="Marker2D" parent="Pieces" unique_id=1699886848]
+editor_description = "2.6 o ring holds: x 434, u 8. short way"
+position = Vector2(992, -128)
+gizmo_extents = 16.0
+
+[node name="2_6 b deep bell on a post" type="Marker2D" parent="Pieces" unique_id=48796909]
+editor_description = "2.6 b deep bell on a post: x 375, u 9. reach 20 t, long way"
+position = Vector2(48, -144)
+gizmo_extents = 16.0
+
+[node name="2_6 m barn steps out" type="Marker2D" parent="Pieces" unique_id=990768025]
+editor_description = "2.6 m barn steps out: x 388, u -15.5. roof u 0. 12 t, long way, behind up to x 448"
+position = Vector2(256, 248)
+gizmo_extents = 16.0
+
+[node name="2_6 b gable bell" type="Marker2D" parent="Pieces" unique_id=734702544]
+editor_description = "2.6 b gable bell: x 394, u 4. long way"
+position = Vector2(352, -64)
+gizmo_extents = 16.0
+
+[node name="2_6 b bell behind" type="Marker2D" parent="Pieces" unique_id=868447113]
+editor_description = "2.6 b bell behind: x 418, u 6. reach 40 t"
+position = Vector2(736, -96)
+gizmo_extents = 16.0
+
+[node name="2_6 b bell behind 2" type="Marker2D" parent="Pieces" unique_id=97437943]
+editor_description = "2.6 b bell behind: x 448, u 6. reach 60 t"
+position = Vector2(1216, -96)
+gizmo_extents = 16.0
+
+[node name="2_6 ! gibbet behind" type="Marker2D" parent="Pieces" unique_id=384677959]
+editor_description = "2.6 ! gibbet behind: x 406, u 1. long way, row behind"
+position = Vector2(544, -16)
+gizmo_extents = 16.0
+
+[node name="2_6 F windows seen from behind" type="Marker2D" parent="Pieces" unique_id=1195253925]
+editor_description = "2.6 F windows seen from behind: x 422, u -8. somebody stirs a pot, front free again from x 432"
+position = Vector2(800, 128)
+gizmo_extents = 16.0

@@ -1,0 +1,75 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_s7s24"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_v3822"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_n3kkv"]
+
+[node name="B07FromHandToHand" type="Node2D" unique_id=1659428357]
+
+[node name="Tiles" parent="." unique_id=1015977798 instance=ExtResource("1_s7s24")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1724411039]
+offset_top = -172.0
+offset_right = 1568.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1409794740]
+position = Vector2(32, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1317325469]
+z_index = -4
+offset_left = -8.0
+offset_top = -120.0
+offset_right = -8.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_v3822")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "3.7"
+
+[node name="Checkpoint" parent="." unique_id=849894857 instance=ExtResource("3_n3kkv")]
+position = Vector2(32, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=211787257]
+
+[node name="3_7 c crow" type="Marker2D" parent="Pieces" unique_id=2130316890]
+editor_description = "3.7 c crow: x 294, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. the hand falls under his feet"
+position = Vector2(320, 192)
+gizmo_extents = 16.0
+
+[node name="3_7 c crow 2" type="Marker2D" parent="Pieces" unique_id=932728537]
+editor_description = "3.7 c crow: x 320, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. the hand falls under his feet"
+position = Vector2(736, 192)
+gizmo_extents = 16.0
+
+[node name="3_7 c crow 3" type="Marker2D" parent="Pieces" unique_id=1514867369]
+editor_description = "3.7 c crow: x 346, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. the hand falls under his feet"
+position = Vector2(1152, 192)
+gizmo_extents = 16.0
+
+[node name="3_7 b bell under the arches" type="Marker2D" parent="Pieces" unique_id=1222574913]
+editor_description = "3.7 b bell under the arches: x 296, u 6. "
+position = Vector2(352, -96)
+gizmo_extents = 16.0
+
+[node name="3_7 b bell under the arches 2" type="Marker2D" parent="Pieces" unique_id=586580172]
+editor_description = "3.7 b bell under the arches: x 322, u 6. "
+position = Vector2(768, -96)
+gizmo_extents = 16.0
+
+[node name="3_7 b bell under the arches 3" type="Marker2D" parent="Pieces" unique_id=1011944468]
+editor_description = "3.7 b bell under the arches: x 348, u 6. "
+position = Vector2(1184, -96)
+gizmo_extents = 16.0
+
+[node name="3_7 m barn keeps pace" type="Marker2D" parent="Pieces" unique_id=1061166772]
+editor_description = "3.7 m barn keeps pace: x 288, u -15.5. roof u 0. behind, barn and calf"
+position = Vector2(224, 248)
+gizmo_extents = 16.0
+
+[node name="3_7 F view leads" type="Marker2D" parent="Pieces" unique_id=817472066]
+editor_description = "3.7 F view leads: x 276, u 0. he stands in its left quarter"
+position = Vector2(32, 0)
+gizmo_extents = 16.0

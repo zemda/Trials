@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/dark/far.svg" id="dark_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/dark/far_thin.svg" id="dark_far_thin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm_shadow.gd" id="worm"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/worm_shadow.gdshader" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/worm_shadow.svg" id="plates"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(1330, 320)
+shader_parameter/strength = 1
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="FarWorm"]
+shader = ExtResource("shade")
+shader_parameter/glide = 0.8
+
+[node name="Dark" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(7392, -976, 2064, 400)
+closed = true
+calm = 0.5
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(3270, -650)
+texture = ExtResource("dark_far")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("dark_far_thin")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit")
+
+[node name="Worm" type="Line2D" parent="Far/Skin"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("FarWorm")
+points = PackedVector2Array(-70, 320, -47, 312, -16, 300, 21, 285, 61, 270, 104, 255, 148, 243, 190, 234, 230, 230, 268, 233, 305, 242, 342, 254, 380, 269, 418, 284, 455, 297, 492, 306, 530, 310, 568, 308, 605, 300, 642, 289, 680, 276, 718, 263, 755, 252, 792, 244, 830, 240, 868, 242, 905, 249, 942, 259, 980, 271, 1018, 282, 1055, 292, 1092, 298, 1130, 300, 1167, 296, 1204, 286, 1240, 274, 1276, 259, 1313, 245, 1351, 233, 1390, 224, 1430, 220, 1475, 222, 1524, 229, 1576, 238, 1629, 250, 1679, 262, 1724, 274, 1762, 284, 1790, 290)
+width = 136
+texture = ExtResource("plates")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("worm")

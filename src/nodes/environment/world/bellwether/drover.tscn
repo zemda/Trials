@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/ability_shrine/ability_shrine.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether_drover.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_handbell.svg" id="3"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(28, 32)
+
+[node name="Drover" type="Area2D"]
+script = ExtResource("1")
+ability = 256
+taken_tint = Color(1, 1, 1, 0)
+bob_height = 0.0
+
+[node name="Base" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+texture = ExtResource("2")
+
+[node name="Icon" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
+position = Vector2(8, -18)
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("1")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="taken" from="." to="Sound" method="say" binds=[&"checkpoint"]]

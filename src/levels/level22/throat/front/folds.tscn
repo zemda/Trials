@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/front/folds.svg" id="folds"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/swings_on_beat.gd" id="swings"]
+
+[node name="Folds" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-128, -20, 258, 181)
+parts = Array[Rect2]([Rect2(-128, -20, 43, 131), Rect2(-85, -20, 43, 135), Rect2(-42, -20, 43, 181), Rect2(1, -20, 43, 181), Rect2(44, -20, 43, 145), Rect2(87, -20, 43, 124)])
+
+[node name="Swings" type="Node2D" parent="."]
+script = ExtResource("swings")
+jerk = 0.02
+reach = 0.008
+period = 4.0
+
+[node name="Sprite" type="Sprite2D" parent="Swings"]
+texture = ExtResource("folds")
+centered = false
+offset = Vector2(-140, -20)

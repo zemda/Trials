@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_roof.svg" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Solid"]
+size = Vector2(384, 48)
+
+[node name="Roof" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(192, 24)
+shape = SubResource("Solid")
+
+[node name="Picture" type="Sprite2D" parent="."]
+position = Vector2(-20, -14)
+texture = ExtResource("1_tex")
+centered = false

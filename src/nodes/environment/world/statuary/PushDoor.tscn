@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/push_door.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/door_stone.svg" id="stone"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/door_replay_track.gd" id="replay"]
+
+[node name="PushDoor" type="StaticBody2D"]
+script = ExtResource("script")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("stone")
+centered = false
+region_enabled = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Grind" parent="." instance=ExtResource("grind")]
+position = Vector2(0, -20)
+loudest_at = 30
+loudness = 0.5
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay")

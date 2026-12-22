@@ -1,0 +1,50 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ucoa7"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ncqp4"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_6gjt7"]
+
+[node name="B08TheClap" type="Node2D" unique_id=2086874585]
+
+[node name="Tiles" parent="." unique_id=992963763 instance=ExtResource("1_ucoa7")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=43000295]
+offset_top = -172.0
+offset_right = 912.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1861686802]
+position = Vector2(32, -8)
+
+[node name="Number" type="Label" parent="." unique_id=2130975466]
+z_index = -4
+offset_left = -8.0
+offset_top = -120.0
+offset_right = -8.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_ncqp4")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "3.8"
+
+[node name="Checkpoint" parent="." unique_id=562816144 instance=ExtResource("3_6gjt7")]
+position = Vector2(32, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=974305246]
+
+[node name="3_8 o ring" type="Marker2D" parent="Pieces" unique_id=456315383]
+editor_description = "3.8 o ring: x 401, u 7. hang until still, 28 to 30, then X"
+position = Vector2(464, -112)
+gizmo_extents = 16.0
+
+[node name="3_8 c crow" type="Marker2D" parent="Pieces" unique_id=257946211]
+editor_description = "3.8 c crow: x 383.5, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. both arms rise and clap under his feet"
+position = Vector2(184, 192)
+gizmo_extents = 16.0
+
+[node name="3_8 c crow 2" type="Marker2D" parent="Pieces" unique_id=2043119997]
+editor_description = "3.8 c crow: x 418.5, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. the fingers close to one floor x 383.5 to 418.5"
+position = Vector2(744, 192)
+gizmo_extents = 16.0

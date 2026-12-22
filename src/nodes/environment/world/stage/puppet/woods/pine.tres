@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stage/wooden.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/light = Color(0.66, 0.52, 0.36, 1)
+shader_parameter/dark = Color(0.24, 0.16, 0.105, 1)
+shader_parameter/cut = Color(0.06, 0.036, 0.024, 1)

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/rocker.gd" id="rocker"]
+[ext_resource type="Script" path="res://levels/depth/life/cast_shadows.gd" id="shadows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/cloth.svg" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/waves_far.svg" id="waves_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/waves_near.svg" id="waves_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/ship.svg" id="ship"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/wings.svg" id="wings"]
+
+[node name="EncoreVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+region = Rect2(-8, -8, 1008, 496)
+
+[node name="Cloth" type="SubViewport" parent="."]
+script = ExtResource("plane")
+still = true
+structure = ExtResource("cloth")
+art_offset = Vector2(-165, -96)
+stacked = false
+distant = true
+near_scale = 0.6
+far_scale = 0.6
+
+[node name="Shadows" type="Node2D" parent="Cloth"]
+script = ExtResource("shadows")
+
+[node name="Sea" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+near_scale = 0.74
+far_scale = 0.74
+
+[node name="Far" type="Node2D" parent="Sea"]
+position = Vector2(-160, 224)
+script = ExtResource("rocker")
+way = Vector2(16, 2)
+period = 5.6
+
+[node name="Row" type="Sprite2D" parent="Sea/Far"]
+texture = ExtResource("waves_far")
+centered = false
+
+[node name="Ship" type="Node2D" parent="Sea"]
+position = Vector2(151, 238)
+script = ExtResource("rocker")
+way = Vector2(7, 4)
+lean = 0.09
+period = 4.4
+
+[node name="Body" type="Sprite2D" parent="Sea/Ship"]
+position = Vector2(-62, -121)
+texture = ExtResource("ship")
+centered = false
+
+[node name="Near" type="Node2D" parent="Sea"]
+position = Vector2(-160, 243)
+script = ExtResource("rocker")
+way = Vector2(-20, 3)
+period = 4.9
+phase = 0.3
+
+[node name="Row" type="Sprite2D" parent="Sea/Near"]
+texture = ExtResource("waves_near")
+centered = false
+
+[node name="Wings" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("wings")
+art_offset = Vector2(-50, -29)
+stacked = false
+near_scale = 0.88
+far_scale = 0.88

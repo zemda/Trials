@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/house/house_lights.gd" id="lights"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string_dull.wav" id="click"]
+
+[node name="HouseLights" type="Node2D"]
+z_index = -2
+script = ExtResource("lights")
+
+[node name="Click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("click")
+volume_db = -8.0
+max_distance = 1600.0
+bus = &"SFX"

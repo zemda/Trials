@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_pfuvw"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="2_nbrem"]
+
+[node name="B03SameInTheAir" type="Node2D" unique_id=835726056]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=347573873]
+offset_top = -1312.0
+offset_right = 5248.0
+offset_bottom = 608.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=234185915]
+position = Vector2(624, -8)
+
+[node name="Checkpoint" parent="." unique_id=1318876808 instance=ExtResource("2_nbrem")]
+position = Vector2(632, -20)

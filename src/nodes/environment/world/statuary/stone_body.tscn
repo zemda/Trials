@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_body.gd" id="body"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_skin.gd" id="skin"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_body_track.gd" id="track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/look_shade.gd" id="look_shade"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(13, 30)
+
+[sub_resource type="RectangleShape2D" id="Head"]
+size = Vector2(26, 8)
+
+[node name="StoneBody" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1025
+platform_on_leave = 2
+script = ExtResource("body")
+
+[node name="Skin" type="CanvasGroup" parent="."]
+position = Vector2(0, -3)
+script = ExtResource("skin")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("Body")
+
+[node name="Floor" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+position = Vector2(0, -27)
+shape = SubResource("Head")
+one_way_collision = true
+
+[node name="Shade" type="Node2D" parent="Floor"]
+script = ExtResource("look_shade")
+size = Vector2(26, 31)
+
+[node name="Crumbs" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, -2)
+emitting = false
+amount = 8
+lifetime = 0.5
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(6, 3)
+direction = Vector2(0, 1)
+spread = 20.0
+gravity = Vector2(0, 500)
+initial_velocity_max = 20.0
+scale_amount_min = 0.4
+scale_amount_max = 0.8
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, -1)
+emitting = false
+amount = 18
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.95
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(9, 1)
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 240)
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+scale_amount_min = 0.4
+scale_amount_max = 1.2
+
+[node name="Rubble" type="CPUParticles2D" parent="."]
+top_level = true
+emitting = false
+amount = 26
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(6, 14)
+gravity = Vector2(0, 620)
+initial_velocity_max = 50.0
+spread = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-24, -44, 48, 56)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("track")
+
+[connection signal="landed" from="." to="Sound" method="say" binds=[&"crusher_hit", 0.7]]
+[connection signal="screen_entered" from="Seen" to="." method="set_process" binds=[true]]
+[connection signal="screen_exited" from="Seen" to="." method="set_process" binds=[false]]

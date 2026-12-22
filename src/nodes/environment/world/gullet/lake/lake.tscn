@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/lake.gd" id="lake"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/lake_look.gd" id="look"]
+[ext_resource type="Material" path="res://nodes/environment/world/gullet/lake/acid.tres" id="acid"]
+[ext_resource type="Material" path="res://nodes/environment/world/gullet/lake/weed.tres" id="weed"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/state_lies.gd" id="lies"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/state_clings.gd" id="clings"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/state_falls.gd" id="falls"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/lake_sound.gd" id="run"]
+
+[node name="Lake" type="Node2D" groups=["loose"]]
+script = ExtResource("lake")
+
+[node name="Acid" type="Area2D" parent="." groups=["hazards"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Acid"]
+
+[node name="Look" type="Node2D" parent="."]
+script = ExtResource("look")
+
+[node name="Weed" type="ColorRect" parent="Look"]
+z_index = -2
+material = ExtResource("weed")
+mouse_filter = 2
+
+[node name="Acid" type="ColorRect" parent="Look"]
+z_index = 3
+material = ExtResource("acid")
+mouse_filter = 2
+
+[node name="Sight" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("State_Lies")
+steps_itself = false
+
+[node name="State_Lies" type="Node" parent="FSM"]
+script = ExtResource("lies")
+
+[node name="State_Clings" type="Node" parent="FSM"]
+script = ExtResource("clings")
+
+[node name="State_Falls" type="Node" parent="FSM"]
+script = ExtResource("falls")
+
+[node name="Run" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("run")
+key = &"lake"
+reach = 900.0
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1400.0
+
+[connection signal="exited" from="FSM/State_Falls" to="Sound" method="say" binds=[&"lake_fall"]]

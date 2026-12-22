@@ -1,0 +1,14 @@
+[gd_resource type="NoiseTexture2D" format=3]
+
+[sub_resource type="FastNoiseLite" id="Shreds"]
+noise_type = 3
+seed = 23
+frequency = 0.018
+fractal_octaves = 4
+
+[resource]
+width = 256
+height = 256
+seamless = true
+seamless_blend_skirt = 0.3
+noise = SubResource("Shreds")

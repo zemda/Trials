@@ -1,0 +1,70 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_whevy"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_rscln"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_2cmcl"]
+
+[node name="B03BehindTheChurch" type="Node2D" unique_id=292266492]
+
+[node name="Tiles" parent="." unique_id=1483429235 instance=ExtResource("1_whevy")]
+tile_map_data = PackedByteArray("AABCAAAAAQAAAAMAAABDAAAAAQABAAMAAABEAAAAAQABAAMAAABFAAAAAQABAAMAAABGAAAAAQABAAMAAABHAAAAAQABAAMAAABIAAAAAQABAAMAAABJAAAAAQABAAMAAABKAAAAAQABAAMAAABLAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=526665729]
+offset_top = -172.0
+offset_right = 1056.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=823592793]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1074672836]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_rscln")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.3"
+
+[node name="Checkpoint" parent="." unique_id=1715604078 instance=ExtResource("3_2cmcl")]
+position = Vector2(64, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1336665972]
+
+[node name="2_3 | drowned church" type="Marker2D" parent="Pieces" unique_id=854587842]
+editor_description = "2.3 | drowned church: x 151, u 16. front row only, x 143 to 159, up to u +16, nothing of it is solid to him"
+position = Vector2(576, -256)
+gizmo_extents = 16.0
+
+[node name="2_3 m barn" type="Marker2D" parent="Pieces" unique_id=195630741]
+editor_description = "2.3 m barn: x 133, u -15.5. roof u 0. 12 t"
+position = Vector2(288, 248)
+gizmo_extents = 16.0
+
+[node name="2_3 b small bell on the roof" type="Marker2D" parent="Pieces" unique_id=1791929258]
+editor_description = "2.3 b small bell on the roof: x 139, u 1. right end of the barn roof, sends it back a row"
+position = Vector2(384, -16)
+gizmo_extents = 16.0
+
+[node name="2_3 F view rests" type="Marker2D" parent="Pieces" unique_id=470009459]
+editor_description = "2.3 F view rests: x 123, u 0. the view goes along into the row behind"
+position = Vector2(128, 0)
+gizmo_extents = 16.0
+
+[node name="2_3 ! gibbet behind" type="Marker2D" parent="Pieces" unique_id=614736127]
+editor_description = "2.3 ! gibbet behind: x 151, u 1. row behind, 2.9 s after the ring"
+position = Vector2(576, -16)
+gizmo_extents = 16.0
+
+[node name="2_3 b bell the church hid" type="Marker2D" parent="Pieces" unique_id=172827272]
+editor_description = "2.3 b bell the church hid: x 167, u 5. reach 40 t"
+position = Vector2(832, -80)
+gizmo_extents = 16.0
+
+[node name="2_3 b gable bell" type="Marker2D" parent="Pieces" unique_id=1963546739]
+editor_description = "2.3 b gable bell: x 173, u 4. forward again where the front is free, clanks dully while the church is in the way"
+position = Vector2(928, -64)
+gizmo_extents = 16.0

@@ -1,0 +1,100 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://tests/fixtures/statuary/bracket_room.gd" id="1_imwet"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_k4kbq"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_7iwbh"]
+[ext_resource type="Resource" path="res://levels/background/themes/statuary.tres" id="4_432nb"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_rogcp"]
+[ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_md0jj"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_7iftu"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/bracket.tscn" id="8_fe3if"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="9_lwbmg"]
+[ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="10_ixroc"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="11_sm4y2"]
+
+[node name="BracketRoom" type="Node2D" unique_id=1266505261 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_imwet")
+camera_limit_right = 1216.0
+camera_limit_top = -384.0
+camera_limit_bottom = 64.0
+level_name = "Bracket Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 260.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=103724170]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=456508824 instance=ExtResource("2_k4kbq")]
+
+[node name="Background" parent="." unique_id=551831207 instance=ExtResource("3_7iwbh")]
+z_index = -5
+offset_left = -800.0
+offset_top = -984.0
+offset_right = 2016.0
+offset_bottom = 664.0
+map_theme = ExtResource("4_432nb")
+
+[node name="DebugUi" parent="." unique_id=1387230419 instance=ExtResource("5_rogcp")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1334148901]
+position = Vector2(56, -8)
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=418987513 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
+script = ExtResource("6_md0jj")
+tile_map = NodePath("../Map/base")
+
+[node name="Map" type="Node" parent="." unique_id=992336608]
+
+[node name="base" parent="Map" unique_id=1878828151 groups=["Wrappable"] instance=ExtResource("7_7iftu")]
+tile_map_data = PackedByteArray("AABLAAMAAQACAAIAAABKAAMAAQABAAIAAABJAAMAAQABAAIAAABIAAMAAQABAAIAAABHAAMAAQABAAIAAABGAAMAAQABAAIAAABFAAMAAQABAAIAAABEAAMAAQABAAIAAABDAAMAAQABAAIAAABCAAMAAQABAAIAAABBAAMAAQABAAIAAABAAAMAAQABAAIAAAA/AAMAAQABAAIAAAA+AAMAAQABAAIAAAA9AAMAAQABAAIAAAA8AAMAAQAAAAIAAAANAAMAAQACAAIAAAAMAAMAAQABAAIAAAALAAMAAQABAAIAAAAKAAMAAQABAAIAAAAJAAMAAQABAAIAAAAIAAMAAQABAAIAAAAHAAMAAQABAAIAAAAGAAMAAQABAAIAAAAFAAMAAQABAAIAAAAEAAMAAQABAAIAAAADAAMAAQABAAIAAAACAAMAAQABAAIAAAABAAMAAQABAAIAAAAAAAMAAQAAAAIAAABLAAIAAQACAAEAAABKAAIAAQABAAEAAABJAAIAAQABAAEAAABIAAIAAQABAAEAAABHAAIAAQABAAEAAABGAAIAAQABAAEAAABFAAIAAQABAAEAAABEAAIAAQABAAEAAABDAAIAAQABAAEAAABCAAIAAQABAAEAAABBAAIAAQABAAEAAABAAAIAAQABAAEAAAA/AAIAAQABAAEAAAA+AAIAAQABAAEAAAA9AAIAAQABAAEAAAA8AAIAAQAAAAEAAAANAAIAAQACAAEAAAAMAAIAAQABAAEAAAALAAIAAQABAAEAAAAKAAIAAQABAAEAAAAJAAIAAQABAAEAAAAIAAIAAQABAAEAAAAHAAIAAQABAAEAAAAGAAIAAQABAAEAAAAFAAIAAQABAAEAAAAEAAIAAQABAAEAAAADAAIAAQABAAEAAAACAAIAAQABAAEAAAABAAIAAQABAAEAAAAAAAIAAQAAAAEAAABLAAEAAQACAAEAAABKAAEAAQABAAEAAABJAAEAAQABAAEAAABIAAEAAQABAAEAAABHAAEAAQABAAEAAABGAAEAAQABAAEAAABFAAEAAQABAAEAAABEAAEAAQABAAEAAABDAAEAAQABAAEAAABCAAEAAQABAAEAAABBAAEAAQABAAEAAABAAAEAAQABAAEAAAA/AAEAAQABAAEAAAA+AAEAAQABAAEAAAA9AAEAAQABAAEAAAA8AAEAAQAAAAEAAAANAAEAAQACAAEAAAAMAAEAAQABAAEAAAALAAEAAQABAAEAAAAKAAEAAQABAAEAAAAJAAEAAQABAAEAAAAIAAEAAQABAAEAAAAHAAEAAQABAAEAAAAGAAEAAQABAAEAAAAFAAEAAQABAAEAAAAEAAEAAQABAAEAAAADAAEAAQABAAEAAAACAAEAAQABAAEAAAABAAEAAQABAAEAAAAAAAEAAQAAAAEAAABLAAAAAQACAAAAAABKAAAAAQABAAAAAABJAAAAAQABAAAAAABIAAAAAQABAAAAAABHAAAAAQABAAAAAABGAAAAAQABAAAAAABFAAAAAQABAAAAAABEAAAAAQABAAAAAABDAAAAAQABAAAAAABCAAAAAQABAAAAAABBAAAAAQABAAAAAABAAAAAAQABAAAAAAA/AAAAAQABAAAAAAA+AAAAAQABAAAAAAA9AAAAAQABAAAAAAA8AAAAAQAAAAAAAAANAAAAAQACAAAAAAAMAAAAAQABAAAAAAALAAAAAQABAAAAAAAKAAAAAQABAAAAAAAJAAAAAQABAAAAAAAIAAAAAQABAAAAAAAHAAAAAQABAAAAAAAGAAAAAQABAAAAAAAFAAAAAQABAAAAAAAEAAAAAQABAAAAAAADAAAAAQABAAAAAAACAAAAAQABAAAAAAABAAAAAQABAAAAAAAAAAAAAQAEAAIAAAAAAP//AQADAAEAAAAAAP7/AQADAAEAAAAAAP3/AQADAAEAAAAAAPz/AQADAAEAAAAAAPv/AQADAAEAAAAAAPr/AQADAAEAAAAAAPn/AQADAAEAAAAAAPj/AQADAAEAAAAAAPf/AQADAAEAAAAAAPb/AQADAAEAAAAAAPX/AQADAAEAAAAAAPT/AQADAAEAAAAAAPP/AQADAAEAAAAAAPL/AQADAAEAAAAAAPH/AQADAAEAAAAAAPD/AQADAAEAAAAAAO//AQADAAEAAAAAAO7/AQADAAEAAAAAAO3/AQADAAEAAAAAAOz/AQADAAEAAAAAAOv/AQADAAEAAAAAAOr/AQADAAEAAAAAAOn/AQADAAEAAAAAAOj/AQADAAAAAAA=")
+
+[node name="HookPoints" type="Node" parent="." unique_id=1036523559]
+
+[node name="SeeSaws" type="Node" parent="." unique_id=1319693233]
+
+[node name="SolidChains" type="Node" parent="." unique_id=1513337390]
+
+[node name="NotsolidChains" type="Node" parent="." unique_id=2063247211]
+
+[node name="Ropes" type="Node" parent="." unique_id=1504982191]
+
+[node name="Enemies" type="Node" parent="." unique_id=1521095335]
+
+[node name="Spikes" type="Node" parent="." unique_id=1219674159]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=353997738]
+
+[node name="Teleports" type="Node" parent="." unique_id=1314224045]
+
+[node name="Platforms" type="Node" parent="." unique_id=1162923650]
+
+[node name="Blocks" type="Node" parent="." unique_id=1981117120]
+
+[node name="Springs" type="Node" parent="." unique_id=301833389]
+
+[node name="Traps" type="Node" parent="." unique_id=2018137413]
+
+[node name="TideGates" type="Node" parent="." unique_id=1860904778]
+
+[node name="Objects" type="Node" parent="." unique_id=1420192073]
+
+[node name="Bracket" parent="Objects" unique_id=443061700 instance=ExtResource("8_fe3if")]
+position = Vector2(536, -192)
+
+[node name="Taker" parent="Objects" unique_id=1114501805 instance=ExtResource("9_lwbmg")]
+position = Vector2(1016, 0)
+leash = Vector2(56, 64)
+wakes = -100000.0
+
+[node name="Taker2" parent="Objects" unique_id=221458715 instance=ExtResource("9_lwbmg")]
+position = Vector2(1080, 0)
+leash = Vector2(120, 64)
+wakes = -100000.0
+
+[node name="Gaze" parent="Objects" unique_id=734356607 instance=ExtResource("10_ixroc")]
+position = Vector2(24, -360)
+
+[node name="LevelDoneArea" parent="." unique_id=61023239 instance=ExtResource("11_sm4y2")]
+position = Vector2(1176, -8)
+scale_factor = 0.3

@@ -1,0 +1,59 @@
+class_name LoomSketch
+extends Node2D
+## Shows the edges of the cloth: what is sewn, what of it already carries, how high he has to be to sew, and a needle that sews over him.
+
+@export var white := Color(1.0, 0.98, 0.92)
+## what is sewn over a strip that is not woven yet
+@export var loose := Color(0.95, 0.93, 0.86)
+@export var pale := Color(0.62, 0.58, 0.5)
+## px the needle waits over the edge
+@export var lift := 13.0
+
+var _dip := 0.0
+var _cloth: LoomCloth
+var _player: Player
+
+@onready var _needle: Node2D = $Needle
+
+
+func _ready() -> void:
+	_player = GameManager.get_player()
+	# the cloth is ready after its children
+	_join.call_deferred()
+
+
+func _join() -> void:
+	_cloth = owner
+	for edge in _cloth.edges:
+		edge.changed.connect(queue_redraw)
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if _cloth == null:
+		return
+	var level := _cloth.his_level()
+	_needle.visible = _cloth.sewn_from > 0 and not _cloth.sinks and level >= 0 and level < _cloth.ways.size()
+	if not _needle.visible:
+		return
+	var at := _cloth.to_local(_player.global_position) - _cloth.corner()
+	_dip = move_toward(_dip, float(_cloth.sews), delta / 0.07)
+	_needle.position = Vector2(at.x, -(level + 1) * _cloth.strip * _cloth.cell - lift * (1.0 - _dip))
+
+
+func _draw() -> void:
+	if _cloth == null:
+		return
+	for k in range(1, _cloth.edges.size()):
+		var y := -k * _cloth.strip * _cloth.cell
+		var edge := _cloth.edges[k]
+		for run in edge.runs():
+			var from := run.x * ClothEdge.CELL
+			var to := run.y * ClothEdge.CELL
+			if edge.holds or _cloth.sinks:
+				draw_rect(Rect2(from, y, to - from, 4.0), white)
+			else:
+				draw_dashed_line(Vector2(from, y + 2.0), Vector2(to, y + 2.0), loose, 2.0, 5.0)
+		if _cloth.sewn_from > 0:
+			var line := y + (_cloth.strip - _cloth.sewn_from) * _cloth.cell
+			draw_dashed_line(Vector2(0.0, line), Vector2(_cloth.extent().x, line), pale, 1.0, 9.0)

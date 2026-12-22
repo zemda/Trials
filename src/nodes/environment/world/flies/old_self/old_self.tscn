@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/old_self.gd" id="self"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/puppet_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/shadow_thrower.gd" id="thrower"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/wooden.gdshader" id="wood"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_away.gd" id="away"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_comes.gd" id="comes"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_plays.gd" id="plays"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_taken.gd" id="taken"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_leaves.gd" id="leaves"]
+
+[sub_resource type="ShaderMaterial" id="Wood"]
+shader = ExtResource("wood")
+shader_parameter/light = Color(0.9, 0.7, 0.45, 1)
+shader_parameter/dark = Color(0.4, 0.26, 0.16, 1)
+
+[node name="OldSelf" type="Node2D"]
+script = ExtResource("self")
+
+[node name="Figure" type="Node2D" parent="."]
+visibility_layer = 2
+material = SubResource("Wood")
+script = ExtResource("figure")
+hangs_from = Vector2(0, -640)
+
+[node name="Hand" type="Sprite2D" parent="Figure"]
+visible = false
+
+[node name="Shadow" type="Node2D" parent="Figure"]
+script = ExtResource("thrower")
+
+[node name="Rigging" type="Node2D" parent="Figure"]
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_away")
+steps_itself = false
+
+[node name="state_away" type="Node" parent="FSM"]
+script = ExtResource("away")
+
+[node name="state_comes" type="Node" parent="FSM"]
+script = ExtResource("comes")
+
+[node name="state_plays" type="Node" parent="FSM"]
+script = ExtResource("plays")
+
+[node name="state_taken" type="Node" parent="FSM"]
+script = ExtResource("taken")
+
+[node name="state_leaves" type="Node" parent="FSM"]
+script = ExtResource("leaves")

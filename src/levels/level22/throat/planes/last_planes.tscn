@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/last/far.svg" id="last_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/last/near.svg" id="last_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/last/near_thin.svg" id="last_near_thin"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(222.8, 758.8)
+shader_parameter/strength = 0.8
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(242.4, 820.4)
+shader_parameter/strength = 0.9
+shader_parameter/sleep = 0.06
+
+[node name="Last" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(9456, -976, 560, 1024)
+closed = true
+calm = 0.5
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.52
+far_scale = 0.51
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(4790, -750)
+texture = ExtResource("last_far")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.66
+far_scale = 0.65
+
+[node name="Skin" type="Sprite2D" parent="Near"]
+material = SubResource("NearSkin")
+position = Vector2(6120, -890)
+texture = ExtResource("last_near")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("last_near_thin")
+
+[node name="Lit" type="Node" parent="Near/Skin"]
+script = ExtResource("lit")

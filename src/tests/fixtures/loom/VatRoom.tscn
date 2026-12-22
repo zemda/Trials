@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/vat_tide.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/dye_tap.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/thread_reel.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="r7"]
+[ext_resource type="Script" path="res://tests/fixtures/loom/grey_room.gd" id="r8"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="r9"]
+
+[node name="VatRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("r8")
+camera_limit_left = 448.0
+camera_limit_right = 1024.0
+camera_limit_top = 256.0
+camera_limit_bottom = 800.0
+level_name = "Vat Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 848.0
+abilities = 133
+solids = Array[Rect2i]([Rect2i(28, 18, 2, 12), Rect2i(28, 30, 14, 20), Rect2i(42, 46, 10, 4), Rect2i(52, 30, 10, 20), Rect2i(52, 22, 10, 3), Rect2i(62, 22, 2, 28)])
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(576, 480)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" groups=["Wrappable"] instance=ExtResource("r9")]
+
+[node name="SwitchPlate" parent="." instance=ExtResource("r0")]
+position = Vector2(752, 736)
+channel = "tap"
+tiles = 10
+latch = true
+
+[node name="SwitchGate" parent="." instance=ExtResource("r1")]
+position = Vector2(872, 400)
+channel = "tap"
+tiles = 5
+step_ticks = 4
+
+[node name="VatTide" parent="." instance=ExtResource("r2")]
+position = Vector2(672, 736)
+
+[node name="DyeTap" parent="." node_paths=PackedStringArray("plate", "tide") instance=ExtResource("r3")]
+position = Vector2(752, 432)
+plate = NodePath("../SwitchPlate")
+tide = NodePath("../VatTide")
+drop = 257.0
+
+[node name="ThreadSpool" parent="." instance=ExtResource("r4")]
+position = Vector2(736, 544)
+size = Vector2i(40, 30)
+
+[node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("r5")]
+spool = NodePath("../ThreadSpool")
+
+[node name="Checkpoint" parent="." instance=ExtResource("r6")]
+position = Vector2(528, 480)
+
+[node name="LevelDoneArea" parent="." instance=ExtResource("r7")]
+position = Vector2(944, 464)

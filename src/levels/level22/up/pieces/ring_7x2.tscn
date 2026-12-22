@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="1_ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/ring_7x2.svg" id="2_lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/cuff_2.svg" id="3_cuff"]
+
+[node name="Ring7x2" instance=ExtResource("1_ring")]
+wide = 7
+thick = 2
+daylight = false
+lips_for = Vector2(7, 2)
+
+[node name="Left" parent="." index="2"]
+texture = ExtResource("2_lip")
+offset = Vector2(-64, -38)
+
+[node name="Right" parent="." index="3"]
+texture = ExtResource("2_lip")
+offset = Vector2(-64, -38)
+
+[node name="CuffLeft" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-108, -42)
+texture = ExtResource("3_cuff")
+centered = false
+
+[node name="CuffRight" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(36, -42)
+texture = ExtResource("3_cuff")
+centered = false
+flip_h = true

@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_mfj1m"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_2burd"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_dhjux"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="4_k51cd"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_goxbh"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_4f4en"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="7_kaiqq"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="hut"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="barn"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/cue.gd" id="cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_rows.gd" id="17_rows"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/01_low_ground.tscn" id="8_wqciv"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/02_it_gets_up.tscn" id="9_huhb1"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/03_after_them.tscn" id="10_yg330"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/04_the_first_bell.tscn" id="11_hra7x"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/05_handed_over.tscn" id="12_ryrkh"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/06_out_of_the_fog.tscn" id="13_s1k68"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/07_the_big_bell.tscn" id="14_u740f"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/08_the_peal.tscn" id="15_7x28n"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/09_the_last_porch.tscn" id="16_fqh62"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="inside"]
+
+[node name="Level23LowGround" type="Node2D" unique_id=1143843208 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_mfj1m")
+camera_limit_right = 10880.0
+camera_limit_top = -112.0
+camera_limit_bottom = 708.0
+level_name = "Level23LowGround"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=9055316]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1038351761 instance=ExtResource("2_2burd")]
+
+[node name="Background" parent="." unique_id=1496655367 instance=ExtResource("3_dhjux")]
+z_index = -5
+offset_left = -800.0
+offset_top = -940.0
+offset_right = 11712.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_k51cd")
+
+[node name="DebugUi" parent="." unique_id=503247820 instance=ExtResource("5_goxbh")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=775067102]
+position = Vector2(80, 232)
+
+[node name="Map" type="Node" parent="." unique_id=1000530155]
+
+[node name="base" parent="Map" unique_id=678206434 groups=["Wrappable"] instance=ExtResource("6_4f4en")]
+
+[node name="Rows" type="Node" parent="."]
+script = ExtResource("17_rows")
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="SleepingHut" parent="Houses" instance=ExtResource("hut")]
+process_physics_priority = -10
+position = Vector2(352, 648)
+pasture = Vector2(352, 352)
+stroll = 0.0
+asleep = true
+
+[node name="SleepingInn" parent="Houses" instance=ExtResource("7_kaiqq")]
+process_physics_priority = -10
+position = Vector2(640, 648)
+pasture = Vector2(640, 640)
+stroll = 0.0
+asleep = true
+
+[node name="Inside" parent="Houses/SleepingInn" node_paths=PackedStringArray("house") instance=ExtResource("inside")]
+house = NodePath("..")
+
+[node name="RisingBarn" parent="Houses" instance=ExtResource("barn")]
+process_physics_priority = -10
+position = Vector2(920, 648)
+pasture = Vector2(920, 920)
+stroll = 0.0
+asleep = true
+
+[node name="FirstHut" parent="Houses" instance=ExtResource("hut")]
+process_physics_priority = -10
+position = Vector2(1248, 648)
+pasture = Vector2(1248, 1440)
+held = true
+asleep = true
+
+[node name="FirstBarn" parent="Houses" instance=ExtResource("barn")]
+process_physics_priority = -10
+position = Vector2(1552, 648)
+pasture = Vector2(1552, 1744)
+held = true
+asleep = true
+
+[node name="GoneBarn" parent="Houses" instance=ExtResource("barn")]
+process_physics_priority = -10
+position = Vector2(2704, 648)
+pasture = Vector2(2328, 2704)
+
+[node name="WaitingBarn" parent="Houses" instance=ExtResource("barn")]
+process_physics_priority = -10
+position = Vector2(3152, 648)
+pasture = Vector2(3152, 3600)
+patience = 5.0
+returns = true
+
+[node name="MeetingHut" parent="Houses" instance=ExtResource("hut")]
+process_physics_priority = -10
+position = Vector2(4016, 648)
+pasture = Vector2(3792, 4016)
+stroll = 0.0
+
+[node name="HillBarn" parent="Houses" instance=ExtResource("barn")]
+process_physics_priority = -10
+position = Vector2(528, 648)
+row = 211.0
+pasture = Vector2(528, 528)
+stroll = 0.0
+asleep = true
+
+[node name="HillInn" parent="Houses" instance=ExtResource("7_kaiqq")]
+process_physics_priority = -10
+position = Vector2(1376, 648)
+row = 211.0
+pasture = Vector2(1376, 1376)
+stroll = 0.0
+asleep = true
+
+[node name="Objects" type="Node" parent="." unique_id=1271654242]
+
+[node name="Inn" parent="Houses" unique_id=498419244 instance=ExtResource("7_kaiqq")]
+process_physics_priority = -10
+position = Vector2(4568, 648)
+row = 211.0
+pasture = Vector2(4504, 4632)
+stroll = 0.0
+
+[node name="Beats" type="Node2D" parent="." unique_id=656189701]
+
+[node name="B01LowGround" parent="Beats" unique_id=1381013515 instance=ExtResource("8_wqciv")]
+position = Vector2(0, 400)
+
+[node name="B02ItGetsUp" parent="Beats" unique_id=1849432367 instance=ExtResource("9_huhb1")]
+position = Vector2(816, 400)
+
+[node name="B03AfterThem" parent="Beats" unique_id=941718767 instance=ExtResource("10_yg330")]
+position = Vector2(1152, 400)
+
+[node name="B04TheFirstBell" parent="Beats" unique_id=1923307577 instance=ExtResource("11_hra7x")]
+position = Vector2(1968, 400)
+
+[node name="B05HandedOver" parent="Beats" unique_id=981520252 instance=ExtResource("12_ryrkh")]
+position = Vector2(3024, 400)
+
+[node name="B06OutOfTheFog" parent="Beats" unique_id=814201855 instance=ExtResource("13_s1k68")]
+position = Vector2(4352, 400)
+
+[node name="B07TheBigBell" parent="Beats" unique_id=749057708 instance=ExtResource("14_u740f")]
+position = Vector2(4768, 400)
+
+[node name="B08ThePeal" parent="Beats" unique_id=1661019339 instance=ExtResource("15_7x28n")]
+position = Vector2(7392, 400)
+
+[node name="B09TheLastPorch" parent="Beats" unique_id=1435659559 instance=ExtResource("16_fqh62")]
+position = Vector2(10208, 400)
+
+[node name="Cues" type="Node2D" parent="."]
+
+[node name="AtTheFlag" type="Marker2D" parent="Cues"]
+position = Vector2(1096, 240)
+
+[node name="OnTheRoof" type="Node" parent="Cues" node_paths=PackedStringArray("stands_on")]
+script = ExtResource("cue")
+stands_on = NodePath("../../Houses/RisingBarn")
+after = 1.0
+
+[node name="AfterThem" type="Node" parent="Cues" node_paths=PackedStringArray("past")]
+script = ExtResource("cue")
+past = NodePath("../AtTheFlag")
+
+[node name="Off" type="Node" parent="Cues" node_paths=PackedStringArray("past")]
+script = ExtResource("cue")
+past = NodePath("../AtTheFlag")
+after = 0.8
+
+[connection signal="fired" from="Cues/OnTheRoof" to="Beats/B02ItGetsUp/Pieces/Toll" method="strike"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/SleepingHut" method="wake"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/SleepingInn" method="wake"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/RisingBarn" method="wake"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/FirstHut" method="wake"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/FirstBarn" method="wake"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/HillBarn" method="wake"]
+[connection signal="fired" from="Cues/AfterThem" to="Houses/HillInn" method="wake"]
+[connection signal="fired" from="Cues/Off" to="Houses/FirstHut" method="set_off"]
+[connection signal="fired" from="Cues/Off" to="Houses/FirstBarn" method="set_off"]
+[connection signal="fired" from="Cues/AfterThem" to="Beats/B03AfterThem/Pieces/Mud" method="go"]

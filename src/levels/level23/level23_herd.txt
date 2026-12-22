@@ -1,0 +1,72 @@
+; Bellwether, the first room. Built with tests/tools/level_builder.gd from this file.
+name: Level 23
+origin: 0,0
+respawn_height: 656
+camera.left: 0
+camera.right: 1792
+camera.top: 228
+camera.bottom: 708
+abilities: dash, slam
+background.map_theme: res://levels/background/themes/bellwether.tres
+
+map:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     S                                                       C                                               F
+##############                                           ################                          ###############
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+objects:
+@2,10 scene=res://nodes/environment/world/bell/handbell.tscn
+@4,10 scene=res://nodes/environment/world/resting_view/resting_view.tscn between=Vector2(1072,1792) left=966.0
+@33,40 scene=res://nodes/environment/world/walking_house/houses/barn.tscn pasture=Vector2(360,552)
+@47,40 scene=res://nodes/environment/world/walking_house/houses/hut.tscn pasture=Vector2(680,776)
+@86,40 scene=res://nodes/environment/world/walking_house/houses/inn.tscn pasture=Vector2(1320,1448) row=211.0 stroll=0.0
+@86,19 scene=res://nodes/environment/world/bell/bell.tscn deep=true masts=Vector2(-240,240) hangs=88.0
+@11,20 scene=res://nodes/environment/world/bell/bell.tscn reach=448.0
+@65,24 scene=res://levels/depth/life/rooks.tscn anchor=bottom count=4 spread=17.0 shy=85.0
+@101,24 scene=res://levels/depth/life/rooks.tscn anchor=bottom count=3 spread=19.0 shy=95.0

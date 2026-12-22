@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/dye_tap.gd" id="1_tap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/tap.svg" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/drop.svg" id="3_drop"]
+
+[node name="DyeTap" type="Node2D"]
+script = ExtResource("1_tap")
+
+[node name="Drop" type="Sprite2D" parent="."]
+position = Vector2(0, 41)
+texture = ExtResource("3_drop")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, 20)
+texture = ExtResource("2_body")

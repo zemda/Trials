@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_clock.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shears.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="r3"]
+[ext_resource type="Script" path="res://tests/fixtures/loom/grey_room.gd" id="r4"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="r5"]
+
+[node name="ShearsRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("r4")
+camera_limit_left = 1728.0
+camera_limit_right = 4032.0
+camera_limit_top = 192.0
+camera_limit_bottom = 640.0
+level_name = "Shears Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 688.0
+abilities = 5
+solids = Array[Rect2i]([Rect2i(108, 30, 144, 5), Rect2i(108, 18, 2, 12), Rect2i(250, 18, 2, 12)])
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(3840, 480)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" groups=["Wrappable"] instance=ExtResource("r5")]
+
+[node name="WarpClock" parent="." instance=ExtResource("r0")]
+
+[node name="Shears1" parent="." instance=ExtResource("r1")]
+position = Vector2(3776, 480)
+close_time = 3.0
+
+[node name="Shears2" parent="." instance=ExtResource("r1")]
+position = Vector2(3136, 480)
+close_time = 2.7
+
+[node name="Shears3" parent="." instance=ExtResource("r1")]
+position = Vector2(2496, 480)
+close_time = 2.4
+
+[node name="Checkpoint" parent="." instance=ExtResource("r2")]
+position = Vector2(3744, 480)
+
+[node name="LevelDoneArea" parent="." instance=ExtResource("r3")]
+position = Vector2(1824, 464)

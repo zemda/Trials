@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="1_hook"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/oil_lamp.tscn" id="2_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_line.svg" id="3_line"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_frayed.svg" id="4_frayed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_last_strand.svg" id="5_last"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_lamp.svg" id="6_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.svg" id="7_halo"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="8_cue"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Frays"]
+resource_name = "frays"
+length = 1.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frayed:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.35),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_last")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frayed:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.4, 0.45, 0.5, 0.9, 0.95, 1, 1.05, 1.3, 1.35, 1.4, 1.45, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.12, -0.1, 0.0, 0.0, 0.16, -0.14, 0.0, 0.0, 0.2, -0.18, 0.14, 0.0]
+}
+
+[sub_resource type="Animation" id="Tears"]
+resource_name = "tears"
+length = 2.4
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Kept/Torn:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Kept/Torn/Upper:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.4, 0.7),
+"transitions": PackedFloat32Array(0.4, 0.5, -2, 1),
+"update": 0,
+"values": [Vector2(8, -264), Vector2(8, -306), Vector2(8, -284), Vector2(8, -290)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Kept/Torn/Upper:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.5, 0.95, 1.4, 1.9, 2.4),
+"transitions": PackedFloat32Array(0.5, -2, -2, -2, -2, -2, 1),
+"update": 0,
+"values": [0.0, -0.11, 0.08, -0.05, 0.03, -0.015, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Kept/Torn/Falls:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(8, 66), Vector2(16, 116)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Kept/Torn/Falls:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1.4, 1),
+"update": 0,
+"values": [0.0, 0.7]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Kept/Torn/Falls/Body:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Kept/Torn/Falls/Glow:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.28, 0.32, 0.8),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.8), Color(1.6, 1.5, 1.2, 1), Color(1, 0.6, 0.4, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Kept/Torn/Falls/Sparks:emitting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Kept/Torn/Falls/Sound")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"lamp_out"],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="Line"]
+_data = {
+&"frays": SubResource("Frays"),
+&"tears": SubResource("Tears")
+}
+
+[sub_resource type="Gradient" id="Cools"]
+colors = PackedColorArray(1, 0.89, 0.55, 1, 0.86, 0.44, 0.2, 1, 0.3, 0.14, 0.12, 0)
+offsets = PackedFloat32Array(0, 0.45, 1)
+
+[node name="Lantern" instance=ExtResource("1_hook")]
+
+[node name="Line" type="Sprite2D" parent="."]
+z_index = -2
+texture_repeat = 2
+position = Vector2(1, -270)
+texture = ExtResource("3_line")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 232)
+
+[node name="Frayed" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(8, -38)
+texture = ExtResource("4_frayed")
+offset = Vector2(0, 20)
+
+[node name="Lamp" parent="." instance=ExtResource("2_lamp")]
+position = Vector2(8, 4.8)
+
+[node name="Kept" type="Node" parent="."]
+
+[node name="Torn" type="Node2D" parent="Kept"]
+visible = false
+
+[node name="Upper" type="Node2D" parent="Kept/Torn"]
+z_index = -2
+position = Vector2(8, -264)
+
+[node name="Line" type="Sprite2D" parent="Kept/Torn/Upper"]
+texture_repeat = 2
+position = Vector2(-7, -6)
+texture = ExtResource("3_line")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 232)
+
+[node name="End" type="Sprite2D" parent="Kept/Torn/Upper"]
+position = Vector2(-12, 226)
+texture = ExtResource("5_last")
+centered = false
+
+[node name="Falls" type="Node2D" parent="Kept/Torn"]
+position = Vector2(8, 66)
+
+[node name="Glow" type="Sprite2D" parent="Kept/Torn/Falls"]
+material = SubResource("Add")
+position = Vector2(0, 14)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("7_halo")
+
+[node name="Body" type="Sprite2D" parent="Kept/Torn/Falls"]
+position = Vector2(0, 14)
+texture = ExtResource("6_body")
+
+[node name="Sound" type="Node2D" parent="Kept/Torn/Falls"]
+script = ExtResource("8_cue")
+reach = 900.0
+
+[node name="Sparks" type="CPUParticles2D" parent="Kept/Torn/Falls"]
+z_index = 1
+position = Vector2(0, 12)
+emitting = false
+amount = 14
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 520)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Cools")
+
+[node name="Place" type="RemoteTransform2D" parent="."]
+remote_path = NodePath("../Kept/Torn")
+
+[node name="Tear" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Line")
+}
+
+[connection signal="frayed" from="." to="Tear" method="play" binds=[&"frays"]]
+[connection signal="hidden" from="." to="Tear" method="play" binds=[&"tears"]]

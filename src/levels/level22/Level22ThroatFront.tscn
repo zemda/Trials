@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/front/folds.tscn" id="folds"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/front/sinew.tscn" id="sinew"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/front/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/front/spar.tscn" id="spar"]
+
+[node name="ThroatFront" type="Node2D"]
+
+[node name="Folds" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("folds")
+count = 5
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.96, 1.04)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(4206.4, -1505.2, 6398.7, -1634.5, 8732.7, -1025.7, 3353.8, -1473.8, 5188.6, -1091.9)
+
+[node name="Sinew" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("sinew")
+count = 5
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.96, 1.04)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(107.9, -449.3, 1258.9, -994.8, 1860.5, -1315.6, 1478.6, -705.6, 7979.7, -1057.6)
+
+[node name="Block" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("block")
+count = 4
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.96, 1.04)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(2525.6, -1507.1, 1078.1, -482.2, 9725.4, -642.7, 5634.9, -1506)
+
+[node name="Spar" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("spar")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.96, 1.04)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(9068.3, -823.3, 691.7, -487.1)

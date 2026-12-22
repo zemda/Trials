@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/coil/hanging_coil.gd" id="coil"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/coil/state_coiled.gd" id="coiled"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/coil/state_running.gd" id="running"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/coil/state_out.gd" id="out"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_coil.svg" id="piles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_ring.svg" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/hook/link.png" id="link"]
+
+[node name="HangingCoil" type="Node2D"]
+z_index = 2
+script = ExtResource("coil")
+piles = ExtResource("piles")
+link = ExtResource("link")
+
+[node name="Ring" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 8)
+texture = ExtResource("ring")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("State_Coiled")
+steps_itself = false
+
+[node name="State_Coiled" type="Node" parent="FSM"]
+script = ExtResource("coiled")
+
+[node name="State_Running" type="Node" parent="FSM"]
+script = ExtResource("running")
+
+[node name="State_Out" type="Node" parent="FSM"]
+script = ExtResource("out")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="entered" from="FSM/State_Running" to="Sound" method="say" binds=[&"uncoil"]]

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_cabin.svg" id="24_cabin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_spar.svg" id="24_spar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_rag.svg" id="24_rag"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/swings_over.gd" id="falls"]
+
+[node name="Cabin" type="Node2D"]
+
+[node name="Half" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(160, -150)
+texture = ExtResource("24_cabin")
+centered = false
+
+[node name="Spar" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(240, -476)
+texture = ExtResource("24_spar")
+centered = false
+
+[node name="Sail" type="Node2D" parent="."]
+modulate = Color(0.8, 0.8, 0.8, 1)
+z_index = -2
+position = Vector2(256, -433)
+script = ExtResource("falls")
+sway = 0.05
+
+[node name="Rag" type="Sprite2D" parent="Sail"]
+position = Vector2(12, -2)
+texture = ExtResource("24_rag")
+centered = false
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Sail"]
+rect = Rect2(0, -3000, 130, 6000)

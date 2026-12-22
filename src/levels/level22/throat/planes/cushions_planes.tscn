@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/cushions/far.svg" id="cushions_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/cushions/far_thin.svg" id="cushions_far_thin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm_shadow.gd" id="worm"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/worm_shadow.gdshader" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/worm_shadow.svg" id="plates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/cushions/near.svg" id="cushions_near"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(646.4, 731.6)
+shader_parameter/strength = 0.95
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="FarWorm"]
+shader = ExtResource("shade")
+shader_parameter/glide = 0.8
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(675.8, 812.2)
+shader_parameter/strength = 0.8
+shader_parameter/sleep = 0.06
+
+[node name="Cushions" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(528, -960, 1008, 1136)
+closed = true
+calm = 0.5
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.48
+far_scale = 0.47
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(16, -590)
+texture = ExtResource("cushions_far")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("cushions_far_thin")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit")
+
+[node name="Worm" type="Line2D" parent="Far/Skin"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("FarWorm")
+points = PackedVector2Array(56, 852, 74, 839, 97, 822, 124, 801, 155, 778, 186, 754, 218, 729, 249, 705, 276, 682, 302, 659, 327, 635, 352, 610, 376, 585, 399, 561, 422, 537, 445, 514, 466, 492, 488, 471, 509, 452, 530, 434, 551, 416, 570, 398, 588, 380, 603, 362, 616, 342, 628, 321, 637, 299, 645, 277, 651, 255, 656, 232, 658, 209, 658, 185, 656, 162, 651, 136, 641, 108, 628, 79, 614, 50, 599, 23, 586, -2, 574, -23, 566, -38)
+width = 150
+texture = ExtResource("plates")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("worm")
+
+[node name="Spores" type="CPUParticles2D" parent="Far" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(480, -205)
+amount = 30
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(464, 385)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 1.0
+color = Color(0.6, 0.38, 0.38, 1)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.66
+far_scale = 0.65
+
+[node name="Skin" type="Sprite2D" parent="Near"]
+material = SubResource("NearSkin")
+position = Vector2(190, -730)
+texture = ExtResource("cushions_near")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Lit" type="Node" parent="Near/Skin"]
+script = ExtResource("lit")
+
+[node name="Spores" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(640, -290)
+amount = 14
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 440)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 2.0
+color = Color(0.6, 0.38, 0.38, 1)

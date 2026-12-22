@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Resource" path="res://levels/level22/throat/throat_light.tres" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/face_detail.svg" id="face"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/fork_planes.tscn" id="fork"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/jaw_planes.tscn" id="jaw"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/cushions_planes.tscn" id="cushions"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/needles_planes.tscn" id="needles"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/shafts_planes.tscn" id="shafts"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/lips_planes.tscn" id="lips"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/tongues_planes.tscn" id="tongues"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/dark_planes.tscn" id="dark"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/planes/last_planes.tscn" id="last"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/a.svg" id="sinew_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/b.svg" id="sinew_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/c.svg" id="sinew_c"]
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Fork" parent="." instance=ExtResource("fork")]
+
+[node name="Jaw" parent="." instance=ExtResource("jaw")]
+
+[node name="Cushions" parent="." instance=ExtResource("cushions")]
+
+[node name="Needles" parent="." instance=ExtResource("needles")]
+
+[node name="Shafts" parent="." instance=ExtResource("shafts")]
+
+[node name="Lips" parent="." instance=ExtResource("lips")]
+
+[node name="Tongues" parent="." instance=ExtResource("tongues")]
+
+[node name="Dark" parent="." instance=ExtResource("dark")]
+
+[node name="Last" parent="." instance=ExtResource("last")]
+
+[node name="Sinews" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Sinew1" type="Sprite2D" parent="Sinews"]
+position = Vector2(528, -360)
+texture = ExtResource("sinew_a")
+
+[node name="Sinew2" type="Sprite2D" parent="Sinews"]
+position = Vector2(1536, -856)
+texture = ExtResource("sinew_b")
+flip_v = true
+
+[node name="Sinew3" type="Sprite2D" parent="Sinews"]
+position = Vector2(3040, -1328)
+texture = ExtResource("sinew_c")
+
+[node name="Sinew4" type="Sprite2D" parent="Sinews"]
+position = Vector2(4752, -1344)
+texture = ExtResource("sinew_a")
+flip_v = true
+
+[node name="Sinew5" type="Sprite2D" parent="Sinews"]
+position = Vector2(5776, -1120)
+texture = ExtResource("sinew_b")
+
+[node name="Sinew6" type="Sprite2D" parent="Sinews"]
+position = Vector2(6880, -1664)
+texture = ExtResource("sinew_c")
+flip_v = true
+
+[node name="Sinew7" type="Sprite2D" parent="Sinews"]
+position = Vector2(7392, -904)
+texture = ExtResource("sinew_a")
+
+[node name="Sinew8" type="Sprite2D" parent="Sinews"]
+position = Vector2(9456, -904)
+texture = ExtResource("sinew_b")
+flip_v = true
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])

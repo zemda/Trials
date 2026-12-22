@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_1_herring.svg" id="1"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/fish_in_mouth.gd" id="2"]
+
+[node name="FishInMouth" type="Sprite2D"]
+z_index = 2
+texture = ExtResource("1")
+hframes = 3
+script = ExtResource("2")

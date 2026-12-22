@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="support"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier.svg" id="pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier_head.svg" id="pier_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier_foot.svg" id="pier_foot"]
+
+[node name="StatuaryPier" type="Node2D"]
+script = ExtResource("support")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("pier")
+centered = false
+offset = Vector2(-26, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 52, 184)
+
+[node name="Head" type="Sprite2D" parent="."]
+texture = ExtResource("pier_head")
+centered = false
+offset = Vector2(-36, 0)
+
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("pier_foot")
+centered = false
+offset = Vector2(-36, -20)

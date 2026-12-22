@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/25_bone_roof.svg" id="25_bone_roof"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/25_bone_floor.svg" id="25_bone_floor"]
+
+[node name="Ribs" type="Node2D"]
+
+[node name="Left" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(248, -418)
+texture = ExtResource("25_bone_roof")
+centered = false
+
+[node name="Right" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(536, -290)
+texture = ExtResource("25_bone_floor")
+centered = false

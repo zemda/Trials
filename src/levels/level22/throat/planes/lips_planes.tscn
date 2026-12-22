@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/lips/far.svg" id="lips_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/lips/far_thin.svg" id="lips_far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/lips/near.svg" id="lips_near"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(894.6, 355.6)
+shader_parameter/strength = 0.95
+shader_parameter/sleep = 0.06
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(930.6, 251.6)
+shader_parameter/strength = 0.8
+shader_parameter/sleep = 0.06
+
+[node name="Lips" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(3040, -1744, 1712, 784)
+closed = true
+calm = 0.5
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.42
+far_scale = 0.41
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(1035, -850)
+texture = ExtResource("lips_far")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("lips_far_thin")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit")
+
+[node name="Spores" type="CPUParticles2D" parent="Far" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(1685, -605)
+amount = 26
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(650, 245)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 1.0
+color = Color(0.6, 0.38, 0.38, 1)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.62
+far_scale = 0.61
+
+[node name="Skin" type="Sprite2D" parent="Near"]
+material = SubResource("NearSkin")
+position = Vector2(1775, -1010)
+texture = ExtResource("lips_near")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Lit" type="Node" parent="Near/Skin"]
+script = ExtResource("lit")

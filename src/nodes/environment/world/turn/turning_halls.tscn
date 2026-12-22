@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/turn/turning_halls.gd" id="1_halls"]
+[ext_resource type="Script" path="res://nodes/environment/world/turn/turn_light.gd" id="2_light"]
+[ext_resource type="Script" path="res://nodes/environment/world/turn/somersault.gd" id="3_over"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/turn.ogg" id="groan"]
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.36, 0.5, 0.62, 0.73, 0.83, 0.92)
+colors = PackedColorArray(0, 0, 0, 1, 0.025, 0.004, 0.003, 1, 0.05, 0.008, 0.006, 1, 0.08, 0.013, 0.01, 1, 0.115, 0.019, 0.014, 1, 0.155, 0.026, 0.019, 1, 0.2, 0.034, 0.025, 1, 0.25, 0.043, 0.032, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture_glow"]
+gradient = SubResource("Gradient_glow")
+width = 4
+height = 128
+fill_to = Vector2(0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="TurningHalls" type="Node2D"]
+script = ExtResource("1_halls")
+
+[node name="Light" type="CanvasLayer" parent="."]
+layer = 1
+script = ExtResource("2_light")
+
+[node name="Glow" type="TextureRect" parent="Light"]
+material = SubResource("Add")
+custom_minimum_size = Vector2(0, 220)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -220.0
+mouse_filter = 2
+texture = SubResource("Texture_glow")
+expand_mode = 1
+
+[node name="Dark" type="ColorRect" parent="Light"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Somersault" type="Node" parent="."]
+script = ExtResource("3_over")
+
+[node name="Groan" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("groan")
+bus = &"SFX"
+
+[connection signal="turned" from="." to="Groan" method="play"]

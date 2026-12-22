@@ -1,0 +1,171 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane_0"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="beast_sheet_1"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/lake/far.svg" id="far_3"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="beast_sheet_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/lake/far_thin.svg" id="far_thin_5"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit_by_beat_6"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/sways_after.gd" id="sways_after_7"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/lake_behind.gd" id="lake_behind_8"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/vapour.gdshader" id="vapour_9"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/creeping_vapour.gd" id="creeping_vapour_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/lake/middle.svg" id="middle_11"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/hangs_down.gd" id="hangs_down_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/lantern.svg" id="lantern_13"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista_14"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("beast_sheet_1")
+shader_parameter/heat = ExtResource("heat_2")
+shader_parameter/deep = Vector2(1183, 260)
+shader_parameter/strength = 0.95
+shader_parameter/lake = Vector2(329, 219)
+
+[sub_resource type="ShaderMaterial" id="Vapour"]
+shader = ExtResource("vapour_9")
+shader_parameter/dense = 0.55
+
+[sub_resource type="ShaderMaterial" id="MiddleHarbour"]
+shader = ExtResource("beast_sheet_1")
+shader_parameter/heat = ExtResource("heat_2")
+shader_parameter/strength = 0.0
+shader_parameter/lake = Vector2(358, 174)
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[node name="Lake" type="Node2D"]
+z_index = -5
+script = ExtResource("vista_14")
+region = Rect2(1184, -640, 3280, 640)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(844.8, -72)
+texture = ExtResource("far_3")
+script = ExtResource("beast_sheet_4")
+thin = ExtResource("far_thin_5")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit_by_beat_6")
+
+[node name="Sways" type="Node" parent="Far/Skin"]
+script = ExtResource("sways_after_7")
+lag = 3
+delay = 0.1
+
+[node name="Lake" type="Node" parent="Far/Skin"]
+script = ExtResource("lake_behind_8")
+
+[node name="Vapour" type="Node2D" parent="Far" node_paths=PackedStringArray("floor_side", "ceiling_side")]
+script = ExtResource("creeping_vapour_10")
+floor_side = NodePath("Low")
+ceiling_side = NodePath("High")
+
+[node name="Low" type="ColorRect" parent="Far/Vapour"]
+material = SubResource("Vapour")
+instance_shader_parameters/side = 1.0
+offset_left = 34.8
+offset_top = -45
+offset_right = 1654.8
+offset_bottom = 17
+
+[node name="High" type="ColorRect" parent="Far/Vapour"]
+material = SubResource("Vapour")
+instance_shader_parameters/side = -1.0
+offset_left = 34.8
+offset_top = -161
+offset_right = 1654.8
+offset_bottom = -99
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Harbour" type="Sprite2D" parent="Middle"]
+material = SubResource("MiddleHarbour")
+position = Vector2(1408, -120)
+texture = ExtResource("middle_11")
+script = ExtResource("beast_sheet_4")
+
+[node name="Sways" type="Node" parent="Middle/Harbour"]
+script = ExtResource("sways_after_7")
+lag = 1.8
+delay = 0.05
+
+[node name="Lake" type="Node" parent="Middle/Harbour"]
+script = ExtResource("lake_behind_8")
+
+[node name="Lamp1" type="Node2D" parent="Middle"]
+position = Vector2(1018.45, -171.111)
+script = ExtResource("hangs_down_12")
+delay = 0.12
+pace = 0.95
+way = 1
+sway = 0.03
+period = 4.3
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp1"]
+material = SubResource("Plain")
+texture = ExtResource("lantern_13")
+centered = false
+offset = Vector2(-4, -1)
+
+[node name="Lamp2" type="Node2D" parent="Middle"]
+position = Vector2(801.61, -194.419)
+script = ExtResource("hangs_down_12")
+delay = 0.19
+pace = 1.05
+way = -1
+sway = 0.03
+period = 5
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp2"]
+material = SubResource("Plain")
+texture = ExtResource("lantern_13")
+centered = false
+offset = Vector2(-4, -1)
+
+[node name="Lamp3" type="Node2D" parent="Middle"]
+position = Vector2(1419.55, -198.889)
+script = ExtResource("hangs_down_12")
+delay = 0.26
+pace = 1.15
+way = 1
+sway = 0.03
+period = 5.7
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp3"]
+material = SubResource("Plain")
+texture = ExtResource("lantern_13")
+centered = false
+offset = Vector2(-4, -1)
+
+[node name="Lamp4" type="Node2D" parent="Middle"]
+position = Vector2(1991.75, -199.545)
+script = ExtResource("hangs_down_12")
+delay = 0.33
+pace = 1.25
+way = -1
+sway = 0.03
+period = 6.4
+
+[node name="Body" type="Sprite2D" parent="Middle/Lamp4"]
+material = SubResource("Plain")
+texture = ExtResource("lantern_13")
+centered = false
+offset = Vector2(-4, -1)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane_0")
+near_scale = 0.72
+far_scale = 0.71

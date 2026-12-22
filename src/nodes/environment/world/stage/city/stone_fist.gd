@@ -1,0 +1,83 @@
+class_name StoneFist
+extends UnseenStone
+## Fingers over a way. A lamp on its back from outside opens it, unseen it shuts, holds whom it has and lets him out where he came from.
+## Its place is the end of the floor he comes from.
+
+@export var way := Vector2(192.0, 48.0)
+## seconds
+@export var opens_in := 0.35
+@export var shuts_in := 0.16
+@export var holds := 2.0
+## px per s it brings him back with, and lets him go with
+@export var brings_at := 260.0
+@export var lets_go := Vector2(-60.0, -90.0)
+@export var fingers: AnimatableBody2D
+
+var _shut := 1.0
+var _held := 0.0
+
+@onready var _wall: CollisionShape2D = fingers.get_child(0)
+
+
+func _physics_process(delta: float) -> void:
+	if _player.is_carried and _held > 0.0:
+		_hold(delta)
+	super(delta)
+
+
+func is_asleep() -> bool:
+	return false
+
+
+func seen_at() -> Rect2:
+	return Rect2(global_position - Vector2(8.0, way.y), Vector2(16.0, way.y))
+
+
+func seen_from() -> int:
+	return 1
+
+
+func stir(delta: float) -> float:
+	if _shut >= 1.0:
+		return 0.0
+	_move(delta / shuts_in)
+	if _shut >= 1.0 and _inside().has_point(_player.global_position):
+		_held = holds
+		_player.carry(Vector2.ZERO)
+	return way.y / shuts_in
+
+
+func stand(delta: float) -> void:
+	if is_lit and _shut > 0.0:
+		_move(-delta / opens_in)
+
+
+func reset() -> void:
+	_held = 0.0
+	super()
+	_shut = 1.0
+	_move(0.0)
+
+
+func _hold(delta: float) -> void:
+	_held -= delta
+	if is_lit:
+		_held = 0.0
+		_player.launch(Vector2.ZERO)
+	elif _held <= 0.0:
+		_held = delta
+		_player.velocity = Vector2(-brings_at, 0.0)
+		if _player.global_position.x < global_position.x - 12.0:
+			_held = 0.0
+			_player.launch(lets_go)
+
+
+func _move(by: float) -> void:
+	_shut = clampf(_shut + by, 0.0, 1.0)
+	fingers.position.y = -way.y * (1.0 - _shut)
+	# he is never pushed, whoever is under it is taken
+	_wall.set_deferred(&"disabled", _shut < 1.0)
+
+
+func _inside() -> Rect2:
+	return Rect2(global_position + Vector2(0.0, -way.y), way)

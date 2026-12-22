@@ -1,0 +1,55 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_0pr7a"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_1e56j"]
+
+[node name="B07TheKitchenGoesUnder" type="Node2D" unique_id=227915126]
+
+[node name="Tiles" parent="." unique_id=571585352 instance=ExtResource("1_0pr7a")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=4882739]
+offset_top = -172.0
+offset_right = 768.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2063204924]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1975404762]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_1e56j")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "4.7"
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1264205385]
+
+[node name="4_7 ! wood" type="Marker2D" parent="Pieces" unique_id=707674462]
+editor_description = "4.7 ! wood: x 597, u 1. over the roofs from x 586 on"
+position = Vector2(448, -16)
+gizmo_extents = 16.0
+
+[node name="4_7 m inn that stumbles" type="Marker2D" parent="Pieces" unique_id=1689042263]
+editor_description = "4.7 m inn that stumbles: x 598.5, u -15.5. roof u 0. warm room, pot, stumbles in its middle, sinks at 2 t/s, floor under after 4 s"
+position = Vector2(472, 248)
+gizmo_extents = 16.0
+
+[node name="4_7 D porch" type="Marker2D" parent="Pieces" unique_id=498961816]
+editor_description = "4.7 D porch: x 588, u -7. door, slams"
+position = Vector2(304, 112)
+gizmo_extents = 16.0
+
+[node name="4_7 F hatch" type="Marker2D" parent="Pieces" unique_id=1654044420]
+editor_description = "4.7 F hatch: x 598.5, u 0. x 597 to 600, lets moonlight in, an up-dash breaks it, the roof lies 4 t lower by then"
+position = Vector2(472, 0)
+gizmo_extents = 16.0
+
+[node name="4_7 m barn next" type="Marker2D" parent="Pieces" unique_id=688090723]
+editor_description = "4.7 m barn next: x 622.5, u -15.5. roof u 0. the next roof from x 616.5, a jump of 8 t"
+position = Vector2(856, 248)
+gizmo_extents = 16.0

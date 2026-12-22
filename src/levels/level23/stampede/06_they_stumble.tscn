@@ -1,0 +1,55 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_qvu81"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ynaqx"]
+
+[node name="B06TheyStumble" type="Node2D" unique_id=1049907854]
+
+[node name="Tiles" parent="." unique_id=461065709 instance=ExtResource("1_qvu81")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1502186239]
+offset_top = -172.0
+offset_right = 1696.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1868101861]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=2114330226]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_ynaqx")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "4.6"
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1638104578]
+
+[node name="4_6 m barn tired" type="Marker2D" parent="Pieces" unique_id=1050824232]
+editor_description = "4.6 m barn tired: x 489, u -15.5. roof u 0. roof x 483 to 495. goes down 2.2 s after he lands"
+position = Vector2(416, 248)
+gizmo_extents = 16.0
+
+[node name="4_6 m barn tired 2" type="Marker2D" parent="Pieces" unique_id=1193289414]
+editor_description = "4.6 m barn tired: x 509, u -15.5. roof u 0. roof x 503 to 515. goes down 2.2 s after he lands"
+position = Vector2(736, 248)
+gizmo_extents = 16.0
+
+[node name="4_6 m barn tired 3" type="Marker2D" parent="Pieces" unique_id=1287584340]
+editor_description = "4.6 m barn tired: x 529, u -15.5. roof u 0. roof x 523 to 535. goes down 2.2 s after he lands"
+position = Vector2(1056, 248)
+gizmo_extents = 16.0
+
+[node name="4_6 m barn tired 4" type="Marker2D" parent="Pieces" unique_id=1689723738]
+editor_description = "4.6 m barn tired: x 549, u -15.5. roof u 0. roof x 543 to 555. buckles at once to u -10 and bears him 4.5 s"
+position = Vector2(1376, 248)
+gizmo_extents = 16.0
+
+[node name="4_6 F falls back to X" type="Marker2D" parent="Pieces" unique_id=1721148387]
+editor_description = "4.6 F falls back to X: x 575, u 0. the roof at x 569 is 14 t off, after X 9 t"
+position = Vector2(1792, 0)
+gizmo_extents = 16.0

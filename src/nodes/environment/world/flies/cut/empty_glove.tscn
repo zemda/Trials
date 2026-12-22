@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/empty_glove.gd" id="glove"]
+
+[node name="EmptyGlove" type="Node2D"]
+script = ExtResource("glove")

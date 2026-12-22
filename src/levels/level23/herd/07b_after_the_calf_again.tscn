@@ -1,0 +1,110 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_qfyok"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_2tyro"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_m6txc"]
+
+[node name="B07bAfterTheCalfAgain" type="Node2D" unique_id=1631190538]
+
+[node name="Tiles" parent="." unique_id=1088790069 instance=ExtResource("1_qfyok")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=109089836]
+offset_top = -172.0
+offset_right = 2848.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=579545844]
+position = Vector2(64, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1014047265]
+z_index = -4
+offset_left = 24.0
+offset_top = -120.0
+offset_right = 24.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_2tyro")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.7"
+
+[node name="Checkpoint" parent="." unique_id=157748396 instance=ExtResource("3_m6txc")]
+position = Vector2(64, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=364450762]
+
+[node name="2_7 F calf hides behind a post" type="Marker2D" parent="Pieces" unique_id=65836911]
+editor_description = "2.7 F calf hides behind a post: x 598, u -3. "
+position = Vector2(192, 48)
+gizmo_extents = 16.0
+
+[node name="2_7 m barn" type="Marker2D" parent="Pieces" unique_id=362937730]
+editor_description = "2.7 m barn: x 604, u -15.5. roof u 0. 12 t, runs by itself at 9.4 t/s, trot 205, stops at x 764"
+position = Vector2(288, 248)
+gizmo_extents = 16.0
+
+[node name="2_7 b gable bell" type="Marker2D" parent="Pieces" unique_id=888092869]
+editor_description = "2.7 b gable bell: x 610, u 4. every stroke changes the row"
+position = Vector2(384, -64)
+gizmo_extents = 16.0
+
+[node name="2_7 k calf bolts" type="Marker2D" parent="Pieces" unique_id=681650515]
+editor_description = "2.7 k calf bolts: x 619, u -15.5. roof u -3. 15 t ahead, changes rows 1.6 s before him"
+position = Vector2(528, 248)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree front" type="Marker2D" parent="Pieces" unique_id=875369273]
+editor_description = "2.7 ! thorn tree front: x 632, u -8. 4 t wide from u -8 up out of the picture, front row, run 28"
+position = Vector2(736, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree front 2" type="Marker2D" parent="Pieces" unique_id=691971505]
+editor_description = "2.7 ! thorn tree front: x 648, u -8. 4 t wide from u -8 up out of the picture, front row, run 44"
+position = Vector2(992, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree behind" type="Marker2D" parent="Pieces" unique_id=252069554]
+editor_description = "2.7 ! thorn tree behind: x 664, u -8. 4 t wide from u -8 up out of the picture, behind row, run 60"
+position = Vector2(1248, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree behind 2" type="Marker2D" parent="Pieces" unique_id=483761295]
+editor_description = "2.7 ! thorn tree behind: x 680, u -8. 4 t wide from u -8 up out of the picture, behind row, run 76"
+position = Vector2(1504, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree front 3" type="Marker2D" parent="Pieces" unique_id=1566529643]
+editor_description = "2.7 ! thorn tree front: x 696, u -8. 4 t wide from u -8 up out of the picture, front row, run 92"
+position = Vector2(1760, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree behind 3" type="Marker2D" parent="Pieces" unique_id=45896111]
+editor_description = "2.7 ! thorn tree behind: x 712, u -8. 4 t wide from u -8 up out of the picture, behind row, run 108"
+position = Vector2(2016, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree behind 4" type="Marker2D" parent="Pieces" unique_id=1763732994]
+editor_description = "2.7 ! thorn tree behind: x 729, u -8. 4 t wide from u -8 up out of the picture, behind row, run 125"
+position = Vector2(2288, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! thorn tree front 4" type="Marker2D" parent="Pieces" unique_id=235772731]
+editor_description = "2.7 ! thorn tree front: x 748, u -8. 4 t wide from u -8 up out of the picture, front row, run 144"
+position = Vector2(2592, 128)
+gizmo_extents = 16.0
+
+[node name="2_7 ! gibbet behind" type="Marker2D" parent="Pieces" unique_id=820758778]
+editor_description = "2.7 ! gibbet behind: x 648, u 1. behind row, run 44"
+position = Vector2(992, -16)
+gizmo_extents = 16.0
+
+[node name="2_7 ! gibbet front" type="Marker2D" parent="Pieces" unique_id=1772109208]
+editor_description = "2.7 ! gibbet front: x 680, u 1. front row, run 76"
+position = Vector2(1504, -16)
+gizmo_extents = 16.0
+
+[node name="2_7 ! gibbet front 2" type="Marker2D" parent="Pieces" unique_id=1350859786]
+editor_description = "2.7 ! gibbet front: x 726, u 1. front row, run 122"
+position = Vector2(2240, -16)
+gizmo_extents = 16.0

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loose_end.gd" id="1_end"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/peg.svg" id="2_peg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/loose_end.svg" id="3_yarn"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="4_hum"]
+
+[sub_resource type="RectangleShape2D" id="Reach"]
+size = Vector2(22, 56)
+
+[node name="LooseEnd" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_end")
+
+[node name="Peg" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-18, 0)
+texture = ExtResource("2_peg")
+
+[node name="Tight" type="Line2D" parent="."]
+z_index = 1
+points = PackedVector2Array(0, 0, 0, 44)
+width = 2.0
+default_color = Color(0.98, 0.95, 0.88, 1)
+
+[node name="Yarn" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("3_yarn")
+centered = false
+offset = Vector2(-4, -2)
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+position = Vector2(0, 24)
+shape = SubResource("Reach")
+
+[node name="Hum" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_hum")
+bus = &"SFX"
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-46, -8, 64, 60)

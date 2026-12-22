@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="1"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/calf/calf_gamble.gd" id="2"]
+
+[node name="CalfGamble" instance=ExtResource("1")]
+script = ExtResource("2")
+mouth = Vector2(4, 1.5)
+ahead_rise = 0.0
+behind_rise = 0.0
+flight = 3.0

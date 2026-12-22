@@ -1,0 +1,38 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_1f1hp"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_8h3a8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/palm_print.tscn" id="print"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="hand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+
+[node name="B03AtYourFeet" type="Node2D" unique_id=180918229]
+
+[node name="Tiles" parent="." unique_id=1075623072 instance=ExtResource("1_1f1hp")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQABAAMAAAAKAAAAAQABAAMAAAALAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=347175013]
+offset_top = -172.0
+offset_right = 608.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2103594302]
+position = Vector2(32, -8)
+
+[node name="Checkpoint" parent="." unique_id=892512994 instance=ExtResource("3_8h3a8")]
+position = Vector2(32, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1004226341]
+
+[node name="Crushed" parent="Pieces" instance=ExtResource("print")]
+position = Vector2(176, 8)
+scale = Vector2(-1, 1)
+
+[node name="Toward" parent="Pieces" instance=ExtResource("hand")]
+position = Vector2(432, 192)
+hears = Vector2(-400, 128)
+
+[node name="View" parent="Pieces" instance=ExtResource("view")]
+between = Vector2(1392, 2000)
+left = 1328

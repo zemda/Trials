@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_vfbrl"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_wjkpf"]
+[ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="3_5snth"]
+
+[node name="B09TheLastPorch" type="Node2D" unique_id=1435659559]
+
+[node name="Tiles" parent="." unique_id=2097827510 instance=ExtResource("1_vfbrl")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1465750109]
+offset_top = -172.0
+offset_right = 672.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=83553433]
+position = Vector2(-96, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1646483620]
+z_index = -4
+offset_left = -136.0
+offset_top = -120.0
+offset_right = -136.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_wjkpf")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "1.9"
+
+[node name="Threshold" parent="." unique_id=1365962660 instance=ExtResource("3_5snth")]
+position = Vector2(320, 80)
+size = Vector2i(12, 9)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=767114525]
+
+[node name="1_9 m barn with porch" type="Marker2D" parent="Pieces" unique_id=1769236829]
+editor_description = "1.9 m barn with porch: x 662, u -15.5. roof u 0. 12 t, door open, walks off when he lands on the porch. porch x 652 to 656 at u -7. the door stays where the porch first stands"
+position = Vector2(384, 248)
+gizmo_extents = 16.0
+
+[node name="1_9 k calf" type="Marker2D" parent="Pieces" unique_id=1492469913]
+editor_description = "1.9 k calf: x 669, u -15.5. roof u -3. 4 t"
+position = Vector2(496, 248)
+gizmo_extents = 16.0
+
+[node name="1_9 D porch bell" type="Marker2D" parent="Pieces" unique_id=377521762]
+editor_description = "1.9 D porch bell: x 654, u -4. last note"
+position = Vector2(256, 64)
+gizmo_extents = 16.0

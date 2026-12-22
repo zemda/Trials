@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="hook"]
+
+[node name="Bracket" instance=ExtResource("hook")]
+one_time_use_chance = 0.5

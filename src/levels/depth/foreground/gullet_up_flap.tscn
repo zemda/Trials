@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/front/flap.svg" id="2_flap"]
+
+[node name="GulletUpFlap" type="Node2D"]
+script = ExtResource("1_fade")
+area = Rect2(-134, 0, 268, 211)
+parts = Array[Rect2]([Rect2(-134, 0, 53, 175), Rect2(-81, 0, 54, 211), Rect2(-27, 0, 53, 195), Rect2(26, 0, 54, 137), Rect2(80, 0, 54, 76)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_flap")
+centered = false
+offset = Vector2(-134, -32)

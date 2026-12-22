@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_n3ylm"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_vs5te"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_o0jur"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_2byq3"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_6teom"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_c6ss8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="7_sd5hr"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/01_loft.tscn" id="8_k0k7a"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/02_shrine.tscn" id="9_483dw"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/03_same_in_the_air.tscn" id="10_p731g"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/04_tap.tscn" id="11_hsf4x"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/05_two_full_vats.tscn" id="12_di3ug"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/06_door.tscn" id="13_x3c7w"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/07_three_threads.tscn" id="14_mjw14"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/08_not_this_time.tscn" id="15_0ori6"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/09_spool_behind.tscn" id="16_ugm2f"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/10_tower.tscn" id="17_uwx4v"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/11_rollers.tscn" id="18_tk6q6"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/thread_reel.tscn" id="x19_thread_reel"]
+
+[node name="Level24Dye" type="Node2D" unique_id=605513456 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_n3ylm")
+camera_limit_left = -16.0
+camera_limit_right = 5312.0
+camera_limit_top = -1024.0
+camera_limit_bottom = 1024.0
+level_name = "Level24Dye"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 1120.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=246412851]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1417988682 instance=ExtResource("2_vs5te")]
+
+[node name="Background" parent="." unique_id=1253350083 instance=ExtResource("3_o0jur")]
+z_index = -5
+offset_left = -816.0
+offset_top = -1624.0
+offset_right = 6112.0
+offset_bottom = 1624.0
+map_theme = ExtResource("4_2byq3")
+
+[node name="DebugUi" parent="." unique_id=2012016991 instance=ExtResource("5_6teom")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=171652645]
+position = Vector2(896, 712)
+
+[node name="Map" type="Node" parent="." unique_id=2124978943]
+
+[node name="base" parent="Map" unique_id=1862372365 groups=["Wrappable"] instance=ExtResource("6_c6ss8")]
+
+[node name="ThreadSpool" parent="." unique_id=1482190308 instance=ExtResource("7_sd5hr")]
+position = Vector2(2648, 0)
+size = Vector2i(333, 128)
+
+[node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("x19_thread_reel")]
+spool = NodePath("../ThreadSpool")
+
+[node name="Beats" type="Node2D" parent="." unique_id=895032697]
+
+[node name="B01Loft" parent="Beats" unique_id=1347841953 instance=ExtResource("8_k0k7a")]
+position = Vector2(544, 800)
+
+[node name="B02Shrine" parent="Beats" unique_id=996572155 instance=ExtResource("9_483dw")]
+position = Vector2(0, 800)
+
+[node name="B03SameInTheAir" parent="Beats" unique_id=835726056 instance=ExtResource("10_p731g")]
+position = Vector2(0, 352)
+
+[node name="B04Tap" parent="Beats" unique_id=1398265782 instance=ExtResource("11_hsf4x")]
+position = Vector2(672, 352)
+
+[node name="B05TwoFullVats" parent="Beats" unique_id=641079955 instance=ExtResource("12_di3ug")]
+position = Vector2(832, 352)
+
+[node name="B06Door" parent="Beats" unique_id=489750473 instance=ExtResource("13_x3c7w")]
+position = Vector2(1696, -96)
+
+[node name="B07ThreeThreads" parent="Beats" unique_id=2088007094 instance=ExtResource("14_mjw14")]
+position = Vector2(2288, -96)
+
+[node name="B08NotThisTime" parent="Beats" unique_id=474264754 instance=ExtResource("15_0ori6")]
+position = Vector2(3264, -96)
+
+[node name="B09SpoolBehind" parent="Beats" unique_id=1365162664 instance=ExtResource("16_ugm2f")]
+position = Vector2(3200, 128)
+
+[node name="B10Tower" parent="Beats" unique_id=1836948952 instance=ExtResource("17_uwx4v")]
+position = Vector2(4512, 320)
+
+[node name="B11Rollers" parent="Beats" unique_id=1394741707 instance=ExtResource("18_tk6q6")]
+position = Vector2(4320, -800)

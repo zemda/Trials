@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/falls_to_dust.tscn" id="falls"]
+[ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="figure_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/veil.svg" id="art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/plinth.svg" id="plinth"]
+
+[node name="DustVeil" instance=ExtResource("falls")]
+z_index = -1
+size = Vector2(28, 62)
+when_past = 40.0
+
+[node name="Plinth" type="Sprite2D" parent="."]
+modulate = Color(2, 1.95, 1.8, 1)
+material = ExtResource("figure_stone")
+texture = ExtResource("plinth")
+centered = false
+offset = Vector2(-23, -13)
+
+[node name="Art" type="Sprite2D" parent="."]
+modulate = Color(2, 1.95, 1.8, 1)
+material = ExtResource("figure_stone")
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-28, -62)
+hframes = 5

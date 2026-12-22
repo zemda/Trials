@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/gullet_up_flap.tscn" id="2_flap"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/gullet_up_cords.tscn" id="3_cords"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/gullet_up_flank.tscn" id="4_flank"]
+
+[node name="GulletUpForeground" type="Node2D"]
+
+[node name="Flaps" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("2_flap")
+count = 3
+period = 1300
+period_across = 200
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.9, 1.05)
+mirrors = false
+drift = 0
+bounds = Array[Rect2]([Rect2(-64, -2208, 3040, 2368), Rect2(2368, -6560, 320, 1024)])
+seed_value = 5
+
+[node name="Cords" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("3_cords")
+count = 3
+period = 1500
+period_across = 200
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.9, 1.05)
+mirrors = false
+drift = 0
+bounds = Array[Rect2]([Rect2(-64, -2208, 3040, 2368), Rect2(2368, -6560, 320, 1024)])
+seed_value = 11
+
+[node name="Flanks" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_flank")
+count = 4
+period = 1400
+period_across = 200
+grows = 2
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.9, 1.05)
+mirrors = false
+drift = 0
+bounds = Array[Rect2]([Rect2(-64, -2208, 3040, 2368), Rect2(2368, -6560, 320, 1024)])
+seed_value = 7

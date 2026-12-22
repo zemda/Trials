@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/small_weaver.tscn" id="1_base"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/unpicking_weaver.gd" id="2_w"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_wait.gd" id="3_wait"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_unpick.gd" id="4_unpick"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_round.gd" id="5_round"]
+
+[node name="UnpickingWeaver" instance=ExtResource("1_base")]
+script = ExtResource("2_w")
+shy = 0.0
+way_out = Vector2(0, 160)
+
+[node name="0_Wait" type="Node" parent="FSM" index="0"]
+script = ExtResource("3_wait")
+
+[node name="1_Unpick" type="Node" parent="FSM" index="1"]
+script = ExtResource("4_unpick")
+
+[node name="2_Round" type="Node" parent="FSM" index="2"]
+script = ExtResource("5_round")

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_bone.svg" id="26_bone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_timber.svg" id="26_timber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_washing.svg" id="26_washing"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/swings_over.gd" id="falls"]
+
+[node name="Rib" type="Node2D"]
+
+[node name="Bone" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(360, -322)
+texture = ExtResource("26_bone")
+centered = false
+
+[node name="Timber" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-2, -322)
+texture = ExtResource("26_timber")
+centered = false
+
+[node name="Washing" type="Node2D" parent="."]
+modulate = Color(0.86, 0.8, 0.8, 1)
+z_index = -2
+position = Vector2(14, -238)
+script = ExtResource("falls")
+sway = 0.05
+
+[node name="Line" type="Line2D" parent="Washing"]
+points = PackedVector2Array(0, 0.0, 30, 4.6, 59, 8.3, 88, 11.2, 118, 13.3, 148, 14.6, 177, 15.0, 206, 14.6, 236, 13.3, 266, 11.2, 295, 8.3, 324, 4.6, 354, 0.0)
+width = 1.5
+default_color = Color(0.36, 0.28, 0.22, 1)
+
+[node name="Cloth1" type="Sprite2D" parent="Washing"]
+position = Vector2(28, 4)
+texture = ExtResource("26_washing")
+centered = false
+hframes = 4
+frame = 1
+
+[node name="Cloth2" type="Sprite2D" parent="Washing"]
+position = Vector2(94, 10)
+texture = ExtResource("26_washing")
+centered = false
+hframes = 4
+frame = 0
+
+[node name="Cloth3" type="Sprite2D" parent="Washing"]
+position = Vector2(150, 11)
+texture = ExtResource("26_washing")
+centered = false
+hframes = 4
+frame = 3
+
+[node name="Cloth4" type="Sprite2D" parent="Washing"]
+position = Vector2(212, 9)
+texture = ExtResource("26_washing")
+centered = false
+hframes = 4
+frame = 2
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Washing"]
+rect = Rect2(0, -3000, 350, 6000)

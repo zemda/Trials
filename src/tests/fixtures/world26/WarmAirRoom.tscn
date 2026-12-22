@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="level"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="tiles"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="box"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/dark_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/pine.tres" id="pine"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/costume/costume.tscn" id="costume"]
+[ext_resource type="Texture2D" path="res://tests/fixtures/world26/wings.svg" id="wings"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/heel_thread.tscn" id="heel"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/hover_mark.tscn" id="hover"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/warm_air.tscn" id="air"]
+[ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="door"]
+
+[sub_resource type="RectangleShape2D" id="beam"]
+size = Vector2(224, 4)
+
+[node name="WarmAirRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("level")
+camera_limit_left = -64
+camera_limit_right = 1056
+camera_limit_top = -384
+camera_limit_bottom = 160
+level_name = "WarmAirRoom"
+player_start_point = NodePath("Start")
+respawn_height = 160
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(80, -36)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("tiles")]
+
+[node name="Dark" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -400.0
+offset_top = -800.0
+offset_right = 1600.0
+offset_bottom = 640.0
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="Ledge" type="StaticBody2D" parent="."]
+position = Vector2(-64, -32)
+script = ExtResource("box")
+size = Vector2(18, 6)
+
+[node name="Wool" type="StaticBody2D" parent="."]
+position = Vector2(224, 0)
+script = ExtResource("box")
+size = Vector2(30, 4)
+
+[node name="Left" type="StaticBody2D" parent="."]
+position = Vector2(-96, -384)
+script = ExtResource("box")
+size = Vector2(2, 28)
+
+[node name="Right" type="StaticBody2D" parent="."]
+position = Vector2(704, -384)
+script = ExtResource("box")
+size = Vector2(2, 28)
+
+[node name="Candle" type="StaticBody2D" parent="."]
+position = Vector2(409.6, -32)
+script = ExtResource("box")
+size = Vector2(0.8, 2)
+
+[node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
+goal = Rect2(512, -288, 96, 40)
+start = NodePath("../Start")
+
+[node name="Mark" parent="Stage" instance=ExtResource("hover")]
+position = Vector2(416, -160)
+half_width = 48.0
+
+[node name="Old" parent="Stage" instance=ExtResource("puppet")]
+wood = ExtResource("pine")
+stays = 2.5
+
+[node name="Wings" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("costume")]
+position = Vector2(144, -88)
+lends = &"glide"
+stage = NodePath("../Stage")
+
+[node name="Look" parent="Wings" index="0"]
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("wings")
+
+[node name="Thread" parent="Stage" node_paths=PackedStringArray("stage", "puppet") instance=ExtResource("heel")]
+position = Vector2(224, -32)
+stage = NodePath("..")
+puppet = NodePath("../Old")
+
+[node name="Top" type="StaticBody2D" parent="."]
+position = Vector2(480, -256)
+
+[node name="Shape" type="CollisionShape2D" parent="Top"]
+position = Vector2(112, 2)
+shape = SubResource("beam")
+one_way_collision = true
+
+[node name="Look" type="ColorRect" parent="Top"]
+offset_right = 224
+offset_bottom = 4.0
+color = Color(0.45, 0.45, 0.45, 1)
+
+[node name="Air" parent="." instance=ExtResource("air")]
+position = Vector2(416, -128)
+
+[node name="Ladder" parent="." instance=ExtResource("door")]
+position = Vector2(464, -16)
+size = Vector2i(28, 2)
+way_out = Vector2(-27, -2)
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(656, -272)

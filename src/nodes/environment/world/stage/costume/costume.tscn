@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/costume/costume.gd" id="costume"]
+
+[node name="Costume" type="Node2D"]
+script = ExtResource("costume")
+
+[node name="Look" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
+z_index = 12
+z_as_relative = false
+top_level = true
+texture_filter = 2
+scale = Vector2(0.5, 0.5)

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/mouth.tscn" id="mouth"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/hung_mouth_look.gd" id="look"]
+[ext_resource type="Shader" path="res://assets/shaders/gullet_breath.gdshader" id="breath"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_sack_soft.svg" id="sack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_trunk_soft.svg" id="trunk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_ring_soft.svg" id="ring"]
+
+[sub_resource type="ShaderMaterial" id="Breath"]
+shader = ExtResource("breath")
+shader_parameter/far = 0.022
+
+[node name="Mouth" instance=ExtResource("mouth")]
+throat = 14.0
+reach = 11.3
+toothless = true
+
+[node name="Look" parent="." index="2"]
+script = ExtResource("look")
+ring = ExtResource("ring")
+trunk = ExtResource("trunk")
+
+[node name="Sack" type="Node2D" parent="Look" index="0"]
+show_behind_parent = true
+
+[node name="Skin" type="Sprite2D" parent="Look/Sack" index="0"]
+show_behind_parent = true
+material = SubResource("Breath")
+texture = ExtResource("sack")
+centered = false
+offset = Vector2(-72, -240)
+
+[node name="Veil" type="Node2D" parent="Look" index="1"]
+visible = false
+z_index = 3
+modulate = Color(1, 0.8, 0.8, 0.55)
+
+[node name="Skin" type="Sprite2D" parent="Look/Veil" index="0"]
+texture = ExtResource("sack")
+centered = false
+offset = Vector2(-72, -240)

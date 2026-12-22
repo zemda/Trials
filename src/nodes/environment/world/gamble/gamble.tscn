@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gamble/gamble.gd" id="1_gamble"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble_way.tscn" id="2_way"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/tick.wav" id="3_tick"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/shot.wav" id="4_shot"]
+
+[node name="Gamble" type="Node2D" groups=["storable"]]
+script = ExtResource("1_gamble")
+
+[node name="Behind" parent="." instance=ExtResource("2_way")]
+
+[node name="Ahead" parent="." instance=ExtResource("2_way")]
+
+[node name="Tick" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_tick")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="Shot" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_shot")
+max_distance = 6000.0
+bus = &"SFX"

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/front/sinew.svg" id="sinew"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/swings_on_beat.gd" id="swings"]
+
+[node name="Sinew" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-17, -20, 45, 245)
+parts = Array[Rect2]([Rect2(-17, -20, 7, 245), Rect2(-10, -20, 8, 241), Rect2(-2, -20, 7, 225), Rect2(5, -20, 8, 245), Rect2(13, -20, 7, 244), Rect2(20, -20, 8, 208)])
+
+[node name="Swings" type="Node2D" parent="."]
+script = ExtResource("swings")
+jerk = 0.03
+reach = 0.012
+period = 4.0
+
+[node name="Sprite" type="Sprite2D" parent="Swings"]
+texture = ExtResource("sinew")
+centered = false
+offset = Vector2(-50, -20)

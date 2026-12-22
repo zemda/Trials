@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_rib.svg" id="rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_rib_short.svg" id="short"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_spur.svg" id="spur"]
+
+[node name="Bones" type="Node2D"]
+z_index = 1
+
+[node name="Spur" type="Sprite2D" parent="."]
+position = Vector2(-296, -308)
+texture = ExtResource("spur")
+centered = false
+
+[node name="Rib" type="Sprite2D" parent="."]
+position = Vector2(-328, -498)
+texture = ExtResource("rib")
+centered = false
+
+[node name="RibShort" type="Sprite2D" parent="."]
+position = Vector2(-552, -498)
+texture = ExtResource("short")
+centered = false

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/air_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/heart_strings.tscn" id="strings"]
+
+[node name="GulletHeartForeground" type="Node2D"]
+
+[node name="Strings" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+spots = PackedVector2Array(607.7, -336.0, 1575.7, -490.0, 8118.3, -1160.0)
+depth_scale = 1.5
+piece_scene = ExtResource("strings")
+count = 3
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.94, 1.06)
+mirrors = false
+drift = 0.0
+seed_value = 5

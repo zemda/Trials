@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/fork_light.gd" id="1_fork"]
+[ext_resource type="Shader" path="res://assets/shaders/worm_wake.gdshader" id="2_wake"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="3_cue"]
+
+[sub_resource type="ShaderMaterial" id="Wake"]
+shader = ExtResource("2_wake")
+shader_parameter/wide = 48.0
+shader_parameter/span = 560.0
+shader_parameter/wet = 0.0
+
+[sub_resource type="Gradient" id="Fades"]
+offsets = PackedFloat32Array(0, 0.06, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[node name="ForkLight" type="Line2D"]
+z_index = -2
+material = SubResource("Wake")
+width = 48.0
+gradient = SubResource("Fades")
+texture_mode = 2
+script = ExtResource("1_fork")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("3_cue")
+reach = 900.0
+
+[connection signal="opened" from="." to="Sound" method="say" binds=[&"taut"]]

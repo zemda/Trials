@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/chapel.gd" id="chapel"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/chapel_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/gallery.gd" id="gallery"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/chapel_ring.gd" id="ring"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/nave.gd" id="nave"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/falling_stones.gd" id="stones"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/pew.gd" id="pew"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/states/state_walks.gd" id="walks"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/states/state_braced.gd" id="braced"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/states/state_breaks.gd" id="breaks"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/states/state_kneels.gd" id="kneels"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/chapel/kneecap.tscn" id="knee"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://tests/fixtures/bellwether/grey_hand.tscn" id="hand"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="row"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="look"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bellwether/chapel/chapel_build.tres" id="build"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/stone.svg" id="stone_art"]
+
+[sub_resource type="RectangleShape2D" id="S_BackWall"]
+size = Vector2(16, 304)
+
+[sub_resource type="RectangleShape2D" id="S_Lintel"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="S_Roof"]
+size = Vector2(576, 16)
+
+[sub_resource type="RectangleShape2D" id="S_Sill"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="S_FloorLeft"]
+size = Vector2(256, 16)
+
+[sub_resource type="RectangleShape2D" id="S_FloorBell"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="S_FloorRight"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="S_Coping"]
+size = Vector2(9.6, 16)
+
+[sub_resource type="RectangleShape2D" id="S_FloorAltar"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="S_Shape"]
+size = Vector2(16, 368)
+
+[sub_resource type="RectangleShape2D" id="S_Water"]
+size = Vector2(342, 10)
+
+[sub_resource type="RectangleShape2D" id="S_Gallery"]
+size = Vector2(240, 12)
+
+[sub_resource type="CircleShape2D" id="S_Stone"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="S_Ring"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="S_Pew"]
+size = Vector2(80, 8)
+
+[node name="Chapel" type="Node2D" node_paths=PackedStringArray("hands")]
+script = ExtResource("chapel")
+hands = [NodePath("Front/HandLeft"), NodePath("Front/HandRight")]
+
+[node name="States" type="Node" parent="."]
+script = ExtResource("fsm")
+steps_itself = false
+
+[node name="Walks" type="Node" parent="States"]
+script = ExtResource("walks")
+
+[node name="Braced" type="Node" parent="States"]
+script = ExtResource("braced")
+
+[node name="Breaks" type="Node" parent="States"]
+script = ExtResource("breaks")
+
+[node name="Kneels" type="Node" parent="States"]
+script = ExtResource("kneels")
+
+[node name="Figure" type="Node2D" parent="."]
+z_index = -2
+texture_repeat = 2
+material = ExtResource("look")
+script = ExtResource("figure")
+build = ExtResource("build")
+
+[node name="Far" type="Node2D" parent="Figure"]
+z_index = -4
+z_as_relative = false
+texture_repeat = 2
+material = ExtResource("look")
+
+[node name="Room" type="Node2D" parent="Figure"]
+z_index = -3
+z_as_relative = false
+texture_repeat = 2
+material = ExtResource("look")
+
+[node name="Facade" type="Node2D" parent="Figure"]
+z_index = 2
+z_as_relative = false
+texture_repeat = 2
+material = ExtResource("look")
+
+[node name="Falls" type="Node2D" parent="Figure"]
+z_index = -1
+z_as_relative = false
+texture_repeat = 2
+material = ExtResource("look")
+
+[node name="Nave" type="StaticBody2D" parent="."]
+z_index = -1
+collision_mask = 0
+script = ExtResource("nave")
+
+[node name="BackWall" type="CollisionShape2D" parent="Nave"]
+position = Vector2(-8, -272)
+shape = SubResource("S_BackWall")
+
+[node name="Lintel" type="CollisionShape2D" parent="Nave"]
+position = Vector2(-8, -520)
+shape = SubResource("S_Lintel")
+
+[node name="Roof" type="CollisionShape2D" parent="Nave"]
+position = Vector2(288, -520)
+shape = SubResource("S_Roof")
+
+[node name="Sill" type="CollisionShape2D" parent="Nave"]
+position = Vector2(24, -152)
+shape = SubResource("S_Sill")
+one_way_collision_margin = 4.0
+
+[node name="FloorLeft" type="CollisionShape2D" parent="Nave"]
+position = Vector2(128, -136)
+shape = SubResource("S_FloorLeft")
+one_way_collision_margin = 4.0
+
+[node name="FloorBell" type="CollisionShape2D" parent="Nave"]
+position = Vector2(288, -136)
+shape = SubResource("S_FloorBell")
+one_way_collision_margin = 4.0
+
+[node name="FloorRight" type="CollisionShape2D" parent="Nave"]
+position = Vector2(360, -136)
+shape = SubResource("S_FloorRight")
+one_way_collision_margin = 4.0
+
+[node name="Coping" type="CollisionShape2D" parent="Nave"]
+position = Vector2(395.2, -152)
+shape = SubResource("S_Coping")
+one_way_collision_margin = 4.0
+
+[node name="FloorAltar" type="CollisionShape2D" parent="Nave"]
+position = Vector2(504, -136)
+shape = SubResource("S_FloorAltar")
+one_way_collision_margin = 4.0
+
+[node name="Front" type="StaticBody2D" parent="Nave"]
+position = Vector2(560, -144)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Nave/Front"]
+position = Vector2(8, -184)
+shape = SubResource("S_Shape")
+
+[node name="Water" parent="Nave" instance=ExtResource("hazard")]
+position = Vector2(219, -149)
+
+[node name="Shape" type="CollisionShape2D" parent="Nave/Water"]
+shape = SubResource("S_Water")
+
+[node name="Pew" type="StaticBody2D" parent="."]
+position = Vector2(88, -160)
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource("pew")
+
+[node name="Shape" type="CollisionShape2D" parent="Pew"]
+position = Vector2(0, 4)
+shape = SubResource("S_Pew")
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="Knees" type="Node2D" parent="."]
+
+[node name="NearRear" parent="Knees" instance=ExtResource("knee")]
+position = Vector2(-19, 38)
+
+[node name="NearFront" parent="Knees" instance=ExtResource("knee")]
+position = Vector2(595, 38)
+
+[node name="FarRear" parent="Knees" instance=ExtResource("knee")]
+position = Vector2(-19, 38)
+
+[node name="FarFront" parent="Knees" instance=ExtResource("knee")]
+position = Vector2(595, 38)
+
+[node name="Front" type="Node2D" parent="."]
+script = ExtResource("row")
+
+[node name="Gallery" type="StaticBody2D" parent="Front"]
+position = Vector2(288, -16)
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource("gallery")
+
+[node name="Shape" type="CollisionShape2D" parent="Front/Gallery"]
+shape = SubResource("S_Gallery")
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="HandLeft" parent="Front" instance=ExtResource("hand")]
+position = Vector2(8, 0)
+
+[node name="HandRight" parent="Front" instance=ExtResource("hand")]
+position = Vector2(568, 0)
+
+[node name="Stones" type="Node2D" parent="." node_paths=PackedStringArray("chapel")]
+position = Vector2(288, -128)
+script = ExtResource("stones")
+chapel = NodePath("..")
+
+[node name="Stone" parent="Stones" instance=ExtResource("hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="Stones/Stone"]
+shape = SubResource("S_Stone")
+
+[node name="Look" type="Sprite2D" parent="Stones/Stone"]
+texture_filter = 1
+texture = ExtResource("stone_art")
+
+[node name="Bell" parent="." instance=ExtResource("bell")]
+position = Vector2(288, -96)
+
+[node name="Line" parent="Bell" index="1"]
+visible = false
+
+[node name="Ring" type="Area2D" parent="."]
+position = Vector2(288, -96)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("ring")
+
+[node name="Shape" type="CollisionShape2D" parent="Ring"]
+shape = SubResource("S_Ring")
+
+[editable path="Bell"]

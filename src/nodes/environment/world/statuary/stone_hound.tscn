@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_hound.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_hound/stone_hound.svg" id="art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
+
+[sub_resource type="RectangleShape2D" id="Back"]
+size = Vector2(40, 6)
+
+[node name="StoneHound" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+sync_to_physics = false
+
+[node name="Art" type="Sprite2D" parent="."]
+material = ExtResource("stone")
+texture = ExtResource("art")
+offset = Vector2(0, 14)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("Back")
+one_way_collision = true
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, 14)
+emitting = false
+amount = 8
+lifetime = 0.5
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(14, 3)
+spread = 180
+gravity = Vector2(0, 200)
+initial_velocity_min = 8
+initial_velocity_max = 30
+scale_amount_min = 0.4
+scale_amount_max = 1.0
+
+[node name="Grind" parent="." instance=ExtResource("grind")]
+loudest_at = 208
+loudness = 0.35

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/turn/loose_crate.gd" id="1_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/turn/loose_crate.svg" id="2_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/turn/landing_mark.svg" id="3_mark"]
+[ext_resource type="Script" path="res://nodes/environment/world/turn/loose.gd" id="4_loose"]
+
+[sub_resource type="RectangleShape2D" id="Shape_crate"]
+size = Vector2(47, 48)
+
+[node name="LooseCrate" type="CharacterBody2D" groups=["loose", "storable"]]
+collision_mask = 3
+script = ExtResource("1_crate")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_crate")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_crate")
+
+[node name="Mark" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.8)
+z_index = -1
+texture = ExtResource("3_mark")
+
+[node name="Loose" type="Node" parent="."]
+script = ExtResource("4_loose")
+
+[connection signal="crossed" from="Loose" to="." method="_on_crossed"]

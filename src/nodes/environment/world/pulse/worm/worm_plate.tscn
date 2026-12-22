@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_plate.svg" id="1_plate"]
+
+[node name="WormPlate" type="Sprite2D"]
+offset = Vector2(0, -24)
+texture = ExtResource("1_plate")
+hframes = 4

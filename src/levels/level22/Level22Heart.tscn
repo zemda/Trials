@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_70uuu"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_p01sn"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_abq4y"]
+[ext_resource type="Resource" path="res://levels/background/themes/gullet_heart.tres" id="4_63ln3"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_b6il5"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_ovq7n"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="7_ika4f"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="8_1lo4w"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="9_gcadv"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/vein.tscn" id="10_o44ov"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/01_silence.tscn" id="11_bebgl"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/02_one_door.tscn" id="12_4wf5b"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/03_gust_and_ring.tscn" id="13_yg0ca"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/04_forget.tscn" id="14_4dox3"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/05_under_the_heart.tscn" id="15_4dqip"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/06_round_the_heart.tscn" id="16_ylodm"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/07_three_mouths.tscn" id="17_563xg"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/08_the_answer.tscn" id="18_sbvka"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/09_old_rhythm.tscn" id="19_n1tt7"]
+[ext_resource type="PackedScene" path="res://levels/level22/heart/10_it_beats.tscn" id="20_sytiw"]
+
+[node name="Level22Heart" type="Node2D" unique_id=1533047068 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_70uuu")
+camera_limit_left = -64.0
+camera_limit_right = 8800.0
+camera_limit_top = -1296.0
+camera_limit_bottom = 64.0
+level_name = "Level 22 Heart"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 224.0
+abilities = 67
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2020002648]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1221304418 instance=ExtResource("2_p01sn")]
+
+[node name="Background" parent="." unique_id=602332653 instance=ExtResource("3_abq4y")]
+z_index = -5
+offset_left = -864.0
+offset_top = -1896.0
+offset_right = 9600.0
+offset_bottom = 664.0
+map_theme = ExtResource("4_63ln3")
+
+[node name="DebugUi" parent="." unique_id=1091496089 instance=ExtResource("5_b6il5")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=532439276]
+position = Vector2(40, -8)
+
+[node name="Map" type="Node" parent="." unique_id=1471332209]
+
+[node name="base" parent="Map" unique_id=1010660639 groups=["Wrappable"] instance=ExtResource("6_ovq7n")]
+
+[node name="Spikes" type="Node" parent="." unique_id=1375091431]
+
+[node name="Spikes25" parent="Spikes" unique_id=780070427 instance=ExtResource("7_ika4f")]
+position = Vector2(2256, -384)
+rotation = 3.1415927
+
+[node name="Spikes26" parent="Spikes" unique_id=745750914 instance=ExtResource("7_ika4f")]
+position = Vector2(2320, -384)
+rotation = 3.1415927
+
+[node name="Spikes27" parent="Spikes" unique_id=82379133 instance=ExtResource("7_ika4f")]
+position = Vector2(2384, -384)
+rotation = 3.1415927
+
+[node name="Spikes28" parent="Spikes" unique_id=440954443 instance=ExtResource("7_ika4f")]
+position = Vector2(2448, -384)
+rotation = 3.1415927
+
+[node name="Spikes29" parent="Spikes" unique_id=352538490 instance=ExtResource("7_ika4f")]
+position = Vector2(2512, -384)
+rotation = 3.1415927
+
+[node name="Spikes30" parent="Spikes" unique_id=285677743 instance=ExtResource("7_ika4f")]
+position = Vector2(2576, -384)
+rotation = 3.1415927
+
+[node name="Spikes31" parent="Spikes" unique_id=376528687 instance=ExtResource("7_ika4f")]
+position = Vector2(2640, -384)
+rotation = 3.1415927
+
+[node name="Spikes32" parent="Spikes" unique_id=1257083717 instance=ExtResource("7_ika4f")]
+position = Vector2(2704, -384)
+rotation = 3.1415927
+
+[node name="Spikes33" parent="Spikes" unique_id=1476814709 instance=ExtResource("7_ika4f")]
+position = Vector2(2768, -384)
+rotation = 3.1415927
+
+[node name="Spikes34" parent="Spikes" unique_id=1659832105 instance=ExtResource("7_ika4f")]
+position = Vector2(2832, -384)
+rotation = 3.1415927
+
+[node name="Spikes35" parent="Spikes" unique_id=1764808323 instance=ExtResource("7_ika4f")]
+position = Vector2(2896, -384)
+rotation = 3.1415927
+
+[node name="Spikes36" parent="Spikes" unique_id=1254319148 instance=ExtResource("7_ika4f")]
+position = Vector2(2960, -384)
+rotation = 3.1415927
+
+[node name="Spikes37" parent="Spikes" unique_id=1440606207 instance=ExtResource("7_ika4f")]
+position = Vector2(3024, -384)
+rotation = 3.1415927
+
+[node name="Spikes38" parent="Spikes" unique_id=307905758 instance=ExtResource("7_ika4f")]
+position = Vector2(3088, -384)
+rotation = 3.1415927
+
+[node name="Spikes39" parent="Spikes" unique_id=1334100005 instance=ExtResource("7_ika4f")]
+position = Vector2(3152, -384)
+rotation = 3.1415927
+
+[node name="Spikes40" parent="Spikes" unique_id=585998721 instance=ExtResource("7_ika4f")]
+position = Vector2(3216, -384)
+rotation = 3.1415927
+
+[node name="Spikes41" parent="Spikes" unique_id=1486780119 instance=ExtResource("7_ika4f")]
+position = Vector2(3280, -384)
+rotation = 3.1415927
+
+[node name="Spikes42" parent="Spikes" unique_id=1715010110 instance=ExtResource("7_ika4f")]
+position = Vector2(3344, -384)
+rotation = 3.1415927
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1804054810]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=688484596 instance=ExtResource("8_1lo4w")]
+position = Vector2(4888, -900)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=1629921734 instance=ExtResource("8_1lo4w")]
+position = Vector2(6152, -900)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=1138927429 instance=ExtResource("8_1lo4w")]
+position = Vector2(7144, -612)
+
+[node name="Checkpoint4" parent="Checkpoints" unique_id=451809940 instance=ExtResource("8_1lo4w")]
+position = Vector2(4200, -340)
+
+[node name="Checkpoint5" parent="Checkpoints" unique_id=2092328597 instance=ExtResource("8_1lo4w")]
+position = Vector2(56, -20)
+
+[node name="Checkpoint6" parent="Checkpoints" unique_id=956351136 instance=ExtResource("8_1lo4w")]
+position = Vector2(1416, -20)
+
+[node name="LevelDoneArea" parent="." unique_id=888867736 instance=ExtResource("9_gcadv")]
+visible = false
+position = Vector2(8448, -672)
+scale = Vector2(2.6, 2.6)
+scale_factor = 0.3
+
+[node name="Vein" parent="." unique_id=503614136 instance=ExtResource("10_o44ov")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=1296413308]
+
+[node name="B01Silence" parent="Beats" unique_id=498356772 instance=ExtResource("11_bebgl")]
+
+[node name="B02OneDoor" parent="Beats" unique_id=242395419 instance=ExtResource("12_4wf5b")]
+position = Vector2(640, 0)
+
+[node name="B03GustAndRing" parent="Beats" unique_id=421978433 instance=ExtResource("13_yg0ca")]
+position = Vector2(1376, 0)
+
+[node name="B04Forget" parent="Beats" unique_id=181225607 instance=ExtResource("14_4dox3")]
+position = Vector2(2080, -320)
+
+[node name="B05UnderTheHeart" parent="Beats" unique_id=718859548 instance=ExtResource("15_4dqip")]
+position = Vector2(3456, -320)
+
+[node name="B06RoundTheHeart" parent="Beats" unique_id=937442963 instance=ExtResource("16_ylodm")]
+position = Vector2(4160, -320)
+
+[node name="B07ThreeMouths" parent="Beats" unique_id=1738024054 instance=ExtResource("17_563xg")]
+position = Vector2(4912, -880)
+
+[node name="B08TheAnswer" parent="Beats" unique_id=713580780 instance=ExtResource("18_sbvka")]
+position = Vector2(6112, -880)
+
+[node name="B09OldRhythm" parent="Beats" unique_id=1053750799 instance=ExtResource("19_n1tt7")]
+position = Vector2(7168, -592)
+
+[node name="B10ItBeats" parent="Beats" unique_id=665934513 instance=ExtResource("20_sytiw")]
+position = Vector2(8160, -848)

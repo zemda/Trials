@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/well/stage_gate.gd" id="gate"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string_dull.wav" id="thud"]
+
+[node name="StageGate" type="StaticBody2D"]
+z_index = -2
+script = ExtResource("gate")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Thud" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("thud")
+pitch_scale = 0.5
+max_distance = 1600.0
+bus = &"SFX"

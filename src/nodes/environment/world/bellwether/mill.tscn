@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/planks.tscn" id="1"]
+
+[node name="Mill" type="Node2D"]
+
+[node name="Balcony" parent="." instance=ExtResource("1")]
+position = Vector2(112, -112)
+size = Vector2(80, 8)
+
+[node name="Sail" parent="." instance=ExtResource("1")]
+position = Vector2(176, -168)
+size = Vector2(56, 8)
+
+[node name="Cap" parent="." instance=ExtResource("1")]
+position = Vector2(224, -224)
+size = Vector2(128, 16)

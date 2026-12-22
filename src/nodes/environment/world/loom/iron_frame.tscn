@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/iron_frame.gd" id="1_frame"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2_track"]
+
+[node name="IronFrame" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_frame")
+
+[node name="Rail" type="Node2D" parent="."]
+top_level = true
+show_behind_parent = true
+
+[node name="Iron" type="Polygon2D" parent="."]
+show_behind_parent = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+one_way_collision = true
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("2_track")

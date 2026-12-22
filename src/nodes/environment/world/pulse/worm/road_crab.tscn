@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/road_crab.gd" id="1_crab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/crab.svg" id="2_picture"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[node name="RoadCrab" type="Node2D"]
+script = ExtResource("1_crab")
+
+[node name="Picture" type="Sprite2D" parent="."]
+position = Vector2(0, -10)
+texture = ExtResource("2_picture")
+hframes = 6
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="bolts" from="." to="Sound" method="say" binds=[&"crab_run"]]

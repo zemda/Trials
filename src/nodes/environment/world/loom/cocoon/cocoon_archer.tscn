@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/cocoon/cocoon.tscn" id="1_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cocoon_archer.svg" id="2_skin"]
+
+[node name="CocoonArcher" instance=ExtResource("1_c")]
+
+[node name="Skin" parent="Shell" index="0"]
+texture = ExtResource("2_skin")

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/barn.svg" id="1"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="gLantern"]
+colors = PackedColorArray(1, 0.6, 0.24, 0.36, 1, 0.6, 0.24, 0)
+
+[sub_resource type="GradientTexture2D" id="tLantern"]
+gradient = SubResource("gLantern")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="BarnRoom" type="Node2D"]
+
+[node name="Walls" type="Sprite2D" parent="."]
+position = Vector2(-92, 12)
+texture = ExtResource("1")
+centered = false
+
+[node name="Lantern" type="Sprite2D" parent="."]
+material = SubResource("add")
+position = Vector2(-1, 36)
+scale = Vector2(1.5, 1.09375)
+texture = SubResource("tLantern")

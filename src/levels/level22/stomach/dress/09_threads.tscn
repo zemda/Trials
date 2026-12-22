@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://nodes/environment/world/gullet/bell_threads.tres" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_roots.svg" id="roots"]
+
+[node name="Threads" type="Node2D"]
+material = ExtResource("light")
+
+[node name="LeftA" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-208, 36)
+rotation = 1.570796
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+
+[node name="LeftB" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-208, 350)
+rotation = 1.570796
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+
+[node name="RightA" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-96, 420)
+rotation = -1.570796
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+
+[node name="RightB" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-96, 632)
+rotation = -1.570796
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+
+[node name="FloorA" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-206, 768)
+rotation = 0
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+
+[node name="FloorB" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(110, 768)
+rotation = 0
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+
+[node name="FloorC" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(330, 768)
+rotation = 0
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+
+[node name="RoofA" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(-90, 640)
+rotation = 0
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)
+
+[node name="RoofB" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(214, 640)
+rotation = 0
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+
+[node name="RoofC" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(430, 640)
+rotation = 0
+scale = Vector2(1, -1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 64)
+
+[node name="EndA" type="Sprite2D" parent="."]
+z_index = 1
+use_parent_material = true
+position = Vector2(672, 960)
+rotation = -1.570796
+scale = Vector2(1, 1)
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 64)

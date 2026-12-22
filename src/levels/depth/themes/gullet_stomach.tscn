@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/palette.svg" id="2_pal"]
+[ext_resource type="Resource" path="res://levels/depth/themes/gullet_light.tres" id="3_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/face_detail.svg" id="4_face"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="plane"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/doorway.tres" id="door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/rib.svg" id="rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/edge.svg" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_hall.tscn" id="hall"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_lake.tscn" id="lake"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_shaft.tscn" id="shaft"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_stern.tscn" id="stern"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_anchor.tscn" id="anchor"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_nets.tscn" id="nets"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_nerves.tscn" id="nerves"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_belfry.tscn" id="belfry"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_draught.tscn" id="draught"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet/stomach_passage.tscn" id="passage"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("3_light")
+
+[node name="Hall" parent="." instance=ExtResource("hall")]
+
+[node name="Lake" parent="." instance=ExtResource("lake")]
+
+[node name="Shaft" parent="." instance=ExtResource("shaft")]
+
+[node name="Stern" parent="." instance=ExtResource("stern")]
+
+[node name="Anchor" parent="." instance=ExtResource("anchor")]
+
+[node name="Nets" parent="." instance=ExtResource("nets")]
+
+[node name="Nerves" parent="." instance=ExtResource("nerves")]
+
+[node name="Belfry" parent="." instance=ExtResource("belfry")]
+
+[node name="Draught" parent="." instance=ExtResource("draught")]
+
+[node name="Passage" parent="." instance=ExtResource("passage")]
+
+[node name="Doorways" type="Node2D" parent="."]
+z_index = -4
+script = ExtResource("plane")
+depth_scale = 1.0
+
+[node name="Door1" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(1184, -104)
+scale = Vector2(1, 14)
+texture = ExtResource("door")
+
+[node name="Door2" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(4464, -88)
+scale = Vector2(1, 10)
+texture = ExtResource("door")
+
+[node name="Door3" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(4720, -936)
+scale = Vector2(1, 18)
+texture = ExtResource("door")
+
+[node name="Door4" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(6144, -1192)
+rotation = 1.5707964
+scale = Vector2(1, 20)
+texture = ExtResource("door")
+
+[node name="Door5" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(3560, -1272)
+rotation = 1.5707964
+scale = Vector2(1, 18)
+texture = ExtResource("door")
+
+[node name="Door6" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(4312, -640)
+rotation = 1.5707964
+scale = Vector2(1, 18)
+texture = ExtResource("door")
+
+[node name="Door7" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(4312, 0)
+rotation = 1.5707964
+scale = Vector2(1, 18)
+texture = ExtResource("door")
+
+[node name="Door8" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(2880, 0)
+rotation = 1.5707964
+scale = Vector2(1, 20)
+texture = ExtResource("door")
+
+[node name="RibWest" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(5500, -784)
+texture = ExtResource("rib")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 464)
+
+[node name="RibEast" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(5664, -1448)
+texture = ExtResource("rib")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 544)
+
+[node name="Steeple" type="Sprite2D" parent="Doorways"]
+material = SubResource("Plain")
+position = Vector2(3680, -1584)
+texture = ExtResource("edge")
+region_enabled = true
+region_rect = Rect2(0, 0, 168, 400)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("2_pal")
+face_detail = ExtResource("4_face")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])

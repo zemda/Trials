@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level22/Level22Hall.tscn" id="1_hall"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/blood_clock.tscn" id="2_clock"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/blood.tscn" id="3_blood"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/world_law.gd" id="4_law"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="5_box"]
+
+[node name="CorkRoom" instance=ExtResource("1_hall")]
+
+[node name="Law" type="Node2D" parent="." index="0"]
+script = ExtResource("4_law")
+
+[node name="LevelDoneArea" parent="."]
+position = Vector2(152, 1960)
+
+[node name="Under" type="StaticBody2D" parent="."]
+position = Vector2(0, 1600)
+script = ExtResource("5_box")
+size = Vector2(30, 2)
+
+[node name="LooseShipOver" parent="Objects" index="20"]
+corks_at = -440.0
+
+[node name="Clock" parent="." instance=ExtResource("2_clock")]
+position = Vector2(700, 1400)
+size = Vector2i(90, 44)
+
+[node name="Blood" parent="." instance=ExtResource("3_blood")]
+position = Vector2(1184, 1408)
+size = Vector2i(80, 4)
+travel = Vector2(-100, 0)
+speed = 11.0
+delay = 1.0
+
+[connection signal="corked" from="Objects/LooseShipOver" to="Clock" method="hold" binds= [4.0]]

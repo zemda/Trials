@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_eyes.gd" id="1_eyes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/eyes_far.svg" id="2_eyes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/eyes_far_glow.svg" id="3_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="Glow"]
+blend_mode = 1
+
+[node name="WeaverEyes" type="Node2D"]
+script = ExtResource("1_eyes")
+
+[node name="Pair" type="Node2D" parent="."]
+
+[node name="Lights" type="Sprite2D" parent="Pair"]
+texture = ExtResource("2_eyes")
+
+[node name="Glow" type="Sprite2D" parent="Pair"]
+material = SubResource("Glow")
+texture = ExtResource("3_glow")

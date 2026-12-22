@@ -1,0 +1,82 @@
+class_name Stomp
+extends Node2D
+
+const HALF := 24.0
+const HIGH := 32.0
+const FLAT := 0.22
+const WET := Color(0.85, 0.93, 0.95)
+const FAR := 800.0
+
+@export var length := 512.0
+## whose near feet come down here
+@export var houses: Array[WalkingHouse] = []
+
+# x, seconds left, seconds in all
+var _marks: Array[Vector3] = []
+var _shown := false
+
+
+func _init() -> void:
+	# after the houses, before he moves
+	process_physics_priority = -9
+	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
+
+
+func _ready() -> void:
+	for house in houses:
+		house.walks_on(global_position.x, global_position.x + length, global_position.y)
+		house.stamped.connect(_fall)
+
+
+func reset() -> void:
+	_marks.clear()
+	queue_redraw()
+
+
+# for what falls without a house, x as global
+func mark(x: float, after: float) -> void:
+	_marks.append(Vector3(x, after, after))
+
+
+func _physics_process(delta: float) -> void:
+	for i in range(_marks.size() - 1, -1, -1):
+		_marks[i].y -= delta
+		if _marks[i].y <= 0.0:
+			_fall(_marks[i].x)
+			_marks.remove_at(i)
+	var player := GameManager.get_player()
+	if player == null:
+		return
+	var near := player.global_position.x > global_position.x - FAR and player.global_position.x < global_position.x + length + FAR
+	if near or _shown:
+		queue_redraw()
+
+
+func _fall(x: float) -> void:
+	var player := GameManager.get_player()
+	if x < global_position.x or x > global_position.x + length or player == null or player.is_dead:
+		return
+	var body := player.body_rect()
+	if body.end.x > x - HALF and body.position.x < x + HALF and body.end.y > global_position.y - HIGH:
+		player.die()
+
+
+func _draw() -> void:
+	_shown = false
+	for house in houses:
+		for side in 2:
+			var foot := house.near_foot(side)
+			if foot != null and foot.swings:
+				_ring(foot.lands_at().x, foot.progress())
+	for one in _marks:
+		_ring(one.x, 1.0 - one.y / one.z)
+
+
+func _ring(x: float, gone: float) -> void:
+	if x < global_position.x or x > global_position.x + length:
+		return
+	_shown = true
+	draw_set_transform(Vector2(x - global_position.x, 0.0), 0.0, Vector2(1.0, FLAT))
+	draw_circle(Vector2.ZERO, HALF * gone, Color(WET, 0.4 + 0.4 * gone))
+	draw_arc(Vector2.ZERO, HALF, 0.0, TAU, 24, Color(WET, 0.75 + 0.25 * gone), 10.0)

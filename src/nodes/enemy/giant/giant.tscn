@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_stone.tres" id="giant_stone"]
+[ext_resource type="Script" path="res://nodes/enemy/giant/giant.gd" id="giant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/torso.svg" id="torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/head.svg" id="head"]
+[ext_resource type="Script" path="res://nodes/enemy/giant/giant_head.gd" id="giant_head"]
+[ext_resource type="Script" path="res://nodes/enemy/giant/giant_arm.gd" id="giant_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/upper_arm.svg" id="upper_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/forearm.svg" id="forearm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/hand.svg" id="hand"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="stone_grind"]
+[ext_resource type="Script" path="res://nodes/enemy/giant/giant_palm.gd" id="giant_palm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/palm_edge.svg" id="palm_edge"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(176, 6)
+
+[sub_resource type="RectangleShape2D" id="Lip"]
+size = Vector2(4, 22)
+
+[node name="Giant" type="Node2D" node_paths=PackedStringArray("heart", "palm", "arm", "head")]
+script = ExtResource("giant")
+z_index = -4
+heart = NodePath("Heart")
+palm = NodePath("Palm")
+arm = NodePath("Arm")
+head = NodePath("Head")
+
+[node name="Heart" type="Marker2D" parent="."]
+position = Vector2(320, -260)
+
+[node name="Torso" type="Sprite2D" parent="."]
+position = Vector2(440, -300)
+material = ExtResource("giant_stone")
+texture = ExtResource("torso")
+centered = false
+offset = Vector2(-240, -150)
+
+[node name="Head" type="Sprite2D" parent="."]
+script = ExtResource("giant_head")
+position = Vector2(329, -398)
+material = ExtResource("giant_stone")
+texture = ExtResource("head")
+centered = false
+offset = Vector2(-170, -205)
+hframes = 4
+vframes = 2
+
+[node name="Arm" type="Node2D" parent="."]
+script = ExtResource("giant_arm")
+position = Vector2(440, -300)
+
+[node name="Upper" type="Sprite2D" parent="Arm"]
+position = Vector2(0, 0)
+material = ExtResource("giant_stone")
+texture = ExtResource("upper_arm")
+centered = false
+offset = Vector2(-70, -70)
+
+[node name="Crumbs" type="CPUParticles2D" parent="Arm/Upper"]
+position = Vector2(58, 0)
+emitting = false
+amount = 14
+lifetime = 1.5
+randomness = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(6, 40)
+direction = Vector2(0, 1)
+spread = 40
+gravity = Vector2(0, 420)
+initial_velocity_min = 4
+initial_velocity_max = 34
+angular_velocity_min = -220
+angular_velocity_max = 220
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+
+[node name="Lower" type="Sprite2D" parent="Arm"]
+position = Vector2(0, 230)
+material = ExtResource("giant_stone")
+texture = ExtResource("forearm")
+centered = false
+offset = Vector2(-45, -55)
+z_index = 3
+
+[node name="Crumbs" type="CPUParticles2D" parent="Arm/Lower"]
+position = Vector2(20, 0)
+emitting = false
+amount = 26
+lifetime = 1.5
+randomness = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(14, 34)
+direction = Vector2(0, 1)
+spread = 40
+gravity = Vector2(0, 420)
+initial_velocity_min = 4
+initial_velocity_max = 34
+angular_velocity_min = -220
+angular_velocity_max = 220
+scale_amount_min = 0.7
+scale_amount_max = 2
+
+[node name="Hand" type="Sprite2D" parent="Arm"]
+position = Vector2(-272, 322)
+material = ExtResource("giant_stone")
+texture = ExtResource("hand")
+centered = false
+offset = Vector2(-196, -46)
+z_index = 3
+
+[node name="Crumbs" type="CPUParticles2D" parent="Arm/Hand"]
+position = Vector2(-70, 20)
+emitting = false
+amount = 18
+lifetime = 1.5
+randomness = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(90, 8)
+direction = Vector2(0, 1)
+spread = 40
+gravity = Vector2(0, 420)
+initial_velocity_min = 4
+initial_velocity_max = 34
+angular_velocity_min = -220
+angular_velocity_max = 220
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+
+[node name="Grind" parent="Arm/Hand" instance=ExtResource("stone_grind")]
+
+[node name="Palm" type="AnimatableBody2D" parent="."]
+script = ExtResource("giant_palm")
+position = Vector2(-8, 0)
+sync_to_physics = false
+
+[node name="Top" type="CollisionShape2D" parent="Palm"]
+position = Vector2(88, 3)
+shape = SubResource("Floor")
+one_way_collision = true
+
+[node name="Tips" type="CollisionShape2D" parent="Palm"]
+position = Vector2(2, -11)
+shape = SubResource("Lip")
+disabled = true
+
+[node name="Cuff" type="CollisionShape2D" parent="Palm"]
+position = Vector2(174, -11)
+shape = SubResource("Lip")
+disabled = true
+
+[node name="Edge" type="Sprite2D" parent="Palm"]
+z_index = 4
+position = Vector2(1, 0)
+texture = ExtResource("palm_edge")
+centered = false

@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_rib.svg" id="d1_wall_rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_thin.svg" id="d2_wall_thin"]
+[ext_resource type="Material" path="res://levels/depth/light/lit_through.tres" id="d3_lit_through"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel.svg" id="d4_wall_vessel"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_through.gd" id="d5_lit_through"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/rim_strip.svg" id="d6_rim_strip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel_light.svg" id="d7_wall_vessel_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_strap.svg" id="d8_wall_strap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/07_gum.svg" id="d9_07_gum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/07_gum_two.svg" id="d10_07_gum_two"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/07_hoop.svg" id="d11_07_hoop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/07_hoop_short.svg" id="d12_07_hoop_short"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/07_harpoon.svg" id="d13_07_harpoon"]
+
+[node name="Well" type="Node2D"]
+
+[node name="Rib" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-330, -330)
+texture = ExtResource("d1_wall_rib")
+centered = false
+
+[node name="Thin" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-240, -640)
+texture = ExtResource("d2_wall_thin")
+centered = false
+
+[node name="Thin2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(420, -330)
+texture = ExtResource("d2_wall_thin")
+centered = false
+flip_h = true
+
+[node name="Trunk" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(292, -600)
+texture_repeat = 2
+texture = ExtResource("d4_wall_vessel")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 124, 560)
+
+[node name="Trunk2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-190, -150)
+texture_repeat = 2
+texture = ExtResource("d4_wall_vessel")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 300, 124, 300)
+
+[node name="Lit" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("d5_lit_through")
+skin = ExtResource("d3_lit_through")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Lit"]
+position = Vector2(-330, -900)
+rect = Rect2(0, 0, 1000, 1050)
+
+[node name="Rim1" type="Line2D" parent="Lit"]
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+points = PackedVector2Array(371, -900, 371, -781, -13, -781, -13, 13, 67, 13, 67, 99, 19, 99, 19, 140)
+width = 26.0
+texture = ExtResource("d6_rim_strip")
+texture_mode = 1
+
+[node name="Rim2" type="Line2D" parent="Lit"]
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+points = PackedVector2Array(653, 99, 173, 99, 173, 13, 269, 13, 269, -659, 653, -659, 653, -900)
+width = 26.0
+texture = ExtResource("d6_rim_strip")
+texture_mode = 1
+
+[node name="Trunk" type="Sprite2D" parent="Lit"]
+position = Vector2(292, -600)
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+texture = ExtResource("d7_wall_vessel_light")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 124, 560)
+
+[node name="Trunk2" type="Sprite2D" parent="Lit"]
+position = Vector2(-190, -150)
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+texture = ExtResource("d7_wall_vessel_light")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 300, 124, 300)
+
+[node name="Strap1" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(262, -636)
+texture = ExtResource("d8_wall_strap")
+centered = false
+
+[node name="Strap2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(262, -78)
+texture = ExtResource("d8_wall_strap")
+centered = false
+flip_v = true
+
+[node name="Strap3" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-220, -186)
+texture = ExtResource("d8_wall_strap")
+centered = false
+
+[node name="Strap4" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-220, 112)
+texture = ExtResource("d8_wall_strap")
+centered = false
+flip_v = true
+
+[node name="GumLow" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-24, -218)
+texture = ExtResource("d9_07_gum")
+centered = false
+
+[node name="GumMiddle" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(96, -426)
+texture = ExtResource("d10_07_gum_two")
+centered = false
+flip_h = true
+
+[node name="GumHigh" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-24, -634)
+texture = ExtResource("d9_07_gum")
+centered = false
+
+[node name="HoopRight1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(242, -90)
+texture = ExtResource("d11_07_hoop")
+centered = false
+
+[node name="HoopRight2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(242, -230)
+texture = ExtResource("d12_07_hoop_short")
+centered = false
+
+[node name="HoopRight3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(242, -360)
+texture = ExtResource("d11_07_hoop")
+centered = false
+
+[node name="HoopRight4" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(242, -670)
+texture = ExtResource("d12_07_hoop_short")
+centered = false
+
+[node name="HoopLeft1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-200, -110)
+texture = ExtResource("d12_07_hoop_short")
+centered = false
+flip_h = true
+
+[node name="HoopLeft2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-200, -470)
+texture = ExtResource("d11_07_hoop")
+centered = false
+flip_h = true
+
+[node name="HoopLeft3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-200, -730)
+texture = ExtResource("d12_07_hoop_short")
+centered = false
+flip_h = true
+
+[node name="Harpoon" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(548, -732)
+texture = ExtResource("d13_07_harpoon")
+centered = false

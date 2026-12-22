@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/take_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/take_cast.gd" id="cast"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/lights_out.gd" id="lights"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_opens.gd" id="opens"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_take.gd" id="take"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_knocks.gd" id="knocks"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_curtain.gd" id="falls"]
+
+[node name="DarkStage" type="Node2D"]
+script = ExtResource("stage")
+knocks = 1
+
+[node name="Curtain" type="Node2D" parent="."]
+z_index = 20
+script = ExtResource("lights")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Curtain"]
+
+[node name="Cast" type="Node" parent="."]
+script = ExtResource("cast")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_opens")
+steps_itself = false
+
+[node name="state_opens" type="Node" parent="FSM"]
+script = ExtResource("opens")
+
+[node name="state_take" type="Node" parent="FSM"]
+script = ExtResource("take")
+
+[node name="state_knocks" type="Node" parent="FSM"]
+script = ExtResource("knocks")
+
+[node name="state_curtain" type="Node" parent="FSM"]
+script = ExtResource("falls")

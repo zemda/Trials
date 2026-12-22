@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="level"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="tiles"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="box"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/world_law.gd" id="law"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/soft_patch.tscn" id="patch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/heart_clock.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/blood_clock.tscn" id="blood"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/blood.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="exit"]
+
+[node name="HeartRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("level")
+camera_limit_left = -64
+camera_limit_right = 416
+camera_limit_top = -864
+camera_limit_bottom = 480
+level_name = "HeartRoom"
+player_start_point = NodePath("Start")
+respawn_height = 480
+abilities = 67
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(72, 0)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("tiles")]
+
+[node name="Law" type="Node2D" parent="."]
+script = ExtResource("law")
+
+[node name="Dark" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -384
+offset_top = -1184
+offset_right = 736
+offset_bottom = 800
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="Box1" type="StaticBody2D" parent="."]
+position = Vector2(-160, -960)
+script = ExtResource("box")
+size = Vector2(10, 90)
+
+[node name="Box2" type="StaticBody2D" parent="."]
+position = Vector2(352, -960)
+script = ExtResource("box")
+size = Vector2(10, 90)
+
+[node name="Box3" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("box")
+size = Vector2(9, 1.5)
+
+[node name="Patch0" parent="." instance=ExtResource("patch")]
+position = Vector2(72, 0)
+long = 9.0
+
+[node name="Box4" type="StaticBody2D" parent="."]
+position = Vector2(208, -224)
+script = ExtResource("box")
+size = Vector2(9, 1.5)
+
+[node name="Patch1" parent="." instance=ExtResource("patch")]
+position = Vector2(280, -224)
+long = 9.0
+
+[node name="Box5" type="StaticBody2D" parent="."]
+position = Vector2(0, -448)
+script = ExtResource("box")
+size = Vector2(9, 1.5)
+
+[node name="Patch2" parent="." instance=ExtResource("patch")]
+position = Vector2(72, -448)
+long = 9.0
+
+[node name="Box6" type="StaticBody2D" parent="."]
+position = Vector2(208, -672)
+script = ExtResource("box")
+size = Vector2(9, 1.5)
+
+[node name="Heart" parent="." instance=ExtResource("clock")]
+position = Vector2(176, -320)
+
+[node name="Clock" parent="." instance=ExtResource("blood")]
+position = Vector2(176, -192)
+size = Vector2i(22, 96)
+
+[node name="Blood" parent="." instance=ExtResource("wave")]
+position = Vector2(176, 256)
+size = Vector2i(40, 22)
+travel = Vector2(0, -70)
+speed = 5.5
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(304, -680)

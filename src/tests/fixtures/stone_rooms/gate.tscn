@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fixtures/stone_rooms/grey_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="gaze"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="figure"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/StoneGate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_plate.tscn" id="plate"]
+
+[node name="gate" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("room")
+ground = Array[Rect2i]([Rect2i(66, 0, 44, 5), Rect2i(65, -8, 1, 13), Rect2i(66, -8, 44, 2), Rect2i(98, -6, 1, 2)])
+camera_limit_left = 1056.0
+camera_limit_right = 1760.0
+camera_limit_bottom = 48.0
+camera_limit_top = -320.0
+level_name = "gate"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 300.0
+abilities = 13
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(1088, -8)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("map")]
+
+[node name="Frame" type="ReferenceRect" parent="."]
+offset_left = 1056.0
+offset_top = -320.0
+offset_right = 1760.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="Gaze" parent="." instance=ExtResource("gaze")]
+
+[node name="Beggar" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("figure")]
+position = Vector2(1192, 0)
+leash = Vector2(16, 384)
+beat = NodePath("../Frame")
+
+[node name="Plate" parent="." instance=ExtResource("plate")]
+position = Vector2(1368, 0)
+channel = "gate"
+cable = true
+tiles = 3
+
+[node name="Gate" parent="." instance=ExtResource("gate")]
+position = Vector2(1568, -64)
+channel = "gate"

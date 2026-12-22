@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_e18xu"]
+
+[node name="B12HallBack" type="Node2D" unique_id=1809556239]
+
+[node name="Tiles" parent="." unique_id=1547522670 instance=ExtResource("1_e18xu")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1276225769]
+offset_left = -64.0
+offset_top = -80.0
+offset_right = 64.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1176581896]
+position = Vector2(-24, -8)

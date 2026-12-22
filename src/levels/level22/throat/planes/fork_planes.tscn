@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/far.svg" id="fork_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/far_thin.svg" id="fork_far_thin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm_shadow.gd" id="worm"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/worm_shadow.gdshader" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/worm_shadow.svg" id="plates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/deep.svg" id="fork_deep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/deep_thin.svg" id="fork_deep_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/mid.svg" id="fork_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/mid_thin.svg" id="fork_mid_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/near.svg" id="fork_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/fork/near_thin.svg" id="fork_near_thin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/swings_on_beat.gd" id="swings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/hung/anchor.svg" id="anchor"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(590, 342)
+shader_parameter/strength = 0.95
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="FarWorm"]
+shader = ExtResource("shade")
+shader_parameter/glide = 1.1
+
+[sub_resource type="ShaderMaterial" id="DeepSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(666, 344)
+shader_parameter/strength = 0.9
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="DeepWorm"]
+shader = ExtResource("shade")
+
+[sub_resource type="ShaderMaterial" id="MidSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(686, 346)
+shader_parameter/strength = 0.8
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="MidWorm"]
+shader = ExtResource("shade")
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(798, 368)
+shader_parameter/strength = 0.6
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="AnchorSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(287, 478)
+shader_parameter/strength = 0.6
+
+[node name="Fork" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(6880, -1856, 2048, 1024)
+closed = true
+calm = 0.55
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(1752, -728)
+texture = ExtResource("fork_far")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("fork_far_thin")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit")
+
+[node name="Worm" type="Line2D" parent="Far/Skin"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("FarWorm")
+points = PackedVector2Array(358, 428, 364, 421, 372, 412, 382, 401, 393, 388, 404, 376, 416, 363, 427, 352, 438, 342, 448, 334, 458, 326, 468, 318, 478, 311, 488, 305, 498, 299, 508, 294, 518, 290, 528, 286, 538, 283, 548, 281, 559, 279, 569, 278, 579, 278, 588, 279, 598, 280, 607, 282, 616, 285, 624, 288, 632, 292, 641, 297, 649, 303, 658, 310, 668, 318, 679, 328, 691, 341, 704, 355, 717, 370, 730, 385, 741, 399, 751, 410, 758, 418)
+width = 58
+texture = ExtResource("plates")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("worm")
+
+[node name="Deep" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.38
+far_scale = 0.37
+
+[node name="Skin" type="Sprite2D" parent="Deep"]
+material = SubResource("DeepSkin")
+position = Vector2(2300, -850)
+texture = ExtResource("fork_deep")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("fork_deep_thin")
+
+[node name="Lit" type="Node" parent="Deep/Skin"]
+script = ExtResource("lit")
+
+[node name="Worm" type="Line2D" parent="Deep/Skin"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("DeepWorm")
+points = PackedVector2Array(801, 122, 759, 107, 714, 98, 668, 96, 622, 101, 579, 113, 538, 131, 503, 154, 474, 183, 452, 215, 438, 250, 432, 287, 435, 323, 447, 359, 467, 392, 494, 422, 528, 447, 567, 467, 610, 480, 655, 487, 701, 487, 746, 480, 789, 467, 828, 447, 862, 422, 889, 392, 909, 359)
+width = 62
+texture = ExtResource("plates")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("worm")
+
+[node name="Mid" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="Skin" type="Sprite2D" parent="Mid"]
+material = SubResource("MidSkin")
+position = Vector2(3216, -1032)
+texture = ExtResource("fork_mid")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("fork_mid_thin")
+
+[node name="Lit" type="Node" parent="Mid/Skin"]
+script = ExtResource("lit")
+
+[node name="Worm" type="Line2D" parent="Mid/Skin"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("MidWorm")
+points = PackedVector2Array(353, 157, 329, 207, 317, 260, 318, 313, 331, 366, 356, 415, 391, 461, 437, 501, 492, 534, 553, 560, 619, 576, 688, 584, 758, 582, 826, 570, 890, 550, 949, 521, 1000, 484, 1041, 442, 1073, 394, 1092, 343, 1100, 290, 1095, 237, 1078, 185, 1049, 137, 1010, 93, 961, 55, 904, 24)
+width = 104
+texture = ExtResource("plates")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("worm")
+
+[node name="Spores" type="CPUParticles2D" parent="Mid" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(3848, -654)
+amount = 30
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(632, 378)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 1.0
+color = Color(0.6, 0.38, 0.38, 1)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.72
+far_scale = 0.71
+
+[node name="Skin" type="Sprite2D" parent="Near"]
+material = SubResource("NearSkin")
+position = Vector2(4820, -1384)
+texture = ExtResource("fork_near")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("fork_near_thin")
+
+[node name="Lit" type="Node" parent="Near/Skin"]
+script = ExtResource("lit")
+
+[node name="Anchor" type="Node2D" parent="Near"]
+position = Vector2(5386, -1494)
+script = ExtResource("swings")
+jerk = 0.038
+reach = 0.014
+period = 4.0
+
+[node name="Sheet" type="Sprite2D" parent="Near/Anchor"]
+material = SubResource("AnchorSkin")
+texture = ExtResource("anchor")
+centered = false
+offset = Vector2(-55, 0)
+script = ExtResource("sheet")
+
+[node name="Lit" type="Node" parent="Near/Anchor/Sheet"]
+script = ExtResource("lit")
+
+[node name="Spores" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(5540, -958)
+amount = 16
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(720, 426)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 2.0
+color = Color(0.6, 0.38, 0.38, 1)

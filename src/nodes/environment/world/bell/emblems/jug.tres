@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Emblem" format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bell/emblem.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/emblem_jug.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+art = ExtResource("2")

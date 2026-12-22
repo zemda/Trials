@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_vista.tscn" id="hall"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far_thin.svg" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near_thin.svg" id="near_thin"]
+
+[sub_resource type="ShaderMaterial" id="Far"]
+shader = ExtResource("shader")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(640, 261)
+shader_parameter/strength = 0.95
+
+[sub_resource type="ShaderMaterial" id="Middle"]
+shader = ExtResource("shader")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(716, 363)
+shader_parameter/strength = 0.8
+
+[sub_resource type="ShaderMaterial" id="Near"]
+shader = ExtResource("shader")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(730, 263)
+shader_parameter/strength = 0.6
+
+[node name="Hall" instance=ExtResource("hall")]
+region = Rect2(-400, -900, 1584, 1100)
+closed = true
+
+[node name="Vault" parent="Far" index="0"]
+material = SubResource("Far")
+position = Vector2(182, -53)
+script = ExtResource("sheet")
+thin = ExtResource("far_thin")
+
+[node name="Vault" parent="Middle" index="0"]
+material = SubResource("Middle")
+position = Vector2(304.5, -88)
+script = ExtResource("sheet")
+thin = ExtResource("middle_thin")
+
+[node name="Spores" parent="Middle" index="1"]
+position = Vector2(304, -88)
+
+[node name="Vault" parent="Near" index="0"]
+material = SubResource("Near")
+position = Vector2(438.5, -126.8)
+script = ExtResource("sheet")
+thin = ExtResource("near_thin")
+
+[node name="Spores" parent="Near" index="1"]
+position = Vector2(438, -126.8)

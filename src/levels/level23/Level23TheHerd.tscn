@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_wiame"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_jlmpl"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_qhvea"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="4_qq33d"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_afltk"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_ptd2m"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="7_0i15v"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/01_the_dead_drover.tscn" id="8_ktake"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/02_the_hang.tscn" id="9_p82ca"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/03_behind_the_church.tscn" id="10_osmcu"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/04_among_the_legs.tscn" id="11_365ig"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/05_the_road_of_roofs.tscn" id="12_608ul"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/06_gallows_arms.tscn" id="13_lrnnt"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/07_after_the_calf.tscn" id="14_0mo3m"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/07b_after_the_calf_again.tscn" id="15_vx4qd"]
+[ext_resource type="PackedScene" path="res://levels/level23/herd/08_the_channel.tscn" id="16_c0meo"]
+
+[node name="Level23TheHerd" type="Node2D" unique_id=615409718 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_wiame")
+camera_limit_right = 12416.0
+camera_limit_top = 228.0
+camera_limit_bottom = 708.0
+level_name = "Level23TheHerd"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=139888272]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=181546428 instance=ExtResource("2_jlmpl")]
+
+[node name="Background" parent="." unique_id=966926257 instance=ExtResource("3_qhvea")]
+z_index = -5
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 13248.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_qq33d")
+
+[node name="DebugUi" parent="." unique_id=1187035770 instance=ExtResource("5_afltk")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1247160037]
+position = Vector2(48, 552)
+
+[node name="Map" type="Node" parent="." unique_id=1127989132]
+
+[node name="base" parent="Map" unique_id=749016435 groups=["Wrappable"] instance=ExtResource("6_ptd2m")]
+
+[node name="Handbell" parent="." unique_id=857429370 instance=ExtResource("7_0i15v")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=1583677307]
+
+[node name="B01TheDeadDrover" parent="Beats" unique_id=1768860706 instance=ExtResource("8_ktake")]
+position = Vector2(0, 400)
+
+[node name="B02TheHang" parent="Beats" unique_id=623637688 instance=ExtResource("9_p82ca")]
+position = Vector2(1024, 400)
+
+[node name="B03BehindTheChurch" parent="Beats" unique_id=292266492 instance=ExtResource("10_osmcu")]
+position = Vector2(1840, 400)
+
+[node name="B04AmongTheLegs" parent="Beats" unique_id=852363895 instance=ExtResource("11_365ig")]
+position = Vector2(2896, 400)
+
+[node name="B05TheRoadOfRoofs" parent="Beats" unique_id=1177723946 instance=ExtResource("12_608ul")]
+position = Vector2(4336, 400)
+
+[node name="B06GallowsArms" parent="Beats" unique_id=850634547 instance=ExtResource("13_lrnnt")]
+position = Vector2(5952, 400)
+
+[node name="B07AfterTheCalf" parent="Beats" unique_id=2065545648 instance=ExtResource("14_0mo3m")]
+position = Vector2(7328, 400)
+
+[node name="B07bAfterTheCalfAgain" parent="Beats" unique_id=1631190538 instance=ExtResource("15_vx4qd")]
+position = Vector2(9376, 400)
+
+[node name="B08TheChannel" parent="Beats" unique_id=718765909 instance=ExtResource("16_c0meo")]
+position = Vector2(12224, 400)

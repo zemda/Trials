@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_ucdre"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_2o21j"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_t58ur"]
+[ext_resource type="Resource" path="res://levels/background/themes/encore.tres" id="4_lkkp1"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_dt8uu"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_1hijr"]
+[ext_resource type="PackedScene" path="res://levels/level26/stone/01_fist.tscn" id="7_ertls"]
+[ext_resource type="PackedScene" path="res://levels/level26/stone/02_hound.tscn" id="8_i0yp1"]
+[ext_resource type="PackedScene" path="res://levels/level26/stone/03_palm.tscn" id="9_r5v8p"]
+[ext_resource type="PackedScene" path="res://levels/level26/stone/04_back_to_back.tscn" id="10_phf65"]
+[ext_resource type="PackedScene" path="res://levels/level26/stone/05_tower_of_three.tscn" id="11_5v540"]
+[ext_resource type="PackedScene" path="res://levels/level26/stone/06_no_curtain.tscn" id="12_funv2"]
+
+[node name="Level26Stone" type="Node2D" unique_id=1564061272 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_ucdre")
+camera_limit_left = -160.0
+camera_limit_right = 6912.0
+camera_limit_top = -320.0
+camera_limit_bottom = 160.0
+level_name = "Level26Stone"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 224.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1490124291]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1287519272 instance=ExtResource("2_2o21j")]
+
+[node name="Background" parent="." unique_id=1989043817 instance=ExtResource("3_t58ur")]
+z_index = -5
+offset_left = -960.0
+offset_top = -920.0
+offset_right = 7712.0
+offset_bottom = 760.0
+map_theme = ExtResource("4_lkkp1")
+
+[node name="DebugUi" parent="." unique_id=1737558101 instance=ExtResource("5_dt8uu")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=2017654904]
+position = Vector2(-112, -8)
+
+[node name="Map" type="Node" parent="." unique_id=1992600301]
+
+[node name="base" parent="Map" unique_id=384649277 groups=["Wrappable"] instance=ExtResource("6_1hijr")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=1692414941]
+
+[node name="B01Fist" parent="Beats" unique_id=1865387554 instance=ExtResource("7_ertls")]
+position = Vector2(-144, 0)
+
+[node name="B02Hound" parent="Beats" unique_id=1885656446 instance=ExtResource("8_i0yp1")]
+position = Vector2(992, 0)
+
+[node name="B03Palm" parent="Beats" unique_id=577924227 instance=ExtResource("9_r5v8p")]
+position = Vector2(2144, 0)
+
+[node name="B04BackToBack" parent="Beats" unique_id=531256484 instance=ExtResource("10_phf65")]
+position = Vector2(3296, 0)
+
+[node name="B05TowerOfThree" parent="Beats" unique_id=1208749544 instance=ExtResource("11_5v540")]
+position = Vector2(4448, 0)
+
+[node name="B06NoCurtain" parent="Beats" unique_id=911920518 instance=ExtResource("12_funv2")]
+position = Vector2(5600, 0)

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="Script" path="res://nodes/environment/world/beast/turned_puppet.gd" id="turned"]
+[ext_resource type="Script" path="res://nodes/environment/world/beast/turned_figure.gd" id="figure"]
+
+[node name="TurnedPuppet" instance=ExtResource("puppet")]
+script = ExtResource("turned")
+
+[node name="Figure" parent="." index="1"]
+script = ExtResource("figure")

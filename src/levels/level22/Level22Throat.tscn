@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_yv866"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_63062"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_j2d0c"]
+[ext_resource type="Resource" path="res://levels/background/themes/gullet_throat.tres" id="4_67w5e"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_3phb1"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_iyt7g"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="7_xwvyh"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/heartbeat.tscn" id="9_uu5pj"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/01_jaw.tscn" id="10_c2j0v"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/02_fist.tscn" id="11_qamcw"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/03_cushions.tscn" id="12_y2fmd"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/04_needle.tscn" id="13_yxcpb"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/05_right_up_right.tscn" id="14_fo0v7"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/06_lips.tscn" id="15_bjakh"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/07_fold.tscn" id="16_k6bxl"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/08_ring_under_ring.tscn" id="17_g1ean"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/09_three_doors.tscn" id="18_gf7al"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/10_tongues.tscn" id="19_hv4ux"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/11_fork.tscn" id="20_go8f0"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/12_lamp_opens_the_floor.tscn" id="21_2rows"]
+[ext_resource type="PackedScene" path="res://levels/level22/throat/13_last_ring.tscn" id="22_ysqrj"]
+
+[node name="Level22Throat" type="Node2D" unique_id=1216726466 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_yv866")
+camera_limit_left = -224.0
+camera_limit_right = 10016.0
+camera_limit_top = -1856.0
+camera_limit_bottom = 176.0
+level_name = "Level 22 Throat"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 336.0
+abilities = 3
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=592774266]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1652829390 instance=ExtResource("2_63062")]
+
+[node name="Background" parent="." unique_id=1397704800 instance=ExtResource("3_j2d0c")]
+z_index = -5
+offset_left = -1024.0
+offset_top = -2456.0
+offset_right = 10816.0
+offset_bottom = 776.0
+map_theme = ExtResource("4_67w5e")
+
+[node name="DebugUi" parent="." unique_id=1200330030 instance=ExtResource("5_3phb1")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=177146322]
+position = Vector2(-136, -56)
+
+[node name="Map" type="Node" parent="." unique_id=70142762]
+
+[node name="base" parent="Map" unique_id=983143519 groups=["Wrappable"] instance=ExtResource("6_iyt7g")]
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1292478567]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=674304163 instance=ExtResource("7_xwvyh")]
+position = Vector2(7016, -1620)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=1078219206 instance=ExtResource("7_xwvyh")]
+position = Vector2(6248, -1396)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=983068669 instance=ExtResource("7_xwvyh")]
+position = Vector2(3624, -1300)
+
+[node name="Checkpoint4" parent="Checkpoints" unique_id=1942589109 instance=ExtResource("7_xwvyh")]
+position = Vector2(2120, -964)
+
+[node name="Checkpoint5" parent="Checkpoints" unique_id=1322067371 instance=ExtResource("7_xwvyh")]
+position = Vector2(7432, -852)
+
+[node name="Checkpoint6" parent="Checkpoints" unique_id=1189454935 instance=ExtResource("7_xwvyh")]
+position = Vector2(5176, -404)
+
+[node name="Checkpoint7" parent="Checkpoints" unique_id=738173214 instance=ExtResource("7_xwvyh")]
+position = Vector2(552, -292)
+
+[node name="Checkpoint8" parent="Checkpoints" unique_id=1834933636 instance=ExtResource("7_xwvyh")]
+position = Vector2(-104, -68)
+
+[node name="Heartbeat" parent="." unique_id=2035150575 instance=ExtResource("9_uu5pj")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=1415077472]
+
+[node name="B01Jaw" parent="Beats" unique_id=1292727233 instance=ExtResource("10_c2j0v")]
+
+[node name="B02Fist" parent="Beats" unique_id=1148848796 instance=ExtResource("11_qamcw")]
+position = Vector2(640, -272)
+
+[node name="B03Cushions" parent="Beats" unique_id=394367051 instance=ExtResource("12_y2fmd")]
+position = Vector2(848, 112)
+
+[node name="B04Needle" parent="Beats" unique_id=195264167 instance=ExtResource("13_yxcpb")]
+position = Vector2(1616, -800)
+
+[node name="B05RightUpRight" parent="Beats" unique_id=1577685999 instance=ExtResource("14_fo0v7")]
+position = Vector2(2208, -944)
+
+[node name="B06Lips" parent="Beats" unique_id=1307808687 instance=ExtResource("15_bjakh")]
+position = Vector2(3200, -1280)
+
+[node name="B07Fold" parent="Beats" unique_id=1138500627 instance=ExtResource("16_k6bxl")]
+position = Vector2(4544, -1280)
+
+[node name="B08RingUnderRing" parent="Beats" unique_id=1285753075 instance=ExtResource("17_g1ean")]
+position = Vector2(4768, -1280)
+
+[node name="B09ThreeDoors" parent="Beats" unique_id=634732748 instance=ExtResource("18_gf7al")]
+position = Vector2(5152, -384)
+
+[node name="B10Tongues" parent="Beats" unique_id=1870326848 instance=ExtResource("19_hv4ux")]
+position = Vector2(5888, -1088)
+
+[node name="B11Fork" parent="Beats" unique_id=2086369908 instance=ExtResource("20_go8f0")]
+position = Vector2(6976, -1600)
+
+[node name="B12LampOpensTheFloor" parent="Beats" unique_id=1035535760 instance=ExtResource("21_2rows")]
+position = Vector2(7392, -832)
+
+[node name="B13LastRing" parent="Beats" unique_id=1519020522 instance=ExtResource("22_ysqrj")]
+position = Vector2(9472, -832)

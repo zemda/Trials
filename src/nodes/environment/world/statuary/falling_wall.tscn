@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/falling_wall.gd" id="falling_wall"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(32, 224)
+
+[node name="FallingWall" type="StaticBody2D"]
+script = ExtResource("falling_wall")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(-16, -112)
+shape = SubResource("Box")
+
+[node name="Stone" type="Node2D" parent="."]
+
+[node name="Block" type="Polygon2D" parent="Stone"]
+color = Color(0.3, 0.3, 0.34, 1)
+polygon = PackedVector2Array(-32, -224, 0, -224, 0, 0, -32, 0)
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track")
+part = NodePath("../Stone")

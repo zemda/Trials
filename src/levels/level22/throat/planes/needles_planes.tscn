@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/far.svg" id="needles_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/far_thin.svg" id="needles_far_thin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm_shadow.gd" id="worm"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/worm_shadow.gdshader" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/worm_shadow.svg" id="plates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/near.svg" id="needles_near"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/swings_on_beat.gd" id="swings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/hung/cargo.svg" id="cargo"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(268.8, 509.4)
+shader_parameter/strength = 0.95
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="FarWorm"]
+shader = ExtResource("shade")
+shader_parameter/glide = 0.9
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(324.8, 557.4)
+shader_parameter/strength = 0.8
+shader_parameter/sleep = 0.06
+
+[sub_resource type="ShaderMaterial" id="CargoSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = ExtResource("heat")
+shader_parameter/deep = Vector2(-590.2, 370.4)
+shader_parameter/strength = 0.8
+
+[node name="Needles" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(1536, -1744, 1504, 1072)
+closed = true
+calm = 0.5
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.46
+far_scale = 0.45
+
+[node name="Skin" type="Sprite2D" parent="Far"]
+material = SubResource("FarSkin")
+position = Vector2(480, -860)
+texture = ExtResource("needles_far")
+centered = false
+script = ExtResource("sheet")
+thin = ExtResource("needles_far_thin")
+
+[node name="Lit" type="Node" parent="Far/Skin"]
+script = ExtResource("lit")
+
+[node name="Worm" type="Line2D" parent="Far/Skin"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("FarWorm")
+points = PackedVector2Array(-91, 649, -73, 634, -49, 614, -20, 588, 12, 561, 46, 534, 81, 508, 116, 486, 149, 469, 181, 459, 214, 454, 248, 452, 282, 451, 316, 451, 351, 450, 385, 447, 419, 439, 453, 428, 488, 414, 523, 399, 558, 382, 592, 364, 626, 346, 658, 327, 689, 309, 717, 291, 743, 271, 768, 250, 791, 229, 815, 209, 841, 190, 868, 174, 899, 159, 935, 148, 977, 139, 1021, 131, 1067, 125, 1111, 120, 1151, 116, 1184, 113, 1209, 109)
+width = 124
+texture = ExtResource("plates")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("worm")
+
+[node name="Spores" type="CPUParticles2D" parent="Far" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(1055, -520)
+amount = 34
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(575, 340)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 1.0
+color = Color(0.6, 0.38, 0.38, 1)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.66
+far_scale = 0.65
+
+[node name="Skin" type="Sprite2D" parent="Near"]
+material = SubResource("NearSkin")
+position = Vector2(880, -1130)
+texture = ExtResource("needles_near")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Lit" type="Node" parent="Near/Skin"]
+script = ExtResource("lit")
+
+[node name="Cargo" type="Node2D" parent="Near"]
+position = Vector2(1858, -943)
+script = ExtResource("swings")
+jerk = 0.06
+reach = 0.024
+period = 4.0
+
+[node name="Sheet" type="Sprite2D" parent="Near/Cargo"]
+material = SubResource("CargoSkin")
+texture = ExtResource("cargo")
+centered = false
+offset = Vector2(-63, 0)
+script = ExtResource("sheet")
+
+[node name="Lit" type="Node" parent="Near/Cargo/Sheet"]
+script = ExtResource("lit")
+
+[node name="Spores" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
+material = SubResource("Plain")
+position = Vector2(1525, -740)
+amount = 16
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_rect_extents = Vector2(645, 390)
+direction = Vector2(-1, 0)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+scale_amount_max = 2.0
+color = Color(0.6, 0.38, 0.38, 1)

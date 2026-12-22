@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="e0"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="e1"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="e2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/flies/flies.tscn" id="e3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hand/bone_hand.tscn" id="e4"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/string_watch.gd" id="e5"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/body_mark.tscn" id="e6"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/flies/old_self/old_self.tscn" id="e7"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="e8"]
+
+[node name="HandsRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("e0")
+camera_limit_left = 0
+camera_limit_right = 640
+camera_limit_top = -608
+camera_limit_bottom = 128
+level_name = "HandsRoom"
+player_start_point = NodePath("Start")
+respawn_height = 320
+abilities = 7
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(64, -8)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("e1")]
+
+[node name="Dark" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -960.0
+offset_top = -1568.0
+offset_right = 1600.0
+offset_bottom = 1088.0
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="BoxFloor" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("e2")
+size = Vector2(40, 10)
+
+[node name="BoxL" type="StaticBody2D" parent="."]
+position = Vector2(-160, -704)
+script = ExtResource("e2")
+size = Vector2(10, 54)
+
+[node name="BoxR" type="StaticBody2D" parent="."]
+position = Vector2(640, -704)
+script = ExtResource("e2")
+size = Vector2(10, 54)
+
+[node name="BoxChimneyL" type="StaticBody2D" parent="."]
+position = Vector2(304, -432)
+script = ExtResource("e2")
+size = Vector2(1, 22)
+
+[node name="BoxChimneyR" type="StaticBody2D" parent="."]
+position = Vector2(384, -432)
+script = ExtResource("e2")
+size = Vector2(1, 22)
+
+[node name="BoxCanvasL" type="StaticBody2D" parent="."]
+position = Vector2(0, -448)
+script = ExtResource("e2")
+size = Vector2(20, 1)
+
+[node name="BoxCanvasR" type="StaticBody2D" parent="."]
+position = Vector2(384, -448)
+script = ExtResource("e2")
+size = Vector2(16, 1)
+
+[node name="BoxOut" type="StaticBody2D" parent="."]
+position = Vector2(416, -480)
+script = ExtResource("e2")
+size = Vector2(14, 2)
+
+[node name="Flies" parent="." instance=ExtResource("e3")]
+position = Vector2(320, -160)
+
+[node name="Hand2" parent="Flies" instance=ExtResource("e4")]
+position = Vector2(0, 0)
+
+[node name="StringWatch" parent="Flies" index="3" node_paths=PackedStringArray("hands")]
+hands = [NodePath("../Hand"), NodePath("../Hand2")]
+remembers = true
+feels_between = Vector2(-2000, 2000)
+
+[node name="WatchA" type="Node" parent="Flies" node_paths=PackedStringArray("hands")]
+script = ExtResource("e5")
+hands = [NodePath("../Hand")]
+
+[node name="WatchB" type="Node" parent="Flies" node_paths=PackedStringArray("hands")]
+script = ExtResource("e5")
+hands = [NodePath("../Hand2")]
+
+[node name="MarkA" parent="." instance=ExtResource("e6")]
+position = Vector2(128, 0)
+
+[node name="MarkB" parent="." instance=ExtResource("e6")]
+position = Vector2(576, 0)
+
+[node name="OldSelf" parent="Flies" node_paths=PackedStringArray("watch", "hands", "mark", "together_with")]
+watch = NodePath("../WatchA")
+hands = [NodePath("../Hand"), NodePath("../Hand2")]
+mark = NodePath("../../MarkA")
+together_with = [NodePath("../OldSelf2")]
+helps_between = Vector2(-2000, 2000)
+
+[node name="OldSelf2" parent="Flies" node_paths=PackedStringArray("watch", "hands", "mark", "together_with") instance=ExtResource("e7")]
+position = Vector2(0, 0)
+watch = NodePath("../WatchB")
+hands = [NodePath("../Hand"), NodePath("../Hand2")]
+mark = NodePath("../../MarkB")
+together_with = [NodePath("../OldSelf")]
+helps_between = Vector2(-2000, 2000)
+
+[node name="Exit" parent="." instance=ExtResource("e8")]
+position = Vector2(592, -488)
+
+[editable path="Flies"]
+
+

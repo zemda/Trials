@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_eex57"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_f176w"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_k1u5h"]
+[ext_resource type="Resource" path="res://levels/background/themes/encore.tres" id="4_sjhoq"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_jhexr"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_ym2lu"]
+[ext_resource type="PackedScene" path="res://levels/level26/weave/01_first_thread.tscn" id="7_mjuke"]
+[ext_resource type="PackedScene" path="res://levels/level26/weave/02_warm_air.tscn" id="8_5ep52"]
+[ext_resource type="PackedScene" path="res://levels/level26/weave/03_shears.tscn" id="9_5fyii"]
+[ext_resource type="PackedScene" path="res://levels/level26/weave/04_forgotten_hook.tscn" id="10_v6nmy"]
+[ext_resource type="PackedScene" path="res://levels/level26/weave/05_falling_up.tscn" id="11_s452j"]
+
+[node name="Level26Weave" type="Node2D" unique_id=745045247 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_eex57")
+camera_limit_left = -160.0
+camera_limit_right = 5760.0
+camera_limit_top = -416.0
+camera_limit_bottom = 160.0
+level_name = "Level26Weave"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 224.0
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=395308275]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=339382273 instance=ExtResource("2_f176w")]
+
+[node name="Background" parent="." unique_id=2006402271 instance=ExtResource("3_k1u5h")]
+z_index = -5
+offset_left = -960.0
+offset_top = -1016.0
+offset_right = 6560.0
+offset_bottom = 760.0
+map_theme = ExtResource("4_sjhoq")
+
+[node name="DebugUi" parent="." unique_id=724541188 instance=ExtResource("5_jhexr")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1382704924]
+position = Vector2(-112, -136)
+
+[node name="Map" type="Node" parent="." unique_id=1370020330]
+
+[node name="base" parent="Map" unique_id=481446580 groups=["Wrappable"] instance=ExtResource("6_ym2lu")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=116070841]
+
+[node name="B01FirstThread" parent="Beats" unique_id=483292422 instance=ExtResource("7_mjuke")]
+position = Vector2(-144, -128)
+
+[node name="B02WarmAir" parent="Beats" unique_id=712578473 instance=ExtResource("8_5ep52")]
+position = Vector2(992, -32)
+
+[node name="B03Shears" parent="Beats" unique_id=2054141288 instance=ExtResource("9_5fyii")]
+position = Vector2(2144, -128)
+
+[node name="B04ForgottenHook" parent="Beats" unique_id=1335535470 instance=ExtResource("10_v6nmy")]
+position = Vector2(3296, -64)
+
+[node name="B05FallingUp" parent="Beats" unique_id=1652201528 instance=ExtResource("11_s452j")]
+position = Vector2(4448, -16)

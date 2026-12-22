@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_jk4y4"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_ocuks"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_6ncgf"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_p7uy5"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_l2tg5"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_pj822"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="7_go5w3"]
+[ext_resource type="PackedScene" path="res://levels/level24/weaver/01_way_out.tscn" id="8_txq5o"]
+[ext_resource type="PackedScene" path="res://levels/level24/weaver/02_stabs.tscn" id="9_67idm"]
+[ext_resource type="PackedScene" path="res://levels/level24/weaver/03_floor.tscn" id="10_qjuq8"]
+[ext_resource type="PackedScene" path="res://levels/level24/weaver/04_shuttle.tscn" id="11_wp55i"]
+[ext_resource type="PackedScene" path="res://levels/level24/weaver/05_last_thread.tscn" id="12_hfhr5"]
+[ext_resource type="PackedScene" path="res://levels/level24/weaver/06_woven_in.tscn" id="13_1kvkx"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/thread_reel.tscn" id="14_reel"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_fight.tscn" id="15_fight"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle.tscn" id="16_shuttle"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_shuttle_cue.gd" id="16_shuttle_cue"]
+
+[node name="Level24Weaver" type="Node2D" unique_id=552460287 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_jk4y4")
+camera_limit_right = 832.0
+camera_limit_top = 384.0
+camera_limit_bottom = 864.0
+level_name = "Level24Weaver"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 960.0
+abilities = 133
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1746654]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1796469235 instance=ExtResource("2_ocuks")]
+
+[node name="Background" parent="." unique_id=1836072463 instance=ExtResource("3_6ncgf")]
+z_index = -5
+offset_left = -800.0
+offset_top = -1600.0
+offset_right = 1632.0
+offset_bottom = 1464.0
+map_theme = ExtResource("4_p7uy5")
+
+[node name="DebugUi" parent="." unique_id=1386815498 instance=ExtResource("5_l2tg5")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1097976459]
+position = Vector2(656, 504)
+
+[node name="Map" type="Node" parent="." unique_id=1340911977]
+
+[node name="base" parent="Map" unique_id=1641181278 groups=["Wrappable"] instance=ExtResource("6_pj822")]
+
+[node name="ThreadSpool" parent="." unique_id=1684964345 instance=ExtResource("7_go5w3")]
+position = Vector2(416, 624)
+size = Vector2i(52, 30)
+
+[node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("14_reel")]
+spool = NodePath("../ThreadSpool")
+
+[node name="Beats" type="Node2D" parent="." unique_id=1959587712]
+
+[node name="B01WayOut" parent="Beats" unique_id=1922404008 instance=ExtResource("8_txq5o")]
+position = Vector2(64, 512)
+
+[node name="B02Stabs" parent="Beats" unique_id=2078312550 instance=ExtResource("9_67idm")]
+position = Vector2(64, 512)
+
+[node name="B03Floor" parent="Beats" unique_id=1632943305 instance=ExtResource("10_qjuq8")]
+position = Vector2(64, 624)
+
+[node name="B04Shuttle" parent="Beats" unique_id=1087124274 instance=ExtResource("11_wp55i")]
+position = Vector2(64, 624)
+
+[node name="B05LastThread" parent="Beats" unique_id=1384741752 instance=ExtResource("12_hfhr5")]
+position = Vector2(64, 736)
+
+[node name="B06WovenIn" parent="Beats" unique_id=157127179 instance=ExtResource("13_1kvkx")]
+position = Vector2(64, 800)
+
+[node name="WeaverFight" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("15_fight")]
+position = Vector2(416, 800)
+climbs = 60.0
+spool = NodePath("../ThreadSpool")
+
+[node name="Shuttle" parent="." instance=ExtResource("16_shuttle")]
+position = Vector2(64, 624)
+reach = 44.0
+
+[node name="Cue" type="Node" parent="Shuttle" node_paths=PackedStringArray("fight", "shuttle")]
+script = ExtResource("16_shuttle_cue")
+fight = NodePath("../../WeaverFight")
+shuttle = NodePath("..")
+

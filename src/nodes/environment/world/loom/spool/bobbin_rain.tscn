@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/spool/bobbin_rain.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/spool/bobbin.tscn" id="2_b"]
+
+[node name="BobbinRain" type="Node2D"]
+script = ExtResource("1_r")
+bobbin = ExtResource("2_b")
+
+[node name="Opening" type="Line2D" parent="."]
+points = PackedVector2Array(0, -10, 128, -10)
+width = 3.0
+default_color = Color(0.95, 0.95, 1, 1)
+
+[node name="Wake" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Wake"]

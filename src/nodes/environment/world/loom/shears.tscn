@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shears.gd" id="1_shears"]
+[ext_resource type="Script" path="res://nodes/environment/traps/trap_fsm.gd" id="2_fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shears_states/shears_idle.gd" id="3_idle"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shears_states/shears_closing.gd" id="4_closing"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shears_states/shears_shut.gd" id="5_shut"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="6_hazard"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="7_track"]
+
+[node name="Shears" type="Node2D"]
+script = ExtResource("1_shears")
+
+[node name="Lower" type="Node2D" parent="."]
+
+[node name="Steel" type="Polygon2D" parent="Lower"]
+
+[node name="Upper" type="Node2D" parent="."]
+
+[node name="Steel" type="Polygon2D" parent="Upper"]
+
+[node name="HazardArea" parent="Upper" instance=ExtResource("6_hazard")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Upper/HazardArea"]
+
+[node name="Trigger" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger"]
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("2_fsm")
+
+[node name="Idle" type="Node" parent="FSM"]
+script = ExtResource("3_idle")
+
+[node name="Closing" type="Node" parent="FSM"]
+script = ExtResource("4_closing")
+
+[node name="Shut" type="Node" parent="FSM"]
+script = ExtResource("5_shut")
+
+[node name="UpperTrack" type="Node" parent="."]
+script = ExtResource("7_track")
+part = NodePath("../Upper")

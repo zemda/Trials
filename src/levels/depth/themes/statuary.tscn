@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
+[ext_resource type="Resource" path="res://levels/depth/themes/statuary_light.tres" id="2_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_vista.tscn" id="3_vista"]
+[ext_resource type="Script" path="res://nodes/player/gaze/gaze_light.gd" id="4_gaze"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="5_support"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/statuary_pier.tscn" id="6_pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.svg" id="7_face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_statuary.svg" id="8_palette"]
+
+[sub_resource type="Resource" id="Piers"]
+script = ExtResource("5_support")
+scene = ExtResource("6_pier")
+max_drop = 34
+spacing = 8
+
+[node name="Depth" instance=ExtResource("1_theme")]
+light = ExtResource("2_light")
+
+[node name="Vista" parent="." instance=ExtResource("3_vista")]
+
+[node name="GazeLight" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("4_gaze")
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("8_palette")
+face_detail = ExtResource("7_face")
+
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
+depth_scale = 0.88
+rules = Array[Resource]([SubResource("Piers")])

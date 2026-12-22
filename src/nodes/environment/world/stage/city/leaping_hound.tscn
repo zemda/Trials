@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/leaping_hound.gd" id="hound"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/hound_states/state_runs.gd" id="runs"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/hound_states/state_leaps.gd" id="leaps"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(50, 6)
+
+[node name="LeapingHound" type="Node2D" node_paths=PackedStringArray("back", "stones", "body", "grind", "dust")]
+script = ExtResource("hound")
+back = NodePath("Back")
+stones = [NodePath("Back/Art/Dog")]
+body = NodePath("Back/Art")
+grind = NodePath("Back/Grind")
+dust = NodePath("Back/Dust")
+
+[node name="Back" type="AnimatableBody2D" parent="."]
+sync_to_physics = false
+
+[node name="Floor" type="CollisionShape2D" parent="Back"]
+position = Vector2(-1, -26)
+shape = SubResource("Floor")
+one_way_collision = true
+
+[node name="Art" type="Node2D" parent="Back"]
+
+[node name="Dog" type="Polygon2D" parent="Back/Art"]
+color = Color(0.72, 0.7, 0.62, 1)
+polygon = PackedVector2Array(-26, -20, -14, -29, 8, -29, 14, -38, 24, -38, 34, -30, 34, -24, 22, -22, 16, -12, 24, 0, 18, 0, 8, -12, -10, -12, -20, 0, -26, 0, -18, -14)
+
+[node name="Grind" parent="Back" instance=ExtResource("grind")]
+loudest_at = 270
+loudness = 0.5
+
+[node name="Dust" type="CPUParticles2D" parent="Back"]
+z_index = -1
+position = Vector2(-8, -1)
+emitting = false
+amount = 12
+lifetime = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(16, 2)
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 10.0
+initial_velocity_max = 46.0
+scale_amount_min = 0.4
+scale_amount_max = 1.1
+
+[node name="ReplayTrack" type="Node" parent="Back"]
+script = ExtResource("track")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+steps_itself = false
+
+[node name="state_runs" type="Node" parent="FSM"]
+script = ExtResource("runs")
+
+[node name="state_leaps" type="Node" parent="FSM"]
+script = ExtResource("leaps")

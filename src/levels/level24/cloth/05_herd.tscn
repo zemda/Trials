@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_lm6hn"]
+
+[node name="B05Herd" type="Node2D" unique_id=53533175]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1760864011]
+offset_top = -448.0
+offset_right = 736.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=942791501]
+position = Vector2(672, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1315592566]
+z_index = -4
+offset_left = 632.0
+offset_top = -120.0
+offset_right = 632.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("1_lm6hn")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.5"
+
+[node name="2-5 5 strip 1 eave 16" type="Marker2D" parent="." unique_id=1605537880]
+editor_description = "eave x 16 to 25, strip runs left"
+position = Vector2(424, -112)
+
+[node name="2-5 5 strip 3 rib 23" type="Marker2D" parent="." unique_id=1258056802]
+editor_description = "rib x 23 to 27, strip runs left"
+position = Vector2(496, -272)
+
+[node name="2-5 5 walking house" type="Marker2D" parent="." unique_id=114799021]
+editor_description = "strip 2, 6 t wide, roof 3.5 t, 6 t/s, one every 3 s from the left"
+position = Vector2(128, -168)
+
+[node name="2-5 5 frayed ring" type="Marker2D" parent="." unique_id=1093810934]
+editor_description = "takes the hook, breaks half the time"
+position = Vector2(528, -160)
+
+[node name="2-5 5 old scrap" type="Marker2D" parent="." unique_id=1120938487]
+editor_description = "x 14 to 24"
+position = Vector2(400, -224)
+
+[node name="2-5 5 old scrap deck" type="Marker2D" parent="." unique_id=523199915]
+editor_description = "x 1 to 8"
+position = Vector2(168, -280)

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_i17gp"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/loom_cloth.tscn" id="2_dk0qf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="3_ec881"]
+
+[node name="B02FirstPicture" type="Node2D" unique_id=1766065323]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=74044028]
+offset_top = -448.0
+offset_right = 736.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2045825638]
+position = Vector2(160, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1003453456]
+z_index = -4
+offset_left = 120.0
+offset_top = -120.0
+offset_right = 120.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("1_i17gp")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.2"
+
+[node name="LoomCloth" parent="." unique_id=1980429534 instance=ExtResource("2_dk0qf")]
+position = Vector2(416, -184)
+ways = PackedInt32Array(1, -1, 1)
+
+[node name="CameraFrame" parent="." unique_id=1230287538 instance=ExtResource("3_ec881")]
+position = Vector2(416, -224)
+middle = Vector2(0, 8)
+
+[node name="2-2 2 winding" type="Marker2D" parent="." unique_id=943743802]
+editor_description = "the finished picture sinks 21 t onto the roller, its top edge is the flag"
+position = Vector2(416, 0)

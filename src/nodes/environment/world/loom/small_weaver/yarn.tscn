@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_line.tscn" id="1_line"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/loom_yarn.gd" id="2_yarn"]
+
+[node name="Yarn" instance=ExtResource("1_line")]
+top_level = true
+modulate = Color(0.66, 0.58, 0.86, 1)
+script = ExtResource("2_yarn")

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="gamble"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/fortune.gd" id="fortune"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/fortune.svg" id="figure"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp.svg" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp_lit.svg" id="lit"]
+
+[node name="Fortune" instance=ExtResource("gamble")]
+script = ExtResource("fortune")
+mouth = Vector2(3, 1)
+
+[node name="Figure" type="Sprite2D" parent="." index="0"]
+z_index = -1
+position = Vector2(-13, -216)
+texture = ExtResource("figure")
+centered = false
+
+[node name="EarAhead" type="Sprite2D" parent="." index="1"]
+position = Vector2(81, -187)
+texture = ExtResource("lamp")
+
+[node name="Lit" type="Sprite2D" parent="EarAhead" index="0"]
+visible = false
+texture = ExtResource("lit")
+
+[node name="EarBehind" type="Sprite2D" parent="." index="2"]
+position = Vector2(27, -187)
+texture = ExtResource("lamp")
+
+[node name="Lit" type="Sprite2D" parent="EarBehind" index="0"]
+visible = false
+texture = ExtResource("lit")

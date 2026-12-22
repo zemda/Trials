@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/bridge_rail.gd" id="rail"]
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/rail.svg" id="paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/rail_n.svg" id="faces"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/rail_torn.svg" id="torn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/rail_torn_n.svg" id="torn_faces"]
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -14.0
+shader_parameter/night = Color(0.2, 0.2, 0.26, 1)
+shader_parameter/gain = 1.7
+
+[sub_resource type="ShaderMaterial" id="Loose"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = 20.0
+shader_parameter/night = Color(0.42, 0.4, 0.44, 1)
+shader_parameter/gain = 2.6
+shader_parameter/lamp_reach = 420.0
+
+[sub_resource type="CanvasTexture" id="Whole"]
+diffuse_texture = ExtResource("paint")
+normal_texture = ExtResource("faces")
+
+[sub_resource type="CanvasTexture" id="Torn"]
+diffuse_texture = ExtResource("torn")
+normal_texture = ExtResource("torn_faces")
+
+[node name="BridgeRail" type="Node2D"]
+z_index = -2
+script = ExtResource("rail")
+
+[node name="Piece" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Lit")
+position = Vector2(-8, -34)
+texture = SubResource("Whole")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 0, 32, 34)
+
+[node name="Torn" type="Sprite2D" parent="." groups=["lamplit"]]
+z_index = 7
+texture_filter = 1
+material = SubResource("Loose")
+texture = SubResource("Torn")

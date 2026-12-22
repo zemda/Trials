@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="level"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="tiles"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="box"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/dark_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/stand_mark.tscn" id="stand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/pole/stage_pole.tscn" id="pole"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/footing/skull_plank.tscn" id="plank"]
+[ext_resource type="Texture2D" path="res://tests/fixtures/world26/card_one.svg" id="one"]
+[ext_resource type="Texture2D" path="res://tests/fixtures/world26/card_two.svg" id="two"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="exit"]
+
+[sub_resource type="RectangleShape2D" id="rung7"]
+size = Vector2(32, 6)
+
+[node name="PlankRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("level")
+camera_limit_left = -64
+camera_limit_right = 1056
+camera_limit_top = -320
+camera_limit_bottom = 160
+level_name = "PlankRoom"
+player_start_point = NodePath("Start")
+respawn_height = 640
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(80, -88)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("tiles")]
+
+[node name="Dark" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -640.0
+offset_top = -960.0
+offset_right = 1760.0
+offset_bottom = 640.0
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="Box1" type="StaticBody2D" parent="."]
+position = Vector2(-224, -320)
+script = ExtResource("box")
+size = Vector2(10, 32)
+
+[node name="Box2" type="StaticBody2D" parent="."]
+position = Vector2(-64, -80)
+script = ExtResource("box")
+size = Vector2(20, 17)
+
+[node name="Box3" type="StaticBody2D" parent="."]
+position = Vector2(256, 48)
+script = ExtResource("box")
+size = Vector2(50, 4)
+
+[node name="Box4" type="StaticBody2D" parent="."]
+position = Vector2(512, -80)
+script = ExtResource("box")
+size = Vector2(34, 1)
+
+[node name="Box5" type="StaticBody2D" parent="."]
+position = Vector2(640, -168)
+script = ExtResource("box")
+size = Vector2(22, 1)
+
+[node name="Box6" type="StaticBody2D" parent="."]
+position = Vector2(1056, -320)
+script = ExtResource("box")
+size = Vector2(10, 32)
+
+[node name="Rung7" type="StaticBody2D" parent="."]
+position = Vector2(256, -16)
+
+[node name="Shape" type="CollisionShape2D" parent="Rung7"]
+position = Vector2(16, 3)
+shape = SubResource("rung7")
+one_way_collision = true
+
+[node name="Grey" type="ColorRect" parent="Rung7"]
+offset_right = 32
+offset_bottom = 6.0
+color = Color(0.45, 0.45, 0.5, 1)
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+goal = Rect2(640, -180, 352, 24)
+
+[node name="A" parent="Stage" instance=ExtResource("stand")]
+position = Vector2(608, -80)
+
+[node name="PuppetA" parent="Stage" instance=ExtResource("puppet")]
+stays = 1.5
+
+[node name="Pole" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("pole")]
+position = Vector2(208, -80)
+stage = NodePath("../Stage")
+
+[node name="Plank" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("plank")]
+position = Vector2(256, -80)
+stage = NodePath("../Stage")
+length = 16
+
+[node name="Prompter" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("prompter")]
+position = Vector2(416, 16)
+stage = NodePath("../Stage")
+cards = Array[Texture2D]([ExtResource("one"), ExtResource("two")])
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(928, -184)

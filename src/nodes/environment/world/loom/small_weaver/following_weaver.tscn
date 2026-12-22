@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/small_weaver.tscn" id="1_base"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/following_weaver.gd" id="2_w"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_lurk.gd" id="3_lurk"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_follow.gd" id="4_follow"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_fall.gd" id="5_fall"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_lie.gd" id="6_lie"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_home.gd" id="7_home"]
+
+[node name="FollowingWeaver" instance=ExtResource("1_base")]
+script = ExtResource("2_w")
+shy = 0.0
+
+[node name="0_Lurk" type="Node" parent="FSM" index="0"]
+script = ExtResource("3_lurk")
+
+[node name="1_Follow" type="Node" parent="FSM" index="1"]
+script = ExtResource("4_follow")
+
+[node name="2_Fall" type="Node" parent="FSM" index="2"]
+script = ExtResource("5_fall")
+
+[node name="3_Lie" type="Node" parent="FSM" index="3"]
+script = ExtResource("6_lie")
+
+[node name="4_Home" type="Node" parent="FSM" index="4"]
+script = ExtResource("7_home")

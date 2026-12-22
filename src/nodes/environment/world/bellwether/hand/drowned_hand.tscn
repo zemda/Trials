@@ -1,0 +1,372 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/drowned_hand.gd" id="hand"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/hand_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/hand_deck.gd" id="deck"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/states/state_waits.gd" id="Waits"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/states/state_rises.gd" id="Rises"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/states/state_looms.gd" id="Looms"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/states/state_falls.gd" id="Falls"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/states/state_lies.gd" id="Lies"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hand/states/state_sinks.gd" id="Sinks"]
+
+[sub_resource type="RectangleShape2D" id="Deck"]
+resource_local_to_scene = true
+size = Vector2(256, 12)
+
+[sub_resource type="Animation" id="Sits"]
+resource_name = "sits"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(720, 712)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wing:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0.3)]
+}
+
+[sub_resource type="Animation" id="Flies"]
+resource_name = "flies"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.5, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(720, 712), Vector2(716, 696), Vector2(690, 590), Vector2(620, 420)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wing:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.09, 0.18, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.81, 0.9, 0.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1.2), Vector2(1, -0.8), Vector2(1, 1.2), Vector2(1, -0.8), Vector2(1, 1.2), Vector2(1, -0.8), Vector2(1, 1.2), Vector2(1, -0.8), Vector2(1, 1.2), Vector2(1, -0.8), Vector2(1, 1.2), Vector2(1, -0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="Crow"]
+_data = {
+&"flies": SubResource("Flies"),
+&"sits": SubResource("Sits")
+}
+
+[node name="DrownedHand" type="Node2D"]
+script = ExtResource("hand")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("Waits")
+steps_itself = false
+
+[node name="Waits" type="Node" parent="FSM"]
+script = ExtResource("Waits")
+
+[node name="Rises" type="Node" parent="FSM"]
+script = ExtResource("Rises")
+
+[node name="Looms" type="Node" parent="FSM"]
+script = ExtResource("Looms")
+
+[node name="Falls" type="Node" parent="FSM"]
+script = ExtResource("Falls")
+
+[node name="Lies" type="Node" parent="FSM"]
+script = ExtResource("Lies")
+
+[node name="Sinks" type="Node" parent="FSM"]
+script = ExtResource("Sinks")
+
+[node name="Deck" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("deck")
+
+[node name="Shape" type="CollisionShape2D" parent="Deck"]
+position = Vector2(0, 6)
+shape = SubResource("Deck")
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="Edge" type="Line2D" parent="Deck"]
+z_index = 3
+points = PackedVector2Array(-128, 1, 128, 1)
+width = 3.0
+
+[node name="Figure" type="Control" parent="."]
+z_index = 2
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -720.0
+offset_top = -720.0
+offset_right = 720.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("figure")
+
+[node name="Arm" type="Node2D" parent="Figure"]
+position = Vector2(720, 720)
+
+[node name="Upper" type="Polygon2D" parent="Figure/Arm"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-9, 0, 9, 0, 15, 120, 22, 420, -22, 420, -15, 120)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Upper"]
+points = PackedVector2Array(-9, 0, 9, 0, 15, 120, 22, 420, -22, 420, -15, 120)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Fore" type="Node2D" parent="Figure/Arm"]
+rotation = 3.1416
+
+[node name="Fingers" type="Node2D" parent="Figure/Arm/Fore"]
+
+[node name="Finger1" type="Node2D" parent="Figure/Arm/Fore/Fingers"]
+position = Vector2(-7, -196)
+scale = Vector2(1, 0.9)
+
+[node name="Tip" type="Node2D" parent="Figure/Arm/Fore/Fingers/Finger1"]
+position = Vector2(0, -31)
+
+[node name="Nail" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger1/Tip"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger1/Tip/Nail"]
+points = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Bone" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger1"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger1/Bone"]
+points = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Finger2" type="Node2D" parent="Figure/Arm/Fore/Fingers"]
+position = Vector2(-2.5, -196)
+scale = Vector2(1, 1)
+
+[node name="Tip" type="Node2D" parent="Figure/Arm/Fore/Fingers/Finger2"]
+position = Vector2(0, -31)
+
+[node name="Nail" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger2/Tip"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger2/Tip/Nail"]
+points = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Bone" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger2"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger2/Bone"]
+points = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Finger3" type="Node2D" parent="Figure/Arm/Fore/Fingers"]
+position = Vector2(2.5, -196)
+scale = Vector2(1, 0.97)
+
+[node name="Tip" type="Node2D" parent="Figure/Arm/Fore/Fingers/Finger3"]
+position = Vector2(0, -31)
+
+[node name="Nail" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger3/Tip"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger3/Tip/Nail"]
+points = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Bone" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger3"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger3/Bone"]
+points = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Finger4" type="Node2D" parent="Figure/Arm/Fore/Fingers"]
+position = Vector2(7, -196)
+scale = Vector2(1, 0.8)
+
+[node name="Tip" type="Node2D" parent="Figure/Arm/Fore/Fingers/Finger4"]
+position = Vector2(0, -31)
+
+[node name="Nail" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger4/Tip"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger4/Tip/Nail"]
+points = PackedVector2Array(-3, 2, 3, 2, 1.5, -24, 0, -29, -2, -24)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Bone" type="Polygon2D" parent="Figure/Arm/Fore/Fingers/Finger4"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Fingers/Finger4/Bone"]
+points = PackedVector2Array(-3.5, 4, 3.5, 4, 3, -31, -3, -31)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Thumb" type="Polygon2D" parent="Figure/Arm/Fore"]
+position = Vector2(10, -168)
+rotation = 0.6
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-4, 4, 5, 2, 5, -24, 1, -40, -3, -24)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Thumb"]
+points = PackedVector2Array(-4, 4, 5, 2, 5, -24, 1, -40, -3, -24)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Skin" type="Polygon2D" parent="Figure/Arm/Fore"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-10, 6, 10, 6, 13, -40, 8, -120, 7, -156, 13, -172, 12, -198, -10, -200, -10, -172, -7, -154, -9, -60)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Fore/Skin"]
+points = PackedVector2Array(-10, 6, 10, 6, 13, -40, 8, -120, 7, -156, 13, -172, 12, -198, -10, -200, -10, -172, -7, -154, -9, -60)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Knob" type="Polygon2D" parent="Figure/Arm"]
+color = Color(0.27, 0.33, 0.32, 1)
+polygon = PackedVector2Array(-8, -10, 6, -11, 13, -3, 12, 9, 3, 14, -9, 12, -14, 2)
+
+[node name="Rim" type="Line2D" parent="Figure/Arm/Knob"]
+points = PackedVector2Array(-8, -10, 6, -11, 13, -3, 12, 9, 3, 14, -9, 12, -14, 2)
+closed = true
+width = 2.0
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Crow" type="Node2D" parent="Figure"]
+position = Vector2(720, 712)
+
+[node name="Body" type="Polygon2D" parent="Figure/Crow"]
+color = Color(0.03, 0.04, 0.05, 1)
+polygon = PackedVector2Array(-11, -6, -4, -13, 5, -15, 8, -20, 14, -19, 20, -16, 13, -14, 10, -7, 3, -2, -6, -2, -17, 2)
+
+[node name="Rim" type="Line2D" parent="Figure/Crow"]
+points = PackedVector2Array(-11, -6, -4, -13, 5, -15, 8, -20, 14, -19, 20, -16, 13, -14, 10, -7, 3, -2, -6, -2, -17, 2)
+closed = true
+width = 1.5
+default_color = Color(0.72, 0.8, 0.8, 1)
+
+[node name="Wing" type="Polygon2D" parent="Figure/Crow"]
+position = Vector2(0, -11)
+color = Color(0.12, 0.15, 0.16, 1)
+polygon = PackedVector2Array(6, 0, -4, 0, -20, -22, -8, -18)
+
+[node name="Flies" type="AnimationPlayer" parent="Figure/Crow"]
+callback_mode_process = 0
+libraries = {
+&"": SubResource("Crow")
+}
+
+[node name="Boil" type="CPUParticles2D" parent="Figure"]
+position = Vector2(720, 776)
+emitting = false
+amount = 60
+lifetime = 0.45
+emission_shape = 3
+emission_rect_extents = Vector2(128, 4)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 50.0
+initial_velocity_max = 170.0
+scale_amount_min = 3.0
+scale_amount_max = 8.0
+color = Color(0.8, 0.9, 0.9, 0.75)
+
+[node name="Splash" type="CPUParticles2D" parent="Figure"]
+position = Vector2(720, 776)
+emitting = false
+amount = 70
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+emission_shape = 3
+emission_rect_extents = Vector2(128, 6)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 120.0
+initial_velocity_max = 420.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+color = Color(0.8, 0.9, 0.9, 0.8)

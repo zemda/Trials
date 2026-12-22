@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/take_puppet.gd" id="puppet"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/puppet_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/shadow_thrower.gd" id="thrower"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/pine.tres" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/hand.svg" id="hand"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_away.gd" id="away"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_comes.gd" id="comes"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_plays.gd" id="plays"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_stays.gd" id="stays"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_hangs.gd" id="hangs"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_leaves.gd" id="leaves"]
+
+[sub_resource type="RectangleShape2D" id="Head"]
+size = Vector2(26, 6)
+
+[node name="Puppet" type="AnimatableBody2D"]
+physics_interpolation_mode = 2
+collision_layer = 1024
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("puppet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("Head")
+disabled = true
+one_way_collision = true
+one_way_collision_margin = 10.0
+
+[node name="Figure" type="Node2D" parent="."]
+visibility_layer = 2
+material = ExtResource("wood")
+script = ExtResource("figure")
+
+[node name="Hand" type="Sprite2D" parent="Figure"]
+z_index = -1
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("hand")
+centered = false
+offset = Vector2(-96, -428)
+
+[node name="Shadow" type="Node2D" parent="Figure"]
+script = ExtResource("thrower")
+
+[node name="Rigging" type="Node2D" parent="Figure"]
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_away")
+steps_itself = false
+
+[node name="state_away" type="Node" parent="FSM"]
+script = ExtResource("away")
+
+[node name="state_comes" type="Node" parent="FSM"]
+script = ExtResource("comes")
+
+[node name="state_plays" type="Node" parent="FSM"]
+script = ExtResource("plays")
+
+[node name="state_stays" type="Node" parent="FSM"]
+script = ExtResource("stays")
+
+[node name="state_hangs" type="Node" parent="FSM"]
+script = ExtResource("hangs")
+
+[node name="state_leaves" type="Node" parent="FSM"]
+script = ExtResource("leaves")

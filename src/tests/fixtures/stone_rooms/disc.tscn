@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fixtures/stone_rooms/grey_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="gaze"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="figure"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/StoneGate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_disc.tscn" id="plate"]
+
+[node name="disc" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("room")
+ground = Array[Rect2i]([Rect2i(40, 0, 40, 5), Rect2i(39, -10, 1, 15), Rect2i(72, -10, 1, 6)])
+camera_limit_left = 640.0
+camera_limit_right = 1280.0
+camera_limit_bottom = 48.0
+camera_limit_top = -320.0
+level_name = "disc"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 300.0
+abilities = 13
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(656, -8)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("map")]
+
+[node name="Frame" type="ReferenceRect" parent="."]
+offset_left = 640.0
+offset_top = -320.0
+offset_right = 1280.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="Gaze" parent="." instance=ExtResource("gaze")]
+
+[node name="One" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("figure")]
+position = Vector2(704, 0)
+leash = Vector2(16, 480)
+beat = NodePath("../Frame")
+
+[node name="Two" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("figure")]
+position = Vector2(736, 0)
+leash = Vector2(16, 480)
+beat = NodePath("../Frame")
+
+[node name="Three" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("figure")]
+position = Vector2(768, 0)
+leash = Vector2(16, 480)
+beat = NodePath("../Frame")
+
+[node name="Disc" parent="." instance=ExtResource("plate")]
+position = Vector2(944, 0)
+channel = "disc"
+cable = true
+
+[node name="Grille" parent="." instance=ExtResource("gate")]
+position = Vector2(1152, -64)
+channel = "disc"

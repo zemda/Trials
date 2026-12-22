@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_clock.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/iron_frame.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="r3"]
+[ext_resource type="Script" path="res://tests/fixtures/loom/grey_room.gd" id="r4"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="r5"]
+
+[node name="FrameRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("r4")
+camera_limit_left = 2048.0
+camera_limit_right = 3584.0
+camera_limit_top = 0.0
+camera_limit_bottom = 608.0
+level_name = "Frame Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+solids = Array[Rect2i]([Rect2i(128, 8, 2, 18), Rect2i(128, 20, 10, 2), Rect2i(210, 30, 14, 4), Rect2i(222, 16, 2, 14)])
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(2160, 320)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" groups=["Wrappable"] instance=ExtResource("r5")]
+
+[node name="WarpClock" parent="." instance=ExtResource("r0")]
+
+[node name="Frame1" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("r1")]
+position = Vector2(2408, 388)
+travel = -12.0
+clock = NodePath("../WarpClock")
+
+[node name="Frame2" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("r1")]
+position = Vector2(2616, 388)
+travel = -12.0
+move_time = 0.7
+clock = NodePath("../WarpClock")
+
+[node name="Frame3" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("r1")]
+position = Vector2(2856, 260)
+travel = 8.0
+move_time = 1.2
+clock = NodePath("../WarpClock")
+
+[node name="Frame4" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("r1")]
+position = Vector2(3080, 196)
+travel = 12.0
+move_time = 0.4
+clock = NodePath("../WarpClock")
+
+[node name="Frame5" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("r1")]
+position = Vector2(3304, 388)
+travel = -12.0
+clock = NodePath("../WarpClock")
+
+[node name="Checkpoint" parent="." instance=ExtResource("r2")]
+position = Vector2(2112, 320)
+
+[node name="LevelDoneArea" parent="." instance=ExtResource("r3")]
+position = Vector2(3488, 464)

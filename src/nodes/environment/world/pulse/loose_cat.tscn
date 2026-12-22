@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/turn/loose_crate.tscn" id="1_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/cat_asleep.svg" id="2_cat"]
+
+[sub_resource type="RectangleShape2D" id="Shape_cat"]
+size = Vector2(26, 16)
+
+[node name="LooseCat" groups=["loose", "storable"] instance=ExtResource("1_crate")]
+collision_layer = 0
+lands_upright = true
+
+[node name="Shape" parent="." index="0"]
+shape = SubResource("Shape_cat")
+
+[node name="Sprite" parent="." index="1"]
+texture = ExtResource("2_cat")
+
+[node name="Mark" parent="." index="2"]
+texture = null

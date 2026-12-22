@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/rising_palm.gd" id="rising"]
+[ext_resource type="Script" path="res://nodes/enemy/giant/giant_palm.gd" id="palm"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(96, 6)
+
+[sub_resource type="RectangleShape2D" id="Lip"]
+size = Vector2(4, 22)
+
+[node name="RisingPalm" type="Node2D" node_paths=PackedStringArray("palm", "stones", "body", "grind", "dust")]
+script = ExtResource("rising")
+palm = NodePath("Palm")
+stones = [NodePath("Palm/Edge/Slab"), NodePath("Palm/Edge/Tips")]
+body = NodePath("Palm/Edge")
+grind = NodePath("Palm/Grind")
+dust = NodePath("Palm/Dust")
+
+[node name="Palm" type="AnimatableBody2D" parent="."]
+sync_to_physics = false
+script = ExtResource("palm")
+rise = 152.0
+wind_up = 1.0
+size = Vector2(96, 32)
+
+[node name="Top" type="CollisionShape2D" parent="Palm"]
+position = Vector2(48, 3)
+shape = SubResource("Floor")
+one_way_collision = true
+
+[node name="Tips" type="CollisionShape2D" parent="Palm"]
+position = Vector2(2, -11)
+shape = SubResource("Lip")
+disabled = true
+
+[node name="Cuff" type="CollisionShape2D" parent="Palm"]
+position = Vector2(2, -11)
+shape = SubResource("Lip")
+disabled = true
+
+[node name="Edge" type="Sprite2D" parent="Palm"]
+
+[node name="Slab" type="Polygon2D" parent="Palm/Edge"]
+color = Color(0.72, 0.7, 0.62, 1)
+polygon = PackedVector2Array(0, 0, 80, 0, 80, 15, 0, 15)
+
+[node name="Tips" type="Polygon2D" parent="Palm/Edge"]
+color = Color(0.72, 0.7, 0.62, 1)
+polygon = PackedVector2Array(82, 0, 98, -3, 100, 5, 94, 15, 82, 15)
+
+[node name="Grind" parent="Palm" instance=ExtResource("grind")]
+loudest_at = 116
+loudness = 0.5
+
+[node name="Dust" type="CPUParticles2D" parent="Palm"]
+z_index = -1
+position = Vector2(48, 16)
+emitting = false
+amount = 12
+lifetime = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(44, 2)
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 10.0
+initial_velocity_max = 46.0
+scale_amount_min = 0.4
+scale_amount_max = 1.1
+
+[node name="ReplayTrack" type="Node" parent="Palm"]
+script = ExtResource("track")

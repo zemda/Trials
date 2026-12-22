@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level22/up/pieces/blood_behind.tscn" id="d1_blood_behind"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/blood_look.gd" id="d2_blood_look"]
+
+[node name="Blood" instance=ExtResource("d1_blood_behind")]
+
+[node name="Water" parent="." index="1"]
+script = ExtResource("d2_blood_look")
+hangs_by = Vector2(1, 0.5)

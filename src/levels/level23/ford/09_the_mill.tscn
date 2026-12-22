@@ -1,0 +1,68 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_q16c4"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_v6w6k"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_086o5"]
+[ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_0t71c"]
+
+[node name="B09TheMill" type="Node2D" unique_id=1464772723]
+
+[node name="Tiles" parent="." unique_id=1770906172 instance=ExtResource("1_q16c4")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAPX/AQAAAAMAAAAJAAAAAQABAAMAAAAKAPX/AQABAAMAAAAKAAAAAQABAAMAAAALAPX/AQACAAMAAAALAPn/AQAAAAMAAAALAAAAAQABAAMAAAAMAPn/AQABAAMAAAAMAAAAAQABAAMAAAANAPn/AQABAAMAAAANAAAAAQABAAMAAAAOAPL/AQAAAAMAAAAOAPn/AQABAAMAAAAOAAAAAQABAAMAAAAPAPL/AQAGAAAAAAAPAPP/AQAAAAEAAAAPAPT/AQAAAAEAAAAPAPX/AQAAAAEAAAAPAPb/AQAAAAEAAAAPAPf/AQAAAAEAAAAPAPj/AQAAAAEAAAAPAPn/AQAGAAQAAAAPAPr/AQAAAAEAAAAPAPv/AQAAAAEAAAAPAPz/AQAAAAEAAAAPAP3/AQAAAAEAAAAPAP7/AQAAAAEAAAAPAP//AQAAAAEAAAAPAAAAAQAGAAMAAAAQAPL/AQABAAAAAAAQAPP/AQABAAEAAAAQAPT/AQABAAEAAAAQAPX/AQABAAEAAAAQAPb/AQABAAEAAAAQAPf/AQABAAEAAAAQAPj/AQABAAEAAAAQAPn/AQABAAEAAAAQAPr/AQABAAEAAAAQAPv/AQABAAEAAAAQAPz/AQABAAEAAAAQAP3/AQABAAEAAAAQAP7/AQABAAEAAAAQAP//AQABAAEAAAAQAAAAAQABAAIAAAARAPL/AQABAAAAAAARAPP/AQABAAEAAAARAPT/AQABAAEAAAARAPX/AQABAAEAAAARAPb/AQABAAEAAAARAPf/AQABAAEAAAARAPj/AQABAAEAAAARAPn/AQABAAEAAAARAPr/AQABAAEAAAARAPv/AQABAAEAAAARAPz/AQABAAEAAAARAP3/AQABAAEAAAARAP7/AQABAAEAAAARAP//AQABAAEAAAARAAAAAQABAAIAAAASAPL/AQABAAAAAAASAPP/AQABAAEAAAASAPT/AQABAAEAAAASAPX/AQABAAEAAAASAPb/AQABAAEAAAASAPf/AQABAAEAAAASAPj/AQABAAEAAAASAPn/AQABAAEAAAASAPr/AQABAAEAAAASAPv/AQABAAEAAAASAPz/AQABAAEAAAASAP3/AQABAAEAAAASAP7/AQABAAEAAAASAP//AQABAAEAAAASAAAAAQABAAIAAAATAPL/AQABAAAAAAATAPP/AQABAAEAAAATAPT/AQABAAEAAAATAPX/AQABAAEAAAATAPb/AQABAAEAAAATAPf/AQABAAEAAAATAPj/AQABAAEAAAATAPn/AQABAAEAAAATAPr/AQABAAEAAAATAPv/AQABAAEAAAATAPz/AQABAAEAAAATAP3/AQABAAEAAAATAP7/AQABAAEAAAATAP//AQABAAEAAAATAAAAAQABAAIAAAAUAPL/AQAFAAAAAAAUAPP/AQACAAEAAAAUAPT/AQACAAEAAAAUAPX/AQACAAEAAAAUAPb/AQACAAEAAAAUAPf/AQACAAEAAAAUAPj/AQACAAEAAAAUAPn/AQACAAEAAAAUAPr/AQACAAEAAAAUAPv/AQACAAEAAAAUAPz/AQACAAEAAAAUAP3/AQACAAEAAAAUAP7/AQACAAEAAAAUAP//AQACAAEAAAAUAAAAAQAFAAMAAAAVAPL/AQACAAMAAAAVAAAAAQABAAMAAAAWAAAAAQABAAMAAAAXAAAAAQABAAMAAAAYAAAAAQABAAMAAAAZAAAAAQABAAMAAAAaAAAAAQABAAMAAAAbAAAAAQABAAMAAAAcAAAAAQABAAMAAAAdAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1622849714]
+offset_top = -288.0
+offset_right = 576.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=388138878]
+position = Vector2(32, -8)
+
+[node name="Number" type="Label" parent="." unique_id=1808058470]
+z_index = -4
+offset_left = -8.0
+offset_top = -120.0
+offset_right = -8.0
+offset_bottom = -120.0
+theme_override_fonts/font = ExtResource("2_v6w6k")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "3.9"
+
+[node name="Checkpoint" parent="." unique_id=1934802051 instance=ExtResource("3_086o5")]
+position = Vector2(32, -20)
+
+[node name="Checkpoint2" parent="." unique_id=1215990654 instance=ExtResource("3_086o5")]
+position = Vector2(288, -244)
+
+[node name="Threshold" parent="." unique_id=1058702589 instance=ExtResource("4_0t71c")]
+position = Vector2(496, -112)
+size = Vector2i(10, 34)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=366705567]
+
+[node name="3_9 F view rests" type="Marker2D" parent="Pieces" unique_id=975096430]
+editor_description = "3.9 F view rests: x 447, u 14. top at +18, stars"
+position = Vector2(288, -224)
+gizmo_extents = 16.0
+
+[node name="3_9 b sheaf bell" type="Marker2D" parent="Pieces" unique_id=1906179656]
+editor_description = "3.9 b sheaf bell: x 450, u 17. on the cap, he strikes it"
+position = Vector2(336, -272)
+gizmo_extents = 16.0
+
+[node name="3_9 n barn and calf" type="Marker2D" parent="Pieces" unique_id=465840498]
+editor_description = "3.9 n barn and calf: x 467, u -15.5. roof u 0. row behind, lights its windows and sets out, the hand draws it under"
+position = Vector2(608, 248)
+gizmo_extents = 16.0
+
+[node name="3_9 ~ still sail" type="Marker2D" parent="Pieces" unique_id=80377952]
+editor_description = "3.9 ~ still sail: x 441, u 12. the bar at +11 belongs to it"
+position = Vector2(192, -192)
+gizmo_extents = 16.0
+
+[node name="3_9 F village bolts" type="Marker2D" parent="Pieces" unique_id=1187975373]
+editor_description = "3.9 F village bolts: x 459, u -6. the toll, roof to roof to the right, he leaps"
+position = Vector2(480, 96)
+gizmo_extents = 16.0

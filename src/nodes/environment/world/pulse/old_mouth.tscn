@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/lipped_mouth.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_old_lip.svg" id="lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_old_pit.svg" id="pit"]
+
+[node name="OldMouth" instance=ExtResource("1")]
+wide = 13.0
+toothless = true
+
+[node name="Look" parent="."]
+lip = ExtResource("lip")
+pit = ExtResource("pit")

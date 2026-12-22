@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/blood.tscn" id="d1_blood"]
+
+[node name="Blood" instance=ExtResource("d1_blood")]
+z_index = -1
+
+[node name="Mark" parent="." index="2"]
+color = Color(0, 0, 0, 0)
+path_color = Color(0, 0, 0, 0)

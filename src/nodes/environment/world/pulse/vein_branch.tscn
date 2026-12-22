@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/vein_branch.gd" id="1_branch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/vein_thread.tscn" id="2_thread"]
+
+[node name="VeinBranch" type="Node2D"]
+script = ExtResource("1_branch")
+thread = ExtResource("2_thread")

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm_road.gd" id="1_road"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm.tscn" id="2_worm"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[node name="WormRoad" type="Node2D"]
+script = ExtResource("1_road")
+worm_scene = ExtResource("2_worm")
+
+[node name="Line" type="Line2D" parent="."]
+z_index = -2
+width = 3.0
+default_color = Color(0.72, 0.7, 0.86, 0.55)
+
+[node name="Trail" type="Line2D" parent="."]
+z_index = -2
+width = 2.0
+default_color = Color(0.72, 0.7, 0.86, 0.3)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1100.0
+
+[connection signal="turns" from="." to="Sound" method="say_at" binds=[&"new_head"]]

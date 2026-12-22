@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_rib.svg" id="d1_wall_rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_thin.svg" id="d2_wall_thin"]
+[ext_resource type="Material" path="res://levels/depth/light/lit_through.tres" id="d3_lit_through"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel.svg" id="d4_wall_vessel"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_through.gd" id="d5_lit_through"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/rim_strip.svg" id="d6_rim_strip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel_light.svg" id="d7_wall_vessel_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_strap.svg" id="d8_wall_strap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/06_tear.svg" id="d9_06_tear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/06_tear_low.svg" id="d10_06_tear_low"]
+
+[node name="Hall" type="Node2D"]
+
+[node name="Rib" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(420, 150)
+texture = ExtResource("d1_wall_rib")
+centered = false
+
+[node name="Rib2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(620, -640)
+texture = ExtResource("d1_wall_rib")
+centered = false
+flip_h = true
+
+[node name="Thin" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1190, -640)
+texture = ExtResource("d2_wall_thin")
+centered = false
+
+[node name="Trunk" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(740, 30)
+rotation = 1.5708
+texture_repeat = 2
+texture = ExtResource("d4_wall_vessel")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 120, 124, 690)
+
+[node name="Trunk2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1160, -548)
+rotation = 1.5708
+texture_repeat = 2
+texture = ExtResource("d4_wall_vessel")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 300, 124, 850)
+
+[node name="Lit" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("d5_lit_through")
+skin = ExtResource("d3_lit_through")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Lit"]
+position = Vector2(-60, -640)
+rect = Rect2(0, 0, 1460, 900)
+
+[node name="Rim1" type="Line2D" parent="Lit"]
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+points = PackedVector2Array(19, -640, 19, -483, 99, -483, 99, -397, 51, -397, 51, 13, 755, 13, 755, 61, 973, 61, 973, -51, 1395, -51, 1395, 260)
+width = 26.0
+texture = ExtResource("d6_rim_strip")
+texture_mode = 1
+
+[node name="Rim2" type="Line2D" parent="Lit"]
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+points = PackedVector2Array(349, 260, 349, 243, -60, 243)
+width = 26.0
+texture = ExtResource("d6_rim_strip")
+texture_mode = 1
+
+[node name="Rim3" type="Line2D" parent="Lit"]
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+points = PackedVector2Array(1400, -269, 1395, -269, 1395, -205, 1165, -205, 1165, -397, 205, -397, 205, -483, 301, -483, 301, -640)
+width = 26.0
+texture = ExtResource("d6_rim_strip")
+texture_mode = 1
+
+[node name="Trunk" type="Sprite2D" parent="Lit"]
+position = Vector2(740, 30)
+rotation = 1.5708
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+texture = ExtResource("d7_wall_vessel_light")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 120, 124, 690)
+
+[node name="Trunk2" type="Sprite2D" parent="Lit"]
+position = Vector2(1160, -548)
+rotation = 1.5708
+material = ExtResource("d3_lit_through")
+texture_repeat = 2
+texture = ExtResource("d7_wall_vessel_light")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 300, 124, 850)
+
+[node name="Strap1" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(776, 0)
+rotation = 1.5708
+texture = ExtResource("d8_wall_strap")
+centered = false
+
+[node name="Strap2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(88, 0)
+rotation = 1.5708
+texture = ExtResource("d8_wall_strap")
+centered = false
+flip_v = true
+
+[node name="Strap3" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1196, -578)
+rotation = 1.5708
+texture = ExtResource("d8_wall_strap")
+centered = false
+
+[node name="Strap4" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(348, -578)
+rotation = 1.5708
+texture = ExtResource("d8_wall_strap")
+centered = false
+flip_v = true
+
+[node name="Tear" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1068, -342)
+texture = ExtResource("d9_06_tear")
+centered = false
+
+[node name="TearLow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(1120, -108)
+texture = ExtResource("d10_06_tear_low")
+centered = false

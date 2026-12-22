@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://tests/fixtures/giant/hands_room.tscn" id="room"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_place.gd" id="place"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="plate"]
+
+[node name="ChainRoom" instance=ExtResource("room")]
+
+[node name="Chain" type="Marker2D" parent="FrontGiant/RightHand" index="0"]
+position = Vector2(-120, -432)
+script = ExtResource("place")
+ground = Rect2(0, 0, 0, 0)
+
+[node name="Hand" parent="FrontGiant/RightHand" index="1" node_paths=PackedStringArray("chained_at")]
+channel = "fist"
+chained_at = NodePath("../Chain")
+
+[node name="Plate" parent="." instance=ExtResource("plate")]
+position = Vector2(320, -704)
+latch = true
+channel = "fist"
+
+[editable path="FrontGiant"]
+[editable path="FrontGiant/RightHand"]

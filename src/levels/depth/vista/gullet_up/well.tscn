@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/far_thin.svg" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/far.svg" id="far"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/heart.tres" id="heart"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/life/heart.svg" id="heart_"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/throbs.gd" id="throbs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/middle.svg" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/near/bulge_thin.svg" id="bulge_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/near/bulge.svg" id="bulge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/standing_thin.svg" id="standing_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/doors/standing.svg" id="standing"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/door.tres" id="door"]
+
+[sub_resource type="ShaderMaterial" id="WellFarSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("far_thin")
+shader_parameter/from = Vector2(195.6, 944)
+shader_parameter/strength = 0.58
+
+[sub_resource type="CanvasItemMaterial" id="Shadow"]
+blend_mode = 3
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="WellMiddleSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("middle_thin")
+shader_parameter/from = Vector2(195.6, 1206)
+shader_parameter/strength = 0.58
+
+[sub_resource type="ShaderMaterial" id="Bulge1Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("bulge_thin")
+shader_parameter/from = Vector2(76, 530)
+shader_parameter/strength = 0.58
+
+[sub_resource type="ShaderMaterial" id="Bulge2Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("bulge_thin")
+shader_parameter/from = Vector2(76, 530)
+shader_parameter/strength = 0.58
+
+[sub_resource type="ShaderMaterial" id="Bulge3Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("bulge_thin")
+shader_parameter/from = Vector2(76, 530)
+shader_parameter/strength = 0.58
+
+[sub_resource type="ShaderMaterial" id="Fold1Skin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("standing_thin")
+shader_parameter/from = Vector2(135, 700)
+shader_parameter/strength = 0.46
+
+[node name="Well" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(-64, -1408, 480, 1568)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="WellFar" type="Sprite2D" parent="Far"]
+material = SubResource("WellFarSkin")
+position = Vector2(-486, -766)
+texture = ExtResource("far")
+region_enabled = true
+region_rect = Rect2(-173, -103, 835, 1090)
+centered = false
+
+[node name="Lit" type="Node" parent="Far/WellFar"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("heart")
+
+[node name="Heart" type="Sprite2D" parent="Far"]
+material = SubResource("Shadow")
+position = Vector2(22, -52)
+texture = ExtResource("heart_")
+
+[node name="Throbs" type="Node" parent="Far/Heart"]
+script = ExtResource("throbs")
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.5
+far_scale = 0.49
+
+[node name="WellMiddle" type="Sprite2D" parent="Middle"]
+material = SubResource("WellMiddleSkin")
+position = Vector2(-368, -1016)
+texture = ExtResource("middle")
+region_enabled = true
+region_rect = Rect2(-125, -75, 739, 1296)
+centered = false
+
+[node name="Lit" type="Node" parent="Middle/WellMiddle"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("heart")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.72
+far_scale = 0.71
+
+[node name="Bulge1" type="Sprite2D" parent="Near"]
+material = SubResource("Bulge1Skin")
+position = Vector2(-192, -546)
+texture = ExtResource("bulge")
+centered = false
+
+[node name="Lit" type="Node" parent="Near/Bulge1"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("heart")
+
+[node name="Bulge2" type="Sprite2D" parent="Near"]
+material = SubResource("Bulge2Skin")
+position = Vector2(424, -776)
+texture = ExtResource("bulge")
+centered = false
+scale = Vector2(-1, 1)
+
+[node name="Lit" type="Node" parent="Near/Bulge2"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("heart")
+
+[node name="Bulge3" type="Sprite2D" parent="Near"]
+material = SubResource("Bulge3Skin")
+position = Vector2(-210, -995)
+texture = ExtResource("bulge")
+centered = false
+
+[node name="Lit" type="Node" parent="Near/Bulge3"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("heart")
+
+[node name="Door" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.86
+far_scale = 0.85
+
+[node name="Fold1" type="Sprite2D" parent="Door"]
+material = SubResource("Fold1Skin")
+position = Vector2(223, -1204)
+texture = ExtResource("standing")
+centered = false
+
+[node name="Lit" type="Node" parent="Door/Fold1"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("door")

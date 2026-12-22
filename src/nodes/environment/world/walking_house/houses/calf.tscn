@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/walking_house.tscn" id="1"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/calf.tres" id="2"]
+
+[node name="Calf" instance=ExtResource("1")]
+build = ExtResource("2")
+stroll = 0.0
+trot = 230.0
+gathers = 400.0
+slips_past = true
+ducks = false

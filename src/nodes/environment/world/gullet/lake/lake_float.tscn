@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/lake_float.gd" id="float"]
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/float_look.gd" id="look"]
+
+[node name="LakeFloat" type="AnimatableBody2D" groups=["loose"]]
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("float")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+one_way_collision = true
+
+[node name="Look" type="Node2D" parent="."]
+physics_interpolation_mode = 2
+z_index = -1
+script = ExtResource("look")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Look"]
+rect = Rect2(-140, -110, 280, 160)

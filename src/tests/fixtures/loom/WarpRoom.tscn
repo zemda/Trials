@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_clock.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_field.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="r3"]
+[ext_resource type="Script" path="res://tests/fixtures/loom/grey_room.gd" id="r4"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="r5"]
+
+[node name="WarpRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("r4")
+camera_limit_left = 0.0
+camera_limit_right = 576.0
+camera_limit_top = 256.0
+camera_limit_bottom = 608.0
+level_name = "Warp Room"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+solids = Array[Rect2i]([Rect2i(0, 22, 2, 8), Rect2i(0, 30, 10, 6), Rect2i(10, 34, 18, 2), Rect2i(28, 30, 8, 6), Rect2i(34, 22, 2, 8)])
+
+[node name="PlayerStartPoint" type="Marker2D" parent="."]
+position = Vector2(96, 480)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" groups=["Wrappable"] instance=ExtResource("r5")]
+
+[node name="WarpClock" parent="." instance=ExtResource("r0")]
+
+[node name="Warp1" parent="." instance=ExtResource("r1")]
+position = Vector2(208, 488)
+group = 0
+cells = Vector2i(6, 1)
+
+[node name="Warp2" parent="." instance=ExtResource("r1")]
+position = Vector2(304, 488)
+group = 1
+cells = Vector2i(6, 1)
+
+[node name="Warp3" parent="." instance=ExtResource("r1")]
+position = Vector2(400, 488)
+group = 0
+cells = Vector2i(6, 1)
+
+[node name="Checkpoint" parent="." instance=ExtResource("r2")]
+position = Vector2(80, 480)
+
+[node name="LevelDoneArea" parent="." instance=ExtResource("r3")]
+position = Vector2(512, 464)

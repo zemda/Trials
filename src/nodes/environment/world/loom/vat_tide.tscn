@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/hazards/tide/Tide.tscn" id="1_tide"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/vat_tide.gd" id="2_script"]
+
+[node name="VatTide" instance=ExtResource("1_tide")]
+script = ExtResource("2_script")
+start_height = -1e+09
+speed = 160.0

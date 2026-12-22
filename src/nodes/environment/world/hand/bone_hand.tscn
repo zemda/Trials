@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/hand/bone_hand.gd" id="hand"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/hand_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/hand_shadow.gd" id="shadow"]
+[ext_resource type="Shader" path="res://assets/shaders/hand/bone.gdshader" id="bone"]
+[ext_resource type="Shader" path="res://assets/shaders/hand/hand_shadow.gdshader" id="dark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hand/prox.svg" id="prox"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hand/mid.svg" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hand/tip.svg" id="tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hand/palm.svg" id="palm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hand/forearm.svg" id="forearm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hand/sleeve.svg" id="sleeve"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/states/state_rests.gd" id="rests"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/states/state_looms.gd" id="looms"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/states/state_falls.gd" id="falls"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/states/state_lies.gd" id="lies"]
+[ext_resource type="Script" path="res://nodes/environment/world/hand/states/state_lifts.gd" id="lifts"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/gasp.wav" id="snd_gasp"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/air.wav" id="snd_air"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/blow.wav" id="snd_blow"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/loose.wav" id="snd_loose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/puffs.svg" id="puffs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/splinters.svg" id="splinters"]
+
+[sub_resource type="CanvasItemMaterial" id="Puffs"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="Chips"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Goes"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.75, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="Bone"]
+shader = ExtResource("bone")
+
+[sub_resource type="ShaderMaterial" id="Cloth"]
+shader = ExtResource("bone")
+shader_parameter/color = Color(0.2, 0.17, 0.2, 1)
+shader_parameter/shine = 0.0
+
+[sub_resource type="ShaderMaterial" id="Dark"]
+resource_local_to_scene = true
+shader = ExtResource("dark")
+
+[node name="BoneHand" type="Node2D"]
+script = ExtResource("hand")
+
+[node name="Shadow" type="CanvasGroup" parent="." node_paths=PackedStringArray("figure")]
+z_index = -4
+material = SubResource("Dark")
+script = ExtResource("shadow")
+figure = NodePath("../Figure")
+
+[node name="Figure" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("figure")
+bones = Array[Texture2D]([ExtResource("prox"), ExtResource("mid"), ExtResource("tip")])
+
+[node name="Sleeve" type="Sprite2D" parent="Figure" groups=["lamplit"]]
+material = SubResource("Cloth")
+texture = ExtResource("sleeve")
+centered = false
+offset = Vector2(-92, -400)
+
+[node name="Forearm" type="Sprite2D" parent="Figure"]
+material = SubResource("Bone")
+texture = ExtResource("forearm")
+centered = false
+offset = Vector2(-48, -286)
+
+[node name="Palm" type="Sprite2D" parent="Figure" groups=["lamplit"]]
+material = SubResource("Bone")
+texture = ExtResource("palm")
+centered = false
+offset = Vector2(-72, -16)
+
+[node name="Air" type="AudioStreamPlayer2D" parent="Figure/Palm"]
+stream = ExtResource("snd_air")
+volume_db = 1.0
+max_distance = 1600.0
+attenuation = 0.6
+bus = &"SFX"
+
+[node name="Blow" type="AudioStreamPlayer2D" parent="Figure/Palm"]
+stream = ExtResource("snd_blow")
+volume_db = 8.0
+max_distance = 1600.0
+attenuation = 0.6
+bus = &"SFX"
+
+[node name="Loose" type="AudioStreamPlayer2D" parent="Figure/Palm"]
+stream = ExtResource("snd_loose")
+volume_db = -2.0
+max_distance = 1600.0
+attenuation = 0.6
+bus = &"SFX"
+
+[node name="Gasp" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd_gasp")
+volume_db = 0.0
+bus = &"SFX"
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = 5
+texture_filter = 1
+material = SubResource("Puffs")
+emitting = false
+amount = 34
+lifetime = 1.15
+one_shot = true
+explosiveness = 0.97
+randomness = 0.3
+local_coords = false
+texture = ExtResource("puffs")
+emission_shape = 3
+emission_rect_extents = Vector2(58, 3)
+direction = Vector2(0, -1)
+spread = 88.0
+gravity = Vector2(0, -14)
+initial_velocity_min = 40.0
+initial_velocity_max = 330.0
+damping_min = 260.0
+damping_max = 460.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.8
+scale_amount_max = 2.0
+color = Color(1.05, 1.02, 0.95, 0.75)
+color_ramp = SubResource("Goes")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Splinters" type="CPUParticles2D" parent="."]
+z_index = 5
+texture_filter = 1
+material = SubResource("Chips")
+emitting = false
+amount = 30
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+randomness = 0.2
+local_coords = false
+texture = ExtResource("splinters")
+emission_shape = 3
+emission_rect_extents = Vector2(56, 2)
+direction = Vector2(0, -1)
+spread = 66.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 140.0
+initial_velocity_max = 460.0
+angular_velocity_min = -700.0
+angular_velocity_max = 700.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+color = Color(1.6, 1.35, 1.05, 1)
+anim_offset_max = 1.0
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_rests")
+steps_itself = false
+
+[node name="state_rests" type="Node" parent="FSM"]
+script = ExtResource("rests")
+
+[node name="state_looms" type="Node" parent="FSM"]
+script = ExtResource("looms")
+
+[node name="state_falls" type="Node" parent="FSM"]
+script = ExtResource("falls")
+
+[node name="state_lies" type="Node" parent="FSM"]
+script = ExtResource("lies")
+
+[node name="state_lifts" type="Node" parent="FSM"]
+script = ExtResource("lifts")
+
+[connection signal="fell" from="." to="Figure/Palm/Air" method="play"]
+[connection signal="loomed" from="." to="Gasp" method="play" unbinds=1]
+[connection signal="rose" from="." to="Figure/Palm/Loose" method="play"]
+[connection signal="struck" from="." to="Figure/Palm/Blow" method="play" unbinds=1]

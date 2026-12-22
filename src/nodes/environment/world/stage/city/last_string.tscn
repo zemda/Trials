@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/last_string.gd" id="last"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/lights_out.gd" id="lights"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/back_string.gd" id="own"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/puppet_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/shadow_thrower.gd" id="thrower"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/ash.tres" id="ash"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/cherry.tres" id="cherry"]
+
+[node name="LastString" type="Node2D" node_paths=PackedStringArray("light", "own", "selves")]
+script = ExtResource("last")
+light = NodePath("Light")
+own = NodePath("Own")
+selves = [NodePath("SelfA"), NodePath("SelfB")]
+
+[node name="Light" type="Node2D" parent="."]
+z_index = 20
+script = ExtResource("lights")
+goes_out_in = 0.08
+
+[node name="Sound" type="AudioStreamPlayer" parent="Light"]
+
+[node name="Own" type="Node2D" parent="."]
+z_index = 21
+script = ExtResource("own")
+
+[node name="SelfA" type="Node2D" parent="."]
+modulate = Color(0.45, 0.45, 0.5, 1)
+z_index = 21
+position = Vector2(52, -3)
+material = ExtResource("ash")
+script = ExtResource("figure")
+hangs_from = Vector2(0, -440)
+
+[node name="Hand" type="Sprite2D" parent="SelfA"]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Shadow" type="Node2D" parent="SelfA"]
+script = ExtResource("thrower")
+
+[node name="Rigging" type="Node2D" parent="SelfA"]
+modulate = Color(2.2, 2.2, 2, 1)
+
+[node name="SelfB" type="Node2D" parent="."]
+modulate = Color(0.45, 0.45, 0.5, 1)
+z_index = 21
+position = Vector2(118, -3)
+material = ExtResource("cherry")
+script = ExtResource("figure")
+hangs_from = Vector2(0, -440)
+
+[node name="Hand" type="Sprite2D" parent="SelfB"]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Shadow" type="Node2D" parent="SelfB"]
+script = ExtResource("thrower")
+
+[node name="Rigging" type="Node2D" parent="SelfB"]
+modulate = Color(2.2, 2.2, 2, 1)

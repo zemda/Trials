@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hand/bone_hand.tscn" id="hand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/flies/travelling_lamp.tscn" id="lamp"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/own_string.gd" id="string"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/back_string.gd" id="line"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/string_watch.gd" id="watch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/flies/old_self/old_self.tscn" id="old"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string.wav" id="snd_string"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string_dull.wav" id="snd_string_dull"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/climb.wav" id="snd_climb"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/clap.wav" id="snd_clap"]
+
+[node name="Flies" type="Node2D"]
+
+[node name="Lamp" parent="." instance=ExtResource("lamp")]
+
+[node name="Hand" parent="." instance=ExtResource("hand")]
+
+[node name="OwnString" type="Node2D" parent="." node_paths=PackedStringArray("line")]
+script = ExtResource("string")
+line = NodePath("Line")
+
+[node name="Line" type="Node2D" parent="OwnString"]
+z_index = 2
+script = ExtResource("line")
+
+[node name="Pulled" type="AudioStreamPlayer" parent="OwnString"]
+stream = ExtResource("snd_string")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="Dull" type="AudioStreamPlayer" parent="OwnString"]
+stream = ExtResource("snd_string_dull")
+volume_db = -1.0
+bus = &"SFX"
+
+[node name="Climb" type="AudioStreamPlayer" parent="OwnString"]
+stream = ExtResource("snd_climb")
+volume_db = -11.0
+bus = &"SFX"
+
+[node name="StringWatch" type="Node" parent="." node_paths=PackedStringArray("string", "hands")]
+script = ExtResource("watch")
+string = NodePath("../OwnString")
+hands = [NodePath("../Hand")]
+feels_between = Vector2(-2000, 850)
+
+[node name="OldSelf" parent="." node_paths=PackedStringArray("watch", "hands") instance=ExtResource("old")]
+watch = NodePath("../StringWatch")
+hands = [NodePath("../Hand")]
+helps_between = Vector2(590, 860)
+
+[node name="Clap" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd_clap")
+volume_db = -1.0
+bus = &"SFX"
+
+[connection signal="struck" from="Hand" to="Lamp" method="shove"]
+[connection signal="crushed" from="Hand" to="Clap" method="play"]
+[connection signal="pulled" from="OwnString" to="OwnString/Pulled" method="play" unbinds=1]
+[connection signal="pulled" from="OwnString" to="OwnString/Climb" method="play" unbinds=1]
+[connection signal="let_loose" from="OwnString" to="OwnString/Climb" method="stop"]
+[connection signal="twanged" from="OwnString" to="OwnString/Dull" method="play"]

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="gate"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_gate.gd" id="script"]
+
+[node name="StoneGate" instance=ExtResource("gate")]
+script = ExtResource("script")
+tiles = 4
+z_index = 1

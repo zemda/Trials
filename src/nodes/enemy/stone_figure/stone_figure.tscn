@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/states/figure_kneel.gd" id="kneel"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/states/figure_follow.gd" id="follow"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/states/figure_bear.gd" id="bear"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/figure_replay_track.gd" id="replay"]
+[ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="figure_stone"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/stone_figure.gd" id="stone_figure"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/plinth.svg" id="plinth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/veil.svg" id="veil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="stone_grind"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/look_shade.gd" id="look_shade"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(26, 46)
+
+[node name="StoneFigure" type="AnimatableBody2D"]
+script = ExtResource("stone_figure")
+sync_to_physics = false
+
+[node name="Plinth" type="Sprite2D" parent="."]
+material = ExtResource("figure_stone")
+position = Vector2(0, 0)
+texture = ExtResource("plinth")
+centered = false
+offset = Vector2(-23, -13)
+top_level = true
+z_index = -1
+
+[node name="Art" type="Sprite2D" parent="."]
+material = ExtResource("figure_stone")
+texture = ExtResource("veil")
+centered = false
+offset = Vector2(-28, -62)
+hframes = 5
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23)
+shape = SubResource("Body")
+disabled = true
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, -1)
+emitting = false
+amount = 16
+lifetime = 0.7
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(9, 1)
+direction = Vector2(0, -1)
+spread = 60
+gravity = Vector2(0, 160)
+initial_velocity_min = 10
+initial_velocity_max = 46
+scale_amount_min = 0.4
+scale_amount_max = 1.1
+
+[node name="Grind" parent="." instance=ExtResource("stone_grind")]
+position = Vector2(0, -20)
+loudest_at = 270
+loudness = 0.5
+
+[node name="Shade" type="Node2D" parent="."]
+script = ExtResource("look_shade")
+
+[node name="Screen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-32, -64, 64, 64)
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+steps_itself = false
+
+[node name="state_kneel" type="Node" parent="FSM"]
+script = ExtResource("kneel")
+
+[node name="state_follow" type="Node" parent="FSM"]
+script = ExtResource("follow")
+
+[node name="state_bear" type="Node" parent="FSM"]
+script = ExtResource("bear")
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay")

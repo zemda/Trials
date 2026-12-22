@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/church/walking_church.gd" id="church"]
+[ext_resource type="Resource" path="res://nodes/environment/world/stage/church/church.tres" id="build"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_figure.gd" id="figure"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/church/church_front.gd" id="front"]
+[ext_resource type="Script" path="res://nodes/environment/world/bell/bell_wave.gd" id="wave"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="look"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/church/rail.svg" id="rail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/church/church_bell.svg" id="bell"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/church/church_hand.gd" id="hand_view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/church/hand.svg" id="hand"]
+
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/toll.wav" id="toll"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/stamp_bog.wav" id="bog"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/stamp_wood.wav" id="wood"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/creak.wav" id="creak"]
+
+[node name="Church" type="Node2D"]
+script = ExtResource("church")
+build = ExtResource("build")
+stamp_in_water = ExtResource("bog")
+stamp_on_wood = ExtResource("wood")
+
+[node name="Wave" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("wave")
+
+[node name="Wave2" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("wave")
+
+[node name="Toll" type="AudioStreamPlayer2D" parent="."]
+top_level = true
+stream = ExtResource("toll")
+max_distance = 2400.0
+attenuation = 0.7
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Stamp" type="AudioStreamPlayer2D" parent="."]
+top_level = true
+max_distance = 1400.0
+attenuation = 0.7
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Creak" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("creak")
+max_distance = 1400.0
+bus = &"SFX"
+
+[node name="Hand" type="Node2D" parent="."]
+z_index = -3
+texture_filter = 1
+material = ExtResource("look")
+script = ExtResource("hand_view")
+hand = ExtResource("hand")
+
+[node name="Figure" type="Node2D" parent="."]
+z_index = -1
+texture_filter = 1
+material = ExtResource("look")
+script = ExtResource("figure")
+
+[node name="Front" type="Node2D" parent="."]
+z_index = 2
+texture_filter = 1
+material = ExtResource("look")
+script = ExtResource("front")
+rail = ExtResource("rail")
+bell = ExtResource("bell")
+
+[connection signal="put_on" from="." to="Creak" method="play"]

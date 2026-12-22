@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/string_beam.gd" id="beam"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/states/state_holds.gd" id="holds"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/states/state_snaps.gd" id="snaps"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/states/state_cut.gd" id="cut"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string.wav" id="tone"]
+
+[node name="StringBeam" type="StaticBody2D"]
+script = ExtResource("beam")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Tone" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("tone")
+max_distance = 1600.0
+bus = &"SFX"
+
+[node name="Chips" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 70.0
+initial_velocity_max = 210.0
+scale_amount_min = 1.5
+scale_amount_max = 4.0
+color = Color(0.72, 0.66, 0.56, 1)
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_holds")
+steps_itself = false
+
+[node name="state_holds" type="Node" parent="FSM"]
+script = ExtResource("holds")
+
+[node name="state_snaps" type="Node" parent="FSM"]
+script = ExtResource("snaps")
+
+[node name="state_cut" type="Node" parent="FSM"]
+script = ExtResource("cut")

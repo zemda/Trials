@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/take_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/marks/leap_mark.gd" id="mark"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/take_cast.gd" id="cast"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/stage_curtain.gd" id="curtain"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/limelight.gd" id="limelight"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/footlights.gd" id="footlights"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/shadow_thrower.gd" id="thrower"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/audience.tscn" id="audience"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/curtain.svg" id="velvet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footlight.svg" id="hood"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk.svg" id="chalk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cave/mote.svg" id="mote"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/footlight.gdshader" id="glow"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/velvet.gdshader" id="pile"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/stage_lamps.gd" id="lamps"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_opens.gd" id="opens"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_take.gd" id="take"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_knocks.gd" id="knocks"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_curtain.gd" id="falls"]
+
+[sub_resource type="Gradient" id="Fall"]
+offsets = PackedFloat32Array(0, 0.14, 0.34, 0.62, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.68, 1, 1, 1, 0.32, 1, 1, 1, 0.09, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("Fall")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Shine"]
+shader = ExtResource("glow")
+
+[sub_resource type="ShaderMaterial" id="Velvet"]
+shader = ExtResource("pile")
+
+[sub_resource type="Gradient" id="Disc"]
+offsets = PackedFloat32Array(0, 0.78, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.78, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Pool"]
+gradient = SubResource("Disc")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="TakeStage" type="Node2D"]
+script = ExtResource("stage")
+
+[node name="Mark" type="Node2D" parent="."]
+visibility_layer = 2
+z_index = 1
+script = ExtResource("mark")
+
+[node name="Chalk" type="Sprite2D" parent="Mark"]
+texture_filter = 2
+position = Vector2(0, 14)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("chalk")
+
+[node name="Footlights" type="Node2D" parent="."]
+visibility_layer = 2
+z_index = 1
+script = ExtResource("footlights")
+lamps = PackedVector2Array(-416, -32, -352, -32, -288, -32, -224, -32, -160, -32, -106, -32, -42, 0, 56, -160, 112, -128, 160, -96, 208, -64, 256, -32, 320, 0, 384, 0, 448, 0)
+hood = ExtResource("hood")
+shines_on = Array[ShaderMaterial]([SubResource("Shine"), SubResource("Velvet")])
+
+[node name="Glow" type="Sprite2D" parent="Footlights"]
+z_index = -2
+material = SubResource("Shine")
+texture = SubResource("Glow")
+region_enabled = true
+region_rect = Rect2(0, 0, 0, 0)
+
+[node name="Limelight" type="Node2D" parent="."]
+visibility_layer = 2
+z_index = 3
+material = SubResource("Add")
+top_level = true
+script = ExtResource("limelight")
+
+[node name="Pool" type="Sprite2D" parent="Limelight"]
+modulate = Color(0.22, 0.25, 0.25, 1)
+z_index = -4
+use_parent_material = true
+texture = SubResource("Pool")
+
+[node name="Wash" type="Sprite2D" parent="Limelight"]
+modulate = Color(0.07, 0.08, 0.08, 1)
+use_parent_material = true
+texture = SubResource("Pool")
+
+[node name="HisShadow" type="Node2D" parent="." node_paths=PackedStringArray("footlights")]
+script = ExtResource("thrower")
+footlights = NodePath("../Footlights")
+
+[node name="Puppet" parent="." instance=ExtResource("puppet")]
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+visibility_layer = 2
+z_index = 2
+position = Vector2(0, -12)
+emitting = false
+amount = 70
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.94
+texture = ExtResource("mote")
+emission_shape = 3
+emission_rect_extents = Vector2(470, 18)
+direction = Vector2(0, -1)
+spread = 26.0
+gravity = Vector2(0, 26)
+initial_velocity_min = 8.0
+initial_velocity_max = 46.0
+damping_min = 18.0
+damping_max = 30.0
+color = Color(0.9, 0.72, 0.45, 0.5)
+
+[node name="Curtain" type="Node2D" parent="."]
+visibility_layer = 2
+z_index = 6
+position = Vector2(-496, -360)
+material = SubResource("Velvet")
+texture_filter = 2
+script = ExtResource("curtain")
+texture = ExtResource("velvet")
+
+[node name="Audience" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("audience")]
+stage = NodePath("..")
+
+[node name="Lamps" type="Node" parent="." node_paths=PackedStringArray("stage", "limelight", "footlights", "dust", "his_shadow")]
+script = ExtResource("lamps")
+stage = NodePath("..")
+limelight = NodePath("../Limelight")
+footlights = NodePath("../Footlights")
+dust = NodePath("../Dust")
+his_shadow = NodePath("../HisShadow")
+
+[node name="Cast" type="Node" parent="."]
+script = ExtResource("cast")
+
+[node name="FSM" type="Node" parent="."]
+script = ExtResource("fsm")
+default_state_path = NodePath("state_opens")
+steps_itself = false
+
+[node name="state_opens" type="Node" parent="FSM"]
+script = ExtResource("opens")
+
+[node name="state_take" type="Node" parent="FSM"]
+script = ExtResource("take")
+
+[node name="state_knocks" type="Node" parent="FSM"]
+script = ExtResource("knocks")
+
+[node name="state_curtain" type="Node" parent="FSM"]
+script = ExtResource("falls")

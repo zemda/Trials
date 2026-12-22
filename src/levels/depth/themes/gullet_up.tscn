@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://levels/depth/themes/gullet_up_light.tres" id="gullet_up_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/beyond.svg" id="beyond"]
+[ext_resource type="Script" path="res://levels/depth/skin/endless_rock.gd" id="endless_rock"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/well.tscn" id="well"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/ribs.tscn" id="ribs"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/dance.tscn" id="dance"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/rings.tscn" id="rings"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/hall.tscn" id="hall"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/gullet.tscn" id="gullet"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/skin.tscn" id="skin"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/sun.tscn" id="sun"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/jaw.tscn" id="jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/face_detail.svg" id="face_detail"]
+
+[node name="Depth" instance=ExtResource("outdoor_depth")]
+light = ExtResource("gullet_up_light")
+
+[node name="EndlessRock" type="Node2D" parent="."]
+script = ExtResource("endless_rock")
+z_index = -6
+rock = ExtResource("beyond")
+
+[node name="Well" parent="." instance=ExtResource("well")]
+
+[node name="Ribs" parent="." instance=ExtResource("ribs")]
+
+[node name="Dance" parent="." instance=ExtResource("dance")]
+
+[node name="Rings" parent="." instance=ExtResource("rings")]
+
+[node name="Hall" parent="." instance=ExtResource("hall")]
+
+[node name="Gullet" parent="." instance=ExtResource("gullet")]
+
+[node name="ThinSkin" parent="." instance=ExtResource("skin")]
+
+[node name="Sun" parent="." instance=ExtResource("sun")]
+
+[node name="Jaw" parent="." instance=ExtResource("jaw")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face_detail")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])

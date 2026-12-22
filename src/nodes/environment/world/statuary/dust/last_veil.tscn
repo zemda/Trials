@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/dust_veil.tscn" id="veil"]
+
+[node name="LastVeil" instance=ExtResource("veil")]
+takes = 2.2
+when_past = 24.0
+when_looked_at = 0.7

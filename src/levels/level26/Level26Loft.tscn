@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_gwgdn"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_jl161"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_lgqgl"]
+[ext_resource type="Resource" path="res://levels/background/themes/flies.tres" id="4_ad64r"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_f2yxu"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_iq27h"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/01_reserved_climb.tscn" id="7_pmw6w"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/03_two_hands.tscn" id="8_hevpe"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/04_string_or_gallery.tscn" id="9_fbmsb"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/05_falling_flats.tscn" id="10_3dg5v"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/06_cut.tscn" id="11_y1mti"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/07_curtain_call.tscn" id="12_t88gf"]
+
+[node name="Level26Loft" type="Node2D" unique_id=694192671 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_gwgdn")
+camera_limit_left = -16.0
+camera_limit_right = 2080.0
+camera_limit_top = -4064.0
+camera_limit_bottom = 256.0
+level_name = "Level26Loft"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 220.0
+abilities = 7
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=797898561]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1863085885 instance=ExtResource("2_jl161")]
+
+[node name="Background" parent="." unique_id=599711314 instance=ExtResource("3_lgqgl")]
+z_index = -5
+offset_left = -816.0
+offset_top = -4664.0
+offset_right = 2880.0
+offset_bottom = 856.0
+map_theme = ExtResource("4_ad64r")
+
+[node name="DebugUi" parent="." unique_id=1998914715 instance=ExtResource("5_f2yxu")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1325071840]
+position = Vector2(128, -8)
+
+[node name="Map" type="Node" parent="." unique_id=274645241]
+
+[node name="base" parent="Map" unique_id=1661191451 groups=["Wrappable"] instance=ExtResource("6_iq27h")]
+
+[node name="Beats" type="Node2D" parent="." unique_id=1210265426]
+
+[node name="B01ReservedClimb" parent="Beats" unique_id=197156691 instance=ExtResource("7_pmw6w")]
+position = Vector2(96, 0)
+
+[node name="B03TwoHands" parent="Beats" unique_id=809714221 instance=ExtResource("8_hevpe")]
+position = Vector2(96, -1344)
+
+[node name="B04StringOrGallery" parent="Beats" unique_id=118961009 instance=ExtResource("9_fbmsb")]
+position = Vector2(96, -2240)
+
+[node name="B05FallingFlats" parent="Beats" unique_id=1164821675 instance=ExtResource("10_3dg5v")]
+position = Vector2(96, -3136)
+
+[node name="B06Cut" parent="Beats" unique_id=785840134 instance=ExtResource("11_y1mti")]
+position = Vector2(544, -3872)
+
+[node name="B07CurtainCall" parent="Beats" unique_id=785125116 instance=ExtResource("12_t88gf")]
+position = Vector2(1056, 0)

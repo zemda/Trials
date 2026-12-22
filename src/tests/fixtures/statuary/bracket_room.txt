@@ -1,0 +1,48 @@
+name: Bracket Room
+origin: 0,-24
+background.map_theme: res://levels/background/themes/statuary.tres
+abilities: dash, slam
+respawn_height: 260
+map:
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#  S                                                                     F
+##############                                              ################
+##############                                              ################
+##############                                              ################
+##############                                              ################
+
+
+
+
+
+
+
+
+
+objects:
+@33,-13 scene=res://nodes/environment/world/statuary/bracket.tscn anchor=bottom
+@63,-1 scene=res://nodes/environment/world/statuary/taker.tscn anchor=bottom wakes=-100000 leash=Vector2(56,64)
+@67,-1 scene=res://nodes/environment/world/statuary/taker.tscn anchor=bottom wakes=-100000 leash=Vector2(120,64)
+@1,-23 scene=res://nodes/player/gaze/gaze.tscn anchor=centre

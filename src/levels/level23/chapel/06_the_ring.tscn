@@ -1,0 +1,47 @@
+[gd_scene format=4]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_y2ivu"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_shjy2"]
+
+[node name="B06TheRing" type="Node2D" unique_id=1370146886]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=2143082351]
+offset_left = -128.0
+offset_top = -224.0
+offset_right = 704.0
+offset_bottom = 256.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1526172694]
+position = Vector2(592, 24)
+
+[node name="Number" type="Label" parent="." unique_id=2049040642]
+z_index = -4
+offset_left = 552.0
+offset_top = -88.0
+offset_right = 552.0
+offset_bottom = -88.0
+theme_override_fonts/font = ExtResource("2_y2ivu")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "5.6"
+
+[node name="Checkpoint" parent="." unique_id=665250249 instance=ExtResource("3_shjy2")]
+position = Vector2(592, 12)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1405606231]
+
+[node name="5_6 F stump only after the leg breaks" type="Marker2D" parent="Pieces" unique_id=168718610]
+editor_description = "5.6 F stump only after the leg breaks: x 69, u -2. the ground at x 67 to 71 is not there before that"
+position = Vector2(592, 32)
+gizmo_extents = 16.0
+
+[node name="5_6 o ring" type="Marker2D" parent="Pieces" unique_id=45250563]
+editor_description = "5.6 o ring: x 50, u 6. left where the bell hung, he hooks it, the view comes forward, a jerk every 4 s swings him 3 t"
+position = Vector2(288, -96)
+gizmo_extents = 16.0
+
+[node name="5_6 F bell tears off" type="Marker2D" parent="Pieces" unique_id=827084749]
+editor_description = "5.6 F bell tears off: x 50, u 4. takes the pulpit and a piece of the belly, the nave water pours after it"
+position = Vector2(288, -64)
+gizmo_extents = 16.0

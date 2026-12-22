@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+
+[node name="B04Shuttle" type="Node2D" unique_id=1087124274]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=519853388]
+offset_top = -304.0
+offset_right = 704.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=30910674]
+position = Vector2(128, -8)

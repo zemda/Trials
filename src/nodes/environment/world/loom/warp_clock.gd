@@ -1,0 +1,54 @@
+class_name WarpClock
+extends PhaseController
+## the clack of the loom: warp fields, shuttles and iron frames go by it, after a death it starts from the beginning
+
+## seconds from clack to clack
+@export var beat := 1.25
+
+## clacks since the level or the last death
+var beats := 0
+
+var _kept_active := true
+
+
+func _init() -> void:
+	super()
+	mode = Mode.BEAT
+	warn_ticks = 0
+	swapped.connect(func(_group: int) -> void: beats += 1)
+
+
+func _ready() -> void:
+	_kept_active = active
+	_count_beat()
+	super()
+
+
+func _physics_process(delta: float) -> void:
+	_count_beat()
+	super(delta)
+
+
+func register(block: PhaseBlock) -> void:
+	super(block)
+	if block is WarpField:
+		(block as WarpField).clock = self
+
+
+func seconds_to_clack() -> float:
+	return ticks_to_swap() / float(Engine.physics_ticks_per_second)
+
+
+func reset() -> void:
+	beats = 0
+	active = _kept_active
+	super()
+
+
+# the warp always begins with the same half, only a silenced one stays silent
+func keep() -> void:
+	_kept_active = active
+
+
+func _count_beat() -> void:
+	beat_ticks = roundi(beat * Engine.physics_ticks_per_second)

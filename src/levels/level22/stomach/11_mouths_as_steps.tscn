@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_npqbr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pale_nerve.tscn" id="p_nerve"]
+
+[node name="B11MouthsAsSteps" type="Node2D" unique_id=1352777994]
+
+[node name="Tiles" parent="." unique_id=45450051 instance=ExtResource("1_npqbr")]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1351255382]
+offset_left = -1520.0
+offset_top = -480.0
+offset_right = 160.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1780930669]
+position = Vector2(-24, 1464)
+
+[node name="Pieces" type="Node2D" parent="."]
+
+[node name="PaleNerve" parent="Pieces" instance=ExtResource("p_nerve")]
+position = Vector2(-1536, -64)
+rotation = 3.1415927
+stem = 26.0
+
+[node name="Over" type="Node2D" parent="."]
+
+[node name="PaleNerveOver" parent="Over" instance=ExtResource("p_nerve")]
+position = Vector2(-1536, 1280)
+rotation = -3.1415927
+scale = Vector2(1, -1)
+stem = 26.0

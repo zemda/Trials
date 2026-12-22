@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/tongue.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cdwwmrhmbx4by" path="res://nodes/environment/world/rope/RopeSettings.tres" id="2"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="loop"]
+
+[node name="Tongue" type="Node2D"]
+z_index = 2
+script = ExtResource("1")
+segment_count = 43
+settings = ExtResource("2")
+
+[node name="Reel" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("loop")
+key = &"tongue"
+on = false
+reach = 1100.0
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1100.0
+
+[connection signal="reeled" from="." to="Reel" method="stir"]
+[connection signal="bit" from="." to="Sound" method="say" binds=[&"snap"]]

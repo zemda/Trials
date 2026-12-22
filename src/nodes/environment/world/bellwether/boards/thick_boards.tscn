@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/boards/thick_boards.gd" id="boards"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/palm_print.tscn" id="print"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(48, 16)
+
+[node name="ThickBoards" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("boards")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Box")
+
+[node name="Whole" type="Node2D" parent="."]
+
+[node name="Plank1" type="Polygon2D" parent="Whole"]
+color = Color(0.3, 0.24, 0.18, 1)
+polygon = PackedVector2Array(-24, -8, -8, -8, -8, 8, -24, 8)
+
+[node name="Rim" type="Line2D" parent="Whole/Plank1"]
+points = PackedVector2Array(-24, -8, -8, -8, -8, 8, -24, 8)
+closed = true
+width = 2.0
+default_color = Color(0.75, 0.62, 0.48, 1)
+
+[node name="Plank2" type="Polygon2D" parent="Whole"]
+color = Color(0.3, 0.24, 0.18, 1)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[node name="Rim" type="Line2D" parent="Whole/Plank2"]
+points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+closed = true
+width = 2.0
+default_color = Color(0.75, 0.62, 0.48, 1)
+
+[node name="Plank3" type="Polygon2D" parent="Whole"]
+color = Color(0.3, 0.24, 0.18, 1)
+polygon = PackedVector2Array(8, -8, 24, -8, 24, 8, 8, 8)
+
+[node name="Rim" type="Line2D" parent="Whole/Plank3"]
+points = PackedVector2Array(8, -8, 24, -8, 24, 8, 8, 8)
+closed = true
+width = 2.0
+default_color = Color(0.75, 0.62, 0.48, 1)
+
+[node name="Band" type="Line2D" parent="Whole"]
+points = PackedVector2Array(-24, 3, 24, 3)
+width = 4.0
+default_color = Color(0.5, 0.55, 0.55, 1)
+
+[node name="Print" parent="Whole" instance=ExtResource("print")]
+position = Vector2(8, 0)
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+position = Vector2(0, -8)
+emission_shape = 3
+emission_rect_extents = Vector2(24, 1)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 20.0
+initial_velocity_max = 70.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.7, 0.62, 0.5, 0.6)
+
+[node name="Chips" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 26
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(24, 8)
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 80.0
+initial_velocity_max = 260.0
+angular_velocity_max = 500.0
+scale_amount_min = 3.0
+scale_amount_max = 8.0
+color = Color(0.62, 0.5, 0.36, 1)

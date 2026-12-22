@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/turn/loose_crate.tscn" id="1_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/barrel.svg" id="2_barrel"]
+
+[sub_resource type="RectangleShape2D" id="Shape_barrel"]
+size = Vector2(28, 40)
+
+[node name="LooseBarrel" groups=["loose", "storable"] instance=ExtResource("1_crate")]
+
+[node name="Shape" parent="." index="0"]
+shape = SubResource("Shape_barrel")
+
+[node name="Sprite" parent="." index="1"]
+texture = ExtResource("2_barrel")
+
+[node name="Mark" parent="." index="2"]
+texture = null

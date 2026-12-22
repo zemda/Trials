@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/heel_thread.gd" id="heel"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_line.tscn" id="line"]
+
+[node name="HeelThread" type="Node2D"]
+script = ExtResource("heel")
+
+[node name="Line" parent="." instance=ExtResource("line")]
+top_level = true
+gives = 4.0

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level22/coils/pieces/worm.tscn" id="1_worm"]
+
+[node name="Worm" instance=ExtResource("1_worm")]
+
+[node name="Plates" parent="Picture/Head" index="3"]
+key = &"worm_high"

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/front/heap.svg" id="2_t"]
+
+[node name="LoomHeap" type="Node2D"]
+script = ExtResource("1_f")
+area = Rect2(-190, -174, 380, 174)
+parts = Array[Rect2]([Rect2(-190, -119, 44, 119), Rect2(-146, -154, 44, 154), Rect2(-102, -174, 176, 174), Rect2(74, -152, 44, 152), Rect2(118, -125, 72, 125)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_t")
+centered = false
+offset = Vector2(-190, -190)

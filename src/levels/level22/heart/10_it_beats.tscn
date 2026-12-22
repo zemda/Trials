@@ -1,0 +1,1130 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_xt2wo"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/vein_way.tscn" id="p1_vein_way"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/own_heart.gd" id="p2_own_hear"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/beat_dawn.gd" id="p3_beat_daw"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="p4_muscle_r"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pulse_crab.tscn" id="p6_pulse_cr"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/plays_on_beat.gd" id="plays"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/fleeing_crab.gd" id="flees"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_skin.svg" id="4_10_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_skin_lit.svg" id="4_10_skin_lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_shaft.svg" id="4_10_shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_shaft_lit.svg" id="4_10_shaft_lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_light.svg" id="4_10_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_floor_hoop.svg" id="4_10_floor_hoop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_floor_lip_left.svg" id="4_10_floor_lip_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_floor_lip_right.svg" id="4_10_floor_lip_right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_string_up.svg" id="4_10_string_up"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_string_low.svg" id="4_10_string_low"]
+[ext_resource type="Material" path="res://assets/shaders/laid_bare_material.tres" id="bare"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_rock_left.svg" id="4_10_rock_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_rock_wall.svg" id="4_10_rock_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_rock_down.svg" id="4_10_rock_down"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_10_rock_lit.svg" id="4_10_rock_lit"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Silent"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Strings/Up1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0096]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Strings/Up1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Strings/Low1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0096]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Strings/Low1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Strings/Low1:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(214, 6)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Strings/Low1:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Strings/Up2:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.279]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Strings/Up2:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../Strings/Low2:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.279]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../Strings/Low2:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../Strings/Low2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(238, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../Strings/Low2:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../Strings/Up3:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8779]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../Strings/Up3:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../Strings/Low3:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8779]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../Strings/Low3:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../Strings/Low3:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(362, 6)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../Strings/Low3:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../Strings/Up4:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2886]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../Strings/Up4:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../Strings/Low4:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2886]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../Strings/Low4:scale")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../Strings/Low4:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(338, 0)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../Strings/Low4:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../RockLit:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../RockLit:instance_shader_parameters/front")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../RockLit:modulate")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Dawn/Light:modulate")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Dawn/ShaftLit:modulate")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="FourthBeat"]
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Strings/Up1:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.157, 0.428, 0.758, 1.107, 1.514),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.0096, -1.0096, -1.2318, 0.3433, -0.2019, 0.101, -0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Strings/Up1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.13, 0.26, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.12, 0.78), Vector2(0.98, 0.93), Vector2(1, 0.9)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Strings/Low1:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.14, 0.3, 0.48, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.0096, -1.0096, -1.1896, -1.3596, -1.52, -1.46, -0.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Strings/Low1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.13, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.1, 0.74), Vector2(1, 0.86)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Strings/Low1:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.9600000000000001, 1.12, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(214, 6), Vector2(214, 6), Vector2(220, 20), Vector2(226, 66), Vector2(230, 156), Vector2(234, 326)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Strings/Low1:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Strings/Up2:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.517, 0.955, 1.487, 2.05, 2.708),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.279, -0.279, -0.3404, 0.0949, -0.0558, 0.0279, -0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Strings/Up2:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.43, 0.56, 0.78),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.12, 0.78), Vector2(0.98, 0.93), Vector2(1, 0.9)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../Strings/Low2:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.44, 0.6, 0.78, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.279, -0.279, -0.459, -0.899, -1.52, -1.46, -0.5]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../Strings/Low2:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.43, 0.6599999999999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.1, 0.74), Vector2(1, 0.86)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../Strings/Low2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.9600000000000001, 1.12, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(238, 0), Vector2(238, 0), Vector2(244, 14), Vector2(250, 60), Vector2(254, 150), Vector2(258, 320)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../Strings/Low2:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../Strings/Up3:rotation")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.31, 0.62, 0.995, 1.393, 1.857),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.8779, 0.8779, 1.0711, -0.2985, 0.1756, -0.0878, 0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../Strings/Up3:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.27, 0.4, 0.62),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.12, 0.78), Vector2(0.98, 0.93), Vector2(1, 0.9)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../Strings/Low3:rotation")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.28, 0.44, 0.62, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.8779, 0.8779, 1.0579, 1.2279, 1.52, 1.46, 0.5]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../Strings/Low3:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.27, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.1, 0.74), Vector2(1, 0.86)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../Strings/Low3:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.9600000000000001, 1.12, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(362, 6), Vector2(362, 6), Vector2(356, 20), Vector2(350, 66), Vector2(346, 156), Vector2(342, 326)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../Strings/Low3:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../Strings/Up4:rotation")
+tracks/18/interp = 2
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.52, 0.677, 1.117, 1.652, 2.217, 2.877),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.2886, 0.2886, 0.3521, -0.0981, 0.0577, -0.0289, 0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../Strings/Up4:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.52, 0.5900000000000001, 0.72, 0.94),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.12, 0.78), Vector2(0.98, 0.93), Vector2(1, 0.9)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../Strings/Low4:rotation")
+tracks/20/interp = 2
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.52, 0.6, 0.76, 0.94, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.2886, 0.2886, 0.4686, 0.9086, 1.52, 1.46, 0.5]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../Strings/Low4:scale")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.52, 0.5900000000000001, 0.8200000000000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.1, 0.74), Vector2(1, 0.86)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../Strings/Low4:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.9600000000000001, 1.12, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(338, 0), Vector2(338, 0), Vector2(332, 14), Vector2(326, 60), Vector2(322, 150), Vector2(318, 320)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../Strings/Low4:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../RockLit:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../RockLit:instance_shader_parameters/front")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.25]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../RockLit:modulate")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.6, 1.6, 1.6, 1), Color(1.08, 1.08, 1.08, 1), Color(1, 1, 1, 1)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Dawn/Light:modulate")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.35, 1.35, 1.35, 1), Color(1.08, 1.08, 1.08, 1), Color(1, 1, 1, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Dawn/ShaftLit:modulate")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.7, 1.7, 1.7, 1), Color(1.08, 1.08, 1.08, 1), Color(1, 1, 1, 1)]
+}
+tracks/29/type = "method"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Sound")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.2, 0.22, 0.36, 0.41, 0.52, 0.6, 0.79, 0.82, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [&"heart", 1.0],
+"method": &"say"
+}, {
+"args": [&"tremble", 0.95],
+"method": &"say"
+}, {
+"args": [&"snap", 0.9],
+"method": &"say"
+}, {
+"args": [&"snap", 0.9],
+"method": &"say"
+}, {
+"args": [&"tremble", 0.83],
+"method": &"say"
+}, {
+"args": [&"snap", 0.9],
+"method": &"say"
+}, {
+"args": [&"tremble", 0.71],
+"method": &"say"
+}, {
+"args": [&"snap", 0.9],
+"method": &"say"
+}, {
+"args": [&"tremble", 0.59],
+"method": &"say"
+}, {
+"args": [&"tremble", 0.47],
+"method": &"say"
+}, {
+"args": [&"below", 1.0],
+"method": &"say"
+}, {
+"args": [&"blood", 0.9],
+"method": &"say"
+}]
+}
+
+[sub_resource type="Animation" id="GoesOn"]
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../RockLit:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.6, 1.6, 1.6, 1), Color(1.08, 1.08, 1.08, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dawn/Light:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.35, 1.35, 1.35, 1), Color(1.08, 1.08, 1.08, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Dawn/ShaftLit:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.7, 1.7, 1.7, 1), Color(1.08, 1.08, 1.08, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sound")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"heart", 1.0],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="Wakes"]
+_data = {
+&"RESET": SubResource("Silent"),
+&"beat": SubResource("FourthBeat"),
+&"goes_on": SubResource("GoesOn")
+}
+
+[sub_resource type="Animation" id="Taut"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Twitches"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.07, 0.11, 0.16, 0.22, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.6, 0), Vector2(-1.5, 0), Vector2(1.2, 0), Vector2(-0.8, 0), Vector2(0.4, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.5, 1.22, 1.16, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Hums"]
+_data = {
+&"RESET": SubResource("Taut"),
+&"beat": SubResource("Twitches")
+}
+
+[node name="B10ItBeats" type="Node2D" unique_id=665934513]
+
+[node name="Tiles" parent="." unique_id=1626148863 instance=ExtResource("1_xt2wo")]
+tile_map_data = PackedByteArray("AAAkAO//AQAAAAEAAAAkAO7/AQAAAAEAAAAkAPD/AQAAAAEAAAAfAOf/AQABAAIAAAAgAOf/AQABAAIAAAAeAOf/AQABAAIAAAD///L/AQACAAEAAAD///P/AQACAAEAAAD///H/AQACAAEAAAAfAAAAAQABAAAAAAAeAAAAAQABAAAAAAAgAAAAAQABAAAAAAAMAOf/AQABAAIAAAANAOf/AQABAAIAAAALAOf/AQABAAIAAAAkAPn/AQAAAAEAAAAkAPj/AQAAAAEAAAAkAPr/AQAAAAEAAAAMAAAAAQACAAAAAAALAAAAAQABAAAAAAD//+//AQACAAEAAAD///D/AQACAAEAAAD//+7/AQACAAEAAAAkAPv/AQAAAAEAAAAkAO3/AQAAAAEAAAAkAOz/AQAAAAEAAAAkAPf/AQAAAAEAAAAkAPb/AQAAAAEAAAAWAOf/AQABAAIAAAAXAOf/AQABAAIAAAAVAOf/AQABAAIAAAAXAAAAAQAAAAAAAAD//+3/AQACAAEAAAD//+z/AQACAAEAAAADAOf/AQABAAIAAAAEAOf/AQABAAIAAAACAOf/AQABAAIAAAADAAAAAQABAAAAAAACAAAAAQABAAAAAAAEAAAAAQABAAAAAAAGAOf/AQABAAIAAAAHAOf/AQABAAIAAAAFAOf/AQABAAIAAAAGAAAAAQABAAAAAAAFAAAAAQABAAAAAAAHAAAAAQABAAAAAAAJAOf/AQABAAIAAAAKAOf/AQABAAIAAAAIAOf/AQABAAIAAAAJAAAAAQABAAAAAAAIAAAAAQABAAAAAAAKAAAAAQABAAAAAAAUAOf/AQABAAIAAAATAOf/AQABAAIAAAAkAOv/AQAAAAEAAAAkAOr/AQAAAAEAAAAYAOf/AQABAAIAAAAYAAAAAQABAAAAAAAaAOf/AQABAAIAAAAbAOf/AQABAAIAAAAZAOf/AQABAAIAAAAaAAAAAQABAAAAAAAZAAAAAQABAAAAAAAbAAAAAQABAAAAAAAkAPX/AQAAAAEAAAAkAOn/AQAAAAEAAAAkAOj/AQAAAAEAAAD//+v/AQACAAEAAAD///b/AQACAAEAAAD///X/AQACAAEAAAABAOf/AQABAAIAAAAAAOf/AQABAAIAAAABAAAAAQABAAAAAAAAAAAAAQABAAAAAAAkAPT/AQAAAAEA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AAADAA4AAQABAAEAAAACAA4AAQABAAEAAAABAA4AAQABAAEAAAAAAA4AAQABAAEAAAD//w4AAQABAAEAAAD+/w4AAQABAAEAAADw/+j/AQABAAEAAADw/+f/AQABAAEAAADw/+b/AQABAAEAAADw/+X/AQABAAEAAADw/+T/AQABAAAAAAAfAA8AAQABAAEAAAAeAA8AAQABAAEAAAAgAA8AAQABAAEAAAAdAA8AAQABAAEAAAAhAA8AAQABAAEAAAAcAA8AAQABAAEAAAAiAA8AAQABAAEAAAAbAA8AAQABAAEAAAAjAA8AAQABAAEAAAAaAA8AAQABAAEAAAAkAA8AAQABAAEAAAAZAA8AAQABAAEAAAAlAA8AAQABAAEAAAAYAA8AAQABAAEAAAAmAA8AAQABAAEAAAAXAA8AAQAAAAEAAAAnAA8AAQACAAEAAAAMAA8AAQACAAEAAAALAA8AAQABAAEAAAAKAA8AAQABAAEAAAAJAA8AAQABAAEAAAAIAA8AAQABAAEAAAAHAA8AAQABAAEAAAAGAA8AAQABAAEAAAAFAA8AAQABAAEAAAAEAA8AAQABAAEAAAADAA8AAQABAAEAAAACAA8AAQABAAEAAAABAA8AAQABAAEAAAAAAA8AAQABAAEAAAD//w8AAQABAAEAAADv/+f/AQABAAEAAADv/+b/AQABAAEAAADv/+X/AQABAAEAAADv/+T/AQABAAAAAAAKABAAAQABAAEAAAAJABAAAQABAAEAAAAIABAAAQABAAEAAAAHABAAAQABAAEAAAAGABAAAQABAAEAAAAFABAAAQABAAEAAAAEABAAAQABAAEAAAADABAAAQABAAEAAAACABAAAQABAAEAAAABABAAAQABAAEAAAAAABAAAQABAAEAAADu/+b/AQABAAEAAADu/+X/AQABAAEAAADu/+T/AQABAAAAAAAKABEAAQABAAEAAAAJABEAAQABAAEAAAAIABEAAQABAAEAAAAHABEAAQABAAEAAAAGABEAAQABAAEAAAAFABEAAQABAAEAAAAEABEAAQABAAEAAAADABEAAQABAAEAAAACABEAAQABAAEAAAABABEAAQABAAEAAADt/+X/AQABAAEAAADt/+T/AQABAAAAAAAKABIAAQABAAEAAAAJABIAAQABAAEAAAAIABIAAQABAAEAAAAHABIAAQABAAEAAAAGABIAAQABAAEAAAAFABIAAQABAAEAAAAEABIAAQABAAEAAAADABIAAQABAAEAAAACABIAAQABAAEAAADs/+T/AQABAAAAAAAKABMAAQAFAAEAAAAJABMAAQABAAEAAAAIABMAAQABAAEAAAAHABMAAQABAAEAAAAGABMAAQABAAEAAAAFABMAAQABAAEAAAAEABMAAQABAAEAAAADABMAAQABAAEAAAAKABQAAQACAAEAAAAJABQAAQABAAEAAAAIABQAAQABAAEAAAAHABQAAQABAAEAAAAGABQAAQABAAEAAAAFABQAAQABAAEAAAAEABQAAQABAAEAAAAKABUAAQACAAEAAAAJABUAAQABAAEAAAAIABUAAQABAAEAAAAHABUAAQABAAEAAAAGABUAAQABAAEAAAAFABUAAQABAAEAAAAKABYAAQACAAEAAAAJABYAAQABAAEAAAAIABYAAQABAAEAAAAHABYAAQABAAEAAAAGABYAAQABAAEAAAAKABcAAQACAAEAAAAJABcAAQABAAEAAAAIABcAAQABAAEAAAAHABcAAQABAAEAAAAKABgAAQACAAEAAAAJABgAAQABAAEAAAAIABgAAQABAAEAAAAKABkAAQACAAEAAAAJABkAAQABAAEAAAAKABoAAQACAAEAAAALABAAAQABAAEAAAALABEAAQABAAEAAAALABIAAQABAAEAAAALABMAAQABAAIAAAAMABAAAQACAAEAAAAMABEAAQACAAEAAAAMABIAAQACAAEAAAAMABMAAQABAAIAAAAXABAAAQAAAAEAAAAXABEAAQAAAAEAAAAXABIAAQAAAAEAAAAXABMAAQABAAIAAAAYABAAAQABAAEAAAAYABEAAQABAAEAAAAYABIAAQABAAEAAAAYABMAAQABAAIAAAAZABAAAQABAAEAAAAZABEAAQABAAEAAAAZABIAAQABAAEAAAAZABMAAQABAAIAAAAaABAAAQABAAEAAAAaABEAAQABAAEAAAAaABIAAQABAAEAAAAaABMAAQABAAIAAAAbABAAAQABAAEAAAAbABEAAQABAAEAAAAbABIAAQABAAEAAAAbABMAAQABAAIAAAAcABAAAQABAAEAAAAcABEAAQABAAEAAAAcABIAAQABAAEAAAAcABMAAQABAAIAAAAdABAAAQABAAEAAAAdABEAAQABAAEAAAAdABIAAQABAAEAAAAdABMAAQABAAIAAAAeABAAAQABAAEAAAAeABEAAQABAAEAAAAeABIAAQABAAEAAAAeABMAAQABAAIAAAAfABAAAQABAAEAAAAfABEAAQABAAEAAAAfABIAAQABAAEAAAAfABMAAQABAAIAAAAgABAAAQABAAEAAAAgABEAAQABAAEAAAAgABIAAQABAAEAAAAgABMAAQABAAIAAAAhABAAAQABAAEAAAAhABEAAQABAAEAAAAhABIAAQABAAEAAAAhABMAAQABAAIAAAAiABAAAQABAAEAAAAiABEAAQABAAEAAAAiABIAAQABAAEAAAAiABMAAQABAAIAAAAjABAAAQABAAEAAAAjABEAAQABAAEAAAAjABIAAQABAAEAAAAjABMAAQABAAIAAAAkABAAAQABAAEAAAAkABEAAQABAAEAAAAkABIAAQABAAEAAAAkABMAAQABAAIAAAAlABAAAQABAAEAAAAlABEAAQABAAEAAAAlABIAAQABAAEAAAAlABMAAQABAAIAAAAmABAAAQABAAEAAAAmABEAAQABAAEAAAAmABIAAQABAAEAAAAmABMAAQABAAIAAAAnABAAAQACAAEAAAAnABEAAQACAAEAAAAnABIAAQACAAEAAAAnABMAAQACAAIAAAA=")
+
+[node name="Shaft" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(204, -18)
+texture = ExtResource("4_10_shaft")
+centered = false
+
+[node name="Skin" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-300, -384)
+texture = ExtResource("4_10_skin")
+centered = false
+
+[node name="RockLeft" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-620, -384)
+texture = ExtResource("4_10_rock_left")
+centered = false
+material = ExtResource("bare")
+instance_shader_parameters/under = Vector4(120, 60, 0, 0)
+
+[node name="RockWall" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(581, -384)
+texture = ExtResource("4_10_rock_wall")
+centered = false
+material = ExtResource("bare")
+instance_shader_parameters/under = Vector4(0, 0, 0, 0)
+
+[node name="RockDown" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-268, 0)
+texture = ExtResource("4_10_rock_down")
+centered = false
+material = ExtResource("bare")
+instance_shader_parameters/under = Vector4(60, 0, 0, 0)
+
+[node name="RockLit" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-268, 0)
+texture = ExtResource("4_10_rock_lit")
+centered = false
+material = ExtResource("bare")
+instance_shader_parameters/under = Vector4(60, 0, 0, 0)
+instance_shader_parameters/front = 0.0
+visible = false
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2086686740]
+position = Vector2(40, -8)
+
+[node name="Way" parent="." instance=ExtResource("p1_vein_way")]
+points = PackedVector2Array(-48, -44.8, 48, -44.8, 112, -19.2, 464, -19.2, 512, -64, 512, -361.4)
+
+[node name="Heart" type="Node2D" parent="." node_paths=PackedStringArray("ring")]
+position = Vector2(288, -128)
+script = ExtResource("p2_own_hear")
+hall = Vector2(448, 352)
+ring = NodePath("Ring")
+
+[node name="Ring" parent="Heart" instance=ExtResource("p4_muscle_r")]
+position = Vector2(0, 160)
+wide = 10
+daylight = false
+
+[node name="Dawn" type="Node2D" parent="Heart"]
+script = ExtResource("p3_beat_daw")
+stays = 0.8
+rise = 0.9
+
+[node name="ShaftLit" type="Sprite2D" parent="Heart/Dawn"]
+z_index = -2
+position = Vector2(-84, 110)
+texture = ExtResource("4_10_shaft_lit")
+centered = false
+
+[node name="SkinLit" type="Sprite2D" parent="Heart/Dawn"]
+z_index = -2
+position = Vector2(-588, -256)
+texture = ExtResource("4_10_skin_lit")
+centered = false
+
+[node name="Light" type="Sprite2D" parent="Heart/Dawn"]
+z_index = -1
+material = SubResource("Add")
+position = Vector2(-210, -322)
+scale = Vector2(2, 2)
+texture = ExtResource("4_10_light")
+centered = false
+
+[node name="Left" parent="Heart/Ring"]
+texture = null
+
+[node name="Lip" type="Sprite2D" parent="Heart/Ring/Left"]
+scale = Vector2(0.5, 1)
+texture = ExtResource("4_10_floor_lip_left")
+centered = false
+offset = Vector2(-80, -50)
+
+[node name="Right" parent="Heart/Ring"]
+texture = null
+
+[node name="Lip" type="Sprite2D" parent="Heart/Ring/Right"]
+scale = Vector2(-0.5, 1)
+texture = ExtResource("4_10_floor_lip_right")
+centered = false
+offset = Vector2(0, -50)
+
+[node name="Hoop" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(206, -20)
+texture = ExtResource("4_10_floor_hoop")
+centered = false
+
+[node name="Strings" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Up1" type="Sprite2D" parent="Strings"]
+position = Vector2(4, -126)
+rotation = -1.0096
+texture = ExtResource("4_10_string_up")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 156, 16, 94)
+
+[node name="Low1" type="Sprite2D" parent="Strings"]
+position = Vector2(214, 6)
+rotation = -1.0096
+texture = ExtResource("4_10_string_low")
+centered = false
+offset = Vector2(-22, -166)
+
+[node name="Up2" type="Sprite2D" parent="Strings"]
+position = Vector2(128, -384)
+rotation = -0.279
+texture = ExtResource("4_10_string_up")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 5, 16, 245)
+
+[node name="Low2" type="Sprite2D" parent="Strings"]
+position = Vector2(238, 0)
+rotation = -0.279
+texture = ExtResource("4_10_string_low")
+centered = false
+offset = Vector2(-22, -166)
+
+[node name="Up3" type="Sprite2D" parent="Strings"]
+position = Vector2(574, -170)
+rotation = 0.8779
+texture = ExtResource("4_10_string_up")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 128, 16, 122)
+
+[node name="Low3" type="Sprite2D" parent="Strings"]
+position = Vector2(362, 6)
+rotation = 0.8779
+texture = ExtResource("4_10_string_low")
+centered = false
+offset = Vector2(-22, -166)
+
+[node name="Up4" type="Sprite2D" parent="Strings"]
+position = Vector2(452, -384)
+rotation = 0.2886
+texture = ExtResource("4_10_string_up")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 3, 16, 247)
+
+[node name="Low4" type="Sprite2D" parent="Strings"]
+position = Vector2(338, 0)
+rotation = 0.2886
+texture = ExtResource("4_10_string_low")
+centered = false
+offset = Vector2(-22, -166)
+
+[node name="Hums" type="AnimationPlayer" parent="Strings"]
+script = ExtResource("plays")
+libraries = {
+&"": SubResource("Hums")
+}
+
+[node name="Sound" type="Node2D" parent="Heart"]
+position = Vector2(0, 150)
+script = ExtResource("cue")
+
+[node name="Wakes" type="AnimationPlayer" parent="Heart"]
+script = ExtResource("plays")
+libraries = {
+&"": SubResource("Wakes")
+}
+next/beat = &"goes_on"
+
+[node name="Crab1" parent="." node_paths=PackedStringArray("fears") instance=ExtResource("p6_pulse_cr")]
+position = Vector2(64, 0)
+script = ExtResource("flees")
+fears = NodePath("../Heart")
+runs = -380.0
+span = 8.0
+
+[node name="Crab2" parent="." node_paths=PackedStringArray("fears") instance=ExtResource("p6_pulse_cr")]
+position = Vector2(138, 0)
+script = ExtResource("flees")
+fears = NodePath("../Heart")
+runs = -430.0
+span = 8.0
+
+[node name="Crab3" parent="." node_paths=PackedStringArray("fears") instance=ExtResource("p6_pulse_cr")]
+position = Vector2(418, 0)
+script = ExtResource("flees")
+fears = NodePath("../Heart")
+runs = -450.0
+span = 8.0
+
+[node name="Crab4" parent="." node_paths=PackedStringArray("fears") instance=ExtResource("p6_pulse_cr")]
+position = Vector2(500, 0)
+script = ExtResource("flees")
+fears = NodePath("../Heart")
+runs = -480.0
+span = 8.0
+
+[editable path="Heart/Ring"]

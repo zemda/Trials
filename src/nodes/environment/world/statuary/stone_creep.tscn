@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_creep.gd" id="creep"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_skin.gd" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
+
+[node name="StoneCreep" type="Node2D"]
+script = ExtResource("creep")
+
+[node name="Skin" type="CanvasGroup" parent="."]
+visible = false
+z_index = 2
+z_as_relative = false
+top_level = true
+physics_interpolation_mode = 2
+script = ExtResource("skin")
+
+[node name="Crumbs" type="CPUParticles2D" parent="."]
+z_index = 2
+z_as_relative = false
+top_level = true
+emitting = false
+amount = 14
+lifetime = 0.45
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(6, 2)
+direction = Vector2(0, 1)
+spread = 60.0
+gravity = Vector2(0, 700)
+initial_velocity_max = 40.0
+scale_amount_min = 0.4
+scale_amount_max = 1.0
+
+[node name="Grind" parent="." instance=ExtResource("grind")]
+loudness = 0.5

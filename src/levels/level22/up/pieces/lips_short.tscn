@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/mouth.tscn" id="mouth"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/bite_look.gd" id="look"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_jaw_short.svg" id="jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_lip_short.svg" id="lip"]
+
+[node name="Mouth" instance=ExtResource("mouth")]
+wide = 3.0
+throat = 0.0
+reach = 4.5
+bites = true
+
+[node name="Look" parent="." index="2"]
+script = ExtResource("look")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Look" index="0"]
+rect = Rect2(-60, -88, 120, 132)
+
+[node name="Jaw" type="Sprite2D" parent="Look" index="1"]
+position = Vector2(0, 12)
+texture = ExtResource("jaw")
+centered = false
+offset = Vector2(-30, -4)
+hframes = 3
+frame = 1
+
+[node name="Left" type="Sprite2D" parent="Look" index="2"]
+z_index = 1
+texture = ExtResource("lip")
+centered = false
+offset = Vector2(-48, -24)
+
+[node name="Right" type="Sprite2D" parent="Look" index="3"]
+z_index = 1
+texture = ExtResource("lip")
+centered = false
+offset = Vector2(-6, -24)
+flip_h = true

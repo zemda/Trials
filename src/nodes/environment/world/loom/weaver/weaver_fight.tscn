@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loom_trail.gd" id="90_trail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/stitch.svg" id="91_stitch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/bands.svg" id="92_bands"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_fight.gd" id="1_fight"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_stage.gd" id="2_stage"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver.tscn" id="3_weaver"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loom_beat.gd" id="4_beat"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/wood.wav" id="5_wood"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="6_flag"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_door.gd" id="8_door"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loom_lift.gd" id="9_lift"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/woven.svg" id="20_woven"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/cloth.svg" id="21_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/shuttle.svg" id="22_shuttle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/door_light.svg" id="23_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/door_leaf.svg" id="24_leaf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/door_frame.svg" id="25_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/beam.svg" id="26_beam"]
+
+[sub_resource type="Resource" id="Stage_0"]
+script = ExtResource("2_stage")
+height = 18.0
+loom_runs = false
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+height = 14.0
+stabs_on = PackedInt32Array(1)
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+height = 11.0
+back_at = 11.0
+stabs_on = PackedInt32Array(1)
+floor_shifts = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+height = 7.0
+bar = 3
+stabs_on = PackedInt32Array(1, 2)
+up_on = PackedInt32Array(2)
+floor_shifts = true
+shuttle_on = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+height = 7.0
+loom_runs = false
+
+[sub_resource type="RectangleShape2D" id="Rim"]
+size = Vector2(224, 6)
+
+[sub_resource type="RectangleShape2D" id="Roof"]
+size = Vector2(224, 16)
+
+[node name="WeaverFight" type="Node2D"]
+script = ExtResource("1_fight")
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_0"), SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4")])
+
+[node name="Beat" type="Node" parent="."]
+script = ExtResource("4_beat")
+
+[node name="Clack" type="AudioStreamPlayer" parent="Beat"]
+stream = ExtResource("5_wood")
+volume_db = -8.0
+
+[node name="Roof" type="StaticBody2D" parent="."]
+position = Vector2(0, -424)
+
+[node name="Beam" type="Sprite2D" parent="Roof"]
+position = Vector2(-112, -50)
+texture = ExtResource("26_beam")
+centered = false
+region_enabled = true
+region_rect = Rect2(208, 0, 224, 58)
+
+[node name="Box" type="CollisionShape2D" parent="Roof"]
+shape = SubResource("Roof")
+
+[node name="Lift" type="AnimatableBody2D" parent="."]
+visible = false
+sync_to_physics = false
+script = ExtResource("9_lift")
+
+[node name="Cloth" type="Node2D" parent="Lift"]
+top_level = true
+
+[node name="Picture" type="Sprite2D" parent="Lift/Cloth"]
+texture = ExtResource("20_woven")
+centered = false
+offset = Vector2(-112, 0)
+region_enabled = true
+
+[node name="Pattern" type="Sprite2D" parent="Lift/Cloth"]
+texture_repeat = 2
+texture = ExtResource("21_cloth")
+centered = false
+offset = Vector2(-112, 0)
+region_enabled = true
+
+[node name="Trail" type="Node2D" parent="Lift/Cloth"]
+script = ExtResource("90_trail")
+stitch = ExtResource("91_stitch")
+bands = ExtResource("92_bands")
+
+[node name="Rim" type="ColorRect" parent="Lift"]
+z_index = 1
+offset_left = -112.0
+offset_right = 112.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.97, 0.94, 0.86, 1)
+
+[node name="Shuttle" type="Sprite2D" parent="Lift"]
+z_index = 1
+position = Vector2(0, 7)
+texture = ExtResource("22_shuttle")
+
+[node name="Clack" type="AudioStreamPlayer2D" parent="Lift"]
+stream = ExtResource("5_wood")
+volume_db = -10.0
+pitch_scale = 1.3
+
+[node name="Box" type="CollisionShape2D" parent="Lift"]
+position = Vector2(0, 3)
+shape = SubResource("Rim")
+one_way_collision = true
+one_way_collision_margin = 6.0
+
+[node name="Door" type="Node2D" parent="."]
+position = Vector2(-256, -288)
+script = ExtResource("8_door")
+
+[node name="Light" type="Sprite2D" parent="Door"]
+position = Vector2(-17, -54)
+texture = ExtResource("23_light")
+centered = false
+
+[node name="Leaf" type="Sprite2D" parent="Door"]
+position = Vector2(-17, -54)
+texture = ExtResource("24_leaf")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 34, 54)
+
+[node name="Frame" type="Sprite2D" parent="Door"]
+position = Vector2(-23, -62)
+texture = ExtResource("25_frame")
+centered = false
+
+[node name="Thud" type="AudioStreamPlayer2D" parent="Door"]
+stream = ExtResource("5_wood")
+pitch_scale = 0.5
+
+[node name="Flag" parent="." instance=ExtResource("6_flag")]
+visible = false
+position = Vector2(208, -296)
+monitoring = false
+
+[node name="Weaver" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("3_weaver")]
+beat = NodePath("../Beat")

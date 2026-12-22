@@ -1,0 +1,68 @@
+[gd_scene format=4]
+
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_w23ji"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_lri5a"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/loose_ground.gd" id="loose"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
+
+[node name="B02TheEmptySeat" type="Node2D" unique_id=318259617]
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=1960529571]
+offset_left = -16.0
+offset_top = -544.0
+offset_right = 592.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2083316970]
+position = Vector2(16, -168)
+
+[node name="Number" type="Label" parent="." unique_id=1085793638]
+z_index = -4
+offset_left = -24.0
+offset_top = -280.0
+offset_right = -24.0
+offset_bottom = -280.0
+theme_override_fonts/font = ExtResource("2_w23ji")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "5.2"
+
+[node name="Checkpoint" parent="." unique_id=1359900482 instance=ExtResource("3_lri5a")]
+position = Vector2(16, -180)
+
+[node name="LooseGround" type="Node2D" parent="."]
+position = Vector2(24, -160)
+script = ExtResource("loose")
+width = 48.0
+
+[node name="View" parent="." instance=ExtResource("rest")]
+position = Vector2(288, -344)
+size = Vector2i(54, 24)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=1130184122]
+
+[node name="5_2 ~ black water" type="Marker2D" parent="Pieces" unique_id=1647294867]
+editor_description = "5.2 ~ black water: x 46, u 9. x 35 to 57 at u +9, only the water kills"
+position = Vector2(224, -144)
+gizmo_extents = 16.0
+
+[node name="5_2 p pew" type="Marker2D" parent="Pieces" unique_id=1609013720]
+editor_description = "5.2 p pew: x 37.5, u 10. 5 t wide at u +10, carried from x 3 to 8 to 19 to 24 at a footfall, back at the next, one seat empty"
+position = Vector2(88, -160)
+gizmo_extents = 16.0
+
+[node name="5_2 F organ" type="Marker2D" parent="Pieces" unique_id=2145634096]
+editor_description = "5.2 F organ: x 50, u 20. a chord at each footfall"
+position = Vector2(288, -320)
+gizmo_extents = 16.0
+
+[node name="5_2 l far leg" type="Marker2D" parent="Pieces" unique_id=1354506155]
+editor_description = "5.2 l far leg: x 34, u -8. row behind"
+position = Vector2(32, 128)
+gizmo_extents = 16.0
+
+[node name="5_2 l far leg 2" type="Marker2D" parent="Pieces" unique_id=169712874]
+editor_description = "5.2 l far leg: x 66, u -8. row behind"
+position = Vector2(544, 128)
+gizmo_extents = 16.0

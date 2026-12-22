@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/plank.tscn" id="plank"]
+[ext_resource type="Shader" path="res://assets/shaders/stream.gdshader" id="stream"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/heart_band.gd" id="band"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="loop"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/band_low.wav" id="low"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/band_mid.wav" id="mid"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/band_high.wav" id="high"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_stand.svg" id="stand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_column.svg" id="column"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_froth.svg" id="froth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/tuba.svg" id="tuba"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/bass.svg" id="bass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/accordion.svg" id="accordion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/clarinet.svg" id="clarinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/violin.svg" id="violin"]
+
+[sub_resource type="ShaderMaterial" id="Stream"]
+shader = ExtResource("stream")
+shader_parameter/speed = 1.3
+
+[sub_resource type="Animation" id="Falls"]
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Froth:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="Blood"]
+_data = {
+&"falls": SubResource("Falls")
+}
+
+[node name="Stand" instance=ExtResource("plank")]
+size = Vector2i(16, 1)
+
+[node name="Art" parent="." index="1"]
+visible = false
+
+[node name="Edge" parent="." index="2"]
+visible = false
+
+[node name="Mark" parent="." index="3"]
+visible = false
+script = null
+
+[node name="Look" type="Node2D" parent="." index="4"]
+z_index = 1
+position = Vector2(0, -8)
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Look" index="0"]
+rect = Rect2(-140, -110, 280, 640)
+
+[node name="Column" type="Sprite2D" parent="Look" index="1"]
+texture_repeat = 2
+material = SubResource("Stream")
+position = Vector2(-88, 20)
+texture = ExtResource("column")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 176, 640)
+
+[node name="Froth" type="Sprite2D" parent="Look" index="2"]
+position = Vector2(-124, 12)
+texture = ExtResource("froth")
+centered = false
+hframes = 4
+
+[node name="Falls" type="AnimationPlayer" parent="Look" index="3"]
+root_node = NodePath("..")
+libraries/ = SubResource("Blood")
+autoplay = &"falls"
+
+[node name="Wood" type="Sprite2D" parent="Look" index="4"]
+texture = ExtResource("stand")
+centered = false
+offset = Vector2(-144, -100)
+
+[node name="Band" type="Node2D" parent="Look" index="5"]
+modulate = Color(1.3, 0.88, 0.96, 1)
+position = Vector2(0, -6)
+script = ExtResource("band")
+places = PackedVector2Array(0, 0, 424, 0, 456, 74, 590, 74, 622, 0, 750, 0, 782, -74, 910, -74, 942, 0, 1072, 0, 1104, 74, 1240, 74, 1272, 0)
+
+[node name="Tuba" type="Sprite2D" parent="Look/Band" index="0"]
+position = Vector2(-40, 0)
+texture = ExtResource("tuba")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Bass" type="Sprite2D" parent="Look/Band" index="1"]
+position = Vector2(-20, 0)
+texture = ExtResource("bass")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Accordion" type="Sprite2D" parent="Look/Band" index="2"]
+position = Vector2(0, 0)
+texture = ExtResource("accordion")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Clarinet" type="Sprite2D" parent="Look/Band" index="3"]
+position = Vector2(19, 0)
+texture = ExtResource("clarinet")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="Violin" type="Sprite2D" parent="Look/Band" index="4"]
+position = Vector2(38, 0)
+texture = ExtResource("violin")
+centered = false
+offset = Vector2(-26, -58)
+hframes = 10
+vframes = 4
+
+[node name="One" type="AudioStreamPlayer2D" parent="Look/Band" index="5"]
+stream = ExtResource("low")
+volume_db = 6.0
+max_distance = 700.0
+bus = &"SFX"
+
+[node name="Two" type="AudioStreamPlayer2D" parent="Look/Band" index="6"]
+stream = ExtResource("mid")
+volume_db = 9.0
+max_distance = 700.0
+bus = &"SFX"
+
+[node name="Three" type="AudioStreamPlayer2D" parent="Look/Band" index="7"]
+stream = ExtResource("high")
+volume_db = 9.0
+max_distance = 700.0
+bus = &"SFX"
+
+[node name="Sound" type="Node2D" parent="." index="5"]
+script = ExtResource("cue")
+reach = 700.0
+
+[node name="Rush" type="VisibleOnScreenNotifier2D" parent="." index="6"]
+script = ExtResource("loop")
+key = &"blood"
+reach = 500.0
+full_speed = 80.0
+
+[connection signal="jolted" from="Look/Band" to="Sound" method="say" binds=[&"creak"]]

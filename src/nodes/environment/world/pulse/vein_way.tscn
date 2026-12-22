@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/vein_way.gd" id="1_way"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/nerve_halo.svg" id="2_halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/vein_light.svg" id="3_light"]
+[ext_resource type="Shader" path="res://assets/shaders/vein.gdshader" id="4_vein"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/vein_skin.svg" id="5_skin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/vein_knots.gd" id="6_knots"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/vein_knots.svg" id="7_sheet"]
+
+[sub_resource type="ShaderMaterial" id="Skin"]
+resource_local_to_scene = true
+shader = ExtResource("4_vein")
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Cools"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.88, 0.56, 1, 0.92, 0.5, 0.2, 1, 0.3, 0.1, 0.1, 0)
+
+[node name="VeinWay" type="Line2D"]
+texture_repeat = 2
+material = SubResource("Skin")
+points = PackedVector2Array(0, 0, 880, 0)
+width = 14.0
+texture = ExtResource("5_skin")
+texture_mode = 1
+script = ExtResource("1_way")
+
+[node name="Knots" type="Node2D" parent="."]
+script = ExtResource("6_knots")
+sheet = ExtResource("7_sheet")
+halo = ExtResource("2_halo")
+
+[node name="Glow" type="Node2D" parent="Knots"]
+modulate = Color(1, 0.62, 0.26, 1)
+material = SubResource("Add")
+
+[node name="Flash" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("Add")
+texture = ExtResource("2_halo")
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 7
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 150)
+initial_velocity_min = 14.0
+initial_velocity_max = 38.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Cools")
+
+[node name="Light" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Halo" type="Sprite2D" parent="Light"]
+modulate = Color(1, 0.8, 0.56, 0.7)
+material = SubResource("Add")
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_halo")
+
+[node name="Core" type="Sprite2D" parent="Light"]
+texture = ExtResource("3_light")
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="lit" from="." to="Sound" method="say_at" binds=[&"knot"]]
+[connection signal="thudded_again" from="." to="Sound" method="say_at" binds=[&"below"]]
+[connection signal="went_out" from="." to="Sound" method="say_at" binds=[&"knot_out"]]

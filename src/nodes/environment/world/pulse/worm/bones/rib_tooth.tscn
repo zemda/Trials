@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="Rib"]
+size = Vector2(16, 128)
+
+[node name="RibTooth" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -64)
+shape = SubResource("Rib")
+
+[node name="Picture" type="Polygon2D" parent="."]
+color = Color(0.86, 0.82, 0.72, 1)
+polygon = PackedVector2Array(-8, -128, 8, -128, 8, 0, -8, 0)

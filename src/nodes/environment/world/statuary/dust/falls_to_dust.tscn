@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/dust/falls_to_dust.gd" id="falls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_grind.wav" id="grind"]
+
+[node name="FallsToDust" type="Node2D"]
+script = ExtResource("falls")
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+modulate = Color(1.5, 1.45, 1.3, 0.75)
+emitting = false
+lifetime = 2.2
+randomness = 0.5
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(12, 3)
+direction = Vector2(0.4, 1)
+spread = 60.0
+gravity = Vector2(14, 60)
+initial_velocity_min = 4.0
+initial_velocity_max = 34.0
+scale_amount_min = 0.35
+scale_amount_max = 1.1
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("grind")
+bus = &"SFX"

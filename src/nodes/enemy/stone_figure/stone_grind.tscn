@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_grind.wav" id="stone_grind"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/stone_grind.gd" id="stone_grind_"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_knock.wav" id="stone_knock"]
+
+[node name="Grind" type="AudioStreamPlayer2D"]
+script = ExtResource("stone_grind_")
+stream = ExtResource("stone_grind")
+bus = &"SFX"
+
+[node name="Knock" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("stone_knock")
+volume_db = -4
+bus = &"SFX"

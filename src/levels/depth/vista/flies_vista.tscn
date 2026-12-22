@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Script" path="res://levels/depth/life/flies/far_self.gd" id="far_self"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/stage.svg" id="flies_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/flat.svg" id="flies_flat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/flat_n.svg" id="flies_flat_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/pipe.svg" id="flies_pipe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/pipe_n.svg" id="flies_pipe_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags.svg" id="flies_bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags_n.svg" id="flies_bags_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall.svg" id="flies_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall_n.svg" id="flies_wall_n"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="Stage"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fades"]
+offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
+colors = PackedColorArray(0.2, 0.085, 0.045, 1, 0.095, 0.038, 0.026, 1, 0.03, 0.012, 0.012, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="Haze"]
+gradient = SubResource("Fades")
+width = 480
+height = 480
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasTexture" id="flies_flat_c"]
+diffuse_texture = ExtResource("flies_flat")
+normal_texture = ExtResource("flies_flat_n")
+
+[sub_resource type="CanvasTexture" id="flies_pipe_c"]
+diffuse_texture = ExtResource("flies_pipe")
+normal_texture = ExtResource("flies_pipe_n")
+
+[sub_resource type="CanvasTexture" id="flies_bags_c"]
+diffuse_texture = ExtResource("flies_bags")
+normal_texture = ExtResource("flies_bags_n")
+
+[sub_resource type="CanvasTexture" id="flies_wall_c"]
+diffuse_texture = ExtResource("flies_wall")
+normal_texture = ExtResource("flies_wall_n")
+
+[sub_resource type="ShaderMaterial" id="Shaft"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -900.0
+shader_parameter/night = Color(0.1, 0.1, 0.14, 1)
+shader_parameter/deep_power = 1.5
+shader_parameter/deep_span = Vector2(60, 560)
+shader_parameter/lamp_reach = 60.0
+shader_parameter/gain = 1.0
+
+[sub_resource type="ShaderMaterial" id="Wall"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -70.0
+shader_parameter/night = Color(0.13, 0.13, 0.17, 1)
+shader_parameter/deep_power = 0.5
+shader_parameter/deep_span = Vector2(-300, 900)
+shader_parameter/lamp_reach = 560.0
+shader_parameter/gain = 3.2
+
+[sub_resource type="ShaderMaterial" id="Near"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -24.0
+shader_parameter/night = Color(0.09, 0.09, 0.12, 1)
+shader_parameter/deep_power = 0.6
+shader_parameter/deep_span = Vector2(-300, 1100)
+shader_parameter/lamp_reach = 340.0
+shader_parameter/gain = 1.8
+
+[node name="FliesVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+closed = true
+
+[node name="Deep" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.05
+far_scale = 0.05
+
+[node name="Dark" type="ColorRect" parent="Deep"]
+material = SubResource("Plain")
+offset_left = -493.0
+offset_top = -585.0
+offset_right = 647.0
+offset_bottom = 915.0
+color = Color(0.0196, 0.0196, 0.0314, 1)
+
+[node name="Glow" type="Sprite2D" parent="Deep"]
+material = SubResource("Add")
+position = Vector2(191, 195)
+scale = Vector2(1.7, 1.5)
+texture = SubResource("Haze")
+
+[node name="Stage" type="Sprite2D" parent="Deep"]
+modulate = Color(0.86, 0.74, 0.7, 1)
+position = Vector2(11, 99)
+texture = ExtResource("flies_stage")
+centered = false
+material = SubResource("Stage")
+
+[node name="FarSelf" type="Node2D" parent="Deep"]
+material = SubResource("Plain")
+position = Vector2(191, 249)
+script = ExtResource("far_self")
+
+[node name="Shaft" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+level_shadows = false
+near_scale = 0.36
+far_scale = 0.36
+
+[node name="Flat0" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(-224, 307)
+texture = SubResource("flies_flat_c")
+centered = false
+
+[node name="Flat1" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(346, 97)
+texture = SubResource("flies_flat_c")
+centered = false
+flip_h = true
+
+[node name="Flat2" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(256, 132)
+texture = SubResource("flies_flat_c")
+centered = false
+
+[node name="Flat3" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(-174, 22)
+texture = SubResource("flies_flat_c")
+centered = false
+flip_h = true
+
+[node name="Flat4" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(376, -81)
+texture = SubResource("flies_flat_c")
+centered = false
+
+[node name="Pipe0" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(36, 277)
+texture = SubResource("flies_pipe_c")
+centered = false
+
+[node name="Pipe1" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(156, 95)
+texture = SubResource("flies_pipe_c")
+centered = false
+
+[node name="Pipe2" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(66, 37)
+texture = SubResource("flies_pipe_c")
+centered = false
+
+[node name="Pipe3" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(256, 18)
+texture = SubResource("flies_pipe_c")
+centered = false
+
+[node name="Bags0" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(296, 197)
+texture = SubResource("flies_bags_c")
+centered = false
+
+[node name="Bags1" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(206, 100)
+texture = SubResource("flies_bags_c")
+centered = false
+
+[node name="Bags2" type="Sprite2D" parent="Shaft" groups=["lamplit"]]
+material = SubResource("Shaft")
+position = Vector2(436, -7)
+texture = SubResource("flies_bags_c")
+centered = false
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+level_shadows = false
+near_scale = 0.74
+far_scale = 0.74
+
+[node name="Storey0" type="Sprite2D" parent="Wall" groups=["lamplit"]]
+material = SubResource("Wall")
+position = Vector2(60, 335)
+texture = SubResource("flies_wall_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(24, 0, 356, 456)
+
+[node name="Storey1" type="Sprite2D" parent="Wall" groups=["lamplit"]]
+material = SubResource("Wall")
+position = Vector2(60, -193)
+texture = SubResource("flies_wall_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(24, 0, 356, 528)
+
+[node name="Storey2" type="Sprite2D" parent="Wall" groups=["lamplit"]]
+material = SubResource("Wall")
+position = Vector2(60, -721)
+texture = SubResource("flies_wall_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(24, 0, 356, 528)
+
+[node name="Storey3" type="Sprite2D" parent="Wall" groups=["lamplit"]]
+material = SubResource("Wall")
+position = Vector2(60, -1249)
+texture = SubResource("flies_wall_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(24, 0, 356, 528)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+level_shadows = false
+near_scale = 0.9
+far_scale = 0.9
+
+[node name="Bags0" type="Sprite2D" parent="Near" groups=["lamplit"]]
+material = SubResource("Near")
+position = Vector2(57, 814)
+texture = SubResource("flies_bags_c")
+centered = false
+
+[node name="Pipe1" type="Sprite2D" parent="Near" groups=["lamplit"]]
+material = SubResource("Near")
+position = Vector2(291, 472)
+texture = SubResource("flies_pipe_c")
+centered = false
+
+[node name="Bags2" type="Sprite2D" parent="Near" groups=["lamplit"]]
+material = SubResource("Near")
+position = Vector2(601, 406)
+texture = SubResource("flies_bags_c")
+centered = false
+flip_h = true
+
+[node name="Pipe3" type="Sprite2D" parent="Near" groups=["lamplit"]]
+material = SubResource("Near")
+position = Vector2(21, 273)
+texture = SubResource("flies_pipe_c")
+centered = false
+
+[node name="Bags4" type="Sprite2D" parent="Near" groups=["lamplit"]]
+material = SubResource("Near")
+position = Vector2(81, 177)
+texture = SubResource("flies_bags_c")
+centered = false

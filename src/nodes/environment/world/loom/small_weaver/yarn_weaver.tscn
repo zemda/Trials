@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/small_weaver.tscn" id="1_base"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/yarn_weaver.gd" id="2_w"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/yarn.tscn" id="3_yarn"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_rest.gd" id="4_rest"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_pull.gd" id="5_pull"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_hold.gd" id="6_hold"]
+
+[node name="YarnWeaver" instance=ExtResource("1_base")]
+script = ExtResource("2_w")
+
+[node name="0_Rest" type="Node" parent="FSM" index="0"]
+script = ExtResource("4_rest")
+
+[node name="1_Pull" type="Node" parent="FSM" index="1"]
+script = ExtResource("5_pull")
+
+[node name="2_Hold" type="Node" parent="FSM" index="2"]
+script = ExtResource("6_hold")
+
+[node name="Yarn" parent="." instance=ExtResource("3_yarn")]

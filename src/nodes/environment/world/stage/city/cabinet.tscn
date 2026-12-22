@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/cabinet.gd" id="cabinet"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble_way.tscn" id="way"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/tick.wav" id="tick"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/shot.wav" id="shot"]
+
+[node name="Cabinet" type="Node2D" node_paths=PackedStringArray("box", "door", "ahead_box", "behind_box", "confetti") groups=["storable"]]
+z_index = -1
+script = ExtResource("cabinet")
+box = NodePath("Box")
+door = NodePath("Box/Door")
+ahead_box = NodePath("AheadBox")
+behind_box = NodePath("BehindBox")
+confetti = NodePath("Confetti")
+ahead_rise = 0.0
+behind_rise = 0.0
+fuse = 3.0
+flight = 0.3
+
+[node name="Foot" type="Polygon2D" parent="."]
+color = Color(0.2, 0.14, 0.16, 1)
+polygon = PackedVector2Array(-22, 2, 22, 2, 24, 16, -24, 16)
+
+[node name="Box" type="Node2D" parent="."]
+
+[node name="Wood" type="Polygon2D" parent="Box"]
+color = Color(0.3, 0.2, 0.22, 1)
+polygon = PackedVector2Array(-18, -52, 18, -52, 18, 2, -18, 2)
+
+[node name="Dark" type="Polygon2D" parent="Box"]
+color = Color(0.05, 0.05, 0.07, 1)
+polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+
+[node name="Door" type="Polygon2D" parent="Box"]
+visible = false
+color = Color(0.42, 0.26, 0.28, 1)
+polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+
+[node name="AheadBox" type="Node2D" parent="."]
+
+[node name="Wood" type="Polygon2D" parent="AheadBox"]
+color = Color(0.3, 0.2, 0.22, 1)
+polygon = PackedVector2Array(-18, -52, 18, -52, 18, 2, -18, 2)
+
+[node name="Dark" type="Polygon2D" parent="AheadBox"]
+color = Color(0.05, 0.05, 0.07, 1)
+polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+
+[node name="BehindBox" type="Node2D" parent="."]
+
+[node name="Wood" type="Polygon2D" parent="BehindBox"]
+color = Color(0.3, 0.2, 0.22, 1)
+polygon = PackedVector2Array(-18, -52, 18, -52, 18, 2, -18, 2)
+
+[node name="Dark" type="Polygon2D" parent="BehindBox"]
+color = Color(0.05, 0.05, 0.07, 1)
+polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+
+[node name="Behind" parent="." instance=ExtResource("way")]
+
+[node name="Ahead" parent="." instance=ExtResource("way")]
+
+[node name="Tick" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("tick")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="Shot" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("shot")
+max_distance = 6000.0
+bus = &"SFX"
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+z_index = 3
+emitting = false
+amount = 40
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.95
+local_coords = false
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 60.0
+initial_velocity_max = 190.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+hue_variation_max = 1.0
+color = Color(0.85, 0.35, 0.3, 1)

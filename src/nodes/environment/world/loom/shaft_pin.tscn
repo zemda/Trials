@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/pin.svg" id="1_pin"]
+[ext_resource type="PackedScene" uid="uid://beqr4p74bj0ag" path="res://nodes/environment/traps/hazard_area.tscn" id="2_hazard"]
+
+[sub_resource type="RectangleShape2D" id="Needle"]
+size = Vector2(26, 3)
+
+[node name="ShaftPin" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(16, 0)
+texture = ExtResource("1_pin")
+
+[node name="HazardArea" parent="." groups=["impales"] instance=ExtResource("2_hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="HazardArea"]
+position = Vector2(15, 0)
+shape = SubResource("Needle")

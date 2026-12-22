@@ -1,0 +1,55 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_prpb2"]
+[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_wdduv"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_0xcrs"]
+
+[node name="B01TheDeadDrover" type="Node2D" unique_id=1768860706]
+
+[node name="Tiles" parent="." unique_id=1800431598 instance=ExtResource("1_prpb2")]
+tile_map_data = PackedByteArray("AAAAAAoAAQAAAAMAAAABAAoAAQABAAMAAAACAAoAAQABAAMAAAADAAoAAQABAAMAAAAEAAoAAQABAAMAAAAFAAoAAQABAAMAAAAGAAoAAQABAAMAAAAHAAoAAQABAAMAAAAIAAoAAQABAAMAAAAJAAoAAQABAAMAAAAKAAoAAQABAAMAAAALAAoAAQABAAMAAAAMAAoAAQABAAMAAAANAAoAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=969818749]
+offset_top = -172.0
+offset_right = 1024.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2030030155]
+position = Vector2(48, 152)
+
+[node name="Number" type="Label" parent="." unique_id=1401021985]
+z_index = -4
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 8.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("2_wdduv")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.16)
+text = "2.1"
+
+[node name="Checkpoint" parent="." unique_id=1108055733 instance=ExtResource("3_0xcrs")]
+position = Vector2(48, 140)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=893438465]
+
+[node name="2_1 F drover shrine" type="Marker2D" parent="Pieces" unique_id=788806176]
+editor_description = "2.1 F drover shrine: x 11, u -10. dead man on a milking stool, gives X, key sign"
+position = Vector2(176, 160)
+gizmo_extents = 16.0
+
+[node name="2_1 m barn grazes" type="Marker2D" parent="Pieces" unique_id=1156557056]
+editor_description = "2.1 m barn grazes: x 35, u -15.5. roof u 0. 12 t, pasture x 22 to 35"
+position = Vector2(560, 248)
+gizmo_extents = 16.0
+
+[node name="2_1 k calf" type="Marker2D" parent="Pieces" unique_id=371396208]
+editor_description = "2.1 k calf: x 31, u -15.5. roof u -3. beside the barn, 4 t"
+position = Vector2(496, 248)
+gizmo_extents = 16.0
+
+[node name="2_1 m hut" type="Marker2D" parent="Pieces" unique_id=1716013650]
+editor_description = "2.1 m hut: x 52, u -15.5. roof u 0. 9 t, pasture x 36 to 52"
+position = Vector2(832, 248)
+gizmo_extents = 16.0

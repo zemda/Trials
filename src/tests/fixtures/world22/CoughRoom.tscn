@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="level"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="tiles"]
+[ext_resource type="Script" path="res://tests/fixtures/world22/grey_box.gd" id="box"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/world_law.gd" id="law"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/cough.tscn" id="cough"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="ring"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/beat_wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/front_clock.tscn" id="front"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/blood.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="exit"]
+
+[node name="CoughRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("level")
+camera_limit_left = -64
+camera_limit_right = 384
+camera_limit_top = -1120
+camera_limit_bottom = 320
+level_name = "CoughRoom"
+player_start_point = NodePath("Start")
+respawn_height = 320
+abilities = 67
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(48, -128)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="base" parent="Map" instance=ExtResource("tiles")]
+
+[node name="Law" type="Node2D" parent="."]
+script = ExtResource("law")
+
+[node name="Dark" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -384
+offset_top = -1440
+offset_right = 704
+offset_bottom = 640
+color = Color(0.07, 0.07, 0.09, 1)
+
+[node name="Box1" type="StaticBody2D" parent="."]
+position = Vector2(-160, -1200)
+script = ExtResource("box")
+size = Vector2(10, 95)
+
+[node name="Box2" type="StaticBody2D" parent="."]
+position = Vector2(320, -1200)
+script = ExtResource("box")
+size = Vector2(10, 95)
+
+[node name="Box3" type="StaticBody2D" parent="."]
+position = Vector2(0, 96)
+script = ExtResource("box")
+size = Vector2(20, 14)
+
+[node name="Box4" type="StaticBody2D" parent="."]
+position = Vector2(0, -128)
+script = ExtResource("box")
+size = Vector2(6, 1)
+
+[node name="Cough" parent="." instance=ExtResource("cough")]
+position = Vector2(160, -160)
+size = Vector2(320, 224)
+
+[node name="Teeth00" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(40, -192)
+
+[node name="Teeth01" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(120, -192)
+
+[node name="Teeth02" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(200, -192)
+
+[node name="Teeth03" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(280, -192)
+
+[node name="Teeth10" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(40, -448)
+
+[node name="Teeth11" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(120, -448)
+
+[node name="Teeth12" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(200, -448)
+
+[node name="Teeth13" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(280, -448)
+
+[node name="Teeth20" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(40, -704)
+
+[node name="Teeth21" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(120, -704)
+
+[node name="Teeth22" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(200, -704)
+
+[node name="Teeth23" parent="Cough" instance=ExtResource("ring")]
+position = Vector2(280, -704)
+
+[node name="Wind" parent="Cough" instance=ExtResource("wind")]
+position = Vector2(0, -400)
+size = Vector2i(20, 80)
+strength = 2.5
+on_time = 4.0
+ramp = 0.0
+
+[node name="Clock" parent="." instance=ExtResource("front")]
+position = Vector2(160, -448)
+size = Vector2i(22, 100)
+
+[node name="Blood" parent="." instance=ExtResource("wave")]
+position = Vector2(160, 80)
+size = Vector2i(12, 20)
+travel = Vector2(0, -11)
+speed = 3.0
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(160, -992)
+scale = Vector2(14, 2)
+framed = false

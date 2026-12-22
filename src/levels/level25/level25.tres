@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LevelInfo" format=3]
+
+[ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+path = "res://levels/level25/Level25Street.tscn"
+acts = PackedStringArray("res://levels/level25/Level25Giant.tscn", "res://levels/level25/Level25Vaults.tscn", "res://levels/level25/Level25Market.tscn", "res://levels/level25/Level25House.tscn")
+title = "Level 25"
+board = "level_time_Level25"

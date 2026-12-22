@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm.tscn" id="1_worm"]
+[ext_resource type="Shader" path="res://assets/shaders/worm_wake.gdshader" id="2_wake"]
+
+[sub_resource type="ShaderMaterial" id="Wake"]
+shader = ExtResource("2_wake")
+
+[node name="Worm" instance=ExtResource("1_worm")]
+
+[node name="Shine" parent="Picture" index="0"]
+material = SubResource("Wake")
+width = 48.0
+texture_mode = 2

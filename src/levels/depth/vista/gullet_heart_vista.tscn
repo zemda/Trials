@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/pulse_sheet.gd" id="sheet"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/tied_heart.gdshader" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/far/flank.svg" id="far_flank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/far/heart.svg" id="far_heart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/middle/heart.svg" id="middle_heart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/middle/valve.svg" id="middle_valve"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/middle/lead.svg" id="middle_lead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/near/hall.svg" id="near_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/near/gate.svg" id="near_gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/near/shaft.svg" id="near_shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/near/flank.svg" id="near_flank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/silence.svg" id="wall_silence"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/shaft.svg" id="wall_shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/fold.svg" id="wall_fold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/hall.svg" id="wall_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/mouths.svg" id="wall_mouths"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/answer.svg" id="wall_answer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/rhythm.svg" id="wall_rhythm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/beats.svg" id="wall_beats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/gap.svg" id="wall_gap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_5_cat.svg" id="cat"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/cat_nap.gd" id="cat_nap"]
+
+[sub_resource type="Gradient" id="Heat"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.16, 0.018, 0.04, 1, 0.5, 0.075, 0.1, 1, 0.74, 0.2, 0.18, 1)
+
+[sub_resource type="GradientTexture1D" id="HeatRamp"]
+gradient = SubResource("Heat")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="FlankSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="FarHeartSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(363.0, 264.0)
+shader_parameter/strength = 0.7
+shader_parameter/core = Vector2(348.0, 214.0)
+shader_parameter/reach = 130
+shader_parameter/squeeze = 0.06
+
+[sub_resource type="ShaderMaterial" id="HeartSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(803.0, 550.0)
+shader_parameter/strength = 0.8
+shader_parameter/core = Vector2(753.0, 390.0)
+shader_parameter/reach = 430
+shader_parameter/squeeze = 0.045
+
+[sub_resource type="CanvasItemMaterial" id="CatSkin"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ValveSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(598.0, 330.0)
+shader_parameter/strength = 0.6
+shader_parameter/core = Vector2(598.0, 330.0)
+shader_parameter/reach = 300
+shader_parameter/squeeze = 0.02
+
+[sub_resource type="ShaderMaterial" id="LeadSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="NearHallSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="NearGateSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="NearShaftSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="HeartFlankSkin"]
+shader = ExtResource("skin")
+shader_parameter/heat = SubResource("HeatRamp")
+shader_parameter/deep = Vector2(500.0, 369.0)
+shader_parameter/strength = 0.8
+shader_parameter/core = Vector2(730.0, 249.0)
+shader_parameter/reach = 620
+shader_parameter/squeeze = 0.03
+
+[sub_resource type="ShaderMaterial" id="WallSilenceSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallShaftSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallFoldSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallHallSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallMouthsSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallAnswerSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallRhythmSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallBeatsSkin"]
+shader = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="WallGapSkin"]
+shader = ExtResource("skin")
+
+[node name="Vista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.3
+far_scale = 0.29
+
+[node name="Flank" type="Sprite2D" parent="Far"]
+material = SubResource("FlankSkin")
+position = Vector2(-316, -566)
+texture = ExtResource("far_flank")
+centered = false
+script = ExtResource("sheet")
+
+[node name="FarHeart" type="Sprite2D" parent="Far"]
+material = SubResource("FarHeartSkin")
+position = Vector2(-262, -190)
+texture = ExtResource("far_heart")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.45
+far_scale = 0.44
+
+[node name="Heart" type="Sprite2D" parent="Middle"]
+material = SubResource("HeartSkin")
+position = Vector2(1110, -748)
+texture = ExtResource("middle_heart")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Valve" type="Sprite2D" parent="Middle"]
+material = SubResource("ValveSkin")
+position = Vector2(2350, -679)
+texture = ExtResource("middle_valve")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Lead" type="Sprite2D" parent="Middle"]
+material = SubResource("LeadSkin")
+position = Vector2(600, -272)
+texture = ExtResource("middle_lead")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Cat" type="Sprite2D" parent="Middle" node_paths=PackedStringArray("bed")]
+modulate = Color(0.66, 0.59, 0.61, 1)
+material = SubResource("CatSkin")
+position = Vector2(2056, -439)
+texture = ExtResource("cat")
+centered = false
+offset = Vector2(-10, -10)
+hframes = 3
+script = ExtResource("cat_nap")
+bed = NodePath("../Heart")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.68
+far_scale = 0.665
+
+[node name="NearHall" type="Sprite2D" parent="Near"]
+material = SubResource("NearHallSkin")
+position = Vector2(2240, -984)
+texture = ExtResource("near_hall")
+centered = false
+script = ExtResource("sheet")
+
+[node name="NearGate" type="Sprite2D" parent="Near"]
+material = SubResource("NearGateSkin")
+position = Vector2(0, -184)
+texture = ExtResource("near_gate")
+centered = false
+script = ExtResource("sheet")
+
+[node name="NearShaft" type="Sprite2D" parent="Near"]
+material = SubResource("NearShaftSkin")
+position = Vector2(1090, -448)
+texture = ExtResource("near_shaft")
+centered = false
+script = ExtResource("sheet")
+
+[node name="HeartFlank" type="Sprite2D" parent="Near"]
+material = SubResource("HeartFlankSkin")
+position = Vector2(5250, -984)
+texture = ExtResource("near_flank")
+centered = false
+script = ExtResource("sheet")
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("plane")
+near_scale = 0.88
+far_scale = 0.87
+
+[node name="WallSilence" type="Sprite2D" parent="Wall"]
+material = SubResource("WallSilenceSkin")
+position = Vector2(-7, -212)
+texture = ExtResource("wall_silence")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallShaft" type="Sprite2D" parent="Wall"]
+material = SubResource("WallShaftSkin")
+position = Vector2(1479, -486)
+texture = ExtResource("wall_shaft")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallFold" type="Sprite2D" parent="Wall"]
+material = SubResource("WallFoldSkin")
+position = Vector2(1822, -367)
+texture = ExtResource("wall_fold")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallHall" type="Sprite2D" parent="Wall"]
+material = SubResource("WallHallSkin")
+position = Vector2(3028, -1004)
+texture = ExtResource("wall_hall")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallMouths" type="Sprite2D" parent="Wall"]
+material = SubResource("WallMouthsSkin")
+position = Vector2(4267, -836)
+texture = ExtResource("wall_mouths")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallAnswer" type="Sprite2D" parent="Wall"]
+material = SubResource("WallAnswerSkin")
+position = Vector2(5295, -852)
+texture = ExtResource("wall_answer")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallRhythm" type="Sprite2D" parent="Wall"]
+material = SubResource("WallRhythmSkin")
+position = Vector2(6259, -866)
+texture = ExtResource("wall_rhythm")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallBeats" type="Sprite2D" parent="Wall"]
+material = SubResource("WallBeatsSkin")
+position = Vector2(6942, -1091)
+texture = ExtResource("wall_beats")
+centered = false
+script = ExtResource("sheet")
+
+[node name="WallGap" type="Sprite2D" parent="Wall"]
+material = SubResource("WallGapSkin")
+position = Vector2(929, -455)
+texture = ExtResource("wall_gap")
+centered = false
+script = ExtResource("sheet")

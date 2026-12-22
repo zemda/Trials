@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_78uvr"]
+[ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_5fe16"]
+[ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_lay8j"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether_chapel.tres" id="4_p2rxc"]
+[ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_5hh0h"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_xbh4p"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="7_k8q4d"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/01_it_throws.tscn" id="8_j27w2"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/02_the_empty_seat.tscn" id="9_7jlcy"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/03_its_own_bell.tscn" id="10_5gq0i"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/04_they_hear_it_too.tscn" id="11_dkm66"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/05_the_far_side.tscn" id="12_rji1m"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/06_the_ring.tscn" id="13_yrst3"]
+[ext_resource type="PackedScene" path="res://levels/level23/chapel/07_it_kneels.tscn" id="14_rbvw0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/chapel/chapel.tscn" id="15_chapel"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_rows.gd" id="16_rows"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="17_inn"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/gable_bell.tscn" id="18_gable"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/caught_up.gd" id="19_caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/last_houses.gd" id="20_last"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="21_barn"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="22_hut"]
+
+[node name="Level23Chapel" type="Node2D" unique_id=2097004131 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
+script = ExtResource("1_78uvr")
+camera_limit_left = 64.0
+camera_limit_right = 1952.0
+camera_limit_top = -144.0
+camera_limit_bottom = 708.0
+level_name = "Level23Chapel"
+player_start_point = NodePath("PlayerStartPoint")
+respawn_height = 656.0
+abilities = 5
+
+[node name="Timer" type="CanvasLayer" parent="." unique_id=1007604509]
+layer = 0
+
+[node name="TimerUi" parent="Timer" unique_id=1728901582 instance=ExtResource("2_5fe16")]
+
+[node name="Background" parent="." unique_id=386234242 instance=ExtResource("3_lay8j")]
+z_index = -5
+offset_left = -736.0
+offset_top = -972.0
+offset_right = 2784.0
+offset_bottom = 1016.0
+map_theme = ExtResource("4_p2rxc")
+
+[node name="DebugUi" parent="." unique_id=1513421668 instance=ExtResource("5_5hh0h")]
+
+[node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1859817341]
+position = Vector2(176, 360)
+
+[node name="Map" type="Node" parent="." unique_id=1518912315]
+
+[node name="base" parent="Map" unique_id=1791246304 groups=["Wrappable"] instance=ExtResource("6_xbh4p")]
+
+[node name="Handbell" parent="." unique_id=1225018531 instance=ExtResource("7_k8q4d")]
+
+[node name="Rows" type="Node" parent="."]
+script = ExtResource("16_rows")
+
+[node name="Chapel" parent="." node_paths=PackedStringArray("flags", "shore") instance=ExtResource("15_chapel")]
+position = Vector2(512, 400)
+flags = [NodePath("../Beats/B03ItsOwnBell/Checkpoint"), NodePath("../Beats/B04TheyHearItToo/Checkpoint"), NodePath("../Beats/B05TheFarSide/Checkpoint"), NodePath("../Beats/B06TheRing/Checkpoint")]
+shore = NodePath("../Beats/B07ItKneels/Shore")
+
+[node name="Beats" type="Node2D" parent="." unique_id=17481356]
+
+[node name="B01ItThrows" parent="Beats" unique_id=796949553 instance=ExtResource("8_j27w2")]
+position = Vector2(512, 400)
+
+[node name="B02TheEmptySeat" parent="Beats" unique_id=318259617 instance=ExtResource("9_7jlcy")]
+position = Vector2(512, 400)
+
+[node name="B03ItsOwnBell" parent="Beats" unique_id=465371202 instance=ExtResource("10_5gq0i")]
+position = Vector2(512, 400)
+
+[node name="B04TheyHearItToo" parent="Beats" unique_id=1634781194 instance=ExtResource("11_dkm66")]
+position = Vector2(512, 400)
+
+[node name="B05TheFarSide" parent="Beats" unique_id=667971830 instance=ExtResource("12_rji1m")]
+position = Vector2(512, 400)
+
+[node name="B06TheRing" parent="Beats" unique_id=1370146886 instance=ExtResource("13_yrst3")]
+position = Vector2(512, 400)
+
+[node name="B07ItKneels" parent="Beats" unique_id=476317764 instance=ExtResource("14_rbvw0")]
+position = Vector2(512, 400)
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="Inn" parent="Houses" instance=ExtResource("17_inn")]
+position = Vector2(800, 648)
+row = 620.0
+pasture = Vector2(800, 800)
+stroll = 0.0
+trot = 230.0
+gathers = 260.0
+
+[node name="Gable" parent="Houses/Inn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("18_gable")]
+position = Vector2(92, -64)
+house = NodePath("../..")
+
+[node name="LastHut" parent="Houses" instance=ExtResource("22_hut")]
+position = Vector2(1232, 400)
+row = 720.0
+pasture = Vector2(1232, 1232)
+stroll = 0.0
+trot = 190.0
+
+[node name="LastBarn" parent="Houses" instance=ExtResource("21_barn")]
+position = Vector2(1456, 400)
+row = 900.0
+pasture = Vector2(1456, 1456)
+stroll = 0.0
+trot = 190.0
+
+[node name="LastInn" parent="Houses" instance=ExtResource("17_inn")]
+position = Vector2(1712, 400)
+row = 900.0
+pasture = Vector2(1712, 1712)
+stroll = 0.0
+trot = 190.0
+
+[node name="CaughtUp" type="Node" parent="." node_paths=PackedStringArray("chapel", "house")]
+script = ExtResource("19_caught")
+chapel = NodePath("../Chapel")
+house = NodePath("../Houses/Inn")
+after = 1.5
+
+[node name="LastHouses" type="Node" parent="." node_paths=PackedStringArray("chapel", "houses")]
+script = ExtResource("20_last")
+chapel = NodePath("../Chapel")
+houses = [NodePath("../Houses/LastHut"), NodePath("../Houses/LastBarn"), NodePath("../Houses/LastInn")]
+rows = PackedFloat32Array(170, 260, 190)

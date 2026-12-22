@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/blood_glow.gd" id="1_glow"]
+
+[sub_resource type="Gradient" id="Red"]
+colors = PackedColorArray(0.7, 0.06, 0.09, 0, 0.7, 0.06, 0.09, 0.6)
+
+[sub_resource type="GradientTexture2D" id="Down"]
+gradient = SubResource("Red")
+width = 4
+height = 64
+fill_to = Vector2(0, 1)
+
+[node name="BloodGlow" type="CanvasLayer"]
+script = ExtResource("1_glow")
+
+[node name="Glow" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+mouse_filter = 2
+texture = SubResource("Down")
+expand_mode = 1

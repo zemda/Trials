@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/small_weaver.gd" id="1_w"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/weaver_figure.gd" id="2_f"]
+[ext_resource type="Script" path="res://core/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_flee.gd" id="4_flee"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_gone.gd" id="5_gone"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="6_replay"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="7_tick"]
+
+[node name="SmallWeaver" type="Node2D"]
+z_index = 2
+script = ExtResource("1_w")
+
+[node name="Rig" type="Node2D" parent="."]
+script = ExtResource("2_f")
+
+[node name="Legs" type="Node2D" parent="Rig"]
+
+[node name="0" type="Line2D" parent="Rig/Legs"]
+points = PackedVector2Array(-4, -9, -8, -11, -7, 0)
+width = 1.5
+default_color = Color(0.6, 0.6, 0.66, 1)
+
+[node name="1" type="Line2D" parent="Rig/Legs"]
+points = PackedVector2Array(-4, -9, -10, -11, -10, 0)
+width = 1.5
+default_color = Color(0.6, 0.6, 0.66, 1)
+
+[node name="2" type="Line2D" parent="Rig/Legs"]
+points = PackedVector2Array(-4, -9, -11, -11, -13, 0)
+width = 1.5
+default_color = Color(0.6, 0.6, 0.66, 1)
+
+[node name="3" type="Line2D" parent="Rig/Legs"]
+points = PackedVector2Array(4, -9, 8, -11, 7, 0)
+width = 1.5
+default_color = Color(0.6, 0.6, 0.66, 1)
+
+[node name="4" type="Line2D" parent="Rig/Legs"]
+points = PackedVector2Array(4, -9, 10, -11, 10, 0)
+width = 1.5
+default_color = Color(0.6, 0.6, 0.66, 1)
+
+[node name="5" type="Line2D" parent="Rig/Legs"]
+points = PackedVector2Array(4, -9, 11, -11, 13, 0)
+width = 1.5
+default_color = Color(0.6, 0.6, 0.66, 1)
+
+[node name="Body" type="Node2D" parent="Rig"]
+position = Vector2(0, -9)
+
+[node name="Belly" type="Polygon2D" parent="Rig/Body"]
+color = Color(0.72, 0.72, 0.78, 1)
+polygon = PackedVector2Array(-7, -3, -3, -6, 3, -6, 6, -2, 4, 3, -4, 3)
+
+[node name="Head" type="Polygon2D" parent="Rig/Body"]
+color = Color(0.86, 0.86, 0.9, 1)
+polygon = PackedVector2Array(4, -4, 9, -3, 10, 1, 6, 3, 3, 1)
+
+[node name="Eye" type="Polygon2D" parent="Rig/Body"]
+color = Color(0.12, 0.1, 0.16, 1)
+polygon = PackedVector2Array(7, -2, 9, -2, 9, 0, 7, 0)
+
+[node name="FSM" type="Node" parent="." node_paths=PackedStringArray()]
+script = ExtResource("3_fsm")
+steps_itself = false
+
+[node name="8_Flee" type="Node" parent="FSM"]
+script = ExtResource("4_flee")
+
+[node name="9_Gone" type="Node" parent="FSM"]
+script = ExtResource("5_gone")
+
+[node name="Wake" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Wake"]
+
+[node name="Work" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_tick")
+volume_db = -22.0
+pitch_scale = 2.6
+max_distance = 500.0
+
+[node name="Replay" type="Node" parent="."]
+script = ExtResource("6_replay")

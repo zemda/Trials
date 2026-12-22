@@ -1,0 +1,44 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_yficp"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_bnooh"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/ford/broken_arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/jug.tres" id="jug"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="hand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+
+[node name="B02SomethingElse" type="Node2D" unique_id=980593239]
+
+[node name="Tiles" parent="." unique_id=1698724213 instance=ExtResource("1_yficp")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAA=")
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=2128029847]
+offset_top = -172.0
+offset_right = 704.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Entry" type="Marker2D" parent="." unique_id=354444682]
+position = Vector2(32, -8)
+
+[node name="Checkpoint" parent="." unique_id=1012331162 instance=ExtResource("3_bnooh")]
+position = Vector2(32, -20)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=589220127]
+
+[node name="JugArch" parent="Pieces" instance=ExtResource("arch")]
+position = Vector2(432, -96)
+
+[node name="Jug" parent="Pieces" instance=ExtResource("bell")]
+position = Vector2(432, -96)
+emblem = ExtResource("jug")
+hangs = 0.0
+
+[node name="Away" parent="Pieces" instance=ExtResource("hand")]
+position = Vector2(304, 192)
+lies = 3.2
+
+[node name="View" parent="Pieces" instance=ExtResource("view")]
+between = Vector2(672, 1392)
+left = 624
