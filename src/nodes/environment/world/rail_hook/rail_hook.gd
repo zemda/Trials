@@ -119,10 +119,6 @@ func travelled() -> float:
 	return _distance
 
 
-func ride_speed() -> float:
-	return _ride_speed
-
-
 func cycle_seconds() -> float:
 	if speed <= 0.0 or _path.total <= 0.0:
 		return 0.0

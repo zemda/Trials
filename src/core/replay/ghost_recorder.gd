@@ -25,10 +25,6 @@ func setup(player: Player, level: Node = null) -> void:
 		_world_recorder = null
 
 
-func has_world_recorder() -> bool:
-	return _world_recorder != null
-
-
 func _physics_process(_delta: float) -> void:
 	if not _recording or _player == null or not is_instance_valid(_player):
 		return

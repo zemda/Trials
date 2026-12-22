@@ -171,14 +171,6 @@ func is_urgent() -> bool:
 	return mode == Mode.TIMED and is_on() and _left <= Engine.physics_ticks_per_second
 
 
-func ring_texture() -> Texture2D:
-	return _ring.texture
-
-
-func is_halo_visible() -> bool:
-	return _halo.visible
-
-
 func cable_start() -> Vector2:
 	return global_position
 

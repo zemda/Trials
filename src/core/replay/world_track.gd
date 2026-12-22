@@ -70,13 +70,6 @@ static func dequantize_rot(qr: int) -> float:
 	return float(qr) * INV_ROT_SCALE
 
 
-func find_track(path: String) -> Track:
-	for track in tracks:
-		if track.path == path:
-			return track
-	return null
-
-
 func find_pose(path: String) -> PoseTrack:
 	for pose in poses:
 		if pose.path == path:

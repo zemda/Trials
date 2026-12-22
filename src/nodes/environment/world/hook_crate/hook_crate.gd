@@ -56,10 +56,6 @@ func is_pulled() -> bool:
 	return _hook != null and is_instance_valid(_hook) and _hook.is_pulling()
 
 
-func fall_limit() -> float:
-	return _fall_limit
-
-
 func is_resting() -> bool:
 	return is_on_floor() and velocity.length() < 1.0 and _hook == null
 
@@ -160,10 +156,6 @@ func _bind_checkpoints() -> void:
 
 func _on_checkpoint(_checkpoint: Node) -> void:
 	take_snapshot()
-
-
-func get_aim() -> HookPoint.Aim:
-	return _aim
 
 
 func set_aim(state: HookPoint.Aim, _world_spot := Vector2.ZERO) -> void:

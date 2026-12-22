@@ -165,10 +165,6 @@ func get_ghost_recorder() -> GhostRecorder:
 	return _ghost_recorder
 
 
-func get_ghost_playback() -> GhostPlayback:
-	return _ghost_playback
-
-
 func _store_initial_level_state() -> void:
 	_original_nodes_data.clear()
 	for node in get_tree().get_nodes_in_group(STORABLE):

@@ -142,14 +142,6 @@ func length_px() -> float:
 	return _len * 16.0 / maxi(1, step_ticks)
 
 
-func glyph_texture() -> Texture2D:
-	return _glyph.texture
-
-
-func body_alpha() -> float:
-	return _body.self_modulate.a
-
-
 func take_snapshot() -> void:
 	if _input != null:
 		_snap_wanted = _input.snapshot()

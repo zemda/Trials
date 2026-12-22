@@ -76,10 +76,6 @@ func suppress(on: bool) -> void:
 		changed.emit()
 
 
-func is_suppressed() -> bool:
-	return _suppressed > 0
-
-
 func is_charged(id: StringName) -> bool:
 	if id == RECALL:
 		return _player.recall.charged

@@ -265,10 +265,6 @@ func hide_loading_screen() -> void:
 		enable_player_input()
 
 
-func update_loading_progress(value: float) -> void:
-	LoadingScreen.update_progress(value)
-
-
 func get_player() -> Player:
 	return _players.get_player()
 

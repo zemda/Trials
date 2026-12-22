@@ -117,18 +117,6 @@ func restore() -> void:
 		_trigger.set_on(_trigger.snap)
 
 
-func glyph_texture() -> Texture2D:
-	return _glyph.texture
-
-
-func glyph_modulate() -> Color:
-	return _glyph.modulate
-
-
-func button_texture() -> Texture2D:
-	return _button.texture
-
-
 func cable_start() -> Vector2:
 	return global_position + Vector2(0, 8)
 

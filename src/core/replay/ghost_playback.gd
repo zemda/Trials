@@ -68,10 +68,6 @@ func rig() -> PlayerRig:
 	return _rig
 
 
-func uses_rig() -> bool:
-	return _rig != null
-
-
 func _exit_tree() -> void:
 	if _world != null:
 		_world.clear()
