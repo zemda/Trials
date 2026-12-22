@@ -1,6 +1,23 @@
 # Trials
 
-![Jumping past a spider in the rain](docs/images/rain.png)
+<p><a href="docs/trailer.mp4"><img src="docs/images/trailer.webp" width="100%" alt="Trailer: a small skeleton hooks, dashes and dies his way through the levels"></a></p>
+
+[Trailer with sound](docs/trailer.mp4)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/level01.png" width="100%" alt="Swinging on a rope under the moon"><br>Level 01: Grave Moon</td>
+    <td width="50%"><img src="docs/images/level02.png" width="100%" alt="Jumping over a floor full of spikes"><br>Level 02: The Broken Viaduct</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/level11.png" width="100%" alt="Jumping over spikes in front of a huge horned skull"><br>Level 11: The Frozen Beast</td>
+    <td width="50%"><img src="docs/images/level13.png" width="100%" alt="Swinging between walls of bones above spikes"><br>Level 13: The Bone Cellar</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/level18.png" width="100%" alt="Hanging on a rail with the hook next to a gravity well"><br>Level 18: Violet Rift</td>
+    <td width="50%"><img src="docs/images/level20.png" width="100%" alt="Dashing up to the pillars under a black sun"><br>Level 20: Black Sun Keep</td>
+  </tr>
+</table>
 
 ## Gameplay Mechanics
 Navigate through intricate levels using these mechanics:
@@ -15,8 +32,6 @@ Navigate through intricate levels using these mechanics:
 
 ### Portals
 - There's a chance, that they will either move you forward or not...
-
-![Riding the clockwork wheels in the belfry](docs/images/belfry.png)
 
 ## Controls
 
@@ -38,7 +53,7 @@ Navigate through intricate levels using these mechanics:
 | Skip level | ESC (debug builds only) |
 | Fly mode | Z (debug builds only) |
 
-*All controls can be modified in the settings*
+*Almost all controls can be modified in the settings*
 
 ## Leaderboard System
 - Powered by Talo
@@ -79,7 +94,7 @@ Adding a level, in short:
 
 1. Write `src/levels/levelNN/levelNN.txt`: a header (`name:`, `origin:`), a `map:` of characters and an `objects:` list.
 2. Build the scene: `tools/godot.sh --headless res://tests/tools/build_level.tscn -- levelNN.txt LevelNN.tscn`
-3. Add a `Level.new(...)` line for it in `src/core/run/level_catalog.gd`.
+3. Add a `LevelInfo` entry for it in `src/core/run/levels.tres`.
 4. Check it with `res://tests/tools/dump_level.tscn` and add a route test if it has to stay beatable.
 
 ## Assets
