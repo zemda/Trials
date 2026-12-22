@@ -1,44 +1,34 @@
+class_name AssassinExplode
 extends FSMState
 
-const FUSE_SWELL: float = 0.3
-const FUSE_TINT: Color = Color(1.0, 0.25, 0.15)
 const KNOCKBACK_FORCE: float = 100.0
 const SHAKE_RANGE: float = 300.0
 
-var _detonated: bool = false
+var detonated := false
+
 var _fuse_elapsed: float = 0.0
-var _flash_phase: float = 0.0
-var _sprite_base_scale: Vector2 = Vector2.ONE
 
 
 func _enter() -> void:
-	_detonated = false
+	detonated = false
 	_fuse_elapsed = 0.0
-	_flash_phase = 0.0
-	_sprite_base_scale = host.sprite.scale
 	host.velocity = Vector2.ZERO
 
 
 func update(delta: float) -> void:
-	if _detonated:
+	if detonated:
 		return
 	_fuse_elapsed += delta
 	if _fuse_elapsed >= host.fuse_time:
 		_detonate()
-	else:
-		_burn_fuse(delta)
 
 
-func _burn_fuse(delta: float) -> void:
-	var progress: float = _fuse_elapsed / host.fuse_time
-	_flash_phase += delta * lerpf(8.0, 40.0, progress)
-	var flash := 1.0 if fmod(_flash_phase, 1.0) < 0.5 else 0.0
-	host.sprite.modulate = Color.WHITE.lerp(FUSE_TINT, flash)
-	host.sprite.scale = _sprite_base_scale * (1.0 + FUSE_SWELL * progress)
+func progress() -> float:
+	return minf(_fuse_elapsed / host.fuse_time, 1.0) if host.fuse_time > 0.0 else 1.0
 
 
 func _detonate() -> void:
-	_detonated = true
+	detonated = true
 	if not host.explo_sound.is_playing():
 		host.explo_sound.play()
 	var player: Player = host.get_player()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caboqsnworure"
-path="res://.godot/imported/necromancer_idle_anim_f1.png-bf1f10880fca40ade93d9f52d657ae7a.ctex"
+uid="uid://dde7oe5g8pju5"
+path="res://.godot/imported/assassin.png-a97f836be667f1d53dc4a9086ad943dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemy/necro/idle/necromancer_idle_anim_f1.png"
-dest_files=["res://.godot/imported/necromancer_idle_anim_f1.png-bf1f10880fca40ade93d9f52d657ae7a.ctex"]
+source_file="res://assets/sprites/enemy/assassin/assassin.png"
+dest_files=["res://.godot/imported/assassin.png-a97f836be667f1d53dc4a9086ad943dc.ctex"]
 
 [params]
 

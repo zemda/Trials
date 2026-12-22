@@ -56,8 +56,6 @@ func test_shot_is_telegraphed_then_fired() -> void:
 
 func test_assassin_blast_waits_for_the_fuse() -> void:
 	var assassin: Assasin = await _stage(ASSASSIN, Vector2(-20, 0))
-	var sprite: AnimatedSprite2D = assassin.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	player()._is_in_knockback = false
 	assassin.fuse_time = 0.25
 	assassin.fsm.process_mode = Node.PROCESS_MODE_INHERIT
@@ -65,7 +63,9 @@ func test_assassin_blast_waits_for_the_fuse() -> void:
 	await physics_frames(8)
 	check(not player()._is_in_knockback, "no knockback before the fuse ends")
 	check(is_instance_valid(assassin), "the Assassin is still there during the fuse")
-	check(sprite.scale.x > base_scale.x, "the sprite swells during the fuse")
+	var burnt := assassin.fsm.current_state.progress()
+	check(burnt > 0.0 and burnt < 1.0, "the fuse burns down")
+	check(not assassin.has_burst(), "the heart is whole during the fuse")
 	await physics_frames(14)
 	check(player()._is_in_knockback, "the blast throws a player who stayed close")
 	await physics_frames(40)

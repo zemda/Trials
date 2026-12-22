@@ -2,6 +2,9 @@ class_name CreatureFigure
 extends RefCounted
 ## the parts of one body on the skin. they are placed once a tick, the engine blends them in between
 
+## see creature_skin.gdshader
+const BURNS := 0.94
+
 static var _raw: CanvasItemMaterial
 
 ## the number of the body in what it draws, see creature_skin.gdshader
@@ -84,6 +87,16 @@ func fade(on: bool) -> void:
 	RenderingServer.canvas_item_set_modulate(_whole, Color(0.5, 1.0, 1.0) if on else Color.WHITE)
 
 
+## all of it red, a warning. only bone and flesh with a light of its own can do that
+func burn(on: bool) -> void:
+	RenderingServer.canvas_item_set_modulate(_whole, Color(BURNS, 1.0, 1.0) if on else Color.WHITE)
+
+
+## all of it larger round a point, only to the eye
+func swell(size: float, around: Vector2) -> void:
+	RenderingServer.canvas_item_set_transform(_whole, Transform2D(0.0, Vector2(size, size), 0.0, around * (1.0 - size)))
+
+
 func show_part(part: int, on: bool) -> void:
 	RenderingServer.canvas_item_set_visible(_items[part], on)
 
@@ -94,6 +107,7 @@ func show(on: bool) -> void:
 
 ## it stands somewhere else at once, nothing is blended from where it was
 func cut() -> void:
+	RenderingServer.canvas_item_reset_physics_interpolation(_whole)
 	for part in _items.size():
 		cut_part(part)
 

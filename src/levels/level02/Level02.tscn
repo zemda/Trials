@@ -172,27 +172,6 @@ segment_count = 10
 position = Vector2(3842, -888)
 segment_count = 10
 
-[node name="Enemies" type="Node" parent="."]
-
-[node name="Assassin" parent="Enemies" instance=ExtResource("10_abtce")]
-position = Vector2(930, -70)
-
-[node name="Assassin2" parent="Enemies" instance=ExtResource("10_abtce")]
-position = Vector2(-194, -105)
-stay_in_place = true
-should_wander = false
-
-[node name="Lurker" parent="Enemies" instance=ExtResource("10_ehm7g")]
-position = Vector2(2500, -763)
-
-[node name="Ram" parent="Enemies" instance=ExtResource("20_lp2rm")]
-position = Vector2(2400, -352)
-start_facing = -1
-sight_range = 96.0
-sees_behind = false
-one_way = true
-charge_distance = 280.0
-
 [node name="Spikes" type="Node" parent="."]
 
 [node name="Spikes" parent="Spikes" instance=ExtResource("11_ow5st")]
@@ -287,6 +266,27 @@ position = Vector2(3412, -368)
 
 [node name="Spikes24" parent="Spikes" instance=ExtResource("11_ow5st")]
 position = Vector2(4493, -768)
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Assassin" parent="Enemies" instance=ExtResource("10_abtce")]
+position = Vector2(930, -70)
+
+[node name="Assassin2" parent="Enemies" instance=ExtResource("10_abtce")]
+position = Vector2(-194, -105)
+stay_in_place = true
+should_wander = false
+
+[node name="Lurker" parent="Enemies" instance=ExtResource("10_ehm7g")]
+position = Vector2(2500, -763)
+
+[node name="Ram" parent="Enemies" instance=ExtResource("20_lp2rm")]
+position = Vector2(2400, -352)
+start_facing = -1
+sight_range = 96.0
+sees_behind = false
+one_way = true
+charge_distance = 280.0
 
 [node name="Checkpoints" type="Node" parent="."]
 

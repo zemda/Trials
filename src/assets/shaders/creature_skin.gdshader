@@ -1,8 +1,9 @@
 shader_type canvas_item;
 /* the parts of a creature are data: red says what a cell is made of, green how light it is,
    blue is the number of the body times 32 and the order of the part in it. here they get the light and the edge of the map.
-   red is 60 for flesh, down to 58 it hides in the dark, 100 for bone, 130 for rope and crumbs, 144 to 159 for broken ground,
-   170 for water, 180 for glass, 224 for what is dark, 240 for mint. half of it is far away or dead */
+   red is 60 for flesh, down to 58 it hides in the dark, 68 for flesh with a light of its own, 100 for bone, 130 for rope and crumbs,
+   144 to 159 for broken ground, 170 for water, 180 for glass, 224 for what is dark, 240 for mint. half of it is far away or dead,
+   68 and 100 burn at 64 and 94 */
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec3 light = vec3(0.45, 0.45, 0.45);
@@ -15,6 +16,7 @@ uniform sampler2D fill : repeat_enable, filter_nearest, hint_default_black;
 uniform vec3 fill_tint = vec3(1.0, 1.0, 1.0);
 
 const vec3 MINT = vec3(0.361, 0.949, 0.69);
+const vec3 DANGER = vec3(1.0, 0.25, 0.15);
 /* what is left of the light on flesh that hides */
 const float HIDDEN = 0.35;
 
@@ -30,7 +32,7 @@ vec3 hide(int level) {
 	if (level <= 0) { return shade * 0.4 + light * 0.12; }
 	if (level == 1) { return shade * 0.3 + light * 0.38; }
 	if (level == 2) { return shade * 0.2 + light * 0.62; }
-	return light * 0.88;
+	return light * (level == 3 ? 0.88 : 1.25);
 }
 
 vec3 bone(int level) {
@@ -45,6 +47,11 @@ vec3 bone(int level) {
 vec3 water(float tone) {
 	vec3 deep = edge * 0.48 + light * 0.25;
 	return tone > 0.0 ? mix(deep, edge, tone / 3.0) : deep * (1.0 + 0.25 * tone);
+}
+
+/* flesh with a light of its own is lighter than the others and half as deep in the colour of the map */
+vec3 pale(vec3 flesh) {
+	return mix(flesh, vec3(dot(flesh, vec3(0.3, 0.59, 0.11))), 0.55) * 1.2;
 }
 
 /* a piece broken out of the ground of the map */
@@ -78,22 +85,28 @@ void fragment() {
 		float tone = (here.g * 255.0 - 128.0) / 40.0;
 		vec4 lit = NEAR(-1.0, -1.0);
 		bool far = stuff < 55;
+		int whole = far ? stuff * 2 : stuff;
+		bool burns = (whole > 61 && whole < 65) || (whole > 91 && whole < 96);
 		if (stuff < 40 || (stuff > 54 && stuff < 80)) {
-			float v = 0.75 + tone - (far ? 1.0 : 0.0);
+			bool shines = burns || (whole > 65 && whole < 72);
+			float v = 0.75 + tone - (far ? 1.0 : 0.0) + (shines ? 1.0 : 0.0);
 			v += 0.55 * (1.0 - step(0.5, NEAR(-7.0, -10.0).a)) + 0.55 * (1.0 - step(0.5, NEAR(-4.0, -6.0).a))
 					+ 0.6 * (1.0 - step(0.5, NEAR(-2.0, -3.0).a)) - 0.9 * (1.0 - step(0.5, NEAR(1.0, 3.0).a));
-			paint = vec4(hide(clamp(int(floor(v + 0.5)), 0, 3)), 1.0);
+			paint = vec4(hide(clamp(int(floor(v + 0.5)), 0, shines ? 4 : 3)), 1.0);
 			if ((lit.a > 0.5 && lit.b < here.b - 0.002) || (up.a > 0.5 && up.b < here.b - 0.002)) {
 				paint.rgb = hide(3);
 			}
+			if (shines) {
+				paint.rgb = pale(paint.rgb);
+			}
 			bool other = lit.a > 0.5 && BODY(lit) < BODY(here);
 			if (min(min(right.a, left.a), min(down.a, up.a)) < 0.5 || other) {
-				paint.rgb = (light * 0.62 + edge * 0.3) * (far ? 0.75 : 1.0);
+				paint.rgb = (shines ? mix(bone(2), bone(3), 0.5) : light * 0.62 + edge * 0.3) * (far ? 0.75 : 1.0);
 			}
 			if ((lit.a < 0.5 || other) && !far) {
 				bool covered = other || NEAR(-4.0, -4.0).a + NEAR(-6.0, -6.0).a + NEAR(-9.0, -9.0).a + NEAR(-13.0, -13.0).a > 0.5;
 				if (!covered) {
-					paint.rgb = clamp(light * 0.5 + edge * 0.6, 0.0, 1.0);
+					paint.rgb = shines ? bone(3) : clamp(light * 0.5 + edge * 0.6, 0.0, 1.0);
 				}
 			}
 			paint.rgb *= mix(HIDDEN, 1.0, clamp(far ? float(stuff - 29) : float(stuff - 58) * 0.5, 0.0, 1.0));
@@ -124,6 +137,9 @@ void fragment() {
 			paint = vec4(shade * 0.08, 1.0);
 		} else {
 			paint = vec4(MINT * dusk, 1.0);
+		}
+		if (burns) {
+			paint.rgb = mix(DANGER * 0.5, DANGER + 0.15, max(paint.r, max(paint.g, paint.b))) * dusk;
 		}
 		float most = max(max(LINED(right) ? BODY(right) : 0.0, LINED(left) ? BODY(left) : 0.0), max(LINED(down) ? BODY(down) : 0.0, LINED(up) ? BODY(up) : 0.0));
 		if (most > BODY(here)) {
