@@ -33,6 +33,11 @@ func _ready() -> void:
 		add_child(DebugTools.new())
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
+
+
 # counted in physics ticks, a Timer ran slow on a 60 Hz display
 func _physics_process(delta: float) -> void:
 	if is_clock_running():
@@ -151,8 +156,10 @@ func go_to_main_menu() -> void:
 	_change_scene(SceneManager.StartScreenPath)
 
 
+## the only way out, the window's close button included
 func quit_game() -> void:
 	saves.leave()
+	await SceneChanger.stop_loading()
 	get_tree().quit()
 
 

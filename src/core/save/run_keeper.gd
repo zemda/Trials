@@ -26,11 +26,6 @@ func _ready() -> void:
 		_take_over(_page.take())
 
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		leave()
-
-
 ## newest first
 func saved_runs() -> Array[SavedRun]:
 	var runs: Array[SavedRun] = []

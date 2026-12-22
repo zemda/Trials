@@ -3,7 +3,10 @@ extends Node
 signal scene_loaded
 signal scene_load_failed(path: String)
 
+const QUIT_WAIT_MSEC := 3000
+
 var _loading_path := ""
+var _is_quitting := false
 # not a task of the worker pool, godot 4.8 locks up for good when one compiles a script that preloads a scene
 var _loader := Thread.new()
 var _loader_path := ""
@@ -14,8 +17,20 @@ func is_changing_scene() -> bool:
 
 
 func load_ahead(path: String) -> void:
-	if _loader.start(ResourceLoader.load.bind(path)) == OK:
+	if not _is_quitting and _loader.start(ResourceLoader.load.bind(path)) == OK:
 		_loader_path = path
+
+
+# quitting while the loader runs can leave the process running for good
+func stop_loading() -> void:
+	_is_quitting = true
+	var deadline := Time.get_ticks_msec() + QUIT_WAIT_MSEC
+	while _loader.is_alive() and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	if _loader.is_alive():
+		push_warning("SceneChanger: quitting while %s still loads" % _loader_path)
+	elif _loader.is_started():
+		_loader.wait_to_finish()
 
 
 func goto_scene(path: String) -> void:
@@ -24,6 +39,8 @@ func goto_scene(path: String) -> void:
 		return
 	_loading_path = path
 	var scene := await _take_loaded() if path == _loader_path else await _load(path)
+	if _is_quitting:
+		return
 	var next: Node = scene.instantiate() if scene != null else null
 	if next == null:
 		_finish()
@@ -52,7 +69,7 @@ func _load(path: String) -> PackedScene:
 	load_ahead(path)
 	# a browser may refuse the thread
 	if not _loader.is_started():
-		return load(path) as PackedScene
+		return null if _is_quitting else load(path) as PackedScene
 	return await _take_loaded()
 
 
@@ -64,7 +81,8 @@ func _take_loaded() -> PackedScene:
 		LoadingScreen.update_progress(_progress(needs))
 		await get_tree().process_frame
 	_loader_path = ""
-	return _loader.wait_to_finish() as PackedScene
+	# stop_loading may have joined it already
+	return _loader.wait_to_finish() as PackedScene if _loader.is_started() else null
 
 
 func _progress(needs: PackedStringArray) -> float:

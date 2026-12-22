@@ -274,7 +274,7 @@ func _on_leaderboard_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	GameManager.quit_game()
 
 
 func _on_back_from_stats_pressed() -> void:
