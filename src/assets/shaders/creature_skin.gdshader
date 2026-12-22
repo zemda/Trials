@@ -2,7 +2,7 @@ shader_type canvas_item;
 /* the parts of a creature are data: red says what a cell is made of, green how light it is,
    blue is the number of the body times 32 and the order of the part in it. here they get the light and the edge of the map.
    red is 60 for flesh, down to 58 it hides in the dark, 100 for bone, 130 for rope and crumbs, 144 to 159 for broken ground,
-   224 for what is dark, 240 for mint. half of it is far away or dead */
+   170 for water, 180 for glass, 224 for what is dark, 240 for mint. half of it is far away or dead */
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec3 light = vec3(0.45, 0.45, 0.45);
@@ -41,6 +41,11 @@ vec3 bone(int level) {
 	return vec3(0.995);
 }
 
+/* deep to its bright surface */
+vec3 water(float tone) {
+	return (edge * 0.48 + light * 0.25) * (1.0 + 0.25 * tone);
+}
+
 /* a piece broken out of the ground of the map */
 vec3 stone(ivec2 at) {
 	vec3 rock = texelFetch(fill, (at + ivec2(5, 3)) % textureSize(fill, 0), 0).rgb * fill_tint;
@@ -55,6 +60,8 @@ void fragment() {
 	#define BODY(c) floor(c.b * 255.0 / 32.0 + 0.004)
 	/* crumbs have no dark line */
 	#define LINED(c) (c.a > 0.5 && c.b < 0.99)
+	/* glass and all that is seen through it */
+	#define GLAZED(c) (c.a > 0.5 && c.r > 0.64 && BODY(c) == BODY(here))
 	vec4 here = NEAR(0.0, 0.0);
 	vec4 right = NEAR(1.0, 0.0);
 	vec4 left = NEAR(-1.0, 0.0);
@@ -101,6 +108,17 @@ void fragment() {
 		} else if (stuff > 143 && stuff < 160) {
 			int column = int(here.g * 255.0 + 0.5);
 			paint = vec4(column > 127 ? edge : stone(ivec2(column, stuff - 144)), 1.0);
+		} else if (stuff > 164 && stuff < 190) {
+			paint = stuff < 175 ? vec4(water(tone), 1.0) : vec4(shade * 0.3 + light * 0.7, 0.86);
+			if (LINED(here)) {
+				if (!GLAZED(up) || !GLAZED(left)) {
+					paint = vec4(bone(3), 1.0);
+				} else if (!GLAZED(down) || !GLAZED(right)) {
+					paint = vec4(bone(2), 1.0);
+				} else if (!GLAZED(NEAR(-2.0, -1.0)) || !GLAZED(NEAR(-1.0, -2.0))) {
+					paint = vec4(mix(paint.rgb, edge, 0.4), 1.0);
+				}
+			}
 		} else if (stuff < 230) {
 			paint = vec4(shade * 0.08, 1.0);
 		} else {
