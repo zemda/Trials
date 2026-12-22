@@ -244,7 +244,7 @@ target_position = Vector2(0, 5)
 collision_mask = 112
 script = ExtResource("30_props")
 
-[node name="Sounds" type="Node" parent="."]
+[node name="Sounds" type="Node2D" parent="."]
 
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="Sounds"]
 stream = ExtResource("13_j4qgx")
