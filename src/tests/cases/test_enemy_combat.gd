@@ -42,19 +42,14 @@ func _shooting_frames(enemy: Enemy, count: int) -> void:
 
 func test_shot_is_telegraphed_then_fired() -> void:
 	var spitter: Enemy = await _stage(SPITTER, Vector2(60, 0))
-	var sprite: AnimatedSprite2D = spitter.get_node("Sprite2D")
-	var base_scale: Vector2 = sprite.scale
 	check(spitter.weapon.can_fire(), "staging: the spitter sees the player")
 	await _shooting_frames(spitter, WINDUP_TICKS - 4)
 	check(spitter.weapon.is_winding_up(), "the spitter is winding up")
 	check(_fired == 0, "no projectile before the wind-up has passed")
-	check(sprite.modulate != Color.WHITE, "the sprite is tinted during the wind-up")
-	check(sprite.scale.x > base_scale.x, "the sprite swells during the wind-up")
 	check(spitter.scale == Vector2.ONE, "the body is not scaled")
 	await _shooting_frames(spitter, 10)
 	check(_fired == 1, "exactly one projectile after the wind-up (got %d)" % _fired)
 	check(not spitter.weapon.is_winding_up(), "the wind-up is over after the shot")
-	check(sprite.modulate == Color.WHITE and sprite.scale.is_equal_approx(base_scale), "tint and scale are restored after the shot")
 	await _shooting_frames(spitter, 30)
 	check(_fired == 1, "the cooldown holds back a second shot")
 

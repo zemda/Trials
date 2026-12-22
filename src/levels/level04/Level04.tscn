@@ -222,12 +222,6 @@ segment_count = 10
 position = Vector2(4550, -501)
 segment_count = 10
 
-[node name="Enemies" type="Node" parent="."]
-
-[node name="Spitter" parent="Enemies" instance=ExtResource("16_ydco1")]
-position = Vector2(139, -47)
-_shoot_cooldown = 2.5
-
 [node name="Spikes" type="Node" parent="."]
 
 [node name="Spikes" parent="Spikes" instance=ExtResource("11_k0foe")]
@@ -253,6 +247,12 @@ position = Vector2(1260, -32)
 
 [node name="Spikes8" parent="Spikes" instance=ExtResource("15_b7fnj")]
 position = Vector2(2590, -1264)
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Spitter" parent="Enemies" instance=ExtResource("16_ydco1")]
+position = Vector2(139, -47)
+_shoot_cooldown = 2.5
 
 [node name="Checkpoints" type="Node" parent="."]
 

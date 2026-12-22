@@ -10,6 +10,8 @@ extends Resource
 @export_range(0.01, 0.5) var softness := 0.12
 ## how bright the sides of the front blocks get where they face the light
 @export_range(0.0, 2.0) var edge_gain := 0.5
+## falls on creatures instead of the light and the edge of the map, for one whose backdrop has the colour they would get
+@export var on_creatures := Color.TRANSPARENT
 @export_group("Daylight")
 ## what is left of the light and its colour, from the first height of the span to the second, none leaves all of it
 @export var daylight: Gradient

@@ -68,7 +68,8 @@ func dress(place: Node) -> void:
 		look.set_shader_parameter(&"fill", kit.block_skin.fill)
 	var depth := level.depth()
 	if depth != null and depth.light != null:
-		_give(look, &"light", _lit(_lit(depth.light.light).lerp(_lit(MapKit.edge_of(place)), 0.5)))
+		var own := depth.light.on_creatures
+		_give(look, &"light", own if own.a > 0.0 else _lit(_lit(depth.light.light).lerp(_lit(MapKit.edge_of(place)), 0.5)))
 		_give(look, &"shade", depth.light.shade)
 	if level.map_theme() != null:
 		_give(look, &"dusk", Color.WHITE / level.map_theme().light_tint)

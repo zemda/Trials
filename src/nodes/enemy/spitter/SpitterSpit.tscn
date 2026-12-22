@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://v1oqu883jhhh" path="res://nodes/projectile/Projectile.tscn" id="1_shot"]
+[ext_resource type="Script" path="res://nodes/enemy/spitter/spitter_spit.gd" id="2_spit"]
+
+[node name="Projectile" instance=ExtResource("1_shot")]
+z_index = 1
+script = ExtResource("2_spit")
+color = Color(0.361, 0.949, 0.69, 1)
