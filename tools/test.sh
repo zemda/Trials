@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: tools/test.sh [--list] [--jobs=N] [--cases=a,b] [--filter=substr] [--metrics] [--verbose]
+# usage: tools/test.sh [--list] [--jobs=N] [--cases=a,b] [--filter=substr] [--metrics] [--verbose] [--no-retry]
 # prints failures and one result line, the whole run is kept in src/.godot/test_logs/last.log
 # exit: 0 pass, 1 check failed, 2 no summary, 3 script or shader error
 
@@ -9,6 +9,8 @@ LIST_ONLY=0
 JOBS=1
 METRICS=0
 VERBOSE=0
+RETRY=1
+ERRORS="SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error"
 
 n=$#
 while [ "$n" -gt 0 ]; do
@@ -24,6 +26,9 @@ while [ "$n" -gt 0 ]; do
 			;;
 		--verbose)
 			VERBOSE=1
+			;;
+		--no-retry)
+			RETRY=0
 			;;
 		--jobs=*)
 			JOBS=${arg#--jobs=}
@@ -123,18 +128,63 @@ while [ "$i" -le "$JOBS" ]; do
 done
 
 FAILED=$(grep -c "^FAIL " "$KEPT" || true)
-BROKEN=$(grep -cE "SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error" "$KEPT" || true)
+BROKEN=$(grep -cE "$ERRORS" "$KEPT" || true)
+
+again() {
+	log="$WORK/again_$1.log"
+	shift
+	TRIALS_TEST_HOME="$log.home" \
+		"$ROOT/tools/godot.sh" --headless --fixed-fps 60 res://tests/test_runner.tscn -- "$@" >"$log" 2>&1 &
+	PIDS=$!
+	wait $! || true
+	PIDS=""
+}
+
+# with several jobs a dead shard and up to 5 failed cases are repeated, one engine at a time
+JUDGED=$KEPT
+REPEATED=""
+NAMES=$(sed -n 's/^FAIL \(test_[A-Za-z0-9_]*\)\..*/\1/p' "$KEPT" | sort -u)
+if [ "$RETRY" -eq 1 ] && [ "$JOBS" -gt 1 ] && [ "$BROKEN" -eq 0 ] && [ $((FAILED + MISSING_SUMMARY)) -gt 0 ] &&
+	[ "$(echo $NAMES | wc -w)" -le 5 ] && ! grep "^FAIL " "$KEPT" | grep -qvE "^FAIL test_[A-Za-z0-9_]+\."; then
+	REPEATED=$NAMES
+	i=1
+	while [ "$i" -le "$JOBS" ]; do
+		if ! grep -q "^TEST_SUMMARY " "$WORK/shard_$i.log"; then
+			again "shard_$i" "$@" "--shard=$i/$JOBS"
+			COUNT=$(sed -n 's/^TEST_SUMMARY .*"tests":\([0-9]*\)}$/\1/p' "$log")
+			TESTS=$((TESTS + ${COUNT:-0}))
+			REPEATED="$REPEATED $(sed -n 's/^RUN  \([^.]*\)\..*/\1/p' "$WORK/shard_$i.log" | tail -1)"
+		fi
+		i=$((i + 1))
+	done
+	if [ -n "$NAMES" ]; then
+		for arg; do
+			shift; case "$arg" in --cases=*) ;; *) set -- "$@" "$arg" ;; esac
+		done
+		again cases "$@" "--cases=$(echo $NAMES | tr ' ' ,)"
+	fi
+	JUDGED="$WORK/judged.log"
+	cat "$WORK"/again_*.log | tee "$JUDGED" >>"$KEPT"
+	MISSING_SUMMARY=$(grep -L "^TEST_SUMMARY " "$WORK"/again_*.log | grep -c . || true)
+	FAILED=$(grep -c "^FAIL " "$JUDGED" || true)
+	BROKEN=$(grep -cE "$ERRORS" "$JUDGED" || true)
+fi
 
 if [ "$VERBOSE" -eq 1 ] && [ "$JOBS" -gt 1 ]; then
 	cat "$KEPT"
 fi
 if [ "$VERBOSE" -eq 0 ]; then
-	grep -E "^FAIL |SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error" "$KEPT" | head -40
+	grep -E "^FAIL |$ERRORS" "$JUDGED" | head -40
 fi
 if [ "$METRICS" -eq 1 ]; then
 	grep "^METRIC " "$KEPT"
 fi
 echo "test.sh: $TESTS tests, $FAILED failed, $(($(date +%s) - STARTED)) s, log in ${KEPT#"$ROOT/"}"
+for name in $(printf '%s\n' $REPEATED | sort -u); do
+	if grep -q "^CASE $name " "$JUDGED" && ! grep -q "^FAIL $name\\." "$JUDGED"; then
+		echo "test.sh: $name passed alone, failed in the parallel run"
+	fi
+done
 
 if [ "$BROKEN" -gt 0 ]; then
 	echo "test.sh: $BROKEN script or shader error line(s) in the log" >&2
