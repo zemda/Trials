@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/jib.gd" id="1_jib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/mast.svg" id="2_mast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/mast_foot.svg" id="3_mast_foot"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/into_depth.gdshader" id="4_into_depth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/mast_arm.svg" id="5_mast_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/mast_head.svg" id="6_mast_head"]
+
+[sub_resource type="ShaderMaterial" id="IntoDepth"]
+shader = ExtResource("4_into_depth")
+shader_parameter/plane_scale = 0.94
+
+[node name="MireJib" type="Node2D"]
+script = ExtResource("1_jib")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_mast")
+centered = false
+offset = Vector2(-6, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 13, 160)
+
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("3_mast_foot")
+centered = false
+offset = Vector2(-24, -29)
+
+[node name="Arm" type="Sprite2D" parent="."]
+material = SubResource("IntoDepth")
+texture = ExtResource("5_mast_arm")
+centered = false
+offset = Vector2(-62, -7)
+
+[node name="Cap" type="Sprite2D" parent="."]
+texture = ExtResource("6_mast_head")
+centered = false
+offset = Vector2(-9, -16)

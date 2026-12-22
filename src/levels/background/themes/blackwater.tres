@@ -56,7 +56,9 @@ script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
-&"horizon_color": Color(0.075, 0.095, 0.085, 1),
+&"horizon_color": Color(0.43, 0.44, 0.34, 1),
+&"horizon_depth": 270.0,
+&"horizon_top": -240.0,
 &"milkyway_intensity": 0.0,
 &"parallax_strength": 0.97,
 &"scale_factor": 600.0,
@@ -64,9 +66,9 @@ params = Dictionary[StringName, Variant]({
 &"star_color": Color(0.8, 0.85, 1, 1),
 &"star_density": 0.0,
 &"time_scale": 0.3,
-&"zenith_color": Color(0.008, 0.012, 0.012, 1)
+&"zenith_color": Color(0.039, 0.046, 0.039, 1)
 })
 layers = Array[ExtResource("2_layer")]([SubResource("L0"), SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5")])
-light_tint = Color(0.42, 0.47, 0.45, 1)
+light_tint = Color(0.55, 0.61, 0.585, 1)
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("foreground_res")

@@ -1,23 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
-<rect x="0" y="0" width="32" height="32" fill="#53652a"/>
-<rect x="0" y="0" width="32" height="1" fill="#eef9a0"/>
-<rect x="0" y="1" width="32" height="1" fill="#c6e04a"/>
-<rect x="0" y="2" width="32" height="1" fill="#8faa2e"/>
-<rect x="0" y="3" width="32" height="1" fill="#55681e"/>
-<rect x="0" y="10" width="32" height="1" fill="#2c3717"/>
-<rect x="0" y="11" width="32" height="1" fill="#6a8034"/>
-<rect x="0" y="18" width="32" height="1" fill="#2c3717"/>
-<rect x="0" y="19" width="32" height="1" fill="#6a8034"/>
-<rect x="0" y="25" width="32" height="1" fill="#2c3717"/>
-<rect x="0" y="26" width="32" height="1" fill="#6a8034"/>
-<rect x="3" y="6" width="2" height="1" fill="#8aa23e"/>
-<rect x="12" y="13" width="2" height="1" fill="#8aa23e"/>
-<rect x="27" y="7" width="2" height="1" fill="#8aa23e"/>
-<rect x="20" y="21" width="2" height="1" fill="#8aa23e"/>
-<rect x="5" y="28" width="2" height="1" fill="#8aa23e"/>
-<rect x="29" y="15" width="2" height="1" fill="#8aa23e"/>
-<rect x="14" y="5" width="2" height="1" fill="#8aa23e"/>
-<rect x="24" y="28" width="2" height="1" fill="#8aa23e"/>
-<rect x="0" y="30" width="32" height="1" fill="#2c3717"/>
-<rect x="0" y="31" width="32" height="1" fill="#1a210f"/>
+<path fill="#1a210f" d="M0 31h32v1h-32z"/>
+<path fill="#2c3717" d="M0 10h32v1h-32zM0 18h32v1h-32zM0 25h32v1h-32zM0 30h32v1h-32z"/>
+<path fill="#4f6320" d="M0 4h32v1h-32zM0 5h14v1h-14zM16 5h16v1h-16zM0 6h3v1h-3zM5 6h27v1h-27zM0 7h27v1h-27zM29 7h3v1h-3zM0 8h32v2h-32zM0 12h32v1h-32zM0 13h12v1h-12zM14 13h18v1h-18zM0 14h32v1h-32zM0 15h29v1h-29zM31 15h1v1h-1zM0 16h32v2h-32zM0 20h32v1h-32zM0 21h20v1h-20zM22 21h10v1h-10zM0 22h32v3h-32zM0 27h32v1h-32zM0 28h5v1h-5zM7 28h17v1h-17zM26 28h6v1h-6zM0 29h32v1h-32z"/>
+<path fill="#5b7020" d="M0 3h32v1h-32z"/>
+<path fill="#718c2c" d="M0 11h32v1h-32zM0 19h32v1h-32zM0 26h32v1h-32z"/>
+<path fill="#93af38" d="M14 5h2v1h-2zM3 6h2v1h-2zM27 7h2v1h-2zM12 13h2v1h-2zM29 15h2v1h-2zM20 21h2v1h-2zM5 28h2v1h-2zM24 28h2v1h-2z"/>
+<path fill="#98b42f" d="M0 2h32v1h-32z"/>
+<path fill="#cfea4c" d="M0 1h32v1h-32z"/>
+<path fill="#f3ffb0" d="M0 0h32v1h-32z"/>
 </svg>

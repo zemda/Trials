@@ -6,9 +6,18 @@
 [resource]
 script = ExtResource("1_kit")
 folder = "res://assets/sprites/kits/blackwater"
-plate_tint = Color(0.05, 0.065, 0.055, 1)
-exit_color = Color(0.608, 0.773, 0.192, 1)
+plate_tint = Color(0.075, 0.085, 0.065, 1)
+art_shade = Color(0.44, 0.47, 0.38, 1)
+exit_color = Color(0.749, 0.878, 0.227, 1)
 teleport_color = Color(0.659, 0.455, 0.894, 1)
-checkpoint_idle = Color(0.450, 0.393, 0.249, 1)
-checkpoint_lit = Color(0.667, 0.804, 0.310, 1)
+checkpoint_idle = Color(0.337, 0.395, 0.102, 1)
+checkpoint_lit = Color(0.749, 0.878, 0.227, 1)
+tide = Dictionary[StringName, Color]({
+&"bubble_color": Color(0.62, 0.68, 0.42, 0.22),
+&"calm_color": Color(0.82, 0.88, 0.68, 1),
+&"foam_color": Color(0.74, 0.8, 0.56, 1),
+&"glint_a": Color(0.5, 0.62, 0.2, 0.32),
+&"glint_b": Color(0.72, 0.74, 0.36, 0.32),
+&"rock_shade": Color(0, 0, 0, 0.35)
+})
 block_skin = ExtResource("skin_res")

@@ -1,65 +1,84 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="1_props"]
-[ext_resource type="Script" path="res://levels/depth/props/surface_rule.gd" id="2_surface"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/motes.tscn" id="fg_motes"]
-[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="3_edge"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_curtain.tscn" id="4_edge"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_moss.tscn" id="moss"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_reeds.tscn" id="reeds"]
-[ext_resource type="PackedScene" path="res://levels/depth/foreground/fg_snag.tscn" id="snag"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="1_edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/mire_bough.tscn" id="3_bough"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/mire_bough_far.tscn" id="6_bough_far"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/mire_tussock.tscn" id="4_tussock"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/mire_stern.tscn" id="5_stern"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="8_flakes"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="9_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_leaves.svg" id="10_leaves"]
 
-[sub_resource type="Resource" id="Moss"]
-script = ExtResource("2_surface")
-scene = ExtResource("moss")
-chance = 0.34
-salt = 12
-clearance = 8
-min_thickness = 3
-half_span = 3
-
-[sub_resource type="Resource" id="Reeds"]
-script = ExtResource("2_surface")
-scene = ExtResource("reeds")
-chance = 0.3
-salt = 13
-side = 1
-clearance = 6
-min_thickness = 3
-half_span = 4
-
-[sub_resource type="Resource" id="Snags"]
-script = ExtResource("2_surface")
-scene = ExtResource("snag")
-chance = 0.12
-salt = 16
-side = 1
-clearance = 15
-min_thickness = 5
-half_span = 2
+[sub_resource type="ShaderMaterial" id="Leaves"]
+shader = ExtResource("9_flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(20, 11)
+shader_parameter/flutter = 26.0
+shader_parameter/size_range = Vector2(0.8, 1.7)
 
 [node name="MireForeground" type="Node2D"]
 
-[node name="Edge" type="Node2D" parent="."]
+[node name="Boughs" type="Node2D" parent="."]
+modulate = Color(1.28, 1.17, 1.2, 1)
 z_index = 30
-script = ExtResource("3_edge")
-depth_scale = 1.2
-piece_scene = ExtResource("4_edge")
-count = 22
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("3_bough")
+far_scene = ExtResource("6_bough_far")
+count = 6
 period = 1100.0
-period_across = 720.0
-band = Vector2(0, 0)
-size_range = Vector2(0.85, 1.25)
+period_across = 250.0
+grows = 2
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.85, 1.0)
+mirrors = false
 drift = 0.0
-seed_value = 7
+seed_value = 12
 
-[node name="Front" type="Node2D" parent="."]
+[node name="Tussocks" type="Node2D" parent="." groups=["depth_full"]]
+modulate = Color(1.28, 1.17, 1.2, 1)
 z_index = 30
-script = ExtResource("1_props")
-rules = Array[Resource]([SubResource("Moss"), SubResource("Reeds"), SubResource("Snags")])
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("4_tussock")
+count = 4
+period = 1100.0
+period_across = 200.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.9, 1.15)
+mirrors = false
+drift = 0.0
+seed_value = 5
 
-[node name="Air" type="Node2D" parent="." groups=["depth_full"]]
+[node name="Sterns" type="Node2D" parent="." groups=["depth_full"]]
+modulate = Color(1.28, 1.17, 1.2, 1)
 z_index = 30
+texture_filter = 2
+script = ExtResource("1_edge")
+depth_scale = 1.5
+piece_scene = ExtResource("5_stern")
+count = 3
+period = 1500.0
+period_across = 200.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.95, 1.1)
+mirrors = false
+drift = 0.0
+seed_value = 17
 
-[node name="Motes" parent="Air" instance=ExtResource("fg_motes")]
-color = Color(0.78, 0.9, 0.35, 0.22)
+[node name="Leaves" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+modulate = Color(1.25, 1.17, 1.17, 1)
+z_index = 30
+texture_filter = 2
+material = SubResource("Leaves")
+texture = ExtResource("10_leaves")
+script = ExtResource("8_flakes")
+count = 6

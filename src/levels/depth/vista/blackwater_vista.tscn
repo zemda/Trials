@@ -1,0 +1,278 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="3_vista_tile"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="5_strand"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="7_swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/sky.svg" id="8_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/far.svg" id="9_far"]
+[ext_resource type="Script" path="res://levels/depth/life/flock.gd" id="6_flock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/life/heron_body.svg" id="10_heron_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/life/heron_head.svg" id="11_heron_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/water.svg" id="12_water"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/houses.svg" id="13_houses"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/life/boat.svg" id="14_boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/structure/near.svg" id="15_near"]
+
+[node name="BlackwaterVista" type="Node2D"]
+light_mask = 0
+z_index = -5
+script = ExtResource("1_vista")
+closed = true
+calm = 0.25
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("8_sky")
+art_offset = Vector2(-512, -310)
+stacked = false
+distant = true
+near_scale = 0.01
+far_scale = 0.01
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("9_far")
+art_offset = Vector2(0, -10)
+stacked = false
+near_scale = 0.43
+far_scale = 0.43
+
+[node name="Water" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("12_water")
+art_offset = Vector2(0, 120)
+stacked = false
+near_scale = 0.6
+far_scale = 0.6
+
+[node name="Houses" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("13_houses")
+art_offset = Vector2(0, 120)
+stacked = false
+near_scale = 0.6
+far_scale = 0.57
+
+[node name="Tile" type="Node2D" parent="Houses"]
+script = ExtResource("3_vista_tile")
+tile = Vector2(1664, 1e+06)
+
+[node name="Boat" type="Node2D" parent="Houses/Tile"]
+position = Vector2(905, 1038)
+script = ExtResource("7_swing")
+reach = 0.035
+period = 7.0
+
+[node name="Hull" type="Sprite2D" parent="Houses/Tile/Boat"]
+position = Vector2(-46, -20)
+texture = ExtResource("14_boat")
+centered = false
+
+[node name="Boat2" type="Node2D" parent="Houses/Tile"]
+position = Vector2(690, 418)
+script = ExtResource("7_swing")
+reach = 0.035
+period = 8.0
+
+[node name="Hull" type="Sprite2D" parent="Houses/Tile/Boat2"]
+position = Vector2(-46, -20)
+texture = ExtResource("14_boat")
+centered = false
+
+[node name="Heron" type="Node2D" parent="Houses/Tile"]
+position = Vector2(946, 394)
+script = ExtResource("6_flock")
+body = ExtResource("10_heron_body")
+head = ExtResource("11_heron_head")
+count = 1
+shy = 0.0
+looks = 3
+body_corner = Vector2(-7, -12)
+head_corner = Vector2(-7, -20)
+
+[node name="Heron2" type="Node2D" parent="Houses/Tile"]
+position = Vector2(1332, 1037)
+script = ExtResource("6_flock")
+body = ExtResource("10_heron_body")
+head = ExtResource("11_heron_head")
+count = 1
+shy = 0.0
+looks = 3
+body_corner = Vector2(-7, -12)
+head_corner = Vector2(-7, -20)
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("2_vista_plane")
+structure = ExtResource("15_near")
+art_offset = Vector2(0, 100)
+stacked = false
+near_scale = 0.8
+far_scale = 0.8
+
+[node name="Tile" type="Node2D" parent="Near" groups=["depth_full"]]
+script = ExtResource("3_vista_tile")
+tile = Vector2(1792, 1e+06)
+
+[node name="Twig1" type="Node2D" parent="Near/Tile"]
+position = Vector2(1181, 288)
+script = ExtResource("5_strand")
+length = 115
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig2" type="Node2D" parent="Near/Tile"]
+position = Vector2(1110, 233)
+script = ExtResource("5_strand")
+length = 90
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig3" type="Node2D" parent="Near/Tile"]
+position = Vector2(1210, 245)
+script = ExtResource("5_strand")
+length = 143
+links = 6
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig4" type="Node2D" parent="Near/Tile"]
+position = Vector2(1248, 386)
+script = ExtResource("5_strand")
+length = 148
+links = 6
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig5" type="Node2D" parent="Near/Tile"]
+position = Vector2(1084, 257)
+script = ExtResource("5_strand")
+length = 139
+links = 6
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig6" type="Node2D" parent="Near/Tile"]
+position = Vector2(948, 469)
+script = ExtResource("5_strand")
+length = 106
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig7" type="Node2D" parent="Near/Tile"]
+position = Vector2(996, 397)
+script = ExtResource("5_strand")
+length = 125
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig8" type="Node2D" parent="Near/Tile"]
+position = Vector2(1301, 423)
+script = ExtResource("5_strand")
+length = 135
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig9" type="Node2D" parent="Near/Tile"]
+position = Vector2(1138, 269)
+script = ExtResource("5_strand")
+length = 87
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig10" type="Node2D" parent="Near/Tile"]
+position = Vector2(1013, 1143)
+script = ExtResource("5_strand")
+length = 116
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig11" type="Node2D" parent="Near/Tile"]
+position = Vector2(921, 1093)
+script = ExtResource("5_strand")
+length = 88
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig12" type="Node2D" parent="Near/Tile"]
+position = Vector2(889, 1240)
+script = ExtResource("5_strand")
+length = 89
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig13" type="Node2D" parent="Near/Tile"]
+position = Vector2(958, 1135)
+script = ExtResource("5_strand")
+length = 74
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig14" type="Node2D" parent="Near/Tile"]
+position = Vector2(1074, 1251)
+script = ExtResource("5_strand")
+length = 114
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig15" type="Node2D" parent="Near/Tile"]
+position = Vector2(1110, 1245)
+script = ExtResource("5_strand")
+length = 115
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig16" type="Node2D" parent="Near/Tile"]
+position = Vector2(847, 1264)
+script = ExtResource("5_strand")
+length = 118
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig17" type="Node2D" parent="Near/Tile"]
+position = Vector2(1043, 1163)
+script = ExtResource("5_strand")
+length = 106
+links = 4
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0
+
+[node name="Twig18" type="Node2D" parent="Near/Tile"]
+position = Vector2(986, 1190)
+script = ExtResource("5_strand")
+length = 114
+links = 5
+color = Color(0.3, 0.3, 0.3, 1)
+sway = 0.06
+push_radius = 16.0

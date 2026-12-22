@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="1_stalks"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="2_stalks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/sedge_a.svg" id="3_sedge_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/sedge_b.svg" id="4_sedge_b"]
+
+[sub_resource type="ShaderMaterial" id="Bend"]
+shader = ExtResource("2_stalks")
+
+[node name="MireSedge" type="Sprite2D"]
+material = SubResource("Bend")
+script = ExtResource("1_stalks")
+variants = Array[Texture2D]([ExtResource("3_sedge_a"), ExtResource("4_sedge_b")])
+reach = 22.0
