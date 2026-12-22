@@ -42,6 +42,11 @@ func is_near(point: Vector2, slack: float) -> bool:
 	return everywhere or (away.x < REACH.x + slack and away.y < REACH.y + slack)
 
 
+## it never leaves its place, a ghost of it would only lie on the live one
+func is_rooted() -> bool:
+	return false
+
+
 func read_pos() -> Vector2:
 	return target().global_position
 
