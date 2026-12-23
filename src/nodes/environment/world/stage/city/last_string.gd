@@ -1,17 +1,12 @@
 class_name LastString
 extends Node2D
-## The light goes out and stays out. Strings begin to glow, down to each of his old selves, and one in his own back that lifts him.
 
-## it is dark from now on
 signal fell
 signal pulled
 signal lifted
-## a step in the dark, something in his back gives
 signal creaked
 
-## it does not go at full speed from the start
 const LIFT_GAIN := 1.0 / 0.7
-## px of a step
 const STEP := 30.0
 
 ## without one it begins wherever he stands in the place
@@ -74,7 +69,6 @@ func _physics_process(delta: float) -> void:
 	elif _player.is_carried and was >= pulls_at:
 		_lift((_time - pulls_at) / lifts_for)
 	elif _time > pulls_at and _stands_here():
-		# he fell back, it takes him again
 		_time = dark_for + comes_in
 
 
@@ -114,7 +108,6 @@ func _creak(delta: float) -> void:
 		creaked.emit()
 
 
-## first it only tightens
 func _lift(part: float) -> void:
 	_player.velocity = Vector2(0.0, -LIFT_GAIN * lifts / lifts_for * smoothstep(0.1, 0.5, part))
 	if part >= 1.0:

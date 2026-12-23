@@ -1,13 +1,9 @@
 class_name TakeStage
 extends Node2D
-## A scene that is played again. When a take is over the curtain falls, he starts anew and a puppet plays what he just did.
 
 signal knocked(count: int)
-## a new take begins, with the puppet or without
 signal began
-## he has got where the scene wanted him
 signal played
-## the take has gone wrong, nobody plays it
 signal broke_off
 
 ## seconds of a take the puppet can play
@@ -39,12 +35,9 @@ signal broke_off
 
 var player: Player
 var take: Take
-## one take for each, in this order, played by the puppets in theirs
 var marks: Array[ChalkMark] = []
-## the one that asks or has been asked
 var mark: ChalkMark
 var is_played := false
-## the next time the curtain falls the puppet forgets what it knows
 var is_cleared := false
 var begins_at := Vector2.ZERO
 
@@ -106,7 +99,6 @@ func is_at_goal() -> bool:
 	return player.is_on_floor() and goal.has_point(to_local(player.global_position))
 
 
-## what he did in this take is void, he tries again from his place. False when it was over already
 func break_off() -> bool:
 	if not _fsm.current_state.state_name in [&"OPENS", &"TAKE"]:
 		return false
@@ -119,7 +111,6 @@ func has_a_wish() -> bool:
 	return cast.known() < marks.size()
 
 
-## the mark under him whose take he may play again, null when there is none
 func mark_below_him() -> ChalkMark:
 	for i in mini(cast.known() + 1, marks.size()):
 		if marks[i].holds(player):
@@ -127,7 +118,6 @@ func mark_below_him() -> ChalkMark:
 	return null
 
 
-## nobody sees it, the curtain is down
 func set_back() -> void:
 	var part := take.finish()
 	if is_cleared:

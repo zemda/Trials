@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling.svg" id="ceiling"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling.png" id="ceiling"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_eye_left.svg" id="ceiling_eye_left"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_eye_right.svg" id="ceiling_eye_right"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_lid_left.svg" id="ceiling_lid_left"]

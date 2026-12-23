@@ -1,28 +1,19 @@
 class_name GorgonSnake
 extends Node2D
-## One of her six snakes, it hangs out of the ceiling and grows from her crown. Blind it feels for him and bites where he
-## stands, with the hiss it rises and holds still. Her own look turns it to stone, then its neck is a step.
-## Its place is where it leaves the ceiling.
 
 signal bitten
 
-## of its neck, from back to belly
 const SKIN := 23.0
 const TURNED := &"turned"
 const FROM := &"from"
 const ROLL := &"roll"
 const CALLED := &"called"
 const GAPE := &"gape"
-## px of its body that turn to stone in a second
 const RUNS := 2600.0
-## and by then its neck stands
 const STANDS_BY := 260.0
 const GROUND := 900.0
-## its jaw opens that far
 const JAW := 0.95
-## of its heading to the side, below it hangs straight down and keeps its side
 const TURNS_AT := 0.12
-## s its teeth are in him before its head is down, and his ward has to stand by then
 const TEETH := 0.042
 
 ## middle of the step its stone neck makes, from its place
@@ -47,28 +38,19 @@ const TEETH := 0.042
 
 @export_storage var is_stone := false
 
-## s left of what it does
 var left := 0.0
-## s its shadow lies there this time
 var aims := 0.0
-## where it bites
 var prey := Vector2.ZERO
-## its head seeks this
 var goal := Vector2.ZERO
 var looks := Vector2.DOWN
 var wants_tension := 0.0
 var gapes := 0.0
-## his ward met it, nothing wakes it before its time
 var is_stunned := false
-## it hangs at its post instead of over him, and does not rise
 var guards := false
 var post := Vector2.ZERO
-## its teeth stay in the floor until she shuts her eyes
 var sticks := false
 var rises_after := false
-## s it takes to rise
 var rises_in := 0.42
-## her crown, everywhere
 var crown := Vector2.ZERO
 
 var _player: Player
@@ -80,7 +62,6 @@ var _tension := 0.0
 var _phase := 0.0
 var _turned := 0.0
 var _gape := 0.0
-## which side its jaw is on, it rolls over as its head turns round
 var _side := 1.0
 var _roll := 1.0
 var _called := 0.0
@@ -129,7 +110,6 @@ func _ready() -> void:
 	fsm.host = self
 
 
-## she calls it, in her tick
 func move(delta: float) -> void:
 	left -= delta
 	fsm.step(delta)
@@ -159,7 +139,6 @@ func feel() -> void:
 		fsm.change_state_to(fsm.states.FEELS)
 
 
-## a shadow for so many s, then it is there
 func bite(at: Vector2, takes: float) -> void:
 	prey = _ground_under(at)
 	aims = takes
@@ -174,7 +153,6 @@ func rise() -> void:
 		fsm.change_state_to(fsm.states.RISES)
 
 
-## hangs there instead of rising
 func veil(at: Vector2) -> void:
 	if not is_stone:
 		goal = to_local(at)
@@ -202,7 +180,6 @@ func is_lying() -> bool:
 	return fsm.current_state.state_index == fsm.states.LIES
 
 
-## he stands on its neck
 func carries_him() -> bool:
 	var at := him() - step
 	return _player.is_on_floor() and absf(at.y) < 4.0 and absf(at.x) < step_width * 0.5 + 8.0
@@ -212,7 +189,6 @@ func is_feeling() -> bool:
 	return fsm.current_state.state_index == fsm.states.FEELS
 
 
-## his place seen from its hole
 func him() -> Vector2:
 	var body := _player.body_rect()
 	return to_local(Vector2(body.get_center().x, body.end.y))
@@ -253,7 +229,6 @@ func mark(on: bool) -> void:
 	_mark.show_at(to_global(prey), aims if on else 0.0)
 
 
-## s until its head is down, F stops it as long as his ward is still up by then
 func light_mark(down_in: float) -> void:
 	var ward := _player.ward
 	var hits_in := down_in - TEETH
@@ -284,7 +259,6 @@ func shake(kick: Vector2) -> void:
 		_joint.velocity += kick
 
 
-## her look would turn this one to stone, 0 to 1
 func gleam(amount: float) -> void:
 	if is_equal_approx(amount, _called):
 		return
@@ -332,7 +306,6 @@ func _ground_under(at: Vector2) -> Vector2:
 	return to_local(hit.position if not hit.is_empty() else at)
 
 
-## a stone one is not moved any more, it goes over to its last pose by itself
 func _between() -> float:
 	if is_stone:
 		return minf(_turned / STANDS_BY, 1.0)

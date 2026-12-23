@@ -1,6 +1,5 @@
 class_name LooseThing
 extends Sprite2D
-## Comes down when the set turns over. Its place is where it ends up.
 
 const BOUNCE := 5.0
 const BOUNCES_FOR := 0.22

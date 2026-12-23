@@ -1,7 +1,6 @@
 @tool
 class_name WaterStand
 extends Node2D
-## A picture whose foot is where the node is, and its image in the water.
 
 @export var art: Texture2D
 ## px from the left edge of the picture to its place

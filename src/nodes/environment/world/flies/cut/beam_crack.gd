@@ -1,6 +1,5 @@
 class_name BeamCrack
 extends Node2D
-## Where the beam gives way. It works a little under everybody who comes down on it.
 
 signal worked
 

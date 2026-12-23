@@ -1,18 +1,14 @@
 shader_type canvas_item;
-// red and green of the picture say where the bone looks, blue how bright it is
 
 #include "res://assets/shaders/lamp/lamp.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.90, 0.83, 0.70);
 uniform float shine = 0.25;
-// a light from above on its upper edge, strongest there, down to its rest at the end of its reach
 uniform vec3 rim_color : source_color = vec3(1.0, 0.66, 0.26);
 uniform vec2 rim_from = vec2(0.0);
 uniform float rim_reach = 420.0;
 uniform float rim_power = 0.0;
-// how far it points at the viewer, its lower end first
 instance uniform float lean = 0.0;
-// px in front of the player
 instance uniform float depth = 0.0;
 
 const float RIM_REST = 0.3;

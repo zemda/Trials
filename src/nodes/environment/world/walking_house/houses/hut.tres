@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="HouseBuild" format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_build.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_body.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_body.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_lights.svg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/thigh.svg" id="4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/shin.svg" id="5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/foot.svg" id="6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_flank.svg" id="7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/far.svg" id="far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/far_lights.svg" id="far_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_flank.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/far_lights.png" id="far_lights"]
 
 [sub_resource type="AtlasTexture" id="far_line"]
 atlas = ExtResource("far")

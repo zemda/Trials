@@ -1,15 +1,15 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_rib.svg" id="d1_wall_rib"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_thin.svg" id="d2_wall_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_rib.png" id="d1_wall_rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_thin.png" id="d2_wall_thin"]
 [ext_resource type="Material" path="res://levels/depth/light/lit_through.tres" id="d3_lit_through"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel.svg" id="d4_wall_vessel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel.png" id="d4_wall_vessel"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_through.gd" id="d5_lit_through"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/rim_strip.svg" id="d6_rim_strip"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel_light.svg" id="d7_wall_vessel_light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_strap.svg" id="d8_wall_strap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/06_tear.svg" id="d9_06_tear"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/06_tear_low.svg" id="d10_06_tear_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_vessel_light.png" id="d7_wall_vessel_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/wall_strap.png" id="d8_wall_strap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/06_tear.png" id="d9_06_tear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/06_tear_low.png" id="d10_06_tear_low"]
 
 [node name="Hall" type="Node2D"]
 

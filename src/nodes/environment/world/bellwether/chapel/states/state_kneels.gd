@@ -36,5 +36,4 @@ func update(delta: float) -> void:
 		chapel.nave.pass_him(false)
 		chapel.nave.fall_open()
 		chapel.shore.come()
-		# from here on it goes with him
 		chapel.view.set_deferred("monitoring", false)

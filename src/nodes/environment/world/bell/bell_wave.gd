@@ -1,7 +1,6 @@
 class_name BellWave
 extends Node2D
 
-# they have ring_passes(from, was, now, call), true and they hear no more of this ring
 const HEARERS := &"hears_bells"
 const SPEED := 820.0
 const FADES := 1700.0
@@ -19,17 +18,13 @@ const BLOW_CORNERS := 24
 
 class Call:
 	var reach := 0.0
-	# NAN leaves them in their row
 	var row := NAN
 	var emblem: Emblem
-	# x from, to of who it calls, all in reach when zero
 	var span := Vector2.ZERO
-	# px beside the bell they go to
 	var beside := 0.0
 
 
 var radius := 0.0
-# px behind the play plane
 var row := 0.0
 
 var _call := Call.new()

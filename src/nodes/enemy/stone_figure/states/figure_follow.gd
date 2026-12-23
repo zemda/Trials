@@ -1,9 +1,6 @@
 extends FSMState
-## gets up and goes to the heart, as far as its leash, its floor, the walls and the one ahead allow
 
-## px behind the one ahead
 const BEHIND := 24.0
-## px between two looks for floor
 const PROBE := 4.0
 
 var _span := Vector2.ZERO
@@ -11,9 +8,7 @@ var _peers: Array[StoneFigure] = []
 var _walls: Array[Node] = []
 var _looked := false
 var _ford: StoneFord
-## since it last stood still it went over the shoulders of others
 var _crosses := false
-## figures in the level when the peers were gathered, an arch adds and takes them
 var _crowd := 0
 
 
@@ -58,13 +53,11 @@ func update(delta: float) -> void:
 	figure.pose(pose)
 
 
-## px it can go that way before a wall or the one ahead
 func _room(figure: StoneFigure, way: float) -> float:
 	var at := figure.global_position
 	var room := INF
 	for other in _peers:
 		var ahead := (other.global_position.x - at.x) * way
-		# nobody overtakes, of two in one spot the first goes first
 		if other.risen > 0.0 and (ahead > 0.0 or ahead == 0.0 and other.get_index() < figure.get_index()):
 			room = minf(room, maxf(ahead - BEHIND, 0.0))
 	for wall in _walls:
@@ -77,7 +70,6 @@ func _room(figure: StoneFigure, way: float) -> float:
 	return room
 
 
-## px towards him that end at the light of his flame, back out of it if it is in there, behind whoever goes first
 func _to_edge(figure: StoneFigure, step: float, most: float) -> float:
 	var x := figure.global_position.x
 	var side := signf(x - figure.flame.middle())
@@ -93,7 +85,6 @@ func _to_edge(figure: StoneFigure, step: float, most: float) -> float:
 	return minf(step, room)
 
 
-## who shares its floor
 func _gather(figure: StoneFigure) -> void:
 	_crowd = get_tree().get_node_count_in_group(StoneFigure.GROUP)
 	_peers.clear()
@@ -102,7 +93,6 @@ func _gather(figure: StoneFigure) -> void:
 			_peers.append(other)
 
 
-## once, when the ground is there: what stands in its way and where its floor ends
 func _look_around(figure: StoneFigure) -> void:
 	_looked = true
 	_walls = get_tree().get_nodes_in_group(StoneFigure.WALLS)
@@ -117,7 +107,6 @@ func _look_around(figure: StoneFigure) -> void:
 		_span = Vector2(_end(figure, -1.0, _span.x + to_world.x) - to_world.x, _end(figure, 1.0, _span.y + to_world.x) - to_world.x)
 
 
-## the furthest it can stand that way without hanging over the lip or standing in a wall
 func _end(figure: StoneFigure, way: float, limit: float) -> float:
 	var at := figure.global_position.x
 	var floor_y := figure.global_position.y

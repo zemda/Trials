@@ -6,14 +6,14 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
 [ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/far.svg" id="needles_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/far_thin.svg" id="needles_far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/far.png" id="needles_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/far_thin.png" id="needles_far_thin"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/worm_shadow.gd" id="worm"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/worm_shadow.gdshader" id="shade"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/worm_shadow.svg" id="plates"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/near.svg" id="needles_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/needles/near.png" id="needles_near"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/swings_on_beat.gd" id="swings"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/hung/cargo.svg" id="cargo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/hung/cargo.png" id="cargo"]
 
 [sub_resource type="ShaderMaterial" id="FarSkin"]
 shader = ExtResource("skin")

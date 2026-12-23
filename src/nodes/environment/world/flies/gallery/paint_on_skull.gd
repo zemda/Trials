@@ -1,6 +1,5 @@
 class_name PaintOnSkull
 extends Sprite2D
-## Paint that came down on his head. It runs off after a while.
 
 @export var stays := 5.0
 @export var fades := 1.5

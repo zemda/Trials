@@ -1,6 +1,5 @@
 class_name ThreadHum
 extends Area2D
-## Where he stands in here his threads ring on their own, the farthest first. Once a life.
 
 signal began
 
@@ -39,7 +38,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not _sung:
-		# the last thread is only tied once he stands
 		if _player == null or not _player.is_on_floor():
 			return
 		_begin()
@@ -68,7 +66,6 @@ func _begin() -> void:
 	var from := _player.global_position
 	var far := func(line: ThreadLine) -> float: return ((line.left + line.right) * 0.5).distance_squared_to(from)
 	_waiting.sort_custom(func(a: ThreadLine, b: ThreadLine) -> bool: return far.call(a) > far.call(b))
-	# the first after he has stood a breath
 	_left = gap
 	began.emit()
 

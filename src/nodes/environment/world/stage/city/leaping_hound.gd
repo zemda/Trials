@@ -1,7 +1,5 @@
 class_name LeapingHound
 extends UnseenStone
-## A stone dog behind his place. In the first take it hunts him, from then on whoever led it that time. A look holds it anywhere,
-## in the air as well, and its back carries. Its place is the ground under its middle, it goes right.
 
 @warning_ignore("unused_signal")
 signal leapt
@@ -39,7 +37,6 @@ func _physics_process(delta: float) -> void:
 		reset()
 	super(delta)
 	if prey() == null and back.position != Vector2.ZERO:
-		# soon it lies at home again, he had better get off it
 		body.position.x = 1.0 if body.position.x <= 0.0 else -1.0
 	if _dark > wakes and not is_asleep() and Rect2(back.global_position + jaws.position, jaws.size).intersects(_player.body_rect()) and not carries():
 		_player.die()
@@ -53,7 +50,6 @@ func seen_at() -> Rect2:
 	return Rect2(back.global_position + Vector2(-24.0, -29.0), Vector2(48.0, 29.0))
 
 
-## null when nobody runs before it
 func prey() -> Node2D:
 	if not stage.cast.knows_anyone():
 		return _player
@@ -69,7 +65,6 @@ func stir(delta: float) -> float:
 	return back.position.distance_to(before) / delta
 
 
-## px from its place
 func far() -> float:
 	var hunted := prey()
 	return hunted.global_position.x - global_position.x - (0.0 if hunted == _player else keeps)

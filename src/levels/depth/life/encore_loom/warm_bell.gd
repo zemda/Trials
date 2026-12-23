@@ -1,6 +1,5 @@
 class_name WarmBell
 extends Sprite2D
-## Linen over a flame. Warm air holds it open, and more of it for as long as somebody hangs in that air.
 
 @export var slack := Vector2(0.95, 0.98)
 @export var full := Vector2(1.04, 1.06)

@@ -1,15 +1,11 @@
 class_name StagePole
 extends StaticBody2D
-## a stagehand bars the way to the right until whoever he waits for has stood there a moment
-## that is the puppet, and he himself as long as there is none. going left is always free
 
 signal lifted
 
 const TILE := 16.0
-## px before the pole that count as there
 const NEAR := 24.0
 const RISES := 0.15
-## px it comes off the boards while he takes the strain
 const LOOSE := 5.0
 
 @export var stage: TakeStage

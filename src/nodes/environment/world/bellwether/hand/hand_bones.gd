@@ -1,22 +1,17 @@
 class_name HandBones
 extends Node2D
-## the arm as it stands in space: each bone is turned and shortened on its own, springs hold them together
 
 const FORE := 142.0
 const HAND := 114.0
 const LONG := FORE + HAND
 const FLAT := PI * 0.5
 const TILT := 0.1
-# folded at rest, open so many px above that
 const FOLD := 0.3
 const OPENS := 90.0
-# how far the hand and the fingers stay behind a swing, per radian a second and at most
 const DRAG := Vector2(0.008, 0.02)
 const MOST := Vector2(0.13, 0.34)
-# from the lying pose, to where it falls from and to where it slides off
 const FROM := 1.5
 const OFF := 0.7
-# seconds till a sleeping hand is under water and till it floats up again
 const DIVES := 0.16
 const FLOATS := 0.8
 
@@ -28,7 +23,6 @@ const FLOATS := 0.8
 @export var sleeps: HandPose
 @export var drowsy := 1.95
 
-# the frame of the hand as we see it
 var wrist := Vector2.ZERO
 var along := Vector2.UP
 var across := Vector2.RIGHT
@@ -48,7 +42,6 @@ var _clock := 0.0
 var _splay := 0.0
 var _last := 0.0
 var _spread := 0.7
-# as the fingers were laid last
 var _palm := Transform2D.IDENTITY
 var _fan := Vector3.ZERO
 var _roll := RigSpring.new(9.0, 0.8)
@@ -89,13 +82,11 @@ func rest() -> void:
 	_clings = 0.0
 
 
-## one finger moves in its sleep
 func dream(which: int) -> void:
 	_fingers[which % _fingers.size()].twitch()
 	set_physics_process(true)
 
 
-## a ring went by that does not wake it
 func shiver() -> void:
 	if _rests:
 		_fold.velocity += 1.4
@@ -104,12 +95,10 @@ func shiver() -> void:
 	set_physics_process(true)
 
 
-## its fingers hold on to what it is about to slide off
 func cling() -> void:
 	_clings = 1.0
 
 
-## down on the ground in this very tick
 func slam() -> void:
 	_was = _turn
 	_roll.snap(lies.roll)
@@ -144,7 +133,6 @@ func _swing(delta: float) -> void:
 	var sleep := _drowse()
 	_fold.step(side * FOLD * clampf(1.0 + _elbow.y / OPENS, 0.0, 1.0) * (1.0 - sleep), delta)
 	_roll.step(lerpf(hangs.roll * hang + looms.roll * loom + lies.roll * flat, sleeps.roll, sleep), delta)
-	# it comes up behind the arm that carries it
 	_back.step(lerpf((hangs.back + acos(clampf(_reach, -1.0, 1.0))) * hang + looms.back * loom + lies.back * flat, sleeps.back, sleep), delta)
 	_bend.step(lerpf(hangs.bend * hang + looms.bend * loom + lies.bend * flat - clampf(rate * DRAG.x, -MOST.x, MOST.x), sleeps.bend, sleep), delta)
 	_splay = lerpf(_splay, lerpf(hangs.splay * hang + looms.splay * loom + lies.splay * flat, sleeps.splay, sleep), minf(delta * 30.0, 1.0))
@@ -156,7 +144,6 @@ func _swing(delta: float) -> void:
 	_last = lerpf(_last, flex.z, minf(delta * 30.0, 1.0))
 	var behind := clampf(rate * DRAG.y, -MOST.y, MOST.y)
 	for i in _fingers.size():
-		# while it lies they feel for something
 		var feels := flat * (1.0 - _clings) * maxf(sin(_clock * (2.3 + i * 0.37) + i * 1.9) - 0.72, 0.0)
 		_fingers[i].bend(flex.x - behind - feels * 0.5, flex.y + behind * 0.4 + feels * 0.9, delta)
 	_thumb.bend(thumb.y - behind, 0.16 + _last * 0.4, delta)

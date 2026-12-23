@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/loose_ship.gd" id="1_ship"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/sinew.gd" id="2_sinew"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/whaler.svg" id="3_hull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/whaler.png" id="3_hull"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/sinew.svg" id="4_strand"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/crash.gd" id="5_crash"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/puffs.svg" id="6_puffs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/puffs.png" id="6_puffs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/splinters.svg" id="7_splinters"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/pulse/crash.wav" id="8_boom"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/ship_states/state_grown.gd" id="s_grown"]

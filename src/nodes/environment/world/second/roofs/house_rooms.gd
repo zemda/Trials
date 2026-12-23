@@ -1,6 +1,5 @@
 class_name HouseRooms
 extends Sprite2D
-## the rooms of a thrown house: the lamps in it throw their light from where they hang, the storm outside keeps its side while the house turns
 
 const STORM := Vector2(-0.56, -0.62)
 
@@ -14,7 +13,6 @@ const STORM := Vector2(-0.56, -0.62)
 var _time: AirTime
 var _seconds := NAN
 var _turned := NAN
-## between two ticks the house is drawn between these
 var _from := 0.0
 var _to := 0.0
 var _light := PackedVector3Array()

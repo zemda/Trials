@@ -1,16 +1,13 @@
 shader_type canvas_item;
 render_mode unshaded, blend_premul_alpha;
 
-// Her look: the light of her masks, only stronger. It fans out of her eyes over the whole hall and a shaft of it falls straight on each spot.
-// WorldPixels paints it, each pixel is one of the world. It covers nothing, so its alpha is 0.
+// alpha stays 0, it only adds light and covers nothing
 #include "res://assets/shaders/stone/gold_look.gdshaderinc"
 
 uniform vec4 light : source_color = vec4(0.96, 0.74, 0.26, 0.34);
 uniform float shaft = 1.1;
-// everywhere, and from there to the eye that is nearer to him
 uniform vec2 her;
 uniform vec2 other = vec2(-150.0, 0.0);
-// middle and half the width of each spot, 0 is none
 uniform vec3 spots[3];
 
 varying vec2 world;
@@ -36,7 +33,6 @@ void fragment() {
 			shine += shaft * max(1.0 - across * across, 0.0) * mix(1.1, 0.7, down) * (0.4 + 0.8 * rays);
 		}
 	}
-	// none of it lies before her own face
 	shine *= smoothstep(other.x + 48.0, other.x - 40.0, way.x);
 	COLOR = vec4(gold(light.rgb, near + core) * tone.rgb * tone.a * min(light.a * shine, 1.0), 0.0);
 }

@@ -2,7 +2,6 @@
 @abstract
 class_name HungLook
 extends SweepLook
-## Hangs from above and swings from there.
 
 ## one length of chain, over what it holds
 @export var link: Texture2D

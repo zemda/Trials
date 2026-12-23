@@ -1,6 +1,5 @@
 class_name MoonShaft
 extends ColorRect
-## Moonlight that falls through an opening, a little dust in it. Its place is the middle of the opening.
 
 ## px of the opening and down to where it ends
 @export var opening := 64.0

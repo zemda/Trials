@@ -1,18 +1,12 @@
 class_name StringsAtEdge
 extends Node2D
-## A puppet outside the picture is only heard: its strings lean out of the picture as high as it stands.
 
 const POINTS := 9
-## px between them where they leave the picture, and how much each trails
 const APART := 5.0
-## px they lean from the top of the picture to its edge
 const LEANS := 74.0
 const SAGS := 9.0
-## px over which they come in once it is gone
 const COMES := 56.0
-## px from its place up to its hands
 const HANDS := 22.0
-## s in which they come and go with the scene
 const FADES := 0.5
 
 @export var cast: TakeCast
@@ -64,7 +58,6 @@ func _lean(view: Rect2, place: Vector2, share: float) -> void:
 		draw_polyline_colors(_line, _tones, 1.0)
 
 
-## px it is outside of the picture, 0 while it is seen or not on
 func _out(puppet: TakePuppet, view: Rect2) -> float:
 	if not puppet.figure.visible:
 		return 0.0

@@ -1,6 +1,5 @@
 class_name ThreadLight
 extends Node
-## sends light through all threads that share a material, outwards from one spot
 
 const AGE := &"age"
 

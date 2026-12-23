@@ -1,9 +1,7 @@
 class_name LoomMemory
 extends RefCounted
-## What he has woven, for the act where the cloths hang.
 
 
-## the white edges over each strip as runs of px, and him
 static func keep(index: int, cloth: LoomCloth, figures: Array[Dictionary]) -> void:
 	var sewn: Array[PackedVector2Array] = []
 	for edge in cloth.edges.slice(1):

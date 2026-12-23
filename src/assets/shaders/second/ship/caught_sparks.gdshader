@@ -1,15 +1,11 @@
 shader_type canvas_item;
-// sparks and flakes of soot on their way up from the fire, they hang wherever he looks and never leave their place while the world stands
 
 uniform float clock = 0.0;
-// px per second
 uniform vec2 drift = vec2(-26.0, -58.0);
-// comes again after this, bigger than any view
 uniform vec2 box = vec2(900.0, 560.0);
 uniform vec4 spark : source_color = vec4(0.72, 0.42, 0.15, 1.0);
 uniform vec4 ember : source_color = vec4(0.38, 0.17, 0.06, 1.0);
 uniform vec4 soot : source_color = vec4(0.05, 0.04, 0.035, 1.0);
-// how many of them are burnt out
 uniform float cold = 0.3;
 
 varying flat vec4 tone;

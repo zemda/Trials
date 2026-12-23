@@ -1,11 +1,9 @@
 class_name HouseFoot
 extends RefCounted
 
-# share of a step that goes straight down
 const STAMP := 0.22
 
 var at := Vector3.ZERO
-# how high the ground is where it stood last
 var ground := 0.0
 var swings := false
 var rests := HousePose.LONG_AGO
@@ -31,7 +29,6 @@ func on_ground() -> Vector2:
 	return Vector2(at.x, at.z)
 
 
-# also in the middle of a step, it comes down from where it hangs
 func step_to(place: Vector2, time: float, height: float, on := 0.0) -> void:
 	_from = on_ground()
 	_began = at.y - ground if swings else 0.0
@@ -54,7 +51,6 @@ func lands_at() -> Vector2:
 	return _to
 
 
-# nothing to stand on
 func dangle(place: Vector3, keep: float) -> void:
 	at = place.lerp(at, keep)
 	ground = at.y - 40.0
@@ -66,7 +62,6 @@ func progress() -> float:
 	return _gone if swings else 1.0
 
 
-# true in the tick it lands
 func swing(delta: float) -> bool:
 	_gone = minf(_gone + delta / _time, 1.0)
 	if _gone >= 1.0:

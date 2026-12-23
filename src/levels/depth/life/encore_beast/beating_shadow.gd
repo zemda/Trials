@@ -1,6 +1,5 @@
 class_name BeatingShadow
 extends Node2D
-## Something outside waits drawn back and strikes the skin at every beat, one sees its shadow turn about the hand that holds it.
 
 const STRIKE := 0.05
 const BOUNCE := 0.16

@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## it hangs before her face, nobody looks her in the eyes while it lives
 
 
 func _enter() -> void:

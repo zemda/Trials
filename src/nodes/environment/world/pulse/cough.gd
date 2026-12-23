@@ -1,8 +1,6 @@
 class_name Cough
 extends Heartbeat
-## one beat of his and what hangs under it stays open, and he is thrown off the floor into its wind
 
-## it coughs a little by itself while he stands there and does not beat
 signal tickled
 
 const TREMOR := 2.5
@@ -43,7 +41,6 @@ func is_tense(from := TENSE, _to := SLACK) -> bool:
 	return age >= from and age < INF
 
 
-# it stays open, nothing tells him to hurry
 func is_trembling(_to := SLACK) -> bool:
 	return false
 

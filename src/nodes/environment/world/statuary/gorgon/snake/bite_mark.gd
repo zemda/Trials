@@ -1,6 +1,5 @@
 class_name BiteMark
 extends Node2D
-## The shadow of what comes down there, it fills to its rim until it does.
 
 const FILLED := &"filled"
 const WARDS := &"wards"
@@ -20,7 +19,6 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
-## for so many s, 0 takes it away
 func show_at(at: Vector2, takes: float) -> void:
 	_takes = takes
 	_runs = 0.0
@@ -33,7 +31,6 @@ func show_at(at: Vector2, takes: float) -> void:
 		global_position = at
 
 
-## its rim says that the ward works now
 func light(on: bool) -> void:
 	if on != _is_lit:
 		_is_lit = on

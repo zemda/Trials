@@ -1,11 +1,7 @@
 class_name StormBolt
 extends StrikeLook
-## the trunk, every strike shows another stretch of one long sheet
-## its leader shows the stretch of the next one and glows up till it strikes
 
-## px between two places where boughs come off
 const STEP := 160
-## so many of them lie between two strikes
 const STRIDE := 3
 
 ## px it is seen above its upper end

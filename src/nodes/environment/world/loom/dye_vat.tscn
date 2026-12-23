@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/dye_vat.gd" id="1_vat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_rest.svg" id="2_rest"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_light.svg" id="3_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_light.png" id="3_light"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/gush.png" id="4_gush"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 

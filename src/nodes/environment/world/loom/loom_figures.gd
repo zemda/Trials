@@ -1,6 +1,5 @@
 class_name LoomFigures
 extends Node2D
-## Looks at him while he weaves. In a picture that shows him he appears where he was as soon as the cloth has come so far, and of every strip his highest flight is kept.
 
 ## px from one figure to the next
 @export var every := 64.0
@@ -32,7 +31,6 @@ func reset() -> void:
 		each.clear()
 
 
-## per strip where he was over the hem and how, empty where he has not been
 func best() -> Array[Dictionary]:
 	return _best.duplicate(true)
 

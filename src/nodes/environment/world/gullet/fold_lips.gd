@@ -1,11 +1,9 @@
 class_name FoldLips
 extends Node2D
-## a pair of lips that hang from a ceiling
 
 const LEAN := 0.34
 const SHUT := 0.5
 
-## how far they hang over to one side, -1 to 1
 var lean := 0.0:
 	set(value):
 		lean = value

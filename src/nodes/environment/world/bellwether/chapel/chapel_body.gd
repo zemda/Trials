@@ -1,16 +1,13 @@
 class_name ChapelBody
 extends ChapelBrush
 
-const END_WALL := preload(ART + "end_wall.svg")
+const END_WALL := preload(ART + "end_wall.png")
 const POOL_FRONT := 22.0
 const WAVES := 32
-# round the pool, gone when she comes down
 const LIP := Vector2(388.0, -160.0)
 const BREAKS := 130.0
-# what is left of her back wall under the round window and over it
 const REAR_WALL := Vector2(-424.0, -136.0)
 const REAR_HEAD := Vector2(-528.0, -512.0)
-# of the sill stands over her floor
 const PARAPET := 32.0
 
 

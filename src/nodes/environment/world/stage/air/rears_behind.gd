@@ -1,6 +1,5 @@
 class_name RearsBehind
 extends Node
-## What comes after him lies low until he is past this place, then it stands up behind him. Him it has it rolls over.
 
 @export var clock: RoomClock
 @export var past: Node2D

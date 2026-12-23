@@ -1,11 +1,8 @@
 class_name Owl
 extends Node2D
-## sits on what is stone for good, its head turns away from open eyes and watches him when none are on it
 
-## open eyes came to rest on it
 signal stared_at
 
-## s to turn the head round
 const TURN := 0.16
 
 ## turns away as soon as its lids tremble
@@ -18,7 +15,6 @@ var _from := 0.0
 @onready var _head: Sprite2D = $Head
 
 
-## other eyes than his, every tick while they are open
 func stare(eyes: Vector2) -> void:
 	var tick := Engine.get_physics_frames()
 	if tick - _stared > Engine.physics_ticks_per_second / 4.0:

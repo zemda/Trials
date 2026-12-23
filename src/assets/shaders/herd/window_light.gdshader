@@ -5,13 +5,10 @@ render_mode skip_vertex_transform, blend_add;
 #include "res://assets/shaders/herd/window_light.gdshaderinc"
 
 uniform float strength = 0.4;
-// px it reaches from the windows
 uniform float way = 420.0;
 uniform float water = 648.0;
-// px behind the play plane where it meets the water
 uniform float falls_on = 420.0;
 
-// share of it where the fog is thin, above the horizon
 uniform float thin = 1.0;
 
 varying flat float share;
@@ -30,7 +27,6 @@ void fragment() {
 	float under = at.y - line;
 	float seen = 1.0;
 	if (under > 0.0) {
-		// the water has it once more, torn by the waves
 		float wave = texture(fog_noise, vec2(at.x * 0.0036 + under * 0.0004, under * 0.17 / (1.0 + under * 0.012) - TIME * 0.05)).r;
 		at = vec2(at.x + (wave - 0.5) * (10.0 + under * 0.7), line - under * 1.5);
 		seen = smoothstep(150.0, 0.0, under) * (0.1 + 0.95 * smoothstep(0.44, 0.66, wave));

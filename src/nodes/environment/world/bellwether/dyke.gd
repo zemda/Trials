@@ -1,7 +1,6 @@
 class_name Dyke
 extends Node2D
 
-# the top of the leap is over its middle
 const EARLY := HouseHeave.LEAP * 0.5
 
 @export var land: SlidingLand

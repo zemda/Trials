@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/breaker_ship_foreground.tscn" id="foreground_res"]
 [ext_resource type="Resource" path="res://levels/sound/kits/breaker_ship.tres" id="sound_res"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/still/hold.svg" id="hold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/still/hold.png" id="hold"]
 
 [sub_resource type="Resource" id="flat_0"]
 script = ExtResource("layer_script")

@@ -1,6 +1,5 @@
 class_name ClaspChain
 extends Node2D
-## The chain a clasp holds. It shows from the start what the clasp is for and runs off through its rings once that lets go.
 
 signal let_go
 signal gone
@@ -55,7 +54,6 @@ func _hang(on: bool) -> void:
 	set_physics_process(on)
 
 
-## what has not gone through the last ring yet
 func _rest() -> PackedVector2Array:
 	var left := _ran
 	for i in range(1, points.size()):

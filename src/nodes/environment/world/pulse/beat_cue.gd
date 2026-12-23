@@ -1,6 +1,5 @@
 class_name BeatCue
 extends SoundCue
-## says the same thing on every beat of its heart
 
 @export var key: StringName
 

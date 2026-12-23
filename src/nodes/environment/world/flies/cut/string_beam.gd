@@ -1,21 +1,16 @@
 class_name StringBeam
 extends StaticBody2D
-## The beam all strings of the house run over. A slam splits it, then they snap one after the other, his own last.
 
 signal split(at: Vector2)
 signal snapped(nth: int)
-## the last one was his, he falls
 signal fell
 
 const TILE := 16.0
 const THREAD := Color(0.86, 0.84, 0.78)
-## px round its top his feet have to be
 const FEET := 10.0
 const ABOVE := 520.0
 const BELOW := 700.0
-## px of its splinters on each side of the break
 const TORN := 6.0
-## px after 1 s, what lies on it when it gives way
 const DROPS := 480.0
 
 ## tiles, from its place to the right
@@ -31,9 +26,7 @@ const DROPS := 480.0
 ## it breaks there wherever he hits it, null: where he hits it
 @export var weak_at: Node2D
 
-## px from its left end
 var broken_at := 0.0
-## s since the blow
 var time := 0.0
 
 @onready var _shape: CollisionShape2D = $Shape
@@ -84,7 +77,6 @@ func carries(does: bool) -> void:
 	_shape.set_deferred(&"disabled", not does)
 
 
-## the nearest to the ends go first
 func snaps_at(nth: int) -> float:
 	return waits + every * nth
 
@@ -93,7 +85,6 @@ func ends_at() -> float:
 	return snaps_at(strings) + gives
 
 
-## px from its left end, in the order they snap
 func place_of(nth: int) -> float:
 	var pair := nth / 2 + 1
 	var step := width * 0.5 / (strings / 2 + 1.5) * TILE
@@ -143,7 +134,6 @@ func _draw() -> void:
 		_draw_string(nth)
 
 
-# after it snaps its upper end whips up and the lower one falls
 func _draw_string(nth: int) -> void:
 	var x := place_of(nth)
 	var since := time - snaps_at(nth) if time > 0.0 else -1.0

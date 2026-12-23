@@ -6,15 +6,11 @@ const LEGS := 4
 var drop := 0.0
 var lean := 0.0
 var walked := 0.0
-# of the front wall that falls
 var opens := 0.0
-# 1 when he is in her and her near wall is gone
 var inside := 0.0
-# seconds since a foot of hers came down
 var breath := LONG_AGO
 var lame := 0
 var torn := false
-# seconds since each knee went
 var fell := PackedFloat32Array([LONG_AGO, LONG_AGO, LONG_AGO, LONG_AGO])
 
 

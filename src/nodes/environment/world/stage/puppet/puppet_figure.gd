@@ -1,29 +1,22 @@
 class_name PuppetFigure
 extends LimpFigure
-## The wooden one. It hangs on its strings without a will, or acts what he did, and goes over from one to the other.
 
-## a foot is set down
 signal stepped
 
 enum { NECK, WRIST_L, WRIST_R, SHIN_L, SHIN_R, STRINGS }
 
 const RIG := preload("res://nodes/player/rig/player_rig.tscn")
-## from the middle of the cross to where each string is tied to it
 const TIED_AT: Array[Vector2] = [Vector2.ZERO, Vector2(-25.0, 3.0), Vector2(25.0, 3.0), Vector2(-10.0, 5.0), Vector2(10.0, 5.0)]
 const PULLS: Array[int] = [HEAD, HAND_L, HAND_R, FOOT_L, FOOT_R]
 const SEEN_AT: Array[int] = [RigPose.HEAD, RigPose.HAND_L, RigPose.HAND_R, RigPose.KNEE_L, RigPose.KNEE_R]
-## where the strings hold head, hands and feet when it hangs, over its place
 const HANGS: Array[Vector2] = [Vector2(0.0, -30.0), Vector2(-15.0, -23.0), Vector2(15.0, -19.0), Vector2(-5.0, 1.0), Vector2(5.0, -4.0)]
 const CROWN := Vector2(0.0, -16.0 * RigPose.CELL)
-## how fast the cross goes after it (1/s)
 const FOLLOWS := 16.0
 const WAKES_IN := 0.18
 const STRING := Color(0.93, 0.86, 0.68, 0.6)
-## px each string hangs aside when the hand lets it go, and how far the hand comes down for one px of the head
 const HANGS_ASIDE: Array[float] = [7.0, -12.0, 13.0, -9.0, 8.0]
 const GIVES := 2.2
 const BENDS := 8
-## pegs in its joints
 const PEGS: Array[int] = [RigPose.ELBOW_L, RigPose.ELBOW_R, RigPose.KNEE_L, RigPose.KNEE_R, RigPose.HIPS]
 const PEG := Color(0.1, 0.06, 0.04)
 
@@ -32,20 +25,15 @@ const PEG := Color(0.1, 0.06, 0.04)
 ## off when what it wears hangs on them
 @export var shows_strings := true
 
-## what it is cut from
 var wood := "pine"
-## the hand up there
 var cross := Vector2.ZERO
-## how large it looks, 1 on the play plane
 var size := 1.0
 
 var _cross_before := Vector2.ZERO
 var _size_before := 1.0
-# stands still in what hangs on the strings
 var _is_carried := false
 var _carried := RigPose.new()
 var _carried_at := Vector2.ZERO
-## px its head has come down on folded knees, below 0 it stands
 var _folded := -1.0
 var _folded_before := -1.0
 var _slack := PackedVector2Array()
@@ -53,15 +41,12 @@ var _rig: PlayerRig
 var _acted := RigPose.new()
 var _shown := RigPose.new()
 var _wants_to := false
-## 0 hangs, 1 acts
 var _will := 0.0
 var _last_place := Vector2.ZERO
 var _last_velocity := Vector2.ZERO
-## the one at its neck while it climbs it
 var _climbed := TiedString.new()
 var _figure := PosePicture.new()
 var _fists := PosePicture.new()
-## the last tick somebody led it
 var _moved_in := 0
 var _costume: Costume
 var _look: CostumeLook
@@ -110,7 +95,6 @@ func pose() -> RigPose:
 	return _shown
 
 
-## lets it hang from the cross at its height over a place
 func hang(place: Vector2) -> void:
 	_rig.reset_pose(place)
 	_rig.step(1.0 / Engine.physics_ticks_per_second)
@@ -129,7 +113,6 @@ func hang(place: Vector2) -> void:
 	_remember()
 
 
-## null takes it off
 func wear(costume: Costume, flip: bool) -> void:
 	if costume != _costume:
 		_costume = costume
@@ -159,12 +142,10 @@ func lose_will() -> void:
 		_stand_still(_shown)
 
 
-## how far its head is down now
 func folded() -> float:
 	return maxf(_folded, 0.0)
 
 
-## its knees give way and the strings hang loose, down is how far its head has come
 func fold(down: float) -> void:
 	if _folded < 0.0:
 		_folded = 0.0
@@ -201,7 +182,6 @@ func act(track: RecordedPlayer, sample: int, place: Vector2, is_first: bool) -> 
 		_lead_string(crown, held_at, step)
 
 
-## the string at its neck while it climbs it, the other times that one is drawn like the rest
 func _lead_string(crown: Vector2, held_at: float, delta: float) -> void:
 	var takes_hold := is_nan(_climbed.held_at) and not is_nan(held_at)
 	_climbed.held_at = held_at
@@ -215,7 +195,6 @@ func _lead_string(crown: Vector2, held_at: float, delta: float) -> void:
 		_climbed.pluck()
 
 
-## moves the cross, what is limp swings after it
 func pull(to: Vector2) -> void:
 	_moved_in = Engine.get_physics_frames()
 	_cross_before = cross

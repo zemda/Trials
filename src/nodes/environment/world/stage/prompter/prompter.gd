@@ -1,6 +1,5 @@
 class_name Prompter
 extends Node2D
-## The skull in the box before the stage. After some rounds in vain it lifts a card that shows the pose he needs.
 
 @export var stage: TakeStage
 ## one for every take the cast knows, in their order

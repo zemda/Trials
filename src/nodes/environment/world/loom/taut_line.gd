@@ -1,9 +1,7 @@
 class_name TautLine
 extends Node2D
-## A slack line nobody minds until it goes tight and rings.
 
 const POINTS := 25
-## seconds until it lies still again
 const RINGS := 1.6
 const PITCH := 11.0
 

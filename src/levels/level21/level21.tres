@@ -19,3 +19,4 @@ board = "level_time_Level21"
 pack = "world21"
 music = "res://levels/level21/level21_music.tres"
 hit_stays = true
+view_begins_on_him = true

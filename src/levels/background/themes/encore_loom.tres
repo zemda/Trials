@@ -7,7 +7,7 @@
 [ext_resource type="Resource" path="res://levels/sound/kits/encore_canvas.tres" id="sound_res"]
 
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/still/loom.svg" id="still"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/still/loom.png" id="still"]
 
 [sub_resource type="Resource" id="flat_0"]
 script = ExtResource("layer_script")

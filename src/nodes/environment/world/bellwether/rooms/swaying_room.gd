@@ -1,6 +1,5 @@
 class_name SwayingRoom
 extends Node2D
-## a room in a house at full gallop: what is loose slides, what is held swings
 
 @export var slides: Array[Node2D] = []
 @export var slide := 7.0

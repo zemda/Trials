@@ -2,9 +2,7 @@
 @abstract
 class_name SweepLook
 extends Node2D
-## How a Sweep is seen. Its points end where the box ends, swaying takes them a pixel or two off.
 
-# px the wind moves the free end, and a ring that comes through
 const LEANS := 1.3
 const SHAKEN := 2.6
 const SHAKES := 57.0
@@ -14,7 +12,6 @@ const CALMS := 3.2
 @export var box := Vector2.ZERO
 @export var chain := 0.0
 
-## the row it stands in, none is the play plane
 var in_row: InRow
 
 var _clock := 0.0

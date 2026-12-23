@@ -1,7 +1,5 @@
 class_name StoneBody
 extends CharacterBody2D
-## Somebody who turned to stone in the middle of a leap. It hangs there as long as he looks at it, behind his back it falls
-## and stands where it lands. Its head is a floor from above. Its place is where the feet are.
 
 signal landed
 signal crumbled
@@ -10,9 +8,7 @@ signal sank
 const GROUP := &"stone_body"
 const HEART := Vector2(0.0, -18.0)
 const FALL_MARGIN := 64.0
-## px/s below which it only sat down
 const SOFT := 60.0
-## px off its middle where he still stands on what one can see, further out it leans under him, px per s
 const SURE := 17.0
 const LEANS := 60.0
 
@@ -34,7 +30,6 @@ var _player: Player
 var _look := 1.0
 var _asleep := false
 var _lean := 0.0
-## had ground under its feet when it turned to stone, so it goes with that
 var _stood := false
 var _deepest := INF
 var _first_pose: RigPose
@@ -98,7 +93,6 @@ func _process(delta: float) -> void:
 	_skin.light(_gaze.eyes(), 1.0 if _asleep or _gaze.sees(global_position) else _look, global_position)
 
 
-## somebody turns to stone here, in this pose
 func appear(feet: Vector2, pose: RigPose, on_ground := false) -> void:
 	global_position = feet
 	velocity = Vector2.ZERO
@@ -110,7 +104,6 @@ func appear(feet: Vector2, pose: RigPose, on_ground := false) -> void:
 	reset_physics_interpolation()
 
 
-## something comes up under its feet and takes it along
 func stand_on(floor_y: float) -> void:
 	if _asleep:
 		_asleep = false

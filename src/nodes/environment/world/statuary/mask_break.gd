@@ -1,6 +1,5 @@
 class_name MaskBreak
 extends Node
-## The shield breaks this mask: with the first look thrown back a part falls off, with the second the rest and the wall behind.
 
 signal cracked
 signal burst

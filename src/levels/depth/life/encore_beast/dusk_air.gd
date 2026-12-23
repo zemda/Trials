@@ -1,6 +1,5 @@
 class_name DuskAir
 extends HerdAir
-## The fog of the valley in colours of its own, for a view he runs in front of.
 
 @export var ramp: Texture2D
 

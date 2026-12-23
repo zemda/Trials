@@ -1,7 +1,6 @@
 @tool
 class_name Planks
 extends StaticBody2D
-## a plank floor he jumps up through
 
 const BOARDS: Texture2D = preload("res://assets/sprites/world/bellwether/inside/floor.svg")
 const BEAMS: Texture2D = preload("res://assets/sprites/world/bellwether/inside/ceiling.svg")

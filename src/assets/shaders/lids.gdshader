@@ -2,7 +2,6 @@ shader_type canvas_item;
 render_mode skip_vertex_transform, blend_mix;
 
 uniform vec4 shade : source_color = vec4(0.004, 0.006, 0.01, 1.0);
-// same scale as the dark, 3000 is wide open and 0.2 shut
 uniform float reach = 3000.0;
 
 void vertex() {

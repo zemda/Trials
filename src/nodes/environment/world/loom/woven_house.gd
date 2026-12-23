@@ -1,7 +1,6 @@
 @tool
 class_name WovenHouse
 extends AnimatableBody2D
-## A house out of thread that walks over the cloth. Its roof carries, else one goes through it. Its place is its lower left end.
 
 @export_range(2.0, 12.0) var tiles := 6.0:
 	set(value):

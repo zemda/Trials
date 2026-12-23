@@ -2,7 +2,6 @@ shader_type canvas_item;
 
 uniform float clock = 0.0;
 uniform float frames = 5.0;
-// how often a drop hits the same spot, per second, and how long its crown stands
 uniform vec2 often = vec2(0.8, 1.7);
 uniform float lasts = 0.2;
 uniform float aside = 12.0;

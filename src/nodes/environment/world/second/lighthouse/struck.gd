@@ -1,6 +1,5 @@
 class_name Struck
 extends Caught
-## its pose starts over with every strike of a lightning, `before` is the age of the strike he finds when he comes
 
 ## what is drawn lags a tick behind
 const LAG := 0.05
@@ -8,7 +7,6 @@ const LAG := 0.05
 @export var bolt: Lightning
 
 var _first := 0.0
-## X takes back one strike
 var _last := 0.0
 var _starts_over := true
 
@@ -21,7 +19,6 @@ func _ready() -> void:
 	bolt.struck.connect(_on_struck)
 
 
-## the picture stays as it is until he is back
 func reset() -> void:
 	_starts_over = true
 

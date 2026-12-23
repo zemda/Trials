@@ -1,10 +1,7 @@
 shader_type canvas_item;
-// slates that come loose on a roof, slide down it, fly off its edge and fall
 
 uniform float clock = 0.0;
-// then they come again, a whole part of what drives the clock
 uniform float period = 2.88;
-// from the ridge: one px down the roof, where they come loose and where the roof ends
 uniform vec2 down = vec2(0.718, 0.696);
 uniform vec2 loose = vec2(30.0, 120.0);
 uniform float edge = 136.5;

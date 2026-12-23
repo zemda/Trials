@@ -1,16 +1,12 @@
 class_name StageCurtain
 extends StageCut
-## The big cloth over the stage: it comes down, swings out after it has landed and sleeps when it is still.
 
 const COLUMNS := 17
 const ROWS := 11
-## px/s² while it hangs and while it comes down
 const HANGS := Vector2(0.0, 1700.0)
 const FALLS := Vector2(0.0, 4200.0)
-## px of it that lie on the floor
 const SPARE := 4.0
 const STILL := 0.03
-## ticks without motion until it sleeps
 const PATIENCE := 20
 
 @export var texture: Texture2D
@@ -73,7 +69,6 @@ func rise() -> void:
 	rose.emit()
 
 
-## up at once, nobody waits for it
 func open() -> void:
 	_be(0.0)
 
@@ -164,7 +159,6 @@ func _wake() -> void:
 	set_process(true)
 
 
-## where the bar is now: it drops like a weight and is drawn up gently
 func _bar() -> float:
 	var way := _down * _down if _wants > 0.0 else smoothstep(0.0, 1.0, _down)
 	return lerpf(hem, drop + SPARE, way) - length

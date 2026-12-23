@@ -1,15 +1,11 @@
 class_name Costume
 extends Node2D
-## Hangs on a hook, drops on him when he walks under it, goes up again when he comes back or walks under another.
-## In a take it is part of what the puppet plays.
 
-## over his head or off again
 signal changed
 
 const GROUP := &"costumes"
 const DROPS_IN := 0.16
 const RISES_IN := 0.5
-## z of what he wears on his back
 const BEHIND_HIM := 0
 
 ## an ability he has while he wears it
@@ -24,9 +20,7 @@ const BEHIND_HIM := 0
 var is_worn := false
 
 var _player: Player
-# he has to go away from under it once
 var _may_change := true
-## 0 on the hook, 1 on him
 var _way := 0.0
 var _way_before := 0.0
 
@@ -53,12 +47,10 @@ func reset() -> void:
 	_may_change = false
 
 
-## he has it, and what it lends
 func is_on_him() -> bool:
 	return is_worn and _way >= 1.0
 
 
-## a puppet has it, the hook is empty
 func is_away() -> bool:
 	return stage != null and stage.cast.wears(self)
 

@@ -1,6 +1,5 @@
 class_name LookShade
 extends Node2D
-## Whoever stands behind this is out of sight of a mask. Its place is the middle of its foot.
 
 static var all: Array[LookShade] = []
 

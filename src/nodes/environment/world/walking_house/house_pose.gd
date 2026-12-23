@@ -3,30 +3,21 @@ extends RefCounted
 
 const LONG_AGO := 100.0
 
-# x along the row, y behind the play plane
 var at := Vector2.ZERO
 var sink := 0.0
 var edge := 0.0
 var flare := 0.0
-# 1 asleep
 var dark := 0.0
-# px of fog before it, more than its place has
 var haze := 0.0
-# share of its windows that burn
 var lit := 1.0
-# rad
 var slant := 0.0
-# s it has been swimming, and how much of a wake it draws
 var swum := 0.0
 var wake := 0.0
 var feet := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
-# the ground under each of them
 var grounds := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
-# seconds on the ground, below 0 the share of the step it is in
 var rests := PackedFloat32Array([LONG_AGO, LONG_AGO, LONG_AGO, LONG_AGO])
 
 
-# the gait may have walked further than the picture shows
 func take_feet(gait: HouseGait, ahead := 0.0, lifted := 0.0) -> void:
 	for i in feet.size():
 		feet[i] = gait.feet[i].at + Vector3(-ahead, lifted, 0.0)

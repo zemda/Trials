@@ -1,12 +1,8 @@
 class_name WorldLaw
 extends Node2D
-## the rule a whole level lives by, it says how much time passes for the world in each tick
 
-## 1 runs, 0 stands, -1 goes back
 signal flow_changed(flow: int)
-## the same for eyes and ears, they miss a stop of a tick or two
 signal felt(flow: int)
-## ticks of world time, negative when it goes back
 signal passed(ticks: int)
 
 const GROUP := &"world_law"
@@ -45,6 +41,5 @@ func _physics_process(_delta: float) -> void:
 		passed.emit(ticks)
 
 
-## ticks of world time this tick is worth
 func pace() -> int:
 	return 1

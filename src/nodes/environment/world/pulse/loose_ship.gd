@@ -50,7 +50,6 @@ func _ready() -> void:
 	_halls = TurningHalls.of(self)
 	struck.connect(Heartbeat.of(self).hurt.emit)
 	_fsm.host = self
-	# only the twin in the turned hall can fall
 	set_physics_process(global_transform.determinant() < 0.0)
 
 
@@ -71,7 +70,6 @@ func is_turned_over() -> bool:
 	return _halls.mirror.over
 
 
-# a turn in another hall does not concern her
 func is_turned_in_her_hall() -> bool:
 	return is_turned_over() and _halls.mirror.shares_frame(_home * weight_at)
 
@@ -80,7 +78,6 @@ func player_at() -> float:
 	return _player.global_position.x - _home.origin.x
 
 
-## he has left through the ceiling it lies against
 func is_left_behind() -> bool:
 	return (_home.affine_inverse() * _player.body_rect()).end.y < -height
 
@@ -124,7 +121,6 @@ func tip(at: Transform2D) -> Vector2:
 	return best
 
 
-# the way he still has to go counts as he does
 func is_in_way(next: Transform2D, out: float) -> bool:
 	var body := _home.affine_inverse() * _player.body_rect()
 	var way := body.expand(Vector2(minf(out, body.position.x), body.position.y)).grow(ROOM)

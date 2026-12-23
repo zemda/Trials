@@ -2,11 +2,9 @@ extends FSMState
 
 const BOB := 3.0
 const BOB_TIME := 1.8
-# px it comes to meet him, and how fast
 const MEETS := 48.0
 const PADDLES := 160.0
 const NEAR := 240.0
-# the same for one that stands up under him, s that takes, px it lies lower than its floor
 const COMES := 440.0
 const STANDS_UP := 0.75
 const DRAUGHT := 6.0

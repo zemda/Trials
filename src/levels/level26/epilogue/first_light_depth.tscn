@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/themes/moonlit.tscn" id="moonlit"]
 [ext_resource type="Resource" path="res://levels/level26/epilogue/first_light_light.tres" id="light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/valley.svg" id="valley"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/roofs.svg" id="roofs"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/meadow.svg" id="meadow"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/houses.svg" id="houses"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/valley.png" id="valley"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/roofs.png" id="roofs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/meadow.png" id="meadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/houses.png" id="houses"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/breath.svg" id="breath"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
@@ -66,7 +66,7 @@ centered = false
 
 [node name="Stones" parent="Vista" index="3"]
 still = true
-still_drawing = "res://assets/sprites/depth/first_light/houses.svg"
+still_drawing = "res://assets/sprites/depth/first_light/houses.png"
 still_offset = Vector2(-6, -325)
 
 [node name="Crag" parent="Vista/Stones" index="0"]

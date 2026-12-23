@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/look_pillar.tscn" id="look_pillar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/pillar.svg" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/pillar.png" id="marble"]
 
 [node name="LookColumn" instance=ExtResource("look_pillar")]
 length = 144.0

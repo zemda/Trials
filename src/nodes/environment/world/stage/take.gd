@@ -1,8 +1,6 @@
 class_name Take
 extends RefCounted
-## What he does on the stage once he has left his place, one sample a tick, kept by the recorder of the replays.
 
-## back on his place he begins anew
 var forgives := false
 
 var _player: Player
@@ -19,7 +17,6 @@ var _is_broken_off := false
 var _wardrobe: Array[Node]
 
 
-## seconds, only the end of a longer take is kept and a longer rest is cut short
 func _init(player: Player, from: Vector2, head_start: float, longest: float, longest_rest: float) -> void:
 	_player = player
 	_from = from
@@ -30,7 +27,6 @@ func _init(player: Player, from: Vector2, head_start: float, longest: float, lon
 	_wardrobe = GameManager.get_tree().get_nodes_in_group(Costume.GROUP)
 
 
-## he has left his place
 func has_begun() -> bool:
 	return _recorder.part != null
 
@@ -39,7 +35,6 @@ func is_home() -> bool:
 	return _player.global_position.distance_to(_from) < _head_start
 
 
-## tick is where the round of the others stands
 func add(tick := 0) -> void:
 	var here := _player.global_position
 	_rested = _rested + 1 if here == _last else 0
@@ -61,13 +56,11 @@ func add(tick := 0) -> void:
 		_forget_a_second()
 
 
-## what he did counts for nothing, he begins anew once he is back or has put something on
 func break_off() -> void:
 	_recorder.take()
 	_is_broken_off = true
 
 
-## null when he never left his place, its start is a time in the round
 func finish() -> RecordingPart:
 	var part := _recorder.take()
 	if part != null:
@@ -79,7 +72,6 @@ func _is_worn(costume: Costume) -> bool:
 	return costume.is_worn
 
 
-# a track without a movement of its own, as long as he has it on
 func _note_what_he_wears() -> void:
 	for costume: Costume in _wardrobe:
 		if not costume.is_on_him():

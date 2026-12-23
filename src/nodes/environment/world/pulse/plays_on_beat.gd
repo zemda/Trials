@@ -1,6 +1,5 @@
 class_name PlaysOnBeat
 extends AnimationPlayer
-## plays its "beat" from the start each time its heart beats
 
 const BEAT := &"beat"
 const REST := &"RESET"

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/lake/lake_float.tscn" id="float"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_boat_1.svg" id="boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_boat_1.png" id="boat"]
 
 [node name="Boat1" instance=ExtResource("float")]
 size = Vector2(14, 0.75)

@@ -1,8 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded, blend_add;
-// a round light from above, its pool on the boards says stand here
 
-// px down to the boards, half its width up there and down here
 uniform float falls = 352.0;
 uniform float narrow = 26.0;
 uniform float wide = 32.0;

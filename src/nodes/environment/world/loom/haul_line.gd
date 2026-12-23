@@ -1,6 +1,5 @@
 class_name HaulLine
 extends HaulLift
-## The dyed thread on his back leads through the hatch into the cloth. Once he stands under it, it goes tight and takes him up.
 
 const TILE := 16.0
 const STICKS := 18
@@ -100,7 +99,6 @@ func comes_from() -> Vector2:
 	return to_global(_start) if is_pulling() else Vector2.INF
 
 
-## from the cloth to him, unless he starts up there
 func _hang() -> void:
 	var back := _back()
 	if back.length() >= catches:
@@ -123,7 +121,6 @@ func _back() -> Vector2:
 	return to_local(_player.global_position) + BACK
 
 
-## it bends round the rim of the hatch
 func _leads_from(back: Vector2) -> Vector2:
 	if absf(back.x) < rim.x or back.y < -rim.y:
 		return sewn

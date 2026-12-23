@@ -1,10 +1,8 @@
 class_name BrittleNeck
 extends Node
-## The stone neck of the snake it is under bears him once. It cracks under him, a moment later it breaks off and falls.
 
 const CRACKED := &"cracked"
 const GONE := &"gone"
-## px from the head on that break off, up to the bend behind the step
 const LONG := 150.0
 const PULL := 900.0
 const FALLS := 420.0
@@ -27,7 +25,6 @@ func _ready() -> void:
 	set_process(false)
 
 
-## in her tick, once no snake lives
 func step(delta: float) -> void:
 	if _worn == 0.0 and not _snake.carries_him():
 		return

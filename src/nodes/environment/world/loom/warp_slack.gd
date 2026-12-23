@@ -1,19 +1,15 @@
 class_name WarpSlack
 extends MeshInstance2D
-## the threads of a field that hangs: from comb to comb they sag, each as it likes, and sway
 
 const STEPS := 14
 const THICK := 1.0
-## px between two threads
 const PITCH := 2.4
-## px each of them sags, and where along it is lowest
 const SAG: Array[Vector2] = [
 	Vector2(7.0, 0.46), Vector2(11.0, 0.55), Vector2(9.0, 0.38), Vector2(14.0, 0.5), Vector2(12.0, 0.62), Vector2(15.0, 0.42),
 ]
 const LIGHT := Color("b5a58e")
 const SHADE := Color("56494b")
 
-## one for every width
 static var _woven: Dictionary[int, ArrayMesh] = {}
 
 

@@ -1,7 +1,5 @@
 class_name StoneGrate
 extends StaticBody2D
-## Bronze bars over an opening, moonlight falls through them. He comes up through them and stands on them, stone walks on them.
-## Its place is the middle of its top.
 
 const TILE := 16.0
 

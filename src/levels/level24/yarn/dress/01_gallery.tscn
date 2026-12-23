@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_holes.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_jars.svg" id="p2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_wall.svg" id="p3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_counter.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_holes.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_jars.png" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_wall.png" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_counter.png" id="p4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_stool.svg" id="p5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_crate.svg" id="p6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_00_lamp.svg" id="p7"]

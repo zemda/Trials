@@ -1,5 +1,4 @@
 extends Sprite2D
-## the rope between what hangs from it and a wheel above
 
 ## how long it is where the piece starts
 @export var length := 400.0

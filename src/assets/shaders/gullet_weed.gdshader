@@ -1,16 +1,11 @@
 shader_type canvas_item;
 
-// what grows out of the acid and leans, and the vapour over it
-
 uniform sampler2D noise : repeat_enable, filter_linear;
 uniform sampler2D weed : source_color, repeat_enable, filter_nearest;
 uniform vec4 vapour : source_color;
-// px the tips give way
 uniform float bend = 30.0;
-// px
 instance uniform vec2 extent = vec2(640.0, 100.0);
 instance uniform float deep = 56.0;
-// -1 to 1
 instance uniform float lean = 1.0;
 instance uniform float falls = 0.0;
 

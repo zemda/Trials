@@ -1,12 +1,10 @@
 class_name LooseCrate
 extends CharacterBody2D
-## Falls on its line to the other side when the hall turns, a white outline shows where it will lie.
 
 const GRAVITY := 980.0
 const MAX_FALL := 600.0
 const REACH := 1000.0
 const WORLD := 1
-## it stops a hair above a player so he can walk out
 const PLAYER_GAP := 1.0
 
 ## its picture is never shown upside down

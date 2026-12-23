@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_sacks.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_bales.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_sacks.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_bales.png" id="p2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_pile.svg" id="p3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_strut.svg" id="p4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_strut_right.svg" id="p5"]

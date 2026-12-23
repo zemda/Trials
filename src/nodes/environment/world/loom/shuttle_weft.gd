@@ -1,6 +1,5 @@
 class_name ShuttleWeft
 extends Line2D
-## The yarn a shuttle runs along. It springs tight from the lit box to the other one, behind the shuttle it sags and fades.
 
 const PARTS := 28
 
@@ -18,7 +17,6 @@ const PARTS := 28
 
 var _line := PackedVector2Array()
 var _age := 0.0
-## seconds since the shuttle left, less than none while it lies in the box
 var _gone := -1.0
 var _far := false
 

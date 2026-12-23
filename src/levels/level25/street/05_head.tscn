@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/drag.svg" id="drag"]
 [ext_resource type="Script" path="res://nodes/enemy/stone_figure/stone_trail.gd" id="trail"]
 [ext_resource type="Shader" path="res://assets/shaders/stone/stone.gdshader" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/grain.svg" id="grain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/grain.png" id="grain"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/moon_shaft.gd" id="shaft"]
 [ext_resource type="Material" path="res://assets/shaders/stone/moon_shaft.tres" id="moonlight"]
 

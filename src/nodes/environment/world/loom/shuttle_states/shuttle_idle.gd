@@ -10,7 +10,6 @@ func _enter() -> void:
 	shuttle.travelled = 0.0
 
 
-## it runs on to the back of the box
 func update(delta: float) -> void:
 	shuttle.peek = move_toward(shuttle.peek, Shuttle.RESTS * Shuttle.TILE, shuttle.speed * Shuttle.TILE * delta)
 	if shuttle.peek == Shuttle.RESTS * Shuttle.TILE:

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/11_stage.svg" id="11_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/11_stage.png" id="11_stage"]
 
 [node name="Stage" type="Node2D"]
 

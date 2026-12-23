@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/still/chapel.svg" id="still"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/still/chapel.png" id="still"]
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Resource" path="res://levels/kit/kits/bellwether.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/level23/Level23ChapelPlanes.tscn" id="depth_res"]

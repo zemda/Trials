@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/flies/cut/empty_glove.gd" id="glove"]
 [ext_resource type="Shader" path="res://assets/shaders/stage/empty_cloth.gdshader" id="shader"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/glove.svg" id="cloth"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/heap.svg" id="heap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/glove.png" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/heap.png" id="heap"]
 [ext_resource type="Shader" path="res://assets/shaders/stage/falling_heap.gdshader" id="heap_shader"]
 
 [sub_resource type="ShaderMaterial" id="Falling"]

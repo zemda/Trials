@@ -1,23 +1,18 @@
 class_name StoneCreep
 extends Node2D
-## Stone climbs up him from his feet while somebody of stone looks him in the face, and falls off as fast. All of him is death.
-## One for a level, whoever looks calls stare() in every tick it does.
 
 const GROUP := &"stone_creep"
 const PALE := Color(0.78, 0.72, 0.58)
-## of him over his feet, and of the edge of the stone under them
 const HEIGHT := 38.0
 const UNDER := 4.0
 
 ## s in a look until he is stone
 @export_range(0.05, 2.0) var takes := 0.3
 
-## how much of him is stone
 var amount := 0.0
 
 var _stared := false
 var _eyes := Vector2.ZERO
-## he stands there as stone until he is back
 var _is_statue := false
 var _player: Player
 var _rig: PlayerRig
@@ -51,7 +46,6 @@ func _exit_tree() -> void:
 	_rest()
 
 
-## from the eyes there
 func stare(from: Vector2) -> void:
 	if _player.is_dead:
 		return

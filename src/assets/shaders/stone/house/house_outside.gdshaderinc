@@ -1,44 +1,31 @@
-// What lies before her gate: the front of the house, the stair, the sea and whoever sits in it. After house_parts.gdshaderinc
+// include after house_parts.gdshaderinc
 
 group_uniforms Gate;
-// y of its lintel, px it is open into the depth
 uniform vec2 gate = vec2(-988.0, 960.0);
-// x of the columns before the front, px thick, y of their top, px into the depth the front runs on
 uniform vec4 front = vec4(6236.0, 44.0, -1070.0, 2600.0);
-// where it begins and ends, px a step is wide and high
 uniform vec4 stair = vec4(6144.0, 7536.0, 48.0, 16.0);
-// px into the depth
 uniform float broad = 1040.0;
 uniform float sea = 200.0;
 uniform sampler2D sky : filter_linear, repeat_disable;
-// px of the picture that lies where the eye looks straight ahead
 uniform vec2 sky_middle = vec2(512.0, 300.0);
-// how he is worked, as the walls are. His foot is the middle of its lower edge
 uniform sampler2D giant : filter_linear, repeat_disable, hint_default_transparent;
 uniform sampler2D giant_arm : filter_linear, repeat_disable, hint_default_transparent;
-// x, y, how often its size he is away, px a texel covers
 uniform vec4 giant_sits = vec4(9170.0, 480.0, 11.0, 11.0);
-// where it turns: in him, in the arm
 uniform vec4 elbow = vec4(38.5, 135.0, 50.0, 90.0);
-// turns of the arm
 uniform float lowered = 0.0;
-// on him and around him: x, y in his picture, how high its wings are, and 1 if it flies, 0.5 if it sits
 uniform vec4 birds[6];
 group_uniforms;
 
 const vec3 SUNRISE = vec3(0.553, -0.12, 0.825);
 const vec3 DEEP_SEA = vec3(0.030, 0.042, 0.066);
-// of the morning that lies on it all night
 const float UNLIT = 0.05;
 
 float quay() {
 	return halls[hall_count - 2].z + stair.w * (stair.y - stair.x) / stair.z;
 }
 
-// from and to in depth, height
 uniform vec3 shut = vec3(40.0, 260.0, 190.0);
 
-// the doors he shut behind him, two leaves of bronze with a bar across
 void doors_at(inout Seen seen) {
 	vec2 at = vec2(seen.at.z - shut.x, -seen.at.y);
 	float wide = shut.y - shut.x;
@@ -80,7 +67,6 @@ void side_at(float faces, bool gated, inout Seen seen) {
 	seen.own = 1.0;
 	seen.stone = vec3(-1.0);
 	seen.uv = seen.at.zy;
-	// blocks laid in courses, and the frame round the gate
 	float row = floor(seen.at.y / 72.0);
 	vec2 block = vec2(fract(seen.at.z / 168.0 + 0.5 * mod(row, 2.0)) * 168.0, fract(seen.at.y / 72.0) * 72.0);
 	seen.own *= min(block.x, block.y) < 4.0 ? 0.45 : 1.0;
@@ -105,7 +91,6 @@ void steps_at(vec2 from, vec2 along, float start, inout Seen seen) {
 	if (falls <= 0.0) {
 		return;
 	}
-	// to the line over all edges, then down to the tread or against the riser
 	float way = max((top + (from.x - stair.x) * slope - from.y) / falls, start);
 	float x = from.x + along.x * way;
 	if (x > stair.y || x < stair.x) {
@@ -134,7 +119,6 @@ void steps_at(vec2 from, vec2 along, float start, inout Seen seen) {
 	seen.stone = vec3(-1.0);
 }
 
-// true if it goes back in through the gate
 bool outside_at(vec2 from, vec2 along, float start, inout Seen seen) {
 	bool back_in = false;
 	seen.way = FAR_OUT;
@@ -150,7 +134,6 @@ bool outside_at(vec2 from, vec2 along, float start, inout Seen seen) {
 			side_at(1.0, true, seen);
 			back_in = there.y > gate.x && there.z < gate.y;
 		}
-		// the beam that lies on the columns
 		way = (front.x + front.y * 1.3 - from.x) / along.x;
 		there = place(from, along, way);
 		if (way > start && way < seen.way && there.y < front.z && there.y > front.z - 150.0 && there.z < front.w) {
@@ -239,14 +222,12 @@ vec3 beyond(vec2 from, vec2 along) {
 		return sky_with_him(from, along) * max(dawn, UNLIT);
 	}
 	vec3 there = place(from, along, way);
-	// a long low swell, finer towards the eye
 	float swell = sin(there.z * 0.011 + 1.3 * sin(there.x * 0.0021 + TIME * 0.11) - TIME * 0.5) + 0.6 * sin(there.z * 0.027 - there.x * 0.006 + TIME * 0.7);
 	float near = clamp(along.y / 60.0, 0.0, 1.0);
 	vec2 up = vec2(along.x + swell * 1.2, -along.y - (0.8 + swell * 0.8) * (0.4 + 3.0 * near));
 	return mix(sky_with_him(vec2(from.x, 2.0 * sea - from.y), up), DEEP_SEA, 0.16 + 0.62 * near) * max(dawn, UNLIT);
 }
 
-// how much of the morning gets there
 float day(vec3 at, bool past_columns) {
 	float inside = stair.x - at.x;
 	if (inside <= 0.0) {

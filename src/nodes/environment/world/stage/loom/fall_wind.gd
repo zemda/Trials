@@ -1,6 +1,5 @@
 class_name FallWind
 extends SoundLoop
-## In a house that has turned over a puppet falls upward, one hears the air go by.
 
 const RUSHES := 40.0
 

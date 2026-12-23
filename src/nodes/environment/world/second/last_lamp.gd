@@ -1,19 +1,15 @@
 class_name LastLamp
 extends Area2D
-## lights when he comes to it, its beam looks out over the sea and then goes round and round
 
 signal lit
 
 const COLD := Color(0.16, 0.18, 0.2)
 const WARM := Color(1.5, 1.4, 1.2)
-## seconds the beam looks out before it turns
 const LOOK_OUT := 1.0
-## radians per second, and how fast it gets there
 const TURN := -0.85
 const PICK_UP := 0.6
 
 var is_lit := false
-## of the beam
 var power := 0.0:
 	set(value):
 		power = value

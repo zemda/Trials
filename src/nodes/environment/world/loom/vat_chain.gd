@@ -1,6 +1,5 @@
 class_name VatChain
 extends Node2D
-## he is wound from vat to vat: each shoots up higher than the one before. All of them in their order open what is on the channel, he may slide past the end of the last thread and walk over that vat
 
 const SHAKES: Array[float] = [1.0, 2.0, 4.0]
 

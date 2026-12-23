@@ -1,15 +1,12 @@
 class_name Splinters
 extends Node2D
-## what is left of a piece that has burst, it flies on the room's time and back together again
 
 const LIFE := 0.9
 const FADE := 0.4
 const THROW := Vector2(170.0, 130.0)
 const FALL := 620.0
 const SPIN := 7.0
-## spread evenly however many there are
 const SPREAD := Vector2(0.754878, 0.569840)
-## px² of the piece for every one of them
 const AREA := 420.0
 const MOST := 28
 

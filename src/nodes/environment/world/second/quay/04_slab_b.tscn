@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/04_slab_b.svg" id="04_slab_b"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/04_paver.svg" id="04_paver"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/04_paver.png" id="04_paver"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="ShaderMaterial" id="CrumbsPaint"]

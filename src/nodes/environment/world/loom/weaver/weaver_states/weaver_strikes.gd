@@ -1,5 +1,4 @@
 extends WeaverState
-## down through the timber, whoever is under the tip dies
 
 @export var takes := 0.08
 @export var stays := 0.3

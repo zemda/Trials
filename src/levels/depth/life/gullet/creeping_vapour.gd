@@ -1,6 +1,5 @@
 class_name CreepingVapour
 extends Node2D
-## Vapour knee high on the side that is down, it creeps over to the other side after a turn.
 
 const PACE := 0.7
 

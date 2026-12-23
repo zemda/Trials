@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/turn/loose.gd" id="loose"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="loop"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_bell.svg" id="body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_bell.png" id="body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_flake.svg" id="flake"]
 
 [node name="ChurchBell" type="CharacterBody2D" groups=["loose"]]

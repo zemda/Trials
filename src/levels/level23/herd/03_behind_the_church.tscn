@@ -1,10 +1,10 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="x_bell"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/drowned_church.svg" id="x_church"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/drowned_church.png" id="x_church"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/wall_in_front.tres" id="x_infront"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="x_flag"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.png" id="x_gallows"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="x_inrow"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="x_map"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="x_sweep"]

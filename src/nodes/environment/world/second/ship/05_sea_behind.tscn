@@ -5,8 +5,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_fish.svg" id="05_fish"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_eye.svg" id="05_eye"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_swallowed.svg" id="05_swallowed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_eye.png" id="05_eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_swallowed.png" id="05_swallowed"]
 
 [sub_resource type="ShaderMaterial" id="Glass"]
 shader = ExtResource("sea_wall")

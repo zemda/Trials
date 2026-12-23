@@ -1,11 +1,8 @@
 class_name HaulCord
 extends HaulLift
-## A dyed cord with a loop at its end, it hangs still until he stands in it.
-## On the way up he hangs beside it, left and right swing him round.
 
 const HOME := 64.0
 const POINTS := 14
-## px of its end that his fists keep still
 const HELD := 30.0
 
 ## where it comes from, over the loop
@@ -26,7 +23,6 @@ const HELD := 30.0
 @export var swing_time := 0.15
 
 var _points := PackedVector2Array()
-## where the loop was when it took him, the middle of his body from his place, and the cord's end from the loop
 var _from := Vector2.ZERO
 var _middle := Vector2.ZERO
 var _knot := Vector2.ZERO
@@ -53,7 +49,6 @@ func pull(delta: float) -> Vector2:
 	return speed
 
 
-## it comes down again for the next one
 func let_go() -> void:
 	reset()
 
@@ -110,7 +105,6 @@ func _grip() -> void:
 	_swung = asin(clampf(aside / hangs, -1.0, 1.0)) / (PI * 0.5)
 
 
-## to the side of the last key, up at the top back to the middle
 func _swing(delta: float) -> float:
 	if Input.is_action_just_pressed(&"move_left"):
 		_side = -1.0

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/people/12_painter.svg" id="12_painter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/people/12_painter.png" id="12_painter"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]

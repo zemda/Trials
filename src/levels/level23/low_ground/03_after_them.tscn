@@ -12,8 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_c_back.svg" id="1_3_bank_c_back"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_c.svg" id="1_3_bank_c"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_d_back.svg" id="1_3_bank_d_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_d.svg" id="1_3_bank_d"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_stage_deck.svg" id="1_3_stage_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_d.png" id="1_3_bank_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_stage_deck.png" id="1_3_stage_deck"]
 
 [node name="B03AfterThem" type="Node2D" unique_id=941718767]
 

@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/wave/town.svg" id="town"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/wave/pale.svg" id="pale"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/wave/eye.svg" id="eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/wave/town.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/wave/pale.png" id="pale"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/wave/eye.png" id="eye"]
 [ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/deep_wave.gdshader" id="deep_wave"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/wave/swimmer.svg" id="swimmer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/wave/swimmer.png" id="swimmer"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/jump_light.gd" id="jump_light"]
 

@@ -1,6 +1,5 @@
 class_name LooksOut
 extends Sprite2D
-## Somebody comes up behind what has fallen, picture after picture, and stays with the last one.
 
 @export var clock: RoomClock
 ## seconds of the clock until he begins

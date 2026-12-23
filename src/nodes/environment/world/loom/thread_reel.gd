@@ -1,15 +1,10 @@
 class_name ThreadReel
 extends Hauler
-## X winds him back along the thread he went over last, to where he came onto it. A flat one throws him on along its line, a ladder throws him up. Once until he has stood again.
 
-## the ability and its key
 const ACTION := &"reel"
-## px under which he is at a place
 const NEAR := 0.5
-## share of the way he should make in a tick, under it something is in his way
 const STUCK := 0.25
 const STUCK_TIME := 0.05
-## px from its end where he steps onto a thread
 const STEP := 24.0
 
 @export var spool: ThreadSpool
@@ -29,7 +24,6 @@ const STEP := 24.0
 @export var dyed := Color(0.72, 0.47, 0.86)
 
 var _line: ThreadLine
-## in the order he went over them
 var _crossed: Array[ThreadLine] = []
 var _walked: ThreadLine
 var _came := Vector2.INF
@@ -121,7 +115,6 @@ func let_go() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# a level started on its own has him one tick later
 	if not is_instance_valid(_player) or not _player.is_node_ready():
 		return
 	_asked = buffer if Input.is_action_just_pressed(ACTION) else maxf(_asked - delta, 0.0)
@@ -181,7 +174,6 @@ func _take(line: ThreadLine) -> void:
 	_dragged = not _is_beside(line)
 	_start = _end(line) if _dragged else _nearest(line)
 	_target = line.began
-	# the body passes beside the upper one, over the lower one
 	if _start.y > _target.y:
 		_target += Vector2(signf(_start.x - _target.x) * beside, -1.0)
 	else:
@@ -227,7 +219,6 @@ func _end(line: ThreadLine) -> Vector2:
 	return line.right if line.began == line.left else line.left
 
 
-## his place on the thread
 func _nearest(line: ThreadLine) -> Vector2:
 	if line.way == ThreadLine.Way.LOOSE:
 		return _feet()

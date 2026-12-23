@@ -1,6 +1,5 @@
 class_name LampShine
 extends PointLight2D
-## the light of the last lamp on what stands around it, and the clockwork that turns it
 
 @export var lamp: LastLamp
 ## with the lamp at its full power

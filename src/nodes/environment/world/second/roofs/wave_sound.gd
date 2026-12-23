@@ -1,5 +1,4 @@
 extends RoomSound
-## roars at the time of its wave, there is nothing to hear before that comes
 
 
 func _ready() -> void:

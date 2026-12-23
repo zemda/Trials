@@ -1,10 +1,7 @@
 class_name SecondBack
 extends Node
-## X gives the room around the player its last second of air back, the player stays where he is
 
-## the ability and its key
 const ACTION := &"second_back"
-## ticks back in one tick
 const PACE := 2
 
 @export var seconds := 1.0
@@ -21,7 +18,6 @@ func reset() -> void:
 	_left = 0
 
 
-## ticks the world goes back in this one
 func pull() -> int:
 	var player := GameManager.get_player()
 	if _left == 0 and Input.is_action_just_pressed(ACTION) and player.abilities.has(ACTION):

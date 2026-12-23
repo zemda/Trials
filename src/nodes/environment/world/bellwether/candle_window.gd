@@ -1,6 +1,5 @@
 class_name CandleWindow
 extends OnHouse
-## somebody still sits behind it and puts out the light when he comes past
 
 const GOES := 0.8
 const FLARES := 7.0

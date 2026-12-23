@@ -3,9 +3,7 @@ render_mode skip_vertex_transform, blend_add;
 
 #include "res://assets/shaders/herd/fog.gdshaderinc"
 
-// world y of the water at the play plane
 uniform float water = 648.0;
-// x of the view from which on there is open water, and all of it
 uniform vec2 opens = vec2(1500.0, 2100.0);
 uniform float shine = 0.6;
 

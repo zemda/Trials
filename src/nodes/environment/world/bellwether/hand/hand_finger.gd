@@ -1,8 +1,6 @@
 class_name HandFinger
 extends Node2D
-## one finger from the wrist to the nail
 
-# of its place on the palm, where its bone starts at the wrist
 const GATHERED := 0.36
 const EDGE := 14.0
 const NAIL_BACK := 0.45

@@ -1,12 +1,10 @@
 class_name VeinThread
 extends Line2D
-## a branch of the vein on its way over the skin to what it moves
 
 const STEP := 9.0
 const LIGHT := &"light"
 const GLOW := &"glow"
 const DARK := -1000.0
-## how much of it glows while its beat is written, so it is seen where that will go
 const WAITS := 0.22
 const LIVE := 0.75
 
@@ -15,7 +13,6 @@ var _length := 0.0
 @onready var _skin := material as ShaderMaterial
 
 
-## `sag` is how far it hangs down on its way, a part of its length
 func lay(from: Vector2, to: Vector2, sag: float) -> void:
 	var way := to - from
 	var low := way.orthogonal() if way.x < 0.0 else -way.orthogonal()
@@ -33,7 +30,6 @@ func lay(from: Vector2, to: Vector2, sag: float) -> void:
 		_length += line[i].distance_to(line[i + 1])
 
 
-## `gone` 0 at the knot, 1 at the far end, more and all of it glows and calms again
 func shine(gone: float, left: float) -> void:
 	_skin.set_shader_parameter(LIGHT, _length * gone if gone < 1.0 else DARK)
 	_skin.set_shader_parameter(GLOW, LIVE * left if gone >= 1.0 else 0.0)

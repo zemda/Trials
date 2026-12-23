@@ -1,11 +1,9 @@
 class_name ChurchFront
 extends TickView
-## The rail over his knees, the bell and the strings.
 
 const RAIL_AT := Vector2(-22.0, -17.0)
 const BELL_AT := Vector2(0.5, -83.0)
 const BELL_HUB := Vector2(7.0, 1.0)
-## on the cross and on the church
 const STRINGS: Array[Vector4] = [Vector4(-58.0, 5.0, -34.0, -43.0), Vector4(-22.0, 5.0, -10.0, -90.0), Vector4(22.0, 5.0, 12.0, -90.0), Vector4(58.0, 5.0, 34.0, -43.0)]
 const STRING := Color(HousePainter.PLAIN, 0.42)
 

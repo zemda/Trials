@@ -1,6 +1,5 @@
 class_name WeaverStage
 extends Resource
-## How she hangs and what the loom does until the next thread holds her. Clacks are counted from 0 in every bar.
 
 enum Lamps { NEVER, FIRST_FLIGHT, ALWAYS }
 

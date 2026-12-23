@@ -1,6 +1,5 @@
 class_name HandDrum
 extends Marker2D
-## While he only stands and looks a hand strikes here, blow after blow.
 
 @export var hand: BoneHand
 ## he has to be in there, px round its place

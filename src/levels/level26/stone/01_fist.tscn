@@ -13,9 +13,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/crushed.svg" id="crushed"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/dents.svg" id="dents"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/law.svg" id="law"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/law.png" id="law"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/quoin.svg" id="quoin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/beam.svg" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/beam.png" id="beam"]
 
 [sub_resource type="Gradient" id="dusk"]
 colors = PackedColorArray(0.008, 0.014, 0.016, 0.85, 0.008, 0.014, 0.016, 0)

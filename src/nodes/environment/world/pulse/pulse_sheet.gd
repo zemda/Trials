@@ -1,6 +1,5 @@
 class_name PulseSheet
 extends Sprite2D
-## a drawing on a plane, one byte a texel, that every heart of the level lights and pulls
 
 const AGE := &"age"
 const TONES := &"tones"

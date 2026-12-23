@@ -1,7 +1,5 @@
 extends PalmState
-## shut. With something in it it carries whoever stands on it, an empty one only waits until he is gone and opens
 
-## s an empty one stays shut
 const EMPTY := 0.8
 
 var _left := 0.0

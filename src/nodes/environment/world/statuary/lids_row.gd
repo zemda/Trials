@@ -1,6 +1,5 @@
 class_name LidsRow
 extends Node2D
-## From its place on her lids keep no even time. Every try begins the same row, so it can be learned.
 
 @export var mask: Mask
 ## s they stay open, s they are shut after it, s into that when she only hisses, 0 never

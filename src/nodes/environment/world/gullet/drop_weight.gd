@@ -1,12 +1,10 @@
 class_name DropWeight
 extends Area2D
-## a weight that comes down once, by the hook or by itself: where it strikes, the beast lights up
 
 signal landed
 
 const LAYER := 1
 const GRAVITY := 980.0
-## its ring, px over it
 const RING := 32.0
 
 ## px it falls before it strikes

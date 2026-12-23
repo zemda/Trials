@@ -1,5 +1,4 @@
 extends FSMState
-## Where it should stand there is nothing, so the strings have it.
 
 const HANGS_FOR := 1.0
 const DROPS := 14.0

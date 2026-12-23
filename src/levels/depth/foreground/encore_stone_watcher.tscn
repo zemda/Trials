@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/front/watcher.svg" id="picture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/front/watcher.png" id="picture"]
 
 [node name="EncoreStoneWatcher" type="Node2D"]
 script = ExtResource("fade")

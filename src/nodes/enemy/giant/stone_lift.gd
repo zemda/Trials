@@ -1,8 +1,6 @@
 class_name StoneLift
 extends AnimatableBody2D
-## A hand of stone as floor. It grinds up and down, and stops when there is stone over the head of whoever stands on it.
 
-## px/s with which it comes to its end
 const SLOWEST := 12.0
 ## px, one that stops a hair lower would be a step he cannot walk off
 const ARRIVED := 1.5
@@ -17,7 +15,6 @@ const ARRIVED := 1.5
 ## px he may be over it and still be carried
 @export var headroom := 96.0
 
-## px over its first place
 var height := 0.0
 var pace := 0.0
 
@@ -31,7 +28,6 @@ func climb(to: float, fastest: float, delta: float, who: Player) -> void:
 	_shown = height
 	var way := to - height
 	var brake := fastest / wind_up
-	# slows down before the end, sqrt(2as)
 	var most := minf(fastest, sqrt(2.0 * brake * absf(way)) + SLOWEST)
 	pace = move_toward(pace, signf(way) * most, brake * delta)
 	if absf(way) < ARRIVED:
@@ -46,7 +42,6 @@ func climb(to: float, fastest: float, delta: float, who: Player) -> void:
 	_place()
 
 
-## stone that is looked at stands in the same tick
 func halt() -> void:
 	pace = 0.0
 	_shown = height
@@ -57,23 +52,19 @@ func holds(who: Player) -> bool:
 	return not who.is_dead and over_floor(Vector2(body.get_center().x, body.end.y), headroom)
 
 
-## px above its floor count too
 func over_floor(point: Vector2, above: float) -> bool:
 	var top := floor_line()
 	return Rect2(top.position - Vector2(0.0, above), Vector2(top.size.x, above + 8.0)).has_point(point)
 
 
-## its floor in the world, without height
 func floor_line() -> Rect2:
 	return Rect2(global_position, Vector2(size.x, 0.0))
 
 
-## the height one stands at
 func top() -> float:
 	return global_position.y
 
 
-## where the arm holds it
 func wrist() -> Vector2:
 	return _home + Vector2(size.x, size.y * 0.5 - _shown)
 
@@ -87,5 +78,5 @@ func reset() -> void:
 
 func _place() -> void:
 	position = _home + Vector2.UP * height
-	# or he would still stand on where it was
+	# or he would still stand where it was
 	force_update_transform()

@@ -1,7 +1,6 @@
 @tool
 class_name DeckCloth
 extends Node2D
-## What a woven deck looks like: linen with tassels on two ropes. Child of its deck, as wide as that.
 
 const PERIOD := 128.0
 const PIECE := 16.0

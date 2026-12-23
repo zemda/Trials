@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_ladder.svg" id="05_ladder"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_lamplighter.svg" id="05_lamplighter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_lamplighter.png" id="05_lamplighter"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="Animation" id="BalancesPose"]

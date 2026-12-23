@@ -1,6 +1,5 @@
 class_name LoomEightLines
 extends Node2D
-## who made him, eight thin legs behind him
 
 const HIP := Vector2(0.0, -34.0)
 

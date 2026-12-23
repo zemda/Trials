@@ -1,18 +1,14 @@
 class_name ClothEdge
 extends RefCounted
-## One white edge of the cloth. Where it is sewn it carries, elsewhere one falls through.
 
 signal changed
 
-## px of a piece
 const CELL := 4.0
 
-## it carries only once the strip under it is beaten tight
 var holds := false:
 	set(value):
 		holds = value
 		_lay()
-## px at both ends nobody can take
 var shore := 0.0
 var _sewn := PackedByteArray()
 var _body: PhysicsBody2D
@@ -26,7 +22,6 @@ func _init(body: PhysicsBody2D, from: Vector2, length: float) -> void:
 	_sewn.resize(ceili(length / CELL))
 
 
-## px from its left end
 func sew(from: float, to: float) -> void:
 	_fill(from, to, 1)
 
@@ -35,12 +30,10 @@ func clear() -> void:
 	_fill(0.0, _sewn.size() * CELL, 0)
 
 
-## somebody takes what lies between two global x
 func unpick(from: float, to: float) -> void:
 	_fill(maxf(minf(from, to) - _left(), shore), minf(maxf(from, to) - _left(), _sewn.size() * CELL - shore), 0)
 
 
-## global x of the near and far side of the next hole at least this wide, INF when there is none
 func gap_ahead(x: float, way: float, wide: float) -> Vector2:
 	var sewn := runs()
 	var found := Vector2(INF, INF)
@@ -55,7 +48,6 @@ func gap_ahead(x: float, way: float, wide: float) -> Vector2:
 	return found
 
 
-## global x of its end on that side
 func ends_at(way: float) -> float:
 	return _left() + (_sewn.size() * CELL if way > 0.0 else 0.0)
 
@@ -64,7 +56,6 @@ func sew_whole() -> void:
 	sew(0.0, _sewn.size() * CELL)
 
 
-## first piece and the one after the last
 func runs() -> Array[Vector2i]:
 	var found: Array[Vector2i] = []
 	var from := _sewn.find(1)

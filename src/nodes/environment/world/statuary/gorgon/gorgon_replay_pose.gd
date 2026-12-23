@@ -1,6 +1,5 @@
 class_name GorgonReplayPose
 extends ReplayPose
-## of her a ghost shows six thin lines, where her snakes were for it, thicker where one is stone. One number for each.
 
 const HALF := 2048
 const STIFF := 127

@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/life/loom/on_the_clack.gd" id="clack"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_bay.svg" id="t0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_l.svg" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_m.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_bay.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_l.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_m.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_bearing.svg" id="t3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_s.svg" id="t4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_i.svg" id="t5"]

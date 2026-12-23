@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="script"]
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/far.png" id="far"]
 
 [node name="FarGiant" type="Node2D" node_paths=PackedStringArray("stones")]
 z_index = -20

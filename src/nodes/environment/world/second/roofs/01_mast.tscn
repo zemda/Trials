@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/roofs/mast_crash.gd" id="mast_crash"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_topmast.svg" id="14_topmast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_topmast.png" id="14_topmast"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/second/splinter.svg" id="splinter"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/smoke.svg" id="puff"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/12_crash.ogg" id="12_crash"]

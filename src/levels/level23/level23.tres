@@ -18,3 +18,4 @@ view = SubResource("View")
 board = "level_time_Level23"
 pack = "world23"
 music = "res://assets/effects_sounds/bellwether_walking.ogg"
+view_begins_on_him = true

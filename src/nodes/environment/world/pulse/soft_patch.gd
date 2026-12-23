@@ -1,7 +1,6 @@
 class_name SoftPatch
 extends Area2D
 
-## 1 with him on it
 signal flung(force: float)
 signal slips
 
@@ -129,7 +128,6 @@ func _throw() -> void:
 	if has_him:
 		var out := up()
 		var run := _player.velocity.slide(out)
-		# out of a wall his own speed is gone
 		if absf(out.x) > 0.7:
 			out = (out + Vector2.UP * WALL_LIFT).normalized()
 			run = Vector2.ZERO
@@ -137,7 +135,6 @@ func _throw() -> void:
 		_rest(true)
 
 
-# the cushion painted for its length, if the scene did not give it another one
 func _find_skin() -> void:
 	var file := SKINS % roundi(long)
 	if drawn_for != DRAWN_FOR or not _common_skin() or not ResourceLoader.exists(file):

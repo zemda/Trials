@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/hung_hull.gd" id="1_hull"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/02_boat.svg" id="2_boat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/02_sinew.svg" id="3_sinew"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/02_boat.png" id="2_boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/02_sinew.png" id="3_sinew"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="4_cue"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/01_halo.svg" id="5_halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/01_halo.png" id="5_halo"]
 
 [sub_resource type="CanvasItemMaterial" id="Glow"]
 blend_mode = 1

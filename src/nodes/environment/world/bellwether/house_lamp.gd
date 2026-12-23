@@ -1,6 +1,5 @@
 class_name HouseLamp
 extends Node2D
-# burns in both rows, also where the house itself is only an outline
 
 const OUT := Color(0.3, 0.37, 0.52)
 

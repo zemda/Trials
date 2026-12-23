@@ -1,6 +1,5 @@
 class_name WetBridge
 extends Node2D
-## A freshly painted bridge, its place is the left end of its top. A moment after his first step its two leaves give way, later they are hauled up again.
 
 signal creaked
 signal gave_way
@@ -9,16 +8,12 @@ signal is_up
 enum State { LIES, CREAKS, HANGS, RISES }
 
 const TOP := Vector2(128.0, 16.0)
-## rad the leaves sink under him
 const SINKS := 0.045
-## px they tremble in the end
 const TREMBLES := 1.2
-## rad/s² they fall with, how fast that dies down, where their hinges stop them and what is left of the speed then
 const FALLS := 17.0
 const DIES_DOWN := 2.2
 const STOPS := 1.52
 const REBOUND := 0.3
-## of its way up, there it waits while he is in between
 const LETS_PASS := 0.8
 
 ## s from his first step until it gives way, from then until it goes up again, and until it lies there

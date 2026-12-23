@@ -1,15 +1,11 @@
 class_name PaintPot
 extends StoneLift
-## The pot of somebody who paints. It hangs out of his way, he lets it down to whoever comes up his bridges and hauls it up with him.
 
 signal starts
-## he has hit it from below, or it came down on him
 signal spilt
 
-## px of the hand between two grips on the rope
 const GRIP := 40.0
 const REACHES := Vector2(0.5, -0.45)
-## px beside it from which one still jumps for it
 const NEAR := Vector2(48.0, 96.0)
 
 @export var rise := 192.0
@@ -65,7 +61,6 @@ func is_under(who: Player) -> bool:
 	return body.position.y > _bottom + size.y and _beside(body) < NEAR.x
 
 
-## on the bridge from which one gets on
 func is_at_its_side(who: Player) -> bool:
 	var body := who.body_rect()
 	return body.position.x > global_position.x + size.x - 8.0 and _beside(body) < NEAR.y \

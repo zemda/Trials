@@ -4,13 +4,13 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_beast/turns_with_set.gd" id="turns"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/lamp_wall.gdshader" id="shade_lamp_wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wall.svg" id="wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/beam.svg" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/beam.png" id="beam"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/belt.svg" id="belt"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_loom/winding_wheels.gd" id="winding_wheels"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/belt.gdshader" id="shade_belt"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wheel_s.svg" id="wheel_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wheel.svg" id="wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wheel_s.png" id="wheel_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wheel.png" id="wheel"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
 light_mode = 1

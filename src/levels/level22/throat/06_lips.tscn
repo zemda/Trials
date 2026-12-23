@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/beat_room.tscn" id="p_room"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/old_mouth.tscn" id="p_old"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_wall.svg" id="wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_drape.svg" id="drape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_drape.png" id="drape"]
 
 [node name="B06Lips" type="Node2D" unique_id=1307808687]
 

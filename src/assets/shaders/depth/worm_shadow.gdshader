@@ -3,10 +3,8 @@ render_mode unshaded;
 
 #include "res://assets/shaders/depth/beat_light.gdshaderinc"
 
-// the sheet it falls on, where the worm is the light of a beat does not come through
 uniform sampler2D sheet : filter_nearest, repeat_disable;
 uniform vec4 tones[64] : source_color;
-// lengths of the drawing in a second
 uniform float glide = 1.6;
 
 varying vec2 texel;

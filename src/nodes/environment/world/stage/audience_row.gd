@@ -1,14 +1,10 @@
 class_name AudienceRow
 extends DepthPlane
-## A row of seats before the stage, seen from behind. The dead in it look after him, and get up when they are pleased.
 
 const FRAMES := Vector2i(4, 3)
-## px its picture reaches over its place
 const OVER := 36.0
-## from its place to the elbows it claps with, in pixels of the picture
 const ELBOW := Vector2(44.0, 40.0)
 const CLAPS := 12.0
-## px to both sides of him nobody gets up higher than his feet
 const AISLE := 60.0
 
 @export var heads: Texture2D
@@ -30,7 +26,6 @@ const AISLE := 60.0
 var taken := 0
 
 var _dead: Array[Sprite2D] = []
-## two for each seat, null for those who do not clap
 var _arms: Array[Sprite2D] = []
 var _rise := PackedFloat32Array()
 var _speed := PackedFloat32Array()
@@ -54,7 +49,6 @@ func _ready() -> void:
 	_delay.resize(seats)
 
 
-## someone new takes the next free seat
 func seat_one(at_once := false) -> void:
 	var i := _seat_of(taken)
 	taken += 1
@@ -139,7 +133,6 @@ func _new_arm(dead: Sprite2D, is_right: bool) -> Sprite2D:
 	return one
 
 
-## the best seats in the middle go first
 func _seat_of(n: int) -> int:
 	var side := 1 if n % 2 == 1 else -1
 	return ((seats - 1) >> 1) + ((n + 1) >> 1) * side

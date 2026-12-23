@@ -1,6 +1,5 @@
 class_name Audience
 extends Node2D
-## The dead who watch. For each of his deaths one more comes in.
 
 signal rose
 signal laughed
@@ -40,7 +39,6 @@ func _physics_process(delta: float) -> void:
 		row.look_at_him(GameManager.get_player().global_position, delta)
 
 
-## he comes in
 func welcome() -> void:
 	if GameManager.session.record.total_deaths() == 0:
 		for i in for_flawless:
@@ -56,7 +54,6 @@ func _seat_one(at_once := false) -> void:
 			return
 
 
-## they spread over the rows
 func _fullest() -> int:
 	var next := 0
 	for i in _rows.size():

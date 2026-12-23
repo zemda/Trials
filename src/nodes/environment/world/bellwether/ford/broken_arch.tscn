@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/broken_arch.svg" id="arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/broken_arch.png" id="arch"]
 
 [node name="BrokenArch" type="Sprite2D"]
 z_index = -3

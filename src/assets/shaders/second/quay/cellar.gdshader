@@ -2,9 +2,8 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
 
-// a room behind an opening in the stone. the ring's alpha is 1 on its stones, 0.5 where the room shows, its colour there is the shade
+// alpha 1 on the stones of the ring, 0.5 where the room shows, its colour there is the shade
 const float RING = 9.0;
-// px from the floor over it to the ring
 const float ABOVE = 24.0;
 const vec2 MORE = vec2(30.0, 8.0);
 const float TONES = 6.0;
@@ -12,16 +11,13 @@ const float TONES = 6.0;
 uniform sampler2D wall : filter_nearest, repeat_disable;
 uniform float wall_scale = 0.93;
 uniform float clock = 0.0;
-// in px of the opening: the flame, or what its cord hangs from
 uniform vec2 lamp = vec2(112.0, 40.0);
 uniform vec2 reach = vec2(74.0, 60.0);
 uniform vec3 warm = vec3(0.102, 0.059, 0.008);
 uniform float flicker = 0.12;
-// a lamp on a cord hangs in the opening, others stand at the wall
 uniform float cord = 0.0;
 uniform float swing = 0.0;
 uniform float swing_time = 2.6;
-// px of the opening from which there is water
 uniform float water = 1000.0;
 
 varying flat vec2 shift;

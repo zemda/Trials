@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_inn.svg" id="01_inn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_inn.png" id="01_inn"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]

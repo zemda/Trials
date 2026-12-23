@@ -1,6 +1,5 @@
 class_name Cloth
 extends Dangle
-## A banner or a rag, its picture bends along the chain and darkens where it turns away.
 
 @export var texture: Texture2D
 @export var links := 6

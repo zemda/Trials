@@ -1,7 +1,5 @@
 class_name Top
 extends Topple
-## strikes whoever is under it, and is floor whenever it is level
-## a front with an open window is two of them about the same foot
 
 @export var kills := false
 

@@ -1,36 +1,24 @@
 class_name TiedString
 extends TickView
-## A puppet's string, up into the flies. While it climbs it the string is tight to its fists and ends loose under them.
-## Under a ledge it is tight up to the edge of it and slack from there on.
 
-## a pull on it ends there
 signal caught(at: Vector2)
 
 const POINTS := 56
-## px between the two lowest points, the next ones are always that much further apart
 const STEP := 4.0
 const SPREADS := 1.075
 const EDGE := 3.0
-## of its edge over the raised arms, a hard one would cut them off
 const SOFT := 0.25
-## px over which it bends from its strand to where it is tied
 const BENDS := 40.0
-## s the hands take to get it
 const TAKES := 0.1
-## how fast it is straight again after that (1/s)
 const STRAIGHTENS := 12.0
 const TELEPORT := 64.0
-## px of it that jump while a pull runs up on it, and a place where none is seen
 const PULL := 60.0
 const AWAY := 10000.0
-## s until it lies on an edge, and until it has slipped off
 const LIES := 0.08
 const SLIPS := 0.2
-## px the slack part hangs out over the edge and down from it, and over which it does
 const HANGS_OUT := 9.0
 const HANGS_DOWN := 11.0
 const SLACK_FOR := 90.0
-## px its loose end hangs lower than the feet, and the least there is of it
 const UNDER := 2.0
 const SHORTEST := 12.0
 
@@ -44,13 +32,9 @@ const SHORTEST := 12.0
 ## px over its lower end in which something may be in its way
 @export var looks_up := 320.0
 
-## the hand up there that has its other end, INF without one
 var led_from := Vector2.INF
-## world y over which nothing is in its way
 var sky := -INF
-## x of it in the hands, NAN while they do not have it
 var held_at := NAN
-## px its upper end stays behind
 var lean := 0.0
 
 var _next := StringPose.new()
@@ -69,7 +53,6 @@ var _end_edges := PackedColorArray()
 var _lit := AWAY
 var _lit_held := 0.0
 var _edge := StringEdge.new()
-## the edge it lies on from this tick on
 var _corner := Vector2.ZERO
 var _open := 0.0
 var _bent := 0.0
@@ -94,12 +77,10 @@ func _ready() -> void:
 	_light(AWAY, 0.0, length)
 
 
-## until its loose end is drawn up again
 func is_used() -> bool:
 	return (_current as StringPose).held > 0.0
 
 
-## 1 once the hands have it
 func hold() -> float:
 	return (_shown as StringPose).held
 
@@ -109,12 +90,10 @@ func pluck() -> void:
 	(_current as StringPose).pull = 0.0
 
 
-## where it runs over an edge, INF while it hangs straight
 func bends_at() -> Vector2:
 	return Vector2(lerpf(held_at, _corner.x, _bent), _corner.y) if _bent > 0.0 else Vector2.INF
 
 
-## the figure that climbs it, as it is in this tick
 func hold_by(pose: RigPose) -> void:
 	var left := pose.points[RigPose.HAND_L]
 	var right := pose.points[RigPose.HAND_R]
@@ -124,7 +103,6 @@ func hold_by(pose: RigPose) -> void:
 	_feet = pose.points[RigPose.ROOT].y
 
 
-## tie is where it is tied to the one that hangs from it
 func step(tie: Vector2, delta: float) -> void:
 	var last := _current as StringPose
 	if _fresh or tie.distance_squared_to(_tied) > TELEPORT * TELEPORT:
@@ -184,7 +162,6 @@ func _hold(last: StringPose, tie: Vector2, delta: float) -> void:
 		_next.end[i + 1] = _loose.points[i]
 
 
-## it is drawn up into his back
 func _let_go(last: StringPose, tie: Vector2, delta: float) -> void:
 	_fists.fill(Vector2.INF)
 	_next.held = maxf(last.held - delta / TAKES, 0.0)
@@ -267,7 +244,6 @@ func _run_up(shown: StringPose, pull: float) -> void:
 			_up[i].x += 4.0 * (1.0 - off * off) * sin(off * 9.0) * smoothstep(0.0, BENDS, up)
 
 
-## brighter where the pull is
 func _light(pull: float, held: float, long: float) -> void:
 	_lit = pull
 	_lit_held = held

@@ -1,10 +1,7 @@
 class_name RoomCaught
 extends AnimationPlayer
-## Like Caught, but at the time of a room: for what hangs on one of its pieces, gives way under it or is moved by them.
-## Tracks have to be continuous.
 
 const POSE := &"caught"
-## a longer step than this is a new try
 const JUMP := 12
 
 ## the one it stands in when empty
@@ -35,7 +32,6 @@ func _ready() -> void:
 	_show(room.ticks)
 
 
-# on the tick like the pieces, so physics interpolation smooths both alike
 func _show(ticks: int) -> void:
 	var seconds := maxf(RoomClock.seconds(ticks) + before, 0.0)
 	if _loops and seconds >= _length:

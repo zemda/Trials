@@ -1,6 +1,5 @@
 class_name ShearsShadow
 extends Node2D
-## Somebody stands behind the cloth. As long as the shears of the room eat a thread his do the same.
 
 @export var fingers: Node2D
 @export var thumb: Node2D
@@ -26,7 +25,6 @@ func _process(delta: float) -> void:
 	_clock += delta
 	var moved := _shears.global_position.distance_to(_seen)
 	_seen = _shears.global_position
-	# further than that is the way back to the edge
 	_way = _way + moved if moved < bite else 0.0
 	var open := deg_to_rad(lerpf(shuts, opens, absf(cos(_way / bite * PI))) + 0.6 * sin(_clock * 0.8))
 	fingers.rotation = -open

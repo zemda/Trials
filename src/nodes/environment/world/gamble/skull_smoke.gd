@@ -1,6 +1,5 @@
 class_name SkullSmoke
 extends CPUParticles2D
-## smoulders on his skull until he takes a flag or dies
 
 const SKULL := Vector2(0.0, -26.0)
 

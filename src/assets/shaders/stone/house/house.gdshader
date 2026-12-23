@@ -1,16 +1,13 @@
 shader_type canvas_item;
 render_mode unshaded;
-// Her whole house as one room for the eye: all its halls behind the play plane, mirrored in their polished floors.
 
 #include "res://assets/shaders/stone/house/house_parts.gdshaderinc"
 #include "res://assets/shaders/stone/house/house_outside.gdshaderinc"
 
 varying vec2 world;
 
-// px beside the middle of the view that the eye reaches in a hall
 const float ASIDE = 1200.0;
 
-// what the eye meets from start on
 Seen look_into(vec2 from, vec2 along, float start, float free) {
 	Seen seen = Seen(NOTHING, vec3(0.0), vec3(0.0, 0.0, -1.0), BACK, 0, 1.0, vec3(-1.0), vec2(0.0));
 	int i = hall_of(from.x + along.x * start);
@@ -93,7 +90,6 @@ float her_light(vec3 at) {
 	return gold * smoothstep(her.z - 20.0, her.z + 20.0, at.x) * smoothstep(her.w + 20.0, her.w - 20.0, at.x);
 }
 
-// polished: hardly a colour of its own, bright where it throws a light into the eye
 vec3 polish(Seen seen, vec2 from, vec3 stone, float shine, float lit) {
 	vec3 to_eye = normalize(vec3(from, -eye) - seen.at);
 	float gloss = seen.what == FIGURE ? 0.12 : 1.0;
@@ -147,7 +143,6 @@ vec3 color_of(Seen seen, vec2 from, vec2 along, float lit) {
 	return color;
 }
 
-// the floor: what it is, and what stands on its head in it
 vec3 floor_of(vec2 from, vec2 along, float level, float down, bool wet, float lit, float free) {
 	Seen ground;
 	ground.at = place(from, along, down);
@@ -170,11 +165,9 @@ vec3 floor_of(vec2 from, vec2 along, float level, float down, bool wet, float li
 	if (wet) {
 		return stone + image * (0.10 + 0.82 * mirror);
 	}
-	// where its slabs meet
 	vec2 joint = abs(fract(ground.at.xz / coffers.x) - 0.5) * coffers.x;
 	vec2 wide = max(vec2(down, down * down * eye / max(from.y - level, 1.0)), vec2(1.0));
 	mirror *= 1.0 - 0.45 * max(clamp(1.0 - joint.x / wide.x, 0.0, 1.0), clamp(1.0 - joint.y / wide.y, 0.0, 1.0) * 0.6);
-	// her light lies in the aisles between the rows
 	float aisle = abs(fract((ground.at.z - rows.x) / rows.y + 0.5) - 0.5) * rows.y;
 	vec3 color = night + polish(ground, vec2(from.x, 2.0 * level - from.y), stone * 0.55, 60.0, lit);
 	color += hers * her_light(ground.at) * (0.02 + 0.10 * smoothstep(14.0, 46.0, aisle)) * (0.4 + 3.0 * stone.g);
@@ -187,11 +180,9 @@ vec3 house(vec2 pixel) {
 	float free = 1.0 - lit;
 	int here = hall_of(pixel.x);
 	bool out_there = here == hall_count - 1;
-	// behind the rock
 	if (pixel.y < halls[here].y || out_there && pixel.x < stair.y && pixel.y > halls[here - 1].z + stair.w * (floor((pixel.x - stair.x) / stair.z) + 1.0) + 1.0) {
 		return night;
 	}
-	// the ground he stands on is the same floor, it comes on towards the eye
 	float level = out_there ? quay() : halls[here].z;
 	if (pixel.y > level && along.y > 1.0) {
 		return floor_of(view_center, along, level, (level - view_center.y) / along.y, here == flooded, lit, free);
@@ -209,7 +200,6 @@ vec3 house(vec2 pixel) {
 	return color_of(seen, view_center, along, lit);
 }
 
-// the morning hangs in the air of the hall
 vec3 beams(vec2 pixel) {
 	vec2 along = pixel - view_center;
 	float sum = 0.0;
@@ -237,7 +227,6 @@ void fragment() {
 	if (dawn > 0.0 && abs(view_center.x - stair.x + 480.0) < 900.0) {
 		color += beams(pixel);
 	}
-	// under the first door there is a line of her light
 	vec2 off = vec2(halls[1].x - pixel.x, abs(pixel.y - halls[0].z));
 	if (gold > 0.0 && off.x > 0.0 && off.x < 140.0) {
 		color += hers * gold * (0.9 * exp(-off.x / 20.0 - off.y / 1.6) + 0.18 * exp(-off.x / 44.0 - off.y / 10.0));

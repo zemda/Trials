@@ -1,6 +1,5 @@
 class_name RisingPalm
 extends UnseenStone
-## A palm that lies in the floor. Unseen it lifts him, seen at its fingers it stands. Empty it comes back.
 
 @export var palm: GiantPalm
 ## of its fingers, from its place

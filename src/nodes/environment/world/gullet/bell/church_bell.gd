@@ -43,7 +43,6 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_home = global_position
 	var box := RectangleShape2D.new()
-	# or it catches on the sides of a hole as wide as itself
 	box.size = size * TILE - Vector2(4.0, 0.0)
 	($Shape as CollisionShape2D).shape = box
 	struck.connect(Heartbeat.of(self).hurt.emit)
@@ -66,7 +65,6 @@ func reset() -> void:
 	_slide(false)
 	global_position = rest if rest.is_finite() else _home
 	reset_physics_interpolation()
-	# a flag taken mid fall keeps that it has rung but no place to lie
 	set_physics_process(rung and not rest.is_finite())
 
 
@@ -123,7 +121,6 @@ func _strike(at: Vector2) -> void:
 
 func _on_crossed(map: Transform2D) -> void:
 	velocity = map.basis_xform(velocity)
-	# once it has come to lie it stays
 	if rest.is_finite():
 		pass
 	elif _turned:

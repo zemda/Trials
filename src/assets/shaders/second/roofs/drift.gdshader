@@ -1,11 +1,9 @@
 shader_type canvas_item;
-// what the flood carries: every one stays at its place in the water and goes where that goes
 
 #include "res://assets/shaders/second/roofs/flood_surface.gdshaderinc"
 
 uniform float clock = 0.0;
 uniform float runs = 70.0;
-// from where to where, px
 uniform vec2 reach = vec2(-440.0, 5480.0);
 uniform float kinds = 8.0;
 

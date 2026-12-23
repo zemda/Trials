@@ -13,9 +13,9 @@
 [ext_resource type="PackedScene" path="res://levels/level22/throat/planes/tongues_planes.tscn" id="tongues"]
 [ext_resource type="PackedScene" path="res://levels/level22/throat/planes/dark_planes.tscn" id="dark"]
 [ext_resource type="PackedScene" path="res://levels/level22/throat/planes/last_planes.tscn" id="last"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/a.svg" id="sinew_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/b.svg" id="sinew_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/c.svg" id="sinew_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/a.png" id="sinew_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/b.png" id="sinew_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/folds/c.png" id="sinew_c"]
 
 [node name="Depth" instance=ExtResource("base")]
 light = ExtResource("light")

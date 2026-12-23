@@ -6,7 +6,6 @@ signal struck
 const EDGE_TIME := 0.22
 const BLINK := 0.12
 const REACH := 8.0
-# px of depth between the picture and his row in which the edge comes
 const ARRIVES := 60.0
 
 @export var width := 64.0
@@ -17,7 +16,6 @@ var carries := false:
 		_shape.set_deferred("disabled", not value)
 var is_going := false
 var is_broken := false
-# she has knelt, it only holds who is still on it
 var is_down := false
 
 var _shown := 0.0

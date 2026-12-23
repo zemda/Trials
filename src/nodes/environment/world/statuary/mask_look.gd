@@ -1,34 +1,22 @@
 class_name MaskLook
 extends Node2D
-## What a mask sees, a band of light along its own x that ends at the first wall. Stone in it is held as if he looked at it.
-## Its place is the lower edge of the band, scale.x -1 looks to the left.
 
 signal turned_back
 
 const STRIP := 8.0
-## beyond the walls, hidden behind their tiles
 const INTO_WALL := 6.0
-## px around the band in which it looks after what moves in it
 const AWAKE := Vector2(640.0, 320.0)
-## s between two looks for walls, shades are looked for all the time
 const WALLS_EVERY := 0.05
 const EDGE := 1.0
 const FLOOR := 2.0
-## px between two looks for the ground under it
 const GROUND := 8.0
-## px of the eyes over the lower edge
 const HEAD := 56.0
-## px between two corners of a slanting edge, and px over which it is soft
 const STEP := 4.0
 const SOFT := 8.0
-## how high the shade of a figure still is at the end of the safe place, and px after which it has come down
 const LOW := 30.0
 const DOWN := 52.0
-## px it begins further in front, at the head
 const BACK := 16.0
-## the lower side of the light opens faster
 const FALLS := 2.0
-## px a soft light goes on round what it meets, and px up from the ground that shine with it
 const ROUND := 10.0
 const POOL := 10.0
 const SHINES := 3.0
@@ -55,9 +43,7 @@ var _gaze: PlayerGaze
 var _since := 0.0
 var _ends := PackedFloat32Array()
 var _shades: Array[Rect2] = []
-## the near sides of the pillars among them, no head reaches in front of those
 var _walled := PackedFloat32Array()
-## from and to of what is not lit from top to bottom
 var _slants: Array[Vector2] = []
 var _corners := PackedVector2Array()
 var _tones := PackedColorArray()
@@ -76,7 +62,6 @@ func _ready() -> void:
 	_gaze = PlayerGaze.of(self)
 	_gaze.others.append(self)
 	_ends.resize(ceili(thick / STRIP))
-	# more blue than this is drawn as a line
 	set_instance_shader_parameter(&"is_line", 2.0 if fades > 0.0 else (light.b + edge.b) / 2.0)
 	if fades > 0.0:
 		set_instance_shader_parameter(&"fades", Vector2(thick, fades))
@@ -113,17 +98,14 @@ func lights(point: Vector2) -> bool:
 	return true
 
 
-## whoever looks to this side looks towards it
 func is_met_by(side: int) -> bool:
 	return global_transform.x.x * side < 0.0
 
 
-## where the look comes from
 func eyes() -> Vector2:
 	return to_global(Vector2(0.0, -_eyes_over()))
 
 
-## the shield throws it back
 func turn_back() -> void:
 	turned_back.emit()
 
@@ -204,7 +186,6 @@ func _find_shades() -> bool:
 	return changed
 
 
-# what throws a shade of its own is no wall
 func _let_through(thrower: LookShade) -> void:
 	var body := thrower.get_parent() as CollisionObject2D
 	if body != null and not _ray.exclude.has(body.get_rid()):
@@ -254,7 +235,6 @@ func _draw_part(part: Vector2, top: float, bottom: float) -> void:
 		_draw_floor(Vector2(from, part.y))
 
 
-# the line stops where a shade keeps the top of the band dark
 func _draw_top(part: Vector2) -> void:
 	var lines := PackedVector2Array([part])
 	var y := EDGE * 0.5 - thick
@@ -280,7 +260,6 @@ func _draw_light(part: Vector2, top: float, bottom: float) -> void:
 		draw_rect(Rect2(x, top, part.y - x, bottom - top), light)
 
 
-## heights are px over the lower edge
 func _draw_slant(from: float, to: float, strip: Vector2) -> void:
 	_corners.clear()
 	_tones.clear()
@@ -298,7 +277,6 @@ func _draw_slant(from: float, to: float, strip: Vector2) -> void:
 		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), PackedInt32Array(range(_corners.size())), _corners, _tones)
 
 
-## the piece between two x, x of the heights and tones is its left or lower side
 func _add_piece(across: Vector2, low: Vector2, high: Vector2, share: Vector2, strip: Vector2) -> void:
 	var from := low.clampf(strip.x, strip.y)
 	var to := high.clampf(strip.x, strip.y)
@@ -325,7 +303,6 @@ func _find_slants() -> void:
 			_slants.remove_at(i)
 
 
-## a pillar has no end, what hangs in the air has no foot, and a soft light fades in behind it
 func _is_slanting(shade: Rect2) -> bool:
 	return fades == 0.0 and shade.size.x < far and shade.end.y > -STRIP
 
@@ -371,7 +348,6 @@ func _draw_soft(part: Vector2, top: float, bottom: float, above: Color, below: C
 			[above * from, above * to, below * to, below * from])
 
 
-## the light over a shade reaches down into it
 func _draw_over(shade: Rect2) -> void:
 	var strip := int(-shade.position.y / STRIP)
 	if strip >= _ends.size():
@@ -414,7 +390,6 @@ func _draw_floor(part: Vector2) -> void:
 	draw_rect(Rect2(x, -FLOOR, part.y - x, FLOOR), edge)
 
 
-## from and to of what is lit in this strip
 func _lit_parts(strip: int) -> PackedVector2Array:
 	var y := -(strip + 0.5) * STRIP
 	var parts := PackedVector2Array([Vector2(0.0, _ends[strip] + INTO_WALL)])

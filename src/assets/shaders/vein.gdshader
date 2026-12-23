@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// a vessel along a Line2D on the pixels of the world, lit from the upper left. Texture: r tone, g thickness, one texel a px
 
 uniform float wide = 14.0;
 uniform float thick = 3.4;
@@ -9,9 +8,7 @@ uniform vec4 shine : source_color = vec4(0.78, 0.55, 0.55, 1.0);
 uniform vec4 lamp : source_color = vec4(1.0, 0.74, 0.36, 1.0);
 uniform vec4 ember : source_color = vec4(1.0, 0.36, 0.2, 1.0);
 uniform float shadow = 0.5;
-// px along the line at which the light is, and how long a line that ends where it begins is
 uniform float light = -1000.0;
-// px along the line at which its answer is
 uniform float answer = -1000.0;
 uniform float loop = 0.0;
 uniform float glow = 0.0;

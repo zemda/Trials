@@ -1,5 +1,4 @@
 extends Node
-## the act begins with him where the last picture left him, then the view goes to its own place
 
 const NEAR := 64.0
 

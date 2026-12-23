@@ -1,6 +1,5 @@
 class_name FallingPiece
 extends AnimatableBody2D
-## One piece of a falling floor. Where it is follows from the time since the step on it.
 
 signal cracked
 signal landed
@@ -10,13 +9,11 @@ const THICK := 8.0
 const FEET := 3.0
 const TOUCHES := 5.0
 const GRAVITY := 980.0
-## seconds it takes to go under, and to be out of sight where nothing catches it
 const SINKS := 0.35
 const SINKS_BY := 26.0
 const OUT_OF_SIGHT := 1.1
 const WHOLE := -1.0
 const LOOKS := 3
-## seconds after it has landed at which each look of the splinters is over
 const FLIES: Array[float] = [0.04, 0.08, 0.14, 0.22, 0.33, 0.46, 0.62, 0.8]
 
 var row: FallingFloor

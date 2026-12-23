@@ -1,6 +1,5 @@
 class_name SlackWarp
 extends Node2D
-## A sheet of threads. It stands tight until the loom is spent, then every thread bows as far as it likes.
 
 const GRID := Vector2i(24, 10)
 

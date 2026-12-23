@@ -2,7 +2,6 @@ extends FSMState
 
 const KNOCKS := 3
 const EVERY := 0.18
-## s over which his tries are hung up
 const HANGS_IN := 0.5
 
 var _time := 0.0

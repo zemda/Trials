@@ -1,6 +1,5 @@
 class_name LeapSound
 extends ClockSound
-## begins anew with every leap, once the lamp shows what is there
 
 @export var lamp: LastLamp
 

@@ -1,22 +1,14 @@
 class_name WarpField
 extends PhaseBlock
-## one field of warp: floor on every other clack, else it hangs a plane back
 
-## seconds the coming half grows white before the clack
 const GROW := 0.8
-## seconds the going half loses its white before it drops
 const FADE := 0.3
-## how far back the hanging half looks
 const BACK := Vector2(0.0, 4.0)
-## flat for a recording, which shows a field only while it is floor
 const PLAIN := preload("res://nodes/environment/world/loom/warp_skin.tres")
-## a taut field, below it one without light, beside them the cord it hangs on
 const PICTURE := preload("res://assets/sprites/loom/warp_field.svg")
 const PICTURE_WIDTH := 96.0
 const CORD := Rect2(104.0, 0.0, 2.0, 64.0)
-## px of the iron comb at each end
 const COMB := 4.0
-## how it swings after the drop: turns and loss in a second
 const SWING := 13.0
 const CALM := 6.0
 
@@ -60,7 +52,6 @@ func _process(_delta: float) -> void:
 		_slack.scale.y = _slackness() * (1.0 - rows / (cells.y * TILE))
 
 
-## it drops, swings and hangs
 func _slackness() -> float:
 	if clock == null or not clock.active:
 		return 1.0
@@ -68,7 +59,6 @@ func _slackness() -> float:
 	return 1.0 - exp(-since * CALM) * cos(since * SWING)
 
 
-## rows of white from the floor of the field up
 func _white_rows() -> int:
 	var height := cells.y * int(TILE)
 	if clock == null:

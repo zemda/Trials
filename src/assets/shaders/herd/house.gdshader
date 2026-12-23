@@ -7,40 +7,27 @@ render_mode skip_vertex_transform;
 #include "res://assets/shaders/herd/street.gdshaderinc"
 #include "res://assets/shaders/herd/in_front.gdshaderinc"
 
-// px behind the play plane
 instance uniform float depth = 0.0;
-// 1 asleep, its windows are dead
 instance uniform float dark = 0.0;
 instance uniform float waterline = 0.0;
-// 1 comes out of the water, what is still under it does not show
 instance uniform float rises = 0.0;
-// the middle of him, z 1 while what passes before him lets him be seen
 instance uniform vec3 passes = vec3(0.0);
-// 0 on dry land
 uniform float mirrors = 1.0;
-// px of fog between a thing and its image, which is torn by it too
 uniform float breaks = 0.0;
 
-// the white edge and the rings on the water
 uniform vec3 edge_color : source_color = vec3(0.78, 0.86, 0.84);
 
-// r what shines and above 1 flares, g upside down in the water and 2 seen through it, b plain in the colour of the edge
 varying flat vec4 part;
 const vec3 BEFORE = vec3(0.012, 0.02, 0.024);
 const float BEFORE_ALPHA = 0.4;
-// a house of the row before his is no plane near the eye
 const float NEARER = -100.0;
 const float SHADED = 0.6;
 const float OUTLINE = 1.6;
-// windows of one that stands, and the flare of one that walks to a bell
 const float RESTING = 0.5;
 const float CALLED = 0.5;
-// wet wood without a light on it
 const vec3 ASLEEP = vec3(0.56, 0.5, 0.39);
-// px behind which the low clouds pass before a thing
 const float FAR = 6000.0;
 const float STREET_ENDS = 330.0;
-// px beside him, a body is twice as high as wide
 const vec2 PASS = vec2(14.0, 23.0);
 
 void vertex() {
@@ -57,7 +44,6 @@ void fragment() {
 	vec2 uv = UV;
 	float through = step(1.5, part.g);
 	if (part.g > 0.5) {
-		// every line of the water throws it another way
 		float line = floor(under / size * 0.5);
 		float sway = texture(fog_noise, vec2(line * 0.31 + TIME * 0.05, line * 0.117 - TIME * 0.11)).r * 2.0 - 1.0;
 		uv += dFdx(UV) / dFdx(world.x) * sway * min(under * 0.14, 7.0) * mix(1.0, 0.4, through);
@@ -79,7 +65,6 @@ void fragment() {
 	veil = floor(veil * 30.0 + grain(world)) / 30.0;
 	vec3 fog = fog_at(up, noise * 14.0);
 	if (part.g > 0.5) {
-		// what is mirrored fades into the water it lies on, not into the air
 		fog = water_at(vec2(world.x - view_center.x, up), (view_center.y - waterline) / size, TIME, 0.5);
 		veil = mix(veil, 1.0, mix(0.35, 0.12, through));
 	}
@@ -92,11 +77,9 @@ void fragment() {
 		color = mix(color, fog + color * 0.55, veil * 0.62);
 	} else {
 		if (shine > 0.0 && part.g < 0.5) {
-			// it stands in the light that falls out of the windows
 			color += color * window_color * window_light(world) * shine * LIT * smoothstep(lit_from, lit_from + 90.0, depth) * smoothstep(0.0, 70.0 * size, waterline - world.y);
 		}
 		if (street_between.y > 0.0 && part.g < 0.5 && depth < STREET_ENDS) {
-			// most on what looks down
 			vec4 next = texture(TEXTURE, uv + below * 2.0);
 			float lip = clamp(dot(paint.rgb - next.rgb * next.a, vec3(0.34)) * 5.0, 0.0, 1.0);
 			float over = (waterline - world.y) / size;
@@ -109,7 +92,6 @@ void fragment() {
 		color = mix(color, fog_at(SCUD, 0.0), scud_at(vec2(world.x - view_center.x, up), TIME));
 	}
 	if (lake > 0.0 && depth > 0.0) {
-		// the eye and this place over the water of its row
 		float eye = (waterline - view_center.y) / size;
 		float over = (waterline - world.y) / size;
 		float top = lake + noise * 14.0;
@@ -119,7 +101,6 @@ void fragment() {
 			alpha *= 1.0 - lost;
 		} else {
 			vec3 sheet = lake_at(vec2(world.x - view_center.x, up), eye - lake, TIME);
-			// what has gone under is not seen any more
 			alpha *= smoothstep(14.0, 0.0, -over);
 			color = mix(color, part.r > 0.5 ? sheet + color * 0.5 * (1.0 - 0.8 * lost) : sheet, floor(lost * 30.0 + grain(world)) / 30.0);
 		}
@@ -131,10 +112,8 @@ void fragment() {
 		alpha *= breaks > 0.0 ? smoothstep(0.2, 1.0, under / breaks) * mix(0.25, 1.0, smoothstep(0.42, 0.56, waves)) : 1.0;
 		alpha = mix(alpha, paint.a * smoothstep(320.0, 0.0, under), through);
 	}
-	// thick fog, and the rest of one that is torn open, lies on the water and hides where a thing meets its image
 	float lies = min(gone * 3.0, 1.0) * max(smoothstep(290.0, 225.0, thick), opened) * (1.0 - through);
 	alpha *= mix(1.0, smoothstep(0.0, 40.0 * size, abs(waterline - world.y)), lies);
-	// it stands between him and the eye
 	float before = clamp(-depth / 150.0, 0.0, 1.0);
 	if (before > 0.0 && depth + him.z > NEARER) {
 		if (part.r > 0.5) {

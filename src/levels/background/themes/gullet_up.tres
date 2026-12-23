@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/gullet_up_foreground.tscn" id="foreground_res"]
 [ext_resource type="Resource" path="res://levels/sound/kits/gullet.tres" id="sound_res"]
 [ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/still/up.svg" id="still"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/still/up.png" id="still"]
 
 [sub_resource type="Resource" id="flat_0"]
 script = ExtResource("layer_script")

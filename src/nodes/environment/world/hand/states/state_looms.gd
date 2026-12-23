@@ -1,6 +1,5 @@
 extends FSMState
 
-## s before the blow in which one sees it come
 const SEEN := 0.42
 const FROM := 250.0
 const PULLS_BACK := 26.0

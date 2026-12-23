@@ -1,6 +1,5 @@
 class_name SkinLight
 extends Node2D
-## Whatever has her skin in this hall is lit by his look and by hers.
 
 const EYES := &"eyes"
 const SIDE := &"side"
@@ -9,7 +8,6 @@ const LIDS := &"lids"
 const CLOCK := &"clock"
 const TURNS := 9.0
 const FLARES := 12.0
-## px her eye is in front of the wall
 const NEAR := 100.0
 
 @export var mask: Mask

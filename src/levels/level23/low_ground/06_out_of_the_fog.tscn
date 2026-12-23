@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="4_u5ptm"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="5_h834t"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="6_fqwhc"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_6_stage_deck.svg" id="1_6_stage_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_6_stage_deck.png" id="1_6_stage_deck"]
 
 [node name="B06OutOfTheFog" type="Node2D" unique_id=814201855]
 

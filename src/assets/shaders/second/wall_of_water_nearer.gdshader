@@ -1,23 +1,18 @@
 shader_type canvas_item;
 render_mode blend_disabled;
 
-// The wall of water of the town going on to the right, where it comes nearer: its lip hangs lower, everything on it grows,
-// its crest leaves the picture. At `goes_on` it is the same as wall_of_water.gdshader.
 uniform float clock = 0.0;
 uniform vec4 tones[10] : source_color;
 uniform vec2 corner = vec2(1060.0, -316.0);
 uniform float goes_on = 1060.0;
 uniform vec2 root = vec2(560.0, 620.0);
 uniform float climb = 0.05;
-// from where to where it comes nearer, how much bigger it gets, how far its lip comes down and its crest goes up
 uniform vec2 nearer = vec2(1950.0, 2750.0);
 uniform float bigger = 1.8;
 uniform float lower = 84.0;
 uniform float higher = 170.0;
-// where the storm shines through it, middle and one over its reach
 uniform vec4 shines[5];
 uniform float strong[5];
-// its foot breaks over the roofs: from where to where that begins, how high it throws
 uniform vec2 breaks = vec2(1430.0, 1760.0);
 uniform float throws = 118.0;
 uniform sampler2D town : hint_default_transparent, filter_nearest, repeat_disable;
@@ -40,7 +35,6 @@ float near_at(float x) {
 	return smoothstep(nearer.x, nearer.y, x);
 }
 
-// px along the wave, fewer of them where it is bigger
 float along_at(float x) {
 	float far = nearer.y - nearer.x;
 	float t = clamp((x - nearer.x) / far, 0.0, 1.0);
@@ -83,7 +77,6 @@ float falling(vec2 at, float under, float left, float size) {
 }
 
 float climbing(vec2 at, float below, float size) {
-	// the streaks lean the way they do where it goes on, then stand up and lean again
 	float lean = root.x < goes_on ? goes_on - root.x : 0.0;
 	float side = lean * (0.35 + 0.65 * cos((at.x - goes_on) * 0.002856));
 	vec2 from = vec2(side, at.y - root.y);
@@ -98,7 +91,6 @@ float climbing(vec2 at, float below, float size) {
 	}
 	light *= 0.42 + 1.16 * pull;
 	vec2 bent = at + vec2(9.0 * (pull - 0.5), 0.0);
-	// below their feet they are lost in the dark water
 	vec2 in_town = (bent - town_at.xy) / town_at.zw;
 	vec2 in_fleet = (bent - fleet_at.xy) / fleet_at.zw;
 	light *= 1.0 - 0.82 * texture(town, in_town).a * smoothstep(1.35, 0.85, in_town.y);
@@ -111,7 +103,6 @@ float climbing(vec2 at, float below, float size) {
 	return light * smoothstep(-8.0, 78.0 * size, below) + 0.015;
 }
 
-// how high the town stands before it, where he climbs it climbs too
 float roofs_at(float x) {
 	return 104.0 - 72.0 * smoothstep(1500.0, 2450.0, x) + 76.0 * smoothstep(2500.0, 2660.0, x);
 }

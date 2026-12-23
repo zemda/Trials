@@ -1,6 +1,5 @@
 class_name RoadRing
 extends MuscleRing
-## a ring that is the road: open, its halves hang down, so nobody takes them for ground
 
 @onready var _halves: Array[HangingLid] = [$Left, $Right]
 

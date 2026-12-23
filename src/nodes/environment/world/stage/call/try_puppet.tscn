@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/try_puppet.gd" id="puppet"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/call/try_wood.tres" id="wood"]
+
+[node name="TryPuppet" type="Node2D"]
+material = ExtResource("wood")
+script = ExtResource("puppet")

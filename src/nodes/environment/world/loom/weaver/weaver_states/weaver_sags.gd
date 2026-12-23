@@ -1,5 +1,4 @@
 extends WeaverState
-## it has caught her, she drops and looks at what holds her
 
 @export var takes := 0.9
 

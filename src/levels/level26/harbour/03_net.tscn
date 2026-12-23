@@ -11,8 +11,8 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/footing/rung.tscn" id="rung"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_man.svg" id="man"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.svg" id="skirt"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_trestle.svg" id="trestle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.png" id="skirt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_trestle.png" id="trestle"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/strings_at_edge.gd" id="at_edge"]
 
 [node name="B03Net" type="Node2D" unique_id=967381404]

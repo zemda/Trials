@@ -1,11 +1,9 @@
 class_name WeaverFight
 extends Node2D
-## He ties her up with his own flights. It stands on the floor under her, and every knot is a flag.
 
 signal stage_began(stage: WeaverStage)
 
 const TILE := 16.0
-## pixels from where he came back that count as a step
 const STEP := 4.0
 
 ## how she hangs without a knot, with one and so on, the last with all of them
@@ -29,7 +27,6 @@ var _fresh := true
 var _last: ThreadLine
 var _hung_at := 0.0
 var _player: Player
-## where he stood when she began to wait
 var _stood := Vector2.INF
 var _waited := 0.0
 
@@ -39,7 +36,6 @@ var _waited := 0.0
 @onready var door: WeaverDoor = $Door
 @onready var lift: LoomLift = $Lift
 @onready var lamps: WeaverLamps = $Lamps
-## it closes the way up until the cloth comes
 @onready var _roof: StaticBody2D = $Roof
 
 
@@ -63,14 +59,12 @@ func knots() -> int:
 	return _knots.size() >> 1
 
 
-## he comes back on the side away from where he is
 func _move_flag() -> void:
 	var stage := stages[knots()]
 	var side := 1.0 if _player.global_position.x < global_position.x else -1.0
 	flag.position = Vector2(side * stage.back_from, -stage.back_at - 0.5) * TILE
 
 
-## the shuttle belongs to somebody else and asks here
 func shuttle_flies_on(clack: int) -> bool:
 	return beat.runs and weaver.falls_on(clack, weaver.stage.shuttle_on)
 
@@ -97,12 +91,10 @@ func _physics_process(delta: float) -> void:
 		weaver.fall()
 
 
-## a thread between them ties her, as she will hang
 func would_tie(from: Vector2, to: Vector2) -> bool:
 	return weaver.catches(from, to, weaver.box(weaver.stage.height * TILE)) >= catches * TILE
 
 
-## he is about to be at the door, with a thread in her
 func _comes_across_her() -> bool:
 	if door.global_position.distance_to(_player.global_position) > shuts_at * TILE:
 		return false
@@ -119,7 +111,6 @@ func _is_near() -> bool:
 	return him.x < wakes_at.x and him.y < wakes_at.y
 
 
-## nothing ever hurts him at a flag while he stands
 func _may_begin(delta: float) -> bool:
 	if knots() == 0 or is_over():
 		return true
@@ -156,7 +147,6 @@ func _begin() -> void:
 		weaver.come(stage)
 	elif is_over():
 		_last = spool.lay(_knots[-2], _knots[-1])
-		# his old ones still roll up
 		if _last == null:
 			return
 		_last.stays = true
@@ -218,7 +208,6 @@ func _open_roof(on: bool) -> void:
 	_roof.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
 
 
-## what she moves through does not hold
 func _tear() -> void:
 	var lines := spool.lines()
 	for i in range(lines.size() - 1, -1, -1):

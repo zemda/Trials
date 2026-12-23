@@ -4,15 +4,11 @@ render_mode unshaded, blend_disabled;
 #include "res://assets/shaders/depth/beat_light.gdshaderinc"
 
 uniform sampler2D thin : filter_nearest, repeat_disable, hint_default_black;
-// the colours that the red of both drawings names, the first is a hole
 uniform vec4 tones[64] : source_color;
 uniform vec4 thin_tones[64];
 uniform bool named = false;
-// rows the lake reaches on the floor and under the ceiling
 uniform vec2 lake = vec2(1e6, -1e6);
-// 1 while it lies on the floor, -1 under the ceiling
 uniform float down = 1.0;
-// px between the lake and where it lies
 uniform float ebb = 0.0;
 uniform float swell = 1.0;
 uniform vec3 acid : source_color = vec3(0.062, 0.037, 0.03);

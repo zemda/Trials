@@ -16,7 +16,6 @@ func update(delta: float) -> void:
 	_time += delta
 	var share := minf(_time / host.lifts_in, 1.0)
 	var figure: BoneHandFigure = host.figure
-	# it has to pull before it comes loose
 	var up := 10.0 * sin(minf(share * 6.0, 1.0) * PI * 0.5) + UP * pow(maxf(share - 0.12, 0.0) / 0.88, 2.3)
 	figure.wrist = _from + Vector2(0.0, -up)
 	figure.ground = INF if share > 0.12 else host.place.y

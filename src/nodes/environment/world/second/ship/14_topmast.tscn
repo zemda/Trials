@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/ship/diving_mast.gd" id="diving_mast"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_topmast.svg" id="14_topmast"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_lookout.svg" id="14_lookout"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_topmast.png" id="14_topmast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/14_lookout.png" id="14_lookout"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/14_mast.ogg" id="14_mast"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]

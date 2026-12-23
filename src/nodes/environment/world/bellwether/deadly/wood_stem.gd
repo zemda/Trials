@@ -1,9 +1,7 @@
 @tool
 class_name WoodStem
 extends SweepLook
-## A stem of the wood. It stands in the water and shows in it, or hangs from above.
 
-# upside down in the water, the colour of a row before him does not dim it away
 const IN_WATER := Color(0.0, 10.0, 0.0)
 
 @export var art: Texture2D
@@ -15,7 +13,6 @@ const IN_WATER := Color(0.0, 10.0, 0.0)
 
 var _kind := 0
 var _side := 1.0
-# px from the lower edge of the box down to the water
 var _foot := 0.0
 
 
@@ -41,7 +38,6 @@ func _sway() -> void:
 		queue_redraw()
 
 
-# where the water of its row is in the picture
 func _show_water() -> void:
 	var water := WalkingHouse.water()
 	if in_row != null:

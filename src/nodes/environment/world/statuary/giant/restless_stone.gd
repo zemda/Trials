@@ -1,11 +1,8 @@
 class_name RestlessStone
 extends SeenStone
-## One figure in several poses, far on a sheet or in the room. Behind his back it takes the next one, whoever looks again finds it stone.
 
 const THERE := &"there"
-## s behind his back until it stirs
 const WAITS := 0.35
-## s from one pose to the next
 const STIRS := 0.45
 
 var _pose := 0

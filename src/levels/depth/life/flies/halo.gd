@@ -1,6 +1,5 @@
 class_name Halo
 extends Sprite2D
-## The glow of something that hangs on another plane: it lies on this one and moves with that one.
 
 ## `near_scale` of the plane the light hangs on
 @export var hangs_at := 0.5

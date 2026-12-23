@@ -1,11 +1,9 @@
 class_name SnakeCurve
 extends RefCounted
-## The line down the middle of a snake, from her crown along the ceiling to its head. It is worked out anew from a few numbers.
 
 const HAIR := 8
 const HANG := 22
 const COUNT := HAIR + HANG
-## of the held neck: down, round, the flat step, up to the head
 const PARTS: Array[int] = [6, 5, 2, 8]
 const LENGTH := 900.0
 const WAVES := 2.2
@@ -20,7 +18,6 @@ func _init() -> void:
 	_held.resize(HANG)
 
 
-## the neck as it stands while she looks, with a flat step on it. From its hole.
 func hold(step: Vector2, width: float, thick: float) -> void:
 	var middle := step + Vector2(0.0, thick * 0.5)
 	var right := middle + Vector2(width * 0.5, 0.0)
@@ -39,7 +36,6 @@ static func held_head(step: Vector2, width: float) -> Vector2:
 	return step + Vector2(-width * 0.5 - 40.0, -12.0)
 
 
-## crown and head are seen from its hole, tension 1 is the held neck
 func bend(crown: Vector2, joint: Vector2, head: Vector2, heading: Vector2, tension: float, phase: float, sway: float) -> void:
 	for i in HAIR:
 		points[i] = hermite(crown, Vector2.ZERO, Vector2(-80.0, -150.0), Vector2(-90.0, 120.0), i / float(HAIR))
@@ -58,7 +54,6 @@ func bend(crown: Vector2, joint: Vector2, head: Vector2, heading: Vector2, tensi
 		points[HAIR + i] = at + astray * s * s
 
 
-## the hanging part alone and at rest, for a ghost
 func hang(head: Vector2, tension: float) -> void:
 	bend(Vector2.ZERO, joint_to(head), head, Vector2.DOWN, smoothstep(0.0, 1.0, tension), 0.0, 0.0)
 

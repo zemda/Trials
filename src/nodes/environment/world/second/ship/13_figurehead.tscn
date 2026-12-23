@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/scrap.gd" id="scrap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_figurehead.svg" id="13_figurehead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_figurehead.png" id="13_figurehead"]
 
 [node name="Figurehead" type="Node2D"]
 script = ExtResource("scrap")

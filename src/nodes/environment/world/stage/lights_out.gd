@@ -1,6 +1,5 @@
 class_name LightsOut
 extends StageCut
-## Where there is no curtain the light goes out.
 
 @export var goes_out_in := 0.14
 @export var comes_back_in := 0.55

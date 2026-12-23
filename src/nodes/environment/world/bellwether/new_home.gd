@@ -1,6 +1,5 @@
 class_name NewHome
 extends Node
-## from this flag on the house comes back to another place
 
 @export var house: WalkingHouse
 @export var flag: Checkpoint

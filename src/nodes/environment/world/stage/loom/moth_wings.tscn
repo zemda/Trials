@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/costume/costume.tscn" id="costume"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/moth_wing.svg" id="wing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/moth_wing.png" id="wing"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/loom/wing_look.gd" id="look"]
 
 [node name="Wings" instance=ExtResource("costume")]

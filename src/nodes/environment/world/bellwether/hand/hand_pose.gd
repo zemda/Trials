@@ -1,6 +1,5 @@
 class_name HandPose
 extends Resource
-## how the hand is held, in radians
 
 ## about its own length, 0 edge on with the palm down, a quarter turn shows its back
 @export var roll := 0.36

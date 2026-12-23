@@ -1,12 +1,10 @@
 class_name LakeBehind
 extends Node
-## The lake on a sheet. It clings for a second after he has turned the hall over, then it falls to the other side.
 
 const CLINGS := 1.0
 const GONE := 1.42
 const LIES := 1.9
 const CALM := 4.0
-## px on the sheet from where it lies until it is out of the picture
 const AWAY := 200.0
 const SLOSH := 4.0
 

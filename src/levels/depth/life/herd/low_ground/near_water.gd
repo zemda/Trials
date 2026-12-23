@@ -1,6 +1,5 @@
 class_name NearWater
 extends ScreenQuad
-## the ripples of open water close to the eye, they mirror the fog over the horizon
 
 @export var look: ShaderMaterial
 

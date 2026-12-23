@@ -1,6 +1,5 @@
 class_name LitFromBehind
 extends Node
-## Light stands behind the sheet it hangs on, and every beat of the heart runs through it from below.
 
 const AGE := &"age"
 const FROM := &"from"

@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle.tscn" id="16_shuttle"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_shuttle_cue.gd" id="16_shuttle_cue"]
 [ext_resource type="PackedScene" path="res://levels/level24/Level24WeaverFront.tscn" id="22_front"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/shuttle_box.svg" id="17_box"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/shuttle_box.png" id="17_box"]
 [ext_resource type="PackedScene" path="res://levels/level24/Level24WeaverHall.tscn" id="23_hall"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/lift_tackle.tscn" id="24_tackle"]
 

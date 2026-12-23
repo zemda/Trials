@@ -1,13 +1,9 @@
 class_name WeaverLeg
 extends Node2D
-## One of her legs. Its foot stays where it stands until somebody wants it elsewhere. All places are px from the floor under her.
 
 const TILE := 16.0
-## px of a drawn bone that lie before its first joint, and beyond both
 const JOINTS := 14.0
-## px and px/s from where it stands again
 const SETTLED := Vector2(3.0, 60.0)
-## how far the shin of a raised leg leans out from straight down, tiles sideways for one down
 const LEAN := 0.3
 
 ## in tiles, where it grows out of her, from her middle
@@ -28,9 +24,7 @@ const LEAN := 0.3
 var root := Vector2.ZERO
 var foot := Vector2.ZERO
 var stands := true
-## from 0 to 1, its tip before it comes down
 var glow := 0.0
-## over a spot: its knee goes up over it, its shin in front of her until it comes down
 var raised := false:
 	set(on):
 		raised = on
@@ -39,14 +33,11 @@ var raised := false:
 var _goal := Vector2.ZERO
 var _bound := false
 var _tucked := false
-## seconds it still stands where it came down
 var _stays := 0.0
 var _swing := RigSpringVector.new(3.2, 0.72)
 var _fold := RigSpring.new(2.6, 0.8)
 var _folded := 0.5
-## it swings over when the leg folds the other way
 var _knee := RigSpringVector.new(5.0, 0.8)
-## px between the joints of the pictures
 var _drawn := Vector2.ONE
 var _side := 1.0
 
@@ -64,7 +55,6 @@ func home() -> Vector2:
 	return hold * TILE
 
 
-## at once, without a step
 func put(at: Vector2) -> void:
 	foot = at
 	_goal = at
@@ -75,7 +65,6 @@ func put(at: Vector2) -> void:
 	_lower.z_index = 0
 
 
-## as if it had been there for long
 func settle(middle: Vector2) -> void:
 	root = middle + hip * TILE
 	if _tucked:
@@ -97,7 +86,6 @@ func bind() -> void:
 	tuck()
 
 
-## it hangs on her and goes where she goes
 func tuck(to := folds) -> void:
 	_folded = to
 	raised = false
@@ -170,7 +158,6 @@ func _bent() -> Vector2:
 	return TwoBone.joint(root, foot, upper * long, lower * long, bends_tied if _tucked else bends)
 
 
-## the bones reach from joint to joint whatever the knee does
 func _pose() -> void:
 	var knee := _knee.value
 	_upper.position = root

@@ -1,15 +1,12 @@
 class_name HungRow
 extends WaterPlane
-## Houses that are put away. Its children are Marker2D, each the place one hangs from.
 
 const LONG_AGO := 100.0
 const DEAD := 0.4
-# in the picture of the hanger: the bend of its hook, and the ends of its arms from there
 const HOOK := Vector2(92.0, 11.0)
 const ARMS := Vector2(89.0, 50.0)
 const LIMP := 0.97
 const LAGS := 1.1
-# the ring of a bell shakes them
 const TUG := 15.0
 const TUGS := 0.75
 const RESTS := 1.1
@@ -35,7 +32,6 @@ var _painters: Array[HousePainter] = []
 var _poses: Array[HousePose] = []
 var _places := PackedVector2Array()
 var _turns := PackedFloat32Array()
-# s since the ring went by
 var _rang := PackedFloat32Array()
 var _time := 0.0
 var _windows: Node2D

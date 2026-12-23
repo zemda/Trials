@@ -1,10 +1,8 @@
 class_name FishInMouth
 extends Sprite2D
-## flaps between his teeth until he comes to another flag or dies
 
 const TEETH := Vector2(9.0, -15.0)
 const FLAPS := 9.0
-## px, a flag this near was there when he got it
 const HERE := 160.0
 
 var _age := 0.0

@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/creel.svg" id="p_creel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/coil.svg" id="p_coil"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/bollard.svg" id="p_bollard"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.png" id="x_gallows"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/wall_in_front.tres" id="x_infront"]
 
 [node name="B07bAfterTheCalfAgain" type="Node2D" unique_id=1631190538]

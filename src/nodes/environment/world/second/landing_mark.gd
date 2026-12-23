@@ -1,9 +1,6 @@
 class_name LandingMark
 extends Node2D
-## each time the world stops, it shows where a full jump will take its piece
-## an arrow goes there from its leading edge, and an outline waits there if the piece itself is not in the way
 
-## the outline of what carries, the edge that comes at you, or the diamond of a thing that only kills
 enum Shape { BOX, FRONT, DIAMOND }
 
 const PATH_DASH := 2.0
@@ -27,7 +24,6 @@ var _shown_for := -1
 func _ready() -> void:
 	_piece = get_parent()
 	top_level = true
-	# nothing inside the walls needs one
 	z_index = -1
 	hide()
 	add_to_group(LevelManager.RESETS)
@@ -96,7 +92,6 @@ func _draw() -> void:
 
 func _draw_arrow() -> void:
 	var way := _step.normalized()
-	# as far as the middle of the piece is from its edge in that direction
 	var tip := way * minf(_half.x / maxf(absf(way.x), 0.001), _half.y / maxf(absf(way.y), 0.001))
 	draw_dashed_line(tip - _step, tip, color, 1.0, PATH_DASH, true)
 	draw_polyline([tip - way.rotated(0.7) * HEAD, tip, tip - way.rotated(-0.7) * HEAD], color, 1.0)

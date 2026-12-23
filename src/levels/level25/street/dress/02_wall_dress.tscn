@@ -1,16 +1,16 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_heap.svg" id="1_2_heap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_heap.png" id="1_2_heap"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="smooth"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_rope.svg" id="1_2_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_rope.png" id="1_2_rope"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_under.svg" id="1_2_under"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_climbs.svg" id="1_2_climbs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_climbs_b.svg" id="1_2_climbs_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_hangs.svg" id="1_2_hangs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_2_waits.svg" id="1_2_waits"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_old.svg" id="1_1_old"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_mother.svg" id="1_1_mother"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_mother.png" id="1_1_mother"]
 
 [node name="Dress2" type="Node2D"]
 

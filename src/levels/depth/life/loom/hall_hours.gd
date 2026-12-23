@@ -1,10 +1,8 @@
 class_name HallHours
 extends Node
-## How late it is behind the cloth, counted in pictures and beats of the beam. A death undoes his work, never the hour.
+## a death undoes his work, never the hour
 
-## the beam has beaten
 signal struck
-## every lamp is down, now things come and go unseen
 signal darkest
 signal wove(strips: int)
 
@@ -26,7 +24,6 @@ func _ready() -> void:
 			(node as LoomBatten).beaten.connect(_on_beaten)
 
 
-## x is a picture, y how often the beam has beaten it
 func is_past(hour: Vector2i) -> bool:
 	return _picture > hour.x or _picture == hour.x and _beats >= hour.y
 

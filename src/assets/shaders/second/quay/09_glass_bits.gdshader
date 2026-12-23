@@ -1,15 +1,12 @@
 shader_type canvas_item;
-// splinters that keep jumping off a roof about to burst, each up and down again in its own time
 
 uniform float clock = 0.0;
 uniform float gravity = 420.0;
-// px per second, slowest and fastest
 uniform vec2 thrown = vec2(90.0, 250.0);
 uniform float fan = 0.9;
 uniform vec4 dark : source_color = vec4(0.05, 0.17, 0.13, 1.0);
 uniform vec4 pale : source_color = vec4(0.62, 0.84, 0.73, 1.0);
 
-// px it is wide and high, and how much it shines
 varying flat vec3 pane;
 
 void vertex() {
@@ -26,7 +23,6 @@ void vertex() {
 }
 
 void fragment() {
-	// px from its three sides
 	vec3 off = vec3(UV.x, UV.y * 0.9 + 0.1 - UV.x, 1.75 - UV.x - UV.y) * pane.xxy;
 	if (min(off.y, off.z) < 0.0) {
 		discard;

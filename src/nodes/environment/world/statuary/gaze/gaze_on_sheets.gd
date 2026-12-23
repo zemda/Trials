@@ -1,10 +1,8 @@
 class_name GazeOnSheets
 extends Node
-## His look in the depth: tells the sheets of the vista above it where his eyes are and which half he looks at.
 
 var _gaze: PlayerGaze
 var _planes: Array[VistaPlane] = []
-# of every sheet
 var _stones: Array[Array] = []
 
 

@@ -1,6 +1,5 @@
 class_name FlagWaits
 extends Node
-## Child of a flag: it is not there until all of the channels are on.
 
 const FADES := 0.5
 

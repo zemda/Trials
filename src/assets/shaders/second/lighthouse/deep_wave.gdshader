@@ -1,40 +1,27 @@
 shader_type canvas_item;
 render_mode blend_disabled;
 
-// The wave from inside its shadow: black water round the tower, further on the whole wall of it up to the crest.
-// Something pale stands upright in it. Drawn in the texels of its plane.
 uniform float clock = 0.0;
-// from the depth of the water to its foam
 uniform vec4 tones[10] : source_color;
 uniform vec2 corner = vec2(-440.0, -1110.0);
-// where the streaks of its face come from
 uniform vec2 root = vec2(330.0, 900.0);
-// e-folds a second
 uniform float climb = 0.045;
 uniform float crest = -930.0;
-// its lip against the one over the town
 uniform float bigger = 1.9;
-// where the storm shines through it, middle and one over its reach
 uniform vec4 shines[6];
 uniform float strong[6];
-// how light its skin lies in the storm, black where there is only water, and where the drawing lies
 uniform sampler2D pale : hint_default_black, filter_linear, repeat_disable;
 uniform vec4 pale_at = vec4(-170.0, -1010.0, 1180.0, 1300.0);
-// its eye from shut to open, one below the other
 uniform sampler2D eye : hint_default_black, filter_linear, repeat_disable;
 uniform vec4 eye_at = vec4(300.0, -700.0, 160.0, 120.0);
 uniform float looks = 8.0;
-// seconds from one blink to the next
 uniform float blink = 7.0;
 
-// what it carries, drawn dark on clear, and where the drawing lies
 uniform sampler2D drowned : hint_default_transparent, filter_nearest, repeat_disable;
 uniform vec4 drowned_at = vec4(226.0, -252.0, 900.0, 230.0);
-// the line from its brow to the one that swims before it: where it begins, how it bends, where that one is
 uniform vec2 brow = vec2(410.0, -742.0);
 uniform vec2 bend = vec2(720.0, -640.0);
 uniform vec2 lure = vec2(560.0, -452.0);
-// seconds he takes to wander round, twice as often up and down
 uniform float round_trip = 12.8;
 
 const float FOAM = 9.0;
@@ -53,7 +40,6 @@ float crest_at(float x) {
 	return crest + 0.00012 * (x - 640.0) * (x - 640.0) - 46.0 * peak * peak * peak + 20.0 * noise(vec2(x * 0.034 - clock * 0.22, 6.0)) + 7.0 * noise(vec2(x * 0.11 - clock * 0.6, 9.0));
 }
 
-// the lower end of what falls over from the crest
 float lip_at(vec2 at) {
 	float line = crest_at(at.x) + 74.0;
 	float drop = (at.y - line) / bigger;
@@ -82,12 +68,10 @@ float falling(vec2 at, float under, float left) {
 	float light = 0.17 + 0.36 * veil * (0.45 + 0.55 * smoothstep(120.0, 0.0, under)) + 0.24 * thin;
 	float torn = noise(vec2(at.x * 0.24, under * 0.16 - clock * 1.6));
 	light += 0.36 * smoothstep(26.0, 0.0, left) * smoothstep(0.22, 0.62, veil * 0.6 + torn * 0.55);
-	// foam breaks over its top here and there
 	float froth = smoothstep(0.42, 0.78, noise(vec2(at.x * 0.045 - clock * 0.5, 13.0)) * 0.7 + noise(vec2(at.x * 0.31, under * 0.4 - clock * 1.4)) * 0.4);
 	return max(light, froth * (0.78 - under / (2.0 + 9.0 * froth)));
 }
 
-// how its skin stands in the light at a place, it sways like weed
 float skin_at(vec2 at) {
 	at.x += 7.0 * sin(at.y * 0.0085 - clock * 0.42) * smoothstep(-560.0, -260.0, at.y);
 	at.y += 3.0 * sin(at.x * 0.006 + clock * 0.35);
@@ -144,13 +128,11 @@ float climbing(vec2 at, float below) {
 	if (at.x > 300.0 && at.y > -760.0 && at.y < -420.0) {
 		light = mix(light, 0.42, 0.8 * line_at(at));
 	}
-	// foam drawn out to threads
 	vec2 flow = vec2(way * 21.0, (up - run) * 2.6);
 	flow.x += 1.2 * noise(vec2(way * 9.0, (up - run) * 6.0));
 	float some = smoothstep(0.42, 0.75, noise(flow * vec2(0.33, 0.9) + 31.0));
 	float thread = abs(noise(flow * vec2(2.6, 1.25)) - 0.5) + 0.7 * abs(noise(flow * vec2(6.1, 2.4) + 11.0) - 0.5);
 	light += (0.05 + 0.30 * light) * some * smoothstep(0.12, 0.02, thread) * (1.0 - 0.5 * there);
-	// the lip throws its shadow into the hollow
 	return light * smoothstep(-8.0, 78.0 * bigger, below) + 0.012;
 }
 
@@ -166,7 +148,6 @@ void fragment() {
 		float cloud = noise(vec2(at.x * 0.007 - clock * 0.02, at.y * 0.021)) * 0.5 + noise(vec2(at.x * 0.021 - clock * 0.05, at.y * 0.055)) * 0.3 + noise(vec2(at.x * 0.06, at.y * 0.16)) * 0.2;
 		vec2 rift = (at - vec2(880.0, -1010.0)) / vec2(300.0, 70.0);
 		light = (0.24 + 0.30 * exp(-dot(rift, rift))) * smoothstep(0.38, 0.72, cloud);
-		// the storm tears its top off, to the right like the rain
 		float from = at.x + under * 1.9;
 		float gust = noise(vec2(from * 0.020 - clock * 0.45, 3.0 - under * 0.02));
 		float drops = noise(vec2(from * 0.15 - clock * 2.1, under * 0.10 + clock * 0.8));

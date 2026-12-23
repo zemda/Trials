@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/sky.svg" id="sky"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/town.svg" id="town"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/far.svg" id="far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/middle.svg" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/town.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/middle.png" id="middle"]
 
 [node name="EncoreStoneVista" type="Node2D"]
 z_index = -5

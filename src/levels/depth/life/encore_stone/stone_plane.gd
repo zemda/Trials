@@ -1,17 +1,13 @@
 class_name StonePlane
 extends DepthPlane
-## People of stone on one plane behind him, they change only while no lamp falls on them.
 
 const THERE := &"there"
-## s until the dark has taken somebody, and given back
 const FADE := 0.2
 const LONG_AGO := 60.0
-## a giant keeps this much of itself while it turns, takes that long over it, and his light sinks in it for so long
 const DIM := 0.42
 const GIANT_FADE := 0.5
 const GLOWS := 0.9
 const GLOW := 1.1
-## px from the middle of the view
 const OUT_OF_VIEW := 620.0
 
 @export var light: LampLight

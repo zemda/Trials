@@ -21,3 +21,4 @@ board = "level_time_Level26"
 pack = "world26"
 music = "res://assets/effects_sounds/encore_takes.ogg"
 hit_stays = true
+view_begins_on_him = true

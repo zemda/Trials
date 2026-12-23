@@ -1,6 +1,5 @@
 class_name RoadCrab
 extends Node2D
-## grazes on a worm's road and hides from the worms
 
 signal bolts
 

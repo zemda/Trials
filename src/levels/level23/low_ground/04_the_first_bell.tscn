@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_u8fm2"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_4_stage_deck.svg" id="1_4_stage_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_4_stage_deck.png" id="1_4_stage_deck"]
 
 [node name="B04TheFirstBell" type="Node2D" unique_id=1923307577]
 

@@ -1,7 +1,5 @@
 class_name RoomReplayPose
 extends ReplayPose
-## a room full of wreckage is one number, the time its clock had reached
-## a recorded run shows only a line under its feet, where each piece was for it
 
 var _clock: RoomClock
 var _lines: Dictionary[WreckPiece, Line2D] = {}

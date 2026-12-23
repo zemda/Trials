@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/candle_window.gd" id="1"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/inn_lights.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/inn_lights.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/calf_lamp_glow.svg" id="4"]
 
 [sub_resource type="AtlasTexture" id="Panes"]

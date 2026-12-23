@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// the sea the tower lies on, cut open under its floor. It only stands: dark, with a lit skin where a window lets the light in
 
 uniform float clock = 0.0;
 uniform vec4 tones[5] : source_color;
@@ -7,7 +6,6 @@ uniform vec4 tones[5] : source_color;
 varying vec2 at;
 
 void vertex() {
-	// from the corner of the beat
 	at = VERTEX + vec2(-384.0, 88.0);
 }
 
@@ -25,7 +23,6 @@ void fragment() {
 	if (deep < 0.0) {
 		discard;
 	}
-	// light that falls in from above and is gone soon
 	float shaft = noise(vec2((p.x + deep * 0.35) * 0.035, clock * 0.5));
 	float tone = 0.62 * exp(-deep / 34.0) + 0.42 * shaft * exp(-deep / 80.0) + 0.10 * noise(vec2(p.x * 0.02 + clock * 0.3, p.y * 0.07));
 	int step_ = clamp(int(floor(tone * 5.0 + bayer(p) - 0.5)), 0, 4);

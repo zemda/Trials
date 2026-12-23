@@ -1,7 +1,5 @@
 class_name TornFlat
 extends Node2D
-## A flat before another way. As he comes near a hand strikes it, it tears, comes down on the boards and breaks there.
-## Two pieces of it lean behind the way from then on.
 
 signal torn
 

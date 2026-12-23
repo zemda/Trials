@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/life/encore_stone/people_hall.tscn" id="16_hall"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="9_support"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/encore_stone_pier.tscn" id="10_pier"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.svg" id="11_face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.png" id="11_face"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_statuary.svg" id="12_palette"]
 
 [sub_resource type="Resource" id="Piers"]

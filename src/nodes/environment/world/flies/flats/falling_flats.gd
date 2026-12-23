@@ -1,15 +1,11 @@
 class_name FallingFlats
 extends Node2D
-## They throw the scenery down the shaft. Each flat is as wide as it and has one opening, light falls through that before the flat comes.
 
-## its light goes on, it will fall there
 signal announced(at: Vector2)
 signal thrown(at: Vector2)
-## on the ledges over the floor
 signal broke(at: Vector2)
 
 const TILE := 16.0
-## one is just gone and the next lit at most
 const AT_ONCE := 5
 const MANY := 1 << 30
 
@@ -28,7 +24,6 @@ const MANY := 1 << 30
 ## tiles over the floor they break at, below it he is safe. The first is thrown when he gets higher
 @export var from_height := 6.0
 
-## s since the first was thrown, below 0 none is
 var time := -1.0
 
 var _last := MANY
@@ -41,7 +36,6 @@ var _last_broken := -1
 @onready var _player: Player = GameManager.get_player()
 @onready var _light: Sprite2D = $Light
 @onready var _motes: CPUParticles2D = $Motes
-## painted, one for each opening
 @onready var _pictures: Array[Node] = $Pictures.get_children()
 
 
@@ -64,12 +58,10 @@ func reset() -> void:
 		picture.hide()
 
 
-## none is thrown any more, those on their way still come down
 func stop() -> void:
 	_last = _newest() if time >= light else -1
 
 
-## px of the lower edge of one over the floor
 func edge_of(nth: int) -> float:
 	return (height + thick - (time - nth * every - light) * speed) * TILE
 
@@ -78,12 +70,10 @@ func middle_of(nth: int) -> float:
 	return openings[nth % openings.size()] * TILE
 
 
-## s until its lower edge is at this height
 func comes_in(nth: int, up: float) -> float:
 	return nth * every + light + (height + thick - up / TILE) / speed - time
 
 
-## px he is over the floor
 func height_of(body: Rect2) -> float:
 	return global_position.y - body.position.y
 
@@ -94,7 +84,6 @@ func _physics_process(delta: float) -> void:
 	_sees_him = place.x > 0.0 and place.x < width * TILE and -place.y < (height + 4.0) * TILE and place.y < TILE
 	if time < 0.0 and (not _sees_him or -place.y < from_height * TILE or _player.is_dead):
 		return
-	# the first one is on its way to him at once
 	time = maxf(time, 0.0) + delta
 	if _last_announced < _last and int(time / every) > _last_announced:
 		_last_announced = int(time / every)
@@ -141,7 +130,6 @@ func _process(_delta: float) -> void:
 		picture.position.y = -edge - thick * TILE
 
 
-# it falls down to him, so he sees one light at a time
 func _shine(newest: int) -> void:
 	var his := maxf(height_of(_player.body_rect()), from_height * TILE)
 	var strong := 0.0

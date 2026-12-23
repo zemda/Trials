@@ -1,15 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/waltz_soaked.ogg" id="waltz"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.svg" id="halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.png" id="halo"]
 [ext_resource type="Script" path="res://levels/depth/air/flicker.gd" id="flicker"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/lake/lake_float.tscn" id="float"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_stand.svg" id="stand"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/tuba.svg" id="tuba"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/bass.svg" id="bass"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/accordion.svg" id="accordion"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/clarinet.svg" id="clarinet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/violin.svg" id="violin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_stand.png" id="stand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/tuba.png" id="tuba"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/bass.png" id="bass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/accordion.png" id="accordion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/clarinet.png" id="clarinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/violin.png" id="violin"]
 
 [sub_resource type="CanvasItemMaterial" id="Add"]
 blend_mode = 1

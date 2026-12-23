@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.svg" id="sky"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/citadel.svg" id="citadel"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/roofs.svg" id="roofs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/citadel.png" id="citadel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/roofs.png" id="roofs"]
 
 [node name="StatuaryGiantVista" type="Node2D"]
 script = ExtResource("vista")

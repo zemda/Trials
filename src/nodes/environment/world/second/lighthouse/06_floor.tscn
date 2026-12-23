@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_vault.svg" id="06_vault"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_vault.png" id="06_vault"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
 
 [node name="Floor" type="StaticBody2D"]

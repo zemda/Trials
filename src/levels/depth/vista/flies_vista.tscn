@@ -4,15 +4,15 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
 [ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
 [ext_resource type="Script" path="res://levels/depth/life/flies/far_self.gd" id="far_self"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/stage.svg" id="flies_stage"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/flat.svg" id="flies_flat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/flat_n.svg" id="flies_flat_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/pipe.svg" id="flies_pipe"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/pipe_n.svg" id="flies_pipe_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags.svg" id="flies_bags"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags_n.svg" id="flies_bags_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall.svg" id="flies_wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall_n.svg" id="flies_wall_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/stage.png" id="flies_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/flat.png" id="flies_flat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/flat_n.png" id="flies_flat_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/pipe.png" id="flies_pipe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/pipe_n.png" id="flies_pipe_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags.png" id="flies_bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags_n.png" id="flies_bags_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall.png" id="flies_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall_n.png" id="flies_wall_n"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
 
@@ -88,7 +88,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/climb_deep.svg"
+still_drawing = "res://assets/sprites/flies/still/climb_deep.png"
 still_offset = Vector2(-434, -300)
 near_scale = 0.05
 far_scale = 0.05
@@ -124,7 +124,7 @@ script = ExtResource("plane")
 stacked = false
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/climb_shaft.svg"
+still_drawing = "res://assets/sprites/flies/still/climb_shaft.png"
 still_offset = Vector2(-220, -505)
 near_scale = 0.36
 far_scale = 0.36
@@ -208,7 +208,7 @@ script = ExtResource("plane")
 stacked = false
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/climb_wall.svg"
+still_drawing = "res://assets/sprites/flies/still/climb_wall.png"
 still_offset = Vector2(60, -1028)
 near_scale = 0.74
 far_scale = 0.74

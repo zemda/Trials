@@ -4,9 +4,9 @@
 [ext_resource type="Shader" path="res://assets/shaders/second/ship/whipping.gdshader" id="whipping"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_rungs.svg" id="07_rungs"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_streaming.svg" id="07_streaming"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_streaming.png" id="07_streaming"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_hugging.svg" id="07_hugging"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_hugging.png" id="07_hugging"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/07_ladder.ogg" id="07_ladder"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
 

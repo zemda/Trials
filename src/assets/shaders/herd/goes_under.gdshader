@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// what sinks is dim under the surface and gone further down
 uniform float water = 648.0;
 uniform float clear = 26.0;
 

@@ -1,6 +1,5 @@
 class_name FollowingWeaver
 extends SmallWeaver
-## Climbs onto a thread that begins beside it and follows him. It is heavy: cut down over its plate it lies there.
 
 @export var spool: ThreadSpool
 ## where it ends up if it falls on it, too heavy for him
@@ -34,7 +33,6 @@ func reset() -> void:
 		reset_physics_interpolation()
 
 
-## what a plate feels of it
 func press_rect() -> Rect2:
 	if fsm.current_state.state_name not in [&"FALL", &"LIE"]:
 		return Rect2()
@@ -56,6 +54,5 @@ func _on_laid(laid: ThreadLine) -> void:
 	if minf(laid.left.distance_to(global_position), laid.right.distance_to(global_position)) > reach:
 		return
 	line = laid
-	# he may stand out of its sight already
 	set_physics_process(player != null)
 	fsm.change_state_to(fsm.states["FOLLOW"])

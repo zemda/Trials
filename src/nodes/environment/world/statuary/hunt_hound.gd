@@ -1,17 +1,13 @@
 class_name HuntHound
 extends StoneHound
-## One of the hunt in the wall of her hall. It runs while nobody looks and is stone again at the first look.
 
 const FROM := &"from"
 const TURNED := &"turned"
 const GAPE := &"gape"
 const CALLED := &"called"
-## px around its flank that are stone while it is held
 const STONE := 110.0
-## of its eyes while it runs
 const GLOWS := 0.8
 const DARK_EYES := -0.44
-## rows of its picture, and px of the wire for all of them
 const POSES := 8
 const BOUND := 100.0
 

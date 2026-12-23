@@ -5,15 +5,15 @@
 [ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_vista.tscn" id="first_vista"]
 [ext_resource type="Material" path="res://assets/shaders/stone/far_marble.tres" id="far_marble"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/restless_stone.gd" id="restless_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/far_point_a.svg" id="far_point_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/far_a.svg" id="far_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/far_point_a.png" id="far_point_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/far_a.png" id="far_a"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_street_vista.tscn" id="street_vista"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_gallery_vista.tscn" id="gallery_vista"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gaze/gaze_light.gd" id="gaze_light"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/statuary_pier.tscn" id="statuary_pier"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_statuary.svg" id="palette_statuary"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.svg" id="block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.png" id="block"]
 
 [sub_resource type="Resource" id="Piers"]
 script = ExtResource("support_rule")

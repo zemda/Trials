@@ -1,6 +1,5 @@
 class_name BellLook
 extends Node2D
-## the bell as one sees it: the same way up in both halls, it shakes after a blow and while it slides
 
 const TILT := 0.07
 const HOP := 3.0

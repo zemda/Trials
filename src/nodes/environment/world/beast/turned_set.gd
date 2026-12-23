@@ -1,11 +1,8 @@
 class_name TurnedSet
 extends Node2D
-## Once a puppet knows its part all under it hangs the other way up. Its y is the middle it turns about.
 
-## behind the dark everything goes back to where it was, a round of the puppet alone does not say this
 signal went_back
 signal turned
-## which way up it is to be seen, a guide turns only that
 signal hung(turned_over: bool)
 
 const TIPPING := preload("res://nodes/environment/world/beast/tipping.tscn")
@@ -13,7 +10,6 @@ const TIPPING := preload("res://nodes/environment/world/beast/tipping.tscn")
 @export var stage: TakeStage
 
 var is_turned := false
-## from a spot of the take to the same spot now it is turned, and back
 var mirror := Transform2D.IDENTITY
 var boards: Array[CanvasBoard] = []
 var _guide: Node2D
@@ -50,7 +46,6 @@ func _hang(turns: bool) -> void:
 	hung.emit(turns)
 
 
-# only the picture turns, the pieces rest and keep their state
 func follow_guide(figure: Node2D) -> void:
 	_guide = figure
 	_guide_was = figure.global_position
@@ -60,7 +55,6 @@ func follow_guide(figure: Node2D) -> void:
 	figure.tree_exiting.connect(_leave_guide.bind(frame))
 
 
-# a leg holds the take and the way after it, in between he is put back to the start
 func _watch_guide() -> void:
 	var at := _guide.global_position
 	if at.distance_to(_guide_was) > RecordedTrack.JUMP and at.distance_to(stage.begins_at) < RecordedTrack.JUMP:

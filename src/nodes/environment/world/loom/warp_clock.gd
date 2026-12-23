@@ -1,15 +1,12 @@
 class_name WarpClock
 extends PhaseController
-## the clack of the loom: warp fields, shuttles and iron frames go by it, after a death it starts from the beginning
 
 signal fell_silent
-## after a death a silenced loom beats again
 signal woke
 
 ## seconds from clack to clack
 @export var beat := 1.25
 
-## clacks since the level or the last death
 var beats := 0
 
 var _kept_active := true
@@ -62,7 +59,6 @@ func fall_silent() -> void:
 	fell_silent.emit()
 
 
-# the warp always begins with the same half, only a silenced one stays silent
 func keep() -> void:
 	_kept_active = active
 

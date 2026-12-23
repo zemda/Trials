@@ -13,7 +13,7 @@ const DRAWN := 30.0
 const NARROW := 0.55
 const LIGHT_SHUT := 0.16
 const GIVES := 0.1
-const LIPS := "res://assets/sprites/world/pulse/ring/%s_%dx%d.svg"
+const LIPS := "res://assets/sprites/world/pulse/ring/%s_%dx%d.png"
 
 ## tiles across the opening and through it, turn the node for a ring in a wall
 @export var wide := 5
@@ -82,7 +82,6 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 
 
-## 0 to 1 while it is about to open
 func _gives() -> float:
 	return sqrt(clampf(1.0 - _until_open() / warns, 0.0, 1.0)) if warns > 0.0 else 0.0
 
@@ -108,7 +107,6 @@ func _drop_rider() -> void:
 		_player.launch(_player.velocity)
 
 
-## where a spot of the shut ring is now, px along it from its middle, for what holds on to it
 func carried(at: float) -> float:
 	return at * lerpf(1.0, NARROW, _open) + signf(at) * DRAWN * wide / DRAWN_FOR.x * _open
 
@@ -126,7 +124,6 @@ func _lay_out() -> void:
 	_light.modulate.a = lerpf(LIGHT_SHUT, 1.0, clampf(_open, 0.0, 1.0))
 
 
-## the picture for its size, unless somebody gave it lips of his own
 func _find_lips() -> void:
 	var file := LIPS % ["wall" if absf(global_transform.x.y) > 0.7 else "floor", wide, thick]
 	if lips_for != DRAWN_FOR or (_left as Sprite2D).texture == null or not ResourceLoader.exists(file):

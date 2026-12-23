@@ -1,6 +1,5 @@
 class_name TurningReplayTrack
 extends ReplayTrack
-## A part that something above it turns to the other side.
 
 @onready var _first := _is_mirrored()
 

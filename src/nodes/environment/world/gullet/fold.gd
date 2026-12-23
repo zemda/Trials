@@ -1,11 +1,8 @@
 class_name Fold
 extends Gamble
-## a pair of lips over the way: they swallow who jumps between them and spit him out of another pair, further on or back
 
-## his head in here is in its mouth
 const MOUTH := Rect2(-24.0, -20.0, 48.0, 80.0)
 const SEAT := Vector2(0.0, 12.0)
-## px/s
 const SWALLOW := 420.0
 const SPIT := Vector2(70.0, 160.0)
 const HEARD := 7
@@ -59,7 +56,6 @@ func _throw(way: GambleWay) -> void:
 	mark = null
 	super(way)
 	(way as FoldWay).shine(flight)
-	# only who comes back has something between his teeth
 	if way == _behind:
 		mark = held
 

@@ -1,9 +1,7 @@
 class_name WalkingHouse
 extends Node2D
 
-# a near foot came down in his row
 signal stamped(x: float)
-# any foot, 1 in his row at a trot
 signal trod(force: float)
 signal ducked
 signal leapt
@@ -16,40 +14,30 @@ signal called
 const GROUP := &"walking_houses"
 const BESIDE := 160.0
 const HALF_VIEW := 413.0
-# nearer than this the roof carries
 const HERE := 12.0
 const EDGE_TIME := 0.22
 const CALM := 1.6
 const HEAVY := 0.3
 const GOES_OUT := 0.7
-# s its windows are out, it heard but it cannot
 const FLICKER := 0.16
 const STAMP := Vector2(34.0, 62.0)
 const SAG := 2.5
 const THUD := 30.0
-# how hard it treads at a stroll and in another row
 const STROLLS := 0.7
 const BESIDE_HIM := 0.6
-# from more than 9 t up
 const HARD_FALL := 530.0
 const RIDER_REACH := 3.0
-# before and behind the side faces of the ground
 const DECK := 1 << 10
 const HERE_Z := -2
 const BEHIND_Z := -4
 const BEFORE_Z := 3
-# from row to row
 const CROSSES := 150.0
-# px aside and down in its sleep
 const BREATH := Vector2(0.0, 7.0)
 const TURNS := Vector2(20.0, -17.0)
-# s at rest, then nobody has to watch it settle
 const SETTLED := 2.0
-# one that stands back: how much smaller than its row makes it, the share of its light that is gone, px of fog before it
 const BACK_SIZE := 0.85
 const BACK_DIM := 0.67
 const BACK_HAZE := 420.0
-# the light that stays while it walks to a bell
 const HEARD := 0.5
 
 @export var build: HouseBuild
@@ -95,24 +83,18 @@ const HEARD := 0.5
 @export var glows_on := 0.0
 
 static var _herd: Array[WalkingHouse] = []
-# he stands on it, or stood there last
 static var _mount: WalkingHouse = null
 
-# x along the row, y behind the play plane
 var at := Vector2.ZERO
 var velocity := Vector2.ZERO
 var gait: HouseGait
-# px over where it walks, for what sits or floats
 var lift := 0.0:
 	set(value):
 		if value != lift:
 			_still = 0.0
 		lift = value
-# neither window nor edge is lit
 var blackout := false
-# share of its windows that burn, they go out from behind
 var lit := 1.0
-# degrees more than it leans anyway
 var tilt := 0.0
 
 var _start := Vector2.ZERO
@@ -122,7 +104,6 @@ var _heard := false
 var _crosses := false
 var _bolts := false
 var _led := false
-# inside it, x from the middle and y under the ridge
 var _floors: Array[Rect2] = []
 var _waits := 0.0
 var _edge := 0.0
@@ -137,7 +118,6 @@ var _pose := HousePose.new()
 var _held := false
 var _still := 0.0
 var _swum := 0.0
-# x from, to and the top y of what its near feet stand on
 var _stones := Vector3.ZERO
 
 @onready var _deck: StaticBody2D = $Deck
@@ -212,19 +192,17 @@ func reset() -> void:
 	else:
 		_fall_into_step()
 	_place()
-	# it keeps its last picture until he is back
 	_figure.hold()
 	_fresh = true
 
 
-## stands in its row at x from now on
 func settle(x: float) -> void:
 	_start.x = x
 	reset()
 
 
 func _physics_process(delta: float) -> void:
-	# nothing about it changes then, so it may be left out whoever looks
+	# nothing about it changes then, so skipping it unseen is safe
 	if _still >= SETTLED and not _figure.visible and not _fresh and not _in_view():
 		return
 	_walk(delta)
@@ -258,7 +236,6 @@ func is_here() -> bool:
 	return _mount == self or absf(at.y - HouseRows.row) < HERE
 
 
-# false when there is no room
 func cross() -> bool:
 	var to := 0.0 if _goal.y > 0.0 else HouseRows.BEHIND
 	if absf(at.y - _goal.y) > HouseRows.HALF or not HouseRoom.is_free(self, _herd, to):
@@ -288,7 +265,6 @@ func set_off() -> void:
 	_still = 0.0
 
 
-# a near foot, for a house that stands
 func stamp(side: int, time: float) -> void:
 	_still = 0.0
 	gait.stamp(gait.feet[side], time)
@@ -302,7 +278,6 @@ func bolt(x: float) -> void:
 	_waits = patience
 
 
-# to where its leader is, a house that bolts does not listen
 func heel(x: float) -> void:
 	if not _bolts:
 		_still = 0.0
@@ -311,7 +286,6 @@ func heel(x: float) -> void:
 		_waits = patience
 
 
-# somebody else moves it for this tick
 func lead(x: float, delta: float) -> void:
 	velocity = Vector2((x - at.x) / delta, 0.0)
 	at.x = x
@@ -324,7 +298,6 @@ func deck_height() -> float:
 	return _deck.global_position.y
 
 
-# a part of the house, x from the middle and y under the ridge
 func add_shape(part: Rect2) -> CollisionShape2D:
 	var box := RectangleShape2D.new()
 	box.size = part.size
@@ -335,7 +308,6 @@ func add_shape(part: Rect2) -> CollisionShape2D:
 	return shape
 
 
-# he can stand on it and is carried
 func add_floor(part: Rect2, one_way := true) -> CollisionShape2D:
 	_floors.append(part)
 	var shape := add_shape(part)
@@ -344,7 +316,6 @@ func add_floor(part: Rect2, one_way := true) -> CollisionShape2D:
 	return shape
 
 
-# the ridge stops and goes on, what shuts the gap is a floor of its own
 func open_roof(from: float, to: float) -> void:
 	var box := _deck_shape.shape as RectangleShape2D
 	box.size.x = from - build.deck.x
@@ -354,7 +325,6 @@ func open_roof(from: float, to: float) -> void:
 	rest.one_way_collision_margin = 14.0
 
 
-## stands there now, nobody sees how it came
 func put(x: float) -> void:
 	at.x = x
 	velocity = Vector2.ZERO
@@ -364,7 +334,6 @@ func put(x: float) -> void:
 	_fresh = true
 
 
-## comes back to x from now on, and goes there now
 func move_home(x: float) -> void:
 	_start.x = x
 	run_home()
@@ -387,7 +356,6 @@ func duck() -> void:
 		ducked.emit()
 
 
-## breathes under him
 func sigh() -> void:
 	_sigh_by(BREATH)
 
@@ -425,7 +393,6 @@ func is_gone() -> bool:
 	return _heave.is_drowned()
 
 
-# how bright its windows burn, none while the fog hides it
 func shines() -> float:
 	return modulate.a * lit * (1.0 + minf(_flare, 0.0))
 
@@ -435,7 +402,6 @@ func walks_on(from: float, to: float, top: float) -> void:
 	_lay_stones()
 
 
-# side 0 or 1, the feet he can meet
 func near_foot(side: int) -> HouseFoot:
 	return gait.feet[side] if is_here() else null
 
@@ -444,7 +410,6 @@ func is_seen() -> bool:
 	return _figure.visible
 
 
-# x from the middle, y down from the ridge
 func on_picture(spot: Vector2) -> Transform2D:
 	return _figure.on_roof(spot)
 
@@ -458,7 +423,6 @@ func ring_passes(from: Vector2, _was: float, now: float, what: BellWave.Call) ->
 	_still = 0.0
 	if what.span != Vector2.ZERO and (at.x < what.span.x or at.x > what.span.y):
 		return true
-	# waking is all it does with this one
 	if _heave.sleeps():
 		wake()
 		return true
@@ -514,7 +478,6 @@ func _lay_stones() -> void:
 		_figure.leg_before_him(gait.feet[side], side)
 
 
-# the near feet are those in the play plane of its row
 func _on_stones(place: Vector2) -> float:
 	var near := is_equal_approx(fposmod(place.y, HouseRows.BEHIND), 0.0)
 	return global_position.y - _stones.z + HousePainter.BED if near and place.x > _stones.x and place.x < _stones.y else 0.0
@@ -525,7 +488,6 @@ func _in_view() -> bool:
 	return absf(center.x - at.x) * HousePainter.size_at(at.y + _back_by(_back())) < HALF_VIEW + build.half() + BESIDE
 
 
-# 1 a whole row behind him
 func _back() -> float:
 	return clampf((at.y - HouseRows.eye()) / HouseRows.BEHIND, 0.0, 1.0) if stands_back else 0.0
 
@@ -582,7 +544,6 @@ func carries() -> bool:
 	return _carries
 
 
-# he hops on it and was on no other since
 func has_over() -> bool:
 	var player := GameManager.get_player()
 	if _mount != self or player == null or player.is_dead or player.is_hooked():
@@ -598,7 +559,6 @@ func _is_over(body: Rect2, span: Vector2) -> bool:
 	return body.end.x > at.x + span.x and body.position.x < at.x + span.y
 
 
-# between the ridge and a floor under it, or just above that floor
 func _is_inside(body: Rect2) -> bool:
 	var feet := body.end.y - _deck.global_position.y
 	return _floors.any(func(part: Rect2) -> bool: return part.position.y > 0.0 and feet > RIDER_REACH and feet < part.position.y + RIDER_REACH and _is_over(body, Vector2(part.position.x, part.end.x)))

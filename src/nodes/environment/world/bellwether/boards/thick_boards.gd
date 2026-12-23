@@ -2,7 +2,6 @@ class_name ThickBoards
 extends StaticBody2D
 
 signal broke
-## he alone is too light
 signal held
 
 const GROUP := &"thick_boards"

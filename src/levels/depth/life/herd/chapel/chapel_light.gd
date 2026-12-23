@@ -1,8 +1,6 @@
 class_name ChapelLight
 extends DepthPlane
-# hangs in her nave and swings at every step she takes
 
-# seconds there and back
 const SWINGS := 4.0
 const RESTS := 0.32
 const PUSH := 0.16
@@ -20,9 +18,7 @@ const GOES_OUT := 1.4
 @export var glow: Node2D
 
 var chapel: Chapel
-# when a bell rings
 var flare := 0.0
-# 0 once she lies on the ground
 var stays := 1.0
 
 var _figure: ChapelFigure
@@ -76,7 +72,6 @@ func lamp() -> Vector3:
 	return hook + Vector3(way.x, way.y, 0.0)
 
 
-# a place in her as it is seen on the play plane
 func seen(spot: Vector3, center: Vector2) -> Vector2:
 	var pose: ChapelPose = _figure.shown_pose()
 	var at := ChapelBrush.PIVOT + (Vector2(spot.x, spot.y) - ChapelBrush.PIVOT).rotated(pose.lean)

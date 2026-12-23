@@ -1,7 +1,6 @@
 class_name UnderBoards
 extends Node2D
 
-## whose material takes its light through the gaps
 const GROUP := &"under_boards"
 
 

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/asleep/lodge.svg" id="lodge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/lodge.png" id="lodge"]
 [ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="CanvasItemMaterial" id="Adds"]

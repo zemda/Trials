@@ -1,6 +1,5 @@
 class_name WardingEye
 extends Sprite2D
-## A bronze eye let into the stone under one of her spots. It stands open as long as her look can be thrown back from there.
 
 enum { OPEN, SHUT }
 

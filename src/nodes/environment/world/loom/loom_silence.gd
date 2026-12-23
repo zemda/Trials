@@ -1,6 +1,5 @@
 class_name LoomSilence
 extends Node2D
-## The last cut goes through the warp: the clack stays out, the fields stay as they are, the small ones run. Where he then comes by here, a line goes tight.
 
 @export var clock: WarpClock
 @export var shears: Shears

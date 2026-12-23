@@ -1,6 +1,5 @@
 class_name RoadSound
 extends SoundLoop
-## sounds while a worm is on this stretch of a road
 
 const NEAR := 6.0
 const BACK := 48.0

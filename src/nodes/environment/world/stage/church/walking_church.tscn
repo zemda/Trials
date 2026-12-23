@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/church/rail.svg" id="rail"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/church/church_bell.svg" id="bell"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/church/church_hand.gd" id="hand_view"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/church/hand.svg" id="hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/church/hand.png" id="hand"]
 
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/toll.wav" id="toll"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/stamp_bog.wav" id="bog"]

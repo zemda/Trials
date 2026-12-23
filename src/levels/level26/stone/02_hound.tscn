@@ -15,8 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall.svg" id="wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/jamb.svg" id="jamb"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall_foot.svg" id="wall_foot"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/scrap.svg" id="scrap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/pit.svg" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/scrap.png" id="scrap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/pit.png" id="pit"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/chain.svg" id="chain"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/scratches.svg" id="scratches"]
 

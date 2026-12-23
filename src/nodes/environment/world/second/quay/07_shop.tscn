@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_trap.svg" id="07_trap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_keeper.svg" id="07_keeper"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_boy.svg" id="07_boy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_keeper.png" id="07_keeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_boy.png" id="07_boy"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="Animation" id="SwaysPose"]

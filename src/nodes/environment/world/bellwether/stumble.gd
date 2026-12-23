@@ -1,17 +1,14 @@
 class_name Stumble
 extends Node
-## a tired house: from his landing, or start(), its lights flicker, then it goes under
 
 signal stumbled
 
 const FLICKER := 0.24
 const TREMBLE := 1.5
 const BUCKLING := 480.0
-# s of shudder, s to get up, s it stands however late he rings
 const RALLY := Vector3(0.3, 1.2, 1.0)
 const SHUDDER := 4.0
 const TIRES := 40.0
-# px a ring lifts the ridge
 const RISES := 10.0
 
 @export var house: WalkingHouse
@@ -35,10 +32,8 @@ const RISES := 10.0
 var _time := -1.0
 var _dropped := 0.0
 var _buckled := 0.0
-# _time of the ring, and when it is over
 var _rung := INF
 var _until := 0.0
-# _time he left it after his ring
 var _left := INF
 var _gone := false
 

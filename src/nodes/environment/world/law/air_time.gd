@@ -1,10 +1,8 @@
 class_name AirTime
 extends Node
-## how long the world has gone on since the player last came from a flag, the whole picture is drawn for this time
 
 const GROUP := &"air_time"
 
-## between two ticks it is where the player is drawn
 var seconds := 0.0
 
 var _ticks := 0
@@ -22,7 +20,7 @@ func _enter_tree() -> void:
 	# whoever shows it reads it later in the same frame
 	process_priority = -10
 	_law = WorldLaw.of(self)
-	# before anybody else hears of it
+	# connected first, before anybody else hears of it
 	_law.passed.connect(_on_passed)
 
 
@@ -30,7 +28,6 @@ func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 
 
-## the picture stays as it is until he is back
 func reset() -> void:
 	_starts_over = true
 
@@ -43,7 +40,6 @@ func _process(_delta: float) -> void:
 	seconds = (_ticks - ahead) / Engine.physics_ticks_per_second
 
 
-## at the last tick, for what does not wait for a frame
 func now() -> float:
 	return float(_ticks) / Engine.physics_ticks_per_second
 

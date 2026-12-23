@@ -1,18 +1,13 @@
 class_name Gamble
 extends Node2D
-## luck as a way round a hard part: whoever gets in is thrown to the lamp ahead or back to the one behind
-## the level's dice fall before he comes, and it throws once in a life
+## the level's dice fall before he comes, it throws once in a life
 
 const TILE := 16.0
-## half a view and some more, nothing moves for a player further off
 const NEAR := Vector2(480.0, 320.0)
-## times a second the lamps change while it waits, and how often at least before it throws
 const WAITING_PACE := 1.3
 const CHANGES := 8.0
 const WAITING_LEAN := 0.2
-## seconds the last lamp burns before the throw
 const REST := 0.3
-## px/s he is let go with, he stands still after a step
 const SET_DOWN := Vector2(90.0, 60.0)
 
 ## where he gets in, in tiles
@@ -30,7 +25,6 @@ const SET_DOWN := Vector2(90.0, 60.0)
 ## what he carries away from it
 @export var mark: PackedScene
 
-# counts the changes of the lamps, on even numbers it points straight ahead, on odd ones straight back
 var _phase := 0.0
 var _is_lucky := false
 ## what happens from the moment he is in, stepped by hand so he and it move in the same tick
@@ -76,17 +70,14 @@ func _is_heard() -> bool:
 	return true
 
 
-## what it is near to is measured from here
 func _middle() -> Vector2:
 	return global_position
 
 
-## 1 when it points all the way ahead, -1 all the way back
 func _point(_lean: float) -> void:
 	pass
 
 
-## where he sits until it throws
 func _seat() -> Vector2:
 	return global_position
 
@@ -107,7 +98,6 @@ func _play() -> void:
 	_show.tween_callback(_set_down.bind(way))
 
 
-## what it does with him between the last lamp and the throw
 func _swing(_way: GambleWay) -> void:
 	pass
 

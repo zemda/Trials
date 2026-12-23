@@ -1,10 +1,8 @@
 class_name WalledIn
 extends Node2D
-## People in the rock. Whoever he has seen and then left alone for a moment stands there otherwise: the pictures below it.
 
 const PATIENCE := 0.5
 const NEVER_SEEN := -1.0
-## px round his eyes in which he can have seen one
 const NEAR := Vector2(370.0, 230.0)
 
 var _gaze: PlayerGaze

@@ -1,25 +1,21 @@
 class_name EmptyHand
 extends Node2D
-## The hand over the beam. It jumps with each string that snaps, and with the last one it comes down behind him: nobody is in it.
 
 const BREATH := 2.5
 const PERIOD := 8.0
 const JUMP := 7.0
-## jumps per second
 const CALMS := 3.2
 const DROP := 1300.0
 const WEIGHT := 520.0
 const LEANS := -0.13
 const GONE := 3.0
 
-# off the place it hangs at, the sheet may move that place
 var _off := Vector2.ZERO
 var _clock := 0.0
 var _jump := 0.0
 var _falls := -1.0
 var _strings: Array[ColorRect] = []
 var _ends := PackedFloat32Array()
-# s since each of them snapped, below 0 it holds
 var _loose := PackedFloat32Array()
 
 

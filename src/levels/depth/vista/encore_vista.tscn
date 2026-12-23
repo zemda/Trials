@@ -4,11 +4,11 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
 [ext_resource type="Script" path="res://levels/depth/life/rocker.gd" id="rocker"]
 [ext_resource type="Script" path="res://levels/depth/life/cast_shadows.gd" id="shadows"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/cloth.svg" id="cloth"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/waves_far.svg" id="waves_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/waves_near.svg" id="waves_near"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/ship.svg" id="ship"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/wings.svg" id="wings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/cloth.png" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/waves_far.png" id="waves_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/waves_near.png" id="waves_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/ship.png" id="ship"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/wings.png" id="wings"]
 
 [node name="EncoreVista" type="Node2D"]
 z_index = -5

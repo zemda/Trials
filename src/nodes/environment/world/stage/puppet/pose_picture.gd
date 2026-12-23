@@ -1,9 +1,7 @@
 class_name PosePicture
 extends Sprite2D
-## A figure drawn into a small picture of its own, one texel for each of its cells, for a shader that wants it whole.
 
 const SIZE := Vector2i(112, 112)
-## where the pose has its root
 const MIDDLE := Vector2(56.0, 64.0)
 
 var painter := RigPainter.paint

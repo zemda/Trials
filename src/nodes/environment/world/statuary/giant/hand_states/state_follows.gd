@@ -1,5 +1,4 @@
 extends PalmState
-## empty and open, it comes to the height he stands on
 
 
 func update(delta: float) -> void:

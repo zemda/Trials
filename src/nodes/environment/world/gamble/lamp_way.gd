@@ -1,12 +1,9 @@
 class_name LampWay
 extends GambleWay
-## dashes that set out, a lamp at their end and one where he comes down
 
 const DASH := 6.0
-## px of the way that are drawn, the first ones lie in the thing that throws
 const DRAWN := Vector2(48.0, 150.0)
 const UNLIT := 0.3
-## the far lamp hangs over his head
 const OVER_HEAD := Vector2(0.0, -56.0)
 
 @onready var _near: Sprite2D = $Near

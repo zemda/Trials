@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_casing.svg" id="6_7_casing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_casing_n.svg" id="6_7_casing_n"]
 [ext_resource type="Shader" path="res://assets/shaders/stage/falling_light.gdshader" id="falling_light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_door.svg" id="6_7_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_door.png" id="6_7_door"]
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_door_n.svg" id="6_7_door_n"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/10_sea.ogg" id="10_sea"]
 

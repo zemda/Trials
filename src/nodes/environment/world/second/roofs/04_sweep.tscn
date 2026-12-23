@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/04_sweep.svg" id="04_sweep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/04_sweep.png" id="04_sweep"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/04_blown.ogg" id="04_blown"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

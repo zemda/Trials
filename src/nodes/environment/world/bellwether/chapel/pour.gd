@@ -1,12 +1,9 @@
 class_name Pour
 extends Object
-## what falls out of something, its picture is drawn out as it gets faster
 
 const SLICES := 7
 
 
-## at: where it leaves, size: how wide and how far down. since: s since the first of it, dry: s since the last of it, below 0 while it runs
-## shift: where in the picture, ends: how it is torn where it begins and stops
 static func draw(canvas: CanvasItem, art: Texture2D, at: Vector2, size: Vector2, gravity: float, since: float, dry: float, rate: float, tone := Color.WHITE, shift := 0.0, ends: Texture2D = null) -> void:
 	var half := gravity * 0.5
 	var down := sqrt(size.y / half)

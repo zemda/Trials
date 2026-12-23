@@ -1,5 +1,4 @@
 extends FSMState
-## stands dead still, looks at him, then makes off
 
 var _left := 0.0
 

@@ -1,11 +1,8 @@
 shader_type canvas_item;
 
-// seconds of air
 uniform float clock = 0.0;
-// px per second
 uniform vec2 fall = vec2(110.0, 620.0);
 uniform float unlike = 0.3;
-// comes again after this, bigger than any view
 uniform vec2 box = vec2(900.0, 560.0);
 uniform vec4 tone : source_color = vec4(0.53, 0.66, 0.56, 0.6);
 

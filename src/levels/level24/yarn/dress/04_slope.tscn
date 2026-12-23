@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_racks.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_giant.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_racks.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_giant.png" id="p2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_wedges.svg" id="p3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_heads.svg" id="p4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_slat.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_heads.png" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_slat.png" id="p5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_04_mark.svg" id="p6"]
 
 [node name="SlopeDress" type="Node2D"]

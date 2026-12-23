@@ -1,6 +1,5 @@
 shader_type canvas_item;
 render_mode skip_vertex_transform, unshaded;
-// the wave that hung over the town all the time. The lamp shows how near it is, and it comes down ahead of the teeth in it
 
 uniform float clock = 0.0;
 uniform float open = 1.0;
@@ -9,12 +8,9 @@ uniform vec2 lamp;
 uniform float heading;
 uniform float power = 0.0;
 uniform float bare = 0.0;
-// 32 cells of noise on each side
 uniform sampler2D cells : filter_linear, repeat_enable;
-// from the depth to the thin edge
 uniform vec4 tones[8] : source_color;
 uniform vec4 crest : source_color = vec4(0.88, 1.0, 0.95, 1.0);
-// px over the middle of the view, how far past him it has fallen in the end, and how much sooner than the jaw
 uniform float rest = 205.0;
 uniform float past = 60.0;
 uniform float early = 2.6;
@@ -65,7 +61,6 @@ void fragment() {
 	}
 	int step_ = clamp(int(floor(tone * 8.0 + bayer(at) - 0.5)), 0, 7);
 	vec3 water = inside < 2.0 ? crest.rgb * 0.80 : (inside < 4.0 ? mix(tones[7], crest, 0.2).rgb : tones[step_].rgb);
-	// the lamp shines into it from below
 	vec2 ray = world - lamp;
 	float off = length(ray);
 	float slope = (ray.y * beam_way.x - ray.x * beam_way.y) / max(dot(ray, beam_way), 0.001);

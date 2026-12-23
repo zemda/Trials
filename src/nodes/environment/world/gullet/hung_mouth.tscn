@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/mouth.tscn" id="mouth"]
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/hung_mouth_look.gd" id="look"]
 [ext_resource type="Shader" path="res://assets/shaders/gullet_breath.gdshader" id="breath"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_sack.svg" id="sack"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_trunk.svg" id="trunk"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_ring.svg" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_sack.png" id="sack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_trunk.png" id="trunk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_ring.png" id="ring"]
 
 [sub_resource type="ShaderMaterial" id="Breath"]
 shader = ExtResource("breath")

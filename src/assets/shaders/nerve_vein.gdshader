@@ -1,7 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// in lengths of the texture
 uniform float head = 100000.0;
 uniform float tail = 5.0;
 uniform vec4 rest : source_color = vec4(0.5, 0.42, 0.46, 1.0);

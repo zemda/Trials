@@ -28,7 +28,6 @@ var _things: Array[Node2D] = []
 var _places := PackedVector2Array()
 var _last := 0.0
 var _runs := false
-# s since he is through
 var _over := -1.0
 
 

@@ -1,8 +1,6 @@
 class_name CityStone
 extends Sprite2D
-## Somebody of stone who stands in another way each time the dark has had him for a while.
 
-## it stands in another way now
 signal turned
 
 ## the pictures it goes through, none: it always stands the same
@@ -27,7 +25,6 @@ func _ready() -> void:
 	visible = comes == 0
 
 
-## too large to be gone while it turns
 func is_giant() -> bool:
 	return get_instance_shader_parameter(&"stays") == 1.0
 

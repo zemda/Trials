@@ -1,20 +1,13 @@
 class_name StoneGuards
 extends UnseenStone
-## A file of guards. Only he interests them, whoever comes within reach of the first spear dies. The first one's feet are its place.
-## Until the take begins they sleep, grey and with their spears upright, and they hold while he is on the take's place.
 
-## the first one begins to lower his spear
 signal lowered
-## all their spears knock on the ground
 signal stepped
 
-## px of a turn from edge to edge, and rad they lean
 const STRIDE := 15.0
 const LEAN := 0.075
-## px between two knocks
 const STEP := STRIDE * 4.0
 const AWAKE := &"awake"
-## s it takes to lower a spear, and by how much the next one is later
 const LOWERS := 0.22
 const NEXT := 0.025
 const BREAST := Rect2(-10.0, -46.0, 20.0, 46.0)
@@ -36,7 +29,6 @@ const BREAST := Rect2(-10.0, -46.0, 20.0, 46.0)
 @export var guard: Sprite2D
 
 var _walked := 0.0
-# s since they began to lower their spears
 var _awake_for := 0.0
 
 @onready var _file: Array[Sprite2D] = [guard]
@@ -106,7 +98,6 @@ func _wake(delta: float) -> void:
 	_hold_spears()
 
 
-# the pictures go from lowered to upright
 func _hold_spears() -> void:
 	for i in _file.size():
 		var part := clampf((_awake_for - NEXT * i) / LOWERS, 0.0, 1.0)

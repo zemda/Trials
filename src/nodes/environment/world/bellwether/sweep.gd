@@ -3,12 +3,9 @@ class_name Sweep
 extends Node2D
 
 const HEARD := 900.0
-# behind the house he is in
 const BEHIND_Z := -3
-# px, iron is narrower than this, and one cage if it is not higher than that
 const IRON := 32.0
 const CAGE := 64.0
-# a stem is narrower than this, a tree higher than that
 const STEM := 48.0
 const TREE := 300.0
 const LOOKS: Dictionary[StringName, PackedScene] = {
@@ -32,7 +29,6 @@ const LOOKS: Dictionary[StringName, PackedScene] = {
 @export var look: PackedScene
 
 var seen: SweepLook
-# it only passes by
 var harmless := false
 
 var _in_row: InRow

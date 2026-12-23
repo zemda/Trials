@@ -1,9 +1,7 @@
 class_name UnpickWait
 extends FSMState
-## until he has run past it on its edge, then a little longer
 
 var _left := 0.0
-## he has passed it, it will not sleep any more
 var seen := false
 
 var weaver: UnpickingWeaver:

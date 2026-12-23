@@ -1,6 +1,5 @@
 class_name WoundDrum
 extends Sprite2D
-## winds up the rope of the piece it draws in
 
 @export var draws: WreckPiece
 ## px of rope one turn takes up

@@ -1,9 +1,7 @@
 class_name TryPuppet
 extends LimpFigure
-## One of his tries on strings. Acts it, and where it ends it hangs until all of them bow.
 
 const FEET := Vector2(0.0, 3.0)
-## s until what hangs has come to rest
 const SETTLES := 1.4
 const SWAY := Vector2(2.2, 1.1)
 const STRING := Color(0.93, 0.86, 0.68)
@@ -11,20 +9,15 @@ const STRINGS := PuppetFigure.STRINGS
 const BENT := 1.05
 const BENDS: Array[int] = [RigPose.CHEST, RigPose.HEAD, RigPose.SHOULDER_L, RigPose.SHOULDER_R, RigPose.ELBOW_L, RigPose.ELBOW_R, RigPose.HAND_L, RigPose.HAND_R]
 
-## s after the others
 var waits := 0.0
-## times as fast as he was
 var rate := 1.0
 var first_sample := 0.0
 var last_sample := 0.0
 var track: RecordedPlayer
 var ceiling := 0.0
-## of its strings, many of them would be a curtain
 var strings_seen := 0.32
-## px beside its place from where they let it down, none for one who comes on his own feet
 var comes_from := Vector2.ZERO
 var comes_in := 0.7
-## s when it has come down
 var stands_at := 0.0
 
 var _rig: PlayerRig
@@ -40,7 +33,6 @@ var _is_new := true
 var _hangs := false
 var _hung := 0.0
 var _phase := 0.0
-## 0 as it hangs, 1 on its feet
 var _up := 0.0
 var _bow := 0.0
 
@@ -64,7 +56,6 @@ func is_new() -> bool:
 	return _is_new
 
 
-## s until it has come to its end
 func ends_at() -> float:
 	return waits + (last_sample - first_sample) / (rate * GhostRecorder.SAMPLE_RATE)
 
@@ -102,7 +93,6 @@ func _step(sample: float, beside: Vector2, delta: float) -> void:
 	_is_first = false
 
 
-## nobody pulls any more
 func hang() -> void:
 	_hangs = true
 	_go_limp(_rig.view.current_pose())
@@ -124,7 +114,6 @@ func swing(delta: float) -> void:
 		_bones.step(GRAVITY, delta)
 
 
-## up 0 to 1 on its feet again, bow 0 to 1 how deep
 func thank(up: float, bow: float) -> void:
 	_up = up
 	_bow = bow
@@ -157,7 +146,6 @@ func _sway() -> void:
 	rotation = aside / 200.0
 
 
-## a larger one stands on the same ground
 func _lifted() -> Vector2:
 	return FEET * (1.0 - scale.y)
 

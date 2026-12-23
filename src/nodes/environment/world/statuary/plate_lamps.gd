@@ -1,8 +1,6 @@
 extends Node2D
-## a lamp for each weight its plate asks for
 
 const LAMP: Texture2D = preload("res://assets/sprites/world/statuary/weight_lamp.svg")
-## px between two lamps
 const APART := 20.0
 
 ## empty is the plate it stands on
@@ -39,7 +37,6 @@ func show_on(_on: bool) -> void:
 
 
 func _light() -> void:
-	# a clasp keeps them all lit
 	var kept := plate.latch and plate.is_on()
 	for i in _lamps.size():
 		_lamps[i].frame = 1 if kept or i < _weight else 0

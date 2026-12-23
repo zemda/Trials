@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_empties.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_shelves.svg" id="p2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_holes.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_empties.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_shelves.png" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_holes.png" id="p3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_toppled.svg" id="p4"]
 
 [node name="HatchDress" type="Node2D"]

@@ -1,6 +1,5 @@
 class_name LoomSketch
 extends Node2D
-## Shows the edges of the cloth: what is sewn, what of it already carries and how high he has to be to sew.
 
 const FINE := Vector2(0.5, 0.5)
 
@@ -51,7 +50,6 @@ func _draw() -> void:
 			draw_dashed_line(Vector2(0.0, line), Vector2(_cloth.extent().x, line), pale, 1.0, 9.0)
 
 
-## at the posts it runs on behind them
 func _draw_yarn(from: float, to: float, y: float) -> void:
 	var near := from - ClothEdge.CELL if from <= 0.0 else from
 	var far := to + ClothEdge.CELL if to >= _cloth.extent().x else to
@@ -60,7 +58,6 @@ func _draw_yarn(from: float, to: float, y: float) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## threads hang into the hole of the hem from both sides
 func _draw_tear(sewn: Array[Vector2i]) -> void:
 	for i in sewn.size() - 1:
 		for side in 2:

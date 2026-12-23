@@ -1,6 +1,5 @@
 class_name GustHairs
 extends Node2D
-## tufts on the walls of a gust: they hang while it is calm and stream with it
 
 const HANGS := 0.34
 const STREAMS := 0.5
@@ -11,7 +10,6 @@ const LEAN := &"lean"
 @export var wind: WindZone
 
 var _tufts: Array[Sprite2D] = []
-## of each tuft how far it leans when it hangs and when it streams
 var _leans := PackedVector2Array()
 var _age := 0.0
 

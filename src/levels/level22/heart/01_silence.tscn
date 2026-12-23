@@ -1,12 +1,12 @@
 [gd_scene format=4]
 
 [ext_resource type="Material" path="res://assets/shaders/laid_bare_material.tres" id="bare"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_6_rock_left.svg" id="4_6_rock_left"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/rock_deep.svg" id="rock_deep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_6_rock_left.png" id="4_6_rock_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/rock_deep.png" id="rock_deep"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_x05gi"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/vein_way.tscn" id="p1_vein_way"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pulse_crab.tscn" id="p3_pulse_cr"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_1_skin.svg" id="d_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_1_skin.png" id="d_skin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_1_worm.svg" id="d_worm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_1_trail.svg" id="d_trail"]
 

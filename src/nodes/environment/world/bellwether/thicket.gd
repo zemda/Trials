@@ -1,7 +1,6 @@
 @tool
 class_name Thicket
 extends Sweep
-## dense wood over the roofs, the land runs through it until it has passed
 
 @export var land: SlidingLand
 
@@ -25,7 +24,6 @@ func reset() -> void:
 	size.x = _wide
 
 
-## its end comes by
 func pass_by() -> void:
 	_passes = true
 

@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_wihdl"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_lamp.svg" id="lamp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_stump.svg" id="stump"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_behind.svg" id="behind"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_capital.svg" id="capital"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_stump.png" id="stump"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_behind.png" id="behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_capital.png" id="capital"]
 
 [node name="B03NoFloor" type="Node2D" unique_id=491243787]
 

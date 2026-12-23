@@ -1,6 +1,5 @@
 class_name BoardWorks
 extends Node2D
-## Under the floor the cords of a board run over wheels. A bone on their pins keeps them together, so the board stays level.
 
 const RADIUS := 20.5
 const PIN := 12.0

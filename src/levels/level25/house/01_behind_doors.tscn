@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_strangers.svg" id="strangers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_strangers.png" id="strangers"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_lost.svg" id="lost"]
 
 [sub_resource type="Animation" id="Knocking"]

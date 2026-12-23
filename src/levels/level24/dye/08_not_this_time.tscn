@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/eye.tscn" id="x4_eye"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="x5_SwitchGate"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_8_jar.svg" id="d_3_8_jar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_8_vat.svg" id="d_3_8_vat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_8_vat.png" id="d_3_8_vat"]
 [ext_resource type="PackedScene" path="res://levels/level24/dye/hatch_light.tscn" id="d_hatch_light"]
 [node name="B08NotThisTime" type="Node2D" unique_id=474264754]
 

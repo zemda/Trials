@@ -1,9 +1,6 @@
 class_name StoneFigure
 extends AnimatableBody2D
-## Somebody who turned to stone in the middle of a step. Once he has gone past it gets up and comes after him in the dark
-## behind his back, right up to him, with its hand out. It stops in the tick he turns round, and then one can stand on it.
 
-## off its knees, behind his back
 signal rose
 
 const LOOK := &"look"
@@ -11,23 +8,15 @@ const EYES := &"eyes"
 const THERE := &"there"
 const MOON := &"moon"
 const GROUP := &"stone_figures"
-## hearts beside his own, a figure goes to the nearest
 const BAIT := &"stone_bait"
-## what it cannot walk through, wall_rect() in world px
 const WALLS := &"stone_walls"
-## what carries it besides the ground of the level
 const FLOORS := &"stone_floors"
-## nobody sees it move: what is left of it then, and s until it can be made out again
 const GHOST := 0.1
 const SETTLES := 0.35
-## of its breast
 const HEART := Vector2(0.0, -30.0)
-## px of its shoulders and half their width, as it is drawn
 const HEIGHT := 46.0
-## px of a gate over its floor once it took it on, he fits through that
 const KNELT := 35.0
 const HALF := 13.0
-## pictures of the strip
 enum Pose { KNEELS, RISES, STANDS, REACHES, BEGS }
 
 ## px it keeps from him, as far as its hand goes
@@ -63,18 +52,12 @@ enum Pose { KNEELS, RISES, STANDS, REACHES, BEGS }
 ## px of the plinth it knelt on
 @export var plinth := 11.0
 
-## unseen long enough to move
 var stirs := false
-## 0 on its knees, 1 up
 var risen := 0.0
 var walked := 0.0
-## px per s it went this tick
 var pace := 0.0
-## px its shoulders are over its floor
 var top := HEIGHT
-## world x of the weight it carries
 var load_x := 0.0
-## 0 to 1, how bright its edges are in the dark
 var moon := 0.0
 var flame: FlameLight
 
@@ -120,10 +103,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# a restart frees him while the level is still up
 	if not is_instance_valid(_player):
 		return
-	# it has to pass close by to be woken
 	if risen == 0.0 and absf(_player.global_position.x - global_position.x) > ReplayTrack.REACH.x:
 		return
 	var seen := _gaze.holds(global_position + HEART) or _carries()
@@ -134,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	if stirs:
 		_shape.disabled = true
 	elif seen and risen == 1.0 and _shape.disabled and _fsm.current_state != _bears:
-		# never around him, and kneeling at the side of the street it is in nobody's way
+		# it never turns solid around him
 		_shape.disabled = _player.body_rect().grow(1.0).intersects(_box())
 	_fsm.step(delta)
 	if pace > 0.0:
@@ -189,17 +170,14 @@ func is_up() -> bool:
 	return risen == 1.0
 
 
-## he stands in the light of a flame it does not dare into
 func is_shone_out() -> bool:
 	return shuns_fire and flame != null and flame.falls_on(global_position.y)
 
 
-## seen or not, on its knees it is too light
 func press_rect() -> Rect2:
 	return Rect2(global_position - Vector2(9.0, 4.0), Vector2(18.0, 5.0)) if is_up() else Rect2()
 
 
-## he or his stone body is past its face, on its storey, in its beat
 func woken() -> bool:
 	var body := _player.body_rect()
 	if _player.is_on_floor() and _is_past(Vector2(body.get_center().x, body.end.y)):
@@ -214,18 +192,15 @@ func _is_past(point: Vector2) -> bool:
 	return (point.x - global_position.x) * facing >= wakes and absf(point.y - global_position.y) <= storey 			and (beat == null or beat.get_global_rect().has_point(point + HEART * 0.5))
 
 
-## what it goes to, his heart or whatever is nearer than that
 func heart() -> Vector2:
 	var best := _player.body_rect().get_center()
 	if get_tree().get_node_count_in_group(BAIT) > 0:
 		for bait: Node2D in get_tree().get_nodes_in_group(BAIT):
-			# a body of his that is not there calls nobody
 			if bait.is_visible_in_tree() and bait.global_position.distance_squared_to(global_position) < best.distance_squared_to(global_position):
 				best = bait.global_position
 	return best
 
 
-## a gate comes down on it
 func under(gate: Rect2) -> bool:
 	return absf(global_position.x - gate.get_center().x) < gate.size.x * 0.5 + HALF - 2.0 \
 			and gate.position.y < global_position.y and gate.end.y > global_position.y - top
@@ -249,13 +224,11 @@ func faces_left() -> bool:
 
 func pose(frame: Pose, on_plinth := false) -> void:
 	_art.frame = frame
-	# over the edge it stands on, so its weight goes up and down
 	var tilt := lean * sin(walked / stride * PI)
 	_art.rotation = tilt
 	_art.position.y = -foot * sin(absf(tilt)) - (plinth if on_plinth else 0.0)
 
 
-## with him on its shoulders it has got what it came for
 func _carries() -> bool:
 	var body := _player.body_rect()
 	return not _shape.disabled and body.end.y < _box().position.y + 3.0 and body.grow(2.0).intersects(_box())

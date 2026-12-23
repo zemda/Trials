@@ -1,6 +1,5 @@
 shader_type canvas_item;
 render_mode skip_vertex_transform, unshaded, blend_add;
-// the light of the lamp in the rain. It turns, but the drops in it stand as long as he does
 
 uniform float clock = 0.0;
 uniform vec2 lamp;

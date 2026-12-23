@@ -1,6 +1,5 @@
 class_name Stirs
 extends Node2D
-## Hangs from its place and swings in the air he makes when he goes by, nothing else moves it.
 
 const SLOWEST := 60.0
 

@@ -1,6 +1,5 @@
 class_name TurnedPart
 extends RefCounted
-## What he did, seen from the other side.
 
 
 static func of(part: RecordingPart, middle: float) -> RecordingPart:

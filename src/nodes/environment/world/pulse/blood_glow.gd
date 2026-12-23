@@ -1,6 +1,5 @@
 class_name BloodGlow
 extends CanvasLayer
-## rising blood he cannot see yet shows as a glow from the lower edge of the picture
 
 ## tiles under him at which the glow begins
 @export var from := 22.0

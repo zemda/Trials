@@ -1,7 +1,5 @@
 extends FSMState
-## sits and looks at him, then crawls round under the hole
 
-## px it goes under the edge
 const UNDER := 30.0
 const BEHIND := 0.45
 

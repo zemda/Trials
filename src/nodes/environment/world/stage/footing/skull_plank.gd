@@ -1,17 +1,13 @@
 class_name SkullPlank
 extends StageFloor
-## carries as many as it has skulls, with one more on it it breaks. whole again each round
 
 signal creaked
 signal broke
 
 const SAGS := 5.0
-## px of each half that splinter
 const TORN := 12.0
-## texels of the drawings for one px, and of one skull
 const FINE := 2.0
 const SKULL := Vector2(80.0, 94.0)
-## rad/s² and px/s²
 const SWINGS := 9.0
 const DROPS := 420.0
 const FALLS_FOR := 0.8

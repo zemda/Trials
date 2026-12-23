@@ -1,11 +1,8 @@
 class_name StoneFist
 extends UnseenStone
-## Fingers over a way. A lamp on its back from outside holds them up, unseen they fall, hold whom they have and let him out where he came from.
-## Its place is the end of the floor he comes from.
 
 signal closed
 
-## under his look they sag by px and shake that often a second, as if they were too heavy for it
 const SAGS := 3.0
 const SAG_TAKES := 0.9
 const SHAKES := 20.0
@@ -84,7 +81,6 @@ func _hold(delta: float) -> void:
 			_player.launch(lets_go)
 
 
-# held up by his look alone
 func _strain(delta: float) -> void:
 	if not is_lit or _shut >= 1.0:
 		body.position.y = 0.0
@@ -98,11 +94,9 @@ func _move(by: float) -> void:
 	_shut = clampf(_shut + by, 0.0, 1.0)
 	fingers.position.y = -way.y * (1.0 - _shut)
 	_bend()
-	# he is never pushed, whoever is under it is taken
 	_wall.set_deferred(&"disabled", _shut < 1.0)
 
 
-# each picture bends them by a third of the way more, the tips stay where the wall ends
 func _bend() -> void:
 	for finger: Sprite2D in _bones:
 		var last := finger.vframes - 1

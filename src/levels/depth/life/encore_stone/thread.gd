@@ -1,5 +1,4 @@
 extends Line2D
-## A string that holds one of them and goes up into the dark.
 
 ## where it holds in each of the pictures
 @export var holds: PackedVector2Array

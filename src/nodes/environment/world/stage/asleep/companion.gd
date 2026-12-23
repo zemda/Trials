@@ -7,10 +7,8 @@ signal became_one
 const SIT := &"SIT"
 const RISE := &"RISE"
 const TINT := Color(0.62, 0.57, 1.0, 0.6)
-## s from the boards to its feet, and from its own steps into his
 const RISES := 0.95
 const FALLS_IN := 0.5
-## px/s²
 const PICKS_UP := 420.0
 const FADES := 1.1
 const HEAD := Vector2(0.0, -24.0)
@@ -34,7 +32,6 @@ var _at := Vector2.ZERO
 var _speed := 0.0
 var _aside := 0.0
 var _farthest := -INF
-## s since it got up and since they are one, below 0 not yet
 var _up := -1.0
 var _one := -1.0
 
@@ -124,7 +121,6 @@ func _fall_in_with(his: RigPose) -> void:
 		_pose.blend(own, _pose, smoothstep(RISES, RISES + FALLS_IN, _up))
 
 
-## the classic player has no rig running, then its own one is stepped from what he does
 func _step_like_him(delta: float) -> void:
 	var at := _player.global_position + Vector2(_aside, 0.0)
 	var flip := _player.animated_sprite_2d.flip_h

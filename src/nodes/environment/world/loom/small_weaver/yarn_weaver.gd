@@ -1,6 +1,5 @@
 class_name YarnWeaver
 extends SmallWeaver
-## Pulls its own yarn from one spot to another, leaves it tied a while and rolls it up, by the clock.
 
 ## the two ends of its yarn, px from its place
 @export var from := Vector2(32, 0)

@@ -1,6 +1,5 @@
 class_name LeadsUnder
 extends Node
-## a house without him goes ahead under what hangs too low, on its knees, and steps aside
 
 @export var house: WalkingHouse
 ## its middle is over this x once nothing hangs over it any more

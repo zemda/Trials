@@ -1,6 +1,5 @@
 class_name CaughtPaint
 extends Node
-## gives the shader of its parent the time of the air as `clock`, in seconds
 
 const CLOCK := &"clock"
 

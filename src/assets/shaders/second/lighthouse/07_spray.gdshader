@@ -1,9 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded, skip_vertex_transform;
-// the sea in the air when the wave hits the tower, all that is solid stands in front of it
 
 uniform vec2 around = vec2(0.0);
-// how much of it there is, where it flies and for how long already
 uniform float spray = 0.0;
 uniform vec2 drift = vec2(0.0, -1.0);
 uniform float clock = 0.0;
@@ -33,7 +31,6 @@ float drops(vec2 p, float wide, float fast, float thick) {
 
 void fragment() {
 	vec2 p = floor((at - pivot) / grain);
-	// thickest where it comes from
 	float thick = spray * smoothstep(0.75, -0.55, dot(at - 0.5, drift));
 	float wet = max(drops(p, 2.0, 900.0, thick), drops(p + 300.0, 1.0, 620.0, thick));
 	COLOR = vec4(0.62, 0.86, 0.75, wet * spray * (0.35 + 0.4 * hash(floor(p / 3.0))));

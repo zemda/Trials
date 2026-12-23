@@ -1,12 +1,9 @@
 class_name LitSkin
 extends StaticBody2D
-## A skin over a hole, from its left end. The light draws it tight and there it bears him, in the dark it hangs and he falls through.
 
 const TILE := 16.0
 const THICK := 6.0
-## px, how far down it is drawn
 const HANGS := 56.0
-## px, less than this of it does not bear him
 const LEAST := 6.0
 
 @export var house: TurnedSet
@@ -14,7 +11,6 @@ const LEAST := 6.0
 ## tiles
 @export var length := 14
 
-## at x it bears him now, or no longer
 signal tightened(at: Vector2)
 signal gave(at: Vector2)
 
@@ -35,7 +31,6 @@ func _ready() -> void:
 	_look.set_shader_parameter(&"length", length * TILE)
 	_cut_skin()
 	house.went_back.connect(_set_back)
-	# it sags either way up
 	house.hung.connect(func(turned_over: bool) -> void: _skin.scale.y = -1.0 if turned_over else 1.0)
 
 

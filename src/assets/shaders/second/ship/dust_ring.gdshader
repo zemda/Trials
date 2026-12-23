@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// a ring of air with the dust it drags along: the line in front is exact, all behind it is torn
 uniform float radius = 0.0;
 uniform float strength = 1.0;
 uniform vec4 crest : source_color = vec4(0.953, 0.937, 0.69, 1.0);
@@ -21,7 +20,6 @@ float hash(vec2 p) {
 	return fract((p.x + p.y) * p.x);
 }
 
-// goes round after `wide` cells
 float soft(vec2 p, float wide) {
 	vec2 i = floor(p);
 	vec2 f = smoothstep(0.0, 1.0, p - i);
@@ -50,7 +48,6 @@ void fragment() {
 		float thick = cloud(turn, behind);
 		float body = 1.0 - behind / trail;
 		float full = pow(body, 1.4) * 1.5 - thick * 1.15 + dither;
-		// what the fire in its middle reaches is bright, the outside of a puff dark
 		float light = clamp((cloud(turn, behind + 5.0) - thick) * 2.6 + 0.42 + 0.3 * body + dither, 0.0, 1.0);
 		vec2 chip = vec2(floor(turn * floor(far * 1.6)), floor(behind / 2.0));
 		bool flies = hash(chip + 3.0) > 0.985 && behind > 3.0 && body > 0.2;

@@ -1,6 +1,5 @@
 class_name SinkingSkin
 extends DepthLayer
-# land that sinks wears the skin of the ground and takes its picture down with it, its water is at its own y
 
 const UNDER := preload("res://levels/depth/life/herd/low_ground/goes_under.tres")
 
@@ -12,7 +11,6 @@ var _gone := PackedVector2Array()
 func build(context: DepthContext) -> void:
 	_lands.clear()
 	_homes.clear()
-	# a window in the menu lays only a strip of ground, which belongs to no room
 	if context.ground.owner == null:
 		return
 	for sinking: Node2D in context.ground.owner.find_children("*", "SinkingLand", true, false):

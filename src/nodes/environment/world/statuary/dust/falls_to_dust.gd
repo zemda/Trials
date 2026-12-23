@@ -1,6 +1,5 @@
 class_name FallsToDust
 extends Node2D
-## Whatever stands in here, of stone or not, lets go from the top down and is a heap of light dust. Its place is the foot.
 
 signal began
 signal gone
@@ -105,5 +104,4 @@ func _as_one(on: bool) -> void:
 	material = DISSOLVE if on else null
 	RenderingServer.canvas_item_set_canvas_group_mode(get_canvas_item(), RenderingServer.CANVAS_GROUP_MODE_TRANSPARENT if on else RenderingServer.CANVAS_GROUP_MODE_DISABLED, 8.0, true, 8.0, false)
 	if not on:
-		# the group leaves a white sheet behind
 		RenderingServer.canvas_item_clear(get_canvas_item())

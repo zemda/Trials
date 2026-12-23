@@ -1,7 +1,6 @@
 class_name Mouth
 extends StaticBody2D
 
-## toothed is false for one that only chews
 signal gaped(toothed: bool)
 signal closed
 signal snapped
@@ -62,7 +61,6 @@ func _physics_process(_delta: float) -> void:
 		_trembles = not _trembles
 		if _trembles:
 			trembled.emit(not toothless)
-	# started without the menu the player comes after the level
 	if _open and _player.is_node_ready() and not _player.is_dead and not _player.is_carried and _has_him():
 		if toothless:
 			_chew.take(_player, self)

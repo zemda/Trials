@@ -1,20 +1,13 @@
 shader_type canvas_item;
 render_mode unshaded;
-// puffs of smoke that leave a fire: each swells on its way, tears and is gone
 
 uniform float clock = 0.0;
-// two soft clouds without a seam, the small one is green
 uniform sampler2D billows : filter_linear, repeat_enable;
-// seconds from the fire to nothing
 uniform float life = 1.5;
-// px it gets in that time, and how far beside it
 uniform vec2 way = vec2(120.0, -60.0);
 uniform vec2 spread = vec2(20.0, 14.0);
-// px across, new and at its end
 uniform vec2 widths = vec2(18.0, 58.0);
-// where the fire is, from a puff
 uniform vec2 fire = vec2(-1.0, 0.3);
-// how far its edge breaks up
 uniform float thin = 0.3;
 
 const vec3 TONES[6] = {vec3(0.06, 0.049, 0.045), vec3(0.092, 0.071, 0.061), vec3(0.135, 0.099, 0.08), vec3(0.2, 0.138, 0.1), vec3(0.34, 0.19, 0.105), vec3(0.54, 0.27, 0.11)};

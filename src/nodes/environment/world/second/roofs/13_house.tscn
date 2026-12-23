@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/13_house.svg" id="13_house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/13_house.png" id="13_house"]
 
 [node name="House" type="Node2D"]
 z_index = -2

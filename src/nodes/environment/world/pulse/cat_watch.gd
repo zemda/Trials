@@ -1,6 +1,5 @@
 class_name CatWatch
 extends Sprite2D
-## A cat that turns its head after him, looks up when he hangs above it and blinks.
 
 const SIDES := 3
 const UP := 3

@@ -1,11 +1,9 @@
 class_name FrontDoor
 extends StaticBody2D
-## The way out of the house. It opens to the side and lets the grey of the quay in.
 
 signal opened
 
 const TILE := 16.0
-## the leaf in the light of the quay
 const DAYLIT := Color(1.35, 1.6, 1.85)
 
 ## tiles, from its place up

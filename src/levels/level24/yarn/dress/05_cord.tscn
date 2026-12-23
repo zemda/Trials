@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_drums.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_coils.svg" id="p2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_hemp.svg" id="p3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_small.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_drums.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_coils.png" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_hemp.png" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_small.png" id="p4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_wheel.svg" id="p5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_drum.svg" id="p6"]
 

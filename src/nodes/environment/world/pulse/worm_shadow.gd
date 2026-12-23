@@ -1,6 +1,5 @@
 class_name WormShadow
 extends Line2D
-## The shadow of the worm on a sheet, seen only while a beat shines through the skin. Its points are texels of the sheet
 
 const SHEET := &"sheet"
 const TAKES: Array[StringName] = [&"tones", &"heat", &"strength"]

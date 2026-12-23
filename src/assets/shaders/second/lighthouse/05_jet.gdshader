@@ -1,13 +1,9 @@
 shader_type canvas_item;
-// sea that shoots in through a window. It flies to the right end of the rectangle, the first `slug` px of it strike, behind them it tears into threads
 
 uniform float clock = 0.0;
 uniform float slug = 96.0;
-// px it flies in a second, only the look of the water in it
 uniform float speed = 420.0;
-// how much wider its head is, and how far drops fly ahead of it
 uniform float crown = 0.0;
-// the outer faces of the walls it comes out of, px in the level
 uniform vec2 walls = vec2(-1e6, 1e6);
 uniform vec4 tones[8] : source_color;
 uniform vec4 crest : source_color = vec4(0.88, 1.0, 0.95, 1.0);
@@ -27,13 +23,11 @@ void fragment() {
 	}
 	vec2 size = 1.0 / fwidth(UV) * vec2(fwidth(world.x) + fwidth(world.y)) * 0.5;
 	vec2 at = floor(world) + 0.5;
-	// px behind its tip and px from its middle
 	float behind = floor((1.0 - UV.x) * size.x);
 	float across = floor((UV.y - 0.5) * size.y) + 0.5;
 	float half_ = size.y * 0.5;
 	float flow = behind + clock * speed;
 	float torn = clamp((behind - slug) / 60.0, 0.0, 1.0);
-	// a blunt head, wider when it has a crown, then a neck
 	float head = 1.0 - pow(clamp(1.0 - behind / (half_ * 1.1), 0.0, 1.0), 2.4);
 	float wide = half_ * mix(0.80, 1.0, crown * smoothstep(70.0, 14.0, behind)) * head;
 	wide -= (2.0 + 5.0 * torn) * noise(vec2(flow * 0.055, 4.0 + sign(across))) + 2.0 * noise(vec2(flow * 0.21, 9.0 + sign(across)));

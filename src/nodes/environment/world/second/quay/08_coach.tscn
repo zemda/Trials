@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/quay/runaway_coach.gd" id="runaway_coach"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_horse.svg" id="08_horse"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_horse.png" id="08_horse"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_traces.svg" id="08_traces"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_man.svg" id="08_man"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_man.png" id="08_man"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_coach.svg" id="08_coach"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_wheel.svg" id="08_wheel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_wheel_small.svg" id="08_wheel_small"]

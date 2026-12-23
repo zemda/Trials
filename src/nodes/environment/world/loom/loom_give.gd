@@ -1,9 +1,7 @@
 class_name LoomGive
 extends Node
-## The cloth gives where he is, rings where he lands and jumps when the batten beats.
 
 const RINGS := 4
-## seconds until a ring is gone
 const RING_LIFE := 1.6
 
 @export var rest_depth := 1.7
@@ -59,7 +57,6 @@ func _physics_process(delta: float) -> void:
 		_paint.set_shader_parameter(&"ringing", RINGS if _rings_left > 0.0 else 0)
 
 
-## a spot from its upper left corner
 func ring(at: Vector2, strength: float) -> void:
 	_rings[_next] = Vector4(at.x, at.y, 0.0, strength)
 	_rings_left = RING_LIFE + 0.1

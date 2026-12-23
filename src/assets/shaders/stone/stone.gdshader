@@ -2,67 +2,45 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
 
-// Stone people. Their picture is no colour: red and green are the way a pixel faces, blue is its own shade, from 128 on it is bronze.
-// So the light on them is right at every angle and comes from where he stands. Turned pictures are drawn anew on the pixels of the world.
+// red and green are the way a pixel faces, blue its shade, from 128 on it is bronze
 
-// 1 in his look, 0 behind his back
 instance uniform float look = 0.0;
-// where his eyes are
 instance uniform vec2 eyes;
-// how much of it can be made out in the dark, all of it in his look
 instance uniform float there = 1.0;
-// less while he is behind it and has to be seen
 instance uniform float veil = 1.0;
-// 1 opens a soft hole round him in what closes over him
 instance uniform float hole = 0.0;
-// light that lies on its upper rims in the dark
 instance uniform float edge = 0.0;
-// how much air is in front of it
 instance uniform float air : hint_range(0.0, 1.0) = 0.0;
-// where he looks, from -1 to 1: only that side of him is lit. 2 lights all of it
 instance uniform float side = 2.0;
-// 0 it is grey in the dark, it sleeps
 instance uniform float awake : hint_range(0.0, 1.0) = 1.0;
-// how bright it gets, what he only runs past less than what he deals with
 instance uniform float most = 1.0;
-// moonlight on its upper edges, for what comes after him in the dark
 instance uniform float moon : hint_range(0.0, 1.0) = 0.0;
-// veins, pores and rain in the stone, half grey is untouched
 uniform sampler2D grain : repeat_enable, filter_nearest;
 uniform float worn : hint_range(0.0, 2.0) = 1.0;
-// dents, cracks and strokes of the chisel: red and green are the way down, blue is the height
 uniform sampler2D relief : repeat_enable, filter_linear;
 uniform float carved : hint_range(0.0, 4.0) = 0.0;
-// px his eyes are in front of the stone, and px after which half of the light is left
 uniform float front = 130.0;
 uniform float reach = 430.0;
 uniform float gain = 1.45;
-// how much of the light is left right behind him, so that he stands out
 uniform float near : hint_range(0.0, 1.0) = 1.0;
 uniform vec3 marble : source_color = vec3(0.70, 0.65, 0.55);
 uniform vec3 bronze : source_color = vec3(0.27, 0.54, 0.44);
 uniform vec3 star : source_color = vec3(0.34, 0.58, 0.62);
 uniform vec3 star_on_bronze = vec3(0.7, 1.1, 0.9);
-// bare metal is never darker, lit or not
 uniform vec3 bare : source_color = vec3(0.0);
-// how much of the stars lies on flat stone and on its rims
 uniform vec2 starry = vec2(0.10, 0.75);
 uniform vec3 night : source_color = vec3(0.030, 0.052, 0.066);
 uniform vec3 haze : source_color = vec3(0.075, 0.115, 0.125);
 uniform vec3 moonlight : source_color = vec3(0.90, 1.0, 1.0);
-// how much more of its stone shows in it
 uniform float moonlit = 2.2;
 
 const vec3 GREY = vec3(0.3, 0.5, 0.2);
 const float TONES = 40.0;
-// the same relief once more, larger and turned, so that it is not seen to repeat
 const mat2 BROAD = mat2(vec2(0.239, 0.164), vec2(-0.164, 0.239));
 const float BROAD_DEEP = 1.38;
 
-// px from him over which it gets as bright as it is
 const vec2 AROUND = vec2(20.0, 110.0);
 
-// px under his eyes that are his middle, px round it that are open and closed again, and what is left in it
 const float HEART = 7.0;
 const vec2 OPEN = vec2(17.0, 29.0);
 const float LEFT = 0.15;
@@ -88,7 +66,6 @@ vec2 slope(vec4 cut) {
 	return cut.rg * 255.0 / 127.0 - 1.0;
 }
 
-// how far a px of the world lies on the edge towards the sky
 float moon_edge(float over, float higher, float left, float right) {
 	return max(1.0 - step(0.5, over), max(0.45 * (1.0 - step(0.5, higher)), 0.8 * (1.0 - step(0.5, min(left, right)))));
 }
@@ -109,7 +86,6 @@ void fragment() {
 		vec4 cut = textureLod(relief, at, 0.0);
 		dent = slope(cut) + BROAD_DEEP * slope(textureLod(relief, BROAD * at, 0.0)) * BROAD;
 		dust = cut.b - 0.5;
-		// its edges are chipped too
 		stone = textureLod(TEXTURE, UV + (from_corner + dust * vec2(3.0, 2.1) / wide) * TEXTURE_PIXEL_SIZE, 0.0);
 		if (stone.a < 0.5) {
 			discard;
@@ -128,7 +104,6 @@ void fragment() {
 	float lit = look;
 	if (abs(side) <= 1.0) {
 		lit *= looked_at(-to_eyes.xy, side);
-		// brightest where he looks, not where he stands
 		beam *= 0.12 + 0.88 * smoothstep(-0.1, 0.92, dot(-to_eyes / far, normalize(vec3(side, 0.0, -0.42))));
 	}
 	beam *= mix(near, 1.0, smoothstep(AROUND.x, AROUND.y, length(to_eyes.xy)));

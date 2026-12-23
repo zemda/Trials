@@ -1,6 +1,5 @@
 class_name ShaftCat
 extends ShipCat
-## the cat where the way goes up and turns: what counts is not what lies to the right of him, but how far he is from the seats
 
 
 func _physics_process(_delta: float) -> void:
@@ -27,7 +26,6 @@ func _on_flow_changed(flow: int) -> void:
 		_go_on()
 
 
-## it waits in the beat whose entry is the nearest
 func _sit_before_him() -> void:
 	if _seats.is_empty():
 		_measure()
@@ -42,7 +40,6 @@ func _sit_before_him() -> void:
 	_sit_on(seat)
 
 
-## once he has gone past and lost sight of it, it takes a way of its own
 func _be_there_already() -> void:
 	var reach := get_viewport_rect().size * 0.5 / _player.camera.zoom + Vector2(PICTURE, PICTURE)
 	var view := Rect2(_player.camera.get_screen_center_position() - reach, reach * 2.0)

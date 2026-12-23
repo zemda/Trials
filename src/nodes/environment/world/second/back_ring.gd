@@ -1,6 +1,5 @@
 class_name BackRing
 extends Node2D
-## a ring that runs back into him and a sound, for the second X gives back
 
 const HUSH := preload("res://assets/shaders/second/hush.gdshader")
 const SPEED := 900.0

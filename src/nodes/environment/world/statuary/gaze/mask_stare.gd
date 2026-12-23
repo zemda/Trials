@@ -1,7 +1,5 @@
 class_name MaskStare
 extends Node2D
-## His face in the light of a mask: the stone begins to climb while he looks back into it, the shield shuts its eyes.
-## A golden edge round him says that he is lit.
 
 var _player: Player
 var _rig: PlayerRig
@@ -63,7 +61,6 @@ func _light(on: bool) -> void:
 	set_process(on)
 
 
-## the figure of before the rig
 func _paint_sprite(canvas: CanvasItem, _pose: RigPose) -> void:
 	var sprite := _player.animated_sprite_2d
 	var picture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)

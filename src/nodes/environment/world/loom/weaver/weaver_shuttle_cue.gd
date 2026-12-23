@@ -1,6 +1,5 @@
 class_name WeaverShuttleCue
 extends Node
-## sends the shuttle so that it flies on the clacks of her bar
 
 @export var fight: WeaverFight
 @export var shuttle: Shuttle
@@ -12,7 +11,6 @@ extends Node
 var _first := true
 var _from_far := false
 var _was_pulled := false
-## the clack it does not fly on
 var _rests_on := -1
 
 
@@ -27,7 +25,6 @@ func _physics_process(_delta: float) -> void:
 	if shuttle.is_coming():
 		return
 	var lead := shuttle.warn + (first_shows if _first else 0.0)
-	# the long lead can reach past the next clack
 	for clack: int in [fight.beat.count + 1, fight.beat.count + 2]:
 		if clack != _rests_on and fight.shuttle_flies_on(clack) and fight.beat.until(clack) <= lead:
 			_send()
@@ -46,7 +43,6 @@ func _rest_once() -> void:
 
 
 func _send() -> void:
-	# the first comes out of the box on his side, where he can see it
 	if _first:
 		var middle := shuttle.global_position.x + shuttle.reach * Shuttle.TILE / 2.0
 		_from_far = (GameManager.get_player().global_position.x > middle) == (shuttle.reach > 0.0)

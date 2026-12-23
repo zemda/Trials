@@ -1,6 +1,5 @@
 class_name WeaverEyes
 extends Node2D
-## Two eyes that open behind the warp at his height and go along with him. Only a picture, for a plane behind the threads.
 
 ## px from this node, they are open while he is in it
 @export var room := Rect2(-320.0, -160.0, 640.0, 320.0)

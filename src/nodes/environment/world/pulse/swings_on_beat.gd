@@ -1,6 +1,5 @@
 class_name SwingsOnBeat
 extends Swing
-## Jerks on every beat
 
 const TURNS := 9.0
 const CALMS := 2.2

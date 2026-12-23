@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/town/gable_d.svg" id="gable_d"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/her.svg" id="her"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/him.svg" id="him"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/town/gable_d.png" id="gable_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/her.png" id="her"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/people/him.png" id="him"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_slates.gdshader" id="caught_slates"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/slate.svg" id="slate"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]

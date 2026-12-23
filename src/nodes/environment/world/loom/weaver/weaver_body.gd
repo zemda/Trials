@@ -1,8 +1,6 @@
 class_name WeaverBody
 extends Node2D
-## What hangs between her legs. She breathes, her head turns to him, the heavy part swings after.
 
-## px of the bones of her feelers
 const FEELER := 13.0
 
 ## px her head and then her eyes give way to where he is
@@ -48,7 +46,6 @@ func jolt(turn: float) -> void:
 	_jaw.velocity += 9.0
 
 
-## him from her middle, and how fast that moves
 func tick(him: Vector2, speed: Vector2, mood: WeaverState, delta: float) -> void:
 	_look.step(him.limit_length(160.0) / 160.0, delta)
 	_jaw.step(mood.gape, delta)

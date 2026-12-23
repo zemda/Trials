@@ -1,6 +1,5 @@
 class_name OnTheClack
 extends Node
-## Its parent goes along with the loom: with every clack a wheel turns on by a tooth, a frame sinks or rises, one half of the warp comes forward, a sprite shows its next picture.
 
 const CLOCK := &"loom_clock"
 
@@ -40,7 +39,6 @@ func _process(delta: float) -> void:
 	set_process(_age < 1.0)
 
 
-## the loom begins again with the same half of the warp
 func reset() -> void:
 	_away = false
 	_angle = _start_angle

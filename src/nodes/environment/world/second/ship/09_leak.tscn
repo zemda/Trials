@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_leak.svg" id="09_leak"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_carpenter.svg" id="09_carpenter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_leak.png" id="09_leak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_carpenter.png" id="09_carpenter"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]

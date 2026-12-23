@@ -1,5 +1,4 @@
 extends WeaverState
-## a leg goes up to the beam and pulls, the loom runs
 
 ## in tiles, from the floor under her
 @export var beam := Vector2(5.0, 25.0)

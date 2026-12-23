@@ -1,6 +1,5 @@
 class_name HallThing
 extends Sprite2D
-## It stands in the hall from one hour to another, and nobody sees it come or go.
 
 @export var hours: HallHours
 @export var from := Vector2i.ZERO

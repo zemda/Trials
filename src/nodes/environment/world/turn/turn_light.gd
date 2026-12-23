@@ -1,6 +1,5 @@
 class_name TurnLight
 extends CanvasLayer
-## A dull red glow on the side that is down.
 
 const REST := 0.4
 const FLARE_TIME := 0.35

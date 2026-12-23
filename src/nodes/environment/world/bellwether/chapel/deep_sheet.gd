@@ -1,8 +1,6 @@
 class_name DeepSheet
 extends RefCounted
-## a floor or a wall that goes away from us, in small squares, or its courses wave
 
-# how many away from us, how many from foot to head
 const NET := Vector2i(8, 4)
 
 static var _order := _corners()
@@ -11,7 +9,6 @@ var _from := PackedVector2Array()
 var _points := PackedVector2Array()
 
 
-## how much of its picture lies away from us, how much from foot to head
 func _init(deep: Vector2, high: Vector2) -> void:
 	for away in NET.x + 1:
 		for up in NET.y + 1:
@@ -19,7 +16,6 @@ func _init(deep: Vector2, high: Vector2) -> void:
 	_points.resize(_from.size())
 
 
-## foot and head as they are in the play plane
 func draw(canvas: CanvasItem, art: Texture2D, foot: Vector2, head: Vector2, center: Vector2, deep: float, tone: Color) -> void:
 	var i := 0
 	for away in NET.x + 1:

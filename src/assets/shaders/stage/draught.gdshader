@@ -1,13 +1,10 @@
 shader_type canvas_item;
 render_mode unshaded;
-// a drape tied up at its side, a draught goes along behind it
 
 uniform float sway = 5.0;
 uniform float quick = 0.55;
 uniform float fold = 0.045;
-// where the cord holds it, 0 at the bar, 1 at the hem
 uniform float tied = 0.63;
-// px of the picture that are cloth
 uniform float cloth = 137.0;
 
 void fragment() {

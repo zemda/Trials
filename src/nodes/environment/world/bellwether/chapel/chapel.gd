@@ -7,21 +7,17 @@ signal knee_broke
 signal bell_tore
 signal gives_way
 
-# they have footfall()
 const LOOSE := &"loose"
-# seen only while he is in her too
 const INDOORS := &"indoors"
 const OUTDOORS := &"outdoors"
 const FAR_PAIR := 2
 const GONE := 3
 const THUD := Vector2(2.4, 0.22)
 const JOLT := Vector2(7.0, 0.6)
-# of the view, there is more over him than under him on the ring
 const LOOKS_UP := Vector2(0.0, -2.0)
 const SAG := 5.0
 const STAMP := 26.0
 const BLOW := 90.0
-# radians for each knee more on one side, and at the blow
 const TILT := 0.011
 const REEL := 0.11
 const OPENS := 0.4
@@ -45,7 +41,6 @@ var is_behind := false:
 			_set_knees()
 			_show_flags()
 var gait: ChapelGait
-# px she has come down
 var drop := 0.0
 var since_trod := HousePose.LONG_AGO
 
@@ -175,7 +170,6 @@ func _physics_process(delta: float) -> void:
 	_pose = _figure.capture(_pose)
 
 
-# down on the side where her knees are gone
 func _tilt() -> float:
 	return TILT * ((broken >> 1 & 1) + (broken >> 3 & 1) - (broken & 1) - (broken >> 2 & 1))
 
@@ -207,7 +201,6 @@ func _set_scene() -> void:
 	ring.is_free = at == GONE
 	view.set_deferred("monitoring", true)
 	view.turn_to(LOOKS_UP if at == GONE else Vector2.ZERO)
-	# the first silence in this world
 	_music.silent = at == GONE
 	nave.tear_open(at == GONE)
 	for hand in hands:
@@ -219,7 +212,6 @@ func _set_scene() -> void:
 	_show_flags()
 
 
-# what one stands on is not there from the other row, or gone
 func _show_flags() -> void:
 	var at := count()
 	for i in flags.size():

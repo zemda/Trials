@@ -1,13 +1,11 @@
 class_name Spears
 extends Node2D
-## A row of spears, points up, that kills. When its switches are on it quivers and breaks for good. Its place is the middle of its foot.
 
 signal broke
 
 const TILE := 16.0
 const QUIVER := 1.0
 const HAZARDS := 4
-# heights of the rows in the picture, from the top
 const ROWS: Array[float] = [16.0, 22.0, 32.0, 48.0, 96.0]
 
 @export_range(1, 32) var tiles := 4

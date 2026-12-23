@@ -1,16 +1,11 @@
 shader_type canvas_item;
 render_mode unshaded, blend_add;
-// light out of a lamp or through a hole, from the upper edge of the quad to the lower one, dust moves in it
 
 uniform vec3 tint : source_color = vec3(1.0, 0.8, 0.5);
 uniform float strength = 0.3;
-// left and right border at the upper end, then at the lower one, parts of the quad
 uniform vec4 borders = vec4(0.0, 1.0, 0.0, 1.0);
-// how much of its width is soft, left and right
 uniform vec2 soft = vec2(0.1, 0.1);
-// brighter along the borders
 uniform float rim = 0.5;
-// what is left of it at the lower end
 uniform float remains = 0.4;
 
 void fragment() {

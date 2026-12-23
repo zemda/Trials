@@ -1,6 +1,5 @@
 class_name FarSelf
 extends Node2D
-## Down there on the lit stage a wooden one, no bigger than a thumb, does what he did a moment ago.
 
 const STRING := Color(0.9, 0.78, 0.55, 0.55)
 const WOOD := Color(0.98, 0.86, 0.62)

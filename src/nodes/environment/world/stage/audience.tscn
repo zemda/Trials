@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/audience.gd" id="audience"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/audience_row.gd" id="row"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/audience.svg" id="heads"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/audience.png" id="heads"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/arm.svg" id="arm"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/chair.svg" id="chair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chair.png" id="chair"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/rose.svg" id="rose"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 

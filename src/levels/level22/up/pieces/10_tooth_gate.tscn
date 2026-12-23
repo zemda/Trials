@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/tooth_gate.gd" id="d1_tooth_gate"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_tusk_long.svg" id="d2_10_tusk_long"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_tusk_short.svg" id="d3_10_tusk_short"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_gum.svg" id="d4_10_gum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_tusk_long.png" id="d2_10_tusk_long"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_tusk_short.png" id="d3_10_tusk_short"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_gum.png" id="d4_10_gum"]
 
 [node name="ToothGate" type="Node2D"]
 script = ExtResource("d1_tooth_gate")

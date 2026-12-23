@@ -1,45 +1,33 @@
 class_name Worm
 extends Node2D
-## one worm or what is left of one, it crawls along its line until it is off it
 
 const HEIGHT := 48.0
 const HEAD := 48.0
 const PLATE := 16.0
-## the line shines so far before a head
 const SHINES := 20.0 * PLATE
 const SHINE_POINTS := 7
-## from here on it backs away from a half that comes towards it
 const SHIES := 8.0 * PLATE
-## px along its line from one picture of its steps to the next
 const STRIDE := 6.0
 const STEPS := 4
-## on anything steeper it stays upright
 const STEEP := 0.9
-## his tail trails so far behind his back
 const TRAILS := 100.0
 
 @export var leg_scene: PackedScene
 
-## px along its line
 var front := 0.0
 var length := 0.0
 var speed := 0.0
-## it crawls the other way since a ring cut it
 var turned := false
-## a ring took its tail
 var is_cut := false
-## how much of its head has grown
 var grown := 1.0:
 	set(value):
 		grown = value
 		_head.scale = Vector2.ONE * maxf(grown, 0.01)
-## px to the head of a half that comes back towards it
 var room_ahead := INF
 
 var _route: WormLine
 var _legs: Array[WormLeg] = []
 var _stride := -1
-## the straight leg of the line its head was drawn on and where that was then
 var _laid_on := -1
 var _laid_at := Vector2.ZERO
 
@@ -152,7 +140,6 @@ func _draw_head() -> void:
 		_shine.set_point_position(i, _route.point_at(clampf(front + SHINES * i / (SHINE_POINTS - 1), 0.0, _route.total)))
 
 
-## along the slope and still upright, like the band that carries him. A mirrored piece turns the other way
 func _lean(piece: Node2D, way: Vector2) -> void:
 	var slope := Vector2(absf(way.x), way.y).angle() * signf(piece.scale.x)
 	piece.rotation = slope if absf(slope) < STEEP else 0.0

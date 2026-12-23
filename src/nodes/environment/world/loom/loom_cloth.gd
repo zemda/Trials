@@ -1,20 +1,14 @@
 class_name LoomCloth
 extends Node2D
-## The cloth he is drawn into. The strip over him is woven as far as he has run along its floor.
 
 signal strip_done(index: int)
 
 const TILE := 16.0
 const SEAM := 12.0
-## rows one shuttle lays
 const SHUTTLE := 8
-## yarns the shuttles are ahead of him
 const LEAD := 8.0
-## px of half of him
 const HALF := 7.0
-## yarns from its side in which he has to begin a picture
 const BEGINS := 192.0
-## what is left of the dye of a picture nobody has woven
 const BLACK := 0.1
 
 ## in tiles, the picture is spread over it
@@ -43,28 +37,17 @@ const BLACK := 0.1
 ## yarn of the ones he leaves behind, as bright in every light and darker than the one that runs with him
 @export var trace := Color(0.45, 0.33, 0.6)
 
-## how far the lowest row of each strip is, in yarns
 var fronts := PackedFloat32Array([0.0, 0.0, 0.0])
-## strips that are finished
 var done := 0
-## px of a yarn
 var cell := 1.0
 
-## the hem and the edge over each strip
 var edges: Array[ClothEdge] = []
-## his flight is sewing right now
 var sews := false
-## her leg comes over the finished picture
 var is_visited := true
-## he is woven into it himself
 var shows_him := false
-## it sews on the other side of him
 var mirrors := false
-## px from which the ends of a hole hang down
 var frays_from := 0.0
-## it is on its way down
 var sinks := false
-## nobody has woven it
 var is_black := false
 
 var _reach := 0.0
@@ -100,7 +83,6 @@ func _ready() -> void:
 	_hang(picture, 0)
 
 
-## the next picture, the upper edge of the last one is its hem
 func weave(next: LoomPicture, last: Texture2D, is_last_black: bool) -> void:
 	picture = next.texture
 	ways = next.ways
@@ -178,7 +160,6 @@ func reset() -> void:
 	_show()
 
 
-## rows it is wound down, what is on its way carries nobody
 func sink(rows: float) -> void:
 	sinks = rows > 0.0
 	if rows > 0.0 and edges[0].holds:
@@ -189,7 +170,6 @@ func sink(rows: float) -> void:
 	_paint(&"wound", rows)
 
 
-## the strip he has begun goes on without him
 func finish_strip() -> void:
 	_reach = picture.get_width()
 
@@ -207,7 +187,6 @@ func _sews_at(level: int) -> bool:
 	return extent().y - feet >= (hem + level * strip + sewn_from) * cell - 0.5
 
 
-## px from the left edge where his flight sews
 func needle_over(x: float) -> float:
 	return extent().x - x if mirrors else x
 
@@ -220,28 +199,23 @@ func corner() -> Vector2:
 	return extent() * -0.5
 
 
-## a spot from its upper left corner is in it or in the warp over it
 func holds(at: Vector2) -> bool:
 	return Rect2(Vector2.ZERO, extent()).grow_side(SIDE_TOP, head * TILE).has_point(at)
 
 
-## the strip he is in from 0, on the finished cloth as many as there are, -1 outside
 func his_level() -> int:
 	var at := to_local(_player.global_position) - corner()
 	return level_of(at.y) if holds(at) else -1
 
 
-## how far a front has to go until every row of its strip is through
 func full() -> float:
 	return picture.get_width() + lag * strip + SEAM
 
 
-## the strip a height is in, px from the upper edge
 func level_of(y: float) -> int:
 	return floori((extent().y - hem * cell - y) / (strip * cell))
 
 
-## where a row is woven to, in yarns from the side it started at
 func laid(k: int, row: int) -> float:
 	return fronts[k] - lag * SHUTTLE * floorf(row / float(SHUTTLE)) - 1.5 * (row % SHUTTLE)
 

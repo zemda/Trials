@@ -4,13 +4,13 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_beast/turns_with_set.gd" id="turns_with_set"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/far_thin.svg" id="far_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/far_thin.png" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/far.png" id="far"]
 [ext_resource type="Resource" path="res://levels/depth/light/behind/beast_drum.tres" id="beast_drum"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/encore_beast/mallet.tscn" id="mallet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/middle_thin.svg" id="middle_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/middle.svg" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/middle_thin.png" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/middle.png" id="middle"]
 
 [sub_resource type="ShaderMaterial" id="FarSkin"]
 shader = ExtResource("skin_from_behind")

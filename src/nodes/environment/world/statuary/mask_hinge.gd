@@ -1,6 +1,5 @@
 class_name MaskHinge
 extends Node
-## The hook in its ring turns a mask round, whoever stood in its light is behind its eyes then.
 
 signal turned
 

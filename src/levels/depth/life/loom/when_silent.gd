@@ -1,6 +1,5 @@
 class_name WhenSilent
 extends Node
-## Its parent once the loom is spent: a frame drops and hangs askew, a wheel runs back, light goes, lint comes down.
 
 ## seconds after the loom has stopped
 @export var after := 0.2

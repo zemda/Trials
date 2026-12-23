@@ -1,6 +1,5 @@
 class_name TownProp
 extends WaterProp
-## A row of the same thing over the water of the village, placed inside a room.
 
 
 func _ready() -> void:

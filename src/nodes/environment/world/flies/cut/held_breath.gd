@@ -1,6 +1,5 @@
 class_name HeldBreath
 extends MusicLead
-## From the blow that splits the beam the strings are alone, while he falls there is nothing, and the music waits for the applause.
 
 @export var beam: StringBeam
 @export var call: CurtainCall

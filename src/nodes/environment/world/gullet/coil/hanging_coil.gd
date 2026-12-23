@@ -3,7 +3,6 @@ extends Node2D
 
 const TILE := 16.0
 const ROPE := preload("res://nodes/environment/world/rope/Rope.tscn")
-## how often the pile is drawn, with fewer loops each time
 const PILES := 4
 const WHIRL := 0.035
 
@@ -35,7 +34,6 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	set_physics_process(false)
 	_halls = TurningHalls.of(self)
-	# the twin in the turned hall only lies there
 	if global_transform.determinant() < 0.0:
 		return
 	rope = ROPE.instantiate() as Rope

@@ -1,6 +1,5 @@
 class_name LoomSeamVoice
 extends SoundCue
-## His flight as it is heard: every stitch ticks, higher with each one of a leap, and what is hard over him knocks.
 
 ## px from one tick to the next
 @export var stitch := 16.0

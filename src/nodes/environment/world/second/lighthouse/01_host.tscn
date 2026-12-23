@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_joists.svg" id="01_joists"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_irons.svg" id="01_irons"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_hanger.svg" id="01_hanger"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/01_hanger.png" id="01_hanger"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/01_host.ogg" id="01_host"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

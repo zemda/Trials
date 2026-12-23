@@ -1,7 +1,6 @@
 extends FSMState
 
 const SINKS := 30.0
-## s the blow goes on once it is down
 const STRIKES := 0.05
 
 var _time := 0.0
@@ -16,7 +15,6 @@ func update(delta: float) -> void:
 	_time += delta
 	var figure: BoneHandFigure = host.figure
 	figure.wrist = host.lands_at() + Vector2(0.0, SINKS * exp(-_time * 8.0) * sin(_time * 24.0))
-	# it takes hold of what it finds
 	var grabs := smoothstep(0.16, 0.42, _time)
 	for finger in figure.wanted.size():
 		var flat: Vector3 = host.FLAT[finger]

@@ -3,7 +3,6 @@ extends TickView
 
 const HERE := -2
 const BEFORE := 3
-# of the haze in her nave
 const ROOM := 40.0
 
 @export var build: HouseBuild
@@ -13,7 +12,6 @@ var _nave := ChapelRoom.new()
 var _front := ChapelFront.new()
 var _legs := ChapelLegs.new()
 var _falling := ChapelFalls.new()
-# who paints together on one canvas
 var _near_ones: Array[ChapelBrush] = [_legs, _body]
 var _behind_her: Array[ChapelBrush] = [_nave, _body]
 var _front_only: Array[ChapelBrush] = [_front]
@@ -41,7 +39,6 @@ func _ready() -> void:
 	super()
 
 
-# of the feet when she stands square, rear and front, near and far
 func places() -> PackedVector2Array:
 	var half := Vector2(ChapelBrush.PIVOT.x - build.hips, ChapelBrush.PIVOT.x + build.hips)
 	return [Vector2(half.x, 0.0), Vector2(half.y, 0.0), Vector2(half.x, build.depth), Vector2(half.y, build.depth)]
@@ -97,7 +94,6 @@ func _paint_facade() -> void:
 		_front.end()
 
 
-# in the row he is in, whichever that is
 func _paint_falls() -> void:
 	if shown_pose().torn:
 		_begin(_falls, HouseRows.eye(), _falling_only)

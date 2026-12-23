@@ -1,6 +1,5 @@
 class_name BobbinRain
 extends Node2D
-## Bobbins drop out of an opening by the clock while he is near.
 
 ## px from here to the right, the columns are spread over it
 @export var width := 128.0
@@ -46,7 +45,6 @@ func _physics_process(delta: float) -> void:
 		var shift := i * stagger
 		if _clock >= shift and floorf((_clock - shift) / every) > floorf((before - shift) / every):
 			var at := global_position + Vector2(width * (i + 0.5) / columns, 0.0)
-			# one for the row, the rest of it is heard where it lands
 			if i == 0:
 				($Cue as SoundCue).say_at(at, &"falls")
 			_pool[_next].launch(at, Vector2.ZERO, drift)

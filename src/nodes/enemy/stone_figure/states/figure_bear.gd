@@ -1,9 +1,6 @@
 extends FSMState
-## a gate has come down on it, it steps under it, bows and carries it for good
 
-## px its shoulders are behind its feet
 const SHOULDERS := 4.0
-## px per s of that last step
 const STEPS := 80.0
 
 

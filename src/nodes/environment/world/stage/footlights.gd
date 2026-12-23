@@ -1,6 +1,5 @@
 class_name Footlights
 extends Node2D
-## The row of lamps at the front of the stage. They flicker by themselves and flare up at a blow.
 
 ## where they stand, on the edge of the floor
 @export var lamps := PackedVector2Array()

@@ -1,10 +1,7 @@
 class_name LoomDouble
 extends Node2D
-## A white one of him who runs on the other side and sews there. Under a hole he cannot cross it waits, waves with the needle, and jumps once each time he comes up to it again.
 
-## seconds between two looks
 const STITCHES := 0.07
-## how fast it waves, in radians a second
 const WAVES := 9.0
 
 ## px of a hole nobody can jump over
@@ -25,7 +22,6 @@ var _look := RigPose.new()
 var _stands: RigPose
 var _steps := 0.0
 var _time := 0.0
-## the strip under the hole and the near and far end of it in px, -1 there is none
 var _strip := -1
 var _hole := Vector2.ZERO
 var _level := -1
@@ -84,7 +80,6 @@ func _physics_process(delta: float) -> void:
 		_wait(at.x, level, delta)
 
 
-## the floor before him first, then what is over him
 func _find_hole(level: int) -> void:
 	_strip = -1
 	if level > 0:
@@ -100,7 +95,6 @@ func _look_at(strip: int, from: float) -> void:
 		_hole = hole - Vector2.ONE * global_position.x
 
 
-## the way he crosses this edge
 func _way(edge: int) -> float:
 	return _cloth.ways[mini(edge, _cloth.ways.size() - 1)]
 
@@ -126,7 +120,6 @@ func _floor(strip: int) -> float:
 	return -strip * _cloth.strip * _cloth.cell
 
 
-## the arm on the side of the hole goes up and down
 func _wave(way: float) -> void:
 	if _steps < STITCHES:
 		return

@@ -1,9 +1,7 @@
 shader_type canvas_item;
 render_mode blend_add;
-// dust in the light that falls through the boards
 #include "res://assets/shaders/stage/boards.gdshaderinc"
 
-// the planes between which it hangs
 uniform float near_plane = 1.0;
 uniform float far_plane = 0.87;
 uniform vec2 drift = vec2(2.6, 1.1);

@@ -1,9 +1,7 @@
 class_name VeinBranch
 extends Heartbeat
-## a heart of its own: whatever hangs under it hears only the knots it leaves the vein at
 
 const RUN := Heartbeat.TENSE
-## where on the rim of a ring it holds, an eighth of a turn above the middle
 const EIGHTH := sqrt(0.5)
 
 ## the drawing of the vein it leaves
@@ -16,7 +14,6 @@ const EIGHTH := sqrt(0.5)
 @export var sag := 0.16
 
 var _heard := 0
-## of each knot what leaves there
 var _threads := {}
 
 @onready var _vein := Vein.of(self)
@@ -90,7 +87,6 @@ func _grow(knot: int) -> Array[VeinThread]:
 	return lines
 
 
-## where the thread goes in: the hole a gust blows out of, the nearer end of a cushion, the hold of a ring
 func _root(target: Node2D, from: Vector2) -> Vector2:
 	var gust := target as WindZone
 	if gust != null:

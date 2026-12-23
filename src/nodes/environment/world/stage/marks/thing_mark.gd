@@ -1,6 +1,5 @@
 class_name ThingMark
 extends ChalkMark
-## Wants something brought to it.
 
 @export var thing: Node2D
 ## px it may lie off

@@ -1,8 +1,6 @@
 class_name StillSound
 extends AudioStreamPlayer
-## what he hears while the world stands, it begins anew each time the lid comes down
 
-## when the level starts it has been standing for a while
 const ENTRY := 5.6
 
 

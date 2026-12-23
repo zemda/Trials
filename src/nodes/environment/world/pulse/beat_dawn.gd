@@ -1,6 +1,5 @@
 class_name BeatDawn
 extends Node2D
-## dark until its heart beats, then everything under it flares up and stays lit
 
 const FLARE := 4.0
 const SETTING := 0.5

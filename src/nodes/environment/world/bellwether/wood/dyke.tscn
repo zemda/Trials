@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/dyke.gd" id="1"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/wood/water_stand.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/dyke.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/dyke.png" id="3"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="4"]
 
 [node name="Dyke" type="Node2D"]

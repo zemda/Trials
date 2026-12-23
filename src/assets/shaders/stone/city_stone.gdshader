@@ -1,24 +1,15 @@
 shader_type canvas_item;
 
-// pictures as in stone.gdshader: red and green are the way a pixel faces, blue is its own shade, from 128 on bronze
-
 #include "res://assets/shaders/stone/lamps.gdshaderinc"
 
-// how much of it can be made out in the dark
 instance uniform float there = 1.0;
-// 1 for a giant, his dark shape is left meanwhile and hides what is behind him
 instance uniform float stays = 0.0;
-// how bright it gets
 instance uniform float most = 1.0;
-// how much air is in front of it
 instance uniform float air : hint_range(0.0, 1.0) = 0.0;
-// veins, pores and rain in the stone, half grey is untouched
 uniform sampler2D grain : repeat_enable, filter_nearest;
 uniform float worn : hint_range(0.0, 2.0) = 1.0;
-// dents, cracks and strokes of the chisel: red and green are the way down, blue is the height
 uniform sampler2D relief : repeat_enable, filter_linear;
 uniform float carved : hint_range(0.0, 4.0) = 1.6;
-// px his eyes are in front of the stone
 uniform float front = 150.0;
 uniform float gain = 1.6;
 uniform vec3 marble : source_color = vec3(0.74, 0.68, 0.55);
@@ -28,10 +19,8 @@ uniform vec3 night : source_color = vec3(0.018, 0.034, 0.040);
 uniform vec3 haze : source_color = vec3(0.045, 0.075, 0.082);
 
 const float TONES = 40.0;
-// a second lamp on the same stone adds this much, and from KNEE on the light runs into its brightest
 const float SECOND = 0.25;
 const float KNEE = 0.6;
-// the same relief once more, larger and turned, so that it is not seen to repeat
 const mat2 BROAD = mat2(vec2(0.239, 0.164), vec2(-0.164, 0.239));
 const float BROAD_DEEP = 1.38;
 
@@ -50,7 +39,6 @@ vec2 slope(vec4 cut) {
 }
 
 void fragment() {
-	// most of a picture is air, what is there loses its edge below
 	if (texture(TEXTURE, UV).a < 0.5) {
 		discard;
 	}
@@ -88,6 +76,5 @@ void fragment() {
 	seen = min(seen, KNEE) + KNEE * (1.0 - exp(-max(seen - KNEE, 0.0) / KNEE));
 	vec3 cold = night + floor(starlit * TONES + 0.5) / TONES * star * there;
 	vec3 rgb = mix(cold, haze, air) + floor(seen * TONES + 0.5) / TONES * (metal ? bronze : marble) * (1.0 - 0.5 * air);
-	// the shape goes last and comes first, nobody sees it jump
 	COLOR = vec4(rgb, max(smoothstep(0.0, 0.5, there), stays));
 }

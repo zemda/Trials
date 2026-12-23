@@ -1,8 +1,5 @@
 class_name ChainDisc
 extends Node2D
-## A disc of the chain on his breast. The other arm pulls at the chain when he turns his back on it, then a disc behind him
-## breaks loose, lands on the hand and rolls at him. In his look it stands and is stone, in the air too, and while he is
-## over it the hand cannot shut. Its place is its middle.
 
 signal tore
 signal landed
@@ -12,9 +9,7 @@ enum { HANGS, FALLS, ROLLS, GONE }
 
 const QUIVER := 1.0
 const FALL_MARGIN := 64.0
-## px beside it and over it
 const PROPS := Vector2(12.0, 96.0)
-## how lit it stays behind his back once it is loose
 const GLINTS := 0.5
 
 ## the hand it hangs over and the one that pulls

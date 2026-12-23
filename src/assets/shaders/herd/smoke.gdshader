@@ -3,14 +3,12 @@ render_mode skip_vertex_transform;
 
 #include "res://assets/shaders/herd/fog.gdshaderinc"
 
-// px behind the play plane
 instance uniform float depth = 0.0;
 uniform vec3 fire : source_color = vec3(0.9, 0.5, 0.2);
 uniform float strength = 0.8;
 
 const vec2 FULL = vec2(170.0, 330.0);
 
-// r how far it has risen, g another one for each chimney, b the bell in the house
 varying flat vec4 part;
 
 void vertex() {
@@ -25,7 +23,6 @@ void fragment() {
 	float high = up * FULL.y;
 	float seed = part.g * 17.0;
 	float sways = (texture(fog_noise, vec2(seed + high * 0.0013 - TIME * 0.02, seed)).r - 0.5) * 84.0 * smoothstep(0.0, 0.7, up);
-	// the wind has it where the still air ends
 	float bends = max(up - 0.7, 0.0) / 0.3;
 	float aside = (UV.x - 0.5) * FULL.x + 14.0 - sways * 0.55 - bends * bends * 70.0;
 	float wide = 3.4 + 15.0 * up + 22.0 * bends;

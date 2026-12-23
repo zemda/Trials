@@ -1,6 +1,5 @@
 class_name HangsDown
 extends Node2D
-## Hangs from its origin on a plane. When he turns the hall over it swings to the side that is down now.
 
 const FALL := 2.1
 const SWING := 4.9

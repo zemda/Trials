@@ -1,5 +1,4 @@
 extends FSMState
-## The first time: three knocks, then the curtain goes up.
 
 var _count := 0
 var _next := 0.0

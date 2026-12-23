@@ -1,6 +1,5 @@
 class_name MaskMirror
 extends Node2D
-## Throws the look of a mask back into the room from where it hangs, open and shut with its eyes. The shield breaks it.
 
 signal broke
 signal lids_moved(open: bool, glow: float)

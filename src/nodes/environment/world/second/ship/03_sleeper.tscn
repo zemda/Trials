@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/03_berth_post.svg" id="03_berth_post"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/03_sleeper.svg" id="03_sleeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/03_sleeper.png" id="03_sleeper"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/03_snore.ogg" id="03_snore"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

@@ -1,6 +1,5 @@
 class_name MouthFolds
 extends MouthLook
-## lips of many folds, each one drawn out from under the next
 
 ## cells side by side, the innermost first, the tip of each at its right end
 @export var sheet: Texture2D

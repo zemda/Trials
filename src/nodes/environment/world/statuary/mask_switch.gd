@@ -1,6 +1,5 @@
 class_name MaskSwitch
 extends Node2D
-## on as long as its mask looks to the other side than it did when he came
 
 @export var mask: Mask
 @export var channel := ""

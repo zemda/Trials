@@ -1,6 +1,5 @@
 class_name BloodLook
 extends FittedArt
-## the blood one sees goes further down than the blood that drowns
 
 ## px
 @export var deeper := 96.0

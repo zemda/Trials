@@ -5,10 +5,10 @@
 [ext_resource type="Script" path="res://nodes/environment/hazards/deep_fall/deep_fall.gd" id="deep_fall"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/spears.tscn" id="spears"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="taker"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_4_arm.svg" id="2_4_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_4_arm.png" id="2_4_arm"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_4_clasp.svg" id="2_4_clasp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_4_clasp.png" id="2_4_clasp"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/doves.tscn" id="doves"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/loom/rising_frame.gd" id="rising"]
 

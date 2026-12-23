@@ -19,9 +19,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_wall.svg" id="d4_2_4_wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_3_seam.svg" id="d5_2_3_seam"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_mark.svg" id="d6_2_4_mark"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_lamps.svg" id="d7_2_4_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_lamps.png" id="d7_2_4_lamps"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_card.svg" id="card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_card.png" id="card"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/shade.svg" id="shade"]
 [ext_resource type="Script" path="res://nodes/environment/world/beast/under_shade.gd" id="under_shade"]
 

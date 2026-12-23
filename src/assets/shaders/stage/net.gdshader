@@ -1,11 +1,8 @@
 shader_type canvas_item;
-// its far rope holds, the near one goes down with the weight
 
 const float HANGS = 13.0;
-// px, never quite taut and never quite still
 const float REST = 2.0;
 
-// where it is lowest and how much, px
 instance uniform vec2 low = vec2(120.0, 0.0);
 instance uniform float wide = 240.0;
 

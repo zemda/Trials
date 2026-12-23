@@ -1,6 +1,5 @@
 class_name SwingsOver
 extends HangsDown
-## Held along its upper edge, a net that falls over to the other side.
 
 const EDGE_ON := 0.02
 

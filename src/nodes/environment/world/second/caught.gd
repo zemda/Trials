@@ -1,7 +1,6 @@
 class_name Caught
 extends AnimationPlayer
-## Shows its animation at the time of the air: it stands with the player, goes on with him and can go back.
-## Tracks have to be continuous and must not end or start in a pose of rest.
+## tracks must be continuous and must not start or end in a pose of rest
 
 const POSE := &"caught"
 
@@ -21,7 +20,6 @@ var _length := 0.0
 var _loops := false
 
 @onready var _waits := begins_at > -INF
-## the air time it goes on from, the same for all that do not wait for him
 @onready var _began := INF if _waits else 0.0
 
 

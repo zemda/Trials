@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// lengths of the texture a second
 uniform float pace = 0.1;
 
 varying vec4 tone;

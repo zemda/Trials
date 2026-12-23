@@ -1,7 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 
-// a rag held at its right end, the draught throws the free one about
 uniform vec4 tones[64] : source_color;
 uniform bool named = false;
 uniform float flutter = 6.0;

@@ -1,18 +1,12 @@
 shader_type canvas_item;
 render_mode skip_vertex_transform, blend_add;
 
-// The look of a mask: gold light in the dust of the halls. MaskLook draws its parts and the lines around them, here they only get their shine.
 #include "res://assets/shaders/stone/gold_look.gdshaderinc"
 
-// where it comes from, in the px of the look
 instance uniform vec2 source = vec2(0.0, -56.0);
-// more blue than this and it is a line
 instance uniform float is_line = 0.35;
-// px it is thick and px it fades in at its top, 0 for a hard one
 instance uniform vec2 fades = vec2(0.0);
-// how bright the lines around it are
 uniform float line = 0.42;
-// px after which its rays are twice as wide
 uniform float spread = 170.0;
 
 varying vec2 world;

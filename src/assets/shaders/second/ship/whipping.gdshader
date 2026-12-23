@@ -1,14 +1,11 @@
 shader_type canvas_item;
 
-// something long that a blast runs up: the picture of one piece of it goes on along a line that swings
 uniform float clock = 0.0;
 uniform sampler2D piece : filter_nearest, repeat_enable;
-// px the line lies to the side at its foot, middle and top
 uniform vec3 way = vec3(0.0);
 uniform float swings = 12.0;
 uniform float wave = 250.0;
 uniform float seconds = 1.6;
-// how much of it the foot swings, 0 where it is made fast
 uniform float held = 0.35;
 uniform float torn = 14.0;
 
@@ -31,7 +28,6 @@ void fragment() {
 	float slope = beside(p.y + 1.0, size.y) - beside(p.y - 1.0, size.y);
 	vec2 wide = vec2(textureSize(piece, 0));
 	float along = p.y + floor(x * slope * 0.5 + 0.5);
-	// both ends are broken off, one rail higher than the other
 	float gone = torn * (0.5 + 0.5 * sign(x)) + min(torn, 5.0) * fract(floor(p.x) * 0.618);
 	if (abs(x) > wide.x * 0.5 || along < gone || along > size.y - torn + gone) {
 		discard;

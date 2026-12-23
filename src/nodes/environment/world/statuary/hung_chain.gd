@@ -1,12 +1,10 @@
 extends Sprite2D
-## chain of a hung mask, up to the rock over it or as long as it was hung
 
 const LINKS := 16.0
 const REACH := 96.0
 
 @export var plate: Sprite2D
 
-# the rock is there with the second tick
 var _ticks := 2
 
 

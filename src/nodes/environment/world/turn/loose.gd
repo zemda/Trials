@@ -1,6 +1,5 @@
 class_name Loose
 extends Node
-## What nothing holds is always in the hall the player is in, it goes over with him and falls there.
 
 signal crossed(map: Transform2D)
 

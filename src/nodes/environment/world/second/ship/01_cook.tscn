@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/01_pot.svg" id="01_pot"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/01_cook.svg" id="01_cook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/01_cook.png" id="01_cook"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/01_soup.ogg" id="01_soup"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
 

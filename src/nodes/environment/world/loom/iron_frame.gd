@@ -1,6 +1,5 @@
 class_name IronFrame
 extends AnimatableBody2D
-## an iron frame that the clack moves between two places, one way floor, it takes no knots
 
 const TILE := 16.0
 const THICK := 8.0
@@ -79,7 +78,6 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 
 
-## the tongue in its middle points the way it goes on the next clack
 func _arm(clack: int) -> void:
 	_armed = clock != null and _moves_on(clack)
 	_pointer.frame = int(_armed)

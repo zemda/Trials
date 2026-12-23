@@ -1,6 +1,5 @@
 class_name ShallowsEnd
 extends Node
-## the ground stops behind him, house after house goes under as the edge passes it
 
 @export var houses: Array[WalkingHouse] = []
 ## or they give notice first, as long as they hold

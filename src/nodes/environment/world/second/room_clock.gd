@@ -1,7 +1,6 @@
 class_name RoomClock
 extends Node2D
-## the time of one room, it goes on only while the player is inside on his own and starts over with every death
-## whatever obeys it connects to `moved` and works its pose out from the ticks alone
+## starts over with every death, what obeys it connects to moved and poses from ticks alone
 
 signal moved(ticks: int)
 
@@ -14,7 +13,6 @@ const FOREVER := 1 << 30
 ## X works in here
 @export var gives_back := false
 
-## stops with the last piece, so nothing is wasted by hopping on
 var ticks := 0:
 	set(value):
 		var now := clampi(value, 0, _end)
@@ -22,17 +20,14 @@ var ticks := 0:
 			ticks = now
 			moved.emit(now)
 
-## what flies on this room's time and can be touched
 var pieces: Array[WreckPiece] = []
 
 var _area: Rect2
 var _player: Player:
 	get:
 		return GameManager.get_player()
-## air spent in here since the last second that was given back
 var _spent := 0
 var _end := 0
-## finds walls, what flies is not one
 var _sweep := PhysicsTestMotionParameters2D.new()
 
 
@@ -80,24 +75,20 @@ func reset() -> void:
 	ticks = 0
 
 
-## where its time stands when a jump that lasts that many ticks is over
 func after_jump(air: int) -> int:
 	return ticks + air
 
 
-## how many ticks could be given back
 func owed() -> int:
 	return _spent if gives_back else 0
 
 
-## whoever takes some of them has had them all
 func claim(most: int) -> int:
 	var given := mini(owed(), most)
 	_spent = 0
 	return given
 
 
-## how far the room can go back before a piece would touch the player or leave him without a floor
 func free_ticks_back(most: int) -> int:
 	var farthest := mini(most, ticks)
 	var ridden := _ridden()

@@ -1,6 +1,5 @@
 class_name HandShadow
 extends CanvasGroup
-## The shadow of the hand on the wall behind the place it is going to strike. It shrinks and gets sharp as the hand comes closer.
 
 @export var figure: BoneHandFigure
 @export var from_size := 1.75
@@ -15,7 +14,6 @@ func _ready() -> void:
 	visible = false
 
 
-## share of the way it has come, at is where the wrist ends
 func fall_on(at: Vector2, share: float) -> void:
 	if _shapes.is_empty():
 		_copy_shapes()

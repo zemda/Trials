@@ -1,6 +1,5 @@
 class_name GritAhead
 extends CPUParticles2D
-## Grit that runs over the floor ahead of the first hound, so one outside the picture is seen coming too.
 
 @export var wire: HoundWire
 ## px of floor to the right of this node

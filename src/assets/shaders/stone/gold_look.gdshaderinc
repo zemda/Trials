@@ -1,8 +1,4 @@
-// The light out of the eyes of her masks and out of her own: gold in the dust of the halls.
-
-// px after which a third of it is left over what is left of it everywhere
 uniform vec2 reach = vec2(230.0, 0.52);
-// px of a field with one mote in it
 uniform vec2 dusty = vec2(26.0, 17.0);
 
 float dice(float n) {
@@ -17,7 +13,6 @@ float streak(float y) {
 	return mix(dice(i), dice(i + 1.0), f * f * (3.0 - 2.0 * f));
 }
 
-// how much of it goes y px beside the middle of the look
 float ray(float y) {
 	return 0.62 * streak(y * 0.16 + sin(TIME * 0.11) * 1.5) + 0.38 * streak(y * 0.47 - TIME * 0.09 + 9.0);
 }

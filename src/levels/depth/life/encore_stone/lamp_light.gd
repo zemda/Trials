@@ -1,12 +1,9 @@
 class_name LampLight
 extends ScreenQuad
-## His lamps on the city behind him, what none of them falls on lies in the dark.
 
 const SHADER := preload("res://assets/shaders/stone/lamp_light.gdshader")
 const LAMPS := &"lamps"
-## as many as the shaders know, the rest of them is out
 const MOST := 4
-## as in lamps.gdshaderinc, with the soft edge
 const SLIT := 60.0
 const OPENS := 0.9
 const BEHIND := 50.0
@@ -17,13 +14,11 @@ const BEHIND := 50.0
 @export_range(0.01, 1.0) var sweep := 0.12
 
 var _gaze: PlayerGaze
-# every lamp there is, and those that shine
 var _lamps := PackedVector4Array()
 var _shining := PackedVector4Array()
 
 
 func build(_context: DepthContext) -> void:
-	# a light throws no shadow
 	visibility_layer = PlayShapes.SHADOWLESS
 	shader_material.shader = SHADER
 	_gaze = PlayerGaze.of(self)
@@ -46,7 +41,6 @@ func _process(delta: float) -> void:
 	_show()
 
 
-## whether light falls less than around px beside this point
 func falls_on(point: Vector2, around: float) -> bool:
 	for lamp in _lamps:
 		if lamp.w == 0.0:

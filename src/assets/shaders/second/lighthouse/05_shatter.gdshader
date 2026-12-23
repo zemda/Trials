@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// chips and dust of the stones that hit the floor one after the other, `every` seconds, the first one at `first`
 
 uniform float clock = 0.0;
 uniform float first = 0.8;

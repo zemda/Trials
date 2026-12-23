@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_picture.gd" id="pic"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/journey.svg" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/journey.png" id="texture"]
 
 [node name="Journey" type="Node2D"]
 script = ExtResource("pic")

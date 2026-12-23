@@ -1,6 +1,5 @@
 class_name BeastSheet
 extends Sprite2D
-## A sheet of the beast on a plane of the vista, in a quarter of the memory of its drawings.
 
 ## what light gets through it from behind
 @export var thin: Texture2D

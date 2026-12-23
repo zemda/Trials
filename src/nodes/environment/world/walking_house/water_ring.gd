@@ -10,7 +10,6 @@ static var _line := PackedVector2Array()
 static var _light := PackedColorArray()
 
 
-# place is x along the row and px behind the play plane
 static func draw(canvas: CanvasItem, center: Vector2, water: float, place: Vector2, radius: float, color: Color, base := 1.0, width := 1.0, broken := BROKEN) -> void:
 	_line.resize(CORNERS + 1)
 	_light.resize(CORNERS + 1)

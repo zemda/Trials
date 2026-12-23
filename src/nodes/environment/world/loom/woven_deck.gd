@@ -1,7 +1,6 @@
 @tool
 class_name WovenDeck
 extends StaticBody2D
-## A step in the picture, open from below. White thread on the bare warp shows it before it is woven. Its place is its upper left end.
 
 @export_range(1.0, 40.0) var tiles := 7.0:
 	set(value):

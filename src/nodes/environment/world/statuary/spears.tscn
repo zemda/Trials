@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/spears.gd" id="spears"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones.svg" id="shafts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones.png" id="shafts"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones_broken.svg" id="stumps"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones_root.svg" id="roots"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]

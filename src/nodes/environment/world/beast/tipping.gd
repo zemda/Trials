@@ -1,6 +1,5 @@
 class_name Tipping
 extends BackBufferCopy
-## Just before the dark the house leans over, and what lies loose falls to where down will be.
 
 ## radians it has come round when it is dark
 @export var leans := 0.09
@@ -46,7 +45,6 @@ func _on_knocked(count: int) -> void:
 		_lean_by(house.stage.knock_every + (house.stage.curtain as LightsOut).goes_out_in)
 
 
-## he clears it, no knock comes before
 func _on_fell() -> void:
 	if house.stage.is_cleared and house.is_turned:
 		_lean_by((house.stage.curtain as LightsOut).goes_out_in)

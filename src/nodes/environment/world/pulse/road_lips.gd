@@ -1,6 +1,5 @@
 class_name RoadLips
 extends MouthLook
-## two lips in the floor: shut they are the road, open they hang into the pit
 
 @onready var _lips: Array[HangingLid] = [$Left, $Right]
 

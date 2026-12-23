@@ -1,11 +1,9 @@
 shader_type canvas_item;
-// a wall and what hangs on it, under a row of little lamps, `power` says which of them burn
 #include "res://assets/shaders/lamp/lamp.gdshaderinc"
 
 const int LAMPS = 26;
 
 uniform float power[LAMPS];
-// the first of them in the world, px it stands off the wall and px to the next
 uniform vec2 first = vec2(0.0);
 uniform float off = 22.0;
 uniform float every = 72.0;

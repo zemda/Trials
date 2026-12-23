@@ -1,7 +1,5 @@
 class_name GorgonSpot
 extends Node2D
-## A round spot where her look falls straight. Who throws it back from here hits what is named, a flag rises beside him.
-## Its place is on the floor.
 
 const GLEAM := &"gleam"
 const HIGH := 44.0
@@ -29,7 +27,6 @@ func holds(body: Rect2) -> bool:
 	return absf(body.get_center().x - global_position.x) <= radius and absf(body.end.y - global_position.y) < HIGH
 
 
-## halfway to her it dies
 func beckon(her: Vector2) -> void:
 	if glint != null:
 		glint.fly(global_position, [global_position.lerp(her, 0.5)])
@@ -39,7 +36,6 @@ func box() -> Rect2:
 	return Rect2(global_position - Vector2(radius, 0.0), Vector2(radius * 2.0, 0.0))
 
 
-## the flag takes him as soon as it is there
 func use(by: Player) -> void:
 	is_used = true
 	gleam(0.0)
@@ -55,7 +51,6 @@ func show_flag() -> void:
 		flag.set_deferred(&"monitoring", is_used)
 
 
-## with one before it only that one would turn to stone
 func gleam(amount: float, barred_by: GorgonSnake = null) -> void:
 	var shines := amount if barred_by == null else 0.0
 	if not is_equal_approx(shines, _gleam):

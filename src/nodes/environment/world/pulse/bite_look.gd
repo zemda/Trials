@@ -1,10 +1,7 @@
 class_name BiteLook
 extends MouthLook
-## two lips in the wall: they part before the beat, then the jaws shoot out
 
-## s
 const WARNS := 0.3
-## px
 const HIDDEN := 12.0
 const PEEPS := 8.0
 const PARTED := 5.0
@@ -20,7 +17,6 @@ var _reach := 0.0
 
 func _ready() -> void:
 	_reach = _mouth.reach * Mouth.CELL
-	# lit from above on either wall
 	if global_transform.x.y < 0.0:
 		scale.x = -1.0
 

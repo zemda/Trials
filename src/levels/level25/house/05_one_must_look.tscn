@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/kennel.svg" id="kennel"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_5_ridden.svg" id="ridden"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_5_ridden.png" id="ridden"]
 
 [sub_resource type="Curve2D" id="Slant"]
 _data = {

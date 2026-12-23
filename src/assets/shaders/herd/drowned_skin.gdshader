@@ -2,18 +2,13 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/herd/fog.gdshaderinc"
 
-// rg which way it faces, b how wet it is
 uniform sampler2D shape : filter_nearest, repeat_disable;
-// toward the light, z toward the eye
 uniform vec3 moon = vec3(-0.56, -0.62, 0.55);
 uniform vec3 moonlight = vec3(0.92, 1.06, 1.06);
 uniform vec3 shade = vec3(0.085, 0.125, 0.135);
-// world y the fog lies on
 uniform float waterline = 100000.0;
 
-// px from joint to joint. A bone turned toward us gets short, its round ends stay round
 instance uniform float bone = 0.0;
-// px the end of what hangs swings
 instance uniform float limp = 0.0;
 
 const float CAP = 7.0;
@@ -65,14 +60,12 @@ void fragment() {
 	float lit = max(dot(normal, toward), 0.0) * 0.92;
 	float rim = pow(1.0 - normal.z, 1.5) * max(dot(normal.xy, normalize(moon.xy)), 0.0) * 0.55;
 	float tone = floor((lit + rim) * STEPS + dots) / STEPS;
-	// water still runs down on it
 	float run = texture(fog_noise, vec2(world.x * 0.043, world.y * 0.011 - TIME * 0.21)).r;
 	float glint = pow(max(dot(normal, normalize(toward + vec3(0.0, 0.0, 1.0))), 0.0), 26.0) + smoothstep(0.6, 0.72, run) * tone * 0.45;
 	vec3 color = paint.rgb * (shade + moonlight * tone) + glint * form.b * vec3(0.42, 0.5, 0.5);
 	float low = smoothstep(FOG_UP, 0.0, waterline - world.y);
 	float noise = shreds(world, TIME);
 	float veil = floor(clamp(low * (0.5 + noise * 0.4), 0.0, 1.0) * 30.0 + grain(world)) / 30.0;
-	// no edge where it stands in the water
 	float dips = smoothstep(0.0, DIPS, waterline - world.y + noise * 5.0 - dots * 3.0);
 	COLOR = vec4(mix(color, fog_at(view_center.y - world.y, noise * 14.0), veil), COLOR.a * dips);
 }

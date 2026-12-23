@@ -1,17 +1,14 @@
 class_name DarkRoom
 extends ViewQuad
-## really dark: he sees what is next to him, more on a beat and when something strikes the beast
 
 const SHADER := preload("res://nodes/environment/world/gullet/dark_room.gdshader")
 const TILE := 16.0
-## light of a beat: full, going, and the wet rims that stay a while, in s
 const FULL := 0.3
 const GONE := 0.55
 const RIMS := 2.4
 const RIM_LIGHT := 0.07
 const FRONT_SPEED := 2400.0
 const FADE := 0.4
-## s until it is dark around one who comes in
 const CLOSES := 0.45
 const CHEST := Vector2(0.0, -16.0)
 

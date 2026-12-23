@@ -1,6 +1,5 @@
 class_name LongFall
 extends Threshold
-## A way out that is there only after the cut.
 
 var _is_open := false
 

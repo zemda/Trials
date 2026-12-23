@@ -1,6 +1,5 @@
 class_name LitWhileOpen
 extends Node2D
-## shines as long as a ring stands open, then its wet edges dry
 
 const OPENS := 0.1
 const WET := 0.45

@@ -1,6 +1,5 @@
 class_name ThrownCat
 extends AnimationPlayer
-## a cat that the beat above it throws out, and that washes itself where it landed
 
 
 func _ready() -> void:

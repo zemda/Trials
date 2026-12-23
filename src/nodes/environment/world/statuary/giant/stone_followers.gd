@@ -1,15 +1,11 @@
 class_name StoneFollowers
 extends SeenStone
-## People of stone who come a little way after him while he looks away, and stand the moment he looks.
 
 const GRIND := preload("res://nodes/enemy/stone_figure/stone_grind.tscn")
-## s behind his back until one goes
 const WAITS := 0.25
-## px the nearest stops short of him, and the next ones behind it
 const KEEPS_OFF := 12.0
 const QUEUES := 15.0
 const RANKS := 4
-## px one is walked from edge to edge, how far it leans and how wide its foot is
 const STRIDE := 13.0
 const LEAN := 0.07
 const FOOT := 6.0
@@ -78,7 +74,6 @@ func reset() -> void:
 	_grind.hush()
 
 
-## true while it gets on
 func _walk(i: int, he: float, step: float) -> bool:
 	var one := walkers[i]
 	var home := _homes[i]
@@ -92,6 +87,5 @@ func _walk(i: int, he: float, step: float) -> bool:
 	var tilt := LEAN * sin(_walked[i] / STRIDE * PI)
 	one.position = Vector2(x, home.y - FOOT * sin(absf(tilt)))
 	one.rotation = tilt
-	# they are drawn looking to the left
 	one.scale.x = -absf(one.scale.x) * signf(gone)
 	return true

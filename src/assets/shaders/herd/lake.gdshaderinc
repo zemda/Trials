@@ -1,23 +1,16 @@
-// fog that has sunk to a sheet over the water, seen from above in the light of the moon. needs fog.gdshaderinc
-// px from the water up to its top, 0 none
 uniform float lake = 0.0;
-// px of way through it in which two thirds of a thing are gone
 uniform float lake_thick = 150.0;
-// from the middle of the view
 uniform vec2 moon_at = vec2(-250.0, 165.0);
 uniform sampler2D billows : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 moonlight : source_color = vec3(0.74, 0.84, 0.88);
 
-// who moves through it: x of the bow, px from the eye, length, how much
 uniform vec4 bows[8];
-// how clear the night is
 uniform float starlight = 0.0;
 
 float sunk(float way) {
 	return 1.0 - exp(-max(way, 0.0) / lake_thick);
 }
 
-// two ridges run out from every bow, behind the stern the fog has sunk in
 float wake_at(vec2 place, float torn) {
 	float wake = 0.0;
 	for (int i = 0; i < 8; i++) {
@@ -33,7 +26,6 @@ float wake_at(vec2 place, float torn) {
 	return wake;
 }
 
-// its top at a place on the screen, high is how far the eye is over it
 vec3 lake_at(vec2 at, float high, float time) {
 	float down = max(-at.y, 0.5);
 	float size = max(down / high, 0.01);
@@ -46,7 +38,6 @@ vec3 lake_at(vec2 at, float high, float time) {
 	float billow = textureGrad(billows, place * WIDE + drift, aside * WIDE, back * WIDE).r;
 	float behind = textureGrad(billows, place * WIDE + drift + vec2(-0.02, 0.034), aside * WIDE, back * WIDE).r;
 	float shred = textureGrad(billows, place * TORN + drift * 2.4 + 0.3, aside * TORN, back * TORN).r - 0.5;
-	// the moon stands behind them: what is high shines, what lies before it is in the shade
 	float wake = wake_at(place, shred);
 	float crest = (billow - behind) * 2.2 + (billow - 0.5) * 1.3 + shred * 0.7 + wake;
 	float column = (at.x - moon_at.x) / (56.0 + down * 0.9);

@@ -1,7 +1,5 @@
 class_name StoneFord
 extends Node2D
-## Water full of people of stone. He hops over their shoulders, and whoever comes after him takes the same way.
-## Its place is the near rim, one look back from there keeps them on it.
 
 const GROUP := &"stone_fords"
 
@@ -50,7 +48,6 @@ func _physics_process(delta: float) -> void:
 			_arm.wanted = false
 
 
-## the first of them has his hand on the edge, that is heard
 func _lay_hand() -> void:
 	_feet.say(&"scrape" if _arm.wanted else &"crowd")
 	_arm.wanted = true
@@ -62,17 +59,14 @@ func reset() -> void:
 	_felt = 0.0
 
 
-## what holds them on the rim
 func wall_rect() -> Rect2:
 	return Rect2(global_position - Vector2(0.0, StoneFigure.HEIGHT), Vector2(2.0, StoneFigure.HEIGHT)) if _felt < feels else Rect2()
 
 
-## the shoulders are as good as a floor
 func carries(point: Vector2) -> bool:
 	return Rect2(global_position, Vector2(width, 8.0)).has_point(point)
 
 
-## x of the shoulders nearest to it, so nobody is ever seen standing on air. Never past him, free ones first
 func footing(figure: StoneFigure) -> float:
 	var at := figure.global_position.x
 	var him := _gaze.eyes().x

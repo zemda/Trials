@@ -1,10 +1,7 @@
 class_name CalfGamble
 extends Gamble
-## the calf's back is the seat, and it runs with him instead of a throw
 
-# his middle above its back
 const SITS := 16.0
-# px from it
 const BY_IT := 104.0
 
 @export var calf: WalkingHouse
@@ -46,7 +43,6 @@ func _middle() -> Vector2:
 	return _seat()
 
 
-# the calf goes under him, the last part is its toss onto the floor
 func _fly_to(to: Vector2) -> void:
 	var way := _ahead if _is_lucky else _behind
 	var part := inverse_lerp(way.at(0.0).x, way.at(1.0).x, to.x)

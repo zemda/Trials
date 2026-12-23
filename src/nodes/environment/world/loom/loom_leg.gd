@@ -1,6 +1,5 @@
 class_name LoomLeg
 extends Sprite2D
-## Once he walks on the finished picture the shadow of her leg falls over it, and the cloth gives where she sets it down.
 
 ## px from where it stands to where it comes from
 @export var from := Vector2(150.0, -210.0)
@@ -52,7 +51,6 @@ func _on_strip_done(index: int) -> void:
 		set_physics_process(true)
 
 
-## 0 is away, the nearer it is the darker it falls
 func _come(share: float) -> void:
 	visible = share > 0.0
 	position = _stand + from * (1.0 - share)

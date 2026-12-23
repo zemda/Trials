@@ -1,6 +1,5 @@
 class_name HeldByRing
 extends Node2D
-## stuck between the lips of a shut ring, the first beat lets go of it
 
 @export var ring: MuscleRing
 

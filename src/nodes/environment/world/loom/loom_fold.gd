@@ -1,6 +1,5 @@
 class_name LoomFold
 extends Node2D
-## The end of the last picture: behind him stand eight thin lines, the cloth comes over him from the left and rolls him up, he wakes in the next act.
 
 ## seconds from the last row until the cloth comes
 @export var stands := 1.3
@@ -79,7 +78,6 @@ func _hush(to: bool) -> void:
 		sound.hushed = to
 
 
-## as far as here the cloth has come
 func _lay(edge: float) -> void:
 	_edge = edge
 	_sheet.visible = edge > 0.0

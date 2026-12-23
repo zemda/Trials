@@ -1,21 +1,14 @@
 class_name ShipCat
 extends Sprite2D
-## The cat of the ship sits on the next footing and makes one leap for every jump of the player, to where that footing will be.
-## Where it is follows from the ticks it has leapt: it hangs in the air when he is back on the ground, and it can leap back.
 
-## px he may be behind before it waits for him, and closer than this it goes on without a jump of his
 const WAITS := 260.0
 const HURRIES := 48.0
-## px it has to be behind him before anybody asks whether it is still seen
 const LOST := 330.0
 const PICTURE := 24.0
 const GRAVITY := 1000.0
-## seconds before its feet leave the ground and after they touch it
 const CROUCH := 0.1
 const SETTLE := 0.22
-## the same two moments in the pictures of a leap
 const FEET := Vector2(0.2, 0.72)
-## pictures of it sitting, then of a leap
 const SITS := 24
 const LEAPS := 24
 const SIT_SECONDS := 2.4
@@ -26,13 +19,10 @@ var _player: Player:
 	get:
 		return GameManager.get_player()
 var _seats: Array[CatSeat]
-## ticks of all leaps up to each seat, and px each leap is high
 var _until := PackedInt32Array([0])
 var _high := PackedFloat32Array([0.0])
 var _leapt := 0
-## it cannot leap back further than to the seat it was found on
 var _found := 0
-## the seat it is on or on its way to
 var _goal := 0
 var _passed := 0
 var _starts_over := true
@@ -49,7 +39,6 @@ func _ready() -> void:
 	_law.flow_changed.connect(_on_flow_changed)
 
 
-## it stays where it is until he is back
 func reset() -> void:
 	_starts_over = true
 

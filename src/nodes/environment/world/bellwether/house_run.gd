@@ -35,7 +35,6 @@ func _physics_process(delta: float) -> void:
 	if _runs:
 		if _next < changes.size() and house.at.x > changes[_next] and house.cross():
 			_next += 1
-		# he got off before it was over
 		if WalkingHouse.mount() == null and house.at.x < to - NEAR:
 			if is_nan(back_to):
 				house.run_home()

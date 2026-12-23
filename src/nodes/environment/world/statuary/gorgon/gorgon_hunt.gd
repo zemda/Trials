@@ -1,6 +1,5 @@
 class_name GorgonHunt
 extends Node
-## Which of her snakes bites him next, and when.
 
 ## s after her eyes shut until the first shadow, and from one shadow to the next
 @export_range(0.0, 2.0, 0.05) var first_after := 0.1
@@ -14,9 +13,7 @@ extends Node
 ## once some snakes are stone one of the others no longer hangs still, s after her eyes opened its shadow falls
 @export_range(0.0, 1.5, 0.05) var bold_after := 0.4
 
-## bites while she looks
 var bold: GorgonSnake
-## bites alone
 var guard: GorgonSnake
 
 var _player: Player
@@ -46,7 +43,6 @@ func rest() -> void:
 	_has_bitten = false
 
 
-## he has not taken a step yet
 func is_waiting() -> bool:
 	return _waits
 
@@ -81,7 +77,6 @@ func step(delta: float, eyes: Mask) -> void:
 	snake.bite(_player.body_rect().get_center() + Vector2(0.0, _player.body_rect().size.y * 0.5), takes)
 
 
-## not the same twice while there is another
 func nearest() -> GorgonSnake:
 	if guard != null:
 		return guard

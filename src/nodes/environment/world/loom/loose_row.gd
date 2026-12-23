@@ -1,6 +1,5 @@
 class_name LooseRow
 extends Node2D
-## The row somebody has woven under his cloth. Once he has stood before it, or goes on past it, it comes undone tone by tone and the small ones look after him.
 
 @export var cloth: HungCloth
 @export var end: LooseEnd

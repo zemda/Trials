@@ -1,10 +1,8 @@
 class_name OldThread
 extends Node2D
-## Somebody's thread, tied before he came. A slam on its frayed spot tears it, or it tears behind him. A switch, on once it is torn.
 
 const HAIRS := 3
 const BALE := preload("res://assets/sprites/loom/bale.svg")
-## where its cord comes in
 const BALE_KNOT := Vector2(13.0, 3.0)
 const CORD := 14.0
 const HAIR_GAP := 22.0
@@ -104,7 +102,6 @@ func _draw() -> void:
 		draw_texture(BALE, top - BALE_KNOT)
 
 
-## fibres that stand off, only between the two ends of `whole`
 func _draw_hairs(from: float, until: float, gap: float, whole: Vector2) -> void:
 	var along := to.normalized()
 	var hairs := PackedVector2Array()
@@ -121,7 +118,6 @@ func _draw_hairs(from: float, until: float, gap: float, whole: Vector2) -> void:
 		draw_multiline(hairs, frays, 0.7)
 
 
-## where a slam tears it the strands have come apart
 func _draw_strands(middle: float) -> void:
 	var along := to.normalized()
 	for strand in 3:

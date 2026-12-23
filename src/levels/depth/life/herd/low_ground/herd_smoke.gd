@@ -1,6 +1,5 @@
 class_name HerdSmoke
 extends Node2D
-# over the chimneys of the row it is a child of, up to where the air lies still
 
 const WIDE := 170.0
 const RISES := 64.0

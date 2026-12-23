@@ -1,10 +1,7 @@
 class_name ChurchHand
 extends TickView
-## The hand the strings end in, most of it is lost in the dark up there.
 
-## the middle of the cross in the picture
 const HELD_AT := Vector2(96.0, 428.0)
-## px of fog before it
 const VEIL := 90.0
 
 @export var hand: Texture2D

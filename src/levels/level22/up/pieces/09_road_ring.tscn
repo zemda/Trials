@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="d1_muscle_ring"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/road_ring.gd" id="d2_road_ring"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/hanging_lid.gd" id="d3_hanging_lid"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/ring_8x2.svg" id="d4_ring_8x2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/ring_8x2.png" id="d4_ring_8x2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_post.svg" id="d5_09_post"]
 
 [node name="RoadRing" instance=ExtResource("d1_muscle_ring")]

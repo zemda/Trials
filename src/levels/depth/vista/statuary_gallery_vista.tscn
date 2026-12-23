@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/crowd_stone.tres" id="crowd_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/gallery.svg" id="gallery"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/gallery.png" id="gallery"]
 [ext_resource type="Material" path="res://assets/shaders/stone/gaze_lamps.tres" id="lamps"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/gallery_lamps.svg" id="gallery_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/gallery_lamps.png" id="gallery_lamps"]
 
 [node name="StatuaryGalleryVista" type="Node2D"]
 script = ExtResource("vista")

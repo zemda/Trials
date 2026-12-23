@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" path="res://assets/shaders/gullet_weed.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="res://nodes/environment/world/gullet/lake/acid_noise.tres" id="noise"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_weed.svg" id="weed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/22_weed.png" id="weed"]
 
 [resource]
 shader = ExtResource("shader")

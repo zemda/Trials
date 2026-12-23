@@ -1,13 +1,10 @@
 class_name GiantMouth
 extends Node2D
-## Where he arrives. Once he stands on the lip the music is gone, the giant breathes out and what he was fed rolls down ahead.
 
 const DOWN_THE_THROAT := preload("res://assets/effects_sounds/maps/statuary/down_throat.wav")
-## s until it has rolled out of sight, turns on the way
 const ROLLS := 1.7
 const TURNS := 2.5
 const HOPS := 3.0
-## how small it is by then
 const FAR := 0.25
 
 ## px
@@ -72,7 +69,6 @@ func _swallow() -> void:
 	_stone.show()
 	_breath.restart()
 	_sound.say(&"mouth_breath")
-	# it rolls on through the dark between the acts
 	var roll := AudioStreamPlayer.new()
 	roll.stream = DOWN_THE_THROAT
 	roll.bus = LevelSound.BUS

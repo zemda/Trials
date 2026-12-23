@@ -1,6 +1,5 @@
 class_name ThrowingSeesaw
 extends AnimatableBody2D
-## Its near end is up. What falls on that throws whoever stands on the other end.
 
 signal threw
 signal was_hit
@@ -75,6 +74,5 @@ func _surface(x: float) -> float:
 	return global_position.y + tan(_slope()) * (x - global_position.x) - THICK / 2.0
 
 
-## its near end is on the left, whichever way up it hangs
 func _lean() -> void:
 	global_transform = Transform2D(_slope() * (1.0 if house.is_turned else -1.0), global_position)

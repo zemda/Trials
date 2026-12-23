@@ -1,10 +1,8 @@
 class_name WormHole
 extends Sprite2D
-## the flesh round a road's end, it swells before a head comes through
 
 signal strained
 
-## px a head is still behind it
 const FEELS := 48.0
 const SWOLLEN := Vector2(1.3, 1.16)
 const STIFFNESS := 420.0

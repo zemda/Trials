@@ -1,11 +1,8 @@
 class_name LoomTrail
 extends Node2D
-## The cloth keeps where he walked, a stitch for every row, and a band for every loose end he brought it.
 
-## px of cloth for one stitch
 const ROW := 4.0
 const NONE := -1000.0
-## px of cloth that can be seen under him
 const SEEN := 340.0
 
 @export var stitch: Texture2D
@@ -32,7 +29,6 @@ func clear(length: float) -> void:
 	queue_redraw()
 
 
-## the cloth is woven up to here, with him at x or in the air
 func grow(edge: float, x: float, stands: bool, delta: float) -> void:
 	for i in range(floori(_edge / ROW), floori(edge / ROW)):
 		_steps[i] = clampf(x, -half + 4.0, half - 4.0) if stands else NONE
@@ -53,7 +49,6 @@ func _draw() -> void:
 			draw_texture(stitch, Vector2(roundf(_steps[i]) - 3.0, -(i + 1) * ROW))
 	for i in _bands.size():
 		var from := _bands[i]
-		# rolled up, or far under him
 		if from.y < -_edge or from.y + _edge > SEEN:
 			continue
 		var wide := _ages[i] * spreads

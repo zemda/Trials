@@ -6,12 +6,10 @@ signal slid
 const RIDER_REACH := 3.0
 const ART := preload("res://assets/sprites/world/chapel/pew.svg")
 const DEAD: Array[Texture2D] = [preload("res://assets/sprites/world/chapel/dead_a.svg"), preload("res://assets/sprites/world/chapel/dead_b.svg")]
-# one is empty
 const SEATS: Array[float] = [-31.0, -12.0, 31.0]
 const EMPTY := 11.0
 const CANDLE := preload("res://assets/sprites/world/chapel/candle.svg")
 const CANDLE_FOOT := Vector2(28.0, 42.0)
-# seconds until the light at the empty seat burns, he sits in it
 const CATCHES := 0.35
 
 @export var width := 80.0

@@ -1,6 +1,5 @@
 class_name SlimeRope
 extends Rope
-## a string of slime with a drop at its end, it holds him but nobody can climb it
 
 const GLOW_WIDTH := 9.0
 

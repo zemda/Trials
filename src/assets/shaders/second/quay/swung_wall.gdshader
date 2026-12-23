@@ -1,17 +1,11 @@
 shader_type canvas_item;
 render_mode unshaded;
-// the faces of a wall that is seen from its cut edge: each goes back from the edge to a plane behind
-// and shows only while it looks towards the middle of the view
 
-// along it from the foot to the top, outside over inside, both from the cut backwards
 uniform sampler2D faces : filter_nearest, repeat_disable;
-// in px of the rect
 uniform vec2 foot = vec2(506.0, 76.0);
 uniform float tall = 416.0;
 uniform float thick = 16.0;
-// scale of the plane where it ends
 uniform float far : hint_range(0.5, 1.0) = 0.82;
-// where the light goes
 uniform vec2 storm = vec2(0.55, 0.83);
 uniform vec3 air : source_color = vec3(0.07, 0.19, 0.13);
 

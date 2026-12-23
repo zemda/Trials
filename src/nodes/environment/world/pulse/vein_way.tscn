@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/vein_way.gd" id="1_way"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/nerve_halo.svg" id="2_halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/nerve_halo.png" id="2_halo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/vein_light.svg" id="3_light"]
 [ext_resource type="Shader" path="res://assets/shaders/vein.gdshader" id="4_vein"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/vein_skin.svg" id="5_skin"]

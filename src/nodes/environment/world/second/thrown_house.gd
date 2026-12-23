@@ -1,8 +1,6 @@
 class_name ThrownHouse
 extends Node2D
-## tips over by a quarter with every step of its clock, whoever is inside goes along upright and falls from where it leaves him
 
-## px he may be moved to the side when he does not fit where the turn puts him
 const NUDGE := 24
 const WAYS: Array[Vector2] = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]
 
@@ -15,12 +13,10 @@ var _player: Player:
 var _quarters := 0.0
 var _holding := false
 var _mask := 0
-## in the frame, where it took him and where it will leave him
 var _taken_at := Vector2.ZERO
 var _left_at := Vector2.ZERO
 var _taken_when := 0.0
 var _feet := Vector2.ZERO
-## his body as it lies across until the house has turned
 var _across := PhysicsShapeQueryParameters2D.new()
 
 @onready var clock: JumpClock = $Clock
@@ -41,12 +37,10 @@ func _exit_tree() -> void:
 	_let_go()
 
 
-## what he cannot go through, also while the house holds him
 func stopped_by() -> int:
 	return _mask if _holding else _player.collision_mask
 
 
-## the nearest place to that one where he fits when the house has turned
 func free_spot(middle: Vector2) -> Vector2:
 	var space := get_world_2d().direct_space_state
 	_across.collision_mask = stopped_by()
@@ -68,7 +62,6 @@ func _tip(ticks: int) -> void:
 	var fell := to > _quarters
 	var back_at_once := absf(to - _quarters) > 0.5
 	_quarters = to
-	# it gathers speed like all that falls
 	var share := to - floorf(to)
 	_frame.rotation = (floorf(to) + share * share) * PI / 2.0
 	if _holding:

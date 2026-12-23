@@ -1,6 +1,5 @@
 class_name OneAfterAnother
 extends Node2D
-## What hangs in a row moves in a row: a slow breath goes through it from end to end, and every beat runs along it as a jolt.
 
 const FADES := 4.2
 const SHAKES := 17.0

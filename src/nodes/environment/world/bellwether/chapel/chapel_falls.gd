@@ -4,17 +4,14 @@ extends ChapelBrush
 const PULPIT := preload(ART + "pulpit.svg")
 const BELL := preload("res://assets/sprites/world/bell/bell.svg")
 const POURS := 3.4
-# s from the hole to the lake
 const WET := 0.9
 const G := 980.0
 const WATER_ART := preload(ART + "pour.svg")
 const WATER_ENDS := preload(ART + "pour_end.svg")
-const SPRAY := preload(ART + "spray.svg")
+const SPRAY := preload(ART + "spray.png")
 const SPRAY_FOOT := Vector2(88.0, 78.0)
 const RATE := 230.0
-# of each strand: from the left of the hole, where in its picture, how wide, how late
 const STRANDS: Array[Vector4] = [Vector4(5.0, 0.0, 54.0, 0.08), Vector4(-3.0, 56.0, 24.0, 0.34), Vector4(15.0, 82.0, 32.0, 0.0), Vector4(44.0, 116.0, 22.0, 0.2)]
-# the last to come is the first to go
 const THINS := 1.6
 
 

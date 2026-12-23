@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard_area"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/near/flood.svg" id="flood"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/near/flood.png" id="flood"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="RectangleShape2D" id="under"]

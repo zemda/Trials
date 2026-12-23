@@ -1,7 +1,5 @@
 class_name WellHand
 extends Node
-## The hand has heard the church behind the gate. It strikes where that has come to rest, him in the take, his old self after it.
-## As long as he is in the church and it has missed him, it comes again. His old self comes back once it is gone.
 
 @export var stage: TakeStage
 @export var hand: BoneHand
@@ -38,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		hand.strike(Vector2(at, gate.global_position.y))
 
 
-## x of who wears the church there, none is not a number
 func _behind_the_gate() -> float:
 	if not church.is_here:
 		return NAN

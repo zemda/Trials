@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/10_sliver_left.svg" id="10_sliver_left"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/10_sliver_right.svg" id="10_sliver_right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/10_sliver_left.png" id="10_sliver_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/10_sliver_right.png" id="10_sliver_right"]
 
 [node name="SliverLeft" type="Node2D"]
 z_index = -1

@@ -4,20 +4,14 @@ render_mode skip_vertex_transform;
 #include "res://assets/shaders/herd/fog.gdshaderinc"
 #include "res://assets/shaders/herd/lake.gdshaderinc"
 
-// world y of the water at the play plane
 uniform float water = 648.0;
-// a light behind the clouds, from the middle of the view
 uniform vec2 moon = vec2(150.0, 118.0);
 uniform float moon_reach = 240.0;
-// torn clouds high above
 uniform float clouds = 0.0;
-// white water on the waves
 uniform float swell = 0.0;
 uniform vec3 moon_color : source_color = vec3(0.35, 0.42, 0.43);
-// 1 and the far edge of the water is lost in the fog
 uniform float melts = 0.0;
 uniform float melts_from = -100000.0;
-// a clear night: the moon px from the middle to the rim, 0 none
 uniform sampler2D moon_face : source_color, filter_linear, repeat_disable;
 uniform float moon_size = 0.0;
 uniform sampler2D stars : source_color, filter_nearest, repeat_enable;
@@ -31,7 +25,6 @@ void vertex() {
 	VERTEX = world;
 }
 
-// a bank of fog with a torn upper edge, near ones pass faster
 float bank(vec2 at, float near, float top, float high, float time) {
 	float x = at.x + (view_center.x + land) * near;
 	float edge = texture(fog_noise, vec2(x * 0.0021 / (0.4 + near) + time * 0.003, near * 3.7)).r;
@@ -55,7 +48,6 @@ vec3 air_at(vec2 at, float dots, float time) {
 	return mix(color, fog_at(-26.0, 0.0), 0.6 * bank(at, 0.17, 14.0, 44.0, time));
 }
 
-// crests run at the eye and break where they are steep
 float white_water(vec2 at, float line, float time) {
 	float size = clamp(at.y / line, 0.05, 1.6);
 	vec2 there = vec2(view_center.x + land + at.x / size, EYE * (1.0 / size - 1.0));
@@ -81,14 +73,12 @@ vec3 night_at(vec2 at, float dots, float time) {
 	return color + moonlight * (halo * (1.0 + cloud) + cloud * 0.05 + cloud * 0.5 * exp(-away / 60.0));
 }
 
-// 0 to 1, the hole grows from the moon and leaves shreds
 float hole_at(vec2 at, float time) {
 	float ragged = shreds(vec2(at.x + view_center.x * 0.05, at.y * 2.2) * 0.6, time * 0.5);
 	float away = length((at - moon_at) * vec2(0.55, 1.0));
 	return smoothstep(0.0, 70.0, opened * 560.0 - away + ragged * 260.0 * sqrt(opened)) * smoothstep(4.0, 44.0, at.y + ragged * 40.0);
 }
 
-// the moon on the waves, every line of the water for itself
 vec3 glitter_at(vec2 at, float line, float time) {
 	float size = max(at.y / line, 0.16);
 	float strip = at.y < line * 0.6 ? floor(at.y * 0.5) : floor(at.y) + 300.0;

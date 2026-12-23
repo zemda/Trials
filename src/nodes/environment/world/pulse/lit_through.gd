@@ -1,6 +1,5 @@
 class_name LitThrough
 extends Node2D
-## What hangs below it lets the light behind the wall through, most of it on a beat.
 
 const AGE := &"age"
 const OVER := 4.0

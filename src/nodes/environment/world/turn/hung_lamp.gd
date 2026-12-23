@@ -1,14 +1,11 @@
 class_name HungLamp
 extends Node2D
-## A lamp on a chain that swings to whatever side is down.
 
 const GRAVITY := 980.0
 const DRAG := 0.992
 const PASSES := 6
 const LINK := 8.0
-## a chain that moves less than this in a tick hangs still, squared
 const STILL := 0.0001
-## from the rock to the ring the chain hangs in
 const ARM := 22.0
 
 @export var link: Texture2D
@@ -67,7 +64,6 @@ func _lay_out() -> void:
 func _on_crossed(map: Transform2D) -> void:
 	_now = map * _now
 	_before = map * _before
-	# a chain that stands on its head has to fall to some side
 	_before[-1].x -= 0.5
 	_lay_out()
 	set_physics_process(true)

@@ -1,7 +1,6 @@
 class_name SlidingLand
 extends MusicLead
 
-# s of a bar, and where in the piece the feet run
 const BAR := 2.4
 const GALLOP := 57.6
 

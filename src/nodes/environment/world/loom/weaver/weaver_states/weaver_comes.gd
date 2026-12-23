@@ -1,5 +1,4 @@
 extends WeaverState
-## down out of the dark, without a sound
 
 @export var takes := 0.95
 

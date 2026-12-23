@@ -1,6 +1,5 @@
 class_name PuppetSounds
 extends SoundCue
-## Wooden feet and strings. Each wood has a voice of its own, so one hears which of them walks where.
 
 @export var figure: PuppetFigure
 

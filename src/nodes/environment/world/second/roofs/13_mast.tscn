@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/bursting_load.tscn" id="bursting_load"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/13_mast.svg" id="13_mast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/13_mast.png" id="13_mast"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_splint.svg" id="09_splint"]
 
 [node name="Mast" instance=ExtResource("bursting_load")]

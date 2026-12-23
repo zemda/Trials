@@ -2,15 +2,11 @@ class_name HandOverHand
 extends RefCounted
 
 const APART := 4.5
-## where a fist takes hold again climbing up and down, from the lower one's place at rest (px)
 const HIGH := 8.0
 const LOW := -10.0
-## how far the other fist gets before that (px)
 const TURN := 4.5
 
-## px up the rope from the lower one's place at rest
 var places := PackedFloat32Array([0.0, APART])
-## the fist that moves on this tick, or -1
 var moving := -1
 
 var _wait := 0

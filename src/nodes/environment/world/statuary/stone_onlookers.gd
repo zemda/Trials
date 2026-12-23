@@ -1,6 +1,5 @@
 class_name StoneOnlookers
 extends Node2D
-## people on the terraces behind a square, every face to him, a terrace nearer each time he has looked away
 
 ## s he has to look away, a glance is not enough
 @export var patience := 0.5
@@ -10,7 +9,6 @@ extends Node2D
 @export var nearest := 192.0
 
 var _away := 0.0
-## he has seen them since they last came nearer
 var _watched := false
 var _homes: PackedVector2Array = []
 var _gaze: PlayerGaze
@@ -52,7 +50,6 @@ func reset() -> void:
 	for i in _homes.size():
 		var person := _people[i] as Sprite2D
 		person.position = _homes[i]
-		# he starts to their left
 		person.flip_h = true
 		person.reset_physics_interpolation()
 

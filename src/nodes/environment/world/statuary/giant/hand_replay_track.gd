@@ -1,6 +1,5 @@
 class_name HandReplayTrack
 extends ReplayTrack
-## The place of a hand and how far it is shut.
 
 
 class HandCopy:

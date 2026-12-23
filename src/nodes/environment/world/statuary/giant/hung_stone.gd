@@ -1,7 +1,5 @@
 class_name HungStone
 extends AnimatableBody2D
-## A disc on its chain, a broken beam. A hand that comes up under it takes it along, unless he stands under it.
-## Its place is the middle of its underside.
 
 signal taken
 signal let_down
@@ -83,7 +81,6 @@ func _links(lifted: float) -> PackedVector2Array:
 	return links
 
 
-## a chain as long as it was hung, slack it falls in a loop and lies down on the bar
 func _sag(links: PackedVector2Array, end: Vector2, lifted: float, first: int) -> void:
 	var nail := hook + Vector2(0.0, lifted)
 	var far := end.distance_to(nail)

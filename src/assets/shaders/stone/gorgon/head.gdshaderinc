@@ -1,6 +1,3 @@
-// One piece of her head or of a snake's. Left half of its picture: the way a pixel faces and the light it gets,
-// right half: how near it is, what it is and how dark it is painted. WorldPixels paints it, each pixel is one of the world.
-
 #include "res://assets/shaders/stone/gorgon/skin.gdshaderinc"
 
 const float HAIR = 0.45;
@@ -13,7 +10,6 @@ const vec3 SMOOTH = vec3(0.195, 0.230, 0.160);
 const vec3 SCALED = SMOOTH;
 const vec3 WET = vec3(0.26, 0.045, 0.055);
 const vec3 BONE = vec3(0.66, 0.62, 0.52);
-// of its jaws in the picture of its head, and how far they open
 const vec2 HINGE = vec2(26.0, 29.5);
 const float OPENS_BY = 0.95;
 #else
@@ -23,16 +19,13 @@ const vec3 WET = vec3(0.13, 0.040, 0.045);
 const vec3 BONE = vec3(0.40, 0.37, 0.30);
 #endif
 
-// px her snakes sway at the top of the picture, and the height below which they do not
 uniform vec2 sways = vec2(3.0, 130.0);
 
 varying vec2 world;
 varying vec4 tone;
-// where the x and the y of the picture point to
 varying vec2 right;
 varying vec2 down;
 
-// her paint, how much of it glows is in glows
 vec3 iris(vec3 n, vec3 at, out float glows) {
 	vec2 to = (eyes - at.xy) / 900.0;
 	vec3 look = normalize(vec3(-0.50 + 0.3 * clamp(to.x + 0.4, -0.5, 0.5), 0.30 + 0.35 * clamp(to.y, -0.6, 0.8), 0.72));

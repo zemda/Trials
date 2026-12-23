@@ -1,5 +1,4 @@
 extends Sprite2D
-## her step throws it as high as him who jumps with it
 
 signal came_down
 

@@ -1,6 +1,5 @@
 class_name RoomSound
 extends ClockSound
-## sounds at the time of the room it stands in and only while that runs, so a loop keeps step with the pieces there
 
 ## the one it stands in when empty
 @export var room: RoomClock

@@ -1,6 +1,5 @@
 class_name AlightMark
 extends ChalkMark
-## Wants him to come down there, the take is over with the step he lands on.
 
 ## px up from here that belong to it too
 @export var high := 8.0

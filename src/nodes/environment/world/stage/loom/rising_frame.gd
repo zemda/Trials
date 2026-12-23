@@ -1,6 +1,5 @@
 class_name RisingFrame
 extends CameraFrame
-## Up here its picture goes along a little, so that he sees where the way ends.
 
 ## where he has to be for it, in the room
 @export var above := Rect2()

@@ -1,5 +1,4 @@
 extends FSMState
-## on its back, offended if the plate has it
 
 const PATIENCE := 1.0
 

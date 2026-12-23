@@ -1,21 +1,16 @@
 class_name HouseInside
 extends Node2D
-## a floor under the ridge with a door in both end walls, porches beside them and a hatch a dash breaks
 
-## he came in under the roof
 signal entered
 signal broke
 
 const DOOR := 48.0
 const WALL := 8.0
-# px under the ridge
 const CEILING_TOP := 6.0
 const CEILING_DEEP := 6.0
 const LID := 12.0
-# px the ceiling stops short of the lid on each side, so a near miss still gets out
 const LEEWAY := 4.0
 const SLAB := 8.0
-# a dash breaks the lid this far before it gets there
 const REACH := Vector2(4.0, 16.0)
 const FADES := 0.25
 
@@ -76,7 +71,6 @@ func _ready() -> void:
 		house.ready.connect(_build)
 
 
-## nothing that sweeps past the house reaches him now
 static func shelters_him() -> bool:
 	return _shelter != null
 
@@ -92,7 +86,6 @@ func reset() -> void:
 	queue_redraw()
 
 
-## the doors fall to, only the hatch is left
 func shut() -> void:
 	_set_shut(true)
 	queue_redraw()

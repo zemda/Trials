@@ -1,6 +1,5 @@
 class_name LoomShuttles
 extends Node2D
-## Wooden boats that carry the weft through the warp.
 
 @export var texture: Texture2D
 @export var yarn := Color(0.62, 0.5, 0.66, 0.9)
@@ -26,7 +25,6 @@ func _process(_delta: float) -> void:
 		_clatter(now.y)
 
 
-## one after the other sets off
 func _clatter(front: float) -> void:
 	var started := ceili(front / (_cloth.lag * LoomCloth.SHUTTLE))
 	if started > _started and started * LoomCloth.SHUTTLE <= _cloth.strip:

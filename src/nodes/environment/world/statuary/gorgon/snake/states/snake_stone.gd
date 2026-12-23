@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## one can stand on its neck
 
 
 func _enter() -> void:

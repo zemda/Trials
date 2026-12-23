@@ -1,5 +1,4 @@
 extends FSMState
-## up in the dark
 
 
 func _enter() -> void:

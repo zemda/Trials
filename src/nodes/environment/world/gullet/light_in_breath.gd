@@ -1,6 +1,5 @@
 class_name LightInBreath
 extends Sprite2D
-## so light that every breath takes it along, in still air it sinks. Frames: level, tilted left, tilted right
 
 const CARRIED := 190.0
 const SINKS := 52.0

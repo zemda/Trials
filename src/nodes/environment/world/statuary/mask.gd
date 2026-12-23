@@ -1,13 +1,9 @@
 class_name Mask
 extends Node2D
-## A golden face on the wall. What stands in its look stays stone, whoever looks back turns to stone himself.
-## The shield shuts its eyes for a while.
 
 signal opened
 signal closed
-## it will open in a moment
 signal stirred
-## for whatever sees with its eyes
 signal lids_moved(open: bool, glow: float)
 
 const FAINT := 0.22
@@ -26,7 +22,6 @@ const SOURCE := &"source"
 ## s the shield shuts them
 @export_range(0.1, 10.0, 0.1) var blinded_for := 1.5
 
-## s until the lids do the next thing
 var left := 0.0
 
 @onready var _face: Node2D = $Face
@@ -61,17 +56,14 @@ func reset() -> void:
 			lids.change_state_to(lids.states.SHUT)
 
 
-## where it looks, 1 right, -1 left
 func side() -> int:
 	return 1 if look.global_transform.x.x > 0.0 else -1
 
 
-## its eyes stay shut until he is back at the flag
 func go_blind() -> void:
 	lids.change_state_to(lids.states.BLIND)
 
 
-## its eyes are open or about to
 func is_awake() -> bool:
 	return look.modulate.a > 0.0
 

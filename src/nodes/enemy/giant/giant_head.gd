@@ -1,6 +1,5 @@
 class_name GiantHead
 extends Sprite2D
-## His face follows the palm. The pictures go from looking down at the street to looking straight at whoever stands on his hand.
 
 ## degrees he looks down in the first and in the last picture
 @export var looks := Vector2(50.0, 2.0)

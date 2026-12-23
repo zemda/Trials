@@ -1,12 +1,10 @@
 extends Sprite2D
-## claws under a row of spikes with no rock below it, they hold on to what is there
 
 const DEEP := 24.0
 
 @export var shafts: Sprite2D
 @export var stumps: Sprite2D
 
-# the rock is there with the second tick
 var _ticks := 2
 
 

@@ -1,8 +1,6 @@
 class_name Weaver
 extends Node2D
-## She hangs over the middle of the room, her origin is the floor under her. Nothing hurts her, only threads hold her.
 
-# her states send them
 @warning_ignore("unused_signal")
 signal pulled
 @warning_ignore("unused_signal")
@@ -35,16 +33,12 @@ const TILE := 16.0
 @export var wide := 1.5
 
 var stage: WeaverStage
-## px over the floor, what he and his threads meet
 var height := 0.0
-## the clack its bar begins with
 var bar_from := 0
 var harmless := false
-## in this tick
 var threw := false
 var legs: Array[WeaverLeg] = []
 
-## the leg that stabs, and where
 var striker: WeaverLeg
 var spot := Vector2.ZERO
 
@@ -71,7 +65,6 @@ func _ready() -> void:
 	fsm.set_host(self)
 
 
-## she is not there yet
 func wait_above() -> void:
 	fsm.change_state_to(fsm.states["AWAY"])
 	stand(0)
@@ -89,7 +82,6 @@ func come(first: WeaverStage) -> void:
 	fsm.change_state_to(fsm.states["COMES"])
 
 
-## as if she had hung there for long, with that many knots
 func hang(at: WeaverStage, knots: int, from_clack: int) -> void:
 	fsm.change_state_to(fsm.states["HANGS"])
 	stage = at
@@ -99,7 +91,6 @@ func hang(at: WeaverStage, knots: int, from_clack: int) -> void:
 	_settle()
 
 
-## a thread pulls tight round her
 func sag(to: WeaverStage, knots: int) -> void:
 	stage = to
 	bar_from = -1
@@ -107,7 +98,6 @@ func sag(to: WeaverStage, knots: int) -> void:
 	fsm.change_state_to(fsm.states["SAGS"])
 
 
-## all of her hangs in that one from now on
 func spend(last: ThreadLine, knots: int) -> void:
 	fsm.change_state_to(fsm.states["SPENT"])
 	harmless = true
@@ -117,7 +107,6 @@ func spend(last: ThreadLine, knots: int) -> void:
 	_bind(knots)
 
 
-## as if she had hung in it for long
 func hang_in(last: ThreadLine, knots: int) -> void:
 	stand(knots)
 	spend(last, knots)
@@ -132,13 +121,11 @@ func be_struck(push: Vector2) -> void:
 	_player.camera.shake(4.0, 0.3)
 
 
-## nobody sees her
 func rest() -> void:
 	visible = false
 	set_physics_process(false)
 
 
-## what is left of her when the cloth rolls back
 func fade(delta: float) -> void:
 	modulate.a = move_toward(modulate.a, 0.0, 4.0 * delta)
 	if modulate.a == 0.0:
@@ -164,12 +151,10 @@ func stand(knots: int) -> void:
 	_bind(knots)
 
 
-## over the floor, in px
 func box(middle_at := height) -> Rect2:
 	return _box_of(size, middle_at)
 
 
-## the piece of a thread that lies in her, as shares of it from 0 to 1. There is none when the second is not the larger one, a thread along her edge only touches her
 func piece_in(from: Vector2, to: Vector2, her := box()) -> Vector2:
 	var way := to - from
 	var piece := Vector2(0.0, 1.0)
@@ -184,7 +169,6 @@ func piece_in(from: Vector2, to: Vector2, her := box()) -> Vector2:
 	return piece
 
 
-## px of it
 func catches(from: Vector2, to: Vector2, her := box()) -> float:
 	var piece := piece_in(from, to, her)
 	return maxf(piece.y - piece.x, 0.0) * from.distance_to(to)
@@ -195,7 +179,6 @@ func passed_by(line: ThreadLine) -> bool:
 	return line.left.x < her.position.x and line.right.x > her.end.x
 
 
-## whether that clack is one of those in her bar
 func falls_on(clack: int, places: PackedInt32Array) -> bool:
 	return bar_from >= 0 and clack >= bar_from and (clack - bar_from) % stage.bar in places
 
@@ -204,7 +187,6 @@ func stabs_on(clack: int) -> bool:
 	return falls_on(clack, stage.stabs_on)
 
 
-## seconds until a leg comes down, INF when none will
 func next_stab() -> float:
 	for ahead in 2:
 		if stabs_on(beat.count + 1 + ahead):
@@ -217,14 +199,12 @@ func rise(delta: float) -> void:
 	height = move_toward(height, goal * TILE, pace * TILE * delta)
 
 
-## a free leg to reach a spot with, another one than the last if there is one
 func nearest_leg(there: Vector2, last: WeaverLeg = null) -> WeaverLeg:
 	var found: WeaverLeg = null
 	var best := INF
 	for leg in legs:
 		if leg.is_bound() or leg == shrug.leg or leg == last:
 			continue
-		# one from the other side would have to go through her
 		var far := leg.home().distance_to(there) + (0.0 if signf(leg.hip.x) == signf(there.x) else 400.0)
 		if far < best:
 			best = far
@@ -283,7 +263,6 @@ func _settle() -> void:
 	reset_physics_interpolation()
 
 
-## two legs for every knot, in the order they hang there
 func _bind(knots: int) -> void:
 	while _bound < mini(knots * 2, legs.size()):
 		legs[_bound].bind()

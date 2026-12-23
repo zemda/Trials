@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_cards.svg" id="07_cards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_cards.png" id="07_cards"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/07_bucket.svg" id="07_bucket"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/07_cards.ogg" id="07_cards_"]

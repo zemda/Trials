@@ -1,6 +1,5 @@
 class_name Rattles
 extends SoundCue
-## what is loose in a room jumps at every foot of its house, heard by him who is in there
 
 @export var house: WalkingHouse
 @export var key: StringName

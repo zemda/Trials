@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://levels/depth/life/encore_stone/stone_plane.gd" id="plane"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_stone/city_stone.gd" id="stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/maids.svg" id="maids"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/maids.png" id="maids"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/base.svg" id="base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/capital.svg" id="capital"]
 

@@ -1,6 +1,5 @@
 class_name WetTongue
 extends Tongue
-## a tongue with a painted skin that slides up into the mouth, lips part for him and shut on him
 
 signal shivered
 signal chewed

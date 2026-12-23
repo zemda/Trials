@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="1_base"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm_ring.gd" id="2_ring"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_curtain.svg" id="flesh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_curtain.png" id="flesh"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_ring_rim.svg" id="rim"]
 
 [node name="WormRing" instance=ExtResource("1_base")]

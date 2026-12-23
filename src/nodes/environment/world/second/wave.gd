@@ -1,9 +1,6 @@
 class_name Wave
 extends WreckPiece
-## gains ground on its front clock and stops at the end of its line
-## it hangs by its front, `size` is how far it trails behind and how wide it is, `delay` is when its front gets here
 
-## half a picture at the zoom of the game, what the camera lags behind and two tiles
 const OUT_OF_SIGHT := Vector2(545, 330)
 
 ## rears up only when its time first runs
@@ -14,7 +11,6 @@ const OUT_OF_SIGHT := Vector2(545, 330)
 @export_range(0.0, 2.0) var comes_in := 0.0
 
 var _layer := 0
-## how far behind its place it starts, in px
 var _behind := 0.0
 
 @onready var _water := self as Node as Area2D
@@ -60,7 +56,6 @@ func _distance_at(time: float) -> float:
 	return reached - _behind * late * late
 
 
-## how far its front has come into the area
 func _depth() -> float:
 	var area := clock.area()
 	var way := Vector2.from_angle(rotation)

@@ -1,6 +1,5 @@
 class_name KnockedFlat
 extends StaticBody2D
-## A flat that bars the way until the blow, then it lies.
 
 @export var clock: RoomClock
 ## seconds of the clock until the blow

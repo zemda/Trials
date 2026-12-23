@@ -1,20 +1,14 @@
 class_name Shears
 extends Trap
-## a pair of shears as long as a table: it lies there shut, springs open behind him and cuts, whoever is at the tips by then is out
 
-## the upper blade lies on the table
 signal shut
 
 const TILE := 16.0
 const BLADE := 8.0
-## px the blades are painted long
 const PAINTED := 576.0
-## seconds it takes to spring open, it cannot cut yet
 const SPRING := 0.3
-## the upper half at rest, and seconds until it is that dark again
 const DARK := Color(0.32, 0.38, 0.47)
 const DIM := 0.6
-## px/s the view leads him while they shut, so he sees the tips
 const LOOK := 420.0
 
 ## the way he runs, -1 to the left
@@ -30,7 +24,6 @@ const LOOK := 420.0
 ## seconds it stays shut before it can spring again
 @export var hold := 0.8
 
-## how far the upper half has come out of the dark
 var lit := 0.0:
 	set(value):
 		lit = value
@@ -65,7 +58,6 @@ func is_idle() -> bool:
 	return fsm.current_state == fsm.state_list[fsm.states.IDLE]
 
 
-## degrees it is open
 func gap() -> float:
 	return rad_to_deg(absf(_upper.rotation))
 
@@ -78,7 +70,6 @@ func _on_entered(body: Node2D) -> void:
 	fsm.change_state_to(fsm.states.CLOSING)
 
 
-## he came in over the shut blades
 func has_him() -> bool:
 	var player := GameManager.get_player()
 	var way := to_local(player.global_position) * Vector2(facing, 1.0) / TILE
@@ -89,7 +80,7 @@ func _is_lethal() -> bool:
 	return (fsm.current_state as TrapState).is_lethal()
 
 
-## the open blade's box lies round him before it may cut, and a pair met that way never counts: so it is taken out
+## the box is off while it cannot cut, a pair met before that would never count
 func _sync_lethal(force: bool) -> void:
 	super(force)
 	if _cuts.disabled == _lethal:
@@ -106,6 +97,5 @@ func reset() -> void:
 	_upper.reset_physics_interpolation()
 
 
-## share of the way shut, share of the spring
 func pose_blades(closed: float, sprung: float) -> void:
 	_upper.rotation = -facing * deg_to_rad(open) * (1.0 - closed) * sprung

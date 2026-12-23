@@ -1,8 +1,6 @@
 class_name LiftTackle
 extends Node2D
-## A rope over a block under the roof: one end holds the bar of the cloth, at the other a stone goes down as it rises.
 
-## seconds in which the rope comes down to the bar
 const LET_DOWN := 0.35
 
 @export var lift: LoomLift

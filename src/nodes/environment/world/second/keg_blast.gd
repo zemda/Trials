@@ -1,6 +1,5 @@
 class_name KegBlast
 extends RoomPaint
-## the fire of the keg it stands on, with its planks and its light, by the time since that last went off
 
 @export var planks: CanvasItem
 @export var light: PointLight2D

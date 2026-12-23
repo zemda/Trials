@@ -3,7 +3,6 @@ extends Node2D
 
 const MAST := preload("res://assets/sprites/world/bell/bell_mast.svg")
 const POST := preload("res://assets/sprites/world/bell/bell_post.svg")
-# from the foot of the mast, in the picture of the post
 const ARM := Vector2(15.0, -136.0)
 const POST_ARM := Vector2(65.0, 18.0)
 const ROPE := Color(0.16, 0.19, 0.19)

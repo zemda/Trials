@@ -1,20 +1,14 @@
 class_name StringEdge
 extends RefCounted
-## The edge a string is bent over by what is above its lower end.
 
 const TILE := 16.0
-## tiles to each side in which it is looked for
 const REACH := 16
 const MASK := 1
-## px its lower end moves before it is looked for again
 const MOVES := 2.0
-## px it stays off the edge
 const OFF := 1.5
 
-## INF while there is none, and the side of it that is open
 var at := Vector2.INF
 var side := 0.0
-## what is above the lower end, INF when nothing is
 var under := Vector2.INF
 
 var _space: PhysicsDirectSpaceState2D

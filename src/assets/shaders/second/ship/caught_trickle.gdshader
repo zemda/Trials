@@ -1,13 +1,9 @@
 shader_type canvas_item;
-// what runs out of a leak, a cracked keg or a burning beam, or goes up from a fire: one behind the other between two heights, without an end
 
 uniform float clock = 0.0;
-// px it falls before it is gone, below 0 it rises
 uniform float drop = 120.0;
-// px per second at the start, and how much quicker it gets on the way
 uniform float speed = 60.0;
 uniform float quicker = 1.6;
-// px to the side at the end of the way, one way and by chance
 uniform float slant = 0.0;
 uniform float spread = 6.0;
 uniform vec4 pale : source_color = vec4(0.33, 0.62, 0.47, 1.0);

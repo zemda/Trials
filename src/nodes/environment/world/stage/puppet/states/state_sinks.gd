@@ -1,9 +1,7 @@
 extends FSMState
-## Its part is over and he stands on it, so it goes down with him and lies there until he is off.
 
 const DEPTH := 13.0
 const FOLDS := 0.5
-## seconds he slides from its back to the floor
 const SLIDES := 0.35
 
 var _time := 0.0

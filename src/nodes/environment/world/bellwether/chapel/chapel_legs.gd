@@ -7,11 +7,9 @@ const HIP := -144.0
 const ANKLE := Vector2(68.0, 14.0)
 const FOOT_SUNK := 16.0
 const CAP_TOP := Vector2(48.0, 6.0)
-# the joint lies under the top of the cap
 const JOINT_LOW := 17.0
 const SHIN_FALLS := 1.7
 const KNEES: Array[Vector2] = [Vector2(-19.0, 38.0), Vector2(595.0, 38.0)]
-# of the thigh when she stands square
 const BRACED: Array[float] = [2.0945, 1.0471]
 
 
@@ -57,7 +55,6 @@ func _leg(i: int) -> void:
 	_canvas.draw_texture(CAP, -CAP_TOP, _tone(BODY))
 
 
-# over its foot it goes, outwards, and under
 func _falling_shin(i: int, low: Vector3, foot: Vector3) -> void:
 	var falls := pose.fell[i] * pose.fell[i]
 	var way := Vector2(low.x - foot.x, low.y - foot.y).rotated(-_side(i) * falls * 1.1)

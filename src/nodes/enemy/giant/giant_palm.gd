@@ -1,6 +1,5 @@
 class_name GiantPalm
 extends StoneLift
-## The palm of the giant at the end of the street. With somebody on it it goes up, empty it comes back down for him.
 
 ## px it goes up
 @export var rise := 480.0
@@ -23,7 +22,6 @@ func halt() -> void:
 	_edge.position.y = 0.0
 
 
-## its end at the wrist, in the world
 func tail() -> Vector2:
 	return global_position + Vector2(size.x, 0.0)
 

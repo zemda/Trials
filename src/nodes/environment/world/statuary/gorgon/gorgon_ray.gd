@@ -1,9 +1,7 @@
 class_name GorgonRay
 extends Node2D
-## Her look as the shield throws it back, for a moment. Each of its lines flies to one end.
 
 const LEFT := &"left"
-## px from the middle of him to the rim of his shield, and how far it goes on into what it hits
 const RIM := 20.0
 const INTO := 14.0
 
@@ -18,7 +16,6 @@ func _ready() -> void:
 	stop()
 
 
-## everywhere
 func fly(from: Vector2, to: PackedVector2Array) -> void:
 	for i in mini(to.size(), _beams.size()):
 		var beam := _beams[i] as Line2D

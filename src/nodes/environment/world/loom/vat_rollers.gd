@@ -1,13 +1,10 @@
 class_name VatRollers
 extends Hauler
-## The last way out of the dye: who comes to them from the right is drawn in, runs along the cloth as a flat bump and lands on the other side. No key helps and nothing hurts him on the way.
 
 enum Phase { WAITS, DRAWN, FLAT, OUT }
 
-## radius of a roller, px
 const ROUND := 32.0
 const STEP := 3.0
-## px over which the cloth thins out at its end
 const FRAYS := 14.0
 
 ## px/s he goes through them
@@ -92,7 +89,6 @@ func pull(delta: float) -> Vector2:
 
 
 func let_go() -> void:
-	# behind them the way out has him, it keeps him safe itself
 	if _phase != Phase.OUT:
 		_player.untouchable = false
 	_phase = Phase.WAITS
@@ -108,7 +104,6 @@ func _take() -> void:
 	_cue.say_at(_player.global_position, &"pull")
 
 
-## the cloth over the floor and the lower roller, with him under it at x
 func _lay(x: float) -> void:
 	var last := _top.size() - 1
 	for i in last + 1:

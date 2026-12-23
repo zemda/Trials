@@ -1,6 +1,5 @@
 class_name StoneHeart
 extends SoundCue
-## His heart while something is behind him: slow as long as it is far, quick when it could reach him, from the side it is on.
 
 const GROUP := &"stone_heart"
 const BEAT := &"heart"

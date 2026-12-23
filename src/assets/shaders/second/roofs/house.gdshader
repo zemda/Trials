@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// rooms cut open, lit by the lamp that hangs in each and outside by the storm, both keep their place in the world while the house turns
 
 const float BAYER[16] = { 0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0 };
 const float LAMP_DEEP = 36.0;
@@ -7,12 +6,9 @@ const float STORM_RISE = 0.55;
 const float LAMP_THICK = 30.0;
 const float STORM_THICK = 60.0;
 
-// red and green: where it faces, blue: how deep it lies, no red is a light of its own
 uniform sampler2D shape : filter_nearest;
 uniform int rooms = 2;
-// px from the middle to the outside of its walls
 uniform float half_width = 184.0;
-// px of the house and how strong, one for every room
 uniform vec3 lamps[9];
 uniform vec2 storm = vec2(-0.56, -0.62);
 uniform float reach = 70.0;

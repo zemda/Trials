@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="sheet"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far_thin.svg" id="far_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle_thin.svg" id="middle_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near_thin.svg" id="near_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far_thin.png" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle_thin.png" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near_thin.png" id="near_thin"]
 
 [sub_resource type="ShaderMaterial" id="Far"]
 shader = ExtResource("shader")

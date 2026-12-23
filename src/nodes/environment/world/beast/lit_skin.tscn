@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/beast/lit_skin.gd" id="skin"]
 [ext_resource type="Shader" path="res://nodes/environment/world/beast/lit_skin.gdshader" id="look"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_slack.svg" id="slack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_slack.png" id="slack"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_tight.svg" id="tight"]
 
 [sub_resource type="ShaderMaterial" id="Look"]

@@ -7,7 +7,6 @@ extends DepthPlane
 @export var haze := -1.0
 @export var water := 648.0
 
-# px the land has gone by
 var gone := 0.0
 
 var _center := Vector2.ZERO
@@ -28,6 +27,5 @@ func _in_the_fog() -> float:
 	return (row if haze < 0.0 else haze) - HouseRows.eye()
 
 
-# how often something has come round again, one every period
 func _turn(x: float, period: float) -> float:
 	return roundf((_center.x + gone - x) / period) * period

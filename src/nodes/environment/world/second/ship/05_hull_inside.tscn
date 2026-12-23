@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/side/lining.svg" id="lining"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/side/lining.png" id="lining"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/05_hold_lamp.svg" id="05_hold_lamp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_crate_a.svg" id="02_crate_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_cask.svg" id="02_cask"]

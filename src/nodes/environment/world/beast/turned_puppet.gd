@@ -1,32 +1,24 @@
 class_name TurnedPuppet
 extends TakePuppet
-## Plays its part in a set that has been turned over: the floor it walks on is the ceiling now. It goes with a board that has moved since.
 
-## how fast it is on a board that is not where it was (1/s), and px of a step it can still take
 const CLIMBS := 18.0
 const MOST_STEP := 60.0
-## share of the way in which the hand comes out of the floor, the body follows
 const HAND_FIRST := 0.25
-## px they begin under the floor
 const UNDER := 40.0
 const BEHIND_THE_FLOOR := -1
 const FLOOR_FROM := 40.0
 const FLOOR_TO := 600.0
-## px from the middle of the hand to its outer fingers
 const FINGERS := 26.0
 
 @export var house: TurnedSet
 
 var _on: CanvasBoard
-## px off its part, the way up of the take
 var _shift := 0.0
 var _slips := 0.0
 var _misses := false
 var _walks := false
-## samples in which it last stood and will stand
 var _from := 0
 var _to := 0
-## y of the take in which the floor lies that it comes out of
 var _floor := 0.0
 var _is_leaving := false
 var _below := PhysicsRayQueryParameters2D.new()
@@ -43,7 +35,6 @@ func _ready() -> void:
 	figure.visibility_changed.connect(_flap.shut)
 
 
-## null in the air and on what does not move
 func walks_on() -> CanvasBoard:
 	return _on if not is_held else null
 
@@ -97,7 +88,6 @@ func soles() -> Vector2:
 	return global_position - Vector2(0.0, FEET)
 
 
-## its head hangs down
 func can_carry() -> void:
 	pass
 
@@ -126,13 +116,11 @@ func _open_floor(place: Vector2) -> void:
 	_flap.lie_at(house.mirror * Vector2(place.x + figure.hangs_from.x, _floor))
 
 
-## y of the take
 func _floor_under(place: Vector2, or_else: float) -> float:
 	var hit := _hit_under(house.mirror * place)
 	return (house.mirror * (hit.position as Vector2)).y if hit else or_else
 
 
-## y on the screen of a lit skin the fingers stand on
 func _skin_under(place: Vector2) -> float:
 	for side in 3:
 		var hit := _hit_under(house.mirror * place + Vector2((side - 1) * FINGERS, 0.0))
@@ -147,7 +135,6 @@ func _hit_under(from: Vector2) -> Dictionary:
 	return get_world_2d().direct_space_state.intersect_ray(_below)
 
 
-## out goes from 0 to 1
 func _come_out(hand: Vector2, out: float) -> void:
 	var body := smoothstep(HAND_FIRST, 1.0, out)
 	var under := _floor - UNDER

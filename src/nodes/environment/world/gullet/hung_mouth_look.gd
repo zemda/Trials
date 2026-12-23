@@ -1,12 +1,8 @@
 extends MouthLook
 
-## a mouth at the end of a stomach that hangs from the roof. It is drawn as the picture has it: down is out of the mouth
-
 const STANDS := Color(0.91, 0.83, 0.78)
 const FRAMES := 4
-## px of a frame of the ring of lips that lie past the mouth
 const RIM := 12.0
-## px its last teeth stand out past what they reach
 const OVER := 7.0
 
 ## frames from gaping to shut, the far half of the lips with the hole over the near half

@@ -1,11 +1,8 @@
 class_name CurtainCall
 extends Node2D
-## The last chalk. He stands on it, one knock, and all his tries at the scene that cost him most hang there at once.
-## Then one from every act that felled him comes back to bow.
 
 signal knocked
 signal began
-## the way out may open
 signal over
 
 @export var knock := 1.1
@@ -15,7 +12,6 @@ signal over
 @onready var guests: TryGuests = $Guests
 @onready var _fsm: FSM = $FSM
 
-## it was seen or skipped
 var is_over := false
 var tries: Array[RecordedPlayer] = []
 var job: BackgroundJob

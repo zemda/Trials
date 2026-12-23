@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/jamb.svg" id="jamb"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall_foot.svg" id="wall_foot"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/ruin4.svg" id="ruin4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/ruin4.png" id="ruin4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/stand.svg" id="stand"]
 
 [node name="B04BackToBack" type="Node2D" unique_id=531256484]

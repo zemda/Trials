@@ -1,6 +1,5 @@
 class_name StoneGrit
 extends CPUParticles2D
-## Grit runs over the floor ahead of a stone figure that comes from outside the picture, so it is seen coming too.
 
 const FLOOR := 8.0
 const INSIDE := 6.0

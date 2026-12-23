@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_fisherman.svg" id="02_fisherman"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_fisherman.png" id="02_fisherman"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/02_boat.svg" id="02_boat"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/02_rope.ogg" id="02_rope"]

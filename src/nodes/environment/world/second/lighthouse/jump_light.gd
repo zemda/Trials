@@ -1,6 +1,5 @@
 class_name JumpLight
 extends CanvasModulate
-## the storm lights a plane only while he is in the air, on foot it lies in the dark
 
 const RISE := 0.12
 const FALL := 0.4

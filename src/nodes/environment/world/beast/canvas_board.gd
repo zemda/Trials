@@ -1,8 +1,6 @@
 class_name CanvasBoard
 extends AnimatableBody2D
-## Stretched canvas, from its left end. It sinks under the one who walks on it and rises over the one who walks on its other side, head down. With both on it it floats.
 
-## nobody is on it any more and it is back
 signal came_home
 
 const TILE := 16.0
@@ -10,7 +8,6 @@ const FEET := 3.0
 const TOUCHES := 6.0
 const PLANK := 8.0
 const EDGE := 8.0
-## px it is over his feet and he still steps up, and s until it moves at full speed
 const STEP := 12.0
 const SKIN := 0.1
 const YIELDS := 0.35
@@ -30,11 +27,9 @@ const YIELDS := 0.35
 ## px it can go either way
 @export var travel := 144.0
 
-## px below its place
 var sunk := 0.0
 
 var _home := Vector2.ZERO
-## in the take
 var _first_home := Vector2.ZERO
 var _over := 0.0
 var _under := 0.0
@@ -55,17 +50,14 @@ func _ready() -> void:
 	house.went_back.connect(_set_back)
 
 
-## in the take he walks on it in this height, px below its place
 func depth_of(place: Vector2) -> float:
 	return place.y + FEET - _first_home.y + other_side / 2.0
 
 
-## place of the take
 func bears(place: Vector2) -> bool:
 	return _is_along(place.x) and absf(depth_of(place)) <= travel + TOUCHES
 
 
-## px a puppet has to be moved, in the take's own way up, to stand on it now
 func shift_for(place: Vector2) -> float:
 	return -sunk - depth_of(place)
 
@@ -104,7 +96,6 @@ func _go_over() -> void:
 	_shape.global_transform = Transform2D(0.0, global_position + Vector2(length * TILE, PLANK - other_side) / 2.0)
 
 
-## onto it, also out of the air, and from its end onto what lies beside it
 func _let_step_up(player: Player) -> void:
 	var step := player.global_position.y + FEET - global_position.y + other_side / 2.0
 	if player.velocity.y < 0.0 or not _is_along(player.global_position.x) or step < -TOUCHES:
@@ -114,7 +105,6 @@ func _let_step_up(player: Player) -> void:
 	if step <= SKIN or step > STEP:
 		return
 	if player.test_move(player.global_transform, Vector2(0.0, -step)):
-		# his head is at the ceiling
 		_speed = 0.0
 		sunk += step
 		global_position.y += step

@@ -1,8 +1,6 @@
 class_name HeartBand
 extends Node2D
-## plays to his heart, one of its notes for each beat of the bar, and makes room for the long jaws before they come
 
-## the heart shook what carries them
 signal jolted
 
 const FRAMES := 40

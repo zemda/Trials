@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/muscle_ring.tscn" id="1_ring"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/ring_8x3.svg" id="2_lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/ring_8x3.png" id="2_lip"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/cuff_3.svg" id="3_cuff"]
 
 [node name="Ring8x3" instance=ExtResource("1_ring")]

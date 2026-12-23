@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// weed under an edge: the root stays, the hem goes with the air
 
 uniform float reach = 3.0;
 uniform float pace = 1.3;

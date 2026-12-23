@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/mouth.tscn" id="mouth"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/bite_look.gd" id="look"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_jaw_short.svg" id="jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_jaw_short.png" id="jaw"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/04_lip_short.svg" id="lip"]
 
 [node name="Mouth" instance=ExtResource("mouth")]

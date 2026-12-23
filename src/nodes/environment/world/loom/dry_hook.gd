@@ -1,6 +1,5 @@
 class_name DryHook
 extends SoundCue
-## The click of a hook that finds nothing, for a place where there is hardly anything to hang on to.
 
 @export_range(0.0, 1.0, 0.05) var force := 0.35
 
@@ -17,7 +16,6 @@ func _physics_process(_delta: float) -> void:
 		_click()
 
 
-# what it strikes answers by itself
 func _on_missed(_at: Vector2, normal: Vector2) -> void:
 	if normal == Vector2.ZERO:
 		_click()

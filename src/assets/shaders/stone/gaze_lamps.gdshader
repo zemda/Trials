@@ -3,14 +3,10 @@ render_mode unshaded, blend_add;
 
 #include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
 
-// Lamps that burn behind his back. The drawing holds one number, from the glow on the walls to the flame itself.
 instance uniform float look = 1.0;
 instance uniform vec2 eyes;
-// -1 or 1, on the way between them while he turns
 instance uniform float side = 1.0;
-// what is left of them where he looks
 instance uniform float awake = 0.0;
-// texels that breathe together, 0 for one lamp that fills the drawing
 instance uniform float house = 13.0;
 
 uniform vec3 flame : source_color = vec3(1.0, 0.83, 0.52);

@@ -1,15 +1,12 @@
 class_name HouseShow
 extends Node
-## The house behind the boards goes by the lamps over the seats, and all who sit in it get up when the call is over.
 
 const LAMPS := 7
 const CHANDELIER := 7
 const MORNING := 8
 const WARMS := 0.55
 const DAWNS := 2.4
-## how far a lamp jumps past its brightness when it is switched on
 const FLASH := 0.45
-## lamps per second
 const WAVE := 4.5
 
 ## with the shader of the hall

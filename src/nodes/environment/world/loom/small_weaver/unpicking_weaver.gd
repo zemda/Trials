@@ -1,6 +1,5 @@
 class_name UnpickingWeaver
 extends SmallWeaver
-## It wants its yarn back: unpicks the edge behind him and has to go round any hole that is wide enough.
 
 ## the edge it stands on, 0 is the hem
 @export_range(0, 2) var strip := 0

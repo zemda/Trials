@@ -48,7 +48,6 @@ func half() -> float:
 	return (deck.y - deck.x) * 0.5
 
 
-# where its lights begin when only this share of the windows still burns
 func lit_from(share: float) -> float:
 	var out := between_windows.size() + 1 - ceili(share * (between_windows.size() + 1))
 	if out == 0:

@@ -1,6 +1,5 @@
 class_name HandFigure
 extends Control
-## the picture of the hand: the arm, its crow and all the water that comes off it
 
 const ROOM := 720.0
 
@@ -15,7 +14,6 @@ const ROOM := 720.0
 var _length := HandBones.LONG
 
 
-# cut off at the water
 func fit(length: float, water: float) -> void:
 	_length = length
 	position = Vector2(-ROOM, -ROOM)

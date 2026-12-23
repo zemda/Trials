@@ -1,11 +1,9 @@
 class_name TurnedDeck
 extends WovenDeck
-## A step of a set that turns over: it bears from above either way up. Its linen falls to the new underside and swings a while.
 
 const SWINGS := 9.0
 const CALMS := 5.0
 const THICK := 4.0
-## px it is flung aside, and how soon that dies down
 const FLUNG := 15.0
 const SETTLES := 2.0
 const SWINGS_FOR := 2.2
@@ -45,7 +43,6 @@ func _hang() -> void:
 	if _since == INF:
 		return
 	_cloth.position.y += 9.0 * exp(-CALMS * _since) * cos(SWINGS * _since)
-	# about where its ropes are tied, far above
 	var tied := Vector2(tiles * 8.0, hangs * -_cloth.scale.y)
 	var swung := FLUNG / hangs * exp(-SETTLES * _since) * sin(SWINGS * _since + 1.0)
 	_cloth.rotation = swung

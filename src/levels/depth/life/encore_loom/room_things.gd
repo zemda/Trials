@@ -1,6 +1,5 @@
 class_name RoomThings
 extends RefCounted
-## What stands in the room somebody on a plane lives behind.
 
 
 static func find(inhabitant: Node, type: String) -> Array[Node]:

@@ -1,8 +1,6 @@
 shader_type canvas_item;
-// a body that lies straight in its picture, bent like one that swims, seen through water
 
 uniform float clock;
-// seconds from one beat of the tail to the next
 uniform float beat = .77;
 uniform float tail = 13.0;
 uniform float head = 1.6;
@@ -17,7 +15,6 @@ void fragment() {
 	float bend = mix(tail, head, smoothstep(0., .85, along)) * sin(PI * clock / beat + along * waves * TAU);
 	at.y += floor(bend + .5);
 	vec4 paint = texture(TEXTURE, at / size) * step(0., at.y) * step(at.y, size.y);
-	// what lies deeper takes more of the water
 	float deep = smoothstep(.2, 1., at.y / size.y);
 	COLOR = vec4(mix(paint.rgb, water, 0.34 + .42 * deep), paint.a * clear);
 }

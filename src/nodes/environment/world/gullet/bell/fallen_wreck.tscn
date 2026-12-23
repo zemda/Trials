@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/bell/fallen_wreck.gd" id="wreck"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_1_boat.svg" id="boat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_4_rope.svg" id="rope"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_spar.svg" id="spar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_spar.png" id="spar"]
 
 [sub_resource type="RectangleShape2D" id="Way"]
 size = Vector2(32, 48)

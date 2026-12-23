@@ -1,6 +1,5 @@
 class_name SelfMark
 extends BodyMark
-## His own outline. It is rubbed full once an old self of his was made there.
 
 @export var old_self: OldSelf
 

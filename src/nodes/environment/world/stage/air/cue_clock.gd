@@ -1,6 +1,5 @@
 class_name CueClock
 extends RoomClock
-## time that runs by itself once he has got where the scene wanted him, nothing on it shows before
 
 @export var stage: TakeStage
 

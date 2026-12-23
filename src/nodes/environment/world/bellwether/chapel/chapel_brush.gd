@@ -2,11 +2,10 @@ class_name ChapelBrush
 extends HousePainter
 
 const ART := "res://assets/sprites/world/chapel/"
-const SILL := preload(ART + "sill.svg")
+const SILL := preload(ART + "sill.png")
 const STUMP := preload(ART + "stump.svg")
 const BOARDS := preload(ART + "boards.svg")
 const POOL := preload(ART + "pool.svg")
-# from her back wall and the play height of the roofs, y down
 const BED_Y := 248.0
 const PIVOT := Vector2(288.0, -144.0)
 const DEEP := 208.0
@@ -17,7 +16,6 @@ const WATER := -150.0
 const POOL_ENDS := Vector2(80.0, 390.0)
 const FRONT_WALL := 560.0
 const SILL_AT := Vector2(-16.0, -176.0)
-# what the bell tears out of the sill
 const HOLE := Vector2(256.0, 320.0)
 const SPLASH := 150.0
 const SPLASH_LIFE := 2.4
@@ -39,7 +37,6 @@ func end() -> void:
 	_canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-# hers to the world: x, y over the water, z. her body leans about its middle
 func _over(spot: Vector2, z: float) -> Vector3:
 	var at := PIVOT + (spot - PIVOT).rotated(pose.lean)
 	return Vector3(pose.at.x + at.x, BED_Y - at.y - pose.drop - pose.sink, z)

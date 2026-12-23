@@ -1,6 +1,5 @@
 class_name WarmAir
 extends ForceSource
-## Lifts whoever has wings spread in it, nobody else.
 
 const TILE := 16.0
 
@@ -33,5 +32,4 @@ func force_at(point: Vector2, _frame: int) -> Vector2:
 	if player.fsm.current_state.state_name != &"GLIDE":
 		return Vector2.ZERO
 	var short := (player.velocity.y + rise) * Engine.physics_ticks_per_second
-	# the wind of a glide counts for more
 	return Vector2(0.0, -clampf(short, 0.0, lift) / player.movement_data.glide_wind_scale)

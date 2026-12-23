@@ -1,6 +1,5 @@
 class_name SnuffedWindows
 extends SoundCue
-## one breath for each window that goes out while its house sags
 
 @export var house: WalkingHouse
 @export var loud := 1.0

@@ -1,7 +1,5 @@
 extends FSMState
-## onto the near end of the thread, then along it towards him
 
-## px between them that counts as reaching him
 const CAUGHT := 14.0
 
 var _on := false

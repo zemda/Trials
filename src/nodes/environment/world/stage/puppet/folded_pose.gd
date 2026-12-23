@@ -1,8 +1,6 @@
 class_name FoldedPose
 extends RefCounted
-## Knees that give way: hips, chest and chin come down on the feet one after the other.
 
-## px the hips can go down before they sit, and the chest before the head rests on it
 const HIPS := 5.0
 const CHEST := 8.0
 

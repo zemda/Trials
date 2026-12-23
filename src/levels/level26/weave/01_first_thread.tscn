@@ -13,11 +13,11 @@
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="door"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.1_drawers.svg" id="drawers"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.1_yarn.svg" id="yarn"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.1_wool.svg" id="wool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.1_drawers.png" id="drawers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.1_yarn.png" id="yarn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.1_wool.png" id="wool"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4_card.svg" id="card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4_card.png" id="card"]
 
 [node name="B01FirstThread" type="Node2D" unique_id=483292422]
 

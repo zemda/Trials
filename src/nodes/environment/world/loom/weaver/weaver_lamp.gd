@@ -1,6 +1,5 @@
 class_name WeaverLamp
 extends Node2D
-## A lantern on a ledge. It goes on when his next flight has to end there.
 
 ## seconds until it burns, and is out
 @export var fades := 0.25
@@ -36,7 +35,6 @@ func light(on: bool) -> void:
 		_cue.say(&"lantern_lit", 0.6)
 
 
-## at once
 func put_out() -> void:
 	is_lit = false
 	_burning.modulate.a = 0.0

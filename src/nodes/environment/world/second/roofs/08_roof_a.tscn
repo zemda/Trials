@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_roof_a.svg" id="06_roof_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_roof_a.png" id="06_roof_a"]
 
 [node name="Roof" type="Node2D"]
 z_index = -4

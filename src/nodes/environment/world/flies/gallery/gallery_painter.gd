@@ -1,6 +1,5 @@
 class_name GalleryPainter
 extends Node2D
-## He paints his sky and knows that somebody is there. He looks at who comes to stand near him, and shakes his brush at who waits for the pot.
 
 const GRAVITY := 420.0
 

@@ -1,10 +1,8 @@
 class_name SeenStone
 extends Node2D
-## The part of the giant that never moves: what he looks at lies in his light, the rest behind his back in the dark.
 
 const SIDE := &"side"
 const MOST := &"most"
-## s until a stone behind his back has gone dark
 const FADE := 0.3
 
 @export var stones: Array[Sprite2D] = []
@@ -12,7 +10,6 @@ const FADE := 0.3
 @export_range(0.0, 1.0) var most := 0.6
 
 var _gaze: PlayerGaze
-# far behind the play plane it stands on a sheet
 var _sheet: VistaPlane
 
 

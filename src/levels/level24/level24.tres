@@ -19,3 +19,4 @@ board = "level_time_Level24"
 pack = "world24"
 hit_stays = true
 music = "res://levels/level24/level24_music.tres"
+view_begins_on_him = true

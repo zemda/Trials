@@ -1,13 +1,9 @@
 shader_type canvas_item;
-// planks of a ship that has just burst: thrown out, falling, then lying where they fell
 
 uniform float clock = 0.0;
-// seconds from one burst to the next, 0 for a single one
 uniform float every = 0.0;
 uniform float gravity = 120.0;
-// where they come down, from the origin of the swarm
 uniform float ground = 60.0;
-// px per second, slowest and fastest, how wide the fan is and where its middle points, 0 is up
 uniform vec2 thrown = vec2(60.0, 250.0);
 uniform float fan = 2.5;
 uniform float aim = 0.0;

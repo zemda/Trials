@@ -1,6 +1,5 @@
 extends FSMState
 
-## seconds in which the strings stretch what has folded
 const RISES := 0.12
 
 var _time := 0.0

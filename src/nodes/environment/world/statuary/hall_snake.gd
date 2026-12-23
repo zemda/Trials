@@ -1,13 +1,10 @@
 class_name HallSnake
 extends Node2D
-## One of her snakes in the hall. It rears up before she looks and lies down after it. While she only hisses it stays down.
 
 const GAPE := &"gape"
 const CALLED := &"called"
 const ROLL := &"roll"
-## its jaw opens that far
 const JAW := 0.95
-## of its jaws, then its eyes are dark
 const ASLEEP := -0.44
 
 ## of its head from here, down and up
@@ -49,7 +46,6 @@ func _process(delta: float) -> void:
 	_show()
 
 
-## the nearest of hers that looks to the left
 func _find_her() -> bool:
 	var gaze := PlayerGaze.of(self)
 	if gaze == null:

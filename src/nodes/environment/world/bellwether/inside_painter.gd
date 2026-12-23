@@ -11,16 +11,13 @@ const HATCH: Texture2D = preload("res://assets/sprites/world/bellwether/inside/h
 const FRAME: Texture2D = preload("res://assets/sprites/world/bellwether/inside/frame.svg")
 const HOLE: Texture2D = preload("res://assets/sprites/world/bellwether/inside/hole.svg")
 const LIPS: Texture2D = preload("res://assets/sprites/world/bellwether/inside/lips.svg")
-const BACK: Texture2D = preload("res://assets/sprites/world/bellwether/inside/back.svg")
+const BACK: Texture2D = preload("res://assets/sprites/world/bellwether/inside/back.png")
 const FLOOR: Texture2D = preload("res://assets/sprites/world/bellwether/inside/floor.svg")
 const CEILING: Texture2D = preload("res://assets/sprites/world/bellwether/inside/ceiling.svg")
 const POST: Texture2D = preload("res://assets/sprites/world/bellwether/inside/post.svg")
 
-# the roofs have the same
 const EDGE := Color(0.78, 0.86, 0.84)
-# outer foot of the opening in the picture
 const SILL := Vector2(14.0, 58.0)
-# where the boards of the porch end, weed hangs beyond
 const PORCH_END := 130.0
 const STRUT_AT := Vector2(-5.0, 6.0)
 const BEAM := 5.0
@@ -36,7 +33,6 @@ func room(canvas: CanvasItem, half: float, top: float, floor_y: float, open: flo
 	_middle(canvas, FLOOR, Rect2(-half, floor_y, half * 2.0, FLOOR.get_height()), 0.0, seen)
 
 
-## side -1 left, 1 right
 func end_wall(canvas: CanvasItem, side: float, half: float, floor_y: float, porch: float, shut: bool, lit: bool, carries: bool) -> void:
 	canvas.draw_set_transform(Vector2(side * half, floor_y), 0.0, Vector2(side, 1.0))
 	if porch > 0.0:
@@ -66,6 +62,5 @@ func hatch(canvas: CanvasItem, from: float, wide: float, deep: float, broken: bo
 		canvas.draw_rect(Rect2(from, 0.0, wide, 2.0), EDGE)
 
 
-# as much of the middle of a long picture as it takes
 func _middle(canvas: CanvasItem, art: Texture2D, place: Rect2, from: float, seen: Color) -> void:
 	canvas.draw_texture_rect_region(art, place, Rect2((art.get_width() - place.size.x) * 0.5, from, place.size.x, place.size.y), seen)

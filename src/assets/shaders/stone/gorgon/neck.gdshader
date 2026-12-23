@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// The body of one of her snakes, painted on a Line2D that runs from its head on. Scales sit on the round of it, broad plates on the belly.
 #include "res://assets/shaders/stone/gorgon/skin.gdshaderinc"
 
 const float WIDTH = 36.0;
@@ -9,17 +8,12 @@ const float SADDLE = 46.0;
 uniform vec3 back : source_color = vec3(0.060, 0.078, 0.058);
 uniform vec3 flank : source_color = vec3(0.120, 0.142, 0.098);
 uniform vec3 belly : source_color = vec3(0.36, 0.35, 0.26);
-// no WorldPixels paints it, still each pixel is one of the world
 uniform bool own_pixels = false;
 
-// 1 the belly lies left of the way out of its head, -1 right of it
 instance uniform float roll = 1.0;
-// 1 her look would hit this one
 instance uniform float called = 0.0;
-// 1 its jaws are wide open
 instance uniform float gape = 0.0;
 
-// 1 its neck is cracked, and px from its head on that have broken off
 instance uniform float cracked = 0.0;
 instance uniform float gone = 0.0;
 
@@ -56,9 +50,7 @@ void fragment() {
 	vec2 out_of = -normalize(vec2(dFdx(UV.y), dFdy(UV.y)));
 	vec2 away = vec2(-out_of.y, out_of.x);
 	float z = sqrt(1.0 - x * x);
-	// it turns round its own length while its head does
 	float round_it = asin(x) + PI * 0.5 * (1.0 - mix(-1.0, roll, smoothstep(420.0, 60.0, s)));
-	// 1 the middle of its belly, -1 that of its back
 	float low = sin(round_it);
 	float u = s / 6.4 + 3.2 * (1.0 - exp(-s / 60.0));
 	float v = round_it * 12.0 / TAU;

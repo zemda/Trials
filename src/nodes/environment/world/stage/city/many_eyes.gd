@@ -1,6 +1,5 @@
 class_name ManyEyes
 extends PlayerGaze
-## He and each of his old selves has a lamp for eyes. Whatever lies in one of them is seen, nothing else is.
 
 const NOBODY := Vector2.INF
 
@@ -10,7 +9,6 @@ const NOBODY := Vector2.INF
 @export var light: PackedScene
 
 var _puppets: Array[TakePuppet] = []
-# his first, then theirs
 var _lights: Array[Node2D] = []
 
 
@@ -34,12 +32,10 @@ func sees(point: Vector2) -> bool:
 	return lamp_on(Rect2(point, Vector2.ZERO)) != NOBODY
 
 
-## his first, then those of his old selves, the ones that are out are hidden
 func lamps() -> Array[Node2D]:
 	return _lights
 
 
-## the eyes it is seen with. way is where they have to look, 0 any
 func lamp_on(body: Rect2, way := 0) -> Vector2:
 	if way != -side and _shines(eyes(), side, body):
 		return eyes()
@@ -61,7 +57,6 @@ func _shines(from: Vector2, way: int, body: Rect2) -> bool:
 	return Rect2(from.x if way > 0 else from.x - lamp.x, from.y - lamp.y * 0.5, lamp.x, lamp.y).intersects(body)
 
 
-# once everybody has moved
 func _show_lights() -> void:
 	_show_light(_lights[0], eyes(), light_side, not _player.is_dead)
 	for i in _puppets.size():

@@ -1,18 +1,13 @@
 @tool
 class_name ThornRoof
 extends SweepLook
-## A hanging thicket as wide as its box. With a land it runs by inside, only its two ends stay.
 
-# px from one growth to the next, and how far each stands off that
 const STEP := 178.0
 const STRAYS := 28
-# px of the box that only its ends fill
 const ENDS_ONLY := 12.0
-# over both its ends, far from him, it goes on into the wood
 const BEYOND := Color(0.3, 0.36, 0.38)
 const BEYOND_UP := -112.0
 const BEYOND_LEANS := 2.5
-# s from one picture to the next while only the wind is in it
 const LAZY := 0.025
 
 @export var art: Texture2D
@@ -24,7 +19,6 @@ const LAZY := 0.025
 ## what it runs by with
 @export var land: SlidingLand
 
-# px its far end came nearer in the last tick
 var _comes := 0.0
 var _drawn := 0.0
 
@@ -80,7 +74,6 @@ func _beyond(which: int, x: float) -> void:
 
 func _end(which: int, wide: float) -> void:
 	var size := Vector2(ends.get_width() * 0.5, ends.get_height())
-	# a narrow one is shared by both
 	var seen := minf(size.x, ends_out + wide * 0.5 + 8.0)
 	var part := Rect2(0.0 if which == 0 else ends.get_width() - seen, 0.0, seen, size.y)
 	_hang(ends, part, seen * 0.5 - ends_out if which == 0 else wide + ends_out - seen * 0.5, 1.0, 0.0, 0.5, Color.WHITE)

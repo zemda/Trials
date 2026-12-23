@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/10_glow.svg" id="10_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/10_glow.png" id="10_glow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/10_lamp.svg" id="10_lamp"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]

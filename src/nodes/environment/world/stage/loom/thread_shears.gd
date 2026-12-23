@@ -1,13 +1,9 @@
 class_name ThreadShears
 extends Node2D
-## A pair of tailor's shears on the edge: a while after somebody has flown off it they eat his thread, snap by snap.
 
-## rad the blades open, never quite shut so they stay two on a pale thread
 const OPEN := 0.55
 const SHUT := 0.18
-## px it eats from one snap to the next
 const BITE := 24.0
-## px its middle stands over the edge before they start
 const STANDS := 16.0
 
 ## what they eat, in the order he flew them, they stand at the first
@@ -20,7 +16,6 @@ const STANDS := 16.0
 @export var behind := 0.0
 
 var _eaten := 0.0
-## px he had laid, one for each tick they are behind
 var _laid := PackedFloat32Array()
 
 @onready var _over: Sprite2D = $Over

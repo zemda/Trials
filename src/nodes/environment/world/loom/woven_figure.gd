@@ -1,6 +1,5 @@
 class_name WovenFigure
 extends Node2D
-## He himself as he was at one moment, in pale thread. Its place is where he was.
 
 const THREAD := Color(0.8, 0.735, 0.63)
 
@@ -23,7 +22,6 @@ func show_as(points: PackedVector2Array, yaw: float) -> void:
 	queue_redraw()
 
 
-## how he stands there as seen from his own place, his old look as somebody of its size
 static func take(player: Player, into: RigPose, is_mirrored := false) -> void:
 	if GameOptions.rig_enabled():
 		into.copy_from((player.get_node(^"Rig") as PlayerRig).view.current_pose())

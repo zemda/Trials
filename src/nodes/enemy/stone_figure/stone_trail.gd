@@ -1,8 +1,6 @@
 class_name StoneTrail
 extends Sprite2D
-## What a stone figure leaves on the floor from where it knelt to where it is now.
 
-## px of it under the figure
 const UNDER := 10.0
 
 @onready var _figure: StoneFigure = get_parent()

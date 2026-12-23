@@ -1,6 +1,5 @@
 class_name BrittleColumn
 extends LookShade
-## A column that hides him from a mask only once. Behind it he hears it crack, and as the lids close it falls away from him.
 
 const TILTS := 0.035
 const TREMBLES := 0.006
@@ -16,7 +15,6 @@ var _over := 0.0
 var _is_falling := false
 var _player: Player
 
-## turns round the edge it falls over, that far over the ground
 @onready var _stone: Node2D = $Stone
 @onready var _stands_at := _stone.position
 @onready var _grit: CPUParticles2D = $Grit

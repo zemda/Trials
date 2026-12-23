@@ -1,9 +1,7 @@
 shader_type canvas_item;
-// the pile swallows the light, the lamps at its foot draw pools into it
 
 uniform vec3 lamp : source_color = vec3(1.0, 0.66, 0.36);
 uniform float lamps_every = 72.0;
-// px from its bar to the floor
 uniform float drop = 370.0;
 uniform float flare = 0.0;
 

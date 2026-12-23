@@ -15,7 +15,6 @@ static func is_free(house: WalkingHouse, herd: Array[WalkingHouse], row: float) 
 	return true
 
 
-# as near to x as the others in its row let it
 static func fitting(house: WalkingHouse, herd: Array[WalkingHouse], x: float) -> float:
 	var at := house.at
 	var least := house.pasture.x

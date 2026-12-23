@@ -1,6 +1,5 @@
 class_name MouthLips
 extends MouthLook
-## two lips slide out of the ground over the pit
 
 ## the tip at its right end
 @export var lip: Texture2D

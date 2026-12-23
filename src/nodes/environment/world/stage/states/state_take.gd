@@ -1,8 +1,6 @@
 extends FSMState
 
-## seconds a press of X waits for him to stand on the mark
 const WAITS := 0.7
-## seconds X is held to clear the scene
 const CLEARS := 0.8
 
 var _asked := 0.0

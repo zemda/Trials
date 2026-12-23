@@ -3,7 +3,7 @@ extends Node2D
 
 signal lit
 
-const PICTURE := "res://assets/sprites/bills/%s.svg"
+const PICTURE := "res://assets/sprites/bills/%s.png"
 
 const WARMS := 0.6
 
@@ -33,7 +33,6 @@ func announce(level: LevelInfo) -> void:
 		$Picture.texture = load(picture)
 
 
-## what hangs there, its back while the level is not done
 func painted() -> Texture2D:
 	return $Picture.texture if is_done else $Turned.texture
 
@@ -44,7 +43,6 @@ func light() -> void:
 		lit.emit()
 
 
-## whether its light has changed
 func warm(delta: float) -> bool:
 	if _since < 0.0 or _since >= WARMS:
 		return false
@@ -55,6 +53,5 @@ func warm(delta: float) -> bool:
 	return true
 
 
-## catches, sinks back and then burns
 static func _brightness(on: float) -> float:
 	return smoothstep(0.0, 0.12, on) - 0.75 * smoothstep(0.14, 0.24, on) + 0.75 * smoothstep(0.34, 1.0, on)

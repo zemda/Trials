@@ -1,6 +1,5 @@
 class_name LowStars
 extends WaterProp
-# they go out in the smoke
 
 ## x of the view, there they begin to and there they are gone
 @export var goes := Vector2(940.0, 1300.0)

@@ -1,6 +1,5 @@
 class_name PushedCrate
 extends AnimatableBody2D
-## A crate in a groove. He pushes it along, his old self pushes it to where he did. Turned over, it falls out where the groove ends.
 
 signal fell(crate: PushedCrate)
 signal slid
@@ -35,7 +34,6 @@ func _ready() -> void:
 	house.stage.cast.round_began.connect(_be_new)
 
 
-## what it fell on holds it
 func lies() -> void:
 	_is_loose = false
 
@@ -71,7 +69,6 @@ func _follow_the_puppets() -> void:
 		fell.emit(self)
 
 
-## a wall that gives way as far as most
 func _meet(player: Player, most: float) -> void:
 	var feet := player.global_position.y + FEET
 	if feet <= global_position.y - side / 2.0 + 4.0 or feet - HIGH_HIM >= global_position.y + side / 2.0:

@@ -1,17 +1,13 @@
 shader_type canvas_item;
 render_mode skip_vertex_transform, unshaded, blend_add;
 
-// one grain in each field and three layers of them, all of their motion is made here
-
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
 #include "res://assets/shaders/stone/lamps.gdshaderinc"
 
 uniform vec3 dust : source_color = vec3(0.66, 0.62, 0.50);
 uniform float most : hint_range(0.0, 1.0) = 0.5;
 
-// fields of a layer, as many as the view has where they are smallest
 const ivec2 MANY = ivec2(28, 17);
-// px of the field in which there is one, and px a second it sinks
 const float FIELD = 32.0;
 const vec2 SINKS = vec2(4.0, 3.0);
 

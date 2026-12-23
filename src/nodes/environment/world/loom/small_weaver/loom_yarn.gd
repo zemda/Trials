@@ -1,6 +1,5 @@
 class_name LoomYarn
 extends ThreadLine
-## A weaver's own yarn: eyes see it, it bears nobody.
 
 
 func tie(a: Vector2, b: Vector2, plucked := true) -> void:

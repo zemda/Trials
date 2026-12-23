@@ -1,11 +1,7 @@
 class_name Plumb
 extends Node2D
-## something on a chain in a house that turns: it stays plumb, comes late when the house tips and swings out after it
-## its origin is the hook, its house moves it
 
-## seconds until a swing is down to a third
 const CALMS := 0.8
-## px over the middle of the house from which a hook drags its chain behind in full
 const HIGH := 110.0
 const LEAST := 0.0005
 
@@ -23,7 +19,6 @@ const LEAST := 0.0005
 ## seconds it has been swinging when it is first seen
 @export var before := 0.0
 
-## px of the house
 var place := Vector2.ZERO
 
 var _lag := 0.0

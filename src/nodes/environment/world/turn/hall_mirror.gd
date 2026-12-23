@@ -1,14 +1,10 @@
 class_name HallMirror
 extends RefCounted
-## A hall that turns over exists a second time below the level, upside down. The picture is always the upright one.
 
-## what the camera may show of the upright level, one frame per part
 var frames: Array[Rect2] = []
 
-## from a spot in one hall to the same spot in the other, both ways
 var flip: Transform2D
 
-## the player is in the copy, where down is up in the picture
 var over: bool:
 	get:
 		return is_copy(_player.global_position)
@@ -22,12 +18,10 @@ func _init(sum: float, parts: Array[Rect2], player: Node2D) -> void:
 	_player = player
 
 
-## from the hall the player is in to the upright one and back
 func picture() -> Transform2D:
 	return flip if over else Transform2D.IDENTITY
 
 
-## where the player is in the upright picture
 func upright() -> Vector2:
 	return picture() * _player.global_position
 

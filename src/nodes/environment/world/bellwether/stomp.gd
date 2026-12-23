@@ -15,12 +15,9 @@ const HEARD := 1100.0
 ## whose near feet come down here
 @export var houses: Array[WalkingHouse] = []
 
-# x of the feet that came down in this tick
 var _down: Array[float] = []
-# x, seconds left, seconds in all
 var _marks: Array[Vector3] = []
 var _shown := false
-# one bit for each near foot in the air
 var _in_air := 0
 
 
@@ -34,7 +31,6 @@ func _init() -> void:
 func _ready() -> void:
 	for house in houses:
 		house.walks_on(global_position.x, global_position.x + length, global_position.y)
-		# the picture he dies in has the foot on him
 		house.stamped.connect(func(x: float) -> void: _down.append(x))
 	var sound := SoundCue.under(self, HEARD)
 	lifted.connect(sound.say_at.bind(&"stomp_comes"))
@@ -48,7 +44,6 @@ func reset() -> void:
 	queue_redraw()
 
 
-# for what falls without a house, x as global
 func mark(x: float, after: float) -> void:
 	_marks.append(Vector3(x, after, after))
 	lifted.emit(Vector2(x, global_position.y))

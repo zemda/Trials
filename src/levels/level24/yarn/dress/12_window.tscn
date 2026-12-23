@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_mugs.svg" id="p1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_blankets.svg" id="p2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_coats.svg" id="p3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_bunks.svg" id="p4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_pantry.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_coats.png" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_bunks.png" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_pantry.png" id="p5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_bench.svg" id="p6"]
 
 [node name="WindowDress" type="Node2D"]

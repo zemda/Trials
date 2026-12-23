@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/scrap.gd" id="scrap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/02_guest.svg" id="02_guest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/02_guest.png" id="02_guest"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/02_guest.ogg" id="02_guest_"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]

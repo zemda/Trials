@@ -1,7 +1,5 @@
 shader_type canvas_item;
 
-// flesh that breathes: its flanks go to and fro, its ends stay
-
 uniform float far = 0.022;
 
 varying float phase;

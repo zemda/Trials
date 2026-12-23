@@ -3,13 +3,10 @@ extends Node2D
 
 signal beat
 signal hurt(at: Vector2)
-## he pressed and it beat
 signal answered
-## it comes back from far below
 signal came_back
 
 const GROUP := &"heartbeat"
-## whoever in it says is_here() takes the key for itself, no heart beats on it there
 const HUSHES := &"hushes_heart"
 const ACTION := &"heartbeat"
 const TENSE := 0.1
@@ -30,7 +27,7 @@ var _comes_back := false
 @onready var _player: Player = GameManager.get_player()
 
 
-## a heart above the node in the tree goes before the room it stands in, and that before the level's
+## a heart above the node wins over the room it stands in, that one over the level's
 static func of(node: Node) -> Heartbeat:
 	var above := node.get_parent()
 	while above != null:
@@ -73,12 +70,10 @@ func reset() -> void:
 	_comes_back = false
 
 
-## s, for one that goes round by itself
 func place_in_bar() -> float:
 	return 0.0
 
 
-## s until it beats by itself
 func until_beat() -> float:
 	return INF
 

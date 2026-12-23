@@ -1,5 +1,4 @@
 extends WeaverState
-## a leg follows him, then its tip stands white over the spot until the clack
 
 const RAY := 480.0
 
@@ -27,9 +26,7 @@ func update(delta: float) -> void:
 	var left := weaver.beat.until(_clack)
 	if not _white:
 		_white = left <= weaver.warning or weaver.threw
-		# he is thrown beside the spot, it stays there
 		if not weaver.threw:
-			# the second of two is for where he runs to
 			weaver.spot = _under_him(weaver.warning * 0.7 if weaver.stabs_on(_clack - 1) else 0.0)
 		if _white:
 			weaver.blow.threaten(weaver.spot)
@@ -48,7 +45,6 @@ func _transition() -> int:
 	return states.STRIKES if weaver.beat.count >= _clack else states.NONE
 
 
-## the ground under him, or under where he will be
 func _under_him(ahead: float) -> Vector2:
 	var player := GameManager.get_player()
 	var from := player.body_rect().get_center()

@@ -13,9 +13,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/thread_shears.tscn" id="shears"]
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="door"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.3_cut.svg" id="cut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.3_cut.png" id="cut"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4_card.svg" id="card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4_card.png" id="card"]
 
 [node name="B03Shears" type="Node2D" unique_id=2054141288]
 

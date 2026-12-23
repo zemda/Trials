@@ -1,6 +1,5 @@
 class_name DyeTap
 extends Node2D
-## a tap that holds one drop over a vat: a plate or somebody in the zone lets it go, then the dye comes
 
 @export var plate: SwitchPlate
 @export var zone: Area2D

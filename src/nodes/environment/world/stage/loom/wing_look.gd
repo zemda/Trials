@@ -1,6 +1,5 @@
 class_name WingLook
 extends CostumeLook
-## Two wings that beat slowly while he stands, fold up when he runs and tremble when they carry him.
 
 const RUNS := 60.0
 const FOLDS := 9.0
@@ -11,9 +10,7 @@ const FOLDS := 9.0
 @export var tremble := 12.0
 
 var _time := 0.0
-## 1 is wide open
 var _spread := 0.8
-## up from the shoulder
 var _lift := 0.0
 
 @onready var _wings: Array[Node2D] = [$Left, $Right]

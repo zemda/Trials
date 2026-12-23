@@ -1,6 +1,5 @@
 class_name StageTurn
 extends Node
-## What stands on the turntable: in the take it lies on the other side, after it where it was put.
 
 @export var stage: TakeStage
 ## go over to the other side
@@ -39,7 +38,6 @@ func _turn() -> void:
 			part.collision_layer = _layers[part] if is_here else 0
 
 
-# the dark copies of its art hang in the view and not on it
 func _carry(thing: Node2D, to: float) -> void:
 	for plate in thing.find_children("*", "KitPlate", true, false):
 		for copy: Node2D in plate.get_children():

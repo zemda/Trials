@@ -1,6 +1,5 @@
 class_name Scrap
 extends WreckPiece
-## wreckage that is only there to be seen, gone at the end of its line
 
 const FADE_TICKS := 24.0
 

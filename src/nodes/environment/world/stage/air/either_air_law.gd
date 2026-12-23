@@ -1,6 +1,5 @@
 class_name EitherAirLaw
 extends WorldLaw
-## time passes while he or one of the puppets is in the air, between two rounds it goes back
 
 ## the scenes whose puppets count
 @export var stages: Array[TakeStage]
@@ -20,7 +19,7 @@ var _has_stood := false
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
-	# their casts are not there yet
+	# deferred, their casts are not there yet
 	_listen.call_deferred()
 
 
@@ -57,7 +56,6 @@ func _listen() -> void:
 		stage.cast.round_began.connect(func() -> void: _round_is_over = true)
 
 
-# the curtain is down
 func _set_back() -> void:
 	reset()
 	for clock in _clocks():
@@ -77,7 +75,6 @@ func _measure() -> void:
 func _go_back() -> int:
 	var back := mini(_step, _owed)
 	_owed -= back
-	# these take no time back from the law
 	for clock: RoomClock in get_tree().get_nodes_in_group(FrontClock.FRONTS):
 		clock.ticks -= back
 	return back

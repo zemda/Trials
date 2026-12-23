@@ -1,5 +1,4 @@
 extends ReplayTrack
-## a recording holds where it went and which way it looked, a copy stands once it has left its knees
 
 
 class FigureCopy:
@@ -11,7 +10,6 @@ class FigureCopy:
 
 	func place(pos: Vector2, rot: float, flip: bool) -> void:
 		super(pos, rot, flip)
-		# as the live one turns, round its feet
 		art.scale.x = -1.0 if flip else 1.0
 		var kneels := not stands and pos.distance_squared_to(home) < 1.0
 		art.frame = StoneFigure.Pose.KNEELS if kneels else StoneFigure.Pose.STANDS

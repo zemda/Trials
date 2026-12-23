@@ -1,10 +1,7 @@
 class_name Onlookers
 extends Node2D
-## Behind his back somebody steps to every window and looks down at him. When he turns they are gone.
 
-## s a lamp needs to come up
 const COMES := 0.5
-## angles of the shutter: thrown open, as it hangs, shut
 const OPEN := 0.2
 const HANGS := 1.0
 const SHUT := 2.7

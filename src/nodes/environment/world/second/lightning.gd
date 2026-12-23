@@ -1,9 +1,7 @@
 class_name Lightning
 extends WreckPiece
-## stands while its JumpClock rests, goes out at the take-off and strikes anew at the other end of its line
 
 signal struck
-## while it is out, how near the next strike is
 signal charged(share: float)
 
 var _layer := 0

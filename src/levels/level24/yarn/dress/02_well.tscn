@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_landing.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_storeys.svg" id="p2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_sacks.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_landing.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_storeys.png" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_sacks.png" id="p3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_pulley.svg" id="p4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_02_hook.svg" id="p5"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]

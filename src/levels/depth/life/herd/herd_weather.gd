@@ -1,6 +1,5 @@
 class_name HerdWeather
 extends Node
-# fog and its lamps for everything that stands in it
 
 const LOOKS: Array[ShaderMaterial] = [HerdAir.MATERIAL, HerdMist.MATERIAL, preload("res://levels/depth/life/herd/house_material.tres")]
 const USUAL_RAMP := preload("res://levels/depth/life/herd/fog_ramp.tres")

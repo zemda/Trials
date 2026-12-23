@@ -1,7 +1,5 @@
 shader_type canvas_item;
 
-// Only the edge of a figure, one pixel of the world outside of it.
-
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec4 rim : source_color = vec4(1.0, 0.86, 0.45, 0.9);
 

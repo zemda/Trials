@@ -1,6 +1,5 @@
 class_name FloodedRoom
 extends SwayingRoom
-## a room that loses its light with its house, then the water comes up through the floor
 
 const FADES := 0.05
 const UNLIT := Color(0.42, 0.52, 0.64)

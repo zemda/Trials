@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/02_stone_b.svg" id="02_stone_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/02_stone_b.png" id="02_stone_b"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
 
 [sub_resource type="ShaderMaterial" id="CrumbsPaint"]

@@ -1,9 +1,8 @@
 class_name WorldPixels
 extends Sprite2D
-## Paints what of its parent's is in the group once for each px of the world and not for each of the screen, and shows that picture where it stands itself.
 
 const GROUP := &"world_pixels"
-## nobody else paints it
+## a visibility layer nobody else paints
 const LAYER := 1 << 8
 
 ## from its parent, further off it does not paint

@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
 [ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/leg.svg" id="leg_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/leg_n.svg" id="leg_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes.svg" id="front_ropes"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes_n.svg" id="front_ropes_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/leg.png" id="leg_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/leg_n.png" id="leg_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes.png" id="front_ropes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes_n.png" id="front_ropes_n"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block.svg" id="front_block"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block_n.svg" id="front_block_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags.svg" id="front_bags"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags_n.svg" id="front_bags_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block_n.png" id="front_block_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags.png" id="front_bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags_n.png" id="front_bags_n"]
 
 [sub_resource type="ShaderMaterial" id="Dark"]
 shader = ExtResource("lamplit")

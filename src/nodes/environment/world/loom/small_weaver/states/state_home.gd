@@ -1,5 +1,4 @@
 extends FSMState
-## crawls back to where it lurked
 
 var _from := Vector2.ZERO
 var _time := 0.0

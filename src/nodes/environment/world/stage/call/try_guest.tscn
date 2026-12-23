@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/try_guest.gd" id="guest"]
-[ext_resource type="Material" path="res://nodes/environment/world/stage/call/try_wood.tres" id="wood"]
 [ext_resource type="Shader" path="res://assets/shaders/stage/falling_light.gdshader" id="falling_light"]
 
 [sub_resource type="ShaderMaterial" id="Falls"]
@@ -30,7 +29,6 @@ fill_to = Vector2(1, 0.5)
 
 [node name="TryGuest" type="Node2D" node_paths=PackedStringArray("light")]
 script = ExtResource("guest")
-wood = ExtResource("wood")
 light = NodePath("Light")
 
 [node name="Light" type="Node2D" parent="."]

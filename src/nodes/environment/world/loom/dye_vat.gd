@@ -1,6 +1,5 @@
 class_name DyeVat
 extends Node2D
-## an empty vat with a rest of its dye. It shoots up behind him who is wound across, a picture that harms nobody
 
 signal passed(vat: DyeVat, wound: bool)
 

@@ -1,8 +1,6 @@
 shader_type canvas_item;
-// cloth nobody is in any more: every strand of it drops for itself, the middle first
 
 uniform float falls = 620.0;
-// s from the middle to 60 px beside it
 uniform float spreads = 0.35;
 instance uniform float since = 0.0;
 

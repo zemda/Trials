@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/life/encore_beast/beating_shadow.gd" id="beating_shadow"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/mallet.svg" id="mallet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/mallet.png" id="mallet"]
 
 [sub_resource type="CanvasItemMaterial" id="Shadow"]
 light_mode = 1

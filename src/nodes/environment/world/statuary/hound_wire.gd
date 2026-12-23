@@ -1,7 +1,6 @@
 class_name HoundWire
 extends Path2D
 
-## px of the wire over which they come out of the arch and go into it
 const DARK := 24.0
 
 @export var hound: PackedScene
@@ -83,7 +82,6 @@ func _physics_process(delta: float) -> void:
 		if one.held == 0.0:
 			var to := minf(one.along + speed * delta, limit)
 			if past:
-				# never through him
 				if at < length:
 					to = minf(to, at - one.jaws.get_center().x)
 			elif bank > 0.0:
@@ -104,7 +102,6 @@ func _physics_process(delta: float) -> void:
 		_go_round(length)
 
 
-## over the pit nothing bites, and as he lands they need as long as ever to stir
 func _is_over(at: float) -> bool:
 	if bank <= 0.0 or at <= bank:
 		_landed = false

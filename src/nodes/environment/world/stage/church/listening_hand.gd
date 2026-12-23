@@ -1,8 +1,6 @@
 class_name ListeningHand
 extends Node2D
-## The other hand has ears. Where the church tolls it strikes, and what is left there is boards.
 
-## of the light in its door, z towards the viewer
 const DOOR := Vector3(0.0, -46.0, 70.0)
 const DIES := 7.0
 
@@ -34,7 +32,6 @@ func _process(delta: float) -> void:
 			bone.set_shader_parameter(&"lamp", Vector3(church.at.x, church.global_position.y, 0.0) + DOOR)
 
 
-## behind his back it takes any toll, from his old self only one where it stands
 func _on_tolled() -> void:
 	if hand.is_resting() and (church.is_worn or church.is_standing()):
 		hand.strike(Vector2(church.at.x, church.global_position.y))

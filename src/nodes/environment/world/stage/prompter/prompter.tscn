@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/prompter/prompter.gd" id="prompter"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/prompter/box.svg" id="box"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/prompter/box.png" id="box"]
 
 [node name="Prompter" type="Node2D"]
 z_index = -1

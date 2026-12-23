@@ -1,6 +1,5 @@
 class_name WeaverShrug
 extends Node
-## A thread that does not hold her does not stay: a free leg goes to it, she arches, it flies up and snaps.
 
 ## seconds until she arches, and until it snaps
 @export var arches_at := 0.22
@@ -11,7 +10,6 @@ extends Node
 ## radians per second her head goes over with
 @export var jolts := 2.6
 
-## it is busy with that thread
 var leg: WeaverLeg
 
 var _line: ThreadLine
@@ -49,7 +47,6 @@ func let_go() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# he may wind himself along it first
 	if _line.way != ThreadLine.Way.TIED:
 		let_go()
 		return

@@ -1,10 +1,7 @@
 class_name CaughtSwarm
 extends MultiMeshInstance2D
-## Many small things, each on a path of its own that its shader works out from the time of the air.
-## Every one gets a point to start from and four numbers by chance.
 
 const EVERYWHERE := AABB(Vector3(-1.0e6, -1.0e6, -1.0), Vector3(2.0e6, 2.0e6, 2.0))
-## steps that fill a square evenly, however many points there are
 const EVEN := Vector2(0.7548776662, 0.5698402910)
 
 @export var count := 60
@@ -13,7 +10,6 @@ const EVEN := Vector2(0.7548776662, 0.5698402910)
 @export var quad := Rect2(-8.0, -8.0, 16.0, 16.0)
 @export var salt := 1
 
-## used instead of the area when there are any
 var points := PackedVector2Array()
 
 

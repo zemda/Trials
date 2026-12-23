@@ -1,6 +1,5 @@
 class_name LoomPicture
 extends Node2D
-## One picture of the loom. What hangs in it as a child is there as long as it is woven, its place is the left end of the hem.
 
 @export var texture: Texture2D
 ## where the strips run, 1 is to the right

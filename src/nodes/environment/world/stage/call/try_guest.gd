@@ -1,6 +1,5 @@
 class_name TryGuest
 extends Node2D
-## One who fell in an act. He walks from the wings into a light of his own, where a piece of that act stands, and bows.
 
 @export_file("*.tscn") var act: String
 ## px beside its light
@@ -8,9 +7,9 @@ extends Node2D
 @export var walks := 170.0
 ## how much of him one sees outside of the light
 @export var in_the_dark := Color(0.3, 0.29, 0.32)
-@export var wood: Material
 @export var light: CanvasItem
 
+const PUPPET := preload("try_puppet.tscn")
 const REACH := 34.0
 const LIGHTS_UP := 0.35
 const STRINGS_SEEN := 0.3
@@ -32,12 +31,11 @@ func come(room: SubViewport, after: float, nth: int) -> void:
 	_waits = after
 	_time = 0.0
 	_glow = 0.0
-	_puppet = TryPuppet.new()
+	_puppet = PUPPET.instantiate()
 	add_child(_puppet)
 	_puppet.act_in(room, _walk(), nth)
 	_puppet.waits = after
 	_puppet.strings_seen = STRINGS_SEEN
-	_puppet.material = wood
 	_puppet.modulate = in_the_dark
 	_puppet.ceiling = -900.0
 
@@ -53,7 +51,6 @@ func arrives_at() -> float:
 	return _puppet.ends_at()
 
 
-## seen 0 to 1 is how much of its light is left
 func act_on(delta: float, bow: float, seen: float) -> void:
 	_time += delta
 	if _time < _waits:

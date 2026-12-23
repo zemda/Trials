@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/on_house.gd" id="1"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_1_boat.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_1_boat.png" id="3"]
 
 [node name="Boat" type="Node2D"]
 z_index = -3

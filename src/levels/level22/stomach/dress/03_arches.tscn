@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_low.svg" id="23_bone_low"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_high.svg" id="23_bone_high"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_far.svg" id="23_bone_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_low.png" id="23_bone_low"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_high.png" id="23_bone_high"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/23_bone_far.png" id="23_bone_far"]
 
 [node name="Arches" type="Node2D"]
 

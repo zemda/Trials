@@ -1,6 +1,5 @@
 class_name GiantArm
 extends Node2D
-## The arm between his shoulder and the palm. It is heavy: the shoulder heaves first, the hand hangs back, and stone crumbles from the joints.
 
 @export var upper := 230.0
 @export var lower := 245.0
@@ -58,7 +57,6 @@ func hand_place() -> Vector2:
 	return _hand.global_position
 
 
-## what is loose goes on falling when he has stopped
 func crumble(pace: float) -> void:
 	_grind.follow(pace)
 	for joint in _joints:

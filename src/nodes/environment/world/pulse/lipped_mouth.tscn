@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/mouth.tscn" id="1"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/mouth_lips.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_lip.svg" id="lip"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_pit.svg" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_6_pit.png" id="pit"]
 
 [node name="Mouth" instance=ExtResource("1")]
 wide = 10.5

@@ -1,21 +1,14 @@
 class_name TakeCast
 extends Node
-## Everybody who plays what he did, in one round. Each begins in the tick he left his place.
 
-## all are away, what they moved goes back
 signal round_began
 
 var puppets: Array[TakePuppet] = []
-## they come again and again until he has got past the scene
 var is_needed := true
-## the take is over but the light still on, nobody goes from under him
 var is_ending := false
-## of the round, below 0 the first is still let down
 var tick := 0
-## he landed on one of them in the air, all wait
 var is_caught := false
 
-## something else has the stage, the next round waits for it
 var _is_kept_off := false
 
 @onready var _player := GameManager.get_player()
@@ -57,7 +50,6 @@ func known() -> int:
 	return puppets.filter(func(puppet: TakePuppet) -> bool: return puppet.knows_a_take()).size()
 
 
-## the ones after it have learned their parts beside another one, they forget them
 func learn(which: int, part: RecordingPart) -> void:
 	for i in range(which, puppets.size()):
 		puppets[i].learn(part if i == which else null)
@@ -69,7 +61,6 @@ func forget() -> void:
 	learn(0, null)
 
 
-## one of them plays in it
 func wears(costume: Costume) -> bool:
 	return puppets.any(func(puppet: TakePuppet) -> bool: return puppet.wears(costume))
 
@@ -80,7 +71,6 @@ func start_over() -> void:
 		_begin_round()
 
 
-## the round is over at once and the next one waits until the stage is free
 func keep_off() -> void:
 	_send_away()
 	_is_kept_off = true

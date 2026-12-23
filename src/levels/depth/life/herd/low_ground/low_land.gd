@@ -2,7 +2,6 @@ class_name LowLand
 extends ScreenQuad
 
 const HOUSES := preload("res://levels/depth/life/herd/house_material.tres")
-# s after the toll until the water comes, s it takes
 const HOLDS := 4.0
 const COMES := 18.0
 const RING_FADES := 2600.0

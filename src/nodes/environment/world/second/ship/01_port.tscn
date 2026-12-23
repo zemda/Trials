@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/01_port.svg" id="01_port"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/01_port.png" id="01_port"]
 
 [node name="Port" type="Node2D"]
 z_index = 1

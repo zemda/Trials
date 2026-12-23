@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/beast/falling_piece.gd" id="piece"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_pieces.svg" id="look"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_burst.svg" id="splinters"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_burst.png" id="splinters"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/shade.svg" id="shade"]
 
 [node name="FallingPiece" type="AnimatableBody2D"]

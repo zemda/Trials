@@ -1,6 +1,5 @@
 class_name HoleFlap
 extends StaticBody2D
-## Two leaves over a hole. They give way to who comes from below and are shut again under him.
 
 @export_range(2, 8) var tiles := 3
 @export_range(0.0, 120.0) var opens := 82.0

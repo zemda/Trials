@@ -5,12 +5,12 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/rolls_after.gd" id="rolls"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/beat_skin.gdshader" id="skin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far.svg" id="far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far_thin.svg" id="far_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle.svg" id="middle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle_thin.svg" id="middle_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near.svg" id="near"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near_thin.svg" id="near_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/far_thin.png" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle.png" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/middle_thin.png" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near.png" id="near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/structure/near_thin.png" id="near_thin"]
 
 [sub_resource type="Gradient" id="Heat"]
 offsets = PackedFloat32Array(0, 0.2, 0.44, 0.68, 0.87, 1)

@@ -1,21 +1,15 @@
 class_name WeaverThrow
 extends RefCounted
-## Where he lands when she throws him off her: on the half of a shifting floor that has only just begun to carry.
 
-## tiles from the middle he may land at
 const WITHIN := 5.0
-## from the middle of its field to where he lands when her leg stabs that middle, and what counts as that
 const BESIDE := 1.5
 const STABBED := 1.4
-## seconds that half still has to carry, else he stays up until it has changed
 const LEFT := 0.55
 const LATE := 0.08
-## px/s he flies up with at most, and when he came from under her
 const UP := 320.0
 const UP_FROM_BELOW := 260.0
 
 
-## px/s, nothing while both halves carry
 static func onto_the_floor(player: Player, her: Weaver, down: float) -> Vector2:
 	var beat := her.beat
 	if not beat.is_shifting():

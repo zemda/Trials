@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_ydt3b"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="rooks"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_haystack_back.svg" id="1_1_haystack_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_haystack.svg" id="1_1_haystack"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_bank.svg" id="1_1_bank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_haystack.png" id="1_1_haystack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_bank.png" id="1_1_bank"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_cart.svg" id="1_1_cart"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_woodstore.svg" id="1_1_woodstore"]
 [ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="strand"]
@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_shirt.svg" id="1_1_shirt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_sheet.svg" id="1_1_sheet"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_sock.svg" id="1_1_sock"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_shore.svg" id="1_1_shore"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_shore.png" id="1_1_shore"]
 
 [sub_resource type="RectangleShape2D" id="Slope"]
 size = Vector2(76, 200)

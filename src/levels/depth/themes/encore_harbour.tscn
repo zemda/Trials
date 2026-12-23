@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/encore_harbour_vista.tscn" id="encore_harbour_vista"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/palette.svg" id="palette"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.svg" id="face_boards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.png" id="face_boards"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/encore_post.tscn" id="encore_post"]
 

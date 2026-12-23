@@ -1,6 +1,5 @@
 class_name BridgeRail
 extends Node2D
-## A rail along a bridge. The hand that strikes there tears its piece out and takes it along.
 
 const PIECE := 32.0
 
@@ -87,7 +86,6 @@ func _physics_process(delta: float) -> void:
 	_hang()
 
 
-## out of its fist
 func _hang() -> void:
 	_torn.global_position = _taker.grip() + Vector2(0.0, 20.0)
 	_torn.rotation = 0.35 + _swing

@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_bone.svg" id="26_bone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_timber.svg" id="26_timber"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_washing.svg" id="26_washing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_bone.png" id="26_bone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_timber.png" id="26_timber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/26_washing.png" id="26_washing"]
 [ext_resource type="Script" path="res://levels/depth/life/gullet/swings_over.gd" id="falls"]
 
 [node name="Rib" type="Node2D"]

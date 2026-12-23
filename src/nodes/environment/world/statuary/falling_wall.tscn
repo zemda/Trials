@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/falling_wall.gd" id="falling_wall"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/wall_guard.svg" id="guard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/wall_guard.png" id="guard"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 

@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="5_heg8c"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_6_dares.svg" id="dares"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_2_broken.svg" id="broken"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_6_dares.png" id="dares"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_2_broken.png" id="broken"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_lost.svg" id="lost"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_shields.svg" id="shields"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_shields.png" id="shields"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_6_eye.svg" id="eye"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/warding_eye.gd" id="warding"]
 

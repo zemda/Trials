@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="feet"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_board.svg" id="board"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.svg" id="skirt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.png" id="skirt"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/strings_at_edge.gd" id="at_edge"]
 
 [node name="B04TwoOfMe" type="Node2D" unique_id=1519340737]

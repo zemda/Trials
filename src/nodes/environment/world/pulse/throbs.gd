@@ -1,6 +1,5 @@
 class_name Throbs
 extends Node
-## What it hangs on draws together on every beat and swells back.
 
 const DRAWN := 0.12
 const BACK := 0.7

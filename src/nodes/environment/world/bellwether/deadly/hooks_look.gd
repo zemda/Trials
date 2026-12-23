@@ -1,7 +1,6 @@
 @tool
 class_name HooksLook
 extends HungLook
-## Chains full of hooks, length under length, as high as the box.
 
 @export var art: Texture2D
 ## lengths side by side in the picture, the last one is the lower end
@@ -16,7 +15,6 @@ func _draw() -> void:
 	var which := lengths - 1
 	var dice := hash(Vector2i(global_position))
 	while place.end.y > -box.y:
-		# the uppermost is cut where the box is over
 		var cut := maxf(-box.y - place.position.y, 0.0)
 		var part := Rect2(which * size.x, cut, size.x, size.y - cut)
 		draw_texture_rect_region(art, Rect2(place.position + Vector2(0.0, cut), part.size), part)

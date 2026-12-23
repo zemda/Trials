@@ -28,7 +28,6 @@ func reset() -> void:
 	pass_him(false)
 
 
-# while she comes down her floor lets him through
 func pass_him(on: bool) -> void:
 	_closes = not on
 	if on:
@@ -60,7 +59,6 @@ func _physics_process(delta: float) -> void:
 	_front.rotation = _turn
 
 
-# each part as soon as he is out of it
 func _close() -> void:
 	var player := GameManager.get_player()
 	var body := player.body_rect() if player != null else Rect2()

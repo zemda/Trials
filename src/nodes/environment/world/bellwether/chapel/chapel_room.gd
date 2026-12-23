@@ -1,12 +1,11 @@
 class_name ChapelRoom
 extends ChapelBrush
-# her nave: the village stands in the black water, each behind a light
 
-const FAR_WALL := preload(ART + "nave_bay.svg")
-const ORGAN := preload(ART + "nave_end.svg")
+const FAR_WALL := preload(ART + "nave_bay.png")
+const ORGAN := preload(ART + "nave_end.png")
 const ORGAN_LIGHTS := preload(ART + "nave_end_lights.svg")
-const SIDE := preload(ART + "side_wall.svg")
-const ALTAR := preload(ART + "altar.svg")
+const SIDE := preload(ART + "side_wall.png")
+const ALTAR := preload(ART + "altar.png")
 const CANDLE := preload(ART + "candle.svg")
 const CANDLES := preload(ART + "candles.svg")
 const GLOW := preload("res://nodes/environment/world/bellwether/chapel/candle_glow.tres")
@@ -15,19 +14,16 @@ const BAY := 108.0
 const BAYS := 4
 const TOP := RIDGE + 8.0
 const ALTAR_AT := Vector3(466.0, -224.0, 84.0)
-# what is left of her back wall under the round window
 const REAR_WALL := -424.0
 const PEOPLE := 6
 const PEOPLE_AT := Vector3(100.0, 48.0, 104.0)
 const SWAY := 0.05
-# x of the first light and to the next, they lie in three rows
 const LIGHTS_AT := Vector2(92.0, 23.0)
 const ROWS: Array[float] = [168.0, 74.0, 48.0]
 const AFLOAT := 13
 const BOWL := Vector2(28.0, 42.0)
 const STANDS: Array[Vector3] = [Vector3(452.0, -146.0, 196.0), Vector3(552.0, -146.0, 196.0), Vector3(534.0, -224.0, 100.0)]
 const STAND_FOOT := Vector2(42.0, 82.0)
-# of the light each throws on the wall behind it, and of its image in the water
 const SHINE := Vector2(190.0, 150.0)
 const IMAGE := 0.34
 const PIPES: Array[float] = [470.0, 490.0, 510.0]
@@ -60,7 +56,6 @@ func room() -> void:
 	_people()
 
 
-# the far ones first
 func _people() -> void:
 	for i in AFLOAT:
 		if i % ROWS.size() == 0:
@@ -83,7 +78,6 @@ func _light(i: int) -> void:
 	_put(CANDLE, at, BOWL, 1.0, flicker)
 
 
-# tall below zero stands on its head
 func _put(art: Texture2D, spot: Vector3, foot: Vector2, tall: float, bright: float) -> void:
 	var size := size_at(spot.z)
 	_canvas.draw_set_transform_matrix(Transform2D(pose.lean, Vector2(size, size * tall), 0.0, _seen(_over(Vector2(spot.x, spot.y), spot.z))))
@@ -99,7 +93,6 @@ func _flicker(i: int) -> float:
 	return 0.86 + 0.09 * sin(_now * 7.1 + i * 2.7) + 0.05 * sin(_now * 17.3 + i * 5.1)
 
 
-# at each step of hers the bellows are trodden
 func _breathe() -> void:
 	var age := pose.breath / BREATH
 	if age >= 1.0:
@@ -111,7 +104,6 @@ func _breathe() -> void:
 		_canvas.draw_texture_rect(GLOW, Rect2(wide * -0.5, wide), false, Color(PLAIN, 0.42 * (1.0 - age) * minf(age * 8.0, 1.0)))
 
 
-# the inner side of an end wall, it turns about its foot
 func _face(sheet: DeepSheet, x: float, top: float, turned: float) -> void:
 	var foot := Vector2(x, FLOOR)
 	_sheet(sheet, SIDE, foot, foot + Vector2(0.0, top - FLOOR).rotated(turned))

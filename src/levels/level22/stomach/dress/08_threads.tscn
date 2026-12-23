@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Material" path="res://nodes/environment/world/gullet/nerve_threads.tres" id="light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_roots.svg" id="roots"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_roots.png" id="roots"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_sprigs.svg" id="sprigs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_wound.svg" id="wound"]
 

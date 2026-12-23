@@ -5,7 +5,6 @@ signal fell
 
 const THICK := 10.0
 const LEAN := 0.2
-# raised it leans away from us, else the hand is over the picture
 const RAISED := 0.6
 const FLAT := PI * 0.5
 const NEAR := 640.0
@@ -32,7 +31,6 @@ const BLOW := Vector2(6.0, 0.35)
 @export var warns := 0.5
 @export var sinks := 0.5
 
-# share of the way up, of its length seen, angle from upright to the side it falls to
 var lift := 0.0
 var reach := 1.0
 var turn := PI
@@ -58,7 +56,6 @@ func _ready() -> void:
 func reset() -> void:
 	_deck.carry(false)
 	_machine.change_state_to_default()
-	# its last picture stays until he is back
 	set_physics_process(true)
 
 
@@ -77,7 +74,6 @@ func ring_passes(from: Vector2, was: float, now: float, what: BellWave.Call) -> 
 	return true
 
 
-## a bell that was not heard, only the crow has something to say
 func shrug() -> void:
 	_figure.call_out()
 	_sound.say(&"crow")
@@ -94,7 +90,6 @@ func rest() -> void:
 	set_physics_process(false)
 
 
-# he is hit by all it swept since that turn
 func sweep(was: float) -> void:
 	var player := GameManager.get_player()
 	if player == null or player.is_dead:

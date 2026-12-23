@@ -5,10 +5,10 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/look_column.tscn" id="5_q2n9u"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_bearers.svg" id="bearers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_bearers.png" id="bearers"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_hiders.svg" id="hider"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_shields.svg" id="shields"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_strangers.svg" id="strangers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_shields.png" id="shields"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_strangers.png" id="strangers"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/wound_snake.tscn" id="wound_snake"]
 
 [node name="B04Mirror" type="Node2D" unique_id=386165104]

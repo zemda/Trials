@@ -1,6 +1,5 @@
 class_name RainOutside
 extends Node2D
-## Rain that stays out of the rooms. Every child has caught_rain_outside.gdshader.
 
 const TILE := 16.0
 const OPEN := 1.0e6

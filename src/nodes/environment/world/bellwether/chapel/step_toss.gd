@@ -1,5 +1,4 @@
 extends Node
-## her step goes through him who stands
 
 @export var speed := 112.0
 

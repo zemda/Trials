@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/finished_rolls.svg" id="1_rolls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/finished_rolls.png" id="1_rolls"]
 [ext_resource type="Shader" path="res://assets/shaders/herd/hangs.gdshader" id="2_hangs"]
 
 [sub_resource type="ShaderMaterial" id="Hangs"]

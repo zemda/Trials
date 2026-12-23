@@ -1,10 +1,7 @@
 class_name HeartClock
 extends Heartbeat
-## it beats on its own at the same places of every bar, his key works beside it
 
-## by itself
 signal struck
-## NEAR s before that
 signal nears
 
 const NEAR := 0.5
@@ -18,7 +15,6 @@ var _tick := 0
 var _bar_ticks := 1
 var _near_ticks := 0
 var _at := PackedInt32Array()
-## the age of the beat before the last, a muscle stays turned as long as either says so
 var _before := INF
 
 

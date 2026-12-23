@@ -1,6 +1,5 @@
 class_name WovenHerd
 extends Node2D
-## Houses that walk over a strip one after the other, from the edge of the cloth to the other one. Its place is the left end of the floor they walk on.
 
 ## strips that have to be finished before the first one comes
 @export var comes_after := 1
@@ -37,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		_walk()
 
 
-## with enough of them the first one is gone before it has to come again
 func _walk() -> void:
 	var round_time := every * _houses.size()
 	for i in _houses.size():

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/hay.svg" id="p_hay"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/pail.svg" id="p_pail"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.png" id="x_gallows"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/wall_in_front.tres" id="x_infront"]
 
 [node name="B07AfterTheCalf" type="Node2D" unique_id=2065545648]

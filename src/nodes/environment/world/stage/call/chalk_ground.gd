@@ -1,26 +1,22 @@
 class_name ChalkGround
 extends Node2D
-## The ground of a scene as far as anybody stood on it. Each piece is drawn in chalk as soon as one of them treads on it.
 
 const CELL := 8.0
 const CHALK := Color(0.886, 0.847, 0.769, 0.6)
 const FEET := 3.0
 
-## y of each piece by column and height
 var _pieces: Dictionary[Vector2i, float] = {}
 var _drawn_from: Dictionary[Vector2i, float] = {}
 var _order: Array[Vector2i] = []
 var _shown := 0
 
 
-## when somebody comes over it, s from the start
 func tread(at: Vector2, time: float) -> void:
 	var piece := Vector2i(floori(at.x / CELL), roundi(at.y / CELL))
 	_pieces[piece] = at.y + FEET
 	_drawn_from[piece] = minf(_drawn_from.get(piece, INF), time)
 
 
-## for their feet, in a room of its own
 func body() -> StaticBody2D:
 	_order.assign(_pieces.keys())
 	_order.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return _drawn_from[a] < _drawn_from[b])
@@ -33,7 +29,6 @@ func body() -> StaticBody2D:
 	ground.segments = lines
 	shape.shape = ground
 	var solid := StaticBody2D.new()
-	# nothing else runs in there
 	solid.disable_mode = CollisionObject2D.DISABLE_MODE_KEEP_ACTIVE
 	solid.add_child(shape)
 	return solid

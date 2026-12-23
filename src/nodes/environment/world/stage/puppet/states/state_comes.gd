@@ -1,6 +1,5 @@
 extends FSMState
 
-## px, from over the edge of the view
 const FROM := Vector2(26.0, -330.0)
 
 var _time := 0.0

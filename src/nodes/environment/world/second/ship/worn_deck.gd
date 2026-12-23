@@ -1,11 +1,9 @@
 class_name WornDeck
 extends WreckPiece
-## carries him once and gives way when he leaves it, a second given back in time mends it
 
 const NEVER := RoomClock.FOREVER
 const SAG := 0.09
 const FOLD := 0.5
-## seconds after which it is out of sight
 const GONE := 2.0
 
 ## seconds of air it still holds

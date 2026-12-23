@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_frayed.svg" id="4_frayed"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_last_strand.svg" id="5_last"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_lamp.svg" id="6_body"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.svg" id="7_halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.png" id="7_halo"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="8_cue"]
 
 [sub_resource type="CanvasItemMaterial" id="Add"]

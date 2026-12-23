@@ -1,6 +1,5 @@
 class_name TrimmingWeaver
 extends SmallWeaver
-## Trims the hem over it with scissors taller than he is, snip by snip along the cloth and back.
 
 ## px along the hem, minus is to the left
 @export var along := -96.0
@@ -22,7 +21,6 @@ func _ready() -> void:
 		_lay_down()
 
 
-## 0 is open, 1 is shut
 func pose_scissors(closed: float) -> void:
 	var angle := deg_to_rad(open) * 0.5 * (1.0 - closed)
 	_blades[0].rotation = -angle

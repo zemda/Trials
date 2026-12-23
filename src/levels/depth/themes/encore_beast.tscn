@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" path="res://levels/depth/themes/encore_beast_light.tres" id="light"]
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/beyond.svg" id="beyond"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/beyond.png" id="beyond"]
 [ext_resource type="Script" path="res://levels/depth/skin/endless_rock.gd" id="endless_rock"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_beast/stage_heart.gd" id="stage_heart"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/hands.tscn" id="hands"]

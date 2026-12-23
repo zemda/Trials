@@ -1,7 +1,5 @@
 class_name Cabinet
 extends Gamble
-## A magician's cabinet. He gets in, it knocks and rattles, and he steps out of the one ahead or the one behind.
-## A jump in there bursts it open at once, then the lamp that burns is where he comes out.
 
 @export var box: Node2D
 @export var door: Node2D

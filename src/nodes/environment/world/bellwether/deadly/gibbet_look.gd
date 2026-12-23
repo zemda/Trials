@@ -1,9 +1,7 @@
 @tool
 class_name GibbetLook
 extends HungLook
-## A cage on a chain, it turns to and fro with him who is in it.
 
-# rad/s, and how much of a turn is the wind's
 const TURNS := 0.7
 const WIND := 0.35
 const RUNG := 13.0

@@ -1,6 +1,5 @@
 class_name CalfHerding
 extends Node
-## what the calf does when nobody drives it: at heels, sitting, or swimming where it is
 
 @export var calf: WalkingHouse
 ## the house it walks behind, him when none
@@ -12,7 +11,6 @@ extends Node
 ## seconds he stands before it sits
 @export var sits_after := 3.0
 
-# seconds he has been standing
 var still := 0.0
 
 @onready var _machine: FSM = $FSM

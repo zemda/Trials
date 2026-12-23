@@ -1,6 +1,5 @@
 class_name HouseGroan
 extends AudioStreamPlayer2D
-## the timbers of a thrown house as long as it is tipping over
 
 var _clock: JumpClock
 var _tips := false

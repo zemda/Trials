@@ -5,16 +5,16 @@
 [ext_resource type="Shader" path="res://assets/shaders/depth/flies/hall.gdshader" id="hall"]
 [ext_resource type="Script" path="res://levels/depth/life/flies/house_show.gd" id="house_show"]
 [ext_resource type="Script" path="res://levels/depth/life/flies/halo.gd" id="halo"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/hall.svg" id="hall_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/dead_a.svg" id="dead_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/dead_b.svg" id="dead_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/hall_front.svg" id="hall_front"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/chandelier.svg" id="chandelier"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/stalls_far.svg" id="stalls_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/stalls.svg" id="stalls"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/drape.svg" id="drape"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/side.svg" id="side"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/morning.svg" id="morning"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/hall.png" id="hall_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/dead_a.png" id="dead_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/dead_b.png" id="dead_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/hall_front.png" id="hall_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/chandelier.png" id="chandelier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/stalls_far.png" id="stalls_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/stalls.png" id="stalls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/drape.png" id="drape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/side.png" id="side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/morning.png" id="morning"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/quay.svg" id="quay"]
 
 [sub_resource type="ShaderMaterial" id="House"]
@@ -91,7 +91,7 @@ still_under = 2
 [node name="Tiers" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/flies/still/house_tiers.svg"
+still_drawing = "res://assets/sprites/flies/still/house_tiers.png"
 still_offset = Vector2(65, -374)
 near_scale = 0.34
 far_scale = 0.336
@@ -171,7 +171,7 @@ centered = false
 [node name="Rows" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/flies/still/house_rows.svg"
+still_drawing = "res://assets/sprites/flies/still/house_rows.png"
 still_offset = Vector2(682, -62)
 near_scale = 0.76
 far_scale = 0.756
@@ -187,7 +187,7 @@ centered = false
 [node name="Near" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/flies/still/house_near.svg"
+still_drawing = "res://assets/sprites/flies/still/house_near.png"
 still_offset = Vector2(888, -533)
 near_scale = 0.9
 far_scale = 0.896
@@ -217,7 +217,7 @@ home = Vector2(1440, -56)
 [node name="Sea" type="SubViewport" parent="Quay"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/flies/still/quay_sea.svg"
+still_drawing = "res://assets/sprites/flies/still/quay_sea.png"
 still_offset = Vector2(334, -265)
 near_scale = 0.05
 far_scale = 0.046

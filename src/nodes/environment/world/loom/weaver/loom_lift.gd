@@ -1,6 +1,5 @@
 class_name LoomLift
 extends AnimatableBody2D
-## The cloth that is woven under his feet, she becomes its picture and it carries him out. It rises while he is on it and rolls back to him when he is not.
 
 signal arrived
 
@@ -19,25 +18,19 @@ const TILE := 16.0
 ## tiles of the view over its end
 @export var sky := 12.0
 
-## in tiles
 var climbs := 60.0
-## px that are woven
 var edge := 0.0
 
-## px that have been woven, some of it may be rolled up again
 var _woven := 0.0
-## px over the floor he last stood at
 var _stood := 0.0
 var _speed := 0.0
 var _wait := 0.0
 var _time := 0.0
 var _half := 0.0
-## top of the view in the room below
 var _top := 0
 var _her: Weaver
 var _player: Player
 
-## it stands on the floor and does not move, only more of it can be seen
 @onready var _cloth: Node2D = $Cloth
 @onready var _picture: Sprite2D = $Cloth/Picture
 @onready var _pattern: Sprite2D = $Cloth/Pattern
@@ -115,7 +108,6 @@ func _rise(delta: float) -> void:
 	_woven = maxf(_woven, edge)
 
 
-## until he can jump on it from where he stands
 func _come_back(delta: float) -> void:
 	var lowest := minf(edge, maxf(_stood, 0.0) + reaches * TILE)
 	_speed = move_toward(_speed, -returns * TILE if edge > lowest else 0.0, gathers * TILE * delta * 4.0)
@@ -152,7 +144,6 @@ func _show() -> void:
 	_shuttle.flip_h = way < 1.0
 
 
-## with both feet, and nothing over his head
 func _carries_him() -> bool:
 	var body := _player.body_rect()
 	return body.position.x > global_position.x - _half - 1.0 and body.end.x < global_position.x + _half + 1.0 and body.end.y < global_position.y + 6.0

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/front_0.svg" id="art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/front_0.png" id="art"]
 
 [node name="StatuaryVaultsCrowd0" type="Node2D"]
 script = ExtResource("fade")

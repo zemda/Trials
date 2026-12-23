@@ -1,6 +1,5 @@
 class_name WormInRock
 extends Node2D
-## where a road goes through rock its plates show through the hide, one after the other
 
 const TILE := 16.0
 const FADES := 40.0

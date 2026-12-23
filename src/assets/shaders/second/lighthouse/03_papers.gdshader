@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// sheets off the keeper's table, the draught of his trapdoor takes them round the room
 
 uniform float clock = 0.0;
 uniform vec4 pale : source_color = vec4(0.66, 0.7, 0.55, 1.0);

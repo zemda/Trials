@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## its teeth are in the floor, it bites nobody now
 
 const FLAT := Vector2(-1.0, 0.25)
 

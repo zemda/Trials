@@ -1,12 +1,9 @@
 class_name NearLeg
 extends Node2D
-## A near leg once more, in front of him. It opens around him unless its foot comes down.
 
 const PASSES := &"passes"
 const Z := 2
-# share of a step from which the foot comes down
 const FALLS := 1.0 - HouseFoot.STAMP * 1.6
-# s
 const OPENS := 0.1
 
 var _figure: HouseFigure

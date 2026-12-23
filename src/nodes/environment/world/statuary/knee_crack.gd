@@ -1,6 +1,5 @@
 class_name KneeCrack
 extends SoundCue
-## the knee of the one that gets up behind him, all he hears of it before it walks
 
 var _is_up := false
 

@@ -1,6 +1,5 @@
 class_name BodyMark
 extends ChalkMark
-## Wants to see him fail: he falls on it or is struck there.
 
 ## px he has to fall
 @export var fall := 96.0
@@ -18,7 +17,6 @@ func is_content(player: Player) -> bool:
 	return fell or _is_struck
 
 
-## called instead of killing him by what strikes him on it
 func strike() -> void:
 	_is_struck = true
 

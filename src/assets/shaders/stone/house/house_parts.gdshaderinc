@@ -1,85 +1,55 @@
-// What stands in her house. A place is x, y of the world and px behind the play plane.
-// Every pixel follows the way of the eye through it, the eye passes the play plane at 1 of its way.
-
 #include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
 
 uniform vec2 view_center;
-// px the eye is in front of the play plane
 uniform float eye = 640.0;
 
 group_uniforms House;
-// from left to right: left edge, roof, floor, px it is deep. The last one lies outside
 uniform vec4 halls[10];
 uniform int hall_count = 0;
-// x of one of them, px from one to the next, px thick, 1 2 4 8 for the rows that stand
 uniform vec4 columns[10];
-// 0 relief, 1 the inlaid picture, 2 shields, 3 bare
 uniform int walls[10];
-// px behind the play plane of the first row, and from one row to the next
 uniform vec2 rows = vec2(170.0, 270.0);
-// px of a coffer in the roof, how deep it is and how wide the beams are
 uniform vec3 coffers = vec3(104.0, 26.0, 22.0);
-// which hall is full of water
 uniform int flooded = -1;
 uniform sampler2D marble : filter_linear_mipmap, repeat_enable;
-// how the back wall is worked: red and green are the way it faces, blue is its shade, from 128 on it is bronze. Its foot is on the floor
 uniform sampler2D wall : filter_linear, repeat_enable;
-// px of the world one of its texels covers
 uniform float wall_grain = 2.7;
-// px over the floor between which snakes are cut into it
 uniform vec2 snakes = vec2(0.0);
-// light stone let into dark, and where it lies on its wall: left, top, px of the world a texel covers
 uniform sampler2D inlay : filter_linear, repeat_disable, hint_default_transparent;
 uniform vec3 inlay_lies = vec3(0.0, 0.0, 1.66);
-// whoever stands in the water: px of the world a texel covers, rows, px behind the play plane of the first, from one to the next
 uniform sampler2D crowd : filter_nearest, repeat_enable, hint_default_transparent;
 uniform vec4 crowded = vec4(1.4, 0.0, 90.0, 230.0);
-// a slab on a broken column: left, top, right, bottom
 uniform vec4 ledges[2];
 uniform vec3 ledge_column = vec3(56.0, 27.0, 116.0);
-// a hunt cut into the flank of a fallen stair, right behind where he walks: left, top, px it is thick
 uniform sampler2D hunt : filter_nearest, repeat_disable, hint_default_transparent;
 uniform vec3 hunt_lies = vec3(0.0);
-// three snakes wound round each other: x, px behind the play plane, px thick
 uniform vec3 coil = vec3(0.0);
-// a column that broke: x, px behind the play plane, px of it that still stand. The rest lies before it, turned into the depth
 uniform vec3 broken = vec3(0.0);
 uniform vec2 fell = vec2(0.64, 0.77);
-// a round niche in a back wall: x, px to its side, px up to where its dome begins
 uniform vec3 niche = vec3(0.0);
 
 group_uniforms Light;
 uniform vec2 eyes;
-// where he looks, from -1 to 1 while he turns
 uniform float side = 1.0;
 uniform vec3 his : source_color = vec3(0.74, 0.78, 0.86);
-// her eyes, and from where to where their light lies
 uniform vec4 her = vec4(5016.0, -200.0, 736.0, 5016.0);
-// how far her lids are open
 uniform float gold = 0.0;
 uniform vec3 hers : source_color = vec3(1.0, 0.70, 0.27);
-// how far the morning has come
 uniform float dawn = 0.0;
 uniform vec3 morning : source_color = vec3(0.62, 0.58, 0.61);
 uniform vec3 night : source_color = vec3(0.012, 0.015, 0.028);
 uniform vec3 starry : source_color = vec3(0.16, 0.195, 0.30);
-// what lies far off drowns in it
 uniform vec3 haze : source_color = vec3(0.034, 0.044, 0.078);
-// s that what stirs behind his back has been stirring
 uniform float stirs = 0.0;
-// px the column of snakes has wound itself up
 uniform float wound = 0.0;
 group_uniforms;
 
-// first and last hall the eye can look into from here
 varying flat ivec2 span;
-// y of the floors under the ledges
 varying flat vec2 feet;
 
 const float FLUTES = 16.0;
 const float NOTHING = 1e5;
 const float FAR_OUT = 9e4;
-// px of whoever stands in the water that are under it
 const float UNDER_WATER = 21.0;
 const vec3 BRONZE = vec3(0.185, 0.17, 0.135);
 
@@ -98,9 +68,7 @@ struct Seen {
 	vec3 n;
 	int what;
 	int hall;
-	// how much light gets there
 	float own;
-	// of what light it throws back, less than 0 if the marble tells
 	vec3 stone;
 	vec2 uv;
 };
@@ -123,7 +91,6 @@ int hall_of(float x) {
 	return hall_among(span, x);
 }
 
-// what of his light lies on that pixel of the view, however deep it goes
 float seen_by_him(vec2 pixel) {
 	return looked_at(pixel - eyes, side);
 }
@@ -133,7 +100,6 @@ vec3 worked(vec2 rg) {
 	return vec3(way, -sqrt(max(1.0 - dot(way, way), 0.0)));
 }
 
-// the way to a round thing that stands there, or nothing
 float to_round(vec2 from, vec2 along, vec2 stands, float r) {
 	vec2 o = vec2(from.x, -eye) - stands;
 	vec2 d = vec2(along.x, eye);
@@ -143,7 +109,6 @@ float to_round(vec2 from, vec2 along, vec2 stands, float r) {
 	return c <= 0.0 ? NOTHING : (-b - sqrt(c)) / a;
 }
 
-// px a column is thick at that height over its foot, tall is all of it
 float girth(float h, float tall, float r) {
 	float shaft = r * (1.0 - 0.13 * clamp(h / tall, 0.0, 1.0));
 	float foot = h < 0.22 * r ? r * 1.42 : h < 0.74 * r ? r + r * 0.36 * sqrt(max(1.0 - pow((h - 0.47 * r) / (0.27 * r), 2.0), 0.0)) : 0.0;
@@ -172,7 +137,6 @@ bool column_at(vec2 from, vec2 along, vec2 stands, float thick, float foot, floa
 	seen.uv = vec2(turn * thick + stands.x * 1.7 + stands.y, there.y + stands.x * 0.9);
 	seen.own = 1.0;
 	if (h > 0.8 * thick && tall - h > 1.15 * thick) {
-		// flutes too narrow to be seen are none
 		float across = fract(turn * FLUTES / TAU) - 0.5;
 		turn -= across * 1.9 * step(abs(across), 0.44) * smoothstep(1.2, 3.6, thick * TAU / FLUTES / at);
 		seen.own = 0.66 + 0.34 * smoothstep(0.06, 0.4, abs(across));
@@ -185,7 +149,6 @@ bool column_at(vec2 from, vec2 along, vec2 stands, float thick, float foot, floa
 	return true;
 }
 
-// a piece of a column that lies on the ground, from a on along its middle
 void drum_at(vec2 from, vec2 along, vec3 a, vec2 way_on, float long_, float r, float start, inout Seen seen) {
 	vec3 u = vec3(way_on.x, 0.0, way_on.y);
 	vec3 o = vec3(from, -eye) - a;
@@ -257,7 +220,6 @@ void ruin_at(vec2 from, vec2 along, float thick, float foot, float top, float st
 	drum_at(from, along, at + on * 156.0 + vec3(6.0, 6.0 - thick * 0.5, 0.0), normalize(fell + vec2(0.16, -0.12)), 17.0, thick * 1.42, start, seen);
 }
 
-// its column stands in the middle under it: px behind the play plane, px thick, and px the slab is deep
 void ledge_at(vec2 from, vec2 along, vec4 slab, float foot, float start, inout Seen seen) {
 	vec2 near_by = from.x + along.x * vec2(1.0, 1.0 + ledge_column.z / eye);
 	if (max(near_by.x, near_by.y) < slab.x || min(near_by.x, near_by.y) > slab.z) {
@@ -265,7 +227,6 @@ void ledge_at(vec2 from, vec2 along, vec4 slab, float foot, float start, inout S
 	}
 	float middle = (slab.x + slab.z) * 0.5;
 	column_at(from, along, vec2(middle, ledge_column.x), ledge_column.y, foot, slab.w, start, seen);
-	// nothing of it shows beside the ledge he stands on
 	float beside = from.x + along.x;
 	vec2 faces = (slab.yw - from.y) / along.y;
 	float near = min(faces.x, faces.y);
@@ -295,7 +256,6 @@ void coil_at(vec2 from, vec2 along, float start, inout Seen seen) {
 	strand += 0.13 * sin(there.y * 0.021 + around * 1.7) + 0.07 * sin(there.y * 0.057 - around * 2.3);
 	float across = fract(strand) - 0.5;
 	float which = mod(floor(strand), 3.0);
-	// from the side they bulge
 	float off = abs((from.x - coil.x) * eye + (eye + coil.y) * along.x) / length(vec2(along.x, eye));
 	if (off > coil.z * (0.82 + 0.18 * sqrt(max(1.0 - 4.0 * across * across, 0.0)))) {
 		return;
@@ -326,7 +286,6 @@ void crowd_at(vec2 from, vec2 along, float row, float start, float free, inout S
 		return;
 	}
 	vec2 texel = vec2((there.x + row * 317.0) / crowded.x, size.y - over / crowded.x);
-	// they sway where he does not look
 	texel.x += free * sin(stirs * 0.8 + there.x * 0.031 + row) * over * 0.055;
 	vec4 stone = textureLod(crowd, texel / size, 0.0);
 	if (stone.a < 0.5) {
@@ -344,7 +303,6 @@ vec4 hunt_texel(vec2 at) {
 	return textureLod(hunt, (at - hunt_lies.xy) / vec2(textureSize(hunt, 0)), 0.0);
 }
 
-// its face, and in its arches how thick it is
 void hunt_at(vec2 from, vec2 along, float start, inout Seen seen) {
 	vec2 inside = (from + along * start - hunt_lies.xy) / vec2(textureSize(hunt, 0));
 	if (any(lessThan(inside, vec2(-0.1))) || any(greaterThan(inside, vec2(1.1)))) {
@@ -383,7 +341,6 @@ void roof_at(vec2 from, vec2 along, inout Seen seen) {
 	seen.n = vec3(0.0, 1.0, 0.0);
 	seen.own = 0.8;
 	if (all(greaterThan(seen.at.xz, low)) && all(lessThan(seen.at.xz, high))) {
-		// up into the coffer, to its bottom or to one of its sides
 		float up = (roof - coffers.y - from.y) / along.y;
 		float to_side = abs(along.x) > 0.001 ? ((along.x > 0.0 ? high.x : low.x) - from.x) / along.x : NOTHING;
 		float to_back = 1.0 + high.y / eye;
@@ -396,7 +353,6 @@ void roof_at(vec2 from, vec2 along, inout Seen seen) {
 	seen.uv = seen.at.xz + seen.at.y;
 }
 
-// round and hollow bronze, hung one over the gap of two
 void shields_at(inout Seen seen) {
 	const vec2 APART = vec2(156.0, 118.0);
 	vec2 at = vec2(seen.at.x, halls[seen.hall].z - 60.0 - seen.at.y) / APART;
@@ -417,7 +373,6 @@ void shields_at(inout Seen seen) {
 	vec2 out_ = off / max(d, 0.001);
 	float dome = d < r * 0.80 ? d / r * 0.62 : d < r * 0.86 ? -0.7 : d < r * 0.95 ? 0.1 : 0.85;
 	float around = atan(off.y, off.x);
-	// a sign on each: rays, rings, or nothing
 	float sign_ = gone < 0.55 ? 0.32 * sign(sin(around * 8.0)) * step(d, r * 0.7) * step(r * 0.2, d) : gone < 0.8 ? 0.5 * sin(d * 1.1) * step(d, r * 0.72) : 0.0;
 	vec2 hangs = (vec2(hash(cell + 7.0), hash(cell + 11.0)) - 0.5) * 0.36;
 	seen.n = normalize(vec3(out_ * (dome + sign_ * 0.4) + hangs, -1.0));
@@ -458,7 +413,6 @@ void niche_at(vec2 from, vec2 along, inout Seen seen) {
 	float turn = atan(n.x, n.z);
 	seen.own = 0.8;
 	if (dome) {
-		// coffers that get smaller towards the top
 		float up = asin(clamp(-n.y, 0.0, 1.0));
 		vec2 cell = vec2(turn * 14.0 / PI, up * 5.7 * (1.0 + 0.3 * up));
 		vec2 f = fract(cell) - 0.5;

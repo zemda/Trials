@@ -1,6 +1,5 @@
 class_name HallSway
 extends Sprite2D
-## It hangs from a beam of the hall, and every blow of the great beam sets it swinging.
 
 @export var hours: HallHours
 ## radians per second a blow gives it

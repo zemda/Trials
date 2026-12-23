@@ -1,26 +1,18 @@
 shader_type canvas_item;
 render_mode blend_disabled;
 
-// the wave on its way through the town: a hill of water. Where it is hollow a street climbs its face
 uniform float clock = 0.0;
 uniform vec4 tones[10] : source_color;
-// its surface from left to right
 uniform vec2 surface[12];
 uniform float choppy = 1.0;
-// how light it is deep inside, how much more under its surface, how white it breaks
 uniform float deep = 0.13;
 uniform float shallow = 0.24;
 uniform float foam = 0.52;
-// where it is calmer: x, one over its reach, by how much
 uniform vec3 quiet = vec3(0.0);
-// it runs along its surface or climbs
 uniform bool climbs = false;
-// where light comes through it: x, y, one over its reach
 uniform vec4 shines[5];
 uniform float strong[5];
-// the axis of its hollow, half its width and height
 uniform vec4 hollow = vec4(0.0);
-// degrees from its foot over its back to the end of its lip
 uniform float tip = 238.0;
 
 const float FOAM = 9.0;
@@ -68,7 +60,6 @@ float body(vec2 at, float under) {
 	return light + foam * loud * exp(-under / 5.0) * (0.35 + 0.9 * noise(vec2(at.x * 0.13 - clock * 1.4, under * 0.3)));
 }
 
-// the inside of its hollow, water runs up it and over, thin where it curls
 float face(float rho, float way, float left) {
 	float far = log(rho);
 	float run = way * 0.055 - clock * 0.30;
@@ -94,7 +85,6 @@ void fragment() {
 		way += way < -70.0 ? 360.0 : 0.0;
 		float end = tip - 26.0 * (1.0 - rho) + 10.0 * (noise(vec2(rho * 16.0, clock * 1.1)) - 0.5) + 6.0 * (noise(vec2(rho * 46.0, clock * 2.3 + 5.0)) - 0.5);
 		if (rho <= 0.985) {
-			// far down there is only mist
 			if (way > 0.0 && way < end && smoothstep(0.16, 0.62, rho) * smoothstep(2.0, 46.0, way) > order) {
 				light = face(rho, way, end - way);
 			}

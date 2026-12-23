@@ -1,5 +1,4 @@
 extends FSMState
-## opens slowly while it takes a step along the hem, then shuts at once
 
 const SNAP := 0.12
 
@@ -31,6 +30,5 @@ func update(delta: float) -> void:
 		weaver.cue.say(&"cut", 0.3)
 
 
-## there and back
 func _place() -> float:
 	return signf(weaver.along) * pingpong(_steps * weaver.step, absf(weaver.along))

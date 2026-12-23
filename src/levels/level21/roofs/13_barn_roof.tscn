@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/13_house_down.tscn" id="11_38118dc"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/13_house.tscn" id="12_10a7d7b"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/13_mast.tscn" id="mast"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/13_mast.svg" id="13_mast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/13_mast.png" id="13_mast"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="13_add396"]
 
 [node name="B13BarnRoof" type="Node2D" unique_id=855497223]

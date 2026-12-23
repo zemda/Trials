@@ -4,7 +4,6 @@ render_mode unshaded;
 #include "res://assets/shaders/stone/lamps.gdshaderinc"
 
 uniform vec3 cord : source_color = vec3(0.70, 0.67, 0.55);
-// how much of it can be made out in the dark
 uniform float there : hint_range(0.0, 1.0) = 0.2;
 
 varying vec2 at;

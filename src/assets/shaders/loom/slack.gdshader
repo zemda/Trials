@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// loose threads: x of the uv is how free a point is, y which thread
 
 uniform float reach = 1.1;
 uniform float pace = 1.9;

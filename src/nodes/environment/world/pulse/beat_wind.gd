@@ -1,8 +1,6 @@
 class_name BeatWind
 extends WindZone
-## blows for `on_time` after each beat of its heart
 
-## how much of it shows while it is calm, so the place is seen before it blows
 const HAIRS := 0.12
 
 var _age := INF

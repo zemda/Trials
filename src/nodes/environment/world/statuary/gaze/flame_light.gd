@@ -1,9 +1,7 @@
 class_name FlameLight
 extends Node
-## No stone comes into the light of a flame he has lit as long as he stands in it. It waits at the edge.
 
 const GROUP := &"flame_light"
-## px from a flag down to the floor it stands on, and how far off that floor is still in its light
 const POLE := 20.0
 const HEIGHT := 48.0
 
@@ -41,12 +39,10 @@ func _physics_process(_delta: float) -> void:
 			return
 
 
-## he stands in one, and that one falls on this floor
 func falls_on(floor_y: float) -> bool:
 	return absf(_at.y - floor_y) < HEIGHT
 
 
-## px it is to the edge on the side of x, less than 0 for who stands in it
 func to_edge(x: float) -> float:
 	return absf(x - _at.x) - reach
 

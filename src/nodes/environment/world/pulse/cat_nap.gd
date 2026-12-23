@@ -1,13 +1,11 @@
 class_name CatNap
 extends Sprite2D
-## asleep, until a heart of the level beats: then it lifts its head for a moment
 
 const BREATH := 1.1
 const NOTICES := 0.12
 const LOOKS := 1.3
 const AWAKE := 2
 const LONG_AGO := 9.0
-## the pull of tied_heart.gdshader
 const WAVE := 2600.0
 const DRAWN := 0.07
 

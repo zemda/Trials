@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/09_glass_roof.svg" id="09_glass_roof"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/09_glass_roof.png" id="09_glass_roof"]
 [ext_resource type="Shader" path="res://assets/shaders/second/quay/09_glass_bits.gdshader" id="09_glass_bits"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]

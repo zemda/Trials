@@ -1,7 +1,6 @@
 @abstract
 class_name StrikeLook
 extends Node2D
-## the picture of a lightning, the same strike always looks the same
 
 var _strike := -1
 

@@ -1,6 +1,5 @@
 @abstract class_name HaulLift
 extends Hauler
-## goes tight around whoever stands in it, takes him straight up and lets him go up there
 
 signal went_tight
 signal arrived
@@ -79,7 +78,6 @@ func _stands_in() -> bool:
 @abstract func _is_around_him() -> bool
 
 
-# a level that is left has taken the loop along already
 func _stop_winding() -> void:
 	if _winds.is_inside_tree():
 		_winds.turn(false)

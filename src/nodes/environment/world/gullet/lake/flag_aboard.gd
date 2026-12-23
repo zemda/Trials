@@ -1,6 +1,5 @@
 class_name FlagAboard
 extends Node
-## Child of a flag: it stands on the boat and goes wherever that goes.
 
 @export var deck: LakeFloat
 

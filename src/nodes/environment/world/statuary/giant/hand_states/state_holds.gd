@@ -1,7 +1,5 @@
 extends PalmState
-## somebody is on it, the fingers rise over him
 
-## this far shut it shuts all the way once he is off, so nobody hops back on for another ride
 const TOO_LATE := 0.15
 
 

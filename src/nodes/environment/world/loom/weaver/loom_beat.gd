@@ -1,9 +1,7 @@
 class_name LoomBeat
 extends PhaseBinding
-## The clock of a loom, in seconds. While its floor shifts the two halves of the warp change places with every clack, else both carry.
 
 signal clacked(count: int)
-## it will not run again
 signal fell_silent
 
 const BOTH := -1
@@ -22,7 +20,6 @@ const FLASH := preload("res://assets/sprites/loom/weaver/warp_flash.svg")
 var count := 0
 var runs := false
 var is_spent := false
-## the first half drops with this clack, 0 never
 var shifts_from := 0
 
 var _time := 0.0
@@ -68,7 +65,6 @@ func stop(for_good := false) -> void:
 		fell_silent.emit()
 
 
-## seconds until that clack
 func until(clack: int) -> float:
 	return (clack - count) * every - _time
 
@@ -77,7 +73,6 @@ func is_shifting() -> bool:
 	return runs and shifts_from > 0
 
 
-## x of the field next to that place which is floor from that clack on, until the next one
 func nearest_that_carries(clack: int, from: float, middle: float, within: float) -> float:
 	var half := clack % 2 if _shifts_on(clack) else shifts_from % 2
 	var best := INF

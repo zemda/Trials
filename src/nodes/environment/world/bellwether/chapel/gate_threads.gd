@@ -1,6 +1,5 @@
 class_name GateThreads
 extends Node2D
-## they blow out of the open gate, the longest one stays on his shoulder
 
 const POINTS := 14
 const SHOULDER := Vector2(-3.0, -4.0)

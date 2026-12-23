@@ -43,7 +43,6 @@ func leg_before_him(foot: HouseFoot, side: int) -> void:
 
 func paint_leg(canvas: CanvasItem, side: int) -> void:
 	var pose: HousePose = shown_pose()
-	# in another row it is painted with its house
 	if _captured and absf(pose.at.y - HouseRows.eye()) < WalkingHouse.HERE:
 		_painter.paint_leg(canvas, pose, _stands_in(canvas, pose), side)
 
@@ -52,7 +51,6 @@ func _paint(canvas: CanvasItem, pose: HousePose) -> void:
 	_painter.paint(canvas, pose, _stands_in(canvas, pose))
 
 
-# gives the middle of the picture
 func _stands_in(canvas: CanvasItem, pose: HousePose) -> Vector2:
 	var center := DepthPlane.view_center(get_viewport())
 	var size := HousePainter.size_at(pose.at.y)

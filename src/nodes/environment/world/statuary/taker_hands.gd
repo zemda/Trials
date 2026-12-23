@@ -1,20 +1,13 @@
 class_name TakerHands
 extends Node2D
-## both arms of a figure: near him and unseen for their time they close, whoever stands on its floor is dead
 
 const TILE := 16.0
-## rad each arm is off the other when it waits
 const OPEN := 0.6
-## px over its feet, on its knees and standing
 const KNEELING := Vector2(7.0, -25.0)
 const STANDING := Vector2(2.0, -40.0)
-## px over its feet, who stands between them stands on it
 const TOPS := Vector2(24.0, 56.0)
-## px over its feet that are its floor, a jump from there included
 const NEAR := Vector2(-16.0, 76.0)
-## s to open again after a clap
 const REOPEN := 0.5
-## s before they are shut in which he is gone behind them
 const GONE := 0.2
 
 ## px to his middle
@@ -56,7 +49,6 @@ func reset() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# a restart frees him while the level is still up
 	if not is_instance_valid(_player):
 		return
 	var body := _player.body_rect()
@@ -68,7 +60,6 @@ func _physics_process(delta: float) -> void:
 		_side = signf(off)
 	var over := at.y - body.end.y
 	var near := over > NEAR.x and over < NEAR.y
-	# come onto its floor he has the whole second, whatever it counted before
 	if near and not _near:
 		_held = minf(_held, 0.0)
 	_near = near

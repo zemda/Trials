@@ -1,15 +1,12 @@
 class_name WeaverLamps
 extends Node2D
-## One lantern on every ledge. The one burns that his next flight has to end at to tie her, or the ledge it can begin at.
 
 const TILE := 16.0
-## tiles he may stand from the lamp of his ledge
 const NEAR := Vector2(10.0, 1.5)
 
 @export var fight: WeaverFight
 
 var _lamps: Array[WeaverLamp] = []
-## the one of the ledge he stood on last
 var _his: WeaverLamp
 var _stage: WeaverStage
 var _flew := false
@@ -67,7 +64,6 @@ func _next_from(his: WeaverLamp) -> WeaverLamp:
 	return goal
 
 
-## the highest one on the other side that a flight from there ties her at
 func _across(from: WeaverLamp) -> WeaverLamp:
 	var goal: WeaverLamp = null
 	for lamp in _lamps:

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/day_beam.svg" id="beam"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.svg" id="halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/day_beam.png" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/oil_halo.png" id="halo"]
 
 [sub_resource type="CanvasItemMaterial" id="Add"]
 blend_mode = 1

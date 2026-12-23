@@ -1,9 +1,6 @@
 shader_type canvas_item;
-// a row of things on short chains, each swings for itself
 
-// px of one of them
 uniform float apart = 14.0;
-// px at its lower end
 uniform float swings = 1.2;
 
 varying vec2 at;

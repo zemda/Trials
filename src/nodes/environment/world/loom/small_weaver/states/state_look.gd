@@ -1,5 +1,4 @@
 extends FSMState
-## its hem is gone, it looks after him
 
 var weaver: TrimmingWeaver:
 	get:

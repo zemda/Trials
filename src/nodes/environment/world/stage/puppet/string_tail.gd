@@ -1,12 +1,9 @@
 class_name StringTail
 extends RefCounted
-## What hangs out of the lower fist, short and soft.
 
 const STICKS := 7
 const GRAVITY := Vector2(0.0, 700.0)
-## px a fist moves on it in a tick when the other one is the lower one from there on
 const CHANGES := 2.5
-## px/s it gets longer with, and gets when a hand lets go of it
 const RUNS := 260.0
 const FLICK := 34.0
 
@@ -32,7 +29,6 @@ func _init() -> void:
 	_were_before.resize(STICKS + 1)
 
 
-## tight from the fist to where it was tied
 func start(fist: Vector2, tied: Vector2) -> void:
 	_stick = maxf(fist.distance_to(tied) / STICKS, 0.1)
 	for i in STICKS + 1:
@@ -50,7 +46,6 @@ func step(fist: Vector2, length: float, delta: float) -> void:
 	_body.step(GRAVITY, delta)
 
 
-## the same curve from the other fist on
 func _run_through(fist: Vector2, delta: float) -> void:
 	for i in STICKS + 1:
 		_were[i] = _body.points[i]

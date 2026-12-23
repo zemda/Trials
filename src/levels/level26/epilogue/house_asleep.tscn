@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/house.svg" id="house"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/bag.svg" id="bag"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/rows_far.svg" id="rows_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/rows.svg" id="rows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/house.png" id="house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/bag.png" id="bag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/rows_far.png" id="rows_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/rows.png" id="rows"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/asleep/sweeper.tscn" id="sweeper"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
@@ -23,7 +23,7 @@ closed = true
 [node name="Tiers" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/depth/asleep/house.svg"
+still_drawing = "res://assets/sprites/depth/asleep/house.png"
 still_offset = Vector2(-393, -273)
 near_scale = 0.34
 far_scale = 0.336
@@ -55,7 +55,7 @@ centered = false
 [node name="Far" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/depth/asleep/rows_far.svg"
+still_drawing = "res://assets/sprites/depth/asleep/rows_far.png"
 still_offset = Vector2(-285, -84)
 near_scale = 0.6
 far_scale = 0.596
@@ -71,7 +71,7 @@ centered = false
 [node name="Near" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
 still = true
-still_drawing = "res://assets/sprites/depth/asleep/rows.svg"
+still_drawing = "res://assets/sprites/depth/asleep/rows.png"
 still_offset = Vector2(-219, -89)
 near_scale = 0.76
 far_scale = 0.756

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/deadly/wood_stem.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/boughs.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/boughs.png" id="2"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="9"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/deadly/drip.gd" id="8"]
 

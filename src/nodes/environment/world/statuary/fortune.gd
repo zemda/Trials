@@ -1,28 +1,18 @@
 class_name Fortune
 extends Gamble
-## blind, her palm on the paving: the lamp at one ear and then the other, and her hand tilts to that side
-## the lamp stands while she takes him up, only then her dice fall
 
-## s until she has him in her hand
 const TAKES := 0.45
-## how far her arm lifts him, and the fingers come over him, in radians
 const LIFTS := 0.07
 const CLOSES := 0.3
 const SHUT := 1.0
-## from where he is set down to the paving under him
 const FLOOR := Vector2(0.0, 8.0)
-## where she lets go, and how far the arm goes on
 const FORWARD := Vector2(2.45, 2.75)
 const BACK := Vector2(0.75, 1.25)
-## s per radian of the swing, and until the arm lies on the paving again
 const SWINGS := 0.17
 const SETTLES := 1.4
-## how far her hand tilts, in radians, and px from its middle to the side it stands on then
 const TILTS := 0.24
 const HALF := 27.0
-## it lies on its side long before her lamp burns alone
 const EAGER := 3.5
-## what is left of a change after a tick
 const LAGS := 0.7
 
 var _stood := Vector2.ZERO
@@ -53,7 +43,6 @@ func _point(lean: float) -> void:
 	_hold(_turn, lerpf(clampf(lean * EAGER, -1.0, 1.0), _tilt, LAGS))
 
 
-## her arm about the shoulder, the hand about the side it stands on, and the sleeve goes after the wrist
 func _hold(turn: float, tilt: float) -> void:
 	_turn = turn
 	_tilt = tilt
@@ -123,8 +112,6 @@ func _set_down(way: GambleWay) -> void:
 		_begin_again()
 
 
-## the flag where he lands is his again and those up to her have not seen him yet, else dying were the shorter way
-## whoever stood between them is back in his place
 func _begin_again() -> void:
 	var flags := get_tree().get_nodes_in_group(Checkpoint.GROUP)
 	var here: Checkpoint = null

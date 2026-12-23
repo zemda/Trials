@@ -1,6 +1,5 @@
 class_name MudOff
 extends CPUParticles2D
-## what has lain on a house pours off it when it gets up
 
 @export var house: WalkingHouse
 ## px of the eaves under the ridge

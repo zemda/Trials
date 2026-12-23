@@ -1,19 +1,14 @@
 class_name HandRide
 extends Node2D
-## The back of the hand while it lies there. Who leaps on it is lifted away with what it holds.
 
 signal caught
-## he is so high that the next place may begin
 signal arrived
 
 const TILE := 16.0
-## of the hand while he can get on it, and of its finger ends once they close round the edge of the ground
 const BEHIND_HIM := -1
 const OVER_THE_EDGE := 3
-## its tips from his soles, the thumb under him and a finger before him on each side
 const UNDER := Vector3(14.0, 8.0, 20.0)
 const BEFORE := Vector3(7.0, -14.0, 28.0)
-## px between two fingers
 const APART := 30.0
 
 @export var hand: BoneHand
@@ -121,7 +116,6 @@ func _catch() -> void:
 	caught.emit()
 
 
-## the thumb under his feet, the two fingers beside him before him, the others make a fist
 func _close_round(soles: Vector2) -> void:
 	var tips := BoneHand.FIST.duplicate()
 	var left := BoneHandFigure.INDEX + clampi(roundi((soles.x - BoneHandFigure.KNUCKLES[BoneHandFigure.INDEX].x) / APART - 0.5), 0, 2)

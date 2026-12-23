@@ -1,6 +1,5 @@
 class_name PieceSound
 extends ClockSound
-## the sound of the piece it hangs on, at that piece's own time: it begins `before` its end
 
 var _heard := 0
 

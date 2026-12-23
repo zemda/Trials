@@ -1,9 +1,6 @@
 extends Node2D
-## he comes into the act with the mast: it hits the deck beside him, and what flies up stops with him
 
-## px he may be away from it
 const NEAR := 240.0
-## seconds, when the dark opens and how long it flies before the law holds it
 const OPENS := 0.12
 const FLIES := 0.45
 

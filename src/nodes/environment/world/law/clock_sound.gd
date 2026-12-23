@@ -1,8 +1,6 @@
 class_name ClockSound
 extends AudioStreamPlayer2D
-## sounds only while the world's time runs, and its place in the stream is that time: it breaks off within the note, goes on from there, and has gone back when the world has
 
-## it is cut down in the tick time stops, and gone when the stop is longer than a blip
 const HUSH := 16.0
 
 ## seconds it has been going on when the level starts
@@ -10,7 +8,6 @@ const HUSH := 16.0
 ## off for what happens only once
 @export var loops := true
 
-## how loud it is while time runs, in dB
 var loudness: float:
 	set(value):
 		loudness = value

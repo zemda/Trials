@@ -1,23 +1,16 @@
 class_name WormBody
 extends Node2D
-## all of a worm behind its head in one mesh that never changes, worm_body.gdshader lays it along the line
 
 enum Piece { PLATE, SEGMENT, SHADE, THIGH, SHIN, TAIL, STUMP }
 
 const PLATE := 16.0
-## how many corners of a line the shader takes
+## as many corners of a line as the shader takes
 const CORNERS := 16
-## px round the line that he may fill
 const FILLS := 80.0
-## the head lies over the last plates (px)
 const NECK := 36.0
-## s until a bitten end has drawn itself together
 const CLOSES := 0.35
-## s after which a beat is out of him
 const PASSED := 4.0
-## nothing above moves, there he is stood on (px over the road)
 const FIRM := 40.0
-## px behind his end, from the first plate of the tail to the last
 const TAIL: PackedByteArray = [9, 22, 34, 45, 54]
 const WHIPS := 58
 const QUAD: PackedVector2Array = [Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0), Vector2(0.0, 1.0)]
@@ -89,7 +82,6 @@ func lay(line: WormLine, front: float, length: float) -> void:
 		_build()
 
 
-## once a tick. grown is how much of a head he has, is_cut that a ring took his tail
 func follow(front: float, length: float, grown: float, is_cut: bool, shake: Vector2) -> void:
 	_was = _front if _stepped_on >= 0 else front
 	_front = front
@@ -102,7 +94,6 @@ func follow(front: float, length: float, grown: float, is_cut: bool, shake: Vect
 	_look.set_shader_parameter(&"ends", Vector4(0.0, _closed, rest, 0.0) if is_cut else Vector4(1.0, 0.0, 0.0, ceilf(rest)))
 
 
-## what is drawn first lies behind
 func _build() -> void:
 	_points.clear()
 	_from.clear()

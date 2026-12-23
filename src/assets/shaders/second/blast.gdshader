@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// a ring of air round the middle of the rectangle, the rays behind its front point away from where it came from
 uniform float radius = 0.0;
 uniform float strength = 1.0;
 uniform vec4 crest : source_color = vec4(1.0, 1.0, 1.0, 1.0);

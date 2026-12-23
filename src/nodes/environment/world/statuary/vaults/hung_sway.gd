@@ -1,12 +1,9 @@
 class_name HungSway
 extends Node2D
-## A mask on its chain swings a little behind his back. He looks or his hook is in the ring, and it hangs still.
-## The rays of its light swing with its eyes, what it holds and the ring stay where they are.
 
 const ROUND := 2.6
 const CALM := 0.035
 const THROWN := 0.085
-## rad/s
 const GROWS := 0.05
 const STOPS := 0.9
 
@@ -20,7 +17,6 @@ var _hung: Array[Transform2D] = []
 @onready var _mask: Mask = get_parent()
 @onready var _chain: Sprite2D = _mask.get_node(^"Pin")
 @onready var _eyes: Node2D = _mask.get_node(^"Face/Eyes")
-# the replay writes down each turn of the face and the lids, so what is on them swings
 @onready var _parts: Array[Node2D] = [
 	_chain, _mask.get_node(^"Face/Bronze"), _mask.get_node(^"Ring/Art/Rail"),
 	_mask.get_node(^"Face/Eyes/Left"), _mask.get_node(^"Face/Eyes/Right"),
@@ -79,5 +75,4 @@ func _on_ring_left(area: Area2D) -> void:
 	if _hooked and area.is_in_group(GrappleAnchor.GROUP):
 		_hooked = false
 		_wide = THROWN
-		# away from whoever pulled at it
 		_phase = 0.0 if _gaze.eyes().x > global_position.x else PI

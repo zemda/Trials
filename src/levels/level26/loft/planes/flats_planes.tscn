@@ -4,18 +4,18 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
 [ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/well_c.svg" id="well_c"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gridiron.svg" id="gridiron"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gridiron_n.svg" id="gridiron_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/falls.svg" id="falls"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/falls_n.svg" id="falls_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/well_c.png" id="well_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gridiron.png" id="gridiron"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gridiron_n.png" id="gridiron_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/falls.png" id="falls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/falls_n.png" id="falls_n"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/rope.svg" id="rope"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/hoops.svg" id="hoops"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/tongue.svg" id="tongue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/hoops.png" id="hoops"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/tongue.png" id="tongue"]
 [ext_resource type="Script" path="res://levels/depth/life/flies/empty_hand.gd" id="empty_hand"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/glove.svg" id="glove"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines.svg" id="lines"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines_n.svg" id="lines_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/glove.png" id="glove"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines.png" id="lines"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines_n.png" id="lines_n"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
 
@@ -68,7 +68,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/flats_deep.svg"
+still_drawing = "res://assets/sprites/flies/still/flats_deep.png"
 still_offset = Vector2(-429, -441)
 near_scale = 0.05
 far_scale = 0.046
@@ -85,7 +85,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/flats_far.svg"
+still_drawing = "res://assets/sprites/flies/still/flats_far.png"
 still_offset = Vector2(-250, -1630)
 near_scale = 0.36
 far_scale = 0.356
@@ -185,7 +185,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/flats_hand.svg"
+still_drawing = "res://assets/sprites/flies/still/flats_hand.png"
 still_offset = Vector2(-115, -2202)
 near_scale = 0.5
 far_scale = 0.496

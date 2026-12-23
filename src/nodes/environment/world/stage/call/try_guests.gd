@@ -1,6 +1,5 @@
 class_name TryGuests
 extends Node2D
-## From every act that felled him one comes back, one after the other. They bow, and their lights go out in the same order.
 
 @export var every := 0.55
 @export var bows_for := 1.7

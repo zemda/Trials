@@ -1,13 +1,10 @@
 shader_type canvas_item;
 render_mode unshaded, blend_add;
 
-// Her look thrown back by his shield. It shoots along its line, stands there and frays out.
-
 uniform sampler2D marble : repeat_enable, filter_linear;
 uniform vec3 light : source_color = vec3(1.0, 0.70, 0.27);
 uniform vec3 core : source_color = vec3(1.0, 0.92, 0.74);
 
-// 1 it has just left the shield, 0 it is gone
 instance uniform float left = 0.0;
 
 varying vec2 world;

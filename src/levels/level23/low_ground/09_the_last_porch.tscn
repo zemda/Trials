@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="map"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sinking_land.gd" id="sinking"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_pier.svg" id="1_9_pier"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_pier_deck.svg" id="1_9_pier_deck"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_torn.svg" id="1_9_torn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_pier.png" id="1_9_pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_pier_deck.png" id="1_9_pier_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_torn.png" id="1_9_torn"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_9_torn_deck.svg" id="1_9_torn_deck"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
 

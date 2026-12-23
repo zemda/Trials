@@ -1,6 +1,5 @@
 class_name WeaverDoor
 extends Node2D
-## It stands open with light behind it, and falls shut before he is there.
 
 ## px its leaf is up while it stands open
 @export var opening := 52.0

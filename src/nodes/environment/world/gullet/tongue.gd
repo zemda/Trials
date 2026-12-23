@@ -1,6 +1,5 @@
 class_name Tongue
 extends Rope
-## once held it reels him up to its mouth, a beat of the heart stops it
 
 signal reeled
 signal bit
@@ -13,7 +12,6 @@ const TOOTH := Color(0.92, 0.92, 0.92)
 const GUM := Color(0.42, 0.42, 0.46)
 const SPIT := Vector2(0.0, 120.0)
 const SHIVER := 1.5
-## px/s it slides out again when let go
 const SLIDE_OUT := 420.0
 
 ## the throat above the mouth bites nobody, it only chews and spits him out

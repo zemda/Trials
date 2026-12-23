@@ -1,9 +1,7 @@
 shader_type canvas_item;
-// a group of black shapes, the farther from the wall the softer
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
 uniform float dark = 0.8;
-// px
 uniform float soft = 6.0;
 
 const int TAPS = 20;

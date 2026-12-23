@@ -1,8 +1,6 @@
 class_name Unwatched
 extends SeenStone
-## What hangs or was thrown goes on only behind his back, and stops as it is when he looks.
 
-## s until it moves as fast as it can
 const WAKE := 0.6
 
 ## swing round their pivot

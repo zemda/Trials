@@ -1,6 +1,5 @@
 class_name StageHeart
 extends Heartbeat
-## The beast starts at every knock of the stage.
 
 
 func _ready() -> void:

@@ -2,7 +2,6 @@ class_name BellVoice
 extends SoundCue
 
 const GROUP := &"bell_voices"
-# F sharp, C sharp, B: from one bell to the next it is a tune
 const TUNE: Array[float] = [1.0, 0.75, 4.0 / 3.0]
 const FAR := 1400.0
 

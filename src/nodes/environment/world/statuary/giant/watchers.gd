@@ -1,9 +1,7 @@
 class_name Watchers
 extends SeenStone
-## Statues that want to face him. They turn while they stand behind his back and are found turned.
 
 const VEIL := &"veil"
-## px he has to be past one before it follows him
 const PAST := 48.0
 
 ## the ones that turn, drawn as they look to the right

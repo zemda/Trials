@@ -1,8 +1,6 @@
 class_name FoldedSets
 extends Node2D
-## under each bill stands the set of its level
 
-## of one picture of fold_shape
 const SIZE := Vector2(80.0, 128.0)
 
 @export var bills: BillRow

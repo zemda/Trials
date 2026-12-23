@@ -1,6 +1,5 @@
 class_name HandWeed
 extends Sprite2D
-## hangs from the forearm and flies behind when the arm swings
 
 const FALLS := 900.0
 const AIR := 1.3

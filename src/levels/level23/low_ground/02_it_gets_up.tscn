@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_bddtl"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/toll.tscn" id="toll"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_2_dike_back.svg" id="1_2_dike_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_2_dike.svg" id="1_2_dike"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_2_dike.png" id="1_2_dike"]
 
 [node name="B02ItGetsUp" type="Node2D" unique_id=1849432367]
 

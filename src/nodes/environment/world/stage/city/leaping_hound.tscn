@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 [ext_resource type="Material" path="res://assets/shaders/stage/city_hound.tres" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/hound.svg" id="art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/hound.png" id="art"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/claws_on_teeth_1.ogg" id="claws"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]

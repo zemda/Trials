@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_33t1r"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_v6mnm"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_8_pier.svg" id="d1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_8_fallen.svg" id="d2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_8_pier.png" id="d1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_8_fallen.png" id="d2"]
 
 [node name="B08TheWoodEnds" type="Node2D" unique_id=1604721307]
 

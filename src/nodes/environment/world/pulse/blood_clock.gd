@@ -1,10 +1,7 @@
 class_name BloodClock
 extends FrontClock
-## the time of the blood: every beat of his brings it nearer, and it never falls far behind him
 
-## ticks it gains on each tick while it comes closer
 const RUSH := 2
-## tiles he may be in the air ahead of the ledge and still come down on it
 const HOP := 5.0
 
 ## tiles each beat of his brings it
@@ -18,7 +15,6 @@ const HOP := 5.0
 
 var _owed := 0
 var _held := 0
-## a throw or a jump does not drag it along
 var _stood := Vector2.ZERO
 var _began := Vector2.INF
 
@@ -30,7 +26,6 @@ func _ready() -> void:
 	(get_tree().get_first_node_in_group(Heartbeat.GROUP) as Heartbeat).answered.connect(_on_answered)
 
 
-## something is in its way for that many s
 func hold(seconds: float) -> void:
 	_held = roundi(seconds * Engine.physics_ticks_per_second)
 
@@ -43,7 +38,6 @@ func reset() -> void:
 	_began = Vector2.INF
 
 
-## a flag taken alive is a place to stand like the one he comes back to
 func keep() -> void:
 	_owed = 0
 	_held = 0

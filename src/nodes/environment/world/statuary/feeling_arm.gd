@@ -1,8 +1,6 @@
 class_name FeelingArm
 extends Node2D
-## one arm of stone that comes for him while he looks away, it only feels and never takes
 
-## s until it is there
 const COMES := 0.45
 
 ## where it waits, from where it feels
@@ -17,7 +15,6 @@ const COMES := 0.45
 @export var patience := 0.5
 @export var stones: Array[Sprite2D] = []
 
-## 0 away, 1 there
 var out := 0.0
 var wanted := false
 

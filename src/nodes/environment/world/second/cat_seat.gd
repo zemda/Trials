@@ -1,6 +1,5 @@
 class_name CatSeat
 extends Marker2D
-## a place where the cat of the ship sits down, one after the other as they stand in the scene. On a piece that flies it rides along
 
 const GROUP := &"cat_seats"
 
@@ -29,7 +28,6 @@ func is_open() -> bool:
 	return not_before == 0 or _clock.ticks >= not_before
 
 
-## where it is so many ticks of air from now
 func place(ahead: int) -> Vector2:
 	var spot := global_position - Vector2(0.0, height)
 	if _piece == null:

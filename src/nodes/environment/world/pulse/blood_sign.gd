@@ -1,6 +1,5 @@
 class_name BloodSign
 extends Sprite2D
-## red at the edge of the picture while the blood is out of it, the more the nearer
 
 ## tiles beyond the edge from where on it shows
 @export var reach := 24.0
@@ -25,7 +24,6 @@ func _process(_delta: float) -> void:
 	var screen := get_viewport_rect().size
 	var seen := get_viewport().get_canvas_transform().affine_inverse() * Rect2(Vector2.ZERO, screen)
 	var way := Vector2.from_angle(_blood.global_rotation)
-	# how far the picture is from its front, along its way
 	var half := (seen.size * 0.5).dot(way.abs())
 	var gap := (seen.get_center() - _blood.global_position).dot(way) - half
 	var near := 1.0 - gap / (reach * RoomClock.TILE)

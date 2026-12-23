@@ -1,6 +1,5 @@
 class_name OnHouse
 extends Node2D
-## tied to a house, its position is px from the middle of the ridge
 
 @export var house: WalkingHouse
 

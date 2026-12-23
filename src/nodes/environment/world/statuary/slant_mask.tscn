@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant.svg" id="slant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant.png" id="slant"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_eye_left.svg" id="slant_eye_left"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_eye_right.svg" id="slant_eye_right"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_lid_left.svg" id="slant_lid_left"]

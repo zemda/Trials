@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/25_bone_roof.svg" id="25_bone_roof"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/25_bone_floor.svg" id="25_bone_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/25_bone_roof.png" id="25_bone_roof"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/25_bone_floor.png" id="25_bone_floor"]
 
 [node name="Ribs" type="Node2D"]
 

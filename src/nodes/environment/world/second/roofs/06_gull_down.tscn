@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/plank.tscn" id="plank"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_gulls.svg" id="06_gulls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_gulls.png" id="06_gulls"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_pose"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/06_gulls.ogg" id="06_gulls_"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]

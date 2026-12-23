@@ -1,6 +1,5 @@
 class_name FallenWreck
 extends StaticBody2D
-## Hangs over a way until the bell rings, from then on it lies in the way for good.
 
 ## nothing is left to do for it behind the wreck
 @export var nerve: Nerve

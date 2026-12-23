@@ -1,9 +1,6 @@
 class_name Giant
 extends Node2D
-## A giant of stone kneels at the end of the street, his open palm is a piece of the floor.
-## It lifts whoever stands on it up to his face, but only as long as he does not look at the giant.
 
-## s until his stone has gone dark
 const FADE := 0.3
 const LOOK := &"look"
 const EYES := &"eyes"
@@ -52,7 +49,6 @@ func _process(_delta: float) -> void:
 		stone.set_instance_shader_parameter(EYES, _gaze.eyes())
 
 
-# from below his hand counts as well, whoever rides on it only has to look away from the rest
 func _sees_him() -> bool:
 	return _gaze.sees(heart.global_position) or (not palm.holds(_player) and _gaze.sees(palm.tail()))
 

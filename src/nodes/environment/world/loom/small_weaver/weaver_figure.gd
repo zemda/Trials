@@ -1,6 +1,5 @@
 class_name WeaverFigure
 extends Node2D
-## A round body on six legs that walk with the ground it covers and fold when it ducks.
 
 ## px of ground for one step
 @export var stride := 9.0
@@ -46,7 +45,6 @@ func face(way: float) -> void:
 		scale.x = signf(way)
 
 
-## upside down when it lies on its back
 func turn_over(on: bool) -> void:
 	scale.y = -1.0 if on else 1.0
 	position.y = -14.0 if on else 0.0

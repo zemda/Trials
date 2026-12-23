@@ -1,10 +1,7 @@
 class_name WindingWheels
 extends Node2D
-## Wheels on one belt. They wind the threads of the room, and they turn its house over.
 
-## times a belt goes past while the first wheel goes round once
 const BELTS_ROUND := 5.0
-## seconds without the turn that was to come
 const IN_VAIN := 1.0
 
 @export var wheels: Array[Node2D] = []
@@ -50,7 +47,7 @@ func _process(delta: float) -> void:
 	_starts += delta
 	_runs_out += delta
 	_winds = lerpf(_winds, _pull, 1.0 - exp(-14.0 * delta))
-	# mirrored it still goes round the way it did
+	# mirrored it must still turn the same way
 	var way := signf(global_transform.determinant())
 	_angle = fposmod(_angle + (_throw() + _winds) * way * delta, TAU)
 	for i in wheels.size():

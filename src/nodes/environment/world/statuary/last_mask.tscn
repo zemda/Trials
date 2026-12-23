@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_break.gd" id="mask_break"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_left.svg" id="last_left"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_right.svg" id="last_right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_left.png" id="last_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_right.png" id="last_right"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_eye_left.svg" id="last_eye_left"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_eye_right.svg" id="last_eye_right"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/last_lid_left.svg" id="last_lid_left"]

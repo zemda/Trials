@@ -5,12 +5,9 @@ render_mode skip_vertex_transform;
 #include "res://assets/shaders/herd/lake.gdshaderinc"
 
 uniform float water = 648.0;
-// px from the water up to where it ends, and how much of it there is at most
 uniform float high = 92.0;
 uniform float most = 0.42;
-// how much of a sunken sheet of fog lies before the play plane, low and high
 const vec2 BEFORE = vec2(0.6, 0.95);
-// around the waterline it hides where things end, so many px up and down
 const float ENDS = 20.0;
 
 void vertex() {

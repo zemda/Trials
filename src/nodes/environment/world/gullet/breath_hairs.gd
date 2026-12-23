@@ -1,6 +1,5 @@
 class_name BreathHairs
 extends Node2D
-## tufts on the walls of a breath, all of them lean the way the next one will go
 
 const LENGTH := 14.0
 const STRANDS := 5
@@ -38,7 +37,6 @@ func _bend(lean: float) -> void:
 func _draw() -> void:
 	var across := _zone.dir.orthogonal()
 	for root in _zone.hairs:
-		# out of whichever wall it stands on, towards the middle
 		var out := across * (-signf(root.dot(across)) if root.dot(across) != 0.0 else 1.0)
 		var tip := (out * cos(LEAN * _lean) + _zone.dir * sin(LEAN * _lean)) * LENGTH
 		for strand in STRANDS:

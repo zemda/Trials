@@ -1,6 +1,5 @@
 class_name NerveNet
 extends Node2D
-## walls white with nerves: a beat heard inside turns the hall over, the next turns it back
 
 signal heard(at: Vector2)
 signal struck
@@ -38,7 +37,6 @@ func _on_beat() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	# the threads light first, the hall goes over with the muscles
 	if _heart.age < Heartbeat.TENSE:
 		return
 	set_physics_process(false)

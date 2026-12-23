@@ -1,6 +1,5 @@
 class_name RoomPaint
 extends Node
-## gives the shader of its parent the time of the room it stands in as `clock`, in seconds
 
 const CLOCK := &"clock"
 

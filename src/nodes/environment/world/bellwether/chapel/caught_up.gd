@@ -21,7 +21,6 @@ func _ready() -> void:
 		hand.fell.connect(_on_hand_fell)
 
 
-# where he needs it it stands there already
 func reset() -> void:
 	_alone = 0.0
 	if chapel.count() == Chapel.FAR_PAIR:

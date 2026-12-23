@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/hung_cloth.gd" id="1_hung"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_pole.svg" id="2_pole"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_run.svg" id="3_run"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_row.svg" id="4_row"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_warp.svg" id="5_warp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_row.png" id="4_row"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_warp.png" id="5_warp"]
 
 [node name="HungCloth" type="Node2D"]
 script = ExtResource("1_hung")

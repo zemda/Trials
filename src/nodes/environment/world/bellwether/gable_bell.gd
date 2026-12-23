@@ -2,11 +2,10 @@ class_name GableBell
 extends Bell
 
 const LAYER := 16
-# s the hook is on its way, half of it, so what he aims at is what he hits
+# half the s the hook is on its way, so what he aims at is what he hits
 const TRAILS := 0.11
 const HOOK := 800.0
 const MOUTH := 22.0
-# s between two swings, speed, light on top, light lost in 1 s
 const COAXES := 1.1
 const NOD := 3.4
 const GLINT := 1.6
@@ -32,7 +31,7 @@ func _exit_tree() -> void:
 	RenderingServer.frame_pre_draw.disconnect(_show)
 
 
-# the hook has to meet it or miss it also while nobody looks
+# the hook has to meet or miss it also while nobody looks
 func _sleeps_unseen() -> bool:
 	return false
 
@@ -73,7 +72,6 @@ func _coax(delta: float) -> void:
 		_body.modulate = Color.WHITE * (1.0 + _glint)
 
 
-# from far off the house walks on while the hook flies, so its mouth goes from where he aimed to where it is
 func _reach_back() -> void:
 	var player := GameManager.get_player()
 	if player == null:

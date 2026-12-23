@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/shard.tscn" id="shard"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_trail_4x1.svg" id="12_trail_4x1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_ball_8x1.svg" id="12_ball_8x1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_trail_4x1.png" id="12_trail_4x1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_ball_8x1.png" id="12_ball_8x1"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/12_ball.ogg" id="12_ball"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

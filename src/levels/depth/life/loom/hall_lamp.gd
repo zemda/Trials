@@ -1,6 +1,5 @@
 class_name HallLamp
 extends Sprite2D
-## The light of one lamp in the hall. It ducks under every beat of the beam, and once it does not come back.
 
 @export var hours: HallHours
 ## picture and beat that put it out
@@ -42,7 +41,6 @@ func _on_struck() -> void:
 	_since = 0.0
 
 
-# he comes back to a cloth he left half done
 func _on_darkest() -> void:
 	if _after != goes_out and hours.is_past(until):
 		_burn(false)

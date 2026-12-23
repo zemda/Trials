@@ -1,6 +1,5 @@
 class_name StandMark
 extends ChalkMark
-## Wants him to stand there.
 
 ## seconds
 @export var stand := 0.3

@@ -1,6 +1,5 @@
 class_name Turner
 extends Node2D
-## Turns with the wind, a gust speeds it up.
 
 ## radians per second when the wind is calm
 @export var speed := 0.22

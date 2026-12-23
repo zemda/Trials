@@ -1,6 +1,5 @@
 extends FSMState
 
-## ticks it hangs on at the end, the hand is as late as it was with him
 const HANGS_ON := 20
 
 var _sample := 0

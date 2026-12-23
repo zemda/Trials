@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_window.svg" id="07_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/07_window.png" id="07_window"]
 
 [node name="Window" type="Node2D"]
 z_index = -3

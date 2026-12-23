@@ -1,5 +1,4 @@
 extends SoundLoop
-## as wide as the front it stands in
 
 @onready var _wave: Wave = get_parent()
 

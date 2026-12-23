@@ -6,9 +6,9 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_by_beat.gd" id="lit"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/beast_sheet.gdshader" id="skin"]
 [ext_resource type="Texture2D" path="res://levels/depth/vista/gullet/heat.tres" id="heat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/jaw/far.svg" id="jaw_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/jaw/far_thin.svg" id="jaw_far_thin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/jaw/near.svg" id="jaw_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/jaw/far.png" id="jaw_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/jaw/far_thin.png" id="jaw_far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/throat/jaw/near.png" id="jaw_near"]
 
 [sub_resource type="ShaderMaterial" id="FarSkin"]
 shader = ExtResource("skin")

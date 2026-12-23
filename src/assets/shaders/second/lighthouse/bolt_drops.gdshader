@@ -1,10 +1,7 @@
 shader_type canvas_item;
-// rain in the light of a lightning, brighter the nearer it falls
 
-// seconds of air
 uniform float clock = 0.0;
 uniform float trunk = 0.0;
-// px per second, the slope is only drawn
 uniform vec2 fall = vec2(82.0, 450.0);
 uniform float high = 560.0;
 uniform float wide = 110.0;

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/scrap.gd" id="scrap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_gun_rider.svg" id="13_gun_rider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_gun_rider.png" id="13_gun_rider"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/13_rider.ogg" id="13_rider"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

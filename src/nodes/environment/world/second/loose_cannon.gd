@@ -1,8 +1,6 @@
 class_name LooseCannon
 extends Gamble
-## a gun that has torn itself loose, mouth upwards
 
-## of the barrel's own art, from the pin it turns on
 const SEAT := Vector2(0.0, -26.0)
 
 ## it shuts the way ahead until he is shot through it, its size and where its middle is, in tiles
@@ -27,7 +25,6 @@ func _ready() -> void:
 	_time = AirTime.of(self)
 
 
-# until he is in, it sways with the air like all else here
 func _physics_process(delta: float) -> void:
 	if _show == null and _time != null:
 		_phase = WAITING_PACE * _time.now()
@@ -46,7 +43,6 @@ func _seat() -> Vector2:
 func _play() -> void:
 	_ask.collision_mask = _player.collision_mask
 	super()
-	# he sits in it, only his skull looks out
 	_barrel.z_index = 4
 
 
@@ -56,7 +52,6 @@ func _throw(way: GambleWay) -> void:
 	_blast.restart()
 
 
-# through the grating, and behind the planks where the ship is closed
 func _fly_to(to: Vector2) -> void:
 	super(to)
 	_ask.position = to

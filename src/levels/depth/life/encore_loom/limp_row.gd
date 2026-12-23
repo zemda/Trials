@@ -1,6 +1,5 @@
 class_name LimpRow
 extends Node2D
-## They hang from their strings and sway, all of them wider while a thread runs through the room.
 
 ## degrees
 @export var sway := 0.7

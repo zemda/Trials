@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_5a4fo"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_2xkmi"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/journey.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/journey.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.3_quay.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.4_ribs.png" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_herd.png" id="t3"]

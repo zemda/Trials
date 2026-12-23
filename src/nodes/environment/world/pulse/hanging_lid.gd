@@ -1,6 +1,5 @@
 class_name HangingLid
 extends Sprite2D
-## half of a road that falls open, its origin is the end it hangs from
 
 const DARK := Color(0.52, 0.36, 0.4)
 

@@ -1,5 +1,4 @@
 extends Node2D
-## the key that takes the last second back, lit while it would do something, only there for who has found it
 
 const DARK := 0.3
 

@@ -1,14 +1,10 @@
 class_name MoonNight
 extends Node2D
-# a clear night, the fog has sunk to a sheet over the water or is torn open. the fleets under a sheet leave their wakes in it
 
 const LAKE: Array[StringName] = [&"lake", &"lake_thick", &"moon_at", &"moonlight", &"moon_face", &"moon_size", &"stars", &"starlight", &"billows", &"bows", &"opened"]
 const BILLOWS := preload("res://levels/depth/life/herd/fog_noise.tres")
-# the eye stays over it by so many px
 const OVER := 60.0
-# only roofs leave a wake, legs do not
 const ROOFS := Vector2(110.0, 170.0)
-# and from further away nobody sees it
 const FAR := 1000.0
 
 ## px from the water to the top of the fog, over the x of the view, none without one

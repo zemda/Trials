@@ -1,26 +1,18 @@
 class_name TakePuppet
 extends AnimatableBody2D
-## Plays a take: let down on its strings it does what he did, then it is pulled up. The cast says when.
 
-## the strings take his weight
 signal was_caught
-## where he stood there is nothing now, it hangs limp and the house laughs
 signal lost_floor
 signal jumped
 signal landed
 
-## he can stand on its head, this high over its place
 const TOP := -33.0
 const FEET := 3.0
-## px beside its middle he still stands on it
 const HALF_HEAD := 18.0
-## seconds it hangs over its place before it begins
 const SETTLES := 0.12
 const UP := Vector2(0.0, -330.0)
-## his feet, and how many ticks they may find nothing
 const SOLES := Vector2(14.0, 16.0)
 const FORGIVES := 6
-## share of its part after which the stage has turned
 const ROUND_BY := 0.65
 
 ## what it is cut from, one for each on a stage
@@ -48,23 +40,16 @@ const ROUND_BY := 0.65
 @onready var _fsm: FSM = $FSM
 
 var part: RecordingPart
-## of the round
 var tick := 0
-## another one stands on it, so it stays
 var is_stood_on := false
-## he stands on it or is in a jump from there over it
 var has_him := false
-## x the stage turns about
 var middle := 0.0
-## px behind the play plane
 var behind := 0.0
-## held by the hand alone
 var is_held := true
 
 var _was_caught := false
 var _floorless := 0
 var _soles := PhysicsShapeQueryParameters2D.new()
-## the costumes of its part, as its tracks go
 var _worn: Array[Costume] = []
 var _held := 0.0
 var _was_in_air := false
@@ -81,7 +66,6 @@ func _ready() -> void:
 	_fsm.set_host(self)
 
 
-## the spot it stands on
 func soles() -> Vector2:
 	return global_position + Vector2(0.0, FEET)
 
@@ -104,7 +88,6 @@ func wears(costume: Costume) -> bool:
 	return costume in _worn
 
 
-## what it has on now, null when nothing
 func costume() -> Costume:
 	for i in _worn.size():
 		var since := sample() - part.tracks[i].first
@@ -132,7 +115,6 @@ func sample() -> int:
 	return clampi(tick - begins(), 0, part.samples - 1)
 
 
-## the tick it is let down in
 func comes_at() -> int:
 	return begins() - roundi((comes_in + SETTLES) / part.interval)
 
@@ -149,7 +131,6 @@ func is_on_its_feet() -> bool:
 	return part != null and not is_held and not is_in_air(sample())
 
 
-## which way it looks, -1 or 1
 func looks() -> int:
 	return -1 if part.player.is_flipped_at(sample()) else 1
 
@@ -158,7 +139,6 @@ func begins_at() -> Vector2:
 	return _on_the_stage(0)
 
 
-## where to look for it, its first place while it is away
 func shown_at() -> Vector2:
 	return global_position if figure.visible else begins_at()
 
@@ -179,7 +159,6 @@ func hang(high: Vector2) -> void:
 	figure.hang(begins_at() + high)
 
 
-## before it plays
 func let_down(high: Vector2) -> void:
 	is_held = true
 	global_position = begins_at()
@@ -187,7 +166,6 @@ func let_down(high: Vector2) -> void:
 	figure.pull(begins_at() + figure.hangs_from + high)
 
 
-## way goes from 0 to 1
 func leave(from: Vector2, way: float) -> void:
 	is_held = true
 	if carried_over == 0.0:
@@ -239,7 +217,6 @@ func has_lost_floor() -> bool:
 	return _floorless > FORGIVES
 
 
-## what it plays in may kill at a touch
 func strikes(player: Player) -> bool:
 	var worn := costume() if part != null and not is_held else null
 	if worn == null or not worn.strikes.has_area():
@@ -250,7 +227,6 @@ func strikes(player: Player) -> bool:
 	return Rect2(global_position + blow.position, blow.size).intersects(player.body_rect())
 
 
-## true while the strings hold it because he came down on it in the air
 func catches(player: Player, delta: float) -> bool:
 	if part == null or is_held or not carries(player):
 		_held = 0.0

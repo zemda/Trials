@@ -148,7 +148,7 @@ func _on_beat() -> void:
 	_redraw()
 
 
-# the occupied rows are the same, so the origin moves to their other side
+# the occupied rows stay, so the origin moves to their other side
 func _on_crossed(_map: Transform2D) -> void:
 	var extent := size.y * TILE
 	position.y += extent

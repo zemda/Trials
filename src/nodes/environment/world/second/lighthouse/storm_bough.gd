@@ -1,6 +1,5 @@
 class_name StormBough
 extends StrikeLook
-## a bough grows out of its trunk on whichever side it has struck
 
 ## px from its middle to the trunk
 @export var reach := 64.0

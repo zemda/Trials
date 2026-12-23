@@ -1,5 +1,4 @@
 extends AudioStreamPlayer2D
-## a chord each time he comes down on the piece it hangs on, deeper the further that has fallen
 
 @export var deepest := 0.56
 

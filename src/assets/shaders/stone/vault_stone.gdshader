@@ -1,26 +1,20 @@
 shader_type canvas_item;
 
-// Stone on a sheet of a vista. Its picture is no colour: red and green are the way a pixel faces, blue is how open it lies,
-// 128 more in still water, and alpha above one half is the moonlight that falls on it.
+// red and green face, blue is how open, plus 128 in still water, alpha over half is moonlight
 
 #include "res://assets/shaders/stone/gaze_on_sheet.gdshaderinc"
 
-// dents, cracks and strokes of the chisel: red and green are the way down, blue is the height
 uniform sampler2D relief : repeat_enable, filter_nearest;
 uniform float carved = 1.2;
-// how much of his own light comes this far
 uniform float most : hint_range(0.0, 1.0) = 0.0;
-// how much air is in front of it
 uniform float air : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 haze : source_color = vec3(0.05, 0.076, 0.108);
 
 const vec3 NIGHT = vec3(0.016, 0.022, 0.034);
 const vec3 STAR = vec3(0.40, 0.52, 0.74);
 const vec3 MARBLE = vec3(0.70, 0.65, 0.55);
-// what still water leaves of the picture in it, and what it has of its own
 const vec3 MIRROR = vec3(0.46, 0.54, 0.62);
 const vec3 WATER = vec3(0.016, 0.026, 0.038);
-// px his eyes are in front of the stone, and px after which half of his light is left
 const float FRONT = 120.0;
 const float REACH = 150.0;
 const float GAIN = 1.7;

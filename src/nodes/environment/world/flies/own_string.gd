@@ -1,17 +1,13 @@
 class_name OwnString
 extends Climbable
-## The string in his own back. It hangs straight over him wherever he is, and the hook key pulls him up on it.
 
-## he has taken hold of it, there
 signal pulled(at: Vector2)
 signal let_loose
-## something is over him, it is of no use
 signal twanged
 
 const OWN := &"own_strings"
 const LINK := 6.0
 const LENGTH := 4200.0
-## px an edge has to be over his hands for them to follow the string to it
 const NEAR := 4.0
 
 @export var line: BackString
@@ -56,7 +52,6 @@ func reset() -> void:
 	let_go()
 
 
-## off where he is out of its place, another one may have him then
 func give(has: bool) -> void:
 	if not has:
 		let_go()
@@ -126,7 +121,6 @@ func grab(player: Player) -> void:
 
 
 func swing(_input_axis: float, _climb_axis: float, delta: float) -> Vector2:
-	# until here he had the speed from before
 	if _time == 0.0:
 		_hold.y = hands_of(_player).y
 	_speed = climb_speed * smoothstep(0.0, takes_hold, _time)
@@ -136,7 +130,6 @@ func swing(_input_axis: float, _climb_axis: float, delta: float) -> Vector2:
 	return Vector2((_hold.x - _player.global_position.x) * 0.3 / delta, -_speed)
 
 
-## a leap like from the ground
 func jump_impulse(swing_velocity: Vector2) -> Vector2:
 	var data := _player.movement_data
 	return Vector2(Input.get_axis(&"move_left", &"move_right") * data.speed - swing_velocity.x, data.jump_velocity - swing_velocity.y)
@@ -158,7 +151,6 @@ func held_link() -> int:
 	return floori(held_length() / LINK)
 
 
-## it ends at the edge it lies on, no hand gets past that
 func point_at(link: int) -> Vector2:
 	var corner := corner_above()
 	if corner == Vector2.INF:

@@ -1,6 +1,5 @@
 class_name FirstBite
 extends Node2D
-## The mouth he fell into stands open until he takes a step, then it shuts on the daylight for good.
 
 signal shuts
 signal shut

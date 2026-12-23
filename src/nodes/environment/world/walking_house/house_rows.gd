@@ -5,7 +5,6 @@ const BEHIND := 211.0
 const HALF := BEHIND * 0.5
 const SETTLES := 5.0
 const HIM := &"him"
-# they open around him while they stand between him and the eye
 const FRONTS: Array[ShaderMaterial] = [preload("res://levels/depth/life/herd/house_material.tres"), preload("res://levels/depth/life/herd/wall_in_front.tres")]
 
 static var row := 0.0
@@ -14,7 +13,6 @@ static var _last_eye := 0.0
 static var _him := Vector2.ZERO
 static var _him_before := Vector2.ZERO
 
-# between the picture and the row, when he left a house on its way over
 var _off := 0.0
 var _goes_to := 0.0
 var _fresh := true
@@ -25,7 +23,6 @@ static func eye() -> float:
 	return lerpf(_last_eye, _eye, Engine.get_physics_interpolation_fraction())
 
 
-# where he is seen
 static func him() -> Vector2:
 	return _him_before.lerp(_him, Engine.get_physics_interpolation_fraction())
 
@@ -51,7 +48,6 @@ func _exit_tree() -> void:
 
 func reset() -> void:
 	row = 0.0
-	# the last picture stays until he is back
 	_fresh = true
 
 
@@ -74,7 +70,6 @@ func _physics_process(delta: float) -> void:
 	var to := row if house == null else house.at.y
 	if house != null:
 		row = BEHIND if to > HALF else 0.0
-	# a house on its way takes the picture along, a change of house does not cut it
 	if absf(to - _goes_to) > HouseRows.BEHIND * 0.1:
 		_off = _eye - to
 	_goes_to = to

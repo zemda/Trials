@@ -1,6 +1,5 @@
 class_name TurnsWithSet
 extends Node2D
-## What hangs in it turns over with the room its vista stands behind, about the line one sees the room turn about.
 
 ## y the view rests on there
 @export var eye_level := -80.0

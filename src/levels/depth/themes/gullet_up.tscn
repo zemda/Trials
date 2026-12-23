@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" path="res://levels/depth/themes/gullet_up_light.tres" id="gullet_up_light"]
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/beyond.svg" id="beyond"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/beyond.png" id="beyond"]
 [ext_resource type="Script" path="res://levels/depth/skin/endless_rock.gd" id="endless_rock"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/well.tscn" id="well"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_up/ribs.tscn" id="ribs"]

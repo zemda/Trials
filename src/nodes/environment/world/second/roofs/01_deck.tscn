@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_deck.svg" id="01_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_deck.png" id="01_deck"]
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_side.svg" id="01_side"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_helmsman.svg" id="01_helmsman"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_side.png" id="01_side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/01_helmsman.png" id="01_helmsman"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/01_wheel.ogg" id="01_wheel"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

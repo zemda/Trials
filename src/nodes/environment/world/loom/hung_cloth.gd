@@ -1,7 +1,6 @@
 @tool
 class_name HungCloth
 extends Node2D
-## A cloth he has woven earlier, hung up small: its holes are his, he is in it in white, one he has skipped is black. Its place is the middle of its rod.
 
 ## which picture of the loom, the first is 0
 @export var index := 1
@@ -30,18 +29,14 @@ extends Node2D
 ## what stays under the cloth when the row is out
 @export var warp: Texture2D
 
-## share of the added row that is pulled out again, from the right
 var undone := 0.0
-## where the thread is held that comes out of it, INF is nowhere
 var _hand := Vector2.INF
-## he who lies in the added row
 var _lain: WovenFigure
 
 const HEM := 32.0
 const STRIP := 112.0
 const BLACK := Color(0.1, 0.1, 0.1)
 const LAIN := 1.4
-## of the added row, what he lies on
 const BIER := 112.0
 
 

@@ -1,11 +1,9 @@
 shader_type canvas_item;
 
-// the front is at the right end of the rectangle, whichever way that is turned
 uniform vec4 deep : source_color = vec4(0.01, 0.05, 0.04, 0.97);
 uniform vec4 glass : source_color = vec4(0.06, 0.3, 0.22, 0.9);
 uniform vec4 crest : source_color = vec4(0.88, 1.0, 0.95, 1.0);
 uniform float thickness = 150.0;
-// px in which the side at the bottom of the rectangle swells and drips
 instance uniform float surface = 0.0;
 
 varying vec2 along;
@@ -27,7 +25,6 @@ float swell(float x) {
 	return (sin(x * 0.085 + TIME * 2.6) + sin(x * 0.031 - TIME * 1.5)) * 0.25 + 0.5;
 }
 
-// each grows out of its own spot, falls and starts anew
 float drop(vec2 at) {
 	float cell = floor(at.x / 26.0);
 	float age = fract(TIME * mix(0.25, 0.5, hash(cell)) + hash(cell + 40.0));

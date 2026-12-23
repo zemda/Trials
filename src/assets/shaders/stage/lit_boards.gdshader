@@ -1,11 +1,9 @@
 shader_type canvas_item;
 render_mode blend_add;
-// the light that lies on the boards, seen as the thickness of the blocks
 #include "res://assets/shaders/stage/boards.gdshaderinc"
 
 uniform sampler2D grain : filter_nearest, repeat_enable;
 uniform float back_scale = 0.88;
-// px from the front edge to the wall
 uniform float depth = 46.0;
 
 void vertex() {

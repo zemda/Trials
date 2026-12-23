@@ -1,14 +1,11 @@
 class_name WalkingChurch
 extends Node2D
-## A bell chapel to be worn. Its own legs carry whoever stands in it, it tolls as it goes and its strings end in a hand.
 
 signal tolled
-## it has come down on him
 signal put_on
 
 const BED := HousePainter.BED
 const HERE := 12.0
-# the body and the front, on the play plane and behind it
 const HERE_Z := Vector2i(-1, 2)
 const BEHIND_Z := Vector2i(-4, -3)
 const FOLLOWS := 16.0
@@ -17,19 +14,14 @@ const STAMP := Vector2(26.0, 48.0)
 const THUD := 190.0
 const CALM := 2.4
 const PUSH := 3.4
-## steps of its four feet from one toll to the next
 const STEPS := 4
 const TOLLS_AFTER := 0.8
 const STANDS := 20.0
 const SWAY := Vector2(3.0, 1.3)
-# dB for each px behind the play plane
 const QUIETER := 0.03
-# px, they trot after it before it is over them
 const AHEAD := 420.0
-# px/s2 and s the hand goes up with when it has lost the church
 const PULLS := 6000.0
 const GONE_AFTER := 0.4
-# share of a leg that hangs down
 const DANGLES := 0.45
 
 ## dB of the toll before the distance takes from it
@@ -52,15 +44,12 @@ const DANGLES := 0.45
 @export var stamp_in_water: AudioStream
 @export var stamp_on_wood: AudioStream
 
-# x along the way, y behind the play plane
 var at := Vector2.ZERO
 var velocity := Vector2.ZERO
 var gait: HouseGait
 var is_worn := false
-## neither away nor boards
 var is_here := true
 
-# x of the houses before the stage has turned
 var _homes: Dictionary[WalkingHouse, float] = {}
 
 var _cross := Vector2.ZERO
@@ -112,7 +101,6 @@ func reset() -> void:
 	_appear(Vector2(global_position.x, 0.0), global_position + puppet.figure.hangs_from + Vector2.UP * waits_over)
 
 
-# wherever it hung or stood before is forgotten
 func _appear(to: Vector2, cross: Vector2) -> void:
 	at = to
 	_cross = cross
@@ -125,7 +113,6 @@ func _appear(to: Vector2, cross: Vector2) -> void:
 		view.restart()
 
 
-## how much light comes out of its door
 func brightness() -> float:
 	return 0.6 + 0.7 * _flare if is_here else 0.0
 
@@ -134,14 +121,12 @@ func is_standing() -> bool:
 	return velocity.length() < STANDS
 
 
-## nothing is left of it until his old self comes again
 func burst() -> void:
 	_is_boards = is_worn
 	_take_off()
 	is_here = false
 
 
-# nobody sees it, the light is out
 func _put_back() -> void:
 	reset()
 	for house in houses:
@@ -174,7 +159,6 @@ func _physics_process(delta: float) -> void:
 	_show()
 
 
-# nothing hangs from the hand any more
 func _pull_up(delta: float) -> void:
 	_let_go += delta
 	_hand.visible = _let_go < GONE_AFTER
@@ -214,7 +198,6 @@ func _hold_him(on: bool) -> void:
 		shape.set_deferred(&"disabled", not on)
 
 
-## on its own feet
 func _go(to: Vector2, cross: Vector2, delta: float) -> void:
 	velocity = (to - at) / delta if _was_standing else Vector2.ZERO
 	at = to
@@ -231,7 +214,6 @@ func _go(to: Vector2, cross: Vector2, delta: float) -> void:
 		_toll()
 
 
-## in the hand, its feet have nothing to stand on
 func _hang(to: Vector2, cross: Vector2, delta: float) -> void:
 	var moved := to - at
 	velocity = moved / delta

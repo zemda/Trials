@@ -1,6 +1,5 @@
 class_name Eye
 extends Node2D
-## An iron ring with a lamp. A switch, on while a tied thread runs through it.
 
 signal changed(on: bool)
 

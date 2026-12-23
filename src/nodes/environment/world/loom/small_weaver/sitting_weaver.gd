@@ -1,6 +1,5 @@
 class_name SittingWeaver
 extends SmallWeaver
-## Sits where the shuttle runs and ducks before it comes, to be seen with the sound off.
 
 @export var shuttle: Shuttle
 

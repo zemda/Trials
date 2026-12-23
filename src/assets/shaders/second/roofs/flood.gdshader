@@ -1,10 +1,8 @@
 shader_type canvas_item;
-// the flood between the houses, in section. It lies `depth` px below the upper edge of its rectangle and runs the way the wave drives it
 
 #include "res://assets/shaders/second/roofs/flood_surface.gdshaderinc"
 
 uniform float clock = 0.0;
-// from the depth to the foam
 uniform vec4 tones[8] : source_color;
 uniform vec4 crest : source_color = vec4(0.62, 0.78, 0.7, 1.0);
 uniform float depth = 14.0;

@@ -1,6 +1,5 @@
 class_name HeldCue
 extends SoundCue
-## what the hook point over it says when he hangs himself on it
 
 @export var key: StringName
 

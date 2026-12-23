@@ -1,9 +1,7 @@
 extends TrapState
 
-## where its middle is while it shows itself, only the nose is out of the box
 const PEEK := 0.2
 const PEEKS := 2
-## px a second its nose comes out once the box is lit
 const SLIPS := 220.0
 const SHIVER := Vector2(0.7, 95.0)
 
@@ -39,7 +37,6 @@ func _peek() -> void:
 	var left := _ticks_until_lit()
 	var share := 1.0 - left / float(_shows)
 	shuttle.peek = lerpf(Shuttle.RESTS, PEEK, absf(sin(PI * PEEKS * share))) * Shuttle.TILE
-	# one knock as each peek begins
 	if left > 0 and (_shows - 1 - left) % ceili(_shows / float(PEEKS)) == 0:
 		shuttle.cue.say(&"home", 0.7)
 

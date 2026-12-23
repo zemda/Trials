@@ -1,14 +1,10 @@
 class_name JumpingBoards
 extends Node2D
-## The boards of the deck jump where the hand strikes, those in the middle highest, and fall back into their places.
 
-## px
 const BOARD := Vector2(8.0, 6.0)
-## the hole one leaves
 const HOLE := Color("#0b0c0c")
 const PULL := 1100.0
 const KICK := 210.0
-## degrees one turns at most
 const TURNS := 14.0
 const LASTS := 0.6
 
@@ -36,7 +32,6 @@ func _on_struck(at: Vector2) -> void:
 	set_physics_process(true)
 
 
-# there are none beside the end of the deck
 func _find_boards() -> void:
 	_boards.clear()
 	var space := get_world_2d().direct_space_state

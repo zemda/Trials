@@ -1,12 +1,8 @@
 class_name TakerMoon
 extends Node
-## A taker he does not look at: the nearer it is, the brighter the moon lies on its edges and the quicker his heart goes.
 
-## of his heart while a flame keeps it away
 const CALM := 0.25
-## how bright one is that runs, however far off
 const RUNS := 0.5
-## per s its edges light up or go out
 const FADES := 4.0
 
 ## px to him where it begins and where it is at its most
@@ -27,7 +23,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# a restart frees him while the level is still up
 	if not is_instance_valid(_player):
 		return
 	var body := _player.body_rect()
@@ -38,7 +33,6 @@ func _physics_process(delta: float) -> void:
 		return
 	var bright := maxf(sqrt(near), RUNS if _figure.pace > 0.0 else _figure.moonlit * _figure.risen)
 	_figure.moon = move_toward(_figure.moon, bright, FADES * delta)
-	# in the air he still is where he jumped off
 	if _player.is_on_floor():
 		var over := _figure.global_position.y - body.end.y
 		_on_its_floor = over > TakerHands.NEAR.x and over < TakerHands.NEAR.y

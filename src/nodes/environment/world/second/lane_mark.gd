@@ -1,6 +1,5 @@
 class_name LaneMark
 extends LandingMark
-## the lane between the two ends of a falling window, and the outline on the ground if it will lie there
 
 ## how much narrower than the window the outline is, in px on either side, so whoever stands in it is safe
 @export var inset := 20.0

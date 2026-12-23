@@ -1,5 +1,4 @@
 extends PalmState
-## empty and open it comes for him where he stands on something else, and shuts as soon as it is there
 
 
 func _enter() -> void:

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_home_a.svg" id="09_home_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_bather.svg" id="09_bather"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_home_a.png" id="09_home_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_bather.png" id="09_bather"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/09_bath.ogg" id="09_bath"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

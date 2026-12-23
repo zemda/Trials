@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// a chain as long as you like, it ends at the wheel it runs over
 
 uniform float wheel_at = -100000.0;
 

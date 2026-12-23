@@ -1,6 +1,5 @@
 class_name BeatNerve
 extends NerveVein
-## lights up with every beat of the heart it hears
 
 const EVENED := 3
 

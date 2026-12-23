@@ -1,6 +1,5 @@
 class_name BellyLight
 extends ColorRect
-## The one light of the beast. In the take it wanders over the ceiling he will walk on, then it is dark but for a shaft round his old self.
 
 @export var house: TurnedSet
 ## px from the middle of the light to where it ends, and how soft
@@ -17,7 +16,6 @@ extends ColorRect
 @export var shows := 0.0
 
 const FOLLOWS := 9.0
-## px of light he has of his own
 const OWN := 26.0
 const CHEST := Vector2(0.0, -13.0)
 
@@ -36,12 +34,10 @@ func _ready() -> void:
 	_set_back()
 
 
-## as it is drawn now
 func shines_at() -> Vector2:
 	return _before.lerp(_at, Engine.get_physics_interpolation_fraction())
 
 
-## x from where to where it is bright
 func bright() -> Vector2:
 	var half := reach - soft / 2.0 if house.is_turned else spot
 	return Vector2(_at.x - half, _at.x + half)

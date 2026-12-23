@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/lightning.gd" id="lightning"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/08_trunk.svg" id="08_trunk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/08_trunk.png" id="08_trunk"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/storm_bolt.gd" id="storm_bolt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/08_light.svg" id="08_light"]
 [ext_resource type="Shader" path="res://assets/shaders/second/lighthouse/bolt_drops.gdshader" id="bolt_drops"]

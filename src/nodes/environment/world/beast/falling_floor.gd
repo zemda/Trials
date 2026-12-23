@@ -1,6 +1,5 @@
 class_name FallingFloor
 extends Node2D
-## Pieces side by side, from the left end of what he walks on. One breaks off a moment after a step on it. Once the set is turned they fall down to him and float for a moment.
 
 @export var house: TurnedSet
 @export var piece_scene: PackedScene

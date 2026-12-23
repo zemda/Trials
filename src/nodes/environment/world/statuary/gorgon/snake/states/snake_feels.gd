@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## its head hangs over him and swings
 
 
 func _enter() -> void:

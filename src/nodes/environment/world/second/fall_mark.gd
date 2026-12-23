@@ -1,9 +1,7 @@
 class_name FallMark
 extends Node2D
-## a dashed man on the wall that will be the floor, there the player stands when the house has tipped
 
 const DASH := 3.0
-## how far out of the house he is shown, in px
 const OUTSIDE := 48.0
 
 ## when it tips back instead
@@ -17,7 +15,6 @@ var _clock: JumpClock
 var _rise := 0.0
 var _query := PhysicsShapeQueryParameters2D.new()
 var _seen := Vector2.INF
-## where the turn takes him
 var _from := Vector2.ZERO
 
 @onready var _house := owner as ThrownHouse
@@ -35,17 +32,14 @@ func _ready() -> void:
 	watch(false)
 
 
-## only while somebody is near
 func watch(on: bool) -> void:
 	hide()
 	set_physics_process(on)
 
 
-## the house has come to rest
 func settle() -> void:
 	_seen = Vector2.INF
 	var through: Array[RID] = [_player.get_rid()]
-	# doors that stand now lie in the floor then
 	for door: Flap in get_parent().find_children("*", "Flap", false):
 		if not door.lies():
 			through.append(door.get_rid())

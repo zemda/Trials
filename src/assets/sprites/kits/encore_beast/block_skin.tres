@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="TileSkin" format=3]
 
 [ext_resource type="Script" path="res://levels/depth/skin/tile_skin.gd" id="1_skin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kits/encore_beast/skin/block.svg" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/encore_beast/skin/block.png" id="2_fill"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/encore_beast/skin/block_lip.svg" id="3_lip"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/encore_beast/skin/block_under.svg" id="4_under"]
 

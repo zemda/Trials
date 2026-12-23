@@ -32,10 +32,8 @@ const BESIDE := 90.0
 var houses: Array[HerdHouse] = []
 
 var _land: SlidingLand
-# px it has run on it
 var _ran := 0.0
 var _pace := 0.0
-# the ring goes on out there when nobody sees it any more
 var _ring := INF
 var _bell := Vector2.ZERO
 var _reach := 0.0
@@ -82,7 +80,6 @@ func reset() -> void:
 		house.reset(asleep)
 
 
-# many houses, so it goes on listening
 func ring_passes(from: Vector2, was: float, now: float, what: BellWave.Call) -> bool:
 	_bell = from
 	_reach = what.reach

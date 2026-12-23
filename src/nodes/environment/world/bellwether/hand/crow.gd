@@ -1,6 +1,5 @@
 class_name HandCrow
 extends Node2D
-## sits on the elbow. It hears the hand before he sees it
 
 enum { SITS, STARTS, FLIES, GONE, COMES }
 
@@ -11,7 +10,6 @@ const BEATS := 5.2
 const FADES := Vector2(1.5, 2.2)
 const COMES_FROM := Vector2(-120.0, -150.0)
 const COMES_IN := 1.3
-# of the near wing folded on its back and open, shoulder on the body
 const SHOULDER := Vector2(5.0, -15.0)
 const ARM := 15.0
 const REST := Vector2(0.7, 4.2)
@@ -44,7 +42,6 @@ func _ready() -> void:
 	_show()
 
 
-## which way the hand will fall, it leaves the other way
 func startle(side: float) -> void:
 	if _does == STARTS or _does == FLIES:
 		return
@@ -55,7 +52,6 @@ func startle(side: float) -> void:
 	set_process(true)
 
 
-## a bell far off
 func flinch() -> void:
 	if _does == SITS:
 		_duck.velocity += 9.0
@@ -63,7 +59,6 @@ func flinch() -> void:
 		_looks = -_looks if _looks != 0.0 else 1.0
 
 
-## looks up at him and calls
 func call_out() -> void:
 	if _does == SITS:
 		_clock = 0.0
@@ -81,7 +76,6 @@ func come_back() -> void:
 	set_process(true)
 
 
-# asleep behind the edge of the picture
 func seen(on: bool) -> void:
 	set_process(on or _does != SITS)
 
@@ -137,7 +131,6 @@ func _come(delta: float) -> void:
 	modulate.a = smoothstep(0.0, 0.3, gone)
 	var left := 1.0 - gone
 	position = _home + Vector2(COMES_FROM.x * _side * left, COMES_FROM.y * left * left - sin(gone * PI) * 12.0)
-	# it glides and brakes with open wings
 	_beat = lerpf(0.35, PI * 0.5, smoothstep(0.55, 0.85, gone)) if gone < 0.9 else _beat + delta * 9.0
 	_spread.step(1.0 if gone < 0.92 else 0.0, delta)
 	_lean.step(-0.7 * smoothstep(0.5, 0.8, gone), delta)
@@ -149,7 +142,6 @@ func _come(delta: float) -> void:
 
 
 func _show() -> void:
-	# it looks where it flies
 	var faces := -_side if _does == FLIES or _does == STARTS else _side
 	scale.x = faces
 	_body.rotation = _lean.value
@@ -162,7 +154,6 @@ func _show() -> void:
 	_wing(_far, shoulder + Vector2(2.0, 0.0), open, _beat + 0.12, 0.8)
 
 
-# folded it lies along the back, open we see it from its edge between two beats
 func _wing(wing: Array[Sprite2D], at: Vector2, open: float, beat: float, size: float) -> void:
 	var arm := Vector2(0.1, 0.4).lerp(Vector2(-0.18, -sin(beat)) * size, open)
 	var hand := Vector2(0.05, 0.3).lerp(Vector2(-0.32, -sin(beat - 0.9)) * size, open)

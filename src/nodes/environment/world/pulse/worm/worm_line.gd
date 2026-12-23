@@ -1,10 +1,8 @@
 class_name WormLine
 extends RoutePath
-## a laid line, and where on it a worm's back is out of the rock
 
 const STEP := 4.0
 
-## from and to along the line, each on one straight leg
 var bare := PackedVector2Array()
 
 
@@ -16,7 +14,6 @@ func _init(route: PackedVector2Array, ground: TileMapLayer, onto_ground: Transfo
 		start = _lengths[i]
 
 
-## the straight leg both distances are on, -1 if there is a corner between them
 func leg_of(from: float, to: float) -> int:
 	var start := 0.0
 	for i in _lengths.size():

@@ -1,7 +1,5 @@
 shader_type canvas_item;
-// sheets out of a log book, the wind under the wave plays with them
 
-// seconds of air
 uniform float clock = 0.0;
 uniform float kinds = 4.0;
 uniform vec3 dark : source_color = vec3(0.05, 0.10, 0.075);

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_rib_floor.svg" id="floor"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_rib_roof.svg" id="roof"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_rib_floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_rib_roof.png" id="roof"]
 
 [node name="Bones" type="Node2D"]
 z_index = 1

@@ -1,6 +1,5 @@
 class_name CaughtInside
 extends Caught
-## goes on as soon as he has come into a part of the act
 
 @export var inside := Rect2()
 ## stays in the middle of the view from then on

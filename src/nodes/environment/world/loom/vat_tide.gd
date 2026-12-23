@@ -1,6 +1,5 @@
 class_name VatTide
 extends Tide
-## dye in one vat: kills only between its walls, stays away until somebody starts it. With start_on_ready the vat is full
 
 ## its walls, px from the node
 @export var reach := Vector2(0.0, 160.0)

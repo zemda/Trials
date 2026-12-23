@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## up with the hiss, and still for as long as she looks
 
 
 func _enter() -> void:

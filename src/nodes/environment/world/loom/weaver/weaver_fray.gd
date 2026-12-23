@@ -1,6 +1,5 @@
 class_name WeaverFray
 extends Node2D
-## The thread all of her hangs in gives way: fibres stand off it, and strands curl away from it one by one. With the last one it breaks.
 
 const LINKS := 9
 
@@ -21,7 +20,6 @@ var _count := 0
 var _torn := 0
 var _strand := PackedVector2Array()
 var _time := 0.0
-## where, how long and how far they lean
 var _fibres := PackedVector3Array()
 
 @onready var _cue: SoundCue = $Cue
@@ -80,7 +78,6 @@ func _draw() -> void:
 		_draw_strand(i, -1.0)
 
 
-## both ends of a torn one, curled up under the thread
 func _draw_strand(which: int, side: float) -> void:
 	var foot := to_local(line.point_at(places[which % 2] + side * around * 0.6))
 	var turn := PI * 0.5 - side * 0.9 + sin(_time * 2.0 + which) * 0.08

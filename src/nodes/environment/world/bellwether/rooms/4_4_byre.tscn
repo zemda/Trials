@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_byre.svg" id="byre"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_byre.png" id="byre"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_cow.svg" id="cow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_heifer.svg" id="heifer"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_lantern.svg" id="lantern"]

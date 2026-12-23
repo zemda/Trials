@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite_string.svg" id="06_kite_string"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite_kids.svg" id="06_kite_kids"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite_kids.png" id="06_kite_kids"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite.svg" id="06_kite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/06_kite.png" id="06_kite"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/06_kite.ogg" id="06_kite_"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
 

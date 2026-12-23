@@ -1,11 +1,9 @@
 class_name RisingCloth
 extends ColorRect
-## A long cloth on its loom: every clack lays some rows more, up to the storey he has reached. In each storey he is woven into it.
 
 const STRIPS := 3
 ## as in the shader
 const SHUTTLE := 8.0
-## px from his feet to over his head
 const TALL := 32.0
 
 @export var picture: Texture2D
@@ -23,12 +21,10 @@ const TALL := 32.0
 @export var beside := 170.0
 @export var thread := Color(0.52, 0.48, 0.41)
 
-## storeys that are laid
 var laid := 0.0:
 	set = _lay
 
 var _goal := 0.0
-## px a row's end runs until the whole strip is laid
 var _way := 0.0
 var _shot: Tween
 var _shed := 0.0
@@ -96,7 +92,6 @@ func _lay(value: float) -> void:
 			_figures[i].show()
 
 
-## whether the row over his head has come past him
 func _is_laid(at: Vector2, fronts: Vector3) -> bool:
 	var row := size.y - at.y + TALL
 	var i := int(row / strip)

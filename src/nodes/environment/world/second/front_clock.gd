@@ -1,7 +1,6 @@
 class_name FrontClock
 extends RoomClock
-## the time of what comes after the player, over as many rooms as it covers
-## X gives none of it back, and what flies in those rooms never finds it
+## the X key gives none of this time back
 
 const FRONTS := &"front_clocks"
 

@@ -1,6 +1,5 @@
 class_name ThreadFlame
 extends Node2D
-## An open flame. The thread that hangs into it is gone at once.
 
 signal caught
 

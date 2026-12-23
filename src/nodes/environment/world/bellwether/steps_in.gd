@@ -1,28 +1,19 @@
 class_name StepsIn
 extends Node2D
-## a big house comes into his row: its windows pass over him, then the water runs out from under it and the piers rattle
 
 const WET := Color(0.72, 0.8, 0.78)
-## how far the water runs and how long after the first each swell follows
 const RUNS := 900.0
 const LATE: Array[float] = [0.0, 0.16, 0.34]
-## a swell from its crest back, px behind, how bright, how wide
 const BANDS: Array[Vector3] = [Vector3(0.0, 0.8, 2.0), Vector3(5.0, 0.34, 5.0), Vector3(16.0, 0.17, 9.0), Vector3(34.0, 0.08, 12.0)]
 const HEARD := 1800.0
-## px behind his row from which its light finds him, and where its foot comes down
 const FINDS := 170.0
 const LANDS := 24.0
-## px from its middle that its light goes
 const LIGHTS := 330.0
 const SHARE_OF_LIGHT := 2.2
-## how far the light wanders over him, from right to left
 const WANDERS := Vector2(34.0, -34.0)
-## that many windows
 const WINDOWS := 2.0
 const LASTS := 2.2
-## px, times a second and s
 const RATTLES := Vector3(3.0, 11.0, 0.9)
-## the planes with the piles of the piers
 const PILES := &"rattling_piles"
 const SHAKES := Vector2(5.0, 0.55)
 

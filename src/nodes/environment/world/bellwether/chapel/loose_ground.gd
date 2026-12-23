@@ -54,7 +54,6 @@ func _on_jumped() -> void:
 		_took_off = _player.global_position.y
 
 
-# the same height for one who jumped a moment too early
 func _throw() -> void:
 	_since_jump = INF
 	var risen := _took_off - _player.global_position.y

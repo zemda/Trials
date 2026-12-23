@@ -4,7 +4,6 @@ extends RefCounted
 signal woke
 
 const HIGH := 96.0
-# down, there, up again
 const DUCK := Vector3(0.35, 1.0, 0.9)
 const LEAP := 1.2
 const UNDER := 340.0
@@ -12,9 +11,7 @@ const DROWNS := 0.9
 const WAKE := 1.6
 const SIGH := 2.6
 
-# px over where it walks
 var value := 0.0
-# px it goes down when it drowns
 var under := UNDER
 
 var _ducks := INF
@@ -23,9 +20,7 @@ var _drowns := INF
 var _sighs := INF
 var _sigh := Vector2.ZERO
 var _asleep := false
-# it has lain down and no ring wakes it
 var _for_good := false
-# s since it was woken or lay down
 var _turned := INF
 
 
@@ -40,14 +35,12 @@ func reset(asleep := false) -> void:
 	value = -HIGH if asleep else 0.0
 
 
-# how far its sleep holds it down
 func kneels() -> float:
 	if _asleep:
 		return smoothstep(0.0, DUCK.x, _turned)
 	return 1.0 - smoothstep(0.0, WAKE, _turned)
 
 
-# 1 asleep with dead windows, lain down for good they go out with the flare
 func dark() -> float:
 	return 0.0 if _for_good else kneels()
 
@@ -66,19 +59,16 @@ func stays_down() -> bool:
 	return _for_good
 
 
-# asleep or still getting up
 func holds_still() -> bool:
 	return not _for_good and (_asleep or _turned < WAKE)
 
 
-# nothing more to come
 func is_still() -> bool:
 	var settled := _turned >= (DUCK.x if _asleep else WAKE)
 	var drowning := _drowns != INF and not is_drowned()
 	return settled and not drowning and _ducks > DUCK.x + DUCK.y + DUCK.z and _leaps > LEAP and _sighs > SIGH
 
 
-# again while it is down keeps it there
 func duck() -> bool:
 	var falls := _ducks >= DUCK.x + DUCK.y
 	if _ducks > DUCK.x:
@@ -100,7 +90,6 @@ func leap() -> void:
 		_leaps = 0.0
 
 
-# y px down and up again like a breath, x px aside meanwhile
 func sigh(by: Vector2) -> bool:
 	if _sighs < SIGH:
 		return false
@@ -109,7 +98,6 @@ func sigh(by: Vector2) -> bool:
 	return true
 
 
-# px it lies aside of its place
 func aside() -> float:
 	return _sigh.x * sin(PI * _sighs / SIGH) if _sighs < SIGH else 0.0
 

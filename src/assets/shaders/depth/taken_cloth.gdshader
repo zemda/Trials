@@ -2,11 +2,9 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/depth/over_vat.gdshaderinc"
 
-// where every point of the cloth is, one picture below the other, blue is how it faces the light
 uniform sampler2D motion : filter_nearest;
 uniform ivec2 points = ivec2(13, 40);
 uniform float per_second = 30.0;
-// the part of the drawing that is cloth
 uniform vec4 body = vec4(0.0, 0.0, 1.0, 1.0);
 uniform float sway = 2.5;
 instance uniform float clock = 0.0;

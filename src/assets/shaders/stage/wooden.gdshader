@@ -1,12 +1,9 @@
 shader_type canvas_item;
-// a figure drawn into a picture, cut out of wood
 
 uniform vec3 light : source_color = vec3(0.66, 0.52, 0.36);
 uniform vec3 dark : source_color = vec3(0.24, 0.16, 0.105);
 uniform vec3 cut : source_color = vec3(0.06, 0.036, 0.024);
-// the grain goes with it
 uniform vec2 held_at;
-// drawn limb by limb without a picture, then each has its own grain
 uniform bool by_limb = false;
 
 varying vec2 place;

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_5alvn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="x3_AbilityShrin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_2_drain.svg" id="d_3_2_drain"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_2_vat.svg" id="d_3_2_vat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_2_vat.png" id="d_3_2_vat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/bucket.svg" id="d_bucket"]
 [sub_resource type="RectangleShape2D" id="shrine_reach"]
 size = Vector2(20, 808)

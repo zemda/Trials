@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_vault.svg" id="07_vault"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_vault.png" id="07_vault"]
 
 [node name="Cellar" type="Node2D"]
 

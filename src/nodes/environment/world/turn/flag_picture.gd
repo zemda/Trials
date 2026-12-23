@@ -1,6 +1,5 @@
 class_name FlagPicture
 extends Node2D
-## A flag as it looks from the other hall.
 
 @export var flag: Checkpoint
 

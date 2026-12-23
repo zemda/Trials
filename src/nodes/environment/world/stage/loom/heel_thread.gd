@@ -1,18 +1,12 @@
 class_name HeelThread
 extends Node2D
-## A spool on his heel: from this edge to the feet of whoever flew off it runs a thread, floor at once.
 
-## it holds and will not for long
 signal frayed
 signal tied
-## he came down where the take was not to end
 signal slackened
 
-## px a floor may lie off its height and still be the ledge
 const LEDGE := 64.0
-## px a hop may carry him past the edge
 const HOP := 16.0
-## px in a tick, more is no flight but a door
 const CARRIED := 48.0
 
 @export var stage: TakeStage
@@ -29,9 +23,7 @@ const CARRIED := 48.0
 ## degrees from which nobody can stand on it
 @export var steepest := 40.0
 
-## ticks since somebody flew off, -1 while nobody has
 var age := -1
-## px gone from this end
 var eaten := 0.0:
 	set(value):
 		if value != eaten:
@@ -75,19 +67,16 @@ func length() -> float:
 	return global_position.distance_to(_end) if age >= 0 and not is_burnt and _is_shown() else 0.0
 
 
-## spot on it, this many px from here
 func along(distance: float) -> Vector2:
 	return global_position.move_toward(_end, distance)
 
 
-## px from it to the nearest spot of the thread
 func away_from(spot: Vector2) -> float:
 	if length() == 0.0:
 		return INF
 	return spot.distance_to(Geometry2D.get_closest_point_to_segment(spot, global_position, _end))
 
 
-## gone, until somebody flies again
 func burn() -> void:
 	is_burnt = true
 	line.drop()
@@ -116,7 +105,6 @@ func _follow_him() -> void:
 		_come_down(feet, is_carried)
 
 
-# only a take that ends where it should is kept
 func _come_down(feet: Vector2, is_carried: bool) -> void:
 	var is_good := next.is_on_ledge(feet) if next != null else stage.is_at_goal()
 	if (is_carried or not is_good) and stage.break_off():
@@ -149,7 +137,6 @@ func _follow(feet: Vector2, is_in_air: bool) -> void:
 			return
 		_end = feet
 		_is_down = not is_in_air
-		# a hop on the ledge leaves nothing
 		if _is_down and is_on_ledge(feet) and (feet.x - global_position.x) * _from < HOP:
 			reset()
 			_floor = feet

@@ -1,6 +1,5 @@
 extends FSMState
 
-## px below its place from where it gives up falling
 const LOST := 320.0
 
 var _speed := 0.0

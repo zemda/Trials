@@ -1,6 +1,5 @@
 class_name TurnsHim
 extends Sprite2D
-## The light on something he has run past. While he does not look back at it, it cracks, is lit from behind and the view gives way towards it.
 
 @export var stone: FallsToDust
 @export var view: ViewShift

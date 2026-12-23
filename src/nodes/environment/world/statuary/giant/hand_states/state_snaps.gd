@@ -1,5 +1,4 @@
 extends PalmState
-## shuts behind him, a moment too late
 
 
 func update(delta: float) -> void:

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/load.tscn" id="load"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/12_gate.svg" id="12_gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/12_gate.png" id="12_gate"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/12_gate.ogg" id="12_gate_"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/piece_sound.gd" id="piece_sound"]
 

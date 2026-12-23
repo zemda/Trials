@@ -1,5 +1,4 @@
 extends FSMState
-## a new one is let down before the old, it waits over whoever stands there
 
 const WAITS_AT := 0.72
 

@@ -3,18 +3,14 @@ extends AnimatableBody2D
 
 const LOOK := &"look"
 const EYES := &"eyes"
-## how it hangs on the edge of a step
 const UPRIGHT := deg_to_rad(70.0)
 const LIFT := 14.0
 
 ## px from its place, to the side it faces
 @export var jaws := Rect2(16.0, -6.0, 16.0, 36.0)
 
-## px of the wire it has gone
 var along := 0.0
-## 1 held by his look, 0 it goes
 var held := 1.0
-## the side it runs to
 var heading := 1.0
 
 @onready var _art: Sprite2D = $Art
@@ -68,7 +64,6 @@ func carries(player: Player) -> bool:
 
 func bites(body: Rect2) -> bool:
 	var reach := Rect2(jaws.position * Vector2(heading, 1.0), jaws.size * Vector2(heading, 1.0)).abs()
-	# who comes down on its back is carried
 	return visible and body.end.y > global_position.y + 4.0 and body.intersects(Rect2(global_position + reach.position, reach.size))
 
 

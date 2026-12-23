@@ -4,20 +4,16 @@ extends RefCounted
 signal foot_down(foot: HouseFoot)
 
 const NEIGHBOURS: Array[Vector2i] = [Vector2i(1, 2), Vector2i(0, 3), Vector2i(0, 3), Vector2i(1, 2)]
-# x at a stroll, y at a trot
 const PACES := Vector2(50.0, 130.0)
 const SWING := Vector2(0.52, 0.34)
 const STANCE := Vector2(1.45, 0.42)
 const LIFT := Vector2(26.0, 40.0)
 const APART := Vector2(0.3, 0.1)
 const LOOSE := 7.0
-# share of a stride a foot may stay behind
 const REACH := 0.72
 
 var feet: Array[HouseFoot] = []
-# func(place: Vector2) -> float, how high it is there over the bed of the water
 var ground := Callable()
-# 1 when the foot that is most behind has to go
 var drag := 0.0
 
 var _rests: Array[Vector2] = []
@@ -75,13 +71,11 @@ func step(at: Vector2, velocity: Vector2, delta: float) -> void:
 		_since_lift = 0.0
 
 
-# up and down again on the same spot
 func stamp(foot: HouseFoot, time: float) -> void:
 	foot.step_to(foot.on_ground(), time, LIFT.y * _bulk, foot.ground)
 	_since_lift = 0.0
 
 
-# held up, the feet swing after what they hang from
 func dangle(at: Vector2, height: float, delta: float) -> void:
 	for i in feet.size():
 		feet[i].dangle(Vector3(at.x + _rests[i].x * 0.8, height, at.y + _rests[i].y), exp(-(7.0 + i) * delta))

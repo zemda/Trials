@@ -1,6 +1,5 @@
 class_name MarkLamp
 extends Node2D
-## Hangs over the mark that still wants him. After deaths elsewhere it swings there anew and grows once.
 
 const LINE := 900.0
 

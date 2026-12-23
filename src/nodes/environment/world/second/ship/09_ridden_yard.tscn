@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/ship/09_yard.tscn" id="09_yard"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_rider.svg" id="09_rider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/09_rider.png" id="09_rider"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="Animation" id="RidesPose"]

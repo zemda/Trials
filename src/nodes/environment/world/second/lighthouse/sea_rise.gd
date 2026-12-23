@@ -1,6 +1,5 @@
 class_name SeaRise
 extends Node
-## A sea that lurks comes up into sight, what strikes is in its place at once.
 
 const RISES := 0.35
 const DEEP := 140.0

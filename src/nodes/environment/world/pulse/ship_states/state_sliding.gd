@@ -1,5 +1,4 @@
 extends ShipState
-## He is out, the hull slides after him into the hole he left by.
 
 const PULL := 1600.0
 

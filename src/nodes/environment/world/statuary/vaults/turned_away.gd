@@ -1,9 +1,7 @@
 class_name TurnedAway
 extends Node2D
-## Stone people on a sheet of a vista. Once he has seen one and looked away for a moment, it stands turned to him: the second frame of its picture.
 
 const EVERY := 0.25
-## looks in a row in which he did not see it
 const PATIENCE := 2
 const NEVER_SEEN := -1
 

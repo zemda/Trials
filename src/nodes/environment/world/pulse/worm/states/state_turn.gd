@@ -1,5 +1,4 @@
 extends WormState
-## stands still, shivers and grows a head at its old tail
 
 const TAKES := 0.5
 const SHAKE := Vector2(0.0, 1.5)

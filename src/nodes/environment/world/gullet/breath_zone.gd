@@ -1,8 +1,6 @@
 class_name BreathZone
 extends BeatWind
-## one beat blows along direction, the next sucks back
 
-## the way the next beat will move the air, 1 along direction, -1 back
 signal turned(next: float)
 
 ## strength of the way back, strength is the way out

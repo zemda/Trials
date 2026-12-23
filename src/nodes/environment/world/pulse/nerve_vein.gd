@@ -34,7 +34,6 @@ func _process(delta: float) -> void:
 	set_process(_age < _gone())
 
 
-## the light sets out, fast enough to be at its end after that many s
 func shine(seconds := 0.0) -> void:
 	_speed = SPEED if seconds <= 0.0 else _length() / seconds
 	_age = -further / _speed

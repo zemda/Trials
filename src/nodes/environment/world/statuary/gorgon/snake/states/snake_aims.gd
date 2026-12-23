@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## a shadow and dust on the spot, the head draws back over it
 
 const BACK := Vector2(0.0, -200.0)
 
@@ -18,7 +17,6 @@ func update(_delta: float) -> void:
 	snake.light_mark(snake.left + snake.falls_for)
 
 
-## the shadow stays until the teeth are there
 func _exit() -> void:
 	if snake.left > 0.0:
 		snake.mark(false)

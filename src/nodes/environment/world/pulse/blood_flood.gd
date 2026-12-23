@@ -1,6 +1,5 @@
 class_name BloodFlood
 extends BloodLook
-## its look needs room before the front and behind its start and has to know where in the beat it is
 
 ## px, foam, drops and foot reach so far past the front
 @export var ahead := 150.0

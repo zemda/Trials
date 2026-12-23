@@ -1,6 +1,5 @@
 class_name Cocoon
 extends Node2D
-## Something hangs in it and breathes, and holds its breath while he passes.
 
 ## seconds, 0 does not breathe
 @export var breath := 4.2
@@ -21,7 +20,6 @@ var _size := RigSpring.new(1.4, 0.8)
 
 
 func _ready() -> void:
-	# not all of them in step
 	_phase = fposmod(global_position.x / 97.0, 1.0)
 	_string.set_point_position(0, _string.get_point_position(1) - Vector2(0.0, string))
 

@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_window.svg" id="11_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_window.png" id="11_window"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_clock.svg" id="11_clock"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_pendulum.svg" id="11_pendulum"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_pilot.svg" id="11_pilot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_pilot.png" id="11_pilot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/caught/11_table.svg" id="11_table"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/11_clock.ogg" id="11_clock_"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

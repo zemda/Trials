@@ -1,10 +1,8 @@
 class_name RideEnds
 extends Node
-## the house he rides lies down for good: from then on he cannot die, the act is over when he gets off or after a while
 
 signal over
 
-# px under the ridge
 const OFF := 12.0
 
 @export var ride: WalkingHouse
@@ -17,7 +15,6 @@ const OFF := 12.0
 @export var follows := 0.4
 @export var stays := 3.0
 
-# s since it lay down
 var _since := -1.0
 
 

@@ -1,12 +1,10 @@
 class_name ToothGate
 extends Node2D
-## tusks from both walls that shut a throat, they fly up against the walls when its ring opens
 
 const STIFFNESS := 210.0
 const DAMPING := 13.0
 const STILL := 0.002
 const TWITCH := 4.0
-## how much the shorter one is behind
 const LATER := 0.88
 
 @export var ring: MuscleRing
@@ -37,7 +35,6 @@ func _process(delta: float) -> void:
 		tusk.rotation = -deg_to_rad(swings) * _open * (LATER if index % 2 == 1 else 1.0)
 
 
-## moves and stays as it was
 func twitch() -> void:
 	_speed += TWITCH
 	set_process(true)

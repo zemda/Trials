@@ -1,6 +1,5 @@
 class_name StringWatch
 extends Node
-## The hands up there feel when he pulls his string, and strike where he did it.
 
 ## none is only for those who call
 @export var string: OwnString
@@ -37,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		_strike()
 
 
-## somebody has pulled a string there
 func feel(at: Vector2) -> void:
 	if at.y < feels_between.x or at.y > feels_between.y:
 		return

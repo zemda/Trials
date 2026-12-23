@@ -32,12 +32,11 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	for i in count:
 		_waiting.append(_prepare())
-	# a lit one, the dark of his back takes enough of it
 	_shadow.set_instance_shader_parameter(&"look", 1.0)
 	reset()
 
 
-# those still inside are in no tree to be freed with
+# nodes held outside the tree are not freed with it
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		for one in _waiting:
@@ -50,14 +49,13 @@ func _physics_process(delta: float) -> void:
 		return
 	var unseen := not _gaze.sees(global_position) and beat.has_point(to_local(_player.body_rect().get_center()))
 	_dark = _dark + delta if unseen else 0.0
-	# whole ticks, however they add up
 	if _dark > every - delta * 0.5:
 		_let_out()
 	_show_coming()
 
 
 func reset() -> void:
-	# one that has been out is thrown away, its machine does not come back with it into the tree
+	# one that has been out is thrown away, its state machine does not come back with it
 	for i in _out:
 		_waiting[i].queue_free()
 		_waiting[i] = _prepare()

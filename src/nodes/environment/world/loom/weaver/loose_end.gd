@@ -1,6 +1,5 @@
 class_name LooseEnd
 extends Area2D
-## An old yarn that hangs into the shaft. He takes its end along, it goes tight and is woven into the cloth under him.
 
 signal taken(end: LooseEnd)
 
@@ -47,7 +46,6 @@ func reset() -> void:
 	_tight.visible = false
 
 
-## where it goes into the cloth
 func tie(to: Vector2) -> void:
 	set_deferred(&"monitoring", false)
 	_yarn.visible = false
@@ -56,7 +54,6 @@ func tie(to: Vector2) -> void:
 	_cue.say(&"hum")
 
 
-## comes out of the cloth it hung from
 func slip() -> void:
 	set_deferred(&"monitoring", false)
 	_yarn.visible = false

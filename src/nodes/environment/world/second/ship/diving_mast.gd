@@ -1,6 +1,5 @@
 class_name DivingMast
 extends WreckPiece
-## a mast that has flown far enough and goes down
 
 ## seconds of air before it goes down
 @export var dives_after := 1.95

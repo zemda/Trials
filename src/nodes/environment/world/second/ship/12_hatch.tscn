@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_room_hatch.svg" id="12_room_hatch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_room_hatch.png" id="12_room_hatch"]
 
 [node name="Hatch" type="Node2D"]
 

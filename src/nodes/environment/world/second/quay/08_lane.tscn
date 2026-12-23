@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_arch.svg" id="08_arch"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_vault.svg" id="07_vault"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_house.svg" id="07_house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/08_arch.png" id="08_arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_vault.png" id="07_vault"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/07_house.png" id="07_house"]
 
 [node name="Lane" type="Node2D"]
 

@@ -3,7 +3,6 @@ render_mode unshaded, blend_disabled;
 
 #include "res://assets/shaders/depth/coil_hide.gdshaderinc"
 
-// drawn shut: how low the slit hangs in the middle, how far each lid goes back, in texels
 uniform float hang = 26.0;
 uniform float reach = 125.0;
 uniform float shuts = 0.12;

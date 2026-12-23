@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_cabin.svg" id="24_cabin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_spar.svg" id="24_spar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_rag.svg" id="24_rag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_cabin.png" id="24_cabin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_spar.png" id="24_spar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_rag.png" id="24_rag"]
 [ext_resource type="Script" path="res://levels/depth/life/gullet/swings_over.gd" id="falls"]
 
 [node name="Cabin" type="Node2D"]

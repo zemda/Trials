@@ -1,10 +1,8 @@
 class_name SoftNet
 extends StageFloor
-## dips under whoever is in it
 
 signal took_him
 
-## px of a ring in the wall and what holds on to it
 const END := 8.0
 
 ## px at its deepest

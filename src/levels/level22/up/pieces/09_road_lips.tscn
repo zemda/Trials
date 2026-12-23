@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/road_lips.gd" id="d2_road_lips"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/hanging_lid.gd" id="d3_hanging_lid"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_post_low.svg" id="d4_09_post_low"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_lip.svg" id="d5_09_lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/09_lip.png" id="d5_09_lip"]
 
 [node name="RoadLips" instance=ExtResource("d1_mouth")]
 wide = 10.25

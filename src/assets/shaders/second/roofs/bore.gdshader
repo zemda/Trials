@@ -1,18 +1,12 @@
 shader_type canvas_item;
-// a hill of water that runs with what lies on it: long behind, steep in front, foam and streaks run down its sides
 
 uniform float clock;
 uniform vec4 tones[8] : source_color;
-// px from the left edge: where the hill begins, is level, and breaks
 uniform vec4 hill = vec4(0., 205., 385., 452.);
 uniform float level = 38.;
-// px a second the water stays behind
 uniform float runs = 190.;
-// seconds, so that the water before the roof is not the water behind it
 uniform float late = 0.;
-// px, where every streak comes from
 uniform vec2 source = vec2(290., -74.);
-// px below the crest, from there on the water before the roof covers it
 uniform float deep = 1000.;
 
 float hash(vec2 p) {
@@ -57,7 +51,6 @@ void fragment() {
 	float thread = abs(noise(vec2(side * .115 + warp, far * .014 - now * .8)) - .5);
 	tone += (.10 + .16 * light) * (1. - smoothstep(0., .045, thread));
 
-	// foam is a net: the crest lets it go, the way down tears it open
 	float torn = smoothstep(.22, .80, noise(vec2(side * .040 + 3., far * .017 - now * .7)) + .30 * light + .18 * (1. - ahead) + .10 * (1. - behind));
 	float wide = .012 + torn * (.045 + .20 * exp(-down / 16.));
 	float net = 1. - smoothstep(0., wide, abs(noise(vec2(side * .085 + warp, far * .015 - now * .8)) - .5));

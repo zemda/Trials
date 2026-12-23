@@ -1,13 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_wall.svg" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_cage.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_wall.png" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_cage.png" id="p2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_chains.svg" id="p3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_peg.svg" id="p4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_island.svg" id="p5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_island_b.svg" id="p6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_long.svg" id="p7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_corner.svg" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_long.png" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_corner.png" id="p8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_rack.svg" id="p9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_trough.svg" id="p10"]
 

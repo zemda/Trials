@@ -1,10 +1,7 @@
 extends FSMState
-## the hand has it, it hangs in its fist without a will
 
-## between palm and finger ends
 const HELD := 4
 const IN_FIST := Vector2(0.0, 24.0)
-## s until it has slipped down there behind the bones
 const SLIPS := 0.52
 
 var _time := 0.0

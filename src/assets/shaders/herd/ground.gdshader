@@ -1,10 +1,7 @@
 shader_type canvas_item;
-// black ground cut open, its white edge stays
 
 uniform sampler2D art : source_color, filter_nearest, repeat_disable;
-// left top of the picture in the world
 uniform vec2 corner = vec2(0.0);
-// px below the corner where it goes under water, its edge ends there
 uniform float water = 236.0;
 
 varying vec2 world;

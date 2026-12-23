@@ -1,11 +1,7 @@
 shader_type canvas_item;
-// a heap of cloth that falls: its heavy middle leads, the ends come behind
 
-// px the ends may be behind
 uniform float room = 64.0;
-// px from the middle to an end
 uniform float reach = 66.0;
-// 0 it lies, 1 it falls
 instance uniform float falls = 0.0;
 
 varying float across;

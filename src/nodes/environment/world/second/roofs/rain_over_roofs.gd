@@ -1,6 +1,5 @@
 class_name RainOverRoofs
 extends RainOutside
-## Rain over a town whose houses fly, it stays out of them as well
 
 
 func _find_roofs() -> void:

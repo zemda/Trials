@@ -5,25 +5,20 @@ const TROT := 150.0
 const GATHERS := 170.0
 const PATIENCE := 1.4
 const NEAR := 6.0
-# share of the way to a bell it leaves to the others
 const APART := 0.4
 
 var pose := HousePose.new()
 var painter := HousePainter.new()
 var heave := HouseHeave.new()
 var is_seen := true
-# s it has been up, 0 asleep
 var awake_for := 100.0
 
-# none when it is too far away for its steps
 var _gait: HouseGait
 var _start := Vector2.ZERO
 var _bob := 0.0
 var _pace := 0.0
-# px the land under it has run, and how fast
 var _ran := 0.0
 var _land_pace := 0.0
-# px it lies deeper in the ground
 var _deep := 0.0
 var _goal := NAN
 var _waits := 0.0
@@ -62,7 +57,6 @@ func lies(deep: float) -> void:
 		pose.take_feet(_gait, _ran, -deep)
 
 
-# away is the way to the bell, called when it has to go there
 func hear(away: float, called: bool) -> void:
 	pose.flare = 1.0
 	if heave.sleeps():

@@ -1,16 +1,13 @@
 class_name DeadDrover
 extends OnHouse
-## his house goes down, the bell on his crook still swings and the windows answer every stroke
 
 signal struck
 
-# rad and rad/s while the herd gallops, rad once it falters
 const GALLOPS := Vector2(0.22, 5.6)
 const SWINGS := 0.6
 const FIRST := 0.4
 const FOLLOWS := 18.0
 const BLOWS := 0.35
-# px, all of him
 const DRY := 64.0
 
 @export var bell: Node2D

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/support.gd" id="support"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/shaft.svg" id="shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/shaft.png" id="shaft"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/head.svg" id="head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/foot.svg" id="foot"]
 

@@ -1,6 +1,5 @@
 class_name LoomBatten
 extends Sprite2D
-## The beam that waits over a strip and beats it tight when it is through.
 
 signal beaten
 

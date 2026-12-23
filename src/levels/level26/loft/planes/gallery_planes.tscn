@@ -4,23 +4,23 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
 [ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/well_b.svg" id="well_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/well_b.png" id="well_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/fist_dent.svg" id="fist_dent"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/torn_end.svg" id="torn_end"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall.svg" id="wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall_n.svg" id="wall_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall_n.png" id="wall_n"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/chain.svg" id="chain"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/ram.svg" id="ram"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/ram.png" id="ram"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/rope.svg" id="rope"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/head_a.svg" id="head_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/head_b.svg" id="head_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/glove.svg" id="glove"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gallery.svg" id="gallery"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gallery_n.svg" id="gallery_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines.svg" id="lines"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines_n.svg" id="lines_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags.svg" id="bags"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags_n.svg" id="bags_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/head_a.png" id="head_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/head_b.png" id="head_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/glove.png" id="glove"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gallery.png" id="gallery"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gallery_n.png" id="gallery_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines.png" id="lines"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines_n.png" id="lines_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags.png" id="bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/bags_n.png" id="bags_n"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
 
@@ -77,7 +77,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/gallery_deep.svg"
+still_drawing = "res://assets/sprites/flies/still/gallery_deep.png"
 still_offset = Vector2(-429, -392)
 near_scale = 0.05
 far_scale = 0.046
@@ -94,7 +94,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/gallery_storeys.svg"
+still_drawing = "res://assets/sprites/flies/still/gallery_storeys.png"
 still_offset = Vector2(-264, -1393)
 near_scale = 0.4
 far_scale = 0.396
@@ -227,7 +227,7 @@ stacked = false
 distant = true
 level_shadows = false
 still = true
-still_drawing = "res://assets/sprites/flies/still/gallery_hung.svg"
+still_drawing = "res://assets/sprites/flies/still/gallery_hung.png"
 still_offset = Vector2(-14, -1891)
 near_scale = 0.56
 far_scale = 0.556

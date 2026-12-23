@@ -1,6 +1,5 @@
 class_name UnderShade
 extends Sprite2D
-## The dark under what has become the ceiling.
 
 @export var house: TurnedSet
 

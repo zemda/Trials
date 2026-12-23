@@ -1,12 +1,9 @@
 shader_type canvas_item;
 
-// A whole figure that goes to dust from the top, everything over the front is gone.
-
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D grain : repeat_enable, filter_nearest;
 uniform float ragged = 26.0;
 uniform vec3 light : source_color = vec3(0.86, 0.85, 0.80);
-// world y
 instance uniform float front = -100000.0;
 
 varying vec2 world;

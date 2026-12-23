@@ -1,6 +1,5 @@
 class_name SmallWeaver
 extends Node2D
-## One of the small ones: harmless, minds its work, ducks, and leaves it when the threads hum.
 
 ## it leaves when this one starts
 @export var hum: ThreadHum
@@ -53,12 +52,10 @@ func reset() -> void:
 	reset_physics_interpolation()
 
 
-## for a shuttle or anything else that passes over it
 func duck(seconds: float) -> void:
 	_ducked = seconds
 
 
-## one beat of its work, seen and heard
 func tick() -> void:
 	figure.nod()
 	cue.say(&"work")
@@ -68,7 +65,6 @@ func face(x: float) -> void:
 	figure.face(x - global_position.x)
 
 
-## true once it is there
 func walk(to: Vector2, speed: float, delta: float) -> bool:
 	figure.face(to.x - position.x)
 	position = position.move_toward(to, speed * delta)
@@ -90,6 +86,5 @@ func _sleep(_body: Node2D) -> void:
 		set_physics_process(false)
 
 
-## false while it is half way through something that has to end
 func _may_sleep() -> bool:
 	return fsm.current_state.state_name != &"FLEE"

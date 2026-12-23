@@ -1,18 +1,13 @@
 class_name HousePainter
 extends RefCounted
 
-# the shaders have the same
 const EYE := 600.0
 const BED := 14.0
-# from the end of a bone picture to the joint
 const JOINT := 8.0
-# up and down from the ankle
 const FOOT := Vector2(6.0, 18.0)
 const CLOSED := Vector2(0.5, 1.25)
-# front to back, ridge to floor
 const GABLE: PackedVector2Array = [Vector2(0.0, 1.0), Vector2(0.0, 0.5), Vector2(0.5, 0.0), Vector2(1.0, 0.5), Vector2(1.0, 1.0)]
 const GABLE_FAN: PackedInt32Array = [0, 1, 2, 0, 2, 3, 0, 3, 4]
-# read by house.gdshader
 const BODY := Color(0.0, 0.0, 0.0)
 const LIGHTS := Color(1.0, 0.0, 0.0)
 const MIRRORED := Color(0.0, 1.0, 0.0)
@@ -20,25 +15,19 @@ const PLAIN := Color(0.0, 0.0, 1.0)
 const RING_LIFE := 1.7
 const RING_REACH := Vector2(9.0, 62.0)
 const RING_SHINE := 0.5
-# one that swims: px from its middle to the bow, rings at a time, s one lasts, px they drift back, from and to
 const BOW := 30.0
 const WAKES := 6
 const WAKE_LIFE := 2.4
 const WAKE_DRIFT := 150.0
 const WAKE_REACH := Vector2(12.0, 84.0)
-# share of the way down between which its legs go out of sight
 const FOLDED := Vector2(0.75, 1.0)
 const RING_LATE: Array[float] = [0.0, 0.22]
-# x under the foot, share of the step at which it lets go
 const DROPS: Array[Vector2] = [Vector2(-13.0, 0.12), Vector2(5.0, 0.2), Vector2(14.0, 0.3), Vector2(-4.0, 0.42), Vector2(9.0, 0.55)]
 const DROP_FALL := 150.0
 const DROP_SHINE := 0.55
-# the mirrored one first
 const TURNS: Array[float] = [-1.0, 1.0]
-# mud slides off in these, each that much of the time later
 const SLIDES: Array[float] = [0.18, 0.05, 0.42, 0.0, 0.3, 0.12, 0.5, 0.24]
 
-# of the small pictures: px of the world to one of theirs, floor in one, one of them, how many it gets up in, how many a stride has
 const FAR_PX := 4.0
 const FAR_FLOOR := Vector2(44.0, 72.0)
 const FAR_SIZE := Vector2(88.0, 76.0)
@@ -51,12 +40,10 @@ var water := 0.0
 var emblem: Texture2D
 var walks := true
 var mirrored := true
-# its windows are seen through the water
 var glows := false
 
 var _canvas: CanvasItem
 var _center := Vector2.ZERO
-# the plane the canvas lies on is smaller already
 var _base := 1.0
 var _up := 1.0
 var _shift := 0.0
@@ -98,7 +85,6 @@ func paint(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0, sh
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-# on a canvas of its own, which 0 or 1 for the near ones
 func paint_leg(canvas: CanvasItem, pose: HousePose, center: Vector2, which: int) -> void:
 	_canvas = canvas
 	_shift = 0.0
@@ -108,7 +94,6 @@ func paint_leg(canvas: CanvasItem, pose: HousePose, center: Vector2, which: int)
 	_one_leg(pose, which)
 
 
-# on a canvas of their own, over a house that is painted dead
 func paint_windows(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0) -> void:
 	_canvas = canvas
 	_shift = 0.0
@@ -119,7 +104,6 @@ func paint_windows(canvas: CanvasItem, pose: HousePose, center: Vector2, base :=
 	_windows(pose)
 
 
-# one small picture for all of it, a row draws its lights after all bodies
 func paint_far(canvas: CanvasItem, pose: HousePose, center: Vector2, base: float, shift: float, lit: bool) -> void:
 	if lit and pose.dark >= 0.5:
 		return
@@ -138,12 +122,10 @@ func paint_far(canvas: CanvasItem, pose: HousePose, center: Vector2, base: float
 		canvas.draw_texture_rect_region(build.far_lights if lit else build.far, Rect2(-FAR_FLOOR, FAR_SIZE), part, _tone(LIGHTS * (1.0 + pose.flare) if lit else BODY))
 
 
-# where a spot of the body is seen, x from its middle and y over the deck
 func place_of(pose: HousePose, spot: Vector2) -> Vector2:
 	return _seen(Vector3(pose.at.x + spot.x, build.stands - pose.sink + spot.y, pose.at.y))
 
 
-# after paint(), held 1 is how it lies on a house asleep
 func bury(art: Texture2D, pose: HousePose, held: float) -> void:
 	var wide := art.get_width() / float(SLIDES.size())
 	var size := size_at(pose.at.y) / _base
@@ -160,7 +142,6 @@ func bury(art: Texture2D, pose: HousePose, held: float) -> void:
 	_canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-# x along the row, y over the water, z behind the play plane
 func _seen(place: Vector3) -> Vector2:
 	return _center + (Vector2(place.x + _shift, water - place.y * _up) - _center) * (size_at(place.z) / _base)
 
@@ -194,7 +175,6 @@ func _body(pose: HousePose) -> void:
 		_canvas.draw_rect(Rect2(build.deck.x * pose.edge, -build.ridge - 1.0, (build.deck.y - build.deck.x) * pose.edge, 2.0), PLAIN)
 
 
-# under the eave, white while a ring that calls it goes by
 func _sign(pose: HousePose) -> void:
 	var spot := Vector2(-emblem.get_width() * 0.5, build.eave - build.ridge)
 	_canvas.draw_texture(emblem, spot, _tone(LIGHTS * (1.0 + maxf(pose.flare, 0.0))))

@@ -1,13 +1,11 @@
 class_name ShadowThrower
 extends Node2D
-## Lets the footlights throw the shadow of a figure.
 
 static var on_stage: Array[ShadowThrower] = []
 
 ## they know the height of the floor, a dark stage has none
 @export var footlights: Footlights
 
-## gives the pose of the figure, null when there is nobody
 var source: Callable
 
 

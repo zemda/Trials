@@ -1,6 +1,5 @@
 class_name StrungCity
 extends Node2D
-## The dark of the last scene: light comes down hundreds of strings, and the whole city hangs on them.
 
 const CLOCK := &"clock"
 const PULL := &"pull"
@@ -20,7 +19,6 @@ var _pull := 0.0
 var _sheets: Array[Node] = []
 var _player: Player
 var _figure: RigView
-# nothing of it is seen through the black
 var _covered: DepthDressing
 
 

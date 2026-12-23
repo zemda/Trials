@@ -1,6 +1,5 @@
 class_name OwnHeart
 extends Heartbeat
-## a heart that listens to his, bar by bar, and one day beats by itself
 
 ## px, where he has to be
 @export var hall := Vector2(480, 320)
@@ -52,6 +51,5 @@ func _on_moved() -> void:
 		_woke = true
 		_beat()
 		_player.camera.shake(rumble, SLACK)
-		# the drum it kept back falls in
 		MusicLead.of(self).second = false
 		set_physics_process(true)

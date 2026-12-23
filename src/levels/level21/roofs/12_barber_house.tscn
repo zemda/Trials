@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/roofs/11_post.tscn" id="9_1512117"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="10_22fee93"]
 [ext_resource type="Shader" path="res://assets/shaders/second/roofs/swimmer.gdshader" id="swimmer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/12_swimmer.svg" id="12_swimmer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/caught/12_swimmer.png" id="12_swimmer"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 

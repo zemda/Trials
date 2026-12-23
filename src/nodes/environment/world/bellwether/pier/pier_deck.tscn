@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/deck.svg" id="1_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/deck.png" id="1_deck"]
 
 [node name="PierDeck" type="NinePatchRect"]
 offset_top = -2.0

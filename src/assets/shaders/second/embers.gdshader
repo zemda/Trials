@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// fire seen through cracks: the red of the picture says how hot a place is, a sheet of flames runs up behind it
 uniform float clock = 0.0;
 uniform sampler2D flames : filter_nearest, repeat_enable;
 uniform float rise = 46.0;

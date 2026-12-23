@@ -1,6 +1,5 @@
 class_name HeldString
 extends Line2D
-## From a finger on one plane down to a thing on the plane it is drawn on.
 
 @export var finger: Node2D
 @export var end: Node2D

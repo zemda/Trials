@@ -1,16 +1,11 @@
 class_name Gorgon
 extends Node2D
-## She at the end of the journey. Nothing hurts her but her own look: thrown back from her spots it turns her snakes to stone,
-## and with no snake left herself. Her place is the foot of the wall her head fills, his hall lies to the left.
 
 signal hit(spot: GorgonSpot)
 signal beaten
-## the way is open
 signal fallen
 
-## px around her hall in which she moves at all
 const SEEN := 420.0
-## s without music as something great happens to her
 const HOLDS_ITS_BREATH := 1.0
 
 @export var eyes: Mask
@@ -107,7 +102,6 @@ func _process(delta: float) -> void:
 		return
 	var opens := 1.0 - clampf(eyes.left / eyes.stirs_for, 0.0, 1.0)
 	if eyes.look.is_open:
-		# it sinks before it goes out
 		face.lids = 1.0 if eyes.open_for == 0.0 else 1.0 - 0.7 * opens
 		eyes.look.modulate.a = face.lids
 	else:
@@ -117,7 +111,6 @@ func _process(delta: float) -> void:
 
 
 func reset() -> void:
-	# whoever bit him is seen on him until he lives again
 	_is_over = _player.is_dead and _is_awake and not is_beaten
 	if _is_over:
 		eyes.process_mode = Node.PROCESS_MODE_DISABLED
@@ -144,7 +137,6 @@ func reset() -> void:
 	_after_hit()
 
 
-## nobody sees her, nothing of her runs
 func _come_near(on: bool) -> void:
 	_is_near = on
 	set_process(on)
@@ -192,7 +184,6 @@ func _let_look_fall() -> void:
 	(eyes.look as GorgonLook).fall_on(falls)
 
 
-## after a blow her eyes stay shut until he goes on from the flag that rose beside him
 func _recover() -> void:
 	_is_hurt = _is_hurt and hunt.is_waiting()
 	if _is_hurt:
@@ -207,7 +198,6 @@ func _stand_guard() -> void:
 		_let_look_fall()
 
 
-## the necks to the last spot bear him once, what breaks off falls on him
 func _wear(delta: float) -> void:
 	if _living() > 0 or _player.is_dead:
 		return
@@ -259,17 +249,14 @@ func _on_turned_back() -> void:
 	var from := _player.body_rect().get_center()
 	for spot in _spots:
 		if spot.holds(_player.body_rect()) and _is_open_to(spot):
-			# her eyes are shut again by now and the snakes let go
 			if _is_barred and spot == guard.spot:
 				_hurt_guard(from)
 			if not _is_barred or spot != guard.spot or guard.snake == null:
 				_hurt(spot, from)
 			return
-	# it goes over him into the wall
 	ray.fly(from, [from + (from - eyes.look.global_position).normalized() * 400.0])
 
 
-## what hangs before her takes it alone
 func _hurt_guard(from: Vector2) -> void:
 	var snake := guard.snake
 	ray.fly(from, [snake.to_global(snake.head())])

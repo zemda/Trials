@@ -1,26 +1,17 @@
 class_name GiantHand
 extends StoneLift
-## An open hand of the giant, seen from the front. Behind his back it comes to the height he stands on, lifts him and closes.
-## It stands in the tick he looks at its wrist.
 
-## it goes for him where he stands on something else, or no longer
 signal hunts(on: bool)
 
-## whoever is stone and may be taken for him, the feet are its place
 const BODIES := &"stone_body"
 const LOOK := &"look"
 const EYES := &"eyes"
 const HOLE := &"hole"
 const EDGE := &"edge"
-## how far shut the fingers get where they must not shut
 const JAMMED := 0.45
-## px over the floor something may hang and is still taken
 const GRASP := 40.0
-## px over or under his feet up to which it goes for somebody else
 const STOREY := 96.0
-## px under his feet at which it grabs
 const UNDER := 10.0
-## s before it is shut in which he is gone behind the fingers
 const GONE := 0.2
 
 @export var arm: GiantArm
@@ -52,9 +43,7 @@ const GONE := 0.2
 @export var chained_at: HandPlace
 @export_group("")
 
-## 0 open, 1 shut
 var shut := 0.0
-## something under him keeps the fingers apart
 var propped := false
 
 var _gaze: PlayerGaze
@@ -64,7 +53,6 @@ var _chain: SwitchInput
 var _chained := false
 var _left := 0.0
 var _look := 1.0
-# after a death it waits where it is needed
 var _starts := false
 var _his_feet := Vector2.ZERO
 var _places: Array[HandPlace] = []
@@ -110,7 +98,6 @@ func _physics_process(delta: float) -> void:
 			_fsm.change_state_to_default()
 		return
 	var body := _player.body_rect()
-	# who falls is fetched
 	if _player.is_on_floor() or body.end.y > _his_feet.y:
 		_his_feet = Vector2(body.get_center().x, body.end.y)
 	var place := _place_for(body.get_center())
@@ -162,7 +149,6 @@ func go(to: float, fastest: float, delta: float) -> void:
 	climb(to, fastest, delta, _player)
 
 
-## the height of the floor under the nearer of him and those who may be him, but never onto his head
 func wanted() -> float:
 	var floor_y := _his_feet.y if prey() != null else _nearest_feet().y
 	var line := floor_line()
@@ -182,7 +168,6 @@ func holds_him() -> bool:
 	return holds(_player)
 
 
-## what lies in it instead of him
 func prey() -> Node2D:
 	for body in _bodies:
 		if body.visible and over_floor(body.global_position, GRASP):
@@ -190,7 +175,6 @@ func prey() -> Node2D:
 	return null
 
 
-## who hung in the air goes with it from now on
 func seize(body: Node2D) -> void:
 	if body is StoneBody:
 		(body as StoneBody).stand_on(global_position.y)
@@ -202,7 +186,6 @@ func throw_away() -> void:
 		(body as StoneBody).crumble()
 
 
-## who is stone and lies in the other hand stays there
 func pass_by(on: bool) -> void:
 	for body: PhysicsBody2D in _bodies:
 		if on:
@@ -222,13 +205,11 @@ func open(by: float) -> void:
 	shut = maxf(shut - by, 0.0)
 
 
-## the fist is stone all through, on its top one can stand
 func clench(on: bool) -> void:
 	# a death by a hazard gets here in the middle of a physics query
 	_fist_floor.set_deferred(&"disabled", not on)
 	_palm_floor.set_deferred(&"disabled", on and prey() == null)
 	var inside := Rect2(floor_line().position - Vector2(0.0, fist), Vector2(size.x, fist))
-	# the tips are thin, who is half off them gets away
 	if on and inside.grow_individual(-12.0, -2.0, -12.0, -2.0).intersects(_player.body_rect()):
 		_player.die()
 
@@ -249,7 +230,6 @@ func wrist() -> Vector2:
 	return Vector2(position.x, _home.y - _shown) + joint
 
 
-## what he has to look at to stop it, just beside its floor
 func wrist_point() -> Vector2:
 	return to_global(Vector2(-size.x * 0.5 - 8.0, 0.0))
 

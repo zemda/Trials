@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/05_anchor.svg" id="05_anchor"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/05_hooked.svg" id="05_hooked"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/play/05_hooked.png" id="05_hooked"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/05_chain.ogg" id="05_chain"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]

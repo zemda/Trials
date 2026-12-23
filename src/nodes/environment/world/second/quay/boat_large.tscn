@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/boat_large.svg" id="hull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/pieces/boat_large.png" id="hull"]
 
 [sub_resource type="RectangleShape2D" id="Deck"]
 size = Vector2(224, 8)

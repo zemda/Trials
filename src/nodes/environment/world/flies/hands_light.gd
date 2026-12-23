@@ -1,6 +1,5 @@
 class_name HandsLight
 extends Node2D
-## Light falls down a way while the hands over it are busy. All of it is lit when all of them are.
 
 signal opened
 

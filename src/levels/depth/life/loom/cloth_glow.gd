@@ -1,6 +1,5 @@
 class_name ClothGlow
 extends Node2D
-## What the cloth lights round it, more of it with every strip.
 
 @export var hours: HallHours
 ## what of it grows

@@ -1,8 +1,6 @@
 class_name PushDoor
 extends StaticBody2D
-## a stone leaf that swings as long as he leans on it, edge on it lets him by
 
-## as far as it goes
 signal swung
 
 ## px, its origin is the middle of the foot of the shut leaf
@@ -50,7 +48,6 @@ func _physics_process(delta: float) -> void:
 	_grind.follow(size.x / heft if shoved else 0.0)
 
 
-## doorway and the edge it hangs on
 func _hang() -> void:
 	_frame.scale.x = signf(_hinge())
 	_frame.position = Vector2(-_hinge(), -size.y)
@@ -69,7 +66,6 @@ func reset() -> void:
 	_grind.hush()
 
 
-## px of leaf still in his way
 func left_px() -> float:
 	return size.x * (_turned if shuts else 1.0 - _turned)
 
@@ -81,7 +77,6 @@ func wall_rect() -> Rect2:
 	return Rect2(global_position + Vector2(_hinge() - (left if _hinge() > 0.0 else 0.0), -size.y), Vector2(left, size.y))
 
 
-## px, the edge it hangs on: the far one if it opens, the one beside him if it shuts
 func _hinge() -> float:
 	return size.x * (-0.5 if shuts else 0.5) * way
 

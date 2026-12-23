@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_dark.svg" id="18_dark"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_side.svg" id="18_side"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_burnt.svg" id="18_burnt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_side.png" id="18_side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_burnt.png" id="18_burnt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/pieces/18_port.svg" id="18_port"]
 
 [node name="Ship" type="Node2D"]

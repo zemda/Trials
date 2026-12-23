@@ -1,17 +1,12 @@
 class_name WormRoad
 extends Node2D
-## worms crawl over a laid line one behind the other, firm as stone, and their heads kill
 
-## a half that was cut off grows a head here
 signal turns(at: Vector2)
 
 const GROUP := &"worm_roads"
 const TILE := 16.0
-## a shorter piece crumbles, in plates
 const LEAST := 5.0
-## how far its head is through a ring before the ring can bite, in px
 const THROUGH := 8.0
-## px his feet follow a road that goes down under his run
 const CLINGS := 8.0
 
 @export var worm_scene: PackedScene
@@ -39,7 +34,6 @@ var _forward: WormLine
 var _backward: WormLine
 var _over_trail: WormLine
 var _branch := -INF
-## px until the next head comes out
 var _due := 0.0
 var _worms: Array[Worm] = []
 var _rides := false
@@ -125,7 +119,6 @@ func is_awake() -> bool:
 	return _reach.has_point(_player.global_position)
 
 
-## the distance of a place along the way
 func distance_of(place: Vector2) -> float:
 	return _forward.nearest(to_local(place))
 
@@ -134,7 +127,6 @@ func place_at(distance: float) -> Vector2:
 	return to_global(_forward.point_at(distance))
 
 
-## some worm lies between these two distances
 func is_held(from: float, to: float) -> bool:
 	for worm in _worms:
 		if _lies_in(worm, _seen_by(worm, from, to)):
@@ -142,7 +134,6 @@ func is_held(from: float, to: float) -> bool:
 	return false
 
 
-## what lies between the two is gone, the half behind them turns round
 func cut(from: float, to: float) -> bool:
 	for worm in _worms:
 		var ring := _seen_by(worm, from, to)
@@ -156,7 +147,6 @@ func cut(from: float, to: float) -> bool:
 	return false
 
 
-## the same place in distances along its own line
 func _seen_by(worm: Worm, from: float, to: float) -> Vector2:
 	return Vector2(_forward.total - to, _forward.total - from) if worm.turned else Vector2(from, to)
 
@@ -165,7 +155,6 @@ func _lies_in(worm: Worm, ring: Vector2) -> bool:
 	return not worm.is_gone() and ring.y <= _shared_by(worm) and worm.front > ring.x and worm.back() < ring.y
 
 
-## how much of its line lies on the way
 func _shared_by(worm: Worm) -> float:
 	return _forward.total - _branch if worm.turned and worm.is_on(_over_trail) else _forward.total
 
@@ -179,7 +168,6 @@ func _take(rides: bool) -> void:
 	_rides = rides
 
 
-## how far the way is free of halves that come back
 func _clear_until() -> float:
 	var clear := INF
 	for worm in _worms:

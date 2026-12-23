@@ -3,7 +3,6 @@ extends HandState
 const ELBOW_FIRST := 0.75
 
 
-# the forearm comes up from behind, so it never crosses who stands on the other side
 func update(delta: float) -> void:
 	var gone := share(delta, hand.rises)
 	hand.lift = ease(minf(gone / ELBOW_FIRST, 1.0), 0.45)

@@ -1,21 +1,13 @@
 shader_type canvas_item;
 render_mode blend_disabled;
 
-// A wave as high as the sky, seen from under it: it breaks from the left, there it has already come down.
-// Its lip falls, the water under it climbs, drawn in the texels of its plane.
 uniform float clock = 0.0;
-// from the depth of the water to its foam
 uniform vec4 tones[10] : source_color;
-// where the streaks of its face come from, far below the town
 uniform vec2 root = vec2(560.0, 620.0);
-// e-folds a second
 uniform float climb = 0.05;
-// where the storm shines through it, middle and reach
 uniform vec4 shine_a = vec4(230.0, 130.0, 260.0, 130.0);
 uniform vec4 shine_b = vec4(780.0, 100.0, 300.0, 130.0);
-// the place where it hits the harbour and one over its reach
 uniform vec4 burst = vec4(-226.0, 236.0, 0.0072, 0.0050);
-// what it carries, drawn dark on clear, and where the drawing lies
 uniform sampler2D drowned : hint_default_transparent, filter_nearest, repeat_disable;
 uniform vec4 drowned_at = vec4(108.0, -36.0, 700.0, 240.0);
 
@@ -37,7 +29,6 @@ float crest_at(float x) {
 	return 92.0 - 236.0 * along * along * (1.55 - 0.55 * along) + 10.0 * noise(vec2(x * 0.021 - clock * 0.10, 4.0)) + 3.0 * noise(vec2(x * 0.09 - clock * 0.5, 9.0));
 }
 
-// the lower end of what falls over from the crest, long where the wave is broken, with claws that lean the way it breaks
 float lip_at(vec2 at) {
 	float along = clamp((at.x + 250.0) / 640.0, 0.0, 1.0);
 	float line = 236.0 - 292.0 * (1.0 - pow(1.0 - along, 2.3));
@@ -49,7 +40,6 @@ float lip_at(vec2 at) {
 	return line - 40.0 + 52.0 * swell + 34.0 * claw * claw * claw + 17.0 * nail * nail * nail + 6.0 * noise(vec2(x * 0.45, clock * 1.3));
 }
 
-// what tears off the lip and comes down, as far as it moves the edge at a place
 float shreds(vec2 at, float left) {
 	if (abs(left) > 26.0) {
 		return 0.0;
@@ -61,7 +51,6 @@ float shreds(vec2 at, float left) {
 float falling(vec2 at, float under, float left) {
 	float x = at.x + 0.30 * under;
 	float veil = noise(vec2(x * 0.10, under * 0.012 - clock * 0.9)) * 0.45 + noise(vec2(x * 0.31, under * 0.022 - clock * 1.5)) * 0.35 + noise(vec2(x * 0.75, under * 0.05 - clock * 2.6)) * 0.20;
-	// thinnest where it bends over, there the light comes through
 	float thin = exp(-pow((under - 13.0) / 20.0, 2.0));
 	float light = 0.26 + 0.42 * veil * (0.45 + 0.55 * smoothstep(120.0, 0.0, under)) + 0.34 * thin;
 	float torn = noise(vec2(at.x * 0.24, under * 0.16 - clock * 2.4));
@@ -72,7 +61,6 @@ float falling(vec2 at, float under, float left) {
 float climbing(vec2 at, float below) {
 	vec2 from = at - root;
 	float up = log(length(from));
-	// it leans over the town, so the streaks bend with the height
 	float way = atan(from.x, -from.y) + 0.22 * (up - 5.6);
 	float run = clock * climb;
 	float pull = noise(vec2(way * 26.0, up * 2.2 - run * 2.2)) * 0.5 + noise(vec2(way * 74.0, up * 4.0 - run * 4.0)) * 0.32 + noise(vec2(way * 190.0, up * 8.0 - run * 8.0)) * 0.18;
@@ -82,13 +70,11 @@ float climbing(vec2 at, float below) {
 	light *= 0.42 + 1.16 * pull;
 	vec2 bent = at - drowned_at.xy + vec2(9.0 * (pull - 0.5), 0.0);
 	light *= 1.0 - 0.82 * texture(drowned, bent / drowned_at.zw).a;
-	// foam drawn out to threads
 	vec2 flow = vec2(way * 21.0, (up - run) * 2.6);
 	flow.x += 1.2 * noise(vec2(way * 9.0, (up - run) * 6.0));
 	float some = smoothstep(0.42, 0.75, noise(flow * vec2(0.33, 0.9) + 31.0));
 	float thread = abs(noise(flow * vec2(2.6, 1.25)) - 0.5) + 0.7 * abs(noise(flow * vec2(6.1, 2.4) + 11.0) - 0.5);
 	light += (0.08 + 0.40 * light) * some * smoothstep(0.12, 0.02, thread);
-	// the lip throws its shadow into the hollow
 	return light * smoothstep(-8.0, 78.0, below) + 0.015;
 }
 
@@ -103,15 +89,12 @@ void fragment() {
 	} else {
 		float cloud = noise(vec2(at.x * 0.011, at.y * 0.026)) * 0.55 + noise(vec2(at.x * 0.03, at.y * 0.07)) * 0.3 + noise(vec2(at.x * 0.08, at.y * 0.2)) * 0.15;
 		light = 0.30 * smoothstep(0.35, 0.8, cloud);
-		// the wind takes a veil off the crest
 		light += 0.42 * exp(under / 11.0) * smoothstep(0.3, 0.7, noise(vec2((at.x - at.y * 1.6) * 0.07 + clock * 0.9, at.y * 0.05)));
 	}
-	// where it hits the harbour
 	vec2 out_of = at - burst.xy;
 	float far = length(out_of * burst.zw);
 	if (far < 1.7 && out_of.y < 30.0) {
 		float swirl = noise(at * 0.022 + vec2(3.0, clock * 0.5)) - 0.5;
-		// the outer drops lag behind and fall to the sides
 		float way = atan(out_of.x, -out_of.y) * (1.0 - 0.24 * far) + 0.42 * swirl;
 		float jet = 0.60 + 0.46 * noise(vec2(way * 3.1 + 7.0, clock * 0.32));
 		float claw = 1.0 - abs(noise(vec2(way * 8.0, clock * 0.45 + 4.0)) * 2.0 - 1.0);

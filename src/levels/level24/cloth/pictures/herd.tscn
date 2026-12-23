@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_house.tscn" id="house"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/old_ring.tscn" id="ring"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_herd.png" id="texture"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_inn.svg" id="l_inn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_inn.png" id="l_inn"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_hut.svg" id="l_hut"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_barn.svg" id="l_barn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_barn.png" id="l_barn"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_scrap.svg" id="scrap"]
 
 [node name="Herd" type="Node2D"]

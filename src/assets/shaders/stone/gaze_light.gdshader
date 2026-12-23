@@ -5,12 +5,9 @@ render_mode skip_vertex_transform, blend_mul;
 #include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
 
 uniform vec2 eyes;
-// from -1 to 1 while he turns
 uniform float side = 1.0;
 uniform vec3 shade : source_color = vec3(0.3, 0.42, 0.5);
-// px after which his light is spent, and what is left of it there
 uniform vec2 spent = vec2(560.0, 0.62);
-// blocks are drawn over it
 uniform sampler2D solid_mask : filter_nearest;
 uniform vec2 grid_origin;
 uniform float cell_size = 16.0;

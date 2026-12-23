@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/front/bough.svg" id="bough"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/front/bough.png" id="bough"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/front/sprig.svg" id="sprig"]
 
 [node name="StatuaryBough" type="Node2D"]

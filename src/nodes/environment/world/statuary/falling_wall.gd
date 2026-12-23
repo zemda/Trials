@@ -1,6 +1,5 @@
 class_name FallingWall
 extends StaticBody2D
-## A wall that falls away from him in one piece and leaves the way open. Its place is its outer foot.
 
 signal landed
 

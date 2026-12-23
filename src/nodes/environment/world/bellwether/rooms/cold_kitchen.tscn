@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_kitchen.svg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_kitchen.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_1_sleeper.svg" id="2"]
 
 [sub_resource type="Animation" id="sleeps"]

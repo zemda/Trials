@@ -1,8 +1,6 @@
 class_name StilledWater
 extends SeenStone
-## Water that runs only behind his back, under his look it hangs in the air as it is.
 
-## px it falls until the drops lie another way
 const SPLASH := 11.0
 
 ## each runs down its own picture, over and over

@@ -1,6 +1,5 @@
 class_name WornTrack
 extends RecordedTrack
-## From when to when he had a costume on, empty rows that pack to nothing.
 
 
 static func path_of(costume: Costume) -> String:

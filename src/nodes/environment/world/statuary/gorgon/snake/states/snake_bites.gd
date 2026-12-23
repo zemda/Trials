@@ -1,5 +1,4 @@
 extends GorgonSnakeState
-## down in one go, whoever still stands there is dead or wards it off
 
 const OVER := Vector2(0.0, -16.0)
 

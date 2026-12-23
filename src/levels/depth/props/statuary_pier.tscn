@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/support.gd" id="support"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier.svg" id="pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier.png" id="pier"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier_head.svg" id="pier_head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/pier_foot.svg" id="pier_foot"]
 

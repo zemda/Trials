@@ -1,11 +1,9 @@
 class_name WormRing
 extends MuscleRing
-## a ring round a worm's road, a worm holds it open and then a beat shuts it and bites the worm in two
 
 signal bit
 
 const DRAWN_IN := 0.14
-## px its picture is wider on both sides and longer below
 const HANGS_OVER := Vector2(12.0, 14.0)
 
 var _road: WormRoad
@@ -40,7 +38,6 @@ func _physics_process(delta: float) -> void:
 			bit.emit()
 	_was_tense = tense
 	super(delta)
-	# the road is watched also between beats
 	set_physics_process(true)
 
 
@@ -49,7 +46,6 @@ func reset() -> void:
 	_was_tense = false
 
 
-# it draws up out of the worm's way, a floor ring's halves would leave a post across the road
 func _lay_out() -> void:
 	var extent := Vector2(wide, thick) * CELL
 	_flesh.position = Vector2(sin(_heart.age * 90.0) * SHAKE if _heart.is_trembling() else 0.0, -extent.y)

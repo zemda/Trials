@@ -1,19 +1,14 @@
 class_name TowerFalls
 extends Threshold
-## the wave breaks the tower off while he leaves it: all he sees goes over with it, and lies when he is down
 
 const TURN := preload("res://assets/shaders/second/lighthouse/07_turn.gdshader")
 const SPRAY := preload("res://assets/shaders/second/lighthouse/07_spray.gdshader")
-## in front of the view, behind the stone
 const IN_THE_AIR := -4
 const OVER := PI / 2.0
-## seconds it takes, and it rocks once when it has hit
 const FALLS := 1.0
 const ROCKS := 0.3
 const REBOUND := 0.07
-## a landing comes with the hit
 const HASTE := 4.0
-## the wave throws him, however he came, so he lands with the hit (px/s)
 const THROWN := 360.0
 const ROUND := 280.0
 const WIDE := 2400.0
@@ -47,7 +42,6 @@ func take() -> void:
 	_time = 0.0
 	_at = _player.global_position
 	_break.play()
-	# who has the shaking off gets the dark alone
 	_show(GameOptions.screen_shake_enabled())
 	await super()
 
@@ -82,7 +76,6 @@ func _process(_delta: float) -> void:
 	var sea := _spray.shader_material()
 	sea.set_shader_parameter(&"around", around)
 	sea.set_shader_parameter(&"spray", maxf(1.0 - _time / 0.45, 1.0 - rocking if _time >= FALLS else 0.0))
-	# it is turned with all the rest
 	sea.set_shader_parameter(&"drift", (Vector2.UP if _is_out() else Vector2(0.97, 0.24)).rotated(-lean))
 	sea.set_shader_parameter(&"clock", _time)
 

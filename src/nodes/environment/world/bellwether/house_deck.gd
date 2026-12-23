@@ -1,10 +1,8 @@
 class_name HouseDeck
 extends Node2D
-## a small floor on a house, a chimney top, he jumps up through it and rides it
 
-const STACK: Texture2D = preload("res://assets/sprites/world/bellwether/inside/chimney.svg")
+const STACK: Texture2D = preload("res://assets/sprites/world/bellwether/inside/chimney.png")
 const THICK := 8.0
-# weed hangs beside the slab
 const BESIDE := 4.0
 
 @export var house: WalkingHouse
@@ -48,7 +46,6 @@ func _show() -> void:
 		queue_redraw()
 
 
-# the stack stops over the ridge, the edge of the roof runs on under it
 func _draw() -> void:
 	var place := Rect2(spot.x - width * 0.5 - BESIDE, -spot.y, width + BESIDE * 2.0, spot.y - 1.0)
 	draw_texture_rect_region(STACK, place, Rect2(0.0, 0.0, STACK.get_width(), place.size.y))

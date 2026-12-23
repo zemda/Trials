@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
 [ext_resource type="Script" path="res://levels/depth/life/nearing.gd" id="nearing"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.svg" id="sky"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/hill.svg" id="hill"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/streets.svg" id="streets"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/houses.svg" id="houses"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/hill.png" id="hill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/streets.png" id="streets"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/houses.png" id="houses"]
 
 [node name="StatuaryMarketVista" type="Node2D"]
 script = ExtResource("vista")

@@ -16,7 +16,6 @@ var _age := OVER
 func _ready() -> void:
 	set_process(false)
 	var heart := Heartbeat.of(self)
-	# the window in the list of levels has none
 	if heart == null:
 		return
 	heart.beat.connect(func() -> void: _start(_deep))

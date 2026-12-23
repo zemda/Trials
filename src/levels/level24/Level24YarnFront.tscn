@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
 [ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/front_skeins.svg" id="front_skeins"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/front_reel.svg" id="front_reel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/front_skeins.png" id="front_skeins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/front_reel.png" id="front_reel"]
 
 [node name="YarnFront" type="Node2D"]
 z_index = 30

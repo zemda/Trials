@@ -1,6 +1,5 @@
 class_name CrawlsPast
 extends Sprite2D
-## the side of something long on its way past, the picture repeats
 
 ## px/s, less than 0 goes up
 @export var pace := -58.0

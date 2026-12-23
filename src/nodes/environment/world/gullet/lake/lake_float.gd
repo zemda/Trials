@@ -11,7 +11,6 @@ const TILE := Lake.TILE
 @export var freeboard := 0.5
 
 var speed := 0.0
-## the lake's, below zero while it hangs from a turned ceiling
 var up := 1.0
 
 var _home_x := 0.0

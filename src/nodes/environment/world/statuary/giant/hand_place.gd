@@ -1,7 +1,5 @@
 class_name HandPlace
 extends Marker2D
-## Where a hand of the giant waits, its position is the middle of the open palm. It serves the first place on whose ground he is,
-## one where it grabs once he has set foot there.
 
 ## where he is while the hand serves this place, from this marker
 @export var ground := Rect2(-400.0, -800.0, 800.0, 1000.0)

@@ -2,7 +2,6 @@ shader_type canvas_item;
 
 uniform sampler2D slack : source_color, filter_nearest;
 uniform sampler2D tight : source_color, filter_nearest;
-// px from its left end
 uniform float length = 224.0;
 uniform vec2 bright;
 uniform float sag = 24.0;

@@ -3,28 +3,22 @@ extends RefCounted
 
 signal footfall
 
-# rear and front of the near side, then of the far one
 const PAIRS: Array[Vector2i] = [Vector2i(0, 3), Vector2i(1, 2)]
 const SWING := 1.1
-# the second foot of a pair
 const LATE := 0.16
 const LIFT := 76.0
 const HOP := 22.0
-# seconds until the pair in the air stands square, and the other one
 const SQUARE := Vector2(0.18, 0.34)
 const STARTS := 40.0
 const STOPS := 130.0
-# with one leg left: px a second while it pulls, for how long, and in between
 const PULLS := Vector3(82.0, 1.4, 5.0)
 const JERK := 190.0
 
 var feet: Array[HouseFoot] = []
 var beat := 2.0
-# px a second the deep goes by
 var speed := 32.0
 var walked := 0.0
 var flow := 0.0
-# a bit for every foot that walks no more
 var lame := 0
 
 var _rests: Array[Vector2] = []
@@ -51,7 +45,6 @@ func plant() -> void:
 	_wait()
 
 
-# where it is now, x from her
 func place_of(foot: int) -> Vector3:
 	var at := feet[foot].at
 	return Vector3(at.x - walked, at.y, at.z)
@@ -112,7 +105,6 @@ func _feet_of(turn: int) -> Array[int]:
 	return [PAIRS[turn].x, PAIRS[turn].y]
 
 
-# half the way she goes while a foot stands
 func _ahead() -> float:
 	return speed * (beat * 2.0 - SWING) * 0.5
 

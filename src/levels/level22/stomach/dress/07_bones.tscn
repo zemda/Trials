@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_rib.svg" id="rib"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_rib_short.svg" id="short"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_rib.png" id="rib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_rib_short.png" id="short"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_spur.svg" id="spur"]
 
 [node name="Bones" type="Node2D"]

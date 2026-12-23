@@ -1,6 +1,5 @@
 class_name Nerve
 extends Area2D
-## A pale knot in the rock. Once the hook bites it, the side it grows from is down. It works again when the player has stood.
 
 signal struck
 signal thudded
@@ -8,7 +7,6 @@ signal thudded
 const LAYER := 1
 const BEAT := 1.1
 const LIMP_COLOR := Color(0.36, 0.3, 0.32)
-## whatever wakes the beast calls wake() on these
 const SLEEPERS := &"sleeping_nerves"
 
 ## how far the knot hangs from the rock, so that it looks out of the teeth around it
@@ -53,7 +51,6 @@ func _ready() -> void:
 	_rest(false)
 
 
-## what is down after the bite
 func side() -> Vector2:
 	return -global_transform.y.normalized()
 

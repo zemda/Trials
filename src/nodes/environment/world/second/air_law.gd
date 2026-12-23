@@ -1,11 +1,9 @@
 class_name AirLaw
 extends WorldLaw
-## time passes only while the player's feet are off the ground
 
 var _player: Player:
 	get:
 		return GameManager.get_player()
-## the drop from a flag to the ground is free, not the one into the next act
 var _has_stood := false
 var _was_gone := false
 

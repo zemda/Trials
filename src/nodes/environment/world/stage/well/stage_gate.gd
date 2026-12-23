@@ -1,12 +1,10 @@
 class_name StageGate
 extends StaticBody2D
-## A gate that falls shut behind him in the take. After it, it goes up for his old self.
 
 signal shut
 
 const TILE := 16.0
 const ART: Texture2D = preload("res://assets/sprites/stage/village/3.5_gate.svg")
-## px of it that stay in sight when it is up
 const TIPS := 8.0
 
 @export var stage: TakeStage
@@ -22,7 +20,6 @@ const TIPS := 8.0
 ## once behind him it never opens again
 @export var stays := false
 
-## 1 open
 var _open := 1.0
 var _is_down := false
 

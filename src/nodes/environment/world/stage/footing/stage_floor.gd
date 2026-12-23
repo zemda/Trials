@@ -1,6 +1,5 @@
 class_name StageFloor
 extends StaticBody2D
-## floor from above that knows who stands on it, its place is the left end of its top
 
 const TILE := 16.0
 const THICK := 6.0
@@ -21,7 +20,6 @@ func _ready() -> void:
 	_shape.position = box.size / 2.0
 
 
-## where each of them stands, px from the left end
 func standing() -> PackedFloat32Array:
 	var found := PackedFloat32Array()
 	if stage.player.is_on_floor() and not stage.player.is_dead:

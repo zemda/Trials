@@ -1,5 +1,4 @@
 extends FSMState
-## the loose end creeps across
 
 const BEAT := 0.2
 

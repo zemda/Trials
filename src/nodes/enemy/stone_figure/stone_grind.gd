@@ -1,14 +1,9 @@
 class_name StoneGrind
 extends AudioStreamPlayer2D
-## Stone grinds as long as it moves and is still in the tick he turns round, only a knock is left.
-## In a level whose sound kit knows this stone it sounds as the kit says.
 
-## px per s below which nothing is heard
 const CREEPS := 6.0
-## so loud it walks in the music too
 const NEAR := 0.12
 
-## tick in which stone last walked near him
 static var near_at := -1
 
 ## px per s at which it is at its loudest
@@ -37,7 +32,6 @@ func _enter_tree() -> void:
 	($Cue as SoundCue).reach = reach
 
 
-## whoever is stopped because he is dead does not feed it any more
 func _physics_process(_delta: float) -> void:
 	if _goes and not _fed:
 		_halt()

@@ -1,7 +1,5 @@
 class_name Keg
 extends WreckPiece
-## goes off on its room's time, `speed` is how fast its ring of air grows
-## the ring picks up whoever it meets off the ground, carries him on its front for a moment and throws him, once
 
 const NEVER := -1
 const CARRY_TICKS := 6
@@ -58,7 +56,6 @@ func go_off() -> void:
 	_first = _ticks
 
 
-# his dust, it does not wait for the ring's time
 func _settle_dust(flow: int) -> void:
 	if flow <= 0:
 		_wake.emitting = false
@@ -104,7 +101,6 @@ func _meet(was: float, now: float) -> void:
 
 
 func _carry(since: int) -> void:
-	# he came down or does something else, the ring goes on without him
 	if Engine.get_physics_frames() != _last_carried + 1 or _player.fsm.current_state.state_name != &"JUMP":
 		_wake.emitting = false
 		return
@@ -123,14 +119,12 @@ func _away() -> Vector2:
 	return global_position.direction_to(_player.body_rect().get_center())
 
 
-## when the ring that is out then left it
 func _born_at(ticks: int) -> int:
 	if every <= 0.0 or ticks < _first:
 		return _first
 	return ticks - (ticks - _first) % roundi(every * Engine.physics_ticks_per_second)
 
 
-## in px, 0 when there is no ring
 func _radius_at(ticks: int) -> float:
 	var tiles := speed * RoomClock.seconds(ticks - _born_at(ticks))
 	return tiles * TILE if tiles > 0.0 and tiles < reach else 0.0

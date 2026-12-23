@@ -1,6 +1,5 @@
 class_name Limelight
 extends Node2D
-## The pale light from the gallery that shows where to look. It wanders after its aim and goes out behind the curtain.
 
 ## from where on the gallery it comes, seen from the place it lights
 @export var gallery := Vector2(210.0, -460.0)
@@ -15,7 +14,6 @@ var is_lit := true
 var _glow := 0.0
 
 
-## there at once
 func jump_to(place: Vector2) -> void:
 	aim = place
 	global_position = place

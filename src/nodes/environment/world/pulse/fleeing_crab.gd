@@ -1,8 +1,6 @@
 class_name FleeingCrab
 extends PulseCrab
-## runs away for good when the heart it fears beats
 
-## px of its way each frame of the walk lasts
 const STRIDE := 14.0
 const GONE := 900.0
 

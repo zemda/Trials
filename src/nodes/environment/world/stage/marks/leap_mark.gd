@@ -1,6 +1,5 @@
 class_name LeapMark
 extends ChalkMark
-## Wants to see him leap, he has to come down on it.
 
 ## px a jump has to rise to count
 @export var leap := 56.0
@@ -10,7 +9,6 @@ extends ChalkMark
 ## one frame more than times, a stroke more with every leap
 @export var strokes: Sprite2D
 
-## leaps it has seen
 var seen := 0:
 	set(value):
 		seen = value

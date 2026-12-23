@@ -1,6 +1,5 @@
 class_name StuckThing
 extends Sprite2D
-## sticks between the lips of a ring until a beat opens them, then it falls. Frame 1 is how it lies
 
 signal landed
 

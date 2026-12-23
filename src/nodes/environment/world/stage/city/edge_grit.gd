@@ -1,6 +1,5 @@
 class_name EdgeGrit
 extends Node2D
-## Stone that moves outside the picture sends grit in from that edge.
 
 ## px beyond the edge
 @export var reach := 420.0

@@ -1,6 +1,5 @@
 class_name StoneSkin
 extends RigSnapshot
-## His figure as stone, lit by his eyes like everything of stone.
 
 const STONE := preload("res://assets/shaders/stone/rig_stone.tres")
 const FIGURE := preload("res://nodes/player/rig/tinted_rig.tscn")
@@ -19,7 +18,6 @@ func _init() -> void:
 	material = STONE
 
 
-## what he looks like with this speed, standing without any
 static func pose_of(host: Node, speed: Vector2, facing: float) -> RigPose:
 	var figure := FIGURE.instantiate() as TintedRig
 	host.add_child(figure)
@@ -41,6 +39,5 @@ func light(eyes: Vector2, look: float, pivot: Vector2) -> void:
 	set_instance_shader_parameter(PIVOT, pivot)
 
 
-## world y above which he is not stone yet
 func climb_to(y: float) -> void:
 	set_instance_shader_parameter(RIM, y)

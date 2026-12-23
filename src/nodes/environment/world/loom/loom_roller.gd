@@ -1,15 +1,10 @@
 class_name LoomRoller
 extends Node
-## One picture after the other. He stands on a finished one, its edge flashes from side to side, that is the flag, and he rides down on it.
 
-## a new picture begins
 signal begun(index: int)
-## nothing is left to weave
 signal ended
 
-## px he stands from the side, the next picture runs away from it
 const FROM_SIDE := 64.0
-## px every second flag stands further out, "show me the way" is found by where he comes back
 const STEP_OUT := 10.0
 
 ## which one to start with, for trying
@@ -26,7 +21,6 @@ var _time := 0.0
 var _is_taken := false
 var _cloth: LoomCloth
 
-## the upper edge on its way down
 @onready var _ride: AnimatableBody2D = $"../Ride"
 @onready var _ride_shape: CollisionShape2D = $"../Ride/Shape"
 @onready var _sunk: Node2D = $"../Web/Sunk"

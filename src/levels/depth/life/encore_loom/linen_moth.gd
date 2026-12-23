@@ -1,6 +1,5 @@
 class_name LinenMoth
 extends Node2D
-## Sits on the linen and is drawn open for as long as a thread runs through its room.
 
 ## right, left and their shadows in the same order
 @export var fore: Array[Node2D] = []

@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Shader" path="res://assets/shaders/second/embers.gdshader" id="embers"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/flames.svg" id="flames"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/heat.svg" id="heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/flames.png" id="flames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/heat.png" id="heat"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/hull.svg" id="hull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/ship/hull.png" id="hull"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/planks.svg" id="planks"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]

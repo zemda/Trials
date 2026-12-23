@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/torn_hole.svg" id="1_rim"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/torn_hole.png" id="1_rim"]
 
 [node name="TornHole" type="Node2D"]
 z_index = 1

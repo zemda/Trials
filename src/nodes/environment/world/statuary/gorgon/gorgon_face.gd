@@ -1,6 +1,5 @@
 class_name GorgonFace
 extends Node2D
-## Her head. Its place is the joint of the neck. All snakes grow from its crown, so they feel every jerk of it.
 
 const TURNED := &"turned"
 const FROM := &"from"
@@ -10,10 +9,8 @@ const SIDE := &"side"
 const HER := &"her"
 const LIDS := &"lids"
 const CLOCK := &"clock"
-## px her eye lies before the plane he walks in
 const EYE_DEPTH := 112.0
 const LEANS := 0.05
-## with her mouth less open than that her fangs are behind her lip
 const FANGS_AT := 0.12
 
 ## px that turn to stone in a second once she met her own look
@@ -25,7 +22,6 @@ const FANGS_AT := 0.12
 @export var skins: Array[ShaderMaterial]
 
 var is_stone := false
-## 0 shut, 1 wide open
 var lids := 0.0
 var turned := 0.0
 
@@ -89,7 +85,6 @@ func crown(i: int) -> Vector2:
 	return (_crowns[i] as Node2D).global_position
 
 
-## in and up, then she looks
 func hiss() -> void:
 	_wants = Vector2(draws_back, -draws_back * 0.5)
 	_gapes = 1.0

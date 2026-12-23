@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/second/wreck_piece.gd" id="wreck_piece"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/people/14_curtain.svg" id="14_curtain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/people/14_curtain.png" id="14_curtain"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]

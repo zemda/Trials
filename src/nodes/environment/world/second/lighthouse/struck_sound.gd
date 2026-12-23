@@ -1,6 +1,5 @@
 class_name StruckSound
 extends ClockSound
-## sounds from the strike of a lightning on, and breaks off with the world like all others
 
 @export var bolt: Lightning
 

@@ -1,6 +1,5 @@
 class_name LoomNeedle
 extends Node2D
-## Hangs from the beam on its thread over the place where he sews, swings after him and stabs there as he does.
 
 const TILT := 0.5
 const STAB := 0.07
@@ -20,9 +19,7 @@ var _side := RigSpring.new(3.2, 0.6)
 var _height := RigSpring.new(2.4, 0.75)
 var _tilt := RigSpring.new(2.2, 0.25)
 var _dip := 0.0
-## the edge it stabs or has left
 var _seam := 0.0
-## where he was and is, seen from the cloth
 var _was := 0.0
 var _now := 0.0
 var _player: Player

@@ -1,7 +1,6 @@
 class_name WaterProp
 extends WaterPlane
 
-# a light down there shines that much more, the water takes it again
 const UNDER_WATER := 1.3
 const DROWNED := HousePainter.MIRRORED * 2.0
 

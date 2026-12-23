@@ -1,11 +1,9 @@
 class_name VeinKnots
 extends Node2D
-## the beads of a vein: what is written burns in them, the oldest weakest
 
 const FRAME := Vector2(32.0, 32.0)
 const BURNS: Array[float] = [0.4, 0.7, 1.0]
 const HOT := 4
-## knots before a written one at which it starts to swell
 const WARNS := 3
 const HALO := 0.42
 const SWELLS := 0.16
@@ -33,7 +31,6 @@ func _burns(knot: int) -> int:
 	return -1 if rank < 0 else clampi(BURNS.size() - _vein.written.size() + rank, 0, BURNS.size() - 1)
 
 
-## 0 while its beat is far, 1 when it comes
 func _near(knot: int) -> float:
 	var away := _vein.ticks_to(knot) / (_vein.knot_time * Engine.physics_ticks_per_second)
 	return clampf(1.0 - away / (WARNS + 1.0), 0.0, 1.0)

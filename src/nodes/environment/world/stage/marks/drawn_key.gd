@@ -1,6 +1,5 @@
 class_name DrawnKey
 extends Sprite2D
-## The key that plays a scene again, chalked on the wall when somebody plays it for the first time.
 
 @export var stage: TakeStage
 ## s for one stroke

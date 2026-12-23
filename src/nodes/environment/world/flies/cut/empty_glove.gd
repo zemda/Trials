@@ -1,11 +1,8 @@
 class_name EmptyGlove
 extends Node2D
-## A glove of the two up there, resting on its fingertips. When its string is gone it falls in on itself, nobody is in it.
 
 const FALLS_FOR := 1.4
-## s, the heap at its feet is all there
 const HEAPS_IN := 0.85
-## s until its ends are all behind
 const TRAILS_IN := 0.3
 
 @export var is_right := false
@@ -38,7 +35,6 @@ func fill() -> void:
 	set_process(false)
 
 
-## px, with the wood under it, and the s since that is gone
 func sink(by: float, falls := 0.0) -> void:
 	_cloth.position.y = roundf(by)
 	_heap.position.y = roundf(by)

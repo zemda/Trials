@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
 [ext_resource type="Material" path="res://assets/shaders/stage/city_people.tres" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/fist.svg" id="fingers"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/fist_back.svg" id="hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/fist.png" id="fingers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/fist_back.png" id="hand"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 

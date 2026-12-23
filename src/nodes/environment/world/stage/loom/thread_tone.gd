@@ -1,6 +1,5 @@
 class_name ThreadTone
 extends SoundLoop
-## The thread rings as long as he runs on it.
 
 @export var thread: HeelThread
 

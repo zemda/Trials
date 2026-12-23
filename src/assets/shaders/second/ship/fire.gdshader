@@ -1,36 +1,26 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
-// a fire caught in the middle: white heat in its depth, small tongues that rise and die where it ends.
-// A front of it is the right end of a rectangle, whichever way that is turned. With a radius it is a blast around its origin and the smoke that rolls out of it
 
 uniform float clock = 0.0;
-// two soft clouds without a seam, the small one is green
 uniform sampler2D billows : filter_linear, repeat_enable;
-// from soot to white heat
 uniform vec4 ramp[10] : source_color;
 
 group_uniforms front;
-// the fire ends along the upper side of the rectangle as well
 uniform bool ends = false;
 uniform float corner = 48.0;
-// px a gap between two tongues is deep
 uniform float torn = 13.0;
-// px it stays hot behind its front, and over which it cools down after them
 uniform float hot = 90.0;
 uniform float cools = 150.0;
 
 group_uniforms blast;
 uniform float radius = 0.0;
-// how much further it gets upwards
 uniform float rising = 0.35;
 uniform float seed = 0.0;
-// seconds from one flash to the next, 0 for a single one at 0
 uniform float every = 0.0;
 
 const vec3 SMOKE[5] = {vec3(0.031, 0.029, 0.028), vec3(0.056, 0.047, 0.043), vec3(0.09, 0.069, 0.058), vec3(0.142, 0.099, 0.073), vec3(0.223, 0.141, 0.09)};
 
 varying vec2 texel;
-// the way the flames lick, in the axes of the rectangle
 varying flat vec2 lick;
 
 void vertex() {
@@ -44,7 +34,6 @@ float bayer(vec2 at) {
 	return (order[c.y * 4 + c.x] + 0.5) / 16.0;
 }
 
-// x goes across the flames, y the way they rise, 1 is once the picture
 float flames(vec2 at, float time) {
 	vec2 bent = texture(billows, vec2(at.x * 0.5, at.y * 0.9 - time * 0.155)).rg - 0.5;
 	float big = texture(billows, vec2(at.x + bent.x * 0.32, at.y - time * 0.255 + bent.y * 0.1)).r;
@@ -91,7 +80,6 @@ void fragment() {
 			float heat = 0.26 + 0.36 * core + (flame - 0.5) * (0.4 + 0.5 * core);
 			COLOR = step_of(heat + 0.6 * exp(-away / 0.13) + 0.55 * flash * exp(-away / 0.5), order);
 		} else {
-			// a puff is lit on the side of the heart
 			vec2 big = vec2(turn + 0.3, out_ * 0.55 - clock * 0.05);
 			vec2 small = vec2(turn * 2.0, out_ * 1.1 - clock * 0.08);
 			float puff = mix(texture(billows, big).r, texture(billows, small).g, 0.38);

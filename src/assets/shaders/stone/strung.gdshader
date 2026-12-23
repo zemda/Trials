@@ -1,16 +1,12 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// px a second the light comes down
 const float FALLS = 900.0;
 
-// of its picture red says how bright, green when its string comes, blue what is string
 uniform vec3 dim : source_color = vec3(0.02, 0.035, 0.035);
 uniform vec3 glow : source_color = vec3(0.5, 0.56, 0.47);
 uniform float sways = 1.0;
-// px it goes up when they are drawn
 uniform float lifts = 10.0;
-// s since the first of them
 instance uniform float clock = -1.0;
 instance uniform float pull : hint_range(0.0, 1.0) = 0.0;
 

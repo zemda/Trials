@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/beast/hide_flap.gd" id="flap"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/flap.svg" id="look"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/flap.png" id="look"]
 
 [node name="Flap" type="Sprite2D"]
 z_index = 3

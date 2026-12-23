@@ -1,20 +1,13 @@
 class_name LoomSpool
 extends Node2D
-## A spool loose in the loom: it rolls over floor and flat threads, falls past ladders and knocks him over or kills.
 
-## where it went to pieces
 signal broke(at: Vector2)
 
-## px, how far under its path it stays on the ground
 const STICK := 8.0
-## px/s down that one hears when it lands
 const HARD := 60.0
-## px a knot may lie beside its path
 const KNOT := 14.0
-## share of its hop at the far end of a thread
 const LOW_HOP := 0.25
 const REST_TIME := 0.35
-## share of its radius, who is nearer lies under it
 const OVER := 0.6
 
 @export var radius := 24.0
@@ -126,7 +119,6 @@ func lie(at: Vector2) -> void:
 	reset_physics_interpolation()
 
 
-## a brittle one falls off the ledge and breaks
 func launch(at: Vector2, push: Vector2, way: float, brittle := false) -> void:
 	lie(at)
 	_brittle = brittle
@@ -146,7 +138,6 @@ func put_away() -> void:
 		_rolls.turn(false)
 
 
-## what a plate feels of it
 func press_rect() -> Rect2:
 	if not visible:
 		return Rect2()
@@ -206,7 +197,6 @@ func _meet_knot(knot: Vector2, other: Vector2, next: Vector2) -> void:
 	_grounded = false
 
 
-## of the thread behind him, never above its knot, INF where there is none
 func _loose_height(at: Vector2) -> float:
 	var line := thread.newest()
 	if line == null or line.way != ThreadLine.Way.LOOSE or (at.x - line.left.x) * (at.x - line.right.x) > 0.0:

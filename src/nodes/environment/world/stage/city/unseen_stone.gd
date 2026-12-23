@@ -1,16 +1,12 @@
 @abstract
 class_name UnseenStone
 extends Node2D
-## Stone of a scene, a child of its stage. It wakes a while after the last lamp has left it, in the tick one falls on it it stands.
 
-## it trembles, soon it moves
 signal woke
-## a lamp has caught it while it moved
 signal caught
 
 const LOOK := &"look"
 const EYES := &"eyes"
-## it trembles in the last part of that while
 const TREMBLES := 0.35
 
 ## seconds
@@ -75,21 +71,17 @@ func _physics_process(delta: float) -> void:
 	dust.emitting = pace > 0.0
 
 
-## it does not even wait for the dark
 func is_asleep() -> bool:
 	return not stage.take.has_begun()
 
 
-## where a lamp holds it
 @abstract func seen_at() -> Rect2
 
 
-## which way the eyes have to look that hold it, 0 any
 func seen_from() -> int:
 	return 0
 
 
-## unseen, returns the px per s it made
 @abstract func stir(delta: float) -> float
 
 
@@ -97,7 +89,6 @@ func stand(_delta: float) -> void:
 	pass
 
 
-## the others are away, a new round begins
 func go_back() -> void:
 	pass
 
@@ -111,7 +102,6 @@ func reset() -> void:
 	reset_physics_interpolation()
 
 
-## he is dead, it stands there as it killed him
 func _settle() -> void:
 	body.position.x = 0.0
 	dust.emitting = false

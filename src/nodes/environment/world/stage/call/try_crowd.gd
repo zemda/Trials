@@ -1,6 +1,5 @@
 class_name TryCrowd
 extends Node2D
-## All his tries at one scene at once, let down on their strings. What failed hangs where it failed, the one that made it comes last and walks through them.
 
 ## where they play, the picture of the scene is made smaller to fit in
 @export var boards := Rect2(-384.0, -320.0, 768.0, 320.0)
@@ -19,13 +18,11 @@ extends Node2D
 @export var figures_at_least := 0.8
 @export var tone := Color(1.08, 1.08, 1.1)
 @export var tone_of_last := Color(1.25, 1.24, 1.2)
-@export var wood: Material
 
-## px below the lowest ground where the strings hold who falls
+const PUPPET := preload("try_puppet.tscn")
 const CAUGHT := 40.0
 const OVER_HEAD := 40.0
 const SETTLES := 0.12
-## px beside its place and above the boards where one still hangs unseen
 const ASIDE := 34.0
 const UNSEEN := 130.0
 const STRINGS_SEEN := 0.32
@@ -61,7 +58,6 @@ func is_prepared() -> bool:
 	return _done > _tries.size() * 2
 
 
-## one of them is hung up or measured
 func prepare_next() -> void:
 	var many := _tries.size()
 	if _done < many:
@@ -93,7 +89,7 @@ func lasts() -> float:
 
 
 func _add(track: RecordedPlayer, nth: int, is_last: bool) -> void:
-	var puppet := TryPuppet.new()
+	var puppet := PUPPET.instantiate() as TryPuppet
 	add_child(puppet)
 	puppet.act_in(_room, track, nth)
 	puppet.waits = last_waits if is_last else 0.0
@@ -105,7 +101,6 @@ func _add(track: RecordedPlayer, nth: int, is_last: bool) -> void:
 	var seconds := track.size() / GhostRecorder.SAMPLE_RATE
 	puppet.rate = clampf(seconds / plays_for, 1.0, fastest)
 	puppet.first_sample = maxf(puppet.last_sample - plays_for * puppet.rate * GhostRecorder.SAMPLE_RATE, 0.0)
-	puppet.material = wood
 	puppet.strings_seen = STRINGS_SEEN if is_last else minf(STRINGS_SEEN, STRINGS_OF_ALL / sqrt(_tries.size()))
 	puppet.modulate = tone_of_last if is_last else tone
 	puppet.z_index = 1 if is_last else 0
@@ -160,7 +155,6 @@ func _physics_process(delta: float) -> void:
 			if rest > 0.0:
 				puppet.thank(clampf(rest / 0.5, 0.0, 1.0), sin(clampf((rest - 0.4) / (bows_for - 0.6), 0.0, 1.0) * PI))
 		elif time >= puppet.comes_at() and (i % 2 == _turn or puppet.is_new()):
-			# every other tick
 			puppet.act(time, delta * 2.0)
 			if time >= puppet.ends_at():
 				puppet.hang()

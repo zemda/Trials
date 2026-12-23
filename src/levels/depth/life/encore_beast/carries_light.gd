@@ -1,10 +1,7 @@
 class_name CarriesLight
 extends Node2D
-## Somebody walks along outside and holds a hand before the light: it stands wherever the one light of the beast shines from.
 
-## px from one step to the next
 const STEP := 132.0
-## px/s at which the arm leans as far as it does
 const HURRY := 240.0
 const FOLLOWS := 3.0
 

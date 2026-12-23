@@ -1,5 +1,4 @@
 extends WeaverState
-## her own line has snapped, she hangs in his. That gives way fibre by fibre, and a strand of it goes whenever he lands on it.
 
 @export var every := 1.1
 ## px/s he has to come down with
@@ -37,7 +36,6 @@ func _feel_him(player: Player, delta: float) -> void:
 	var line := weaver.fray.line
 	var is_down := player.is_on_floor()
 	var hit := player.get_last_slide_collision() if is_down and not _was_down and _fell > lands else null
-	# nobody lands on a steep one
 	var waits := line.is_steep() or line.carries(player) and absf(player.velocity.x) < 5.0
 	_stood = _stood + delta if waits else 0.0
 	if hit != null and hit.get_collider() == line or _stood > patience:

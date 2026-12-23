@@ -1,5 +1,4 @@
 extends WormState
-## backs away from a half that comes towards it
 
 
 func update(delta: float) -> void:

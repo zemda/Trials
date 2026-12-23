@@ -1,8 +1,6 @@
 class_name SpoolLook
 extends Node2D
-## What rolls turns in steps, its light stays where it is. The thread on it gets less with every px it goes.
 
-## further than it goes between two frames: it was put back
 const JUMP := 64.0
 
 ## px from the full reel to its last turns

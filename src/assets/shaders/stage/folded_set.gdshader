@@ -1,16 +1,13 @@
 shader_type canvas_item;
-// a painted set folded up under the boards
 #include "res://assets/shaders/stage/boards.gdshaderinc"
 
-// ways of folding side by side, red and green are the place on the picture, red 0 is bare wood
+// red and green are the place on the picture, red 0 is bare wood
 uniform sampler2D fold_shape : filter_nearest;
 uniform sampler2D fold_normal : filter_nearest;
 uniform vec2 fold_size = vec2(80.0, 128.0);
 uniform vec3 wood : source_color = vec3(0.42, 0.3, 0.19);
 instance uniform float fold = 0.0;
-// below this part of a picture stands its name
 instance uniform float painted = 0.68;
-// of its DepthPlane
 uniform float plane = 1.0;
 
 void vertex() {

@@ -1,6 +1,5 @@
 class_name HoverMark
 extends ChalkMark
-## Chalk in the air: wants him to rise into it on his wings.
 
 ## px under the chalk it already has him, he rises on while the stage knocks
 @export var early := 22.0

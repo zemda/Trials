@@ -1,26 +1,18 @@
 class_name StringPose
 extends RefCounted
-## one tick of a puppet's string
 
 const END := StringTail.STICKS + 2
 
-## the lower end of what is tight, where it is tied or the upper fist
 var tie := Vector2.ZERO
 var length := 0.0
-## x of the strand over him
 var strand := 0.0
-## 1 while he holds it, and once his fists are on it
 var held := 0.0
 var taken := 0.0
-## out of the upper fist through the lower one and down
 var end := PackedVector2Array()
-## how far its upper end and its middle are off (px)
 var lean := 0.0
 var bow := 0.0
 var shake := 0.0
-## how far up on it the pull is (px)
 var pull := 0.0
-## the edge it runs over, the open side of it, and 1 while it lies on it
 var edge := Vector2.ZERO
 var side := 0.0
 var bent := 0.0

@@ -1,10 +1,8 @@
 class_name HouseLights
 extends Node2D
-## The lamps over the seats. When he comes down on the boards they go up one after the other, from the stage to the front door.
 
 signal lit(at: Vector2)
 signal up
-## he starts again
 signal went_out
 
 ## s from his landing to the first, and between two
@@ -16,7 +14,6 @@ signal went_out
 ## what lies over the house until then
 @export var dark: CanvasItem
 
-## 1, less while something is played
 var level := 1.0:
 	set(value):
 		level = value
@@ -28,7 +25,6 @@ var _lights: Array[CanvasItem] = []
 var _dims: Tween
 
 @onready var _click: AudioStreamPlayer2D = $Click
-## in the order they go up
 @onready var _lamps := $Lamps.get_children()
 
 

@@ -1,7 +1,6 @@
 class_name VeinWay
 extends Line2D
-## one drawing of the vein along a way of his, the knots lie evenly on it from its first point on
-## 55 px from one to the next and the light runs as fast as he does
+## knots lie 55 px apart, so the light runs as fast as he does
 
 signal lit(at: Vector2)
 signal went_out(at: Vector2)
@@ -11,7 +10,6 @@ const FLASH := 0.45
 const BEATS := Color(1.0, 0.95, 0.86)
 const WRITES := Color(1.0, 0.72, 0.34)
 const ANSWERS := Color(1.0, 0.36, 0.2)
-## parts of the halo, a thud opens, a knot he writes closes
 const WIDE := 1.15
 const CLOSE := 0.3
 const MARGIN := 64.0
@@ -78,7 +76,6 @@ func knots_behind() -> int:
 	return roundi(echo / _vein.knot_time)
 
 
-## where on the vein somebody is, in knots
 func knot_at(world: Vector2) -> float:
 	var at := to_local(world)
 	var least := INF
@@ -93,7 +90,6 @@ func knot_at(world: Vector2) -> float:
 	return begins + there / gone * spans
 
 
-## where the knot is, in its own space
 func place(knot: int) -> Vector2:
 	if _places.is_empty():
 		for i in Vein.of(self).knots:

@@ -1,6 +1,5 @@
 class_name SilentRoom
 extends Node2D
-## no heart beats while he is in here
 
 const CELL := 16.0
 

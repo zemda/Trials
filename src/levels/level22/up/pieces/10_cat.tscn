@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/thrown_cat.gd" id="d1_thrown_cat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_cat.svg" id="d2_10_cat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/10_cat.png" id="d2_10_cat"]
 
 [sub_resource type="Animation" id="Waits"]
 length = 0.1

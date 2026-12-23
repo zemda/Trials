@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/crates.svg" id="p_crates"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/causeway.tscn" id="p_way"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/stair.svg" id="p_stair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/stair.png" id="p_stair"]
 
 [node name="B04AmongTheLegs" type="Node2D" unique_id=852363895]
 

@@ -1,6 +1,5 @@
 class_name FlagSide
 extends Node
-## Child of a flag: which way he looks when he gets up there again.
 
 @export_range(-1, 1, 2) var side := -1
 

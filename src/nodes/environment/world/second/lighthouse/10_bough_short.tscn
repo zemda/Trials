@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/second/lightning.gd" id="lightning"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted_shape"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/lighthouse/storm_bough.gd" id="storm_bough"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/10_bough_short.svg" id="10_bough_short"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/strike/10_bough_short.png" id="10_bough_short"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
 
 [node name="ShortBough" type="StaticBody2D"]

@@ -1,7 +1,6 @@
 @tool
 class_name WovenRib
 extends StaticBody2D
-## A hard piece in the picture that hangs over the floor of a strip. Closed from below and from the sides, open at the top like a basket. Its place is its lower left end.
 
 @export_range(1.0, 40.0) var tiles := 5.0:
 	set(value):

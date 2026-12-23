@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://levels/depth/life/encore_stone/city_stone.gd" id="stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_cord.tres" id="cord"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/sits.svg" id="sits"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/crowd.svg" id="crowd"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/crowd_top.svg" id="crowd_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/sits.png" id="sits"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/crowd.png" id="crowd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/crowd_top.png" id="crowd_top"]
 
 [sub_resource type="Gradient" id="IntoTheDark"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)

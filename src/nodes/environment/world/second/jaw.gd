@@ -1,15 +1,11 @@
 class_name Jaw
 extends Node2D
-## the end of a level that has no way out: the lamp shows teeth all around, and they shut with his leap
 
 signal area_level_completed
 
-## ticks from the take-off until it is shut
 const BITE := 72
-## hopping on the spot brings it this near, then it shuts as well
 const NEARLY := 0.4
 const FLASH := 0.08
-## seconds in the dark with his heart
 const AFTER := 1.6
 const HUD := &"hud"
 const CHEST := Vector2(0.0, -16.0)
@@ -95,7 +91,6 @@ func _on_passed(ticks: int) -> void:
 		_shut()
 
 
-# it creeps up on him before it snaps
 func _open_after(air: float) -> float:
 	var part := clampf(air / BITE, 0.0, 1.0)
 	return _open_before * (1.0 - 0.5 * pow(part, 1.5) - 0.5 * pow(part, 6.0))
@@ -103,7 +98,6 @@ func _open_after(air: float) -> float:
 
 func _shut() -> void:
 	_open = 0.0
-	# time stands, his heart is all there is
 	_player.velocity = Vector2.ZERO
 	_player.set_physics_process(false)
 	_player.camera.shake(14.0, 0.5)

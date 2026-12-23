@@ -1,20 +1,15 @@
 shader_type canvas_item;
 
-// Him as stone, in the light of stone.gdshader. His figure is flat, so the way a pixel faces comes from its outline.
-
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D grain : repeat_enable, filter_nearest;
 uniform vec3 marble : source_color = vec3(0.86, 0.80, 0.68);
 uniform vec3 star : source_color = vec3(0.34, 0.58, 0.62);
 uniform vec3 night : source_color = vec3(0.030, 0.052, 0.066);
-// px over which its edges are round
 uniform float round_off = 3.0;
 uniform float front = 64.0;
 uniform float reach = 320.0;
-// 1 in his look, 0 behind his back
 instance uniform float look = 1.0;
 instance uniform vec2 eyes;
-// world y above which it is not stone yet
 instance uniform float rim = -1000000.0;
 instance uniform vec2 pivot;
 

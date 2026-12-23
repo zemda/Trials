@@ -1,11 +1,9 @@
 class_name ForkLight
 extends Line2D
-## light runs up a road's trail as long as a beat would send a half that way
 
 signal opened
 
 const FADE := 0.12
-## px before the fork where nothing may lie any more, less than the gap between two worms
 const CLEAR := 6.0 * WormRoad.TILE
 
 @export var road: WormRoad

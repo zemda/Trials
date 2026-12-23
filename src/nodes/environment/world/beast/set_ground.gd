@@ -1,7 +1,6 @@
 extends TileMapLayer
-## ground that turns with the set, the map's own skin does not reach it
 
-## tiles after which every skin comes round: its picture starts anew in each quadrant
+## tiles after which every skin comes round, its picture starts anew in each quadrant
 const ROUND := 64
 
 

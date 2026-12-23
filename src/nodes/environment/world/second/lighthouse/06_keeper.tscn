@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_keeper.svg" id="06_keeper"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_struck.svg" id="06_struck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_keeper.png" id="06_keeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_lighthouse/caught/06_struck.png" id="06_struck"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
 
 [sub_resource type="Animation" id="HeldPose"]

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_5lr6b"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_aswd6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="x_bell"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.png" id="x_gallows"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="x_inrow"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="x_ring"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="x_sweep"]
@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/ladder.svg" id="p_ladder"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/line.svg" id="p_line"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/high_gallows.svg" id="p_high"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/high_gallows.png" id="p_high"]
 
 [node name="B02TheHang" type="Node2D" unique_id=623637688]
 

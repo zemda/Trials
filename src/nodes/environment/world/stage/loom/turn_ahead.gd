@@ -1,6 +1,5 @@
 class_name TurnAhead
 extends Node2D
-## It is still light, and what turns the set over is starting already.
 
 signal comes
 

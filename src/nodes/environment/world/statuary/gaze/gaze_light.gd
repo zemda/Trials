@@ -1,6 +1,5 @@
 class_name GazeLight
 extends ScreenQuad
-## What he looks at lies in a pale light, the half behind his back in shade.
 
 const SHADER := preload("res://assets/shaders/stone/gaze_light.gdshader")
 
@@ -10,7 +9,6 @@ var _gaze: PlayerGaze
 
 
 func build(context: DepthContext) -> void:
-	# a light throws no shadow
 	visibility_layer = PlayShapes.SHADOWLESS
 	shader_material.shader = SHADER
 	shader_material.set_shader_parameter(&"shade", shade)

@@ -1,6 +1,5 @@
 class_name Burst
 extends Node2D
-## heard and felt in the tick its room's time first runs, under a piece in the tick that one comes to its end
 
 @export var shake_strength := 3.0
 @export var shake_time := 0.35

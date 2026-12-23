@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_yard.svg" id="06_yard"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_wash.svg" id="06_wash"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_washer.svg" id="06_washer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_wash.png" id="06_wash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/06_washer.png" id="06_washer"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Shader" path="res://assets/shaders/second/caught_crumbs.gdshader" id="caught_crumbs"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]

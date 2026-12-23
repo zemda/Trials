@@ -1,11 +1,8 @@
 class_name FoldWay
 extends GambleWay
-## through the flesh from one pair of lips to another, a nerve runs beside it
 
-## the lips are in a ceiling, he comes out under it
 const UNDER := Vector2(0.0, 22.0)
 
-## corners between the two pairs of lips, px from the first
 var bends := PackedVector2Array()
 
 var _line := PackedVector2Array()

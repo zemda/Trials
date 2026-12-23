@@ -38,7 +38,6 @@ func take(player: Player, mouth: Mouth) -> void:
 	var hold := from if mouth.throat == 0.0 else mouth.global_position - out * (mouth.throat * Mouth.CELL * 0.5)
 	var way := 1.0 if (body.get_center() - mouth.global_position).dot(side) >= 0.0 else -1.0
 	var land := mouth.global_position + side * way * (half + BEYOND)
-	# a mouth overhead lets him drop, the others set him on their rim
 	land.y = from.y if out.y > 0.5 else land.y - feet
 	_show = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_show.tween_method(func(part: float) -> void: _player.global_position = from.lerp(hold, part), 0.0, 1.0, SUCK)

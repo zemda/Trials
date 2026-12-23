@@ -1,29 +1,21 @@
-// what a row of lamps sends through the gaps of the boards below it, the boards lie at 0 and run away from the viewer
 #include "res://assets/shaders/lamp/lamp.gdshaderinc"
 
 const int LAMPS = 26;
-// half of him and how high he is
 const vec2 HIM = vec2(6.0, 30.0);
 
 uniform float power[LAMPS];
-// the first of the row, px to the next and how far one reaches over the boards
 uniform vec2 first = vec2(796.0, -178.0);
 uniform float every = 72.0;
 uniform float spread = 46.0;
-// a lamp by itself before the row and one behind it, how far they reach is their z
 uniform vec3 alone = vec3(440.0, -87.0, 170.0);
 uniform vec3 behind = vec3(2752.0, -106.0, 90.0);
 uniform float alone_power = 1.0;
 uniform float behind_power = 0.4;
-// how wide it burns by itself and in the row, a wide one throws soft light
 uniform vec2 bulbs = vec2(8.0, 20.0);
 uniform float board = 16.0;
 uniform float gap = 0.8;
-// his feet
 uniform vec2 stands = vec2(-1e5, 0.0);
-// where the cellar begins
 uniform vec2 corner = vec2(16.0, 5.0);
-// px below the boards at which a third of the light is left
 uniform float sinks = 130.0;
 uniform float ray_gain = 1.6;
 uniform float glow_gain = 0.5;
@@ -32,12 +24,10 @@ varying vec2 place;
 varying flat vec2 eye;
 varying flat vec4 tint;
 
-// a point of the picture on the plane that seems `scale` as large as the front
 vec2 on_plane(vec2 at, float scale) {
 	return eye + (at - eye) / scale;
 }
 
-// some boards lie close, some have shrunk
 float gap_luck(float through) {
 	float number = through / board;
 	float low = floor(number);
@@ -57,7 +47,6 @@ float open_until(float x, float wide) {
 	return 2.0 * wide * number + clamp(x - number * board, -wide, wide);
 }
 
-// light between two points one behind the other, x are the rays through the gaps, y the glow around them
 vec2 through_boards(vec2 near, vec2 far, vec2 lamp_at, float reach, float bulb) {
 	vec2 grown = 1.0 - vec2(near.y, far.y) / lamp_at.y;
 	vec2 through = lamp_at.x + (vec2(near.x, far.x) - lamp_at.x) / grown;
@@ -73,7 +62,6 @@ float facing(vec2 at, vec2 lamp_at, vec3 normal, float turned) {
 	return mix(1.0, max(dot(normal, normalize(vec3(lamp_at - at, 60.0))), 0.0), turned);
 }
 
-// `turned` is how much it matters where a surface looks, the air looks nowhere
 float under_lamps(vec2 near, vec2 far, vec3 normal, float turned) {
 	vec2 both = vec2(ray_gain, glow_gain);
 	float sum = 0.0;
@@ -92,7 +80,6 @@ float under_lamps(vec2 near, vec2 far, vec3 normal, float turned) {
 	return sum;
 }
 
-// on top of the boards, `deep` px behind the middle of the floor
 float on_boards(float along, float deep) {
 	bool before = along < 0.5 * (alone.x + behind.x);
 	vec3 single = before ? alone : behind;

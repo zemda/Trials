@@ -12,7 +12,6 @@ func _enter() -> void:
 	clock = 0.0
 
 
-# runs the clock, from 0 to 1
 func share(delta: float, time: float) -> float:
 	clock = minf(clock + delta, time)
 	return clock / time

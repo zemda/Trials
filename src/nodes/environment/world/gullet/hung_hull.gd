@@ -1,6 +1,5 @@
 class_name HungHull
 extends Node2D
-## a wreck that hangs in sinews over a way: a beat draws it up, and he holds it up while he is under it
 
 signal drawn_up
 signal let_down
@@ -8,7 +7,6 @@ signal let_down
 const STIFFNESS := 700.0
 const DAMPING := 30.0
 const STILL := 0.002
-## px before it in which he counts as under it
 const BEFORE := 8.0
 const THICKER := 0.3
 

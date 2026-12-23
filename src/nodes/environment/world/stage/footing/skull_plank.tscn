@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/footing/skull_plank.gd" id="floor"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/plank.svg" id="board"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/plank.png" id="board"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/plank_break.svg" id="break"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/skull.svg" id="skull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/skull.png" id="skull"]
 [ext_resource type="Shader" path="res://assets/shaders/stage/dangle.gdshader" id="dangle"]
 
 [sub_resource type="ShaderMaterial" id="Dangling"]

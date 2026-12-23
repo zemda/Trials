@@ -1,6 +1,5 @@
 class_name Drip
 extends Node2D
-## Drops that fall one after the other, each from another place of its width.
 
 const COLOR := Color(0.6, 0.73, 0.73, 0.75)
 const DROP := Vector2(1, 3)

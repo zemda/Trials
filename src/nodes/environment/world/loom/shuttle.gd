@@ -1,15 +1,12 @@
 class_name Shuttle
 extends Trap
-## a shuttle shot from its box along the floor at knee height, it kills and cuts threads
 
-## its box lights, what sits on the warp has time to duck
 signal warned(from_far: bool)
 signal shot(from_far: bool)
 signal landed(from_far: bool)
 signal called_off
 
 const TILE := 16.0
-## tiles it lies back in its box, and its nose looks out while the box is lit
 const RESTS := -1.9
 const NOSE := -0.5
 
@@ -35,10 +32,8 @@ const NOSE := -0.5
 @export var under: Area2D
 
 var from_far := false
-## ticks until it leaves the box
 var wait := 0
 var travelled := 0.0
-## px it has come out of its box before it flies
 var peek := RESTS * TILE
 
 var _stepped := false
@@ -58,12 +53,10 @@ func _setup() -> void:
 		under.body_entered.connect(_on_under)
 
 
-## with shows it knocks and peeks out of its box that long before the box lights
 func send(from_other := false, shows := 0.0) -> void:
 	_arm(from_other, roundi((warn + shows) * Engine.physics_ticks_per_second))
 
 
-## back into its box, nobody sends it any more
 func call_off() -> void:
 	reset()
 	called_off.emit()
@@ -81,7 +74,6 @@ func is_lit() -> bool:
 	return is_coming() and wait <= roundi(warn * Engine.physics_ticks_per_second)
 
 
-## middle of the shuttle at so much of its way, from the node
 func middle(gone: float) -> Vector2:
 	var start := reach * TILE if from_far else 0.0
 	var way := -signf(reach) if from_far else signf(reach)
@@ -141,7 +133,6 @@ func _reset_state() -> void:
 	lie_back()
 
 
-## in the box it is shot from next
 func lie_back() -> void:
 	peek = RESTS * TILE
 	_apply_pose()

@@ -1,16 +1,11 @@
 shader_type canvas_item;
 
-// drawn with every lamp on, `power` says which of them are: seven along the hall, then what comes last
 uniform float power[9];
-// where on the picture the first lamp hangs and where the seventh
 uniform vec2 span = vec2(0.0, 1.0);
-// one of the last alone, -1 is lit by the seven
 uniform int only = -1;
 uniform vec3 night : source_color = vec3(0.17, 0.18, 0.26);
-// px who sits in it gets up, and the lamp the wave has come to
 uniform float up = 0.0;
 uniform float wave = -1.0;
-// px from one head to the next, they nod
 uniform float seat = 0.0;
 
 varying float along;

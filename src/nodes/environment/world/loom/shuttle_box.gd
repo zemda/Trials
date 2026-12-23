@@ -1,6 +1,5 @@
 class_name ShuttleBox
 extends Node2D
-## Where a shuttle lies. Its lamp goes on and its stick is drawn back before one flies, it gives when one comes home.
 
 @export var shuttle: Shuttle
 @export var is_far := false

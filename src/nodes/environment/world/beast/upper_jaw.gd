@@ -1,8 +1,6 @@
 class_name UpperJaw
 extends Area2D
-## Teeth that hang from a canvas board, put it under one. Only their tips bite. In the take they stand up behind him.
 
-## it has come down on its place
 signal bit
 
 const TILE := 16.0

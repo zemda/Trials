@@ -1,14 +1,11 @@
 extends Node2D
 
-## px it splashes over its face
 const SPLASH := 16.0
-## px the vapour stands over it
 const VAPOUR := 72.0
 const ACID_Z := 3
 const BEHIND_ROCK := -1
 const STIFF := 60.0
 const LOSS := 7.0
-## s between two twitches towards where the next beat drives it
 const TWITCH_EVERY := 1.6
 const TWITCH := 9.0
 
@@ -47,7 +44,6 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	# it trembles while it hangs there, and is upside down until it is halfway down
 	var shake := 2.0 if is_equal_approx(_lake.under, -1.0) and Engine.get_physics_frames() % 4 < 2 else 0.0
 	position = Vector2(shake, -_lake.size.y * Lake.TILE / 2.0)
 	scale.y = -1.0 if _lake.under < 0.0 else 1.0
@@ -60,6 +56,5 @@ func _draw() -> void:
 	set_process(_way() != 0.0)
 
 
-## where the next beat drives it, a lake that never runs has weed that stands
 func _way() -> float:
 	return _lake.next * signf(_lake.flow)

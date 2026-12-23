@@ -1,8 +1,6 @@
 shader_type canvas_item;
-// what stands under the boards
 #include "res://assets/shaders/stage/boards.gdshaderinc"
 
-// of its DepthPlane
 instance uniform float plane = 1.0;
 
 void vertex() {

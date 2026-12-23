@@ -1,11 +1,8 @@
 class_name ShuttleGamble
 extends Gamble
-## an empty shuttle that lies open beside the way: the next clack shoots it, two lamps show where to
 
-## px from it to each sign, and to its own tips
 const ASIDE := 30.0
 const TIP := Vector2(25.0, -8.0)
-## px from which it notices him, px it jerks then, and px the threads swing
 const NOTICES := 96.0
 const JERK := 7.0
 const SWING := 4.0
@@ -45,7 +42,6 @@ func _physics_process(delta: float) -> void:
 		_notice(maxf(away.x, away.y) < NOTICES)
 
 
-## it jerks in its box and there is light in it as long as he is near
 func _notice(is_near: bool) -> void:
 	if _has_noticed == is_near:
 		return

@@ -1,20 +1,14 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// s the world has gone on
 uniform float clock = 0.0;
-// px it goes to the side and down, there and back in so many seconds
 uniform vec2 moves = vec2(6.0, 2.0);
 uniform float seconds = 4.0;
 uniform float ahead = 0.0;
-// texels its line rises and falls
 uniform float ripples = 1.6;
-// texels per s it runs on to the side
 uniform float runs = 0.0;
-// how much brighter and darker the foam gets that runs down
 uniform float falls = 0.0;
 uniform vec3 tint : source_color = vec3(1.0);
-// px where it begins and where all of it is there
 uniform vec2 shore = vec2(-2e5, -1e5);
 
 varying float along;

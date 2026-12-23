@@ -1,6 +1,5 @@
 class_name StoneBodyTrack
 extends ReplayTrack
-## A ghost's stone shows where it hung and fell, in one pose for all.
 
 const LEAP := Vector2(200.0, -120.0)
 

@@ -1,6 +1,5 @@
 class_name WeaverBonds
 extends Node2D
-## His threads round her, and in the air the piece of the new one that already lies on her.
 
 @export var weaver: Weaver
 ## px, half of what they go round
@@ -9,7 +8,6 @@ extends Node2D
 ## seconds a thread takes from the timber to her
 @export var pulls := 0.16
 
-## where each goes into her and comes out again
 var _ends := PackedVector2Array()
 var _from := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var _age := 1.0
@@ -40,7 +38,6 @@ func tie(from: Vector2, to: Vector2) -> void:
 	_age = 0.0
 
 
-## his newest thread, or null. It lies on her while it is in the air and would hold
 func feel(line: ThreadLine) -> void:
 	var lies := line != null and line.way == ThreadLine.Way.LOOSE and line.holds
 	var piece := weaver.piece_in(line.left, line.right) if lies else Vector2.ZERO
@@ -70,7 +67,6 @@ func _draw() -> void:
 		draw_polyline(_felt, catching, 4.0 if _is_caught else 2.0)
 
 
-## where it lay when it caught her does not matter, it is wound over her middle
 func _wind(from: Vector2, to: Vector2) -> void:
 	var way := (to - from).normalized()
 	var reach := 1.0 / (way / girth).length()

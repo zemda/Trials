@@ -1,6 +1,5 @@
 class_name LeftBody
 extends Node2D
-## Whenever he goes back a second, what he was stays there as stone. One at a time, the last one crumbles.
 
 ## taken in turn, moving the one he stands on would throw him
 @export var stones: Array[StoneBody] = []
@@ -14,7 +13,6 @@ func _ready() -> void:
 	_player.recall.leaving.connect(_leave)
 
 
-## what is left of him now, look at its visible
 func stone() -> StoneBody:
 	return stones[_turn]
 

@@ -1,16 +1,11 @@
 shader_type canvas_item;
-// soup that leaves its pot in beads, one after the other, until they burst on the deck
 
 uniform float clock = 0.0;
 uniform float gravity = 300.0;
-// px from the pot down to the deck
 uniform float ground = 100.0;
-// px per second, slowest and fastest
 uniform vec2 thrown = vec2(40.0, 150.0);
-// where they fly, 0 is up, and how wide
 uniform float aim = -0.9;
 uniform float fan = 0.9;
-// seconds from one splash of the pot to the next
 uniform float every = 2.2;
 uniform vec4 pale : source_color = vec4(1.0, 0.84, 0.46, 1.0);
 uniform vec4 deep : source_color = vec4(0.74, 0.43, 0.15, 1.0);

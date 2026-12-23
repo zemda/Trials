@@ -1,6 +1,5 @@
 class_name StageLamps
 extends Node
-## The lamps of the theatre: they show where to look, throw the shadows and jump at every blow.
 
 const CHEST := Vector2(0.0, -20.0)
 
@@ -28,7 +27,6 @@ func _process(_delta: float) -> void:
 	limelight.aim = _worth_seeing() + CHEST
 
 
-## where the light goes: his place, then the one who shows him, then himself
 func _worth_seeing() -> Vector2:
 	if stage.mark.is_asked_for:
 		return stage.mark.global_position

@@ -1,8 +1,6 @@
 class_name OldSelf
 extends Node2D
-## What he did before a hand took him is done again by a wooden one. It pulls its string too, and the hand goes for it.
 
-## there is another part, or none any more
 signal learned
 
 @export var watch: StringWatch
@@ -29,9 +27,7 @@ signal learned
 @onready var _fsm: FSM = $FSM
 
 var part: RecordingPart
-## where it stands
 var place := Vector2.ZERO
-## the hand that has it
 var taker: BoneHand
 
 var _take: Take
@@ -54,7 +50,6 @@ func _ready() -> void:
 	if not rehearsed.is_empty():
 		_learn(RecordingPart.unpack(rehearsed))
 		_is_rehearsal = part != null
-	# there may be no flag before it
 	_begin_take.call_deferred()
 
 
@@ -77,7 +72,6 @@ func is_needed() -> bool:
 	return part != null and height > helps_between.x and height < helps_between.y
 
 
-## those it pulls with are ready as well
 func is_ready() -> bool:
 	return part == null or _fsm.current_state.state_name in [&"AWAY", &"COMES"] and _fsm.current_state.is_ready()
 
@@ -86,7 +80,6 @@ func may_come() -> bool:
 	return together_with.all(func(other: OldSelf) -> bool: return other.is_ready())
 
 
-## s it hangs there until its pull falls together with theirs
 func waits_for_them() -> float:
 	var latest := _pulls_at
 	for other in together_with:
@@ -128,7 +121,6 @@ func _learn(played: RecordingPart) -> void:
 	learned.emit()
 
 
-# s from its first sample
 func _pull_in(played: RecordingPart) -> float:
 	for row in played.samples:
 		if played.player.figure_at(row) & RigStateCodec.BIT_ROPE != 0:

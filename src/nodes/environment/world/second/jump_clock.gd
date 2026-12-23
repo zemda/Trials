@@ -1,7 +1,5 @@
 class_name JumpClock
 extends RoomClock
-## the time of a room that takes one step for every jump off its floors, first the wait and then the step
-## X takes the last one back, once
 
 ## fewer ticks back would pass unseen
 const LEAST_BACK := 6
@@ -15,7 +13,6 @@ const LEAST_BACK := 6
 
 var _wait := 0
 var _step := 0
-## where the last jump was made and where it leads
 var _from := 0
 var _to := 0
 
@@ -38,17 +35,14 @@ func after_jump(_air: int) -> int:
 	return _to if ticks < _to else _to + _step
 
 
-## how many steps are done then, with the share of the one that is under way
 func steps_at(then: int) -> float:
 	return floorf(then / float(_step)) + clampf(float(then % _step - _wait) / maxi(_step - _wait, 1), 0.0, 1.0)
 
 
-## how many steps have begun by then
 func begun_at(then: int) -> int:
 	return floori((then + _step - _wait) / float(_step))
 
 
-## how much of the wait between a take-off and its step is over, 0 when he waits for nothing
 func waited_at(then: int) -> float:
 	var since := then % _step
 	return since / float(_wait) if since < _wait else 0.0
@@ -62,7 +56,6 @@ func holds(body: Rect2) -> bool:
 func owed() -> int:
 	if _to == _from or not holds(_player.body_rect()):
 		return 0
-	# it takes no footing away from under him
 	if _ridden() != null or not _is_free_at(_from, null):
 		return 0
 	return maxi(ticks - _from - _wait, LEAST_BACK)
@@ -81,7 +74,6 @@ func free_ticks_back(most: int) -> int:
 
 func _on_passed(by: int) -> void:
 	if ticks > _to:
-		# once it goes back it goes all the way
 		var then := ticks - absi(by)
 		ticks = then if then > _to + _wait else _to
 	elif by > 0:
@@ -89,12 +81,9 @@ func _on_passed(by: int) -> void:
 
 
 func _on_jumped() -> void:
-	# off a wall he is slower
 	if _player.velocity.y > _player.movement_data.jump_velocity * 0.9 or not holds(_player.body_rect()):
 		return
-	# down again before the last one came to its step, he only starts its wait over
 	if ticks == _to or ticks > _from + _wait:
 		_from = _to
 		_to += _step
-	# the take-off is its first tick
 	ticks = _from + 1

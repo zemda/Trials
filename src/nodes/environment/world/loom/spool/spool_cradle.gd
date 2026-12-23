@@ -1,11 +1,8 @@
 class_name SpoolCradle
 extends Node2D
-## A spool leans in it. It wobbles while a thread of his begins here. Once that is tied it rocks its wedge out and goes the way he went, at once if he has already gone on. The next lies ready soon after.
 
-## how far it leans out at each rock, the last one gets the wedge out
 const ROCKS: Array[float] = [0.14, 0.24, 0.36]
 const CREAKS: Array[float] = [0.5, 0.85, 1.4]
-## share of a rock in which it leans out and falls back
 const SWINGS := 0.7
 
 @export var spool: ThreadSpool
@@ -22,7 +19,6 @@ const SWINGS := 0.7
 
 var _wobble := 0.0
 var _empty := 0.0
-## seconds it still rocks, and which rock it is at
 var _left := 0.0
 var _rock := -1
 var _way := 1.0

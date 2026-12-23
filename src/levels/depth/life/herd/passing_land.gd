@@ -1,8 +1,6 @@
 class_name PassingLand
 extends Node2D
-# what stands in the deep goes by while she walks over it or the herd gallops
 
-# px it has gone by
 var gone := 0.0
 
 var _chapel: Chapel

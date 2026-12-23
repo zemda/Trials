@@ -1,6 +1,5 @@
 class_name BreathTufts
 extends Node2D
-## painted tufts on the walls of a breath, they lean the way the next one will go; what hangs here swings in it
 
 const LEANS := 0.5
 const SWING_TIME := 0.35

@@ -1,5 +1,4 @@
 extends WormState
-## too short to live, falls apart under him
 
 const TAKES := 0.5
 const SHAKE := Vector2(2.0, 1.0)

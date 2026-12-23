@@ -1,12 +1,9 @@
 shader_type canvas_item;
 render_mode unshaded, skip_vertex_transform, blend_disabled;
-// what is seen, turned around him: the tower goes over. Nothing but a round of light holds while it turns
 
 uniform sampler2D seen : hint_screen_texture, filter_linear, repeat_disable;
 uniform vec2 around = vec2(0.0);
-// clockwise, radians
 uniform float lean = 0.0;
-// how far the light reaches, px
 uniform float lit = 4000.0;
 
 varying vec2 at;

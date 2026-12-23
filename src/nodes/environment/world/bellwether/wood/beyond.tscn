@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/wood/wood_beyond.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_3_growths.svg" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_3_beards.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_3_growths.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_3_beards.png" id="3"]
 
 [node name="Beyond" type="Node2D"]
 z_index = -3

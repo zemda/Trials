@@ -1,6 +1,5 @@
 class_name LitByClock
 extends Node2D
-## Comes up with the time of a clock and goes out with it.
 
 @export var clock: RoomClock
 ## 1/s

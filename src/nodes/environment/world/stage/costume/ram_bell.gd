@@ -1,6 +1,5 @@
 class_name RamBell
 extends Node2D
-## The bell at the neck of the ram's head: it rings when who wears it storms off, and at the edge of the view when the light comes back and a puppet is to wear it.
 
 ## px a second, he does not run that fast
 const STORMS := 330.0

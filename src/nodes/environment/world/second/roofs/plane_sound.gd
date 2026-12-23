@@ -1,6 +1,5 @@
 class_name PlaneSound
 extends ClockSound
-## the sound of a thing that changes planes: `before` seconds into it that thing is on yours
 
 var _heard := 0
 

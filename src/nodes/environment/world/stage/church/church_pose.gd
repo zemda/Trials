@@ -1,8 +1,6 @@
 class_name ChurchPose
 extends RefCounted
-## What of the church is drawn before him.
 
-# x along the way, y behind the play plane
 var at := Vector2.ZERO
 var floor_y := 0.0
 var cross := Vector2.ZERO

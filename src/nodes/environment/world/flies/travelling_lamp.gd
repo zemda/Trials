@@ -1,12 +1,10 @@
 class_name TravellingLamp
 extends Node2D
-## The one lamp up here. It goes along with him on its line, and everything in the group LIT is lit by it.
 
 signal went_out
 
 const LIT := &"lamplit"
 const LINE := 900.0
-## world heights the glow from far below fades between, as laid out
 const DEEP_SPAN := Vector2(-1200.0, 300.0)
 
 ## where it hangs, seen from him, x towards the middle of the shaft
@@ -44,7 +42,7 @@ var _planes: Array[VistaPlane] = []
 
 func _ready() -> void:
 	_player = GameManager.get_player()
-	# he is not at his place yet, and the sheets behind the level are built in the first frames
+	# he is not at his place yet and the sheets are built in the first frames
 	for i in 12:
 		await get_tree().process_frame
 		if i == 1:
@@ -52,14 +50,12 @@ func _ready() -> void:
 	_find_lit()
 
 
-## there at once, without a swing
 func go_to_him() -> void:
 	global_position = _aim()
 	_speed = Vector2.ZERO
 	reset_physics_interpolation()
 
 
-## a blow near it sets it swinging
 func shove(at: Vector2) -> void:
 	var away := global_position.x - at.x
 	_turn += shoves * (1.0 if away >= 0.0 else -1.0) / (1.0 + absf(away) / 160.0)

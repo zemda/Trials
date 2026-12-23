@@ -3,12 +3,10 @@ extends Area2D
 
 signal struck
 signal rang
-## it was not heard
 signal muffled
 
 const PUSH := 5.2
 const DULL := 1.4
-# radians, speed
 const WIND := Vector2(0.035, 1.1)
 const DIM := Color(0.75, 0.75, 0.75)
 const LIT := Color(1.9, 1.9, 1.9)

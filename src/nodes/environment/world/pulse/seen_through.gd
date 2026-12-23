@@ -1,6 +1,5 @@
 class_name SeenThrough
 extends Polygon2D
-## Lies behind a hole in the wall, is cut to it and stays back when the view moves past it.
 
 const AGE := &"age"
 const OVER := 4.0

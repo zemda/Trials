@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_room_officers.svg" id="12_room_officers"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_dinner.svg" id="12_dinner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_room_officers.png" id="12_room_officers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_dinner.png" id="12_dinner"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="Animation" id="PeopleCaughtPose"]

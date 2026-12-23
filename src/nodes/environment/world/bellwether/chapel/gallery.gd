@@ -4,19 +4,16 @@ extends StaticBody2D
 signal broke
 
 const THICK := 12.0
-# over the deck, a rail stands on it
 const RAIL := 26.0
-const WHOLE := preload("res://assets/sprites/world/chapel/gallery.svg")
+const WHOLE := preload("res://assets/sprites/world/chapel/gallery.png")
 const PULPIT := preload("res://assets/sprites/world/chapel/pulpit.svg")
 const CHAIN := preload("res://assets/sprites/world/chapel/chain.svg")
 const WHOLE_CHAINS: Array[float] = [-72.0, -18.0, 72.0, 152.0]
 const PULPIT_CHAINS: Array[float] = [-17.0, 17.0]
 const WINGS_CHAINS: Array[float] = [-40.0, 40.0]
-# x in the picture of the whole, from and to
 const PIECES: Array[Vector2] = [Vector2(0.0, 35.0), Vector2(125.0, 170.0), Vector2(170.0, 240.0)]
 const WINGS: Array[Vector2] = [Vector2(35.0, 59.0), Vector2(101.0, 125.0)]
 const PIECES_FALL := 1.1
-# px a second, up as the blow comes and away from the pulpit
 const TOSSED := 150.0
 const APART := 34.0
 const HANGS := 103.0
@@ -26,7 +23,6 @@ const HANGS := 103.0
 @export var wide := Vector2(-45.0, 45.0)
 @export var pulpit := Vector2(-21.0, 21.0)
 
-# its ends, zero when there is nothing left
 var span := Vector2.ZERO:
 	set(value):
 		span = value
@@ -34,7 +30,6 @@ var span := Vector2.ZERO:
 
 var _broke := INF
 var _pieces: Array[Vector2] = []
-# what carried him before the blow
 var _held := Vector2.ZERO
 
 @onready var _shape: CollisionShape2D = $Shape
@@ -56,7 +51,6 @@ func reset() -> void:
 	_falling.queue_redraw()
 
 
-# both hands of one stroke are one blow
 func smash() -> void:
 	if _broke < PIECES_FALL or span == pulpit or span == Vector2.ZERO:
 		return
@@ -67,7 +61,6 @@ func smash() -> void:
 	span = wide if span == whole else pulpit
 
 
-# the hands stop at its edge, the second of a stroke at the same as the first
 func shelters(body: Rect2) -> bool:
 	var left := wide if span == whole else _held if _broke < PIECES_FALL else span
 	var at := global_position
@@ -100,7 +93,6 @@ func _draw() -> void:
 	draw_texture(PULPIT, Vector2(pulpit.x, 0.0))
 
 
-# up from its foot, the canvas has to repeat
 static func draw_chain(canvas: CanvasItem, foot: Vector2, tall: float) -> void:
 	var wide_link := CHAIN.get_width()
 	canvas.draw_texture_rect(CHAIN, Rect2(foot.x - wide_link * 0.5, foot.y - tall, wide_link, tall), true)

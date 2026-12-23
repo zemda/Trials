@@ -1,10 +1,8 @@
 class_name HandArm
 extends StaticBody2D
-## The upper side of its arm, he can run up on it while the hand lies there.
 
 const IN_FRONT := 3
 const BEHIND_HIM := -1
-## s until the light lies on it
 const LIGHTS_UP := 0.25
 
 @export var hand: BoneHand

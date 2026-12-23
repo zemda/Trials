@@ -1,16 +1,12 @@
 class_name TurningHalls
 extends Node2D
-## Turns the halls of a level over. Down stays down: a turn moves the player to the same spot of the copy that hangs
-## upside down below the level, and the camera shows that copy the right way up.
 
 signal turned
-## he stands again after a turn
 signal landed
 
 const GROUP := &"turning_halls"
 const GROUND := ^"Map/base"
 const COPY := ^"Map/turned"
-## how far a body that lay along a wall may be moved to stand
 const STAND_ROOM := 12
 
 ## y of a spot plus y of the same spot in the copy
@@ -44,7 +40,6 @@ func _ready() -> void:
 	var depth := _level.depth()
 	if depth != null:
 		depth.dressed.connect(_on_dressed)
-	# started without the menu the player comes after the level
 	if not _player.is_node_ready():
 		await _player.ready
 	_player.camera.follower = HallCamera.new(_player.camera, _player, mirror)
@@ -55,7 +50,6 @@ func _exit_tree() -> void:
 		_player.camera.follower = null
 
 
-## the ceiling is the floor from now on, or the other way round
 func turn_over() -> void:
 	_go(mirror.flip)
 	_player.camera.go_over()
@@ -64,7 +58,6 @@ func turn_over() -> void:
 	turned.emit()
 
 
-## a wall is the floor from now on, the place around it stands a second time turned like that
 func stand_up(place: Transform2D) -> void:
 	_go(place * mirror.picture())
 	_make_room()
@@ -82,7 +75,6 @@ func _process(_delta: float) -> void:
 	_keep_up()
 
 
-# with the planes, also when he came back at a flag of the other hall
 func _keep_up() -> void:
 	if mirror.over == _hung_over:
 		return
@@ -98,7 +90,6 @@ func _hang() -> void:
 			scenery.call(&"hang", picture)
 
 
-# between two ticks, so the flight goes on without a jump
 func _go(map: Transform2D) -> void:
 	var middle := _player.body_rect().get_center()
 	_player.launch(map.basis_xform(_player.velocity))
@@ -121,7 +112,6 @@ func _make_room() -> void:
 				return
 
 
-# the ground's skin draws its pattern where the upright hall has it
 func _on_dressed() -> void:
 	_hang()
 	var skin := (_level.get_node(GROUND) as TileMapLayer).material as ShaderMaterial

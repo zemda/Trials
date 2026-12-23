@@ -1,6 +1,5 @@
 class_name PromptBook
 extends Node
-## Notes for each scene between two flags how often he fell in it. One for every act of the level.
 
 var _tries: TryBook
 var _record: RunRecord

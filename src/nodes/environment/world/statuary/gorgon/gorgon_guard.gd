@@ -1,7 +1,5 @@
 class_name GorgonGuard
 extends Marker2D
-## As long as he is on the ledge of the spot, one of the snakes that are named there hangs here, across the line of her look.
-## It alone bites then. With its teeth in the ledge beside the round of the spot the line is free until her eyes shut again.
 
 @export var spot: GorgonSpot
 ## from the place of the spot
@@ -10,7 +8,6 @@ extends Marker2D
 var snake: GorgonSnake
 
 
-## her tick
 func step(player: Player) -> void:
 	var next := _next(player)
 	if next != snake:
@@ -29,7 +26,6 @@ func leave() -> void:
 	snake = null
 
 
-## nothing thrown back from the spot comes past it
 func bars(which: GorgonSpot) -> bool:
 	return which == spot and snake != null and not (snake.sticks and snake.is_lying())
 

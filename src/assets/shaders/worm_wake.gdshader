@@ -1,6 +1,5 @@
 shader_type canvas_item;
 render_mode blend_add;
-// what a head pushes before it: light that runs ahead, slime that hops
 
 uniform vec4 light : source_color = vec4(0.78, 0.74, 0.96, 1.0);
 uniform float wide = 48.0;

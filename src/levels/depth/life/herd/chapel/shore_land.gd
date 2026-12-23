@@ -1,6 +1,5 @@
 class_name ShoreLand
 extends Node2D
-# the land she kneels down on comes out of the fog with its shore
 
 const CLEARS := 1.6
 
