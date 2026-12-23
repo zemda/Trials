@@ -50,6 +50,13 @@ func take() -> void:
 	_flag.light()
 
 
+## as if he had never been there
+func forget() -> void:
+	_is_latest_checkpoint = false
+	_is_active = false
+	_flag.rest()
+
+
 ## the look of a flag whose state was put back from a saved run
 func restore_look() -> void:
 	if _is_latest_checkpoint:

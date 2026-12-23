@@ -13,13 +13,17 @@ uniform vec4 deep : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 outline : source_color = vec4(1.0);
 uniform float levels = 3.0;
 uniform float core = 0.0;
+uniform sampler2D foot : filter_nearest, repeat_enable;
+uniform float foot_top = 1.0e6;
+// how far a loose piece is from its place
+uniform vec2 gone = vec2(0.0);
 // how much redder than blue lamplight is
 uniform float glow = 1.0;
 
 varying vec2 world;
 
 void vertex() {
-	world = upright((MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy);
+	world = upright((MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy - gone);
 }
 
 void fragment() {
@@ -30,6 +34,12 @@ void fragment() {
 	vec2 mask_uv = (world - grid_origin) / cell_size / vec2(textureSize(edge_mask, 0));
 	float near = clamp(floor(texture(edge_mask, mask_uv).r * levels + threshold) / levels, core, 1.0);
 	vec3 rock = texture(fill, (pixel + 0.5) / vec2(textureSize(fill, 0))).rgb * tint.rgb;
+	float under = pixel.y + 0.5 - foot_top;
+	if (under > 0.0) {
+		vec2 size = vec2(textureSize(foot, 0));
+		vec4 mud = texture(foot, vec2((pixel.x + 0.5) / size.x, min(under, size.y - 0.5) / size.y));
+		rock = mix(rock, mud.rgb, mud.a);
+	}
 	near = max(near, smoothstep(glow, glow * 2.0, rock.r - rock.b));
 	COLOR.rgb = ink > 0.5 ? outline.rgb * ink : mix(deep.rgb, rock, near);
 }

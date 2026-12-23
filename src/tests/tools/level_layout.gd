@@ -20,6 +20,7 @@ var placed: Array[Dictionary] = []
 var hazards: Array[Rect2] = []
 
 var _layers: Array[Dictionary] = []
+var _ledges: Array[Rect2] = []
 
 
 static func read(scene_path: String) -> LevelLayout:
@@ -34,6 +35,11 @@ static func read(scene_path: String) -> LevelLayout:
 		layout._collect(child, Transform2D.IDENTITY)
 	level.free()
 	return layout
+
+
+## a flag may stand on a still body as well as on a tile
+func is_floor(point: Vector2) -> bool:
+	return is_solid(point) or _ledges.any(func(ledge: Rect2) -> bool: return ledge.has_point(point))
 
 
 func level_name() -> String:
@@ -81,8 +87,10 @@ func _collect(node: Node, parent: Transform2D) -> void:
 	if node is TileMapLayer:
 		_add_layer(node as TileMapLayer, xform)
 		return
+	if node is StaticBody2D:
+		_add_ledges(node as StaticBody2D, xform)
 	if node.scene_file_path != "" and node is Node2D:
-		if _add_placed(node as Node2D, xform):
+		if _add_placed(node as Node2D, xform) and not node.get_node_or_null("Tiles") is TileMapLayer:
 			return
 	for child in node.get_children():
 		_collect(child, xform)
@@ -97,6 +105,18 @@ func _add_layer(layer: TileMapLayer, xform: Transform2D) -> void:
 		if data != null and data.get_collision_polygons_count(0) > 0:
 			cells[cell] = true
 	_layers.append({"to_local": xform.affine_inverse(), "tile": Vector2(layer.tile_set.tile_size), "cells": cells})
+
+
+func _add_ledges(body: StaticBody2D, xform: Transform2D) -> void:
+	for child in body.get_children():
+		var shape := child as CollisionShape2D
+		if shape == null:
+			continue
+		# outside the tree nothing has sized it yet
+		if shape is FittedShape:
+			(shape as FittedShape).fit(Vector2(body.get("size")) * 16.0)
+		if shape.shape is RectangleShape2D:
+			_ledges.append((xform * shape.transform) * shape.shape.get_rect())
 
 
 ## True when the node's children belong to it and need no visit of their own.

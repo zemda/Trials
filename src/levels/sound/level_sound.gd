@@ -94,7 +94,7 @@ func listens() -> bool:
 	return _age > SETTLING_TICKS and not _player.is_dead
 
 
-func play(key: StringName, at: Vector2, force := 1.0, reach := 640.0, on_ground := false) -> void:
+func play(key: StringName, at: Vector2, force := 1.0, reach := 640.0, on_ground := false, note := 0.0) -> void:
 	var takes := kit.takes(key, on_ground)
 	var tick := Engine.get_physics_frames()
 	var loudness := force * _carried(at, reach)
@@ -113,8 +113,8 @@ func play(key: StringName, at: Vector2, force := 1.0, reach := 640.0, on_ground 
 	voice.stream = takes[_next_take(key, takes.size())]
 	voice.global_position = at
 	voice.max_distance = reach
-	voice.volume_linear = force * _dice.randf_range(0.84, 1.0)
-	voice.pitch_scale = _dice.randf_range(0.95, 1.05)
+	voice.volume_linear = force if note > 0.0 else force * _dice.randf_range(0.84, 1.0)
+	voice.pitch_scale = note if note > 0.0 else _dice.randf_range(0.95, 1.05)
 	voice.play()
 
 

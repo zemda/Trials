@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cord_steep.svg" id="4_steep"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/knot.svg" id="5_knot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/ball.svg" id="6_ball"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="7_hum"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [sub_resource type="RectangleShape2D" id="Box"]
 resource_local_to_scene = true
@@ -46,6 +46,5 @@ texture = ExtResource("6_ball")
 [node name="Ladder" type="Node2D" parent="."]
 script = ExtResource("2_ladder")
 
-[node name="Hum" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_hum")
-bus = &"SFX"
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")

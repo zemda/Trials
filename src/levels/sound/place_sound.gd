@@ -4,7 +4,8 @@ extends Node2D
 const SIDE := 150.0
 const SIGHT := 420.0
 const LOOKS: Array[Vector2] = [Vector2.UP, Vector2(-0.7, -0.7), Vector2.UP, Vector2(0.7, -0.7)]
-const WORLD_LAYER := 1
+# the ground and what carries him
+const WORLD_LAYER := 1 | 1 << 10
 const LOOK_EVERY := 4
 const CHEST := Vector2(0.0, -14.0)
 const CHANGE_TIME := 0.8

@@ -4,8 +4,8 @@ extends Node2D
 signal raised
 signal turned(projectile: Projectile)
 
-## ticks the ring stays up
-@export_range(1, 60) var active_ticks: int = 12
+## s the ring stays up
+@export_range(0.02, 1.0) var active_for: float = 0.2
 ## wait after a ward that turned nothing
 @export_range(0.0, 3.0) var miss_cooldown: float = 0.5
 @export_range(1.0, 3.0) var reflect_speed_scale: float = 1.3
@@ -50,11 +50,11 @@ func is_cooling_down() -> bool:
 
 
 func _raise() -> void:
-	_ticks_left = active_ticks
+	_ticks_left = ceili(active_for * Engine.physics_ticks_per_second)
 	_connected = false
 	_ring.monitoring = true
 	_shape.set_deferred(&"disabled", false)
-	_view.show_ring(active_ticks / float(Engine.physics_ticks_per_second))
+	_view.show_ring(active_for)
 	raised.emit()
 
 

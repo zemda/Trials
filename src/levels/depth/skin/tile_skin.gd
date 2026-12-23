@@ -8,6 +8,10 @@ extends Resource
 @export var deep := Color.BLACK
 ## Share of the fill that still shows in the middle of big masses.
 @export_range(0.0, 1.0) var core := 0.3
+## What the ground stands in, torn at its top. Comes again to the side, not downwards.
+@export var foot: Texture2D
+## World y of its top.
+@export var foot_top := 0.0
 ## How far into the rock the fill shows before it fades out, in cells.
 @export var reach := 3
 ## Paint this much redder than blue is lamplight, it shows however deep it lies. 1 for none.

@@ -30,8 +30,9 @@ const float BREATH = 5.0;
 const float DIM = 0.5;
 
 void fragment() {
-	// beyond its edge a sheet goes on as in a mirror
-	vec2 at = 1.0 - abs(1.0 - mod(UV, 2.0));
+	// beyond its edge a sheet goes on as in a mirror, without the light cut of the edge itself
+	vec2 rim = 2.5 * TEXTURE_PIXEL_SIZE;
+	vec2 at = clamp(1.0 - abs(1.0 - mod(UV, 2.0)), rim, 1.0 - rim);
 	vec4 own = tones[int(texture(TEXTURE, at).r * 255.0 + 0.5)];
 	if (own.a < 0.5) {
 		discard;

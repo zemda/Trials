@@ -8,6 +8,11 @@ const GROUP := &"music_lead"
 @export var bar := 4.0
 ## stream 1 of a LayeredMusic plays instead of stream 0
 @export var second := false
+## s of the piece where it takes over, below 0 the piece only falls into step
+@export var enters := -1.0
+
+## nothing is heard while it is
+var silent := false
 
 
 static func of(node: Node) -> MusicLead:

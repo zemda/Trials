@@ -16,6 +16,8 @@ const HALF_VIEW := 200.0
 ## px to both sides over which it is as near as can be, for what is wide
 @export var spread := Vector2.ZERO
 @export var on_ground := false
+## silent in the tick it is turned off, it does not die away
+@export var cuts := false
 
 var amount := 1.0
 var voice: AudioStreamPlayer2D
@@ -67,7 +69,7 @@ func strength(delta: float) -> float:
 	if full_speed > 0.0:
 		goal *= minf(global_position.distance_to(_before) / delta / full_speed, 1.0)
 		_before = global_position
-	_strength = move_toward(_strength, goal, delta / EASE_TIME)
+	_strength = 0.0 if cuts and goal == 0.0 else move_toward(_strength, goal, delta / EASE_TIME)
 	return _strength
 
 

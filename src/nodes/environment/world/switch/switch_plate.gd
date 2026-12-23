@@ -186,10 +186,19 @@ func _strain() -> void:
 		strained.emit()
 
 
+func _picture() -> Texture2D:
+	if _trigger.on:
+		return MapKit.texture_for(self, &"plate_button_down", BUTTON_DOWN)
+	if heavy:
+		return MapKit.texture_for(self, &"plate_button_heavy", BUTTON_HEAVY)
+	if by_stone:
+		return MapKit.texture_for(self, &"plate_button_stone", BUTTON_STONE)
+	return MapKit.texture_for(self, &"plate_button", BUTTON)
+
+
 func _paint() -> void:
 	_trigger.paint_glyph()
-	var up := BUTTON_HEAVY if heavy else (BUTTON_STONE if by_stone else BUTTON)
-	_button.texture = BUTTON_DOWN if _trigger.on else up
+	_button.texture = _picture()
 	var size := Vector2(_sensor.x, _button.texture.get_height())
 	var sunk := 1.0 if _strained else 0.0
 	_button.position = Vector2(-size.x / 2.0, -1.0 if _trigger.on else sunk - size.y)

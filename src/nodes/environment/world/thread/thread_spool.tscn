@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/thread/thread_spool.gd" id="1_spool"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_line.tscn" id="2_line"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
 
 [node name="ThreadSpool" type="Node2D"]
 script = ExtResource("1_spool")
@@ -13,3 +14,9 @@ script = ExtResource("1_spool")
 [node name="Thread3" parent="." instance=ExtResource("2_line")]
 
 [node name="Thread4" parent="." instance=ExtResource("2_line")]
+
+[node name="Pays" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"pays"
+on = false
+full_speed = 260.0

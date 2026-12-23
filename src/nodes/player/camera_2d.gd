@@ -64,6 +64,12 @@ func cut() -> void:
 	_older_center = _new_center
 
 
+## the hall turned over with him in this tick, the picture stays the same
+func go_over() -> void:
+	if _follow != null and _follow.turn():
+		_flip_centers()
+
+
 ## stays on that point, it pans there and back
 func rest_on(point: Vector2) -> void:
 	_rest(true, point)
@@ -148,9 +154,13 @@ func _step_by_hand(delta: float) -> void:
 	var over := zoom.y < 0.0
 	_follow.step(_lead.offset, _shake_offset(delta), delta)
 	if zoom.y < 0.0 != over:
-		_new_center = halls.flip * _new_center
-		_last_center = halls.flip * _last_center
-		_older_center = halls.flip * _older_center
+		_flip_centers()
+
+
+func _flip_centers() -> void:
+	_new_center = halls.flip * _new_center
+	_last_center = halls.flip * _last_center
+	_older_center = halls.flip * _older_center
 
 
 # the engine adds the offset after its limits, so a lead may only use the room left between the view and them

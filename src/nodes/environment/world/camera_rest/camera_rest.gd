@@ -17,6 +17,9 @@ const IN_SIGHT := 200.0
 ## tiles from the left and right border over which it goes there with him, 0 pans at once on every side
 @export var glide := 0.0
 
+## the ones he is in, the last has the camera
+static var _around: Array[CameraRest] = []
+
 var _holds := false
 ## how far it has taken him over, 0 to 1
 var _held := 0.0
@@ -32,6 +35,10 @@ func _ready() -> void:
 	set_physics_process(false)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+
+func _exit_tree() -> void:
+	_around.erase(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -52,23 +59,43 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if glide <= 0.0:
-		(body as Player).camera.rest_on(_place())
-		return
-	_holds = true
-	_was = body.global_position
-	set_physics_process(true)
+	_around.erase(self)
+	if not _around.is_empty():
+		_around.back().set_physics_process(false)
+	_around.append(self)
+	_take(body as Player)
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if glide <= 0.0:
+	if glide <= 0.0 or not _has_him():
 		_let_go(body as Player)
 
 
+func _has_him() -> bool:
+	return not _around.is_empty() and _around.back() == self
+
+
+func _take(player: Player) -> void:
+	if glide <= 0.0:
+		player.camera.rest_on(_place())
+		return
+	_holds = true
+	_was = player.global_position
+	set_physics_process(true)
+
+
 func _let_go(player: Player) -> void:
+	_holds = false
 	_held = 0.0
 	set_physics_process(false)
-	player.camera.follow()
+	var had_him := _has_him()
+	_around.erase(self)
+	if not had_him:
+		return
+	if _around.is_empty():
+		player.camera.follow()
+	else:
+		_around.back()._take(player)
 
 
 func _place() -> Vector2:

@@ -209,6 +209,7 @@ func has_scenery() -> bool:
 func hang(picture: Transform2D) -> void:
 	position = picture * _home
 	scale.y = picture.y.y
+	reset_physics_interpolation()
 	_painters.hang(picture)
 
 

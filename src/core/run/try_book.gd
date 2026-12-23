@@ -56,11 +56,11 @@ func fall() -> void:
 		_open.falls += 1
 
 
-## the first of two that cost him the same stays
+## the first of two that cost him the same stays, the longest while none has cost him anything
 func close(time: float) -> void:
 	if _open == null:
 		return
 	_open.to = time
-	if dearest == null or _open.falls > dearest.falls:
+	if dearest == null or _open.falls > dearest.falls or dearest.falls == 0 and _open.to - _open.from > dearest.to - dearest.from:
 		dearest = _open
 	_open = null

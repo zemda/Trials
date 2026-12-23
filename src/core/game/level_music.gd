@@ -8,11 +8,15 @@ const OFF := 0.04
 const BEGUN := 0.1
 ## s it would rather go back than skip the rest of a bar
 const BACK := 0.25
+## s until it is gone where a level wants silence, and until it is back
+const HUSHES := 0.4
+const RETURNS := 2.0
 
 var _share := 0.0
 var _goes_on := false
 var _led_by := 0
 var _place := 0.0
+var _heard := 1.0
 
 
 func _init() -> void:
@@ -29,15 +33,17 @@ func play_for(scene: String) -> void:
 		var layers := stream as LayeredMusic
 		if layers != null:
 			layers.mix(_share)
-		set_process(layers != null)
 		play()
 
 
 func _process(delta: float) -> void:
 	var layers := stream as LayeredMusic
-	if layers == null:
-		return
 	var lead := MusicLead.of(self)
+	_hush(lead != null and lead.silent, delta)
+	if layers == null:
+		if lead != null:
+			_follow(lead)
+		return
 	if lead != null:
 		_goes_on = lead.second
 		_follow(lead)
@@ -47,6 +53,13 @@ func _process(delta: float) -> void:
 	if share != _share:
 		_share = share
 		layers.mix(share)
+
+
+func _hush(silent: bool, delta: float) -> void:
+	var heard := move_toward(_heard, float(not silent), delta / (HUSHES if silent else RETURNS))
+	if heard != _heard:
+		_heard = heard
+		volume_linear = heard
 
 
 func _ask_law() -> void:
@@ -63,6 +76,10 @@ func _follow(lead: MusicLead) -> void:
 	if lead.get_instance_id() != _led_by:
 		_led_by = lead.get_instance_id()
 		_place = 0.0
+		if lead.enters >= 0.0:
+			_place = place
+			seek(fposmod(lead.enters + place, stream.get_length()))
+			return
 	if _place < BEGUN and place >= BEGUN:
 		var ahead := fposmod(place - get_playback_position() - AudioServer.get_time_since_last_mix(), lead.bar)
 		if ahead > lead.bar - BACK:

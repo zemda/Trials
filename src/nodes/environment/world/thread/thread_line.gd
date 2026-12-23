@@ -15,6 +15,8 @@ const FLUSH := 11.0
 ## px from there to where it gives freely
 const STIFF := 12.0
 const OVERLAP := 5.0
+## the notes of the music, a thread rings on the one next to its length
+const NOTES: Array[float] = [0.5, 0.595, 0.667, 0.749, 0.891, 1.0, 1.189, 1.335, 1.498, 1.782, 2.0]
 
 ## degrees, what is steeper is climbed
 @export_range(0.0, 80.0) var steepest_floor := 40.0
@@ -26,7 +28,7 @@ const OVERLAP := 5.0
 @export_range(0.0, 1.0) var damping := 0.11
 ## share of his speed it takes when he lands on it
 @export_range(0.0, 1.0) var catches := 0.55
-## px of the thread that hums as recorded, and px/s that make it as loud
+## px of the thread that rings as recorded, and px/s that make it as loud
 @export var hums_at := 190.0
 @export var loud_at := 340.0
 ## seconds the ends take to the rock, and to roll it up
@@ -78,7 +80,7 @@ var _led := -2
 @onready var _cord: Line2D = $Cord
 @onready var _knots: Array[Sprite2D] = [$KnotLeft, $KnotRight]
 @onready var _ball: Sprite2D = $Ball
-@onready var _hum: AudioStreamPlayer2D = $Hum
+@onready var _cue: SoundCue = $Cue
 
 
 func _ready() -> void:
@@ -140,7 +142,7 @@ func tie(a: Vector2, b: Vector2, plucked := true) -> void:
 	_string.tune(clampf(pitch / length(), 2.4, 9.0), damping)
 	_string.slacken(0.0)
 	if plucked:
-		_pluck(90.0, 0.37)
+		_pluck(90.0, 0.37, &"tied")
 	collision_layer = 0 if is_steep() else _layer
 	_size_box()
 	_box.rotation = slope()
@@ -168,12 +170,12 @@ func stretch(a: Vector2, b: Vector2) -> void:
 		_from_right = right
 		_trim = Vector2.ZERO
 		_ball.visible = false
-		_cord.self_modulate = bright
 		_twist(flat_cord)
 		_string.tune(9.0, damping)
 		_string.slacken(0.0)
 		set_physics_process(true)
 	changes += 1
+	_cord.self_modulate = dull if is_steep() else bright
 	collision_layer = 0 if is_steep() else _layer
 	_size_box()
 	_box.rotation = slope()
@@ -193,7 +195,7 @@ func tighten(to: Vector2, tint: Color, delta: float) -> void:
 		_twist(flat_cord)
 		_cord.self_modulate = tint
 		_string.tune(9.0, damping)
-		_pluck(140.0, 0.6)
+		_pluck(140.0, 0.6, &"taut")
 		set_process(true)
 	_lead(began, to)
 	_string.step(delta)
@@ -202,6 +204,8 @@ func tighten(to: Vector2, tint: Color, delta: float) -> void:
 func roll_up() -> void:
 	if way in [Way.AWAY, Way.ROLLING]:
 		return
+	if way == Way.TIED and _cue.is_inside_tree():
+		_cue.say_at(left, &"roll_up")
 	way = Way.ROLLING
 	changes += 1
 	_age = 0.0
@@ -223,9 +227,11 @@ func drop() -> void:
 
 
 ## somebody else takes it away, with all that hangs on it
-func sever() -> void:
+func sever(how := &"tear") -> void:
 	if way != Way.TIED:
 		return
+	_cue.note = 0.0
+	_cue.say_at((left + right) * 0.5, how)
 	roll_up()
 	severed.emit(self)
 
@@ -237,7 +243,7 @@ func cut(box: Rect2) -> void:
 	var a := left.lerp(right, _trim.x / length())
 	var b := right.lerp(left, _trim.y / length())
 	if ThreadCut.crosses(a, b, box):
-		sever()
+		sever(&"cut")
 
 
 func slammed(feet: Vector2) -> void:
@@ -375,12 +381,19 @@ func _size_box() -> void:
 	(_box.shape as RectangleShape2D).size = Vector2(intact + 2.0 * OVERLAP, THICK)
 
 
-func _pluck(speed: float, at: float) -> void:
+func _pluck(speed: float, at: float, key := &"hum") -> void:
 	_string.strike(speed, at)
-	_hum.position = to_local((left + right) * 0.5)
-	_hum.pitch_scale = clampf(hums_at / length(), 0.45, 2.4)
-	_hum.volume_db = linear_to_db(clampf(absf(speed) / (loud_at * catches), 0.05, 1.0))
-	_hum.play()
+	_cue.note = _note() if key == &"hum" else 0.0
+	_cue.say_at((left + right) * 0.5, key, clampf(absf(speed) / (loud_at * catches), 0.05, 1.0) if key == &"hum" else 1.0)
+
+
+func _note() -> float:
+	var tone := hums_at / maxf(length(), 1.0)
+	var best := NOTES[0]
+	for note in NOTES:
+		if absf(note / tone - 1.0) < absf(best / tone - 1.0):
+			best = note
+	return best
 
 
 func _give(at: float) -> float:

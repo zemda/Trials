@@ -35,3 +35,5 @@ func _follow_view() -> void:
 ## see DepthDressing.hang
 func hang(picture: Transform2D) -> void:
 	_picture = picture
+	_follow_view()
+	reset_physics_interpolation()

@@ -4,6 +4,9 @@ extends CanvasLayer
 const SLOT_FRAME: StyleBox = preload("res://ui/ability_hud/slot_frame.tres")
 const CARD_HOLD := 2.5
 const CARD_FADE := 0.4
+const BEHIND_ALPHA := 0.2
+const BEHIND_FADE := 5.0
+const BEHIND_ROOM := 4.0
 
 ## a page stands in its place
 var covered := false:
@@ -41,6 +44,16 @@ func _ready() -> void:
 	_abilities.gained.connect(_show_card)
 	_player.visibility_changed.connect(_refresh)
 	_refresh()
+
+
+func _process(delta: float) -> void:
+	var goal := BEHIND_ALPHA if visible and _is_he_behind() else 1.0
+	_icons.modulate.a = move_toward(_icons.modulate.a, goal, BEHIND_FADE * delta)
+
+
+func _is_he_behind() -> bool:
+	var body := (_player.get_viewport().get_canvas_transform() * _player.body_rect()).grow(BEHIND_ROOM)
+	return _slots.values().any(func(slot: Control) -> bool: return slot.visible and slot.get_global_rect().intersects(body))
 
 
 func _refresh() -> void:

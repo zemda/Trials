@@ -85,12 +85,14 @@ func _ready() -> void:
 	_body.centered = false
 	_body.region_enabled = true
 	_body.texture = _tile_dress.texture(BRIDGE_TILE if extends_when_on else GATE_TILE)
+	if direction % 2 == 1:
+		_body.texture = MapKit.texture_for(self, StringName(_tile_dress.key + "_flat"), _body.texture)
 	_body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_body)
 	_lip.centered = false
 	_lip.region_enabled = true
-	_lip.texture = LIP_H if direction % 2 == 0 else LIP_V
+	_lip.texture = MapKit.texture_for(self, &"gate_lip", LIP_H) if direction % 2 == 0 else MapKit.texture_for(self, &"gate_lip_v", LIP_V)
 	_lip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	add_child(_lip)
 	_add_housing()

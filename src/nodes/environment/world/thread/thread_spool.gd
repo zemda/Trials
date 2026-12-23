@@ -41,6 +41,8 @@ var _usual_snap := 1.0
 var _ray := PhysicsRayQueryParameters2D.new()
 var _player: Player
 
+@onready var _pays: SoundLoop = $Pays
+
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
@@ -50,6 +52,8 @@ func _ready() -> void:
 	_ray.collision_mask = rock
 	for child in get_children():
 		var line := child as ThreadLine
+		if line == null:
+			continue
 		_free.append(line)
 		line.gone.connect(_free.append)
 		line.severed.connect(_drop)
@@ -77,6 +81,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if _player.is_on_floor():
 		var under := _line_under()
+		# at a lip both bear him, the knot goes to the timber
+		if under != null and _on_timber(body):
+			under = null
 		if _loose != null:
 			_land(feet, under)
 		_ground = feet
@@ -110,6 +117,7 @@ func give_away(line: ThreadLine) -> void:
 	_tied.erase(line)
 	if line == _loose:
 		_loose = null
+		_pays.turn(false)
 
 
 ## one that is there without a flight, null while all of them are still in use
@@ -130,6 +138,8 @@ func _fly(feet: Vector2, delta: float) -> void:
 	var from := _begins(feet)
 	_loose.trail(from, feet - BACK, _would_hold(from, feet), delta)
 	_loose.look_steep(_loose.climbs(from, feet))
+	_pays.global_position = feet
+	_pays.turn(_loose.holds)
 
 
 ## where the thread would be tied behind him, looking only at the ground that is new under him
@@ -186,6 +196,7 @@ func _look(from: Vector2, down_to: float) -> bool:
 func _land(feet: Vector2, under: ThreadLine) -> void:
 	var line := _loose
 	_loose = null
+	_pays.turn(false)
 	var a := _ground if _ground_line != null else _edge(_ground, feet)
 	var b := feet if under != null else _edge(feet, _ground)
 	var same := under == _ground_line and (under != null or a == Vector2.INF and absf(_ground.y - feet.y) < 4.0)
@@ -227,6 +238,7 @@ func _forget() -> void:
 	if _loose != null:
 		_loose.roll_up()
 		_loose = null
+		_pays.turn(false)
 	_ground = Vector2.INF
 	_ground_line = null
 	_player.floor_snap_length = _usual_snap

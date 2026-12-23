@@ -61,6 +61,11 @@ func dim() -> void:
 	_tween.tween_callback(_set_sparks.bind(false))
 
 
+func rest() -> void:
+	_fade(Look.INACTIVE, completed_color, inactive_color, _glow, _glow, Tween.TRANS_LINEAR)
+	_set_sparks(false)
+
+
 func _fade(look: Look, from: Color, to: Color, glow_from: float, glow_to: float, trans: Tween.TransitionType) -> void:
 	if _tween and _tween.is_valid():
 		_tween.kill()

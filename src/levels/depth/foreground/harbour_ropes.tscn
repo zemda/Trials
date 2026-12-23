@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/front_ropes.svg" id="art"]
+
+[node name="HarbourRopes" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-70, 0, 140, 124)
+parts = Array[Rect2]([Rect2(-66, 0, 132, 33), Rect2(-62, 33, 40, 80), Rect2(-18, 33, 30, 92), Rect2(22, 33, 26, 89)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-70, 0)

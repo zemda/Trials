@@ -27,8 +27,8 @@ func test_every_checkpoint_flag_stands_on_a_tile_and_respawns_in_the_open() -> v
 		for checkpoint in layout.checkpoints:
 			var base: Vector2 = checkpoint.base
 			var label := "%s %s %s" % [layout.level_name(), checkpoint.name, _at(checkpoint.origin)]
-			check(layout.is_solid(base + Vector2(0.0, FLAG_REST)) and not layout.is_solid(base - Vector2(0.0, FLAG_REST)),
-					"%s: the pole ends on the top of a tile, not in it or above it (base %s)" % [label, _at(base)])
+			check(layout.is_floor(base + Vector2(0.0, FLAG_REST)) and not layout.is_floor(base - Vector2(0.0, FLAG_REST)),
+					"%s: the pole ends on the top of a floor, not in it or above it (base %s)" % [label, _at(base)])
 			check(not layout.overlaps_solid(_player_at(checkpoint.origin)),
 					"%s: a player respawned there is not stuck in a tile" % label)
 

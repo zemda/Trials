@@ -11,6 +11,8 @@ const REACH_GLOW_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT, Vector2
 @export_range(1, 100) var segment_count: int = 5
 @export_range(1.0, 100.0) var segment_spacing: float = 6.0
 @export var settings: RopeSettings
+## in place of the links of the map
+@export var link: Texture2D
 
 var _swing: RopeSwing
 var _solver: RopeSolver
@@ -22,7 +24,7 @@ var _link_texture: Texture2D = LINK_TEXTURE
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	_link_texture = MapKit.texture_for(self, &"chain_link", LINK_TEXTURE)
+	_link_texture = link if link != null else MapKit.texture_for(self, &"chain_link", LINK_TEXTURE)
 	if settings == null:
 		settings = RopeSettings.new()
 	_swing = RopeSwing.new(self)

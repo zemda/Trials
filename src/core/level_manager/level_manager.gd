@@ -135,9 +135,9 @@ func respawn_position() -> Vector2:
 
 
 func _place_player_at_start(shown: bool) -> void:
-	_apply_camera_limits.call_deferred()
 	_player.velocity = Vector2.ZERO
 	GameManager.place_player_in_level(respawn_position(), shown)
+	_apply_camera_limits.call_deferred()
 
 
 func _store_initial_level_state() -> void:
@@ -319,9 +319,10 @@ func complete() -> void:
 func _apply_camera_limits() -> void:
 	if not is_instance_valid(_player):
 		return
-	var camera := _player.get_node_or_null("Camera2D") as Camera2D
+	var camera := _player.get_node_or_null("Camera2D") as PlayerCamera
 	if camera:
 		camera.limit_left = int(camera_limit_left)
 		camera.limit_right = int(camera_limit_right)
 		camera.limit_top = int(camera_limit_top)
 		camera.limit_bottom = int(camera_limit_bottom)
+		camera.cut()

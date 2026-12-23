@@ -16,6 +16,7 @@ func watch(leg: GuideLeg, level: LevelManager, player: Player) -> void:
 	_playback.play(leg, player, level)
 	_playback.finished.connect(_close)
 	var camera := Camera2D.new()
+	camera.limit_enabled = _player_camera.limit_enabled
 	camera.limit_left = _player_camera.limit_left
 	camera.limit_right = _player_camera.limit_right
 	camera.limit_top = _player_camera.limit_top

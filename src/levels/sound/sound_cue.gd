@@ -8,6 +8,16 @@ extends Node2D
 @export_range(0.0, 1.0, 0.05) var echo := 0.0
 ## it is made of the same as the blocks of the map
 @export var on_ground := false
+## how much faster than recorded, always the same, 0 is a little different each time
+@export var note := 0.0
+
+
+## for a piece that has no scene of its own
+static func under(piece: Node2D, heard_over: float) -> SoundCue:
+	var cue := SoundCue.new()
+	cue.reach = heard_over
+	piece.add_child(cue)
+	return cue
 
 
 func say(key: StringName, force := 1.0) -> void:
@@ -18,7 +28,7 @@ func say_at(at: Vector2, key: StringName, force := 1.0) -> void:
 	var sound := LevelSound.of(self)
 	if sound != null and sound.listens():
 		var place := LevelSound.seen_at(self, at)
-		sound.play(key, place, force, reach, on_ground)
+		sound.play(key, place, force, reach, on_ground, note)
 		sound.echo(place, force * echo, reach)
 
 
