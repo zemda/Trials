@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_fgtud"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="3_rjncv"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_upg0c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/front_clock.tscn" id="6_skgeo"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/room_clock.tscn" id="8_bisli"]
@@ -10,12 +9,12 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_splinters.tscn" id="12_9aa0ff"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_glass_roof.tscn" id="13_1a27b81"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_hook_rope.tscn" id="14_36ce74b"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_tackle.tscn" id="15_28f4be1"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="16_124263c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_fishwife.tscn" id="17_148c05c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_dog.tscn" id="18_16a94de"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_basket.tscn" id="19_d68bf5"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="20_216d095"]
+[ext_resource type="PackedScene" path="res://levels/level21/quay/tackle_hook.tscn" id="tackle_hook"]
 
 [node name="B09GlassRoofOrHall" type="Node2D" unique_id=72031587]
 
@@ -25,10 +24,8 @@ tile_map_data = PackedByteArray("AABcABsAAQABAAIAAABbABsAAQABAAIAAABaABsAAQABAAI
 [node name="Entry" type="Marker2D" parent="." unique_id=1177327480]
 position = Vector2(-88, -8)
 
-[node name="HookPoint" parent="." unique_id=1143301257 instance=ExtResource("3_rjncv")]
+[node name="HookPoint" parent="." unique_id=1143301257 instance=ExtResource("tackle_hook")]
 position = Vector2(400, -144)
-one_time_use_chance = 0.5
-x_scale = 2
 
 [node name="Checkpoint" parent="." unique_id=632146561 instance=ExtResource("4_upg0c")]
 position = Vector2(-56, -20)
@@ -113,10 +110,6 @@ position = Vector2(176, 64)
 
 [node name="HookRope" parent="." unique_id=868645525 instance=ExtResource("14_36ce74b")]
 position = Vector2(416, -141)
-
-[node name="Tackle" parent="HookPoint" unique_id=375627053 instance=ExtResource("15_28f4be1")]
-position = Vector2(8, 3)
-scale = Vector2(0.5, 1)
 
 [node name="CameraRest" parent="." unique_id=1054529779 instance=ExtResource("16_124263c")]
 position = Vector2(608, -128)

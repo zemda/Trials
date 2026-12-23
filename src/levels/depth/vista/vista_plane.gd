@@ -34,6 +34,8 @@ const LAYS: Array[StringName] = [&"lay_0", &"lay_1"]
 @export_range(0.01, 1.0, 0.005) var far_scale := 0.78
 ## of its cut edges, the light comes on top
 @export var side_tone := Color(0.5, 0.5, 0.5)
+## samples between front and back, fewer are cheaper and lose the sides of thin things
+@export_range(1, 32) var side_steps := 32
 
 ## texel in the upper left corner
 var base := Vector2.ZERO
@@ -175,8 +177,7 @@ func _face(shader: Shader, context: DepthContext) -> ShaderMaterial:
 	var fresh := _material(shader, context)
 	fresh.set_shader_parameter(&"far_scale", far_scale)
 	fresh.set_shader_parameter(&"side_tone", side_tone)
-	if context.quality == DepthQuality.SIMPLE:
-		fresh.set_shader_parameter(&"max_steps", 0)
+	fresh.set_shader_parameter(&"max_steps", 0 if context.quality == DepthQuality.SIMPLE else side_steps)
 	return fresh
 
 

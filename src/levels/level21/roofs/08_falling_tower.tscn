@@ -88,6 +88,7 @@ size = Vector2i(40, 70)
 travel = Vector2(100, 0)
 speed = 9.0
 delay = 2.333
+comes_in = 1.6
 
 [node name="Tower" parent="." unique_id=509980665 instance=ExtResource("11_2b698e6")]
 position = Vector2(328, 648)

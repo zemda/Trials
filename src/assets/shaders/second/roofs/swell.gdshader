@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode blend_disabled;
 
-// the wave on its way through the town: a hill of water with houses in it. Where it is hollow a street climbs its face
+// the wave on its way through the town: a hill of water. Where it is hollow a street climbs its face
 uniform float clock = 0.0;
 uniform vec4 tones[10] : source_color;
 // its surface from left to right
@@ -15,11 +15,6 @@ uniform float foam = 0.52;
 uniform vec3 quiet = vec3(0.0);
 // it runs along its surface or climbs
 uniform bool climbs = false;
-// red: the lamps of what it has swallowed, alpha: its shadow. x, y, width, height, a width below 0 turns it over
-uniform sampler2D drowned : hint_default_transparent, filter_nearest, repeat_disable;
-uniform vec4 drowned_at[5];
-// how light their lamps are
-uniform float lamps = 1.0;
 // where light comes through it: x, y, one over its reach
 uniform vec4 shines[5];
 uniform float strong[5];
@@ -29,7 +24,6 @@ uniform vec4 hollow = vec4(0.0);
 uniform float tip = 238.0;
 
 const float FOAM = 9.0;
-const vec3 LAMP = vec3(0.34, 0.30, 0.15);
 
 varying vec2 texel;
 
@@ -108,7 +102,6 @@ void fragment() {
 	float waves = choppy * (14.0 * (noise(vec2(at.x * 0.012 - clock * 0.08, 3.0)) - 0.5) + 5.0 * (noise(vec2(at.x * 0.05 - clock * 0.3, 8.0)) - 0.5));
 	float under = at.y - surface_at(at.x) - waves;
 	float light = -1.0;
-	float lamp = 0.0;
 	float rho = 9.0;
 	if (hollow.z > 0.0) {
 		vec2 from = (at - hollow.xy) / hollow.zw;
@@ -142,17 +135,5 @@ void fragment() {
 	if (light < 0.0) {
 		discard;
 	}
-	if (rho > 0.985) {
-		vec2 bent = at + vec2(7.0 * (noise(vec2(at.x * 0.03, at.y * 0.05 - clock * 0.4)) - 0.5), 0.0);
-		for (int i = 0; i < 5; i++) {
-			vec2 place = (bent - drowned_at[i].xy) / drowned_at[i].zw;
-			if (place.x > 0.0 && place.x < 1.0 && place.y > 0.0 && place.y < 1.0) {
-				vec4 lost = texture(drowned, place);
-				light *= 1.0 - 0.62 * lost.a;
-				lamp = max(lamp, lost.r * lost.a);
-			}
-		}
-	}
 	COLOR = tones[clamp(int(floor(clamp(light, 0.0, 1.0) * FOAM + order)), 0, 9)];
-	COLOR.rgb += LAMP * lamps * (floor(lamp * 3.0 + order) / 3.0) * step(0.1, lamp);
 }

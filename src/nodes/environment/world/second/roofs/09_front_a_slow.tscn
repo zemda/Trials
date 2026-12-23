@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/front.tscn" id="front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/05_puff.svg" id="05_puff"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_front_a.svg" id="09_front_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/beats/09_splint.svg" id="09_splint"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/09_front_slow.ogg" id="09_front_slow"]
@@ -27,3 +28,10 @@ max_distance = 1000
 attenuation = 1.6
 bus = &"SFX"
 loops = false
+
+[node name="Dust" parent="Thud"]
+amount = 30
+texture = ExtResource("05_puff")
+color = Color(0.29, 0.38, 0.32, 0.7)
+initial_velocity_max = 300
+scale_amount_max = 2

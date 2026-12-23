@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
 [ext_resource type="Shader" path="res://assets/shaders/second/roofs/swell.gdshader" id="swell"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_roofs/wave/drowned.svg" id="drowned"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/roofs/caught_inside.gd" id="caught_inside"]
@@ -59,8 +58,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(-430, -2400, 2970, -2400, 6970, -2400, 10970, -2400, 14970, -2400, 18970, -2400, 22970, -2400, 26970, -2400, 30970, -2400, 34970, -2400, 38970, -2400, 42970, -2400)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(-300, -190, 760, 420, 1028, -330, -608, 336, 1010, -210, 684, 378, 2480, -260, -760, 420, 2330, -170, 608, 336)
 shader_parameter/shines = PackedVector4Array(60, -150, 0.0038, 0.0059, 700, -120, 0.0042, 0.0063, 1350, -40, 0.003, 0.0048, 1980, -150, 0.0036, 0.0059, 2650, -120, 0.0038, 0.0056)
 shader_parameter/strong = PackedFloat32Array(0.1, 0.09, 0.24, 0.1, 0.12)
 shader_parameter/climbs = true
@@ -88,27 +85,6 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="Boat2SwingsPoseLibrary"]
 _data = {
 &"caught": SubResource("Boat2SwingsPose")
-}
-
-[sub_resource type="Animation" id="Boat3SwingsPose"]
-length = 2.76
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Boat3:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1725, 0.345, 0.5175, 0.69, 0.8625, 1.035, 1.2075, 1.38, 1.5525, 1.725, 1.8975, 2.07, 2.2425, 2.415, 2.5875, 2.76),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0000, 0.0056, 0.0104, 0.0135, 0.0147, 0.0135, 0.0104, 0.0056, 0.0000, -0.0056, -0.0104, -0.0135, -0.0147, -0.0135, -0.0104, -0.0056, -0.0000]
-}
-
-[sub_resource type="AnimationLibrary" id="Boat3SwingsPoseLibrary"]
-_data = {
-&"caught": SubResource("Boat3SwingsPose")
 }
 
 [sub_resource type="Animation" id="GullOverTheHillPathPose"]
@@ -182,8 +158,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(-430, 62, 700, 58, 1060, 50, 1290, 14, 1530, -78, 5530, -78, 9530, -78, 13530, -78, 17530, -78, 21530, -78, 25530, -78, 29530, -78)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1720, -40, 0.0043, 0.0083, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0.12, 0, 0, 0, 0)
 shader_parameter/deep = 0.1
@@ -195,8 +169,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(700, 58, 1060, 50, 1290, 14, 1530, -78, 1740, -186, 1900, -206, 2070, -150, 2300, -30, 2560, 14, 3000, 24, 7000, 24, 11000, 24)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1390, -90, 471.2, 260.4, 2332, -140, -532, 294, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1720, -40, 0.0043, 0.0083, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0.12, 0, 0, 0, 0)
 shader_parameter/deep = 0.1
@@ -208,8 +180,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(2300, -30, 2560, 14, 3000, 24, 3900, 6, 4700, -20, 5200, -46, 5600, -106, 9600, -106, 13600, -106, 17600, -106, 21600, -106, 25600, -106)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/deep = 0.1
@@ -221,8 +191,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(3900, 6, 4700, -20, 5200, -46, 5600, -106, 6000, -236, 6300, -372, 6520, -414, 6760, -372, 7000, -270, 7260, -190, 11260, -190, 15260, -190)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(5700, -120, 608, 336, 6914, -280, -684, 378, 6560, -60, 608, 336, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(6440, -200, 0.0038, 0.0067, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0.14, 0, 0, 0, 0)
 shader_parameter/deep = 0.1
@@ -255,11 +223,8 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(-430, 40, 640, 34, 1100, 44, 1700, 40, 1860, 20, 5860, 20, 9860, 20, 13860, 20, 17860, 20, 21860, 20, 25860, 20, 29860, 20)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
-shader_parameter/lamps = 1.7
 shader_parameter/quiet = Vector3(3780, 0.0029, 0.55)
 
 [sub_resource type="ShaderMaterial" id="HumpMiddlePaint"]
@@ -267,11 +232,8 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(640, 34, 1100, 44, 1700, 40, 1860, 20, 2010, -40, 2300, -86, 2455, -128, 2610, -86, 2760, -50, 3000, -14, 3180, -6, 7180, -6)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
-shader_parameter/lamps = 1.7
 shader_parameter/quiet = Vector3(3780, 0.0029, 0.55)
 
 [sub_resource type="ShaderMaterial" id="SwellMiddlePaint"]
@@ -279,11 +241,8 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(2760, -50, 3000, -14, 3180, -6, 3400, -70, 3640, -230, 3920, -420, 4320, -610, 4840, -745, 8840, -745, 12840, -745, 16840, -745, 20840, -745)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(3620, -330, 760, 420, 4712, -470, -532, 294, 3738, 70, -608, 336, 4150, -40, 684, 378, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(3960, -150, 0.0033, 0.0067, 4420, -330, 0.0053, 0.0083, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0.34, 0.24, 0, 0, 0)
-shader_parameter/lamps = 1.7
 shader_parameter/quiet = Vector3(3780, 0.0029, 0.55)
 shader_parameter/hollow = Vector4(4840, -385, 322, 288)
 
@@ -292,8 +251,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(4840, -82, 5480, -72, 5640, -50, 6180, -40, 6290, -34, 6470, -78, 10470, -78, 14470, -78, 18470, -78, 22470, -78, 26470, -78, 30470, -78)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/quiet = Vector3(6950, 0.0033, 0.5)
@@ -304,8 +261,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(5640, -50, 6180, -40, 6290, -34, 6470, -78, 6558, -132, 6630, -200, 6694, -282, 6750, -376, 6820, -424, 6910, -350, 7050, -176, 11050, -176)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(6390, -20, 532, 294, 7148, -270, -418, 231, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(6730, -180, 0.0067, 0.0077, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0.1, 0, 0, 0, 0)
 shader_parameter/quiet = Vector3(6950, 0.0033, 0.5)
@@ -315,8 +270,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(6750, -376, 6820, -424, 6910, -350, 7050, -176, 7250, -50, 7560, 0, 8500, 10, 12500, 10, 16500, 10, 20500, 10, 24500, 10, 28500, 10)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(6390, -20, 532, 294, 7148, -270, -418, 231, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(6730, -180, 0.0067, 0.0077, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0.1, 0, 0, 0, 0)
 shader_parameter/quiet = Vector3(6950, 0.0033, 0.5)
@@ -326,8 +279,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(7050, -176, 7250, -50, 7560, 0, 8500, 10, 8800, 8, 9500, -20, 9820, -38, 10270, -50, 14270, -50, 18270, -50, 22270, -50, 26270, -50)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/quiet = Vector3(6950, 0.0033, 0.5)
@@ -746,8 +697,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(1100, 300, 1500, 190, 1760, 156, 2300, 158, 2800, 66, 3150, -84, 3340, -136, 7340, -136, 11340, -136, 15340, -136, 19340, -136, 23340, -136)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/deep = 0.05
@@ -759,8 +708,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(2300, 158, 2800, 66, 3150, -84, 3340, -136, 3780, -132, 4200, -10, 4600, 78, 5400, 84, 5900, 150, 6400, 330, 10400, 330, 14400, 330)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/deep = 0.05
@@ -772,8 +719,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(8900, 60, 9200, -140, 9420, -208, 9860, -210, 10080, -120, 10280, 6, 10900, 12, 11400, 8, 12000, -60, 16000, -60, 20000, -60, 24000, -60)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/deep = 0.05
@@ -785,8 +730,6 @@ shader = ExtResource("swell")
 shader_parameter/clock = 0
 shader_parameter/tones = PackedColorArray(0.008, 0.024, 0.016, 1, 0.016, 0.047, 0.031, 1, 0.024, 0.078, 0.051, 1, 0.039, 0.118, 0.078, 1, 0.055, 0.165, 0.11, 1, 0.071, 0.227, 0.149, 1, 0.114, 0.322, 0.216, 1, 0.188, 0.424, 0.306, 1, 0.302, 0.549, 0.424, 1, 0.45, 0.61, 0.5, 1)
 shader_parameter/surface = PackedVector2Array(10280, 6, 10900, 12, 11400, 8, 12000, -60, 12500, -190, 12900, -236, 13440, -200, 17440, -200, 21440, -200, 25440, -200, 29440, -200, 33440, -200)
-shader_parameter/drowned = ExtResource("drowned")
-shader_parameter/drowned_at = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/shines = PackedVector4Array(1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1, 1000000, 1000000, 1, 1)
 shader_parameter/strong = PackedFloat32Array(0, 0, 0, 0, 0)
 shader_parameter/deep = 0.05
@@ -984,10 +927,9 @@ centered = false
 offset = Vector2(-69, -72)
 
 [node name="Boat3" type="Sprite2D" parent="Far"]
-position = Vector2(872, -94)
+position = Vector2(869, -131)
 texture = ExtResource("boat_3")
 centered = false
-offset = Vector2(-3, -74)
 
 [node name="Boat2Swings" type="AnimationPlayer" parent="Far"]
 script = ExtResource("caught")
@@ -1000,18 +942,6 @@ before = 1.2
 position = Vector2(340, -50)
 rect = Rect2(0, 0, 200, 190)
 enable_node_path = NodePath("../Boat2Swings")
-
-[node name="Boat3Swings" type="AnimationPlayer" parent="Far"]
-script = ExtResource("caught")
-libraries = {
-&"": SubResource("Boat3SwingsPoseLibrary")
-}
-before = 0.5
-
-[node name="Boat3SwingsSeen" type="VisibleOnScreenEnabler2D" parent="Far"]
-position = Vector2(840, -200)
-rect = Rect2(0, 0, 210, 170)
-enable_node_path = NodePath("../Boat3Swings")
 
 [node name="GullOverTheHill" type="Sprite2D" parent="Far"]
 position = Vector2(2180, -330)

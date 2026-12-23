@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/knot.svg" id="5_knot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/ball.svg" id="6_ball"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://core/replay/floor/hung_floor.gd" id="8_hung"]
 
 [sub_resource type="RectangleShape2D" id="Box"]
 resource_local_to_scene = true
@@ -48,3 +49,7 @@ script = ExtResource("2_ladder")
 
 [node name="Cue" type="Node2D" parent="."]
 script = ExtResource("s_cue")
+
+[node name="HungFloor" type="Node" parent="." node_paths=PackedStringArray("cord")]
+script = ExtResource("8_hung")
+cord = NodePath("../Cord")

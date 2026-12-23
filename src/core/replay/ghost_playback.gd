@@ -44,7 +44,7 @@ func setup(tape: GhostTape, player: Player, level: Node = null) -> void:
 	else:
 		_add_sprite(player.animated_sprite_2d)
 	if level != null:
-		_world = GhostWorldPlayback.new(level, self, tape.paths())
+		_world = GhostWorldPlayback.new(level, self, player, tape.paths())
 		_add_lines(player, level)
 	visible = false
 
@@ -86,6 +86,13 @@ func _add_sprite(source: AnimatedSprite2D) -> void:
 	_sprite.texture_filter = source.texture_filter
 	_sprite.modulate = TINT
 	add_child(_sprite)
+
+
+## the figure and its lines only, the copies of the level stay where they belong
+func draw_at(z: int) -> void:
+	for part: CanvasItem in [_rig_group, _sprite, _lines]:
+		if part != null and part.get_parent() == self:
+			part.z_index = z
 
 
 func _add_lines(player: Player, level: Node) -> void:

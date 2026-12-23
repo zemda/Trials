@@ -33,6 +33,7 @@ var _mode: RigMode
 @onready var _throw: ThrowGesture = $Gestures/throw
 @onready var _hold_line: HoldLineGesture = $Gestures/hold_line
 @onready var _ward: WardGesture = $Gestures/ward
+@onready var _toss: TossGesture = $Gestures/toss
 @onready var view: Node2D = $View
 
 
@@ -89,6 +90,7 @@ func step(delta: float) -> void:
 	if input.warding:
 		_ward.apply(intent, input, body)
 	body.step(intent, input, carried, delta)
+	_toss.apply(input, body, delta)
 	body.pose = view.capture(body.pose)
 	if view.debug:
 		view.marks = _marks()
@@ -100,6 +102,12 @@ func reset_pose(at: Vector2, facing_now := 1.0) -> void:
 	input.acceleration = Vector2.ZERO
 	body.reset(at, facing_now)
 	view.restart()
+
+
+## while he stands, a speed in px a second
+func toss(speed: float) -> void:
+	if input.on_floor and not input.dead and body.legs.stepper.standing and not body.pose.holds():
+		_toss.start(speed)
 
 
 func attach_view_to(group: CanvasGroup) -> void:
@@ -152,6 +160,7 @@ func spawn_limp_body() -> void:
 
 func _restart() -> void:
 	sense.restart()
+	_toss.stop()
 	body.reset(_player.global_position, body.facing)
 	view.restart()
 

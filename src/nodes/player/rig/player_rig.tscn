@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://nodes/player/rig/gestures/throw_gesture.gd" id="21_throw"]
 [ext_resource type="Script" path="res://nodes/player/rig/gestures/hold_line_gesture.gd" id="22_hold_line"]
 [ext_resource type="Script" path="res://nodes/player/rig/gestures/ward_gesture.gd" id="23_ward"]
+[ext_resource type="Script" path="res://nodes/player/rig/gestures/toss_gesture.gd" id="24_toss"]
 
 [sub_resource type="Resource" id="Resource_spine"]
 script = ExtResource("2_spine")
@@ -96,6 +97,9 @@ script = ExtResource("22_hold_line")
 
 [node name="ward" type="Node" parent="Gestures"]
 script = ExtResource("23_ward")
+
+[node name="toss" type="Node" parent="Gestures"]
+script = ExtResource("24_toss")
 
 [node name="View" type="Node2D" parent="."]
 z_index = 1

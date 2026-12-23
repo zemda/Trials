@@ -57,7 +57,7 @@ func _load() -> void:
 	var board: String = LeaderboardManager.get_all_leaderboards()[_option.selected].id
 	say("Loading leaderboard data...")
 	if Talo.identity_check() != OK:
-		say("Player not authenticated. Please restart the game.")
+		say("Not signed in. Check the network and restart the game.")
 		return
 	var found := await Talo.leaderboards.get_entries(board, 0)
 	if fetch != _fetch_count:

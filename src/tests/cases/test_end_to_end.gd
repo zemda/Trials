@@ -8,6 +8,8 @@ const SKIP := "TRIALS_SKIP_E2E"
 const BESIDE := 12.0
 ## his origin over the floor he stands on, in px
 const STANDING := 4.0
+## how far under a door that waits for his look a hand may lie that lifts him to it, in px
+const DEEPEST := 640.0
 
 
 func _tap(action: StringName) -> void:
@@ -203,7 +205,12 @@ func _walk_through(level: LevelManager, door: Node2D, from: Vector2) -> bool:
 		await physics_frames(10)
 		(door as Threshold).take()
 		await _until(taken, 600)
-	for spot: Vector2 in [] if handed else _spots_at(opening, from):
+	else:
+		await _look_at_what_stands_before(level, door)
+	var asks := (door as Blink).looking if door is Blink and not handed else 0
+	if asks != 0:
+		await _look_from_the_hand(opening, asks, taken)
+	for spot: Vector2 in [] if handed or asks != 0 else _spots_at(opening, from):
 		player().teleport(spot)
 		player().velocity = Vector2.ZERO
 		player().camera.cut()
@@ -228,6 +235,56 @@ func _walk_through(level: LevelManager, door: Node2D, from: Vector2) -> bool:
 		await scene_loaded_within()
 	SceneChanger.scene_loaded.disconnect(arrive)
 	return arrived[0]
+
+
+## stone that hides the way out falls once he has run past it and looks back
+func _look_at_what_stands_before(level: LevelManager, door: Node2D) -> void:
+	for stone: FallsToDust in level.find_children("*", "FallsToDust", true, false):
+		if stone.get_node_or_null(stone.behind) != door or stone.is_dust:
+			continue
+		player().teleport(stone.global_position + Vector2(stone.when_past + BESIDE, -STANDING))
+		player().velocity = Vector2.ZERO
+		player().camera.cut()
+		await _look(-1)
+		await _until(door.can_process, 600)
+
+
+## a door that waits for his look: he stands under it and looks away until the stone has lifted him, then he looks at it
+func _look_from_the_hand(opening: Rect2, side: int, taken: Callable) -> void:
+	player().teleport(_deepest_under(opening))
+	player().velocity = Vector2.ZERO
+	player().camera.cut()
+	await _until(player().is_on_floor, 60)
+	await _look(-side)
+	await _until(func() -> bool: return player().is_dead or player().is_on_floor() and opening.has_point(player().global_position), 600)
+	await physics_frames(30)
+	if check(not taken.call(), "a door that waits for his look takes him while he looks away"):
+		await _look(side)
+		await _until(taken, 60)
+
+
+func _look(side: int) -> void:
+	var key := &"move_right" if side > 0 else &"move_left"
+	press(key)
+	await physics_frames(2)
+	release(key)
+
+
+## where nothing hangs between him on the floor and the door
+func _deepest_under(opening: Rect2) -> Vector2:
+	var deepest := opening.get_center()
+	for x in range(roundi(opening.position.x + BESIDE), roundi(opening.end.x - BESIDE) + 1, 8):
+		var below := minf(_floor_under(Vector2(x - BESIDE, opening.end.y)), _floor_under(Vector2(x + BESIDE, opening.end.y)))
+		if below - STANDING > deepest.y:
+			deepest = Vector2(x, below - STANDING)
+	return deepest
+
+
+## its height, the one he looks from if there is none
+func _floor_under(top: Vector2) -> float:
+	var down := PhysicsRayQueryParameters2D.create(top, top + Vector2(0.0, DEEPEST), player().collision_mask)
+	var hit := player().get_world_2d().direct_space_state.intersect_ray(down)
+	return top.y if hit.is_empty() else (hit.position as Vector2).y
 
 
 func _until(done: Callable, frames: int) -> void:

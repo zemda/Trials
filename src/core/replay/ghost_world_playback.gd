@@ -22,10 +22,11 @@ var _container := Node2D.new()
 var _copies: Dictionary[String, Copy] = {}
 var _active: Array[Copy] = []
 var _part: RecordingPart
+var _floors: GhostFloors
 
 
 ## built at once, a live one may be gone later
-func _init(level: Node, owner: Node2D, paths: PackedStringArray) -> void:
+func _init(level: Node, owner: Node2D, player: Player, paths: PackedStringArray) -> void:
 	_level = level
 	_container.name = "GhostWorld"
 	_container.top_level = true
@@ -33,6 +34,8 @@ func _init(level: Node, owner: Node2D, paths: PackedStringArray) -> void:
 	_container.z_as_relative = false
 	_container.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	owner.add_child(_container)
+	_floors = GhostFloors.new(player)
+	_container.add_child(_floors)
 	for path in paths:
 		var source := _find_source(path)
 		if source != null:
@@ -50,6 +53,7 @@ func copy_for(path: String) -> Node2D:
 func show_at(part: RecordingPart, at: float, fade: float) -> void:
 	if part != _part:
 		_turn_to(part)
+	_floors.show_at(part, at, fade)
 	for copy in _active:
 		var there := copy.track != null and _is_there(copy.track, int(at) - copy.track.first)
 		if there and not _place(copy, at - copy.track.first):

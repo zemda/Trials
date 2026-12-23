@@ -52,6 +52,8 @@ var ward: PlayerWard:
 @onready var _grapple_shape: CollisionShape2D = $grappleCollision
 @onready var _jump_sound: AudioStreamPlayer2D = $Sounds/JumpSound
 @onready var _death_sound: AudioStreamPlayer2D = $Sounds/DeathSound
+@onready var _floor_layers := platform_floor_layers
+@onready var _wall_layers := platform_wall_layers
 
 
 func _ready() -> void:
@@ -64,6 +66,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var wind_push := wind.push(delta)
 	move_and_slide()
+	platform_floor_layers = _floor_layers
+	platform_wall_layers = _wall_layers
 	wind.after_move(wind_push)
 	jump.after_move(delta)
 	_update_rope_grab_buffer(delta)
@@ -74,6 +78,9 @@ func teleport(to: Vector2) -> void:
 	if is_node_ready():
 		recall.clear()
 		jump.forget_wall()
+		# else what he stood on carries him once more, however far it went meanwhile
+		platform_floor_layers = 0
+		platform_wall_layers = 0
 	# through the server since a hidden player skips the reset, the camera pans on its own
 	RenderingServer.canvas_item_reset_physics_interpolation(get_canvas_item())
 	if not is_inside_tree():

@@ -7,6 +7,7 @@ var _player: Player
 var _things: Array[TrackRecorder] = []
 var _hook: GrapplingHook
 var _hook_track: RecordedHook
+var _floors: FloorRecorder
 
 
 func _init(player: Player, level: Node = null) -> void:
@@ -14,6 +15,7 @@ func _init(player: Player, level: Node = null) -> void:
 	_hook = player.get_node("GrapplingHook") as GrapplingHook
 	if level != null:
 		_collect(level)
+		_floors = FloorRecorder.new(player)
 
 
 func begin(start: float, interval: float) -> void:
@@ -21,6 +23,8 @@ func begin(start: float, interval: float) -> void:
 	part.start = start
 	part.interval = interval
 	_hook_track = null
+	if _floors != null:
+		_floors.begin_part()
 	for thing in _things:
 		thing.begin_part(part.names)
 
@@ -29,6 +33,8 @@ func sample() -> void:
 	for thing in _things:
 		thing.sample(part, _player.global_position)
 	_sample_hook()
+	if _floors != null:
+		_floors.sample(part)
 	part.player.add(_player, part.names)
 	part.samples += 1
 
@@ -44,6 +50,8 @@ func _sample_hook() -> void:
 
 
 func take() -> RecordingPart:
+	if _floors != null and part != null:
+		_floors.end_part(part)
 	var full := part
 	part = null
 	return full

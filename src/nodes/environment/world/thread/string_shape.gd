@@ -31,6 +31,17 @@ func step(delta: float, load := 0.0, at := 0.5) -> void:
 		_tones[k].step(8.0 * load / (n * n) * sin(n * at), delta)
 
 
+## how deep it hangs at one place while its load is at the other, as a share of the depth there
+static func loaded(at: float, load_at: float) -> float:
+	var here := 0.0
+	var there := 0.0
+	for k in range(1, TONES + 1):
+		var pull := sin(k * PI * load_at) / (k * k)
+		here += pull * sin(k * PI * at)
+		there += pull * sin(k * PI * load_at)
+	return here / there if there > 0.0001 else 0.0
+
+
 ## a blow at one place, px/s
 func strike(speed: float, at: float) -> void:
 	for k in TONES:

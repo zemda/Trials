@@ -25,6 +25,8 @@ const KEEPS := &"keeps"
 ## how long the player rig's limp body lies there before the level resets
 @export var respawn_delay: float = 0.6
 @export var abilities: int = 0
+## off where the act is played without what the act before it gave
+@export var carries_abilities := true
 
 ## the light of the map, it stays when depth is off
 var place_light: PlaceLight
@@ -70,7 +72,7 @@ func _ready() -> void:
 	if _player.is_node_ready() and _player.camera.halls == null:
 		_player.camera.follow()
 	_player.player_death.connect(_on_player_death)
-	_player.abilities.set_all(abilities | GameManager.session.carried)
+	_player.abilities.set_all(abilities | (GameManager.session.carried if carries_abilities else 0))
 
 	_pathfinder_manager = get_node_or_null("Pathfinder") as PathfinderManager
 	if _pathfinder_manager:
@@ -88,7 +90,10 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_player) and _player.player_death.is_connected(_on_player_death):
+	if not is_instance_valid(_player):
+		return
+	_player.abilities.return_lent()
+	if _player.player_death.is_connected(_on_player_death):
 		_player.player_death.disconnect(_on_player_death)
 
 

@@ -8,7 +8,7 @@
 script = ExtResource("2_script")
 
 [node name="Title" parent="VBoxContainer" index="0"]
-text = "Level Select"
+text = "Level select"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" index="1"]
 layout_mode = 2
@@ -24,6 +24,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 theme_override_constants/v_separation = 2
+
+[node name="LockedNote" type="Label" parent="VBoxContainer" index="2"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"PageHint"
+text = "finish a level to open the next one"
 
 [node name="TotalLabel" type="Label" parent="Footer" index="1"]
 layout_mode = 2

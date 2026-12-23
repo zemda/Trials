@@ -3,8 +3,8 @@ extends WreckPiece
 ## gains ground on its front clock and stops at the end of its line
 ## it hangs by its front, `size` is how far it trails behind and how wide it is, `delay` is when its front gets here
 
-## half a picture and what the camera lags behind
-const OUT_OF_SIGHT := Vector2(320, 200)
+## half a picture at the zoom of the game, what the camera lags behind and two tiles
+const OUT_OF_SIGHT := Vector2(545, 330)
 
 ## rears up only when its time first runs
 @export var lurks := true

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="hook"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/09_tackle.tscn" id="tackle"]
+
+[node name="TackleHook" instance=ExtResource("hook")]
+one_time_use_chance = 0.5
+x_scale = 2
+
+[node name="Tackle" parent="." index="13" instance=ExtResource("tackle")]
+position = Vector2(8, 3)
+scale = Vector2(0.5, 1)

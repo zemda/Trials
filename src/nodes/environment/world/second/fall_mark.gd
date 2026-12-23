@@ -31,7 +31,6 @@ func _ready() -> void:
 	var lying := RectangleShape2D.new()
 	lying.size = Vector2(body.y, body.x) - Vector2.ONE
 	_query.shape = lying
-	_query.collision_mask = _player.collision_mask
 	settle()
 	watch(false)
 
@@ -65,6 +64,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _lay(side: Vector2) -> void:
+	_query.collision_mask = _house.stopped_by()
 	_query.transform = Transform2D(0.0, _from)
 	_query.motion = side * (side.dot(_clock.global_position - _from) + _clock.inner.x * RoomClock.TILE / 2.0 + OUTSIDE)
 	global_position = _from + _query.motion * get_world_2d().direct_space_state.cast_motion(_query)[0]

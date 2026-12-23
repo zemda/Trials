@@ -47,6 +47,11 @@ func is_rooted() -> bool:
 	return false
 
 
+## no when its copy is hard to tell from what lies behind it
+func shows_floor() -> bool:
+	return true
+
+
 func read_pos() -> Vector2:
 	return target().global_position
 

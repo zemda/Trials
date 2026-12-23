@@ -28,7 +28,7 @@ class Shooter extends Node:
 			await get_tree().physics_frame
 			recorder.sample()
 		var part := recorder.take()
-		var playback := GhostWorldPlayback.new(level, GameManager.get_player(), RecordingPart.paths_in(part.pack()))
+		var playback := GhostWorldPlayback.new(level, GameManager.get_player(), GameManager.get_player(), RecordingPart.paths_in(part.pack()))
 		for node in level.find_children("*", args[1], true, false):
 			node.visible = false
 		var camera := get_viewport().get_camera_2d()

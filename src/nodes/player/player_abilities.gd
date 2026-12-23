@@ -82,6 +82,13 @@ func lend(flags: int, on: bool) -> void:
 	changed.emit()
 
 
+## what he wore or was handed stays in its level
+func return_lent() -> void:
+	_lent = 0
+	is_laden = false
+	changed.emit()
+
+
 func has(id: StringName) -> bool:
 	return _suppressed == 0 and ((_flags | _lent) & AbilityCatalog.flag(id)) != 0
 

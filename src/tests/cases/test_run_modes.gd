@@ -46,7 +46,10 @@ func _leave_scene() -> void:
 			# some are not walked into, a house hands him over
 			(node as Threshold).take()
 			return
-	player().global_position = (get_tree().current_scene.find_child("LevelDoneArea", true, false) as Node2D).global_position
+	var exit := get_tree().current_scene.find_child("LevelDoneArea", true, false) as Node2D
+	# one stands shut behind a veil of stone
+	exit.process_mode = Node.PROCESS_MODE_INHERIT
+	player().global_position = exit.global_position
 
 
 func _unranked_tag() -> Label:

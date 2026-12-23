@@ -37,12 +37,17 @@ static func shrink_all(scene: PackedScene) -> void:
 		if state.get_node_instance(node) != null:
 			shrink_all(state.get_node_instance(node))
 		for property in state.get_node_property_count(node):
-			if state.get_node_property_name(node, property) == &"structure":
-				shrink(state.get_node_property_value(node, property))
+			var drawing: Variant = state.get_node_property_value(node, property)
+			if drawing is Texture2D and ResourceLoader.exists(_place(drawing.resource_path)):
+				shrink(drawing)
+
+
+static func _place(path: String) -> String:
+	return path.get_basename() + SUFFIX
 
 
 static func _of(path: String) -> Sheet:
-	var place := path.get_basename() + SUFFIX
+	var place := _place(path)
 	var sheet: Sheet = load(place) if ResourceLoader.exists(place) else null
 	if not OS.has_feature("editor") or not FileAccess.file_exists(path):
 		return sheet

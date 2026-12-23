@@ -57,6 +57,7 @@ size = Vector2i(40, 56)
 travel = Vector2(100, 0)
 speed = 5.0
 delay = 4.8
+comes_in = 1.6
 
 [node name="RoomClock" parent="." unique_id=413081793 instance=ExtResource("7_ftwlo")]
 position = Vector2(520, -120)

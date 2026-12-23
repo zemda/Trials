@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://nodes/player/gaze/gaze.gd" id="gaze"]
 [ext_resource type="Script" path="res://nodes/player/gaze/mask_stare.gd" id="mask_stare"]
 [ext_resource type="Script" path="res://nodes/player/gaze/stone_music.gd" id="stone_music"]
+[ext_resource type="Script" path="res://nodes/player/gaze/stone_heart.gd" id="stone_heart"]
+[ext_resource type="Script" path="res://nodes/player/gaze/flame_light.gd" id="flame_light"]
 
 [ext_resource type="Script" path="res://nodes/player/rig/rig_snapshot.gd" id="snapshot"]
 [ext_resource type="Shader" path="res://assets/shaders/stone/rig_rim.gdshader" id="rim"]
@@ -25,3 +27,10 @@ script = ExtResource("snapshot")
 
 [node name="StoneMusic" type="Node" parent="."]
 script = ExtResource("stone_music")
+
+[node name="Heart" type="Node2D" parent="."]
+script = ExtResource("stone_heart")
+reach = 1100.0
+
+[node name="Flame" type="Node" parent="."]
+script = ExtResource("flame_light")

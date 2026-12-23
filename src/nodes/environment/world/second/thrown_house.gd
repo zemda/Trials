@@ -33,7 +33,6 @@ func _ready() -> void:
 	var box := RectangleShape2D.new()
 	box.size = Vector2(body.y, body.x) - Vector2.ONE
 	_across.shape = box
-	_across.collision_mask = _player.collision_mask
 	_across.exclude = [_player.get_rid()]
 	clock.moved.connect(_tip)
 
@@ -42,9 +41,15 @@ func _exit_tree() -> void:
 	_let_go()
 
 
+## what he cannot go through, also while the house holds him
+func stopped_by() -> int:
+	return _mask if _holding else _player.collision_mask
+
+
 ## the nearest place to that one where he fits when the house has turned
 func free_spot(middle: Vector2) -> Vector2:
 	var space := get_world_2d().direct_space_state
+	_across.collision_mask = stopped_by()
 	for far in NUDGE + 1:
 		for way in WAYS:
 			_across.transform = Transform2D(0.0, middle + way * far)
@@ -77,12 +82,12 @@ func _tip(ticks: int) -> void:
 
 func _take() -> void:
 	var middle := _player.body_rect().get_center()
+	_mask = _player.collision_mask
 	_holding = true
 	_taken_when = _quarters
 	_taken_at = _frame.to_local(middle)
 	_left_at = _frame.to_local(free_spot(middle))
 	_feet = _player.global_position - middle
-	_mask = _player.collision_mask
 	_player.launch(Vector2.ZERO)
 	_player.hook.cleanup_current_hook()
 	_player.collision_mask = 0

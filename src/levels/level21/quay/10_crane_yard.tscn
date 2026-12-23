@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/10_crane_head.tscn" id="11_3f13a5"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="12_1788c67"]
 
+[sub_resource type="RectangleShape2D" id="shrine_reach"]
+size = Vector2(20, 320)
+
 [node name="B10CraneYard" type="Node2D" unique_id=2112767484]
 
 [node name="Tiles" parent="." unique_id=626354400 instance=ExtResource("1_h28hd")]
@@ -38,6 +41,10 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 
+[node name="CollisionShape2D" parent="Watch" index="2"]
+position = Vector2(-8, -152)
+shape = SubResource("shrine_reach")
+
 [node name="KeySign" parent="." unique_id=580193964 instance=ExtResource("7_o17ai")]
 position = Vector2(392, -84)
 z_index = 1
@@ -53,3 +60,5 @@ position = Vector2(100, 0)
 
 [node name="CatSeat2" parent="." unique_id=460960381 instance=ExtResource("12_1788c67")]
 position = Vector2(196, -336)
+
+[editable path="Watch"]

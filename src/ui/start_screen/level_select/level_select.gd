@@ -15,6 +15,7 @@ var _picked_button: Button
 @onready var _prompt: SavedRunPrompt = $SavedRunPrompt
 @onready var _levels: GridContainer = $VBoxContainer/ScrollContainer/LevelsGrid
 @onready var _total: Label = $Footer/TotalLabel
+@onready var _locked_note: Label = $VBoxContainer/LockedNote
 
 
 func _ready() -> void:
@@ -63,9 +64,12 @@ func _fill() -> Button:
 		_levels.remove_child(child)
 		child.queue_free()
 	var first_open: Button = null
+	_locked_note.hide()
 	for i in LevelCatalog.levels.size():
 		var level := LevelCatalog.levels[i]
 		var unlocked := _is_unlocked(level.path)
+		if not unlocked:
+			_locked_note.show()
 		var button := FocusMarkedButton.new()
 		button.label = "%02d" % (i + 1)
 		if unlocked:
