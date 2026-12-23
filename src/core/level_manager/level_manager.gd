@@ -163,8 +163,9 @@ func _on_player_death() -> void:
 		_go_back()
 	if _is_completed:
 		return
-	GameAnalytics.track_player_death(level_name, _player.global_position)
-	GameManager.session.record.add_death()
+	if not GameManager.session.has_finished(scene_file_path):
+		GameAnalytics.track_player_death(level_name, _player.global_position)
+		GameManager.session.record.add_death()
 	if not _is_recreating_nodes:
 		_recreate_nodes()
 
@@ -318,7 +319,7 @@ func complete() -> void:
 	if _is_completed:
 		return
 	_is_completed = true
-	if GameManager.session.is_ranked():
+	if GameManager.session.is_ranked() and not GameManager.session.has_finished(scene_file_path):
 		GameAnalytics.track_level_completed(level_name, GameManager.get_level_time())
 	GameManager.remove_player_from_level()
 	GameManager.finish_scene(scene_file_path)

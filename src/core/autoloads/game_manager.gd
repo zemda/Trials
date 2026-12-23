@@ -16,6 +16,7 @@ var _players := PlayerHost.new()
 var _music := LevelMusic.new()
 var _pause_screen: CanvasLayer
 var _is_new_level := false
+var _is_level_over := false
 
 
 func _ready() -> void:
@@ -104,9 +105,10 @@ func enter_level(scene: String) -> void:
 	var level := LevelCatalog.level_of(scene)
 	_is_new_level = level != current_level
 	current_level = level
+	_is_level_over = session.has_finished(scene)
 	if session.unlocks_levels():
 		progress.mark_reached(level)
-	if session.has_next_act(scene):
+	if session.stays_in_level(scene):
 		# once the level has its player, godot locks up for good when two threads load the same new scripts
 		SceneChanger.load_ahead.call_deferred(session.next_scene(scene))
 
@@ -115,18 +117,18 @@ func finish_scene(scene: String) -> void:
 	var next := session.next_scene(scene)
 	if session.has_next_act(scene):
 		session.carried = get_player().abilities.granted_flags()
-	else:
+	elif not session.has_finished(scene):
 		_finish_level()
+	elif not session.stays_in_level(scene) and session.unlocks_levels():
+		progress.mark_epilogue_seen(current_level)
 	if next != "":
 		saves.advance(next)
 		load_level(next)
 		return
-	# a finished run goes only once its time is on disk
+	saves.finish()
 	if session.has_run_time():
-		_complete_game()
-		saves.finish()
+		_change_scene(SceneManager.EndScreenPath)
 	else:
-		saves.finish()
 		go_to_main_menu()
 
 
@@ -138,12 +140,8 @@ func _finish_level() -> void:
 		saves.keep_ghost(current_level, time)
 	if session.unlocks_levels():
 		progress.mark_finished(current_level)
-
-
-func _complete_game() -> void:
-	if session.ranks_run_time() and _results.add_run(session.clock.time):
+	if session.is_finished() and session.ranks_run_time() and _results.add_run(session.clock.time):
 		run_completed.emit(session.clock.time)
-	_change_scene(SceneManager.EndScreenPath)
 
 
 func restart_game() -> void:
@@ -212,7 +210,7 @@ func get_level_time() -> float:
 
 
 func is_clock_running() -> bool:
-	if current_level == "" or get_tree().paused or is_loading() or LoadingScreen.is_shown():
+	if current_level == "" or _is_level_over or get_tree().paused or is_loading() or LoadingScreen.is_shown():
 		return false
 	return is_in_gameplay_level()
 

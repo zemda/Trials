@@ -46,7 +46,19 @@ func _subtitle_text() -> String:
 			return (level.title if level != null else "the level") + " is behind you"
 		RunSession.Mode.EDITOR:
 			return "you made it out, the short way"
-	return "you made it out"
+	var last := LevelCatalog.find(_session.record.levels[-1].path)
+	if last == null or last.farewell == "":
+		return "you made it out"
+	return last.farewell + _falls_text(_session.record.deaths())
+
+
+func _falls_text(falls: int) -> String:
+	match falls:
+		0:
+			return ", and you never fell"
+		1:
+			return ", you fell once"
+	return ", you fell %d times" % falls
 
 
 func _on_staging_finished(animation: StringName) -> void:

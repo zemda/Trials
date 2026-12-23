@@ -14,6 +14,8 @@ var tries := TryBook.new()
 var carried := 0
 ## what an act leaves for a later one of its level
 var keepsakes := {}
+## what is left of the epilogue is left out
+var leaves_epilogue := false
 ## every level of the run draws its luck from this
 var _dice := randi()
 var _unranked_reason := ""
@@ -80,6 +82,7 @@ func finish_level(level: String, best: float, best_run: float) -> void:
 	tries = TryBook.new()
 	carried = 0
 	keepsakes.clear()
+	leaves_epilogue = false
 
 
 func restarted() -> RunSession:
@@ -113,15 +116,29 @@ func unlocks_levels() -> bool:
 
 
 func is_finished() -> bool:
-	return not record.levels.is_empty() and record.levels[-1].path == LevelCatalog.level_of(route[-1])
+	return has_finished(route[-1])
+
+
+## whether the level of this scene has its result, only its epilogue is still walked then
+func has_finished(scene: String) -> bool:
+	return not record.levels.is_empty() and record.levels[-1].path == LevelCatalog.level_of(scene)
 
 
 func next_scene(scene: String) -> String:
 	var index := route.find(scene)
-	return route[index + 1] if index >= 0 and index + 1 < route.size() else ""
+	if index < 0:
+		return ""
+	index += 1
+	while leaves_epilogue and index < route.size() and LevelCatalog.is_epilogue(route[index]):
+		index += 1
+	return route[index] if index < route.size() else ""
 
 
 func has_next_act(scene: String) -> bool:
+	return stays_in_level(scene) and not LevelCatalog.is_epilogue(next_scene(scene))
+
+
+func stays_in_level(scene: String) -> bool:
 	var next := next_scene(scene)
 	return next != "" and LevelCatalog.level_of(next) == LevelCatalog.level_of(scene)
 

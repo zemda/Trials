@@ -64,6 +64,7 @@ func _forget_ghosts() -> void:
 func test_new_game_is_one_ranked_run_through_the_catalog_to_the_end_screen() -> void:
 	await _open_menu()
 	GameManager.reset_best_times()
+	forget_progress()
 	_listen()
 	await tap_key(KEY_ENTER)
 	if not await scene_loaded_within():

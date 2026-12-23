@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlayerMovementData" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://7nux32sr8ooo" path="res://nodes/player/PlayerMovementData.gd" id="1_1a28t"]
+
+[resource]
+script = ExtResource("1_1a28t")
+speed = 112.0
+jump_velocity = -370.0
+friction = 1100.0
+acceleration = 900.0
+gravity_scale = 1.0
+air_resistance = 300.0
+air_acceleration = 300.0

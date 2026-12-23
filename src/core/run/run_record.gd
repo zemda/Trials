@@ -30,6 +30,7 @@ static func from_save(data: Dictionary) -> RunRecord:
 	for level: Dictionary in data.levels:
 		record.levels.append(LevelResult.new(level.path, level.time, level.best_before, level.deaths))
 	record._deaths_in_level = data.deaths_in_level
+	record.set_run_time(data.run_time, data.run_best_before)
 	return record
 
 
@@ -37,7 +38,12 @@ func to_save() -> Dictionary:
 	var results: Array[Dictionary] = []
 	for level in levels:
 		results.append({"path": level.path, "time": level.time, "best_before": level.best_before, "deaths": level.deaths})
-	return {"levels": results, "deaths_in_level": _deaths_in_level}
+	return {
+		"levels": results,
+		"deaths_in_level": _deaths_in_level,
+		"run_time": run_time,
+		"run_best_before": run_best_before,
+	}
 
 
 func add_death() -> void:

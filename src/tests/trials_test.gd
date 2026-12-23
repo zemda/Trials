@@ -50,6 +50,12 @@ func load_level(path: String) -> Node:
 	return get_tree().current_scene
 
 
+## the home outlives a run
+func forget_progress() -> void:
+	DirAccess.remove_absolute(LevelProgress.DEFAULT_FILE)
+	GameManager.progress = LevelProgress.new()
+
+
 ## wall clock, game time runs far ahead of a real load under --fixed-fps
 func scene_loaded_within(seconds := 30.0) -> bool:
 	var deadline := Time.get_ticks_msec() + roundi(seconds * 1000.0)

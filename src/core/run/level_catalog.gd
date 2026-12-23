@@ -30,6 +30,11 @@ static func level_of(scene: String) -> String:
 	return level.path if level != null else scene
 
 
+static func is_epilogue(scene: String) -> bool:
+	var level := find(scene)
+	return level != null and level.epilogue.has(scene)
+
+
 static func scenes() -> PackedStringArray:
 	var all := PackedStringArray()
 	for level in levels:

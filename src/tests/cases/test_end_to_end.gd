@@ -28,6 +28,7 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 	session.watchdog_frames = 240000
 	await load_level(LevelCatalog.first())
 	GameManager.reset_best_times()
+	forget_progress()
 	GameManager.go_to_main_menu()
 	if not await scene_loaded_within():
 		return
@@ -49,7 +50,10 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 		var route := LevelRoute.for_level(path)
 		var cleared := false
 		if route == null:
-			cleared = await _walk_to_the_next_scene(scene as LevelManager, level)
+			if LevelCatalog.is_epilogue(path):
+				cleared = await _walk_the_epilogue(scene as LevelManager)
+			else:
+				cleared = await _walk_to_the_next_scene(scene as LevelManager, level)
 			walked += int(cleared)
 			if not cleared or path == level.scenes()[-1]:
 				_drop_the_save(level)
@@ -84,7 +88,7 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 func _walk_to_the_next_scene(level: LevelManager, info: LevelInfo) -> bool:
 	var path := level.scene_file_path
 	var title := path.get_file().get_basename()
-	var scenes := info.scenes()
+	var scenes := PackedStringArray([info.path]) + info.acts
 	var act := scenes.find(path)
 	var saves := GameManager.saves
 	if act == 0:
@@ -105,11 +109,7 @@ func _walk_to_the_next_scene(level: LevelManager, info: LevelInfo) -> bool:
 		await _until_he_is_back(level)
 		check(flag.is_latest(), "%s: he is not on the flag %s" % [title, state.checkpoint])
 	var deaths := GameManager.session.record.total_deaths()
-	await between_ticks()
-	press(RestartInput.ACTION)
-	await physics_frames(2)
-	release(RestartInput.ACTION)
-	await _until_he_is_back(level)
+	await _restart(level)
 	check(GameManager.session.record.total_deaths() == deaths + 1, "%s: a death is not counted" % title)
 	if act == 1 and flag != null:
 		level = await _leave_and_continue(level)
@@ -132,6 +132,30 @@ func _walk_to_the_next_scene(level: LevelManager, info: LevelInfo) -> bool:
 		check(session.record.levels[-1].path == info.path and session.record.levels[-1].deaths >= scenes.size(),
 				"%s does not end with the deaths of all its acts" % info.title)
 	return true
+
+
+func _walk_the_epilogue(level: LevelManager) -> bool:
+	var title := level.scene_file_path.get_file().get_basename()
+	await _until_he_is_back(level)
+	var before := _result()
+	await _restart(level)
+	if not check(await _walk_through(level, _door_of(level), level.respawn_position()), "%s: the door does not take him on" % title):
+		return false
+	check(_result() == before, "%s changes the time or the deaths: %s, before %s" % [title, _result(), before])
+	return true
+
+
+func _result() -> Array:
+	var session := GameManager.session
+	return [session.clock.time, session.record.total_deaths(), session.record.levels.size()]
+
+
+func _restart(level: LevelManager) -> void:
+	await between_ticks()
+	press(RestartInput.ACTION)
+	await physics_frames(2)
+	release(RestartInput.ACTION)
+	await _until_he_is_back(level)
 
 
 func _drop_the_save(level: LevelInfo) -> void:

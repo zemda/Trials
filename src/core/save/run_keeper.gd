@@ -82,7 +82,7 @@ func _is_resuming() -> bool:
 func enter(level: LevelManager) -> void:
 	if _run == null:
 		return
-	if _run.session.is_ranked():
+	if _run.session.is_ranked() and not _run.session.has_finished(_run.scene):
 		_run.recording.follow(level, GameManager.get_player(), GameOptions.ghost_enabled())
 	if _is_resuming():
 		level.load_state(_run.scene_state)
@@ -95,7 +95,7 @@ func tick(delta: float) -> void:
 	_since_write += delta
 	if _since_write >= AUTOSAVE_SECONDS and _level != null:
 		# ahead of the clock until the next write, a killed game must not win time back
-		_write_state(_level.setback() + AUTOSAVE_SECONDS)
+		_write_state(_setback() + AUTOSAVE_SECONDS)
 
 
 ## false when the run could not be written
@@ -135,7 +135,7 @@ func leave() -> void:
 	if _run == null:
 		return
 	_run.recording.flush()
-	_write_state(_level.setback() if _level != null else 0.0)
+	_write_state(_setback())
 	_let_go()
 
 
@@ -163,8 +163,12 @@ func _let_go() -> void:
 # exact only while the clock stands, the next tick writes ahead again
 func _keep_state() -> void:
 	if _level != null:
-		_write_state(_level.setback())
+		_write_state(_setback())
 		_since_write = AUTOSAVE_SECONDS
+
+
+func _setback() -> float:
+	return 0.0 if _level == null or _run.session.has_finished(_run.scene) else _level.setback()
 
 
 func _write_state(ahead: float) -> void:
