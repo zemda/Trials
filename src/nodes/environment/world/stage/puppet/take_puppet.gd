@@ -37,6 +37,7 @@ const ROUND_BY := 0.65
 @export var holds := 0.5
 ## off where it goes over what holds nobody else
 @export var needs_floor := true
+@export_flags_2d_physics var floor_mask := 1137
 ## radians the stage has yet to turn when it begins, so it comes out of the depth
 @export var comes_round := 0.0
 ## px over its way the hand carries it back to its beginning, 0 draws it up
@@ -75,7 +76,7 @@ func _ready() -> void:
 	var box := RectangleShape2D.new()
 	box.size = SOLES
 	_soles.shape = box
-	_soles.collision_mask = GameManager.get_player().collision_mask
+	_soles.collision_mask = floor_mask
 	_soles.exclude = [get_rid()]
 	_fsm.set_host(self)
 

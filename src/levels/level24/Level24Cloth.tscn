@@ -33,6 +33,7 @@ camera_limit_bottom = 600.0
 level_name = "Level24Cloth"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 736.0
+carries_abilities = false
 
 [node name="Timer" type="CanvasLayer" parent="." unique_id=2108929832]
 layer = 0

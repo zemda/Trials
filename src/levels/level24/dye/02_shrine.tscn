@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_2_drain.svg" id="d_3_2_drain"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_2_vat.svg" id="d_3_2_vat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/bucket.svg" id="d_bucket"]
+[sub_resource type="RectangleShape2D" id="shrine_reach"]
+size = Vector2(20, 808)
+
 [node name="B02Shrine" type="Node2D" unique_id=996572155]
 
 [node name="Tiles" parent="." unique_id=804679857 instance=ExtResource("1_5alvn")]
@@ -23,6 +26,10 @@ position = Vector2(480, -8)
 position = Vector2(160, 160)
 ability = 128
 
+[node name="CollisionShape2D" parent="AbilityShrine" index="2"]
+position = Vector2(0, -396)
+shape = SubResource("shrine_reach")
+
 [node name="Vat" type="Sprite2D" parent="."]
 z_index = -4
 position = Vector2(128, 0)
@@ -40,3 +47,5 @@ z_index = -2
 position = Vector2(240, 127)
 texture = ExtResource("d_bucket")
 centered = false
+
+[editable path="AbilityShrine"]

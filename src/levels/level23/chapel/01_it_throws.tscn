@@ -3,9 +3,11 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_08fkg"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_circ2"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/loose_ground.gd" id="loose"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/loose_pail.gd" id="pail"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_ruin.svg" id="ruin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_pier.svg" id="pier"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_ledge.svg" id="ledge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/pail.svg" id="pail_art"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
 
 [node name="B01ItThrows" type="Node2D" unique_id=796949553]
@@ -41,6 +43,13 @@ position = Vector2(-336, -52)
 position = Vector2(-336, -32)
 script = ExtResource("loose")
 throws = 640.0
+
+[node name="Pail" type="Sprite2D" parent="." node_paths=PackedStringArray("ground")]
+texture_filter = 1
+position = Vector2(-304, -45)
+texture = ExtResource("pail_art")
+script = ExtResource("pail")
+ground = NodePath("../LooseGround")
 
 [node name="View" parent="." instance=ExtResource("rest")]
 position = Vector2(-288, -136)

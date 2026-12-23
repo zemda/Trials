@@ -50,7 +50,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_5_mended.svg" id="d_mended"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/wood/water_stand.gd" id="d_stand"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="d_night"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hung/4_1_washing.tscn" id="h1"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hung/4_1_boat.tscn" id="h2"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hung/4_2_ladder.tscn" id="h3"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hung/4_4_nets.tscn" id="h4"]
@@ -63,7 +62,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/rattles.gd" id="s1"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s2"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/snuffed_windows.gd" id="s3"]
-[ext_resource type="Script" path="res://nodes/environment/world/bellwether/doorstep.gd" id="s4"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rides_in.gd" id="s4"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/key.tres" id="s5"]
 
 [node name="Level23Stampede" type="Node2D" unique_id=2067433384 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_dpgpn")
@@ -91,7 +91,7 @@ map_theme = ExtResource("4_1smod")
 [node name="DebugUi" parent="." unique_id=1864274079 instance=ExtResource("5_yav4c")]
 
 [node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1247127758]
-position = Vector2(128, 184)
+position = Vector2(142, 402)
 
 [node name="Map" type="Node" parent="." unique_id=159339034]
 
@@ -106,6 +106,10 @@ script = ExtResource("w1")
 script = ExtResource("w2")
 stops_on = NodePath("../Herd/Shallows8")
 
+[node name="RidesIn" type="Node" parent="." node_paths=PackedStringArray("view")]
+script = ExtResource("s4")
+view = NodePath("../View")
+
 [node name="View" parent="." instance=ExtResource("w3")]
 between = Vector2(0, 13344)
 leads_him = true
@@ -116,16 +120,12 @@ raises = Array[Vector3]([Vector3(6192, 7520, 84), Vector3(8650, 9100, 48)])
 
 [node name="Herd" type="Node2D" parent="."]
 
-[node name="LastInn" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w4")]
-position = Vector2(128, 648)
-pasture = Vector2(128, 128)
+[node name="Ride" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(160, 648)
+pasture = Vector2(160, 160)
 stroll = 0.0
 land = NodePath("../../Land")
-
-[node name="Doorstep" type="Marker2D" parent="Herd/LastInn/Deck" node_paths=PackedStringArray("house")]
-position = Vector2(0, -20)
-script = ExtResource("s4")
-house = NodePath("../..")
+emblem = ExtResource("s5")
 
 [node name="LastBarn" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
 position = Vector2(448, 648)
@@ -333,7 +333,7 @@ script = ExtResource("w13")
 land = NodePath("../Land")
 period = 1920
 ends = -320
-starts_on = NodePath("../Herd/LastInn")
+starts_on = NodePath("../Herd/Ride")
 stops_on = NodePath("../Herd/Flag2")
 gives_way = -240.0
 
@@ -749,13 +749,6 @@ position = Vector2(9104, 400)
 
 [node name="B08TheWoodEnds" parent="Beats" unique_id=1604721307 instance=ExtResource("15_w0cp0")]
 position = Vector2(9872, 400)
-
-[node name="Washing" parent="Herd/LastInn" node_paths=PackedStringArray("house") instance=ExtResource("h1")]
-house = NodePath("..")
-
-[node name="Ladder" parent="Herd/LastInn" node_paths=PackedStringArray("house") instance=ExtResource("h3")]
-position = Vector2(66, 136)
-house = NodePath("..")
 
 [node name="Boat" parent="Herd/LastBarn" node_paths=PackedStringArray("house") instance=ExtResource("h2")]
 position = Vector2(0, 112)

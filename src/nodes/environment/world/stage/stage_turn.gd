@@ -19,6 +19,8 @@ func _ready() -> void:
 	for part in in_the_take + after_it:
 		if part is CollisionObject2D:
 			_layers[part] = part.collision_layer
+		elif part is TileMapLayer:
+			part.add_to_group(FloorEdge.MOVED_TILES)
 	stage.began.connect(_turn)
 	_turn()
 

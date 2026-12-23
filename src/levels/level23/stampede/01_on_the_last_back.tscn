@@ -7,4 +7,4 @@
 [node name="Tiles" parent="." unique_id=787191860 instance=ExtResource("1_nrohg")]
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1357870431]
-position = Vector2(128, -216)
+position = Vector2(142, 2)

@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="22_hut"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="23_calf"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/calf_home.gd" id="24_home"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/step_toss.gd" id="25_toss"]
 
 [node name="Level23Chapel" type="Node2D" unique_id=2097004131 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_78uvr")
@@ -69,6 +70,9 @@ position = Vector2(512, 400)
 flags = [NodePath("../Beats/B03ItsOwnBell/Checkpoint"), NodePath("../Beats/B04TheyHearItToo/Checkpoint"), NodePath("../Beats/B05TheFarSide/Checkpoint"), NodePath("../Beats/B06TheRing/Checkpoint")]
 shore = NodePath("../Beats/B07ItKneels/Shore")
 view = NodePath("../Beats/B03ItsOwnBell/View")
+
+[node name="Toss" type="Node" parent="."]
+script = ExtResource("25_toss")
 
 [node name="Beats" type="Node2D" parent="." unique_id=17481356]
 

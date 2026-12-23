@@ -9,6 +9,7 @@ var _share := -1.0
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
+	add_to_group(FloorEdge.MOVED_TILES)
 	reset()
 
 

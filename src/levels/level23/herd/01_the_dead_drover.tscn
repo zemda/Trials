@@ -11,6 +11,9 @@
 [sub_resource type="RectangleShape2D" id="Edge"]
 size = Vector2(16, 480)
 
+[sub_resource type="RectangleShape2D" id="shrine_reach"]
+size = Vector2(28, 336)
+
 [node name="B01TheDeadDrover" type="Node2D" unique_id=1768860706]
 
 [node name="Tiles" parent="." unique_id=1800431598 instance=ExtResource("1_prpb2")]
@@ -45,6 +48,10 @@ centered = false
 [node name="Drover" parent="Pieces" instance=ExtResource("x_drover")]
 position = Vector2(176, 160)
 
+[node name="CollisionShape2D" parent="Pieces/Drover" index="2"]
+position = Vector2(0, -168)
+shape = SubResource("shrine_reach")
+
 [node name="Boat" type="StaticBody2D" parent="Pieces"]
 z_index = -1
 position = Vector2(-108, 160)
@@ -60,3 +67,5 @@ polygon = PackedVector2Array(2, -21, 108, -21, 100, -8, 90, 0, 18, 0, 8, -10)
 [node name="Edge" type="CollisionShape2D" parent="Pieces/Boat"]
 position = Vector2(-12, -140)
 shape = SubResource("Edge")
+
+[editable path="Pieces/Drover"]

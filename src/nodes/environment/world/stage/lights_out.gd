@@ -61,3 +61,6 @@ func _be(dark: float) -> void:
 	_dark = dark
 	_wants = dark
 	_before = dark
+	# a sleeping room gets no _process, its last black would stay on the screen
+	visible = dark > 0.0
+	queue_redraw()

@@ -617,7 +617,11 @@ func _rider() -> Player:
 func follow_guide(figure: Node2D) -> void:
 	var frame := get_tree().process_frame
 	frame.connect(_show)
-	figure.tree_exiting.connect(frame.disconnect.bind(_show))
+	figure.tree_exiting.connect(_unfollow.bind(frame))
+
+
+func _unfollow(frame: Signal) -> void:
+	frame.disconnect(_show)
 
 
 func _show() -> void:

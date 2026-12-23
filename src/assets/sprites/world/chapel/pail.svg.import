@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbpn5pvtvbq4u"
-path="res://.godot/imported/4_1_washing.svg-11047be1536f5295f103fc5aa1bf23ed.ctex"
+uid="uid://p087ecl2e0o3"
+path="res://.godot/imported/pail.svg-9103fb9ff291a4cea3fb07bf8af861b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/world/bellwether/stampede/4_1_washing.svg"
-dest_files=["res://.godot/imported/4_1_washing.svg-11047be1536f5295f103fc5aa1bf23ed.ctex"]
+source_file="res://assets/sprites/world/chapel/pail.svg"
+dest_files=["res://.godot/imported/pail.svg-9103fb9ff291a4cea3fb07bf8af861b6.ctex"]
 
 [params]
 

@@ -29,6 +29,7 @@ func _ready() -> void:
 		_layers[get_path_to(thing)] = thing.collision_layer
 	for tiles: TileMapLayer in find_children("*", "TileMapLayer", true, false):
 		_tiles.append(tiles)
+		tiles.add_to_group(FloorEdge.MOVED_TILES)
 	_physics_process(0.0)
 	# a respawn builds the hooks again
 	child_entered_tree.connect(func(_again: Node) -> void: _counts = row != HouseRows.row)

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="hook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.4_hook.svg" id="iron"]
+
+[node name="IronHook" instance=ExtResource("hook")]
+one_time_use_chance = 0.5
+
+[node name="Iron" type="Sprite2D" parent="." index="13"]
+position = Vector2(8, -5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("iron")

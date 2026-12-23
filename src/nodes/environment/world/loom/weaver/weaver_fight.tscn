@@ -23,7 +23,6 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_lamps.gd" id="30_lamps"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_lamp.tscn" id="31_lamp"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
-[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/lift_replay_track.gd" id="32_track"]
 
 [sub_resource type="Resource" id="Stage_0"]
 script = ExtResource("2_stage")
@@ -136,9 +135,6 @@ position = Vector2(0, 3)
 shape = SubResource("Rim")
 one_way_collision = true
 one_way_collision_margin = 6.0
-
-[node name="ReplayTrack" type="Node" parent="Lift"]
-script = ExtResource("32_track")
 
 [node name="Door" type="Node2D" parent="."]
 position = Vector2(-256, -288)
