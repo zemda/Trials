@@ -73,8 +73,20 @@ func build(context: DepthContext, casters: Array[VistaPlane]) -> void:
 		return
 	_sheet = ColorRect.new()
 	_sheet.material = paint
-	add_child(_sheet)
-	move_child(_sheet, 0)
+	_put_under(_sheet)
+
+
+# WebGL loses instance uniforms after a material with 8 or more textures, until its canvas ends
+func _put_under(sheet: ColorRect) -> void:
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		add_child(sheet)
+		move_child(sheet, 0)
+		return
+	var under := CanvasLayer.new()
+	under.layer = -1
+	under.follow_viewport_enabled = true
+	under.add_child(sheet)
+	add_child(under)
 
 
 func shift(by: Vector2) -> void:

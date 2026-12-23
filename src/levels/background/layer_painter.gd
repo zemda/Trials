@@ -2,8 +2,8 @@ class_name LayerPainter
 extends ViewQuad
 
 const SHADER: Shader = preload("res://assets/shaders/backdrop_layers.gdshader")
-# a web browser promises 16 texture units and the engine keeps 8 of them
-const MAX_LAYERS := 8
+# WebGL loses instance uniforms after a material with 8 or more textures
+const MAX_LAYERS := 7
 
 
 func _init() -> void:

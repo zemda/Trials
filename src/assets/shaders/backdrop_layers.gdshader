@@ -10,14 +10,13 @@ uniform sampler2D layer_3 : filter_nearest;
 uniform sampler2D layer_4 : filter_nearest;
 uniform sampler2D layer_5 : filter_nearest;
 uniform sampler2D layer_6 : filter_nearest;
-uniform sampler2D layer_7 : filter_nearest;
 uniform int layer_count = 0;
-uniform vec2 rates[8];
-uniform vec2 offsets[8];
-uniform float drifts[8];
-uniform float repeats[8];
-uniform int loop_rows[8];
-uniform float flash_light[8];
+uniform vec2 rates[7];
+uniform vec2 offsets[7];
+uniform float drifts[7];
+uniform float repeats[7];
+uniform int loop_rows[7];
+uniform float flash_light[7];
 uniform float now = 0.0;
 uniform float backdrop_height = 0.0;
 
@@ -121,7 +120,6 @@ void fragment() {
 		glow = vec4(lightning.rgb * bright, bright);
 	}
 	vec4 acc = vec4(0.0);
-	acc = behind(acc, layer_7, 7, o, wpf, flash);
 	acc = behind(acc, layer_6, 6, o, wpf, flash);
 	acc = behind(acc, layer_5, 5, o, wpf, flash);
 	acc = behind(acc, layer_4, 4, o, wpf, flash);
