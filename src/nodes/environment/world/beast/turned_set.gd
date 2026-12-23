@@ -6,6 +6,8 @@ extends Node2D
 signal went_back
 signal turned
 
+const TIPPING := preload("res://nodes/environment/world/beast/tipping.tscn")
+
 @export var stage: TakeStage
 
 var is_turned := false
@@ -22,8 +24,10 @@ func _ready() -> void:
 	boards.assign(find_children("*", "CanvasBoard"))
 	stage.clears_on_tap = true
 	stage.began.connect(_set_back)
-	turned.connect(SoundCue.under(self, 1800.0).say.bind(&"drum"))
 	_set_back()
+	var tipping: Tipping = TIPPING.instantiate()
+	tipping.house = self
+	add_child(tipping)
 
 
 func _set_back() -> void:

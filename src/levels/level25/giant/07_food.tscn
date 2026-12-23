@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_htyxq"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_1mxfn"]
 
 [node name="B07Food" type="Node2D" unique_id=654529319]
 
@@ -17,14 +16,3 @@ mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=989293254]
 position = Vector2(8, -1144)
-
-[node name="Number" type="Label" parent="." unique_id=486213331]
-z_index = -4
-offset_left = -32.0
-offset_top = -1256.0
-offset_right = -32.0
-offset_bottom = -1256.0
-theme_override_fonts/font = ExtResource("2_1mxfn")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.7"

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_picture.gd" id="pic"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_deck.tscn" id="deck"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_rib.tscn" id="rib"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_quay.svg" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.3_quay.png" id="texture"]
 
 [node name="Quay" type="Node2D"]
 script = ExtResource("pic")

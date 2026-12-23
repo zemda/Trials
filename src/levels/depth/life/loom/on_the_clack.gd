@@ -8,6 +8,8 @@ const CLOCK := &"loom_clock"
 @export var turn := 0.0
 ## px to its other place and back
 @export var travel := Vector2.ZERO
+## radians to its other place and back
+@export var rocks := 0.0
 ## brightness in its first place and in the other
 @export var tones := Vector2.ONE
 ## seconds one step takes
@@ -18,7 +20,8 @@ var _away := false
 
 @onready var _part: Node2D = get_parent()
 @onready var _home := _part.position
-@onready var _angle := _part.rotation
+@onready var _start_angle := _part.rotation
+@onready var _angle := _start_angle
 
 
 func _ready() -> void:
@@ -40,6 +43,7 @@ func _process(delta: float) -> void:
 ## the loom begins again with the same half of the warp
 func reset() -> void:
 	_away = false
+	_angle = _start_angle
 	_go_to(1.0)
 	if _part is Sprite2D:
 		(_part as Sprite2D).frame = 0
@@ -51,7 +55,7 @@ func _go_to(age: float) -> void:
 	var along := ease(_age, 0.3)
 	var place := along if _away else 1.0 - along
 	_part.position = _home + travel * place
-	_part.rotation = _angle + turn * (along - 1.0)
+	_part.rotation = _angle + turn * (along - 1.0) + rocks * place
 	var tone := lerpf(tones.x, tones.y, place)
 	_part.modulate = Color(tone, tone, tone)
 

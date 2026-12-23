@@ -15,7 +15,7 @@ script = ExtResource("stage")
 knocks = 1
 
 [node name="Curtain" type="Node2D" parent="."]
-z_index = 20
+z_index = 40
 script = ExtResource("lights")
 
 [node name="Sound" type="AudioStreamPlayer" parent="Curtain"]

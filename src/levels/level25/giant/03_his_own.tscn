@@ -1,10 +1,15 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_o0vdm"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_owq7s"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_v4fdc"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="flag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_3_throne.svg" id="2_3_throne"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_3_knee.svg" id="2_3_knee"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_3_train.svg" id="2_3_train"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_2_left.svg" id="2_2_left"]
 
 [node name="B03HisOwn" type="Node2D" unique_id=1622978169]
 
@@ -21,17 +26,6 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1058530044]
 position = Vector2(648, -264)
 
-[node name="Number" type="Label" parent="." unique_id=501006769]
-z_index = -4
-offset_left = 608.0
-offset_top = -376.0
-offset_right = 608.0
-offset_bottom = -376.0
-theme_override_fonts/font = ExtResource("2_owq7s")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.3"
-
 [node name="Checkpoint8" parent="." unique_id=1907773729 instance=ExtResource("3_v4fdc")]
 position = Vector2(584, -276)
 
@@ -45,3 +39,89 @@ middle = Vector2(0, 64)
 
 [node name="Checkpoint6" parent="." instance=ExtResource("flag")]
 position = Vector2(2040, -532)
+
+[node name="Throne" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Corner")]
+most = 0.42
+
+[node name="Corner" type="Sprite2D" parent="Throne"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1168, -512)
+scale = Vector2(2, 2)
+texture = ExtResource("2_3_throne")
+centered = false
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Throne"]
+rect = Rect2(1168, -512, 944, 512)
+
+[node name="Robe" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Knee"), NodePath("KneeEdge"), NodePath("Train")]
+most = 0.42
+
+[node name="Knee" type="Sprite2D" parent="Robe"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(144, -256)
+scale = Vector2(2, 2)
+texture = ExtResource("2_3_knee")
+centered = false
+
+[node name="KneeEdge" type="Sprite2D" parent="Robe"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(128, -256)
+scale = Vector2(2, 2)
+texture = ExtResource("2_3_knee")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3, 0, 11, 152)
+
+[node name="Train" type="Sprite2D" parent="Robe"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1168, -256)
+scale = Vector2(2, 2)
+texture = ExtResource("2_3_train")
+centered = false
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Robe"]
+rect = Rect2(144, -256, 1456, 320)
+
+[node name="Left" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 0
+script = ExtResource("seen_stone")
+stones = [NodePath("Sits"), NodePath("Lies"), NodePath("Legs")]
+most = 0.5
+
+[node name="Sits" type="Sprite2D" parent="Left"]
+material = ExtResource("marble")
+position = Vector2(1120, -31)
+texture = ExtResource("2_2_left")
+centered = false
+hframes = 4
+frame = 2
+
+[node name="Lies" type="Sprite2D" parent="Left"]
+material = ExtResource("marble")
+position = Vector2(994, -31)
+texture = ExtResource("2_2_left")
+centered = false
+hframes = 4
+
+[node name="Legs" type="Sprite2D" parent="Left"]
+material = ExtResource("marble")
+position = Vector2(974, -31)
+scale = Vector2(-1, 1)
+texture = ExtResource("2_2_left")
+centered = false
+hframes = 4
+frame = 1
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Left"]
+rect = Rect2(910, -34, 260, 34)

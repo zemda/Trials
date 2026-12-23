@@ -14,6 +14,7 @@ const TILE := 16.0
 var _rect := Rect2()
 
 @onready var _dust: CPUParticles2D = $Dust
+@onready var _glow: Sprite2D = $Glow
 
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func _ready() -> void:
 	_dust.position.y = _rect.size.y / 2.0
 	_dust.lifetime = _rect.size.y / rise
 	_dust.preprocess = _dust.lifetime
+	_glow.scale = _rect.size * Vector2(1.7, 1.15) / _glow.texture.get_size()
 
 
 func force_at(point: Vector2, _frame: int) -> Vector2:

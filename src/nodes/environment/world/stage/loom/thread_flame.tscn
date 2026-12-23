@@ -3,6 +3,23 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/loom/thread_flame.gd" id="flame"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/flame.svg" id="look"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+
+[sub_resource type="Gradient" id="fades"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.16, 0.5, 1)
+colors = PackedColorArray(1, 0.86, 0.6, 1, 0.95, 0.52, 0.2, 0.62, 0.5, 0.2, 0.1, 0.3, 0.25, 0.1, 0.06, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
 
 [sub_resource type="CircleShape2D" id="hot"]
 radius = 6.0
@@ -13,6 +30,15 @@ script = ExtResource("flame")
 
 [node name="Light" type="Node2D" parent="."]
 position = Vector2(0, 12)
+
+[node name="Glow" type="Sprite2D" parent="Light"]
+modulate = Color(1, 1, 1, 0.7)
+z_index = -1
+texture_filter = 2
+position = Vector2(0, -14)
+scale = Vector2(1.9, 1.9)
+material = SubResource("add")
+texture = SubResource("glow")
 
 [node name="Look" type="Sprite2D" parent="Light"]
 texture_filter = 1
@@ -39,3 +65,9 @@ gravity = Vector2(0, 60)
 initial_velocity_max = 24.0
 scale_amount_max = 2.0
 color = Color(1, 0.62, 0.28, 1)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[connection signal="caught" from="." to="Sound" method="say" binds=[&"catches"]]

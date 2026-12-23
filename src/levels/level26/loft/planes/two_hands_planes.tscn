@@ -84,9 +84,11 @@ script = ExtResource("vista_plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/hands_deep.svg"
+still_offset = Vector2(-429, -347)
 near_scale = 0.05
 far_scale = 0.046
-still = true
 
 [node name="WellA1" type="Sprite2D" parent="Deep"]
 material = SubResource("Plain")
@@ -99,6 +101,9 @@ script = ExtResource("vista_plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/hands_storeys.svg"
+still_offset = Vector2(232, -1035)
 near_scale = 0.4
 far_scale = 0.396
 
@@ -123,6 +128,9 @@ script = ExtResource("vista_plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/hands_hung.svg"
+still_offset = Vector2(-154, -1394)
 near_scale = 0.56
 far_scale = 0.556
 

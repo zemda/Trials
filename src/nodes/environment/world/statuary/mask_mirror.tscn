@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_mirror.gd" id="mask_mirror"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_look.gd" id="mask_look"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/vaults/mask_hum.tscn" id="hum"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/mirror_rim.svg" id="mirror_rim"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/mirror.svg" id="mirror"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/mirror_broken.svg" id="mirror_broken"]
@@ -39,5 +40,8 @@ polygon = PackedVector2Array(-26, -34, 26, -34, 26, 26, -26, 26)
 
 [node name="Sound" type="Node2D" parent="."]
 script = ExtResource("cue")
+
+[node name="Hum" parent="." instance=ExtResource("hum")]
+key = &"mirror_hums"
 
 [connection signal="broke" from="." to="Sound" method="say" binds=[&"crack"]]

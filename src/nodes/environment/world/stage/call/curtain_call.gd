@@ -1,6 +1,7 @@
 class_name CurtainCall
 extends Node2D
 ## The last chalk. He stands on it, one knock, and all his tries at the scene that cost him most hang there at once.
+## Then one from every act that felled him comes back to bow.
 
 signal knocked
 signal began
@@ -11,6 +12,7 @@ signal over
 
 @onready var mark: ChalkMark = $Mark
 @onready var crowd: TryCrowd = $Crowd
+@onready var guests: TryGuests = $Guests
 @onready var _fsm: FSM = $FSM
 
 ## it was seen or skipped

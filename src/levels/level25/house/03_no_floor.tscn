@@ -1,7 +1,12 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_wihdl"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_fhx2o"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_lamp.svg" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_stump.svg" id="stump"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_behind.svg" id="behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_3_capital.svg" id="capital"]
 
 [node name="B03NoFloor" type="Node2D" unique_id=491243787]
 
@@ -18,13 +23,101 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1633373492]
 position = Vector2(2472, -8)
 
-[node name="Number" type="Label" parent="." unique_id=253764814]
-z_index = -4
-offset_left = 2432.0
-offset_top = -120.0
-offset_right = 2432.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_fhx2o")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.3"
+[node name="Lamps" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("First"), NodePath("Second"), NodePath("Third")]
+most = 0.6
+
+[node name="First" type="Sprite2D" parent="Lamps"]
+material = ExtResource("stone")
+position = Vector2(2712, -200)
+texture = ExtResource("lamp")
+centered = false
+offset = Vector2(-32, -120)
+
+[node name="Second" type="Sprite2D" parent="Lamps"]
+material = ExtResource("stone")
+position = Vector2(3048, -200)
+texture = ExtResource("lamp")
+centered = false
+offset = Vector2(-32, -120)
+
+[node name="Third" type="Sprite2D" parent="Lamps"]
+material = ExtResource("stone")
+position = Vector2(3384, -200)
+texture = ExtResource("lamp")
+centered = false
+offset = Vector2(-32, -120)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Lamps"]
+rect = Rect2(2680, -320, 728, 118)
+
+[node name="Columns" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("First"), NodePath("Second")]
+most = 0.8
+
+[node name="First" type="Sprite2D" parent="Columns"]
+material = ExtResource("stone")
+position = Vector2(2872, 0)
+texture = ExtResource("stump")
+centered = false
+offset = Vector2(-24, 3)
+hframes = 2
+
+[node name="Second" type="Sprite2D" parent="Columns"]
+material = ExtResource("stone")
+position = Vector2(3192, 0)
+texture = ExtResource("stump")
+centered = false
+offset = Vector2(-24, 3)
+hframes = 2
+frame = 1
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Columns"]
+rect = Rect2(2848, 0, 368, 145)
+
+[node name="BrokenOff" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("FirstBack"), NodePath("SecondBack"), NodePath("FirstTop"), NodePath("SecondTop")]
+most = 0.7
+
+[node name="FirstBack" type="Sprite2D" parent="BrokenOff"]
+material = ExtResource("stone")
+position = Vector2(2872, 0)
+texture = ExtResource("behind")
+centered = false
+offset = Vector2(-24, -32)
+hframes = 2
+
+[node name="FirstTop" type="Sprite2D" parent="BrokenOff"]
+material = ExtResource("stone")
+position = Vector2(2872, -320)
+texture = ExtResource("capital")
+centered = false
+offset = Vector2(-35, 0)
+hframes = 2
+
+[node name="SecondBack" type="Sprite2D" parent="BrokenOff"]
+material = ExtResource("stone")
+position = Vector2(3192, 0)
+texture = ExtResource("behind")
+centered = false
+offset = Vector2(-24, -32)
+hframes = 2
+frame = 1
+
+[node name="SecondTop" type="Sprite2D" parent="BrokenOff"]
+material = ExtResource("stone")
+position = Vector2(3192, -320)
+texture = ExtResource("capital")
+centered = false
+offset = Vector2(-35, 0)
+hframes = 2
+frame = 1
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="BrokenOff"]
+rect = Rect2(2836, -320, 392, 322)

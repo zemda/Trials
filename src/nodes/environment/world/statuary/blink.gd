@@ -11,6 +11,8 @@ const GRIND := preload("res://assets/effects_sounds/maps/statuary/knock.ogg")
 @export var shut := 0.5
 ## heard in the dark
 @export var sound: AudioStream = GRIND
+## seen in the dark, where this one stands
+@export var vision: PackedScene
 
 
 func _physics_process(delta: float) -> void:
@@ -28,5 +30,9 @@ func _go_dark() -> Dark:
 	# goes with the lids, the act under them is changed
 	lids.add_child(heard)
 	heard.play()
+	if vision != null:
+		var seen := vision.instantiate() as Node2D
+		lids.add_child(seen)
+		seen.global_position = global_position
 	await get_tree().create_timer(shut, false, true).timeout
 	return lids

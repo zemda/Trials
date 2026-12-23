@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_onlookers.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/terrace.svg" id="terrace"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/veil.svg" id="veil"]
 [ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="figure_stone"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_knock.wav" id="knock"]
@@ -11,42 +10,6 @@ z_index = -3
 script = ExtResource("script")
 drop = 64.0
 nearest = -64.0
-
-[node name="Terrace0" type="Sprite2D" parent="."]
-modulate = Color(0.55, 0.55, 0.55, 1)
-position = Vector2(72, -256)
-texture_repeat = 2
-texture = ExtResource("terrace")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 464, 64)
-
-[node name="Terrace1" type="Sprite2D" parent="."]
-modulate = Color(0.68, 0.68, 0.68, 1)
-position = Vector2(48, -192)
-texture_repeat = 2
-texture = ExtResource("terrace")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 512, 64)
-
-[node name="Terrace2" type="Sprite2D" parent="."]
-modulate = Color(0.82, 0.82, 0.82, 1)
-position = Vector2(24, -128)
-texture_repeat = 2
-texture = ExtResource("terrace")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 560, 64)
-
-[node name="Terrace3" type="Sprite2D" parent="."]
-modulate = Color(1.00, 1.00, 1.00, 1)
-position = Vector2(0, -64)
-texture_repeat = 2
-texture = ExtResource("terrace")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 608, 64)
 
 [node name="People" type="Node2D" parent="."]
 

@@ -18,12 +18,12 @@ const PITCH := 11.0
 var _show: Tween
 
 @onready var _line: Line2D = $Line
-@onready var _sound: AudioStreamPlayer2D = $Sound
+@onready var _cue: SoundCue = $Cue
 
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
-	_sound.position = to * 0.5
+	_cue.position = to * 0.5
 	reset()
 
 
@@ -34,7 +34,7 @@ func reset() -> void:
 
 
 func pull() -> void:
-	_sound.play()
+	_cue.say(&"taut")
 	_show = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_show.tween_method(func(left: float) -> void: _lay(slack * left, dim.lerp(bright, 1.0 - left)), 1.0, 0.0, pull_time)
 	_show.tween_method(func(at: float) -> void: _lay(5.0 * exp(-3.0 * at) * sin(TAU * PITCH * at), bright), 0.0, RINGS, RINGS)

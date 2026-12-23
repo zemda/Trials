@@ -20,7 +20,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/beam.svg" id="26_beam"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_rim.svg" id="27_rim"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/loom_voice.tscn" id="s_voice"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_lamps.gd" id="30_lamps"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_lamp.tscn" id="31_lamp"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/lift_replay_track.gd" id="32_track"]
 
 [sub_resource type="Resource" id="Stage_0"]
 script = ExtResource("2_stage")
@@ -31,6 +34,7 @@ loom_runs = false
 script = ExtResource("2_stage")
 height = 14.0
 stabs_on = PackedInt32Array(1)
+lamps = 2
 
 [sub_resource type="Resource" id="Stage_2"]
 script = ExtResource("2_stage")
@@ -38,19 +42,23 @@ height = 11.0
 back_at = 11.0
 stabs_on = PackedInt32Array(1)
 floor_shifts = true
+lamps = 2
 
 [sub_resource type="Resource" id="Stage_3"]
 script = ExtResource("2_stage")
 height = 7.0
+back_from = 14.0
 bar = 3
 stabs_on = PackedInt32Array(1, 2)
 up_on = PackedInt32Array(2)
 floor_shifts = true
 shuttle_on = PackedInt32Array(0)
+lamps = 1
 
 [sub_resource type="Resource" id="Stage_4"]
 script = ExtResource("2_stage")
 height = 7.0
+back_from = 12.0
 loom_runs = false
 
 [sub_resource type="RectangleShape2D" id="Rim"]
@@ -129,6 +137,9 @@ shape = SubResource("Rim")
 one_way_collision = true
 one_way_collision_margin = 6.0
 
+[node name="ReplayTrack" type="Node" parent="Lift"]
+script = ExtResource("32_track")
+
 [node name="Door" type="Node2D" parent="."]
 position = Vector2(-256, -288)
 script = ExtResource("8_door")
@@ -154,6 +165,28 @@ centered = false
 script = ExtResource("s_cue")
 reach = 900.0
 echo = 0.5
+
+[node name="Lamps" type="Node2D" parent="." node_paths=PackedStringArray("fight")]
+script = ExtResource("30_lamps")
+fight = NodePath("..")
+
+[node name="LowLeft" parent="Lamps" instance=ExtResource("31_lamp")]
+position = Vector2(-123, -64)
+
+[node name="LowRight" parent="Lamps" instance=ExtResource("31_lamp")]
+position = Vector2(123, -64)
+
+[node name="MiddleLeft" parent="Lamps" instance=ExtResource("31_lamp")]
+position = Vector2(-139, -176)
+
+[node name="MiddleRight" parent="Lamps" instance=ExtResource("31_lamp")]
+position = Vector2(139, -176)
+
+[node name="HighLeft" parent="Lamps" instance=ExtResource("31_lamp")]
+position = Vector2(-139, -288)
+
+[node name="HighRight" parent="Lamps" instance=ExtResource("31_lamp")]
+position = Vector2(139, -288)
 
 [node name="Flag" parent="." instance=ExtResource("6_flag")]
 visible = false

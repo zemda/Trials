@@ -18,8 +18,58 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/post.svg" id="16_post"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/front_piles.svg" id="17_front"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/timber_face.svg" id="18_face"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/hung_row.gd" id="19_hung"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_stretch.gd" id="20_stretch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_village/rail.svg" id="21_rail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_village/hanger.svg" id="22_hanger"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_village/rail_post.svg" id="23_rail_post"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_weather.gd" id="24_weather"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/fog_lamp.gd" id="25_lamp"]
+[ext_resource type="Texture2D" path="res://levels/depth/life/herd/fog_ramp.tres" id="26_ramp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/herd/shoe_frame.svg" id="28_shoe_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/herd/shoe_frame_lights.svg" id="29_fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/drover.svg" id="30_drover"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/chapel/mill.svg" id="31_mill"]
+
+[sub_resource type="Curve" id="Hour"]
+_limits = [0.0, 1.0, -160.0, 7360.0]
+_data = [Vector2(-160, 0.5), 0.0, 0.0, 0, 0, Vector2(7360, 0.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="BehindRails"]
+_limits = [0.0, 1.0, -160.0, 7360.0]
+_data = [Vector2(-160, 1), 0.0, 0.0, 0, 0, Vector2(560, 1), 0.0, 0.0, 0, 0, Vector2(880, 0), 0.0, 0.0, 0, 0, Vector2(1950, 0), 0.0, 0.0, 0, 0, Vector2(2300, 1), 0.0, 0.0, 0, 0, Vector2(3300, 1), 0.0, 0.0, 0, 0, Vector2(3560, 0), 0.0, 0.0, 0, 0, Vector2(5900, 0), 0.0, 0.0, 0, 0, Vector2(6300, 0.55), 0.0, 0.0, 0, 0, Vector2(7360, 0.55), 0.0, 0.0, 0, 0]
+point_count = 10
+
+[sub_resource type="Curve" id="AtTheForge"]
+_limits = [0.0, 1.0, -160.0, 7360.0]
+_data = [Vector2(-160, 0), 0.0, 0.0, 0, 0, Vector2(4500, 0), 0.0, 0.0, 0, 0, Vector2(4900, 1), 0.0, 0.0, 0, 0, Vector2(6100, 1), 0.0, 0.0, 0, 0, Vector2(6500, 0), 0.0, 0.0, 0, 0, Vector2(7360, 0), 0.0, 0.0, 0, 0]
+point_count = 6
 
 [node name="Depth" instance=ExtResource("1_outdoor")]
+
+[node name="Weather" type="Node" parent="."]
+script = ExtResource("24_weather")
+ramp = ExtResource("26_ramp")
+hours = SubResource("Hour")
+moon = Color(0.35, 0.42, 0.43, 1)
+
+[node name="Moonlight" type="Marker2D" parent="Weather"]
+position = Vector2(3600, -14280)
+script = ExtResource("25_lamp")
+row = 30000.0
+reach = 15800.0
+color = Color(4.6, 4.5, 3.6, 1)
+burns = SubResource("BehindRails")
+
+[node name="Forge" type="Marker2D" parent="Weather"]
+position = Vector2(5600, -60)
+script = ExtResource("25_lamp")
+row = 560.0
+reach = 330.0
+color = Color(0.9, 0.46, 0.13, 1)
+burns = SubResource("AtTheForge")
+from_above = 0.62
 
 [node name="Sky" type="Node2D" parent="."]
 z_index = -5
@@ -42,6 +92,320 @@ dice = 5
 ticks_per_picture = 3
 water = 184.0
 
+[node name="Wardrobe" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("20_stretch")
+from = -400.0
+to = 640.0
+fades = 240.0
+
+[node name="Rail" type="Node2D" parent="Wardrobe"]
+texture_filter = 1
+texture_repeat = 2
+material = ExtResource("5_look")
+script = ExtResource("19_hung")
+builds = Array[ExtResource("9_build")]([ExtResource("7_hut"), ExtResource("6_barn"), ExtResource("8_inn"), ExtResource("7_hut"), ExtResource("6_barn")])
+row = 900.0
+haze = 240.0
+water = 184.0
+rail = ExtResource("21_rail")
+hanger = ExtResource("22_hanger")
+asleep = true
+dice = 2
+
+[node name="Rail0" type="Marker2D" parent="Wardrobe/Rail"]
+position = Vector2(-690, -371)
+
+[node name="Rail1" type="Marker2D" parent="Wardrobe/Rail"]
+position = Vector2(-330, -371)
+
+[node name="Rail2" type="Marker2D" parent="Wardrobe/Rail"]
+position = Vector2(20, -371)
+
+[node name="Rail3" type="Marker2D" parent="Wardrobe/Rail"]
+position = Vector2(380, -371)
+
+[node name="Rail4" type="Marker2D" parent="Wardrobe/Rail"]
+position = Vector2(670, -371)
+
+[node name="RailPosts" type="Node2D" parent="Wardrobe"]
+material = ExtResource("5_look")
+script = ExtResource("12_prop")
+art = ExtResource("23_rail_post")
+row = 890.0
+haze = 240.0
+water = 184.0
+mirrored = false
+sunk = 14.0
+
+[node name="RailPosts0" type="Marker2D" parent="Wardrobe/RailPosts"]
+position = Vector2(-520, 60)
+
+[node name="RailPosts1" type="Marker2D" parent="Wardrobe/RailPosts"]
+position = Vector2(215, 66)
+scale = Vector2(-1, 1)
+
+[node name="RailPosts2" type="Marker2D" parent="Wardrobe/RailPosts"]
+position = Vector2(850, 60)
+
+[node name="PutAway" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("20_stretch")
+from = 2060.0
+to = 3420.0
+fades = 300.0
+
+[node name="SecondRail" type="Node2D" parent="PutAway"]
+texture_filter = 1
+texture_repeat = 2
+material = ExtResource("5_look")
+script = ExtResource("19_hung")
+builds = Array[ExtResource("9_build")]([ExtResource("6_barn"), ExtResource("7_hut"), ExtResource("8_inn"), ExtResource("7_hut"), null])
+row = 1700.0
+haze = 560.0
+water = 184.0
+rail = ExtResource("21_rail")
+hanger = ExtResource("22_hanger")
+asleep = true
+ticks_per_picture = 4
+dice = 7
+
+[node name="SecondRail0" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(310, -560)
+
+[node name="SecondRail1" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(787, -560)
+
+[node name="SecondRail2" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(1215, -560)
+
+[node name="SecondRail3" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(1635, -560)
+
+[node name="SecondRail4" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(2088, -560)
+
+[node name="SecondRail5" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(2533, -560)
+
+[node name="SecondRail6" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(2970, -560)
+
+[node name="SecondRail7" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(3399, -560)
+
+[node name="SecondRail8" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(3861, -560)
+
+[node name="SecondRail9" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(4274, -560)
+
+[node name="SecondRail10" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(4720, -560)
+
+[node name="SecondRail11" type="Marker2D" parent="PutAway/SecondRail"]
+position = Vector2(5158, -560)
+
+[node name="FirstRail" type="Node2D" parent="PutAway"]
+texture_filter = 1
+texture_repeat = 2
+material = ExtResource("5_look")
+script = ExtResource("19_hung")
+builds = Array[ExtResource("9_build")]([ExtResource("7_hut"), ExtResource("6_barn"), null, ExtResource("8_inn"), ExtResource("7_hut"), ExtResource("6_barn"), ExtResource("7_hut"), null])
+row = 900.0
+haze = 300.0
+water = 184.0
+rail = ExtResource("21_rail")
+hanger = ExtResource("22_hanger")
+asleep = true
+ticks_per_picture = 3
+dice = 5
+
+[node name="FirstRail0" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(860, -485)
+
+[node name="FirstRail1" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(1287, -485)
+
+[node name="FirstRail2" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(1665, -485)
+
+[node name="FirstRail3" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(2035, -485)
+
+[node name="FirstRail4" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(2438, -485)
+
+[node name="FirstRail5" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(2833, -485)
+
+[node name="FirstRail6" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(3220, -485)
+
+[node name="FirstRail7" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(3599, -485)
+
+[node name="FirstRail8" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(4011, -485)
+
+[node name="FirstRail9" type="Marker2D" parent="PutAway/FirstRail"]
+position = Vector2(4374, -485)
+
+[node name="FirstPosts" type="Node2D" parent="PutAway"]
+material = ExtResource("5_look")
+script = ExtResource("12_prop")
+art = ExtResource("23_rail_post")
+row = 890.0
+haze = 300.0
+water = 184.0
+mirrored = false
+sunk = 14.0
+
+[node name="FirstPosts0" type="Marker2D" parent="PutAway/FirstPosts"]
+position = Vector2(1075, 0)
+scale = Vector2(1.2, 1.2)
+
+[node name="FirstPosts1" type="Marker2D" parent="PutAway/FirstPosts"]
+position = Vector2(2250, 0)
+scale = Vector2(-1.2, 1.2)
+
+[node name="FirstPosts2" type="Marker2D" parent="PutAway/FirstPosts"]
+position = Vector2(3430, 0)
+scale = Vector2(1.2, 1.2)
+
+[node name="FirstPosts3" type="Marker2D" parent="PutAway/FirstPosts"]
+position = Vector2(4600, 0)
+scale = Vector2(-1.2, 1.2)
+
+[node name="DrawnUp" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("20_stretch")
+from = 6250.0
+to = 7600.0
+fades = 240.0
+
+[node name="UpFar" type="Node2D" parent="DrawnUp"]
+texture_filter = 1
+texture_repeat = 2
+material = ExtResource("5_look")
+script = ExtResource("19_hung")
+builds = Array[ExtResource("9_build")]([ExtResource("7_hut"), ExtResource("6_barn"), ExtResource("8_inn"), null, ExtResource("7_hut")])
+row = 1700.0
+haze = 560.0
+water = 184.0
+rail = ExtResource("21_rail")
+hanger = ExtResource("22_hanger")
+asleep = true
+ticks_per_picture = 4
+dice = 3
+
+[node name="UpFar0" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(4290, -560)
+
+[node name="UpFar1" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(4741, -560)
+
+[node name="UpFar2" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(5190, -560)
+
+[node name="UpFar3" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(5617, -560)
+
+[node name="UpFar4" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(6060, -560)
+
+[node name="UpFar5" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(6488, -560)
+
+[node name="UpFar6" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(6930, -560)
+
+[node name="UpFar7" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(7395, -560)
+
+[node name="UpFar8" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(7828, -560)
+
+[node name="UpFar9" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(8270, -560)
+
+[node name="UpFar10" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(8735, -560)
+
+[node name="UpFar11" type="Marker2D" parent="DrawnUp/UpFar"]
+position = Vector2(9180, -560)
+
+[node name="UpPosts" type="Node2D" parent="DrawnUp"]
+material = ExtResource("5_look")
+script = ExtResource("12_prop")
+art = ExtResource("23_rail_post")
+row = 890.0
+haze = 300.0
+water = 184.0
+mirrored = false
+sunk = 14.0
+
+[node name="UpPosts0" type="Marker2D" parent="DrawnUp/UpPosts"]
+position = Vector2(5010, 0)
+scale = Vector2(1.2, 1.2)
+
+[node name="UpPosts1" type="Marker2D" parent="DrawnUp/UpPosts"]
+position = Vector2(6190, 0)
+scale = Vector2(-1.2, 1.2)
+
+[node name="UpPosts2" type="Marker2D" parent="DrawnUp/UpPosts"]
+position = Vector2(7370, 0)
+scale = Vector2(1.2, 1.2)
+
+[node name="UpPosts3" type="Marker2D" parent="DrawnUp/UpPosts"]
+position = Vector2(8550, 0)
+scale = Vector2(-1.2, 1.2)
+
+[node name="Up" type="Node2D" parent="DrawnUp"]
+texture_filter = 1
+texture_repeat = 2
+material = ExtResource("5_look")
+script = ExtResource("19_hung")
+builds = Array[ExtResource("9_build")]([ExtResource("6_barn"), ExtResource("7_hut"), ExtResource("8_inn"), ExtResource("7_hut"), null])
+row = 900.0
+haze = 300.0
+water = 184.0
+rail = ExtResource("21_rail")
+hanger = ExtResource("22_hanger")
+asleep = true
+ticks_per_picture = 3
+dice = 9
+
+[node name="Up0" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(4780, -485)
+
+[node name="Up1" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(5195, -485)
+
+[node name="Up2" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(5570, -485)
+
+[node name="Up3" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(5985, -485)
+
+[node name="Up4" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(6372, -485)
+
+[node name="Up5" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(6790, -485)
+
+[node name="Up6" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(7178, -485)
+
+[node name="Up7" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(7560, -485)
+
+[node name="Up8" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(7985, -485)
+
+[node name="Up9" type="Marker2D" parent="DrawnUp/Up"]
+position = Vector2(8370, -485)
+
 [node name="Chapel" type="Node2D" parent="."]
 z_index = -5
 texture_filter = 1
@@ -55,6 +419,25 @@ first = 1010.0
 speed = 14.0
 water = 184.0
 
+[node name="Square" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("20_stretch")
+from = 1500.0
+to = 6300.0
+fades = 300.0
+
+[node name="Drover" type="Node2D" parent="Square"]
+material = ExtResource("5_look")
+script = ExtResource("12_prop")
+art = ExtResource("30_drover")
+row = 1050.0
+haze = 470.0
+water = 184.0
+mirrored = false
+
+[node name="Drover0" type="Marker2D" parent="Square/Drover"]
+position = Vector2(4800, 0)
+
 [node name="MiddleRow" type="Node2D" parent="."]
 z_index = -5
 texture_filter = 1
@@ -67,6 +450,39 @@ haze = 470.0
 speed = 34.0
 dice = 11
 water = 184.0
+
+[node name="Forge" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("20_stretch")
+from = 4300.0
+to = 6900.0
+fades = 300.0
+
+[node name="Mill" type="Node2D" parent="Forge"]
+material = ExtResource("5_look")
+script = ExtResource("12_prop")
+art = ExtResource("31_mill")
+row = 480.0
+haze = 330.0
+water = 184.0
+mirrored = false
+
+[node name="Mill0" type="Marker2D" parent="Forge/Mill"]
+position = Vector2(6060, 0)
+
+[node name="ShoeFrame" type="Node2D" parent="Forge"]
+material = ExtResource("5_look")
+script = ExtResource("12_prop")
+art = ExtResource("28_shoe_frame")
+row = 560.0
+haze = 250.0
+water = 184.0
+mirrored = false
+lights = ExtResource("29_fire")
+answers = true
+
+[node name="ShoeFrame0" type="Marker2D" parent="Forge/ShoeFrame"]
+position = Vector2(5560, 0)
 
 [node name="FarTrees" type="Node2D" parent="."]
 z_index = -5
@@ -262,7 +678,7 @@ scale = Vector2(-1, 1)
 position = Vector2(4866, 0)
 
 [node name="Front" type="Node2D" parent="."]
-z_index = 30
+z_index = 19
 material = ExtResource("5_look")
 script = ExtResource("12_prop")
 art = ExtResource("17_front")

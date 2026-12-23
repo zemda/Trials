@@ -1,7 +1,13 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_f2hvf"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_x3jeq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_1_paving.svg" id="2_1_paving"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_1_gifts.svg" id="2_1_gifts"]
+
+[sub_resource type="RectangleShape2D" id="Jar"]
+size = Vector2(40, 60)
 
 [node name="B01Hand" type="Node2D" unique_id=1979260254]
 
@@ -18,13 +24,62 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1918060622]
 position = Vector2(-888, -8)
 
-[node name="Number" type="Label" parent="." unique_id=1402300276]
-z_index = -4
-offset_left = -928.0
-offset_top = -120.0
-offset_right = -928.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_x3jeq")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.1"
+[node name="Paving" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Front")]
+most = 0.42
+
+[node name="Front" type="Sprite2D" parent="Paving"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+position = Vector2(-1024, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_1_paving")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1568, 56)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Paving"]
+rect = Rect2(-1024, 0, 3136, 112)
+
+[node name="Gifts" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 0
+script = ExtResource("seen_stone")
+stones = [NodePath("Jars"), NodePath("Wreath"), NodePath("TallJars")]
+most = 0.5
+
+[node name="Jars" type="Sprite2D" parent="Gifts"]
+material = ExtResource("marble")
+position = Vector2(-805, -35)
+texture = ExtResource("2_1_gifts")
+centered = false
+hframes = 3
+
+[node name="Wreath" type="Sprite2D" parent="Gifts"]
+material = ExtResource("marble")
+position = Vector2(-972, -35)
+texture = ExtResource("2_1_gifts")
+centered = false
+hframes = 3
+frame = 2
+
+[node name="TallJars" type="Sprite2D" parent="Gifts"]
+z_index = 2
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-1050, -71)
+scale = Vector2(2, 2)
+texture = ExtResource("2_1_gifts")
+centered = false
+hframes = 3
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Gifts"]
+rect = Rect2(-1030, -64, 264, 64)
+
+[node name="JarStops" type="StaticBody2D" parent="."]
+position = Vector2(-1002, -30)
+
+[node name="Shape" type="CollisionShape2D" parent="JarStops"]
+shape = SubResource("Jar")

@@ -7,6 +7,8 @@ signal knocked(count: int)
 signal began
 ## he has got where the scene wanted him
 signal played
+## the take has gone wrong, nobody plays it
+signal broke_off
 
 ## seconds of a take the puppet can play
 @export var longest_take := 12.0
@@ -26,6 +28,10 @@ signal played
 @export var middle := 0.0
 ## where a take begins, none is where the level does
 @export var start: Node2D
+## where he is set back while a puppet plays, out of its way, none is where a take begins
+@export var refuge: Node2D
+## a press of X is enough to clear it, there is no other take he could play again
+@export var clears_on_tap := false
 
 @onready var curtain: StageCut = $Curtain
 @onready var cast: TakeCast = $Cast
@@ -41,9 +47,6 @@ var is_played := false
 ## the next time the curtain falls the puppet forgets what it knows
 var is_cleared := false
 
-## a press of X is enough to clear it, there is no other take he could play again
-var clears_on_tap := false
-
 @export_storage var kept_parts: Array[PackedByteArray] = []
 
 var _shown_parts: Array[PackedByteArray] = []
@@ -57,6 +60,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	AgainInput.register()
 	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	# after he has moved
 	process_physics_priority = 10
 	_begins_at = (start if start != null else LevelManager.of(self).player_start_point).global_position
@@ -74,15 +78,17 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var here := to_local(player.global_position)
 	cast.is_needed = not is_played or here.x < goal.position.x
+	if player.is_dead:
+		return
 	_fsm.step(delta)
-	if not is_played and cast.knows_anyone() and player.is_on_floor() and goal.has_point(here):
+	if not is_played and cast.knows_anyone() and is_at_goal():
 		is_played = true
 		played.emit()
 
 
 func begin_take() -> void:
 	var is_alone := marks.size() == 1 or not cast.knows_anyone()
-	take = Take.new(player, _begins_at, head_start, longest_take, longest_rest if is_alone else INF)
+	take = Take.new(player, _set_back_to(), head_start, longest_take, longest_rest if is_alone else INF)
 	take.forgives = is_alone
 	for each in marks:
 		each.forget()
@@ -94,6 +100,19 @@ func begin_take() -> void:
 func record() -> void:
 	if not player.is_dead and not cast.is_caught:
 		take.add(cast.tick)
+
+
+func is_at_goal() -> bool:
+	return player.is_on_floor() and goal.has_point(to_local(player.global_position))
+
+
+## what he did in this take is void, he tries again from his place. False when it was over already
+func break_off() -> bool:
+	if not _fsm.current_state.state_name in [&"OPENS", &"TAKE"]:
+		return false
+	take.break_off()
+	broke_off.emit()
+	return true
 
 
 func has_a_wish() -> bool:
@@ -120,8 +139,12 @@ func set_back() -> void:
 	kept_parts = _shown_parts
 	LevelManager.of(self).keep_now(self)
 	GameManager.disable_player_input()
-	GameManager.place_player_in_level(_begins_at, false)
+	GameManager.place_player_in_level(_set_back_to(), false)
 	player.camera.cut()
+
+
+func _set_back_to() -> Vector2:
+	return refuge.global_position if refuge != null and cast.knows_anyone() else _begins_at
 
 
 func reset() -> void:

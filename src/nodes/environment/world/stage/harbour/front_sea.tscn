@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/harbour_water.gdshader" id="water"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_swell.svg" id="swell"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/weather_sound.gd" id="sound"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/encore/harbour.ogg" id="harbour"]
+
+[sub_resource type="ShaderMaterial" id="Wall"]
+shader = ExtResource("water")
+shader_parameter/moves = Vector2(9, 1.5)
+shader_parameter/seconds = 5.2
+shader_parameter/ripples = 1.8
+shader_parameter/tint = Color(0.86, 0.9, 0.92, 1)
+shader_parameter/shore = Vector2(20, 220)
+
+[sub_resource type="ShaderMaterial" id="Near"]
+shader = ExtResource("water")
+shader_parameter/moves = Vector2(-14, 3)
+shader_parameter/seconds = 4.4
+shader_parameter/ahead = 0.3
+shader_parameter/ripples = 2.0
+shader_parameter/tint = Color(0.72, 0.76, 0.78, 1)
+shader_parameter/shore = Vector2(20, 260)
+
+[sub_resource type="ShaderMaterial" id="Nearest"]
+shader = ExtResource("water")
+shader_parameter/moves = Vector2(20, 4)
+shader_parameter/seconds = 5.9
+shader_parameter/ahead = 0.6
+shader_parameter/ripples = 2.2
+shader_parameter/tint = Color(0.48, 0.52, 0.54, 1)
+shader_parameter/shore = Vector2(20, 300)
+
+[node name="FrontSea" type="Node2D"]
+z_index = 29
+
+[node name="Wall" type="Sprite2D" parent="."]
+texture_repeat = 2
+material = SubResource("Wall")
+position = Vector2(0, 44)
+texture = ExtResource("swell")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3920, 200)
+
+[node name="CaughtPaint" type="Node" parent="Wall"]
+script = ExtResource("caught")
+
+[node name="Near" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("plane")
+depth_scale = 1.13
+
+[node name="Swell" type="Sprite2D" parent="Near"]
+texture_repeat = 2
+material = SubResource("Near")
+position = Vector2(3170, 48)
+texture = ExtResource("swell")
+centered = false
+region_enabled = true
+region_rect = Rect2(390, 0, 3920, 200)
+
+[node name="CaughtPaint" type="Node" parent="Near/Swell"]
+script = ExtResource("caught")
+
+[node name="Nearest" type="Node2D" parent="."]
+z_index = 4
+script = ExtResource("plane")
+depth_scale = 1.36
+
+[node name="Swell" type="Sprite2D" parent="Nearest"]
+texture_repeat = 2
+material = SubResource("Nearest")
+position = Vector2(3190, 38)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("swell")
+centered = false
+region_enabled = true
+region_rect = Rect2(710, 0, 3600, 200)
+
+[node name="CaughtPaint" type="Node" parent="Nearest/Swell"]
+script = ExtResource("caught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(2090, -120)
+stream = ExtResource("harbour")
+max_distance = 2200.0
+attenuation = 0.4
+panning_strength = 0.2
+bus = &"SFX"
+script = ExtResource("sound")
+behind_walls = 3.0

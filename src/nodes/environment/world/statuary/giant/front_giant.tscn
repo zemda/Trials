@@ -9,6 +9,8 @@
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/body.svg" id="body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/head.svg" id="head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_7_bar.svg" id="bar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
 
 [node name="FrontGiant" type="Node2D" node_paths=PackedStringArray("stones")]
 script = ExtResource("script")
@@ -73,6 +75,14 @@ rise = 640.0
 rise_fed = 192.0
 drop = 256.0
 
+[node name="Bars" type="Marker2D" parent="RightHand"]
+position = Vector2(128, -704)
+script = ExtResource("place")
+ground = Rect2(-104, -1024, 200, 212)
+rise = 1024.0
+drop = 256.0
+grabs = true
+
 [node name="Chest" type="Marker2D" parent="RightHand"]
 position = Vector2(-120, -704)
 script = ExtResource("place")
@@ -94,6 +104,7 @@ texture_mode = 1
 
 [node name="First" parent="BreastChain" node_paths=PackedStringArray("over", "pulls") instance=ExtResource("disc")]
 position = Vector2(-36, -996)
+rolls = 52.0
 over = NodePath("../../LeftHand/Hand")
 pulls = NodePath("../../RightHand/Hand")
 
@@ -122,7 +133,7 @@ hook = Vector2(-72, -300)
 [node name="WristBar" parent="." node_paths=PackedStringArray("hands") instance=ExtResource("hung")]
 position = Vector2(-164, -1504)
 size = Vector2(88, 24)
-hook = Vector2(52, -232)
+hook = Vector2(62, -252)
 hands = [NodePath("../LeftHand/Hand")]
 
 [node name="FingerBar" parent="." node_paths=PackedStringArray("hands") instance=ExtResource("hung")]
@@ -130,3 +141,45 @@ position = Vector2(-78, -1632)
 size = Vector2(92, 24)
 hook = Vector2(22, -104)
 hands = [NodePath("../LeftHand/Hand")]
+
+[node name="Bar" parent="Collar/Art" index="1"]
+texture = ExtResource("bar")
+patch_margin_left = 16
+patch_margin_right = 16
+
+[node name="Bar" parent="WristBar/Art" index="1"]
+texture = ExtResource("bar")
+patch_margin_left = 16
+patch_margin_right = 16
+
+[node name="Bar" parent="FingerBar/Art" index="1"]
+texture = ExtResource("bar")
+patch_margin_left = 16
+patch_margin_right = 16
+
+[node name="Dust" type="CPUParticles2D" parent="FingerBar"]
+position = Vector2(-6, 2)
+emitting = false
+amount = 26
+lifetime = 1.1
+randomness = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(44, 2)
+direction = Vector2(-1, 1)
+spread = 30.0
+gravity = Vector2(-30, 380)
+initial_velocity_min = 6.0
+initial_velocity_max = 50.0
+angular_velocity_min = -220.0
+angular_velocity_max = 220.0
+scale_amount_min = 0.6
+scale_amount_max = 1.5
+
+[connection signal="hunts" from="RightHand/Hand" to="FingerBar/Dust" method="set_emitting"]
+
+[editable path="RightHand"]
+[editable path="Collar"]
+[editable path="WristBar"]
+[editable path="FingerBar"]

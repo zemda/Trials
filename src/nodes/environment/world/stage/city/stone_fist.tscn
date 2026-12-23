@@ -15,6 +15,7 @@ size = Vector2(176, 48)
 [node name="StoneFist" type="Node2D" node_paths=PackedStringArray("fingers", "stones", "body", "grind", "dust")]
 z_index = 1
 script = ExtResource("fist")
+wakes = 0.3
 fingers = NodePath("Fingers")
 stones = [NodePath("Fingers/Art/Finger0"), NodePath("Fingers/Art/Finger1"), NodePath("Fingers/Art/Finger2"), NodePath("Fingers/Art/Finger3"), NodePath("Hand")]
 body = NodePath("Fingers/Art")
@@ -106,4 +107,4 @@ script = ExtResource("sound_cue")
 reach = 1100.0
 
 [connection signal="woke" from="." to="Fingers/Sound" method="say" binds=[&"stone_wakes"]]
-[connection signal="closed" from="." to="Fingers/Sound" method="say" binds=[&"stone_shuts"]]
+[connection signal="closed" from="." to="Fingers/Sound" method="say" binds=[&"stone_shuts", 2.0]]

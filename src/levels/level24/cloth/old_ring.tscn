@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="hook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/old_ring.svg" id="brass"]
+
+[node name="OldRing" instance=ExtResource("hook")]
+z_index = 26
+one_time_use_chance = 0.5
+x_scale = 2
+
+[node name="Brass" type="Sprite2D" parent="." index="13"]
+position = Vector2(7, -14)
+scale = Vector2(0.5, 1)
+texture = ExtResource("brass")

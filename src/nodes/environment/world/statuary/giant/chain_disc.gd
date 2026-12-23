@@ -4,6 +4,7 @@ extends Node2D
 ## breaks loose, lands on the hand and rolls at him. In his look it stands and is stone, in the air too, and while he is
 ## over it the hand cannot shut. Its place is its middle.
 
+signal tore
 signal landed
 signal broke
 
@@ -24,9 +25,6 @@ const GLINTS := 0.5
 @export var radius := 16.0
 ## px he may be below it
 @export var deep := 224.0
-## s behind his back until it breaks loose, and until it rolls on
-@export var holds_on := 0.12
-@export var stirs := 0.15
 @export var gravity := 980.0
 @export var fastest := 600.0
 @export var rolls := 76.0
@@ -90,7 +88,7 @@ func reset() -> void:
 	position = _home
 	_art.rotation = 0.0
 	_speed = 0.0
-	_left = holds_on
+	_left = PlayerGaze.HOLDS
 	_go(HANGS)
 	reset_physics_interpolation()
 
@@ -101,13 +99,14 @@ func is_loose() -> bool:
 
 func _hang(seen: bool, delta: float) -> void:
 	var loosens := not seen and not _gaze.sees(pulls.wrist_point()) and _is_under() and not (after != null and after.is_loose())
-	_left = _left - delta if loosens else holds_on
+	_left = _left - delta if loosens else PlayerGaze.HOLDS
 	_crumbs.emitting = loosens
 	_art.position.x = 0.0
 	if loosens:
 		_art.position.x = QUIVER if Engine.get_physics_frames() % 4 < 2 else -QUIVER
 	if _left <= 0.0:
 		_go(FALLS)
+		tore.emit()
 
 
 func _fall(seen: bool, delta: float) -> void:
@@ -119,7 +118,7 @@ func _fall(seen: bool, delta: float) -> void:
 	position.y += _speed * delta
 	if _is_over_hand() and global_position.y + radius > over.top():
 		_speed = 0.0
-		_left = stirs
+		_left = PlayerGaze.HOLDS
 		_go(ROLLS)
 		_player.camera.shake(shake, 0.2)
 		landed.emit()
@@ -133,7 +132,7 @@ func _roll(seen: bool, delta: float) -> void:
 	if over.shut == 1.0:
 		_break()
 		return
-	_left = stirs if seen or not over.holds(_player) else _left - delta
+	_left = PlayerGaze.HOLDS if seen or not over.holds(_player) else _left - delta
 	if _left > 0.0:
 		_speed = 0.0
 	else:

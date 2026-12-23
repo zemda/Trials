@@ -325,7 +325,7 @@ instance_shader_parameters/air = 0.24
 [node name="Weigher" type="Sprite2D" parent="Stalls/UnderTheScales"]
 texture_filter = 2
 material = ExtResource("marble")
-position = Vector2(3904, 77.2727)
+position = Vector2(3654, 77.2727)
 scale = Vector2(2.2727, 2.2727)
 texture = ExtResource("weigher")
 centered = false

@@ -13,6 +13,8 @@ const LINK := 6.0
 const LENGTH := 4200.0
 
 @export var line: BackString
+## falls from what is in its way when he pulls
+@export var dust: CPUParticles2D
 @export var climb_speed := 128.0
 ## s until he goes at full speed
 @export var takes_hold := 0.1
@@ -38,6 +40,9 @@ func _ready() -> void:
 	process_physics_priority = 10
 	_player = GameManager.get_player()
 	_player.owns_string = true
+	line.sky = sky
+	line.looks_up = free_for * 16.0
+	line.caught.connect(_drop_dust)
 
 
 func _exit_tree() -> void:
@@ -83,6 +88,11 @@ func _is_under_something() -> bool:
 	var head := _player.body_rect().position + Vector2(_player.body_rect().size.x * 0.5, 0.0)
 	var ray := PhysicsRayQueryParameters2D.create(head, Vector2(head.x, maxf(head.y - free_for * 16.0, sky)), 1)
 	return not get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+func _drop_dust(at: Vector2) -> void:
+	dust.global_position = at
+	dust.restart()
 
 
 func is_in_reach(_who: Player) -> bool:

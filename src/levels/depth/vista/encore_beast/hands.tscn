@@ -24,11 +24,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/middle.svg" id="middle"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/near_thin.svg" id="near_thin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/near.svg" id="near"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/encore_beast/mallet.tscn" id="mallet"]
 
 [sub_resource type="ShaderMaterial" id="FarSkin"]
 shader = ExtResource("skin_from_behind")
 shader_parameter/thin = ExtResource("far_thin")
-shader_parameter/from = Vector2(401.08, 240)
+shader_parameter/from = Vector2(458, 261)
 shader_parameter/strength = 0.6
 
 [sub_resource type="CanvasItemMaterial" id="Shadow"]
@@ -327,6 +328,9 @@ centered = false
 [node name="Lit" type="Node" parent="Far/Turned/Far"]
 script = ExtResource("lit_from_behind")
 light = ExtResource("beast_hands")
+
+[node name="Mallet" parent="Far/Turned" instance=ExtResource("mallet")]
+position = Vector2(370, -139)
 
 [node name="Left" type="Node2D" parent="Far/Turned"]
 position = Vector2(-17.5019, 56.1974)

@@ -19,7 +19,7 @@ func _ready() -> void:
 	for i in 2:
 		var side := i * 2.0 - 1.0
 		_leaves[i].position.x = side * wide * 0.5
-		_leaves[i].scale.x = -side * wide / 48.0
+		_leaves[i].scale.x = -side * wide * 0.5 / ($Left/Leaf as Sprite2D).texture.get_width()
 
 
 func _turn(degrees: float, time: float, ease_type: Tween.EaseType) -> void:

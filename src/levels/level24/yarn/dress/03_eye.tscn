@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_03_wheels.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_03_cones.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_03_balls.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_03_swift.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_03_wheel.svg" id="p5"]
+[ext_resource type="Script" path="res://levels/depth/life/turner.gd" id="turner"]
+
+[node name="EyeDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Swift" type="Sprite2D" parent="Behind"]
+position = Vector2(43, -52)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Wheel" type="Node2D" parent="Behind"]
+position = Vector2(64, -55)
+script = ExtResource("turner")
+speed = 0.3
+gust = 0.1
+
+[node name="Picture" type="Sprite2D" parent="Behind/Wheel"]
+position = Vector2(-26, -26)
+texture = ExtResource("p5")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Wheels" type="Sprite2D" parent="In"]
+position = Vector2(1, -285)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Cones" type="Sprite2D" parent="In"]
+position = Vector2(200, -241)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Balls" type="Sprite2D" parent="In"]
+position = Vector2(412, 27)
+texture = ExtResource("p3")
+centered = false

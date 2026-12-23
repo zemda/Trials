@@ -9,6 +9,8 @@ signal changed
 const GROUP := &"costumes"
 const DROPS_IN := 0.16
 const RISES_IN := 0.5
+## z of what he wears on his back
+const BEHIND_HIM := 0
 
 ## an ability he has while he wears it
 @export var lends: StringName
@@ -28,7 +30,8 @@ var _may_change := true
 var _way := 0.0
 var _way_before := 0.0
 
-@onready var look: Sprite2D = $Look
+@onready var look: CostumeLook = $Look
+@onready var _look_z := look.z_index
 
 
 func _ready() -> void:
@@ -36,9 +39,11 @@ func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 	# after he has moved, before the take is kept
 	process_physics_priority = 9
+	process_priority = 9
 	_player = GameManager.get_player()
 	if stage != null:
 		stage.began.connect(reset)
+		stage.broke_off.connect(_put_off)
 
 
 func reset() -> void:
@@ -98,12 +103,16 @@ func _lend(on: bool) -> void:
 		_player.abilities.lend(AbilityCatalog.flag(lends), on)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	look.visible = not is_away()
 	if _way_before == 0.0 and _way == 0.0:
+		look.z_index = _look_z
 		look.global_position = global_position
+		look.move(null, delta)
 		return
-	var pose: RigPose = (_player.get_node(^"Rig") as PlayerRig).view.shown_pose()
+	var rig: PlayerRig = _player.get_node(^"Rig")
 	var way := lerpf(_way_before, _way, Engine.get_physics_interpolation_fraction())
-	look.global_position = global_position.lerp(pose.points[RigPose.HEAD] - LimpFigure.HALF_HEAD, way * way)
+	look.z_index = BEHIND_HIM if look.is_behind() else _look_z
+	look.global_position = global_position.lerp(look.seat(rig.view.shown_pose()), way * way)
 	look.flip_h = is_worn and _player.animated_sprite_2d.flip_h
+	look.move(rig.input if is_worn else null, delta)

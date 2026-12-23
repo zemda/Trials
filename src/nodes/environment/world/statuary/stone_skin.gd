@@ -35,12 +35,6 @@ static func pose_of(host: Node, speed: Vector2, facing: float) -> RigPose:
 	return settled
 
 
-## between two ticks of a figure that moves
-func show_between(from: RigPose, to: RigPose) -> void:
-	pose.blend(from, to, Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0)
-	_canvas.queue_redraw()
-
-
 func light(eyes: Vector2, look: float, pivot: Vector2) -> void:
 	set_instance_shader_parameter(EYES, eyes)
 	set_instance_shader_parameter(LOOK, look)

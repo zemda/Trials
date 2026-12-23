@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="fsm"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_follows.gd" id="follows"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_grabs.gd" id="grabs"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_holds.gd" id="holds"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_snaps.gd" id="snaps"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_fist.gd" id="fist"]
@@ -162,6 +163,9 @@ script = ExtResource("holds")
 
 [node name="State_Snaps" type="Node" parent="Hand/FSM"]
 script = ExtResource("snaps")
+
+[node name="State_Grabs" type="Node" parent="Hand/FSM"]
+script = ExtResource("grabs")
 
 [node name="State_Fist" type="Node" parent="Hand/FSM"]
 script = ExtResource("fist")

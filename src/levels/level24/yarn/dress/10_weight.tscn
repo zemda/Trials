@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_bales.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_left.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_ropes.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_cords.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_loft.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_drum.svg" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_slim.svg" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_truck.svg" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_10_bale.svg" id="p9"]
+
+[node name="WeightDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Truck" type="Sprite2D" parent="Behind"]
+position = Vector2(169, -53)
+texture = ExtResource("p8")
+centered = false
+
+[node name="Bale" type="Sprite2D" parent="Behind"]
+position = Vector2(0, -36)
+texture = ExtResource("p9")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Bales" type="Sprite2D" parent="In"]
+position = Vector2(124, 27)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Left" type="Sprite2D" parent="In"]
+position = Vector2(-62, 55)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Ropes" type="Sprite2D" parent="In"]
+position = Vector2(-138, -149)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Cords" type="Sprite2D" parent="In"]
+position = Vector2(493, 33)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Loft" type="Sprite2D" parent="In"]
+position = Vector2(40, -288)
+texture = ExtResource("p5")
+centered = false
+
+[node name="Drum" type="Sprite2D" parent="In"]
+position = Vector2(327, -301)
+texture = ExtResource("p6")
+centered = false
+
+[node name="Slim" type="Sprite2D" parent="In"]
+position = Vector2(502, -231)
+texture = ExtResource("p7")
+centered = false

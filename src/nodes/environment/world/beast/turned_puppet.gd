@@ -5,6 +5,15 @@ extends TakePuppet
 ## how fast it is on a board that is not where it was (1/s), and px of a step it can still take
 const CLIMBS := 18.0
 const MOST_STEP := 60.0
+## share of the way in which the hand comes out of the floor, the body follows
+const HAND_FIRST := 0.25
+## px they begin under the floor
+const UNDER := 40.0
+const BEHIND_THE_FLOOR := -1
+const FLOOR_FROM := 40.0
+const FLOOR_TO := 600.0
+## px from the middle of the hand to its outer fingers
+const FINGERS := 26.0
 
 @export var house: TurnedSet
 
@@ -17,11 +26,21 @@ var _walks := false
 ## samples in which it last stood and will stand
 var _from := 0
 var _to := 0
+## y of the take in which the floor lies that it comes out of
+var _floor := 0.0
+var _is_leaving := false
+var _below := PhysicsRayQueryParameters2D.new()
+
+@onready var _turned: TurnedFigure = $Figure
+@onready var _flap: HideFlap = $Flap
 
 
 func _ready() -> void:
 	super()
-	(figure as TurnedFigure).mirror = house.mirror
+	_turned.mirror = house.mirror
+	_below.collision_mask = _soles.collision_mask
+	_below.exclude = [get_rid()]
+	figure.visibility_changed.connect(_flap.shut)
 
 
 ## null in the air and on what does not move
@@ -31,6 +50,7 @@ func walks_on() -> CanvasBoard:
 
 func show_sample(is_first := false) -> void:
 	is_held = false
+	_is_leaving = false
 	if is_first:
 		_shift = 0.0
 		_slips = 0.0
@@ -38,22 +58,39 @@ func show_sample(is_first := false) -> void:
 		_misses = false
 		_walks = false
 		_to = 0
+	figure.wear(costume(), looks() < 0)
 	var at := sample()
 	_follow_the_board(at)
 	var place := part.player.place_at(at) + Vector2(0.0, _shift)
 	global_position = house.mirror * place
+	_turned.rest_on(_floor_under(Vector2(_turned.cross.x, place.y), -INF), place)
+	_turned.show_down_to(_skin_under(Vector2(_turned.cross.x, place.y)))
 	figure.act(part.player, at, place, is_first)
+
+
+func hang(_high: Vector2) -> void:
+	_is_leaving = false
+	figure.hang(begins_at())
+	_open_floor(begins_at())
 
 
 func let_down(high: Vector2) -> void:
 	is_held = true
 	_on = null
 	global_position = house.mirror * begins_at()
-	figure.pull(begins_at() + figure.hangs_from + high)
+	_come_out(begins_at() + figure.hangs_from, 1.0 - high.y / UP.y)
+
+
+func leave(from: Vector2, way: float) -> void:
+	is_held = true
+	if not _is_leaving:
+		_is_leaving = true
+		_open_floor(from - figure.hangs_from)
+	_come_out(from, 1.0 - way)
 
 
 func shown_at() -> Vector2:
-	return global_position if figure.visible else house.mirror * begins_at()
+	return global_position if figure.visible or part == null else house.mirror * begins_at()
 
 
 func soles() -> Vector2:
@@ -79,6 +116,47 @@ func has_lost_floor() -> bool:
 	var is_there := not get_world_2d().direct_space_state.intersect_shape(_soles, 1).is_empty()
 	_floorless = 0 if is_there else _floorless + 1
 	return _floorless > FORGIVES
+
+
+func _open_floor(place: Vector2) -> void:
+	_turned.rest = -INF
+	_turned.show_down_to(INF)
+	_floor = _floor_under(place, place.y + figure.hangs_from.y)
+	_turned.z_index = BEHIND_THE_FLOOR
+	_flap.lie_at(house.mirror * Vector2(place.x + figure.hangs_from.x, _floor))
+
+
+## y of the take
+func _floor_under(place: Vector2, or_else: float) -> float:
+	var hit := _hit_under(house.mirror * place)
+	return (house.mirror * (hit.position as Vector2)).y if hit else or_else
+
+
+## y on the screen of a lit skin the fingers stand on
+func _skin_under(place: Vector2) -> float:
+	for side in 3:
+		var hit := _hit_under(house.mirror * place + Vector2((side - 1) * FINGERS, 0.0))
+		if hit and hit.collider is LitSkin and hit.position.y > (house.mirror * _turned.cross).y:
+			return hit.position.y + LitSkin.THICK / 2.0
+	return INF
+
+
+func _hit_under(from: Vector2) -> Dictionary:
+	_below.from = from + Vector2(0.0, FLOOR_FROM)
+	_below.to = _below.from + Vector2(0.0, FLOOR_TO)
+	return get_world_2d().direct_space_state.intersect_ray(_below)
+
+
+## out goes from 0 to 1
+func _come_out(hand: Vector2, out: float) -> void:
+	var body := smoothstep(HAND_FIRST, 1.0, out)
+	var under := _floor - UNDER
+	var lies := Vector2(hand.x, maxf(hand.y, _floor + TurnedFigure.REACH))
+	_turned.behind = (under - hand.y + figure.hangs_from.y) * (1.0 - body) + hand.y - lies.y
+	figure.pull(lies + Vector2(0.0, minf(under - lies.y, 0.0) * (1.0 - smoothstep(0.0, HAND_FIRST, out))))
+	_flap.open(smoothstep(0.0, 0.1, out) * (1.0 - smoothstep(0.75, 0.95, out)))
+	if out >= 1.0:
+		_turned.z_index = 0
 
 
 func _follow_the_board(at: int) -> void:

@@ -3,9 +3,19 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
 [ext_resource type="Script" path="res://nodes/environment/world/beast/turned_puppet.gd" id="turned"]
 [ext_resource type="Script" path="res://nodes/environment/world/beast/turned_figure.gd" id="figure"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/beast/hide_flap.tscn" id="flap"]
+[ext_resource type="Shader" path="res://nodes/environment/world/beast/hand_on_skin.gdshader" id="cut"]
+
+[sub_resource type="ShaderMaterial" id="Hand"]
+shader = ExtResource("cut")
 
 [node name="TurnedPuppet" instance=ExtResource("puppet")]
 script = ExtResource("turned")
 
 [node name="Figure" parent="." index="1"]
 script = ExtResource("figure")
+
+[node name="Hand" parent="Figure" index="0"]
+material = SubResource("Hand")
+
+[node name="Flap" parent="." instance=ExtResource("flap")]

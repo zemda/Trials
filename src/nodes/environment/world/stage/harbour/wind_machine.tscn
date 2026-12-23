@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_4_frame.svg" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_4_drum.svg" id="drum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_4_cloth.svg" id="cloth"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/encore/wind_machine.ogg" id="wind"]
+
+[sub_resource type="Animation" id="Turn"]
+resource_name = "caught"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Drum:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="Poses"]
+_data = {
+&"caught": SubResource("Turn")
+}
+
+[node name="WindMachine" type="Node2D"]
+z_index = -1
+
+[node name="Drum" type="Sprite2D" parent="."]
+texture_filter = 2
+position = Vector2(0, -26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("drum")
+
+[node name="Frame" type="Sprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("frame")
+centered = false
+offset = Vector2(-56, -92)
+
+[node name="Cloth" type="Sprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("cloth")
+centered = false
+offset = Vector2(-56, -92)
+
+[node name="Caught" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Poses")
+}
+script = ExtResource("caught")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("wind")
+volume_db = -7.0
+max_distance = 420.0
+attenuation = 1.4
+bus = &"SFX"
+script = ExtResource("sound")

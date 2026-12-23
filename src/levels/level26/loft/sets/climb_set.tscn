@@ -1,0 +1,824 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_joists.svg" id="6_1_joists"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_joists_n.svg" id="6_1_joists_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rod.svg" id="6_1_rod"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rod_n.svg" id="6_1_rod_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_foot.svg" id="6_1_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_foot_n.svg" id="6_1_foot_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_booth.svg" id="6_1_booth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_booth_n.svg" id="6_1_booth_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_coat.svg" id="6_1_coat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_coat_n.svg" id="6_1_coat_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_stool.svg" id="6_1_stool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_stool_n.svg" id="6_1_stool_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_meal.svg" id="6_1_meal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_meal_n.svg" id="6_1_meal_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_ropes.svg" id="6_1_ropes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_ropes_n.svg" id="6_1_ropes_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rail.svg" id="6_1_rail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rail_n.svg" id="6_1_rail_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_crate_open.svg" id="6_1_crate_open"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_crate_open_n.svg" id="6_1_crate_open_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_ladder_torn.svg" id="6_1_ladder_torn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_ladder_torn_n.svg" id="6_1_ladder_torn_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_wreck.svg" id="6_1_wreck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_wreck_n.svg" id="6_1_wreck_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_leaf.svg" id="6_1_leaf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_leaf_n.svg" id="6_1_leaf_n"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rope.svg" id="6_1_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rope_n.svg" id="6_1_rope_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_lantern.svg" id="6_1_lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_coil.svg" id="6_1_coil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_coil_n.svg" id="6_1_coil_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_bags.svg" id="6_1_bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_bags_n.svg" id="6_1_bags_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_wind.svg" id="6_2_wind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_wind_n.svg" id="6_2_wind_n"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/encore/wind_machine.ogg" id="wind_machine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_rain.svg" id="6_2_rain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_rain_n.svg" id="6_2_rain_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_thunder.svg" id="6_2_thunder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_thunder_n.svg" id="6_2_thunder_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_balls.svg" id="6_2_balls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_balls_n.svg" id="6_2_balls_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_ball.svg" id="6_2_ball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_ball_n.svg" id="6_2_ball_n"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/loft/thunder_run.ogg" id="thunder_run"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_moon.svg" id="6_2_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_moon_n.svg" id="6_2_moon_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_heads.svg" id="6_2_heads"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_heads_n.svg" id="6_2_heads_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_crate.svg" id="6_1_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_crate_n.svg" id="6_1_crate_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_way.svg" id="6_2_way"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_gate.svg" id="6_2_gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_2_gate_n.svg" id="6_2_gate_n"]
+
+[sub_resource type="ShaderMaterial" id="Back"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -24.0
+shader_parameter/night = Color(0.2, 0.19, 0.24, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Mid"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -14.0
+shader_parameter/night = Color(0.27, 0.26, 0.32, 1)
+shader_parameter/gain = 2.2
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Dim"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -30.0
+shader_parameter/night = Color(0.13, 0.13, 0.18, 1)
+shader_parameter/gain = 1.2
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasTexture" id="6_1_joists_c"]
+diffuse_texture = ExtResource("6_1_joists")
+normal_texture = ExtResource("6_1_joists_n")
+
+[sub_resource type="CanvasTexture" id="6_1_rod_c"]
+diffuse_texture = ExtResource("6_1_rod")
+normal_texture = ExtResource("6_1_rod_n")
+
+[sub_resource type="CanvasTexture" id="6_1_foot_c"]
+diffuse_texture = ExtResource("6_1_foot")
+normal_texture = ExtResource("6_1_foot_n")
+
+[sub_resource type="CanvasTexture" id="6_1_booth_c"]
+diffuse_texture = ExtResource("6_1_booth")
+normal_texture = ExtResource("6_1_booth_n")
+
+[sub_resource type="CanvasTexture" id="6_1_coat_c"]
+diffuse_texture = ExtResource("6_1_coat")
+normal_texture = ExtResource("6_1_coat_n")
+
+[sub_resource type="CanvasItemMaterial" id="adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.24, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasTexture" id="6_1_stool_c"]
+diffuse_texture = ExtResource("6_1_stool")
+normal_texture = ExtResource("6_1_stool_n")
+
+[sub_resource type="CanvasTexture" id="6_1_meal_c"]
+diffuse_texture = ExtResource("6_1_meal")
+normal_texture = ExtResource("6_1_meal_n")
+
+[sub_resource type="CanvasTexture" id="6_1_ropes_c"]
+diffuse_texture = ExtResource("6_1_ropes")
+normal_texture = ExtResource("6_1_ropes_n")
+
+[sub_resource type="CanvasTexture" id="6_1_rail_c"]
+diffuse_texture = ExtResource("6_1_rail")
+normal_texture = ExtResource("6_1_rail_n")
+
+[sub_resource type="CanvasTexture" id="6_1_crate_open_c"]
+diffuse_texture = ExtResource("6_1_crate_open")
+normal_texture = ExtResource("6_1_crate_open_n")
+
+[sub_resource type="CanvasTexture" id="6_1_ladder_torn_c"]
+diffuse_texture = ExtResource("6_1_ladder_torn")
+normal_texture = ExtResource("6_1_ladder_torn_n")
+
+[sub_resource type="CanvasTexture" id="6_1_wreck_c"]
+diffuse_texture = ExtResource("6_1_wreck")
+normal_texture = ExtResource("6_1_wreck_n")
+
+[sub_resource type="CanvasTexture" id="6_1_leaf_c"]
+diffuse_texture = ExtResource("6_1_leaf")
+normal_texture = ExtResource("6_1_leaf_n")
+
+[sub_resource type="CanvasTexture" id="6_1_rope_c"]
+diffuse_texture = ExtResource("6_1_rope")
+normal_texture = ExtResource("6_1_rope_n")
+
+[sub_resource type="CanvasTexture" id="6_1_coil_c"]
+diffuse_texture = ExtResource("6_1_coil")
+normal_texture = ExtResource("6_1_coil_n")
+
+[sub_resource type="CanvasTexture" id="6_1_bags_c"]
+diffuse_texture = ExtResource("6_1_bags")
+normal_texture = ExtResource("6_1_bags_n")
+
+[sub_resource type="CanvasTexture" id="6_2_wind_c"]
+diffuse_texture = ExtResource("6_2_wind")
+normal_texture = ExtResource("6_2_wind_n")
+
+[sub_resource type="Animation" id="runs_down"]
+resource_name = "runs_down"
+length = 7.08417
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wind:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.104, 0.162, 0.224, 0.29, 0.362, 0.439, 0.522, 0.611, 0.707, 0.81, 0.921, 1.04, 1.168, 1.306, 1.454, 1.613, 1.784, 1.968, 2.165, 2.378, 2.606, 2.851, 3.115, 3.399, 3.704, 4.032, 4.384, 4.763, 5.17, 5.608, 6.078, 6.584),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Howl:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6.984),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Howl:pitch_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 6.584),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.25, 0.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Howl:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.292, 6.584),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-7.0, -12.0, -44.0]
+}
+
+[sub_resource type="AnimationLibrary" id="WindRunsLib"]
+_data = {
+&"runs_down": SubResource("runs_down")
+}
+
+[sub_resource type="CanvasTexture" id="6_2_rain_c"]
+diffuse_texture = ExtResource("6_2_rain")
+normal_texture = ExtResource("6_2_rain_n")
+
+[sub_resource type="CanvasTexture" id="6_2_thunder_c"]
+diffuse_texture = ExtResource("6_2_thunder")
+normal_texture = ExtResource("6_2_thunder_n")
+
+[sub_resource type="CanvasTexture" id="6_2_balls_c"]
+diffuse_texture = ExtResource("6_2_balls")
+normal_texture = ExtResource("6_2_balls_n")
+
+[sub_resource type="CanvasTexture" id="6_2_ball_c"]
+diffuse_texture = ExtResource("6_2_ball")
+normal_texture = ExtResource("6_2_ball_n")
+
+[sub_resource type="Animation" id="rolls"]
+resource_name = "rolls"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ball:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.95, 2.2, 2.4),
+"transitions": PackedFloat32Array(2, 0.6, 1.6, 0.7, 1),
+"update": 0,
+"values": [Vector2(204, -657), Vector2(122, -638), Vector2(128, -639.5), Vector2(123, -638), Vector2(124, -638.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rumble:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="BallRunsLib"]
+_data = {
+&"rolls": SubResource("rolls")
+}
+
+[sub_resource type="CanvasTexture" id="6_2_moon_c"]
+diffuse_texture = ExtResource("6_2_moon")
+normal_texture = ExtResource("6_2_moon_n")
+
+[sub_resource type="CanvasTexture" id="6_2_heads_c"]
+diffuse_texture = ExtResource("6_2_heads")
+normal_texture = ExtResource("6_2_heads_n")
+
+[sub_resource type="CanvasTexture" id="6_1_crate_c"]
+diffuse_texture = ExtResource("6_1_crate")
+normal_texture = ExtResource("6_1_crate_n")
+
+[sub_resource type="CanvasTexture" id="6_2_gate_c"]
+diffuse_texture = ExtResource("6_2_gate")
+normal_texture = ExtResource("6_2_gate_n")
+
+[node name="ClimbSet" type="Node2D"]
+z_index = -4
+
+[node name="Joists" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(0, 16)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 288, 22)
+
+[node name="Joists2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(512, 16)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 22)
+
+[node name="Joists3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(0, -336)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 496, 22)
+
+[node name="Joists4" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(496, -496)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 22)
+
+[node name="Joists5" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(0, -592)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 22)
+
+[node name="Joists6" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(384, -848)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 22)
+
+[node name="Joists7" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(0, -1008)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 192, 22)
+
+[node name="Rod" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(273, -336)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 336)
+
+[node name="Foot" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(258, 34)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Rod2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(521, -496)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 496)
+
+[node name="Foot2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(506, 34)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Rod3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(481, -848)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 496)
+
+[node name="Foot3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(466, -318)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Rod4" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(505, -848)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 336)
+
+[node name="Foot4" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(490, -478)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Rod5" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(241, -1200)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 592)
+
+[node name="Foot5" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(226, -574)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Rod6" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(393, -1200)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 336)
+
+[node name="Foot6" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(378, -830)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Rod7" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(177, -1200)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 176)
+
+[node name="Foot7" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(162, -990)
+texture = SubResource("6_1_foot_c")
+centered = false
+
+[node name="Booth" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(72, -106)
+texture = SubResource("6_1_booth_c")
+centered = false
+
+[node name="Coat" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(84, -98)
+texture = SubResource("6_1_coat_c")
+centered = false
+
+[node name="Candle" type="Sprite2D" parent="."]
+modulate = Color(1, 0.55, 0.25, 0.42)
+material = SubResource("adds")
+position = Vector2(150, -34)
+scale = Vector2(2.96875, 1.875)
+texture = SubResource("glow")
+
+[node name="Stool" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(50, -26)
+texture = SubResource("6_1_stool_c")
+centered = false
+
+[node name="Meal" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(178, -22)
+texture = SubResource("6_1_meal_c")
+centered = false
+
+[node name="Ropes" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(576, -336)
+texture = SubResource("6_1_ropes_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 276)
+
+[node name="Rail" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(576, -62)
+texture = SubResource("6_1_rail_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="CrateOpen" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(528, -58)
+texture = SubResource("6_1_crate_open_c")
+centered = false
+
+[node name="LadderTorn" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(596, -336)
+texture = SubResource("6_1_ladder_torn_c")
+centered = false
+
+[node name="Wreck" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(560, -16)
+texture = SubResource("6_1_wreck_c")
+centered = false
+
+[node name="Leaf" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(500, -334)
+texture = SubResource("6_1_leaf_c")
+centered = false
+
+[node name="Lantern" type="Node2D" parent="."]
+position = Vector2(604, -490)
+script = ExtResource("swing")
+reach = 0.05
+period = 5.3
+
+[node name="Rope" type="Sprite2D" parent="Lantern" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-3, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 34)
+
+[node name="Lantern2" type="Sprite2D" parent="Lantern"]
+texture_filter = 1
+position = Vector2(-9, 31)
+texture = ExtResource("6_1_lantern")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Lantern"]
+modulate = Color(1, 0.6, 0.28, 0.34)
+material = SubResource("adds")
+position = Vector2(0, 52)
+scale = Vector2(2.34375, 2.34375)
+texture = SubResource("glow")
+
+[node name="LanternOut" type="Node2D" parent="."]
+position = Vector2(62, -1184)
+script = ExtResource("swing")
+reach = 0.05
+period = 5.3
+
+[node name="Rope" type="Sprite2D" parent="LanternOut" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-3, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 62)
+
+[node name="Lantern2" type="Sprite2D" parent="LanternOut"]
+texture_filter = 1
+position = Vector2(-9, 59)
+texture = ExtResource("6_1_lantern")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="LanternOut"]
+modulate = Color(1, 0.6, 0.28, 0.34)
+material = SubResource("adds")
+position = Vector2(0, 80)
+scale = Vector2(2.34375, 2.34375)
+texture = SubResource("glow")
+
+[node name="Ropes2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(0, -592)
+texture = SubResource("6_1_ropes_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 192)
+
+[node name="Rail2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(0, -414)
+texture = SubResource("6_1_rail_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 64)
+
+[node name="Coil" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(166, -372)
+texture = SubResource("6_1_coil_c")
+centered = false
+
+[node name="Bags" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(338, -390)
+texture = SubResource("6_1_bags_c")
+centered = false
+
+[node name="Wind" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(216, -442)
+texture = SubResource("6_2_wind_c")
+centered = false
+hframes = 4
+
+[node name="Howl" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(274, -398)
+stream = ExtResource("wind_machine")
+volume_db = -10.0
+max_distance = 700.0
+bus = &"SFX"
+
+[node name="WindRuns" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("WindRunsLib")
+
+[node name="WindSeen" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(200, -592)
+rect = Rect2(0, 0, 140, 6)
+
+[node name="Rain" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(524, -582)
+texture = SubResource("6_2_rain_c")
+centered = false
+
+[node name="Sheet" type="Node2D" parent="."]
+position = Vector2(86, -1008)
+script = ExtResource("swing")
+reach = 0.012
+period = 3.1
+
+[node name="Rope2" type="Sprite2D" parent="Sheet" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-23, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 250)
+
+[node name="Rope3" type="Sprite2D" parent="Sheet" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(17, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 250)
+
+[node name="Thunder" type="Sprite2D" parent="Sheet" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-32, 248)
+texture = SubResource("6_2_thunder_c")
+centered = false
+
+[node name="Run" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(92, -670)
+texture = SubResource("6_2_balls_c")
+centered = false
+
+[node name="Ball" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(204, -657)
+texture = SubResource("6_2_ball_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 8)
+
+[node name="Rumble" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(160, -640)
+stream = ExtResource("thunder_run")
+volume_db = -4.0
+max_distance = 900.0
+bus = &"SFX"
+
+[node name="BallRuns" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("BallRunsLib")
+
+[node name="BallSeen" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(90, -848)
+rect = Rect2(0, 0, 160, 6)
+
+[node name="Moon" type="Node2D" parent="."]
+position = Vector2(498, -1184)
+script = ExtResource("swing")
+reach = 0.03
+period = 7.3
+
+[node name="Rope4" type="Sprite2D" parent="Moon" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Dim")
+position = Vector2(-37, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 128)
+
+[node name="Rope5" type="Sprite2D" parent="Moon" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Dim")
+position = Vector2(31, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 128)
+
+[node name="Face" type="Sprite2D" parent="Moon" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(-68, 109)
+texture = SubResource("6_2_moon_c")
+centered = false
+
+[node name="Heads" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(566, -936)
+texture = SubResource("6_2_heads_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 72, 40)
+
+[node name="Crate" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(592, -900)
+texture = SubResource("6_1_crate_c")
+centered = false
+
+[node name="Stairs" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(22, -1083)
+texture = ExtResource("6_2_way")
+centered = false
+z_index = 2
+
+[node name="Gate" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(14, -1086)
+texture = SubResource("6_2_gate_c")
+centered = false
+z_index = 2
+
+[node name="WayOut" type="Sprite2D" parent="."]
+modulate = Color(1, 0.6, 0.28, 0.42)
+material = SubResource("adds")
+position = Vector2(46, -1050)
+scale = Vector2(2.03125, 2.03125)
+texture = SubResource("glow")
+z_index = 2
+
+[node name="Bags2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(84, -1062)
+texture = SubResource("6_1_bags_c")
+centered = false
+
+[connection signal="screen_entered" from="WindSeen" to="WindRuns" method="play" binds= [&"runs_down"]]
+[connection signal="screen_entered" from="BallSeen" to="BallRuns" method="play" binds= [&"rolls"]]

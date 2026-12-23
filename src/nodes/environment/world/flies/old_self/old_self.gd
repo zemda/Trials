@@ -2,6 +2,9 @@ class_name OldSelf
 extends Node2D
 ## What he did before a hand took him is done again by a wooden one. It pulls its string too, and the hand goes for it.
 
+## there is another part, or none any more
+signal learned
+
 @export var watch: StringWatch
 @export var hands: Array[BoneHand]
 ## heights between which he needs it, the upper first
@@ -19,6 +22,9 @@ extends Node2D
 ## what it plays once before he has done anything
 @export var rehearsed: PackedByteArray
 
+## what he did on the mark, it outlives a death and the end of a game
+@export_storage var kept := PackedByteArray()
+
 @onready var figure: PuppetFigure = $Figure
 @onready var _fsm: FSM = $FSM
 
@@ -32,6 +38,7 @@ var _take: Take
 var _pulls_at := 0.0
 var _player: Player
 var _is_rehearsal := false
+var _known := PackedByteArray()
 
 
 func _ready() -> void:
@@ -58,6 +65,9 @@ func _physics_process(delta: float) -> void:
 
 
 func reset() -> void:
+	if kept != _known:
+		_known = kept
+		_learn(null if kept.is_empty() else RecordingPart.unpack(kept))
 	_begin_take()
 	_fsm.change_state_to_default()
 
@@ -98,14 +108,24 @@ func _on_crushed() -> void:
 		return
 	var played := _take.finish()
 	_take = null
-	if played != null:
-		_learn(played)
+	if played == null:
+		return
+	_learn(played)
+	if mark != null:
+		_keep(played)
+
+
+func _keep(played: RecordingPart) -> void:
+	kept = played.pack()
+	_known = kept
+	LevelManager.of(self).keep_now(self)
 
 
 func _learn(played: RecordingPart) -> void:
 	part = played
 	_pulls_at = 0.0 if played == null else _pull_in(played)
 	_is_rehearsal = false
+	learned.emit()
 
 
 # s from its first sample

@@ -5,6 +5,7 @@
 [ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
 [ext_resource type="Material" path="res://assets/shaders/stone/city_cord.tres" id="cord"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_stone/thread.gd" id="thread"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/torso.svg" id="torso"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/head.svg" id="head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/hounds.svg" id="hounds"]
@@ -218,6 +219,10 @@ script = ExtResource("stone")
 poses = PackedInt32Array(0, 1, 3, 2)
 heart = Vector2(0, -115)
 girth = 92
+
+[node name="Sound" type="Node2D" parent="TwoFaces1"]
+script = ExtResource("sound_cue")
+reach = 1100.0
 
 [node name="Hand1" type="Sprite2D" parent="."]
 material = ExtResource("marble")
@@ -721,3 +726,5 @@ poses = PackedInt32Array(7, 1, 4)
 heart = Vector2(0, -61)
 girth = 48.8
 frame = 7
+
+[connection signal="turned" from="TwoFaces1" to="TwoFaces1/Sound" method="say" binds=[&"stone_wakes"]]

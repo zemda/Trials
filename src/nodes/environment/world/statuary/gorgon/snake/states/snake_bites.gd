@@ -1,5 +1,5 @@
 extends GorgonSnakeState
-## down in one go, whoever still stands there is dead
+## down in one go, whoever still stands there is dead or wards it off
 
 const OVER := Vector2(0.0, -16.0)
 
@@ -17,6 +17,7 @@ func update(_delta: float) -> void:
 	snake.goal = _from.lerp(snake.prey + OVER, way * way)
 	snake.put_head(snake.goal)
 	snake.catches_him(before, snake.goal)
+	snake.light_mark(snake.left)
 
 
 func _transition() -> int:
@@ -24,5 +25,6 @@ func _transition() -> int:
 
 
 func _exit() -> void:
+	snake.mark(false)
 	if snake.left <= 0.0:
 		snake.strike()

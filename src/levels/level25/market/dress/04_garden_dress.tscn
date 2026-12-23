@@ -1,0 +1,361 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_paving_a.svg" id="4_ground_paving_a"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_paving_b.svg" id="4_ground_paving_b"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/watchers.gd" id="watchers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_torso.svg" id="4_ground_torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_hand_b.svg" id="4_ground_hand_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_jars.svg" id="4_ground_jars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_drums.svg" id="4_ground_drums"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_old_wall.svg" id="4_ground_old_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_capital.svg" id="4_ground_capital"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_lying_b.svg" id="4_ground_lying_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_4_wall.svg" id="4_4_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_4_spout.svg" id="4_4_spout"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_4_altar.svg" id="4_4_altar"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="smooth"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/stilled_water.gd" id="stilled_water"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_4_arc.svg" id="4_4_arc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_4_water.svg" id="4_4_water"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_4_splash.svg" id="4_4_splash"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
+
+[node name="Dress4" type="Node2D"]
+
+[node name="Slabs" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("PavingA"), NodePath("PavingB")]
+most = 0.5
+
+[node name="PavingA" type="Sprite2D" parent="Slabs"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(2336, 64)
+texture = ExtResource("4_ground_paving_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(288, 0, 224, 46)
+
+[node name="PavingB" type="Sprite2D" parent="Slabs"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(2560, 64)
+texture = ExtResource("4_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 416, 46)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Slabs"]
+rect = Rect2(2312, 40, 688, 94)
+
+[node name="Buried" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("watchers")
+turn = 0.4
+stones = [NodePath("Torso"), NodePath("HandB"), NodePath("Jars"), NodePath("Torso2"), NodePath("Drums"), NodePath("OldWall"), NodePath("Capital"), NodePath("LyingB")]
+most = 0.46
+
+[node name="Torso" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.162
+position = Vector2(2430.143, 163.371)
+rotation = 0.4
+scale = Vector2(0.965, 0.965)
+texture = ExtResource("4_ground_torso")
+centered = false
+offset = Vector2(-53, -69)
+
+[node name="HandB" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.167
+position = Vector2(2576.126, 151.552)
+rotation = 1.7
+scale = Vector2(1.006, 1.006)
+texture = ExtResource("4_ground_hand_b")
+centered = false
+offset = Vector2(-24, -33)
+
+[node name="Jars" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.222
+position = Vector2(2724.667, 172.345)
+rotation = 0.05
+scale = Vector2(0.993, 0.993)
+texture = ExtResource("4_ground_jars")
+centered = false
+offset = Vector2(-85, -63)
+
+[node name="Torso2" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.226
+position = Vector2(2902.587, 181.899)
+rotation = -1.45
+scale = Vector2(0.876, 0.876)
+texture = ExtResource("4_ground_torso")
+centered = false
+offset = Vector2(-53, -69)
+
+[node name="Drums" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.387
+position = Vector2(2420.716, 262.295)
+rotation = -0.08
+scale = Vector2(0.841, 0.841)
+texture = ExtResource("4_ground_drums")
+centered = false
+offset = Vector2(-85, -84)
+
+[node name="OldWall" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.405
+position = Vector2(2595.694, 300.906)
+rotation = -0.03
+scale = Vector2(0.873, 0.873)
+texture = ExtResource("4_ground_old_wall")
+centered = false
+offset = Vector2(-116, -112)
+
+[node name="Capital" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.413
+position = Vector2(2737.387, 251.587)
+rotation = 0.5
+scale = Vector2(-1.008, 1.008)
+texture = ExtResource("4_ground_capital")
+centered = false
+offset = Vector2(-48, -50)
+
+[node name="LyingB" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.412
+position = Vector2(2847.184, 230.229)
+rotation = 1.4
+scale = Vector2(0.872, 0.872)
+texture = ExtResource("4_ground_lying_b")
+centered = false
+offset = Vector2(-19, -85)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Buried"]
+rect = Rect2(2319, 58, 692, 269)
+
+[node name="GardenWall" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -3
+script = ExtResource("seen_stone")
+stones = [NodePath("Wall")]
+most = 0.46
+
+[node name="Wall" type="Sprite2D" parent="GardenWall"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.12
+position = Vector2(2337, -28)
+texture = ExtResource("4_4_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 784, 92)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="GardenWall"]
+rect = Rect2(2313, -52, 832, 140)
+
+[node name="Spouts" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -3
+script = ExtResource("seen_stone")
+stones = [NodePath("Spout"), NodePath("Spout2"), NodePath("Spout4"), NodePath("Spout5")]
+most = 0.55
+
+[node name="Spout" type="Sprite2D" parent="Spouts"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.04
+position = Vector2(2496, 65)
+texture = ExtResource("4_4_spout")
+centered = false
+offset = Vector2(-34, -81)
+
+[node name="Spout2" type="Sprite2D" parent="Spouts"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.04
+position = Vector2(2608, 65)
+texture = ExtResource("4_4_spout")
+centered = false
+offset = Vector2(-34, -81)
+
+[node name="Spout4" type="Sprite2D" parent="Spouts"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.04
+position = Vector2(2976, 65)
+texture = ExtResource("4_4_spout")
+centered = false
+offset = Vector2(-34, -81)
+
+[node name="Spout5" type="Sprite2D" parent="Spouts"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.04
+position = Vector2(3056, 65)
+texture = ExtResource("4_4_spout")
+centered = false
+offset = Vector2(-34, -81)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Spouts"]
+rect = Rect2(2438, -40, 676, 129)
+
+[node name="Altar" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Relief")]
+most = 0.85
+
+[node name="Relief" type="Sprite2D" parent="Altar"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2638, 64)
+texture = ExtResource("4_4_altar")
+centered = false
+offset = Vector2(0, -116)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Altar"]
+rect = Rect2(2638, -52, 132, 116)
+
+[node name="Water" type="Node2D" parent="." node_paths=PackedStringArray("stones", "falls", "drops", "sound")]
+z_index = -3
+script = ExtResource("stilled_water")
+falls = [NodePath("Water"), NodePath("Water2"), NodePath("Water4"), NodePath("Water5")]
+drops = [NodePath("Splash"), NodePath("Splash2"), NodePath("Splash4"), NodePath("Splash5")]
+speed = 150
+sound = NodePath("Trickle")
+stones = [NodePath("Arc"), NodePath("Water"), NodePath("Splash"), NodePath("Arc2"), NodePath("Water2"), NodePath("Splash2"), NodePath("Arc4"), NodePath("Water4"), NodePath("Splash4"), NodePath("Arc5"), NodePath("Water5"), NodePath("Splash5")]
+most = 0.8
+
+[node name="Arc" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2496, 9)
+texture = ExtResource("4_4_arc")
+centered = false
+offset = Vector2(-4, -4)
+
+[node name="Water" type="Sprite2D" parent="Water"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+position = Vector2(2488, 26)
+texture = ExtResource("4_4_water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 18)
+
+[node name="Splash" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2496, 46)
+texture = ExtResource("4_4_splash")
+centered = false
+offset = Vector2(-24, -22)
+
+[node name="Arc2" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2608, 9)
+texture = ExtResource("4_4_arc")
+centered = false
+offset = Vector2(-4, -4)
+
+[node name="Water2" type="Sprite2D" parent="Water"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+position = Vector2(2600, 26)
+texture = ExtResource("4_4_water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 18)
+
+[node name="Splash2" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2608, 46)
+texture = ExtResource("4_4_splash")
+centered = false
+offset = Vector2(-24, -22)
+
+[node name="Arc4" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2976, 9)
+texture = ExtResource("4_4_arc")
+centered = false
+offset = Vector2(-4, -4)
+
+[node name="Water4" type="Sprite2D" parent="Water"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+position = Vector2(2968, 26)
+texture = ExtResource("4_4_water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 18)
+
+[node name="Splash4" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2976, 46)
+texture = ExtResource("4_4_splash")
+centered = false
+offset = Vector2(-24, -22)
+
+[node name="Arc5" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(3056, 9)
+texture = ExtResource("4_4_arc")
+centered = false
+offset = Vector2(-4, -4)
+
+[node name="Water5" type="Sprite2D" parent="Water"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+position = Vector2(3048, 26)
+texture = ExtResource("4_4_water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 18)
+
+[node name="Splash5" type="Sprite2D" parent="Water"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(3056, 46)
+texture = ExtResource("4_4_splash")
+centered = false
+offset = Vector2(-24, -22)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Water"]
+rect = Rect2(2448, -19, 656, 91)
+
+[node name="Trickle" type="VisibleOnScreenNotifier2D" parent="Water"]
+position = Vector2(2776, 44)
+script = ExtResource("sound_loop")
+key = &"trickle"
+on = false
+reach = 420.0
+spread = Vector2(280, 20)

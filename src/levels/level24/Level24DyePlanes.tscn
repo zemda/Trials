@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
 [ext_resource type="Resource" path="res://levels/level24/Level24DyeLight.tres" id="light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="sides"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="joints"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/dye_sides.svg" id="sides"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/dye_joints.svg" id="joints"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/over_vat.gdshader" id="over_vat"]
@@ -45,6 +45,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/dye/yarn_b.svg" id="yarn_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/dye/yarn_far_a.svg" id="yarn_far_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/dye/yarn_far_b.svg" id="yarn_far_b"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="ShaderMaterial" id="steam"]
 shader = ExtResource("vat_steam")
@@ -118,8 +119,8 @@ shader_parameter/steam = 0.45
 
 [sub_resource type="ShaderMaterial" id="close_3_8"]
 shader = ExtResource("over_vat")
-shader_parameter/vats = PackedVector4Array(2806, 3286, 29, 1.7)
-shader_parameter/reach = 120.0
+shader_parameter/vats = PackedVector4Array(2806, 3286, 29, 2.4)
+shader_parameter/reach = 210.0
 
 [sub_resource type="ShaderMaterial" id="rows_3_8"]
 shader = ExtResource("over_vat")
@@ -333,6 +334,29 @@ tracks/11/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 3, 1.65, 0.6, 0.0]
+}
+tracks/12/type = "method"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Vista/Frame/Taken/Theft")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.1, 1.25, 1.9, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [&"leg_down", 0.9],
+"method": &"say"
+}, {
+"args": [&"flung", 0.9],
+"method": &"say"
+}, {
+"args": [&"leg_up", 0.8],
+"method": &"say"
+}, {
+"args": [&"drop"],
+"method": &"say"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="once"]
@@ -1272,12 +1296,14 @@ centered = false
 
 [node name="Pipe5" type="Sprite2D" parent="Vista/Frame"]
 material = SubResource("frame_tower")
+instance_shader_parameters/tone = 0.28
 position = Vector2(2865, -15)
 texture = ExtResource("pipe")
 centered = false
 
 [node name="Pipe6" type="Sprite2D" parent="Vista/Frame"]
 material = SubResource("frame_tower")
+instance_shader_parameters/tone = 0.6
 position = Vector2(2865, -271)
 texture = ExtResource("pipe")
 centered = false
@@ -1386,7 +1412,10 @@ flip_h = true
 palette = ExtResource("sides")
 face_detail = ExtResource("joints")
 
-[node name="Structure" parent="." index="1"]
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
 rules = Array[Resource]([])
 
 [node name="Taken" type="MeshInstance2D" parent="Vista/Frame"]
@@ -1394,6 +1423,11 @@ material = SubResource("taken")
 position = Vector2(952, -251)
 mesh = SubResource("weave")
 texture = ExtResource("cloth_raw")
+
+[node name="Theft" type="Node2D" parent="Vista/Frame/Taken"]
+script = ExtResource("sound_cue")
+reach = 900.0
+echo = 0.3
 
 [node name="Drops" type="CPUParticles2D" parent="Vista/Frame"]
 position = Vector2(952, -1)

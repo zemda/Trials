@@ -1,7 +1,7 @@
 extends TrapState
 
-## tiles it comes out of its box while it shows itself
-const PEEK := 2.5
+## where its middle is while it shows itself, only the nose is out of the box
+const PEEK := 0.2
 const PEEKS := 2
 ## px a second its nose comes out once the box is lit
 const SLIPS := 220.0

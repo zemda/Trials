@@ -27,8 +27,7 @@ func _turn() -> void:
 	var has_turned := stage.cast.knows_anyone()
 	var axis := stage.global_position.x + stage.middle
 	for i in things.size():
-		things[i].global_position.x = _homes[i] if has_turned else 2.0 * axis - _homes[i]
-		things[i].reset_physics_interpolation()
+		_carry(things[i], _homes[i] if has_turned else 2.0 * axis - _homes[i])
 	for part in in_the_take + after_it:
 		var is_here := in_the_take.has(part) != has_turned
 		part.visible = is_here
@@ -36,3 +35,12 @@ func _turn() -> void:
 			part.enabled = is_here
 		elif part is CollisionObject2D:
 			part.collision_layer = _layers[part] if is_here else 0
+
+
+# the dark copies of its art hang in the view and not on it
+func _carry(thing: Node2D, to: float) -> void:
+	for plate in thing.find_children("*", "KitPlate", true, false):
+		for copy: Node2D in plate.get_children():
+			copy.position.x += to - thing.global_position.x
+	thing.global_position.x = to
+	thing.reset_physics_interpolation()

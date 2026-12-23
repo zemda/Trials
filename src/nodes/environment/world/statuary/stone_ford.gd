@@ -20,6 +20,8 @@ var _felt := 0.0
 @onready var _gaze := PlayerGaze.of(self)
 @onready var _feet: SoundCue = $Feet
 @onready var _dust: CPUParticles2D = $Dust
+@onready var _arm: FeelingArm = $Arm
+@onready var _grit: CPUParticles2D = $Grit
 
 
 func _enter_tree() -> void:
@@ -40,11 +42,19 @@ func _physics_process(delta: float) -> void:
 		_felt = 0.0
 	elif _shut == 0.0 and _felt < feels and _is_somebody_there():
 		if _felt == 0.0:
-			_feet.say(&"crowd")
+			_lay_hand()
 		_felt += delta
 		if _felt >= feels:
 			_feet.say(&"crowd")
 			_dust.restart()
+			_arm.wanted = false
+
+
+## the first of them has his hand on the edge, that is heard
+func _lay_hand() -> void:
+	_feet.say(&"scrape" if _arm.wanted else &"crowd")
+	_arm.wanted = true
+	_grit.restart()
 
 
 func reset() -> void:

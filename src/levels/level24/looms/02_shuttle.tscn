@@ -1,8 +1,15 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_tp7nw"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_yj5me"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_field.tscn" id="p_field"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="p_view"]
+[ext_resource type="PackedScene" path="res://levels/level24/looms/dress/02_shuttle.tscn" id="dress"]
+
+[sub_resource type="RectangleShape2D" id="fields"]
+size = Vector2(384, 8)
+
+[sub_resource type="RectangleShape2D" id="pit"]
+size = Vector2(384, 168)
 
 [node name="B02Shuttle" type="Node2D" unique_id=50487971]
 
@@ -15,19 +22,10 @@ offset_right = 592.0
 offset_bottom = 64.0
 mouse_filter = 2
 
+[node name="Dress" parent="." instance=ExtResource("dress")]
+
 [node name="Entry" type="Marker2D" parent="." unique_id=1974831551]
 position = Vector2(-64, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1652359094]
-z_index = -4
-offset_left = -104.0
-offset_top = -120.0
-offset_right = -104.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_yj5me")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "4.2"
 
 [node name="WarpA34" parent="." instance=ExtResource("p_field")]
 position = Vector2(48, 8)
@@ -48,3 +46,30 @@ cells = Vector2i(6, 1)
 position = Vector2(336, 8)
 group = 1
 cells = Vector2i(6, 1)
+
+[node name="FirstStep" type="Area2D" parent="."]
+position = Vector2(192, -4)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FirstStep"]
+shape = SubResource("fields")
+
+[node name="Pit" type="Area2D" parent="."]
+position = Vector2(192, 124)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pit"]
+shape = SubResource("pit")
+
+[node name="View" parent="." instance=ExtResource("p_view")]
+position = Vector2(160, -184)
+size = Vector2i(36, 25)
+middle = Vector2(0, 120)
+
+[node name="ViewPit" parent="." instance=ExtResource("p_view")]
+position = Vector2(160, 144)
+size = Vector2i(36, 16)
+middle = Vector2(0, -128)
+ease_time = 0.6

@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_heap.svg" id="6_5_heap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_heap_n.svg" id="6_5_heap_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_knee.svg" id="6_5_knee"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_knee_n.svg" id="6_5_knee_n"]
+
+[sub_resource type="ShaderMaterial" id="Back"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -24.0
+shader_parameter/night = Color(0.2, 0.19, 0.24, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Mid"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -14.0
+shader_parameter/night = Color(0.27, 0.26, 0.32, 1)
+shader_parameter/gain = 2.5
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Dim"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -30.0
+shader_parameter/night = Color(0.13, 0.13, 0.18, 1)
+shader_parameter/gain = 1.2
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasTexture" id="6_5_heap_c"]
+diffuse_texture = ExtResource("6_5_heap")
+normal_texture = ExtResource("6_5_heap_n")
+
+[sub_resource type="CanvasTexture" id="6_5_knee_c"]
+diffuse_texture = ExtResource("6_5_knee")
+normal_texture = ExtResource("6_5_knee_n")
+
+[node name="ShaftSet" type="Node2D"]
+z_index = -4
+
+[node name="Heap" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(66, -76)
+texture = SubResource("6_5_heap_c")
+centered = false
+
+[node name="Heap2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(488, -76)
+texture = SubResource("6_5_heap_c")
+centered = false
+flip_h = true
+
+[node name="Knee" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(78, -80)
+texture = SubResource("6_5_knee_c")
+centered = false
+flip_h = false
+
+[node name="Knee2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(578, -80)
+texture = SubResource("6_5_knee_c")
+centered = false
+flip_h = true
+
+[node name="Knee3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(592, -752)
+texture = SubResource("6_5_knee_c")
+centered = false
+flip_h = true

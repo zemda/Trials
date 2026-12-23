@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/vaults/mask_hum.gd" id="script"]
+
+[node name="Hum" type="VisibleOnScreenNotifier2D"]
+position = Vector2(0, -56)
+script = ExtResource("script")
+key = &"mask_hums"
+reach = 360.0

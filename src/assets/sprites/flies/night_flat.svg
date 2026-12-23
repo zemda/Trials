@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="416" viewBox="0 0 192 416">
 <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1e2b"/><stop offset=".6" stop-color="#2e2d39"/><stop offset="1" stop-color="#4a3a38"/></linearGradient></defs>
 <rect width="192" height="416" fill="url(#n)"/>
-<circle cx="138" cy="206" r="20" fill="#8d8069"/><circle cx="131" cy="201" r="18" fill="#25273400"/><circle cx="144" cy="212" r="5" fill="#776b58"/><circle cx="131" cy="199" r="3.5" fill="#776b58"/>
+<circle cx="138" cy="206" r="20" fill="#8d8069"/><circle cx="131" cy="201" r="18" fill="#24262f"/><circle cx="144" cy="212" r="5" fill="#776b58"/><circle cx="131" cy="199" r="3.5" fill="#776b58"/>
 <g transform="translate(40 236) scale(1)" fill="#454353"><ellipse rx="30" ry="6"/><ellipse cx="-8" cy="-5" rx="14" ry="7"/><ellipse cx="9" cy="-4" rx="12" ry="6"/></g>
 <g transform="translate(150 258) scale(0.8)" fill="#454353"><ellipse rx="30" ry="6"/><ellipse cx="-8" cy="-5" rx="14" ry="7"/><ellipse cx="9" cy="-4" rx="12" ry="6"/></g>
 <g transform="translate(60 120) scale(1.2)" fill="#454353"><ellipse rx="30" ry="6"/><ellipse cx="-8" cy="-5" rx="14" ry="7"/><ellipse cx="9" cy="-4" rx="12" ry="6"/></g>

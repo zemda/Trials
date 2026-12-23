@@ -9,6 +9,8 @@ signal spilt
 ## px of the hand between two grips on the rope
 const GRIP := 26.0
 const REACHES := Vector2(0.5, -0.45)
+## px beside it from which one still jumps for it
+const NEAR := Vector2(48.0, 96.0)
 
 @export var rise := 192.0
 ## px per s
@@ -17,6 +19,8 @@ const REACHES := Vector2(0.5, -0.45)
 ## s it hangs down there, and up there
 @export var hangs := 2.2
 @export var stays := 1.8
+## s, for somebody who is ready for it
+@export var soon := 0.5
 @export var picture: Node2D
 ## from its handle up to the wheel
 @export var rope: Sprite2D
@@ -29,6 +33,7 @@ var _waits := 0.0
 var _was_touched := false
 
 @onready var _player: Player = GameManager.get_player()
+@onready var _bottom := global_position.y
 @onready var _length := rope.region_rect.size.y
 
 
@@ -46,6 +51,8 @@ func reset() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _waits > soon and (_is_wanted_low() if _goes_up else _is_wanted_high()):
+		_waits = soon
 	if _waits > 0.0:
 		halt()
 		_place()
@@ -62,6 +69,30 @@ func _physics_process(delta: float) -> void:
 	if is_touched and not _was_touched:
 		spilt.emit()
 	_was_touched = is_touched
+
+
+func is_under(who: Player) -> bool:
+	var body := who.body_rect()
+	return body.position.y > _bottom + size.y and _beside(body) < NEAR.x
+
+
+## on the bridge from which one gets on
+func is_at_its_side(who: Player) -> bool:
+	var body := who.body_rect()
+	return body.position.x > global_position.x + size.x - 8.0 and _beside(body) < NEAR.y \
+			and body.end.y > _bottom - 8.0 and body.position.y < _bottom + size.y
+
+
+func _is_wanted_high() -> bool:
+	return holds(_player) or _player.is_on_floor() and is_under(_player)
+
+
+func _is_wanted_low() -> bool:
+	return _player.is_on_floor() and is_at_its_side(_player)
+
+
+func _beside(body: Rect2) -> float:
+	return absf(body.get_center().x - global_position.x - size.x * 0.5) - size.x * 0.5
 
 
 func _belly() -> Rect2:

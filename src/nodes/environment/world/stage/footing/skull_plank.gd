@@ -8,7 +8,9 @@ signal broke
 const SAGS := 5.0
 ## px of each half that splinter
 const TORN := 12.0
-const SKULL := Vector2(14.0, 20.0)
+## texels of the drawings for one px, and of one skull
+const FINE := 2.0
+const SKULL := Vector2(80.0, 94.0)
 ## rad/s² and px/s²
 const SWINGS := 9.0
 const DROPS := 420.0
@@ -106,9 +108,9 @@ func _bend() -> void:
 	var share := minf(_strained / (gives_after * Engine.physics_ticks_per_second), 1.0)
 	var is_torn := share > 0.0
 	var holds := _half() - (TORN if is_torn else 0.0)
-	_left_board.region_rect.size.x = holds
-	_right_board.region_rect.position.x = length * TILE - holds
-	_right_board.region_rect.size.x = holds
+	_left_board.region_rect.size.x = holds * FINE
+	_right_board.region_rect.position.x = (length * TILE - holds) * FINE
+	_right_board.region_rect.size.x = holds * FINE
 	_right_board.position.x = -holds
 	_left_break.visible = is_torn
 	_right_break.visible = is_torn

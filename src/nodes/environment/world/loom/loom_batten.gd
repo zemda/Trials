@@ -5,7 +5,7 @@ extends Sprite2D
 signal beaten
 
 ## px over the strip it waits at
-@export var wait := 34.0
+@export var wait := 90.0
 ## seconds down
 @export var strike := 0.09
 ## strips it beats

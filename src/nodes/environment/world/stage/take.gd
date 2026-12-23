@@ -15,6 +15,7 @@ var _longest_rest: float
 var _rested := 0
 var _last := Vector2.INF
 var _ends_at := 0
+var _is_broken_off := false
 var _wardrobe: Array[Node]
 
 
@@ -34,16 +35,21 @@ func has_begun() -> bool:
 	return _recorder.part != null
 
 
+func is_home() -> bool:
+	return _player.global_position.distance_to(_from) < _head_start
+
+
 ## tick is where the round of the others stands
 func add(tick := 0) -> void:
 	var here := _player.global_position
 	_rested = _rested + 1 if here == _last else 0
 	_last = here
-	var is_at_home := here.distance_to(_from) < _head_start
+	var is_at_home := is_home()
 	if is_at_home and forgives:
 		_recorder.take()
 	if _recorder.part == null:
-		if is_at_home:
+		_is_broken_off = _is_broken_off and not is_at_home and not _wardrobe.any(_is_worn)
+		if is_at_home or _is_broken_off:
 			return
 		_recorder.begin(0.0, _interval)
 	if _rested > _longest_rest:
@@ -55,12 +61,22 @@ func add(tick := 0) -> void:
 		_forget_a_second()
 
 
+## what he did counts for nothing, he begins anew once he is back or has put something on
+func break_off() -> void:
+	_recorder.take()
+	_is_broken_off = true
+
+
 ## null when he never left his place, its start is a time in the round
 func finish() -> RecordingPart:
 	var part := _recorder.take()
 	if part != null:
 		part.start = (_ends_at - part.samples + 1) * _interval
 	return part
+
+
+func _is_worn(costume: Costume) -> bool:
+	return costume.is_worn
 
 
 # a track without a movement of its own, as long as he has it on

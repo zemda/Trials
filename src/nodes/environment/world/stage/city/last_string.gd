@@ -4,10 +4,15 @@ extends Node2D
 
 ## it is dark from now on
 signal fell
+signal pulled
 signal lifted
+## a step in the dark, something in his back gives
+signal creaked
 
 ## it does not go at full speed from the start
 const LIFT_GAIN := 1.0 / 0.7
+## px of a step
+const STEP := 30.0
 
 ## without one it begins wherever he stands in the place
 @export var stage: TakeStage
@@ -26,9 +31,12 @@ const LIFT_GAIN := 1.0 / 0.7
 @export var selves: Array[PuppetFigure] = []
 ## px their strings have given way
 @export var sags := 13.0
+## the music is gone with the light
+@export var music: MusicLead
 
 var _time := -1.0
 var _places := PackedVector2Array()
+var _walked := 0.0
 
 @onready var _player := GameManager.get_player()
 
@@ -55,12 +63,14 @@ func _physics_process(delta: float) -> void:
 	var pulls_at := dark_for + comes_in + shows_for
 	var was := _time
 	_time += delta
+	_creak(delta)
 	_shine(smoothstep(dark_for, dark_for + comes_in, _time))
 	for i in selves.size():
 		selves[i].pull(_places[i] + selves[i].hangs_from + Vector2(0.0, sags))
 	if was < pulls_at and _time >= pulls_at:
 		own.pluck()
 		_player.carry(Vector2.ZERO)
+		pulled.emit()
 	elif _player.is_carried and was >= pulls_at:
 		_lift((_time - pulls_at) / lifts_for)
 	elif _time > pulls_at and _stands_here():
@@ -70,6 +80,7 @@ func _physics_process(delta: float) -> void:
 
 func reset() -> void:
 	_time = -1.0
+	music.silent = false
 	light.rise()
 	for figure in selves:
 		figure.visible = false
@@ -83,6 +94,8 @@ func _stands_here() -> bool:
 
 func _begin() -> void:
 	_time = 0.0
+	_walked = 0.0
+	music.silent = true
 	light.fall()
 	fell.emit()
 	own.process_mode = PROCESS_MODE_INHERIT
@@ -90,6 +103,15 @@ func _begin() -> void:
 		selves[i].hang(_places[i])
 	own.restart()
 	_shine(0.0)
+
+
+func _creak(delta: float) -> void:
+	if not _player.is_on_floor():
+		return
+	_walked += absf(_player.velocity.x) * delta
+	if _walked >= STEP:
+		_walked -= STEP
+		creaked.emit()
 
 
 ## first it only tightens

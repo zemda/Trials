@@ -9,9 +9,6 @@ signal thrown(at: Vector2)
 signal broke(at: Vector2)
 
 const TILE := 16.0
-const LIGHT := Color(1.0, 0.93, 0.76)
-const TONES: Array[Color] = [Color(0.2, 0.27, 0.33), Color(0.33, 0.21, 0.2), Color(0.3, 0.29, 0.22), Color(0.24, 0.25, 0.29)]
-const EDGE := Color(0.72, 0.68, 0.6)
 ## one is just gone and the next lit at most
 const AT_ONCE := 5
 const MANY := 1 << 30
@@ -42,10 +39,15 @@ var _last_heard := -1
 var _last_broken := -1
 
 @onready var _player: Player = GameManager.get_player()
+@onready var _light: Sprite2D = $Light
+@onready var _motes: CPUParticles2D = $Motes
+## painted, one for each opening
+@onready var _pictures: Array[Node] = $Pictures.get_children()
 
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
+	add_to_group(LevelManager.STANDS_STILL)
 	# after he has moved
 	process_physics_priority = 10
 
@@ -56,7 +58,10 @@ func reset() -> void:
 	_last_announced = -1
 	_last_heard = -1
 	_last_broken = -1
-	queue_redraw()
+	_light.hide()
+	_motes.emitting = false
+	for picture: Node2D in _pictures:
+		picture.hide()
 
 
 ## none is thrown any more, those on their way still come down
@@ -122,46 +127,31 @@ func _strike(body: Rect2, newest: int) -> void:
 
 
 func _process(_delta: float) -> void:
-	if time >= 0.0:
-		queue_redraw()
-
-
-func _draw() -> void:
 	if time < 0.0:
 		return
-	var ahead := Engine.get_physics_interpolation_fraction() / Engine.physics_ticks_per_second * speed * TILE
-	var view := DepthPlane.view_rect(get_viewport())
-	view.position -= global_position
-	var his := maxf(height_of(_player.body_rect()), from_height * TILE)
+	var fraction := Engine.get_physics_interpolation_fraction() if is_physics_processing() else 0.0
+	var ahead := fraction / Engine.physics_ticks_per_second * speed * TILE
 	var newest := mini(int(time / every), _last)
-	for nth in range(maxi(newest - AT_ONCE, 0), newest + 1):
-		_draw_light(nth, his, view)
-	for nth in range(maxi(newest - AT_ONCE, 0), newest + 1):
+	_shine(newest)
+	for i in _pictures.size():
+		var nth := newest - posmod(newest - i, _pictures.size())
 		var edge := edge_of(nth) - ahead
-		if edge > from_height * TILE and time > nth * every + light:
-			_draw_flat(nth, edge, view)
+		var picture: Node2D = _pictures[i]
+		picture.visible = nth >= 0 and edge > from_height * TILE and time > nth * every + light
+		picture.position.y = -edge - thick * TILE
 
 
 # it falls down to him, so he sees one light at a time
-func _draw_light(nth: int, his: float, view: Rect2) -> void:
-	var left := comes_in(nth, his)
-	if left > light or left < -thick / speed:
-		return
-	var strong := smoothstep(0.0, 0.18, light - left)
-	var from := minf(edge_of(nth), (height + thick) * TILE)
-	var column := Rect2(middle_of(nth) - opening * TILE * 0.5, -from, opening * TILE, from).intersection(view.grow(8.0))
-	if column.has_area():
-		draw_rect(column, Color(LIGHT, 0.2 * strong))
-		draw_rect(column.grow_individual(-8.0, 0.0, -8.0, 0.0), Color(LIGHT, 0.14 * strong))
-
-
-func _draw_flat(nth: int, edge: float, view: Rect2) -> void:
-	var tone := TONES[nth % TONES.size()]
-	var from := middle_of(nth) - opening * TILE * 0.5
-	var to := from + opening * TILE
-	for part: Vector2 in [Vector2(0.0, from), Vector2(to, width * TILE)]:
-		var board := Rect2(part.x, -edge - thick * TILE, part.y - part.x, thick * TILE)
-		if board.intersects(view) and board.has_area():
-			draw_rect(board, tone)
-			draw_rect(Rect2(board.position.x, board.end.y - 4.0, board.size.x, 4.0), EDGE)
-			draw_rect(board, EDGE, false, 1.0)
+func _shine(newest: int) -> void:
+	var his := maxf(height_of(_player.body_rect()), from_height * TILE)
+	var strong := 0.0
+	for nth in range(maxi(newest - AT_ONCE, 0), newest + 1):
+		var left := comes_in(nth, his)
+		if left <= light and left >= -thick / speed:
+			strong = smoothstep(0.0, 0.18, light - left)
+			_light.position.x = middle_of(nth)
+			_light.scale.y = minf(edge_of(nth) + thick * TILE, (height + thick) * TILE)
+	_light.modulate.a = strong
+	_light.visible = strong > 0.0
+	_motes.emitting = _light.visible
+	_motes.position = Vector2(_light.position.x, -his)

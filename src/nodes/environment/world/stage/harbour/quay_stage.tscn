@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_sail.svg" id="sail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_lamp.svg" id="lamp"]
+
+[node name="QuayStage" instance=ExtResource("stage")]
+
+[node name="Footlights" parent="." index="1"]
+hood = ExtResource("lamp")
+
+[node name="Pool" parent="Limelight" index="0"]
+modulate = Color(0.13, 0.148, 0.148, 1)
+
+[node name="Curtain" parent="." index="6"]
+texture = ExtResource("sail")
+hem = 20.0
+
+[node name="Audience" parent="." index="7" node_paths=PackedStringArray("stage")]
+regulars = 0
+stage = NodePath("")
+
+[node name="Back" parent="Audience" index="0"]
+seats = 0
+
+[node name="Middle" parent="Audience" index="1"]
+seats = 0
+
+[node name="Front" parent="Audience" index="2"]
+seats = 0
+
+[editable path="Audience"]

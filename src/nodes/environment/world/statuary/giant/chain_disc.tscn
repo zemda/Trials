@@ -90,5 +90,6 @@ part = NodePath("../Art")
 
 [connection signal="broke" from="." to="Sound" method="say" binds=[&"crusher_hit"]]
 [connection signal="landed" from="." to="Sound" method="say" binds=[&"crusher_hit"]]
+[connection signal="tore" from="." to="Sound" method="say" binds=[&"link_tears"]]
 [connection signal="screen_entered" from="Seen" to="." method="set_process" binds=[true]]
 [connection signal="screen_exited" from="Seen" to="." method="set_process" binds=[false]]

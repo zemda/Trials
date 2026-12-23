@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_holes.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_jars.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_wall.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_counter.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_stool.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_01_crate.svg" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_00_lamp.svg" id="p7"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+
+[node name="GalleryDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Counter" type="Sprite2D" parent="Behind"]
+position = Vector2(125, 70)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Stool" type="Sprite2D" parent="Behind"]
+position = Vector2(101, 97)
+texture = ExtResource("p5")
+centered = false
+
+[node name="Crate" type="Sprite2D" parent="Behind"]
+position = Vector2(336, 94)
+texture = ExtResource("p6")
+centered = false
+
+[node name="Lamp" type="Node2D" parent="Behind"]
+position = Vector2(388, -95)
+script = ExtResource("swing")
+reach = 0.05
+period = 5.2
+
+[node name="Picture" type="Sprite2D" parent="Behind/Lamp"]
+position = Vector2(-6, -1)
+texture = ExtResource("p7")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Holes" type="Sprite2D" parent="In"]
+position = Vector2(-4, 149)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Jars" type="Sprite2D" parent="In"]
+position = Vector2(273, 153)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Wall" type="Sprite2D" parent="In"]
+position = Vector2(347, -227)
+texture = ExtResource("p3")
+centered = false

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/deck_cloth.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.2_deck.svg" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.2_deck_lit.svg" id="lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/knot.svg" id="knot"]
+
+[node name="Cloth" type="Node2D"]
+texture_repeat = 2
+script = ExtResource("script")
+cloth = ExtResource("cloth")
+lit = ExtResource("lit")
+rope = ExtResource("rope")
+knot = ExtResource("knot")

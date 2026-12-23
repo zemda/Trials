@@ -3,10 +3,13 @@
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="figure"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/taker_hands.gd" id="hands"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/taker_arm.svg" id="arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/taker_tips.svg" id="tips"]
+[ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="stone"]
 [ext_resource type="Script" path="res://levels/sound/sound_fuse.gd" id="fuse"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
-[node name="Taker" instance=ExtResource("figure")]
+[node name="Taker" node_paths=PackedStringArray("limbs") instance=ExtResource("figure")]
+limbs = [NodePath("Hands/Upper"), NodePath("Hands/Lower")]
 
 [node name="Grind" parent="." index="4"]
 moves = &"shuffle"
@@ -16,15 +19,27 @@ z_index = 1
 script = ExtResource("hands")
 
 [node name="Upper" type="Sprite2D" parent="Hands" index="0"]
+material = ExtResource("stone")
 texture = ExtResource("arm")
+centered = false
+offset = Vector2(0, -4)
+
+[node name="Tips" type="Sprite2D" parent="Hands/Upper" index="0"]
+texture = ExtResource("tips")
 centered = false
 offset = Vector2(0, -4)
 
 [node name="Lower" type="Sprite2D" parent="Hands" index="1"]
 show_behind_parent = true
+material = ExtResource("stone")
 modulate = Color(0.75, 0.75, 0.75, 1)
 position = Vector2(-2, 2)
 texture = ExtResource("arm")
+centered = false
+offset = Vector2(0, -4)
+
+[node name="Tips" type="Sprite2D" parent="Hands/Lower" index="0"]
+texture = ExtResource("tips")
 centered = false
 offset = Vector2(0, -4)
 

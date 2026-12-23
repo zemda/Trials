@@ -1,11 +1,10 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_cqk2k"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ol3vp"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_j871b"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_yrhdr"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/vat_rollers.tscn" id="5_rollers"]
-
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/finished_roll.tscn" id="d_finished_roll"]
 [node name="B11Rollers" type="Node2D" unique_id=1394741707]
 
 [node name="Tiles" parent="." unique_id=1675481364 instance=ExtResource("1_cqk2k")]
@@ -19,17 +18,6 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1384814563]
 position = Vector2(320, -8)
 
-[node name="Number" type="Label" parent="." unique_id=1189095805]
-z_index = -4
-offset_left = 280.0
-offset_top = -120.0
-offset_right = 280.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_ol3vp")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "3.11"
-
 [node name="Checkpoint" parent="." unique_id=1171661645 instance=ExtResource("3_j871b")]
 position = Vector2(216, -20)
 
@@ -38,5 +26,10 @@ z_index = 1
 position = Vector2(96, 0)
 
 [node name="Threshold" parent="." unique_id=2073626938 instance=ExtResource("4_yrhdr")]
-position = Vector2(32, -32)
+position = Vector2(20, -32)
 size = Vector2i(2, 4)
+
+[node name="FinishedRoll" parent="." instance=ExtResource("d_finished_roll")]
+z_index = -2
+position = Vector2(291.2, -128)
+frame = 1

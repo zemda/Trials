@@ -22,6 +22,8 @@ func update(delta: float) -> void:
 func _transition() -> int:
 	if hand.shut == 1.0:
 		return states.FIST
+	if hand.place_now().grabs and hand.prey() == null:
+		return states.GRABS
 	if hand.holds_him() or hand.prey() != null:
 		return states.NONE
 	return states.SNAPS if hand.shut > TOO_LATE and hand.place_now().shuts else states.FOLLOWS

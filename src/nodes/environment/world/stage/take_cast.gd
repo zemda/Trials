@@ -18,6 +18,10 @@ var is_caught := false
 @onready var _player := GameManager.get_player()
 
 
+func _enter_tree() -> void:
+	add_to_group(LevelManager.STANDS_STILL)
+
+
 func _ready() -> void:
 	# ahead of him, so he is carried in the same tick
 	process_physics_priority = -10

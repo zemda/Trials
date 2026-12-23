@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_ford.gd" id="script"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/feeling_arm.gd" id="feels"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/rim_arm.svg" id="arm"]
+[ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="stone"]
 
 [node name="StoneFord" type="Node2D"]
 script = ExtResource("script")
@@ -26,3 +29,35 @@ initial_velocity_max = 55
 [node name="Feet" type="Node2D" parent="."]
 script = ExtResource("cue")
 reach = 1100.0
+
+[node name="Arm" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+position = Vector2(-18, -36)
+script = ExtResource("feels")
+away = Vector2(-5, -4)
+tucked = -0.75
+stones = [NodePath("Hand")]
+
+[node name="Hand" type="Sprite2D" parent="Arm"]
+material = ExtResource("stone")
+texture = ExtResource("arm")
+centered = false
+offset = Vector2(-8, -5)
+
+[node name="Grit" type="CPUParticles2D" parent="."]
+position = Vector2(4, 1)
+emitting = false
+amount = 28
+lifetime = 1.0
+one_shot = true
+explosiveness = 0.2
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(1, -0.4)
+spread = 20.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 10.0
+initial_velocity_max = 45.0
+scale_amount_min = 0.35
+scale_amount_max = 0.9

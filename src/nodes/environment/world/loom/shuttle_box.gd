@@ -41,6 +41,7 @@ func _ready() -> void:
 	shuttle.warned.connect(_on_warned)
 	shuttle.shot.connect(_on_shot)
 	shuttle.landed.connect(_on_landed)
+	shuttle.called_off.connect(reset)
 	reset()
 
 

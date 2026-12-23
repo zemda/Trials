@@ -1,44 +1,38 @@
 class_name WovenFigure
 extends Node2D
-## He himself as he was at one moment, in white thread. Its place is where he was.
+## He himself as he was at one moment, in pale thread. Its place is where he was.
 
-const LIMBS: Array[Vector2i] = [
-	Vector2i(RigPose.HIPS, RigPose.CHEST), Vector2i(RigPose.CHEST, RigPose.HEAD),
-	Vector2i(RigPose.CHEST, RigPose.ELBOW_L), Vector2i(RigPose.ELBOW_L, RigPose.HAND_L),
-	Vector2i(RigPose.CHEST, RigPose.ELBOW_R), Vector2i(RigPose.ELBOW_R, RigPose.HAND_R),
-	Vector2i(RigPose.HIPS, RigPose.KNEE_L), Vector2i(RigPose.KNEE_L, RigPose.FOOT_L),
-	Vector2i(RigPose.HIPS, RigPose.KNEE_R), Vector2i(RigPose.KNEE_R, RigPose.FOOT_R)]
+const THREAD := Color(0.8, 0.735, 0.63)
 
-@export var thread := Color(0.97, 0.95, 0.9)
+var pose := RigPose.new()
 
-var points := PackedVector2Array():
-	set(value):
-		points = value
-		queue_redraw()
+
+func _init() -> void:
+	self_modulate = THREAD
+	texture_filter = TEXTURE_FILTER_NEAREST
 
 
 func _draw() -> void:
-	sew(self, points, thread)
+	RigPainter.paint(self, pose)
 
 
-## his points as seen from where he stands, his old look as somebody of its size
-static func taken(player: Player) -> PackedVector2Array:
-	var pose: RigPose
+func show_as(points: PackedVector2Array, yaw: float) -> void:
+	for i in RigPose.COUNT:
+		pose.points[i] = points[i]
+	pose.yaw = yaw
+	queue_redraw()
+
+
+## how he stands there as seen from his own place, his old look as somebody of its size
+static func take(player: Player, into: RigPose, is_mirrored := false) -> void:
 	if GameOptions.rig_enabled():
-		pose = RigPose.new()
-		pose.copy_from((player.get_node(^"Rig") as PlayerRig).view.current_pose())
-		pose.carry(-player.global_position)
+		into.copy_from((player.get_node(^"Rig") as PlayerRig).view.current_pose())
+		into.carry(-player.global_position)
 	else:
 		var speed := Vector2.ZERO if player.is_on_floor() else player.velocity
-		pose = StoneSkin.pose_of(player, speed, -1.0 if player.animated_sprite_2d.flip_h else 1.0)
-	for i in pose.points.size():
-		pose.points[i] = pose.points[i].round()
-	return pose.points
-
-
-static func sew(on: CanvasItem, joints: PackedVector2Array, color: Color) -> void:
-	if joints.is_empty():
-		return
-	for limb in LIMBS:
-		on.draw_line(joints[limb.x], joints[limb.y], color, 3.0 if limb.y == RigPose.CHEST else 2.0)
-	on.draw_circle(joints[RigPose.HEAD] - Vector2(0.0, 4.0), 4.0, color, false, 2.0)
+		into.copy_from(StoneSkin.pose_of(player, speed, -1.0 if player.animated_sprite_2d.flip_h else 1.0))
+	if is_mirrored:
+		into.yaw = -into.yaw
+		into.eyes.x = -into.eyes.x
+	for i in into.points.size():
+		into.points[i] = (into.points[i] * Vector2(-1.0 if is_mirrored else 1.0, 1.0)).round()

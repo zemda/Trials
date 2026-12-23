@@ -8,7 +8,7 @@ var _time := 0.0
 
 func _enter() -> void:
 	_time = 0.0
-	host.figure.hang(host.begins_at() + FROM)
+	host.hang(FROM)
 	host.let_down(FROM)
 
 

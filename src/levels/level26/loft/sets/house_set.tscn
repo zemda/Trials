@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rod.svg" id="6_1_rod"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rod_n.svg" id="6_1_rod_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_foot.svg" id="6_1_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_foot_n.svg" id="6_1_foot_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_joists.svg" id="6_1_joists"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_joists_n.svg" id="6_1_joists_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rope.svg" id="6_1_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rope_n.svg" id="6_1_rope_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_drum.svg" id="6_7_drum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_drum_n.svg" id="6_7_drum_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_bags.svg" id="6_1_bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_bags_n.svg" id="6_1_bags_n"]
+
+[sub_resource type="ShaderMaterial" id="Back"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -24.0
+shader_parameter/night = Color(0.2, 0.19, 0.24, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Mid"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -14.0
+shader_parameter/night = Color(0.27, 0.26, 0.32, 1)
+shader_parameter/gain = 2.5
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Dim"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -30.0
+shader_parameter/night = Color(0.13, 0.13, 0.18, 1)
+shader_parameter/gain = 1.2
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Wood"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -20.0
+shader_parameter/night = Color(0.3, 0.27, 0.31, 1)
+shader_parameter/gain = 2.4
+shader_parameter/lamp_reach = 420.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasTexture" id="6_1_rod_c"]
+diffuse_texture = ExtResource("6_1_rod")
+normal_texture = ExtResource("6_1_rod_n")
+
+[sub_resource type="CanvasTexture" id="6_1_foot_c"]
+diffuse_texture = ExtResource("6_1_foot")
+normal_texture = ExtResource("6_1_foot_n")
+
+[sub_resource type="CanvasTexture" id="6_1_joists_c"]
+diffuse_texture = ExtResource("6_1_joists")
+normal_texture = ExtResource("6_1_joists_n")
+
+[sub_resource type="CanvasTexture" id="6_1_rope_c"]
+diffuse_texture = ExtResource("6_1_rope")
+normal_texture = ExtResource("6_1_rope_n")
+
+[sub_resource type="CanvasTexture" id="6_7_drum_c"]
+diffuse_texture = ExtResource("6_7_drum")
+normal_texture = ExtResource("6_7_drum_n")
+
+[sub_resource type="CanvasTexture" id="6_1_bags_c"]
+diffuse_texture = ExtResource("6_1_bags")
+normal_texture = ExtResource("6_1_bags_n")
+
+[sub_resource type="Gradient" id="down"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.012, 0.008, 0.01, 0, 0.012, 0.008, 0.01, 0.72, 0.012, 0.008, 0.01, 1)
+
+[sub_resource type="GradientTexture2D" id="sinks"]
+gradient = SubResource("down")
+width = 4
+height = 64
+fill_to = Vector2(0, 1)
+
+[node name="Set" type="Node2D"]
+z_index = -4
+
+[node name="Rod" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Dim")
+position = Vector2(-275, -9)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+z_index = 7
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 129)
+
+[node name="Foot" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Dim")
+position = Vector2(-290, 150)
+texture = SubResource("6_1_foot_c")
+centered = false
+z_index = 7
+
+[node name="Rod2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Dim")
+position = Vector2(-59, -9)
+texture = SubResource("6_1_rod_c")
+centered = false
+texture_repeat = 2
+z_index = 7
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 129)
+
+[node name="Foot2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Dim")
+position = Vector2(-74, 150)
+texture = SubResource("6_1_foot_c")
+centered = false
+z_index = 7
+
+[node name="Joists" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Wood")
+position = Vector2(-292, 112)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+z_index = 7
+region_enabled = true
+region_rect = Rect2(0, 0, 272, 22)
+
+[node name="Rope" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Wood")
+position = Vector2(-197, -9)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+z_index = 7
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 31)
+
+[node name="Rope2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Wood")
+position = Vector2(-175, -9)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+z_index = 7
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 31)
+
+[node name="Rope3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Wood")
+position = Vector2(-153, -9)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+z_index = 7
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 31)
+
+[node name="Drum" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Wood")
+position = Vector2(-240, 18)
+texture = SubResource("6_7_drum_c")
+centered = false
+z_index = 7
+
+[node name="Bags" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Wood")
+position = Vector2(-78, 74)
+texture = SubResource("6_1_bags_c")
+centered = false
+z_index = 7
+
+[node name="Stalls" type="Sprite2D" parent="."]
+z_index = 34
+z_as_relative = false
+position = Vector2(-16, 96)
+scale = Vector2(304, 1)
+texture = SubResource("sinks")
+centered = false
+
+[node name="Pit" type="ColorRect" parent="."]
+z_index = 34
+z_as_relative = false
+offset_left = -16.0
+offset_top = 160.0
+offset_right = 1200.0
+offset_bottom = 420.0
+mouse_filter = 2
+color = Color(0.012, 0.008, 0.01, 1)

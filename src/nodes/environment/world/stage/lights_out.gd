@@ -20,6 +20,7 @@ func _ready() -> void:
 func fall() -> void:
 	_wants = 1.0
 	_sound.play()
+	fell.emit()
 
 
 func rise() -> void:

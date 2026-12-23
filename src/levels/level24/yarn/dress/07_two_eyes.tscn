@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_high.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_hanger.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_stacks.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_rolls.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_bolts.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_tall.svg" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_door.svg" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_cart.svg" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_table.svg" id="p9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_07_pile.svg" id="p10"]
+
+[node name="TwoEyesDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Hanger" type="Sprite2D" parent="Behind"]
+position = Vector2(0, -221)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Cart" type="Sprite2D" parent="Behind"]
+position = Vector2(139, 133)
+texture = ExtResource("p8")
+centered = false
+
+[node name="Table" type="Sprite2D" parent="Behind"]
+position = Vector2(374, 129)
+texture = ExtResource("p9")
+centered = false
+
+[node name="Pile" type="Sprite2D" parent="Behind"]
+position = Vector2(542, -30)
+texture = ExtResource("p10")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="High" type="Sprite2D" parent="In"]
+position = Vector2(-155, -261)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Stacks" type="Sprite2D" parent="In"]
+position = Vector2(262, 75)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Rolls" type="Sprite2D" parent="In"]
+position = Vector2(125, 201)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Bolts" type="Sprite2D" parent="In"]
+position = Vector2(360, 201)
+texture = ExtResource("p5")
+centered = false
+
+[node name="Tall" type="Sprite2D" parent="In"]
+position = Vector2(522, 34)
+texture = ExtResource("p6")
+centered = false
+
+[node name="Door" type="Sprite2D" parent="In"]
+position = Vector2(640, -229)
+texture = ExtResource("p7")
+centered = false

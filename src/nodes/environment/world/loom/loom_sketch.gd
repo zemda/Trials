@@ -8,6 +8,8 @@ extends Node2D
 @export var pale := Color(0.62, 0.58, 0.5)
 ## ends of a hole no small weaver gets over
 @export var frayed := Color(0.6, 0.4, 0.86)
+## how far each thread of a torn hem reaches into the hole and hangs down
+@export var threads: PackedVector2Array = [Vector2(7, 19), Vector2(3, 11), Vector2(9, 14), Vector2(4, 8)]
 ## px the needle waits over the edge
 @export var lift := 13.0
 
@@ -46,7 +48,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if _cloth == null:
 		return
-	for k in range(1, _cloth.edges.size()):
+	for k in _cloth.edges.size():
 		var y := -k * _cloth.strip * _cloth.cell
 		var edge := _cloth.edges[k]
 		for run in edge.runs():
@@ -56,11 +58,25 @@ func _draw() -> void:
 				draw_rect(Rect2(from, y, to - from, 4.0), white)
 			else:
 				draw_dashed_line(Vector2(from, y + 2.0), Vector2(to, y + 2.0), loose, 2.0, 5.0)
-		if _cloth.frays_from > 0.0:
+		if k == 0:
+			_draw_tear(edge.runs())
+		elif _cloth.frays_from > 0.0:
 			_draw_frays(edge.runs(), y)
-		if _cloth.sewn_from > 0:
+		if k > 0 and _cloth.sewn_from > 0:
 			var line := y + (_cloth.strip - _cloth.sewn_from) * _cloth.cell
 			draw_dashed_line(Vector2(0.0, line), Vector2(_cloth.extent().x, line), pale, 1.0, 9.0)
+
+
+## threads hang into the hole of the hem from both sides
+func _draw_tear(sewn: Array[Vector2i]) -> void:
+	for i in sewn.size() - 1:
+		for side in 2:
+			var from := (sewn[i].y if side == 0 else sewn[i + 1].x) * ClothEdge.CELL
+			var way := 1.0 if side == 0 else -1.0
+			for k in threads.size():
+				var at := Vector2(from, 5.0 + k * 6.0)
+				var bend := at + Vector2(way * threads[k].x, 2.0)
+				draw_polyline([at, bend, bend + Vector2(way * 2.0, threads[k].y)], pale, 1.0)
 
 
 func _draw_frays(sewn: Array[Vector2i], y: float) -> void:

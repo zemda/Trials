@@ -19,6 +19,7 @@ blinded_for = 2.0
 
 [node name="Look" parent="." index="0"]
 thick = 224.0
+opens = 160.0
 
 [node name="Plinth" type="Sprite2D" parent="." index="1"]
 texture = ExtResource("last_plinth")

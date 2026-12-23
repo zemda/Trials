@@ -6,6 +6,7 @@ extends Trap
 signal warned(from_far: bool)
 signal shot(from_far: bool)
 signal landed(from_far: bool)
+signal called_off
 
 const TILE := 16.0
 ## tiles it lies back in its box, and its nose looks out while the box is lit
@@ -28,6 +29,10 @@ const NOSE := -0.5
 @export var after := 0.0
 ## from one box and the other in turn, else always from this one
 @export var in_turn := true
+## it stays in its box until he has been in here, then comes from the far one first
+@export var first_step: Area2D
+## once he is in here it is called back, and waits for his first step again
+@export var under: Area2D
 
 var from_far := false
 ## ticks until it leaves the box
@@ -35,6 +40,9 @@ var wait := 0
 var travelled := 0.0
 ## px it has come out of its box before it flies
 var peek := RESTS * TILE
+
+var _stepped := false
+var _shots := 0
 
 @onready var _blade: Node2D = $Blade
 @onready var cue: SoundCue = $Blade/Cue
@@ -44,11 +52,21 @@ var peek := RESTS * TILE
 func _setup() -> void:
 	if clock != null:
 		clock.swapped.connect(_on_clack)
+	if first_step != null:
+		first_step.body_entered.connect(_on_first_step)
+	if under != null:
+		under.body_entered.connect(_on_under)
 
 
 ## with shows it knocks and peeks out of its box that long before the box lights
 func send(from_other := false, shows := 0.0) -> void:
 	_arm(from_other, roundi((warn + shows) * Engine.physics_ticks_per_second))
+
+
+## back into its box, nobody sends it any more
+func call_off() -> void:
+	reset()
+	called_off.emit()
 
 
 func is_flying() -> bool:
@@ -70,11 +88,25 @@ func middle(gone: float) -> Vector2:
 	return Vector2(start + way * gone, -TILE)
 
 
+func _on_first_step(body: Node2D) -> void:
+	if body is Player and not (body as Player).is_dead:
+		_stepped = true
+
+
+func _on_under(body: Node2D) -> void:
+	if not body is Player:
+		return
+	_stepped = false
+	if is_coming() and not is_flying():
+		call_off.call_deferred()
+
+
 func _on_clack(_group: int) -> void:
 	var next := clock.beats + 1
-	if next % every != on_clack % every:
+	if next % every != on_clack % every or first_step != null and not _stepped:
 		return
-	var turn := floori((next - on_clack % every) / float(every)) % 2
+	_shots += 1
+	var turn := floori((next - on_clack % every) / float(every)) % 2 if first_step == null else _shots % 2
 	_arm(in_turn and turn == 1, roundi((clock.beat + after) * Engine.physics_ticks_per_second))
 
 
@@ -102,6 +134,8 @@ func _apply_pose() -> void:
 func _reset_state() -> void:
 	wait = 0
 	travelled = 0.0
+	_stepped = false
+	_shots = 0
 	super()
 	from_far = false
 	lie_back()

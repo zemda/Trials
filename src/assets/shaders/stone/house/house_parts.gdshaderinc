@@ -62,6 +62,8 @@ uniform vec3 starry : source_color = vec3(0.16, 0.195, 0.30);
 uniform vec3 haze : source_color = vec3(0.034, 0.044, 0.078);
 // s that what stirs behind his back has been stirring
 uniform float stirs = 0.0;
+// px the column of snakes has wound itself up
+uniform float wound = 0.0;
 group_uniforms;
 
 // first and last hall the eye can look into from here
@@ -283,7 +285,7 @@ void ledge_at(vec2 from, vec2 along, vec4 slab, float foot, float start, inout S
 	seen.hall = hall_of(middle);
 }
 
-void coil_at(vec2 from, vec2 along, float start, float free, inout Seen seen) {
+void coil_at(vec2 from, vec2 along, float start, inout Seen seen) {
 	float way = to_round(from, along, coil.xy, coil.z);
 	if (way < start || way > seen.way) {
 		return;
@@ -291,8 +293,7 @@ void coil_at(vec2 from, vec2 along, float start, float free, inout Seen seen) {
 	vec3 there = place(from, along, way);
 	float around = atan((there.x - coil.x) / coil.z, -(there.z - coil.y) / coil.z);
 	float high = coil.z * 0.92;
-	// it winds itself up where he does not look
-	float strand = (there.y + stirs * 7.0 * free) / high + around * 3.0 / TAU;
+	float strand = (there.y + wound) / high + around * 3.0 / TAU;
 	strand += 0.13 * sin(there.y * 0.021 + around * 1.7) + 0.07 * sin(there.y * 0.057 - around * 2.3);
 	float across = fract(strand) - 0.5;
 	float which = mod(floor(strand), 3.0);

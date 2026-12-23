@@ -1,14 +1,31 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/flag_waits.gd" id="flag_waits"]
+[ext_resource type="Script" path="res://nodes/environment/hazards/deep_fall/deep_fall.gd" id="deep_fall"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_j8wjh"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_0e1qk"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="3_tutw5"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/clasp_chain.tscn" id="chain"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/spears.tscn" id="spears"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_5_wheels.svg" id="2_5_wheels"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_5_arm.svg" id="2_5_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_5_belt.svg" id="2_5_belt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_5_forge.svg" id="2_5_forge"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_lamps.tres" id="lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_5_coals.svg" id="2_5_coals"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_puff.svg" id="2_puff"]
+
+[sub_resource type="Gradient" id="SmokeFades"]
+offsets = PackedFloat32Array(0, 0.18, 1)
+colors = PackedColorArray(0.62, 0.68, 0.82, 0, 0.62, 0.68, 0.82, 0.13, 0.62, 0.68, 0.82, 0)
+
+[sub_resource type="Curve" id="SmokeGrows"]
+_data = [Vector2(0, 0.23), 0.0, 0.9, 0, 0, Vector2(1, 1), 0.4, 0.0, 0, 0]
+point_count = 2
 
 [node name="B05Nails" type="Node2D" unique_id=360169596]
 
@@ -25,23 +42,18 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1144452345]
 position = Vector2(264, -712)
 
-[node name="Number" type="Label" parent="." unique_id=1458388429]
-z_index = -4
-offset_left = 224.0
-offset_top = -824.0
-offset_right = 224.0
-offset_bottom = -824.0
-theme_override_fonts/font = ExtResource("2_0e1qk")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.5"
-
 [node name="Checkpoint3" parent="." unique_id=1889966512 instance=ExtResource("3_tutw5")]
 position = Vector2(-248, -724)
 
 [node name="FlagWaits" type="Node" parent="Checkpoint3"]
 script = ExtResource("flag_waits")
 channels = "fist_one,fist_two,fist_three"
+
+[node name="DeepFall" type="Marker2D" parent="." node_paths=PackedStringArray("flags")]
+position = Vector2(-1024, -576)
+script = ExtResource("deep_fall")
+flags = [NodePath("../Checkpoint3")]
+width = 3136.0
 
 [node name="Checkpoint4" parent="." unique_id=1337625418 instance=ExtResource("3_tutw5")]
 position = Vector2(264, -724)
@@ -74,8 +86,9 @@ tiles = 5
 
 [node name="ChainOne" parent="." instance=ExtResource("chain")]
 position = Vector2(-440, -608)
-points = PackedVector2Array(0, 0, 0, 44, 496, 44, 496, 124)
+points = PackedVector2Array(0, 0, 0, 39, 2, 43, 6, 44, 41, 49, 75, 54, 110, 57, 144, 60, 179, 62, 213, 64, 248, 64, 283, 64, 317, 62, 352, 60, 386, 57, 421, 54, 455, 49, 490, 44, 494, 45, 496, 50, 496, 124)
 channel = "fist_one"
+speed = 894.6
 
 [node name="NailOne" parent="." instance=ExtResource("spears")]
 position = Vector2(56, -480)
@@ -91,8 +104,9 @@ tiles = 3
 
 [node name="ChainTwo" parent="." instance=ExtResource("chain")]
 position = Vector2(-632, -608)
-points = PackedVector2Array(0, 0, 0, 56, 752, 56, 752, 124)
+points = PackedVector2Array(0, 0, 0, 51, 2, 55, 6, 56, 59, 64, 112, 71, 165, 76, 217, 80, 270, 84, 323, 85, 376, 86, 429, 85, 482, 84, 535, 80, 587, 76, 640, 71, 693, 64, 746, 56, 750, 57, 752, 62, 752, 124)
 channel = "fist_two"
+speed = 901.4
 
 [node name="NailTwo" parent="." instance=ExtResource("spears")]
 position = Vector2(120, -480)
@@ -108,8 +122,9 @@ tiles = 3
 
 [node name="ChainThree" parent="." instance=ExtResource("chain")]
 position = Vector2(-680, -608)
-points = PackedVector2Array(0, 0, 0, 68, 864, 68, 864, 124)
+points = PackedVector2Array(0, 0, 0, 63, 2, 67, 6, 68, 67, 78, 128, 87, 189, 94, 249, 99, 310, 103, 371, 105, 432, 106, 493, 105, 554, 103, 615, 99, 675, 94, 736, 87, 797, 78, 858, 68, 862, 69, 864, 74, 864, 124)
 channel = "fist_three"
+speed = 897.8
 
 [node name="NailThree" parent="." instance=ExtResource("spears")]
 position = Vector2(184, -480)
@@ -128,3 +143,120 @@ position = Vector2(-632, -608)
 tiles = 3
 channel = "fist_two"
 delay = 0.0
+
+[node name="Wheels" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("One"), NodePath("Two"), NodePath("Three"), NodePath("OneEnds"), NodePath("TwoEnds"), NodePath("ThreeEnds")]
+most = 0.5
+
+[node name="One" type="Sprite2D" parent="Wheels"]
+material = ExtResource("marble")
+position = Vector2(-444, -590)
+texture = ExtResource("2_5_wheels")
+centered = false
+hframes = 2
+
+[node name="Two" type="Sprite2D" parent="Wheels"]
+material = ExtResource("marble")
+position = Vector2(-636, -578)
+texture = ExtResource("2_5_wheels")
+centered = false
+hframes = 2
+
+[node name="Three" type="Sprite2D" parent="Wheels"]
+material = ExtResource("marble")
+position = Vector2(-684, -566)
+texture = ExtResource("2_5_wheels")
+centered = false
+hframes = 2
+
+[node name="OneEnds" type="Sprite2D" parent="Wheels"]
+material = ExtResource("marble")
+position = Vector2(40, -578)
+texture = ExtResource("2_5_wheels")
+centered = false
+hframes = 2
+frame = 1
+
+[node name="TwoEnds" type="Sprite2D" parent="Wheels"]
+material = ExtResource("marble")
+position = Vector2(104, -566)
+texture = ExtResource("2_5_wheels")
+centered = false
+hframes = 2
+frame = 1
+
+[node name="ThreeEnds" type="Sprite2D" parent="Wheels"]
+material = ExtResource("marble")
+position = Vector2(168, -554)
+texture = ExtResource("2_5_wheels")
+centered = false
+hframes = 2
+frame = 1
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Wheels"]
+rect = Rect2(-690, -580, 890, 60)
+
+[node name="Arm" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Front"), NodePath("Smiths")]
+most = 0.42
+
+[node name="Front" type="Sprite2D" parent="Arm"]
+material = ExtResource("marble")
+position = Vector2(208, -704)
+texture = ExtResource("2_5_arm")
+centered = false
+
+[node name="Smiths" type="Sprite2D" parent="Arm"]
+material = ExtResource("marble")
+position = Vector2(-832, -704)
+texture = ExtResource("2_5_belt")
+centered = false
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Arm"]
+rect = Rect2(-832, -704, 1424, 128)
+
+[node name="Forge" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 0
+script = ExtResource("seen_stone")
+stones = [NodePath("Pan")]
+most = 0.85
+
+[node name="Pan" type="Sprite2D" parent="Forge"]
+material = ExtResource("marble")
+position = Vector2(-370, -735)
+texture = ExtResource("2_5_forge")
+centered = false
+
+[node name="Coals" type="Sprite2D" parent="Forge"]
+material = ExtResource("lamps")
+instance_shader_parameters/awake = 1.0
+position = Vector2(-388, -751)
+texture = ExtResource("2_5_coals")
+centered = false
+
+[node name="Smoke" type="CPUParticles2D" parent="Forge"]
+position = Vector2(-344, -717)
+amount = 8
+lifetime = 2.6
+preprocess = 3.0
+randomness = 0.5
+local_coords = false
+texture = ExtResource("2_puff")
+emission_shape = 3
+emission_rect_extents = Vector2(9, 1)
+direction = Vector2(0, -1)
+spread = 14.0
+gravity = Vector2(2.5, -6.3)
+initial_velocity_min = 5
+initial_velocity_max = 11
+scale_amount_min = 1.0499999999999998
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("SmokeGrows")
+color_ramp = SubResource("SmokeFades")
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Forge"]
+rect = Rect2(-380, -780, 90, 76)

@@ -14,8 +14,14 @@ func _enter() -> void:
 	snake.looks = Vector2.DOWN
 
 
+func update(_delta: float) -> void:
+	snake.light_mark(snake.left + snake.falls_for)
+
+
+## the shadow stays until the teeth are there
 func _exit() -> void:
-	snake.mark(false)
+	if snake.left > 0.0:
+		snake.mark(false)
 
 
 func _transition() -> int:

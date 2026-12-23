@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/vaults/hung_sway.gd" id="script"]
+
+[node name="Sway" type="Node2D"]
+position = Vector2(0, -56)
+script = ExtResource("script")
+
+[node name="Screen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-48, -150, 96, 210)

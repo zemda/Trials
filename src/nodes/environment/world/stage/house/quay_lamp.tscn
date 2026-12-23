@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_quaylamp.svg" id="6_7_quaylamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_quaylamp_n.svg" id="6_7_quaylamp_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_quaylamp_lit.svg" id="6_7_quaylamp_lit"]
+
+[sub_resource type="ShaderMaterial" id="Iron"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -6.0
+shader_parameter/night = Color(0.26, 0.28, 0.36, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 320.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasTexture" id="6_7_quaylamp_c"]
+diffuse_texture = ExtResource("6_7_quaylamp")
+normal_texture = ExtResource("6_7_quaylamp_n")
+
+[sub_resource type="CanvasItemMaterial" id="adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.24, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="QuayLamp" type="Node2D"]
+
+[node name="Iron" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Iron")
+position = Vector2(0, -24)
+texture = SubResource("6_7_quaylamp_c")
+centered = false
+
+[node name="Light" type="Node2D" parent="."]
+
+[node name="Lit" type="Sprite2D" parent="Light"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("6_7_quaylamp_lit")
+centered = false
+
+[node name="Halo" type="Sprite2D" parent="Light"]
+modulate = Color(1, 0.64, 0.3, 0.6)
+material = SubResource("adds")
+position = Vector2(26, 2)
+scale = Vector2(2.03125, 2.03125)
+texture = SubResource("glow")

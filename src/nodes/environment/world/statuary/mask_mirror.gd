@@ -3,6 +3,7 @@ extends Node2D
 ## Throws the look of a mask back into the room from where it hangs, open and shut with its eyes. The shield breaks it.
 
 signal broke
+signal lids_moved(open: bool, glow: float)
 
 @export var mask: Mask
 @export var look: MaskLook
@@ -44,3 +45,4 @@ func _on_lids_moved(open: bool, glow: float) -> void:
 		return
 	look.is_open = open
 	look.modulate.a = glow
+	lids_moved.emit(open, glow)

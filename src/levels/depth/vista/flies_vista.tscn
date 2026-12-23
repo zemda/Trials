@@ -87,6 +87,9 @@ script = ExtResource("plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/climb_deep.svg"
+still_offset = Vector2(-434, -300)
 near_scale = 0.05
 far_scale = 0.05
 
@@ -120,6 +123,9 @@ script = ExtResource("far_self")
 script = ExtResource("plane")
 stacked = false
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/climb_shaft.svg"
+still_offset = Vector2(-220, -505)
 near_scale = 0.36
 far_scale = 0.36
 
@@ -201,6 +207,9 @@ centered = false
 script = ExtResource("plane")
 stacked = false
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/climb_wall.svg"
+still_offset = Vector2(60, -1028)
 near_scale = 0.74
 far_scale = 0.74
 

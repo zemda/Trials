@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://levels/level26/beast/04_one_light.tscn" id="10_ijhmj"]
 [ext_resource type="PackedScene" path="res://levels/level26/beast/05_its_floor.tscn" id="11_fho4r"]
 [ext_resource type="PackedScene" path="res://levels/level26/beast/06_mouth.tscn" id="12_jpqg2"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/prompt_book.gd" id="book"]
 
 [node name="Level26Beast" type="Node2D" unique_id=1051730280 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_c4t4y")
@@ -44,6 +45,9 @@ position = Vector2(-112, -8)
 [node name="Map" type="Node" parent="." unique_id=919672591]
 
 [node name="base" parent="Map" unique_id=1102718408 groups=["Wrappable"] instance=ExtResource("6_bu15x")]
+
+[node name="PromptBook" type="Node" parent="."]
+script = ExtResource("book")
 
 [node name="Beats" type="Node2D" parent="." unique_id=779573170]
 

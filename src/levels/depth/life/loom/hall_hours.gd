@@ -9,7 +9,7 @@ signal darkest
 signal wove(strips: int)
 
 ## seconds from a beat to the darkest moment
-@export var falls_in := 0.09
+@export var falls_in := 0.067
 
 var _picture := 0
 var _beats := 0

@@ -8,4 +8,6 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
+	if hand.place_now().grabs:
+		return states.GRABS
 	return states.HOLDS if hand.holds_him() or hand.prey() != null else states.NONE

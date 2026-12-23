@@ -12,6 +12,8 @@ var holds := false:
 	set(value):
 		holds = value
 		_lay()
+## px at both ends nobody can take
+var shore := 0.0
 var _sewn := PackedByteArray()
 var _body: PhysicsBody2D
 var _from := Vector2.ZERO
@@ -35,7 +37,7 @@ func clear() -> void:
 
 ## somebody takes what lies between two global x
 func unpick(from: float, to: float) -> void:
-	_fill(minf(from, to) - _left(), maxf(from, to) - _left(), 0)
+	_fill(maxf(minf(from, to) - _left(), shore), minf(maxf(from, to) - _left(), _sewn.size() * CELL - shore), 0)
 
 
 ## global x of the near and far side of the next hole at least this wide, INF when there is none

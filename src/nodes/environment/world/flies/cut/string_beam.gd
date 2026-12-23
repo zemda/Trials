@@ -28,6 +28,8 @@ const DROPS := 480.0
 @export var gives := 0.35
 @export var own: OwnString
 @export var gloves: Array[EmptyGlove]
+## it breaks there wherever he hits it, null: where he hits it
+@export var weak_at: Node2D
 
 ## px from its left end
 var broken_at := 0.0
@@ -64,14 +66,18 @@ func reset() -> void:
 
 
 func slammed(feet: Vector2) -> void:
-	var here := to_local(feet)
-	if _fsm.current_state.state_name != &"HOLDS" or absf(here.y) > FEET or here.x < 0.0 or here.x > width * TILE:
+	if _fsm.current_state.state_name != &"HOLDS" or not holds(feet):
 		return
-	broken_at = here.x
-	_chips.position = Vector2(here.x, 0.0)
+	broken_at = to_local(feet).x if weak_at == null else weak_at.position.x
+	_chips.position = Vector2(broken_at, 0.0)
 	_chips.restart()
 	_fsm.change_state_to(_fsm.states["SNAPS"])
 	split.emit(feet)
+
+
+func holds(feet: Vector2) -> bool:
+	var here := to_local(feet)
+	return absf(here.y) <= FEET and here.x >= 0.0 and here.x <= width * TILE
 
 
 func carries(does: bool) -> void:
@@ -129,7 +135,7 @@ func pose() -> void:
 	_right.rotation = -turned
 	for glove in gloves:
 		var at := to_local(glove.global_position).x
-		glove.sink(sin(bends) * minf(at, full - at) + DROPS * falls * falls)
+		glove.sink(sin(bends) * minf(at, full - at) + DROPS * falls * falls, falls)
 
 
 func _draw() -> void:

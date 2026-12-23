@@ -81,7 +81,7 @@ Seen look_into(vec2 from, vec2 along, float start, float free) {
 		}
 	}
 	if (coil.z > 0.0) {
-		coil_at(from, along, start, free, seen);
+		coil_at(from, along, start, seen);
 	}
 	return seen;
 }

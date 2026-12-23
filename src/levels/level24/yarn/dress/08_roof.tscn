@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_press.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_chains.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_post.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_bracket.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_weights.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_high.svg" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_wool.svg" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_tally.svg" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_scale.svg" id="p9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_08_pile.svg" id="p10"]
+
+[node name="RoofDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Chains" type="Sprite2D" parent="Behind"]
+position = Vector2(414, -192)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Post" type="Sprite2D" parent="Behind"]
+position = Vector2(594, 109)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Bracket" type="Sprite2D" parent="Behind"]
+position = Vector2(672, 179)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Scale" type="Sprite2D" parent="Behind"]
+position = Vector2(441, 134)
+texture = ExtResource("p9")
+centered = false
+
+[node name="Pile" type="Sprite2D" parent="Behind"]
+position = Vector2(608, 180)
+texture = ExtResource("p10")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Press" type="Sprite2D" parent="In"]
+position = Vector2(403, 40)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Weights" type="Sprite2D" parent="In"]
+position = Vector2(721, 41)
+texture = ExtResource("p5")
+centered = false
+
+[node name="High" type="Sprite2D" parent="In"]
+position = Vector2(729, -117)
+texture = ExtResource("p6")
+centered = false
+
+[node name="Wool" type="Sprite2D" parent="In"]
+position = Vector2(402, 253)
+texture = ExtResource("p7")
+centered = false
+
+[node name="Tally" type="Sprite2D" parent="In"]
+position = Vector2(710, 228)
+texture = ExtResource("p8")
+centered = false

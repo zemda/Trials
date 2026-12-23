@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/city/edge_grit.gd" id="grit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+
+[sub_resource type="Curve" id="Rolls"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="EdgeGrit" type="Node2D" node_paths=PackedStringArray("left", "right")]
+z_index = 2
+script = ExtResource("grit")
+left = NodePath("Left")
+right = NodePath("Right")
+
+[node name="Left" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.9
+randomness = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(1, -0.04)
+spread = 2.5
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 260.0
+angular_velocity_min = 180.0
+angular_velocity_max = 520.0
+damping_min = 90.0
+damping_max = 170.0
+scale_amount_min = 0.8
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Rolls")
+color = Color(0.86, 0.92, 0.8, 1)
+
+[node name="Right" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.9
+randomness = 0.6
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(-1, -0.04)
+spread = 2.5
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 260.0
+angular_velocity_min = 180.0
+angular_velocity_max = 520.0
+damping_min = 90.0
+damping_max = 170.0
+scale_amount_min = 0.8
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Rolls")
+color = Color(0.86, 0.92, 0.8, 1)

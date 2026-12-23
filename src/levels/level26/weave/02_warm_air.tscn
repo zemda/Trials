@@ -15,6 +15,10 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/lamp.tscn" id="lamp"]
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/deck_cloth.tscn" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.2_beam.svg" id="beam"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4_card.svg" id="card"]
 
 [node name="B02WarmAir" type="Node2D" unique_id=712578473]
 
@@ -38,6 +42,7 @@ position = Vector2(88, -20)
 position = Vector2(240, -8)
 
 [node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
+clears_on_tap = true
 goal = Rect2(672, -256, 96, 40)
 start = NodePath("../Start")
 
@@ -50,7 +55,7 @@ position = Vector2(304, -52)
 stage = NodePath("../Stage")
 
 [node name="Mark" parent="Stage" instance=ExtResource("hover")]
-position = Vector2(576, -128)
+position = Vector2(592, -160)
 half_width = 48.0
 
 [node name="Old" parent="Stage" instance=ExtResource("puppet")]
@@ -61,23 +66,44 @@ stays = 2.5
 position = Vector2(384, 0)
 stage = NodePath("..")
 puppet = NodePath("../Old")
+steepest = 43.0
 
 [node name="Top" parent="." instance=ExtResource("deck")]
 position = Vector2(608, -224)
 tiles = 16.0
-is_old = true
 hangs = 320.0
 
+[node name="Cloth" parent="Top" instance=ExtResource("cloth")]
+light_at = -32.0
+light_reach = 84.0
+
 [node name="Air" parent="." instance=ExtResource("air")]
-position = Vector2(576, -96)
+position = Vector2(592, -96)
 
 [node name="Lamp" parent="." instance=ExtResource("lamp")]
-position = Vector2(576, 32)
+position = Vector2(592, 32)
 
 [node name="Out" parent="." instance=ExtResource("door")]
 position = Vector2(1168, -288)
 size = Vector2i(2, 10)
 way_out = Vector2(3.5, 11)
+
+[node name="Floor" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Beam" type="Sprite2D" parent="Floor"]
+modulate = Color(0.74, 0.7, 0.8, 1)
+position = Vector2(60, 58)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("beam")
+centered = false
+
+[node name="Prompter" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("prompter")]
+position = Vector2(136, 0)
+stage = NodePath("../Stage")
+cards = Array[Texture2D]([ExtResource("card")])
+height = 52.0
+helps_once = true
 
 [connection signal="entered" from="Stage/Reach" to="Stage" method="reset"]
 

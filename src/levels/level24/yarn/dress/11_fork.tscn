@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_rolls.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_peg.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_peg_b.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_peg_c.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_patterns.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_high.svg" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_stand.svg" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_rods.svg" id="p8"]
+
+[node name="ForkDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Stand" type="Sprite2D" parent="Behind"]
+position = Vector2(147, -1)
+texture = ExtResource("p7")
+centered = false
+
+[node name="Rods" type="Sprite2D" parent="Behind"]
+position = Vector2(644, -355)
+texture = ExtResource("p8")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Rolls" type="Sprite2D" parent="In"]
+position = Vector2(85, 88)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Peg" type="Sprite2D" parent="In"]
+position = Vector2(376, 75)
+texture = ExtResource("p2")
+centered = false
+
+[node name="PegB" type="Sprite2D" parent="In"]
+position = Vector2(552, 75)
+texture = ExtResource("p3")
+centered = false
+
+[node name="PegC" type="Sprite2D" parent="In"]
+position = Vector2(694, 76)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Patterns" type="Sprite2D" parent="In"]
+position = Vector2(891, 77)
+texture = ExtResource("p5")
+centered = false
+
+[node name="High" type="Sprite2D" parent="In"]
+position = Vector2(993, -264)
+texture = ExtResource("p6")
+centered = false

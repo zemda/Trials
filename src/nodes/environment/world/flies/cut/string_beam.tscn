@@ -9,9 +9,13 @@
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/air/rafter.svg" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/air/beam.svg" id="torn"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/beam_crack.gd" id="crack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/beam_crack.svg" id="cracks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/worn_slam.svg" id="sign"]
 
-[node name="StringBeam" type="StaticBody2D"]
+[node name="StringBeam" type="StaticBody2D" node_paths=PackedStringArray("weak_at")]
 script = ExtResource("beam")
+weak_at = NodePath("Weak")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 
@@ -43,8 +47,44 @@ offset = Vector2(-16, 0)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
+[node name="Weak" type="Node2D" parent="." node_paths=PackedStringArray("beam")]
+position = Vector2(256, 0)
+script = ExtResource("crack")
+beam = NodePath("..")
+
+[node name="Crack" type="Sprite2D" parent="Weak"]
+texture_filter = 1
+position = Vector2(0, 8)
+texture = ExtResource("cracks")
+hframes = 2
+
+[node name="Sign" type="Sprite2D" parent="Weak"]
+texture_filter = 1
+position = Vector2(-11, 7)
+texture = ExtResource("sign")
+
+[node name="Dust" type="CPUParticles2D" parent="Weak"]
+position = Vector2(0, 16)
+emitting = false
+amount = 14
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(9, 1)
+direction = Vector2(0, 1)
+spread = 14.0
+gravity = Vector2(0, 170)
+initial_velocity_min = 4.0
+initial_velocity_max = 26.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.78, 0.68, 0.52, 0.85)
+
 [node name="Tone" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("tone")
+volume_db = 6.0
+max_polyphony = 5
 max_distance = 1600.0
 bus = &"SFX"
 
@@ -82,3 +122,4 @@ script = ExtResource("sound_cue")
 reach = 900.0
 
 [connection signal="split" from="." to="Sound" method="say_at" binds=[&"flat_breaks"]]
+[connection signal="worked" from="Weak" to="Sound" method="say" binds=[&"creak"]]

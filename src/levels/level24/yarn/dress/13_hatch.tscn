@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_empties.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_shelves.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_holes.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_13_toppled.svg" id="p4"]
+
+[node name="HatchDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Toppled" type="Sprite2D" parent="Behind"]
+position = Vector2(260, -24)
+texture = ExtResource("p4")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Empties" type="Sprite2D" parent="In"]
+position = Vector2(265, 17)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Shelves" type="Sprite2D" parent="In"]
+position = Vector2(7, -299)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Holes" type="Sprite2D" parent="In"]
+position = Vector2(223, -305)
+texture = ExtResource("p3")
+centered = false

@@ -4,9 +4,13 @@
 [ext_resource type="Shader" path="res://assets/shaders/stage/empty_cloth.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/glove.svg" id="cloth"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/heap.svg" id="heap"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/falling_heap.gdshader" id="heap_shader"]
 
 [sub_resource type="ShaderMaterial" id="Falling"]
 shader = ExtResource("shader")
+
+[sub_resource type="ShaderMaterial" id="Trailing"]
+shader = ExtResource("heap_shader")
 
 [node name="EmptyGlove" type="Node2D"]
 script = ExtResource("glove")
@@ -20,6 +24,7 @@ hframes = 2
 
 [node name="Heap" type="Sprite2D" parent="."]
 visible = false
+material = SubResource("Trailing")
 texture = ExtResource("heap")
 centered = false
 offset = Vector2(-74, -27)

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/stand_mark.tscn" id="stand"]
 [ext_resource type="Script" path="res://nodes/environment/world/beast/turned_set.gd" id="house"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/set_ground.tscn" id="ground"]
-[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="spikes"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/beast/rib_ends.tscn" id="spikes"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/falling_floor.tscn" id="floor"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="tiles"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_post.svg" id="d2_2_5_post"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_guts.svg" id="d3_2_5_guts"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_3_seam.svg" id="d4_2_3_seam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_barrel.svg" id="barrel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/shade_end.svg" id="shade_end"]
+[ext_resource type="Script" path="res://nodes/environment/world/beast/under_shade.gd" id="under_shade"]
 
 [node name="B05ItsFloor" type="Node2D"]
 
@@ -211,6 +214,27 @@ position = Vector2(615, 126)
 texture = ExtResource("d2_2_5_post")
 centered = false
 flip_h = true
+
+[node name="Shade" type="Sprite2D" parent="Set" node_paths=PackedStringArray("house")]
+z_index = -2
+position = Vector2(224, 94)
+texture = ExtResource("shade_end")
+centered = false
+flip_v = true
+script = ExtResource("under_shade")
+house = NodePath("..")
+
+[node name="Barrel1" type="Sprite2D" parent="Set"]
+z_index = 1
+position = Vector2(368, 96)
+texture = ExtResource("barrel")
+centered = false
+
+[node name="Barrel2" type="Sprite2D" parent="Set"]
+z_index = 1
+position = Vector2(608, 96)
+texture = ExtResource("barrel")
+centered = false
 
 [node name="Guts" type="Sprite2D" parent="Hide"]
 position = Vector2(4910, 60)

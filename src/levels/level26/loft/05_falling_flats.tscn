@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/flies/cut/string_beam.tscn" id="beam"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/flies/cut/empty_glove.tscn" id="glove"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/cut/long_fall.gd" id="long"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/sets/shaft_set.tscn" id="set"]
 
 [node name="B05FallingFlats" type="Node2D" unique_id=1164821675]
 
@@ -19,6 +20,8 @@ tile_map_data = PackedByteArray("AAD/////AQABAAEAAAAAAAAAAQABAAEAAAD///7/AQABAAE
 offset_top = -896.0
 offset_right = 640.0
 mouse_filter = 2
+
+[node name="Set" parent="." instance=ExtResource("set")]
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(96, -8)

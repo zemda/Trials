@@ -13,6 +13,7 @@ z_index = -5
 
 [node name="Sky" type="SubViewport" parent="."]
 script = ExtResource("vista_plane")
+still = true
 structure = ExtResource("sky")
 art_offset = Vector2(-490, -290)
 stacked = false
@@ -22,6 +23,7 @@ distant = true
 
 [node name="Citadel" type="SubViewport" parent="."]
 script = ExtResource("vista_plane")
+still = true
 structure = ExtResource("citadel")
 art_offset = Vector2(-526, -470)
 stacked = false
@@ -31,6 +33,7 @@ distant = true
 
 [node name="Roofs" type="SubViewport" parent="."]
 script = ExtResource("vista_plane")
+still = true
 structure = ExtResource("roofs")
 art_offset = Vector2(-612, -96)
 stacked = false

@@ -2,6 +2,7 @@ class_name ClaspChain
 extends Node2D
 ## The chain a clasp holds. It shows from the start what the clasp is for and runs off through its rings once that lets go.
 
+signal let_go
 signal gone
 
 ## from the clasp to what it holds, from here
@@ -31,8 +32,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _ran == 0.0 and not _input.wanted():
-		return
+	if _ran == 0.0:
+		if not _input.wanted():
+			return
+		let_go.emit()
 	_ran += speed * delta
 	if _ran < _length:
 		_line.points = _rest()

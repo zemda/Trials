@@ -1,16 +1,128 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://nodes/environment/world/stage/house/front_door.gd" id="door"]
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/house/front_door.gd" id="front_door"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_casing.svg" id="6_7_casing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_casing_n.svg" id="6_7_casing_n"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/falling_light.gdshader" id="falling_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_door.svg" id="6_7_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_7_door_n.svg" id="6_7_door_n"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/lighthouse/10_sea.ogg" id="10_sea"]
+
+[sub_resource type="ShaderMaterial" id="Oak"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -14.0
+shader_parameter/night = Color(0.56, 0.55, 0.62, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 320.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasTexture" id="6_7_casing_c"]
+diffuse_texture = ExtResource("6_7_casing")
+normal_texture = ExtResource("6_7_casing_n")
+
+[sub_resource type="ShaderMaterial" id="DayLight"]
+shader = ExtResource("falling_light")
+shader_parameter/tint = Color(0.6, 0.78, 1, 1)
+shader_parameter/strength = 0.62
+shader_parameter/borders = Vector4(0, 1, 0.86, 1)
+shader_parameter/soft = Vector2(0.22, 0.02)
+shader_parameter/rim = 0.0
+shader_parameter/remains = 0.0
+
+[sub_resource type="CanvasTexture" id="6_7_door_c"]
+diffuse_texture = ExtResource("6_7_door")
+normal_texture = ExtResource("6_7_door_n")
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.24, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="comes"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="FrontDoor" type="StaticBody2D"]
-script = ExtResource("door")
+script = ExtResource("front_door")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Casing" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Oak")
+position = Vector2(-5, -114)
+texture = SubResource("6_7_casing_c")
+centered = false
+z_index = -1
+
+[node name="Day" type="ColorRect" parent="."]
+visible = false
+z_index = -1
+material = SubResource("DayLight")
+offset_left = 16.0
+offset_top = -96.0
+offset_right = 112.0
+offset_bottom = 144.0
+rotation = 1.5708
+mouse_filter = 2
+
+[node name="Leaf" type="Sprite2D" parent="." groups=["lamplit"]]
+z_index = -1
+texture_filter = 1
+material = SubResource("Oak")
+position = Vector2(-38, -100)
+texture = SubResource("6_7_door_c")
+centered = false
+hframes = 8
+
+[node name="Crack" type="ColorRect" parent="."]
+z_index = -1
+offset_left = 14.0
+offset_top = -95.0
+offset_right = 15.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.55, 0.72, 0.95, 0.5)
+
+[node name="Mist" type="CPUParticles2D" parent="."]
+z_index = -1
+modulate = Color(0.62, 0.74, 0.9, 0.16)
+position = Vector2(8, -14)
+emitting = false
+amount = 12
+lifetime = 4.5
+texture = SubResource("glow")
+emission_shape = 3
+emission_rect_extents = Vector2(6, 10)
+direction = Vector2(-1, 0)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 26.0
+initial_velocity_max = 52.0
+scale_amount_min = 0.7
+scale_amount_max = 1.5
+color_ramp = SubResource("comes")
 
 [node name="Sound" type="Node2D" parent="."]
 script = ExtResource("sound_cue")
 reach = 900.0
 echo = 0.4
 
+[node name="Sea" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(60, -30)
+stream = ExtResource("10_sea")
+volume_db = -9.0
+max_distance = 900.0
+bus = &"SFX"
+
 [connection signal="opened" from="." to="Sound" method="say" binds=[&"door"]]
+[connection signal="finished" from="Sea" to="Sea" method="play"]

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/life/encore_stone/people_far.tscn" id="6_far"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/encore_stone/people_middle.tscn" id="7_middle"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/encore_stone/people_near.tscn" id="8_near"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/encore_stone/people_hall.tscn" id="16_hall"]
 [ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="9_support"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/encore_stone_pier.tscn" id="10_pier"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.svg" id="11_face"]
@@ -39,6 +40,9 @@ light = NodePath("../LampLight")
 light = NodePath("../LampLight")
 
 [node name="Near" parent="." node_paths=PackedStringArray("light") instance=ExtResource("8_near")]
+light = NodePath("../LampLight")
+
+[node name="Hall" parent="." node_paths=PackedStringArray("light") instance=ExtResource("16_hall")]
 light = NodePath("../LampLight")
 
 [node name="Dust" type="Node2D" parent="."]

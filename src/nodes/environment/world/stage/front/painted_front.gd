@@ -5,7 +5,10 @@ extends StaticBody2D
 signal torn(at: Vector2)
 
 const TILE := 16.0
-const DARK := Color(0.03, 0.03, 0.05)
+## px of the rags over the hole, of those under it, and how much of them is still whole cloth
+const HANGS := 44.0
+const STANDS := 28.0
+const WHOLE := 7.0
 
 ## tiles, over its place
 @export var size := Vector2(0.5, 20.0)
@@ -13,6 +16,9 @@ const DARK := Color(0.03, 0.03, 0.05)
 @export var shows := -4.0
 ## tiles over itself, its right end is the solid edge
 @export var skin: Texture2D
+## what hangs over the hole, below it what still stands under it
+@export var rags: Texture2D
+@export var shadow: Texture2D
 @export var hole := 4.0
 ## tiles over its place, a lamp behind it shines through there, 0 is none
 @export var lit := 0.0
@@ -23,6 +29,8 @@ const DARK := Color(0.03, 0.03, 0.05)
 @export var comes_in := 0.8
 ## tiles from which the shadow of who comes grows
 @export var sees := 14.0
+## how near it seems to be from the moment the light is back
+@export_range(0.0, 1.0, 0.05) var warns := 0.0
 
 ## px over its place, x is higher up
 var gap := Vector2.ZERO
@@ -103,6 +111,9 @@ func is_free() -> bool:
 func watch() -> bool:
 	var near := 0.0
 	if stage != null:
+		if warns > 0.0 and stage.cast.knows_anyone():
+			near = move_toward(minf(_near, warns), warns, get_physics_process_delta_time())
+			_comes_from = global_position.y - stage.cast.puppets[0].begins_at().y
 		for puppet in stage.cast.puppets:
 			if puppet.part == null or puppet.is_held or puppet.costume() == null or not puppet.costume().strikes.has_area():
 				continue
@@ -130,10 +141,12 @@ func _draw() -> void:
 	else:
 		if -top > gap.x:
 			_strip(Rect2(whole.position, Vector2(whole.size.x, -gap.x - top)), bottom)
+			_rag(Rect2(left, -gap.x - WHOLE, whole.size.x, HANGS), 0.0)
 		if -bottom < gap.y:
 			_strip(Rect2(left, -gap.y, whole.size.x, gap.y + bottom), bottom)
+			_rag(Rect2(left, -gap.y + WHOLE - STANDS, whole.size.x, STANDS), HANGS)
 	if _near > 0.0 and gap == Vector2.ZERO:
-		_draw_shadow()
+		_draw_shadow(whole)
 
 
 # the pattern hangs with it
@@ -142,6 +155,10 @@ func _strip(rect: Rect2, bottom: float) -> void:
 	draw_texture_rect_region(skin, rect, Rect2(from, rect.size))
 	if lit > 0.0:
 		_shine_through(rect)
+
+
+func _rag(rect: Rect2, row: float) -> void:
+	draw_texture_rect_region(rags, rect, Rect2(rags.get_width() - rect.size.x, row, rect.size.x, rect.size.y))
 
 
 # the lamp stays where it is while the canvas comes down
@@ -153,13 +170,10 @@ func _shine_through(rect: Rect2) -> void:
 
 
 # a head with horns, as wide as the canvas when he is there
-func _draw_shadow() -> void:
+func _draw_shadow(canvas: Rect2) -> void:
 	var grown := lerpf(0.35, 1.0, _near * _near)
-	var tone := Color(DARK, smoothstep(0.0, 0.4, _near) * 0.9)
-	var middle := Vector2(shows * TILE * 0.5, -_comes_from - 34.0 * grown)
-	draw_set_transform(middle, 0.0, Vector2.ONE * grown * 2.0)
-	draw_circle(Vector2(0.0, 4.0), 11.0, tone)
-	draw_colored_polygon(PackedVector2Array([Vector2(-14, 24), Vector2(-9, 10), Vector2(9, 10), Vector2(14, 24)]), tone)
-	for side: float in [-1.0, 1.0]:
-		draw_colored_polygon(PackedVector2Array([Vector2(4 * side, -4), Vector2(10 * side, 2), Vector2(19 * side, -6), Vector2(18 * side, -17), Vector2(13 * side, -8)]), tone)
-	draw_set_transform(Vector2.ZERO)
+	var size_now := shadow.get_size() * grown
+	var cast := Rect2(Vector2(shows * TILE * 0.5, -_comes_from - 29.0 * grown) - size_now * 0.5, size_now)
+	var seen := cast.intersection(canvas)
+	if seen.has_area():
+		draw_texture_rect_region(shadow, seen, Rect2((seen.position - cast.position) / grown, seen.size / grown), Color(1.0, 1.0, 1.0, smoothstep(0.0, 0.4, _near)))

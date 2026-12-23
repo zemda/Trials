@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_hound.tscn" id="hound"]
 
 [sub_resource type="RectangleShape2D" id="Back"]
-size = Vector2(54, 6)
+size = Vector2(64, 6)
 
 [node name="PackHound" instance=ExtResource("hound")]
 

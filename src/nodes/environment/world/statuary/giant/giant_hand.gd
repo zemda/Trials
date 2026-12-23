@@ -3,19 +3,25 @@ extends StoneLift
 ## An open hand of the giant, seen from the front. Behind his back it comes to the height he stands on, lifts him and closes.
 ## It stands in the tick he looks at its wrist.
 
+## it goes for him where he stands on something else, or no longer
+signal hunts(on: bool)
+
 ## whoever is stone and may be taken for him, the feet are its place
 const BODIES := &"stone_body"
 const LOOK := &"look"
 const EYES := &"eyes"
-const VEIL := &"veil"
-## s behind his back before it stirs
-const STIRS := 0.25
+const HOLE := &"hole"
+const EDGE := &"edge"
 ## how far shut the fingers get where they must not shut
 const JAMMED := 0.45
 ## px over the floor something may hang and is still taken
 const GRASP := 40.0
 ## px over or under his feet up to which it goes for somebody else
 const STOREY := 96.0
+## px under his feet at which it grabs
+const UNDER := 10.0
+## s before it is shut in which he is gone behind the fingers
+const GONE := 0.2
 
 @export var arm: GiantArm
 @export var fingers: Sprite2D
@@ -31,6 +37,8 @@ const STOREY := 96.0
 @export var snaps_in := 0.12
 @export var eats_in := 0.6
 @export var opens_in := 0.35
+## s until it is shut where it grabs
+@export var grabs_in := 0.8
 @export_group("Air")
 ## px over the head of whoever stands in its way
 @export var keeps_off := 48.0
@@ -43,9 +51,6 @@ const STOREY := 96.0
 @export_range(0.0, 3.0) var delay := 0.4
 @export var chained_at: HandPlace
 @export_group("")
-
-## how much of the fingers is left to see once he is behind them
-@export_range(0.0, 1.0) var veil := 0.62
 
 ## 0 open, 1 shut
 var shut := 0.0
@@ -64,7 +69,9 @@ var _starts := false
 var _his_feet := Vector2.ZERO
 var _places: Array[HandPlace] = []
 var _bodies: Array[Node2D] = []
-var _veil := 1.0
+var _hole := 0.0
+var _edge := 0.0
+var _hunts := false
 var _stones: Array[Sprite2D] = []
 
 @onready var _fsm: FSM = $FSM
@@ -96,9 +103,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _chained:
-		_look = 1.0 if _gaze.sees(wrist_point()) else maxf(_look - delta / STIRS, 0.0)
+		_look = 1.0 if _gaze.sees(wrist_point()) else maxf(_look - delta / PlayerGaze.HOLDS, 0.0)
 		_left = _left - delta if _chain.wanted() else delay
 		_chained = _left > 0.0
+		if not _chained:
+			_fsm.change_state_to_default()
 		return
 	var body := _player.body_rect()
 	# who falls is fetched
@@ -114,12 +123,14 @@ func _physics_process(delta: float) -> void:
 			_place_now = null
 			halt()
 			arm.crumble(0.0)
+			_hunt(false)
 		return
 	if place != _place_now and _is_out_of_sight(global_position) and _is_out_of_sight(place.global_position):
 		_hang(place)
 	_place_now = place
-	_look = 1.0 if _gaze.sees(wrist_point()) else maxf(_look - delta / STIRS, 0.0)
+	_look = 1.0 if _gaze.sees(wrist_point()) else maxf(_look - delta / PlayerGaze.HOLDS, 0.0)
 	var was := shut
+	var from := _home
 	if _look > 0.0:
 		halt()
 	else:
@@ -127,13 +138,17 @@ func _physics_process(delta: float) -> void:
 		_fsm.step(delta)
 		arm.follow(self, delta)
 		_show_fingers()
-	_closing.burn(shut, shuts_in)
-	arm.crumble(pace if was == shut else lifts)
+	_hunt(place.grabs and _look == 0.0 and shut < 1.0)
+	_closing.burn(shut, _shuts_in())
+	arm.crumble(maxf(absf(pace), _home.distance_to(from) / delta) if was == shut else lifts)
 
 
 func _process(delta: float) -> void:
-	_veil = move_toward(_veil, veil if shut > 0.3 and holds_him() and not is_on_fist() else 1.0, delta * 3.0)
-	fingers.set_instance_shader_parameter(VEIL, _veil)
+	var is_over_him := shut > 0.3 and shut < 1.0 - GONE / _shuts_in() and holds_him() and not is_on_fist()
+	_hole = move_toward(_hole, float(is_over_him), delta / GONE)
+	_edge = move_toward(_edge, float(_hunts), delta / GONE)
+	fingers.set_instance_shader_parameter(HOLE, _hole)
+	fingers.set_instance_shader_parameter(EDGE, _edge)
 	for stone in _stones:
 		stone.set_instance_shader_parameter(LOOK, _look)
 		stone.set_instance_shader_parameter(EYES, _gaze.eyes())
@@ -152,9 +167,15 @@ func wanted() -> float:
 	var floor_y := _his_feet.y if prey() != null else _nearest_feet().y
 	var line := floor_line()
 	var body := _player.body_rect()
-	if body.position.x < line.end.x and body.end.x > line.position.x and body.end.y > line.position.y + 8.0:
+	if _place_now.grabs:
+		floor_y = _his_feet.y + UNDER
+	elif body.position.x < line.end.x and body.end.x > line.position.x and body.end.y > line.position.y + 8.0:
 		floor_y = minf(floor_y, _his_feet.y - body.size.y - keeps_off)
 	return clampf(_place_now.global_position.y - floor_y, -_place_now.drop, _place_now.rise)
+
+
+func is_there() -> bool:
+	return _home.is_equal_approx(_home_at(_place_now)) and absf(wanted() - height) < UNDER * 0.5
 
 
 func holds_him() -> bool:
@@ -173,6 +194,21 @@ func prey() -> Node2D:
 func seize(body: Node2D) -> void:
 	if body is StoneBody:
 		(body as StoneBody).stand_on(global_position.y)
+
+
+func throw_away() -> void:
+	var body := prey()
+	if body is StoneBody:
+		(body as StoneBody).crumble()
+
+
+## who is stone and lies in the other hand stays there
+func pass_by(on: bool) -> void:
+	for body: PhysicsBody2D in _bodies:
+		if on:
+			body.add_collision_exception_with(self)
+		else:
+			body.remove_collision_exception_with(self)
 
 
 func close(by: float) -> void:
@@ -221,6 +257,7 @@ func wrist_point() -> Vector2:
 func reset() -> void:
 	shut = 0.0
 	propped = false
+	_hunt(false)
 	_look = 1.0
 	_place_now = null
 	_chained = _chain != null and not _chain.snapshot()
@@ -233,6 +270,16 @@ func reset() -> void:
 		_fsm.change_state($FSM/State_Fist as FSMState)
 	_settle()
 	_starts = not _chained
+
+
+func _hunt(on: bool) -> void:
+	if on != _hunts:
+		_hunts = on
+		hunts.emit(on)
+
+
+func _shuts_in() -> float:
+	return grabs_in if _place_now != null and _place_now.grabs else shuts_in
 
 
 func _hang(place: HandPlace) -> void:
@@ -257,7 +304,7 @@ func _settle(at := 0.0) -> void:
 
 func _place_for(point: Vector2) -> HandPlace:
 	for place in _places:
-		if place.serves(point):
+		if place.serves(_his_feet if place.grabs else point):
 			return place
 	return null
 

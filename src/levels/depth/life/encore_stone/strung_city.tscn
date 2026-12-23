@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/houses.svg" id="houses"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/pillars.svg" id="pillars"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/folk.svg" id="folk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block.svg" id="block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/skin/block_lip.svg" id="lip"]
 
 [sub_resource type="ShaderMaterial" id="town_strings"]
 shader = ExtResource("strung")
@@ -44,10 +46,20 @@ shader_parameter/glow = Color(0.86, 0.8, 0.61, 1)
 shader_parameter/sways = 1.4
 shader_parameter/lifts = 20.0
 
-[node name="StrungCity" type="Node2D"]
+[sub_resource type="Gradient" id="sink"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="sink_tex"]
+gradient = SubResource("sink")
+width = 4
+height = 32
+fill_to = Vector2(0, 1)
+
+[node name="StrungCity" type="Node2D" node_paths=PackedStringArray("ground")]
 z_index = 21
 texture_filter = 1
 script = ExtResource("city")
+ground = NodePath("Ground")
 
 [node name="Town" type="Node2D" parent="."]
 script = ExtResource("plane")
@@ -103,3 +115,37 @@ position = Vector2(5290.892, -369.157)
 scale = Vector2(1.204819, 1.204819)
 texture = ExtResource("folk")
 centered = false
+
+[node name="Ground" type="Node2D" parent="."]
+position = Vector2(5312, 0)
+
+[node name="Black" type="ColorRect" parent="Ground"]
+offset_right = 2048.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Blocks" type="Sprite2D" parent="Ground"]
+self_modulate = Color(0.62, 0.62, 0.6, 1)
+texture_repeat = 2
+texture = ExtResource("block")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 24)
+
+[node name="Sink" type="TextureRect" parent="Ground"]
+offset_top = 6.0
+offset_right = 2048.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = SubResource("sink_tex")
+expand_mode = 1
+
+[node name="Edge" type="Sprite2D" parent="Ground"]
+self_modulate = Color(0.72, 0.68, 0.54, 1)
+texture_repeat = 2
+position = Vector2(0, -1)
+texture = ExtResource("lip")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 8)

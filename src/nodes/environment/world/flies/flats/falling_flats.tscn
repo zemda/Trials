@@ -1,20 +1,268 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://nodes/environment/world/flies/flats/falling_flats.gd" id="flats"]
-[ext_resource type="Script" path="res://nodes/environment/world/flies/flats/flat_splinters.gd" id="splinters"]
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/flats/falling_flats.gd" id="falling_flats"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/falling_light.gdshader" id="falling_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_lath.svg" id="6_5_lath"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_mote.svg" id="6_5_mote"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_sea.svg" id="6_5_flat_sea"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_sea_n.svg" id="6_5_flat_sea_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_teeth.svg" id="6_5_teeth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_belly.svg" id="6_5_flat_belly"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_belly_n.svg" id="6_5_flat_belly_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_village.svg" id="6_5_flat_village"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_village_n.svg" id="6_5_flat_village_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_loom.svg" id="6_5_flat_loom"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_loom_n.svg" id="6_5_flat_loom_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_stone.svg" id="6_5_flat_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_flat_stone_n.svg" id="6_5_flat_stone_n"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/flats/flat_splinters.gd" id="flat_splinters"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+
+[sub_resource type="ShaderMaterial" id="Painted"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -4.0
+shader_parameter/night = Color(0.36, 0.35, 0.42, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 340.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasItemMaterial" id="adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="column"]
+gradient = SubResource("white")
+width = 80
+height = 1
+
+[sub_resource type="ShaderMaterial" id="FromAbove"]
+shader = ExtResource("falling_light")
+shader_parameter/tint = Color(1, 0.7, 0.36, 1)
+shader_parameter/strength = 0.34
+shader_parameter/soft = Vector2(0.07, 0.07)
+shader_parameter/rim = 0.9
+shader_parameter/remains = 0.6
+
+[sub_resource type="CanvasTexture" id="6_5_flat_sea_c"]
+diffuse_texture = ExtResource("6_5_flat_sea")
+normal_texture = ExtResource("6_5_flat_sea_n")
+
+[sub_resource type="CanvasTexture" id="6_5_flat_belly_c"]
+diffuse_texture = ExtResource("6_5_flat_belly")
+normal_texture = ExtResource("6_5_flat_belly_n")
+
+[sub_resource type="CanvasTexture" id="6_5_flat_village_c"]
+diffuse_texture = ExtResource("6_5_flat_village")
+normal_texture = ExtResource("6_5_flat_village_n")
+
+[sub_resource type="CanvasTexture" id="6_5_flat_loom_c"]
+diffuse_texture = ExtResource("6_5_flat_loom")
+normal_texture = ExtResource("6_5_flat_loom_n")
+
+[sub_resource type="CanvasTexture" id="6_5_flat_stone_c"]
+diffuse_texture = ExtResource("6_5_flat_stone")
+normal_texture = ExtResource("6_5_flat_stone_n")
 
 [node name="FallingFlats" type="Node2D"]
 z_index = -1
-script = ExtResource("flats")
+script = ExtResource("falling_flats")
+
+[node name="Light" type="Sprite2D" parent="."]
+visible = false
+physics_interpolation_mode = 2
+material = SubResource("FromAbove")
+scale = Vector2(1, 700)
+texture = SubResource("column")
+centered = false
+offset = Vector2(-40, -1)
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+physics_interpolation_mode = 2
+emitting = false
+amount = 22
+lifetime = 1.6
+preprocess = 0.6
+texture = ExtResource("6_5_mote")
+emission_shape = 3
+emission_rect_extents = Vector2(34, 170)
+direction = Vector2(0, 1)
+spread = 25.0
+gravity = Vector2(0, 14)
+initial_velocity_min = 6.0
+initial_velocity_max = 34.0
+scale_amount_min = 0.5
+color = Color(1, 0.93, 0.76, 0.6)
+material = SubResource("adds")
+
+[node name="Pictures" type="Node2D" parent="."]
+physics_interpolation_mode = 2
+
+[node name="Sea" type="Sprite2D" parent="Pictures" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Painted")
+position = Vector2(0, 0)
+texture = SubResource("6_5_flat_sea_c")
+centered = false
+offset = Vector2(0, -8)
+visible = false
+
+[node name="Left" type="Sprite2D" parent="Pictures/Sea"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(0, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 248, 6)
+
+[node name="Right" type="Sprite2D" parent="Pictures/Sea"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(328, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(328, 0, 248, 6)
+
+[node name="Belly" type="Sprite2D" parent="Pictures" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Painted")
+position = Vector2(0, 0)
+texture = SubResource("6_5_flat_belly_c")
+centered = false
+offset = Vector2(0, -8)
+visible = false
+
+[node name="Left" type="Sprite2D" parent="Pictures/Belly"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(0, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 72, 6)
+
+[node name="Right" type="Sprite2D" parent="Pictures/Belly"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(152, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(152, 0, 424, 6)
+
+[node name="Village" type="Sprite2D" parent="Pictures" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Painted")
+position = Vector2(0, 0)
+texture = SubResource("6_5_flat_village_c")
+centered = false
+offset = Vector2(0, -8)
+visible = false
+
+[node name="Left" type="Sprite2D" parent="Pictures/Village"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(0, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 280, 6)
+
+[node name="Right" type="Sprite2D" parent="Pictures/Village"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(360, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(360, 0, 216, 6)
+
+[node name="Loom" type="Sprite2D" parent="Pictures" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Painted")
+position = Vector2(0, 0)
+texture = SubResource("6_5_flat_loom_c")
+centered = false
+offset = Vector2(0, -8)
+visible = false
+
+[node name="Left" type="Sprite2D" parent="Pictures/Loom"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(0, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 440, 6)
+
+[node name="Right" type="Sprite2D" parent="Pictures/Loom"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(520, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(520, 0, 56, 6)
+
+[node name="Stone" type="Sprite2D" parent="Pictures" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Painted")
+position = Vector2(0, 0)
+texture = SubResource("6_5_flat_stone_c")
+centered = false
+offset = Vector2(0, -8)
+visible = false
+
+[node name="Left" type="Sprite2D" parent="Pictures/Stone"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(0, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 248, 6)
+
+[node name="Right" type="Sprite2D" parent="Pictures/Stone"]
+self_modulate = Color(0.92, 0.86, 0.74, 1)
+texture_filter = 1
+position = Vector2(328, 42)
+texture = ExtResource("6_5_teeth")
+centered = false
+region_enabled = true
+region_rect = Rect2(328, 0, 248, 6)
+
+[node name="Flutter" type="CPUParticles2D" parent="."]
+top_level = true
+emitting = false
+amount = 26
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.35
+texture = ExtResource("6_5_mote")
+emission_shape = 3
+emission_rect_extents = Vector2(38, 3)
+direction = Vector2(0, 1)
+spread = 30.0
+gravity = Vector2(0, 150)
+initial_velocity_min = 5.0
+initial_velocity_max = 45.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color = Color(0.78, 0.68, 0.52, 0.75)
+script = ExtResource("flat_splinters")
 
 [node name="Splinters" type="CPUParticles2D" parent="."]
 top_level = true
 emitting = false
-amount = 40
-lifetime = 0.8
+amount = 44
+lifetime = 0.9
 one_shot = true
 explosiveness = 0.95
+texture = ExtResource("6_5_lath")
 emission_shape = 3
 emission_rect_extents = Vector2(280, 6)
 direction = Vector2(0, -1)
@@ -24,15 +272,17 @@ initial_velocity_min = 60.0
 initial_velocity_max = 190.0
 angular_velocity_min = -400.0
 angular_velocity_max = 400.0
-scale_amount_min = 2.0
-scale_amount_max = 7.0
-color = Color(0.5, 0.47, 0.42, 1)
-script = ExtResource("splinters")
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.5
+color = Color(0.62, 0.52, 0.4, 1)
+script = ExtResource("flat_splinters")
 
 [node name="Sound" type="Node2D" parent="."]
 script = ExtResource("sound_cue")
 reach = 2200.0
 
+[connection signal="announced" from="." to="Flutter" method="burst_at"]
+[connection signal="announced" from="." to="Sound" method="say_at" binds= [&"flat_rope"]]
 [connection signal="broke" from="." to="Splinters" method="burst_at"]
-[connection signal="announced" from="." to="Sound" method="say_at" binds=[&"flat_rope"]]
-[connection signal="broke" from="." to="Sound" method="say_at" binds=[&"flat_breaks"]]
+[connection signal="broke" from="." to="Sound" method="say_at" binds= [&"flat_breaks"]]

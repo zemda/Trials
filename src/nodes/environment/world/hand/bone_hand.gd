@@ -14,8 +14,6 @@ const HANDS := &"bone_hands"
 const TILE := 16.0
 ## px over that it waits before the blow
 const WAITS_OVER := 214.0
-## s it is still seen on the one it has struck dead
-const STAYS := 0.5
 const OPEN: PackedVector3Array = [Vector3(-116.0, 92.0, 34.0), Vector3(-92.0, 206.0, 26.0), Vector3(-26.0, 246.0, 14.0), Vector3(40.0, 240.0, 14.0), Vector3(102.0, 188.0, 26.0)]
 const FLAT: PackedVector3Array = [Vector3(-60.0, 152.0, 40.0), Vector3(-44.0, 152.0, 62.0), Vector3(-14.0, 152.0, 74.0), Vector3(17.0, 152.0, 72.0), Vector3(49.0, 152.0, 58.0)]
 const FIST: PackedVector3Array = [Vector3(-14.0, 122.0, 66.0), Vector3(-34.0, 128.0, 46.0), Vector3(-10.0, 138.0, 50.0), Vector3(14.0, 137.0, 48.0), Vector3(34.0, 122.0, 42.0)]
@@ -52,7 +50,8 @@ var has_hold := false:
 		has_hold = value
 		figure.close_over(value and closes_over)
 
-var _goes_in := 0.0
+## it stays on the one it has struck dead
+var has_crushed := false
 
 
 func _enter_tree() -> void:
@@ -67,10 +66,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_fsm.step(delta)
-	if _goes_in > 0.0:
-		_goes_in -= delta
-		if _goes_in <= 0.0:
-			_fsm.change_state_to_default()
 
 
 ## the ground under the place in the level
@@ -102,8 +97,8 @@ func is_lying() -> bool:
 
 
 func reset() -> void:
-	if _goes_in <= 0.0:
-		_fsm.change_state_to_default()
+	has_crushed = false
+	_fsm.change_state_to_default()
 
 
 ## of the wrist when it lies on the place
@@ -123,7 +118,7 @@ func crush() -> void:
 		if mark != null and mark.holds(player):
 			mark.strike()
 			return
-		_goes_in = STAYS
+		has_crushed = true
 		crushed.emit()
 		player.die()
 

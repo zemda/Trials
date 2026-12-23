@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_ashlar_small.svg" id="1_ground_ashlar_small"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_blaze.svg" id="1_3_blaze"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_lamps.tres" id="lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_kids.svg" id="1_3_kids"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="smooth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_hold.svg" id="1_1_hold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_cowers.svg" id="1_1_cowers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_old.svg" id="1_1_old"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_mother.svg" id="1_1_mother"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_kid.svg" id="1_1_kid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_paving_b.svg" id="1_ground_paving_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_paving_a.svg" id="1_ground_paving_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_arch_l.svg" id="1_ground_arch_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_5_head.svg" id="1_5_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_5_drums.svg" id="1_5_drums"]
+
+[node name="Dress5" type="Node2D"]
+
+[node name="Rooms" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -4
+script = ExtResource("seen_stone")
+stones = [NodePath("AshlarSmall"), NodePath("AshlarSmall2")]
+most = 0.7
+
+[node name="AshlarSmall" type="Sprite2D" parent="Rooms"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.3
+position = Vector2(2272, 848)
+texture = ExtResource("1_ground_ashlar_small")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 160, 64)
+
+[node name="AshlarSmall2" type="Sprite2D" parent="Rooms"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.3
+position = Vector2(2496, 848)
+texture = ExtResource("1_ground_ashlar_small")
+centered = false
+region_enabled = true
+region_rect = Rect2(6, 0, 160, 64)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Rooms"]
+rect = Rect2(2248, 824, 432, 112)
+
+[node name="Lights" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -3
+script = ExtResource("seen_stone")
+stones = [NodePath("Blaze"), NodePath("Blaze2")]
+most = 0.7
+
+[node name="Blaze" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(2296, 828)
+texture = ExtResource("1_3_blaze")
+centered = false
+
+[node name="Blaze2" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(2520, 828)
+texture = ExtResource("1_3_blaze")
+centered = false
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Lights"]
+rect = Rect2(2272, 804, 384, 224)
+
+[node name="Hidden" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Kids"), NodePath("Hold"), NodePath("Cowers"), NodePath("Old"), NodePath("Mother"), NodePath("Kid")]
+most = 0.66
+
+[node name="Kids" type="Sprite2D" parent="Hidden"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2312, 910)
+texture = ExtResource("1_3_kids")
+centered = false
+offset = Vector2(-13.96, -40.84)
+
+[node name="Hold" type="Sprite2D" parent="Hidden"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2350, 910)
+texture = ExtResource("1_1_hold")
+centered = false
+offset = Vector2(-10.68, -49.4)
+
+[node name="Cowers" type="Sprite2D" parent="Hidden"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2388, 910)
+texture = ExtResource("1_1_cowers")
+centered = false
+offset = Vector2(-9.04, -31.88)
+
+[node name="Old" type="Sprite2D" parent="Hidden"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2546, 910)
+texture = ExtResource("1_1_old")
+centered = false
+offset = Vector2(-13.32, -46.4)
+
+[node name="Mother" type="Sprite2D" parent="Hidden"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2580, 910)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Kid" type="Sprite2D" parent="Hidden"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2612, 910)
+texture = ExtResource("1_1_kid")
+centered = false
+offset = Vector2(-3.48, -31.64)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Hidden"]
+rect = Rect2(2274, 836, 369, 102)
+
+[node name="Ground" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("PavingB"), NodePath("PavingA"), NodePath("PavingB2"), NodePath("PavingA2"), NodePath("PavingB3")]
+most = 0.5
+
+[node name="PavingB" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(2656, 720)
+texture = ExtResource("1_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 64, 46)
+
+[node name="PavingA" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.12
+position = Vector2(2272, 768)
+texture = ExtResource("1_ground_paving_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(224, 0, 288, 46)
+
+[node name="PavingB2" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.12
+position = Vector2(2560, 768)
+texture = ExtResource("1_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 46)
+
+[node name="PavingA2" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(2272, 909)
+texture = ExtResource("1_ground_paving_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(224, 0, 288, 46)
+
+[node name="PavingB3" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(2560, 909)
+texture = ExtResource("1_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 272, 46)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Ground"]
+rect = Rect2(2248, 696, 608, 283)
+
+[node name="Front" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 2
+script = ExtResource("seen_stone")
+stones = [NodePath("ArchL"), NodePath("ArchL2"), NodePath("Head")]
+most = 0.55
+
+[node name="ArchL" type="Sprite2D" parent="Front"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.05
+position = Vector2(2352, 928)
+texture = ExtResource("1_ground_arch_l")
+centered = false
+offset = Vector2(-108, -114)
+
+[node name="ArchL2" type="Sprite2D" parent="Front"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.05
+position = Vector2(2576, 928)
+texture = ExtResource("1_ground_arch_l")
+centered = false
+offset = Vector2(-108, -114)
+
+[node name="Head" type="Sprite2D" parent="Front"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.04
+position = Vector2(2468, 858)
+rotation = -0.42
+texture = ExtResource("1_5_head")
+centered = false
+offset = Vector2(-54, -62)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Front"]
+rect = Rect2(2220, 757, 488, 208)
+
+[node name="Stop" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("Drums")]
+most = 0.6
+
+[node name="Drums" type="Sprite2D" parent="Stop"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.1
+position = Vector2(2380, 780)
+texture = ExtResource("1_5_drums")
+centered = false
+offset = Vector2(-85, -84)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stop"]
+rect = Rect2(2271, 672, 219, 137)

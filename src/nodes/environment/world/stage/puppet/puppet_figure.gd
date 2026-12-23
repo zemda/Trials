@@ -19,6 +19,10 @@ const CROWN := Vector2(0.0, -16.0 * RigPose.CELL)
 const FOLLOWS := 16.0
 const WAKES_IN := 0.18
 const STRING := Color(0.93, 0.86, 0.68, 0.6)
+## px each string hangs aside when the hand lets it go, and how far the hand comes down for one px of the head
+const HANGS_ASIDE: Array[float] = [7.0, -12.0, 13.0, -9.0, 8.0]
+const GIVES := 2.2
+const BENDS := 8
 ## pegs in its joints
 const PEGS: Array[int] = [RigPose.ELBOW_L, RigPose.ELBOW_R, RigPose.KNEE_L, RigPose.KNEE_R, RigPose.HIPS]
 const PEG := Color(0.1, 0.06, 0.04)
@@ -41,6 +45,10 @@ var _size_before := 1.0
 var _is_carried := false
 var _carried := RigPose.new()
 var _carried_at := Vector2.ZERO
+## px its head has come down on folded knees, below 0 it stands
+var _folded := -1.0
+var _folded_before := -1.0
+var _slack := PackedVector2Array()
 var _rig: PlayerRig
 var _acted := RigPose.new()
 var _shown := RigPose.new()
@@ -53,7 +61,10 @@ var _last_velocity := Vector2.ZERO
 var _climbed := TiedString.new()
 var _figure := PosePicture.new()
 var _fists := PosePicture.new()
-var _costume := Sprite2D.new()
+## the last tick somebody led it
+var _moved_in := 0
+var _costume: Costume
+var _look: CostumeLook
 
 @onready var _rigging: Node2D = $Rigging
 @onready var _hand: Sprite2D = $Hand
@@ -73,16 +84,13 @@ func _ready() -> void:
 	_climbed.fades = 0.0
 	_climbed.knot = 0.0
 	_climbed.head = 0.0
+	_climbed.is_led = true
 	add_child(_climbed)
 	move_child(_rigging, -1)
 	_fists.painter = RigPainter.paint_held
 	_fists.z_index = 2
 	add_child(_fists)
 	carve(material)
-	_costume.visible = false
-	_costume.z_index = 3
-	_costume.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(_costume)
 	_rigging.draw.connect(_draw_strings)
 	_rigging.visible = shows_strings
 	_hand.visible = shows_strings
@@ -109,6 +117,7 @@ func hang(place: Vector2) -> void:
 	_rig.step(1.0 / Engine.physics_ticks_per_second)
 	cross = place + hangs_from
 	_cross_before = cross
+	_folded = -1.0
 	visible = true
 	if not shows_strings:
 		_stand_still(_rig.view.current_pose())
@@ -121,26 +130,59 @@ func hang(place: Vector2) -> void:
 	_remember()
 
 
-## over its head, null takes it off
+## null takes it off
 func wear(costume: Costume, flip: bool) -> void:
-	_costume.visible = costume != null
-	if costume != null:
-		_costume.texture = costume.look.texture
-		_costume.offset = costume.look.offset
-		_costume.scale = costume.look.scale
-		_costume.flip_h = flip
+	if costume != _costume:
+		_costume = costume
+		if _look != null:
+			_look.queue_free()
+			_look = null
+		if costume != null:
+			_put_on(costume.look.duplicate())
+	if _look != null:
+		_look.flip_h = flip
+
+
+func _put_on(look: CostumeLook) -> void:
+	_look = look
+	_look.top_level = false
+	_look.z_as_relative = true
+	_look.z_index = -1 if look.is_behind() else 3
+	_look.visible = true
+	add_child(_look)
 
 
 func lose_will() -> void:
+	_folded = -1.0
 	if shows_strings:
 		_lose_will(_shown)
 	else:
 		_stand_still(_shown)
 
 
+## how far its head is down now
+func folded() -> float:
+	return maxf(_folded, 0.0)
+
+
+## its knees give way and the strings hang loose, down is how far its head has come
+func fold(down: float) -> void:
+	if _folded < 0.0:
+		_folded = 0.0
+		_stand_still(_shown)
+	_folded_before = _folded
+	_folded = down
+	_moved_in = Engine.get_physics_frames()
+	_cross_before = cross
+	cross.y += (_folded - _folded_before) * GIVES
+	if shows_strings:
+		_lead_string(_shown.points[RigPose.HEAD] + CROWN, NAN, 0.0, 1.0 / Engine.physics_ticks_per_second)
+
+
 func act(track: RecordedPlayer, sample: int, place: Vector2, is_first: bool) -> void:
 	var step := 1.0 / Engine.physics_ticks_per_second
 	var flip := track.is_flipped_at(sample)
+	_folded = -1.0
 	if is_first:
 		_rig.reset_pose(place, -1.0 if flip else 1.0)
 		_wants_to = true
@@ -175,6 +217,7 @@ func _lead_string(crown: Vector2, held_at: float, climbed: float, delta: float) 
 
 ## moves the cross, what is limp swings after it
 func pull(to: Vector2) -> void:
+	_moved_in = Engine.get_physics_frames()
 	_cross_before = cross
 	cross = to
 	_size_before = size
@@ -211,30 +254,45 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_will = move_toward(_will, float(_wants_to), delta / WAKES_IN) if shows_strings else 1.0
-	var fraction := Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0
+	var fraction := Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation and _is_moving() else 1.0
 	var seen := lerpf(_size_before, size, fraction)
 	global_transform = Transform2D(0.0, Vector2.ONE * seen, 0.0, DepthPlane.view_center(get_viewport()) * (1.0 - seen))
 	_acted.blend(_rig.view.last_pose(), _rig.view.current_pose(), fraction)
 	if _is_carried:
 		_shown.copy_from(_carried)
-		_shown.carry(_cross_before.lerp(cross, fraction) - _carried_at)
+		if _folded < 0.0:
+			_shown.carry(_cross_before.lerp(cross, fraction) - _carried_at)
+		else:
+			FoldedPose.bend(_shown, lerpf(_folded_before, _folded, fraction))
 	elif _will < 1.0:
 		_follow_bones()
 		_shown.blend(_pose, _acted, _will)
 		_shown.eyes_shut = _will < 0.5
 	else:
 		_shown.copy_from(_acted)
+	_place_shown(fraction)
 	_figure.set_pose(_shown)
 	_fists.visible = _shown.holds()
 	if _fists.visible:
 		_fists.set_pose(_shown)
-	_costume.position = _shown.points[RigPose.HEAD] - HALF_HEAD
+	if _look != null:
+		_look.position = _look.seat(_shown)
+		_look.move(_rig.input, delta)
 	_rigging.position = _cross_before.lerp(cross, fraction)
 	_hand.position = _rigging.position
 	shadow.position = _shown.points[RigPose.HEAD]
 	if material != null:
 		(material as ShaderMaterial).set_shader_parameter(&"held_at", _shown.points[RigPose.HEAD])
 	_rigging.queue_redraw()
+
+
+# held in its last tick it would swing between the two
+func _is_moving() -> bool:
+	return Engine.get_physics_frames() <= _moved_in + 1
+
+
+func _place_shown(_fraction: float) -> void:
+	pass
 
 
 func _draw_strings() -> void:
@@ -244,6 +302,17 @@ func _draw_strings() -> void:
 			continue
 		var end := _shown.points[SEEN_AT[i]] + (CROWN if i == NECK else Vector2.ZERO)
 		var tone := of_hands if i == WRIST_L or i == WRIST_R else STRING
-		_rigging.draw_line(TIED_AT[i], end - _rigging.position, tone, 1.0)
+		if _folded > 0.0:
+			_draw_slack(TIED_AT[i], end - _rigging.position, HANGS_ASIDE[i] * minf(_folded / FoldedPose.CHEST, 1.0), tone)
+		else:
+			_rigging.draw_line(TIED_AT[i], end - _rigging.position, tone, 1.0)
 	for joint in PEGS:
 		_rigging.draw_circle(_shown.points[joint] - _rigging.position, 1.0, PEG)
+
+
+func _draw_slack(from: Vector2, to: Vector2, aside: float, tone: Color) -> void:
+	_slack.resize(BENDS + 1)
+	for i in BENDS + 1:
+		var way := float(i) / BENDS
+		_slack[i] = from.lerp(to, way) + Vector2(aside * sin(PI * way * way), 0.0)
+	_rigging.draw_polyline(_slack, tone, 1.0)

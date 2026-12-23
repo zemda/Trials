@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/beast/falling_piece.gd" id="piece"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_pieces.svg" id="look"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_wave.svg" id="waves"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_burst.svg" id="splinters"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/shade.svg" id="shade"]
 
 [node name="FallingPiece" type="AnimatableBody2D"]
 collision_layer = 64
@@ -20,9 +21,22 @@ texture = ExtResource("look")
 hframes = 2
 vframes = 3
 
-[node name="Waves" type="Sprite2D" parent="."]
+[node name="Shade" type="Sprite2D" parent="."]
 visible = false
 z_index = -2
-position = Vector2(24, -12)
-texture = ExtResource("waves")
+texture_repeat = 2
+position = Vector2(0, -18)
+texture = ExtResource("shade")
+centered = false
 flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 18)
+
+[node name="Splinters" type="Sprite2D" parent="."]
+visible = false
+z_index = -2
+position = Vector2(24, -22)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("splinters")
+flip_v = true
+hframes = 8

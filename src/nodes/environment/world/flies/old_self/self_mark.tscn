@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/self_mark.gd" id="mark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/worn_boards.svg" id="boards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/chalk_self.svg" id="outline"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/chalk_self_full.svg" id="full"]
+
+[node name="SelfMark" type="Node2D"]
+z_index = -1
+script = ExtResource("mark")
+half_width = 24.0
+
+[node name="Boards" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("boards")
+
+[node name="Outline" type="Sprite2D" parent="."]
+texture_filter = 2
+position = Vector2(0, -25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("outline")
+
+[node name="Full" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 2
+position = Vector2(0, -25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("full")

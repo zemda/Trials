@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/tear/finger_2.svg" id="finger_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/tear/finger_3.svg" id="finger_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/tear/finger_4.svg" id="finger_4"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/encore_beast/mallet.tscn" id="mallet"]
 
 [sub_resource type="CanvasItemMaterial" id="Plain"]
 light_mode = 1
@@ -20,7 +21,7 @@ light_mode = 1
 [sub_resource type="ShaderMaterial" id="MiddleSkin"]
 shader = ExtResource("skin_from_behind")
 shader_parameter/thin = ExtResource("middle_thin")
-shader_parameter/from = Vector2(549.64, 330)
+shader_parameter/from = Vector2(825, 276)
 shader_parameter/strength = 0.5
 
 [sub_resource type="Animation" id="Holds"]
@@ -162,6 +163,9 @@ centered = false
 [node name="Lit" type="Node" parent="Middle/Turned/Middle"]
 script = ExtResource("lit_from_behind")
 light = ExtResource("beast_tear")
+
+[node name="Mallet" parent="Middle/Turned" instance=ExtResource("mallet")]
+position = Vector2(3640, -144)
 
 [node name="Finger1" type="Sprite2D" parent="Middle/Turned"]
 texture_filter = 1

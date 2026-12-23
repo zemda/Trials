@@ -27,4 +27,7 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
+	if hand.prey() != null and hand.place_now().grabs:
+		hand.throw_away()
+		return states.FOLLOWS
 	return states.FOLLOWS if _left <= 0.0 and hand.prey() == null and not hand.is_on_fist() else states.NONE

@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_holes.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_holes_b.svg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_bay.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_ladder.svg" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_web.svg" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_hoist.svg" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_scraps.svg" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_tuft.svg" id="t7"]
+
+[node name="Dress" type="Node2D"]
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(482, -24)
+rect = Rect2(-482, -248, 964, 496)
+
+[node name="Back" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Scraps" type="Sprite2D" parent="Back"]
+position = Vector2(30, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-56, -18)
+
+[node name="Scraps2" type="Sprite2D" parent="Back"]
+position = Vector2(124, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-56, -18)
+flip_h = true
+
+[node name="Scraps3" type="Sprite2D" parent="Back"]
+position = Vector2(172, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-56, -18)
+
+[node name="Scraps4" type="Sprite2D" parent="Back"]
+position = Vector2(324, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-56, -18)
+flip_h = true
+
+[node name="LintTuft" type="Sprite2D" parent="Back"]
+position = Vector2(924, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t7")
+centered = false
+offset = Vector2(-33, -32)
+
+[node name="Rock" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Holes" type="Sprite2D" parent="Rock"]
+modulate = Color(0.86, 0.86, 0.86, 1)
+position = Vector2(24, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HolesB" type="Sprite2D" parent="Rock"]
+modulate = Color(0.86, 0.86, 0.86, 1)
+position = Vector2(153, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HolesB2" type="Sprite2D" parent="Rock"]
+modulate = Color(0.86, 0.86, 0.86, 1)
+position = Vector2(344, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Holes2" type="Sprite2D" parent="Rock"]
+modulate = Color(0.86, 0.86, 0.86, 1)
+position = Vector2(473, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Holes3" type="Sprite2D" parent="Rock"]
+modulate = Color(0.86, 0.86, 0.86, 1)
+position = Vector2(664, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HolesB3" type="Sprite2D" parent="Rock"]
+modulate = Color(0.86, 0.86, 0.86, 1)
+position = Vector2(793, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HolesB4" type="Sprite2D" parent="Rock"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(24, 128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Holes4" type="Sprite2D" parent="Rock"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(153, 128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Holes5" type="Sprite2D" parent="Rock"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(344, 128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HolesB5" type="Sprite2D" parent="Rock"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(473, 128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HolesB6" type="Sprite2D" parent="Rock"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(664, 128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Holes6" type="Sprite2D" parent="Rock"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(793, 128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Bay" type="NinePatchRect" parent="Rock"]
+offset_left = 284
+offset_top = 26
+offset_right = 400
+offset_bottom = 426
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("t2")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Bay2" type="NinePatchRect" parent="Rock"]
+offset_left = 604
+offset_top = 26
+offset_right = 720
+offset_bottom = 426
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("t2")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Ladder" type="Sprite2D" parent="Rock"]
+position = Vector2(608, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t3")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Web" type="Sprite2D" parent="Rock"]
+position = Vector2(293, 35)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t4")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Hoist" type="Sprite2D" parent="Rock"]
+position = Vector2(313, 30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t5")
+centered = false
+offset = Vector2(-38, 0)
+script = ExtResource("swing")
+reach = 0.045
+period = 2.6

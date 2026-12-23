@@ -93,3 +93,7 @@ leash = Vector2(120, 190)
 [node name="StoneElder" parent="Objects" unique_id=515207476 instance=ExtResource("20_mxasp")]
 position = Vector2(760, 960)
 leash = Vector2(90, 250)
+
+[node name="StoneElder2" parent="Objects" unique_id=515207477 instance=ExtResource("20_mxasp")]
+position = Vector2(728, 960)
+leash = Vector2(58, 250)

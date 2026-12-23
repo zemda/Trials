@@ -10,29 +10,23 @@ signal fallen
 
 ## px around her hall in which she moves at all
 const SEEN := 420.0
+## s without music as something great happens to her
+const HOLDS_ITS_BREATH := 1.0
 
 @export var eyes: Mask
 @export var face: GorgonFace
 @export var body: FallsToDust
 @export var ray: GorgonRay
+@export var hunt: GorgonHunt
 ## where a snake hangs while he stands on the last spot, no spot has snakes but that one hits her
 @export var veil: Marker2D
+@export var guard: GorgonGuard
 ## of the hall that lies in the dark behind it
 @export var veiled := Rect2(-240.0, -520.0, 240.0, 120.0)
 ## her eyes open and her snakes bite while he is in here
 @export var awake := Rect2(-776.0, -660.0, 836.0, 680.0)
 ## s until they open for the first time after he has come in
 @export_range(0.5, 10.0, 0.1) var wakes_for := 3.2
-@export_group("Biting")
-## s after her eyes shut until the first shadow, and from one shadow to the next
-@export_range(0.0, 2.0, 0.05) var first_after := 0.1
-## the same when he has just come in or lives again
-@export_range(0.0, 5.0, 0.05) var first_bite := 1.2
-@export_range(0.1, 4.0, 0.05) var next_after := 1.3
-## the first after he has come in, died or hit her gives him so much more time
-@export_range(1.0, 4.0, 0.1) var first_slower := 2.0
-## once some snakes are stone one of the others no longer hangs still, s after her eyes opened its shadow falls
-@export_range(0.0, 1.5, 0.05) var bold_after := 0.4
 @export_group("The end")
 ## light of the first morning, it comes as she falls
 @export var dawn: CanvasItem
@@ -46,15 +40,13 @@ const SEEN := 420.0
 var _player: Player
 var _snakes: Array[GorgonSnake] = []
 var _spots: Array[GorgonSpot] = []
+var _necks: Array[BrittleNeck] = []
 var _shut_for := 0.0
-var _to_bite := 0.0
-var _last: GorgonSnake
-## bites while she looks
-var _bold: GorgonSnake
-var _has_bitten := false
 var _is_awake := false
 var _is_over := false
 var _is_near := true
+var _is_barred := false
+var _is_hurt := false
 var _ends_in := 0.0
 
 @onready var _sound: SoundCue = $Sound
@@ -71,6 +63,7 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	_snakes = snakes()
 	_spots.assign(find_children("*", "GorgonSpot"))
+	_necks.assign(find_children("*", "BrittleNeck"))
 	_shut_for = eyes.shut_for
 	eyes.stirred.connect(_on_stirred)
 	eyes.opened.connect(_on_opened)
@@ -78,8 +71,9 @@ func _ready() -> void:
 	eyes.look.turned_back.connect(_on_turned_back)
 	body.gone.connect(fallen.emit)
 	body.began.connect(_dawn)
-	for snake in _snakes:
-		snake.bitten.connect(_on_bitten)
+	for blow: Signal in [beaten, body.began]:
+		blow.connect(MusicLead.hush.bind(self, HOLDS_ITS_BREATH))
+	hunt.begin(_snakes)
 	reset()
 
 
@@ -97,7 +91,10 @@ func _physics_process(delta: float) -> void:
 		if awake.has_point(him) != _is_awake and not _player.is_dead:
 			_wake(not _is_awake)
 		if _is_awake:
-			_bite(delta)
+			_stand_guard()
+			hunt.step(delta, eyes)
+			_recover()
+			_wear(delta)
 	face.move(delta, _player.global_position)
 	for i in _snakes.size():
 		_snakes[i].crown = face.crown(i)
@@ -116,7 +113,7 @@ func _process(delta: float) -> void:
 	else:
 		face.lids = move_toward(face.lids, 0.0, delta * 8.0)
 	for spot in _spots:
-		spot.gleam(opens if _is_open_to(spot) and not eyes.look.is_open else 0.0)
+		spot.gleam(opens if _is_open_to(spot) and not eyes.look.is_open else 0.0, guard.snake if guard.bars(spot) else null)
 
 
 func reset() -> void:
@@ -125,8 +122,6 @@ func reset() -> void:
 	if _is_over:
 		eyes.process_mode = Node.PROCESS_MODE_DISABLED
 		return
-	_last = null
-	_bold = null
 	_come_near(true)
 	_ends_in = 0.0
 	(eyes.look as GorgonLook).veil = Rect2()
@@ -141,6 +136,8 @@ func reset() -> void:
 	for i in _snakes.size():
 		_snakes[i].crown = face.crown(i)
 		_snakes[i].go_back()
+	for neck in _necks:
+		neck.mend()
 	for spot in _spots:
 		spot.gleam(0.0)
 		spot.show_flag()
@@ -164,42 +161,14 @@ func snakes() -> Array[GorgonSnake]:
 
 func _wake(on: bool) -> void:
 	_is_awake = on
-	_has_bitten = false
-	_to_bite = first_bite
+	_is_hurt = false
+	guard.leave()
+	hunt.rest()
 	eyes.reset()
 	eyes.left = wakes_for
 	eyes.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
 	if not on:
 		_on_closed()
-
-
-func _bite(delta: float) -> void:
-	_to_bite -= delta
-	if _to_bite > 0.0 or _player.is_dead:
-		return
-	var snake := _bold if eyes.look.is_open else _nearest()
-	if snake == null or not snake.is_feeling():
-		return
-	var takes := snake.aims_for * (1.0 if _has_bitten else first_slower)
-	if eyes.left - (0.0 if eyes.look.is_open else eyes.stirs_for) < takes + snake.falls_for:
-		return
-	_to_bite = next_after
-	_last = snake
-	snake.bite(_player.body_rect().get_center() + Vector2(0.0, _player.body_rect().size.y * 0.5), takes)
-
-
-## not the same twice while there is another
-func _nearest() -> GorgonSnake:
-	var best: GorgonSnake = null
-	var least := INF
-	for snake in _snakes:
-		if snake.is_stone or not snake.is_feeling():
-			continue
-		var away := absf(snake.global_position.x - _player.global_position.x) + (2000.0 if snake == _last else 0.0)
-		if away < least:
-			least = away
-			best = snake
-	return best
 
 
 func _is_open_to(spot: GorgonSpot) -> bool:
@@ -212,11 +181,40 @@ func _living() -> int:
 
 func _after_hit() -> void:
 	eyes.shut_for = shut_at_last if _living() == 0 else _shut_for
+	_let_look_fall()
+
+
+func _let_look_fall() -> void:
 	var falls: Array[Rect2] = []
 	for spot in _spots:
-		if _is_open_to(spot):
+		if _is_open_to(spot) and not guard.bars(spot):
 			falls.append(spot.box())
 	(eyes.look as GorgonLook).fall_on(falls)
+
+
+## after a blow her eyes stay shut until he goes on from the flag that rose beside him
+func _recover() -> void:
+	_is_hurt = _is_hurt and hunt.is_waiting()
+	if _is_hurt:
+		eyes.left = eyes.shut_for
+
+
+func _stand_guard() -> void:
+	guard.step(_player)
+	hunt.guard = guard.snake
+	if guard.bars(guard.spot) != _is_barred:
+		_is_barred = not _is_barred
+		_let_look_fall()
+
+
+## the necks to the last spot bear him once, what breaks off falls on him
+func _wear(delta: float) -> void:
+	if _living() > 0 or _player.is_dead:
+		return
+	for neck in _necks:
+		neck.step(delta)
+	if _player.global_position.y > guard.spot.global_position.y + 24.0 and _necks.any(func(neck: BrittleNeck) -> bool: return neck.is_cracked()):
+		_player.die()
 
 
 func _on_stirred() -> void:
@@ -229,17 +227,22 @@ func _on_stirred() -> void:
 			if not snake.is_stone:
 				veiler = snake
 	look.veil = here if veiler != null else Rect2()
-	_bold = _nearest() if veiler == null and _living() < _snakes.size() else null
+	hunt.bold = hunt.nearest() if veiler == null and guard.snake == null and _living() < _snakes.size() else null
 	for snake in _snakes:
 		if snake == veiler:
 			snake.veil(veil.global_position)
-		elif snake != _bold:
+		elif snake != hunt.bold:
 			snake.rise()
 
 
 func _on_opened() -> void:
 	face.stare()
-	_to_bite = bold_after
+	hunt.on_opened()
+	if _spots.any(func(spot: GorgonSpot) -> bool: return spot.is_used):
+		return
+	for spot in _spots:
+		if _is_open_to(spot) and not spot.holds(_player.body_rect()):
+			spot.beckon(eyes.look.global_position)
 
 
 func _on_closed() -> void:
@@ -247,29 +250,40 @@ func _on_closed() -> void:
 		return
 	face.rest()
 	(eyes.look as GorgonLook).veil = Rect2()
-	_to_bite = first_after
+	hunt.on_closed()
 	for snake in _snakes:
 		snake.feel()
-
-
-func _on_bitten() -> void:
-	_has_bitten = true
-	_player.camera.shake(3.0, 0.2)
 
 
 func _on_turned_back() -> void:
 	var from := _player.body_rect().get_center()
 	for spot in _spots:
 		if spot.holds(_player.body_rect()) and _is_open_to(spot):
-			_hurt(spot, from)
+			# her eyes are shut again by now and the snakes let go
+			if _is_barred and spot == guard.spot:
+				_hurt_guard(from)
+			if not _is_barred or spot != guard.spot or guard.snake == null:
+				_hurt(spot, from)
 			return
 	# it goes over him into the wall
 	ray.fly(from, [from + (from - eyes.look.global_position).normalized() * 400.0])
 
 
+## what hangs before her takes it alone
+func _hurt_guard(from: Vector2) -> void:
+	var snake := guard.snake
+	ray.fly(from, [snake.to_global(snake.head())])
+	snake.turn_to_stone()
+	_sound.say_at(from, &"crack")
+	_player.camera.shake(3.0, 0.25)
+	guard.step(_player)
+
+
 func _hurt(spot: GorgonSpot, from: Vector2) -> void:
 	var ends := PackedVector2Array()
 	for snake in spot.snakes:
+		if snake.is_stone:
+			continue
 		ends.append(snake.to_global(snake.stone_head()))
 		snake.turn_to_stone()
 	face.recoil()
@@ -285,7 +299,8 @@ func _hurt(spot: GorgonSpot, from: Vector2) -> void:
 		eyes.process_mode = Node.PROCESS_MODE_DISABLED
 		beaten.emit()
 	ray.fly(from, ends)
-	_has_bitten = false
+	hunt.rest()
+	_is_hurt = true
 	spot.use(_player)
 	_after_hit()
 	hit.emit(spot)

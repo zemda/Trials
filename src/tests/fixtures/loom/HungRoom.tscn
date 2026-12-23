@@ -10,11 +10,11 @@
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="10_yejtv"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/hung_cloth.tscn" id="90_hung"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/journey.svg" id="91_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_quay.svg" id="92_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_ribs.svg" id="93_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_herd.svg" id="94_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_weaver.svg" id="95_t"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_you.svg" id="96_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.3_quay.png" id="92_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.4_ribs.png" id="93_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_herd.png" id="94_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.6_weaver.png" id="95_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.7_you.png" id="96_t"]
 
 [node name="HungRoom" type="Node2D" node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ouxhs")

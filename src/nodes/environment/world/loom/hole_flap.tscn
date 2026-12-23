@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/hole_flap.gd" id="1_flap"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/flap.svg" id="2_leaf"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/kit/kit_dress.gd" id="k_dress"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
 resource_local_to_scene = true
@@ -33,6 +34,11 @@ centered = false
 [node name="Leaf" type="Sprite2D" parent="Right"]
 texture = ExtResource("2_leaf")
 centered = false
+
+[node name="KitDress" type="Node" parent="." node_paths=PackedStringArray("targets")]
+script = ExtResource("k_dress")
+key = &"hole_flap"
+targets = [NodePath("../Left/Leaf"), NodePath("../Right/Leaf")]
 
 [node name="Below" type="Area2D" parent="."]
 collision_layer = 0

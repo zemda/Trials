@@ -1,0 +1,285 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/loom/on_the_clack.gd" id="clack"]
+[ext_resource type="Script" path="res://levels/depth/life/when_switched.gd" id="switched"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_jamb.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.7_stand.svg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_l.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_s.svg" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_escape.svg" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_pendulum.svg" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_cord.svg" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_pulley.svg" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_pear.svg" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.7_knee.svg" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_heap.svg" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_low.svg" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_tuft.svg" id="t12"]
+
+[node name="Dress" type="Node2D"]
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(384, -192)
+rect = Rect2(-413, -240, 826, 480)
+
+[node name="Back" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Jamb" type="Sprite2D" parent="Back"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(760.5, -272)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 16, 352)
+
+[node name="Jamb2" type="Sprite2D" parent="Back"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(783.5, -272)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 16, 352)
+
+[node name="Stand" type="Sprite2D" parent="Back"]
+modulate = Color(0.62, 0.62, 0.62, 1)
+position = Vector2(640, -378)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(-150, -74)
+
+[node name="WheelL" type="Sprite2D" parent="Back"]
+position = Vector2(582, -335)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t2")
+centered = false
+offset = Vector2(-93, -93)
+
+[node name="Clack" type="Node" parent="Back/WheelL"]
+script = ExtResource("clack")
+turn = 0.589
+tones = Vector2(0.4, 0.4)
+
+[node name="WheelS" type="Sprite2D" parent="Back"]
+position = Vector2(640, -319)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t3")
+centered = false
+offset = Vector2(-38, -38)
+
+[node name="Clack" type="Node" parent="Back/WheelS"]
+script = ExtResource("clack")
+turn = -1.5708
+tones = Vector2(0.5, 0.5)
+
+[node name="Escape" type="Sprite2D" parent="Back"]
+position = Vector2(640, -319)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t4")
+centered = false
+offset = Vector2(-81, -81)
+
+[node name="Clack" type="Node" parent="Back/Escape"]
+script = ExtResource("clack")
+turn = -0.3142
+tones = Vector2(0.52, 0.52)
+
+[node name="Pendulum" type="Sprite2D" parent="Back"]
+position = Vector2(640, -378)
+rotation = -0.08
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t5")
+centered = false
+offset = Vector2(-70, -24)
+
+[node name="Clack" type="Node" parent="Back/Pendulum"]
+script = ExtResource("clack")
+rocks = 0.16
+tones = Vector2(0.72, 0.72)
+
+[node name="Cord" type="Sprite2D" parent="Back"]
+position = Vector2(272, -432)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 8, 272)
+
+[node name="Pulley" type="Sprite2D" parent="Back"]
+position = Vector2(272, -280)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t7")
+centered = false
+offset = Vector2(-20, -38)
+
+[node name="Cord2" type="Sprite2D" parent="Back"]
+position = Vector2(360, -432)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 8, 272)
+
+[node name="Pulley2" type="Sprite2D" parent="Back"]
+position = Vector2(360, -280)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t7")
+centered = false
+offset = Vector2(-20, -38)
+
+[node name="Cord3" type="Sprite2D" parent="Back"]
+position = Vector2(568, -432)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 8, 272)
+
+[node name="Pulley3" type="Sprite2D" parent="Back"]
+position = Vector2(568, -280)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t7")
+centered = false
+offset = Vector2(-20, -38)
+
+[node name="Cord4" type="Sprite2D" parent="Back"]
+position = Vector2(704, -500)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 8, 520)
+
+[node name="Switched" type="Node" parent="Back/Cord4"]
+script = ExtResource("switched")
+channel = "three"
+which = 0
+travel = Vector2(0, 38)
+
+[node name="Pear" type="Sprite2D" parent="Back"]
+position = Vector2(704, -216)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t8")
+centered = false
+offset = Vector2(-16, -62)
+
+[node name="Switched" type="Node" parent="Back/Pear"]
+script = ExtResource("switched")
+says = &"roll_up"
+force = 0.4
+channel = "three"
+which = 0
+travel = Vector2(0, 38)
+
+[node name="Cord5" type="Sprite2D" parent="Back"]
+position = Vector2(720, -500)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 8, 520)
+
+[node name="Switched" type="Node" parent="Back/Cord5"]
+script = ExtResource("switched")
+channel = "three"
+which = 1
+travel = Vector2(0, 38)
+
+[node name="Pear2" type="Sprite2D" parent="Back"]
+position = Vector2(720, -216)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t8")
+centered = false
+offset = Vector2(-16, -62)
+
+[node name="Switched" type="Node" parent="Back/Pear2"]
+script = ExtResource("switched")
+says = &"roll_up"
+force = 0.4
+channel = "three"
+which = 1
+travel = Vector2(0, 38)
+
+[node name="Cord6" type="Sprite2D" parent="Back"]
+position = Vector2(736, -500)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-4, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 8, 520)
+
+[node name="Switched" type="Node" parent="Back/Cord6"]
+script = ExtResource("switched")
+channel = "three"
+which = 2
+travel = Vector2(0, 38)
+
+[node name="Pear3" type="Sprite2D" parent="Back"]
+position = Vector2(736, -216)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t8")
+centered = false
+offset = Vector2(-16, -62)
+
+[node name="Switched" type="Node" parent="Back/Pear3"]
+script = ExtResource("switched")
+says = &"roll_up"
+force = 0.4
+channel = "three"
+which = 2
+travel = Vector2(0, 38)
+
+[node name="Knee" type="Sprite2D" parent="Back"]
+position = Vector2(18, -257)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Knee2" type="Sprite2D" parent="Back"]
+position = Vector2(142, -257)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(-76, 0)
+flip_h = true
+
+[node name="LintHeap" type="Sprite2D" parent="Back"]
+position = Vector2(750, 49)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t10")
+centered = false
+offset = Vector2(-60, -44)
+
+[node name="LintLow" type="Sprite2D" parent="Back"]
+position = Vector2(490, 49)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t11")
+centered = false
+offset = Vector2(-100, -24)
+
+[node name="LintTuft" type="Sprite2D" parent="Back"]
+position = Vector2(696, -95)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t12")
+centered = false
+offset = Vector2(-33, -32)

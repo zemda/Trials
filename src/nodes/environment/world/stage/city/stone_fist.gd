@@ -1,15 +1,20 @@
 class_name StoneFist
 extends UnseenStone
-## Fingers over a way. A lamp on its back from outside opens it, unseen it shuts, holds whom it has and lets him out where he came from.
+## Fingers over a way. A lamp on its back from outside holds them up, unseen they fall, hold whom they have and let him out where he came from.
 ## Its place is the end of the floor he comes from.
 
 signal closed
+
+## under his look they sag by px and shake that often a second, as if they were too heavy for it
+const SAGS := 3.0
+const SAG_TAKES := 0.9
+const SHAKES := 20.0
 
 @export var way := Vector2(192.0, 48.0)
 ## seconds
 @export var opens_in := 0.35
 @export var shuts_in := 0.16
-@export var holds := 2.0
+@export var holds := 1.0
 ## px per s it brings him back with, and lets him go with
 @export var brings_at := 260.0
 @export var lets_go := Vector2(-60.0, -90.0)
@@ -17,6 +22,7 @@ signal closed
 
 var _shut := 1.0
 var _held := 0.0
+var _strains := 0.0
 
 @onready var _wall: CollisionShape2D = fingers.get_child(0)
 @onready var _bones: Array[Node] = body.get_children()
@@ -26,6 +32,7 @@ func _physics_process(delta: float) -> void:
 	if _player.is_carried and _held > 0.0:
 		_hold(delta)
 	super(delta)
+	_strain(delta)
 
 
 func is_asleep() -> bool:
@@ -75,6 +82,16 @@ func _hold(delta: float) -> void:
 		if _player.global_position.x < global_position.x - 12.0:
 			_held = 0.0
 			_player.launch(lets_go)
+
+
+# held up by his look alone
+func _strain(delta: float) -> void:
+	if not is_lit or _shut >= 1.0:
+		body.position.y = 0.0
+		return
+	_strains += delta
+	body.position = Vector2(float(int(_strains * SHAKES) % 2), roundf(SAGS * absf(sin(_strains * PI / SAG_TAKES))))
+	dust.emitting = true
 
 
 func _move(by: float) -> void:

@@ -28,6 +28,7 @@ func _ready() -> void:
 	_line.resize(PARTS + 1)
 	shuttle.warned.connect(_on_warned)
 	shuttle.shot.connect(func(_from_far: bool) -> void: _gone = 0.0)
+	shuttle.called_off.connect(reset)
 	reset()
 
 

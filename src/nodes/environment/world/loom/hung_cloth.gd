@@ -20,11 +20,53 @@ extends Node2D
 	set(value):
 		adds_row = value
 		queue_redraw()
-@export var thread := Color(0.95, 0.93, 0.88)
+## lights on the added row from the right, out as soon as its thread is gone
+@export var candles: Array[Sprite2D] = []
+@export var thread := Color(0.88, 0.82, 0.72)
+@export_group("Pictures")
+## the edges he ran on
+@export var run: Texture2D
+@export var row: Texture2D
+## what stays under the cloth when the row is out
+@export var warp: Texture2D
+
+## share of the added row that is pulled out again, from the right
+var undone := 0.0
+## where the thread is held that comes out of it, INF is nowhere
+var _hand := Vector2.INF
+## he who lies in the added row
+var _lain: WovenFigure
 
 const HEM := 32.0
 const STRIP := 112.0
 const BLACK := Color(0.1, 0.1, 0.1)
+const LAIN := 1.4
+## of the added row, what he lies on
+const BIER := 112.0
+
+
+func _ready() -> void:
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if Engine.is_editor_hint():
+		return
+	var size := texture.get_size()
+	if adds_row:
+		_lain = _sew_him(Vector2(21.0 * LAIN, 10.0 + (size.y + BIER) * shrink - 9.5 * LAIN), -PI * 0.5, _lying(), 0.5, LAIN)
+	if not LoomMemory.is_black(index):
+		for each in LoomMemory.figures_of(index):
+			if not each.is_empty():
+				var at: Vector2 = each.at
+				_sew_him(Vector2((at.x - size.x * 0.5) * shrink, 10.0 + (size.y - HEM + at.y) * shrink), 0.0, each.points, each.yaw)
+
+
+func pull_out(share: float, hand: Vector2) -> void:
+	undone = share
+	_hand = hand
+	if _lain != null:
+		_lain.visible = undone < 0.4
+	for candle in candles:
+		candle.visible = candle.position.x < (0.5 - undone) * texture.get_width() * shrink
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -33,23 +75,24 @@ func _draw() -> void:
 	var size := texture.get_size()
 	var is_black := not Engine.is_editor_hint() and LoomMemory.is_black(index)
 	draw_set_transform(Vector2(-size.x * 0.5 * shrink, 10.0), 0.0, Vector2.ONE * shrink)
-	draw_rect(Rect2(-24.0, -34.0, size.x + 48.0, 14.0), Color(0.3, 0.25, 0.23))
-	for i in 11:
-		draw_line(Vector2(i * size.x * 0.1, -20.0), Vector2(i * size.x * 0.1, 0.0), Color(0.6, 0.56, 0.52), 3.0)
 	draw_texture_rect(texture, Rect2(Vector2.ZERO, size), false, BLACK if is_black else Color.WHITE)
 	if adds_row:
-		draw_rect(Rect2(0.0, size.y, size.x, 74.0), Color(0.12, 0.1, 0.14))
-		draw_line(Vector2(0.0, size.y + 74.0), Vector2(size.x, size.y + 74.0), thread, 6.0)
+		_draw_row(size)
 	if not is_black:
 		_draw_edges(size)
 	draw_set_transform(Vector2.ZERO)
-	if adds_row:
-		_draw_lying(Vector2(0.0, 10.0 + (size.y + 68.0) * shrink))
-	if not is_black and not Engine.is_editor_hint():
-		for each in LoomMemory.figures_of(index):
-			if not each.is_empty():
-				var at: Vector2 = each.at
-				_draw_him(Vector2((at.x - size.x * 0.5) * shrink, 10.0 + (size.y - HEM + at.y) * shrink), 0.0, each.points)
+
+
+func _draw_row(size: Vector2) -> void:
+	var left := size.x * (1.0 - undone)
+	var tall := row.get_height()
+	if undone < 1.0:
+		draw_texture_rect_region(row, Rect2(0.0, size.y, left, tall), Rect2(0.0, 0.0, left, tall))
+	if undone > 0.0:
+		draw_texture_rect_region(warp, Rect2(left, size.y, size.x - left, warp.get_height()), Rect2(left, 0.0, size.x - left, warp.get_height()))
+	if _hand != Vector2.INF:
+		var hand := (to_local(_hand) - Vector2(-size.x * 0.5 * shrink, 10.0)) / shrink
+		draw_line(Vector2(left, size.y + tall * 0.5), hand, thread, 6.0)
 
 
 func _draw_edges(size: Vector2) -> void:
@@ -57,21 +100,26 @@ func _draw_edges(size: Vector2) -> void:
 	if not Engine.is_editor_hint():
 		sewn = LoomMemory.edges_of(index)
 	for k in 3:
-		var y := size.y - HEM - (k + 1) * STRIP + 3.0
-		for run in sewn[k] if k < sewn.size() else PackedVector2Array([Vector2(0.0, size.x)]):
-			draw_line(Vector2(run.x, y), Vector2(run.y, y), thread, 6.0)
+		var y := size.y - HEM - (k + 1) * STRIP - 1.0
+		for part in sewn[k] if k < sewn.size() else PackedVector2Array([Vector2(0.0, size.x)]):
+			draw_texture_rect(run, Rect2(part.x, y, part.y - part.x, run.get_height()), true)
 
 
-func _draw_him(at: Vector2, turn: float, points: PackedVector2Array) -> void:
-	draw_set_transform(at, turn, Vector2.ONE * him)
-	WovenFigure.sew(self, points, thread)
-	draw_set_transform(Vector2.ZERO)
+func _sew_him(at: Vector2, turn: float, points: PackedVector2Array, yaw: float, size := him) -> WovenFigure:
+	var figure := WovenFigure.new()
+	figure.self_modulate = thread
+	figure.position = at
+	figure.rotation = turn
+	figure.scale = Vector2.ONE * size
+	figure.show_as(points, yaw)
+	add_child(figure)
+	return figure
 
 
-func _draw_lying(at: Vector2) -> void:
+func _lying() -> PackedVector2Array:
 	var points := PackedVector2Array()
 	points.resize(RigPose.COUNT)
 	for joint: Array in [[RigPose.HIPS, 0, -13], [RigPose.CHEST, 1, -24], [RigPose.HEAD, 1, -27], [RigPose.ELBOW_L, -5, -20], [RigPose.HAND_L, -7, -13],
 			[RigPose.ELBOW_R, 6, -19], [RigPose.HAND_R, 8, -12], [RigPose.KNEE_L, -3, -6], [RigPose.FOOT_L, -4, 1], [RigPose.KNEE_R, 3, -6], [RigPose.FOOT_R, 5, 1]]:
 		points[joint[0]] = Vector2(joint[1], joint[2])
-	_draw_him(at + Vector2(16.0 * him, -5.0 * him), -PI * 0.5, points)
+	return points

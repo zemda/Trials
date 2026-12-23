@@ -15,8 +15,9 @@ func update(_delta: float) -> void:
 
 
 func _transition() -> int:
-	var is_skipped := Input.is_action_just_pressed(AgainInput.ACTION)
-	return states.OVER if is_skipped or host.crowd.time > host.crowd.lasts() + GOES_IN else states.NONE
+	if Input.is_action_just_pressed(AgainInput.ACTION):
+		return states.OVER
+	return states.BOWS if host.crowd.time > host.crowd.lasts() + GOES_IN else states.NONE
 
 
 func _exit() -> void:

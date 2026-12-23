@@ -2,6 +2,9 @@ class_name CityStone
 extends Sprite2D
 ## Somebody of stone who stands in another way each time the dark has had him for a while.
 
+## it stands in another way now
+signal turned
+
 ## the pictures it goes through, none: it always stands the same
 @export var poses: PackedInt32Array
 ## it stays in the last of them, otherwise they go round
@@ -24,6 +27,11 @@ func _ready() -> void:
 	visible = comes == 0
 
 
+## too large to be gone while it turns
+func is_giant() -> bool:
+	return get_instance_shader_parameter(&"stays") == 1.0
+
+
 func can_change() -> bool:
 	return (poses.size() > 1 and not (ends and _times >= poses.size() - 1)) or _times < maxi(steps, maxi(comes, leaves))
 
@@ -35,3 +43,4 @@ func change() -> void:
 	if _times <= steps:
 		position += step
 	visible = _times >= comes and (leaves == 0 or _times < leaves)
+	turned.emit()

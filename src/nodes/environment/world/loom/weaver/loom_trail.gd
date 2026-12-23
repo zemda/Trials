@@ -53,7 +53,8 @@ func _draw() -> void:
 			draw_texture(stitch, Vector2(roundf(_steps[i]) - 3.0, -(i + 1) * ROW))
 	for i in _bands.size():
 		var from := _bands[i]
-		if from.y + _edge > SEEN:
+		# rolled up, or far under him
+		if from.y < -_edge or from.y + _edge > SEEN:
 			continue
 		var wide := _ages[i] * spreads
 		var left := maxf(-half, from.x - wide)

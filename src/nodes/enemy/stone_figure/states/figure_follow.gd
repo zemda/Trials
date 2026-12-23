@@ -33,6 +33,8 @@ func update(delta: float) -> void:
 	if _crowd != get_tree().get_node_count_in_group(StoneFigure.GROUP):
 		_gather(figure)
 	if figure.risen < 1.0:
+		if figure.risen == 0.0:
+			figure.rose.emit()
 		figure.risen = minf(figure.risen + delta / figure.getting_up, 1.0)
 		if figure.risen < 1.0:
 			figure.pace = figure.speed * 0.5

@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_rlo5y"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_s8ipl"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_0yua8"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
@@ -14,6 +13,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="feet"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_board.svg" id="board"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.svg" id="skirt"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/strings_at_edge.gd" id="at_edge"]
 
 [node name="B04TwoOfMe" type="Node2D" unique_id=1519340737]
 
@@ -28,22 +29,24 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1392629207]
 position = Vector2(48, -8)
 
-[node name="Number" type="Label" parent="." unique_id=795703837]
-z_index = -4
-offset_left = 8.0
-offset_top = -120.0
-offset_right = 8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_s8ipl")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.4"
-
 [node name="Checkpoint" parent="." unique_id=138405758 instance=ExtResource("3_0yua8")]
 position = Vector2(88, -20)
 
 [node name="Start" type="Marker2D" parent="."]
 position = Vector2(240, -8)
+
+[node name="Front" type="Node2D" parent="."]
+
+[node name="Skirt0" type="Sprite2D" parent="Front"]
+z_index = 1
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(8, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("skirt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2272, 88)
 
 [node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
 position = Vector2(488, 0)
@@ -52,6 +55,15 @@ goal = Rect2(56, -140, 560, 24)
 
 [node name="Footlights" parent="Stage" index="1"]
 lamps = PackedVector2Array(-408, 0, -344, 0, -280, 0, -216, 0, -152, 0, -88, 0, -24, 0, 40, 0)
+
+[node name="Pool" parent="Stage/Limelight" index="0"]
+modulate = Color(0.154, 0.175, 0.175, 1)
+
+[node name="Audience" parent="Stage" index="7"]
+regulars = 7
+
+[node name="Front" parent="Stage/Audience" index="2"]
+seats = 0
 
 [node name="Curtain" parent="Stage"]
 position = Vector2(-568, -360)
@@ -94,3 +106,8 @@ texture = ExtResource("board")
 [node name="View" parent="." instance=ExtResource("view")]
 between = Vector2(2208, 2844)
 left = 2200
+
+[node name="StringsAtEdge" type="Node2D" parent="." node_paths=PackedStringArray("cast")]
+z_index = 3
+script = ExtResource("at_edge")
+cast = NodePath("../Stage/Cast")

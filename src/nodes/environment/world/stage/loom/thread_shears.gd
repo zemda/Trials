@@ -2,9 +2,6 @@ class_name ThreadShears
 extends Node2D
 ## A pair of tailor's shears on the edge: a while after somebody has flown off it they eat his thread, snap by snap.
 
-const STEEL := Color(0.75, 0.75, 0.75)
-const OUTLINE := Color(0.05, 0.05, 0.07)
-const LONG := 30.0
 ## rad the blades open, never quite shut so they stay two on a pale thread
 const OPEN := 0.55
 const SHUT := 0.18
@@ -26,6 +23,10 @@ var _eaten := 0.0
 ## px he had laid, one for each tick they are behind
 var _laid := PackedFloat32Array()
 
+@onready var _over: Sprite2D = $Over
+@onready var _under: Sprite2D = $Under
+@onready var _ends: CPUParticles2D = $Ends
+
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
@@ -40,7 +41,8 @@ func reset() -> void:
 	_laid.fill(0.0)
 	global_position = threads[0].global_position + Vector2(0.0, -STANDS)
 	rotation = -PI / 2.0
-	queue_redraw()
+	_ends.emitting = false
+	_open()
 
 
 func _physics_process(_delta: float) -> void:
@@ -64,7 +66,8 @@ func _physics_process(_delta: float) -> void:
 			global_position = thread.along(left)
 			rotation = (thread.along(length) - thread.global_position).angle()
 		left = maxf(left - length, 0.0)
-	queue_redraw()
+	_ends.emitting = left == 0.0
+	_open()
 
 
 func _length() -> float:
@@ -74,13 +77,6 @@ func _length() -> float:
 	return all
 
 
-func _draw() -> void:
-	var open := lerpf(SHUT, OPEN, absf(cos(_eaten / BITE * PI)))
-	for pass_of: Array in [[OUTLINE, 3.0], [STEEL, 0.0]]:
-		var color: Color = pass_of[0]
-		var rim: float = pass_of[1]
-		for side: float in [-1.0, 1.0]:
-			var tip := Vector2.from_angle(side * open) * LONG * 0.6
-			draw_line(tip, -tip * 0.66, color, 3.0 + rim)
-			draw_arc(-tip * 0.86, 4.0, 0.0, TAU, 12, color, 2.0 + rim)
-	draw_circle(Vector2.ZERO, 2.0, Color.WHITE)
+func _open() -> void:
+	_over.rotation = lerpf(SHUT, OPEN, absf(cos(_eaten / BITE * PI)))
+	_under.rotation = -_over.rotation

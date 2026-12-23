@@ -17,6 +17,9 @@ func _enter() -> void:
 
 
 func update(delta: float) -> void:
+	if weaver.rests:
+		weaver.face(weaver.global_position.x + weaver.along)
+		return
 	_time += delta
 	var opens := weaver.every - SNAP
 	weaver.pose_scissors(1.0 - smoothstep(0.0, opens * 0.7, _time) if _time < opens else (_time - opens) / SNAP)
@@ -25,6 +28,7 @@ func update(delta: float) -> void:
 		_time -= weaver.every
 		_steps += 1
 		weaver.tick()
+		weaver.cue.say(&"cut", 0.3)
 
 
 ## there and back

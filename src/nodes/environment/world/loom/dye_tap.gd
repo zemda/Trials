@@ -1,8 +1,9 @@
 class_name DyeTap
 extends Node2D
-## a tap that holds one drop over a vat: the plate lets it go, then the dye comes
+## a tap that holds one drop over a vat: a plate or somebody in the zone lets it go, then the dye comes
 
 @export var plate: SwitchPlate
+@export var zone: Area2D
 @export var tide: Tide
 ## seconds the drop falls before the dye rises
 @export var delay := 0.5
@@ -21,15 +22,23 @@ func _ready() -> void:
 	_hangs = _drop.position.y
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
-	plate.changed.connect(_on_plate)
+	if plate:
+		plate.changed.connect(_on_plate)
+	if zone:
+		zone.body_entered.connect(_on_zone)
 	set_physics_process(false)
 
 
 func reset() -> void:
 	_left = 0
-	_again = true
+	_again = plate != null
 	set_physics_process(true)
 	_show()
+
+
+func _on_zone(body: Node2D) -> void:
+	if body is Player and not body.is_dead:
+		_on_plate(true)
 
 
 func _on_plate(on: bool) -> void:

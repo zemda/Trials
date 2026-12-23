@@ -2,11 +2,69 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/flies/fork/torn_flat.gd" id="flat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/night_flat.svg" id="picture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/night_flat_top.svg" id="top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/night_flat_left.svg" id="left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/night_flat_right.svg" id="right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_5_lath.svg" id="lath"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
-[node name="TornFlat" type="Node2D"]
+[node name="TornFlat" type="Node2D" node_paths=PackedStringArray("top", "whole", "pieces", "splinters")]
 script = ExtResource("flat")
-picture = ExtResource("picture")
+top = NodePath("Top")
+whole = NodePath("Whole")
+pieces = [NodePath("Left"), NodePath("Right")]
+splinters = NodePath("Splinters")
+
+[node name="Left" type="Sprite2D" parent="."]
+self_modulate = Color(0.86, 0.82, 0.8, 1)
+z_index = -4
+position = Vector2(4, 0)
+scale = Vector2(1, 0.88)
+skew = 0.17
+texture = ExtResource("left")
+centered = false
+offset = Vector2(0, -132)
+
+[node name="Right" type="Sprite2D" parent="."]
+self_modulate = Color(0.86, 0.82, 0.8, 1)
+z_index = -4
+position = Vector2(92, 0)
+skew = -0.24
+texture = ExtResource("right")
+centered = false
+offset = Vector2(0, -82)
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(0, -416)
+texture = ExtResource("top")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 192, 364)
+
+[node name="Whole" type="Sprite2D" parent="."]
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(0, -416)
+
+[node name="Splinters" type="CPUParticles2D" parent="."]
+position = Vector2(96, -4)
+emitting = false
+amount = 60
+lifetime = 0.8
+texture = ExtResource("lath")
+emission_shape = 3
+emission_rect_extents = Vector2(92, 3)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 60.0
+initial_velocity_max = 220.0
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+angle_max = 360.0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color = Color(0.4, 0.38, 0.42, 1)
 
 [node name="Sound" type="Node2D" parent="."]
 script = ExtResource("sound_cue")

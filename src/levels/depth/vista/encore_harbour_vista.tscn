@@ -83,6 +83,7 @@ shader_parameter/ahead = 0.5
 [sub_resource type="ShaderMaterial" id="Paint8"]
 shader = ExtResource("lamp_behind_cloth")
 shader_parameter/lamp = Vector2(492, 82)
+shader_parameter/sinks = 0.55
 
 [sub_resource type="ShaderMaterial" id="Paint9"]
 shader = ExtResource("hung_on_clock")

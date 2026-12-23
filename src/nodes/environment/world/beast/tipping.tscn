@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/beast/tipping.gd" id="tipping"]
+[ext_resource type="Shader" path="res://nodes/environment/world/beast/tipping.gdshader" id="shader"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/loose.svg" id="loose"]
+
+[sub_resource type="ShaderMaterial" id="Leans"]
+shader = ExtResource("shader")
+
+[sub_resource type="CanvasItemMaterial" id="OneOfEight"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="Tipping" type="BackBufferCopy"]
+z_index = 39
+copy_mode = 2
+script = ExtResource("tipping")
+
+[node name="Picture" type="ColorRect" parent="."]
+material = SubResource("Leans")
+mouse_filter = 2
+
+[node name="Loose" type="CPUParticles2D" parent="."]
+z_index = -10
+material = SubResource("OneOfEight")
+emitting = false
+amount = 60
+texture = ExtResource("loose")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.7
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(260, 120)
+gravity = Vector2(0, -1300)
+initial_velocity_max = 30.0
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.35
+scale_amount_max = 0.6
+anim_offset_max = 1.0
+
+[node name="Groan" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1800.0
+echo = 0.5

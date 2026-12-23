@@ -1,7 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/woven_house.gd" id="1_house"]
-[ext_resource type="Script" path="res://nodes/environment/world/loom/woven_leg.gd" id="2_leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_leg.svg" id="2_leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/deck_edge.svg" id="3_edge"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="4_cue"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="5_track"]
 
 [node name="WovenHouse" type="AnimatableBody2D"]
 collision_layer = 64
@@ -13,14 +16,38 @@ script = ExtResource("1_house")
 one_way_collision = true
 one_way_collision_margin = 4.0
 
-[node name="Leg1" type="Node2D" parent="."]
-script = ExtResource("2_leg")
+[node name="Leg1" type="Sprite2D" parent="."]
+texture = ExtResource("2_leg")
+centered = false
+offset = Vector2(-4, -3)
 
-[node name="Leg2" type="Node2D" parent="."]
-script = ExtResource("2_leg")
+[node name="Leg2" type="Sprite2D" parent="."]
+texture = ExtResource("2_leg")
+centered = false
+offset = Vector2(-4, -3)
 
-[node name="Leg3" type="Node2D" parent="."]
-script = ExtResource("2_leg")
+[node name="Leg3" type="Sprite2D" parent="."]
+texture = ExtResource("2_leg")
+centered = false
+offset = Vector2(-4, -3)
 
-[node name="Leg4" type="Node2D" parent="."]
-script = ExtResource("2_leg")
+[node name="Leg4" type="Sprite2D" parent="."]
+texture = ExtResource("2_leg")
+centered = false
+offset = Vector2(-4, -3)
+
+[node name="Body" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(-4, 0)
+
+[node name="Edge" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("3_edge")
+stretch_mode = 1
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("4_cue")
+reach = 220.0
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("5_track")

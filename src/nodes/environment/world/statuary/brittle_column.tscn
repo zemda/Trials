@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/brittle_column.gd" id="brittle_column"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="replay_track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/pillar.svg" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+
+[node name="BrittleColumn" type="Node2D"]
+z_index = -1
+script = ExtResource("brittle_column")
+size = Vector2(16, 128)
+length = 144.0
+is_pillar = true
+
+[node name="Stump" type="Polygon2D" parent="."]
+texture = ExtResource("marble")
+texture_offset = Vector2(14, 134)
+polygon = PackedVector2Array(-14, 0, -14, -17, -9, -20, -5, -15, 0, -18, 4, -13, 9, -16, 14, -13, 14, 0)
+
+[node name="Stone" type="Node2D" parent="."]
+position = Vector2(12, -13)
+
+[node name="Shaft" type="Polygon2D" parent="Stone"]
+position = Vector2(-12, 13)
+texture = ExtResource("marble")
+texture_offset = Vector2(14, 134)
+polygon = PackedVector2Array(-14, -134, 14, -134, 14, -13, 9, -16, 4, -13, 0, -18, -5, -15, -9, -20, -14, -17)
+
+[node name="Grit" type="CPUParticles2D" parent="."]
+position = Vector2(0, -18)
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 14
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.8
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(24, 5)
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 10.0
+initial_velocity_max = 60.0
+scale_amount_min = 0.3
+scale_amount_max = 0.8
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("replay_track")
+part = NodePath("../Stone")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 900.0
+echo = 0.4

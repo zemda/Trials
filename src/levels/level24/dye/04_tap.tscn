@@ -1,13 +1,16 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_f7iwi"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_3iq18"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="x3_SwitchPlate"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="x4_SwitchGate"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/vat_tide.tscn" id="x5_vat_tide"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/dye_tap.tscn" id="x6_dye_tap"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="x7_camera_frame"]
-
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="d_cloth_gd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/gate_guide.svg" id="d_gate_guide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hank_a.svg" id="d_hank_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hank_b.svg" id="d_hank_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hank_c.svg" id="d_hank_c"]
 [node name="B04Tap" type="Node2D" unique_id=1398265782]
 
 [node name="Tiles" parent="." unique_id=1507872740 instance=ExtResource("1_f7iwi")]
@@ -47,3 +50,42 @@ drop = 321.0
 [node name="CameraFrame" parent="." instance=ExtResource("x7_camera_frame")]
 position = Vector2(96, 48)
 size = Vector2i(20, 32)
+
+[node name="Hank1" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(11.2, -129)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_hank_a")
+links = 5
+sway = 0.03
+push_radius = 12.0
+
+[node name="Hank2" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(30.4, -129)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_hank_c")
+links = 5
+sway = 0.03
+push_radius = 12.0
+
+[node name="Hank3" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(238.4, -129)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_hank_b")
+links = 5
+sway = 0.03
+push_radius = 12.0
+
+[node name="RailA" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(201, -128)
+texture = ExtResource("d_gate_guide")
+centered = false
+
+[node name="RailB" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(222, -128)
+texture = ExtResource("d_gate_guide")
+centered = false

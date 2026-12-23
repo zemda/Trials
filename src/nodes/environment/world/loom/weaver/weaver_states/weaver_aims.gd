@@ -26,9 +26,11 @@ func update(delta: float) -> void:
 	var leg := weaver.striker
 	var left := weaver.beat.until(_clack)
 	if not _white:
-		_white = left <= weaver.warning
-		# the second of two is for where he runs to
-		weaver.spot = _under_him(weaver.warning * 0.7 if weaver.stabs_on(_clack - 1) and weaver.thread == null else 0.0)
+		_white = left <= weaver.warning or weaver.threw
+		# he is thrown beside the spot, it stays there
+		if not weaver.threw:
+			# the second of two is for where he runs to
+			weaver.spot = _under_him(weaver.warning * 0.7 if weaver.stabs_on(_clack - 1) else 0.0)
 		if _white:
 			weaver.blow.threaten(weaver.spot)
 	leg.glow = 1.0 if _white else 0.0

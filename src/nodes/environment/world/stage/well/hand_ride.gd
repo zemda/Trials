@@ -7,7 +7,9 @@ signal caught
 signal arrived
 
 const TILE := 16.0
-const EDGE := Color(0.92, 0.88, 0.76)
+## of the hand while he can get on it, and of its finger ends once they close round the edge of the ground
+const BEHIND_HIM := -1
+const OVER_THE_EDGE := 3
 
 @export var hand: BoneHand
 ## in its take nobody gets on
@@ -28,6 +30,7 @@ var _rides := -1.0
 var _seat := Vector2.ZERO
 var _had := Vector2.ZERO
 
+@onready var _before_him := hand.figure.z_index
 @onready var _shape: CollisionShape2D = $Back/Shape
 @onready var _player: Player = GameManager.get_player()
 
@@ -41,6 +44,7 @@ func _ready() -> void:
 	_shape.shape = box
 	_had = Vector2(hand.holds_for, hand.lifts_in)
 	hand.struck.connect(_on_struck)
+	hand.loomed.connect(_come_before_him.unbind(1))
 	reset()
 
 
@@ -51,6 +55,19 @@ func reset() -> void:
 		_player.launch(Vector2.ZERO)
 	_rides = -1.0
 	_shut()
+	_come_before_him()
+
+
+func _come_before_him() -> void:
+	hand.figure.z_index = _before_him
+	_lay_finger_ends(0)
+
+
+func _lay_finger_ends(at: int) -> void:
+	var fingers := hand.figure.parts().slice(-BoneHandFigure.KNUCKLES.size() * BoneHandFigure.PER_FINGER)
+	for i in fingers.size():
+		if i % BoneHandFigure.PER_FINGER > 0:
+			fingers[i].z_index = at
 
 
 func is_riding() -> bool:
@@ -65,13 +82,13 @@ func _on_struck(at: Vector2) -> void:
 	_open = 0.0
 	_shape.position = Vector2(0.0, -back * TILE + 3.0)
 	_shape.set_deferred(&"disabled", false)
-	visible = true
+	hand.figure.z_index = BEHIND_HIM
 
 
 func _shut() -> void:
 	_open = -1.0
+	_lay_finger_ends(OVER_THE_EDGE)
 	_shape.set_deferred(&"disabled", true)
-	visible = false
 
 
 func _physics_process(delta: float) -> void:
@@ -79,7 +96,6 @@ func _physics_process(delta: float) -> void:
 		_carry(delta)
 	elif _open >= 0.0:
 		_open += delta
-		queue_redraw()
 		if _open > open_for or not hand.is_lying():
 			_shut()
 		elif _is_on_it():
@@ -110,9 +126,3 @@ func _carry(delta: float) -> void:
 	_player.global_position = hand.to_global(hand.figure.wrist) + _seat
 	if before < arrives_after and _rides >= arrives_after:
 		arrived.emit()
-
-
-func _draw() -> void:
-	var left := 1.0 - clampf(_open / open_for, 0.0, 1.0)
-	var y := -back * TILE
-	draw_line(Vector2(-width * TILE * 0.5 * left, y), Vector2(width * TILE * 0.5 * left, y), EDGE, 2.0)

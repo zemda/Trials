@@ -5,3 +5,5 @@
 [resource]
 shader = ExtResource("1")
 shader_parameter/by_limb = true
+shader_parameter/light = Color(0.96, 0.95, 0.92, 1)
+shader_parameter/dark = Color(0.74, 0.72, 0.7, 1)

@@ -10,11 +10,9 @@ const TILE := 16.0
 @export var stages: Array[WeaverStage] = []
 @export var spool: ThreadSpool
 ## tiles of a thread that have to lie in her
-@export var catches := 4.0
+@export var catches := 5.0
 ## tiles from the door it falls shut at
 @export var shuts_at := 4.0
-## tiles from the middle he comes back at
-@export var back_from := 13.0
 ## tiles over the floor the cloth lifts him to
 @export var climbs := 60.0
 ## tiles from the middle of the floor, she comes once he is that near
@@ -33,6 +31,7 @@ var _player: Player
 @onready var flag: Checkpoint = $Flag
 @onready var door: WeaverDoor = $Door
 @onready var lift: LoomLift = $Lift
+@onready var lamps: WeaverLamps = $Lamps
 ## it closes the way up until the cloth comes
 @onready var _roof: StaticBody2D = $Roof
 
@@ -48,15 +47,20 @@ func _ready() -> void:
 	_place()
 
 
-## he comes back on the side away from where he died
 func reset() -> void:
-	var side := 1.0 if _player.global_position.x < global_position.x else -1.0
-	flag.position = Vector2(side * back_from, -stages[knots()].back_at - 0.5) * TILE
+	_move_flag()
 	_place()
 
 
 func knots() -> int:
 	return _knots.size() >> 1
+
+
+## he comes back on the side away from where he is
+func _move_flag() -> void:
+	var stage := stages[knots()]
+	var side := 1.0 if _player.global_position.x < global_position.x else -1.0
+	flag.position = Vector2(side * stage.back_from, -stage.back_at - 0.5) * TILE
 
 
 ## the shuttle belongs to somebody else and asks here
@@ -76,7 +80,7 @@ func _physics_process(_delta: float) -> void:
 			_begin()
 		return
 	weaver.bonds.feel(spool.newest())
-	if not door.is_shut and door.global_position.distance_to(_player.global_position) < shuts_at * TILE:
+	if not door.is_shut and _comes_across_her():
 		door.shut()
 	if weaver.height != _hung_at:
 		_hung_at = weaver.height
@@ -84,6 +88,23 @@ func _physics_process(_delta: float) -> void:
 	if is_over() and _last != null and _last.way != ThreadLine.Way.TIED:
 		_last = null
 		weaver.fall()
+
+
+## a thread between them ties her, as she will hang
+func would_tie(from: Vector2, to: Vector2) -> bool:
+	return weaver.catches(from, to, weaver.box(weaver.stage.height * TILE)) >= catches * TILE
+
+
+## he is about to be at the door, with a thread in her
+func _comes_across_her() -> bool:
+	if door.global_position.distance_to(_player.global_position) > shuts_at * TILE:
+		return false
+	var line := spool.newest()
+	return line != null and line.way == ThreadLine.Way.LOOSE and line.holds and _holds_her(line)
+
+
+func _holds_her(line: ThreadLine) -> bool:
+	return weaver.catches(line.left, line.right) >= catches * TILE
 
 
 func _is_near() -> bool:
@@ -97,6 +118,7 @@ func _place() -> void:
 	lift.put_away()
 	_open_roof(false)
 	door.put(knots() > 0)
+	lamps.put_out()
 	weaver.bonds.put(_knots)
 	beat.stop(is_over())
 	if knots() == 0:
@@ -129,16 +151,17 @@ func _run(from_clack: int) -> void:
 
 
 func _on_laid(line: ThreadLine) -> void:
-	if is_over():
+	if is_over() or _fresh:
 		return
-	if weaver.catches(line.left, line.right) < catches * TILE:
-		if knots() > 0 and weaver.passed_by(line):
-			weaver.step_on(line)
+	if not _holds_her(line):
+		if weaver.passed_by(line):
+			weaver.shrug.throw_off(line)
 		return
 	weaver.bonds.tie(line.left, line.right)
 	_knots.append(line.left)
 	_knots.append(line.right)
 	door.shut()
+	_move_flag()
 	flag.take()
 	var way := (line.right - line.left).normalized()
 	weaver.be_struck(way.orthogonal() * 260.0)
@@ -176,5 +199,5 @@ func _open_roof(on: bool) -> void:
 func _tear() -> void:
 	var lines := spool.lines()
 	for i in range(lines.size() - 1, -1, -1):
-		if i < lines.size() and lines[i] != _last and weaver.catches(lines[i].left, lines[i].right) >= catches * TILE:
+		if i < lines.size() and lines[i] != _last and _holds_her(lines[i]):
 			lines[i].sever()

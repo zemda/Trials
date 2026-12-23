@@ -40,6 +40,8 @@ const BLACK := 0.1
 ## px of an edge that are there from the start, at both ends
 @export var ends := 80.0
 @export_flags_2d_physics var carries := 64
+## yarn of the ones he leaves behind, as bright in every light and darker than the one that runs with him
+@export var trace := Color(0.62, 0.55, 0.5)
 
 ## how far the lowest row of each strip is, in yarns
 var fronts := PackedFloat32Array([0.0, 0.0, 0.0])
@@ -86,11 +88,14 @@ func _ready() -> void:
 	_paint(&"hem", float(hem))
 	_paint(&"strip", float(strip))
 	_paint(&"lag", lag)
+	_paint(&"trace", Vector3(trace.r, trace.g, trace.b))
 	(_stitches.material as ShaderMaterial).set_shader_parameter(&"head", bare.y)
 	_seams.collision_layer = carries
 	_sleep_unseen(Rect2(corner() - bare, extent() + bare))
 	for k in ways.size() + 1:
 		edges.append(ClothEdge.new(_seams, corner() + Vector2(0.0, extent().y - (hem + k * strip) * cell), extent().x))
+		edges[k].shore = ends
+	edges[0].changed.connect(_show_tear)
 	_player = GameManager.get_player()
 	_hang(picture, 0)
 
@@ -264,6 +269,11 @@ func _step(from: int, row: int, length: int) -> CollisionShape2D:
 	line.position = corner() + Vector2((from + length * 0.5) * cell, extent().y - (hem + row) * cell + 2.0)
 	_seams.add_child(line)
 	return line
+
+
+func _show_tear() -> void:
+	var sewn := edges[0].runs()
+	_paint(&"torn", Vector2(sewn[0].y, sewn[-1].x) * ClothEdge.CELL / cell if sewn.size() > 1 else Vector2.ZERO)
 
 
 func _show() -> void:

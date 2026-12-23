@@ -3,10 +3,34 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/house/house_lights.gd" id="lights"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string_dull.wav" id="click"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/house/house_lamp.tscn" id="house_lamp"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/house/quay_lamp.tscn" id="quay_lamp"]
 
 [node name="HouseLights" type="Node2D"]
 z_index = -2
 script = ExtResource("lights")
+
+[node name="Lamps" type="Node2D" parent="."]
+
+[node name="HouseLamp" parent="Lamps" instance=ExtResource("house_lamp")]
+
+[node name="HouseLamp2" parent="Lamps" instance=ExtResource("house_lamp")]
+position = Vector2(144, 0)
+
+[node name="HouseLamp3" parent="Lamps" instance=ExtResource("house_lamp")]
+position = Vector2(288, 0)
+
+[node name="HouseLamp4" parent="Lamps" instance=ExtResource("house_lamp")]
+position = Vector2(432, 0)
+
+[node name="HouseLamp5" parent="Lamps" instance=ExtResource("house_lamp")]
+position = Vector2(576, 0)
+
+[node name="HouseLamp6" parent="Lamps" instance=ExtResource("house_lamp")]
+position = Vector2(720, 0)
+
+[node name="QuayLamp" parent="Lamps" instance=ExtResource("quay_lamp")]
+position = Vector2(848, 0)
 
 [node name="Click" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("click")

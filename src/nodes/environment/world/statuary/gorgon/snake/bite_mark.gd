@@ -1,17 +1,15 @@
 class_name BiteMark
 extends Node2D
-## The shadow of what comes down there, it fills its rim until it does.
+## The shadow of what comes down there, it fills to its rim until it does.
 
-const RIM := Color(0.55, 1.0, 0.82, 0.95)
-const FILL := Color(0.55, 1.0, 0.82, 0.45)
-const SHADE := Color(0.01, 0.015, 0.02, 0.8)
-const WIDE := Vector2(26.0, 5.0)
-const EDGE := 24
+const FILLED := &"filled"
+const WARDS := &"wards"
 
 var _takes := 0.0
 var _runs := 0.0
-var _rim := PackedVector2Array()
+var _is_lit := false
 
+@onready var _shade: Sprite2D = $Shade
 @onready var _dust: CPUParticles2D = $Dust
 @onready var _burst: CPUParticles2D = $Burst
 @onready var _aims: SoundFuse = $Aims
@@ -20,8 +18,6 @@ var _rim := PackedVector2Array()
 
 func _ready() -> void:
 	set_physics_process(false)
-	for i in EDGE + 1:
-		_rim.append(Vector2.from_angle(TAU * i / EDGE) * WIDE)
 
 
 ## for so many s, 0 takes it away
@@ -29,12 +25,19 @@ func show_at(at: Vector2, takes: float) -> void:
 	_takes = takes
 	_runs = 0.0
 	visible = takes > 0.0
+	light(false)
 	_dust.emitting = takes > 0.0
 	set_process(takes > 0.0)
 	set_physics_process(takes > 0.0)
 	if takes > 0.0:
 		global_position = at
-		queue_redraw()
+
+
+## its rim says that the ward works now
+func light(on: bool) -> void:
+	if on != _is_lit:
+		_is_lit = on
+		_shade.set_instance_shader_parameter(WARDS, 1.0 if on else 0.0)
 
 
 func hit() -> void:
@@ -53,15 +56,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()
-
-
-func _draw() -> void:
-	if _takes <= 0.0:
-		return
-	draw_set_transform(Vector2.ZERO, 0.0, WIDE)
-	draw_circle(Vector2.ZERO, 1.0, SHADE)
-	draw_set_transform(Vector2.ZERO, 0.0, WIDE * (_runs / _takes))
-	draw_circle(Vector2.ZERO, 1.0, FILL)
-	draw_set_transform(Vector2.ZERO)
-	draw_polyline(_rim, RIM, 1.5)
+	_shade.set_instance_shader_parameter(FILLED, _runs / _takes)

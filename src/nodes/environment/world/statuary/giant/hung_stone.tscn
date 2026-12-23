@@ -5,6 +5,7 @@
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/chain_bar.svg" id="bar"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/chain_links_wide.svg" id="links"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [node name="HungStone" type="AnimatableBody2D"]
 sync_to_physics = false
@@ -35,3 +36,10 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 axis_stretch_horizontal = 1
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 900.0
+
+[connection signal="let_down" from="." to="Sound" method="say" binds=[&"bar_hangs"]]
+[connection signal="taken" from="." to="Sound" method="say" binds=[&"bar_taken"]]

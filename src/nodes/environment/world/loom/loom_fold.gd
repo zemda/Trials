@@ -5,19 +5,22 @@ extends Node2D
 ## seconds from the last row until the cloth comes
 @export var stands := 1.3
 @export var comes_in := 0.7
-## px it rolls on with him inside, and how long
+## px from the left end of the cloth it rolls on to with him inside, how far at least, and px/s
+@export var rolls_to := 400.0
 @export var rolls := 88.0
-@export var roll_time := 0.5
-@export var back := Color(0.15, 0.13, 0.18)
-@export var thread := Color(0.92, 0.9, 0.84)
+@export var roll_speed := 280.0
 
 var _time := 0.0
 var _edge := 0.0
+var _goal := INF
 var _has_him := false
 var _player: Player
 
-@onready var _cloth: LoomCloth = owner
+@onready var _sheet: Control = $Sheet
+@onready var _roll: Sprite2D = $Roll
+@onready var _cue: SoundCue = $Cue
 @onready var _lines: LoomEightLines = $"../Web/Sunk/EightLines"
+@onready var _music: MusicLead = $Music
 @onready var _next_act: Threshold = $NextAct
 @onready var _turns: SoundLoop = $"../Turns"
 
@@ -33,45 +36,53 @@ func _ready() -> void:
 func reset() -> void:
 	_time = 0.0
 	_has_him = false
-	_edge = 0.0
+	_hush(false)
+	_lay(0.0)
 	_lines.rise(0.0)
 	set_physics_process(false)
-	queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
+	if _time == 0.0:
+		_cue.say_at(_player.global_position, &"leg_up", 0.6)
 	_time += delta
 	var him := to_local(_player.global_position).x
 	if _time < stands:
 		_lines.position = _lines.get_parent().to_local(_player.global_position)
 		_lines.rise(_time / stands)
 		return
-	queue_redraw()
 	_turns.stir()
+	if _edge == 0.0:
+		_cue.say_at(_player.global_position, &"flap")
 	var share := (_time - stands) / comes_in
 	if share < 1.0:
-		_edge = (him + 24.0) * share * share
+		_lay((him + 24.0) * share * share)
 		return
 	if not _has_him:
 		_has_him = true
+		_goal = maxf(rolls_to, _edge + rolls)
 		_player.carry(Vector2.ZERO)
-	var step := rolls * delta / roll_time
-	_edge += step
+		_cue.say_at(_player.global_position, &"roll_up")
+	var step := minf(roll_speed * delta, _goal - _edge)
+	_lay(_edge + step)
 	_player.global_position.x += step
-	if _time > stands + comes_in + roll_time:
+	if _edge >= _goal:
 		set_physics_process(false)
+		_hush(true)
 		_next_act.take()
 
 
-func _draw() -> void:
-	if _edge <= 0.0:
-		return
-	var tall := _cloth.extent().y + _cloth.head * LoomCloth.TILE
-	var top := -_cloth.head * LoomCloth.TILE
-	draw_rect(Rect2(0.0, top, _edge, tall), back)
-	for i in int(_edge / 7.0):
-		draw_line(Vector2(i * 7.0, top), Vector2(i * 7.0, top + tall), back.lightened(0.07), 1.0)
-	# the round of the roll
-	for i in 6:
-		draw_rect(Rect2(_edge - 30.0 + i * 5.0, top, 5.0, tall), back.lightened(0.05 + 0.3 * sin(PI * (i + 0.5) / 6.0)))
-	draw_rect(Rect2(_edge - 2.0, top, 3.0, tall), thread)
+func _hush(to: bool) -> void:
+	_music.silent = to
+	var sound := LevelSound.of(self)
+	if sound != null:
+		sound.hushed = to
+
+
+## as far as here the cloth has come
+func _lay(edge: float) -> void:
+	_edge = edge
+	_sheet.visible = edge > 0.0
+	_roll.visible = edge > 0.0
+	_sheet.size.x = edge
+	_roll.position.x = edge

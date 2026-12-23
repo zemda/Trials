@@ -1,10 +1,17 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_0pdpe"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_jg8yi"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_q6rut"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/gorgon/gorgon.tscn" id="4_cgdw8"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="5_heg8c"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_6_dares.svg" id="dares"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_2_broken.svg" id="broken"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_lost.svg" id="lost"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_shields.svg" id="shields"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_6_eye.svg" id="eye"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/warding_eye.gd" id="warding"]
 
 [node name="B06She" type="Node2D" unique_id=1393476347]
 
@@ -21,19 +28,79 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=755162443]
 position = Vector2(5128, -456)
 
-[node name="Number" type="Label" parent="." unique_id=106539284]
-z_index = -4
-offset_left = 5088.0
-offset_top = -568.0
-offset_right = 5088.0
-offset_bottom = -568.0
-theme_override_fonts/font = ExtResource("2_jg8yi")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.6"
-
 [node name="Checkpoint" parent="." unique_id=817888639 instance=ExtResource("3_q6rut")]
 position = Vector2(5128, -468)
+
+[node name="Before" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("Dares"), NodePath("Legs"), NodePath("Helm"), NodePath("Head"), NodePath("Spear"), NodePath("Shield"), NodePath("Hand")]
+most = 0.55
+
+[node name="Dares" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5292, -448)
+texture = ExtResource("dares")
+centered = false
+offset = Vector2(-24, -43)
+
+[node name="Legs" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5590, -448)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+
+[node name="Helm" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5634, -448)
+texture = ExtResource("lost")
+centered = false
+offset = Vector2(-20, -23)
+hframes = 3
+frame = 1
+
+[node name="Head" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5698, -448)
+scale = Vector2(-1, 1)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 1
+
+[node name="Spear" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5746, -448)
+texture = ExtResource("lost")
+centered = false
+offset = Vector2(-20, -23)
+hframes = 3
+frame = 2
+
+[node name="Shield" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5812, -448)
+texture = ExtResource("shields")
+centered = false
+offset = Vector2(-18, -25)
+hframes = 2
+frame = 1
+
+[node name="Hand" type="Sprite2D" parent="Before"]
+material = ExtResource("stone")
+position = Vector2(5868, -448)
+scale = Vector2(-1, 1)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 3
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Before"]
+rect = Rect2(5260, -500, 640, 52)
 
 [node name="Gorgon" parent="." unique_id=422393723 instance=ExtResource("4_cgdw8")]
 position = Vector2(5960, -448)
@@ -45,3 +112,28 @@ size = Vector2i(48, 23)
 [node name="CameraRest2" parent="." unique_id=954399586 instance=ExtResource("5_heg8c")]
 position = Vector2(5656, -936)
 size = Vector2i(48, 9)
+
+[node name="Eyes" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Floor" type="Sprite2D" parent="Eyes" node_paths=PackedStringArray("spot")]
+position = Vector2(5512, -432)
+texture = ExtResource("eye")
+hframes = 2
+script = ExtResource("warding")
+spot = NodePath("../../Gorgon/SpotFloor")
+
+[node name="LedgeA" type="Sprite2D" parent="Eyes" node_paths=PackedStringArray("spot")]
+position = Vector2(5384, -656)
+texture = ExtResource("eye")
+hframes = 2
+script = ExtResource("warding")
+spot = NodePath("../../Gorgon/SpotA")
+
+[node name="LedgeC" type="Sprite2D" parent="Eyes" node_paths=PackedStringArray("spot", "after")]
+position = Vector2(5832, -880)
+texture = ExtResource("eye")
+hframes = 2
+script = ExtResource("warding")
+spot = NodePath("../../Gorgon/SpotC")
+after = [NodePath("../../Gorgon/SpotFloor"), NodePath("../../Gorgon/SpotA")]

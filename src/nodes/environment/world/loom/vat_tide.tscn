@@ -2,8 +2,22 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/hazards/tide/Tide.tscn" id="1_tide"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/vat_tide.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye_glow.svg" id="3_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="light"]
+blend_mode = 1
 
 [node name="VatTide" instance=ExtResource("1_tide")]
 script = ExtResource("2_script")
 start_height = -1e+09
 speed = 160.0
+
+[node name="Glow" type="Sprite2D" parent="."]
+z_index = -2
+texture_repeat = 2
+material = SubResource("light")
+position = Vector2(0, -88)
+texture = ExtResource("3_glow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 88)

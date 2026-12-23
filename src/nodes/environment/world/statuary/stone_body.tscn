@@ -11,7 +11,7 @@
 size = Vector2(13, 30)
 
 [sub_resource type="RectangleShape2D" id="Head"]
-size = Vector2(26, 8)
+size = Vector2(34, 8)
 
 [node name="StoneBody" type="CharacterBody2D"]
 collision_layer = 0

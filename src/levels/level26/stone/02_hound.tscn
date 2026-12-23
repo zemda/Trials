@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_2ycou"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_vetjj"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_1mbvm"]
 [ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/ash.tres" id="ash"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/city/cabinet.tscn" id="cabinet"]
@@ -13,6 +12,13 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/spears.tscn" id="spears"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/dark_stage.tscn" id="stage"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/city/plinth.svg" id="plinth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/jamb.svg" id="jamb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall_foot.svg" id="wall_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/scrap.svg" id="scrap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/pit.svg" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/chain.svg" id="chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/scratches.svg" id="scratches"]
 
 [sub_resource type="RectangleShape2D" id="Ledge"]
 size = Vector2(80, 8)
@@ -30,17 +36,6 @@ mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=60321652]
 position = Vector2(48, -8)
-
-[node name="Number" type="Label" parent="." unique_id=115490534]
-z_index = -4
-offset_left = 8.0
-offset_top = -120.0
-offset_right = 8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_vetjj")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.2"
 
 [node name="Checkpoint" parent="." unique_id=1930968101 instance=ExtResource("4_1mbvm")]
 position = Vector2(240, -20)
@@ -96,6 +91,83 @@ height = 24.0
 position = Vector2(1248, -16)
 ahead = Vector2(71, 0.85)
 behind = Vector2(-73, 0.85)
+
+[node name="Stone" type="Node2D" parent="."]
+
+[node name="Wall" type="NinePatchRect" parent="Stone"]
+z_index = 2
+offset_left = 139
+offset_top = -320
+offset_right = 165
+offset_bottom = -64
+mouse_filter = 2
+texture = ExtResource("wall")
+patch_margin_bottom = 40
+axis_stretch_vertical = 1
+
+[node name="WallFar" type="Sprite2D" parent="Stone"]
+z_index = -4
+position = Vector2(137, -64)
+texture = ExtResource("jamb")
+centered = false
+
+[node name="EndWall" type="NinePatchRect" parent="Stone"]
+z_index = 2
+offset_left = 1147
+offset_top = -320
+offset_right = 1173
+offset_bottom = -192
+mouse_filter = 2
+texture = ExtResource("wall")
+patch_margin_bottom = 40
+axis_stretch_vertical = 1
+
+[node name="EndWallFar" type="Sprite2D" parent="Stone"]
+z_index = -4
+position = Vector2(1145, -192)
+texture = ExtResource("jamb")
+centered = false
+
+[node name="EndFoot" type="NinePatchRect" parent="Stone"]
+z_index = 2
+offset_left = 1143
+offset_top = -121
+offset_right = 1177
+offset_bottom = 0
+mouse_filter = 2
+texture = ExtResource("wall_foot")
+patch_margin_bottom = 22
+axis_stretch_vertical = 1
+
+[node name="Scrap" type="Sprite2D" parent="Stone"]
+z_index = -4
+position = Vector2(580, -112)
+texture = ExtResource("scrap")
+centered = false
+
+[node name="Pit" type="Sprite2D" parent="Stone"]
+z_index = -3
+position = Vector2(576, 0)
+texture = ExtResource("pit")
+centered = false
+
+[node name="Chain" type="Sprite2D" parent="Stone"]
+z_index = -1
+position = Vector2(144, -14)
+texture = ExtResource("chain")
+centered = false
+
+[node name="LeapsOff" type="Sprite2D" parent="Stone"]
+z_index = 2
+position = Vector2(528, -1)
+texture = ExtResource("scratches")
+centered = false
+
+[node name="StartsOff" type="Sprite2D" parent="Stone"]
+z_index = 2
+position = Vector2(204, -1)
+texture = ExtResource("scratches")
+centered = false
 
 [connection signal="entered" from="Stage/Reach" to="Stage" method="reset"]
 [connection signal="left" from="Stage/Reach" to="Stage/Curtain" method="open"]

@@ -1,11 +1,9 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_d2dva"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_qw7ce"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_m3yvj"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_qled6"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="5_qqia3"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/curtain_up.gd" id="up"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/front_clock.tscn" id="front"]
@@ -17,12 +15,124 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/air/rears_behind.gd" id="rears"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/air/lit_by_clock.gd" id="lit"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/air/knocked_flat.gd" id="knocked"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/flat.svg" id="flat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_7_flat.svg" id="flat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_arrow.svg" id="arrow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="feet"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/harbour/quay_stage.tscn" id="stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_pile.svg" id="pile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_ring.svg" id="mooring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_weed.svg" id="weed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_basin.svg" id="basin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_bollard.svg" id="bollard"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/harbour_water.gdshader" id="water"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_7_wave.svg" id="front_water"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_7_deep.svg" id="deep"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_paint.gd" id="room_paint"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/room_caught.gd" id="room_caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_7_breaker.svg" id="breaker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_7_spray.svg" id="spray"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/encore/wave_roars.ogg" id="roar"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/encore/flat_breaks.wav" id="slap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_creels.svg" id="creels"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/strings_at_edge.gd" id="at_edge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_7_stagehand.svg" id="stagehand"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/air/looks_out.gd" id="looks_out"]
 
 [sub_resource type="RectangleShape2D" id="Flat"]
 size = Vector2(16, 64)
+
+[sub_resource type="ShaderMaterial" id="Basin"]
+shader = ExtResource("water")
+shader_parameter/moves = Vector2(5, 0)
+shader_parameter/seconds = 4.6
+shader_parameter/ripples = 1.4
+shader_parameter/tint = Color(0.9, 0.95, 0.97, 1)
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = ExtResource("water")
+shader_parameter/moves = Vector2(0, 0)
+shader_parameter/ripples = 0.0
+shader_parameter/falls = 0.8
+
+[sub_resource type="Animation" id="Topples"]
+resource_name = "caught"
+length = 2.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crest:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.25, 1.6, 1.88, 2.05, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-210, 30), Vector2(-210, 30), Vector2(-104, 4), Vector2(-30, 14), Vector2(2, 50), Vector2(1, 44), Vector2(0, 46)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crest:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.25, 1.6, 1.88, 2.05, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.7, -0.7, -0.42, -0.2, 0.05, -0.015, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spray:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.72, 1.95, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.15, 0.05), Vector2(0.15, 0.05), Vector2(0.46, 0.5), Vector2(0.54, 0.56), Vector2(0.6, 0.4)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spray:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 1.95, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Topple"]
+_data = {
+&"caught": SubResource("Topples")
+}
+
+[sub_resource type="Animation" id="Ashore"]
+resource_name = "caught"
+length = 5.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.9, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-230, 0), Vector2(-230, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Comes"]
+_data = {
+&"caught": SubResource("Ashore")
+}
 
 [node name="B07Wave" type="Node2D" unique_id=830061855]
 
@@ -37,17 +147,6 @@ mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=2063516936]
 position = Vector2(48, -8)
-
-[node name="Number" type="Label" parent="." unique_id=580426193]
-z_index = -4
-offset_left = 8.0
-offset_top = -120.0
-offset_right = 8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_qw7ce")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.7"
 
 [node name="Spikes" parent="." unique_id=1140901711 instance=ExtResource("3_m3yvj")]
 position = Vector2(384, 32)
@@ -77,13 +176,267 @@ size = Vector2i(2, 4)
 [node name="Start" type="Marker2D" parent="."]
 position = Vector2(240, -8)
 
+[node name="Quay" type="Node2D" parent="."]
+
+[node name="Creels" type="Sprite2D" parent="Quay"]
+z_index = -1
+texture_filter = 2
+position = Vector2(318, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("creels")
+centered = false
+offset = Vector2(-70, -72)
+
+[node name="Weed" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(0, 46)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("weed")
+centered = false
+region_enabled = true
+region_rect = Rect2(70, 0, 2592, 96)
+
+[node name="BasinADeep" type="Polygon2D" parent="Quay"]
+polygon = PackedVector2Array(368, 44, 464, 44, 464, 52, 464, 123, 368, 123, 368, 52)
+polygons = [PackedInt32Array(0, 1, 2, 5), PackedInt32Array(5, 2, 3, 4)]
+vertex_colors = PackedColorArray(0.012, 0.062, 0.066, 0, 0.012, 0.062, 0.066, 0, 0.012, 0.062, 0.066, 1, 0.01, 0.05, 0.054, 1, 0.01, 0.05, 0.054, 1, 0.012, 0.062, 0.066, 1)
+
+[node name="BasinA" type="Sprite2D" parent="Quay"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("Basin")
+position = Vector2(368, 33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("basin")
+centered = false
+region_enabled = true
+region_rect = Rect2(20, 0, 192, 40)
+
+[node name="BasinBDeep" type="Polygon2D" parent="Quay"]
+polygon = PackedVector2Array(592, 44, 688, 44, 688, 52, 688, 123, 592, 123, 592, 52)
+polygons = [PackedInt32Array(0, 1, 2, 5), PackedInt32Array(5, 2, 3, 4)]
+vertex_colors = PackedColorArray(0.012, 0.062, 0.066, 0, 0.012, 0.062, 0.066, 0, 0.012, 0.062, 0.066, 1, 0.01, 0.05, 0.054, 1, 0.01, 0.05, 0.054, 1, 0.012, 0.062, 0.066, 1)
+
+[node name="BasinB" type="Sprite2D" parent="Quay"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("Basin")
+position = Vector2(592, 33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("basin")
+centered = false
+region_enabled = true
+region_rect = Rect2(180, 0, 192, 40)
+
+[node name="BasinCDeep" type="Polygon2D" parent="Quay"]
+polygon = PackedVector2Array(816, 44, 896, 44, 896, 52, 896, 123, 816, 123, 816, 52)
+polygons = [PackedInt32Array(0, 1, 2, 5), PackedInt32Array(5, 2, 3, 4)]
+vertex_colors = PackedColorArray(0.012, 0.062, 0.066, 0, 0.012, 0.062, 0.066, 0, 0.012, 0.062, 0.066, 1, 0.01, 0.05, 0.054, 1, 0.01, 0.05, 0.054, 1, 0.012, 0.062, 0.066, 1)
+
+[node name="BasinC" type="Sprite2D" parent="Quay"]
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("Basin")
+position = Vector2(816, 33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("basin")
+centered = false
+region_enabled = true
+region_rect = Rect2(330, 0, 160, 40)
+
+[node name="CaughtPaint" type="Node" parent="Quay/BasinA"]
+script = ExtResource("caught")
+
+[node name="Pile0" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(20, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile1" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(196, 6)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile2" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(358, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile3" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(474, 6)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile4" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(582, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile5" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(698, 6)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile6" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(806, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile7" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(906, 6)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Pile8" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(1036, -122)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 470)
+
+[node name="Pile9" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(1140, -122)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 470)
+
+[node name="Pile10" type="Sprite2D" parent="Quay"]
+z_index = 1
+texture_filter = 2
+position = Vector2(1272, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pile")
+centered = false
+offset = Vector2(-20, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 220)
+
+[node name="Ring0" type="Sprite2D" parent="Quay"]
+z_index = 1
+modulate = Color(1.5, 1.45, 1.4, 1)
+texture_filter = 2
+position = Vector2(1088, -92)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("mooring")
+centered = false
+offset = Vector2(-26, -10)
+
+[node name="Ring1" type="Sprite2D" parent="Quay"]
+z_index = 1
+modulate = Color(1.5, 1.45, 1.4, 1)
+texture_filter = 2
+position = Vector2(156, 26)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("mooring")
+centered = false
+offset = Vector2(-26, -10)
+
+[node name="Ring2" type="Sprite2D" parent="Quay"]
+z_index = 1
+modulate = Color(1.5, 1.45, 1.4, 1)
+texture_filter = 2
+position = Vector2(526, 28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("mooring")
+centered = false
+offset = Vector2(-26, -10)
+
+[node name="Ring3" type="Sprite2D" parent="Quay"]
+z_index = 1
+modulate = Color(1.5, 1.45, 1.4, 1)
+texture_filter = 2
+position = Vector2(752, 28)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("mooring")
+centered = false
+offset = Vector2(-26, -10)
+
+[node name="Ring4" type="Sprite2D" parent="Quay"]
+z_index = 1
+modulate = Color(1.5, 1.45, 1.4, 1)
+texture_filter = 2
+position = Vector2(1000, 28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("mooring")
+centered = false
+offset = Vector2(-26, -10)
+
+[node name="Ring5" type="Sprite2D" parent="Quay"]
+z_index = 1
+modulate = Color(1.5, 1.45, 1.4, 1)
+texture_filter = 2
+position = Vector2(1104, 24)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("mooring")
+centered = false
+offset = Vector2(-26, -10)
+
 [node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
 position = Vector2(1012.8, 0)
 start = NodePath("../Start")
 goal = Rect2(11.2, -150, 128, 30)
 
 [node name="Footlights" parent="Stage" index="1"]
-lamps = PackedVector2Array(-932.8, 0, -868.8, 0, -804.8, 0, -740.8, 0, -676.8, 0, -532.8, 0, -468.8, 0, -308.8, 0, -244.8, 0, -100.8, 0, -36.8, 0)
+lamps = PackedVector2Array(-900.8, 0, -724.8, 0, -484.8, 0, -260.8, 0, -60.8, 0)
 
 [node name="Curtain" parent="Stage"]
 position = Vector2(-1092.8, -360)
@@ -102,6 +455,7 @@ texture = ExtResource("arrow")
 
 [node name="Puppet" parent="Stage" index="4"]
 stays = 0.1
+bears = 0.15
 
 [node name="Reach" type="Node" parent="Stage"]
 script = ExtResource("reach")
@@ -117,6 +471,78 @@ size = Vector2i(40, 30)
 travel = Vector2(64, 0)
 speed = 11.5
 
+[node name="Water" parent="Wave" index="1"]
+visible = false
+
+[node name="Mark" parent="Wave" index="2"]
+script = null
+
+[node name="Deep" type="Sprite2D" parent="Wave"]
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(-640, -240)
+texture = ExtResource("deep")
+centered = false
+region_enabled = true
+region_rect = Rect2(110, 0, 486, 480)
+
+[node name="Edge" type="Sprite2D" parent="Wave"]
+texture_filter = 2
+material = SubResource("Water")
+position = Vector2(-238, -240)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("front_water")
+centered = false
+
+[node name="RoomPaint" type="Node" parent="Wave/Edge"]
+script = ExtResource("room_paint")
+
+[node name="Topples" type="Node2D" parent="Wave"]
+z_index = -6
+position = Vector2(-230, 0)
+
+[node name="Crest" type="Sprite2D" parent="Wave/Topples"]
+texture_filter = 2
+position = Vector2(-210, 30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("breaker")
+centered = false
+offset = Vector2(-150, -300)
+
+[node name="Spray" type="Sprite2D" parent="Wave/Topples"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+position = Vector2(4, 112)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("spray")
+centered = false
+offset = Vector2(-150, -250)
+
+[node name="Caught" type="AnimationPlayer" parent="Wave/Topples" node_paths=PackedStringArray("room")]
+libraries = {
+&"": SubResource("Topple")
+}
+script = ExtResource("room_caught")
+room = NodePath("../../../Cue")
+
+[node name="Ashore" type="AnimationPlayer" parent="Wave/Topples" node_paths=PackedStringArray("room")]
+libraries = {
+&"": SubResource("Comes")
+}
+script = ExtResource("room_caught")
+room = NodePath("../../../Front")
+
+[node name="Roar" type="AudioStreamPlayer2D" parent="Wave" node_paths=PackedStringArray("room")]
+position = Vector2(-20, 160)
+stream = ExtResource("roar")
+volume_db = 9.0
+max_distance = 900.0
+attenuation = 1.3
+bus = &"SFX"
+script = ExtResource("room_sound")
+room = NodePath("../../Front")
+rings_out = true
+
 [node name="Cue" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("cue")]
 z_index = 5
 position = Vector2(704, -200)
@@ -131,6 +557,9 @@ delay = 0.9
 falls_for = 1.4
 kills = true
 
+[node name="Thud" parent="Cue/Lower" index="5"]
+modulate = Color(0.45, 0.95, 0.9, 0.75)
+
 [node name="Upper" parent="Cue" instance=ExtResource("top")]
 position = Vector2(432, 64)
 size = Vector2i(2, 1)
@@ -138,6 +567,9 @@ foot = Vector2(-13, 0)
 delay = 0.9
 falls_for = 1.4
 kills = true
+
+[node name="Thud" parent="Cue/Upper" index="5"]
+modulate = Color(0.45, 0.95, 0.9, 0.75)
 
 [node name="Jamb" type="Sprite2D" parent="Cue/Upper"]
 z_index = -6
@@ -182,3 +614,30 @@ texture_filter = 2
 position = Vector2(-8, -32)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("flat")
+
+[node name="Stagehand" type="Sprite2D" parent="." node_paths=PackedStringArray("clock")]
+z_index = -2
+texture_filter = 2
+position = Vector2(1206, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("stagehand")
+hframes = 4
+script = ExtResource("looks_out")
+clock = NodePath("../Cue")
+at = 2.28
+stays = PackedFloat32Array(0.25, 0.3, 0.35)
+
+[node name="Slap" type="AudioStreamPlayer2D" parent="Flat" node_paths=PackedStringArray("room")]
+stream = ExtResource("slap")
+max_distance = 1100.0
+bus = &"SFX"
+script = ExtResource("room_sound")
+room = NodePath("../../Cue")
+rings_out = true
+before = -2.15
+loops = false
+
+[node name="StringsAtEdge" type="Node2D" parent="." node_paths=PackedStringArray("cast")]
+z_index = 3
+script = ExtResource("at_edge")
+cast = NodePath("../Stage/Cast")

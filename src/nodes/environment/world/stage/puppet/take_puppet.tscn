@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_comes.gd" id="comes"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_plays.gd" id="plays"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_stays.gd" id="stays"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_sinks.gd" id="sinks"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_hangs.gd" id="hangs"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_leaves.gd" id="leaves"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/puppet_sounds.gd" id="puppet_sounds"]
@@ -66,6 +67,9 @@ script = ExtResource("plays")
 [node name="state_stays" type="Node" parent="FSM"]
 script = ExtResource("stays")
 
+[node name="state_sinks" type="Node" parent="FSM"]
+script = ExtResource("sinks")
+
 [node name="state_hangs" type="Node" parent="FSM"]
 script = ExtResource("hangs")
 
@@ -82,4 +86,5 @@ reach = 900.0
 [connection signal="lost_floor" from="." to="Sound" method="tell" binds=[&"limp"]]
 [connection signal="was_caught" from="." to="Sound" method="tell" binds=[&"tug"]]
 [connection signal="entered" from="FSM/state_comes" to="Sound" method="tell" binds=[&"let_down"]]
+[connection signal="entered" from="FSM/state_sinks" to="Sound" method="tell" binds=[&"limp"]]
 [connection signal="entered" from="FSM/state_leaves" to="Sound" method="tell" binds=[&"pull_up"]]

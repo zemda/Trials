@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle.tscn" id="16_shuttle"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_shuttle_cue.gd" id="16_shuttle_cue"]
 [ext_resource type="PackedScene" path="res://levels/level24/Level24WeaverFront.tscn" id="22_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/shuttle_box.svg" id="17_box"]
 [ext_resource type="PackedScene" path="res://levels/level24/Level24WeaverHall.tscn" id="23_hall"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/lift_tackle.tscn" id="24_tackle"]
 
@@ -100,9 +101,26 @@ spool = NodePath("../ThreadSpool")
 position = Vector2(64, 624)
 reach = 44.0
 
-[node name="Cue" type="Node" parent="Shuttle" node_paths=PackedStringArray("fight", "shuttle")]
+[node name="Cue" type="Node" parent="Shuttle" node_paths=PackedStringArray("fight", "shuttle", "reel")]
 script = ExtResource("16_shuttle_cue")
 fight = NodePath("../../WeaverFight")
 shuttle = NodePath("..")
+reel = NodePath("../../ThreadReel")
+
+[node name="RailNear" type="Sprite2D" parent="Shuttle"]
+z_index = 3
+position = Vector2(9, -10.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_box")
+region_enabled = true
+region_rect = Rect2(12, 6, 36, 6)
+
+[node name="RailFar" type="Sprite2D" parent="Shuttle"]
+z_index = 3
+position = Vector2(695, -10.5)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("17_box")
+region_enabled = true
+region_rect = Rect2(12, 6, 36, 6)
 
 [node name="WeaverFront" parent="." instance=ExtResource("22_front")]

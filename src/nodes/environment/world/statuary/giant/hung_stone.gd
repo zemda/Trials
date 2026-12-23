@@ -3,7 +3,11 @@ extends AnimatableBody2D
 ## A disc on its chain, a broken beam. A hand that comes up under it takes it along, unless he stands under it.
 ## Its place is the middle of its underside.
 
+signal taken
+signal let_down
+
 const OUT_OF_SIGHT := 900.0
+const LINKS := 12
 
 @export var size := Vector2(80.0, 24.0)
 @export var hands: Array[StoneLift] = []
@@ -46,6 +50,10 @@ func _physics_process(_delta: float) -> void:
 			y = minf(y, hand.top())
 	_art.position.y = global_position.y - y
 	if y != global_position.y:
+		if global_position.y == _home:
+			taken.emit()
+		elif y == _home:
+			let_down.emit()
 		global_position.y = y
 		_slacken()
 
@@ -71,5 +79,21 @@ func _links(lifted: float) -> PackedVector2Array:
 	var end := Vector2(size.x * 0.5 - 8.0, 6.0 - size.y)
 	var up := Vector2(end.x, lifted - OUT_OF_SIGHT)
 	if hook != Vector2.ZERO:
-		return PackedVector2Array([Vector2(-end.x, end.y), hook + Vector2(0.0, lifted), end])
+		var links := PackedVector2Array()
+		_sag(links, Vector2(-end.x, end.y), lifted, 0)
+		_sag(links, end, lifted, LINKS)
+		return links
 	return PackedVector2Array([Vector2(-end.x, end.y), Vector2(-up.x, up.y), up, end])
+
+
+## a chain as long as it was hung, slack it falls in a loop and lies down on the bar
+func _sag(links: PackedVector2Array, end: Vector2, lifted: float, first: int) -> void:
+	var nail := hook + Vector2(0.0, lifted)
+	var far := end.distance_to(nail)
+	var slack := maxf(end.distance_to(hook) - far, 0.0)
+	var sag := maxf(sqrt(0.375 * far * slack), slack * 0.5)
+	for i in LINKS + 1:
+		var along := absi(first - i) / float(LINKS)
+		var link := end.lerp(nail, along) + Vector2(0.0, 4.0 * sag * along * (1.0 - along))
+		link.y = minf(link.y, end.y if along == 0.0 else maxf(-size.y - 3.0, nail.y))
+		links.append(link)

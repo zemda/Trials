@@ -6,6 +6,11 @@ const THERE := &"there"
 ## s until the dark has taken somebody, and given back
 const FADE := 0.2
 const LONG_AGO := 60.0
+## a giant keeps this much of itself while it turns, takes that long over it, and his light sinks in it for so long
+const DIM := 0.42
+const GIANT_FADE := 0.5
+const GLOWS := 0.9
+const GLOW := 1.1
 ## px from the middle of the view
 const OUT_OF_VIEW := 620.0
 
@@ -46,10 +51,16 @@ func _physics_process(delta: float) -> void:
 
 func _wait(i: int, stone: CityStone, delta: float) -> void:
 	var before := _dark[i]
-	var goes := lerpf(patience.x, patience.y, fmod(i * 0.618, 1.0)) + FADE
-	if before > goes + FADE or (before <= goes and not stone.can_change()):
+	var is_giant := stone.is_giant()
+	var fade := GIANT_FADE if is_giant else FADE
+	var goes := lerpf(patience.x, patience.y, fmod(i * 0.618, 1.0)) + fade + (GLOWS if is_giant else 0.0)
+	if before > goes + fade or (before <= goes and not stone.can_change()):
 		return
 	_dark[i] += delta
 	if before <= goes and _dark[i] > goes:
 		stone.change()
-	stone.set_instance_shader_parameter(THERE, minf(absf(_dark[i] - goes) / FADE, 1.0))
+	var there := minf(absf(_dark[i] - goes) / fade, 1.0)
+	if is_giant:
+		var glow := smoothstep(0.0, light.sweep, _dark[i]) * (1.0 - smoothstep(light.sweep, GLOWS, _dark[i]))
+		there = lerpf(DIM, 1.0, smoothstep(0.0, 1.0, there)) + GLOW * glow
+	stone.set_instance_shader_parameter(THERE, there)

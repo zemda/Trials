@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/stone_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/city_stone.gd" id="stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/maids.svg" id="maids"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/base.svg" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/capital.svg" id="capital"]
+
+[node name="Hall" type="Node2D"]
+z_index = -4
+texture_filter = 1
+script = ExtResource("plane")
+depth_scale = 1.0
+
+[node name="Base0" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.45
+position = Vector2(738, -7)
+texture = ExtResource("base")
+
+[node name="Maid0" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+position = Vector2(738, -14)
+texture = ExtResource("maids")
+offset = Vector2(0, -58.5)
+hframes = 2
+frame = 0
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1)
+ends = true
+heart = Vector2(0, -60)
+girth = 30.0
+
+[node name="Base1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.45
+position = Vector2(826, -7)
+texture = ExtResource("base")
+
+[node name="Capital" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+position = Vector2(826, -125.5)
+texture = ExtResource("capital")
+
+[node name="Maid1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+position = Vector2(826, -14)
+texture = ExtResource("maids")
+offset = Vector2(0, -58.5)
+hframes = 2
+frame = 0
+script = ExtResource("stone")
+leaves = 1
+heart = Vector2(0, -60)
+girth = 30.0
+
+[node name="Base2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.45
+position = Vector2(930, -7)
+texture = ExtResource("base")
+
+[node name="Maid2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+position = Vector2(930, -14)
+texture = ExtResource("maids")
+offset = Vector2(0, -58.5)
+hframes = 2
+frame = 1
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 0)
+ends = true
+heart = Vector2(0, -60)
+girth = 30.0

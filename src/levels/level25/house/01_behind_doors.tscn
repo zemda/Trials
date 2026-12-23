@@ -1,10 +1,88 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ydm6c"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_4l2ks"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_casfd"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_body.tscn" id="4_s0erq"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/PushDoor.tscn" id="5_us9f6"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_strangers.svg" id="strangers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_lost.svg" id="lost"]
+
+[sub_resource type="Animation" id="Knocking"]
+resource_name = "knocking"
+length = 11.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Knock")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 0.85, 1.6, 2.05, 3.1, 4.2, 4.55, 6.2, 8.3, 10.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [&"knock", 1.0],
+"method": &"say"
+}, {
+"args": [&"knock", 0.9],
+"method": &"say"
+}, {
+"args": [&"knock", 0.8],
+"method": &"say"
+}, {
+"args": [&"knock", 0.66],
+"method": &"say"
+}, {
+"args": [&"knock", 0.5],
+"method": &"say"
+}, {
+"args": [&"knock", 0.4],
+"method": &"say"
+}, {
+"args": [&"knock", 0.32],
+"method": &"say"
+}, {
+"args": [&"knock", 0.24],
+"method": &"say"
+}, {
+"args": [&"knock", 0.16],
+"method": &"say"
+}, {
+"args": [&"knock", 0.1],
+"method": &"say"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dust")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1.6, 3.1, 4.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"restart"
+}, {
+"args": [],
+"method": &"restart"
+}, {
+"args": [],
+"method": &"restart"
+}, {
+"args": [],
+"method": &"restart"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="Outside"]
+_data = {
+&"knocking": SubResource("Knocking")
+}
 
 [node name="B01BehindDoors" type="Node2D" unique_id=213065916]
 
@@ -20,23 +98,87 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=731390804]
 position = Vector2(40, -8)
 
-[node name="Number" type="Label" parent="." unique_id=1025168160]
-z_index = -4
-offset_top = -120.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_4l2ks")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.1"
-
 [node name="Checkpoint2" parent="." unique_id=1018575660 instance=ExtResource("3_casfd")]
 position = Vector2(648, -20)
 
-[node name="5-1 the doors he shut" type="Marker2D" parent="." unique_id=712663911]
-position = Vector2(8, 0)
+[node name="Lost" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamp"), NodePath("Helmet"), NodePath("Spear")]
+most = 0.6
 
-[node name="5-1 wall picture of the backwards man" type="Marker2D" parent="." unique_id=143228064]
-position = Vector2(224, -96)
+[node name="Lamp" type="Sprite2D" parent="Lost"]
+material = ExtResource("stone")
+position = Vector2(226, 0)
+texture = ExtResource("lost")
+centered = false
+offset = Vector2(-20, -23)
+hframes = 3
+
+[node name="Helmet" type="Sprite2D" parent="Lost"]
+material = ExtResource("stone")
+position = Vector2(424, 0)
+texture = ExtResource("lost")
+centered = false
+offset = Vector2(-20, -23)
+hframes = 3
+frame = 1
+
+[node name="Spear" type="Sprite2D" parent="Lost"]
+material = ExtResource("stone")
+position = Vector2(462, 0)
+texture = ExtResource("lost")
+centered = false
+offset = Vector2(-20, -23)
+hframes = 3
+frame = 2
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Lost"]
+rect = Rect2(200, -24, 280, 24)
+
+[node name="Strangers" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("First"), NodePath("Second"), NodePath("Third"), NodePath("Last")]
+most = 0.8
+
+[node name="First" type="Sprite2D" parent="Strangers"]
+material = ExtResource("stone")
+position = Vector2(280, 0)
+texture = ExtResource("strangers")
+centered = false
+offset = Vector2(-30, -45)
+hframes = 4
+
+[node name="Second" type="Sprite2D" parent="Strangers"]
+material = ExtResource("stone")
+position = Vector2(328, 0)
+texture = ExtResource("strangers")
+centered = false
+offset = Vector2(-30, -45)
+hframes = 4
+frame = 1
+
+[node name="Third" type="Sprite2D" parent="Strangers"]
+material = ExtResource("stone")
+position = Vector2(376, 0)
+texture = ExtResource("strangers")
+centered = false
+offset = Vector2(-30, -45)
+hframes = 4
+frame = 2
+
+[node name="Last" type="Sprite2D" parent="Strangers"]
+material = ExtResource("stone")
+position = Vector2(520, 0)
+texture = ExtResource("strangers")
+centered = false
+offset = Vector2(-30, -45)
+hframes = 4
+frame = 3
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Strangers"]
+rect = Rect2(240, -48, 320, 48)
 
 [node name="Stranger1" parent="." unique_id=399656606 instance=ExtResource("4_s0erq")]
 position = Vector2(280, 0)
@@ -53,3 +195,48 @@ facing = -1
 
 [node name="Door" parent="." unique_id=1305843289 instance=ExtResource("5_us9f6")]
 position = Vector2(712, 0)
+
+[node name="Knocking" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("Outside")
+autoplay = &"knocking"
+
+[node name="Knock" type="Node2D" parent="."]
+position = Vector2(30, -60)
+script = ExtResource("cue")
+reach = 900.0
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+modulate = Color(0.62, 0.68, 0.86, 0.7)
+z_index = -2
+position = Vector2(44, -198)
+emitting = false
+amount = 26
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.72
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(34, 2)
+direction = Vector2(0, 1)
+spread = 12.0
+gravity = Vector2(0, 260)
+initial_velocity_max = 26.0
+scale_amount_min = 0.3
+scale_amount_max = 0.9
+
+[node name="Skin" parent="Stranger1" index="0"]
+visible = false
+
+[node name="Skin" parent="Stranger2" index="0"]
+visible = false
+
+[node name="Skin" parent="Stranger3" index="0"]
+visible = false
+
+[node name="Skin" parent="Stranger4" index="0"]
+visible = false
+
+[editable path="Stranger4"]
+[editable path="Stranger3"]
+[editable path="Stranger2"]
+[editable path="Stranger1"]

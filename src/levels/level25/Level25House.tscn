@@ -22,10 +22,19 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hall_mask.tscn" id="20_vf0at"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask_mirror.tscn" id="21_45qf2"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/last_veil.tscn" id="22_0geh1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/turns_him.tscn" id="turns_him"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Material" path="res://assets/sprites/depth/statuary/house/5_7_dawn_stone.tres" id="dawn"]
+[ext_resource type="Material" path="res://assets/shaders/stone/mask_light.tres" id="mask_light"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/brittle_column.tscn" id="brittle"]
+
+[sub_resource type="Gradient" id="GritFades"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.8, 0.79, 0.8, 0.75, 0.8, 0.77, 0.72, 0.5, 0.8, 0.74, 0.64, 0)
 
 [node name="Level 25 house" type="Node2D" unique_id=85663243 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_h0tcw")
-camera_limit_right = 8000.0
+camera_limit_right = 8064.0
 camera_limit_top = -1280.0
 camera_limit_bottom = 144.0
 level_name = "Level 25 house"
@@ -105,23 +114,29 @@ position = Vector2(-40, -232)
 position = Vector2(5016, 0)
 
 [node name="Look" parent="Objects/HerEyes" index="0"]
-light = Color(1, 0.9, 0.68, 0.12)
-edge = Color(1, 0.93, 0.74, 0.8)
+light = Color(1, 0.9, 0.68, 0.17)
 falls = 136.0
+fades = 24.0
 thick = 448.0
 far = 4280.0
 
 [node name="Face" parent="Objects/HerEyes" index="0"]
 visible = false
 
+[node name="BrittleColumn" parent="Objects" node_paths=PackedStringArray("mask") instance=ExtResource("brittle")]
+position = Vector2(2088, 0)
+mask = NodePath("../HerEyes")
+length = 224.0
+
 [node name="MaskMirror" parent="Objects" unique_id=2021009243 node_paths=PackedStringArray("mask") instance=ExtResource("21_45qf2")]
 position = Vector2(3720, 0)
 mask = NodePath("../HerEyes")
 
 [node name="Look" parent="Objects/MaskMirror" index="0"]
-light = Color(1, 0.9, 0.68, 0.12)
-edge = Color(1, 0.93, 0.74, 0.8)
+material = ExtResource("mask_light")
+light = Color(1, 0.9, 0.68, 0.17)
 falls = 136.0
+fades = 24.0
 thick = 128.0
 far = 780.0
 
@@ -130,5 +145,108 @@ position = Vector2(7736, 32)
 pose = 1
 behind = NodePath("../../LevelDoneArea")
 
+[node name="TurnsHim" parent="Objects" node_paths=PackedStringArray("stone") instance=ExtResource("turns_him")]
+position = Vector2(7736, 32)
+stone = NodePath("../LastVeil")
+
+[node name="GritHall" type="CPUParticles2D" parent="Objects"]
+z_index = -1
+position = Vector2(1600, -254)
+emitting = false
+amount = 110
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.55
+lifetime_randomness = 0.4
+emission_shape = 4
+emission_points = PackedVector2Array(-797, 0, -741, 0, -688, 0, -632, 0, -585, 0, -528, 0, -501, 0, -437, 0, -372, 0, -328, 0, -269, 0, -239, 0, -177, 0, -131, 0, -71, 0, -18, 0, 18, 0, 76, 0, 130, 0, 200, 0, 247, 0, 282, 0, 352, 0, 386, 0, 451, 0, 490, 0, 538, 0, 614, 0, 648, 0, 700, 0, 774, 0, 822, 0)
+direction = Vector2(0, 1)
+spread = 9.0
+gravity = Vector2(0, 340)
+initial_velocity_min = 10.0
+initial_velocity_max = 60.0
+scale_amount_max = 2.0
+color_ramp = SubResource("GritFades")
+
+[node name="GritLamps" type="CPUParticles2D" parent="Objects"]
+z_index = -1
+position = Vector2(3048, -314)
+emitting = false
+amount = 34
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.55
+lifetime_randomness = 0.4
+emission_shape = 4
+emission_points = PackedVector2Array(-343, 0, -338, 0, -333, 0, -329, 0, -7, 0, -2, 0, 3, 0, 7, 0, 329, 0, 334, 0, 339, 0, 343, 0)
+direction = Vector2(0, 1)
+spread = 9.0
+gravity = Vector2(0, 340)
+initial_velocity_min = 10.0
+initial_velocity_max = 60.0
+scale_amount_max = 2.0
+color_ramp = SubResource("GritFades")
+
+[node name="GritMirror" type="CPUParticles2D" parent="Objects"]
+z_index = -1
+position = Vector2(4030, -318)
+emitting = false
+amount = 48
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.55
+lifetime_randomness = 0.4
+emission_shape = 4
+emission_points = PackedVector2Array(-366, 0, -295, 0, -255, 0, -199, 0, -160, 0, -88, 0, -43, 0, 17, 0, 67, 0, 102, 0, 156, 0, 203, 0, 254, 0, 304, 0, 362, 0)
+direction = Vector2(0, 1)
+spread = 9.0
+gravity = Vector2(0, 340)
+initial_velocity_min = 10.0
+initial_velocity_max = 60.0
+scale_amount_max = 2.0
+color_ramp = SubResource("GritFades")
+
+[node name="LidsHall" type="Node2D" parent="Objects"]
+position = Vector2(2440, -60)
+script = ExtResource("cue")
+reach = 2400.0
+
+[node name="LidsDepth" type="Node2D" parent="Objects"]
+position = Vector2(3530, -60)
+script = ExtResource("cue")
+reach = 1500.0
+
+[node name="LidsMirror" type="Node2D" parent="Objects"]
+position = Vector2(4000, -60)
+script = ExtResource("cue")
+reach = 1000.0
+
+[node name="Plinth" parent="Objects/LastVeil" index="2"]
+material = ExtResource("dawn")
+instance_shader_parameters/look = 1.0
+instance_shader_parameters/eyes = Vector2(9000, -500)
+
+[node name="Art" parent="Objects/LastVeil" index="3"]
+material = ExtResource("dawn")
+instance_shader_parameters/look = 1.0
+instance_shader_parameters/eyes = Vector2(9000, -500)
+
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/LidsHall" method="say" binds=[&"lids_tremble"]]
+[connection signal="opened" from="Objects/HerEyes" to="Objects/LidsHall" method="say" binds=[&"lids_open"]]
+[connection signal="closed" from="Objects/HerEyes" to="Objects/LidsHall" method="say" binds=[&"lids_shut"]]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/LidsHall" method="say_by" binds=[1.0, &"hiss"]]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/LidsDepth" method="say" binds=[&"lids_tremble"]]
+[connection signal="opened" from="Objects/HerEyes" to="Objects/LidsDepth" method="say" binds=[&"lids_open"]]
+[connection signal="closed" from="Objects/HerEyes" to="Objects/LidsDepth" method="say" binds=[&"lids_shut"]]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/LidsDepth" method="say_by" binds=[1.0, &"hiss"]]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/LidsMirror" method="say" binds=[&"lids_tremble"]]
+[connection signal="opened" from="Objects/HerEyes" to="Objects/LidsMirror" method="say" binds=[&"lids_open"]]
+[connection signal="closed" from="Objects/HerEyes" to="Objects/LidsMirror" method="say" binds=[&"lids_shut"]]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/LidsMirror" method="say_by" binds=[1.0, &"hiss"]]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/GritHall" method="restart"]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/GritLamps" method="restart"]
+[connection signal="stirred" from="Objects/HerEyes" to="Objects/GritMirror" method="restart"]
+
+[editable path="Objects/LastVeil"]
 [editable path="Objects/HerEyes"]
 [editable path="Objects/MaskMirror"]

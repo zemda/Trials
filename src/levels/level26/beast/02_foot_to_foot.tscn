@@ -80,6 +80,7 @@ area = Rect2(1152, -1000, 992, 1400)
 position = Vector2(224, 0)
 house = NodePath("..")
 length = 30
+holds = 0.4
 
 [node name="Chalk" type="RemoteTransform2D" parent="Set/Board"]
 position = Vector2(448, -8)

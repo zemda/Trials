@@ -73,6 +73,13 @@ func _on_entered(body: Node2D) -> void:
 	fsm.change_state_to(fsm.states.CLOSING)
 
 
+## he came in over the shut blades
+func has_him() -> bool:
+	var player := GameManager.get_player()
+	var way := to_local(player.global_position) * Vector2(facing, 1.0) / TILE
+	return not player.is_dead and way.x > lead and way.x < length and way.y < 0.0 and way.y > -16.0
+
+
 func _is_lethal() -> bool:
 	return (fsm.current_state as TrapState).is_lethal()
 

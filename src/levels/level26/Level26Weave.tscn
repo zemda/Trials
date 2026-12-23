@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://levels/level26/weave/03_shears.tscn" id="9_5fyii"]
 [ext_resource type="PackedScene" path="res://levels/level26/weave/04_forgotten_hook.tscn" id="10_v6nmy"]
 [ext_resource type="PackedScene" path="res://levels/level26/weave/05_falling_up.tscn" id="11_s452j"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/prompt_book.gd" id="book"]
 
 [node name="Level26Weave" type="Node2D" unique_id=745045247 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_eex57")
@@ -43,6 +44,9 @@ position = Vector2(-112, -136)
 [node name="Map" type="Node" parent="." unique_id=1370020330]
 
 [node name="base" parent="Map" unique_id=481446580 groups=["Wrappable"] instance=ExtResource("6_ym2lu")]
+
+[node name="PromptBook" type="Node" parent="."]
+script = ExtResource("book")
 
 [node name="Beats" type="Node2D" parent="." unique_id=116070841]
 

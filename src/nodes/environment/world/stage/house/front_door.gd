@@ -5,21 +5,22 @@ extends StaticBody2D
 signal opened
 
 const TILE := 16.0
-const LEAF := Color(0.27, 0.2, 0.17)
-const EDGE := Color(0.7, 0.6, 0.48)
-const DAY := Color(0.72, 0.8, 0.86)
+## the leaf in the light of the quay
+const DAYLIT := Color(1.35, 1.6, 1.85)
 
 ## tiles, from its place up
 @export var size := Vector2(1.0, 6.0)
 @export var opens_in := 1.2
-## tiles its light reaches into the house
-@export var reaches := 12.0
 
 var is_open := false
 
 var _open := 0.0
 
 @onready var _shape: CollisionShape2D = $Shape
+@onready var _leaf: Sprite2D = $Leaf
+@onready var _day: CanvasItem = $Day
+@onready var _mist: CPUParticles2D = $Mist
+@onready var _sea: AudioStreamPlayer2D = $Sea
 
 
 func _ready() -> void:
@@ -36,7 +37,9 @@ func reset() -> void:
 	_open = 0.0
 	_shape.set_deferred(&"disabled", false)
 	set_process(false)
-	queue_redraw()
+	_mist.emitting = false
+	_sea.stop()
+	_show()
 
 
 func open() -> void:
@@ -46,23 +49,19 @@ func open() -> void:
 	opened.emit()
 	_shape.set_deferred(&"disabled", true)
 	set_process(true)
+	_mist.emitting = true
+	_sea.play()
 
 
 func _process(delta: float) -> void:
 	_open = move_toward(_open, 1.0, delta / opens_in)
-	queue_redraw()
+	_show()
 	set_process(_open < 1.0)
 
 
-func _draw() -> void:
-	var tall := size.y * TILE
-	var wide := size.x * TILE
-	if _open > 0.0:
-		var far := reaches * TILE * _open
-		draw_polygon(PackedVector2Array([Vector2(wide, -tall), Vector2(wide, 0.0), Vector2(-far, 0.0), Vector2(-far * 0.55, -tall * 0.2)]), PackedColorArray([Color(DAY, 0.6), Color(DAY, 0.6), Color(DAY, 0.0), Color(DAY, 0.0)]))
-		draw_rect(Rect2(0.0, -tall, wide, tall), Color(DAY, _open))
-	var leaf := Rect2(0.0, -tall, wide * lerpf(1.0, 0.15, smoothstep(0.0, 1.0, _open)), tall)
-	draw_rect(leaf, LEAF)
-	draw_rect(leaf, EDGE, false, 1.5)
-	draw_circle(Vector2(leaf.size.x * 0.3, tall * -0.45), 2.0, EDGE)
-	draw_rect(Rect2(-3.0, -tall - 5.0, wide + 6.0, 5.0), EDGE)
+func _show() -> void:
+	var way := ease(_open, 0.4)
+	_leaf.frame = roundi(way * (_leaf.hframes - 1))
+	_leaf.modulate = Color.WHITE.lerp(DAYLIT, way)
+	_day.modulate.a = way
+	_day.visible = way > 0.0

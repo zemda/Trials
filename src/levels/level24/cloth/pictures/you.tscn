@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_rib.tscn" id="rib"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_deck.tscn" id="deck"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/unpicking_weaver.tscn" id="weaver"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_you.svg" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.7_you.png" id="texture"]
 
 [node name="You" type="Node2D"]
 script = ExtResource("pic")
@@ -16,7 +16,7 @@ mirrors = true
 frays_from = 96.0
 
 [node name="Eyes" parent="." instance=ExtResource("eyes")]
-z_index = -1
+z_index = -2
 position = Vector2(320, -168)
 
 [node name="Rib1" parent="." instance=ExtResource("rib")]
@@ -32,6 +32,7 @@ position = Vector2(16, -56)
 tiles = 7.0
 
 [node name="SmallWeaver" parent="." instance=ExtResource("weaver")]
+modulate = Color(2.5, 2.7, 2.2, 1)
 z_index = 23
 position = Vector2(16, -112)
 strip = 1
@@ -47,6 +48,7 @@ position = Vector2(512, -168)
 tiles = 7.0
 
 [node name="SmallWeaver2" parent="." instance=ExtResource("weaver")]
+modulate = Color(2.5, 2.7, 2.2, 1)
 z_index = 23
 position = Vector2(624, -224)
 strip = 2

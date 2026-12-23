@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/village_hangers.tscn" id="hangers"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/village_leg.tscn" id="leg"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/village_hurdle.tscn" id="hurdle"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/village_ridge.tscn" id="ridge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/village_graves.tscn" id="graves"]
+
+[node name="EncoreVillageForeground" type="Node2D"]
+
+[node name="Hangers" type="Node2D" parent="."]
+z_index = 19
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(98, -192)
+depth_scale = 1.5
+piece_scene = ExtResource("hangers")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 3
+mirrors = false
+
+[node name="Leg" type="Node2D" parent="."]
+z_index = 19
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(4760, -235)
+depth_scale = 1.5
+piece_scene = ExtResource("leg")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 7
+mirrors = false
+
+[node name="Hurdle" type="Node2D" parent="."]
+z_index = 19
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(2380, 166)
+depth_scale = 1.5
+piece_scene = ExtResource("hurdle")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 64.0
+reach = 0.35
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 9
+mirrors = false
+
+[node name="Ridge" type="Node2D" parent="."]
+z_index = 19
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(5240, 160)
+depth_scale = 1.5
+piece_scene = ExtResource("ridge")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 64.0
+reach = 0.35
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 11
+mirrors = false
+
+[node name="Graves" type="Node2D" parent="."]
+z_index = 19
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(4480, 166, 6090, 181)
+depth_scale = 1.5
+piece_scene = ExtResource("graves")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 64.0
+reach = 0.35
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 13
+mirrors = false

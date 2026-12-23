@@ -148,7 +148,7 @@ func _find_skin() -> void:
 
 
 func _common_skin() -> bool:
-	return _skin.texture != null and _skin.texture.resource_path.get_file() == "soft_patch.svg"
+	return _skin.texture != null and _skin.texture.resource_path.get_file().get_basename() == "soft_patch"
 
 
 func _stretch() -> void:

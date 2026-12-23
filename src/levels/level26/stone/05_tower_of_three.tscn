@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_jg14l"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_40wub"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_aqqn6"]
 [ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/ash.tres" id="ash"]
 [ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/cherry.tres" id="cherry"]
@@ -10,6 +9,11 @@
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/dark_stage.tscn" id="stage"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/city/stone_guards.tscn" id="stone_guards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/jamb.svg" id="jamb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/wall_foot.svg" id="wall_foot"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/ruin5.svg" id="ruin5"]
 
 [node name="B05TowerOfThree" type="Node2D" unique_id=1208749544]
 
@@ -23,17 +27,6 @@ mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1699875077]
 position = Vector2(48, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1702708515]
-z_index = -4
-offset_left = 8.0
-offset_top = -120.0
-offset_right = 8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_40wub")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.5"
 
 [node name="Checkpoint" parent="." unique_id=1665143834 instance=ExtResource("3_aqqn6")]
 position = Vector2(432, -20)
@@ -54,10 +47,11 @@ looks = -1
 [node name="B" parent="Stage" instance=ExtResource("look")]
 position = Vector2(496, -36)
 looks = 1
+half_width = 40.0
 
 [node name="PuppetA" parent="Stage" instance=ExtResource("puppet")]
 wood = ExtResource("ash")
-stays = 3.0
+stays = 5.0
 
 [node name="PuppetB" parent="Stage" instance=ExtResource("puppet")]
 wood = ExtResource("cherry")
@@ -73,6 +67,7 @@ apart = 20.0
 position = Vector2(784, 0)
 count = 10
 facing = -1
+wakes_after = 0.15
 apart = 20.0
 
 [node name="GuardsUp" parent="Stage" instance=ExtResource("stone_guards")]
@@ -82,6 +77,62 @@ facing = -1
 speed = 60.0
 goes = 368.0
 returns = true
+wakes_after = 0.3
+
+[node name="Stone" type="Node2D" parent="."]
+
+[node name="Wall" type="NinePatchRect" parent="Stone"]
+z_index = 2
+offset_left = 139
+offset_top = -320
+offset_right = 165
+offset_bottom = -64
+mouse_filter = 2
+texture = ExtResource("wall")
+patch_margin_bottom = 40
+axis_stretch_vertical = 1
+
+[node name="WallFar" type="Sprite2D" parent="Stone"]
+z_index = -4
+position = Vector2(137, -64)
+texture = ExtResource("jamb")
+centered = false
+
+[node name="EndWall" type="NinePatchRect" parent="Stone"]
+z_index = 2
+offset_left = 1147
+offset_top = -320
+offset_right = 1173
+offset_bottom = -192
+mouse_filter = 2
+texture = ExtResource("wall")
+patch_margin_bottom = 40
+axis_stretch_vertical = 1
+
+[node name="EndWallFar" type="Sprite2D" parent="Stone"]
+z_index = -4
+position = Vector2(1145, -192)
+texture = ExtResource("jamb")
+centered = false
+
+[node name="EndFoot" type="NinePatchRect" parent="Stone"]
+z_index = 2
+offset_left = 1143
+offset_top = -121
+offset_right = 1177
+offset_bottom = 0
+mouse_filter = 2
+texture = ExtResource("wall_foot")
+patch_margin_bottom = 22
+axis_stretch_vertical = 1
+
+[node name="Ruin" type="Sprite2D" parent="Stone"]
+z_index = -4
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.2
+position = Vector2(38, -62)
+texture = ExtResource("ruin5")
+centered = false
 
 [connection signal="entered" from="Stage/Reach" to="Stage" method="reset"]
 [connection signal="left" from="Stage/Reach" to="Stage/Curtain" method="open"]

@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/07_you.tscn" id="13_klwnm"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/08_out.tscn" id="14_x4amx"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/loom.tscn" id="20_loom"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/dry_hook.gd" id="27_dry"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/journey.tscn" id="21_journey"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/quay.tscn" id="22_quay"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/ribs.tscn" id="23_ribs"]
@@ -25,10 +26,10 @@
 
 [node name="Level24Cloth" type="Node2D" unique_id=1716781822 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_kr1ba")
-camera_limit_left = 336.0
-camera_limit_right = 1168.0
-camera_limit_top = 128.0
-camera_limit_bottom = 608.0
+camera_limit_left = 338.0
+camera_limit_right = 1166.0
+camera_limit_top = 120.0
+camera_limit_bottom = 600.0
 level_name = "Level24Cloth"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 736.0
@@ -82,6 +83,9 @@ position = Vector2(336, 576)
 
 [node name="B08Out" parent="Beats" unique_id=1563952243 instance=ExtResource("14_x4amx")]
 position = Vector2(336, 576)
+
+[node name="DryHook" type="Node2D" parent="."]
+script = ExtResource("27_dry")
 
 [node name="Loom" parent="." instance=ExtResource("20_loom")]
 position = Vector2(752, 392)

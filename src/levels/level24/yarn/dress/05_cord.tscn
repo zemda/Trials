@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_drums.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_coils.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_hemp.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_small.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_wheel.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_05_drum.svg" id="p6"]
+
+[node name="CordDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Wheel" type="Sprite2D" parent="Behind"]
+position = Vector2(39, -76)
+texture = ExtResource("p5")
+centered = false
+
+[node name="Drum" type="Sprite2D" parent="Behind"]
+position = Vector2(330, -42)
+texture = ExtResource("p6")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Drums" type="Sprite2D" parent="In"]
+position = Vector2(305, 25)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Coils" type="Sprite2D" parent="In"]
+position = Vector2(432, -169)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Hemp" type="Sprite2D" parent="In"]
+position = Vector2(43, -257)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Small" type="Sprite2D" parent="In"]
+position = Vector2(259, -256)
+texture = ExtResource("p4")
+centered = false

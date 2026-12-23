@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/mark_lamp.gd" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/tin_shade.svg" id="shade"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/falling_light.gdshader" id="falling_light"]
+
+[sub_resource type="ShaderMaterial" id="Falls"]
+shader = ExtResource("falling_light")
+shader_parameter/tint = Color(1, 0.78, 0.46, 1)
+shader_parameter/strength = 0.3
+shader_parameter/borders = Vector4(0.39, 0.61, 0.04, 0.96)
+shader_parameter/soft = Vector2(0.16, 0.16)
+shader_parameter/rim = 0.35
+shader_parameter/remains = 0.45
+
+[sub_resource type="CanvasItemMaterial" id="Adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fades"]
+offsets = PackedFloat32Array(0, 0.62, 0.8, 1)
+colors = PackedColorArray(1, 0.76, 0.44, 0.42, 1, 0.72, 0.4, 0.3, 1, 0.68, 0.36, 0.08, 1, 0.6, 0.3, 0)
+
+[sub_resource type="GradientTexture2D" id="Round"]
+gradient = SubResource("Fades")
+width = 128
+height = 52
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("Fades")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="MarkLamp" type="Node2D"]
+z_index = -1
+script = ExtResource("lamp")
+
+[node name="Spot" type="Sprite2D" parent="."]
+material = SubResource("Adds")
+position = Vector2(0, 86)
+texture = SubResource("Round")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Light" type="Node2D" parent="Body"]
+
+[node name="Cone" type="ColorRect" parent="Body/Light"]
+material = SubResource("Falls")
+offset_left = -60.0
+offset_top = 15.0
+offset_right = 60.0
+offset_bottom = 107.0
+mouse_filter = 2
+
+[node name="Glow" type="Sprite2D" parent="Body/Light"]
+material = SubResource("Adds")
+position = Vector2(0, 14)
+texture = SubResource("Glow")
+
+[node name="Shade" type="Sprite2D" parent="Body"]
+texture_filter = 1
+position = Vector2(0, 8)
+texture = ExtResource("shade")

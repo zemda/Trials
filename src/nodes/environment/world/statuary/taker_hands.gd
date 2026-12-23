@@ -14,6 +14,8 @@ const TOPS := Vector2(24.0, 56.0)
 const NEAR := Vector2(-16.0, 76.0)
 ## s to open again after a clap
 const REOPEN := 0.5
+## s before they are shut in which he is gone behind them
+const GONE := 0.2
 
 ## px to his middle
 @export var within := 3.0 * TILE
@@ -103,3 +105,6 @@ func _show() -> void:
 	var apart := OPEN * (1.0 - clampf(_held / patience, 0.0, 1.0)) if _held >= 0.0 else OPEN * (1.0 + _held / REOPEN)
 	_upper.rotation = -apart
 	_lower.rotation = apart
+	var hole := clampf(minf(_held, patience - _held) / GONE - 0.5, 0.0, 1.0)
+	_upper.set_instance_shader_parameter(GiantHand.HOLE, hole)
+	_lower.set_instance_shader_parameter(GiantHand.HOLE, hole)

@@ -16,9 +16,8 @@ const SINKS_BY := 26.0
 const OUT_OF_SIGHT := 1.1
 const WHOLE := -1.0
 const LOOKS := 3
-## px the waves come up from under it, and s
-const COMES_UP := 18.0
-const COMES_IN := 0.14
+## seconds after it has landed at which each look of the splinters is over
+const FLIES: Array[float] = [0.04, 0.08, 0.14, 0.22, 0.33, 0.46, 0.62, 0.8]
 
 var row: FallingFloor
 
@@ -29,9 +28,9 @@ var _home := Vector2.ZERO
 
 @onready var _shape: CollisionShape2D = $Shape
 @onready var _look: Sprite2D = $Look
-@onready var _waves: Sprite2D = $Waves
+@onready var _shade: Sprite2D = $Shade
+@onready var _splinters: Sprite2D = $Splinters
 @onready var _look_home := _look.position
-@onready var _waves_home := _waves.position
 
 
 func _ready() -> void:
@@ -55,6 +54,7 @@ func _physics_process(delta: float) -> void:
 		if _is_stepped_on():
 			_since = 0.0
 			_look.frame_coords.x = 1
+			_shade.visible = false
 			cracked.emit()
 			_is_wanted_back = false
 		return
@@ -69,8 +69,10 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position = _home + Vector2(0.0, _fallen())
 	_look.position.y = _look_home.y + (1.5 * sin(_since * 90.0) if _since < row.breaks_after else 0.0)
-	_waves.visible = row.house.is_turned and _since >= _lands_after
-	_waves.position.y = _waves_home.y + COMES_UP * (1.0 - smoothstep(0.0, COMES_IN, _since - _lands_after))
+	var look := FLIES.bsearch(_since - _lands_after)
+	_splinters.visible = row.house.is_turned and _since >= _lands_after and look < FLIES.size()
+	if _splinters.visible:
+		_splinters.frame = look
 
 
 func _be_whole() -> void:
@@ -86,7 +88,8 @@ func _be_whole() -> void:
 	_look.frame_coords.x = 0
 	_look.flip_v = row.house.is_turned
 	_look.position = _look_home
-	_waves.visible = false
+	_shade.visible = row.house.is_turned
+	_splinters.visible = false
 	reset_physics_interpolation()
 
 

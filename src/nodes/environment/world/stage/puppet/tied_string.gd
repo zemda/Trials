@@ -1,6 +1,10 @@
 class_name TiedString
 extends TickView
 ## A puppet's string, up into the flies. What it has climbed of it runs down in front of it and up again behind it.
+## Under a ledge it is tight up to the edge of it and slack from there on.
+
+## a pull on it ends there
+signal caught(at: Vector2)
 
 const POINTS := 56
 const LOOP := 14
@@ -24,6 +28,13 @@ const TELEPORT := 64.0
 ## px of it that jump while a pull runs up on it, and a place where none is seen
 const PULL := 60.0
 const AWAY := 10000.0
+## s until it lies on an edge, and until it has slipped off
+const LIES := 0.08
+const SLIPS := 0.2
+## px the slack part hangs out over the edge and down from it, and over which it does
+const HANGS_OUT := 9.0
+const HANGS_DOWN := 11.0
+const SLACK_FOR := 90.0
 ## it runs over the figure, the far side of the loop under it
 const BEHIND := -2
 
@@ -37,7 +48,13 @@ const BEHIND := -2
 ## px/s with which a loop is drawn up, and px/s² until then
 @export var reel := 1300.0
 @export var reel_gain := 5200.0
+## px over its lower end in which something may be in its way
+@export var looks_up := 320.0
 
+## somebody up there has its other end in his hand
+var is_led := false
+## world y over which nothing is in its way
+var sky := -INF
 ## x of it in the hands, NAN while they do not have it
 var held_at := NAN
 ## px its upper end stays behind
@@ -56,6 +73,7 @@ var _down := PackedVector2Array()
 var _far := PackedVector2Array()
 var _is_lit := false
 var _behind := Node2D.new()
+var _edge := StringEdge.new()
 
 
 func _ready() -> void:
@@ -98,6 +116,7 @@ func step(tie: Vector2, back: float, climbed: float, delta: float) -> void:
 	var last := _current as StringPose
 	if _fresh or tie.distance_squared_to(last.tie) > TELEPORT * TELEPORT:
 		restart()
+		_edge.forget()
 		last = StringPose.new()
 		last.tie = tie
 		last.strand = tie.x
@@ -110,7 +129,22 @@ func step(tie: Vector2, back: float, climbed: float, delta: float) -> void:
 	else:
 		_hold(last, climbed, delta)
 	_shake(last, delta)
+	_bend(last, delta)
 	_next = capture(_next)
+
+
+func _bend(last: StringPose, delta: float) -> void:
+	_edge.look(get_world_2d().direct_space_state, _next.tie, maxf(_next.tie.y - minf(looks_up, length), sky))
+	var lies := _edge.at.is_finite() and (last.bent == 0.0 or _edge.at.is_equal_approx(last.edge))
+	_next.edge = _edge.at if lies else last.edge
+	_next.side = _edge.side if lies else last.side
+	_next.bent = move_toward(last.bent, float(lies), delta / (LIES if lies else SLIPS))
+	if _edge.under.is_finite():
+		var up := _next.tie.y - _edge.under.y
+		if _next.pull >= up and _next.pull < AWAY:
+			if last.pull < up:
+				caught.emit(_edge.at if _edge.at.is_finite() else _edge.under)
+			_next.pull = AWAY
 
 
 func _hold(last: StringPose, climbed: float, delta: float) -> void:
@@ -172,10 +206,30 @@ func _trace_up(shown: StringPose, end: float) -> void:
 		var up := share * length
 		var x := lerpf(end, shown.strand, smoothstep(0.0, bends, up)) - shown.lean * share
 		_up[i] = Vector2(x + shown.bow * sin(share * PI) + shown.shake * sin(share * PI * 5.0), shown.tie.y - up)
+	if shown.bent > 0.0:
+		_lay_over(shown, end)
 	if shown.pull < length + PULL:
 		_run_up(shown.pull)
 	elif _is_lit:
 		_light(AWAY)
+
+
+func _lay_over(shown: StringPose, end: float) -> void:
+	var high := maxf(shown.tie.y - shown.edge.y, 1.0)
+	var is_over := false
+	for i in POINTS:
+		var up := _shares[i] * length
+		var at := Vector2(lerpf(end, shown.edge.x, up / high) + shown.shake * sin(up / high * PI), shown.tie.y - up)
+		if up >= high:
+			var past := (up - high) / SLACK_FOR
+			var hangs := sin(minf(past * 3.0, 1.0) * PI) * HANGS_DOWN
+			at = Vector2(shown.edge.x + shown.side * HANGS_OUT * (1.0 - exp(-past * 5.0)) + shown.bow + 3.0 * exp(-past) * sin(past * 7.0), at.y + hangs)
+			if is_led:
+				at.x = lerpf(at.x, _up[i].x, smoothstep(high, length, up))
+			if not is_over:
+				is_over = true
+				at = shown.edge
+		_up[i] = _up[i].lerp(at, shown.bent)
 
 
 func _run_up(pull: float) -> void:

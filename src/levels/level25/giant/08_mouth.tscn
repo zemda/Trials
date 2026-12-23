@@ -1,9 +1,24 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_4csyj"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_itjkl"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_2buqv"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_ig6if"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_8_lip.svg" id="2_8_lip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_8_brow.svg" id="2_8_brow"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_2_left.svg" id="2_2_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_puff.svg" id="2_puff"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/giant_mouth.gd" id="giant_mouth"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="Gradient" id="BreathFades"]
+offsets = PackedFloat32Array(0, 0.18, 1)
+colors = PackedColorArray(0.5, 0.58, 0.76, 0, 0.5, 0.58, 0.76, 0.16, 0.5, 0.58, 0.76, 0)
+
+[sub_resource type="Curve" id="BreathGrows"]
+_data = [Vector2(0, 0.24), 0.0, 0.9, 0, 0, Vector2(1, 1), 0.4, 0.0, 0, 0]
+point_count = 2
 
 [node name="B08Mouth" type="Node2D" unique_id=1241496333]
 
@@ -20,23 +35,155 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=437487765]
 position = Vector2(-88, -1800)
 
-[node name="Number" type="Label" parent="." unique_id=1031547077]
-z_index = -4
-offset_left = -128.0
-offset_top = -1912.0
-offset_right = -128.0
-offset_bottom = -1912.0
-theme_override_fonts/font = ExtResource("2_itjkl")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.8"
-
 [node name="Checkpoint" parent="." unique_id=1058514013 instance=ExtResource("3_2buqv")]
 position = Vector2(-88, -1812)
 
 [node name="Threshold" parent="." unique_id=1154323818 instance=ExtResource("4_ig6if")]
-position = Vector2(16, -1824)
-size = Vector2i(4, 4)
+position = Vector2(40, -1832)
+size = Vector2i(3, 5)
 
-[node name="2-8 one gold window, high over the city behind him" type="Marker2D" parent="." unique_id=1180736973]
-position = Vector2(-320, -2016)
+[node name="Face" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Lip"), NodePath("Under"), NodePath("Locks"), NodePath("Band"), NodePath("LockLeft"), NodePath("LockRight")]
+most = 0.42
+
+[node name="Lip" type="Sprite2D" parent="Face"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-128, -1792)
+scale = Vector2(2, 2)
+region_enabled = true
+region_rect = Rect2(24, 0, 128, 32)
+texture = ExtResource("2_8_lip")
+centered = false
+
+[node name="Under" type="Sprite2D" parent="Face"]
+z_index = 1
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-128, -1736)
+scale = Vector2(2, 2)
+region_enabled = true
+region_rect = Rect2(24, 28, 128, 6)
+texture = ExtResource("2_8_lip")
+centered = false
+
+[node name="Locks" type="Sprite2D" parent="Face"]
+z_index = -1
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-176, -1792)
+scale = Vector2(2, 2)
+texture = ExtResource("2_8_lip")
+centered = false
+
+[node name="Band" type="Sprite2D" parent="Face"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-128, -2048)
+scale = Vector2(2, 2)
+texture = ExtResource("2_8_brow")
+centered = false
+
+[node name="LockLeft" type="Sprite2D" parent="Face"]
+z_index = 1
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-176, -1793)
+scale = Vector2(2, 2)
+region_enabled = true
+region_rect = Rect2(0, 1, 40, 7)
+texture = ExtResource("2_8_lip")
+centered = false
+
+[node name="LockRight" type="Sprite2D" parent="Face"]
+z_index = 1
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(76, -1793)
+scale = Vector2(2, 2)
+region_enabled = true
+region_rect = Rect2(126, 1, 50, 7)
+texture = ExtResource("2_8_lip")
+centered = false
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Face"]
+rect = Rect2(-176, -2048, 352, 392)
+
+[node name="Eaten" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 0
+script = ExtResource("seen_stone")
+stones = [NodePath("Arm"), NodePath("Legs")]
+most = 0.9
+
+[node name="Arm" type="Sprite2D" parent="Eaten"]
+material = ExtResource("marble")
+position = Vector2(44, -1823)
+texture = ExtResource("2_2_left")
+centered = false
+hframes = 4
+frame = 3
+
+[node name="Legs" type="Sprite2D" parent="Eaten"]
+material = ExtResource("marble")
+position = Vector2(-16, -1823)
+scale = Vector2(-1, 1)
+texture = ExtResource("2_2_left")
+centered = false
+hframes = 4
+frame = 1
+
+[node name="Breath" type="CPUParticles2D" parent="Eaten"]
+position = Vector2(0, -1822)
+amount = 12
+lifetime = 3.6
+preprocess = 3.6
+randomness = 0.5
+local_coords = false
+texture = ExtResource("2_puff")
+emission_shape = 3
+emission_rect_extents = Vector2(34, 1)
+direction = Vector2(0, -1)
+spread = 14.0
+gravity = Vector2(0, -3.5)
+initial_velocity_min = 6
+initial_velocity_max = 14
+scale_amount_min = 2.38
+scale_amount_max = 3.4
+scale_amount_curve = SubResource("BreathGrows")
+color_ramp = SubResource("BreathFades")
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Eaten"]
+rect = Rect2(-80, -1880, 190, 90)
+
+[node name="Mouth" type="Node2D" parent="."]
+position = Vector2(0, -1792)
+script = ExtResource("giant_mouth")
+
+[node name="Breath" type="CPUParticles2D" parent="Mouth"]
+position = Vector2(4, -34)
+emitting = false
+amount = 26
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.75
+randomness = 0.4
+texture = ExtResource("2_puff")
+emission_shape = 3
+emission_rect_extents = Vector2(26, 9)
+direction = Vector2(-1, -0.15)
+spread = 60.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 40.0
+initial_velocity_max = 110.0
+damping_min = 40.0
+damping_max = 60.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("BreathGrows")
+color_ramp = SubResource("BreathFades")
+
+[node name="Sound" type="Node2D" parent="Mouth"]
+script = ExtResource("cue")
+reach = 900.0

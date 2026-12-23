@@ -2,13 +2,21 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/marks/stand_mark.gd" id="mark"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="sign"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_spot.svg" id="spot"]
+
+[sub_resource type="CanvasItemMaterial" id="Shines"]
+blend_mode = 1
+light_mode = 1
 
 [node name="Mark" type="Node2D"]
 z_index = -1
 script = ExtResource("mark")
 
+[node name="Spot" type="Sprite2D" parent="."]
+material = SubResource("Shines")
+position = Vector2(0, -20)
+texture = ExtResource("spot")
+
 [node name="Sign" type="Sprite2D" parent="."]
-texture_filter = 2
-position = Vector2(0, -5)
-scale = Vector2(0.5, 0.5)
+position = Vector2(0, -11)
 texture = ExtResource("sign")

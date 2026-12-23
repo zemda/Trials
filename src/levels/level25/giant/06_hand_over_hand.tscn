@@ -1,10 +1,12 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_r085e"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_vsupc"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_wsnnn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_body.tscn" id="4_body"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="5_view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_6_pin.svg" id="2_6_pin"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
 
 [node name="B06HandOverHand" type="Node2D" unique_id=949178808]
 
@@ -21,21 +23,11 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1249748797]
 position = Vector2(-248, -712)
 
-[node name="Number" type="Label" parent="." unique_id=331761548]
-z_index = -4
-offset_left = -288.0
-offset_top = -824.0
-offset_right = -288.0
-offset_bottom = -824.0
-theme_override_fonts/font = ExtResource("2_vsupc")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.6"
-
 [node name="Checkpoint2" parent="." unique_id=1784398441 instance=ExtResource("3_wsnnn")]
 position = Vector2(8, -1124)
 
 [node name="Stranger" parent="." instance=ExtResource("4_body")]
+modulate = Color(1.6, 1.6, 1.6, 1)
 position = Vector2(120, -1280)
 leap = Vector2(190, -80)
 
@@ -44,3 +36,28 @@ position = Vector2(0, -1344)
 size = Vector2i(46, 66)
 middle = Vector2(0, 64)
 picture = Vector2i(52, 92)
+
+[node name="Brooch" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Pin"), NodePath("Point")]
+most = 0.95
+
+[node name="Pin" type="Sprite2D" parent="Brooch"]
+z_index = 1
+material = ExtResource("marble")
+position = Vector2(-32, -1104)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 19)
+texture = ExtResource("2_6_pin")
+centered = false
+
+[node name="Point" type="Sprite2D" parent="Brooch"]
+z_index = -1
+material = ExtResource("marble")
+position = Vector2(-32, -1104)
+texture = ExtResource("2_6_pin")
+centered = false
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Brooch"]
+rect = Rect2(-32, -1104, 64, 44)

@@ -3,6 +3,9 @@ extends AnimatableBody2D
 
 const LOOK := &"look"
 const EYES := &"eyes"
+## how it hangs on the edge of a step
+const UPRIGHT := deg_to_rad(70.0)
+const LIFT := 14.0
 
 ## px from its place, to the side it faces
 @export var jaws := Rect2(16.0, -6.0, 16.0, 36.0)
@@ -20,20 +23,34 @@ var heading := 1.0
 @onready var _grind: StoneGrind = $Grind
 
 
-func put(at: Vector2, to: float, there: bool) -> void:
+func put(at: Vector2, to: float, there: bool, carrying: bool) -> void:
 	position = at
 	if to != 0.0:
 		heading = signf(to)
 	_art.scale.x = heading
 	visible = there
-	if _shape.disabled == there:
-		_shape.set_deferred(&"disabled", not there)
+	if _shape.disabled == carrying:
+		_shape.set_deferred(&"disabled", not carrying)
+
+
+func fade(share: float) -> void:
+	_art.modulate.a = clampf(share, 0.0, 1.0)
+
+
+func climb(share: float) -> void:
+	_art.rotation = -UPRIGHT * share * heading
+	_art.position.y = -LIFT * share
 
 
 func follow(pace: float) -> void:
-	_art.position.x = signf(sin(held * 24.0)) if held > 0.0 and held < 1.0 else 0.0
+	_art.position.x = PlayerGaze.shiver(held)
 	_dust.emitting = pace > 0.0
 	_grind.follow(pace)
+
+
+func shake_off() -> void:
+	_art.position.x = 1.5 * signf(sin(along * 0.6))
+	_dust.emitting = true
 
 
 func light(eyes: Vector2, seen: bool) -> void:

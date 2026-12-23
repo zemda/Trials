@@ -1,12 +1,19 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/prompter/prompter.gd" id="prompter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/prompter/box.svg" id="box"]
 
 [node name="Prompter" type="Node2D"]
+z_index = -1
 script = ExtResource("prompter")
 
 [node name="Card" type="Sprite2D" parent="."]
 visible = false
-z_index = 5
 texture_filter = 2
 scale = Vector2(0.5, 0.5)
+
+[node name="Box" type="Sprite2D" parent="."]
+texture_filter = 2
+position = Vector2(0, -12.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("box")

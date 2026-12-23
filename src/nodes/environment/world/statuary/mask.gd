@@ -12,7 +12,6 @@ signal lids_moved(open: bool, glow: float)
 
 const FAINT := 0.22
 const SOURCE := &"source"
-const IS_LINE := &"is_line"
 
 @export var look: MaskLook
 @export var lids: FSM
@@ -43,7 +42,6 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	look.set_instance_shader_parameter(SOURCE, look.to_local(_eyes.global_position))
-	look.set_instance_shader_parameter(IS_LINE, (look.light.b + look.edge.b) / 2.0)
 	look.turned_back.connect(_on_turned_back)
 	lids.host = self
 	reset()

@@ -29,7 +29,7 @@ func _physics_process(_delta: float) -> void:
 func _fall_silent() -> void:
 	if _player.is_dead or not clock.active:
 		return
-	clock.active = false
+	clock.fall_silent()
 	for weaver in weavers:
 		weaver.leave()
 	set_physics_process(true)

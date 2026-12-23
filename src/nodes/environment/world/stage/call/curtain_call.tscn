@@ -10,6 +10,15 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/states/state_calls.gd" id="calls"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/states/state_over.gd" id="over"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/try_guests.gd" id="guests"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/call/try_guest.tscn" id="guest"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/states/state_bows.gd" id="bows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/call/crane_hook.svg" id="crane_hook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/call/wolf_tooth.svg" id="wolf_tooth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/call/house_lamp.svg" id="house_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/call/spool.svg" id="spool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/call/stone_hand.svg" id="stone_hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/call/paint_tin.svg" id="paint_tin"]
 
 [node name="CurtainCall" type="Node2D"]
 script = ExtResource("call")
@@ -28,6 +37,65 @@ own_world_2d = true
 size = Vector2i(2, 2)
 render_target_update_mode = 0
 
+[node name="Guests" type="Node2D" parent="." node_paths=PackedStringArray("room")]
+z_index = -1
+script = ExtResource("guests")
+room = NodePath("../Crowd/Room")
+
+[node name="Harbour" parent="Guests" instance=ExtResource("guest")]
+position = Vector2(-92, 0)
+act = "res://levels/level26/Level26Harbour.tscn"
+comes_from = -368.0
+
+[node name="Prop" parent="Guests/Harbour/Light" index="2"]
+position = Vector2(-54, -56)
+texture = ExtResource("crane_hook")
+
+[node name="Beast" parent="Guests" instance=ExtResource("guest")]
+position = Vector2(92, 0)
+act = "res://levels/level26/Level26Beast.tscn"
+comes_from = 298.0
+
+[node name="Prop" parent="Guests/Beast/Light" index="2"]
+position = Vector2(14, -50)
+texture = ExtResource("wolf_tooth")
+
+[node name="Town" parent="Guests" instance=ExtResource("guest")]
+position = Vector2(-176, 0)
+act = "res://levels/level26/Level26Town.tscn"
+comes_from = -284.0
+
+[node name="Prop" parent="Guests/Town/Light" index="2"]
+position = Vector2(-44, -62)
+texture = ExtResource("house_lamp")
+
+[node name="Weave" parent="Guests" instance=ExtResource("guest")]
+position = Vector2(176, 0)
+act = "res://levels/level26/Level26Weave.tscn"
+comes_from = 214.0
+
+[node name="Prop" parent="Guests/Weave/Light" index="2"]
+position = Vector2(14, -46)
+texture = ExtResource("spool")
+
+[node name="Stone" parent="Guests" instance=ExtResource("guest")]
+position = Vector2(-260, 0)
+act = "res://levels/level26/Level26Stone.tscn"
+comes_from = -200.0
+
+[node name="Prop" parent="Guests/Stone/Light" index="2"]
+position = Vector2(-62, -58)
+texture = ExtResource("stone_hand")
+
+[node name="Loft" parent="Guests" instance=ExtResource("guest")]
+position = Vector2(260, 0)
+act = "res://levels/level26/Level26Loft.tscn"
+comes_from = 130.0
+
+[node name="Prop" parent="Guests/Loft/Light" index="2"]
+position = Vector2(15, -48)
+texture = ExtResource("paint_tin")
+
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("fsm")
 default_state_path = NodePath("state_waits")
@@ -42,6 +110,9 @@ script = ExtResource("knocks")
 [node name="state_calls" type="Node" parent="FSM"]
 script = ExtResource("calls")
 
+[node name="state_bows" type="Node" parent="FSM"]
+script = ExtResource("bows")
+
 [node name="state_over" type="Node" parent="FSM"]
 script = ExtResource("over")
 
@@ -51,3 +122,10 @@ reach = 2200.0
 echo = 0.5
 
 [connection signal="knocked" from="." to="Sound" method="say" binds=[&"knock"]]
+
+[editable path="Guests/Harbour"]
+[editable path="Guests/Beast"]
+[editable path="Guests/Town"]
+[editable path="Guests/Weave"]
+[editable path="Guests/Stone"]
+[editable path="Guests/Loft"]

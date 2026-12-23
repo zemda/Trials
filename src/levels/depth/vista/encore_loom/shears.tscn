@@ -94,7 +94,6 @@ distant = true
 level_shadows = false
 near_scale = 0.64
 far_scale = 0.636
-still = true
 
 [node name="Left" type="Sprite2D" parent="Posts"]
 material = SubResource("Plain")

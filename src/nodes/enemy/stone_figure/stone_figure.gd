@@ -3,6 +3,9 @@ extends AnimatableBody2D
 ## Somebody who turned to stone in the middle of a step. Once he has gone past it gets up and comes after him in the dark
 ## behind his back, right up to him, with its hand out. It stops in the tick he turns round, and then one can stand on it.
 
+## off its knees, behind his back
+signal rose
+
 const LOOK := &"look"
 const EYES := &"eyes"
 const THERE := &"there"
@@ -13,8 +16,6 @@ const BAIT := &"stone_bait"
 const WALLS := &"stone_walls"
 ## what carries it besides the ground of the level
 const FLOORS := &"stone_floors"
-## s until it has gone dark, it does not stir before
-const FADE := 0.25
 ## nobody sees it move: what is left of it then, and s until it can be made out again
 const GHOST := 0.1
 const SETTLES := 0.35
@@ -45,6 +46,8 @@ enum Pose { KNEELS, RISES, STANDS, REACHES, BEGS }
 @export var beat: Control
 ## px above or below its floor that still are its storey
 @export var storey := 48.0
+## what it wears of the same stone
+@export var limbs: Array[Sprite2D] = []
 @export_group("Rocking")
 ## it walks like a heavy statue that is moved from edge to edge: px of one turn, and rad it leans
 @export var stride := 15.0
@@ -103,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	if risen == 0.0 and absf(_player.global_position.x - global_position.x) > ReplayTrack.REACH.x:
 		return
 	var seen := _gaze.holds(global_position + HEART) or _carries()
-	_look = 1.0 if seen else maxf(_look - delta / FADE, 0.0)
+	_look = 1.0 if seen else maxf(_look - delta / PlayerGaze.HOLDS, 0.0)
 	stirs = not seen and _look == 0.0
 	pace = 0.0
 	_there = minf(_there + delta / SETTLES, 1.0)
@@ -122,10 +125,19 @@ func _physics_process(delta: float) -> void:
 func _process(_delta: float) -> void:
 	if not _screen.is_on_screen():
 		return
-	for stone: Sprite2D in [_art, _plinth]:
-		stone.set_instance_shader_parameter(LOOK, 1.0 if _gaze.sees(stone.global_position) else _look)
-		stone.set_instance_shader_parameter(EYES, _gaze.eyes())
+	var lit := 1.0 if _gaze.sees(_art.global_position) else _look
+	_light(_art, lit)
+	_light(_plinth, 1.0 if _gaze.sees(_plinth.global_position) else _look)
+	for limb in limbs:
+		_light(limb, lit)
+		limb.set_instance_shader_parameter(THERE, _there)
 	_art.set_instance_shader_parameter(THERE, _there)
+	_art.position.x = PlayerGaze.shiver(_look)
+
+
+func _light(stone: Sprite2D, look: float) -> void:
+	stone.set_instance_shader_parameter(LOOK, look)
+	stone.set_instance_shader_parameter(EYES, _gaze.eyes())
 
 
 func reset() -> void:

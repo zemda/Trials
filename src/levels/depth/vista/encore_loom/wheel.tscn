@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/beam.svg" id="beam"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/belt.svg" id="belt"]
 [ext_resource type="Script" path="res://levels/depth/life/encore_loom/winding_wheels.gd" id="winding_wheels"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/belt.gdshader" id="shade_belt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wheel_s.svg" id="wheel_s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wheel.svg" id="wheel"]
 
@@ -21,6 +22,9 @@ shader_parameter/reach = 105.0
 shader_parameter/glow = Color(0.5, 0.33, 0.36, 1)
 shader_parameter/dusk = Color(0.1, 0.085, 0.125, 1)
 shader_parameter/flicker = 0.07
+
+[sub_resource type="ShaderMaterial" id="Belt"]
+shader = ExtResource("shade_belt")
 
 [node name="WheelPlanes" type="Node2D"]
 z_index = -5
@@ -57,41 +61,54 @@ texture = ExtResource("beam")
 centered = false
 
 [node name="BeltUpperLeft" type="Sprite2D" parent="House/Turned"]
-material = SubResource("Plain")
+material = SubResource("Belt")
 position = Vector2(-13, -124)
 rotation = -0.4815
 texture = ExtResource("belt")
 texture_filter = 2
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 7)
 
 [node name="BeltUpperRight" type="Sprite2D" parent="House/Turned"]
-material = SubResource("Plain")
+material = SubResource("Belt")
 position = Vector2(395, -124)
 rotation = 0.4815
 scale = Vector2(-1, 1)
 texture = ExtResource("belt")
 texture_filter = 2
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 7)
 
 [node name="BeltLowerLeft" type="Sprite2D" parent="House/Turned"]
-material = SubResource("Plain")
+material = SubResource("Belt")
 position = Vector2(-13, 110)
 rotation = 0.4815
 scale = Vector2(1, -1)
 texture = ExtResource("belt")
 texture_filter = 2
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 7)
 
 [node name="BeltLowerRight" type="Sprite2D" parent="House/Turned"]
-material = SubResource("Plain")
+material = SubResource("Belt")
 position = Vector2(395, 110)
 rotation = -0.4815
 scale = Vector2(-1, -1)
 texture = ExtResource("belt")
 texture_filter = 2
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 7)
 
-[node name="Wheels" type="Node2D" parent="House/Turned" node_paths=PackedStringArray("wheels")]
+[node name="Wheels" type="Node2D" parent="House/Turned" node_paths=PackedStringArray("wheels", "belts")]
 position = Vector2(191, -7)
 script = ExtResource("winding_wheels")
 wheels = [NodePath("Big"), NodePath("Left"), NodePath("Right")]
 gears = PackedFloat32Array(1, 3, 3)
+belts = [NodePath("../BeltUpperLeft"), NodePath("../BeltUpperRight"), NodePath("../BeltLowerLeft"), NodePath("../BeltLowerRight")]
 
 [node name="Left" type="Sprite2D" parent="House/Turned/Wheels"]
 material = SubResource("Plain")

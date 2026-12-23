@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_4kpx6"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_hu7nu"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_wocmb"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/cocoon/cocoon_ram.tscn" id="x4_cocoon_ram"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/cocoon/cocoon.tscn" id="x5_cocoon"]
@@ -9,8 +8,11 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/cocoon/cocoon_archer.tscn" id="x7_cocoon_arche"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/cocoon/cocoon_open.tscn" id="x8_cocoon_open"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth_roll.svg" id="x9_roll"]
-
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.8_rolled_up.svg" id="x9_roll"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_1_silk.svg" id="d_3_1_silk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_1_trail.svg" id="d_3_1_trail"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="d_cloth_gd"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dye_drip.tscn" id="d_drip"]
 [node name="B01Loft" type="Node2D" unique_id=1347841953]
 
 [node name="Tiles" parent="." unique_id=100243958 instance=ExtResource("1_4kpx6")]
@@ -55,3 +57,24 @@ string = 82.4
 [node name="CocoonOpen" parent="." instance=ExtResource("x8_cocoon_open")]
 position = Vector2(-48, -54.4)
 string = 117.6
+
+[node name="Trail" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-160, -6)
+texture = ExtResource("d_3_1_trail")
+centered = false
+
+[node name="Silk" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(-164, 0)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_3_1_silk")
+links = 6
+sway = 0.05
+push_radius = 10.0
+
+[node name="CocoonDrip" parent="." instance=ExtResource("d_drip")]
+modulate = Color(0.78, 0.74, 0.86, 1)
+position = Vector2(-46.4, -25.6)
+min_wait = 0.9
+max_wait = 2.2

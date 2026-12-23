@@ -5,10 +5,20 @@
 [ext_resource type="PackedScene" path="res://levels/depth/themes/statuary_house.tscn" id="depth_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/statuary_house_foreground.tscn" id="front_res"]
 [ext_resource type="Resource" path="res://levels/sound/kits/statuary_house.tres" id="sound_res"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/still/house.svg" id="still"]
+
+[sub_resource type="Resource" id="flat_0"]
+script = ExtResource("layer_script")
+texture = ExtResource("still")
+loop_rows = 256
+scroll = Vector2(0.25, 0.25)
+offset = Vector2(0, 2000)
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
+sound = ExtResource("sound_res")
 params = Dictionary[StringName, Variant]({
 &"aurora_intensity": 0.0,
 &"horizon_color": Color(0.03, 0.036, 0.06, 1),
@@ -22,3 +32,4 @@ params = Dictionary[StringName, Variant]({
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("front_res")
 sound = ExtResource("sound_res")
+flat_layers = Array[ExtResource("layer_script")]([SubResource("flat_0")])

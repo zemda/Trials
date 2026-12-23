@@ -1,11 +1,11 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_2q04m"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ee644"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_tjh5o"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/eye.tscn" id="eye"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="gate"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://levels/level24/looms/dress/07_three_eyes.tscn" id="dress"]
 
 [node name="B07ThreeEyes" type="Node2D" unique_id=2116877133]
 
@@ -18,19 +18,10 @@ offset_right = 768.0
 offset_bottom = 48.0
 mouse_filter = 2
 
+[node name="Dress" parent="." instance=ExtResource("dress")]
+
 [node name="Entry" type="Marker2D" parent="." unique_id=1562677214]
 position = Vector2(16, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1075140792]
-z_index = -4
-offset_left = -24.0
-offset_top = -120.0
-offset_right = -24.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_ee644")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "4.7"
 
 [node name="Checkpoint" parent="." unique_id=449424333 instance=ExtResource("3_tjh5o")]
 position = Vector2(-24, -20)

@@ -2,10 +2,38 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/loom/thread_shears.gd" id="shears"]
 [ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.3_shears_a.svg" id="over"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.3_shears_b.svg" id="under"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/4.3_end.svg" id="end"]
 
 [node name="ThreadShears" type="Node2D"]
 z_index = 2
 script = ExtResource("shears")
+
+[node name="Under" type="Sprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("under")
+
+[node name="Over" type="Sprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("over")
+
+[node name="Ends" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.7
+local_coords = false
+texture = ExtResource("end")
+direction = Vector2(-1, -0.6)
+spread = 50.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 20.0
+initial_velocity_max = 70.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+angle_max = 180.0
 
 [node name="Sound" type="VisibleOnScreenNotifier2D" parent="."]
 script = ExtResource("sound_loop")

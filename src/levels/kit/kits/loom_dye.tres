@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapKit" format=3]
+
+[ext_resource type="Script" path="res://levels/kit/map_kit.gd" id="1_kit"]
+[ext_resource type="Resource" path="res://assets/sprites/kits/loom_dye/block_skin.tres" id="skin_res"]
+
+[resource]
+script = ExtResource("1_kit")
+folder = "res://assets/sprites/kits/loom"
+plate_tint = Color(0.07, 0.055, 0.075, 1)
+art_shade = Color(0.5, 0.46, 0.5, 1)
+exit_color = Color(0.62, 0.42, 0.75, 1)
+teleport_color = Color(0.44, 0.66, 0.61, 1)
+checkpoint_idle = Color(0.3, 0.26, 0.27, 1)
+checkpoint_lit = Color(0.96, 0.84, 0.6, 1)
+tide = Dictionary[StringName, Color]({
+&"bubble_color": Color(0.86, 0.6, 1, 0.3),
+&"calm_color": Color(0.84, 0.66, 0.96, 1),
+&"crest_color": Color(0.93, 0.75, 1, 1),
+&"foam_color": Color(0.88, 0.66, 1, 1),
+&"glint_a": Color(0.72, 0.47, 0.86, 0.32),
+&"glint_b": Color(0.86, 0.7, 0.92, 0.32),
+&"rock_shade": Color(0, 0, 0, 0.4)
+})
+block_skin = ExtResource("skin_res")

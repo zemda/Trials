@@ -80,6 +80,7 @@ tile_map_data = PackedByteArray("AACJAA8AAQACAAIAAACIAA8AAQABAAIAAACHAA8AAQABAAI
 
 [node name="Gaze" parent="Objects" unique_id=582586786 instance=ExtResource("16_o6u0j")]
 position = Vector2(144, -48)
+side = -1
 
 [node name="LeftBody" parent="Objects" instance=ExtResource("17_lb0dy")]
 position = Vector2(160, -48)

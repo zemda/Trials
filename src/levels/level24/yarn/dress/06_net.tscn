@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_wall.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_cage.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_chains.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_peg.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_island.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_island_b.svg" id="p6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_long.svg" id="p7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_corner.svg" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_rack.svg" id="p9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_06_trough.svg" id="p10"]
+
+[node name="NetDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Chains" type="Sprite2D" parent="Behind"]
+position = Vector2(72, -402)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Peg" type="Sprite2D" parent="Behind"]
+position = Vector2(438, -429)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Rack" type="Sprite2D" parent="Behind"]
+position = Vector2(85, -73)
+texture = ExtResource("p9")
+centered = false
+
+[node name="Trough" type="Sprite2D" parent="Behind"]
+position = Vector2(826, -31)
+texture = ExtResource("p10")
+centered = false
+
+[node name="Trough2" type="Sprite2D" parent="Behind"]
+position = Vector2(788, -271)
+texture = ExtResource("p10")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Wall" type="Sprite2D" parent="In"]
+position = Vector2(-125, -211)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Cage" type="Sprite2D" parent="In"]
+position = Vector2(68, -226)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Island" type="Sprite2D" parent="In"]
+position = Vector2(339, 11)
+texture = ExtResource("p5")
+centered = false
+
+[node name="IslandB" type="Sprite2D" parent="In"]
+position = Vector2(563, 11)
+texture = ExtResource("p6")
+centered = false
+
+[node name="Long" type="Sprite2D" parent="In"]
+position = Vector2(778, -224)
+texture = ExtResource("p7")
+centered = false
+
+[node name="Corner" type="Sprite2D" parent="In"]
+position = Vector2(967, -197)
+texture = ExtResource("p8")
+centered = false

@@ -46,13 +46,13 @@ offsets = PackedFloat32Array(0, 0.12, 0.6, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
 
 [sub_resource type="Curve" id="ducks"]
-_limits = [0.0, 1.0, 0.0, 0.6]
-_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.09, 0.16), 0.0, 0.0, 1, 1, Vector2(0.16, 0.16), 0.0, 0.0, 1, 1, Vector2(0.32, 0.72), 0.0, 0.0, 1, 1, Vector2(0.6, 1), 0.0, 0.0, 1, 1]
+_limits = [0.0, 1.0, 0.0, 0.267]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.067, 0.16), 0.0, 0.0, 1, 1, Vector2(0.1, 0.16), 0.0, 0.0, 1, 1, Vector2(0.18, 0.72), 0.0, 0.0, 1, 1, Vector2(0.267, 1), 0.0, 0.0, 1, 1]
 point_count = 5
 
 [sub_resource type="Curve" id="goes_out"]
 _limits = [0.0, 1.0, 0.0, 0.9]
-_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.09, 0.1), 0.0, 0.0, 1, 1, Vector2(0.2, 0.1), 0.0, 0.0, 1, 1, Vector2(0.3, 0.62), 0.0, 0.0, 1, 1, Vector2(0.36, 0.2), 0.0, 0.0, 1, 1, Vector2(0.44, 0.42), 0.0, 0.0, 1, 1, Vector2(0.55, 0.12), 0.0, 0.0, 1, 1, Vector2(0.62, 0.16), 0.0, 0.0, 1, 1, Vector2(0.9, 0), 0.0, 0.0, 1, 1]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.067, 0.1), 0.0, 0.0, 1, 1, Vector2(0.2, 0.1), 0.0, 0.0, 1, 1, Vector2(0.3, 0.62), 0.0, 0.0, 1, 1, Vector2(0.36, 0.2), 0.0, 0.0, 1, 1, Vector2(0.44, 0.42), 0.0, 0.0, 1, 1, Vector2(0.55, 0.12), 0.0, 0.0, 1, 1, Vector2(0.62, 0.16), 0.0, 0.0, 1, 1, Vector2(0.9, 0), 0.0, 0.0, 1, 1]
 point_count = 9
 
 [node name="Depth" instance=ExtResource("base")]

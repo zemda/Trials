@@ -25,6 +25,8 @@ const YIELDS := 0.35
 @export var comes_home := 48.0
 ## seconds a weight counts after its last touch
 @export var counts_for := 0.8
+## seconds it stays where it is under a puppet alone
+@export var holds := 0.0
 ## px it can go either way
 @export var travel := 144.0
 
@@ -36,6 +38,7 @@ var _home := Vector2.ZERO
 var _first_home := Vector2.ZERO
 var _over := 0.0
 var _under := 0.0
+var _held := 0.0
 var _speed := 0.0
 
 @onready var _shape: CollisionShape2D = $Shape
@@ -70,8 +73,10 @@ func shift_for(place: Vector2) -> float:
 func _physics_process(delta: float) -> void:
 	_over = counts_for if _is_on_it(house.stage.player) else maxf(_over - delta, 0.0)
 	_under = counts_for if _is_walked_under() else maxf(_under - delta, 0.0)
-	if _over > 0.0 or _under > 0.0:
-		_speed = move_toward(_speed, gives * (float(_over > 0.0) - float(_under > 0.0)), gives / YIELDS * delta)
+	_held = _held + delta if _under > 0.0 else 0.0
+	var lifts := _under > 0.0 and (_over > 0.0 or _held > holds)
+	if _over > 0.0 or lifts:
+		_speed = move_toward(_speed, gives * (float(_over > 0.0) - float(lifts)), gives / YIELDS * delta)
 		sunk = clampf(sunk + _speed * delta, -travel, travel)
 	else:
 		_speed = 0.0
@@ -87,6 +92,7 @@ func _set_back() -> void:
 	sunk = 0.0
 	_over = 0.0
 	_under = 0.0
+	_held = 0.0
 	_speed = 0.0
 	_go_over()
 	reset_physics_interpolation()

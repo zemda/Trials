@@ -3,13 +3,21 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/loom_cloth.tscn" id="1_cloth"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_roller.gd" id="2_roller"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_sketch.gd" id="4_sketch"]
-[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_needle.gd" id="5_needle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.3_needle.svg" id="5_needle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.8_leg_upper.svg" id="6_upper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.8_leg_lower.svg" id="7_lower"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="8_flag"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="9_frame"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_figures.gd" id="23_figures"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_double.gd" id="31_double"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_eight_lines.gd" id="24_lines"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_fold.gd" id="25_fold"]
+[ext_resource type="Script" path="res://core/game/music_lead.gd" id="32_lead"]
 [ext_resource type="Script" path="res://levels/threshold/threshold.gd" id="26_act"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.8_back.png" id="27_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.8_roll.png" id="28_roll"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="29_cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_seam_voice.gd" id="30_seam"]
 
 [sub_resource type="RectangleShape2D" id="Ride"]
 size = Vector2(640, 4)
@@ -35,17 +43,29 @@ position = Vector2(0, 416)
 [node name="Sketch" type="Node2D" parent="Web/Sunk"]
 script = ExtResource("4_sketch")
 
-[node name="Needle" type="Node2D" parent="Web/Sunk/Sketch"]
-script = ExtResource("5_needle")
+[node name="Needle" type="Sprite2D" parent="Web/Sunk/Sketch"]
+texture = ExtResource("5_needle")
+centered = false
+offset = Vector2(-9, -29)
 
 [node name="Pictures" type="Node2D" parent="Web/Sunk"]
 
 [node name="EightLines" type="Node2D" parent="Web/Sunk"]
 z_index = 26
 script = ExtResource("24_lines")
+upper = ExtResource("6_upper")
+lower = ExtResource("7_lower")
 
 [node name="Figures" type="Node2D" parent="Web/Sunk"]
 script = ExtResource("23_figures")
+
+[node name="Double" type="Node2D" parent="Web/Sunk"]
+script = ExtResource("31_double")
+
+[node name="Needle" type="Sprite2D" parent="Web/Sunk/Double"]
+visible = false
+texture = ExtResource("5_needle")
+offset = Vector2(0, 11)
 
 [node name="Roller" type="Node" parent="."]
 script = ExtResource("2_roller")
@@ -58,6 +78,39 @@ monitoring = false
 z_index = 30
 position = Vector2(-320, -184)
 script = ExtResource("25_fold")
+
+[node name="Sheet" type="Control" parent="Fold"]
+visible = false
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_top = -80.0
+offset_bottom = 368.0
+mouse_filter = 2
+
+[node name="Back" type="TextureRect" parent="Fold/Sheet"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -768.0
+offset_bottom = 448.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("27_back")
+stretch_mode = 1
+
+[node name="Roll" type="Sprite2D" parent="Fold"]
+visible = false
+texture = ExtResource("28_roll")
+centered = false
+offset = Vector2(-34, -80)
+
+[node name="Cue" type="Node2D" parent="Fold"]
+script = ExtResource("29_cue")
+
+[node name="Music" type="Node" parent="Fold"]
+script = ExtResource("32_lead")
 
 [node name="NextAct" type="Node2D" parent="Fold"]
 script = ExtResource("26_act")
@@ -90,3 +143,6 @@ shape = SubResource("Post")
 [node name="CameraFrame" parent="." instance=ExtResource("9_frame")]
 position = Vector2(0, -40)
 middle = Vector2(0, 8)
+
+[node name="Seam" type="Node2D" parent="."]
+script = ExtResource("30_seam")

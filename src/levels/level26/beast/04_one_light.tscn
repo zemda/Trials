@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/stand_mark.tscn" id="stand"]
 [ext_resource type="Script" path="res://nodes/environment/world/beast/turned_set.gd" id="house"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/set_ground.tscn" id="ground"]
-[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="spikes"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/beast/rib_ends.tscn" id="spikes"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/belly_light.tscn" id="light"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/lit_skin.tscn" id="skin"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="tiles"]
@@ -20,6 +20,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_3_seam.svg" id="d5_2_3_seam"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_mark.svg" id="d6_2_4_mark"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_lamps.svg" id="d7_2_4_lamps"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_card.svg" id="card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/shade.svg" id="shade"]
+[ext_resource type="Script" path="res://nodes/environment/world/beast/under_shade.gd" id="under_shade"]
 
 [node name="B04OneLight" type="Node2D"]
 
@@ -37,7 +41,7 @@ mouse_filter = 2
 position = Vector2(48, -8)
 
 [node name="Checkpoint" parent="." instance=ExtResource("flag")]
-position = Vector2(88, -20)
+position = Vector2(132, -20)
 
 [node name="View" parent="." instance=ExtResource("rest")]
 position = Vector2(640, -112)
@@ -354,6 +358,49 @@ region_rect = Rect2(0, 0, 14, 240)
 texture_repeat = 2
 region_enabled = true
 rotation = -1.5708
+
+[node name="Prompter" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("prompter")]
+position = Vector2(80, 0)
+stage = NodePath("../Stage")
+cards = Array[Texture2D]([ExtResource("card")])
+patience = 1
+height = 52.0
+
+[node name="Shade1" type="Sprite2D" parent="Set" node_paths=PackedStringArray("house")]
+z_index = -2
+texture_repeat = 2
+position = Vector2(144, 94)
+texture = ExtResource("shade")
+centered = false
+flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 18)
+script = ExtResource("under_shade")
+house = NodePath("..")
+
+[node name="Shade2" type="Sprite2D" parent="Set" node_paths=PackedStringArray("house")]
+z_index = -2
+texture_repeat = 2
+position = Vector2(432, 94)
+texture = ExtResource("shade")
+centered = false
+flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 18)
+script = ExtResource("under_shade")
+house = NodePath("..")
+
+[node name="Shade3" type="Sprite2D" parent="Set" node_paths=PackedStringArray("house")]
+z_index = -2
+texture_repeat = 2
+position = Vector2(640, 94)
+texture = ExtResource("shade")
+centered = false
+flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 0, 240, 18)
+script = ExtResource("under_shade")
+house = NodePath("..")
 
 [connection signal="entered" from="Stage/Reach" to="Stage" method="reset"]
 [connection signal="left" from="Stage/Reach" to="Stage/Curtain" method="open"]

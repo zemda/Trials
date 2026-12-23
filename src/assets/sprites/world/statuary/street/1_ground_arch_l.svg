@@ -1,0 +1,1783 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="123" viewBox="0 0 216 123" shape-rendering="crispEdges">
+<path fill="#0c6650" d="m45 29h1v1h-1z"/>
+<path fill="#0c9c58" d="m9 74h1v1h-1z"/>
+<path fill="#125460" d="m62 20h1v1h-1z"/>
+<path fill="#129050" d="m31 43h1v1h-1z"/>
+<path fill="#186670" d="m80 14h1v1h-1z"/>
+<path fill="#187258" d="m166 61h1v1h-1z"/>
+<path fill="#187e48" d="m45 30h1v1h-1z"/>
+<path fill="#188a68" d="m98 6h1v2h-1z"/>
+<path fill="#18ba50" d="m3 93h1v1h-1z"/>
+<path fill="#18ba58" d="m9 75h1v1h-1z"/>
+<path fill="#1e4268" d="m80 13h1v1h-1z"/>
+<path fill="#1e5a58" d="m7 78h1v1h-1z"/>
+<path fill="#1e5a68" d="m181 86h1v1h-1z"/>
+<path fill="#1e6058" d="m6 81h1v1h-1z"/>
+<path fill="#1e6070" d="m98 2h1v1h-1z"/>
+<path fill="#1e6658" d="m5 85h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#1e7250" d="m3 102h1v1h-1z"/>
+<path fill="#1e7858" d="m3 103h1v1h-1z"/>
+<path fill="#1e7e58" d="m62 21h1v1h-1z"/>
+<path fill="#1e8468" d="m98 3h1v1h-1z"/>
+<path fill="#1e8a50" d="m143 43h1v1h-1z"/>
+<path fill="#1e8a68" d="m98 4h1v2h-1z"/>
+<path fill="#1e8a70" d="m99 14h1v1h-1z"/>
+<path fill="#1e9648" d="m155 51h1v1h-1z"/>
+<path fill="#243c68" d="m98 1h1v1h-1z"/>
+<path fill="#244e58" d="m13 65h1v1h-1z"/>
+<path fill="#245458" d="m12 67h1v1h-1z"/>
+<path fill="#245a58" d="m10 72h1v1h-1z"/>
+<path fill="#245a60" d="m46 29h1v1h-1z"/>
+<path fill="#246058" d="m7 79h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#246658" d="m136 16h1v1h-1zm-2 7h1v1h-1zm-130 66h1v1h-1zm0 8h1v1h-1z"/>
+<path fill="#246c58" d="m4 90h1v1h-1z"/>
+<path fill="#246c60" d="m175 73h1v1h-1z"/>
+<path fill="#247840" d="m117 19h1v1h-1zm-1 10h1v1h-1z"/>
+<path fill="#247858" d="m3 104h1v3h-1z"/>
+<path fill="#247e58" d="m130 37h1v1h-1z"/>
+<path fill="#248460" d="m181 87h1v1h-1z"/>
+<path fill="#248470" d="m99 13h1v1h-1zm1 12h1v1h-1z"/>
+<path fill="#248a70" d="m185 103h1v1h-1z"/>
+<path fill="#24a848" d="m143 44h1v1h-1z"/>
+<path fill="#2a4248" d="m118 10h1v1h-1z"/>
+<path fill="#2a4258" d="m4 96h1v1h-1z"/>
+<path fill="#2a4850" d="m32 41h1v1h-1z"/>
+<path fill="#2a5a60" d="m12 68h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#2a6648" d="m118 11h1v1h-1z"/>
+<path fill="#2a6650" d="m133 26h1v1h-1z"/>
+<path fill="#2a6658" d="m135 20h1v1h-1zm-3 10h1v1h-1zm-127 56h1v1h-1z"/>
+<path fill="#2a6c50" d="m131 33h1v1h-1z"/>
+<path fill="#2a6c60" d="m32 42h1v1h-1z"/>
+<path fill="#2a7238" d="m174 73h1v1h-1z"/>
+<path fill="#2a7258" d="m4 98h1v1h-1z"/>
+<path fill="#2a7838" d="m117 18h1v1h-1z"/>
+<path fill="#2a7840" d="m117 20h1v1h-1zm-1 10h1v1h-1z"/>
+<path fill="#2a7858" d="m3 107h1v2h-1z"/>
+<path fill="#2a7860" d="m10 73h1v1h-1z"/>
+<path fill="#2a8468" d="m46 30h1v1h-1z"/>
+<path fill="#2a8470" d="m99 11h1v2h-1zm1 13h1v1h-1z"/>
+<path fill="#2a8a60" d="m100 26h1v1h-1z"/>
+<path fill="#2a8a68" d="m21 58h1v1h-1z"/>
+<path fill="#2a8a70" d="m185 102h1v1h-1z"/>
+<path fill="#2a9048" d="m20 58h1v1h-1z"/>
+<path fill="#2a9060" d="m32 43h1v1h-1z"/>
+<path fill="#2a9648" d="m166 62h1v1h-1z"/>
+<path fill="#2a9660" d="m83 25h1v1h-1z"/>
+<path fill="#2a9668" d="m82 21h1v1h-1zm2 7h1v1h-1zm99 65h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#2a9670" d="m81 17h1v1h-1z"/>
+<path fill="#2a9c58" d="m175 74h1v1h-1z"/>
+<path fill="#2a9c60" d="m81 18h1v1h-1z"/>
+<path fill="#2aa858" d="m130 38h1v1h-1z"/>
+<path fill="#2ab460" d="m21 59h1v1h-1z"/>
+<path fill="#304258" d="m16 60h1v1h-1z"/>
+<path fill="#304858" d="m137 13h1v1h-1z"/>
+<path fill="#304870" d="m185 100h1v1h-1z"/>
+<path fill="#305460" d="m154 22h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-137 36h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#305a60" d="m151 28h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#306658" d="m136 17h1v1h-1zm-3 10h1v1h-1zm-2 7h1v1h-1z"/>
+<path fill="#306660" d="m21 57h1v1h-1zm-14 23h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#306c48" d="m135 19h1v1h-1zm-5 17h1v1h-1z"/>
+<path fill="#306c60" d="m5 87h1v1h-1z"/>
+<path fill="#307258" d="m4 99h1v1h-1z"/>
+<path fill="#307260" d="m4 91h1v1h-1z"/>
+<path fill="#307270" d="m185 101h1v1h-1z"/>
+<path fill="#307848" d="m117 21h1v1h-1zm-1 10h1v1h-1z"/>
+<path fill="#307850" d="m118 12h1v1h-1z"/>
+<path fill="#307e28" d="m117 15h1v1h-1z"/>
+<path fill="#307e58" d="m3 109h1v2h-1z"/>
+<path fill="#307e60" d="m156 51h1v1h-1z"/>
+<path fill="#308470" d="m100 22h1v2h-1z"/>
+<path fill="#308478" d="m99 10h1v1h-1z"/>
+<path fill="#309068" d="m184 96h1v1h-1z"/>
+<path fill="#309658" d="m3 111h1v1h-1z"/>
+<path fill="#309660" d="m85 32h1v1h-1z"/>
+<path fill="#309668" d="m86 35h1v1h-1zm96 54h1v1h-1z"/>
+<path fill="#309670" d="m83 24h1v1h-1z"/>
+<path fill="#309c60" d="m4 92h1v1h-1z"/>
+<path fill="#309c68" d="m10 74h1v1h-1z"/>
+<path fill="#30a258" d="m179 82h1v1h-1z"/>
+<path fill="#30a268" d="m63 22h1v1h-1z"/>
+<path fill="#30a858" d="m70 37h1v1h-1z"/>
+<path fill="#30ae58" d="m46 31h1v1h-1z"/>
+<path fill="#30ae60" d="m156 52h1v1h-1z"/>
+<path fill="#30ae70" d="m186 112h1v1h-1z"/>
+<path fill="#30ba60" d="m3 112h1v1h-1z"/>
+<path fill="#30c060" d="m4 93h1v1h-1z"/>
+<path fill="#30c660" d="m10 75h1v1h-1z"/>
+<path fill="#361e50" d="m4 95h1v1h-1z"/>
+<path fill="#362440" d="m118 9h1v1h-1z"/>
+<path fill="#362450" d="m137 12h1v1h-1z"/>
+<path fill="#363650" d="m33 40h1v1h-1z"/>
+<path fill="#363658" d="m34 39h1v1h-1z"/>
+<path fill="#364260" d="m170 32h1v1h-1z"/>
+<path fill="#364858" d="m167 36h1v1h-1z"/>
+<path fill="#364860" d="m164 40h1v1h-1z"/>
+<path fill="#364e50" d="m163 41h1v1h-1z"/>
+<path fill="#365468" d="m63 20h1v1h-1z"/>
+<path fill="#365a48" d="m156 50h1v1h-1z"/>
+<path fill="#365a68" d="m147 36h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#366068" d="m144 42h1v1h-1z"/>
+<path fill="#366658" d="m134 24h1v1h-1z"/>
+<path fill="#366660" d="m137 14h1v1h-1z"/>
+<path fill="#366c58" d="m132 31h1v1h-1z"/>
+<path fill="#367238" d="m134 22h1v1h-1z"/>
+<path fill="#367240" d="m136 15h1v1h-1z"/>
+<path fill="#367848" d="m117 22h1v2h-1zm-1 10h1v1h-1z"/>
+<path fill="#367850" d="m118 13h1v1h-1z"/>
+<path fill="#367870" d="m63 21h1v1h-1z"/>
+<path fill="#367e28" d="m117 16h1v1h-1zm-1 10h1v1h-1z"/>
+<path fill="#367e30" d="m116 28h1v1h-1z"/>
+<path fill="#368450" d="m185 105h1v1h-1z"/>
+<path fill="#368470" d="m186 109h1v3h-1z"/>
+<path fill="#368478" d="m99 8h1v2h-1zm1 13h1v1h-1z"/>
+<path fill="#369048" d="m99 17h1v2h-1zm84 77h1v1h-1z"/>
+<path fill="#369050" d="m100 29h1v1h-1z"/>
+<path fill="#369070" d="m81 16h1v1h-1z"/>
+<path fill="#369648" d="m80 15h1v1h-1z"/>
+<path fill="#369658" d="m86 36h1v1h-1zm96 54h1v1h-1z"/>
+<path fill="#369668" d="m183 92h1v1h-1z"/>
+<path fill="#369670" d="m82 20h1v1h-1zm3 11h1v1h-1zm16 3h1v1h-1z"/>
+<path fill="#369c50" d="m84 29h1v1h-1z"/>
+<path fill="#36a250" d="m177 78h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#36a268" d="m64 24h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#36a850" d="m63 23h1v1h-1zm1 2h1v1h-1zm2 4h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#36b460" d="m47 32h1v1h-1zm3 4h1v1h-1zm3 4h1v1h-1zm118 28h1v1h-1z"/>
+<path fill="#36c670" d="m101 35h1v1h-1z"/>
+<path fill="#3c4260" d="m171 31h1v1h-1z"/>
+<path fill="#3c4858" d="m167 60h1v1h-1z"/>
+<path fill="#3c4860" d="m161 44h1v1h-1z"/>
+<path fill="#3c4e48" d="m159 46h1v1h-1z"/>
+<path fill="#3c4e50" d="m160 45h1v1h-1z"/>
+<path fill="#3c4e58" d="m157 49h1v1h-1zm-134 5h1v1h-1z"/>
+<path fill="#3c4e60" d="m168 35h1v1h-1zm-3 4h1v1h-1zm-7 9h1v1h-1z"/>
+<path fill="#3c4e68" d="m24 53h1v1h-1z"/>
+<path fill="#3c5448" d="m169 33h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#3c5a40" d="m165 38h1v1h-1z"/>
+<path fill="#3c5a60" d="m16 61h1v1h-1z"/>
+<path fill="#3c6060" d="m11 71h1v1h-1z"/>
+<path fill="#3c6068" d="m12 69h1v1h-1z"/>
+<path fill="#3c6640" d="m147 35h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#3c6c40" d="m175 72h1v1h-1z"/>
+<path fill="#3c6c58" d="m135 21h1v1h-1zm-2 7h1v1h-1z"/>
+<path fill="#3c6c60" d="m136 18h1v1h-1zm-130 66h1v1h-1z"/>
+<path fill="#3c7238" d="m132 29h1v1h-1z"/>
+<path fill="#3c7850" d="m118 14h1v1h-1zm-1 10h1v1h-1zm-1 9h1v1h-1z"/>
+<path fill="#3c7860" d="m4 100h1v1h-1z"/>
+<path fill="#3c7e28" d="m116 27h1v1h-1z"/>
+<path fill="#3c7e30" d="m117 17h1v1h-1z"/>
+<path fill="#3c8448" d="m185 106h1v1h-1z"/>
+<path fill="#3c8470" d="m186 108h1v1h-1z"/>
+<path fill="#3c8478" d="m99 7h1v1h-1zm1 13h1v1h-1zm1 12h1v2h-1z"/>
+<path fill="#3c8a48" d="m100 27h1v1h-1zm85 72h1v1h-1z"/>
+<path fill="#3c8a50" d="m185 104h1v1h-1z"/>
+<path fill="#3c9048" d="m99 15h1v2h-1zm1 13h1v1h-1z"/>
+<path fill="#3c9070" d="m83 23h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#3c9c48" d="m82 22h1v1h-1zm1 4h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#3c9c60" d="m179 81h1v1h-1z"/>
+<path fill="#3c9c68" d="m71 38h1v1h-1z"/>
+<path fill="#3ca250" d="m72 41h1v1h-1zm104 35h1v1h-1z"/>
+<path fill="#3ca260" d="m177 77h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#3ca268" d="m69 34h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#3ca828" d="m115 35h1v1h-1z"/>
+<path fill="#3ca850" d="m68 33h1v1h-1zm1 2h1v1h-1zm2 4h1v1h-1z"/>
+<path fill="#3cae60" d="m48 33h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#3cae68" d="m172 69h1v1h-1z"/>
+<path fill="#3cb450" d="m52 39h1v1h-1zm3 4h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#3cb460" d="m56 44h1v1h-1zm3 4h1v1h-1zm109 16h1v1h-1z"/>
+<path fill="#3cb468" d="m169 65h1v1h-1z"/>
+<path fill="#423058" d="m42 32h1v1h-1z"/>
+<path fill="#423658" d="m41 33h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#423660" d="m8 77h1v1h-1z"/>
+<path fill="#423668" d="m81 13h1v1h-1z"/>
+<path fill="#423c58" d="m178 50h1v1h-1z"/>
+<path fill="#423c68" d="m0 114h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#424258" d="m177 51h1v1h-1z"/>
+<path fill="#424e60" d="m162 43h1v1h-1zm-136 7h1v1h-1z"/>
+<path fill="#424e68" d="m27 49h1v1h-1z"/>
+<path fill="#425468" d="m169 34h1v1h-1zm-147 22h1v1h-1z"/>
+<path fill="#425a40" d="m162 42h1v1h-1z"/>
+<path fill="#425a68" d="m15 63h1v1h-1z"/>
+<path fill="#426038" d="m154 21h1v1h-1z"/>
+<path fill="#426060" d="m8 78h1v1h-1z"/>
+<path fill="#426068" d="m154 23h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-138 38h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#426c38" d="m153 23h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#426c60" d="m137 15h1v1h-1zm-3 10h1v1h-1zm-3 10h1v1h-1zm-124 46h1v1h-1z"/>
+<path fill="#427260" d="m5 88h1v1h-1z"/>
+<path fill="#427268" d="m167 61h1v1h-1z"/>
+<path fill="#427830" d="m133 25h1v1h-1zm-2 7h1v1h-1z"/>
+<path fill="#427850" d="m118 15h1v1h-1zm-1 10h1v1h-1z"/>
+<path fill="#427860" d="m4 101h1v1h-1z"/>
+<path fill="#427870" d="m0 115h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#427e70" d="m0 116h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#428428" d="m116 25h1v1h-1z"/>
+<path fill="#428450" d="m116 34h1v1h-1z"/>
+<path fill="#428468" d="m144 43h1v1h-1z"/>
+<path fill="#428470" d="m186 107h1v1h-1z"/>
+<path fill="#428478" d="m99 5h1v2h-1zm1 13h1v2h-1zm1 13h1v1h-1z"/>
+<path fill="#428a70" d="m81 15h1v1h-1zm-81 102h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#429038" d="m98 10h1v1h-1z"/>
+<path fill="#429040" d="m182 91h1v1h-1z"/>
+<path fill="#429068" d="m183 91h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#429070" d="m82 19h1v1h-1zm3 11h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#429668" d="m182 88h1v1h-1z"/>
+<path fill="#429c68" d="m72 40h1v1h-1zm95 22h1v1h-1z"/>
+<path fill="#42a260" d="m176 75h1v1h-1zm4 8h1v1h-1z"/>
+<path fill="#42a848" d="m65 27h1v1h-1z"/>
+<path fill="#42a860" d="m57 45h1v1h-1z"/>
+<path fill="#42ae50" d="m116 35h1v1h-1z"/>
+<path fill="#42ae60" d="m54 41h1v1h-1z"/>
+<path fill="#42ae68" d="m170 66h1v1h-1z"/>
+<path fill="#42b448" d="m184 98h1v1h-1z"/>
+<path fill="#42b450" d="m49 35h1v1h-1z"/>
+<path fill="#42b468" d="m144 44h1v1h-1z"/>
+<path fill="#42ba58" d="m3 113h1v1h-1z"/>
+<path fill="#42c048" d="m186 113h1v1h-1z"/>
+<path fill="#42c060" d="m37 48h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#42c660" d="m173 71h1v1h-1z"/>
+<path fill="#42c670" d="m0 118h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#42cc60" d="m180 84h1v1h-1z"/>
+<path fill="#481858" d="m8 76h1v1h-1z"/>
+<path fill="#481e60" d="m171 30h1v1h-1z"/>
+<path fill="#482a58" d="m51 25h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#483658" d="m47 28h1v1h-1z"/>
+<path fill="#483668" d="m184 45h1v1h-1z"/>
+<path fill="#483670" d="m99 1h1v1h-1z"/>
+<path fill="#483c58" d="m39 35h1v1h-1z"/>
+<path fill="#483c68" d="m174 54h1v1h-1z"/>
+<path fill="#484258" d="m38 36h1v1h-1zm138 16h1v1h-1z"/>
+<path fill="#484260" d="m37 37h1v1h-1z"/>
+<path fill="#484268" d="m183 46h1v1h-1zm-1 1h1v1h-1zm-9 8h1v1h-1z"/>
+<path fill="#484850" d="m29 46h1v1h-1zm139 13h1v1h-1z"/>
+<path fill="#484858" d="m175 53h1v1h-1z"/>
+<path fill="#484860" d="m36 38h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#484e40" d="m180 48h1v1h-1zm-1 1h1v1h-1zm-10 9h1v1h-1z"/>
+<path fill="#484e68" d="m28 48h1v1h-1z"/>
+<path fill="#485460" d="m166 38h1v1h-1zm-7 9h1v1h-1z"/>
+<path fill="#485468" d="m170 33h1v1h-1zm-7 9h1v1h-1zm-138 10h1v1h-1z"/>
+<path fill="#485a48" d="m22 55h1v1h-1z"/>
+<path fill="#486038" d="m168 34h1v1h-1z"/>
+<path fill="#486068" d="m151 29h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#486668" d="m149 33h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#486670" d="m81 14h1v1h-1z"/>
+<path fill="#486678" d="m99 2h1v1h-1z"/>
+<path fill="#486c60" d="m135 22h1v1h-1zm-3 10h1v1h-1z"/>
+<path fill="#487260" d="m136 19h1v1h-1z"/>
+<path fill="#487268" d="m6 85h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#487850" d="m117 26h1v1h-1z"/>
+<path fill="#487858" d="m118 16h1v2h-1z"/>
+<path fill="#487860" d="m4 102h1v1h-1z"/>
+<path fill="#487e28" d="m135 18h1v1h-1zm-5 17h1v1h-1z"/>
+<path fill="#488470" d="m186 105h1v2h-1z"/>
+<path fill="#488478" d="m99 3h1v2h-1zm1 13h1v2h-1zm1 14h1v1h-1z"/>
+<path fill="#488a38" d="m183 95h1v1h-1z"/>
+<path fill="#489070" d="m83 22h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#489670" d="m66 27h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#489c40" d="m81 19h1v1h-1z"/>
+<path fill="#489c70" d="m64 23h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#48a860" d="m52 38h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#48a868" d="m49 34h1v1h-1zm124 36h1v1h-1z"/>
+<path fill="#48ae48" d="m167 63h1v1h-1z"/>
+<path fill="#48b440" d="m48 34h1v1h-1zm3 4h1v1h-1zm3 4h1v1h-1zm-22 2h1v1h-1z"/>
+<path fill="#48b460" d="m33 44h1v1h-1z"/>
+<path fill="#48b468" d="m162 57h1v1h-1z"/>
+<path fill="#48ba40" d="m160 56h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#48ba58" d="m39 50h1v1h-1z"/>
+<path fill="#48ba60" d="m34 45h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm127 11h1v1h-1z"/>
+<path fill="#48c050" d="m40 51h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#48c058" d="m157 53h1v1h-1z"/>
+<path fill="#4e2a58" d="m56 22h1v1h-1z"/>
+<path fill="#4e3058" d="m53 24h1v1h-1zm-3 2h1v1h-1zm139 38h1v1h-1z"/>
+<path fill="#4e3060" d="m194 61h1v1h-1z"/>
+<path fill="#4e3650" d="m192 62h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#4e3c48" d="m195 60h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#4e3c60" d="m49 27h1v1h-1zm127 45h1v1h-1z"/>
+<path fill="#4e4868" d="m181 48h1v1h-1zm-1 1h1v1h-1zm-8 7h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#4e5448" d="m28 47h1v1h-1z"/>
+<path fill="#4e5468" d="m29 47h1v1h-1z"/>
+<path fill="#4e5a38" d="m181 47h1v1h-1zm-10 9h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#4e5a48" d="m25 51h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#4e5a68" d="m171 32h1v1h-1zm-4 5h1v1h-1zm-7 9h1v1h-1zm-134 5h1v1h-1zm-3 4h1v1h-1zm159 31h1v1h-1z"/>
+<path fill="#4e6668" d="m147 37h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#4e6c28" d="m158 47h1v1h-1z"/>
+<path fill="#4e6c30" d="m184 100h1v1h-1z"/>
+<path fill="#4e6c68" d="m11 72h1v1h-1zm-3 7h1v1h-1z"/>
+<path fill="#4e7260" d="m137 16h1v1h-1zm-3 10h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#4e7268" d="m7 82h1v1h-1z"/>
+<path fill="#4e7858" d="m118 18h1v1h-1zm-1 9h1v1h-1z"/>
+<path fill="#4e7860" d="m4 103h1v1h-1z"/>
+<path fill="#4e7e58" d="m2 120h1v2h-1zm183 0h1v2h-1z"/>
+<path fill="#4e8430" d="m185 111h1v1h-1z"/>
+<path fill="#4e8470" d="m186 104h1v1h-1z"/>
+<path fill="#4e8478" d="m100 15h1v1h-1zm1 13h1v2h-1z"/>
+<path fill="#4e8a68" d="m182 87h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#4e8a70" d="m82 18h1v1h-1zm3 11h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#4e9020" d="m155 52h1v1h-1z"/>
+<path fill="#4e9030" d="m185 112h1v1h-1z"/>
+<path fill="#4e9038" d="m100 30h1v1h-1zm81 58h1v1h-1z"/>
+<path fill="#4e9630" d="m179 83h1v1h-1z"/>
+<path fill="#4e9660" d="m178 78h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#4e9670" d="m68 31h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#4e9c38" d="m175 75h1v1h-1z"/>
+<path fill="#4ea238" d="m20 59h1v1h-1zm161 26h1v1h-1z"/>
+<path fill="#4ea260" d="m58 46h1v1h-1z"/>
+<path fill="#4ea268" d="m47 31h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#4ea830" d="m165 61h1v1h-1z"/>
+<path fill="#4ea840" d="m170 67h1v1h-1z"/>
+<path fill="#4ea868" d="m171 67h1v1h-1z"/>
+<path fill="#4eae40" d="m86 37h1v1h-1z"/>
+<path fill="#4eae60" d="m60 49h1v1h-1zm-15 6h1v1h-1z"/>
+<path fill="#4eb420" d="m115 36h1v1h-1z"/>
+<path fill="#4eb460" d="m46 56h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#4eb468" d="m160 55h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#4eba30" d="m130 39h1v1h-1z"/>
+<path fill="#4eba40" d="m159 55h1v1h-1z"/>
+<path fill="#4eba48" d="m42 53h1v1h-1zm116 1h1v1h-1z"/>
+<path fill="#4eba58" d="m2 122h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#4eba68" d="m164 59h1v1h-1z"/>
+<path fill="#4ec048" d="m43 54h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#4ec660" d="m152 49h1v1h-1zm-126 13h1v1h-1z"/>
+<path fill="#541850" d="m119 9h1v1h-1z"/>
+<path fill="#541860" d="m155 20h1v1h-1z"/>
+<path fill="#542458" d="m58 21h1v1h-1z"/>
+<path fill="#542a60" d="m64 19h1v1h-1z"/>
+<path fill="#543060" d="m55 23h1v1h-1z"/>
+<path fill="#543660" d="m57 22h1v1h-1zm-5 3h1v1h-1zm129 44h1v1h-1z"/>
+<path fill="#543c48" d="m182 68h1v1h-1z"/>
+<path fill="#543c50" d="m184 67h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#543c60" d="m196 60h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#543c68" d="m155 21h1v1h-1z"/>
+<path fill="#544240" d="m182 85h1v1h-1z"/>
+<path fill="#544260" d="m5 96h1v1h-1z"/>
+<path fill="#544840" d="m185 66h1v1h-1zm-8 5h1v1h-1z"/>
+<path fill="#544860" d="m42 33h1v1h-1z"/>
+<path fill="#544e38" d="m193 61h1v1h-1zm-13 8h1v1h-1z"/>
+<path fill="#544e68" d="m179 50h1v1h-1zm-1 1h1v1h-1zm-8 7h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#545a68" d="m47 29h1v1h-1zm117 12h1v1h-1z"/>
+<path fill="#546030" d="m183 45h1v1h-1zm-11 10h1v1h-1z"/>
+<path fill="#546068" d="m168 36h1v1h-1zm-7 9h1v1h-1zm-4 5h1v1h-1z"/>
+<path fill="#546668" d="m155 22h1v1h-1zm-1 2h1v1h-1zm-138 38h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#546c68" d="m153 26h1v1h-1zm-1 2h1v1h-1zm-130 29h1v1h-1zm-8 9h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#547260" d="m135 23h1v1h-1zm-3 10h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#547268" d="m6 86h1v1h-1z"/>
+<path fill="#547858" d="m118 19h1v1h-1zm-1 9h1v1h-1z"/>
+<path fill="#547860" d="m4 104h1v1h-1z"/>
+<path fill="#547868" d="m5 90h1v1h-1z"/>
+<path fill="#547e60" d="m4 105h1v1h-1z"/>
+<path fill="#548420" d="m134 21h1v1h-1zm-2 7h1v1h-1z"/>
+<path fill="#548428" d="m136 14h1v1h-1z"/>
+<path fill="#548430" d="m185 107h1v4h-1z"/>
+<path fill="#548468" d="m47 30h1v1h-1z"/>
+<path fill="#548478" d="m100 13h1v2h-1zm1 14h1v1h-1z"/>
+<path fill="#548a18" d="m116 23h1v1h-1z"/>
+<path fill="#548a68" d="m183 90h1v1h-1z"/>
+<path fill="#548a70" d="m83 21h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#549018" d="m117 12h1v2h-1z"/>
+<path fill="#549060" d="m180 82h1v1h-1zm-178 37h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#549070" d="m72 39h1v1h-1z"/>
+<path fill="#549660" d="m176 74h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#549670" d="m71 37h1v1h-1z"/>
+<path fill="#549c30" d="m82 23h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#549c38" d="m172 70h1v1h-1z"/>
+<path fill="#549c68" d="m48 32h1v1h-1zm11 15h1v1h-1zm113 21h1v1h-1z"/>
+<path fill="#54a268" d="m53 39h1v1h-1zm3 4h1v1h-1zm112 20h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#54ae60" d="m42 52h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#54ae68" d="m159 54h1v1h-1z"/>
+<path fill="#54b468" d="m22 59h1v1h-1z"/>
+<path fill="#54b470" d="m87 37h1v1h-1z"/>
+<path fill="#54ba40" d="m33 45h1v1h-1zm12 11h1v1h-1z"/>
+<path fill="#54ba68" d="m73 42h1v1h-1z"/>
+<path fill="#54c048" d="m150 48h1v1h-1z"/>
+<path fill="#54c060" d="m49 59h1v1h-1zm-18 6h1v1h-1zm8 5h1v1h-1z"/>
+<path fill="#54c068" d="m28 63h1v1h-1z"/>
+<path fill="#54c630" d="m116 36h1v1h-1z"/>
+<path fill="#54c658" d="m147 46h1v1h-1zm-118 18h1v1h-1z"/>
+<path fill="#54c660" d="m149 47h1v1h-1zm-126 13h1v1h-1zm11 7h1v1h-1z"/>
+<path fill="#54c668" d="m11 75h1v1h-1z"/>
+<path fill="#54cc58" d="m24 61h1v1h-1zm3 2h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#54cc68" d="m185 98h1v1h-1z"/>
+<path fill="#54e468" d="m87 38h1v1h-1z"/>
+<path fill="#5a1e58" d="m138 12h1v1h-1z"/>
+<path fill="#5a2448" d="m5 95h1v1h-1z"/>
+<path fill="#5a2460" d="m68 17h1v1h-1z"/>
+<path fill="#5a2a60" d="m66 18h1v1h-1z"/>
+<path fill="#5a3648" d="m198 79h1v1h-1z"/>
+<path fill="#5a3c40" d="m203 77h1v1h-1z"/>
+<path fill="#5a4260" d="m54 24h1v1h-1zm139 38h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#5a4838" d="m196 59h1v1h-1z"/>
+<path fill="#5a4860" d="m119 10h1v1h-1zm-68 16h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#5a4e60" d="m41 34h1v1h-1z"/>
+<path fill="#5a5460" d="m40 35h1v1h-1z"/>
+<path fill="#5a5468" d="m177 52h1v1h-1zm-1 1h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#5a5a28" d="m188 64h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#5a5a68" d="m184 46h1v1h-1z"/>
+<path fill="#5a6038" d="m27 48h1v1h-1z"/>
+<path fill="#5a6068" d="m169 35h1v1h-1zm-4 5h1v1h-1zm-7 9h1v1h-1zm-131 1h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#5a6620" d="m191 62h1v1h-1z"/>
+<path fill="#5a6668" d="m162 44h1v1h-1z"/>
+<path fill="#5a6c60" d="m33 42h1v1h-1zm-28 55h1v1h-1z"/>
+<path fill="#5a6c68" d="m151 30h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#5a7228" d="m182 46h1v1h-1z"/>
+<path fill="#5a7260" d="m119 11h1v1h-1zm18 6h1v1h-1zm-1 3h1v1h-1zm40 53h1v1h-1z"/>
+<path fill="#5a7268" d="m7 83h1v1h-1z"/>
+<path fill="#5a7820" d="m180 86h1v1h-1z"/>
+<path fill="#5a7858" d="m118 20h1v1h-1z"/>
+<path fill="#5a7868" d="m11 73h1v1h-1z"/>
+<path fill="#5a7e28" d="m184 101h1v1h-1z"/>
+<path fill="#5a7e58" d="m117 29h1v1h-1z"/>
+<path fill="#5a7e60" d="m4 106h1v2h-1z"/>
+<path fill="#5a8470" d="m186 103h1v1h-1z"/>
+<path fill="#5a8478" d="m100 11h1v2h-1zm1 14h1v2h-1z"/>
+<path fill="#5a8a18" d="m117 14h1v1h-1zm-1 10h1v1h-1z"/>
+<path fill="#5a8a68" d="m22 58h1v1h-1zm162 35h1v1h-1z"/>
+<path fill="#5a8a70" d="m82 17h1v1h-1zm4 15h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#5a9028" d="m100 31h1v1h-1z"/>
+<path fill="#5a9070" d="m64 22h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#5a9628" d="m99 19h1v2h-1z"/>
+<path fill="#5a9660" d="m33 43h1v1h-1z"/>
+<path fill="#5a9668" d="m49 33h1v1h-1zm136 64h1v1h-1z"/>
+<path fill="#5a9670" d="m73 41h1v1h-1z"/>
+<path fill="#5a9c30" d="m169 66h1v1h-1z"/>
+<path fill="#5a9c68" d="m51 36h1v1h-1zm3 4h1v1h-1zm116 25h1v1h-1z"/>
+<path fill="#5aa260" d="m38 48h1v1h-1z"/>
+<path fill="#5aa838" d="m57 46h1v1h-1z"/>
+<path fill="#5aa860" d="m39 49h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#5aa868" d="m157 52h1v1h-1z"/>
+<path fill="#5aae68" d="m158 53h1v1h-1z"/>
+<path fill="#5aba38" d="m34 46h1v1h-1z"/>
+<path fill="#5aba60" d="m4 112h1v1h-1z"/>
+<path fill="#5aba68" d="m151 48h1v1h-1zm-126 13h1v1h-1zm8 5h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#5ac058" d="m37 69h1v1h-1z"/>
+<path fill="#5ac068" d="m146 45h1v1h-1z"/>
+<path fill="#5ac648" d="m145 45h1v1h-1zm-110 23h1v1h-1z"/>
+<path fill="#5ad248" d="m174 72h1v1h-1z"/>
+<path fill="#5ad258" d="m153 50h1v1h-1z"/>
+<path fill="#5ae458" d="m73 43h1v1h-1z"/>
+<path fill="#601860" d="m17 59h1v1h-1z"/>
+<path fill="#601e60" d="m73 15h1v1h-1z"/>
+<path fill="#602460" d="m71 16h1v1h-1z"/>
+<path fill="#602a60" d="m74 15h1v1h-1zm-5 2h1v1h-1zm135 60h1v1h-1z"/>
+<path fill="#603058" d="m188 83h1v1h-1z"/>
+<path fill="#603060" d="m199 79h1v1h-1zm-8 3h1v1h-1zm-8 3h1v1h-1z"/>
+<path fill="#603068" d="m72 16h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#603648" d="m193 81h1v1h-1z"/>
+<path fill="#603650" d="m185 84h1v1h-1z"/>
+<path fill="#603658" d="m196 80h1v1h-1z"/>
+<path fill="#603660" d="m202 78h1v1h-1zm-8 3h1v1h-1zm-8 3h1v1h-1z"/>
+<path fill="#603668" d="m65 19h1v1h-1z"/>
+<path fill="#603c48" d="m201 78h1v1h-1z"/>
+<path fill="#604240" d="m190 82h1v1h-1z"/>
+<path fill="#604268" d="m17 60h1v1h-1z"/>
+<path fill="#604838" d="m195 80h1v1h-1zm-8 3h1v1h-1z"/>
+<path fill="#604860" d="m58 22h1v1h-1zm-2 1h1v1h-1zm139 38h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#604870" d="m186 100h1v1h-1z"/>
+<path fill="#604e60" d="m138 13h1v1h-1zm42 57h1v1h-1z"/>
+<path fill="#604e68" d="m53 25h1v1h-1z"/>
+<path fill="#605428" d="m192 81h1v1h-1z"/>
+<path fill="#605430" d="m200 78h1v1h-1z"/>
+<path fill="#605468" d="m50 27h1v1h-1z"/>
+<path fill="#605470" d="m64 20h1v1h-1z"/>
+<path fill="#605a38" d="m186 99h1v1h-1z"/>
+<path fill="#605a60" d="m39 36h1v1h-1z"/>
+<path fill="#605a68" d="m183 47h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#606020" d="m197 79h1v1h-1z"/>
+<path fill="#606060" d="m38 37h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#606068" d="m182 48h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#606628" d="m184 44h1v1h-1z"/>
+<path fill="#606638" d="m26 49h1v1h-1z"/>
+<path fill="#606668" d="m170 34h1v1h-1zm-4 5h1v1h-1zm-7 9h1v1h-1zm-131 1h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#606c38" d="m23 53h1v1h-1zm-2 3h1v1h-1z"/>
+<path fill="#606c68" d="m149 34h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#607230" d="m174 53h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#607260" d="m138 14h1v1h-1zm-5 16h1v1h-1z"/>
+<path fill="#607268" d="m147 38h1v1h-1zm-1 2h1v1h-1zm-138 40h1v1h-1z"/>
+<path fill="#607828" d="m157 48h1v1h-1z"/>
+<path fill="#607830" d="m164 39h1v1h-1z"/>
+<path fill="#607860" d="m135 24h1v1h-1zm-1 3h1v1h-1zm-129 71h1v1h-1z"/>
+<path fill="#607868" d="m6 87h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#607e20" d="m167 35h1v1h-1z"/>
+<path fill="#607e28" d="m161 43h1v1h-1z"/>
+<path fill="#607e58" d="m118 21h1v1h-1z"/>
+<path fill="#607e60" d="m119 12h1v2h-1zm-2 18h1v1h-1zm14 7h1v1h-1zm-127 71h1v2h-1z"/>
+<path fill="#607e70" d="m186 101h1v1h-1z"/>
+<path fill="#608420" d="m183 96h1v1h-1z"/>
+<path fill="#608470" d="m186 102h1v1h-1z"/>
+<path fill="#608478" d="m100 9h1v2h-1zm1 15h1v1h-1z"/>
+<path fill="#608a20" d="m178 81h1v1h-1zm4 11h1v1h-1z"/>
+<path fill="#608a68" d="m183 89h1v1h-1z"/>
+<path fill="#608a70" d="m83 20h1v1h-1zm1 4h1v1h-1zm1 4h1v1h-1zm-16 4h1v1h-1z"/>
+<path fill="#609020" d="m176 77h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#609070" d="m67 28h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#609620" d="m185 113h1v1h-1z"/>
+<path fill="#609668" d="m52 37h1v1h-1zm5 7h1v1h-1zm3 4h1v1h-1zm111 18h1v1h-1zm2 3h1v1h-1z"/>
+<path fill="#609c20" d="m184 99h1v1h-1z"/>
+<path fill="#609c28" d="m80 16h1v1h-1zm1 4h1v1h-1zm81 38h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#609c68" d="m163 57h1v1h-1zm1 1h1v1h-1zm-153 16h1v1h-1z"/>
+<path fill="#60a260" d="m34 44h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#60a830" d="m50 37h1v1h-1z"/>
+<path fill="#60a860" d="m131 38h1v1h-1z"/>
+<path fill="#60ae30" d="m151 49h1v1h-1z"/>
+<path fill="#60ae68" d="m150 47h1v1h-1zm3 2h1v1h-1zm-129 11h1v1h-1zm3 2h1v1h-1zm8 5h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#60b438" d="m148 47h1v1h-1zm-102 10h1v1h-1z"/>
+<path fill="#60b468" d="m148 46h1v1h-1zm-118 18h1v1h-1z"/>
+<path fill="#60c030" d="m180 85h1v1h-1z"/>
+<path fill="#60c038" d="m164 60h1v1h-1z"/>
+<path fill="#60c040" d="m22 60h1v1h-1zm16 10h1v1h-1z"/>
+<path fill="#60c058" d="m140 42h1v1h-1z"/>
+<path fill="#60c068" d="m5 93h1v1h-1z"/>
+<path fill="#60c640" d="m139 42h1v1h-1zm-79 8h1v1h-1z"/>
+<path fill="#60c648" d="m131 39h1v1h-1z"/>
+<path fill="#60cc60" d="m16 77h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#60d250" d="m134 40h1v1h-1z"/>
+<path fill="#60d258" d="m137 41h1v1h-1zm-122 36h1v1h-1z"/>
+<path fill="#60d260" d="m13 76h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#60d868" d="m1 119h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#661860" d="m76 14h1v1h-1z"/>
+<path fill="#661e58" d="m30 45h1v1h-1z"/>
+<path fill="#662460" d="m83 12h1v1h-1z"/>
+<path fill="#663060" d="m43 32h1v1h-1z"/>
+<path fill="#663068" d="m75 15h1v1h-1z"/>
+<path fill="#663660" d="m197 80h1v1h-1z"/>
+<path fill="#663c60" d="m189 83h1v1h-1z"/>
+<path fill="#663c68" d="m70 17h1v1h-1zm130 62h1v1h-1z"/>
+<path fill="#664238" d="m203 96h1v1h-1zm-11 2h1v1h-1z"/>
+<path fill="#664268" d="m73 16h1v1h-1zm-5 2h1v1h-1zm-38 28h1v1h-1zm173 32h1v1h-1zm-11 4h1v1h-1zm-8 3h1v1h-1z"/>
+<path fill="#664e30" d="m197 97h1v1h-1z"/>
+<path fill="#664e60" d="m192 63h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#664e68" d="m66 19h1v1h-1z"/>
+<path fill="#665460" d="m182 69h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#665a28" d="m207 95h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#665a38" d="m184 84h1v1h-1z"/>
+<path fill="#665a60" d="m194 62h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#665a68" d="m55 24h1v1h-1z"/>
+<path fill="#666028" d="m208 95h1v1h-1z"/>
+<path fill="#666068" d="m49 28h1v1h-1zm132 21h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#666668" d="m29 48h1v1h-1zm151 2h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#666c28" d="m189 82h1v1h-1z"/>
+<path fill="#666c68" d="m171 33h1v1h-1zm-4 5h1v1h-1zm-4 5h1v1h-1zm-137 9h1v1h-1zm-3 4h1v1h-1zm-6 5h1v1h-1z"/>
+<path fill="#667228" d="m178 70h1v1h-1z"/>
+<path fill="#667268" d="m155 23h1v1h-1zm-1 2h1v1h-1zm-9 17h1v1h-1zm-129 21h1v1h-1zm-1 2h1v1h-1zm-2 4h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#667820" d="m194 80h1v1h-1z"/>
+<path fill="#667828" d="m202 77h1v1h-1z"/>
+<path fill="#667860" d="m137 18h1v1h-1zm-1 3h1v1h-1zm-4 13h1v1h-1z"/>
+<path fill="#667e20" d="m186 65h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#667e28" d="m175 52h1v1h-1zm19 8h1v1h-1z"/>
+<path fill="#667e58" d="m118 22h1v1h-1z"/>
+<path fill="#667e60" d="m119 14h1v1h-1zm-2 17h1v1h-1zm-112 68h1v1h-1zm-1 11h1v1h-1z"/>
+<path fill="#667e68" d="m157 51h1v1h-1z"/>
+<path fill="#667e70" d="m187 110h1v2h-1z"/>
+<path fill="#667e78" d="m100 7h1v2h-1zm1 15h1v1h-1z"/>
+<path fill="#668468" d="m184 92h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#668470" d="m82 16h1v1h-1zm-18 5h1v1h-1zm22 10h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#668478" d="m101 23h1v1h-1z"/>
+<path fill="#668a60" d="m177 75h1v1h-1zm2 4h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#668a70" d="m70 34h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#669028" d="m115 34h1v1h-1zm56 35h1v1h-1z"/>
+<path fill="#669030" d="m99 21h1v1h-1z"/>
+<path fill="#669060" d="m178 77h1v1h-1zm-174 34h1v1h-1z"/>
+<path fill="#669068" d="m48 31h1v1h-1zm2 3h1v1h-1zm3 4h1v1h-1zm5 7h1v1h-1zm110 17h1v1h-1z"/>
+<path fill="#669618" d="m156 53h1v1h-1z"/>
+<path fill="#669630" d="m83 27h1v1h-1z"/>
+<path fill="#669660" d="m47 56h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#669668" d="m55 41h1v1h-1zm-50 51h1v1h-1z"/>
+<path fill="#669c68" d="m161 55h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#66a238" d="m53 41h1v1h-1zm3 4h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#66a268" d="m152 48h1v1h-1zm-129 11h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#66a868" d="m147 45h1v1h-1zm-118 18h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#66a870" d="m187 112h1v1h-1z"/>
+<path fill="#66ae28" d="m101 36h1v1h-1zm-54 22h1v1h-1z"/>
+<path fill="#66ae68" d="m145 44h1v1h-1z"/>
+<path fill="#66b428" d="m138 42h1v1h-1z"/>
+<path fill="#66b468" d="m32 83h1v1h-1z"/>
+<path fill="#66ba30" d="m136 41h1v1h-1z"/>
+<path fill="#66ba38" d="m25 62h1v1h-1z"/>
+<path fill="#66ba68" d="m12 75h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#66c040" d="m187 113h1v1h-1z"/>
+<path fill="#66c058" d="m138 41h1v1h-1z"/>
+<path fill="#66c068" d="m19 78h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#66c658" d="m135 40h1v1h-1z"/>
+<path fill="#66c668" d="m14 76h1v1h-1z"/>
+<path fill="#66c678" d="m102 35h1v1h-1z"/>
+<path fill="#66cc38" d="m129 38h1v1h-1z"/>
+<path fill="#66cc48" d="m20 79h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#66cc50" d="m30 83h1v1h-1z"/>
+<path fill="#66cc58" d="m132 39h1v1h-1zm-104 43h1v1h-1z"/>
+<path fill="#66d258" d="m40 71h1v1h-1z"/>
+<path fill="#6c0650" d="m172 29h1v1h-1z"/>
+<path fill="#6c1250" d="m43 31h1v1h-1z"/>
+<path fill="#6c1258" d="m9 76h1v1h-1z"/>
+<path fill="#6c1e60" d="m87 11h1v1h-1zm85 19h1v1h-1z"/>
+<path fill="#6c2460" d="m194 98h1v1h-1z"/>
+<path fill="#6c2468" d="m88 11h2v1h-2zm-4 1h1v1h-1z"/>
+<path fill="#6c2a58" d="m205 96h1v1h-1z"/>
+<path fill="#6c2a68" d="m85 12h1v1h-1z"/>
+<path fill="#6c3640" d="m198 97h1v1h-1z"/>
+<path fill="#6c3648" d="m209 95h1v1h-1z"/>
+<path fill="#6c3650" d="m199 97h1v1h-1zm-11 2h1v1h-1z"/>
+<path fill="#6c3668" d="m9 77h1v1h-1z"/>
+<path fill="#6c3c48" d="m204 96h1v1h-1zm-11 2h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#6c3c70" d="m82 13h1v1h-1z"/>
+<path fill="#6c4268" d="m76 15h1v1h-1z"/>
+<path fill="#6c4868" d="m172 31h1v1h-1zm26 49h1v1h-1zm-3 1h1v1h-1zm-8 3h1v1h-1z"/>
+<path fill="#6c4e68" d="m201 79h1v1h-1zm-11 4h1v1h-1z"/>
+<path fill="#6c4e70" d="m74 16h1v1h-1zm-3 1h1v1h-1z"/>
+<path fill="#6c5468" d="m204 78h1v1h-1zm-11 4h1v1h-1z"/>
+<path fill="#6c5470" d="m69 18h1v1h-1z"/>
+<path fill="#6c5a60" d="m196 61h1v1h-1zm-17 10h1v1h-1z"/>
+<path fill="#6c5a68" d="m57 23h1v1h-1z"/>
+<path fill="#6c6060" d="m43 33h1v1h-1zm150 30h1v1h-1zm-2 1h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#6c6068" d="m52 26h1v1h-1z"/>
+<path fill="#6c6630" d="m191 98h1v1h-1z"/>
+<path fill="#6c6660" d="m42 34h1v1h-1z"/>
+<path fill="#6c6668" d="m179 51h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#6c6c68" d="m164 42h1v1h-1zm-134 5h1v1h-1zm130 0h1v1h-1zm18 5h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#6c7230" d="m25 50h1v1h-1z"/>
+<path fill="#6c7238" d="m196 97h1v1h-1z"/>
+<path fill="#6c7268" d="m153 27h1v1h-1zm-1 2h1v1h-1zm20 3h1v1h-1zm-4 5h1v1h-1zm-7 9h1v1h-1zm-137 9h1v1h-1zm-10 12h1v1h-1z"/>
+<path fill="#6c7860" d="m138 15h1v1h-1zm-4 13h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#6c7868" d="m151 31h1v1h-1zm-1 2h1v1h-1zm-142 48h1v1h-1zm-1 3h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#6c7e60" d="m119 15h1v1h-1zm-1 8h1v1h-1zm-1 9h1v1h-1zm-112 68h1v1h-1z"/>
+<path fill="#6c7e70" d="m187 108h1v2h-1z"/>
+<path fill="#6c7e78" d="m100 6h1v1h-1zm1 14h1v2h-1z"/>
+<path fill="#6c8418" d="m174 74h1v1h-1zm7 15h1v1h-1z"/>
+<path fill="#6c8428" d="m170 31h1v1h-1z"/>
+<path fill="#6c8468" d="m185 95h1v1h-1z"/>
+<path fill="#6c8470" d="m82 15h1v1h-1zm1 4h1v1h-1zm1 4h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#6c8a18" d="m189 63h1v1h-1zm-22 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#6c8a28" d="m116 22h1v1h-1z"/>
+<path fill="#6c8a68" d="m51 35h1v1h-1zm5 7h1v1h-1zm3 4h1v1h-1zm110 17h1v1h-1z"/>
+<path fill="#6c8a70" d="m65 23h1v1h-1zm1 2h1v1h-1zm6 13h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#6c9020" d="m135 17h1v1h-1z"/>
+<path fill="#6c9060" d="m42 51h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#6c9068" d="m172 67h1v1h-1z"/>
+<path fill="#6c9630" d="m85 34h1v1h-1z"/>
+<path fill="#6c9660" d="m45 54h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#6c9668" d="m159 53h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#6c9c18" d="m144 45h1v1h-1zm5 3h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#6c9c30" d="m71 40h1v1h-1z"/>
+<path fill="#6c9c68" d="m25 60h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#6ca220" d="m173 72h1v1h-1z"/>
+<path fill="#6ca228" d="m47 33h1v1h-1z"/>
+<path fill="#6ca268" d="m149 46h1v1h-1zm-115 20h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#6ca828" d="m146 46h1v1h-1z"/>
+<path fill="#6ca840" d="m72 42h1v1h-1z"/>
+<path fill="#6ca860" d="m139 41h1v1h-1z"/>
+<path fill="#6ca868" d="m13 75h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#6cae68" d="m20 78h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#6cb428" d="m133 40h1v1h-1z"/>
+<path fill="#6cb438" d="m30 65h1v1h-1z"/>
+<path fill="#6cb460" d="m136 40h1v1h-1z"/>
+<path fill="#6cb468" d="m15 76h1v1h-1z"/>
+<path fill="#6cba60" d="m133 39h1v1h-1z"/>
+<path fill="#6cc640" d="m12 76h1v1h-1z"/>
+<path fill="#6ccc38" d="m4 113h1v1h-1z"/>
+<path fill="#6ccc58" d="m125 37h1v1h-1zm-92 47h1v1h-1z"/>
+<path fill="#6cd248" d="m5 94h1v1h-1z"/>
+<path fill="#6cd260" d="m181 84h1v1h-1z"/>
+<path fill="#6cd268" d="m174 71h1v1h-1z"/>
+<path fill="#6cd858" d="m124 37h1v1h-1zm-111 58h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#6cd860" d="m8 94h1v1h-1z"/>
+<path fill="#721268" d="m185 44h1v1h-1z"/>
+<path fill="#721e60" d="m93 10h1v1h-1z"/>
+<path fill="#721e68" d="m94 10h1v1h-1z"/>
+<path fill="#722448" d="m205 76h1v1h-1z"/>
+<path fill="#722460" d="m200 97h1v1h-1z"/>
+<path fill="#722a68" d="m90 11h1v1h-1zm116 85h1v1h-1zm-11 2h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#723068" d="m207 96h1v1h-1zm-6 1h1v1h-1zm-11 2h1v1h-1z"/>
+<path fill="#723668" d="m202 97h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#723670" d="m91 11h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#723678" d="m100 1h1v1h-1z"/>
+<path fill="#723c68" d="m185 45h1v1h-1zm12 53h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#723c70" d="m92 11h1v1h-1zm116 85h1v1h-1z"/>
+<path fill="#724270" d="m87 12h1v1h-1zm122 84h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#724870" d="m83 13h1v1h-1z"/>
+<path fill="#725468" d="m196 81h1v1h-1zm-11 4h1v1h-1z"/>
+<path fill="#725470" d="m84 13h1v1h-1z"/>
+<path fill="#725a68" d="m202 79h1v1h-1zm-3 1h1v1h-1zm-8 3h1v1h-1zm-3 1h1v1h-1z"/>
+<path fill="#725a70" d="m72 17h1v1h-1z"/>
+<path fill="#726068" d="m194 82h1v1h-1zm-11 4h1v1h-1z"/>
+<path fill="#726070" d="m75 16h1v1h-1zm-8 3h1v1h-1zm-2 1h1v1h-1z"/>
+<path fill="#726660" d="m188 66h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#726668" d="m54 25h1v1h-1zm-45 53h1v1h-1zm188 3h1v1h-1z"/>
+<path fill="#726c60" d="m41 35h1v1h-1zm154 27h1v1h-1zm-5 3h1v1h-1zm-5 3h1v1h-1zm-7 4h1v1h-1z"/>
+<path fill="#726c68" d="m56 24h1v1h-1zm-5 3h1v1h-1zm-3 2h1v1h-1zm137 17h1v1h-1zm-8 7h1v1h-1z"/>
+<path fill="#726c70" d="m82 14h1v1h-1z"/>
+<path fill="#726c78" d="m100 2h1v1h-1z"/>
+<path fill="#727260" d="m40 36h1v1h-1z"/>
+<path fill="#727268" d="m169 36h1v1h-1zm-4 5h1v1h-1zm19 6h1v1h-1zm-1 1h1v1h-1zm-156 3h1v1h-1zm149 3h1v1h-1zm-7 6h1v1h-1z"/>
+<path fill="#727860" d="m135 25h1v1h-1zm35 10h1v1h-1zm-4 5h1v1h-1z"/>
+<path fill="#727868" d="m149 35h1v1h-1zm-1 2h1v1h-1zm10 13h1v1h-1zm10 11h1v1h-1zm-156 11h1v1h-1z"/>
+<path fill="#727e60" d="m119 16h1v1h-1zm18 3h1v1h-1zm-1 3h1v1h-1zm-18 2h1v2h-1zm37 0h1v1h-1zm-38 9h1v1h-1zm15 2h1v1h-1zm-127 66h1v2h-1z"/>
+<path fill="#727e70" d="m187 106h1v2h-1z"/>
+<path fill="#727e78" d="m100 3h1v3h-1zm1 15h1v2h-1zm1 14h1v2h-1z"/>
+<path fill="#728430" d="m176 71h1v1h-1z"/>
+<path fill="#728460" d="m117 34h1v1h-1zm62 44h1v1h-1z"/>
+<path fill="#728468" d="m57 43h1v1h-1zm88 0h1v1h-1zm38 45h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#728470" d="m84 22h1v1h-1zm1 4h1v1h-1zm-18 1h1v1h-1zm1 2h1v1h-1zm18 1h1v1h-1zm-17 1h1v1h-1zm18 3h1v1h-1z"/>
+<path fill="#728a60" d="m35 44h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#728a68" d="m49 32h1v1h-1zm5 7h1v1h-1zm116 25h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#729010" d="m129 39h1v1h-1zm28 15h1v1h-1z"/>
+<path fill="#729018" d="m163 40h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#729020" d="m169 32h1v1h-1zm30 46h1v1h-1zm-13 5h1v1h-1z"/>
+<path fill="#729028" d="m204 76h1v1h-1z"/>
+<path fill="#729038" d="m201 96h1v1h-1zm-11 2h1v1h-1z"/>
+<path fill="#729060" d="m40 49h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#729068" d="m148 45h1v1h-1zm10 7h1v1h-1zm-134 7h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#729078" d="m102 34h1v1h-1z"/>
+<path fill="#729660" d="m140 41h1v1h-1z"/>
+<path fill="#729668" d="m146 44h1v1h-1zm5 3h1v1h-1zm-118 18h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1zm-20 8h1v1h-1z"/>
+<path fill="#729c18" d="m135 41h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#729c60" d="m135 39h1v1h-1zm46 44h1v1h-1z"/>
+<path fill="#729c68" d="m174 70h1v1h-1zm-160 5h1v1h-1zm7 3h1v1h-1zm5 2h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#72a260" d="m137 40h1v1h-1z"/>
+<path fill="#72a268" d="m16 76h1v1h-1zm17 7h1v1h-1z"/>
+<path fill="#72a820" d="m48 59h1v1h-1z"/>
+<path fill="#72a828" d="m35 47h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm169 46h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#72a860" d="m134 39h1v1h-1z"/>
+<path fill="#72a868" d="m28 81h1v1h-1z"/>
+<path fill="#72ae30" d="m166 60h1v1h-1zm-133 7h1v1h-1z"/>
+<path fill="#72ae60" d="m117 35h1v1h-1z"/>
+<path fill="#72b428" d="m126 38h1v1h-1z"/>
+<path fill="#72b430" d="m28 64h1v1h-1zm8 5h1v1h-1z"/>
+<path fill="#72b468" d="m7 93h1v1h-1zm19 4h1v1h-1z"/>
+<path fill="#72ba38" d="m17 78h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#72ba60" d="m122 36h1v1h-1zm-106 59h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#72ba68" d="m6 93h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#72c030" d="m122 37h1v1h-1z"/>
+<path fill="#72c038" d="m27 82h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#72c040" d="m123 37h1v1h-1z"/>
+<path fill="#72c060" d="m121 36h1v1h-1zm5 1h1v1h-1zm-116 57h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#72c640" d="m117 36h1v1h-1z"/>
+<path fill="#72cc58" d="m120 36h1v1h-1z"/>
+<path fill="#72cc60" d="m9 94h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#72d250" d="m7 94h1v1h-1z"/>
+<path fill="#72d258" d="m119 36h1v1h-1zm-91 62h1v1h-1z"/>
+<path fill="#72d850" d="m12 95h1v1h-1z"/>
+<path fill="#72d858" d="m118 36h1v1h-1z"/>
+<path fill="#781260" d="m156 20h1v1h-1z"/>
+<path fill="#781860" d="m197 59h1v1h-1z"/>
+<path fill="#782460" d="m59 21h1v1h-1z"/>
+<path fill="#783068" d="m205 77h1v1h-1z"/>
+<path fill="#783c68" d="m156 21h1v1h-1z"/>
+<path fill="#783c70" d="m1 114h1v1h-1z"/>
+<path fill="#783c78" d="m184 114h1v1h-1z"/>
+<path fill="#784270" d="m93 11h1v1h-1z"/>
+<path fill="#784860" d="m197 60h1v1h-1z"/>
+<path fill="#784870" d="m94 11h1v1h-1zm110 86h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#784e70" d="m88 12h1v1h-1zm117 85h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#785470" d="m89 12h1v1h-1z"/>
+<path fill="#785a68" d="m59 22h1v1h-1z"/>
+<path fill="#785a70" d="m206 97h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#786068" d="m205 78h1v1h-1z"/>
+<path fill="#786070" d="m90 12h1v1h-1zm-5 1h1v1h-1zm122 84h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#786668" d="m200 80h1v1h-1zm-11 4h1v1h-1zm-3 1h1v1h-1z"/>
+<path fill="#786670" d="m91 12h1v1h-1zm-5 1h1v1h-1zm-16 5h1v1h-1zm138 79h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#786c60" d="m197 61h1v1h-1z"/>
+<path fill="#786c68" d="m203 79h1v1h-1zm-11 4h1v1h-1z"/>
+<path fill="#786c70" d="m76 16h1v1h-1zm-3 1h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#787260" d="m39 37h1v1h-1zm153 27h1v1h-1zm-5 3h1v1h-1zm-7 4h1v1h-1z"/>
+<path fill="#787268" d="m58 23h1v1h-1zm-5 3h1v1h-1zm-3 2h1v1h-1zm125 27h1v1h-1zm23 26h1v1h-1zm-3 1h1v1h-1zm-8 3h1v1h-1zm-3 1h1v1h-1z"/>
+<path fill="#787270" d="m66 20h1v1h-1z"/>
+<path fill="#787858" d="m38 38h1v1h-1zm-3 3h1v1h-1z"/>
+<path fill="#787860" d="m37 39h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm160 21h1v1h-1zm-5 3h1v1h-1zm-7 4h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#787868" d="m55 25h1v1h-1zm116 9h1v1h-1zm-24 5h1v1h-1zm20 0h1v1h-1zm-21 2h1v1h-1zm17 3h1v1h-1zm-1 1h1v1h-1zm-133 4h1v1h-1zm130 0h1v1h-1zm23 0h1v1h-1zm-154 1h1v1h-1zm153 0h1v1h-1zm-1 1h1v1h-1zm-155 3h1v1h-1zm149 2h1v1h-1zm-151 1h1v1h-1zm-6 5h1v1h-1z"/>
+<path fill="#787878" d="m1 115h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#787e10" d="m179 85h1v1h-1zm2 6h1v1h-1zm1 3h1v1h-1zm1 3h1v3h-1zm1 5h1v5h-1z"/>
+<path fill="#787e58" d="m172 33h1v1h-1zm-8 10h1v1h-1z"/>
+<path fill="#787e60" d="m138 16h1v1h-1zm-19 1h1v2h-1zm17 6h1v1h-1zm-18 3h1v2h-1zm17 0h1v1h-1zm-1 3h1v1h-1zm-1 3h1v1h-1zm40 25h1v1h-1zm-168 46h1v2h-1z"/>
+<path fill="#787e68" d="m154 26h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-125 21h1v1h-1zm-10 11h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-4 9h1v1h-1zm-1 3h1v1h-1zm-1 3h1v1h-1zm-1 4h1v1h-1zm178 1h1v1h-1z"/>
+<path fill="#787e70" d="m84 21h1v1h-1zm1 4h1v1h-1zm1 4h1v1h-1zm1 4h1v1h-1zm100 71h1v2h-1z"/>
+<path fill="#787e78" d="m101 14h1v4h-1zm1 15h1v3h-1z"/>
+<path fill="#788408" d="m147 47h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1zm5 4h1v1h-1z"/>
+<path fill="#788410" d="m159 56h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm2 3h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 2h1v1h-1zm1 1h1v1h-1zm1 2h1v1h-1zm2 3h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 3h1v1h-1zm1 3h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#788420" d="m20 57h1v1h-1z"/>
+<path fill="#788448" d="m158 27h1v1h-1zm11 23h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#788450" d="m185 49h1v1h-1zm2 1h1v1h-1zm-6 2h1v1h-1zm4 0h1v1h-1zm2 1h1v1h-1zm-8 1h1v1h-1zm13 3h1v1h-1z"/>
+<path fill="#788458" d="m160 53h1v1h-1z"/>
+<path fill="#788460" d="m177 74h1v1h-1zm1 2h1v1h-1zm2 4h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#788468" d="m48 30h1v1h-1zm2 3h1v1h-1zm3 4h1v1h-1zm2 3h1v1h-1zm5 7h1v1h-1zm102 8h1v1h-1zm1 1h1v1h-1zm-140 2h1v1h-1zm148 7h1v1h-1zm3 4h1v1h-1zm9 18h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#788470" d="m83 18h1v1h-1zm-18 4h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm3 7h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#788478" d="m1 117h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#788a58" d="m52 36h1v1h-1zm112 21h1v1h-1z"/>
+<path fill="#788a60" d="m136 39h1v1h-1zm-102 4h1v1h-1zm1 23h1v1h-1z"/>
+<path fill="#788a68" d="m150 46h1v1h-1zm3 2h1v1h-1zm-127 12h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1zm6 4h1v1h-1zm-23 7h1v1h-1zm5 2h1v1h-1zm7 3h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#789028" d="m133 24h1v1h-1z"/>
+<path fill="#789030" d="m62 22h1v1h-1z"/>
+<path fill="#789060" d="m126 36h1v1h-1zm7 2h1v1h-1z"/>
+<path fill="#789068" d="m17 76h1v1h-1zm5 2h1v1h-1zm7 3h1v1h-1zm-14 13h1v1h-1z"/>
+<path fill="#789610" d="m125 38h1v1h-1zm7 2h1v1h-1z"/>
+<path fill="#789620" d="m69 36h1v1h-1zm115 30h1v1h-1z"/>
+<path fill="#789628" d="m64 26h1v1h-1zm1 2h1v1h-1zm112 22h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#789660" d="m138 40h1v1h-1z"/>
+<path fill="#789668" d="m12 74h1v1h-1zm12 5h1v1h-1zm-14 14h1v1h-1zm14 3h1v1h-1z"/>
+<path fill="#789c60" d="m120 35h1v1h-1zm5 1h1v1h-1zm7 2h1v1h-1z"/>
+<path fill="#789c68" d="m14 94h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#78a218" d="m120 37h1v1h-1z"/>
+<path fill="#78a230" d="m38 50h1v1h-1z"/>
+<path fill="#78a260" d="m119 35h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#78a268" d="m61 49h1v1h-1zm-52 44h1v1h-1zm9 2h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#78a820" d="m121 37h1v1h-1zm74 60h1v1h-1z"/>
+<path fill="#78a828" d="m23 61h1v1h-1z"/>
+<path fill="#78a860" d="m118 35h1v1h-1z"/>
+<path fill="#78a868" d="m8 93h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#78ae28" d="m102 36h1v1h-1z"/>
+<path fill="#78ae60" d="m123 36h1v1h-1z"/>
+<path fill="#78ae68" d="m12 94h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#78b430" d="m14 77h1v1h-1zm5 2h1v1h-1zm186 16h1v1h-1z"/>
+<path fill="#78ba68" d="m165 59h1v1h-1z"/>
+<path fill="#78c038" d="m189 113h8v1h-8z"/>
+<path fill="#78c040" d="m22 97h1v1h-1zm166 16h1v1h-1z"/>
+<path fill="#78c078" d="m1 118h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#78c638" d="m197 113h14v1h-14z"/>
+<path fill="#78c640" d="m6 94h1v1h-1zm5 1h1v1h-1zm16 3h1v1h-1z"/>
+<path fill="#78c678" d="m112 35h1v1h-1z"/>
+<path fill="#78cc40" d="m16 96h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#78cc48" d="m17 96h1v1h-1z"/>
+<path fill="#78d230" d="m61 51h1v1h-1z"/>
+<path fill="#78d860" d="m61 50h1v1h-1z"/>
+<path fill="#7e1850" d="m120 9h1v1h-1z"/>
+<path fill="#7e1868" d="m105 0h5v1h-5z"/>
+<path fill="#7e1e58" d="m139 12h1v1h-1z"/>
+<path fill="#7e1e68" d="m104 0h1v1h-1z"/>
+<path fill="#7e2468" d="m95 10h1v1h-1z"/>
+<path fill="#7e3c70" d="m30 114h1v1h-1z"/>
+<path fill="#7e3c78" d="m101 1h2v1h-2zm-99 113h28v1h-28zm183 0h29v1h-29z"/>
+<path fill="#7e4260" d="m120 10h1v1h-1zm-114 86h1v1h-1z"/>
+<path fill="#7e4278" d="m103 1h4v1h-4zm6 0h3v1h-3z"/>
+<path fill="#7e4878" d="m107 1h2v1h-2z"/>
+<path fill="#7e4e70" d="m95 11h1v1h-1z"/>
+<path fill="#7e5a38" d="m31 44h1v1h-1z"/>
+<path fill="#7e6670" d="m196 99h1v1h-1z"/>
+<path fill="#7e6c60" d="m6 97h1v1h-1z"/>
+<path fill="#7e6c68" d="m156 22h1v1h-1z"/>
+<path fill="#7e6c70" d="m92 12h1v1h-1zm117 85h1v1h-1zm-6 1h1v1h-1zm-6 1h1v1h-1zm-7 1h1v1h-1z"/>
+<path fill="#7e6c78" d="m101 2h1v1h-1zm13 0h1v1h-1z"/>
+<path fill="#7e7260" d="m120 11h1v1h-1zm-103 88h1v1h-1z"/>
+<path fill="#7e7270" d="m93 12h1v1h-1zm-6 1h1v1h-1zm-4 1h1v1h-1zm121 84h1v1h-1zm-13 2h1v1h-1z"/>
+<path fill="#7e7278" d="m102 2h12v1h-12z"/>
+<path fill="#7e7860" d="m125 12h2v1h-2zm14 2h1v1h-1zm3 1h1v1h-1zm54 47h1v1h-1zm-12 7h1v1h-1zm-174 29h1v1h-1zm6 1h1v1h-1zm6 1h2v1h-2z"/>
+<path fill="#7e7868" d="m52 27h1v1h-1zm152 52h1v1h-1zm-3 1h1v1h-1zm-185 1h1v1h-1zm180 1h1v1h-1zm-3 1h1v1h-1zm-3 1h1v1h-1z"/>
+<path fill="#7e7870" d="m94 12h2v1h-2zm-6 1h1v1h-1zm-4 1h1v1h-1zm-10 3h1v1h-1zm-3 1h1v1h-1zm-2 1h1v1h-1zm136 79h1v1h-1zm-7 1h2v1h-2zm-6 1h2v1h-2z"/>
+<path fill="#7e7878" d="m2 115h29v1h-29zm183 0h29v1h-29z"/>
+<path fill="#7e7e08" d="m96 38h1v1h-1zm23 0h1v1h-1zm-28 1h1v1h-1zm33 0h1v1h-1zm-37 1h1v1h-1zm41 0h1v1h-1zm-45 1h2v1h-2zm48 0h2v1h-2zm-50 1h1v1h-1zm53 0h1v1h-1zm-58 2h1v1h-1zm63 0h1v1h-1zm-65 1h1v1h-1zm67 0h1v1h-1zm-69 1h1v1h-1zm71 0h1v1h-1zm-73 1h1v1h-1zm75 0h1v1h-1zm-77 1h1v1h-1zm79 0h1v1h-1zm-82 2h1v1h-1zm85 0h1v1h-1zm-88 2h1v1h-1zm91 0h1v1h-1zm-92 1h1v1h-1zm-4 3h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 3h1v1h-1zm-1 1h1v1h-1zm-2 3h1v1h-1zm-1 2h1v1h-1zm-1 1h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 3h1v1h-1zm-1 2h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1zm-1 5h1v1h-1zm-1 11h1v1h-1zm153 0h1v1h-1z"/>
+<path fill="#7e7e10" d="m154 53h1v1h-1zm4 3h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm2 3h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 2h1v1h-1zm1 1h1v2h-1zm1 2h1v1h-1zm1 1h1v2h-1zm1 2h1v2h-1zm1 2h1v2h-1zm1 2h1v2h-1zm1 2h1v2h-1zm1 3h1v2h-1zm1 2h1v2h-1zm1 4h1v2h-1zm1 3h1v3h-1zm1 5h1v3h-1zm1 7h1v6h-1z"/>
+<path fill="#7e7e50" d="m39 39h1v1h-1zm-1 1h2v1h-2zm3 0h1v1h-1zm-1 1h1v1h-1zm6 0h1v1h-1zm-10 1h1v1h-1zm5 0h2v1h-2zm3 0h1v1h-1zm-7 2h1v1h-1zm5 0h1v1h-1zm-2 1h2v1h-2zm0 1h1v1h-1zm6 0h1v1h-1zm-5 1h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#7e7e58" d="m57 24h1v1h-1zm-8 5h1v1h-1zm124 4h1v1h-1zm-130 1h1v1h-1zm-2 2h1v1h-1zm129 0h1v1h-1zm7 1h1v1h-1zm-1 1h1v1h-1zm2 0h1v1h-1zm-4 1h1v2h-1zm2 0h2v1h-2zm-134 1h1v1h-1zm129 0h1v1h-1zm6 0h1v1h-1zm3 0h1v1h-1zm-144 1h1v1h-1zm3 0h1v1h-1zm3 0h4v1h-4zm128 0h1v1h-1zm2 0h1v1h-1zm5 0h5v1h-5zm-142 1h1v1h-1zm3 0h2v1h-2zm8 0h1v1h-1zm2 0h1v1h-1zm119 0h8v1h-8zm9 0h1v1h-1zm4 0h1v2h-1zm-143 1h1v1h-1zm13 0h1v2h-1zm116 0h7v1h-7zm8 0h2v1h-2zm3 0h1v1h-1zm-134 1h6v1h-6zm122 0h4v1h-4zm7 0h3v1h-3zm5 0h2v1h-2zm-140 1h1v1h-1zm5 0h1v1h-1zm2 0h8v1h-8zm119 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm5 0h2v1h-2zm-136 1h1v1h-1zm3 0h2v2h-2zm6 0h1v1h-1zm2 0h3v1h-3zm112 0h13v1h-13zm14 0h1v1h-1zm-130 1h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm109 0h3v1h-3zm4 0h6v1h-6zm7 0h2v1h-2zm-127 1h1v2h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm108 0h2v1h-2zm8 0h6v1h-6zm-122 1h5v1h-5zm7 0h1v1h-1zm110 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-128 1h6v1h-6zm7 0h3v1h-3zm4 0h2v1h-2zm105 0h6v1h-6zm7 0h1v1h-1zm-139 1h1v1h-1zm16 0h1v1h-1zm4 0h1v1h-1zm3 0h1v1h-1zm5 0h1v1h-1zm103 0h2v1h-2zm5 0h5v1h-5zm6 0h1v1h-1zm-143 1h1v1h-1zm8 0h1v1h-1zm10 0h2v1h-2zm9 0h2v1h-2zm106 0h2v1h-2zm3 0h1v1h-1zm3 0h2v1h-2zm3 0h2v1h-2zm-133 1h1v1h-1zm10 0h1v1h-1zm3 0h1v1h-1zm5 0h1v1h-1zm107 0h1v1h-1zm3 0h1v2h-1zm-113 1h1v1h-1zm2 0h1v1h-1zm109 0h1v1h-1zm-124 1h1v3h-1zm10 0h1v1h-1zm2 0h1v3h-1zm2 0h1v1h-1zm111 0h1v1h-1zm2 0h3v1h-3zm0 1h2v1h-2zm-125 1h1v1h-1zm125 0h1v1h-1zm-123 1h1v1h-1zm2 2h1v2h-1zm-3 1h1v1h-1zm2 1h1v1h-1zm152 1h1v1h-1zm-2 2h1v1h-1zm6 0h1v1h-1zm-4 1h2v1h-2zm-5 1h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-3 2h2v1h-2zm-2 1h1v3h-1zm7 0h1v1h-1zm2 0h1v2h-1zm-14 1h1v1h-1zm8 0h1v1h-1zm3 1h1v1h-1zm-3 1h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1z"/>
+<path fill="#7e7e60" d="m120 12h5v1h-5zm0 1h11v1h-11zm0 1h13v3h-13zm19 1h3v1h-3zm0 1h6v1h-6zm-19 1h12v2h-12zm18 0h10v1h-10zm0 1h12v1h-12zm-19 1h13v2h-13zm19 0h14v1h-14zm-1 1h14v2h-14zm-18 1h12v4h-12zm18 1h13v2h-13zm-1 2h13v2h-13zm-17 1h11v3h-11zm-62 1h1v1h-1zm79 0h12v1h-12zm26 0h1v1h-1zm-106 1h1v1h-1zm79 0h13v1h-13zm-84 1h1v1h-1zm4 0h1v2h-1zm3 0h1v1h-1zm60 0h12v1h-12zm17 0h12v2h-12zm-83 1h1v1h-1zm5 0h1v1h-1zm61 0h11v4h-11zm-69 1h1v1h-1zm4 0h1v1h-1zm4 0h3v1h-3zm5 0h1v1h-1zm72 0h13v1h-13zm-80 1h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm73 0h12v2h-12zm-81 1h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-3 1h1v1h-1zm59 0h10v1h-10zm15 0h12v2h-12zm-81 1h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm57 0h9v1h-9zm-77 1h1v1h-1zm14 0h1v1h-1zm2 0h1v1h-1zm67 0h3v1h-3zm8 0h11v1h-11zm-79 1h1v1h-1zm3 0h1v2h-1zm75 0h12v1h-12zm45 0h1v1h-1zm-136 1h1v1h-1zm5 0h1v1h-1zm86 0h11v1h-11zm37 0h1v1h-1zm9 0h1v1h-1zm-138 1h1v1h-1zm14 0h1v1h-1zm4 0h1v2h-1zm77 0h8v1h-8zm-90 1h1v1h-1zm93 0h4v1h-4zm-91 1h1v1h-1zm12 0h1v1h-1zm81 0h2v1h-2zm32 0h1v1h-1zm3 0h1v1h-1zm-1 1h1v1h-1zm-137 1h1v1h-1zm29 0h1v1h-1zm111 0h1v1h-1zm-138 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm13 0h1v1h-1zm-21 1h1v1h-1zm11 0h1v1h-1zm11 0h1v1h-1zm108 0h1v1h-1zm-132 1h1v1h-1zm130 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm-130 1h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-8 1h1v1h-1zm3 0h1v1h-1zm3 0h1v1h-1zm113 0h1v1h-1zm11 0h1v1h-1zm-134 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm111 0h1v1h-1zm19 0h1v2h-1zm2 0h1v2h-1zm-144 1h1v1h-1zm4 0h1v1h-1zm6 0h2v1h-2zm108 0h1v1h-1zm9 0h1v1h-1zm-126 1h1v2h-1zm7 0h1v1h-1zm120 0h1v1h-1zm2 0h1v1h-1zm10 0h1v1h-1zm2 0h3v1h-3zm-138 1h1v1h-1zm3 0h1v1h-1zm3 0h4v1h-4zm5 0h1v1h-1zm125 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm-142 1h1v1h-1zm2 0h3v1h-3zm7 0h1v1h-1zm124 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm-143 1h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm129 0h3v1h-3zm5 0h2v1h-2zm3 0h2v1h-2zm-142 1h2v1h-2zm3 0h2v1h-2zm129 0h1v1h-1zm3 0h3v2h-3zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h2v1h-2zm-139 1h1v2h-1zm126 0h1v6h-1zm2 0h1v1h-1zm7 0h5v1h-5zm-146 1h1v1h-1zm135 0h1v1h-1zm4 0h2v4h-2zm4 0h3v1h-3zm4 0h2v1h-2zm5 0h1v1h-1zm-10 1h2v1h-2zm3 0h1v1h-1zm4 0h2v1h-2zm-16 1h1v1h-1zm2 0h1v3h-1zm7 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-150 1h1v1h-1zm142 0h5v1h-5zm7 0h1v1h-1zm-150 1h1v1h-1zm3 0h1v1h-1zm129 0h1v2h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm4 0h2v1h-2zm-13 1h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm3 0h3v1h-3zm-142 1h1v1h-1zm130 0h2v1h-2zm3 0h2v1h-2zm3 0h1v2h-1zm2 0h1v1h-1zm4 0h1v1h-1zm13 0h1v1h-1zm-153 1h1v1h-1zm127 0h1v2h-1zm9 0h2v1h-2zm3 0h1v1h-1zm13 0h3v1h-3zm-22 1h1v1h-1zm5 0h1v3h-1zm2 0h1v1h-1zm12 0h6v1h-6zm-150 1h1v1h-1zm129 0h1v1h-1zm3 0h2v1h-2zm16 0h2v1h-2zm3 0h5v1h-5zm-17 1h1v2h-1zm13 0h5v1h-5zm7 0h3v1h-3zm-9 1h2v1h-2zm3 0h2v1h-2zm3 0h3v1h-3zm4 0h3v1h-3zm-23 1h1v1h-1zm11 0h15v1h-15zm-1 1h9v1h-9zm11 0h6v1h-6zm-13 1h9v1h-9zm10 0h6v1h-6zm7 0h1v1h-1zm-19 1h6v1h-6zm7 0h4v1h-4zm5 0h2v1h-2zm3 0h5v1h-5zm6 0h1v1h-1zm-23 1h13v1h-13zm14 0h5v1h-5zm6 0h4v1h-4zm-21 1h17v1h-17zm18 0h5v1h-5zm6 0h1v1h-1zm-24 1h24v1h-24zm0 1h21v1h-21zm1 1h18v1h-18zm0 1h15v1h-15zm1 1h12v1h-12zm0 1h10v1h-10zm1 1h6v1h-6zm0 1h4v1h-4zm1 1h1v1h-1zm-176 16h4v1h-4zm0 1h10v1h-10zm0 1h16v1h-16zm0 1h23v2h-23zm0 2h22v2h-22zm-1 2h23v6h-23zm20 6h3v1h-3zm-22 9h27v2h-27zm183 0h27v2h-27z"/>
+<path fill="#7e7e68" d="m59 23h1v1h-1zm97 0h2v1h-2zm-98 1h1v2h-1zm100 0h2v1h-2zm-3 1h1v1h-1zm3 0h1v1h-1zm-104 1h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm97 0h6v1h-6zm-102 1h2v1h-2zm6 0h3v1h-3zm95 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm3 0h2v1h-2zm-106 1h2v1h-2zm3 0h2v2h-2zm97 0h6v1h-6zm8 0h2v1h-2zm-114 1h1v1h-1zm12 0h1v1h-1zm93 0h2v1h-2zm7 0h2v1h-2zm4 0h1v3h-1zm-115 1h1v1h-1zm3 0h3v1h-3zm6 0h1v2h-1zm95 0h8v1h-8zm-106 1h3v1h-3zm6 0h1v1h-1zm8 0h1v2h-1zm89 0h1v1h-1zm2 0h2v1h-2zm3 0h5v1h-5zm-97 1h2v2h-2zm93 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm4 0h2v1h-2zm-112 1h1v1h-1zm13 0h1v2h-1zm87 0h1v1h-1zm2 0h4v1h-4zm5 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-105 1h3v1h-3zm91 0h1v2h-1zm2 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm-104 1h1v1h-1zm3 0h6v1h-6zm92 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-105 1h1v1h-1zm4 0h2v2h-2zm3 0h4v1h-4zm87 0h4v1h-4zm7 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm-107 1h2v1h-2zm8 0h4v1h-4zm86 0h7v1h-7zm8 0h2v1h-2zm4 0h1v2h-1zm9 0h1v1h-1zm-111 1h1v1h-1zm2 0h6v1h-6zm87 0h1v2h-1zm2 0h8v1h-8zm18 0h1v1h-1zm3 0h1v1h-1zm8 0h1v1h-1zm-124 1h1v1h-1zm5 0h2v1h-2zm3 0h5v1h-5zm87 0h4v1h-4zm5 0h2v1h-2zm5 0h1v1h-1zm20 0h1v1h-1zm-122 1h1v1h-1zm4 0h7v1h-7zm85 0h10v1h-10zm12 0h1v1h-1zm-103 1h13v1h-13zm91 0h3v1h-3zm4 0h5v1h-5zm15 0h1v1h-1zm16 0h1v1h-1zm-125 1h8v1h-8zm10 0h1v1h-1zm2 0h1v1h-1zm77 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h2v1h-2zm-99 1h2v1h-2zm5 0h3v1h-3zm4 0h3v1h-3zm79 0h7v1h-7zm8 0h4v1h-4zm11 0h1v1h-1zm-106 1h2v2h-2zm6 0h3v1h-3zm83 0h9v1h-9zm31 0h1v1h-1zm-116 1h3v1h-3zm87 0h4v1h-4zm5 0h1v1h-1zm10 0h1v1h-1zm-105 1h5v1h-5zm91 0h4v1h-4zm-90 1h2v1h-2zm92 0h2v1h-2zm32 0h1v2h-1zm-155 1h1v1h-1zm130 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm-136 1h1v1h-1zm129 0h3v1h-3zm6 0h1v1h-1zm4 0h1v1h-1zm12 0h1v2h-1zm4 0h1v1h-1zm-156 1h1v1h-1zm128 0h1v1h-1zm9 0h1v1h-1zm20 0h1v2h-1zm-30 1h1v1h-1zm3 0h3v1h-3zm8 0h1v1h-1zm2 0h1v2h-1zm10 0h1v1h-1zm4 0h1v1h-1zm-153 1h1v2h-1zm127 0h1v1h-1zm5 0h2v1h-2zm4 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm-162 1h1v1h-1zm2 0h2v1h-2zm6 0h1v1h-1zm2 0h1v5h-1zm125 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm9 0h2v1h-2zm5 0h2v1h-2zm7 0h1v1h-1zm-156 1h2v1h-2zm131 0h2v1h-2zm3 0h2v1h-2zm9 0h1v1h-1zm3 0h1v2h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm-163 1h1v1h-1zm5 0h1v2h-1zm3 0h2v1h-2zm6 0h1v3h-1zm125 0h1v2h-1zm4 0h1v1h-1zm8 0h1v2h-1zm2 0h1v6h-1zm6 0h2v1h-2zm7 0h1v1h-1zm-167 1h1v1h-1zm4 0h1v1h-1zm6 0h1v3h-1zm147 0h2v1h-2zm5 0h1v1h-1zm3 0h3v1h-3zm-165 1h2v1h-2zm4 0h5v1h-5zm13 0h1v1h-1zm133 0h3v1h-3zm7 0h1v3h-1zm3 0h1v1h-1zm2 0h3v1h-3zm5 0h1v2h-1zm-167 1h1v1h-1zm2 0h3v1h-3zm11 0h5v1h-5zm135 0h1v1h-1zm2 0h1v1h-1zm2 0h1v3h-1zm7 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-161 1h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h3v1h-3zm4 0h4v1h-4zm130 0h4v1h-4zm16 0h2v1h-2zm3 0h1v1h-1zm-163 1h3v1h-3zm6 0h3v1h-3zm5 0h1v3h-1zm2 0h2v1h-2zm3 0h1v1h-1zm127 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v2h-1zm2 0h1v1h-1zm3 0h2v1h-2zm-156 1h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm6 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm124 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v2h-1zm6 0h1v1h-1zm-165 1h1v1h-1zm12 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm3 0h3v1h-3zm125 0h3v1h-3zm5 0h1v1h-1zm5 0h1v2h-1zm2 0h3v1h-3zm4 0h1v1h-1zm-168 1h1v1h-1zm2 0h2v1h-2zm13 0h1v1h-1zm3 0h2v1h-2zm3 0h2v1h-2zm3 0h3v1h-3zm129 0h1v1h-1zm2 0h6v1h-6zm10 0h1v2h-1zm-165 1h4v1h-4zm5 0h1v1h-1zm11 0h1v1h-1zm2 0h1v2h-1zm2 0h4v1h-4zm5 0h3v1h-3zm130 0h2v1h-2zm3 0h4v1h-4zm5 0h1v2h-1zm-164 1h3v1h-3zm4 0h4v1h-4zm17 0h3v1h-3zm4 0h2v2h-2zm132 0h2v1h-2zm4 0h2v1h-2zm-161 1h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm12 0h2v1h-2zm3 0h1v1h-1zm134 0h4v2h-4zm5 0h1v1h-1zm-163 1h1v1h-1zm2 0h9v1h-9zm10 0h1v1h-1zm12 0h4v1h-4zm-24 1h15v1h-15zm24 0h1v1h-1zm2 0h1v1h-1zm133 0h1v1h-1zm2 0h1v1h-1zm-162 1h1v2h-1zm2 0h6v1h-6zm7 0h8v1h-8zm-7 1h2v1h-2zm3 0h2v1h-2zm3 0h9v1h-9zm10 0h1v1h-1zm-19 1h16v1h-16zm17 0h5v1h-5zm-17 1h23v1h-23zm-1 1h4v1h-4zm5 0h4v1h-4zm5 0h16v1h-16zm-8 1h24v1h-24zm3 1h21v1h-21zm2 1h18v1h-18zm3 1h15v1h-15zm2 1h12v1h-12zm-14 1h1v1h-1zm16 0h10v1h-10zm179 0h1v1h-1zm-196 1h5v1h-5zm20 0h6v1h-6zm173 0h4v1h-4zm-193 1h7v1h-7zm22 0h4v1h-4zm168 0h8v1h-8zm-190 1h10v1h-10zm24 0h1v1h-1zm164 0h10v1h-10zm-189 1h14v1h-14zm186 0h13v1h-13zm-186 1h17v1h-17zm183 0h17v1h-17zm-183 1h20v1h-20zm180 0h20v1h-20zm-181 1h24v1h-24zm178 0h23v1h-23zm-178 1h25v3h-25zm177 0h24v1h-24zm0 1h25v2h-25zm-178 2h25v2h-25zm179 0h24v2h-24zm-176 2h22v1h-22zm176 0h22v1h-22zm-171 1h16v1h-16zm171 0h17v1h-17zm-167 1h12v1h-12zm168 0h11v1h-11zm-163 1h7v1h-7zm163 0h7v1h-7zm-158 1h2v1h-2zm158 0h2v1h-2zm8 14h12v1h-12z"/>
+<path fill="#7e7e70" d="m89 13h7v1h-7zm-4 1h11v1h-11zm-2 1h13v3h-13zm-8 2h2v1h-2zm-3 1h6v1h-6zm12 0h12v2h-12zm-14 1h8v1h-8zm-3 1h11v1h-11zm17 0h13v1h-13zm-19 1h14v1h-14zm20 0h12v4h-12zm-19 1h4v1h-4zm5 0h8v1h-8zm-5 1h13v1h-13zm1 1h13v2h-13zm19 1h11v4h-11zm-18 1h12v1h-12zm0 1h3v1h-3zm4 0h9v1h-9zm-4 1h13v1h-13zm1 1h12v1h-12zm18 0h11v4h-11zm-18 1h13v1h-13zm1 1h12v2h-12zm1 2h11v1h-11zm17 0h10v1h-10zm-17 1h12v1h-12zm17 0h9v1h-9zm-16 1h11v2h-11zm16 0h3v1h-3zm-15 2h11v1h-11zm0 1h8v1h-8zm1 1h4v1h-4zm0 1h2v1h-2zm132 58h4v1h-4zm-6 1h10v1h-10zm-6 1h17v1h-17zm-7 1h24v3h-24zm1 3h23v6h-23zm0 6h6v1h-6zm18 0h5v1h-5zm-18 1h4v1h-4z"/>
+<path fill="#7e7e78" d="m101 3h14v9h-14zm0 9h13v2h-13zm1 2h12v13h-12zm0 13h11v2h-11zm1 2h10v5h-10zm-102 87h30v1h-30zm183 0h30v1h-30z"/>
+<path fill="#7e8408" d="m97 37h22v1h-22zm-5 1h4v1h-4zm28 0h4v1h-4zm-32 1h3v1h-3zm37 0h3v1h-3zm-40 1h2v1h-2zm44 0h3v1h-3zm-47 1h1v1h-1zm51 0h2v1h-2zm-54 1h2v1h-2zm56 0h2v1h-2zm-58 1h2v1h-2zm60 0h3v1h-3zm-62 1h1v1h-1zm65 0h2v1h-2zm-67 1h1v1h-1zm69 0h2v1h-2zm-71 1h1v1h-1zm73 0h2v1h-2zm2 1h1v1h-1zm2 1h1v1h-1zm-82 1h1v1h-1zm83 0h1v1h-1zm2 1h1v1h-1zm-88 1h1v1h-1zm89 0h1v1h-1zm2 1h1v1h-1zm1 1h1v1h-1zm-96 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#7e8410" d="m156 54h1v1h-1zm1 1h1v1h-1zm10 10h1v1h-1z"/>
+<path fill="#7e8448" d="m157 24h1v1h-1z"/>
+<path fill="#7e8450" d="m161 26h1v1h-1zm-6 1h1v1h-1zm1 4h1v1h-1zm18 3h1v1h-1zm-1 1h1v1h-1zm2 0h1v1h-1zm-132 1h1v1h-1zm129 0h1v1h-1zm-128 1h1v1h-1zm127 0h2v1h-2zm3 0h1v1h-1zm-131 1h1v1h-1zm106 0h1v2h-1zm20 0h1v1h-1zm6 0h1v2h-1zm2 0h1v1h-1zm-135 1h2v1h-2zm128 0h1v1h-1zm2 0h1v1h-1zm6 0h2v2h-2zm-134 1h1v1h-1zm129 0h1v2h-1zm3 0h1v1h-1zm5 0h1v1h-1zm-133 1h1v1h-1zm119 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h2v1h-2zm-10 1h1v1h-1zm10 0h1v1h-1zm3 0h2v2h-2zm-5 1h1v1h-1zm3 0h1v1h-1zm-7 1h1v2h-1zm2 0h1v2h-1zm4 0h2v1h-2zm-11 1h1v1h-1zm9 0h1v1h-1zm4 0h1v1h-1zm-2 1h1v1h-1zm-4 1h1v1h-1zm3 0h1v1h-1zm-11 1h2v1h-2zm4 0h1v1h-1zm-2 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm-7 1h1v1h-1zm5 0h1v1h-1zm1 1h1v1h-1zm-10 1h1v1h-1zm3 1h1v1h-1zm-2 1h1v1h-1zm4 0h1v1h-1z"/>
+<path fill="#7e8458" d="m156 24h1v1h-1zm-100 1h2v1h-2zm3 0h2v1h-2zm97 0h2v1h-2zm-101 1h1v2h-1zm2 1h2v1h-2zm-5 1h3v1h-3zm9 0h1v3h-1zm93 0h2v1h-2zm-103 1h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm104 0h1v1h-1zm-110 1h1v1h-1zm2 0h1v1h-1zm111 0h1v1h-1zm-111 1h2v1h-2zm5 0h3v1h-3zm5 0h1v1h-1zm100 0h1v2h-1zm-112 1h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm-7 1h7v1h-7zm10 0h2v1h-2zm-9 1h4v1h-4zm5 0h1v1h-1zm5 0h1v1h-1zm99 0h1v1h-1zm10 0h2v1h-2zm-120 1h4v1h-4zm7 0h1v1h-1zm102 0h1v1h-1zm10 0h2v1h-2zm3 0h1v1h-1zm-130 1h1v1h-1zm9 0h1v1h-1zm3 0h1v1h-1zm2 0h1v2h-1zm3 0h1v1h-1zm110 0h1v1h-1zm2 0h4v1h-4zm-131 1h1v1h-1zm3 0h1v1h-1zm9 0h1v1h-1zm7 0h2v1h-2zm98 0h1v1h-1zm14 0h1v1h-1zm2 0h2v1h-2zm-129 1h1v1h-1zm9 0h3v1h-3zm5 0h1v1h-1zm110 0h1v1h-1zm2 0h3v1h-3zm-125 1h1v1h-1zm9 0h2v2h-2zm3 0h1v1h-1zm3 0h1v1h-1zm106 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm-113 1h2v1h-2zm107 0h4v1h-4zm-120 1h1v1h-1zm121 0h1v1h-1zm-119 1h1v1h-1zm16 0h1v1h-1zm3 0h1v1h-1zm98 0h1v1h-1zm15 0h1v1h-1zm-146 1h1v1h-1zm25 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-30 1h1v1h-1zm25 0h1v1h-1zm2 0h2v1h-2zm101 0h1v1h-1zm-103 1h2v1h-2zm117 0h1v1h-1zm-140 1h1v1h-1zm139 0h1v1h-1zm-138 1h1v1h-1zm137 0h1v1h-1zm-136 1h1v1h-1zm135 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-129 2h1v1h-1zm126 1h1v1h-1zm-145 6h1v1h-1z"/>
+<path fill="#7e8460" d="m70 22h1v1h-1zm89 3h2v1h-2zm-88 2h1v1h-1zm89 0h2v1h-2zm2 1h2v1h-2zm-9 1h2v2h-2zm4 0h3v1h-3zm4 0h1v1h-1zm3 0h2v2h-2zm-11 2h1v1h-1zm10 0h3v1h-3zm-11 1h1v2h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm5 0h1v1h-1zm-8 1h1v2h-1zm2 0h1v1h-1zm2 0h3v1h-3zm-43 1h1v1h-1zm33 0h1v2h-1zm9 0h1v1h-1zm3 0h1v1h-1zm-40 1h2v1h-2zm31 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm-9 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm-4 1h1v1h-1zm4 0h1v1h-1zm-26 1h1v1h-1zm24 0h3v1h-3zm-21 1h1v1h-1zm17 0h1v1h-1zm3 0h3v1h-3zm-18 1h1v1h-1zm18 0h2v1h-2zm-7 1h1v2h-1zm6 0h3v1h-3zm-9 1h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm-1 1h1v1h-1zm1 2h1v1h-1zm2 0h1v1h-1zm-1 1h1v1h-1zm-108 9h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm150 18h1v1h-1zm-5 2h1v1h-1zm-2 1h1v1h-1zm-5 2h1v1h-1zm-172 31h10v1h-10z"/>
+<path fill="#7e8468" d="m51 34h1v1h-1zm7 10h1v1h-1zm89 0h1v1h-1zm2 1h1v1h-1zm3 2h1v1h-1zm-91 1h1v1h-1zm93 0h1v1h-1zm7 6h1v1h-1zm-133 7h1v1h-1zm159 0h1v1h-1zm-156 2h1v1h-1zm153 0h1v1h-1zm-150 2h1v1h-1zm147 0h1v1h-1zm-9 1h1v1h-1zm-135 1h1v1h-1zm3 2h1v1h-1zm-27 5h1v1h-1zm3 1h1v1h-1zm2 1h1v1h-1zm3 1h1v1h-1zm2 1h1v1h-1zm5 2h1v1h-1zm2 1h1v1h-1zm-22 11h1v1h-1zm199 0h1v1h-1zm-195 1h2v1h-2zm190 0h2v1h-2zm-185 1h1v1h-1zm180 0h2v1h-2zm-175 1h1v1h-1zm171 0h1v1h-1zm-167 1h2v1h-2zm162 0h1v1h-1zm4 15h10v1h-10z"/>
+<path fill="#7e8470" d="m97 34h1v1h-1zm-6 1h2v1h-2zm-13 4h1v1h-1z"/>
+<path fill="#7e8478" d="m2 117h29v1h-29zm183 0h29v1h-29z"/>
+<path fill="#7e8a08" d="m96 37h1v1h-1zm23 0h1v1h-1zm-28 1h1v1h-1zm33 0h1v1h-1zm4 1h1v1h-1zm9 3h1v1h-1z"/>
+<path fill="#7e8a38" d="m115 32h1v2h-1z"/>
+<path fill="#7e8a48" d="m100 33h1v1h-1z"/>
+<path fill="#7e8a60" d="m122 35h1v1h-1zm5 1h1v1h-1zm14 5h1v1h-1zm-134 70h8v1h-8z"/>
+<path fill="#7e8a68" d="m165 58h1v1h-1zm-140 21h1v1h-1zm-18 13h1v1h-1zm4 1h1v1h-1zm5 1h1v1h-1zm5 1h1v1h-1zm168 1h1v1h-1zm13 15h6v1h-6z"/>
+<path fill="#7e8a70" d="m88 36h1v1h-1zm120 75h2v1h-2z"/>
+<path fill="#7e9020" d="m98 11h1v1h-1z"/>
+<path fill="#7e9028" d="m131 31h1v1h-1z"/>
+<path fill="#7e9060" d="m121 35h1v1h-1zm-116 76h2v1h-2zm0 8h23v1h-23zm183 0h23v1h-23z"/>
+<path fill="#7e9068" d="m6 92h1v1h-1zm14 3h1v1h-1zm5 1h1v1h-1zm-22 23h2v1h-2zm25 0h2v1h-2zm158 0h2v1h-2zm25 0h2v1h-2z"/>
+<path fill="#7e9070" d="m210 111h1v1h-1z"/>
+<path fill="#7e9078" d="m103 34h1v1h-1zm9 0h1v1h-1z"/>
+<path fill="#7e9610" d="m73 44h1v1h-1zm69 0h1v1h-1z"/>
+<path fill="#7e9618" d="m117 11h1v1h-1z"/>
+<path fill="#7e9620" d="m68 34h1v1h-1zm2 4h1v1h-1z"/>
+<path fill="#7e9628" d="m66 30h1v1h-1zm1 2h1v1h-1zm99 4h1v1h-1z"/>
+<path fill="#7e9668" d="m29 97h1v1h-1z"/>
+<path fill="#7e9678" d="m104 34h3v1h-3zm5 0h3v1h-3z"/>
+<path fill="#7e9c78" d="m107 34h2v1h-2z"/>
+<path fill="#7ea230" d="m26 63h1v1h-1z"/>
+<path fill="#7ea820" d="m191 81h1v1h-1z"/>
+<path fill="#7ea858" d="m24 112h1v1h-1z"/>
+<path fill="#7ea860" d="m25 112h3v1h-3z"/>
+<path fill="#7ea868" d="m189 112h3v1h-3z"/>
+<path fill="#7ea870" d="m188 112h1v1h-1z"/>
+<path fill="#7eae28" d="m105 36h8v1h-8z"/>
+<path fill="#7eae58" d="m17 112h7v1h-7z"/>
+<path fill="#7eae68" d="m192 112h7v1h-7z"/>
+<path fill="#7eb458" d="m9 112h8v1h-8zm-6 10h26v1h-26zm183 0h26v1h-26z"/>
+<path fill="#7eb460" d="m127 37h1v1h-1z"/>
+<path fill="#7eb468" d="m199 112h8v1h-8z"/>
+<path fill="#7eba58" d="m6 112h3v1h-3z"/>
+<path fill="#7eba60" d="m141 42h1v1h-1zm-136 70h1v1h-1z"/>
+<path fill="#7eba68" d="m207 112h4v1h-4z"/>
+<path fill="#7eba70" d="m74 42h1v1h-1z"/>
+<path fill="#7ec038" d="m194 97h1v1h-1zm-168 1h1v1h-1zm163 0h1v1h-1z"/>
+<path fill="#7ec078" d="m2 118h29v1h-29zm183 0h29v1h-29z"/>
+<path fill="#7ec678" d="m111 35h1v1h-1z"/>
+<path fill="#7ecc38" d="m211 113h1v1h-1z"/>
+<path fill="#7ecc40" d="m127 38h1v1h-1z"/>
+<path fill="#7ecc48" d="m88 38h1v1h-1z"/>
+<path fill="#7ecc78" d="m106 35h5v1h-5z"/>
+<path fill="#7ed260" d="m29 98h1v1h-1z"/>
+<path fill="#7ed840" d="m141 43h1v1h-1z"/>
+<path fill="#7ed850" d="m74 43h1v1h-1z"/>
+<path fill="#7eea60" d="m165 60h1v1h-1z"/>
+<path fill="#841860" d="m18 59h1v1h-1z"/>
+<path fill="#841868" d="m110 0h1v1h-1z"/>
+<path fill="#841e68" d="m111 0h1v1h-1z"/>
+<path fill="#843040" d="m6 95h1v1h-1z"/>
+<path fill="#843c78" d="m113 1h2v1h-2z"/>
+<path fill="#844268" d="m18 60h1v1h-1z"/>
+<path fill="#844278" d="m112 1h1v1h-1z"/>
+<path fill="#844e60" d="m139 13h1v1h-1z"/>
+<path fill="#845460" d="m125 11h1v1h-1z"/>
+<path fill="#845a60" d="m124 11h1v1h-1zm-115 86h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#846060" d="m123 11h1v1h-1zm6 1h1v1h-1zm-121 85h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#846660" d="m128 12h1v1h-1zm-121 85h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#846c60" d="m122 11h1v1h-1zm10 2h1v1h-1zm11 2h1v1h-1zm-131 83h1v1h-1zm6 1h1v1h-1zm7 1h1v1h-1z"/>
+<path fill="#846c68" d="m18 61h1v1h-1zm-6 18h1v1h-1zm11 4h1v1h-1zm3 1h1v1h-1z"/>
+<path fill="#847260" d="m121 11h1v1h-1zm6 1h1v1h-1zm13 2h1v1h-1zm8 3h1v1h-1zm-137 81h1v1h-1zm13 2h1v1h-1z"/>
+<path fill="#847268" d="m158 23h1v1h-1zm-135 41h1v1h-1zm5 3h1v1h-1zm-14 13h1v1h-1zm3 1h1v1h-1zm3 1h1v1h-1zm8 3h1v1h-1zm3 1h1v1h-1z"/>
+<path fill="#847270" d="m77 16h1v1h-1zm133 81h1v1h-1z"/>
+<path fill="#847860" d="m131 13h1v1h-1zm14 3h1v1h-1zm5 2h1v1h-1zm24 15h1v1h-1zm-130 1h1v1h-1zm4 5h1v1h-1zm4 5h1v1h-1zm135 4h1v1h-1zm-131 1h1v1h-1z"/>
+<path fill="#847868" d="m161 25h1v1h-1zm3 2h1v1h-1zm3 2h1v1h-1zm8 5h1v1h-1zm1 1h1v1h-1zm10 12h1v1h-1zm-152 3h1v1h-1zm1 1h1v1h-1zm155 1h1v1h-1zm-149 4h1v1h-1zm-20 7h1v1h-1zm3 2h1v1h-1zm2 1h1v1h-1zm5 3h1v1h-1zm2 1h1v1h-1zm5 3h1v1h-1zm-27 6h1v1h-1zm8 3h1v1h-1zm3 1h1v1h-1zm3 1h1v1h-1z"/>
+<path fill="#847878" d="m31 115h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#847e08" d="m45 69h1v1h-1zm-2 3h1v1h-1zm-2 3h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v2h-1zm-1 3h1v1h-1zm-1 3h1v2h-1zm-1 3h1v3h-1zm-1 4h1v4h-1zm-1 5h1v10h-1z"/>
+<path fill="#847e58" d="m47 38h1v1h-1zm20 0h1v1h-1zm-18 3h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm3 4h1v1h-1zm-23 1h1v1h-1zm-1 1h2v1h-2zm-1 1h2v1h-2zm4 0h1v1h-1zm-4 1h6v1h-6zm-1 1h4v1h-4zm5 0h2v2h-2zm3 0h1v1h-1zm-8 1h1v1h-1zm3 0h1v1h-1zm-5 1h8v1h-8zm10 0h1v1h-1zm-10 1h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm4 0h2v5h-2zm-9 1h2v1h-2zm5 0h3v1h-3zm-4 1h1v1h-1zm6 0h1v1h-1zm-8 1h1v1h-1zm4 0h5v1h-5zm-3 1h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm-2 1h3v1h-3zm6 0h2v2h-2zm-6 1h1v1h-1zm9 0h1v1h-1zm-8 1h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm159 0h1v1h-1zm-165 1h2v1h-2zm7 0h1v1h-1zm-4 1h1v2h-1zm4 1h1v2h-1zm-2 1h1v1h-1z"/>
+<path fill="#847e60" d="m132 17h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1zm18 1h1v1h-1zm-1 2h1v1h-1zm-18 1h1v1h-1zm-1 4h1v1h-1zm-73 15h1v1h-1zm-23 2h1v1h-1zm6 4h1v1h-1zm-13 2h1v1h-1zm4 0h1v1h-1zm13 1h1v1h-1zm-15 2h1v1h-1zm18 1h1v1h-1zm-12 1h1v1h-1zm-14 1h1v1h-1zm13 0h1v1h-1zm-14 1h1v1h-1zm19 0h1v1h-1zm-16 1h1v1h-1zm13 0h1v1h-1zm7 0h1v1h-1zm158 0h1v1h-1zm-180 1h1v1h-1zm-2 1h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm177 0h1v1h-1zm-184 1h1v1h-1zm10 0h1v1h-1zm12 0h1v1h-1zm2 1h1v1h-1zm161 0h1v1h-1zm-186 1h1v2h-1zm7 0h1v1h-1zm-4 1h1v1h-1zm3 0h1v1h-1zm10 0h1v1h-1zm171 0h1v1h-1zm-173 1h1v1h-1zm-13 2h1v1h-1zm5 0h1v1h-1zm7 30h1v3h-1z"/>
+<path fill="#847e68" d="m62 28h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm99 0h1v1h-1zm-98 2h1v1h-1zm93 5h1v1h-1zm33 14h1v1h-1zm1 2h1v1h-1zm-150 1h1v1h-1zm-7 14h1v1h-1zm170 8h1v1h-1zm2 7h1v1h-1zm-177 3h1v1h-1zm178 1h1v1h-1zm-179 2h1v1h-1z"/>
+<path fill="#847e70" d="m77 17h1v1h-1zm19 1h1v2h-1zm-18 2h1v1h-1zm1 3h1v1h-1zm1 3h1v1h-1zm17 0h1v3h-1zm-16 3h1v1h-1zm1 4h1v1h-1zm1 3h1v1h-1zm127 62h1v2h-1zm1 8h1v5h-1z"/>
+<path fill="#847e78" d="m114 12h1v5h-1zm-1 15h1v5h-1zm-82 89h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#848408" d="m84 40h1v1h-1zm-3 1h1v1h-1zm-5 2h1v1h-1zm-2 1h1v1h-1zm-2 1h1v1h-1zm-2 1h1v1h-1zm-2 1h2v1h-2zm-1 1h1v1h-1zm-2 1h1v1h-1zm-1 1h1v1h-1zm-2 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-3 2h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 2h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 2h1v1h-1zm-1 1h1v1h-1zm-1 2h1v1h-1zm-2 3h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-2 5h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#848440" d="m50 53h1v1h-1z"/>
+<path fill="#848448" d="m43 35h2v1h-2zm-1 1h1v1h-1zm1 1h1v1h-1zm-4 1h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm-6 1h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm-9 1h1v1h-1zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm-11 1h2v1h-2zm4 0h1v1h-1zm-1 1h1v1h-1zm3 0h1v2h-1zm2 0h1v2h-1zm2 0h1v2h-1zm-11 1h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm9 0h1v2h-1zm-11 1h2v1h-2zm3 0h1v1h-1zm-2 1h1v1h-1zm4 0h1v1h-1zm-2 1h1v1h-1zm4 0h1v1h-1zm2 0h1v2h-1zm-7 1h1v1h-1zm4 0h1v2h-1zm5 0h1v1h-1zm-7 1h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm-11 1h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1zm-1 1h1v1h-1zm-9 1h1v1h-1zm2 0h1v1h-1zm1 1h1v1h-1zm4 0h2v1h-2zm-5 1h1v1h-1zm1 1h1v1h-1zm4 0h1v1h-1zm-3 1h1v2h-1z"/>
+<path fill="#848450" d="m59 24h1v1h-1zm-1 5h1v1h-1zm-1 3h1v1h-1zm-12 4h1v1h-1zm-5 1h1v1h-1zm12 8h1v1h-1zm-10 5h1v1h-1zm8 1h1v1h-1zm-23 4h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#848458" d="m55 53h1v1h-1zm-10 10h1v1h-1z"/>
+<path fill="#848460" d="m151 20h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-4 9h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm15 5h1v1h-1zm-103 10h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm145 20h1v1h-1zm-12 5h1v1h-1z"/>
+<path fill="#848468" d="m167 30h1v1h-1zm-2 3h1v1h-1zm-3 4h1v1h-1zm-2 3h1v1h-1zm-92 4h1v1h-1zm-2 1h1v1h-1zm-3 2h1v1h-1zm92 0h1v1h-1zm12 9h1v1h-1zm-1 1h1v1h-1zm-122 8h1v1h-1zm-1 1h1v1h-1zm135 1h1v1h-1zm-137 2h1v1h-1zm134 0h1v1h-1zm-137 5h1v1h-1zm-4 8h1v1h-1zm-2 5h1v1h-1z"/>
+<path fill="#848470" d="m81 38h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#848478" d="m31 117h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#848a08" d="m87 39h1v1h-1zm-9 3h1v1h-1z"/>
+<path fill="#848a48" d="m100 32h1v1h-1z"/>
+<path fill="#848a60" d="m182 42h1v1h-1zm-132 16h1v1h-1zm152 16h1v1h-1zm-2 1h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1zm-2 1h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#848a68" d="m65 46h1v1h-1zm127 12h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1zm31 24h1v1h-1zm-9 2h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#848a70" d="m93 35h1v1h-1zm-14 4h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#849030" d="m82 24h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#849060" d="m198 76h1v1h-1zm-5 2h1v1h-1zm-7 3h1v1h-1z"/>
+<path fill="#849068" d="m209 92h1v1h-1zm-5 1h1v1h-1zm-9 2h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#849070" d="m94 35h1v1h-1zm-5 1h1v1h-1zm-7 2h1v1h-1zm129 73h1v1h-1z"/>
+<path fill="#849610" d="m90 38h1v1h-1zm-7 2h1v1h-1z"/>
+<path fill="#849620" d="m153 22h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#849628" d="m39 51h1v1h-1z"/>
+<path fill="#849668" d="m205 93h1v1h-1zm-5 1h1v1h-1zm-9 2h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#849c28" d="m24 81h1v1h-1z"/>
+<path fill="#849c68" d="m201 94h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#849c70" d="m95 35h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#84a220" d="m95 37h1v1h-1z"/>
+<path fill="#84a268" d="m154 49h1v1h-1zm52 44h1v1h-1zm-9 2h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#84a270" d="m96 35h1v1h-1z"/>
+<path fill="#84a828" d="m94 37h1v1h-1zm98 24h1v1h-1zm-5 3h1v1h-1z"/>
+<path fill="#84a868" d="m202 94h1v1h-1z"/>
+<path fill="#84a870" d="m97 35h1v1h-1z"/>
+<path fill="#84ae28" d="m103 36h2v1h-2z"/>
+<path fill="#84b428" d="m196 79h1v1h-1z"/>
+<path fill="#84b430" d="m201 77h1v1h-1z"/>
+<path fill="#84b458" d="m29 122h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#84b470" d="m88 37h1v1h-1z"/>
+<path fill="#84ba60" d="m50 59h1v1h-1z"/>
+<path fill="#84ba68" d="m211 112h1v1h-1z"/>
+<path fill="#84c038" d="m19 113h8v1h-8z"/>
+<path fill="#84c040" d="m193 97h1v1h-1z"/>
+<path fill="#84c638" d="m5 113h1v1h-1zm11 0h3v1h-3z"/>
+<path fill="#84c640" d="m209 94h1v1h-1zm-5 1h1v1h-1zm-16 3h1v1h-1z"/>
+<path fill="#84c678" d="m103 35h2v1h-2z"/>
+<path fill="#84cc40" d="m199 96h1v1h-1z"/>
+<path fill="#84cc78" d="m105 35h1v1h-1z"/>
+<path fill="#84d238" d="m154 51h1v1h-1z"/>
+<path fill="#84d260" d="m186 98h1v1h-1z"/>
+<path fill="#84d868" d="m154 50h1v1h-1z"/>
+<path fill="#84ea58" d="m50 60h1v1h-1z"/>
+<path fill="#8a1860" d="m77 14h1v1h-1z"/>
+<path fill="#8a1868" d="m31 45h1v1h-1z"/>
+<path fill="#8a2a58" d="m124 10h1v1h-1z"/>
+<path fill="#8a3058" d="m123 10h1v1h-1zm-115 86h1v1h-1zm17 3h1v1h-1z"/>
+<path fill="#8a3658" d="m19 98h1v1h-1z"/>
+<path fill="#8a3660" d="m122 10h1v1h-1zm-115 86h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#8a3678" d="m115 1h1v1h-1z"/>
+<path fill="#8a3c60" d="m121 10h1v1h-1zm-103 88h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#8a3c70" d="m31 114h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#8a4260" d="m127 11h1v1h-1zm-115 86h1v1h-1z"/>
+<path fill="#8a4268" d="m31 46h1v1h-1z"/>
+<path fill="#8a4860" d="m126 11h1v1h-1zm5 1h1v1h-1zm-120 85h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#8a4870" d="m77 15h1v1h-1zm133 81h1v1h-1z"/>
+<path fill="#8a4e60" d="m10 97h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#8a5460" d="m130 12h1v1h-1z"/>
+<path fill="#8a5a68" d="m13 79h1v1h-1zm14 5h1v1h-1z"/>
+<path fill="#8a6060" d="m141 14h1v1h-1zm3 1h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#8a6068" d="m10 78h1v1h-1zm11 4h1v1h-1zm3 1h1v1h-1zm8 3h1v1h-1z"/>
+<path fill="#8a6660" d="m133 13h1v1h-1zm18 5h1v1h-1z"/>
+<path fill="#8a6668" d="m32 69h1v1h-1zm-17 11h1v1h-1zm3 1h1v1h-1zm11 4h1v1h-1z"/>
+<path fill="#8a6c60" d="m146 16h1v1h-1z"/>
+<path fill="#8a6c68" d="m160 24h1v1h-1zm-129 23h1v1h-1zm-11 15h1v1h-1zm5 3h1v1h-1zm5 3h1v1h-1zm7 4h1v1h-1z"/>
+<path fill="#8a6c78" d="m115 2h1v1h-1z"/>
+<path fill="#8a7220" d="m30 44h1v1h-1z"/>
+<path fill="#8a7268" d="m163 26h1v1h-1zm3 2h1v1h-1zm7 4h1v1h-1zm-141 16h1v1h-1zm156 1h1v1h-1zm-149 5h1v1h-1zm1 1h1v1h-1zm-5 16h1v1h-1z"/>
+<path fill="#8a7860" d="m60 24h1v1h-1zm-15 11h1v1h-1zm4 5h1v1h-1zm4 5h1v1h-1zm4 5h1v1h-1z"/>
+<path fill="#8a7868" d="m61 26h1v1h-1zm6 11h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm-36 8h1v1h-1zm158 4h1v1h-1zm2 3h1v1h-1z"/>
+<path fill="#8a7e08" d="m32 97h1v1h-1zm-1 5h1v1h-1z"/>
+<path fill="#8a7e60" d="m203 72h1v1h-1zm-175 34h1v2h-1z"/>
+<path fill="#8a7e68" d="m207 83h1v1h-1zm1 3h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#8a7e70" d="m96 16h1v2h-1zm-18 3h1v1h-1zm19 6h1v1h-1zm-15 7h1v1h-1zm16 1h1v1h-1zm-15 2h1v1h-1zm128 69h1v2h-1z"/>
+<path fill="#8a7e78" d="m115 3h1v1h-1zm-1 14h1v2h-1zm-1 15h1v2h-1z"/>
+<path fill="#8a8408" d="m36 84h1v1h-1zm-3 9h1v1h-1z"/>
+<path fill="#8a8430" d="m39 71h1v1h-1z"/>
+<path fill="#8a8460" d="m133 14h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1zm17 3h1v1h-1zm-18 1h1v1h-1zm17 1h1v1h-1zm-18 3h1v1h-1z"/>
+<path fill="#8a8468" d="m70 43h1v1h-1zm88 0h1v1h-1zm-121 33h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-4 11h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#8a8470" d="m98 34h1v1h-1z"/>
+<path fill="#8a8a58" d="m51 57h1v1h-1z"/>
+<path fill="#8a8a68" d="m163 36h1v1h-1zm18 7h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-115 1h1v1h-1zm114 0h1v1h-1zm-131 16h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#8a9010" d="m58 54h1v1h-1z"/>
+<path fill="#8a9020" d="m63 24h1v1h-1zm-17 8h1v1h-1zm3 4h1v1h-1zm-20 47h1v1h-1z"/>
+<path fill="#8a9028" d="m16 78h1v1h-1z"/>
+<path fill="#8a9030" d="m145 38h1v1h-1zm-120 60h1v1h-1z"/>
+<path fill="#8a9068" d="m67 45h1v1h-1zm124 14h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#8a9620" d="m31 66h1v1h-1z"/>
+<path fill="#8a9660" d="m203 74h1v1h-1zm-7 3h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#8a9668" d="m69 44h1v1h-1zm110 23h1v1h-1z"/>
+<path fill="#8a9670" d="m77 40h1v1h-1zm-2 1h1v1h-1z"/>
+<path fill="#8a9c18" d="m80 41h1v1h-1z"/>
+<path fill="#8a9c20" d="m75 43h1v1h-1zm-64 33h1v1h-1z"/>
+<path fill="#8a9c30" d="m168 33h1v1h-1z"/>
+<path fill="#8a9c60" d="m201 75h1v1h-1zm-12 5h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#8a9c68" d="m41 70h1v1h-1zm-7 13h1v1h-1z"/>
+<path fill="#8a9c70" d="m83 38h1v1h-1zm-3 1h1v1h-1z"/>
+<path fill="#8aa260" d="m194 78h1v1h-1zm-12 5h1v1h-1z"/>
+<path fill="#8aa270" d="m91 36h1v1h-1z"/>
+<path fill="#8aa820" d="m9 95h1v1h-1zm6 1h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#8aa828" d="m180 47h1v1h-1zm-2 2h1v1h-1zm-168 46h1v1h-1z"/>
+<path fill="#8aa868" d="m207 93h1v1h-1zm-19 4h1v1h-1z"/>
+<path fill="#8aae28" d="m113 36h1v1h-1z"/>
+<path fill="#8aae30" d="m49 60h1v1h-1zm141 2h1v1h-1zm-8 5h1v1h-1z"/>
+<path fill="#8aae68" d="m208 93h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#8aae70" d="m98 35h1v1h-1zm-6 1h1v1h-1z"/>
+<path fill="#8ab430" d="m89 38h1v1h-1z"/>
+<path fill="#8ab468" d="m189 97h1v1h-1z"/>
+<path fill="#8aba30" d="m193 80h1v1h-1z"/>
+<path fill="#8aba38" d="m203 76h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#8aba68" d="m204 94h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#8aba70" d="m93 36h1v1h-1z"/>
+<path fill="#8ac038" d="m93 37h1v1h-1zm95 45h1v1h-1zm-5 2h1v1h-1zm-156 29h1v1h-1z"/>
+<path fill="#8ac048" d="m92 37h1v1h-1z"/>
+<path fill="#8ac068" d="m205 94h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#8ac070" d="m94 36h1v1h-1z"/>
+<path fill="#8ac638" d="m6 113h10v1h-10z"/>
+<path fill="#8ac648" d="m98 36h1v1h-1z"/>
+<path fill="#8ac678" d="m31 118h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#8acc48" d="m203 95h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#8acc58" d="m187 98h1v1h-1z"/>
+<path fill="#8acc70" d="m95 36h1v1h-1z"/>
+<path fill="#8ad258" d="m208 94h1v1h-1z"/>
+<path fill="#8ad268" d="m96 36h1v1h-1z"/>
+<path fill="#8ad868" d="m97 36h1v1h-1z"/>
+<path fill="#900c58" d="m44 31h1v1h-1z"/>
+<path fill="#901e50" d="m127 10h1v1h-1z"/>
+<path fill="#901e58" d="m126 10h1v1h-1z"/>
+<path fill="#901e60" d="m210 95h1v1h-1z"/>
+<path fill="#902458" d="m125 10h1v1h-1zm5 1h1v1h-1zm-120 85h1v1h-1zm5 1h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#902a58" d="m129 11h1v1h-1zm-120 85h1v1h-1zm11 2h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#903058" d="m133 12h1v1h-1zm-119 85h1v1h-1z"/>
+<path fill="#903648" d="m16 97h1v1h-1zm11 2h1v1h-1z"/>
+<path fill="#903658" d="m128 11h1v1h-1z"/>
+<path fill="#903660" d="m44 32h1v1h-1z"/>
+<path fill="#903c60" d="m132 12h1v1h-1z"/>
+<path fill="#904260" d="m140 13h1v1h-1z"/>
+<path fill="#904868" d="m173 31h1v1h-1zm-156 49h1v1h-1z"/>
+<path fill="#904e60" d="m145 15h1v1h-1z"/>
+<path fill="#904e68" d="m14 79h1v1h-1zm11 4h1v1h-1z"/>
+<path fill="#905460" d="m142 14h1v1h-1z"/>
+<path fill="#905468" d="m11 78h1v1h-1zm8 3h1v1h-1zm3 1h1v1h-1zm8 3h1v1h-1z"/>
+<path fill="#905a60" d="m147 16h1v1h-1z"/>
+<path fill="#905a68" d="m159 23h1v1h-1zm-143 57h1v1h-1z"/>
+<path fill="#906038" d="m45 31h1v1h-1z"/>
+<path fill="#906068" d="m157 22h1v1h-1zm-133 42h1v1h-1zm5 3h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#906628" d="m24 98h1v1h-1z"/>
+<path fill="#906660" d="m44 33h1v1h-1z"/>
+<path fill="#906668" d="m162 25h1v1h-1zm3 2h1v1h-1zm-143 36h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#906c68" d="m178 36h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm-145 12h1v1h-1zm1 1h1v1h-1zm7 6h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#907260" d="m46 36h1v1h-1zm4 5h1v1h-1zm4 5h1v1h-1zm146 19h1v1h-1z"/>
+<path fill="#907268" d="m63 29h1v1h-1zm126 21h1v1h-1z"/>
+<path fill="#907860" d="m201 67h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#907868" d="m64 31h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm-19 26h1v1h-1zm159 18h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#907870" d="m79 22h1v1h-1zm1 3h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#907e60" d="m28 108h1v2h-1z"/>
+<path fill="#907e70" d="m96 15h1v1h-1zm1 9h1v1h-1zm1 8h1v1h-1zm113 71h1v1h-1z"/>
+<path fill="#907e78" d="m115 4h1v3h-1zm-1 15h1v2h-1z"/>
+<path fill="#908428" d="m14 96h1v1h-1z"/>
+<path fill="#908460" d="m133 15h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1zm18 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#908468" d="m32 88h1v1h-1zm-2 7h1v1h-1z"/>
+<path fill="#908a10" d="m48 64h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#908a18" d="m34 68h1v1h-1z"/>
+<path fill="#908a38" d="m99 22h1v1h-1z"/>
+<path fill="#908a60" d="m150 23h1v1h-1zm-8 17h1v1h-1z"/>
+<path fill="#908a68" d="m166 32h1v1h-1zm-2 3h1v1h-1zm-3 4h1v1h-1zm-2 3h1v1h-1zm-3 4h1v1h-1zm-110 17h1v1h-1z"/>
+<path fill="#909010" d="m86 39h1v1h-1z"/>
+<path fill="#909028" d="m80 17h1v1h-1z"/>
+<path fill="#909060" d="m57 52h1v1h-1z"/>
+<path fill="#909068" d="m175 49h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#909078" d="m113 34h1v1h-1z"/>
+<path fill="#909660" d="m56 53h1v1h-1z"/>
+<path fill="#909668" d="m64 47h1v1h-1zm129 11h1v1h-1zm-17 11h1v1h-1z"/>
+<path fill="#909c18" d="m71 45h1v1h-1zm-5 3h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#909c28" d="m144 40h1v1h-1z"/>
+<path fill="#909c68" d="m190 60h1v1h-1zm-3 2h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#90a218" d="m42 72h1v1h-1z"/>
+<path fill="#90a260" d="m199 76h1v1h-1zm-12 5h1v1h-1z"/>
+<path fill="#90a268" d="m175 70h1v1h-1z"/>
+<path fill="#90a270" d="m78 40h1v1h-1z"/>
+<path fill="#90a840" d="m143 42h1v1h-1z"/>
+<path fill="#90a860" d="m202 75h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#90a870" d="m81 39h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#90ae60" d="m190 80h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#90b430" d="m82 40h1v1h-1zm97 29h1v1h-1z"/>
+<path fill="#90ba68" d="m209 93h1v1h-1z"/>
+<path fill="#90c070" d="m89 37h1v1h-1z"/>
+<path fill="#90cc50" d="m182 84h1v1h-1z"/>
+<path fill="#90cc60" d="m201 95h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#90cc68" d="m90 37h1v1h-1zm116 57h1v1h-1z"/>
+<path fill="#90d268" d="m41 71h1v1h-1zm-7 13h1v1h-1z"/>
+<path fill="#90d860" d="m207 94h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1zm-5 1h1v1h-1z"/>
+<path fill="#90d868" d="m91 37h1v1h-1z"/>
+<path fill="#961860" d="m173 30h1v1h-1z"/>
+<path fill="#961e50" d="m131 11h1v1h-1z"/>
+<path fill="#963640" d="m17 97h1v1h-1z"/>
+<path fill="#963658" d="m141 13h1v1h-1z"/>
+<path fill="#963660" d="m10 77h1v1h-1z"/>
+<path fill="#963c38" d="m10 76h1v1h-1z"/>
+<path fill="#963c40" d="m11 96h1v1h-1zm11 2h1v1h-1zm6 1h1v1h-1z"/>
+<path fill="#963c58" d="m146 15h1v1h-1z"/>
+<path fill="#963c60" d="m15 79h1v1h-1zm11 4h1v1h-1z"/>
+<path fill="#964230" d="m12 96h1v1h-1zm11 2h1v1h-1z"/>
+<path fill="#964260" d="m143 14h1v1h-1zm-120 68h1v1h-1zm8 3h1v1h-1z"/>
+<path fill="#964268" d="m12 78h1v1h-1z"/>
+<path fill="#964860" d="m148 16h1v1h-1zm-128 65h1v1h-1zm8 3h1v1h-1z"/>
+<path fill="#964e28" d="m18 97h1v1h-1z"/>
+<path fill="#964e30" d="m7 95h1v1h-1z"/>
+<path fill="#964e60" d="m150 17h1v1h-1z"/>
+<path fill="#965468" d="m21 62h1v1h-1z"/>
+<path fill="#965a20" d="m8 95h1v1h-1zm5 1h1v1h-1z"/>
+<path fill="#965a68" d="m161 24h1v1h-1zm3 2h1v1h-1zm-145 35h1v1h-1zm7 4h1v1h-1zm5 3h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#966068" d="m167 28h1v1h-1z"/>
+<path fill="#966628" d="m19 97h1v1h-1z"/>
+<path fill="#966668" d="m176 34h1v1h-1zm1 1h1v1h-1zm9 11h1v1h-1zm-151 4h1v1h-1zm1 1h1v1h-1zm7 6h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#966c60" d="m51 42h1v1h-1zm4 5h1v1h-1zm143 14h1v1h-1z"/>
+<path fill="#967260" d="m47 37h1v1h-1zm152 26h1v1h-1zm4 8h1v1h-1z"/>
+<path fill="#967268" d="m61 25h1v1h-1zm1 2h1v1h-1zm130 27h1v1h-1z"/>
+<path fill="#967820" d="m21 80h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#967868" d="m183 41h1v1h-1zm25 44h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#967870" d="m78 18h1v1h-1zm4 13h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#967e20" d="m40 52h1v1h-1zm-11 13h1v1h-1z"/>
+<path fill="#967e28" d="m21 60h1v1h-1z"/>
+<path fill="#967e38" d="m58 48h1v1h-1z"/>
+<path fill="#967e60" d="m28 110h1v2h-1z"/>
+<path fill="#967e70" d="m96 14h1v1h-1zm1 9h1v1h-1zm1 8h1v1h-1zm113 70h1v2h-1z"/>
+<path fill="#967e78" d="m115 7h1v2h-1zm-1 14h1v2h-1z"/>
+<path fill="#968410" d="m41 74h1v1h-1zm-7 15h1v1h-1z"/>
+<path fill="#968420" d="m55 44h1v1h-1zm-14 9h1v1h-1z"/>
+<path fill="#968428" d="m52 40h1v1h-1z"/>
+<path fill="#968460" d="m130 27h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#968a60" d="m151 21h1v1h-1zm-7 15h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#968a68" d="m38 75h1v1h-1zm-3 6h1v1h-1z"/>
+<path fill="#969068" d="m167 31h1v1h-1zm-5 7h1v1h-1zm-5 7h1v1h-1zm-110 17h1v1h-1zm-4 5h1v1h-1z"/>
+<path fill="#969618" d="m59 53h1v1h-1z"/>
+<path fill="#969628" d="m132 27h1v1h-1zm-2 7h1v1h-1z"/>
+<path fill="#969660" d="m55 54h1v1h-1z"/>
+<path fill="#969668" d="m169 55h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#96a228" d="m165 37h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#96a268" d="m66 46h1v1h-1zm-3 2h1v1h-1zm129 11h1v1h-1zm-3 2h1v1h-1zm-8 5h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#96a820" d="m69 46h1v1h-1z"/>
+<path fill="#96a868" d="m68 45h1v1h-1zm118 18h1v1h-1z"/>
+<path fill="#96ae28" d="m114 36h1v1h-1z"/>
+<path fill="#96ae30" d="m181 46h1v1h-1zm-2 2h1v1h-1zm-11 10h1v1h-1zm-1 1h1v1h-1zm28 0h1v1h-1z"/>
+<path fill="#96ae60" d="m200 76h1v1h-1z"/>
+<path fill="#96ae68" d="m70 44h1v1h-1z"/>
+<path fill="#96b430" d="m77 42h1v1h-1z"/>
+<path fill="#96b460" d="m195 78h1v1h-1zm-12 5h1v1h-1z"/>
+<path fill="#96b468" d="m79 40h1v1h-1z"/>
+<path fill="#96ba38" d="m79 41h1v1h-1zm106 24h1v1h-1z"/>
+<path fill="#96ba60" d="m203 75h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#96ba68" d="m82 39h1v1h-1z"/>
+<path fill="#96c678" d="m113 35h1v1h-1z"/>
+<path fill="#96cc40" d="m86 38h1v1h-1z"/>
+<path fill="#96cc48" d="m195 79h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#96cc68" d="m83 39h1v1h-1z"/>
+<path fill="#96d258" d="m175 71h1v1h-1z"/>
+<path fill="#9c0c58" d="m60 20h1v1h-1z"/>
+<path fill="#9c1260" d="m186 44h1v1h-1z"/>
+<path fill="#9c1858" d="m198 59h1v1h-1z"/>
+<path fill="#9c2450" d="m140 12h1v1h-1z"/>
+<path fill="#9c2a58" d="m142 13h1v1h-1z"/>
+<path fill="#9c3050" d="m27 83h1v1h-1z"/>
+<path fill="#9c3058" d="m144 14h1v1h-1z"/>
+<path fill="#9c3060" d="m16 79h1v1h-1zm8 3h1v1h-1zm8 3h1v1h-1z"/>
+<path fill="#9c3658" d="m149 16h1v1h-1z"/>
+<path fill="#9c3660" d="m13 78h1v1h-1zm5 2h1v1h-1zm3 1h1v1h-1zm8 3h1v1h-1z"/>
+<path fill="#9c3668" d="m206 77h1v1h-1z"/>
+<path fill="#9c3c58" d="m151 17h1v1h-1z"/>
+<path fill="#9c3c68" d="m186 45h1v1h-1z"/>
+<path fill="#9c4260" d="m198 60h1v1h-1z"/>
+<path fill="#9c4860" d="m29 100h1v1h-1z"/>
+<path fill="#9c4868" d="m25 64h1v1h-1zm10 6h1v1h-1z"/>
+<path fill="#9c4e68" d="m158 22h1v1h-1zm5 3h1v1h-1zm-140 38h1v1h-1z"/>
+<path fill="#9c5428" d="m23 81h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#9c5430" d="m15 78h1v1h-1z"/>
+<path fill="#9c5468" d="m166 27h1v1h-1zm-138 39h1v1h-1zm5 3h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#9c5a38" d="m31 84h1v1h-1zm-2 15h1v1h-1z"/>
+<path fill="#9c5a60" d="m152 18h1v1h-1z"/>
+<path fill="#9c5a68" d="m174 32h1v1h-1z"/>
+<path fill="#9c6020" d="m18 79h1v1h-1z"/>
+<path fill="#9c6068" d="m175 33h1v1h-1zm-142 15h1v1h-1zm1 1h1v1h-1zm7 6h1v1h-1zm1 1h1v1h-1zm164 22h1v1h-1z"/>
+<path fill="#9c6628" d="m32 45h1v1h-1z"/>
+<path fill="#9c6660" d="m45 34h1v1h-1zm11 14h1v1h-1z"/>
+<path fill="#9c6668" d="m187 47h1v1h-1z"/>
+<path fill="#9c6c20" d="m13 77h1v1h-1z"/>
+<path fill="#9c6c60" d="m48 38h1v1h-1zm4 5h1v1h-1z"/>
+<path fill="#9c6c68" d="m190 51h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#9c7230" d="m42 54h1v1h-1zm-18 8h1v1h-1zm13 8h1v1h-1z"/>
+<path fill="#9c7268" d="m60 23h1v1h-1zm108 6h1v1h-1zm-99 11h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#9c7860" d="m204 73h1v1h-1z"/>
+<path fill="#9c7870" d="m79 21h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#9c7e60" d="m58 51h1v1h-1zm-29 50h1v1h-1z"/>
+<path fill="#9c7e68" d="m194 57h1v1h-1z"/>
+<path fill="#9c7e70" d="m96 13h1v1h-1zm1 8h1v2h-1zm1 9h1v1h-1zm-14 7h1v1h-1z"/>
+<path fill="#9c8460" d="m133 16h1v1h-1zm19 3h1v1h-1zm-20 1h1v1h-1z"/>
+<path fill="#9c8468" d="m31 92h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#9c8478" d="m115 9h1v2h-1zm-1 14h1v2h-1z"/>
+<path fill="#9c8a18" d="m37 81h1v1h-1z"/>
+<path fill="#9c8a60" d="m131 24h1v1h-1zm15 8h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#9c8a68" d="m36 79h1v1h-1zm-4 10h1v1h-1z"/>
+<path fill="#9c9018" d="m44 69h1v1h-1zm-5 8h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#9c9028" d="m116 21h1v1h-1z"/>
+<path fill="#9c9030" d="m100 34h1v1h-1z"/>
+<path fill="#9c9060" d="m148 28h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#9c9068" d="m168 30h1v1h-1zm-3 4h1v1h-1zm-5 7h1v1h-1zm-123 36h1v1h-1z"/>
+<path fill="#9c9668" d="m163 37h1v1h-1zm-8 11h1v1h-1zm-111 18h1v1h-1z"/>
+<path fill="#9c9c18" d="m31 99h1v1h-1z"/>
+<path fill="#9c9c20" d="m53 58h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#9c9c60" d="m54 55h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm153 16h1v1h-1z"/>
+<path fill="#9c9c68" d="m183 42h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#9ca238" d="m156 49h1v1h-1z"/>
+<path fill="#9ca268" d="m180 45h1v1h-1z"/>
+<path fill="#9ca860" d="m28 112h1v1h-1z"/>
+<path fill="#9ca868" d="m183 65h1v1h-1z"/>
+<path fill="#9ca870" d="m84 38h1v1h-1z"/>
+<path fill="#9cae30" d="m64 49h1v1h-1z"/>
+<path fill="#9cae68" d="m65 47h1v1h-1zm-3 2h1v1h-1zm129 11h1v1h-1zm-3 2h1v1h-1zm-8 5h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#9cc038" d="m28 113h1v1h-1z"/>
+<path fill="#9cc040" d="m177 70h1v1h-1z"/>
+<path fill="#9cc060" d="m196 78h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#9cc068" d="m77 41h1v1h-1zm-2 1h1v1h-1z"/>
+<path fill="#9cc650" d="m84 39h1v1h-1z"/>
+<path fill="#9cc660" d="m201 76h1v1h-1z"/>
+<path fill="#9cc668" d="m80 40h1v1h-1z"/>
+<path fill="#9ccc58" d="m194 79h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#9ccc60" d="m199 77h1v1h-1zm-15 6h1v1h-1z"/>
+<path fill="#9cd248" d="m210 94h1v1h-1z"/>
+<path fill="#9cd250" d="m200 77h1v1h-1z"/>
+<path fill="#9cd258" d="m81 40h1v1h-1z"/>
+<path fill="#a21258" d="m206 76h1v1h-1z"/>
+<path fill="#a22450" d="m143 13h1v1h-1zm2 1h1v1h-1zm3 1h1v1h-1z"/>
+<path fill="#a22a58" d="m19 80h1v1h-1z"/>
+<path fill="#a22a60" d="m60 21h1v1h-1zm-49 56h1v1h-1z"/>
+<path fill="#a23050" d="m14 78h1v1h-1z"/>
+<path fill="#a23058" d="m147 15h1v1h-1z"/>
+<path fill="#a23648" d="m22 81h1v1h-1zm3 1h1v1h-1zm5 2h1v1h-1z"/>
+<path fill="#a23660" d="m157 21h1v1h-1z"/>
+<path fill="#a23c40" d="m12 77h1v1h-1z"/>
+<path fill="#a24240" d="m17 79h1v1h-1z"/>
+<path fill="#a24268" d="m22 62h1v1h-1zm5 3h1v1h-1zm5 3h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#a24838" d="m20 80h1v1h-1z"/>
+<path fill="#a24868" d="m160 23h1v1h-1zm-140 38h1v1h-1zm10 6h1v1h-1z"/>
+<path fill="#a24e70" d="m96 11h1v1h-1z"/>
+<path fill="#a25438" d="m19 59h1v1h-1z"/>
+<path fill="#a25468" d="m39 53h1v1h-1zm8 7h1v1h-1z"/>
+<path fill="#a25a68" d="m60 22h1v1h-1zm-28 25h1v1h-1zm8 7h1v1h-1z"/>
+<path fill="#a26060" d="m46 35h1v1h-1zm11 14h1v1h-1z"/>
+<path fill="#a26068" d="m188 48h1v1h-1z"/>
+<path fill="#a26660" d="m49 39h1v1h-1zm4 5h1v1h-1z"/>
+<path fill="#a26668" d="m191 52h1v1h-1z"/>
+<path fill="#a26c30" d="m79 14h1v1h-1z"/>
+<path fill="#a26c68" d="m65 32h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#a27228" d="m33 46h1v1h-1zm10 9h1v1h-1z"/>
+<path fill="#a27268" d="m207 81h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#a27270" d="m78 17h1v1h-1zm4 13h1v1h-1z"/>
+<path fill="#a27818" d="m35 86h1v1h-1z"/>
+<path fill="#a27840" d="m154 20h1v1h-1z"/>
+<path fill="#a27868" d="m209 88h1v1h-1z"/>
+<path fill="#a27870" d="m96 12h1v1h-1zm1 8h1v1h-1zm-16 7h1v1h-1zm130 73h1v1h-1z"/>
+<path fill="#a27e18" d="m31 101h1v1h-1z"/>
+<path fill="#a27e70" d="m98 29h1v1h-1z"/>
+<path fill="#a28418" d="m32 96h1v1h-1z"/>
+<path fill="#a28460" d="m29 102h1v1h-1z"/>
+<path fill="#a28478" d="m115 11h1v2h-1zm-1 14h1v1h-1z"/>
+<path fill="#a28a18" d="m33 92h1v1h-1z"/>
+<path fill="#a28a60" d="m130 28h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#a29018" d="m30 113h1v1h-1z"/>
+<path fill="#a29028" d="m115 31h1v1h-1z"/>
+<path fill="#a29060" d="m150 24h1v1h-1zm-1 2h1v1h-1zm-7 15h1v1h-1z"/>
+<path fill="#a29628" d="m116 19h1v2h-1z"/>
+<path fill="#a29668" d="m158 44h1v1h-1zm-116 25h1v1h-1zm-12 28h1v1h-1z"/>
+<path fill="#a29c20" d="m135 16h1v1h-1zm-1 4h1v1h-1zm-88 46h1v1h-1z"/>
+<path fill="#a29c68" d="m166 33h1v1h-1zm-5 7h1v1h-1zm-116 25h1v1h-1z"/>
+<path fill="#a2a268" d="m179 46h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#a2a830" d="m159 45h1v1h-1z"/>
+<path fill="#a2a860" d="m58 52h1v1h-1z"/>
+<path fill="#a2a868" d="m176 49h1v1h-1zm18 9h1v1h-1z"/>
+<path fill="#a2b438" d="m67 47h1v1h-1zm102 10h1v1h-1z"/>
+<path fill="#a2b460" d="m67 46h1v1h-1z"/>
+<path fill="#a2b468" d="m185 64h1v1h-1z"/>
+<path fill="#a2ba68" d="m193 59h1v1h-1zm-11 7h1v1h-1zm-3 2h1v1h-1z"/>
+<path fill="#a2c030" d="m35 85h1v1h-1z"/>
+<path fill="#a2c050" d="m191 61h1v1h-1z"/>
+<path fill="#a2c060" d="m69 45h1v1h-1z"/>
+<path fill="#a2c640" d="m155 50h1v1h-1z"/>
+<path fill="#a2c648" d="m70 45h1v1h-1zm118 18h1v1h-1zm-8 5h1v1h-1zm32 45h1v1h-1z"/>
+<path fill="#a2cc38" d="m51 60h1v1h-1z"/>
+<path fill="#a2cc58" d="m76 42h1v1h-1z"/>
+<path fill="#a2cc60" d="m204 75h1v1h-1z"/>
+<path fill="#a2d240" d="m41 72h1v1h-1z"/>
+<path fill="#a2d250" d="m62 50h1v1h-1z"/>
+<path fill="#a2d258" d="m202 76h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1zm-5 2h1v1h-1z"/>
+<path fill="#a2d260" d="m78 41h1v1h-1z"/>
+<path fill="#a81e68" d="m96 10h1v1h-1z"/>
+<path fill="#a82a50" d="m150 16h1v1h-1z"/>
+<path fill="#a82a58" d="m152 17h1v1h-1z"/>
+<path fill="#a83660" d="m159 22h1v1h-1zm-125 47h1v1h-1z"/>
+<path fill="#a83c58" d="m31 67h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#a83c60" d="m24 63h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#a83c68" d="m19 60h1v1h-1z"/>
+<path fill="#a84268" d="m162 24h1v1h-1z"/>
+<path fill="#a84840" d="m38 71h1v1h-1z"/>
+<path fill="#a84868" d="m165 26h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#a84e38" d="m22 61h1v1h-1zm13 8h1v1h-1z"/>
+<path fill="#a84e68" d="m178 35h1v1h-1zm-141 16h1v1h-1zm9 8h1v1h-1z"/>
+<path fill="#a85438" d="m30 66h1v1h-1z"/>
+<path fill="#a85468" d="m179 36h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm-145 12h1v1h-1z"/>
+<path fill="#a85a28" d="m32 67h1v1h-1z"/>
+<path fill="#a85a30" d="m27 64h1v1h-1z"/>
+<path fill="#a86060" d="m47 36h1v1h-1zm3 4h1v1h-1zm4 5h1v1h-1z"/>
+<path fill="#a86068" d="m189 49h1v1h-1z"/>
+<path fill="#a86660" d="m199 62h1v1h-1z"/>
+<path fill="#a86668" d="m61 24h1v1h-1zm133 32h1v1h-1z"/>
+<path fill="#a86c60" d="m200 64h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#a86c68" d="m62 26h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#a87268" d="m39 73h1v1h-1zm170 14h1v1h-1z"/>
+<path fill="#a87270" d="m79 20h1v1h-1zm1 3h1v1h-1zm3 10h1v1h-1z"/>
+<path fill="#a87828" d="m48 35h1v1h-1z"/>
+<path fill="#a87870" d="m97 19h1v1h-1zm1 9h1v1h-1zm113 71h1v1h-1z"/>
+<path fill="#a87e70" d="m212 109h1v2h-1z"/>
+<path fill="#a88420" d="m30 107h1v1h-1z"/>
+<path fill="#a88428" d="m81 21h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#a88460" d="m29 103h1v1h-1z"/>
+<path fill="#a88478" d="m115 13h1v1h-1zm-1 13h1v2h-1z"/>
+<path fill="#a88a20" d="m99 23h1v2h-1z"/>
+<path fill="#a88a28" d="m98 12h1v1h-1z"/>
+<path fill="#a88a60" d="m133 17h1v1h-1zm-1 4h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#a88a68" d="m31 93h1v1h-1z"/>
+<path fill="#a89028" d="m98 13h1v2h-1z"/>
+<path fill="#a89060" d="m152 20h1v1h-1zm-1 2h1v1h-1zm-8 17h1v1h-1zm-113 80h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#a89068" d="m35 82h1v1h-1zm175 10h1v1h-1z"/>
+<path fill="#a89070" d="m212 111h1v1h-1z"/>
+<path fill="#a89660" d="m144 37h1v1h-1z"/>
+<path fill="#a89668" d="m39 74h1v1h-1z"/>
+<path fill="#a89c28" d="m131 30h1v1h-1z"/>
+<path fill="#a89c68" d="m167 32h1v1h-1zm-3 4h1v1h-1zm-5 7h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#a8a268" d="m46 64h1v1h-1z"/>
+<path fill="#a8a868" d="m175 50h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#a8ae38" d="m167 34h1v1h-1z"/>
+<path fill="#a8ae60" d="m57 53h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#a8ae68" d="m172 53h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#a8b460" d="m128 37h1v1h-1z"/>
+<path fill="#a8ba40" d="m183 44h1v1h-1zm-12 11h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#a8ba60" d="m64 48h1v1h-1z"/>
+<path fill="#a8ba68" d="m190 61h1v1h-1z"/>
+<path fill="#a8c048" d="m65 48h1v1h-1z"/>
+<path fill="#a8c058" d="m178 69h1v1h-1z"/>
+<path fill="#a8c060" d="m166 59h1v1h-1zm18 6h1v1h-1z"/>
+<path fill="#a8c068" d="m187 63h1v1h-1zm-11 7h1v1h-1z"/>
+<path fill="#a8c650" d="m68 46h1v1h-1zm115 20h1v1h-1z"/>
+<path fill="#a8c658" d="m186 64h1v1h-1z"/>
+<path fill="#a8c668" d="m192 60h1v1h-1z"/>
+<path fill="#a8cc48" d="m193 60h1v1h-1z"/>
+<path fill="#a8cc60" d="m30 98h1v1h-1z"/>
+<path fill="#a8e450" d="m142 43h1v1h-1z"/>
+<path fill="#a8e458" d="m128 38h1v1h-1z"/>
+<path fill="#ae1860" d="m78 14h1v1h-1z"/>
+<path fill="#ae2a58" d="m160 22h1v1h-1z"/>
+<path fill="#ae2a60" d="m158 21h1v1h-1z"/>
+<path fill="#ae3058" d="m134 12h1v1h-1z"/>
+<path fill="#ae3060" d="m161 23h1v1h-1z"/>
+<path fill="#ae3650" d="m28 65h1v1h-1z"/>
+<path fill="#ae3658" d="m23 62h1v1h-1z"/>
+<path fill="#ae3660" d="m164 25h1v1h-1zm-143 36h1v1h-1zm5 3h1v1h-1z"/>
+<path fill="#ae3c48" d="m25 63h1v1h-1zm8 5h1v1h-1z"/>
+<path fill="#ae3c50" d="m20 60h1v1h-1z"/>
+<path fill="#ae3c60" d="m167 27h1v1h-1zm-128 45h1v1h-1z"/>
+<path fill="#ae4240" d="m33 85h1v1h-1z"/>
+<path fill="#ae4260" d="m176 33h1v1h-1z"/>
+<path fill="#ae4270" d="m78 15h1v1h-1z"/>
+<path fill="#ae4868" d="m177 34h1v1h-1zm-142 15h1v1h-1zm9 8h1v1h-1z"/>
+<path fill="#ae4e68" d="m36 50h1v1h-1zm9 8h1v1h-1z"/>
+<path fill="#ae5a38" d="m45 57h1v1h-1z"/>
+<path fill="#ae5a60" d="m48 37h1v1h-1zm3 4h1v1h-1zm4 5h1v1h-1z"/>
+<path fill="#ae5a68" d="m33 86h1v1h-1z"/>
+<path fill="#ae6060" d="m134 13h1v1h-1zm-76 37h1v1h-1z"/>
+<path fill="#ae6068" d="m192 53h1v1h-1z"/>
+<path fill="#ae6668" d="m70 41h1v1h-1z"/>
+<path fill="#ae6c20" d="m31 100h1v1h-1z"/>
+<path fill="#ae6c28" d="m57 47h1v1h-1z"/>
+<path fill="#ae6c60" d="m204 72h1v1h-1z"/>
+<path fill="#ae6c70" d="m78 16h1v1h-1z"/>
+<path fill="#ae7268" d="m207 80h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#ae7270" d="m81 26h1v1h-1zm3 10h1v1h-1z"/>
+<path fill="#ae7868" d="m210 91h1v1h-1z"/>
+<path fill="#ae7870" d="m97 18h1v1h-1zm1 9h1v1h-1zm113 71h1v1h-1z"/>
+<path fill="#ae7e20" d="m30 111h1v1h-1z"/>
+<path fill="#ae7e70" d="m212 107h1v2h-1z"/>
+<path fill="#ae8420" d="m30 108h1v3h-1z"/>
+<path fill="#ae8460" d="m134 14h1v1h-1zm-105 90h1v1h-1z"/>
+<path fill="#ae8478" d="m115 14h1v2h-1zm-1 14h1v1h-1z"/>
+<path fill="#ae8a20" d="m30 112h1v1h-1z"/>
+<path fill="#ae8a38" d="m117 10h1v1h-1z"/>
+<path fill="#ae8a60" d="m133 18h1v1h-1zm-3 11h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#ae8a68" d="m33 87h1v1h-1zm-1 3h1v1h-1z"/>
+<path fill="#ae9020" d="m60 52h1v1h-1z"/>
+<path fill="#ae9030" d="m115 30h1v1h-1z"/>
+<path fill="#ae9660" d="m147 31h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#ae9668" d="m38 76h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#ae9c28" d="m133 23h1v1h-1z"/>
+<path fill="#ae9c30" d="m43 70h1v1h-1zm-3 5h1v1h-1z"/>
+<path fill="#ae9c68" d="m43 68h1v1h-1z"/>
+<path fill="#aea238" d="m34 85h1v1h-1z"/>
+<path fill="#aea268" d="m165 35h1v1h-1zm-3 4h1v1h-1zm-5 7h1v1h-1zm-110 17h1v1h-1z"/>
+<path fill="#aea828" d="m50 61h1v1h-1z"/>
+<path fill="#aeae68" d="m170 55h1v1h-1z"/>
+<path fill="#aeb460" d="m55 55h1v1h-1zm113 2h1v1h-1z"/>
+<path fill="#aeb468" d="m169 56h1v1h-1z"/>
+<path fill="#aeba40" d="m182 45h1v1h-1z"/>
+<path fill="#aeba60" d="m142 42h1v1h-1zm-91 17h1v1h-1z"/>
+<path fill="#aeba68" d="m210 93h1v1h-1z"/>
+<path fill="#aeba70" d="m212 112h1v1h-1z"/>
+<path fill="#aec648" d="m99 36h1v1h-1z"/>
+<path fill="#aec660" d="m66 47h1v1h-1zm-3 2h1v1h-1zm126 13h1v1h-1zm-8 5h1v1h-1z"/>
+<path fill="#aecc60" d="m194 59h1v1h-1z"/>
+<path fill="#b41e68" d="m211 95h1v1h-1z"/>
+<path fill="#b42458" d="m162 23h1v1h-1z"/>
+<path fill="#b42a58" d="m165 25h1v1h-1z"/>
+<path fill="#b43060" d="m163 24h1v1h-1zm3 2h1v1h-1z"/>
+<path fill="#b43660" d="m174 31h1v1h-1z"/>
+<path fill="#b43670" d="m116 1h1v1h-1z"/>
+<path fill="#b43c60" d="m175 32h1v1h-1z"/>
+<path fill="#b43c68" d="m32 46h1v1h-1z"/>
+<path fill="#b44268" d="m33 47h1v1h-1zm9 8h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#b44270" d="m211 96h1v1h-1z"/>
+<path fill="#b44858" d="m40 53h1v1h-1z"/>
+<path fill="#b44868" d="m34 48h1v1h-1z"/>
+<path fill="#b44e40" d="m46 58h1v1h-1z"/>
+<path fill="#b45440" d="m61 21h1v1h-1z"/>
+<path fill="#b45460" d="m45 33h1v1h-1zm7 9h1v1h-1z"/>
+<path fill="#b45a38" d="m44 56h1v1h-1z"/>
+<path fill="#b45a68" d="m190 50h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#b46638" d="m53 42h1v1h-1z"/>
+<path fill="#b46660" d="m67 35h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#b46678" d="m116 2h1v1h-1z"/>
+<path fill="#b46c28" d="m54 43h1v1h-1z"/>
+<path fill="#b46c30" d="m51 39h1v1h-1z"/>
+<path fill="#b46c68" d="m83 32h1v1h-1z"/>
+<path fill="#b46c70" d="m211 97h1v1h-1z"/>
+<path fill="#b47270" d="m79 19h1v1h-1zm3 10h1v1h-1z"/>
+<path fill="#b47870" d="m97 17h1v1h-1zm1 9h1v1h-1zm114 79h1v1h-1z"/>
+<path fill="#b47e30" d="m80 18h1v1h-1zm5 17h1v1h-1z"/>
+<path fill="#b47e58" d="m30 120h1v2h-1zm183 0h1v2h-1z"/>
+<path fill="#b47e70" d="m212 106h1v1h-1z"/>
+<path fill="#b48460" d="m29 105h1v1h-1z"/>
+<path fill="#b48478" d="m116 3h1v2h-1zm-1 13h1v2h-1zm-1 13h1v2h-1z"/>
+<path fill="#b48a30" d="m32 95h1v1h-1z"/>
+<path fill="#b48a68" d="m31 94h1v1h-1z"/>
+<path fill="#b49030" d="m34 88h1v1h-1z"/>
+<path fill="#b49060" d="m132 22h1v1h-1z"/>
+<path fill="#b49630" d="m36 83h1v1h-1z"/>
+<path fill="#b49660" d="m149 27h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#b49c60" d="m151 23h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#b4a268" d="m168 31h1v1h-1z"/>
+<path fill="#b4a838" d="m45 67h1v1h-1z"/>
+<path fill="#b4a868" d="m163 38h1v1h-1zm-3 4h1v1h-1zm-116 25h1v1h-1z"/>
+<path fill="#b4ae38" d="m129 37h1v1h-1z"/>
+<path fill="#b4ae40" d="m158 46h1v1h-1z"/>
+<path fill="#b4ae68" d="m155 49h1v1h-1z"/>
+<path fill="#b4b430" d="m100 36h1v1h-1z"/>
+<path fill="#b4b438" d="m54 57h1v1h-1z"/>
+<path fill="#b4b440" d="m164 38h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#b4b460" d="m54 56h1v1h-1zm-1 1h1v1h-1zm114 1h1v1h-1z"/>
+<path fill="#b4b468" d="m183 43h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#b4ba38" d="m85 39h1v1h-1z"/>
+<path fill="#b4ba40" d="m56 55h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#b4ba48" d="m57 54h1v1h-1z"/>
+<path fill="#b4ba58" d="m30 122h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#b4ba60" d="m181 45h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#b4c048" d="m172 54h1v1h-1z"/>
+<path fill="#b4c050" d="m58 53h1v1h-1z"/>
+<path fill="#b4c058" d="m175 51h1v1h-1z"/>
+<path fill="#ba3058" d="m168 27h1v1h-1z"/>
+<path fill="#ba3c60" d="m41 54h1v1h-1z"/>
+<path fill="#ba4250" d="m36 49h1v1h-1z"/>
+<path fill="#ba4258" d="m38 51h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#ba4848" d="m47 59h1v1h-1z"/>
+<path fill="#ba4e48" d="m34 47h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#ba4e60" d="m46 34h1v1h-1zm7 9h1v1h-1z"/>
+<path fill="#ba4e68" d="m187 46h1v1h-1z"/>
+<path fill="#ba5460" d="m49 38h1v1h-1zm7 9h1v1h-1z"/>
+<path fill="#ba5468" d="m191 51h1v1h-1z"/>
+<path fill="#ba6038" d="m47 34h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#ba6060" d="m62 25h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm134 30h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#ba6c38" d="m62 23h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#ba6c68" d="m81 25h1v1h-1zm3 10h1v1h-1z"/>
+<path fill="#ba6c70" d="m80 22h1v1h-1z"/>
+<path fill="#ba7268" d="m48 61h1v1h-1zm161 25h1v1h-1zm1 4h1v1h-1z"/>
+<path fill="#ba7870" d="m97 16h1v1h-1zm1 9h1v1h-1zm114 79h1v1h-1z"/>
+<path fill="#ba7e78" d="m32 116h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#ba8460" d="m29 106h1v1h-1z"/>
+<path fill="#ba8470" d="m99 34h1v1h-1z"/>
+<path fill="#ba8478" d="m116 5h1v1h-1zm-1 13h1v1h-1zm-1 13h1v1h-1z"/>
+<path fill="#ba9060" d="m134 15h1v1h-1zm-1 4h1v1h-1zm-2 7h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#ba9068" d="m32 91h1v1h-1z"/>
+<path fill="#ba9660" d="m33 88h1v1h-1z"/>
+<path fill="#ba9c30" d="m134 19h1v1h-1z"/>
+<path fill="#ba9c60" d="m152 21h1v1h-1z"/>
+<path fill="#ba9c68" d="m48 62h1v1h-1z"/>
+<path fill="#baa268" d="m35 83h1v1h-1z"/>
+<path fill="#baa838" d="m152 23h1v1h-1zm-2 4h1v1h-1z"/>
+<path fill="#baa840" d="m153 21h1v1h-1z"/>
+<path fill="#baa868" d="m166 34h1v1h-1zm-124 36h1v1h-1z"/>
+<path fill="#baae50" d="m160 43h1v1h-1z"/>
+<path fill="#baae60" d="m45 66h1v1h-1z"/>
+<path fill="#baae68" d="m161 41h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#baae70" d="m99 35h1v1h-1z"/>
+<path fill="#bab440" d="m31 98h1v1h-1z"/>
+<path fill="#bab448" d="m48 63h1v1h-1z"/>
+<path fill="#baba50" d="m184 43h1v1h-1z"/>
+<path fill="#baba60" d="m179 47h1v1h-1zm-127 11h1v1h-1z"/>
+<path fill="#bac040" d="m29 113h1v1h-1z"/>
+<path fill="#bac058" d="m174 52h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#bac060" d="m178 48h1v1h-1zm-1 1h1v1h-1z"/>
+<path fill="#bac650" d="m42 71h1v1h-1z"/>
+<path fill="#c02a58" d="m185 43h1v1h-1z"/>
+<path fill="#c03658" d="m177 33h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#c03660" d="m45 32h1v1h-1z"/>
+<path fill="#c03c58" d="m179 35h1v1h-1zm-142 15h1v1h-1z"/>
+<path fill="#c03c60" d="m180 36h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z"/>
+<path fill="#c03c70" d="m32 114h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#c04858" d="m48 60h1v1h-1z"/>
+<path fill="#c04860" d="m189 48h1v1h-1z"/>
+<path fill="#c04e50" d="m58 49h1v1h-1z"/>
+<path fill="#c04e58" d="m48 36h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#c04e60" d="m47 35h1v1h-1zm3 4h1v1h-1zm7 9h1v1h-1z"/>
+<path fill="#c04e68" d="m188 47h1v1h-1z"/>
+<path fill="#c05448" d="m49 37h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#c05468" d="m194 55h1v1h-1z"/>
+<path fill="#c05a40" d="m56 46h1v1h-1z"/>
+<path fill="#c05a60" d="m199 61h1v1h-1z"/>
+<path fill="#c06060" d="m204 71h1v1h-1z"/>
+<path fill="#c06068" d="m61 23h1v1h-1z"/>
+<path fill="#c06640" d="m71 41h1v1h-1z"/>
+<path fill="#c06c68" d="m79 18h1v1h-1zm3 10h1v1h-1zm125 51h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#c07838" d="m82 25h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#c07868" d="m98 24h1v1h-1zm114 79h1v1h-1z"/>
+<path fill="#c07870" d="m97 15h1v1h-1zm2 18h1v1h-1z"/>
+<path fill="#c07878" d="m32 115h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#c07e40" d="m99 27h1v1h-1z"/>
+<path fill="#c08430" d="m30 106h1v1h-1z"/>
+<path fill="#c08438" d="m99 25h1v1h-1z"/>
+<path fill="#c08460" d="m29 107h1v2h-1z"/>
+<path fill="#c08468" d="m71 43h1v1h-1z"/>
+<path fill="#c08478" d="m116 6h1v2h-1zm-1 13h1v1h-1zm-1 13h1v1h-1z"/>
+<path fill="#c08a40" d="m30 99h1v1h-1zm0 5h1v1h-1z"/>
+<path fill="#c08a48" d="m115 27h1v1h-1z"/>
+<path fill="#c08a78" d="m32 117h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#c09038" d="m33 91h1v1h-1z"/>
+<path fill="#c09048" d="m116 15h1v1h-1zm-1 13h1v1h-1z"/>
+<path fill="#c09060" d="m132 23h1v1h-1zm-3 11h1v1h-1zm-98 61h1v1h-1z"/>
+<path fill="#c09c38" d="m133 22h1v1h-1zm-3 11h1v1h-1z"/>
+<path fill="#c09c40" d="m135 15h1v1h-1z"/>
+<path fill="#c09c58" d="m144 38h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#c09c60" d="m36 81h1v1h-1z"/>
+<path fill="#c0a248" d="m143 41h1v1h-1z"/>
+<path fill="#c0a258" d="m145 36h1v1h-1z"/>
+<path fill="#c0a260" d="m38 77h1v1h-1z"/>
+<path fill="#c0a268" d="m39 75h1v1h-1z"/>
+<path fill="#c0a840" d="m100 35h1v1h-1z"/>
+<path fill="#c0a848" d="m145 37h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#c0ae58" d="m165 36h1v1h-1z"/>
+<path fill="#c0ae68" d="m167 33h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#c0b458" d="m157 47h1v1h-1zm-110 17h1v1h-1z"/>
+<path fill="#c0b460" d="m71 44h1v1h-1z"/>
+<path fill="#c0c060" d="m176 50h1v1h-1z"/>
+<path fill="#c0c678" d="m32 118h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#c0cc60" d="m35 84h1v1h-1z"/>
+<path fill="#c62460" d="m97 10h1v1h-1z"/>
+<path fill="#c63050" d="m153 17h1v1h-1z"/>
+<path fill="#c63660" d="m187 45h1v1h-1z"/>
+<path fill="#c64860" d="m54 44h1v1h-1z"/>
+<path fill="#c64e50" d="m55 45h1v1h-1z"/>
+<path fill="#c64e60" d="m192 52h1v1h-1z"/>
+<path fill="#c65448" d="m46 33h1v1h-1z"/>
+<path fill="#c65a48" d="m79 15h1v1h-1z"/>
+<path fill="#c65a60" d="m70 40h1v1h-1z"/>
+<path fill="#c66060" d="m71 42h1v1h-1z"/>
+<path fill="#c66c40" d="m40 72h1v1h-1z"/>
+<path fill="#c66c60" d="m209 85h1v1h-1z"/>
+<path fill="#c66c68" d="m80 21h1v1h-1zm89 8h1v1h-1zm-86 2h1v1h-1zm127 58h1v1h-1z"/>
+<path fill="#c67240" d="m81 22h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#c67268" d="m184 41h1v1h-1z"/>
+<path fill="#c67868" d="m98 23h1v1h-1zm114 79h1v1h-1z"/>
+<path fill="#c67870" d="m97 13h1v2h-1zm2 19h1v1h-1z"/>
+<path fill="#c67e40" d="m98 16h1v2h-1zm1 10h1v1h-1z"/>
+<path fill="#c68438" d="m30 105h1v1h-1z"/>
+<path fill="#c68460" d="m29 109h1v2h-1z"/>
+<path fill="#c68470" d="m114 33h1v1h-1z"/>
+<path fill="#c68478" d="m116 8h1v1h-1zm-1 12h1v2h-1z"/>
+<path fill="#c69040" d="m32 94h1v1h-1z"/>
+<path fill="#c69048" d="m116 16h1v2h-1zm-1 13h1v1h-1z"/>
+<path fill="#c69058" d="m131 27h1v1h-1z"/>
+<path fill="#c69060" d="m134 16h1v1h-1z"/>
+<path fill="#c69648" d="m129 36h1v1h-1zm-96 54h1v1h-1z"/>
+<path fill="#c69660" d="m32 92h1v1h-1z"/>
+<path fill="#c69c38" d="m132 26h1v1h-1z"/>
+<path fill="#c69c40" d="m131 29h1v1h-1z"/>
+<path fill="#c69c48" d="m134 18h1v1h-1z"/>
+<path fill="#c6a248" d="m39 76h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#c6a258" d="m149 28h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#c6a260" d="m37 79h1v1h-1z"/>
+<path fill="#c6a840" d="m151 25h1v1h-1zm-2 4h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1z"/>
+<path fill="#c6ae60" d="m43 69h1v1h-1z"/>
+<path fill="#c6b450" d="m44 68h1v1h-1z"/>
+<path fill="#c6b458" d="m169 31h1v1h-1zm-3 4h1v1h-1zm-3 4h1v1h-1z"/>
+<path fill="#c6b460" d="m168 32h1v1h-1zm-6 8h1v1h-1zm-3 4h1v1h-1zm-3 4h1v1h-1zm-110 17h1v1h-1z"/>
+<path fill="#c6c668" d="m114 35h1v1h-1z"/>
+<path fill="#cc3658" d="m207 77h1v1h-1z"/>
+<path fill="#cc3c58" d="m188 46h1v1h-1z"/>
+<path fill="#cc3c60" d="m169 28h1v1h-1z"/>
+<path fill="#cc4258" d="m199 60h1v1h-1z"/>
+<path fill="#cc4260" d="m191 50h1v1h-1z"/>
+<path fill="#cc4858" d="m30 100h1v1h-1z"/>
+<path fill="#cc4860" d="m184 40h1v1h-1zm6 9h1v1h-1zm3 4h1v1h-1z"/>
+<path fill="#cc4870" d="m97 11h1v1h-1z"/>
+<path fill="#cc4e60" d="m61 22h1v1h-1z"/>
+<path fill="#cc5458" d="m153 18h1v1h-1zm48 46h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#cc5460" d="m63 26h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#cc5a58" d="m203 68h1v1h-1z"/>
+<path fill="#cc5a60" d="m65 30h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm1 2h1v1h-1zm138 40h1v1h-1z"/>
+<path fill="#cc6660" d="m208 81h1v1h-1z"/>
+<path fill="#cc6668" d="m81 24h1v1h-1zm3 10h1v1h-1z"/>
+<path fill="#cc6c50" d="m80 19h1v1h-1zm2 7h1v1h-1zm3 10h1v1h-1z"/>
+<path fill="#cc7270" d="m97 12h1v1h-1z"/>
+<path fill="#cc7868" d="m98 22h1v1h-1zm1 9h1v1h-1zm113 70h1v1h-1z"/>
+<path fill="#cc7e40" d="m98 15h1v1h-1z"/>
+<path fill="#cc7e50" d="m98 18h1v1h-1zm1 10h1v1h-1z"/>
+<path fill="#cc7e60" d="m153 19h1v1h-1z"/>
+<path fill="#cc7e68" d="m195 57h1v1h-1z"/>
+<path fill="#cc8460" d="m29 111h1v1h-1z"/>
+<path fill="#cc8470" d="m115 22h1v1h-1z"/>
+<path fill="#cc8478" d="m116 9h1v2h-1z"/>
+<path fill="#cc9048" d="m116 18h1v1h-1z"/>
+<path fill="#cc9060" d="m31 96h1v1h-1z"/>
+<path fill="#cc9068" d="m169 30h1v1h-1z"/>
+<path fill="#cc9650" d="m130 32h1v1h-1z"/>
+<path fill="#cc9658" d="m133 20h1v1h-1zm-1 4h1v1h-1zm-2 7h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#cc9660" d="m33 89h1v1h-1z"/>
+<path fill="#cc9670" d="m114 34h1v1h-1z"/>
+<path fill="#cc9c60" d="m205 74h1v1h-1z"/>
+<path fill="#cc9c68" d="m184 42h1v1h-1z"/>
+<path fill="#cca258" d="m153 20h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-1 2h1v1h-1zm-114 56h1v1h-1z"/>
+<path fill="#cca848" d="m146 35h1v1h-1z"/>
+<path fill="#cca858" d="m29 112h1v1h-1z"/>
+<path fill="#ccc658" d="m205 75h1v1h-1z"/>
+<path fill="#d24258" d="m192 51h1v1h-1z"/>
+<path fill="#d24858" d="m194 54h1v1h-1z"/>
+<path fill="#d25450" d="m59 50h1v1h-1z"/>
+<path fill="#d25458" d="m200 62h1v1h-1z"/>
+<path fill="#d25460" d="m62 24h1v1h-1zm133 32h1v1h-1z"/>
+<path fill="#d25a58" d="m204 70h1v1h-1z"/>
+<path fill="#d26660" d="m209 84h1v1h-1z"/>
+<path fill="#d26668" d="m79 17h1v1h-1zm1 3h1v1h-1zm2 7h1v1h-1z"/>
+<path fill="#d26c58" d="m79 16h1v1h-1zm5 17h1v1h-1z"/>
+<path fill="#d26c60" d="m210 88h1v1h-1z"/>
+<path fill="#d27238" d="m41 73h1v1h-1z"/>
+<path fill="#d27258" d="m30 101h1v1h-1z"/>
+<path fill="#d27268" d="m212 100h1v1h-1z"/>
+<path fill="#d27860" d="m205 73h1v1h-1z"/>
+<path fill="#d27868" d="m98 21h1v1h-1zm1 9h1v1h-1z"/>
+<path fill="#d27e60" d="m59 51h1v1h-1z"/>
+<path fill="#d28470" d="m116 11h1v1h-1zm-1 12h1v2h-1z"/>
+<path fill="#d28a58" d="m30 102h1v1h-1z"/>
+<path fill="#d28a60" d="m115 26h1v1h-1z"/>
+<path fill="#d29640" d="m49 62h1v1h-1z"/>
+<path fill="#d29650" d="m132 25h1v1h-1z"/>
+<path fill="#d29658" d="m134 17h1v1h-1zm-3 11h1v1h-1zm-91 46h1v1h-1z"/>
+<path fill="#d2a868" d="m85 38h1v1h-1zm110 20h1v1h-1zm18 55h1v1h-1z"/>
+<path fill="#d2ae58" d="m59 52h1v1h-1z"/>
+<path fill="#d83650" d="m135 12h1v1h-1z"/>
+<path fill="#d83c68" d="m117 1h1v1h-1z"/>
+<path fill="#d84e50" d="m201 63h1v1h-1z"/>
+<path fill="#d85450" d="m203 67h1v1h-1zm1 2h1v1h-1z"/>
+<path fill="#d85458" d="m202 65h1v1h-1z"/>
+<path fill="#d85a58" d="m205 72h1v1h-1z"/>
+<path fill="#d86060" d="m208 80h1v1h-1z"/>
+<path fill="#d86660" d="m81 23h1v1h-1zm2 7h1v1h-1zm127 57h1v1h-1z"/>
+<path fill="#d86c68" d="m40 73h1v1h-1z"/>
+<path fill="#d87260" d="m212 98h1v1h-1z"/>
+<path fill="#d87268" d="m212 99h1v1h-1z"/>
+<path fill="#d87860" d="m98 19h1v2h-1zm115 89h1v1h-1z"/>
+<path fill="#d87868" d="m99 29h1v1h-1z"/>
+<path fill="#d87e60" d="m213 109h1v1h-1z"/>
+<path fill="#d87e68" d="m85 37h1v1h-1z"/>
+<path fill="#d88470" d="m116 12h1v2h-1zm-1 13h1v1h-1z"/>
+<path fill="#d88a58" d="m30 103h1v1h-1z"/>
+<path fill="#d89048" d="m170 30h1v1h-1z"/>
+<path fill="#d89658" d="m133 21h1v1h-1z"/>
+<path fill="#d89660" d="m32 93h1v1h-1zm-1 4h1v1h-1z"/>
+<path fill="#d8b460" d="m31 119h1v1h-1zm183 0h1v1h-1z"/>
+<path fill="#d8ba60" d="m211 93h1v1h-1z"/>
+<path fill="#d8ba68" d="m213 112h1v1h-1z"/>
+<path fill="#de4860" d="m212 96h1v1h-1z"/>
+<path fill="#de5a58" d="m135 13h1v1h-1z"/>
+<path fill="#de5a60" d="m34 86h1v1h-1z"/>
+<path fill="#de6058" d="m208 79h1v1h-1z"/>
+<path fill="#de6658" d="m209 83h1v1h-1zm1 3h1v1h-1z"/>
+<path fill="#de6c58" d="m211 90h1v1h-1z"/>
+<path fill="#de6c60" d="m212 97h1v1h-1z"/>
+<path fill="#de7260" d="m211 91h1v1h-1z"/>
+<path fill="#de7860" d="m213 106h1v2h-1z"/>
+<path fill="#de7e68" d="m213 110h1v1h-1z"/>
+<path fill="#de8450" d="m34 87h1v1h-1z"/>
+<path fill="#de8458" d="m135 14h1v1h-1z"/>
+<path fill="#de8468" d="m117 3h1v1h-1z"/>
+<path fill="#de8a48" d="m72 43h1v1h-1z"/>
+<path fill="#de8a68" d="m117 4h1v2h-1zm-1 10h1v1h-1z"/>
+<path fill="#de9648" d="m60 51h1v1h-1z"/>
+<path fill="#de9660" d="m211 92h1v1h-1z"/>
+<path fill="#de9668" d="m213 111h1v1h-1z"/>
+<path fill="#dea848" d="m72 44h1v1h-1z"/>
+<path fill="#e44e50" d="m136 13h1v1h-1z"/>
+<path fill="#e46070" d="m117 2h1v1h-1z"/>
+<path fill="#e47258" d="m49 61h1v1h-1z"/>
+<path fill="#e47860" d="m213 104h1v2h-1z"/>
+<path fill="#e48a68" d="m117 6h1v2h-1z"/>
+<path fill="#ea5a50" d="m154 18h1v1h-1z"/>
+<path fill="#eaba50" d="m206 75h1v1h-1z"/>
+<path fill="#f06c60" d="m170 29h1v1h-1z"/>
+<path fill="#f07260" d="m185 41h1v1h-1z"/>
+<path fill="#f07858" d="m154 19h1v1h-1z"/>
+<path fill="#f08460" d="m196 57h1v1h-1z"/>
+<path fill="#f09660" d="m185 42h1v1h-1z"/>
+<path fill="#f09c58" d="m206 74h1v1h-1z"/>
+<path fill="#f0a260" d="m196 58h1v1h-1z"/>
+</svg>

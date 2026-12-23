@@ -12,6 +12,8 @@ const PULL := &"pull"
 @export var draws_for := 0.4
 ## what falls on him from above, he is black before his own begins to glow
 @export var on_him := Color(0.72, 0.68, 0.54)
+## its edge and one row of blocks, seen as soon as he is
+@export var ground: CanvasItem
 
 var _time := 0.0
 var _pull := 0.0
@@ -79,6 +81,7 @@ func _let_him_go() -> void:
 
 func _tell() -> void:
 	_light_him(Color.BLACK.lerp(on_him, last.own.modulate.a))
+	ground.modulate.a = last.own.modulate.a
 	for sheet: CanvasItem in _sheets:
 		sheet.set_instance_shader_parameter(CLOCK, _time)
 		sheet.set_instance_shader_parameter(PULL, smoothstep(0.0, 1.0, _pull))

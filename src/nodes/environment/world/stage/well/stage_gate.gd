@@ -5,8 +5,9 @@ extends StaticBody2D
 signal shut
 
 const TILE := 16.0
-const IRON := Color(0.46, 0.44, 0.42)
-const DARK := Color(0.1, 0.1, 0.12)
+const ART: Texture2D = preload("res://assets/sprites/stage/village/3.5_gate.svg")
+## px of it that stay in sight when it is up
+const TIPS := 8.0
 
 @export var stage: TakeStage
 ## tiles, its place is the middle of its floor
@@ -18,6 +19,8 @@ const DARK := Color(0.1, 0.1, 0.12)
 @export var way := 1.0
 ## px his old self is before it when it goes up
 @export var opens_before := 190.0
+## once behind him it never opens again
+@export var stays := false
 
 ## 1 open
 var _open := 1.0
@@ -38,6 +41,8 @@ func _ready() -> void:
 
 
 func reset() -> void:
+	if stays and _is_down:
+		return
 	_set_down(stage.cast.knows_anyone())
 	_open = 0.0 if _is_down else 1.0
 	queue_redraw()
@@ -64,15 +69,5 @@ func _set_down(is_down: bool) -> void:
 
 
 func _draw() -> void:
-	var tall := size.y * TILE
-	var wide := size.x * TILE
-	draw_set_transform(Vector2(wide * -0.5, 0.0))
-	draw_rect(Rect2(0.0, -tall, wide, tall), DARK)
-	var low := -tall * _open
-	for i in 5:
-		var x := wide * (i + 0.5) / 5.0
-		draw_line(Vector2(x, -tall), Vector2(x, low), IRON, 2.0)
-	for i in 4:
-		var y := low - 10.0 - 26.0 * i
-		if y > -tall:
-			draw_line(Vector2(0.0, y), Vector2(wide, y), IRON, 3.0)
+	var art := ART.get_size()
+	draw_texture(ART, Vector2(art.x * -0.5, -art.y - (size.y * TILE - TIPS) * _open))

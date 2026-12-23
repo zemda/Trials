@@ -18,7 +18,7 @@ mouse_filter = 2
 position = Vector2(352, -8)
 
 [node name="LevelDoneArea" parent="." unique_id=44838998 instance=ExtResource("2_4jgtn")]
-position = Vector2(608, -960)
+position = Vector2(608, -968)
 scale_factor = 0.3
 
 [node name="LooseEnds" type="Node2D" parent="."]

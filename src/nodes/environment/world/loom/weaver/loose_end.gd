@@ -56,6 +56,17 @@ func tie(to: Vector2) -> void:
 	_cue.say(&"hum")
 
 
+## comes out of the cloth it hung from
+func slip() -> void:
+	set_deferred(&"monitoring", false)
+	_yarn.visible = false
+
+
+func sound(pitch: float) -> void:
+	_cue.note = pitch
+	_cue.say(&"hum")
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	_yarn.rotation = sin(_time * TAU * swings + position.y) * sways

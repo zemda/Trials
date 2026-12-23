@@ -12,6 +12,9 @@ const HEART := Vector2(0.0, -18.0)
 const FALL_MARGIN := 64.0
 ## px/s below which it only sat down
 const SOFT := 60.0
+## px off its middle where he still stands on what one can see, further out it leans under him, px per s
+const SURE := 17.0
+const LEANS := 60.0
 
 ## px/s it had when it turned to stone, the pose comes from that, none stands
 @export var leap := Vector2.ZERO
@@ -21,10 +24,8 @@ const SOFT := 60.0
 ## hangs wherever he looks until he has stood on it
 @export var sleeps := true
 @export_group("Falling")
-## s behind his back until it lets go
-@export var stirs_after := 0.25
 ## px to both sides of its middle where he still holds it
-@export var near := 16.0
+@export var near := 20.0
 @export var gravity := 980.0
 @export var fastest := 600.0
 
@@ -32,6 +33,7 @@ var _gaze: PlayerGaze
 var _player: Player
 var _look := 1.0
 var _asleep := false
+var _lean := 0.0
 ## had ground under its feet when it turned to stone, so it goes with that
 var _stood := false
 var _deepest := INF
@@ -72,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	if _asleep:
 		_asleep = not _carries()
 		return
-	_look = 1.0 if _is_held() else maxf(_look - delta / stirs_after, 0.0)
+	_look = 1.0 if _is_held() else maxf(_look - delta / PlayerGaze.HOLDS, 0.0)
 	_crumbs.emitting = _look < 1.0 and not is_on_floor()
 	if _look > 0.0 and not is_on_floor() and not _stood:
 		velocity = Vector2.ZERO
@@ -89,7 +91,10 @@ func _physics_process(delta: float) -> void:
 		sank.emit()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	var off := _player.global_position.x - global_position.x if _carries() else 0.0
+	_lean = move_toward(_lean, signf(off) * maxf(absf(off) - SURE, 0.0), LEANS * delta)
+	_skin.position.x = _lean + (0.0 if _asleep or is_on_floor() else PlayerGaze.shiver(_look))
 	_skin.light(_gaze.eyes(), 1.0 if _asleep or _gaze.sees(global_position) else _look, global_position)
 
 

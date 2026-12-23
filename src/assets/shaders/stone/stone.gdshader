@@ -11,10 +11,16 @@ instance uniform vec2 eyes;
 instance uniform float there = 1.0;
 // less while he is behind it and has to be seen
 instance uniform float veil = 1.0;
+// 1 opens a soft hole round him in what closes over him
+instance uniform float hole = 0.0;
+// light that lies on its upper rims in the dark
+instance uniform float edge = 0.0;
 // how much air is in front of it
 instance uniform float air : hint_range(0.0, 1.0) = 0.0;
 // where he looks, from -1 to 1: only that side of him is lit. 2 lights all of it
 instance uniform float side = 2.0;
+// 0 it is grey in the dark, it sleeps
+instance uniform float awake : hint_range(0.0, 1.0) = 1.0;
 // how bright it gets, what he only runs past less than what he deals with
 instance uniform float most = 1.0;
 // veins, pores and rain in the stone, half grey is untouched
@@ -33,11 +39,14 @@ uniform vec3 marble : source_color = vec3(0.70, 0.65, 0.55);
 uniform vec3 bronze : source_color = vec3(0.27, 0.54, 0.44);
 uniform vec3 star : source_color = vec3(0.34, 0.58, 0.62);
 uniform vec3 star_on_bronze = vec3(0.7, 1.1, 0.9);
+// bare metal is never darker, lit or not
+uniform vec3 bare : source_color = vec3(0.0);
 // how much of the stars lies on flat stone and on its rims
 uniform vec2 starry = vec2(0.10, 0.75);
 uniform vec3 night : source_color = vec3(0.030, 0.052, 0.066);
 uniform vec3 haze : source_color = vec3(0.075, 0.115, 0.125);
 
+const vec3 GREY = vec3(0.3, 0.5, 0.2);
 const float TONES = 40.0;
 // the same relief once more, larger and turned, so that it is not seen to repeat
 const mat2 BROAD = mat2(vec2(0.239, 0.164), vec2(-0.164, 0.239));
@@ -48,6 +57,12 @@ const float LEAN = 0.24;
 
 // px from him over which it gets as bright as it is
 const vec2 AROUND = vec2(20.0, 110.0);
+
+// px under his eyes that are his middle, px round it that are open and closed again, and what is left in it
+const float HEART = 7.0;
+const vec2 OPEN = vec2(17.0, 29.0);
+const float LEFT = 0.15;
+const vec3 EDGE = vec3(0.4, 0.47, 0.64);
 
 varying vec2 from_pivot;
 varying flat vec2 pivot;
@@ -111,6 +126,12 @@ void fragment() {
 	float seen = own * most * (0.08 + 0.35 * rim + beam);
 	float starlit = own * (0.05 + starry.x * max(dot(n, vec3(-0.5, -0.7, 0.3)), 0.0) + starry.y * rim);
 	vec3 warm = night * 0.8 + tone(seen) * (metal ? bronze : marble);
-	vec3 cold = night + tone(starlit) * star * (metal ? star_on_bronze : vec3(1.0));
-	COLOR = vec4(mix(mix(cold, warm, lit), haze, air), mix(there, 1.0, lit) * veil * shown);
+	vec3 cold = night + tone(starlit) * mix(vec3(dot(star, GREY)), star, awake) * (metal ? star_on_bronze : vec3(1.0));
+	cold += edge * smoothstep(0.2, 0.5, rim) * EDGE;
+	vec3 rgb = mix(cold, warm, lit);
+	if (metal) {
+		rgb = max(rgb, bare * own);
+	}
+	float open = hole * (1.0 - smoothstep(OPEN.x, OPEN.y, length(to_eyes.xy + vec2(0.0, HEART))));
+	COLOR = vec4(mix(rgb, haze, air), mix(there, 1.0, lit) * veil * shown * mix(1.0, LEFT, open));
 }

@@ -17,12 +17,13 @@ const LEAP := 64.0
 @export var release_speed := 480.0
 
 static var _holder: CameraFrame
+## the limits of the level while ours lie over them, and ours
+static var _free := Rect2i()
+static var _laid := Rect2i()
 
 var _share := 0.0
 var _from := Vector2.ZERO
 var _cut := true
-## the limits of the level while ours lie over them
-var _free := Rect2i()
 var _held := false
 var _last := Vector2.INF
 var _player: Player
@@ -34,10 +35,9 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 
 
+# the limits stay where they are over the body, the level sets its own as he wakes
 func reset() -> void:
-	if _held:
-		_limit(_free)
-		_held = false
+	_held = false
 	_share = 0.0
 	_cut = true
 
@@ -62,12 +62,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var camera := _player.camera
 	if not _held:
-		var before := _holder if is_instance_valid(_holder) else null
-		if before != null and before._held:
-			_free = before._free
-			before._held = false
-		else:
+		if _limits() != _laid:
 			_free = _limits()
+		if is_instance_valid(_holder):
+			_holder._held = false
 		_holder = self
 		_held = true
 	if _share == 0.0:
@@ -99,6 +97,7 @@ func _limits() -> Rect2i:
 
 
 func _limit(to: Rect2i) -> void:
+	_laid = to
 	var camera := _player.camera
 	camera.limit_left = to.position.x
 	camera.limit_top = to.position.y

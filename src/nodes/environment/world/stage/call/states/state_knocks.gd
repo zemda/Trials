@@ -34,7 +34,7 @@ func update(delta: float) -> void:
 func _transition() -> int:
 	if _time < host.knock or host.job != null or _at_once > 0 and not host.crowd.is_prepared():
 		return states.NONE
-	return states.CALLS if _at_once > 0 else states.OVER
+	return states.CALLS if _at_once > 0 else states.BOWS
 
 
 func _take_tries(delta: float) -> void:

@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_paving_b.svg" id="4_ground_paving_b"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_paving_a.svg" id="4_ground_paving_a"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/watchers.gd" id="watchers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_capital.svg" id="4_ground_capital"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_jars.svg" id="4_ground_jars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_c.svg" id="4_ground_head_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_b.svg" id="4_ground_head_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_a.svg" id="4_ground_head_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_drums.svg" id="4_ground_drums"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_ashlar.svg" id="4_ground_ashlar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_2_gate.svg" id="4_2_gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_2_pier.svg" id="4_2_pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_2_sign.svg" id="4_2_sign"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/unwatched.gd" id="unwatched"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_2_banner.svg" id="4_2_banner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_6_lamp.svg" id="4_6_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_6_flame.svg" id="4_6_flame"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_fires.tres" id="fires"]
+
+[node name="Dress2" type="Node2D"]
+
+[node name="Slabs" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("PavingB"), NodePath("PavingA")]
+most = 0.5
+
+[node name="PavingB" type="Sprite2D" parent="Slabs"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(912, 0)
+texture = ExtResource("4_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(400, 0, 112, 46)
+
+[node name="PavingA" type="Sprite2D" parent="Slabs"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(1024, 0)
+texture = ExtResource("4_ground_paving_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 46)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Slabs"]
+rect = Rect2(888, -24, 544, 94)
+
+[node name="Buried" type="Node2D" parent="." node_paths=PackedStringArray("stones", "turning")]
+z_index = 1
+script = ExtResource("watchers")
+turning = [NodePath("HeadC"), NodePath("HeadB"), NodePath("HeadA")]
+turn = 0.4
+stones = [NodePath("Capital"), NodePath("Jars"), NodePath("HeadC"), NodePath("HeadB"), NodePath("HeadA"), NodePath("Drums")]
+most = 0.46
+
+[node name="Capital" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.194
+position = Vector2(950.041, 97.162)
+rotation = 0.5
+scale = Vector2(0.873, 0.873)
+texture = ExtResource("4_ground_capital")
+centered = false
+offset = Vector2(-48, -50)
+
+[node name="Jars" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.155
+position = Vector2(1124.061, 112.298)
+rotation = 0.05
+scale = Vector2(0.981, 0.981)
+texture = ExtResource("4_ground_jars")
+centered = false
+offset = Vector2(-85, -63)
+
+[node name="HeadC" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.192
+position = Vector2(1279.898, 97.299)
+rotation = 0.3
+scale = Vector2(-1.086, 1.086)
+texture = ExtResource("4_ground_head_c")
+centered = false
+offset = Vector2(-37, -51)
+
+[node name="HeadB" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.357
+position = Vector2(999.977, 197.572)
+rotation = 0.8
+scale = Vector2(1.053, 1.053)
+texture = ExtResource("4_ground_head_b")
+centered = false
+offset = Vector2(-67, -65)
+
+[node name="HeadA" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.375
+position = Vector2(1138.76, 187.147)
+rotation = 0.2
+scale = Vector2(0.939, 0.939)
+texture = ExtResource("4_ground_head_a")
+centered = false
+offset = Vector2(-54, -62)
+
+[node name="Drums" type="Sprite2D" parent="Buried"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.422
+position = Vector2(1288.832, 204.179)
+rotation = 0.1
+scale = Vector2(-0.801, 0.801)
+texture = ExtResource("4_ground_drums")
+centered = false
+offset = Vector2(-85, -84)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Buried"]
+rect = Rect2(868, 11, 518, 312)
+
+[node name="Tower" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Ashlar"), NodePath("Gate")]
+most = 0.5
+
+[node name="Ashlar" type="Sprite2D" parent="Tower"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.1
+position = Vector2(1053, -576)
+texture = ExtResource("4_ground_ashlar")
+centered = false
+region_enabled = true
+region_rect = Rect2(40, 0, 214, 434)
+
+[node name="Gate" type="Sprite2D" parent="Tower"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.06
+position = Vector2(1160, 0)
+texture = ExtResource("4_2_gate")
+centered = false
+offset = Vector2(-116, -144)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Tower"]
+rect = Rect2(1020, -600, 280, 624)
+
+[node name="Sign" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("Pier"), NodePath("Sign")]
+most = 0.55
+
+[node name="Pier" type="Sprite2D" parent="Sign"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+position = Vector2(1148, -576)
+texture = ExtResource("4_2_pier")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 512)
+
+[node name="Sign" type="Sprite2D" parent="Sign"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1160, -214)
+texture = ExtResource("4_2_sign")
+centered = false
+offset = Vector2(-74, -78)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Sign"]
+rect = Rect2(1062, -600, 196, 560)
+
+[node name="Hung" type="Node2D" parent="." node_paths=PackedStringArray("stones", "blows")]
+z_index = -2
+script = ExtResource("unwatched")
+blows = [NodePath("Banner"), NodePath("Banner2")]
+blow = 0.1
+period = 3.4
+stones = [NodePath("Banner"), NodePath("Banner2")]
+most = 0.6
+
+[node name="Banner" type="Sprite2D" parent="Hung"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1066, -60)
+texture = ExtResource("4_2_banner")
+centered = false
+offset = Vector2(-18, -2)
+
+[node name="Banner2" type="Sprite2D" parent="Hung"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1254, -60)
+texture = ExtResource("4_2_banner")
+centered = false
+offset = Vector2(-18, -2)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Hung"]
+rect = Rect2(1024, -86, 272, 141)
+
+[node name="Bowls" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamp"), NodePath("Lamp2")]
+most = 0.6
+
+[node name="Lamp" type="Sprite2D" parent="Bowls"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1114, -104)
+texture = ExtResource("4_6_lamp")
+centered = false
+offset = Vector2(-11, -1)
+
+[node name="Lamp2" type="Sprite2D" parent="Bowls"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1206, -104)
+texture = ExtResource("4_6_lamp")
+centered = false
+offset = Vector2(-11, -1)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Bowls"]
+rect = Rect2(1079, -129, 162, 83)
+
+[node name="Flames" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Flame"), NodePath("Flame2")]
+most = 0.6
+
+[node name="Flame" type="Sprite2D" parent="Flames"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(1114, -104)
+texture = ExtResource("4_6_flame")
+centered = false
+offset = Vector2(-32, -14)
+
+[node name="Flame2" type="Sprite2D" parent="Flames"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(1206, -104)
+texture = ExtResource("4_6_flame")
+centered = false
+offset = Vector2(-32, -14)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Flames"]
+rect = Rect2(1058, -142, 204, 120)

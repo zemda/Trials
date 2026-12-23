@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/loom/heel_thread.gd" id="heel"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_line.tscn" id="line"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/thread_tone.gd" id="tone"]
 
 [node name="HeelThread" type="Node2D"]
 script = ExtResource("heel")
@@ -15,5 +16,13 @@ gives = 4.0
 script = ExtResource("sound_cue")
 reach = 900.0
 
+[node name="Tone" type="VisibleOnScreenNotifier2D" parent="." node_paths=PackedStringArray("thread")]
+script = ExtResource("tone")
+thread = NodePath("..")
+key = &"cord"
+on = false
+full_speed = 230.0
+
 [connection signal="tied" from="." to="Sound" method="say" binds=[&"tug"]]
 [connection signal="frayed" from="." to="Sound" method="say" binds=[&"fray"]]
+[connection signal="slackened" from="." to="Sound" method="say" binds=[&"clack"]]

@@ -16,6 +16,8 @@ uniform int below_from = 0;
 // a picture nobody has woven stays dark
 uniform float dye = 1.0;
 uniform float below_dye = 1.0;
+// yarns between which its hem is torn out
+uniform vec2 torn = vec2(0.0);
 // rows one shuttle lays
 const float SHUTTLE = 8.0;
 
@@ -36,7 +38,9 @@ vec2 row_of(vec2 c) {
 float laid(vec2 c) {
 	vec2 at = row_of(c);
 	if (at.x < 0.0) {
-		return 1000.0;
+		// every row ends elsewhere, some as a single long thread
+		vec2 ends = torn + vec2(1.0, -1.0) * (9.0 * vec2(hash(c.y), hash(c.y + 57.0)) + 16.0 * step(0.8, vec2(hash(c.y + 13.0), hash(c.y + 71.0))));
+		return c.x > ends.x && c.x < ends.y ? -1000.0 : 1000.0;
 	}
 	if (at.x > 2.0) {
 		return -1000.0;

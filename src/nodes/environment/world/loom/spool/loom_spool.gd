@@ -2,6 +2,9 @@ class_name LoomSpool
 extends Node2D
 ## A spool loose in the loom: it rolls over floor and flat threads, falls past ladders and knocks him over or kills.
 
+## where it went to pieces
+signal broke(at: Vector2)
+
 ## px, how far under its path it stays on the ground
 const STICK := 8.0
 ## px/s down that one hears when it lands
@@ -10,6 +13,7 @@ const HARD := 60.0
 const KNOT := 14.0
 ## share of its hop at the far end of a thread
 const LOW_HOP := 0.25
+const REST_TIME := 0.35
 ## share of its radius, who is nearer lies under it
 const OVER := 0.6
 
@@ -29,11 +33,17 @@ const OVER := 0.6
 ## share of its speed a knot takes, and px/s it hops where the thread begins over a gap
 @export_range(0.0, 1.0) var bump := 0.0
 @export var hop := 180.0
+## px a thread gives under it
+@export var sags := 0.0
 ## a drop onto level ground stops it
 @export var thuds := true
 ## gone when a wall stops it, else it stays lying
 @export var breaks := false
 @export var lands_with := &"thud"
+## how it looks once a wall has stopped it: half a step back, out of his way
+@export var rest_tone := Color.WHITE
+@export var rest_shift := Vector2.ZERO
+@export_range(0.5, 1.0) var rest_size := 1.0
 ## px below where it set off before it is gone
 @export var lost := 640.0
 @export_flags_2d_physics var ground := 1089
@@ -43,6 +53,8 @@ var velocity := Vector2.ZERO
 
 var _way := 0.0
 var _grounded := false
+var _brittle := false
+var _rest: Tween
 var _from := 0.0
 var _left_ground := 0.0
 var _touching := false
@@ -50,6 +62,7 @@ var _ray := PhysicsRayQueryParameters2D.new()
 var _hit: Dictionary
 
 @onready var _cue: SoundCue = $Cue
+@onready var _look: Node2D = $Wheel
 @onready var _rolls := get_node_or_null(^"Rolls") as SoundLoop
 
 
@@ -65,7 +78,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var rolls := velocity.x != 0.0
 	velocity.y = minf(velocity.y + gravity * delta, top_fall)
-	if _grounded and velocity.x * _way < speed:
+	if _grounded and not _brittle and velocity.x * _way < speed:
 		velocity.x = move_toward(velocity.x, _way * speed, pickup * delta)
 	var next := global_position + velocity * delta
 	if velocity.x != 0.0 and _cast(global_position, next + Vector2(signf(velocity.x) * radius, -velocity.y * delta), walls):
@@ -75,6 +88,7 @@ func _physics_process(delta: float) -> void:
 		next.x = global_position.x
 		velocity.x = 0.0
 		_way = 0.0
+		_step_back()
 	if velocity.y >= 0.0 and _cast(Vector2(next.x, global_position.y), next + Vector2(0.0, radius + (STICK if _grounded else 0.0)), ground):
 		next.y = (_hit.position as Vector2).y - radius
 		_land(next.y, _hit.normal)
@@ -84,8 +98,13 @@ func _physics_process(delta: float) -> void:
 		_grounded = false
 		if thread != null and velocity.y > 0.0:
 			next.y = minf(next.y, _loose_height(next) - radius)
-	if thread != null and bump > 0.0:
+	if not visible:
+		return
+	if thread != null and bump > 0.0 and not _brittle:
 		_meet_knots(next)
+	if sags > 0.0 and _grounded:
+		for line in thread.lines():
+			line.weigh(next + Vector2(0.0, radius), sags)
 	global_position = next
 	if _rolls != null:
 		_rolls.turn(_grounded)
@@ -99,13 +118,16 @@ func lie(at: Vector2) -> void:
 	global_position = at
 	rotation = 0.0
 	velocity = Vector2.ZERO
+	_step_out()
 	show()
 	set_physics_process(false)
 	reset_physics_interpolation()
 
 
-func launch(at: Vector2, push: Vector2, way: float) -> void:
+## a brittle one falls off the ledge and breaks
+func launch(at: Vector2, push: Vector2, way: float, brittle := false) -> void:
 	lie(at)
+	_brittle = brittle
 	velocity = push
 	_way = way
 	_grounded = false
@@ -132,6 +154,10 @@ func press_rect() -> Rect2:
 func _land(height: float, normal: Vector2) -> void:
 	if not _grounded and velocity.y > HARD:
 		_cue.say(lands_with, clampf(velocity.y / top_fall * 1.4, 0.3, 1.0))
+	if _brittle and not _grounded and height - _from > radius * 2.0:
+		broke.emit(global_position)
+		put_away()
+		return
 	if absf(normal.x) > 0.05:
 		_way = signf(normal.x)
 	elif thuds and not _grounded and height - _left_ground > 32.0:
@@ -139,6 +165,24 @@ func _land(height: float, normal: Vector2) -> void:
 		_way = 0.0
 	velocity.y = 0.0
 	_grounded = true
+
+
+func _step_back() -> void:
+	if rest_size == 1.0 and rest_shift == Vector2.ZERO and rest_tone == Color.WHITE:
+		return
+	_step_out()
+	_rest = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_rest.tween_property(_look, ^"scale", Vector2.ONE * rest_size, REST_TIME)
+	_rest.tween_property(_look, ^"position", rest_shift, REST_TIME)
+	_rest.tween_property(_look, ^"modulate", rest_tone, REST_TIME)
+
+
+func _step_out() -> void:
+	if _rest != null:
+		_rest.kill()
+	_look.scale = Vector2.ONE
+	_look.position = Vector2.ZERO
+	_look.modulate = Color.WHITE
 
 
 func _meet_knots(next: Vector2) -> void:

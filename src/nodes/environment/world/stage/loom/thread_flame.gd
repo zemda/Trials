@@ -2,6 +2,8 @@ class_name ThreadFlame
 extends Node2D
 ## An open flame. The thread that hangs into it is gone at once.
 
+signal caught
+
 @export var threads: Array[HeelThread] = []
 ## px round its middle
 @export var reach := 12.0
@@ -20,6 +22,7 @@ func _physics_process(_delta: float) -> void:
 		if thread.away_from(global_position) <= reach:
 			_scatter(thread.global_position, thread.along(INF))
 			thread.burn()
+			caught.emit()
 
 
 func _process(_delta: float) -> void:

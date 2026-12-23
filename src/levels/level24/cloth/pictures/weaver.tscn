@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_deck.tscn" id="deck"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/woven_herd.gd" id="herd"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_house.tscn" id="house"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_weaver.svg" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.6_weaver.png" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.6_inn.svg" id="l_inn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.6_hut.svg" id="l_hut"]
 
 [node name="Weaver" type="Node2D"]
 script = ExtResource("pic")
@@ -15,6 +17,7 @@ ways = PackedInt32Array(1, -1, 1)
 frays_from = 96.0
 
 [node name="SmallWeaver" parent="." instance=ExtResource("weaver")]
+modulate = Color(2.5, 2.7, 2.2, 1)
 z_index = 23
 position = Vector2(16, 0)
 after = 1.7
@@ -33,6 +36,7 @@ position = Vector2(512, -56)
 tiles = 7.0
 
 [node name="SmallWeaver2" parent="." instance=ExtResource("weaver")]
+modulate = Color(2.5, 2.7, 2.2, 1)
 z_index = 23
 position = Vector2(624, -112)
 strip = 1
@@ -50,14 +54,18 @@ every = 4.0
 
 [node name="House1" parent="Herd" instance=ExtResource("house")]
 position = Vector2(-96, 0)
+look = ExtResource("l_inn")
 
 [node name="House2" parent="Herd" instance=ExtResource("house")]
 position = Vector2(-96, 0)
+look = ExtResource("l_hut")
 
 [node name="House3" parent="Herd" instance=ExtResource("house")]
 position = Vector2(-96, 0)
+look = ExtResource("l_inn")
 
 [node name="SmallWeaver3" parent="." instance=ExtResource("weaver")]
+modulate = Color(2.5, 2.7, 2.2, 1)
 z_index = 23
 position = Vector2(624, -224)
 strip = 2

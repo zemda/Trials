@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/dust/turns_him.gd" id="turns_him"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/view_shift/view_shift.tscn" id="view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="Gradient" id="Morning"]
+offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
+colors = PackedColorArray(1, 0.84, 0.66, 0.42, 1, 0.84, 0.68, 0.24, 0.95, 0.83, 0.74, 0.07, 0.9, 0.82, 0.78, 0)
+
+[sub_resource type="GradientTexture2D" id="Light"]
+gradient = SubResource("Morning")
+width = 200
+height = 60
+fill = 1
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Adds"]
+blend_mode = 1
+
+[node name="TurnsHim" type="Sprite2D" node_paths=PackedStringArray("view", "grit", "sound")]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("Adds")
+texture = SubResource("Light")
+scale = Vector2(2, 2)
+centered = false
+offset = Vector2(-125, -60)
+script = ExtResource("turns_him")
+view = NodePath("View")
+grit = NodePath("Grit")
+sound = NodePath("Sound")
+
+[node name="View" parent="." instance=ExtResource("view")]
+position = Vector2(70, 0)
+scale = Vector2(0.5, 0.5)
+monitoring = false
+size = Vector2i(17, 30)
+shift = Vector2(-3, 0)
+
+[node name="Grit" type="CPUParticles2D" parent="."]
+position = Vector2(0, -25)
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 9
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.8
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(9, 5)
+direction = Vector2(-0.3, 1)
+spread = 50.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 5.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.3
+scale_amount_max = 0.7
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 900.0

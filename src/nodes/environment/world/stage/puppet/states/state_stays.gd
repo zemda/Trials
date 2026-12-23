@@ -15,4 +15,8 @@ func update(delta: float) -> void:
 func _transition() -> int:
 	if host.has_lost_floor():
 		return states.HANGS
-	return states.LEAVES if _stood >= host.stays and not host.is_stood_on else states.NONE
+	if _stood < host.stays or host.is_stood_on:
+		return states.NONE
+	if not host.has_him:
+		return states.LEAVES
+	return states.SINKS if host.carries(GameManager.get_player()) and not host.is_in_air(host.sample()) else states.NONE

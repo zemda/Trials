@@ -5,6 +5,8 @@ extends Node2D
 
 ## it trembles, soon it moves
 signal woke
+## a lamp has caught it while it moved
+signal caught
 
 const LOOK := &"look"
 const EYES := &"eyes"
@@ -26,6 +28,7 @@ var is_lit := false
 var _eyes: ManyEyes
 var _player: Player
 var _dark := 0.0
+var _shows_lit := false
 
 @onready var stage: TakeStage = get_parent()
 
@@ -43,20 +46,25 @@ func _ready() -> void:
 	stage.began.connect(reset)
 	# the stage itself is not ready yet
 	(stage.get_node(^"Cast") as TakeCast).round_began.connect(go_back)
+	_player.player_death.connect(_settle)
 
 
 func _physics_process(delta: float) -> void:
-	if is_asleep():
-		return
 	var lamp := _eyes.lamp_on(seen_at(), seen_from())
-	var was_lit := is_lit
-	is_lit = lamp != ManyEyes.NOBODY
-	if is_lit != was_lit:
-		_look_like(is_lit, lamp)
+	var is_seen := lamp != ManyEyes.NOBODY
+	if is_seen != _shows_lit:
+		_look_like(is_seen, lamp)
+	if is_asleep():
+		dust.emitting = false
+		return
+	is_lit = is_seen
 	var was_dark := _dark
 	_dark = 0.0 if is_lit else _dark + delta
-	if was_dark <= wakes - TREMBLES and _dark > wakes - TREMBLES:
+	var trembles_at := maxf(wakes - TREMBLES, 0.0)
+	if was_dark <= trembles_at and _dark > trembles_at:
 		woke.emit()
+	elif was_dark > wakes and is_lit:
+		caught.emit()
 	var pace := 0.0
 	if _dark > wakes:
 		pace = stir(delta)
@@ -98,10 +106,15 @@ func reset() -> void:
 	_dark = 0.0
 	is_lit = false
 	_look_like(false, Vector2.ZERO)
-	body.position.x = 0.0
-	dust.emitting = false
+	_settle()
 	grind.hush()
 	reset_physics_interpolation()
+
+
+## he is dead, it stands there as it killed him
+func _settle() -> void:
+	body.position.x = 0.0
+	dust.emitting = false
 
 
 func _tremble() -> void:
@@ -110,6 +123,7 @@ func _tremble() -> void:
 
 
 func _look_like(lit: bool, lamp: Vector2) -> void:
+	_shows_lit = lit
 	for stone in stones:
 		if stone.material != null:
 			stone.set_instance_shader_parameter(LOOK, 1.0 if lit else 0.0)

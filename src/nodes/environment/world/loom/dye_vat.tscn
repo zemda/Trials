@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/dye_vat.gd" id="1_vat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_rest.svg" id="2_rest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_light.svg" id="3_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/gush.svg" id="4_gush"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+
+[sub_resource type="CanvasItemMaterial" id="light"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="middle"]
+size = Vector2(12, 128)
+
+[node name="DyeVat" type="Node2D"]
+script = ExtResource("1_vat")
+
+[node name="Shine" type="Sprite2D" parent="."]
+z_index = -2
+material = SubResource("light")
+position = Vector2(0, -56)
+texture = ExtResource("3_light")
+
+[node name="Gush" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -112)
+texture = ExtResource("4_gush")
+hframes = 8
+vframes = 3
+
+[node name="Pool" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(0, -7)
+texture = ExtResource("2_rest")
+vframes = 4
+
+[node name="Middle" type="Area2D" parent="."]
+position = Vector2(0, -64)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Middle"]
+shape = SubResource("middle")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.5
+
+[connection signal="body_entered" from="Middle" to="." method="_on_middle_body_entered"]

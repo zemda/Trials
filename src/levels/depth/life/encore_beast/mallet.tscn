@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/beating_shadow.gd" id="beating_shadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/mallet.svg" id="mallet"]
+
+[sub_resource type="CanvasItemMaterial" id="Shadow"]
+light_mode = 1
+
+[node name="Mallet" type="Node2D"]
+rotation = 1.4
+script = ExtResource("beating_shadow")
+swing = 0.4
+
+[node name="Head" type="Sprite2D" parent="."]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(0, 250)
+texture = ExtResource("mallet")
+centered = false
+offset = Vector2(-90, -330)

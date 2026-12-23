@@ -12,6 +12,8 @@ signal landed
 ## he can stand on its head, this high over its place
 const TOP := -33.0
 const FEET := 3.0
+## px beside its middle he still stands on it
+const HALF_HEAD := 18.0
 ## seconds it hangs over its place before it begins
 const SETTLES := 0.12
 const UP := Vector2(0.0, -330.0)
@@ -29,6 +31,8 @@ const ROUND_BY := 0.65
 ## seconds it stands there after its part and stays away before the next time
 @export var stays := 0.35
 @export var pauses := 0.25
+## seconds it lies under him before it lets him down to the floor, 0 as long as he likes
+@export var bears := 0.0
 ## seconds the strings hold it in the air when he lands on it
 @export var holds := 0.5
 ## off where it goes over what holds nobody else
@@ -47,6 +51,8 @@ var part: RecordingPart
 var tick := 0
 ## another one stands on it, so it stays
 var is_stood_on := false
+## he stands on it or is in a jump from there over it
+var has_him := false
 ## x the stage turns about
 var middle := 0.0
 ## px behind the play plane
@@ -81,6 +87,7 @@ func soles() -> Vector2:
 
 func play(to: int, delta: float) -> void:
 	tick = to
+	_look_for_him(GameManager.get_player())
 	_fsm.step(delta)
 
 
@@ -167,6 +174,10 @@ func show_sample(is_first := false) -> void:
 	figure.wear(costume(), looks() < 0)
 
 
+func hang(high: Vector2) -> void:
+	figure.hang(begins_at() + high)
+
+
 ## before it plays
 func let_down(high: Vector2) -> void:
 	is_held = true
@@ -202,9 +213,19 @@ func carries(player: Player) -> bool:
 	return player.is_on_floor() and is_under(player.global_position)
 
 
+func _look_for_him(player: Player) -> void:
+	if carries(player):
+		has_him = true
+	elif player.is_on_floor() or player.is_dead or player.is_hooked() or player.is_attached_to_rope:
+		has_him = false
+	else:
+		var away := player.global_position - global_position
+		has_him = has_him and absf(away.x) < HALF_HEAD and away.y < TOP + HALF_HEAD
+
+
 func is_under(place: Vector2) -> bool:
 	var away := place - global_position
-	return absf(away.y + FEET - TOP) < 8.0 and absf(away.x) < 18.0
+	return absf(away.y + FEET - TOP) < 8.0 and absf(away.x) < HALF_HEAD
 
 
 func has_lost_floor() -> bool:

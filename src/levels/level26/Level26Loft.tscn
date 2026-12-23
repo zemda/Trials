@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://levels/level26/loft/06_cut.tscn" id="11_y1mti"]
 [ext_resource type="PackedScene" path="res://levels/level26/loft/07_curtain_call.tscn" id="12_t88gf"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/prompt_book.gd" id="book"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/cut/held_breath.gd" id="breath"]
 
 [node name="Level26Loft" type="Node2D" unique_id=694192671 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_gwgdn")
@@ -22,7 +23,7 @@ camera_limit_top = -4064.0
 camera_limit_bottom = 256.0
 level_name = "Level26Loft"
 player_start_point = NodePath("PlayerStartPoint")
-respawn_height = 220.0
+respawn_height = 330.0
 
 [node name="Timer" type="CanvasLayer" parent="." unique_id=797898561]
 layer = 0
@@ -69,7 +70,8 @@ position = Vector2(544, -3872)
 [node name="B07CurtainCall" parent="Beats" unique_id=785125116 instance=ExtResource("12_t88gf")]
 position = Vector2(1056, 0)
 
-[node name="Dark" parent="Beats/B07CurtainCall/House" index="1"]
-offset_left = 0.0
-
-[editable path="Beats/B07CurtainCall"]
+[node name="HeldBreath" type="Node" parent="." node_paths=PackedStringArray("beam", "call")]
+script = ExtResource("breath")
+beam = NodePath("../Beats/B05FallingFlats/Beam")
+call = NodePath("../Beats/B07CurtainCall/House/Call")
+hall = Rect2(1056, -900, 960, 916)

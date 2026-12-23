@@ -1,0 +1,520 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_paving_a.svg" id="1_ground_paving_a"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_paving_b.svg" id="1_ground_paving_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_drain.svg" id="1_1_drain"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/stone_followers.gd" id="stone_followers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_runs.svg" id="1_1_runs"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="smooth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_old.svg" id="1_1_old"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_shades.svg" id="1_1_shades"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_mother.svg" id="1_1_mother"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_kid.svg" id="1_1_kid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_father.svg" id="1_1_father"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_hold.svg" id="1_1_hold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_falls.svg" id="1_1_falls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_guard.svg" id="1_1_guard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_drops.svg" id="1_1_drops"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_cowers.svg" id="1_1_cowers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_lies.svg" id="1_1_lies"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_tree.svg" id="1_1_tree"]
+[ext_resource type="Material" path="res://assets/shaders/stone/far_marble.tres" id="green"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_1_cart.svg" id="1_1_cart"]
+
+[node name="Dress1" type="Node2D"]
+
+[node name="Ground" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = 1
+script = ExtResource("seen_stone")
+stones = [NodePath("PavingA"), NodePath("PavingB"), NodePath("PavingB2"), NodePath("PavingA2"), NodePath("PavingB3"), NodePath("Drain"), NodePath("Drain2")]
+most = 0.5
+
+[node name="PavingA" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(128, 960)
+texture = ExtResource("1_ground_paving_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 46)
+
+[node name="PavingB" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(512, 960)
+texture = ExtResource("1_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 46)
+
+[node name="PavingB2" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(640, 960)
+texture = ExtResource("1_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 46)
+
+[node name="PavingA2" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.08
+position = Vector2(1024, 960)
+texture = ExtResource("1_ground_paving_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 46)
+
+[node name="PavingB3" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.2
+position = Vector2(576, 1008)
+texture = ExtResource("1_ground_paving_b")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 46)
+
+[node name="Drain" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.05
+position = Vector2(222, 1004)
+texture = ExtResource("1_1_drain")
+centered = false
+offset = Vector2(-34, -8)
+
+[node name="Drain2" type="Sprite2D" parent="Ground"]
+texture_filter = 2
+material = ExtResource("marble")
+instance_shader_parameters/air = 0.05
+position = Vector2(694, 1004)
+texture = ExtResource("1_1_drain")
+centered = false
+offset = Vector2(-34, -8)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Ground"]
+rect = Rect2(104, 936, 976, 142)
+
+[node name="Behind" type="Node2D" parent="." node_paths=PackedStringArray("stones", "walkers")]
+z_index = 1
+script = ExtResource("stone_followers")
+walkers = [NodePath("Runs"), NodePath("Old"), NodePath("Shades"), NodePath("Runs2"), NodePath("Mother"), NodePath("Kid"), NodePath("Runs3"), NodePath("Shades2"), NodePath("Father"), NodePath("Runs4"), NodePath("Runs5"), NodePath("Mother2")]
+way = 90
+lane = Vector2(140, 1190)
+stones = [NodePath("Runs"), NodePath("Old"), NodePath("Shades"), NodePath("Runs2"), NodePath("Mother"), NodePath("Kid"), NodePath("Runs3"), NodePath("Shades2"), NodePath("Father"), NodePath("Hold"), NodePath("Runs4"), NodePath("Falls"), NodePath("Runs5"), NodePath("Mother2")]
+most = 0.5
+
+[node name="Runs" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(168, 1064)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Old" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(236, 1064)
+texture = ExtResource("1_1_old")
+centered = false
+offset = Vector2(-13.32, -46.4)
+
+[node name="Shades" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(350, 1064)
+texture = ExtResource("1_1_shades")
+centered = false
+offset = Vector2(-18.32, -48.72)
+
+[node name="Runs2" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(376, 1064)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Mother" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(452, 1064)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Kid" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(536, 1064)
+texture = ExtResource("1_1_kid")
+centered = false
+offset = Vector2(-3.48, -31.64)
+
+[node name="Runs3" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(588, 1064)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Shades2" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(700, 1064)
+texture = ExtResource("1_1_shades")
+centered = false
+offset = Vector2(-18.32, -48.72)
+
+[node name="Father" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(724, 1064)
+texture = ExtResource("1_1_father")
+centered = false
+offset = Vector2(-14.6, -58.2)
+
+[node name="Hold" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(800, 1064)
+texture = ExtResource("1_1_hold")
+centered = false
+offset = Vector2(-10.68, -49.4)
+
+[node name="Runs4" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(906, 1064)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Falls" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(1002, 1064)
+texture = ExtResource("1_1_falls")
+centered = false
+offset = Vector2(-19.6, -34.6)
+
+[node name="Runs5" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(1066, 1064)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Mother2" type="Sprite2D" parent="Behind"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.3
+position = Vector2(1118, 1064)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Behind"]
+rect = Rect2(36, 981, 1219, 108)
+
+[node name="Below" type="Node2D" parent="." node_paths=PackedStringArray("stones", "walkers")]
+z_index = 1
+script = ExtResource("stone_followers")
+walkers = [NodePath("Runs"), NodePath("Mother"), NodePath("Old"), NodePath("Father"), NodePath("Runs2"), NodePath("Runs3"), NodePath("Guard"), NodePath("Mother2"), NodePath("Runs4"), NodePath("Father2"), NodePath("Kid"), NodePath("Shades"), NodePath("Runs5"), NodePath("Old2"), NodePath("Mother3"), NodePath("Guard2"), NodePath("Shades2")]
+way = 90
+lane = Vector2(140, 1190)
+stones = [NodePath("Runs"), NodePath("Mother"), NodePath("Old"), NodePath("Father"), NodePath("Runs2"), NodePath("Falls"), NodePath("Runs3"), NodePath("Guard"), NodePath("Drops"), NodePath("Mother2"), NodePath("Runs4"), NodePath("Father2"), NodePath("Cowers"), NodePath("Kid"), NodePath("Shades"), NodePath("Runs5"), NodePath("Old2"), NodePath("Mother3"), NodePath("Lies"), NodePath("Guard2"), NodePath("Shades2"), NodePath("Drops2")]
+most = 0.74
+
+[node name="Runs" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(146, 1075)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Mother" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(190, 1075)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Old" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(262, 1075)
+texture = ExtResource("1_1_old")
+centered = false
+offset = Vector2(-13.32, -46.4)
+
+[node name="Father" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(290, 1075)
+texture = ExtResource("1_1_father")
+centered = false
+offset = Vector2(-14.6, -58.2)
+
+[node name="Runs2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(318, 1076)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Falls" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(402, 1075)
+texture = ExtResource("1_1_falls")
+centered = false
+offset = Vector2(-19.6, -34.6)
+
+[node name="Runs3" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(428, 1073)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Guard" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(482, 1075)
+texture = ExtResource("1_1_guard")
+centered = false
+offset = Vector2(-17.32, -55)
+
+[node name="Drops" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(566, 1075)
+texture = ExtResource("1_1_drops")
+centered = false
+offset = Vector2(-24.88, -48.4)
+
+[node name="Mother2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(604, 1075)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Runs4" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(640, 1076)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Father2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(670, 1075)
+texture = ExtResource("1_1_father")
+centered = false
+offset = Vector2(-14.6, -58.2)
+
+[node name="Cowers" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(742, 1075)
+texture = ExtResource("1_1_cowers")
+centered = false
+offset = Vector2(-9.04, -31.88)
+
+[node name="Kid" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(766, 1075)
+scale = Vector2(-1, 1)
+texture = ExtResource("1_1_kid")
+centered = false
+offset = Vector2(-3.48, -31.64)
+
+[node name="Shades" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(836, 1075)
+texture = ExtResource("1_1_shades")
+centered = false
+offset = Vector2(-18.32, -48.72)
+
+[node name="Runs5" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(868, 1075)
+texture = ExtResource("1_1_runs")
+centered = false
+offset = Vector2(-15.24, -47.72)
+
+[node name="Old2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(940, 1075)
+texture = ExtResource("1_1_old")
+centered = false
+offset = Vector2(-13.32, -46.4)
+
+[node name="Mother3" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(974, 1075)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Lies" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(1046, 1075)
+texture = ExtResource("1_1_lies")
+centered = false
+offset = Vector2(-31.96, -15.4)
+
+[node name="Guard2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(1096, 1075)
+texture = ExtResource("1_1_guard")
+centered = false
+offset = Vector2(-17.32, -55)
+
+[node name="Shades2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(1136, 1075)
+texture = ExtResource("1_1_shades")
+centered = false
+offset = Vector2(-18.32, -48.72)
+
+[node name="Drops2" type="Sprite2D" parent="Below"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.05
+position = Vector2(1180, 1075)
+texture = ExtResource("1_1_drops")
+centered = false
+offset = Vector2(-24.88, -48.4)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Below"]
+rect = Rect2(14, 992, 1293, 112)
+
+[node name="Tree" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Tree")]
+most = 0.5
+
+[node name="Tree" type="Sprite2D" parent="Tree"]
+texture_filter = 2
+material = ExtResource("green")
+instance_shader_parameters/air = 0.1
+position = Vector2(318, 961)
+texture = ExtResource("1_1_tree")
+centered = false
+offset = Vector2(-92, -165)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Tree"]
+rect = Rect2(202, 772, 233, 227)
+
+[node name="Left" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -2
+script = ExtResource("seen_stone")
+stones = [NodePath("Cart"), NodePath("Falls"), NodePath("Mother"), NodePath("Shades")]
+most = 0.42
+
+[node name="Cart" type="Sprite2D" parent="Left"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.14
+position = Vector2(478, 961)
+texture = ExtResource("1_1_cart")
+centered = false
+offset = Vector2(-85, -76)
+
+[node name="Falls" type="Sprite2D" parent="Left"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.2
+position = Vector2(676, 961)
+texture = ExtResource("1_1_falls")
+centered = false
+offset = Vector2(-19.6, -34.6)
+
+[node name="Mother" type="Sprite2D" parent="Left"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.2
+position = Vector2(822, 961)
+texture = ExtResource("1_1_mother")
+centered = false
+offset = Vector2(-14.96, -47.72)
+
+[node name="Shades" type="Sprite2D" parent="Left"]
+texture_filter = 2
+material = ExtResource("smooth")
+instance_shader_parameters/air = 0.2
+position = Vector2(1006, 961)
+texture = ExtResource("1_1_shades")
+centered = false
+offset = Vector2(-18.32, -48.72)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Left"]
+rect = Rect2(369, 861, 671, 126)

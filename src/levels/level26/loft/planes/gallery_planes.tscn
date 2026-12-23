@@ -5,6 +5,8 @@
 [ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/well_b.svg" id="well_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/fist_dent.svg" id="fist_dent"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/torn_end.svg" id="torn_end"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall.svg" id="wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/wall_n.svg" id="wall_n"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/chain.svg" id="chain"]
@@ -74,9 +76,11 @@ script = ExtResource("vista_plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/gallery_deep.svg"
+still_offset = Vector2(-429, -392)
 near_scale = 0.05
 far_scale = 0.046
-still = true
 
 [node name="WellB1" type="Sprite2D" parent="Deep"]
 material = SubResource("Plain")
@@ -89,6 +93,9 @@ script = ExtResource("vista_plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/gallery_storeys.svg"
+still_offset = Vector2(-264, -1393)
 near_scale = 0.4
 far_scale = 0.396
 
@@ -108,11 +115,120 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 381, 528)
 
+[node name="Dent1" type="Sprite2D" parent="Storeys"]
+texture_filter = 1
+position = Vector2(-222, 6)
+rotation = 0
+texture = ExtResource("fist_dent")
+
+[node name="Dent2" type="Sprite2D" parent="Storeys"]
+texture_filter = 1
+position = Vector2(-186, -108)
+rotation = 0.35
+texture = ExtResource("fist_dent")
+flip_h = true
+
+[node name="Dent3" type="Sprite2D" parent="Storeys"]
+texture_filter = 1
+position = Vector2(-236, -226)
+rotation = -0.3
+texture = ExtResource("fist_dent")
+
+[node name="Torn1" type="Node2D" parent="Storeys"]
+position = Vector2(-300, -900)
+script = ExtResource("swing")
+reach = 0.006
+period = 8.3
+
+[node name="String" type="ColorRect" parent="Storeys/Torn1"]
+offset_right = 1.0
+offset_bottom = 840.0
+color = Color(0.42, 0.37, 0.29, 1)
+
+[node name="End" type="Sprite2D" parent="Storeys/Torn1"]
+texture_filter = 1
+position = Vector2(-5, 840)
+texture = ExtResource("torn_end")
+centered = false
+
+[node name="Torn2" type="Node2D" parent="Storeys"]
+position = Vector2(-214, -900)
+script = ExtResource("swing")
+reach = 0.006
+period = 7.1
+
+[node name="String" type="ColorRect" parent="Storeys/Torn2"]
+offset_right = 1.0
+offset_bottom = 940.0
+color = Color(0.42, 0.37, 0.29, 1)
+
+[node name="End" type="Sprite2D" parent="Storeys/Torn2"]
+texture_filter = 1
+position = Vector2(-5, 940)
+texture = ExtResource("torn_end")
+centered = false
+flip_h = true
+
+[node name="Torn3" type="Node2D" parent="Storeys"]
+position = Vector2(-196, -900)
+script = ExtResource("swing")
+reach = 0.006
+period = 9.1
+
+[node name="String" type="ColorRect" parent="Storeys/Torn3"]
+offset_right = 1.0
+offset_bottom = 710.0
+color = Color(0.42, 0.37, 0.29, 1)
+
+[node name="End" type="Sprite2D" parent="Storeys/Torn3"]
+texture_filter = 1
+position = Vector2(-5, 710)
+texture = ExtResource("torn_end")
+centered = false
+
+[node name="Torn4" type="Node2D" parent="Storeys"]
+position = Vector2(-120, -900)
+script = ExtResource("swing")
+reach = 0.006
+period = 7.7
+
+[node name="String" type="ColorRect" parent="Storeys/Torn4"]
+offset_right = 1.0
+offset_bottom = 890.0
+color = Color(0.42, 0.37, 0.29, 1)
+
+[node name="End" type="Sprite2D" parent="Storeys/Torn4"]
+texture_filter = 1
+position = Vector2(-5, 890)
+texture = ExtResource("torn_end")
+centered = false
+flip_h = true
+
+[node name="Torn5" type="Node2D" parent="Storeys"]
+position = Vector2(-88, -900)
+script = ExtResource("swing")
+reach = 0.006
+period = 8.7
+
+[node name="String" type="ColorRect" parent="Storeys/Torn5"]
+offset_right = 1.0
+offset_bottom = 650.0
+color = Color(0.42, 0.37, 0.29, 1)
+
+[node name="End" type="Sprite2D" parent="Storeys/Torn5"]
+texture_filter = 1
+position = Vector2(-5, 650)
+texture = ExtResource("torn_end")
+centered = false
+
 [node name="Hung" type="SubViewport" parent="."]
 script = ExtResource("vista_plane")
 stacked = false
 distant = true
 level_shadows = false
+still = true
+still_drawing = "res://assets/sprites/flies/still/gallery_hung.svg"
+still_offset = Vector2(-14, -1891)
 near_scale = 0.56
 far_scale = 0.556
 

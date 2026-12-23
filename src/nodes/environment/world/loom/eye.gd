@@ -2,6 +2,8 @@ class_name Eye
 extends Node2D
 ## An iron ring with a lamp. A switch, on while a tied thread runs through it.
 
+signal changed(on: bool)
+
 @export var channel := ""
 ## Colour and glyph index, -1 derives them from the channel
 @export var symbol := -1
@@ -9,9 +11,13 @@ extends Node2D
 @export var radius := 12.0
 ## degrees a thread may be off the sleeve, which lies along the rotation. 90 is a plain ring, any way
 @export_range(1.0, 90.0) var slack := 90.0
+## seconds its lamp takes to go out, so long it still counts
+@export var fade := 0.0
 
 var _seen := -1
 var _trigger: SwitchTrigger
+var _threaded := false
+var _glow := 0.0
 
 @onready var _lamp: Sprite2D = $Lamp
 @onready var _light: Sprite2D = $Light
@@ -42,13 +48,19 @@ func _ready() -> void:
 	_trigger.paint_glyph()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_trigger.refresh_look()
 	_trigger.refresh_cables(cable)
-	if _seen == ThreadLine.changes:
-		return
-	_seen = ThreadLine.changes
-	var lit := _is_threaded()
+	if _seen != ThreadLine.changes:
+		_seen = ThreadLine.changes
+		_threaded = _is_threaded()
+		if _threaded:
+			_glow = 1.0
+			_paint()
+	if not _threaded and _glow > 0.0:
+		_glow = maxf(_glow - delta / fade, 0.0) if fade > 0.0 else 0.0
+		_paint()
+	var lit := _glow > 0.0
 	if lit != _trigger.on:
 		_trigger.set_on(lit)
 		($Cue as SoundCue).say_either(lit, &"eye_on", &"eye_off")
@@ -56,12 +68,13 @@ func _physics_process(_delta: float) -> void:
 
 
 func _paint() -> void:
-	_light.modulate = SwitchLink.accent(self, symbol, channel)
+	_light.modulate = Color(SwitchLink.accent(self, symbol, channel), _glow)
 
 
 func _open(on: bool) -> void:
 	_lamp.frame = int(on)
 	_light.visible = on
+	changed.emit(on)
 
 
 func is_on() -> bool:
@@ -75,8 +88,11 @@ func snapshot_on() -> bool:
 
 func reset() -> void:
 	_seen = -1
+	_threaded = false
+	_glow = 0.0
 	if _trigger.on:
 		_trigger.set_on(false)
+		_trigger.paint_glyph()
 
 
 func cable_start() -> Vector2:

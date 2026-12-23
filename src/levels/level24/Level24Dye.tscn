@@ -60,6 +60,7 @@ size = Vector2i(333, 128)
 
 [node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("x19_thread_reel")]
 buffer = 0.25
+drags_from = 136.0
 spool = NodePath("../ThreadSpool")
 
 [node name="SpoolCradle" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("x20_spool_cradle")]

@@ -4,11 +4,16 @@ extends Node
 
 @export var fight: WeaverFight
 @export var shuttle: Shuttle
+## after he was wound back it stays in its box for one bar
+@export var reel: ThreadReel
 ## seconds the first one of a round shows itself before the usual warning
 @export var first_shows := 0.75
 
 var _first := true
 var _from_far := false
+var _was_pulled := false
+## the clack it does not fly on
+var _rests_on := -1
 
 
 func _ready() -> void:
@@ -16,13 +21,27 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if reel.is_pulling() and not _was_pulled:
+		_rest_once()
+	_was_pulled = reel.is_pulling()
 	if shuttle.is_coming():
 		return
 	var lead := shuttle.warn + (first_shows if _first else 0.0)
 	# the long lead can reach past the next clack
 	for clack: int in [fight.beat.count + 1, fight.beat.count + 2]:
-		if fight.shuttle_flies_on(clack) and fight.beat.until(clack) <= lead:
+		if clack != _rests_on and fight.shuttle_flies_on(clack) and fight.beat.until(clack) <= lead:
 			_send()
+			return
+
+
+func _rest_once() -> void:
+	if not fight.beat.runs or fight.weaver.bar_from < 0:
+		return
+	if shuttle.is_coming() and not shuttle.is_flying():
+		shuttle.call_off()
+	for ahead in fight.weaver.stage.bar:
+		if fight.shuttle_flies_on(fight.beat.count + 1 + ahead):
+			_rests_on = fight.beat.count + 1 + ahead
 			return
 
 
@@ -38,5 +57,6 @@ func _send() -> void:
 
 func _on_stage_began(stage: WeaverStage) -> void:
 	_first = true
+	_rests_on = -1
 	if stage.shuttle_on.is_empty():
-		shuttle.reset()
+		shuttle.call_off()

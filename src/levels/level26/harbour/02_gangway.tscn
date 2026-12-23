@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_6qtvh"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_g2mhb"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_f5v5d"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
@@ -11,6 +10,14 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/footing/skull_plank.tscn" id="plank"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="feet"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.svg" id="skirt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_trestle.svg" id="trestle"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/harbour/wind_machine.tscn" id="wind_machine"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/empty_row.gd" id="empty_row"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/audience.svg" id="heads"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/arm.svg" id="arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chair.svg" id="chair"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/strings_at_edge.gd" id="at_edge"]
 
 [node name="B02Gangway" type="Node2D" unique_id=1925528769]
 
@@ -26,22 +33,35 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=724595029]
 position = Vector2(32, -8)
 
-[node name="Number" type="Label" parent="." unique_id=1684246731]
-z_index = -4
-offset_left = -8.0
-offset_top = -120.0
-offset_right = -8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_g2mhb")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.2"
-
 [node name="Checkpoint" parent="." unique_id=177526933 instance=ExtResource("3_f5v5d")]
 position = Vector2(72, -20)
 
 [node name="Start" type="Marker2D" parent="."]
 position = Vector2(224, -8)
+
+[node name="Front" type="Node2D" parent="."]
+
+[node name="Under0" type="Sprite2D" parent="Front"]
+z_index = 1
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(8, 49)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("trestle")
+centered = false
+region_enabled = true
+region_rect = Rect2(40, 0, 768, 256)
+
+[node name="Skirt0" type="Sprite2D" parent="Front"]
+z_index = 1
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(8, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("skirt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 768, 88)
 
 [node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
 position = Vector2(752, 0)
@@ -49,7 +69,64 @@ start = NodePath("../Start")
 goal = Rect2(32, -108, 352, 24)
 
 [node name="Footlights" parent="Stage" index="1"]
-lamps = PackedVector2Array(-688, 0, -624, 0, -560, 0, -496, 0, -432, 0, -368, 0, -72, 0, -8, 0, 56, 0, 120, 0, 184, 0, 248, 0, 312, 0)
+lamps = PackedVector2Array(-688, 0, -624, 0, -560, 0, -496, 0, -432, 0, -368, 0, -304, 64, -240, 64, -176, 64, -112, 64, -72, 0, -8, 0, 56, 0, 120, 0, 184, 0, 248, 0, 312, 0)
+
+[node name="Pool" parent="Stage/Limelight" index="0"]
+modulate = Color(0.1, 0.114, 0.114, 1)
+
+[node name="Back" parent="Stage/Audience" index="0"]
+height = 408.0
+
+[node name="Middle" parent="Stage/Audience" index="1"]
+height = 408.0
+
+[node name="Front" parent="Stage/Audience" index="2"]
+height = 394.0
+
+[node name="Stalls" type="Node2D" parent="Stage/Audience"]
+z_index = 5
+script = ExtResource("empty_row")
+heads = ExtResource("heads")
+arm = ExtResource("arm")
+chair = ExtResource("chair")
+fine = 2.0
+seats = 12
+every = 66.0
+first = 128.0
+height = 402.0
+clappers = 0.0
+tint = Color(0.5, 0.475, 0.475, 1)
+depth_scale = 1.75
+
+[node name="StallsNear" type="Node2D" parent="Stage/Audience"]
+z_index = 6
+script = ExtResource("empty_row")
+heads = ExtResource("heads")
+arm = ExtResource("arm")
+chair = ExtResource("chair")
+fine = 2.0
+seats = 16
+every = 66.0
+first = -160.0
+height = 418.0
+clappers = 0.0
+tint = Color(0.44, 0.418, 0.418, 1)
+depth_scale = 1.9
+
+[node name="StallsNearest" type="Node2D" parent="Stage/Audience"]
+z_index = 7
+script = ExtResource("empty_row")
+heads = ExtResource("heads")
+arm = ExtResource("arm")
+chair = ExtResource("chair")
+fine = 2.0
+seats = 17
+every = 66.0
+first = -200.0
+height = 432.0
+clappers = 0.0
+tint = Color(0.38, 0.361, 0.361, 1)
+depth_scale = 2.0
 
 [node name="Curtain" parent="Stage"]
 position = Vector2(-848, -360)
@@ -86,3 +163,12 @@ length = 16
 [node name="View" parent="." instance=ExtResource("view")]
 between = Vector2(-88, 640)
 left = -96
+bottom = 96.0
+
+[node name="WindMachine" parent="." instance=ExtResource("wind_machine")]
+position = Vector2(262, 0)
+
+[node name="StringsAtEdge" type="Node2D" parent="." node_paths=PackedStringArray("cast")]
+z_index = 3
+script = ExtResource("at_edge")
+cast = NodePath("../Stage/Cast")

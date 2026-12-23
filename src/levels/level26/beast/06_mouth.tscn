@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/stand_mark.tscn" id="stand"]
 [ext_resource type="Script" path="res://nodes/environment/world/beast/turned_set.gd" id="house"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/set_ground.tscn" id="ground"]
-[ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="spikes"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/beast/gum_teeth.tscn" id="spikes"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/canvas_board.tscn" id="board"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/falling_floor.tscn" id="floor"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/beast/upper_jaw.tscn" id="jaw"]
@@ -112,6 +112,7 @@ position = Vector2(160, 0)
 house = NodePath("..")
 length = 12
 other_side = -224.0
+gives = 72.0
 travel = 40.0
 
 [node name="Floor" parent="Set" node_paths=PackedStringArray("house") instance=ExtResource("floor")]

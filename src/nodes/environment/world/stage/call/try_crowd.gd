@@ -13,8 +13,8 @@ extends Node2D
 @export var smallest := 0.35
 ## he himself stays that large in a small picture of the scene
 @export var figures_at_least := 0.8
-@export var tone := Color(0.84, 0.8, 0.8)
-@export var tone_of_last := Color(1.25, 1.2, 1.1)
+@export var tone := Color(1.08, 1.08, 1.1)
+@export var tone_of_last := Color(1.25, 1.24, 1.2)
 @export var wood: Material
 
 ## px below the lowest ground where the strings hold who falls

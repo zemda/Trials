@@ -9,6 +9,8 @@ signal ended
 
 ## px he stands from the side, the next picture runs away from it
 const FROM_SIDE := 64.0
+## px every second flag stands further out, "show me the way" is found by where he comes back
+const STEP_OUT := 10.0
 
 ## which one to start with, for trying
 @export var starts_with := 0
@@ -138,9 +140,10 @@ func _hem() -> float:
 
 
 func _place_flag() -> void:
-	var hem := _cloth.corner() + Vector2(FROM_SIDE, _cloth.extent().y - _cloth.hem * _cloth.cell - 3.0)
+	var from_side := FROM_SIDE - STEP_OUT * floorf(wound / 2.0)
+	var hem := _cloth.corner() + Vector2(from_side, _cloth.extent().y - _cloth.hem * _cloth.cell - 3.0)
 	if picture().ways[0] < 0:
-		hem.x += _cloth.extent().x - FROM_SIDE * 2.0
+		hem.x += _cloth.extent().x - from_side * 2.0
 	_flag.position = hem
 
 

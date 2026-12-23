@@ -1,14 +1,29 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/costume/costume.tscn" id="costume"]
-[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/moth_wings.svg" id="wings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/moth_wing.svg" id="wing"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/wing_look.gd" id="look"]
 
 [node name="Wings" instance=ExtResource("costume")]
 lends = &"glide"
 
 [node name="Look" parent="." index="0"]
 texture_filter = 1
-texture = ExtResource("wings")
+script = ExtResource("look")
+worn_on = 1
+
+[node name="Left" type="Sprite2D" parent="Look" index="0"]
+use_parent_material = true
+texture = ExtResource("wing")
+scale = Vector2(-1, 1)
+offset = Vector2(-2, -46)
+centered = false
+
+[node name="Right" type="Sprite2D" parent="Look" index="1"]
+use_parent_material = true
+texture = ExtResource("wing")
+offset = Vector2(-2, -46)
+centered = false
 
 [node name="Cord" type="Line2D" parent="." index="1"]
 z_index = -2

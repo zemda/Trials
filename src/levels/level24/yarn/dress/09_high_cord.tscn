@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_sacks.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_bales.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_pile.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_strut.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_09_strut_right.svg" id="p5"]
+
+[node name="HighCordDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Pile" type="Sprite2D" parent="Behind"]
+position = Vector2(3, -42)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Strut" type="Sprite2D" parent="Behind"]
+position = Vector2(-1, -129)
+texture = ExtResource("p4")
+centered = false
+
+[node name="StrutRight" type="Sprite2D" parent="Behind"]
+position = Vector2(320, -129)
+texture = ExtResource("p5")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Sacks" type="Sprite2D" parent="In"]
+position = Vector2(-50, 25)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Bales" type="Sprite2D" parent="In"]
+position = Vector2(306, 29)
+texture = ExtResource("p2")
+centered = false

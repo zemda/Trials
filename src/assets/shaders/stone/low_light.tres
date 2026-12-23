@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone/mask_light.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/reach = Vector2(120, 0.24)
+shader_parameter/spread = 900.0
+shader_parameter/line = 0.6

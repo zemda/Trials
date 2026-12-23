@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://levels/level26/town/03_hand_hears.tscn" id="10_jkkre"]
 [ext_resource type="PackedScene" path="res://levels/level26/town/04_rampage.tscn" id="11_23p8y"]
 [ext_resource type="PackedScene" path="res://levels/level26/town/05_die_well.tscn" id="12_ygl63"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/prompt_book.gd" id="book"]
 
 [node name="Level26Town" type="Node2D" unique_id=1125150223 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ba5oo")
@@ -44,6 +45,9 @@ position = Vector2(-112, -8)
 [node name="Map" type="Node" parent="." unique_id=1233595359]
 
 [node name="base" parent="Map" unique_id=356750642 groups=["Wrappable"] instance=ExtResource("6_33d5e")]
+
+[node name="PromptBook" type="Node" parent="."]
+script = ExtResource("book")
 
 [node name="Beats" type="Node2D" parent="." unique_id=703875714]
 

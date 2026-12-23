@@ -8,9 +8,12 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/hand/bone_hand.tscn" id="hand"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/string_watch.gd" id="watch"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/flies/old_self/old_self.tscn" id="old"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/body_mark.tscn" id="body"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/flies/old_self/self_mark.tscn" id="body"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/flies/old_self/mark_lamp.tscn" id="mark_lamp"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/hands_light.gd" id="light"]
 
+[ext_resource type="PackedScene" path="res://levels/level26/loft/sets/hands_set.tscn" id="set"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/loft/both.ogg" id="both"]
 [sub_resource type="Gradient" id="falls"]
 offsets = PackedFloat32Array(0, 0.16, 0.7, 1)
 colors = PackedColorArray(1, 0.8, 0.5, 0, 1, 0.8, 0.5, 0.46, 1, 0.76, 0.44, 0.26, 1, 0.72, 0.4, 0.03)
@@ -34,11 +37,13 @@ offset_top = -832.0
 offset_right = 640.0
 mouse_filter = 2
 
+[node name="Set" parent="." instance=ExtResource("set")]
+
 [node name="Entry" type="Marker2D" parent="."]
-position = Vector2(48, -8)
+position = Vector2(40, -8)
 
 [node name="Checkpoint" parent="." instance=ExtResource("flag")]
-position = Vector2(64, -20)
+position = Vector2(40, -20)
 
 [node name="Flies" parent="." instance=ExtResource("flies")]
 position = Vector2(320, -160)
@@ -97,15 +102,28 @@ position = Vector2(48, -256)
 scale = Vector2(2, 8)
 texture = SubResource("beam")
 
+[node name="Both" type="AudioStreamPlayer2D" parent="Flies/Way"]
+position = Vector2(32, -300)
+stream = ExtResource("both")
+volume_db = 2.0
+max_distance = 1100.0
+bus = &"SFX"
+
 [node name="Reach" type="Node" parent="Flies"]
 script = ExtResource("reach")
 area = Rect2(-64, -2208, 896, 900)
 
-[node name="MarkA" parent="." instance=ExtResource("body")]
-position = Vector2(128, 0)
+[node name="MarkA" parent="." node_paths=PackedStringArray("old_self") instance=ExtResource("body")]
+position = Vector2(136, 0)
+old_self = NodePath("../Flies/OldSelf")
 
-[node name="MarkB" parent="." instance=ExtResource("body")]
+[node name="MarkB" parent="." node_paths=PackedStringArray("old_self") instance=ExtResource("body")]
 position = Vector2(576, 0)
+old_self = NodePath("../Flies/OldSelf2")
+
+[node name="MarkLamp" parent="." node_paths=PackedStringArray("selves") instance=ExtResource("mark_lamp")]
+position = Vector2(136, -108)
+selves = [NodePath("../Flies/OldSelf"), NodePath("../Flies/OldSelf2")]
 
 [node name="Threshold" parent="." instance=ExtResource("door")]
 position = Vector2(592, -512)
@@ -117,5 +135,6 @@ way_out = Vector2(-34, -25)
 [connection signal="entered" from="Flies/Reach" to="Flies/OwnString" method="give" binds= [true]]
 [connection signal="left" from="Flies/Reach" to="Flies/OwnString" method="give" binds= [false]]
 [connection signal="entered" from="Flies/Reach" to="Flies/Lamp" method="go_to_him"]
+[connection signal="opened" from="Flies/Way" to="Flies/Way/Both" method="play"]
 
 [editable path="Flies"]

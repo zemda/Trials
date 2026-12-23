@@ -69,17 +69,19 @@ size = Vector2i(335, 92)
 [node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("p_reel")]
 spool = NodePath("../ThreadSpool")
 
-[node name="Shuttle2" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_shuttle")]
+[node name="Shuttle2" parent="." node_paths=PackedStringArray("clock", "first_step", "under") instance=ExtResource("p_shuttle")]
 position = Vector2(496, 800)
 clock = NodePath("../WarpClock")
-reach = 29.0
+reach = 27.0
+first_step = NodePath("../Beats/B02Shuttle/FirstStep")
+under = NodePath("../Beats/B02Shuttle/Pit")
 
 [node name="Weaver2Near" parent="." node_paths=PackedStringArray("shuttle") instance=ExtResource("p_sit")]
 position = Vector2(532, 800)
 shuttle = NodePath("../Shuttle2")
 
 [node name="Weaver2Far" parent="." node_paths=PackedStringArray("shuttle") instance=ExtResource("p_sit")]
-position = Vector2(948, 800)
+position = Vector2(934, 800)
 shuttle = NodePath("../Shuttle2")
 
 [node name="Shuttle3" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_shuttle")]
@@ -96,33 +98,45 @@ plate = NodePath("../Beats/B04Bait/Plate")
 position = Vector2(2408, 708)
 travel = -12.0
 clock = NodePath("../WarpClock")
+width = 6
+every = 2
 
 [node name="Frame5_2" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(2632, 516)
 travel = 12.0
 clock = NodePath("../WarpClock")
+width = 6
+every = 2
 
 [node name="Frame5_3" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(2856, 708)
 travel = -12.0
 clock = NodePath("../WarpClock")
+width = 6
+every = 2
 
 [node name="Frame5_4" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(3080, 516)
 travel = 12.0
 clock = NodePath("../WarpClock")
+width = 6
+every = 2
 
 [node name="Frame5_5" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(3304, 708)
 travel = -12.0
 clock = NodePath("../WarpClock")
+width = 6
+every = 2
 
-[node name="Shuttle5" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_shuttle")]
+[node name="Shuttle5" parent="." node_paths=PackedStringArray("clock", "first_step", "under") instance=ExtResource("p_shuttle")]
 position = Vector2(3648, 800)
 reach = -86.0
+first_step = NodePath("../Beats/B05Fork/FirstStep")
 clock = NodePath("../WarpClock")
-after = 0.5
+after = 2.85
 in_turn = false
+under = NodePath("../Beats/B05Fork/Shore")
 
 [node name="Beats" type="Node2D" parent="." unique_id=1212811609]
 
@@ -145,10 +159,10 @@ position = Vector2(2144, 736)
 position = Vector2(0, 800)
 
 [node name="ShuttleGamble" parent="Beats/B06Gamble" node_paths=PackedStringArray("clock") instance=ExtResource("p_gamble")]
-position = Vector2(3712, -8)
+position = Vector2(3744, -72)
 clock = NodePath("../../../WarpClock")
-ahead = Vector2(59.5, -6)
-behind = Vector2(-99.5, -4)
+ahead = Vector2(57.5, -2)
+behind = Vector2(-101.5, 0)
 
 [node name="B07ThreeEyes" parent="Beats" unique_id=2116877133 instance=ExtResource("14_2l3iy")]
 position = Vector2(3840, 800)

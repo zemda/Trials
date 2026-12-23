@@ -1,10 +1,11 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_7cfjh"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_50cxa"]
-[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_oeucs"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/look_column.tscn" id="4_693rp"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="5_9s18f"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_2_broken.svg" id="broken"]
 
 [node name="B02LongHall" type="Node2D" unique_id=1320721091]
 
@@ -21,31 +22,102 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1139720184]
 position = Vector2(776, -8)
 
-[node name="Number" type="Label" parent="." unique_id=1149452317]
-z_index = -4
-offset_left = 736.0
-offset_top = -120.0
-offset_right = 736.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_50cxa")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.2"
+[node name="Broken" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+z_index = -1
+script = ExtResource("seen_stone")
+stones = [NodePath("Legs1"), NodePath("Head1"), NodePath("Torch1"), NodePath("Legs2"), NodePath("Head2"), NodePath("Legs3"), NodePath("Torch2"), NodePath("Head3"), NodePath("Crawls")]
+most = 0.62
+
+[node name="Legs1" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(884, 0)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+
+[node name="Head1" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(1078, 0)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 1
+
+[node name="Torch1" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(1292, 0)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 3
+
+[node name="Legs2" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(1500, 0)
+scale = Vector2(-1, 1)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+
+[node name="Head2" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(1770, 0)
+scale = Vector2(-1, 1)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 1
+
+[node name="Legs3" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(1886, 0)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+
+[node name="Torch2" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(1960, 0)
+scale = Vector2(-1, 1)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 3
+
+[node name="Head3" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(2284, 0)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 1
+
+[node name="Crawls" type="Sprite2D" parent="Broken"]
+material = ExtResource("stone")
+position = Vector2(2378, 0)
+texture = ExtResource("broken")
+centered = false
+offset = Vector2(-30, -23)
+hframes = 4
+frame = 2
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Broken"]
+rect = Rect2(850, -24, 1560, 24)
 
 [node name="LookColumn1" parent="." unique_id=1791168483 instance=ExtResource("4_693rp")]
 position = Vector2(840, 0)
 
-[node name="LookColumn2" parent="." unique_id=709175002 instance=ExtResource("4_693rp")]
-position = Vector2(1048, 0)
-
-[node name="LookColumn3" parent="." unique_id=1465815365 instance=ExtResource("4_693rp")]
-position = Vector2(1256, 0)
-
-[node name="LookColumn4" parent="." unique_id=1804175115 instance=ExtResource("4_693rp")]
+[node name="LookColumn2" parent="." unique_id=1804175115 instance=ExtResource("4_693rp")]
 position = Vector2(1464, 0)
-
-[node name="LookColumn5" parent="." unique_id=88969036 instance=ExtResource("4_693rp")]
-position = Vector2(1672, 0)
+length = 224.0
 
 [node name="TurnedFlag" parent="." unique_id=1565724951 instance=ExtResource("5_9s18f")]
 position = Vector2(2440, -20)

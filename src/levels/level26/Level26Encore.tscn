@@ -9,6 +9,13 @@
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_3cehg"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="8_o8w7h"]
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="9_o134j"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_2_skirt.svg" id="skirt"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/marks/drawn_key.gd" id="drawn_key"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/harbour/stroke_cue.gd" id="stroke_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_key.svg" id="key"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/prompter/prompter.tscn" id="prompter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/prompter/1_card.svg" id="card"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/prompt_book.gd" id="book"]
 
 [node name="Level26" type="Node2D" unique_id=580998221 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_7uy1y")
@@ -37,6 +44,9 @@ map_theme = ExtResource("4_y4m51")
 
 [node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=115128701]
 position = Vector2(104, 312)
+
+[node name="PromptBook" type="Node" parent="."]
+script = ExtResource("book")
 
 [node name="Pathfinder" type="Node2D" parent="." unique_id=1306554829 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
 script = ExtResource("6_kdlcm")
@@ -77,9 +87,56 @@ tile_map_data = PackedByteArray("AAA9AB0AAQACAAIAAAA8AB0AAQABAAIAAAA7AB0AAQABAAI
 
 [node name="Objects" type="Node" parent="." unique_id=237882240]
 
+[node name="Front" type="Node2D" parent="Objects"]
+
+[node name="Skirt0" type="Sprite2D" parent="Objects/Front"]
+z_index = 1
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(40, 326)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("skirt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 704, 88)
+
+[node name="Skirt1" type="Sprite2D" parent="Objects/Front"]
+z_index = 1
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(776, 358)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("skirt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 352, 88)
+
 [node name="TakeStage" parent="Objects" unique_id=105333693 instance=ExtResource("8_o8w7h")]
 position = Vector2(488, 352)
+
+[node name="Key" type="Sprite2D" parent="Objects" node_paths=PackedStringArray("stage")]
+z_index = -1
+texture_filter = 2
+position = Vector2(456, 336)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("key")
+hframes = 4
+script = ExtResource("drawn_key")
+stage = NodePath("../TakeStage")
+
+[node name="Strokes" type="Node2D" parent="Objects/Key" node_paths=PackedStringArray("strokes")]
+script = ExtResource("stroke_cue")
+strokes = NodePath("..")
+
+[node name="Prompter" parent="Objects" node_paths=PackedStringArray("stage") instance=ExtResource("prompter")]
+position = Vector2(412, 328)
+stage = NodePath("../TakeStage")
+cards = Array[Texture2D]([ExtResource("card")])
+height = 52.0
 
 [node name="LevelDoneArea" parent="." unique_id=119141718 instance=ExtResource("9_o134j")]
 position = Vector2(904, 344)
 scale_factor = 0.3
+
+[node name="Pool" parent="Objects/TakeStage/Limelight" index="0"]
+modulate = Color(0.154, 0.175, 0.175, 1)

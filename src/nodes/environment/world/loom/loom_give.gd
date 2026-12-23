@@ -56,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		for i in RINGS:
 			_rings[i].z = minf(_rings[i].z + delta, RING_LIFE)
 		_paint.set_shader_parameter(&"rings", _rings)
+		_paint.set_shader_parameter(&"ringing", RINGS if _rings_left > 0.0 else 0)
 
 
 ## a spot from its upper left corner

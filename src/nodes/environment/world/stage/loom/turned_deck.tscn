@@ -2,7 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_deck.tscn" id="deck"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/loom/turned_deck.gd" id="turned"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/loom/deck_cloth.tscn" id="cloth"]
 
 [node name="TurnedDeck" instance=ExtResource("deck")]
 script = ExtResource("turned")
-is_old = true
+thread = Color(0, 0, 0, 0)
+
+[node name="Cloth" parent="." instance=ExtResource("cloth")]

@@ -91,6 +91,7 @@ part = NodePath("../Face/Shut")
 position = Vector2(0, -56)
 script = ExtResource("cue")
 reach = 760.0
+has_to_be_seen = true
 
 [connection signal="stirred" from="." to="Sound" method="say" binds=[&"lids_tremble"]]
 [connection signal="opened" from="." to="Sound" method="say" binds=[&"lids_open"]]

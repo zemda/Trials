@@ -39,9 +39,9 @@ var stage: WeaverStage
 var height := 0.0
 ## the clack its bar begins with
 var bar_from := 0
-## one he threw past her, a foot of hers stands on it
-var thread: ThreadLine
 var harmless := false
+## in this tick
+var threw := false
 var legs: Array[WeaverLeg] = []
 
 ## the leg that stabs, and where
@@ -50,7 +50,6 @@ var spot := Vector2.ZERO
 
 var _bound := 0
 var _touched := false
-var _holder: WeaverLeg
 var _middle := RigSpringVector.new(2.6, 0.55)
 var _turn := RigSpring.new(1.6, 0.4)
 var _player: Player
@@ -60,6 +59,7 @@ var _player: Player
 @onready var bonds: WeaverBonds = $Body/Bonds
 @onready var fray: WeaverFray = $Fray
 @onready var blow: WeaverBlow = $Blow
+@onready var shrug: WeaverShrug = $Shrug
 @onready var _line: Line2D = $Line
 @onready var cue: SoundCue = $Body/Cue
 
@@ -103,7 +103,6 @@ func hang(at: WeaverStage, knots: int, from_clack: int) -> void:
 func sag(to: WeaverStage, knots: int) -> void:
 	stage = to
 	bar_from = -1
-	_step_off()
 	_bind(knots)
 	fsm.change_state_to(fsm.states["SAGS"])
 
@@ -114,7 +113,7 @@ func spend(last: ThreadLine, knots: int) -> void:
 	harmless = true
 	height = global_position.y - (last.left.y + last.right.y) * 0.5
 	fray.put_on(last)
-	_step_off()
+	shrug.let_go()
 	_bind(knots)
 
 
@@ -139,6 +138,13 @@ func rest() -> void:
 	set_physics_process(false)
 
 
+## what is left of her when the cloth rolls back
+func fade(delta: float) -> void:
+	modulate.a = move_toward(modulate.a, 0.0, 4.0 * delta)
+	if modulate.a == 0.0:
+		rest()
+
+
 func fall() -> void:
 	fsm.change_state_to(fsm.states["FALLS"])
 
@@ -146,9 +152,10 @@ func fall() -> void:
 func stand(knots: int) -> void:
 	visible = true
 	set_physics_process(true)
+	modulate.a = 1.0
 	harmless = false
-	thread = null
-	_holder = null
+	shrug.let_go()
+	threw = false
 	_touched = false
 	_bound = 0
 	for leg in legs:
@@ -157,21 +164,13 @@ func stand(knots: int) -> void:
 	_bind(knots)
 
 
-func step_on(line: ThreadLine) -> void:
-	thread = line
-	_holder = nearest_leg(to_local((line.left + line.right) * 0.5))
-	cue.say_at((line.left + line.right) * 0.5, &"taut", 0.7)
-	if _holder != null:
-		_holder.reach(to_local(line.left.lerp(line.right, 0.5 + 0.12 * signf(_holder.hip.x))))
-
-
-func box() -> Rect2:
-	return _box_of(size)
+## over the floor, in px
+func box(middle_at := height) -> Rect2:
+	return _box_of(size, middle_at)
 
 
 ## the piece of a thread that lies in her, as shares of it from 0 to 1. There is none when the second is not the larger one, a thread along her edge only touches her
-func piece_in(from: Vector2, to: Vector2) -> Vector2:
-	var her := box()
+func piece_in(from: Vector2, to: Vector2, her := box()) -> Vector2:
 	var way := to - from
 	var piece := Vector2(0.0, 1.0)
 	for axis in 2:
@@ -186,8 +185,8 @@ func piece_in(from: Vector2, to: Vector2) -> Vector2:
 
 
 ## px of it
-func catches(from: Vector2, to: Vector2) -> float:
-	var piece := piece_in(from, to)
+func catches(from: Vector2, to: Vector2, her := box()) -> float:
+	var piece := piece_in(from, to, her)
 	return maxf(piece.y - piece.x, 0.0) * from.distance_to(to)
 
 
@@ -202,7 +201,7 @@ func falls_on(clack: int, places: PackedInt32Array) -> bool:
 
 
 func stabs_on(clack: int) -> bool:
-	return falls_on(clack, stage.stabs_on) or (thread != null and bar_from >= 0 and clack >= bar_from)
+	return falls_on(clack, stage.stabs_on)
 
 
 ## seconds until a leg comes down, INF when none will
@@ -223,7 +222,7 @@ func nearest_leg(there: Vector2, last: WeaverLeg = null) -> WeaverLeg:
 	var found: WeaverLeg = null
 	var best := INF
 	for leg in legs:
-		if leg.is_bound() or leg == _holder or leg == last:
+		if leg.is_bound() or leg == shrug.leg or leg == last:
 			continue
 		# one from the other side would have to go through her
 		var far := leg.home().distance_to(there) + (0.0 if signf(leg.hip.x) == signf(there.x) else 400.0)
@@ -244,8 +243,6 @@ func middle() -> Vector2:
 func _physics_process(delta: float) -> void:
 	if not _player.is_node_ready():
 		return
-	if thread != null and thread.way != ThreadLine.Way.TIED:
-		_step_off()
 	fsm.step(delta)
 	_middle.step(Vector2(0.0, -height), delta)
 	_turn.step(0.0, delta)
@@ -253,18 +250,15 @@ func _physics_process(delta: float) -> void:
 	_throw_him()
 
 
-func _step_off() -> void:
-	thread = null
-	if _holder != null:
-		_holder.go_home()
-		_holder = null
-
-
 func _throw_him() -> void:
 	var touches := not harmless and not _player.is_dead and _box_of(size - Vector2.ONE * 2.0 * forgives).intersects(_player.body_rect())
-	if touches and not _touched:
+	threw = touches and not _touched
+	if threw:
 		var side := signf(_player.global_position.x - global_position.x)
+		var push := WeaverThrow.onto_the_floor(_player, self, throws.y)
 		_player.launch(Vector2(side * throws.x, throws.y))
+		if push != Vector2.ZERO:
+			_player.velocity = push
 		shudder(60.0)
 	_touched = touches
 
@@ -296,5 +290,5 @@ func _bind(knots: int) -> void:
 		_bound += 1
 
 
-func _box_of(tiles: Vector2) -> Rect2:
-	return Rect2(global_position + Vector2(0.0, -height) - tiles * TILE * 0.5, tiles * TILE)
+func _box_of(tiles: Vector2, middle_at := height) -> Rect2:
+	return Rect2(global_position + Vector2(0.0, -middle_at) - tiles * TILE * 0.5, tiles * TILE)

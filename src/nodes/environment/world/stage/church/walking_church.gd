@@ -10,7 +10,7 @@ const BED := HousePainter.BED
 const HERE := 12.0
 # the body and the front, on the play plane and behind it
 const HERE_Z := Vector2i(-1, 2)
-const BEHIND_Z := Vector2i(-3, -1)
+const BEHIND_Z := Vector2i(-4, -3)
 const FOLLOWS := 16.0
 const SAG := 1.6
 const STAMP := Vector2(26.0, 48.0)
@@ -288,6 +288,7 @@ func _show() -> void:
 	var z := HERE_Z if is_here else BEHIND_Z
 	_figure.z_index = z.x
 	_front.z_index = z.y
+	puppet.figure.z_index = 0 if is_here else BEHIND_Z.y
 	_pose.at = at
 	_pose.sink = _sink.value - _over
 	_pose.edge = 0.0

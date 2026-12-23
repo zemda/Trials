@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_mugs.svg" id="p1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_blankets.svg" id="p2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_coats.svg" id="p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_bunks.svg" id="p4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_pantry.svg" id="p5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_12_bench.svg" id="p6"]
+
+[node name="WindowDress" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Bench" type="Sprite2D" parent="Behind"]
+position = Vector2(10, -37)
+texture = ExtResource("p6")
+centered = false
+
+[node name="In" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Mugs" type="Sprite2D" parent="In"]
+position = Vector2(198, 1)
+texture = ExtResource("p1")
+centered = false
+
+[node name="Blankets" type="Sprite2D" parent="In"]
+position = Vector2(358, 2)
+texture = ExtResource("p2")
+centered = false
+
+[node name="Coats" type="Sprite2D" parent="In"]
+position = Vector2(521, 15)
+texture = ExtResource("p3")
+centered = false
+
+[node name="Bunks" type="Sprite2D" parent="In"]
+position = Vector2(110, -324)
+texture = ExtResource("p4")
+centered = false
+
+[node name="Pantry" type="Sprite2D" parent="In"]
+position = Vector2(392, -323)
+texture = ExtResource("p5")
+centered = false

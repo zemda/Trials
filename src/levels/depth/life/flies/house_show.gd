@@ -57,8 +57,8 @@ func _process(delta: float) -> void:
 		if _since[i] >= 0.0 and _since[i] < _warms(i):
 			_since[i] += delta
 			changes = true
-	if _lights != null and _lights.modulate.a != _level:
-		_level = _lights.modulate.a
+	if _lights != null and _lights.level != _level:
+		_level = _lights.level
 		changes = true
 	if _rises and _wave < LAMPS + 2.0:
 		_wave += delta * WAVE

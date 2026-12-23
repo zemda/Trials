@@ -22,7 +22,7 @@
 
 [node name="Level 25 market" type="Node2D" unique_id=38298956 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ejbqp")
-camera_limit_right = 8016.0
+camera_limit_right = 8064.0
 camera_limit_top = -576.0
 camera_limit_bottom = 224.0
 level_name = "Level 25 market"

@@ -8,12 +8,22 @@
 [ext_resource type="Resource" path="res://levels/kit/kits/loom.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/level24/Level24ClothPlanes.tscn" id="depth_res"]
 [ext_resource type="Resource" path="res://levels/sound/kits/loom_yarn.tres" id="sound_res"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/still/cloth.svg" id="still"]
+
+[sub_resource type="Resource" id="flat_0"]
+script = ExtResource("layer_script")
+texture = ExtResource("still")
+loop_rows = 256
+scroll = Vector2(0.2, 0.2)
+offset = Vector2(0, 2000)
 
 [resource]
 script = ExtResource("1_theme")
 kit = ExtResource("kit_res")
 depth_scene = ExtResource("depth_res")
 kind = 1
+flat_layers = Array[ExtResource("layer_script")]([SubResource("flat_0")])
 params = Dictionary[StringName, Variant]({
 &"dust_color": Color(0.8, 0.72, 0.6, 1),
 &"dust_fall": 4.0,

@@ -18,4 +18,6 @@ func is_lethal() -> bool:
 
 
 func _transition() -> int:
-	return states.IDLE if ticks >= roundi(shears.hold * Engine.physics_ticks_per_second) else states.NONE
+	if ticks < roundi(shears.hold * Engine.physics_ticks_per_second):
+		return states.NONE
+	return states.CLOSING if shears.has_him() else states.IDLE

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/flies/gallery/paint_pot.gd" id="pot_gd"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/gallery/paint_on_skull.gd" id="skull_gd"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/gallery/gallery_painter.gd" id="painter_gd"]
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/paint_pot.svg" id="paint_pot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/cloud_painter.svg" id="cloud_painter"]
 [ext_resource type="Texture2D" path="res://assets/sprites/flies/painter_brush.svg" id="painter_brush"]
@@ -155,9 +156,18 @@ z_index = -1
 position = Vector2(104, -246)
 texture = ExtResource("pulley")
 
-[node name="Painter" type="Node2D" parent="."]
+[node name="Painter" type="Node2D" parent="." node_paths=PackedStringArray("pot", "head", "brush", "paints", "thrown", "lands", "patter")]
+physics_interpolation_mode = 2
 z_index = -1
 position = Vector2(110, -112)
+script = ExtResource("painter_gd")
+pot = NodePath("../Pot")
+head = NodePath("Head")
+brush = NodePath("Brush")
+paints = NodePath("Paints")
+thrown = NodePath("Thrown")
+lands = NodePath("Lands")
+patter = NodePath("Patter")
 
 [node name="Flat" type="Sprite2D" parent="Painter"]
 position = Vector2(29, -54)
@@ -171,9 +181,19 @@ centered = false
 offset = Vector2(-14, -3)
 
 [node name="Man" type="Sprite2D" parent="Painter"]
-position = Vector2(0, -40)
+position = Vector2(0, -23)
 texture = ExtResource("cloud_painter")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 17, 28, 23)
+
+[node name="Head" type="Sprite2D" parent="Painter"]
+position = Vector2(11, -23)
+texture = ExtResource("cloud_painter")
+centered = false
+offset = Vector2(-11, -17)
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 17)
 
 [node name="Brush" type="Sprite2D" parent="Painter"]
 position = Vector2(13, -19)
@@ -193,6 +213,42 @@ autoplay = &"paint"
 [node name="Seen" type="VisibleOnScreenEnabler2D" parent="Painter"]
 rect = Rect2(-10, -100, 100, 110)
 enable_node_path = NodePath("../Paints")
+
+[node name="Thrown" type="CPUParticles2D" parent="Painter"]
+z_index = 2
+z_as_relative = false
+position = Vector2(-7, -21)
+emitting = false
+amount = 5
+one_shot = true
+explosiveness = 0.92
+local_coords = false
+texture = ExtResource("paint_drop")
+spread = 1.5
+gravity = Vector2(0, 420)
+
+[node name="Lands" type="CPUParticles2D" parent="Painter"]
+z_index = 2
+z_as_relative = false
+emitting = false
+amount = 7
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.9
+local_coords = false
+texture = ExtResource("paint_drop")
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 25.0
+initial_velocity_max = 65.0
+
+[node name="Patter" type="AudioStreamPlayer2D" parent="Painter"]
+stream = ExtResource("splash")
+volume_db = -16.0
+pitch_scale = 2.1
+max_distance = 700.0
+bus = &"SFX"
 
 [node name="OnSkull" type="Sprite2D" parent="." node_paths=PackedStringArray("drops")]
 physics_interpolation_mode = 2

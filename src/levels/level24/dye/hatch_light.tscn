@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_8_light.svg" id="1_light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="HatchLight" type="Sprite2D"]
+z_index = -1
+material = SubResource("add")
+texture = ExtResource("1_light")
+centered = false
+offset = Vector2(-56, -112)

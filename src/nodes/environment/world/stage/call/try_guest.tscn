@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/call/try_guest.gd" id="guest"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/call/try_wood.tres" id="wood"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/falling_light.gdshader" id="falling_light"]
+
+[sub_resource type="ShaderMaterial" id="Falls"]
+shader = ExtResource("falling_light")
+shader_parameter/tint = Color(1, 0.9, 0.72, 1)
+shader_parameter/strength = 0.5
+shader_parameter/borders = Vector4(0.42, 0.58, 0.06, 0.94)
+shader_parameter/soft = Vector2(0.14, 0.14)
+shader_parameter/rim = 0.3
+shader_parameter/remains = 0.55
+
+[sub_resource type="CanvasItemMaterial" id="Adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fades"]
+offsets = PackedFloat32Array(0, 0.62, 0.8, 1)
+colors = PackedColorArray(1, 0.88, 0.68, 0.4, 1, 0.86, 0.64, 0.28, 1, 0.8, 0.55, 0.08, 1, 0.7, 0.45, 0)
+
+[sub_resource type="GradientTexture2D" id="Round"]
+gradient = SubResource("Fades")
+width = 104
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="TryGuest" type="Node2D" node_paths=PackedStringArray("light")]
+script = ExtResource("guest")
+wood = ExtResource("wood")
+light = NodePath("Light")
+
+[node name="Light" type="Node2D" parent="."]
+
+[node name="Cone" type="ColorRect" parent="Light"]
+material = SubResource("Falls")
+offset_left = -52.0
+offset_top = -340.0
+offset_right = 52.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Spot" type="Sprite2D" parent="Light"]
+material = SubResource("Adds")
+position = Vector2(0, -3)
+texture = SubResource("Round")
+
+[node name="Prop" type="Sprite2D" parent="Light"]
+texture_filter = 1
+centered = false

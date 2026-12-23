@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_bough.tscn" id="statuary_bough"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_market_crowd.tscn" id="crowd"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_market_jars.tscn" id="jars"]
 [ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="view_edge_layer"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="flakes"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/front/leaves.svg" id="leaves"]
@@ -22,7 +24,7 @@ z_index = 30
 texture_filter = 2
 depth_scale = 1.5
 piece_scene = ExtResource("statuary_bough")
-count = 1
+count = 2
 period = 100000
 period_across = 216
 grows = 0
@@ -32,7 +34,41 @@ size_range = Vector2(0.95, 1.05)
 mirrors = false
 drift = 0
 seed_value = 66
-spots = PackedVector2Array(375, 655)
+spots = PackedVector2Array(375, 655, 2316, 511)
+
+[node name="Crowd" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("crowd")
+count = 2
+period = 100000.0
+period_across = 100000.0
+grows = 1
+reveal = 12.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(3905, 362, 4905, -198)
+
+[node name="Jars" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("jars")
+count = 1
+period = 100000.0
+period_across = 100000.0
+grows = 1
+reveal = 12.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(5640, -198)
 
 [node name="Leaves" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
 script = ExtResource("flakes_")

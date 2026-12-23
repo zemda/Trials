@@ -1,0 +1,455 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/loom/on_the_clack.gd" id="clack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_post.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.8_head.svg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_chain.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.8_lead.svg" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.9_hoist.svg" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_heap.svg" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_low.svg" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_lint_tuft.svg" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_shoe.svg" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_bay.svg" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_m.svg" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.8_run.svg" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.8_beam.svg" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_i.svg" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_escape.svg" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_wheel_s.svg" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.3_pawl.svg" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4_web.svg" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.10_rolls.svg" id="t18"]
+[ext_resource type="Texture2D" path="res://levels/level24/looms/dress/warm_glow.tres" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/harness_a.svg" id="harness"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/harness_b.svg" id="harness_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.3_reed.svg" id="reed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/lantern.svg" id="lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/lantern/flame.svg" id="flame"]
+
+[sub_resource type="CanvasItemMaterial" id="adds"]
+blend_mode = 1
+
+[node name="Dress" type="Node2D"]
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(344, -297)
+rect = Rect2(-344, -583, 688, 1166)
+
+[node name="Back" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Post" type="Sprite2D" parent="Back"]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(496, -408)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(-28, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 56, 816)
+
+[node name="Head" type="Sprite2D" parent="Back"]
+modulate = Color(0.56, 0.56, 0.56, 1)
+position = Vector2(496, -418)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(-64, 0)
+
+[node name="Post2" type="Sprite2D" parent="Back"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(304, -184)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t0")
+centered = false
+offset = Vector2(-28, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 56, 368)
+
+[node name="Head2" type="Sprite2D" parent="Back"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(304, -194)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t1")
+centered = false
+offset = Vector2(-64, 0)
+
+[node name="Chain" type="Sprite2D" parent="Back"]
+position = Vector2(554, -864)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t2")
+centered = false
+offset = Vector2(-9, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 64, 18, 980)
+
+[node name="Clack" type="Node" parent="Back/Chain"]
+script = ExtResource("clack")
+travel = Vector2(0, 14)
+tones = Vector2(0.62, 0.62)
+
+[node name="Lead" type="Sprite2D" parent="Back"]
+position = Vector2(554, -374)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t3")
+centered = false
+offset = Vector2(-44, -10)
+
+[node name="Clack" type="Node" parent="Back/Lead"]
+script = ExtResource("clack")
+travel = Vector2(0, 14)
+tones = Vector2(0.8, 0.8)
+
+[node name="Chain2" type="Sprite2D" parent="Back"]
+position = Vector2(610, -864)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t2")
+centered = false
+offset = Vector2(-9, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 64, 18, 1360)
+
+[node name="Clack" type="Node" parent="Back/Chain2"]
+script = ExtResource("clack")
+travel = Vector2(0, -14)
+tones = Vector2(0.62, 0.62)
+
+[node name="Hoist" type="Sprite2D" parent="Back"]
+position = Vector2(610, -236)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t4")
+centered = false
+offset = Vector2(-38, 0)
+
+[node name="Clack" type="Node" parent="Back/Hoist"]
+script = ExtResource("clack")
+travel = Vector2(0, -14)
+tones = Vector2(0.9, 0.9)
+
+[node name="Chain3" type="Sprite2D" parent="Back"]
+position = Vector2(646, -864)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t2")
+centered = false
+offset = Vector2(-9, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 64, 18, 500)
+
+[node name="Clack" type="Node" parent="Back/Chain3"]
+script = ExtResource("clack")
+travel = Vector2(0, 14)
+tones = Vector2(0.55, 0.55)
+
+[node name="Lead2" type="Sprite2D" parent="Back"]
+position = Vector2(646, -614)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t3")
+centered = false
+offset = Vector2(-44, -10)
+
+[node name="Clack" type="Node" parent="Back/Lead2"]
+script = ExtResource("clack")
+travel = Vector2(0, 14)
+tones = Vector2(0.7, 0.7)
+
+[node name="LintHeap" type="Sprite2D" parent="Back"]
+position = Vector2(562, 145)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t5")
+centered = false
+offset = Vector2(-60, -44)
+
+[node name="LintLow" type="Sprite2D" parent="Back"]
+position = Vector2(622, 145)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-100, -24)
+
+[node name="Lead3" type="Sprite2D" parent="Back"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(642, 116)
+rotation = 1.35
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t3")
+centered = false
+offset = Vector2(-44, -10)
+
+[node name="LintTuft" type="Sprite2D" parent="Back"]
+position = Vector2(654, 145)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t7")
+centered = false
+offset = Vector2(-33, -32)
+
+[node name="LintTuft2" type="Sprite2D" parent="Back"]
+position = Vector2(382, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t7")
+centered = false
+offset = Vector2(-33, -32)
+
+[node name="LintHeap2" type="Sprite2D" parent="Back"]
+position = Vector2(498, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t5")
+centered = false
+offset = Vector2(-60, -44)
+flip_h = true
+
+[node name="Rock" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Bay4" type="NinePatchRect" parent="Rock"]
+offset_left = 8.0
+offset_top = -560.0
+offset_right = 228.0
+offset_bottom = -220.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("t9")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="HarnessFar" type="Sprite2D" parent="Rock"]
+modulate = Color(0.45, 0.45, 0.5, 1)
+position = Vector2(63, -552)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("harness_b")
+centered = false
+offset = Vector2(-118, 0)
+
+[node name="Harness" type="Sprite2D" parent="Rock"]
+modulate = Color(0.62, 0.6, 0.6, 1)
+position = Vector2(63, -520)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("harness")
+centered = false
+offset = Vector2(-118, 0)
+
+[node name="Reed" type="NinePatchRect" parent="Rock"]
+offset_left = 5.0
+offset_top = -368.0
+offset_right = 237.0
+offset_bottom = -256.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("reed")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Bay5" type="NinePatchRect" parent="Rock"]
+offset_left = 18.0
+offset_top = -296.0
+offset_right = 198.0
+offset_bottom = -128.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("t9")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="LampCord" type="Sprite2D" parent="Rock"]
+position = Vector2(63, -292)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t2")
+centered = false
+offset = Vector2(-9, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 18, 44)
+
+[node name="LampGlow" type="Sprite2D" parent="Rock"]
+position = Vector2(63, -248)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("glow")
+material = SubResource("adds")
+
+[node name="Lantern" type="Sprite2D" parent="Rock"]
+position = Vector2(63, -254)
+texture = ExtResource("lantern")
+
+[node name="Flame" type="Sprite2D" parent="Rock"]
+position = Vector2(63, -250)
+texture = ExtResource("flame")
+centered = false
+offset = Vector2(-4, -10)
+
+[node name="Shoe" type="Sprite2D" parent="Rock"]
+position = Vector2(527, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t8")
+centered = false
+offset = Vector2(-66, 0)
+flip_h = true
+
+[node name="Bay" type="NinePatchRect" parent="Rock"]
+offset_left = 42
+offset_top = 40
+offset_right = 530
+offset_bottom = 412
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("t9")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="WheelM" type="Sprite2D" parent="Rock"]
+position = Vector2(82, 96)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t10")
+centered = false
+offset = Vector2(-60, -60)
+
+[node name="Clack" type="Node" parent="Rock/WheelM"]
+script = ExtResource("clack")
+turn = 0.9425
+tones = Vector2(0.36, 0.36)
+
+[node name="Run" type="Sprite2D" parent="Rock"]
+position = Vector2(119, 102)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t11")
+centered = false
+offset = Vector2(-16, -104)
+
+[node name="Beam" type="Sprite2D" parent="Rock"]
+position = Vector2(119, 148)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t12")
+centered = false
+offset = Vector2(-98, -98)
+
+[node name="Clack" type="Node" parent="Rock/Beam"]
+script = ExtResource("clack")
+turn = -0.3142
+
+[node name="WheelM2" type="Sprite2D" parent="Rock"]
+position = Vector2(119, 148)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t10")
+centered = false
+offset = Vector2(-60, -60)
+
+[node name="Clack" type="Node" parent="Rock/WheelM2"]
+script = ExtResource("clack")
+turn = -0.3142
+
+[node name="WheelI" type="Sprite2D" parent="Rock"]
+position = Vector2(167, 148)
+rotation = 0.1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t13")
+centered = false
+offset = Vector2(-46, -46)
+
+[node name="Clack" type="Node" parent="Rock/WheelI"]
+script = ExtResource("clack")
+turn = 0.4189
+
+[node name="Escape" type="Sprite2D" parent="Rock"]
+position = Vector2(204, 148)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t14")
+centered = false
+offset = Vector2(-81, -81)
+
+[node name="Clack" type="Node" parent="Rock/Escape"]
+script = ExtResource("clack")
+turn = -0.3142
+
+[node name="WheelS" type="Sprite2D" parent="Rock"]
+position = Vector2(204, 148)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t15")
+centered = false
+offset = Vector2(-38, -38)
+
+[node name="Clack" type="Node" parent="Rock/WheelS"]
+script = ExtResource("clack")
+turn = -0.5236
+
+[node name="Pawl" type="Sprite2D" parent="Rock"]
+position = Vector2(256, 114)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t16")
+centered = false
+offset = Vector2(-60, -14)
+
+[node name="LintHeap" type="Sprite2D" parent="Rock"]
+position = Vector2(92, 217)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t5")
+centered = false
+offset = Vector2(-60, -44)
+
+[node name="LintLow" type="Sprite2D" parent="Rock"]
+position = Vector2(192, 217)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-100, -24)
+
+[node name="Web" type="Sprite2D" parent="Rock"]
+position = Vector2(51, 49)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t17")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Bay2" type="NinePatchRect" parent="Rock"]
+offset_left = 304
+offset_top = 48
+offset_right = 712
+offset_bottom = 256
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("t9")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Rolls" type="Sprite2D" parent="Rock"]
+position = Vector2(314, 58)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t18")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="LintLow2" type="Sprite2D" parent="Rock"]
+position = Vector2(462, 143)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t6")
+centered = false
+offset = Vector2(-100, -24)
+
+[node name="Web2" type="Sprite2D" parent="Rock"]
+position = Vector2(313, 57)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t17")
+centered = false
+offset = Vector2(0, 0)

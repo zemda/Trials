@@ -1,24 +1,57 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/hud_dim.gd" id="hud_dim"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon.gd" id="gorgon"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_face.gd" id="face"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_spot.gd" id="spot"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_look.gd" id="look"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_replay_track.gd" id="track"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_ray.gd" id="ray"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_hunt.gd" id="hunt"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/gorgon_guard.gd" id="guard"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/snake/brittle_neck.gd" id="brittle"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/gorgon/snake/gorgon_snake.tscn" id="snake"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/falls_to_dust.tscn" id="dust"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
-[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
-[ext_resource type="Material" path="res://assets/shaders/stone/turned.tres" id="turned"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/skull.svg" id="skull"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/jaw.svg" id="jaw"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/lid.svg" id="lid"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/eye.svg" id="eye"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="flag"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/head.tres" id="skin"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/jaw.tres" id="jaw_skin"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/neck.tres" id="neck_skin"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/viper.tres" id="viper_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/skull.png" id="skull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/jaw.png" id="jaw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/lids.png" id="lids"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/mouth.png" id="mouth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/tongue.png" id="tongue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/fangs.png" id="fangs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/neck.png" id="neck"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/look.tres" id="look_skin"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/ray.tres" id="ray_skin"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/spot.tres" id="spot_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/marble.png" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/spot.png" id="disc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/shade.png" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/gorgon/world_pixels.gd" id="pixels"]
+
+[sub_resource type="CanvasItemMaterial" id="Shown"]
+blend_mode = 4
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="Wall"]
 size = Vector2(32, 640)
+
+[sub_resource type="PlaneMesh" id="Jaw"]
+size = Vector2(245, 184)
+subdivide_width = 48
+subdivide_depth = 36
+center_offset = Vector3(122.5, 92, 0)
+orientation = 2
+
+[sub_resource type="Curve" id="Thins"]
+_data = [Vector2(0, 1), 0.0, -0.6, 0, 0, Vector2(1, 0.25), -0.8, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="Gradient" id="DawnColors"]
 offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
@@ -32,14 +65,16 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="Gorgon" type="Node2D" node_paths=PackedStringArray("eyes", "face", "body", "ray", "veil", "dawn")]
+[node name="Gorgon" type="Node2D" node_paths=PackedStringArray("eyes", "face", "body", "ray", "hunt", "veil", "guard", "dawn")]
 z_index = -2
 script = ExtResource("gorgon")
 eyes = NodePath("Eyes")
 face = NodePath("Body/Face")
 body = NodePath("Body")
 ray = NodePath("Ray")
+hunt = NodePath("Hunt")
 veil = NodePath("Veil")
+guard = NodePath("Guard")
 dawn = NodePath("Dawn")
 
 [node name="Dawn" type="Sprite2D" parent="."]
@@ -49,9 +84,32 @@ position = Vector2(420, -120)
 scale = Vector2(8, 8)
 texture = SubResource("DawnLight")
 
+[node name="Picture" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
+texture_filter = 1
+material = SubResource("Shown")
+centered = false
+script = ExtResource("pixels")
+
+[node name="View" type="SubViewport" parent="Picture"]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+gui_disable_input = true
+render_target_update_mode = 3
+size = Vector2i(828, 481)
+
 [node name="Body" parent="." instance=ExtResource("dust")]
 size = Vector2(760, 640)
 takes = 3.0
+
+[node name="Shade" type="Sprite2D" parent="Body" groups=["world_pixels"]]
+texture_filter = 2
+position = Vector2(-419, -640)
+scale = Vector2(4, 4)
+texture = ExtResource("shade")
+centered = false
 
 [node name="Wall" type="StaticBody2D" parent="Body"]
 
@@ -59,10 +117,14 @@ takes = 3.0
 position = Vector2(16, -320)
 shape = SubResource("Wall")
 
-[node name="Neck" type="Polygon2D" parent="Body"]
-material = ExtResource("turned")
-color = Color(0.1, 0.1, 0.09, 1)
-polygon = PackedVector2Array(70, -330, 192, -420, 192, 0, 2, 0, 6, -34, 24, -52, 18, -90, 38, -112, 34, -150, 58, -176, 52, -214, 84, -250)
+[node name="Neck" type="Sprite2D" parent="Body" groups=["world_pixels"]]
+texture_filter = 1
+material = ExtResource("skin")
+position = Vector2(-14, -310)
+texture = ExtResource("neck")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 189, 310)
 
 [node name="Snake1" parent="Body" instance=ExtResource("snake")]
 position = Vector2(-416, -640)
@@ -88,11 +150,17 @@ step = Vector2(-112, 360)
 hovers = Vector2(70, -160)
 swings = 2.9
 
+[node name="Brittle" type="Node" parent="Body/Snake4"]
+script = ExtResource("brittle")
+
 [node name="Snake5" parent="Body" instance=ExtResource("snake")]
 position = Vector2(-224, -640)
 step = Vector2(-122, 304)
 hovers = Vector2(-40, -225)
 swings = 3.4
+
+[node name="Brittle" type="Node" parent="Body/Snake5"]
+script = ExtResource("brittle")
 
 [node name="Snake6" parent="Body" instance=ExtResource("snake")]
 position = Vector2(-128, -640)
@@ -100,53 +168,100 @@ step = Vector2(-132, 248)
 hovers = Vector2(10, -190)
 swings = 2.5
 
-[node name="Face" type="Node2D" parent="Body"]
+[node name="Brittle" type="Node" parent="Body/Snake6"]
+script = ExtResource("brittle")
+
+[node name="Face" type="Node2D" parent="Body" node_paths=PackedStringArray("neck") groups=["world_pixels"]]
+physics_interpolation_mode = 2
+texture_filter = 1
 position = Vector2(110, -290)
 script = ExtResource("face")
+neck = NodePath("../Neck")
+skins = Array[ShaderMaterial]([ExtResource("skin"), ExtResource("jaw_skin"), ExtResource("neck_skin"), ExtResource("viper_skin")])
 
-[node name="Jaw" type="Sprite2D" parent="Body/Face"]
-material = ExtResource("turned")
-texture = ExtResource("jaw")
+[node name="Mouth" type="Sprite2D" parent="Body/Face"]
+material = ExtResource("skin")
+position = Vector2(-169, 20)
+texture = ExtResource("mouth")
 centered = false
-position = Vector2(-20, -66)
-offset = Vector2(-130, -20)
+region_enabled = true
+region_rect = Rect2(0, 0, 168, 150)
+
+[node name="Tongue" type="MeshInstance2D" parent="Body/Face"]
+material = ExtResource("jaw_skin")
+position = Vector2(-181, 20)
+mesh = SubResource("Jaw")
+texture = ExtResource("tongue")
+
+[node name="Fangs" type="Sprite2D" parent="Body/Face"]
+material = ExtResource("skin")
+position = Vector2(-169, 20)
+texture = ExtResource("fangs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 168, 150)
+
+[node name="Jaw" type="MeshInstance2D" parent="Body/Face"]
+material = ExtResource("jaw_skin")
+position = Vector2(-181, 20)
+mesh = SubResource("Jaw")
+texture = ExtResource("jaw")
 
 [node name="Skull" type="Sprite2D" parent="Body/Face"]
-material = ExtResource("turned")
+material = ExtResource("skin")
 texture = ExtResource("skull")
 centered = false
-offset = Vector2(-150, -226)
+offset = Vector2(-369, -350)
+region_enabled = true
+region_rect = Rect2(0, 0, 434, 640)
 
-[node name="Eye" type="Sprite2D" parent="Body/Face/Skull"]
+[node name="Eye" type="Marker2D" parent="Body/Face/Skull"]
 position = Vector2(-94, -126)
-texture = ExtResource("eye")
 
 [node name="Lid" type="Sprite2D" parent="Body/Face/Skull"]
-position = Vector2(-94, -138)
-material = ExtResource("turned")
-texture = ExtResource("lid")
+material = ExtResource("skin")
+texture = ExtResource("lids")
 centered = false
-offset = Vector2(-20, 0)
+offset = Vector2(-276, -172)
+vframes = 8
+region_enabled = true
+region_rect = Rect2(0, 0, 252, 800)
+
+[node name="Crumbs" type="CPUParticles2D" parent="Body/Face"]
+position = Vector2(-60, -40)
+emitting = false
+amount = 90
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.6
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(120, 170)
+direction = Vector2(-1, 0)
+spread = 40.0
+gravity = Vector2(0, 300)
+initial_velocity_max = 40.0
+scale_amount_max = 2.0
 
 [node name="Crowns" type="Node2D" parent="Body/Face"]
 
 [node name="Crown1" type="Marker2D" parent="Body/Face/Crowns"]
-position = Vector2(-48, -158)
+position = Vector2(-292, -292)
 
 [node name="Crown2" type="Marker2D" parent="Body/Face/Crowns"]
-position = Vector2(-36, -168)
+position = Vector2(-300, -318)
 
 [node name="Crown3" type="Marker2D" parent="Body/Face/Crowns"]
-position = Vector2(-20, -176)
+position = Vector2(-284, -268)
 
 [node name="Crown4" type="Marker2D" parent="Body/Face/Crowns"]
-position = Vector2(0, -182)
+position = Vector2(-270, -330)
 
 [node name="Crown5" type="Marker2D" parent="Body/Face/Crowns"]
-position = Vector2(20, -180)
+position = Vector2(-230, -335)
 
 [node name="Crown6" type="Marker2D" parent="Body/Face/Crowns"]
-position = Vector2(40, -170)
+position = Vector2(-190, -335)
 
 [node name="Eyes" parent="." instance=ExtResource("mask")]
 position = Vector2(16, -416)
@@ -156,6 +271,13 @@ begins_at = 2.0
 [node name="Look" parent="Eyes" index="0"]
 script = ExtResource("look")
 
+[node name="Light" type="Sprite2D" parent="Eyes/Look" index="0" groups=["world_pixels"]]
+material = ExtResource("look_skin")
+position = Vector2(784, -224)
+scale = Vector2(-1.332, 1.25)
+texture = ExtResource("marble")
+centered = false
+
 [node name="Face" parent="Eyes" index="1"]
 visible = false
 
@@ -163,14 +285,66 @@ visible = false
 z_index = 4
 script = ExtResource("ray")
 
+[node name="Beam1" type="Line2D" parent="Ray"]
+visible = false
+visibility_layer = 2
+material = ExtResource("ray_skin")
+width = 40.0
+texture = ExtResource("marble")
+texture_mode = 2
+
+[node name="Beam2" type="Line2D" parent="Ray"]
+visible = false
+visibility_layer = 2
+material = ExtResource("ray_skin")
+width = 40.0
+texture = ExtResource("marble")
+texture_mode = 2
+
+[node name="Beam3" type="Line2D" parent="Ray"]
+visible = false
+visibility_layer = 2
+material = ExtResource("ray_skin")
+width = 40.0
+texture = ExtResource("marble")
+texture_mode = 2
+
 [node name="Veil" type="Marker2D" parent="."]
 position = Vector2(-44, -440)
 
-[node name="SpotFloor" type="Node2D" parent="." node_paths=PackedStringArray("snakes", "flag")]
+[node name="Guard" type="Marker2D" parent="." node_paths=PackedStringArray("spot")]
+position = Vector2(-470, -272)
+script = ExtResource("guard")
+spot = NodePath("../SpotA")
+
+[node name="SpotFloor" type="Node2D" parent="." node_paths=PackedStringArray("snakes", "flag", "glint")]
 position = Vector2(-448, 0)
 script = ExtResource("spot")
 snakes = [NodePath("../Body/Snake1"), NodePath("../Body/Snake2"), NodePath("../Body/Snake3")]
 flag = NodePath("Flag")
+glint = NodePath("Glint")
+
+[node name="Glint" type="Node2D" parent="SpotFloor"]
+z_index = 4
+script = ExtResource("ray")
+lasts = 0.7
+
+[node name="Beam" type="Line2D" parent="SpotFloor/Glint"]
+visible = false
+visibility_layer = 2
+material = ExtResource("ray_skin")
+width = 16.0
+width_curve = SubResource("Thins")
+texture = ExtResource("marble")
+texture_mode = 2
+
+[node name="Disc" type="Sprite2D" parent="SpotFloor"]
+visibility_layer = 2
+texture_filter = 1
+material = ExtResource("spot_skin")
+texture = ExtResource("disc")
+centered = false
+offset = Vector2(-36, -38)
 
 [node name="Flag" parent="SpotFloor" instance=ExtResource("flag")]
 position = Vector2(-18, -16)
@@ -182,6 +356,14 @@ script = ExtResource("spot")
 snakes = [NodePath("../Body/Snake4"), NodePath("../Body/Snake5"), NodePath("../Body/Snake6")]
 flag = NodePath("Flag")
 
+[node name="Disc" type="Sprite2D" parent="SpotA"]
+visibility_layer = 2
+texture_filter = 1
+material = ExtResource("spot_skin")
+texture = ExtResource("disc")
+centered = false
+offset = Vector2(-36, -38)
+
 [node name="Flag" parent="SpotA" instance=ExtResource("flag")]
 position = Vector2(-18, -16)
 visible = false
@@ -191,9 +373,20 @@ position = Vector2(-128, -448)
 script = ExtResource("spot")
 flag = NodePath("Flag")
 
+[node name="Disc" type="Sprite2D" parent="SpotC"]
+visibility_layer = 2
+texture_filter = 1
+material = ExtResource("spot_skin")
+texture = ExtResource("disc")
+centered = false
+offset = Vector2(-36, -38)
+
 [node name="Flag" parent="SpotC" instance=ExtResource("flag")]
 position = Vector2(-18, -16)
 visible = false
+
+[node name="Hunt" type="Node" parent="."]
+script = ExtResource("hunt")
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("track")
@@ -205,5 +398,10 @@ script = ExtResource("cue")
 reach = 1600.0
 echo = 0.4
 
+[node name="HudDim" type="Node" parent="."]
+script = ExtResource("hud_dim")
+
+[connection signal="opened" from="Eyes" to="HudDim" method="dim"]
+[connection signal="closed" from="Eyes" to="HudDim" method="light"]
 [connection signal="stirred" from="Eyes" to="Sound" method="say" binds=[&"hiss"]]
 [connection signal="began" from="Body" to="Sound" method="say" binds=[&"falls"]]

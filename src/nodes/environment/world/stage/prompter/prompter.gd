@@ -10,10 +10,13 @@ extends Node2D
 ## px the card goes up
 @export var height := 34.0
 @export var lifts_in := 0.35
+## he has read it, it does not come again
+@export var helps_once := false
 
 var _rounds := 0
 var _known := 0
 var _up := 0.0
+var _has_helped := false
 
 @onready var _card: Sprite2D = $Card
 
@@ -27,7 +30,7 @@ func _ready() -> void:
 
 
 func is_helping() -> bool:
-	return _rounds > patience and not stage.is_played and _known > 0
+	return _rounds > patience and not stage.is_played and _known > 0 and not _has_helped
 
 
 func _on_round_began() -> void:
@@ -38,6 +41,7 @@ func _on_round_began() -> void:
 func _on_began() -> void:
 	if stage.cast.known() == _known:
 		return
+	_has_helped = _has_helped or helps_once and is_helping()
 	_known = stage.cast.known()
 	_rounds = 1
 	set_process(true)

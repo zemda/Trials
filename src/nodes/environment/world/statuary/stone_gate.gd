@@ -9,6 +9,8 @@ const HATCH: Texture2D = preload("res://assets/sprites/world/statuary/gate_hatch
 @export var wait := 0.5
 ## px per s
 @export var fall := 80.0
+## another picture than the plain leaf, it hangs on the end that moves
+@export var leaf: Texture2D
 
 var _waited := 0.0
 var _figures: Array[Node] = []
@@ -20,7 +22,7 @@ func _ready() -> void:
 	super()
 	_figures = get_tree().get_nodes_in_group(StoneFigure.GROUP)
 	_glyph.self_modulate = StonePlate.BONE
-	_body.texture = LEAF if direction % 2 == 0 else HATCH
+	_body.texture = leaf if leaf else LEAF if direction % 2 == 0 else HATCH
 	_body.flip_v = direction == Dir.UP
 	_body.flip_h = direction == Dir.LEFT
 	_apply_length()
@@ -34,6 +36,11 @@ func _physics_process(delta: float) -> void:
 func reset() -> void:
 	_waited = 0.0
 	super()
+
+
+func _paint(want: bool) -> void:
+	super(want)
+	_glyph.modulate = StonePlate.GLOW if want else Color.WHITE
 
 
 func wall_rect() -> Rect2:

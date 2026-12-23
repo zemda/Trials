@@ -27,4 +27,6 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
+	if host.has_crushed:
+		return states.NONE
 	return states.LIFTS if _time >= (host.holds_for if host.has_hold else host.lies_for) else states.NONE

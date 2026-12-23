@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/watchers.gd" id="watchers"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_1_crowd.svg" id="art"]
+
+[node name="StatuaryGiantCrowd" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-132.67, -40, 274.67, 40)
+parts = Array[Rect2]([Rect2(-132.67, -35.33, 45.33, 40.67), Rect2(-99.33, -37.33, 44, 45.33), Rect2(44.67, -38, 36, 50), Rect2(-24, -40, 32, 53.33), Rect2(96.67, -24.67, 45.33, 40.67), Rect2(6, -24, 37.33, 42.67), Rect2(-66.67, -6, 24.67, 26.67), Rect2(73.33, 0, 24.67, 26.67)])
+
+[node name="Seen" type="Node2D" parent="." node_paths=PackedStringArray("stones", "turning")]
+script = ExtResource("watchers")
+stones = [NodePath("Father"), NodePath("Jar"), NodePath("Basket"), NodePath("Garland"), NodePath("Father2"), NodePath("Shield"), NodePath("Child"), NodePath("Child2")]
+most = 0.15
+turning = [NodePath("Father"), NodePath("Jar"), NodePath("Basket"), NodePath("Garland"), NodePath("Father2"), NodePath("Shield"), NodePath("Child"), NodePath("Child2")]
+
+[node name="Father" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-110.67, 5.33)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 3
+
+[node name="Jar" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-74.67, 8)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 1
+
+[node name="Basket" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(62.67, 12)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 4
+
+[node name="Garland" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-8, 13.33)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+
+[node name="Father2" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(118.67, 16)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 3
+
+[node name="Shield" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(28, 18.67)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 2
+
+[node name="Child" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-53.33, 20.67)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 5
+
+[node name="Child2" type="Sprite2D" parent="Seen"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(86.67, 26.67)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-37, -92)
+hframes = 6
+frame = 5

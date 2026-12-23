@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/flies/fork/torn_flat.tscn" id="torn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/flies/gallery/painters_pot.tscn" id="pot"]
 
+[ext_resource type="PackedScene" path="res://levels/level26/loft/sets/gallery_set.tscn" id="set"]
 [node name="B04StringOrGallery" type="Node2D" unique_id=118961009]
 
 [node name="Tiles" parent="." instance=ExtResource("tiles")]
@@ -19,6 +20,8 @@ tile_map_data = PackedByteArray("AAD/////AQACAAEAAAAAAAAAAQABAAAAAAD///7/AQACAAE
 offset_top = -832.0
 offset_right = 640.0
 mouse_filter = 2
+
+[node name="Set" parent="." instance=ExtResource("set")]
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(48, -8)

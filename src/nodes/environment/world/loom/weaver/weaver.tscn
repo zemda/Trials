@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="14"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_fray.gd" id="16"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_blow.gd" id="17"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_shrug.gd" id="18"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="19"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_away.gd" id="20"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_comes.gd" id="21"]
@@ -258,6 +259,9 @@ script = ExtResource("17")
 script = ExtResource("s_cue")
 reach = 1100.0
 echo = 0.3
+
+[node name="Shrug" type="Node" parent="."]
+script = ExtResource("18")
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("19")

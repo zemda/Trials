@@ -73,6 +73,23 @@ func until(clack: int) -> float:
 	return (clack - count) * every - _time
 
 
+func is_shifting() -> bool:
+	return runs and shifts_from > 0
+
+
+## x of the field next to that place which is floor from that clack on, until the next one
+func nearest_that_carries(clack: int, from: float, middle: float, within: float) -> float:
+	var half := clack % 2 if _shifts_on(clack) else shifts_from % 2
+	var best := INF
+	var found := from
+	for block in _blocks:
+		var x := block.global_position.x
+		if block.group == half and absf(x - middle) < within and absf(x - from) < best:
+			best = absf(x - from)
+			found = x
+	return found
+
+
 func _physics_process(delta: float) -> void:
 	_voice.run(count * every + _time if runs else -1.0, delta)
 	if not runs:

@@ -1,0 +1,302 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_joists.svg" id="6_1_joists"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_joists_n.svg" id="6_1_joists_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_chain.svg" id="6_4_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_chain_n.svg" id="6_4_chain_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_crate.svg" id="6_1_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_crate_n.svg" id="6_1_crate_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_broken.svg" id="6_4_broken"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_broken_n.svg" id="6_4_broken_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_buckets.svg" id="6_1_buckets"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_buckets_n.svg" id="6_1_buckets_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_table.svg" id="6_4_table"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_table_n.svg" id="6_4_table_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_shelf.svg" id="6_4_shelf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_shelf_n.svg" id="6_4_shelf_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_brushes.svg" id="6_4_brushes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_brushes_n.svg" id="6_4_brushes_n"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rope.svg" id="6_1_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_1_rope_n.svg" id="6_1_rope_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_cloud.svg" id="6_4_cloud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_cloud_n.svg" id="6_4_cloud_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_stars.svg" id="6_4_stars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/loft/6_4_stars_n.svg" id="6_4_stars_n"]
+
+[sub_resource type="ShaderMaterial" id="Back"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -24.0
+shader_parameter/night = Color(0.2, 0.19, 0.24, 1)
+shader_parameter/gain = 2.0
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Mid"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -14.0
+shader_parameter/night = Color(0.27, 0.26, 0.32, 1)
+shader_parameter/gain = 2.2
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="ShaderMaterial" id="Dim"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -30.0
+shader_parameter/night = Color(0.13, 0.13, 0.18, 1)
+shader_parameter/gain = 1.2
+shader_parameter/lamp_reach = 300.0
+shader_parameter/deep_power = 0.4
+
+[sub_resource type="CanvasTexture" id="6_1_joists_c"]
+diffuse_texture = ExtResource("6_1_joists")
+normal_texture = ExtResource("6_1_joists_n")
+
+[sub_resource type="CanvasTexture" id="6_4_chain_c"]
+diffuse_texture = ExtResource("6_4_chain")
+normal_texture = ExtResource("6_4_chain_n")
+
+[sub_resource type="CanvasTexture" id="6_1_crate_c"]
+diffuse_texture = ExtResource("6_1_crate")
+normal_texture = ExtResource("6_1_crate_n")
+
+[sub_resource type="CanvasTexture" id="6_4_broken_c"]
+diffuse_texture = ExtResource("6_4_broken")
+normal_texture = ExtResource("6_4_broken_n")
+
+[sub_resource type="CanvasTexture" id="6_1_buckets_c"]
+diffuse_texture = ExtResource("6_1_buckets")
+normal_texture = ExtResource("6_1_buckets_n")
+
+[sub_resource type="CanvasTexture" id="6_4_table_c"]
+diffuse_texture = ExtResource("6_4_table")
+normal_texture = ExtResource("6_4_table_n")
+
+[sub_resource type="CanvasTexture" id="6_4_shelf_c"]
+diffuse_texture = ExtResource("6_4_shelf")
+normal_texture = ExtResource("6_4_shelf_n")
+
+[sub_resource type="CanvasTexture" id="6_4_brushes_c"]
+diffuse_texture = ExtResource("6_4_brushes")
+normal_texture = ExtResource("6_4_brushes_n")
+
+[sub_resource type="CanvasTexture" id="6_1_rope_c"]
+diffuse_texture = ExtResource("6_1_rope")
+normal_texture = ExtResource("6_1_rope_n")
+
+[sub_resource type="CanvasTexture" id="6_4_cloud_c"]
+diffuse_texture = ExtResource("6_4_cloud")
+normal_texture = ExtResource("6_4_cloud_n")
+
+[sub_resource type="CanvasTexture" id="6_4_stars_c"]
+diffuse_texture = ExtResource("6_4_stars")
+normal_texture = ExtResource("6_4_stars_n")
+
+[node name="GallerySet" type="Node2D"]
+z_index = -4
+
+[node name="Joists" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(416, -112)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 22)
+
+[node name="Joists2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(512, -192)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 22)
+
+[node name="Joists3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(544, -336)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 22)
+
+[node name="Joists4" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(512, -416)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 22)
+
+[node name="Joists5" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(384, -496)
+texture = SubResource("6_1_joists_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 176, 22)
+
+[node name="Chain" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(415, -496)
+texture = SubResource("6_4_chain_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 368)
+
+[node name="Chain2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(535, -192)
+texture = SubResource("6_4_chain_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 64)
+
+[node name="Chain3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(511, -416)
+texture = SubResource("6_4_chain_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 208)
+
+[node name="Chain4" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(627, -416)
+texture = SubResource("6_4_chain_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 64)
+
+[node name="Chain5" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(387, -832)
+texture = SubResource("6_4_chain_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 320)
+
+[node name="Chain6" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(547, -832)
+texture = SubResource("6_4_chain_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 320)
+
+[node name="Crate" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(353, -36)
+texture = SubResource("6_1_crate_c")
+centered = false
+
+[node name="Broken" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(176, -20)
+texture = SubResource("6_4_broken_c")
+centered = false
+
+[node name="Buckets" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(44, -34)
+texture = SubResource("6_1_buckets_c")
+centered = false
+
+[node name="Table" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(430, -182)
+texture = SubResource("6_4_table_c")
+centered = false
+
+[node name="Shelf" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Back")
+position = Vector2(524, -286)
+texture = SubResource("6_4_shelf_c")
+centered = false
+
+[node name="Brushes" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(560, -186)
+texture = SubResource("6_4_brushes_c")
+centered = false
+
+[node name="Table2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(524, -486)
+texture = SubResource("6_4_table_c")
+centered = false
+
+[node name="Cloud" type="Node2D" parent="."]
+position = Vector2(452, -832)
+script = ExtResource("swing")
+reach = 0.02
+period = 6.7
+
+[node name="Rope" type="Sprite2D" parent="Cloud" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-29, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 120)
+
+[node name="Rope2" type="Sprite2D" parent="Cloud" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(9, 0)
+texture = SubResource("6_1_rope_c")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 120)
+
+[node name="Dries" type="Sprite2D" parent="Cloud" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-52, 112)
+texture = SubResource("6_4_cloud_c")
+centered = false
+
+[node name="Stars" type="Node2D" parent="."]
+position = Vector2(586, -832)
+script = ExtResource("swing")
+reach = 0.02
+period = 5.1
+
+[node name="Tin" type="Sprite2D" parent="Stars" groups=["lamplit"]]
+texture_filter = 1
+material = SubResource("Mid")
+position = Vector2(-56, 0)
+texture = SubResource("6_4_stars_c")
+centered = false

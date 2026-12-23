@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/costume/costume.tscn" id="costume"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/village/ram_head.svg" id="head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/village/post.svg" id="post"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/costume/ram_bell.gd" id="bell"]
 
 [node name="RamCostume" instance=ExtResource("costume")]
 lends = &"dash"
@@ -18,3 +19,7 @@ texture_filter = 1
 position = Vector2(-27, -20)
 texture = ExtResource("post")
 centered = false
+
+[node name="Bell" type="Node2D" parent="." index="2" node_paths=PackedStringArray("costume")]
+script = ExtResource("bell")
+costume = NodePath("..")

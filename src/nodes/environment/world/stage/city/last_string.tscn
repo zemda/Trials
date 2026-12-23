@@ -7,12 +7,16 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/shadow_thrower.gd" id="thrower"]
 [ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/ash.tres" id="ash"]
 [ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/cherry.tres" id="cherry"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/encore/baton.wav" id="baton"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://core/game/music_lead.gd" id="music"]
 
-[node name="LastString" type="Node2D" node_paths=PackedStringArray("light", "own", "selves")]
+[node name="LastString" type="Node2D" node_paths=PackedStringArray("light", "own", "selves", "music")]
 script = ExtResource("last")
 light = NodePath("Light")
 own = NodePath("Own")
 selves = [NodePath("SelfA"), NodePath("SelfB")]
+music = NodePath("Music")
 
 [node name="Light" type="Node2D" parent="."]
 z_index = 20
@@ -20,6 +24,8 @@ script = ExtResource("lights")
 goes_out_in = 0.08
 
 [node name="Sound" type="AudioStreamPlayer" parent="Light"]
+stream = ExtResource("baton")
+bus = &"SFX"
 
 [node name="Own" type="Node2D" parent="."]
 z_index = 21
@@ -28,7 +34,7 @@ script = ExtResource("own")
 [node name="SelfA" type="Node2D" parent="."]
 modulate = Color(0.45, 0.45, 0.5, 1)
 z_index = 21
-position = Vector2(52, -3)
+position = Vector2(52, -8)
 material = ExtResource("ash")
 script = ExtResource("figure")
 hangs_from = Vector2(0, -440)
@@ -45,7 +51,7 @@ modulate = Color(2.2, 2.2, 2, 1)
 [node name="SelfB" type="Node2D" parent="."]
 modulate = Color(0.45, 0.45, 0.5, 1)
 z_index = 21
-position = Vector2(118, -3)
+position = Vector2(118, -8)
 material = ExtResource("cherry")
 script = ExtResource("figure")
 hangs_from = Vector2(0, -440)
@@ -58,3 +64,22 @@ script = ExtResource("thrower")
 
 [node name="Rigging" type="Node2D" parent="SelfB"]
 modulate = Color(2.2, 2.2, 2, 1)
+
+[node name="Tug" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[node name="Rope" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("music")
+
+[node name="Creaks" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[connection signal="creaked" from="." to="Creaks" method="say" binds=[&"sways"]]
+[connection signal="pulled" from="." to="Tug" method="say" binds=[&"tug"]]
+[connection signal="pulled" from="." to="Rope" method="say" binds=[&"pull_up"]]

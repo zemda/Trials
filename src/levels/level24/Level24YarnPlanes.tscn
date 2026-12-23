@@ -26,8 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/beat_3.svg" id="beat_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/beat_4.svg" id="beat_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/wall.svg" id="wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="sides"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="joints"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/loom_yarn/skin/sides.svg" id="sides"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/loom_yarn/skin/joints.svg" id="joints"]
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
 [ext_resource type="Resource" path="res://levels/level24/Level24YarnLight.tres" id="Level24YarnLight"]
 
@@ -457,7 +457,10 @@ still = true
 palette = ExtResource("sides")
 face_detail = ExtResource("joints")
 
-[node name="Structure" parent="." index="1"]
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
 rules = Array[Resource]([])
 
 [node name="Dust" parent="Air" index="0"]
