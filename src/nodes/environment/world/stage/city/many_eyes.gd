@@ -63,14 +63,14 @@ func _shines(from: Vector2, way: int, body: Rect2) -> bool:
 
 # once everybody has moved
 func _show_lights() -> void:
-	_show_light(_lights[0], eyes(), side, not _player.is_dead)
+	_show_light(_lights[0], eyes(), light_side, not _player.is_dead)
 	for i in _puppets.size():
 		var is_on := _is_awake(_puppets[i])
 		_show_light(_lights[i + 1], eyes_of(_puppets[i]), _puppets[i].looks() if is_on else 1, is_on)
 
 
-func _show_light(shown: Node2D, at: Vector2, way: int, is_on: bool) -> void:
-	var is_new := shown.scale.x != way or not shown.visible
+func _show_light(shown: Node2D, at: Vector2, way: float, is_on: bool) -> void:
+	var is_new := (shown.scale.x > 0.0) != (way > 0.0) or not shown.visible
 	shown.visible = is_on
 	shown.global_position = at
 	shown.scale.x = way

@@ -15,3 +15,9 @@ now_and_then = Dictionary[StringName, float]({
 &"hoops": 8.0,
 &"pulley": 23.0
 })
+trims = Dictionary[StringName, float]({
+&"drum": -8.0,
+&"belly": -8.0,
+&"lamp": -3.0,
+&"cherry_step": -3.0
+})

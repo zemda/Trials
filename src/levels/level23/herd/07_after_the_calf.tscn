@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/hay.svg" id="p_hay"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/pail.svg" id="p_pail"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/wall_in_front.tres" id="x_infront"]
 
 [node name="B07AfterTheCalf" type="Node2D" unique_id=2065545648]
 
@@ -42,19 +43,25 @@ centered = false
 [node name="Checkpoint" parent="Front" instance=ExtResource("x_flag")]
 position = Vector2(64, -20)
 
-[node name="Thorns" type="Node2D" parent="Front"]
+[node name="Posts" type="Node2D" parent="."]
+script = ExtResource("x_inrow")
+before = Color(0.58, 0.63, 0.66, 1)
+
+[node name="Thorns" type="Node2D" parent="Posts"]
 script = ExtResource("x_sweep")
 position = Vector2(800, 128)
 size = Vector2(64, 352)
 chain = 0.0
 
-[node name="Gibbet" type="Node2D" parent="Front"]
+[node name="Gibbet" type="Node2D" parent="Posts"]
+material = ExtResource("x_infront")
 script = ExtResource("x_sweep")
 position = Vector2(1268, -16)
 size = Vector2(24, 48)
 chain = 66.0
 
-[node name="GibbetGallows" type="Sprite2D" parent="Front"]
+[node name="GibbetGallows" type="Sprite2D" parent="Posts"]
+material = ExtResource("x_infront")
 z_index = -1
 position = Vector2(1272, 248)
 texture = ExtResource("x_gallows")
@@ -62,7 +69,7 @@ centered = false
 offset = Vector2(-19, -384)
 flip_h = true
 
-[node name="LastThorns" type="Node2D" parent="Front"]
+[node name="LastThorns" type="Node2D" parent="Posts"]
 script = ExtResource("x_sweep")
 position = Vector2(1696, 128)
 size = Vector2(64, 352)

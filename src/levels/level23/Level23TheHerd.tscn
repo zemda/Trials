@@ -112,7 +112,6 @@ between = Vector2(1104, 1792)
 left = nan
 top = 180.0
 bottom = 660.0
-ease_rate = 6.6
 
 [node name="Church" parent="Views" instance=ExtResource("x_view")]
 between = Vector2(1824, 2576)
@@ -132,7 +131,6 @@ between = Vector2(5904, 7312)
 left = nan
 top = 180.0
 bottom = 660.0
-ease_rate = 6.6
 
 [node name="Bolts" parent="Views" instance=ExtResource("x_view")]
 between = Vector2(7344, 7560)

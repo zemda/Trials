@@ -72,11 +72,25 @@ texture = ExtResource("2_halo")
 [node name="Core" type="Sprite2D" parent="Light"]
 texture = ExtResource("3_light")
 
+[node name="Answer" type="Node2D" parent="."]
+visible = false
+z_index = 1
+
+[node name="Halo" type="Sprite2D" parent="Answer"]
+modulate = Color(1, 0.3, 0.16, 0.8)
+material = SubResource("Add")
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_halo")
+
+[node name="Core" type="Sprite2D" parent="Answer"]
+modulate = Color(1, 0.5, 0.34, 1)
+texture = ExtResource("3_light")
+
 [node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
 
 [node name="Sound" type="Node2D" parent="."]
 script = ExtResource("cue")
 
 [connection signal="lit" from="." to="Sound" method="say_at" binds=[&"knot"]]
-[connection signal="thudded_again" from="." to="Sound" method="say_at" binds=[&"below"]]
+[connection signal="answered" from="." to="Sound" method="say_at" binds=[&"below"]]
 [connection signal="went_out" from="." to="Sound" method="say_at" binds=[&"knot_out"]]

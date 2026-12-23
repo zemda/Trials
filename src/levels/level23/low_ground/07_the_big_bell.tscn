@@ -64,13 +64,11 @@ left = 5040.0
 position = Vector2(376, -256)
 size = Vector2i(11, 9)
 look = Vector2(19.3125, 3.5)
-pans = 0.45
 
 [node name="AtTheBell" parent="." instance=ExtResource("rest")]
 position = Vector2(496, -418)
 size = Vector2i(26, 10)
 look = Vector2(11.8125, 8.625)
-pans = 0.45
 
 [node name="TheyCome" type="Node" parent="." node_paths=PackedStringArray("struck")]
 script = ExtResource("cue")

@@ -4,6 +4,9 @@ extends HaulLift
 ## On the way up he hangs beside it, left and right swing him round.
 
 const HOME := 64.0
+const POINTS := 14
+## px of its end that his fists keep still
+const HELD := 30.0
 
 ## where it comes from, over the loop
 @export var hangs_from := -272.0
@@ -22,8 +25,11 @@ const HOME := 64.0
 @export var hangs := 16.0
 @export var swing_time := 0.15
 
+var _points := PackedVector2Array()
+## where the loop was when it took him, the middle of his body from his place, and the cord's end from the loop
 var _from := Vector2.ZERO
-var _to := Vector2.ZERO
+var _middle := Vector2.ZERO
+var _knot := Vector2.ZERO
 var _side := 1.0
 var _swung := 0.0
 
@@ -35,13 +41,12 @@ func _ready() -> void:
 	super()
 	set_physics_process(false)
 	_cord.width = width + 2.0
-	_cord.points = PackedVector2Array([Vector2(0.0, hangs_from), Vector2.ZERO])
+	_points.resize(POINTS)
+	_knot.y = -_loop.texture.get_height() * 0.5
 	_tie()
 
 
 func pull(delta: float) -> Vector2:
-	_from = _to
-	_to = _loop_place()
 	var speed := super(delta)
 	if is_pulling():
 		speed.x = _swing(delta)
@@ -53,32 +58,52 @@ func let_go() -> void:
 	reset()
 
 
+func comes_from() -> Vector2:
+	return to_global(Vector2(0.0, hangs_from)) if is_pulling() else Vector2.INF
+
+
+func passes(grip: Vector2) -> Vector2:
+	var end := _loop_at(_player.global_position) + _knot
+	var at := to_local(grip).y
+	return to_global(Vector2(end.x * (at - hangs_from) / (end.y - hangs_from), at))
+
+
 func _physics_process(_delta: float) -> void:
 	if _stands_in():
-		_to = _loop_place()
 		_grip()
 		_take()
 
 
 func _process(delta: float) -> void:
 	var time := Time.get_ticks_msec() / 1000.0
+	var shake := 0.0
 	if is_pulling():
-		_loop.position = _from.lerp(_to, Engine.get_physics_interpolation_fraction()) + Vector2(sin(time * 95.0) * tremble, 0.0)
+		var fraction := Engine.get_physics_interpolation_fraction()
+		_loop.position = _from.lerp(_loop_at(_place(fraction)), _in_hand(fraction))
+		shake = tremble * sin(time * 95.0)
 	else:
 		_loop.position = _loop.position.move_toward(Vector2(sin(time * sway_speed) * sway, 0.0), falls * delta)
-	_tie()
+	_tie(shake)
 
 
-func _tie() -> void:
-	_cord.set_point_position(1, _loop.position - Vector2(0.0, _loop.texture.get_height() * 0.5))
+func _tie(shake := 0.0) -> void:
+	var end := _loop.position + _knot
+	var free := maxf(1.0 - HELD / (end.y - hangs_from), 0.1)
+	for i in POINTS:
+		var share := i / (POINTS - 1.0)
+		_points[i] = Vector2(end.x * share + shake * sin(minf(share / free, 1.0) * PI * 3.0), lerpf(hangs_from, end.y, share))
+	_cord.points = _points
 	_cord.default_color = color.lightened(0.35) if is_pulling() else color
+	_cord.z_index = _front() if is_pulling() else 0
 
 
-func _loop_place() -> Vector2:
-	return to_local(_player.body_rect().get_center()) * Vector2(0.5, 1.0)
+func _loop_at(place: Vector2) -> Vector2:
+	return to_local(place + _middle) * Vector2(0.5, 1.0)
 
 
 func _grip() -> void:
+	_from = _loop.position
+	_middle = _player.body_rect().get_center() - _player.global_position
 	var aside := to_local(_player.global_position).x
 	var held := Input.get_axis(&"move_left", &"move_right")
 	_side = signf(held if held != 0.0 else aside + 0.001)

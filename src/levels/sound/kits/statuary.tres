@@ -10,3 +10,8 @@ things = "res://assets/effects_sounds/materials/iron"
 room = &"vault"
 answer = 0.25
 now_and_then = Dictionary[StringName, float]({ &"far_owl": 27.0, &"crumbs": 13.0 })
+trims = Dictionary[StringName, float]({
+&"heart": -9.0,
+&"shuffle": -6.0,
+&"bed": -4.0
+})

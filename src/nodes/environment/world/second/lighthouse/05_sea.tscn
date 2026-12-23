@@ -28,7 +28,7 @@ script = ExtResource("sea_rise")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("07_sea")
-volume_db = 4
+volume_db = -4
 max_distance = 620
 attenuation = 1.6
 bus = &"SFX"

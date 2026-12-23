@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_hiders.svg" id="hider"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_4_shields.svg" id="shields"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/5_1_strangers.svg" id="strangers"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/wound_snake.tscn" id="wound_snake"]
 
 [node name="B04Mirror" type="Node2D" unique_id=386165104]
 
@@ -85,3 +86,16 @@ position = Vector2(4104, 0)
 
 [node name="LookColumn3" parent="." unique_id=319684990 instance=ExtResource("5_q2n9u")]
 position = Vector2(4360, 0)
+
+[node name="WoundSnake1" parent="." instance=ExtResource("wound_snake")]
+position = Vector2(3848, -116)
+
+[node name="WoundSnake2" parent="." instance=ExtResource("wound_snake")]
+position = Vector2(4104, -116)
+rears = Vector2(-15, -43)
+rears_turned = 3.36
+
+[node name="WoundSnake3" parent="." instance=ExtResource("wound_snake")]
+position = Vector2(4360, -116)
+rears = Vector2(4, -62)
+rears_turned = 2.93

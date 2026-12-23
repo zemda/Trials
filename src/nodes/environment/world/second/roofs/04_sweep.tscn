@@ -50,7 +50,7 @@ enable_node_path = NodePath("../SweepCaught")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("04_blown")
-volume_db = 5.0
+volume_db = 1
 max_distance = 800
 attenuation = 1.6
 bus = &"SFX"

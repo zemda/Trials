@@ -32,6 +32,8 @@ const GONE_AFTER := 0.4
 # share of a leg that hangs down
 const DANGLES := 0.45
 
+## dB of the toll before the distance takes from it
+@export_range(-24.0, 6.0, 0.5) var toll_db := -6.0
 @export var build: HouseBuild
 @export var stage: TakeStage
 @export var puppet: TakePuppet
@@ -137,7 +139,6 @@ func burst() -> void:
 	_is_boards = is_worn
 	_take_off()
 	is_here = false
-	stage.cast.start_over()
 
 
 # nobody sees it, the light is out
@@ -271,7 +272,7 @@ func _toll() -> void:
 	wave.row = at.y
 	var goes := velocity.length() > STANDS
 	wave.ring(reach.x if _was_standing and goes else reach.y, true, null, Vector2.ZERO, 0.0 if _was_standing or not goes else signf(velocity.x) * AHEAD)
-	_sound(_toll_sound, _toll_sound.stream, wave.global_position.y, 0.0)
+	_sound(_toll_sound, _toll_sound.stream, wave.global_position.y, toll_db)
 	tolled.emit()
 
 

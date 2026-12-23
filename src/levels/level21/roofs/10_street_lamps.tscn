@@ -84,4 +84,3 @@ is_first = true
 position = Vector2(40, -40)
 size = Vector2i(6, 12)
 middle = Vector2(168, 6)
-ease_time = 0.7

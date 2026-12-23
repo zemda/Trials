@@ -25,6 +25,5 @@ width = 80.0
 position = Vector2(320, -344)
 size = Vector2i(50, 24)
 look = Vector2(-2, 0)
-pans = 0.35
 
 [editable path="Checkpoint"]

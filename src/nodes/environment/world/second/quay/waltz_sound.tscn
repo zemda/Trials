@@ -5,7 +5,7 @@
 
 [node name="WaltzSound" type="AudioStreamPlayer2D"]
 stream = ExtResource("stream")
-volume_db = -7.0
+volume_db = -10
 max_distance = 2000.0
 attenuation = 1.6
 bus = &"SFX"

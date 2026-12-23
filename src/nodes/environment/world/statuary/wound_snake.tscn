@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hall_snake.tscn" id="snake"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/hall_viper.tres" id="viper_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/hall_snake_wound_shape.png" id="wound"]
+
+[node name="WoundSnake" node_paths=PackedStringArray("wound") instance=ExtResource("snake")]
+lies = Vector2(5, -17)
+wound = NodePath("Wound")
+
+[node name="Wound" type="Sprite2D" parent="." index="0"]
+material = ExtResource("viper_skin")
+texture = ExtResource("wound")
+centered = false
+offset = Vector2(-22, -8)
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 78)
+
+[node name="Neck" parent="." index="1"]
+gradient = null

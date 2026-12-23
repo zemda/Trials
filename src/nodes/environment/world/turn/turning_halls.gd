@@ -47,12 +47,12 @@ func _ready() -> void:
 	# started without the menu the player comes after the level
 	if not _player.is_node_ready():
 		await _player.ready
-	_player.camera.halls = mirror
+	_player.camera.follower = HallCamera.new(_player.camera, _player, mirror)
 
 
 func _exit_tree() -> void:
 	if is_instance_valid(_player):
-		_player.camera.halls = null
+		_player.camera.follower = null
 
 
 ## the ceiling is the floor from now on, or the other way round

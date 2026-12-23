@@ -18,7 +18,7 @@ centered = false
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("piece_sound")
 stream = ExtResource("12_gate_")
-volume_db = -2.0
+volume_db = -5
 max_distance = 1200
 attenuation = 1.6
 bus = &"SFX"

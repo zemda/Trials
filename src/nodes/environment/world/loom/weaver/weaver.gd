@@ -9,8 +9,6 @@ signal pulled
 signal landed
 
 const TILE := 16.0
-## tiles round her box that her tied legs cover
-const LEGS_COVER := Vector2(2.5, 2.0)
 
 ## in tiles
 @export var size := Vector2(8.0, 6.0)
@@ -169,12 +167,6 @@ func stand(knots: int) -> void:
 ## over the floor, in px
 func box(middle_at := height) -> Rect2:
 	return _box_of(size, middle_at)
-
-
-## whether one would not see that place, as she will hang
-func hides(at: Vector2) -> bool:
-	var more := LEGS_COVER * TILE
-	return box(stage.height * TILE).grow_individual(more.x, more.y, more.x, more.y).has_point(to_global(at))
 
 
 ## the piece of a thread that lies in her, as shares of it from 0 to 1. There is none when the second is not the larger one, a thread along her edge only touches her

@@ -161,8 +161,8 @@ material = ExtResource("marble")
 instance_shader_parameters/most = 0.7
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 296, 34)
-position = Vector2(840, -160)
+region_rect = Rect2(-60, 0, 356, 34)
+position = Vector2(780, -160)
 texture = ExtResource("beam")
 centered = false
 

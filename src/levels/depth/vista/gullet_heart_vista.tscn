@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/fold.svg" id="wall_fold"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/hall.svg" id="wall_hall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/mouths.svg" id="wall_mouths"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/answer.svg" id="wall_answer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/answer.png" id="wall_answer"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/rhythm.svg" id="wall_rhythm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/beats.svg" id="wall_beats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/wall/gap.svg" id="wall_gap"]
@@ -250,7 +250,7 @@ script = ExtResource("sheet")
 
 [node name="WallAnswer" type="Sprite2D" parent="Wall"]
 material = SubResource("WallAnswerSkin")
-position = Vector2(5295, -852)
+position = Vector2(5298, -922)
 texture = ExtResource("wall_answer")
 centered = false
 script = ExtResource("sheet")

@@ -5,6 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/palette.svg" id="palette"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.svg" id="face_boards"]
 [ext_resource type="PackedScene" path="res://levels/level26/epilogue/house_asleep.tscn" id="house_asleep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/boards_away.png" id="boards_away"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/lit_boards.gdshader" id="lit_boards"]
+
+[sub_resource type="ShaderMaterial" id="LitBoards"]
+shader = ExtResource("lit_boards")
+shader_parameter/grain = ExtResource("boards_away")
+shader_parameter/lamp_color = Color(1, 0.72, 0.42, 1)
+shader_parameter/gain = 0.9
+shader_parameter/light_steps = 26.0
 
 [node name="Depth" instance=ExtResource("outdoor_depth")]
 light = ExtResource("light")
@@ -14,9 +23,20 @@ light = ExtResource("light")
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("palette")
 face_detail = ExtResource("face_boards")
+other_cells = Array[Rect2i]([Rect2i(0, 0, 181, 9)])
+other_detail = ExtResource("boards_away")
 
 [node name="Structure" parent="." index="1"]
 rules = Array[Resource]([])
 
 [node name="Dust" parent="Air" index="0"]
 color = Color(0.95, 0.8, 0.6, 0.2)
+
+[node name="LitBoards" type="ColorRect" parent="." groups=["under_boards"]]
+z_index = -3
+texture_filter = 1
+material = SubResource("LitBoards")
+offset_left = 16.0
+offset_top = -14.0
+offset_right = 2880.0
+mouse_filter = 2

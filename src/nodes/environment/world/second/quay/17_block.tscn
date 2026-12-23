@@ -24,7 +24,7 @@ centered = false
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("17_chain")
-volume_db = -1.0
+volume_db = -4
 max_distance = 900
 attenuation = 1.6
 bus = &"SFX"

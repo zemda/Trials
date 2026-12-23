@@ -18,7 +18,7 @@ region_rect = Rect2(0, 0, 60, 1700)
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("13_timber")
-volume_db = 3.0
+volume_db = -2
 max_distance = 1500
 attenuation = 1.6
 bus = &"SFX"

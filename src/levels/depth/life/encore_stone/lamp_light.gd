@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 			var light := lights[i]
 			_turn(i, light.global_position, light.scale.x, light.visible, delta)
 	else:
-		_turn(0, _gaze.eyes(), _gaze.side, true, delta)
+		_turn(0, _gaze.eyes(), _gaze.light_side, true, delta)
 	_show()
 
 

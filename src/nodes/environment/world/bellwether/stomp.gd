@@ -15,6 +15,8 @@ const HEARD := 1100.0
 ## whose near feet come down here
 @export var houses: Array[WalkingHouse] = []
 
+# x of the feet that came down in this tick
+var _down: Array[float] = []
 # x, seconds left, seconds in all
 var _marks: Array[Vector3] = []
 var _shown := false
@@ -32,13 +34,15 @@ func _init() -> void:
 func _ready() -> void:
 	for house in houses:
 		house.walks_on(global_position.x, global_position.x + length, global_position.y)
-		house.stamped.connect(_fall)
+		# the picture he dies in has the foot on him
+		house.stamped.connect(func(x: float) -> void: _down.append(x))
 	var sound := SoundCue.under(self, HEARD)
 	lifted.connect(sound.say_at.bind(&"stomp_comes"))
 	fell.connect(sound.say_at.bind(&"stomp"))
 
 
 func reset() -> void:
+	_down.clear()
 	_marks.clear()
 	_in_air = 0
 	queue_redraw()
@@ -51,6 +55,8 @@ func mark(x: float, after: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	while not _down.is_empty():
+		_fall(_down.pop_front())
 	for i in range(_marks.size() - 1, -1, -1):
 		_marks[i].y -= delta
 		if _marks[i].y <= 0.0:

@@ -8,7 +8,7 @@
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("02_stones")
-volume_db = 4
+volume_db = -4
 max_distance = 760
 attenuation = 1.6
 bus = &"SFX"

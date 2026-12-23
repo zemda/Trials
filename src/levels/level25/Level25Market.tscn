@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" path="res://levels/level25/market/07_well.tscn" id="14_3kcuk"]
 [ext_resource type="PackedScene" path="res://levels/level25/market/08_street.tscn" id="15_u1bm2"]
 [ext_resource type="PackedScene" path="res://levels/level25/market/09_doors.tscn" id="16_0uus8"]
-[ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="17_iygvh"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/gaze/gaze.tscn" id="17_iygvh"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/left_body.tscn" id="18_lb0dy"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_creep.tscn" id="19_cr33p"]
 

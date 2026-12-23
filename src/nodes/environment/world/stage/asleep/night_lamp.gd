@@ -26,3 +26,4 @@ func _process(delta: float) -> void:
 		return
 	_level = level
 	get_tree().set_group(LIT, &"modulate", Color(level, level, level))
+	UnderBoards.tell(get_tree(), "alone_power", level)

@@ -5,6 +5,8 @@ extends Heartbeat
 signal struck(knot: int)
 signal moved
 signal wrote(knot: int)
+## the light starts from somewhere else
+signal set_out
 
 @export var knots := 16
 ## s the light stays on a knot
@@ -26,6 +28,8 @@ var _tick := 0
 var _knot_ticks := 15
 ## caught just ahead of the light, it waits for the next round
 var _fresh := -1
+## knots the answer is behind the light, 0 for none
+var _echo := 0
 var _ways: Array[VeinWay] = []
 var _rooms: Array[Rect2] = []
 
@@ -80,10 +84,13 @@ func rank(knot: int) -> int:
 	return written.find(knot)
 
 
-## ticks until the light is on the knot again
+## ticks until the light or its answer is on the knot
 func ticks_to(knot: int) -> int:
-	var away := posmod(knot * _knot_ticks - _tick, knots * _knot_ticks)
-	return away + knots * _knot_ticks if knot == _fresh else away
+	var bar := knots * _knot_ticks
+	var away := posmod(knot * _knot_ticks - _tick, bar)
+	if knot == _fresh:
+		away += bar
+	return mini(away, posmod((knot + _echo) * _knot_ticks - _tick, bar)) if _echo > 0 else away
 
 
 ## where the light is, in knots from the first one on
@@ -98,6 +105,7 @@ func _physics_process(delta: float) -> void:
 	var now := _tick / _knot_ticks
 	if now != light:
 		light = now
+		_echo = _nearest_way().knots_behind()
 		_arrive()
 		moved.emit()
 	if _is_pressed() and is_here():
@@ -106,22 +114,32 @@ func _physics_process(delta: float) -> void:
 
 
 func _arrive() -> void:
+	var behind := posmod(light - _echo, knots)
+	var is_round := light != _fresh and light in written
+	var is_answered := _echo > 0 and behind in written
 	if light == _fresh:
 		_fresh = -1
-	elif light in written:
-		if is_here():
-			_beat()
+	if (is_round or is_answered) and is_here():
+		_beat()
+	if is_round:
 		struck.emit(light)
+	if is_answered:
+		struck.emit(behind)
 
 
 func _target() -> int:
 	if _is_thick(light):
 		return light
 	var side := 1 if 2 * (_tick % _knot_ticks) >= _knot_ticks else -1
+	var burns := light
 	for near: int in [posmod(light + side, knots), posmod(light - side, knots)]:
-		if _is_thick(near) and not near in written:
-			return near
-	return light
+		if _is_thick(near):
+			if not near in written:
+				return near
+			# elsewhere he may want to forget it
+			if _echo > 0 and burns == light:
+				burns = near
+	return burns
 
 
 func _write(knot: int) -> void:
@@ -139,14 +157,24 @@ func _write(knot: int) -> void:
 ## death puts out nothing, only the light starts over
 func reset() -> void:
 	super()
-	light = _nearest_way().begins
-	_tick = light * _knot_ticks
-	_fresh = -1
 	# back from a save
 	if written.is_empty():
 		written = kept.duplicate()
-	moved.emit()
+	_set_out(_nearest_way().begins)
 
 
+## where it is answered the light sets out beside him at a new flag, so he can run with it
 func keep() -> void:
 	kept = written.duplicate()
+	var way := _nearest_way()
+	if way.echo > 0.0:
+		_set_out(way.knot_at(_player.global_position))
+
+
+func _set_out(from: float) -> void:
+	_tick = roundi(from * _knot_ticks) % (knots * _knot_ticks)
+	@warning_ignore("integer_division")
+	light = _tick / _knot_ticks
+	_fresh = -1
+	set_out.emit()
+	moved.emit()

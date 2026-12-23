@@ -7,9 +7,12 @@ uniform vec4 dark : source_color = vec4(0.13, 0.045, 0.08, 1.0);
 uniform vec4 body : source_color = vec4(0.44, 0.21, 0.27, 1.0);
 uniform vec4 shine : source_color = vec4(0.78, 0.55, 0.55, 1.0);
 uniform vec4 lamp : source_color = vec4(1.0, 0.74, 0.36, 1.0);
+uniform vec4 ember : source_color = vec4(1.0, 0.36, 0.2, 1.0);
 uniform float shadow = 0.5;
 // px along the line at which the light is, and how long a line that ends where it begins is
 uniform float light = -1000.0;
+// px along the line at which its answer is
+uniform float answer = -1000.0;
 uniform float loop = 0.0;
 uniform float glow = 0.0;
 
@@ -42,9 +45,12 @@ void fragment() {
 		float tone = floor((sun * 0.95 + (skin.r - 0.5) * 0.7) * STEPS + 0.5) / STEPS;
 		vec3 tint = mix(dark.rgb, body.rgb, smoothstep(0.0, 0.62, tone));
 		tint = mix(tint, shine.rgb, smoothstep(0.62, 1.05, tone));
-		float away = abs(at.x * wide * TEXTURE_PIXEL_SIZE.y / TEXTURE_PIXEL_SIZE.x - light);
+		vec2 away = abs(at.x * wide * TEXTURE_PIXEL_SIZE.y / TEXTURE_PIXEL_SIZE.x - vec2(light, answer));
 		away = loop > 0.0 ? min(away, abs(loop - away)) : away;
-		float shines = max(exp(-away / REACH), glow);
-		COLOR = vec4(mix(tint, lamp.rgb * (0.35 + 0.75 * up), shines * (0.35 + 0.65 * skin.r)), 1.0);
+		vec2 shines = exp(-away / REACH);
+		float lit = 0.35 + 0.75 * up;
+		float takes = 0.35 + 0.65 * skin.r;
+		tint = mix(tint, ember.rgb * lit, shines.y * takes);
+		COLOR = vec4(mix(tint, lamp.rgb * lit, max(shines.x, glow) * takes), 1.0);
 	}
 }

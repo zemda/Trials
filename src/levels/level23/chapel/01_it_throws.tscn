@@ -55,4 +55,3 @@ ground = NodePath("../LooseGround")
 position = Vector2(-288, -136)
 size = Vector2i(22, 17)
 look = Vector2(15, -6.2)
-pans = 0.45

@@ -21,10 +21,12 @@ script = ExtResource("2_glow")
 
 [node name="Knock" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_knock")
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="Below" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("below")
+volume_db = -4.0
 bus = &"SFX"
 
 [connection signal="beat" from="." to="Knock" method="play"]

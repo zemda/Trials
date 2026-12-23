@@ -131,7 +131,7 @@ void fragment() {
 #endif
 		if (inside >= 0.0) {
 			skin = stony(skin, stone);
-		} else if (inside > -14.0) {
+		} else if (inside > -seam) {
 			skin.glow = HERS * vec3(1.0, 1.1, 1.0);
 		}
 		COLOR = vec4(in_light(skin, at), form.a) * tone;

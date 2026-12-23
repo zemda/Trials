@@ -23,7 +23,7 @@ texture = ExtResource("09_splint")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("room_sound")
 stream = ExtResource("09_front")
-volume_db = -2.0
+volume_db = -6
 max_distance = 1000
 attenuation = 1.6
 bus = &"SFX"

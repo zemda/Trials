@@ -47,6 +47,7 @@ func _show_water() -> void:
 	if in_row != null:
 		var center := DepthPlane.view_center(get_viewport()).y
 		water = center + (water - center) * HousePainter.size_at(in_row.row)
+		set_instance_shader_parameter(HouseFigure.DEPTH, minf(in_row.row - HouseRows.eye(), 0.0))
 	set_instance_shader_parameter(HouseFigure.WATERLINE, water)
 
 

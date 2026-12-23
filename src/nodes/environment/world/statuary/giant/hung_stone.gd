@@ -6,12 +6,11 @@ extends AnimatableBody2D
 signal taken
 signal let_down
 
-const OUT_OF_SIGHT := 900.0
 const LINKS := 12
 
 @export var size := Vector2(80.0, 24.0)
 @export var hands: Array[StoneLift] = []
-## what its chain hangs from, from its place. Without it two chains run up out of sight
+## what its chain hangs from, from its place. Without it it lies on what stands there
 @export var hook := Vector2.ZERO
 
 var _gaze: PlayerGaze
@@ -76,14 +75,12 @@ func _slacken() -> void:
 
 
 func _links(lifted: float) -> PackedVector2Array:
-	var end := Vector2(size.x * 0.5 - 8.0, 6.0 - size.y)
-	var up := Vector2(end.x, lifted - OUT_OF_SIGHT)
+	var links := PackedVector2Array()
 	if hook != Vector2.ZERO:
-		var links := PackedVector2Array()
+		var end := Vector2(size.x * 0.5 - 8.0, 6.0 - size.y)
 		_sag(links, Vector2(-end.x, end.y), lifted, 0)
 		_sag(links, end, lifted, LINKS)
-		return links
-	return PackedVector2Array([Vector2(-end.x, end.y), Vector2(-up.x, up.y), up, end])
+	return links
 
 
 ## a chain as long as it was hung, slack it falls in a loop and lies down on the bar

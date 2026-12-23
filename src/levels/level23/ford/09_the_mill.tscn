@@ -65,13 +65,11 @@ left = 6800.0
 top = 75.0
 bottom = 555.0
 further = Vector2(7120, 7024)
-calm = true
 looks_down = 50.0
 
 [node name="ViewEast" parent="Pieces" instance=ExtResource("b_view")]
 between = Vector2(7216, 9000)
 left = 7024.0
-calm = true
 
 [connection signal="struck" from="Pieces/Sheaf" to="Pieces/View" method="look_down"]
 [connection signal="muffled" from="Pieces/Sheaf" to="Pieces/Hand" method="shrug"]

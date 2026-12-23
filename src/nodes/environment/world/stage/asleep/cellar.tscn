@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/under_boards.gd" id="under_boards"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/folded_sets.gd" id="folded_sets"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/asleep/folded_set.tscn" id="folded_set"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/under_boards.gdshader" id="under"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/folded_set.gdshader" id="fold"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/under_boards_air.gdshader" id="air"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/vault.png" id="vault"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/vault_n.png" id="vault_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/wheel.png" id="wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/wheel_n.png" id="wheel_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/timber.png" id="timber"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/timber_n.png" id="timber_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/fold_shape.png" id="fold_shape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/cellar/fold_n.png" id="fold_n"]
+[ext_resource type="Texture2D" path="res://levels/depth/life/herd/fog_noise.tres" id="dust"]
+
+[sub_resource type="ShaderMaterial" id="Under"]
+shader = ExtResource("under")
+shader_parameter/night = Color(0.2, 0.2, 0.27, 1)
+shader_parameter/light_steps = 22.0
+shader_parameter/lamp_color = Color(1, 0.76, 0.47, 1)
+shader_parameter/ray_gain = 1.7
+shader_parameter/glow_gain = 0.8
+
+[sub_resource type="ShaderMaterial" id="Fold"]
+shader = ExtResource("fold")
+shader_parameter/plane = 0.95
+shader_parameter/fold_shape = ExtResource("fold_shape")
+shader_parameter/fold_normal = ExtResource("fold_n")
+shader_parameter/night = Color(0.2, 0.2, 0.27, 1)
+shader_parameter/light_steps = 22.0
+shader_parameter/lamp_color = Color(1, 0.76, 0.47, 1)
+shader_parameter/ray_gain = 1.4
+shader_parameter/glow_gain = 0.55
+
+[sub_resource type="ShaderMaterial" id="Air"]
+shader = ExtResource("air")
+shader_parameter/near_plane = 1.0
+shader_parameter/far_plane = 0.87
+shader_parameter/dust = ExtResource("dust")
+shader_parameter/lamp_color = Color(1, 0.68, 0.38, 1)
+shader_parameter/ray_gain = 1.35
+shader_parameter/glow_gain = 0.07
+
+[sub_resource type="CanvasTexture" id="Vault"]
+diffuse_texture = ExtResource("vault")
+normal_texture = ExtResource("vault_n")
+
+[sub_resource type="CanvasTexture" id="Wheel"]
+diffuse_texture = ExtResource("wheel")
+normal_texture = ExtResource("wheel_n")
+
+[sub_resource type="CanvasTexture" id="Timber"]
+diffuse_texture = ExtResource("timber")
+normal_texture = ExtResource("timber_n")
+
+[node name="Cellar" type="Node2D"]
+z_index = 1
+texture_filter = 1
+script = ExtResource("under_boards")
+
+[node name="Dark" type="ColorRect" parent="."]
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 2880.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.012, 0.011, 0.014, 1)
+
+[node name="Vault" type="Node2D" parent="."]
+script = ExtResource("depth_plane")
+depth_scale = 0.87
+
+[node name="Bricks" type="Sprite2D" parent="Vault" groups=["under_boards"]]
+modulate = Color(0.7, 0.7, 0.78, 1)
+material = SubResource("Under")
+instance_shader_parameters/plane = 0.87
+position = Vector2(-384, 4)
+texture_repeat = 2
+texture = SubResource("Vault")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 176)
+
+[node name="Wheel" type="Node2D" parent="."]
+script = ExtResource("depth_plane")
+depth_scale = 0.92
+
+[node name="Wheel" type="Sprite2D" parent="Wheel"]
+material = SubResource("Under")
+instance_shader_parameters/plane = 0.92
+position = Vector2(276, 16)
+texture = SubResource("Wheel")
+centered = false
+
+[node name="Sets" type="Node2D" parent="." groups=["under_boards"]]
+material = SubResource("Fold")
+script = ExtResource("depth_plane")
+depth_scale = 0.95
+
+[node name="Worlds" type="Node2D" parent="Sets"]
+use_parent_material = true
+position = Vector2(0, 92)
+script = ExtResource("folded_sets")
+folded = ExtResource("folded_set")
+
+[node name="Air" type="ColorRect" parent="." groups=["under_boards"]]
+material = SubResource("Air")
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 2880.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="Timber" type="Sprite2D" parent="."]
+material = SubResource("Under")
+position = Vector2(16, 4)
+texture_repeat = 2
+texture = SubResource("Timber")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 0, 2864, 144)

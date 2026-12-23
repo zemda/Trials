@@ -95,7 +95,7 @@ enable_node_path = NodePath("../Whirls")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("10_coat_")
-volume_db = 5.0
+volume_db = -3
 max_distance = 620.0
 attenuation = 1.6
 bus = &"SFX"

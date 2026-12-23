@@ -144,7 +144,7 @@ bolt = NodePath("..")
 [node name="Cry" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("bolt")]
 script = ExtResource("struck_sound")
 stream = ExtResource("08_boatman_")
-volume_db = 3.0
+volume_db = -5
 max_distance = 900.0
 attenuation = 1.6
 bus = &"SFX"

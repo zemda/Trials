@@ -35,12 +35,13 @@ func _ready() -> void:
 	_look.set_shader_parameter(&"length", length * TILE)
 	_cut_skin()
 	house.went_back.connect(_set_back)
+	# it sags either way up
+	house.hung.connect(func(turned_over: bool) -> void: _skin.scale.y = -1.0 if turned_over else 1.0)
 
 
 func _set_back() -> void:
 	_bright = light.bright()
 	_before = _bright
-	_skin.scale.y = -1.0 if house.is_turned else 1.0
 	_be_firm()
 
 

@@ -40,7 +40,6 @@ func come(room: SubViewport, after: float, nth: int) -> void:
 	_puppet.material = wood
 	_puppet.modulate = in_the_dark
 	_puppet.ceiling = -900.0
-	_puppet.visible = false
 
 
 func put_away() -> void:
@@ -59,7 +58,6 @@ func act_on(delta: float, bow: float, seen: float) -> void:
 	_time += delta
 	if _time < _waits:
 		return
-	_puppet.visible = true
 	if _puppet.hangs():
 		_puppet.thank(1.0, bow)
 	else:

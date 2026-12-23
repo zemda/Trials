@@ -17,7 +17,7 @@ patch_margin_bottom = 0
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("piece_sound")
 stream = ExtResource("09_door_")
-volume_db = -3.0
+volume_db = -8
 max_distance = 700
 attenuation = 1.6
 bus = &"SFX"

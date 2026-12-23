@@ -1,26 +1,23 @@
 class_name PaintPot
 extends StoneLift
-## The pot of somebody who paints. He lifts it out of his way and lets it down again, whoever stands on it or under it.
+## The pot of somebody who paints. It hangs out of his way, he lets it down to whoever comes up his bridges and hauls it up with him.
 
 signal starts
 ## he has hit it from below, or it came down on him
 signal spilt
 
 ## px of the hand between two grips on the rope
-const GRIP := 26.0
+const GRIP := 40.0
 const REACHES := Vector2(0.5, -0.45)
 ## px beside it from which one still jumps for it
 const NEAR := Vector2(48.0, 96.0)
 
 @export var rise := 192.0
 ## px per s
-@export var up_speed := 100.0
-@export var down_speed := 130.0
-## s it hangs down there, and up there
-@export var hangs := 2.2
-@export var stays := 1.8
-## s, for somebody who is ready for it
-@export var soon := 0.5
+@export var up_speed := 170.0
+@export var down_speed := 170.0
+## round its lowest place, who stands in here is waited for
+@export var comes_for := Rect2(-40.0, -184.0, 240.0, 304.0)
 @export var picture: Node2D
 ## from its handle up to the wheel
 @export var rope: Sprite2D
@@ -28,8 +25,7 @@ const NEAR := Vector2(48.0, 96.0)
 @export var tail: Array[Sprite2D] = []
 @export var arm: Node2D
 
-var _goes_up := false
-var _waits := 0.0
+var _goes_up := true
 var _was_touched := false
 
 @onready var _player: Player = GameManager.get_player()
@@ -44,27 +40,20 @@ func _ready() -> void:
 
 
 func reset() -> void:
-	_goes_up = false
-	_waits = hangs
+	_goes_up = true
 	_was_touched = false
 	super()
+	height = rise
+	halt()
+	_place()
+	reset_physics_interpolation()
 
 
 func _physics_process(delta: float) -> void:
-	if _waits > soon and (_is_wanted_low() if _goes_up else _is_wanted_high()):
-		_waits = soon
-	if _waits > 0.0:
-		halt()
-		_place()
-		_waits -= delta
-		if _waits <= 0.0:
-			_goes_up = not _goes_up
-			starts.emit()
-	else:
-		var to := rise if _goes_up else 0.0
-		climb(to, up_speed if _goes_up else down_speed, delta, _player)
-		if height == to:
-			_waits = stays if _goes_up else hangs
+	if _is_wanted_up() != _goes_up:
+		_goes_up = not _goes_up
+		starts.emit()
+	climb(rise if _goes_up else 0.0, up_speed if _goes_up else down_speed, delta, _player)
 	var is_touched := _belly().intersects(_player.body_rect())
 	if is_touched and not _was_touched:
 		spilt.emit()
@@ -83,12 +72,13 @@ func is_at_its_side(who: Player) -> bool:
 			and body.end.y > _bottom - 8.0 and body.position.y < _bottom + size.y
 
 
-func _is_wanted_high() -> bool:
-	return holds(_player) or _player.is_on_floor() and is_under(_player)
-
-
-func _is_wanted_low() -> bool:
-	return _player.is_on_floor() and is_at_its_side(_player)
+func _is_wanted_up() -> bool:
+	if _player.is_dead or holds(_player):
+		return true
+	if not _player.is_on_floor():
+		return _goes_up
+	var body := _player.body_rect()
+	return not comes_for.has_point(Vector2(body.get_center().x - global_position.x, body.end.y - _bottom))
 
 
 func _beside(body: Rect2) -> float:

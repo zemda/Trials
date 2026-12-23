@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3]
 
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/encore_takes.ogg" id="2"]
 
 [ext_resource type="Script" path="res://core/run/level_view.gd" id="3"]
 
@@ -16,9 +15,9 @@ path = "res://levels/level26/Level26Encore.tscn"
 acts = PackedStringArray("res://levels/level26/Level26Harbour.tscn", "res://levels/level26/Level26Beast.tscn", "res://levels/level26/Level26Town.tscn", "res://levels/level26/Level26Weave.tscn", "res://levels/level26/Level26Stone.tscn", "res://levels/level26/Level26Loft.tscn")
 epilogue = PackedStringArray("res://levels/level26/Level26Asleep.tscn", "res://levels/level26/Level26FirstLight.tscn")
 title = "Level 26"
-farewell = "that was the last one"
 place = "Theatre"
 view = SubResource("View")
 board = "level_time_Level26"
-music = ExtResource("2")
+pack = "world26"
+music = "res://assets/effects_sounds/encore_takes.ogg"
 hit_stays = true

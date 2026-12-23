@@ -51,6 +51,7 @@ script = ExtResource("3_over")
 
 [node name="Groan" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("groan")
+volume_db = -9.0
 bus = &"SFX"
 
 [connection signal="turned" from="." to="Groan" method="play"]

@@ -14,3 +14,8 @@ answer = 0.4
 now_and_then = Dictionary[StringName, float]({
 &"pulley": 21.0
 })
+trims = Dictionary[StringName, float]({
+&"fog": -8.0,
+&"under_stage": -4.0,
+&"pine_step": -4.0
+})

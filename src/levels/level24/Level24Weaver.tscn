@@ -102,6 +102,9 @@ spool = NodePath("../ThreadSpool")
 position = Vector2(64, 624)
 reach = 44.0
 
+[node name="Blade" parent="Shuttle" index="1"]
+z_index = 2
+
 [node name="Cue" type="Node" parent="Shuttle" node_paths=PackedStringArray("fight", "shuttle", "reel")]
 script = ExtResource("16_shuttle_cue")
 fight = NodePath("../../WeaverFight")

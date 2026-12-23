@@ -97,7 +97,7 @@ region_rect = Rect2(0, 0, 128, 320)
 [node name="Thunder" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("bolt")]
 script = ExtResource("struck_sound")
 stream = ExtResource("08_strike")
-volume_db = -15.0
+volume_db = -23
 max_distance = 2400.0
 attenuation = 1.6
 bus = &"SFX"

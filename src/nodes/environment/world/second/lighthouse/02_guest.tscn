@@ -53,7 +53,7 @@ enable_node_path = NodePath("../ManCaught")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("piece_sound")
 stream = ExtResource("02_guest_")
-volume_db = 6.0
+volume_db = -2
 max_distance = 700
 attenuation = 1.6
 bus = &"SFX"

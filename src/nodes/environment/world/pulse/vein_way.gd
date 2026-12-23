@@ -1,36 +1,36 @@
 class_name VeinWay
 extends Line2D
 ## one drawing of the vein along a way of his, the knots lie evenly on it from its first point on
-## 55 tiles long and the light runs as fast as he does
+## 55 px from one to the next and the light runs as fast as he does
 
 signal lit(at: Vector2)
 signal went_out(at: Vector2)
-signal thudded_again(at: Vector2)
+signal answered(at: Vector2)
 
 const FLASH := 0.45
 const BEATS := Color(1.0, 0.95, 0.86)
 const WRITES := Color(1.0, 0.72, 0.34)
+const ANSWERS := Color(1.0, 0.36, 0.2)
 ## parts of the halo, a thud opens, a knot he writes closes
 const WIDE := 1.15
 const CLOSE := 0.3
 const MARGIN := 64.0
 const LIGHT := &"light"
+const ANSWER := &"answer"
 const LOOP := &"loop"
 
-## s after each thud at which it comes up once more, a whole number of knots, 0 for never
+## s behind the light at which an answer follows and beats what he has written, a whole number of knots, 0 for never
 @export var echo := 0.0
 ## the knot on its first point, where the light comes in and starts over after a death
 @export var begins := 0
+## how many lie on it, for the rest of the bar the light is on another one
+@export var spans := 16
 
 var _places := PackedVector2Array()
 var _length := 0.0
 var _thick := {}
 var _flash := INF
 var _closes := false
-## knots at which a thud is still to come up again
-var _due := PackedByteArray()
-## where one came up last, his answer may come a knot late
-var _came_up := -1
 
 @onready var _vein := Vein.of(self)
 @onready var _skin := material as ShaderMaterial
@@ -38,6 +38,7 @@ var _came_up := -1
 @onready var _halo: Sprite2D = $Flash
 @onready var _embers: CPUParticles2D = $Embers
 @onready var _light: Node2D = $Light
+@onready var _answer: Node2D = $Answer
 @onready var _seen: VisibleOnScreenNotifier2D = $Seen
 
 
@@ -48,8 +49,10 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_vein.join(self)
 	_vein.moved.connect(_on_moved)
-	_vein.beat.connect(_on_beat)
+	_vein.struck.connect(_on_struck)
 	_vein.wrote.connect(_on_wrote)
+	_vein.set_out.connect(_wake)
+	_answer.visible = echo > 0.0
 	_seen.rect = (global_transform.affine_inverse() * bounds()).grow(MARGIN)
 	_seen.screen_entered.connect(_wake)
 	_seen.screen_exited.connect(set_physics_process.bind(false))
@@ -64,7 +67,30 @@ func thicken(knot: int) -> void:
 
 
 func is_thick(knot: int) -> bool:
-	return _thick.has(knot) or knot in _due or knot == _came_up
+	return _thick.has(knot)
+
+
+func carries(knot: int) -> bool:
+	return _since_begin(knot) < spans
+
+
+func knots_behind() -> int:
+	return roundi(echo / _vein.knot_time)
+
+
+## where on the vein somebody is, in knots
+func knot_at(world: Vector2) -> float:
+	var at := to_local(world)
+	var least := INF
+	var gone := 0.0
+	var there := 0.0
+	for i in points.size() - 1:
+		var near := Geometry2D.get_closest_point_to_segment(at, points[i], points[i + 1])
+		if at.distance_to(near) < least:
+			least = at.distance_to(near)
+			there = gone + points[i].distance_to(near)
+		gone += points[i].distance_to(points[i + 1])
+	return begins + there / gone * spans
 
 
 ## where the knot is, in its own space
@@ -98,7 +124,7 @@ func _along(phase: float) -> Vector2:
 	if _length == 0.0:
 		for i in points.size() - 1:
 			_length += points[i].distance_to(points[i + 1])
-	var left := _length * phase / Vein.of(self).knots
+	var left := _length * minf(phase / spans, 1.0)
 	for i in points.size() - 1:
 		var leg := points[i].distance_to(points[i + 1])
 		if left <= leg:
@@ -108,8 +134,6 @@ func _along(phase: float) -> Vector2:
 
 
 func reset() -> void:
-	_due.clear()
-	_came_up = -1
 	_flash = INF
 	_halo.hide()
 	_wake()
@@ -119,44 +143,49 @@ func _wake() -> void:
 	set_physics_process(_seen.is_on_screen())
 	_carry_light()
 	_light.reset_physics_interpolation()
+	_answer.reset_physics_interpolation()
 	_knots.refresh()
 
 
 func _carry_light() -> void:
-	var phase := _since_begin(_vein.phase())
-	_light.position = _along(phase)
-	_skin.set_shader_parameter(LIGHT, _length * phase / _vein.knots)
+	_carry(_light, _vein.phase(), LIGHT)
+	if echo > 0.0:
+		_carry(_answer, _vein.phase() - echo / _vein.knot_time, ANSWER)
+
+
+func _carry(glow: Node2D, phase: float, uniform_name: StringName) -> void:
+	var gone := _since_begin(phase)
+	glow.position = _along(gone)
+	glow.visible = gone < spans
+	_skin.set_shader_parameter(uniform_name, _length * gone / spans)
+	if gone == 0.0:
+		glow.reset_physics_interpolation()
 
 
 func _physics_process(_delta: float) -> void:
 	_carry_light()
-	if _since_begin(_vein.phase()) == 0.0:
-		_light.reset_physics_interpolation()
 
 
 func _on_moved() -> void:
-	var due := _due.find(_vein.light)
-	if due >= 0:
-		_due.remove_at(due)
-		_came_up = _vein.light
-		_show_flash(_vein.light, WRITES)
-		thudded_again.emit(to_global(place(_vein.light)))
-	elif _came_up != posmod(_vein.light - 1, _vein.knots):
-		_came_up = -1
 	if _seen.is_on_screen():
 		_knots.refresh()
 
 
-func _on_beat() -> void:
-	_show_flash(_vein.light, BEATS)
-	if echo > 0.0:
-		_due.append(posmod(_vein.light + roundi(echo / _vein.knot_time), _vein.knots))
+func _on_struck(knot: int) -> void:
+	if not carries(knot):
+		return
+	if knot == _vein.light:
+		_show_flash(knot, BEATS)
+	else:
+		_show_flash(knot, ANSWERS)
+		answered.emit(to_global(place(knot)))
 
 
 func _on_wrote(knot: int) -> void:
-	_show_flash(knot, WRITES, true)
-	lit.emit(to_global(place(knot)))
-	if _vein.lost >= 0:
+	if carries(knot):
+		_show_flash(knot, WRITES, true)
+		lit.emit(to_global(place(knot)))
+	if _vein.lost >= 0 and carries(_vein.lost):
 		_embers.position = place(_vein.lost)
 		_embers.restart()
 		went_out.emit(to_global(_embers.position))

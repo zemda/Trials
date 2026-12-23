@@ -1,0 +1,4 @@
+[gd_scene format=3]
+
+[node name="FoldedSet" type="Sprite2D"]
+use_parent_material = true

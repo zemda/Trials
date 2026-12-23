@@ -13,8 +13,10 @@ const TORN := 1500.0
 
 var _player: Player
 var _rig: PlayerRig
-var _height := 0.0
 var _torn := 0.0
+var _is_behind := false
+
+@onready var _front := z_index
 
 
 func _ready() -> void:
@@ -30,8 +32,6 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var climbed := _height - _player.global_position.y
-	_height = _player.global_position.y
 	lean = lerpf(lean, 0.0 if not is_nan(held_at) else _player.velocity.x * LAGS, 1.0 - exp(-FOLLOWS * delta))
 	var back := _player.global_position + SPRITE_BACK
 	var turned := -1.0 if _player.animated_sprite_2d.flip_h else 1.0
@@ -39,5 +39,10 @@ func _physics_process(delta: float) -> void:
 		var pose := _rig.view.current_pose() as RigPose
 		back = pose.points[RigPose.CHEST] + Vector2(0.0, SHOULDER.y)
 		turned = clampf(pose.yaw * 2.0, -1.0, 1.0)
+		if not is_nan(held_at):
+			hold_by(pose)
 	_torn = _torn + TORN * delta if _player.is_dead else 0.0
-	step(back - Vector2(SHOULDER.x * turned, _torn), back.x, climbed, delta)
+	step(back - Vector2(SHOULDER.x * turned, _torn), delta)
+	# let go of, it leads off to the edge from behind him until it is straight
+	_is_behind = is_nan(held_at) and bends_at() != Vector2.INF and (_is_behind or is_used())
+	z_index = 0 if _is_behind else _front

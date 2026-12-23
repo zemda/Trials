@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamSynchronized" script_class="LayeredMusic" format=3]
+
+[ext_resource type="Script" path="res://core/game/layered_music.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/gullet_beating.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/gullet_silent.ogg" id="3"]
+
+[resource]
+script = ExtResource("1")
+rise = 0.6
+fall = 0.05
+stream_count = 2
+stream_0/stream = ExtResource("2")
+stream_1/stream = ExtResource("3")
+stream_1/volume = -80.0

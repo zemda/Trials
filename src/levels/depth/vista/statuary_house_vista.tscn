@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/giant_arm.svg" id="giant_arm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/inlay.svg" id="inlay"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/crowd.svg" id="crowd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/hunt_shape.png" id="hunt"]
 
 [sub_resource type="ShaderMaterial" id="House"]
 shader = ExtResource("house")
@@ -28,6 +29,8 @@ shader_parameter/crowded = Vector4(1.4, 3, 90, 230)
 shader_parameter/wall = ExtResource("wall_snakes")
 shader_parameter/snakes = Vector2(118, 216)
 shader_parameter/ledges = PackedVector4Array(5312, -672, 5440, -656, 5760, -896, 5888, -880)
+shader_parameter/hunt = ExtResource("hunt")
+shader_parameter/hunt_lies = Vector3(4484, -496, 44)
 shader_parameter/coil = Vector3(4720, 400, 66)
 shader_parameter/niche = Vector3(5600, 250, 300)
 shader_parameter/sky = ExtResource("sky")

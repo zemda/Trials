@@ -10,6 +10,11 @@ const TILE := 16.0
 ## of the hand while he can get on it, and of its finger ends once they close round the edge of the ground
 const BEHIND_HIM := -1
 const OVER_THE_EDGE := 3
+## its tips from his soles, the thumb under him and a finger before him on each side
+const UNDER := Vector3(14.0, 8.0, 20.0)
+const BEFORE := Vector3(7.0, -14.0, 28.0)
+## px between two fingers
+const APART := 30.0
 
 @export var hand: BoneHand
 ## in its take nobody gets on
@@ -54,6 +59,7 @@ func reset() -> void:
 	if _rides >= 0.0:
 		_player.launch(Vector2.ZERO)
 	_rides = -1.0
+	hand.figure.grip = []
 	_shut()
 	_come_before_him()
 
@@ -63,11 +69,11 @@ func _come_before_him() -> void:
 	_lay_finger_ends(0)
 
 
-func _lay_finger_ends(at: int) -> void:
-	var fingers := hand.figure.parts().slice(-BoneHandFigure.KNUCKLES.size() * BoneHandFigure.PER_FINGER)
-	for i in fingers.size():
-		if i % BoneHandFigure.PER_FINGER > 0:
-			fingers[i].z_index = at
+func _lay_finger_ends(at: int, which: Array = range(BoneHandFigure.KNUCKLES.size())) -> void:
+	var bones := hand.figure.parts().slice(-BoneHandFigure.KNUCKLES.size() * BoneHandFigure.PER_FINGER)
+	for finger: int in which:
+		for bone in range(1, BoneHandFigure.PER_FINGER):
+			bones[finger * BoneHandFigure.PER_FINGER + bone].z_index = at
 
 
 func _on_struck(at: Vector2) -> void:
@@ -111,7 +117,21 @@ func _catch() -> void:
 	hand.lifts_in = lifts_in
 	_player.carry(Vector2.ZERO)
 	_seat = _player.global_position - hand.to_global(hand.figure.wrist)
+	_close_round(_seat + Vector2(0.0, TakePuppet.FEET))
 	caught.emit()
+
+
+## the thumb under his feet, the two fingers beside him before him, the others make a fist
+func _close_round(soles: Vector2) -> void:
+	var tips := BoneHand.FIST.duplicate()
+	var left := BoneHandFigure.INDEX + clampi(roundi((soles.x - BoneHandFigure.KNUCKLES[BoneHandFigure.INDEX].x) / APART - 0.5), 0, 2)
+	var at := Vector3(soles.x, soles.y, 0.0)
+	tips[BoneHandFigure.THUMB] = at + UNDER
+	tips[left] = at + BEFORE * Vector3(-1.0, 1.0, 1.0)
+	tips[left + 1] = at + BEFORE
+	hand.figure.grip = tips
+	_lay_finger_ends(0)
+	_lay_finger_ends(OVER_THE_EDGE, [left, left + 1])
 
 
 func _carry(delta: float) -> void:

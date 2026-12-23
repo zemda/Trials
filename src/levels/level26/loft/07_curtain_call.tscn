@@ -75,7 +75,7 @@ position = Vector2(880, 0)
 
 [node name="Applause" type="AudioStreamPlayer" parent="House"]
 stream = ExtResource("applause")
-volume_db = 6.0
+volume_db = -2.0
 bus = &"SFX"
 
 [node name="LevelDoneArea" parent="." instance=ExtResource("done")]

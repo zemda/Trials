@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" path="res://levels/level25/vaults/07_third_eye.tscn" id="14_ok76g"]
 [ext_resource type="PackedScene" path="res://levels/level25/vaults/08_pack.tscn" id="15_b6882"]
 [ext_resource type="PackedScene" path="res://levels/level25/vaults/09_last_mask.tscn" id="16_erjau"]
-[ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="17_8bydn"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/gaze/gaze.tscn" id="17_8bydn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_creep.tscn" id="18_d79y6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/left_body.tscn" id="19_b1n2u"]
 

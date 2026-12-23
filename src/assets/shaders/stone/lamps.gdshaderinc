@@ -1,3 +1,5 @@
+#include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
+
 // his lamp and those of his old selves: where the eyes are, where they look from -1 to 1, how bright they burn, those that are out stand last
 uniform vec4 lamps[4];
 
@@ -33,13 +35,12 @@ float band_on(vec2 away) {
 
 float lamp_on(vec2 p, vec4 lamp) {
 	vec2 away = p - lamp.xy;
-	float ahead = away.x * lamp.z;
-	float far = max(ahead, 0.0);
+	float far = abs(away.x);
 	float high = band_high(far) + OPENS * far;
 	float soft = 16.0 + 0.3 * far;
-	float on = smoothstep(-24.0, 40.0, ahead) * (1.0 - smoothstep(high - soft, high + soft, abs(away.y)));
+	float on = looked_at(away, lamp.z) * (1.0 - smoothstep(high - soft, high + soft, abs(away.y)));
 	on /= 1.0 + far * far / (REACH * REACH);
-	on *= mix(ROUND_IT, 1.0, band_on(vec2(ahead, away.y)));
+	on *= mix(ROUND_IT, 1.0, band_on(vec2(far, away.y)));
 	on *= mix(0.36, 1.0, smoothstep(CALM.x, CALM.y, length(away)));
 	on = max(on, 0.24 * (1.0 - smoothstep(AROUND.x, AROUND.y, length(away))));
 	return lamp.w * on * mix(FLOOR.x, 1.0, smoothstep(0.0, FLOOR.y, -p.y));

@@ -1,7 +1,7 @@
 class_name WellHand
 extends Node
 ## The hand has heard the church behind the gate. It strikes where that has come to rest, him in the take, his old self after it.
-## As long as he is in the church and it has missed him, it comes again.
+## As long as he is in the church and it has missed him, it comes again. His old self comes back once it is gone.
 
 @export var stage: TakeStage
 @export var hand: BoneHand
@@ -19,6 +19,7 @@ func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 	stage.began.connect(reset)
 	hand.struck.connect(_on_struck)
+	hand.lifted.connect(stage.cast.let_on)
 
 
 func reset() -> void:
@@ -60,6 +61,7 @@ func _on_struck(_at: Vector2) -> void:
 	hand.hold()
 	church.burst()
 	if stage.cast.knows_anyone():
+		stage.cast.keep_off()
 		_listen()
 
 

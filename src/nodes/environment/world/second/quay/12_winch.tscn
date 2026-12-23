@@ -82,7 +82,7 @@ enable_node_path = NodePath("../ManCaught")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("12_winch_")
-volume_db = 13
+volume_db = 10
 max_distance = 700
 attenuation = 1.6
 bus = &"SFX"

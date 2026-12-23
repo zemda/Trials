@@ -20,6 +20,9 @@ const JOINT := 12.0
 const EYE := 900.0
 ## how far its finger ends lie before what it holds
 const OVER := 2
+## s until it has closed round somebody, and how far its palm still looks down then
+const CLOSES_IN := 0.36
+const HOLDS_AT := 0.06
 
 @export var bones: Array[Texture2D]
 ## how stiff the fingers follow the hand (1/s)
@@ -37,10 +40,13 @@ var pitch := 0.0
 var arm_angle := 0.0
 ## where the fingers want to be, from the wrist, z towards the viewer
 var wanted := PackedVector3Array()
+## where they want to be instead while it has somebody in it, none for nobody
+var grip := PackedVector3Array()
 ## no tip goes below it
 var ground := INF
 var tips := PackedVector3Array()
 
+var _closed := 0.0
 var _speeds := PackedVector3Array()
 var _elbow := Vector2.ZERO
 var _pieces: Array[Sprite2D] = []
@@ -90,6 +96,7 @@ func settle() -> void:
 
 
 func step(delta: float) -> void:
+	_closed = 0.0 if grip.is_empty() else minf(_closed + delta / CLOSES_IN, 1.0)
 	_elbow = _elbow.lerp(_elbow_over(wrist), 1.0 - exp(-arm_follows * delta))
 	for finger in tips.size():
 		_speeds[finger] += ((_aim(finger) - tips[finger]) * stiffness * stiffness - _speeds[finger] * 2.0 * damping * stiffness) * delta
@@ -126,22 +133,28 @@ func _turned(angle: float) -> float:
 	return clampf(angle * 0.6, -turns_by, turns_by)
 
 
+## of the length of its palm
+func _seen_share() -> float:
+	return cos(lerpf(pitch, HOLDS_AT, smoothstep(0.0, 1.0, _closed)) * PI * 0.5)
+
+
 ## where a tip wants to be, the fingers go on where the arm comes from
 func _aim(finger: int) -> Vector3:
-	var seen := Vector2(wanted[finger].x, wanted[finger].y).rotated(_turned(arm_angle))
-	return Vector3(wrist.x + seen.x, wrist.y + seen.y, wanted[finger].z)
+	var to := wanted[finger] if grip.is_empty() else wanted[finger].lerp(grip[finger], smoothstep(0.0, 1.0, _closed))
+	var seen := Vector2(to.x, to.y).rotated(_turned(arm_angle))
+	return Vector3(wrist.x + seen.x, wrist.y + seen.y, to.z)
 
 
 func _knuckle(finger: int) -> Vector3:
 	var at := KNUCKLES[finger]
-	var share := cos(pitch * PI * 0.5)
+	var share := _seen_share()
 	var seen := Vector2(at.x, at.y * share).rotated(_tilt())
 	return Vector3(wrist.x + seen.x, wrist.y + seen.y, at.y * sqrt(1.0 - share * share) * 0.7)
 
 
 func _lay_out() -> void:
 	var tilt := _tilt()
-	var share := cos(pitch * PI * 0.5)
+	var share := _seen_share()
 	_palm.position = wrist
 	_palm.rotation = tilt
 	_palm.scale = Vector2(1.0, maxf(share, 0.3))
@@ -168,10 +181,13 @@ func _lay_finger(finger: int) -> void:
 	var third := second + Vector2.from_angle(-bend * LAST_BEND) * lengths.z
 	var turned := -third.angle()
 	var last := from
+	# closing on the ground it does not reach through it
+	var lowest_at := INF if grip.is_empty() else maxf(from.y, ground)
 	var ends: Array[Vector2] = [first, second, third]
 	for bone in PER_FINGER:
 		var bow := ends[bone].rotated(turned)
 		var next := from + line * bow.x + aside * bow.y
+		next.y = minf(next.y, lowest_at)
 		_lay_bone(_pieces[finger * PER_FINGER + bone], last, next, lengths[bone] / DRAWN[bone], WIDTHS[finger], lengths[bone])
 		last = next
 

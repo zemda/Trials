@@ -94,7 +94,7 @@ visible = true
 [node name="Falls" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("room_sound")
 stream = ExtResource("06_front")
-volume_db = -6.0
+volume_db = -9
 max_distance = 1300
 bus = &"SFX"
 position = Vector2(-150, 0)

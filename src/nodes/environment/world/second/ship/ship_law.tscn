@@ -20,12 +20,13 @@ stream = ExtResource("fire")
 max_distance = 1000000
 attenuation = 0.001
 panning_strength = 0
+volume_db = -5
 bus = &"SFX"
 
 [node name="First" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("first")
-volume_db = -6.0
+volume_db = -11
 loops = false
 max_distance = 1000000
 attenuation = 0.001
@@ -35,6 +36,7 @@ bus = &"SFX"
 [node name="Still" type="AudioStreamPlayer" parent="."]
 script = ExtResource("still_sound")
 stream = ExtResource("still")
+volume_db = -5
 bus = &"SFX"
 
 [node name="BackRing" type="Node2D" parent="."]
@@ -43,5 +45,5 @@ z_index = -4
 
 [node name="Sound" type="AudioStreamPlayer" parent="BackRing"]
 stream = ExtResource("back")
-volume_db = 3.0
+volume_db = -2
 bus = &"SFX"

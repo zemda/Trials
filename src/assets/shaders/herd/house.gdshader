@@ -14,6 +14,8 @@ instance uniform float dark = 0.0;
 instance uniform float waterline = 0.0;
 // 1 comes out of the water, what is still under it does not show
 instance uniform float rises = 0.0;
+// the middle of him, z 1 while what passes before him lets him be seen
+instance uniform vec3 passes = vec3(0.0);
 // 0 on dry land
 uniform float mirrors = 1.0;
 // px of fog between a thing and its image, which is torn by it too
@@ -38,6 +40,8 @@ const vec3 ASLEEP = vec3(0.56, 0.5, 0.39);
 // px behind which the low clouds pass before a thing
 const float FAR = 6000.0;
 const float STREET_ENDS = 330.0;
+// px beside him, a body is twice as high as wide
+const vec2 PASS = vec2(14.0, 23.0);
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -143,4 +147,5 @@ void fragment() {
 	} else {
 		COLOR = vec4(mix(color, BEFORE, before), alpha * mix(1.0, BEFORE_ALPHA, before));
 	}
+	COLOR.a *= mix(1.0, smoothstep(PASS.x, PASS.y, length((world - passes.xy) * vec2(1.0, 0.62))), passes.z);
 }

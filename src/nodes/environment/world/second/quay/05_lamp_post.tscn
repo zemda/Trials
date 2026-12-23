@@ -175,7 +175,7 @@ libraries = {
 [node name="Falls" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("room_sound")
 stream = ExtResource("05_post_")
-volume_db = -5
+volume_db = -8
 max_distance = 900
 bus = &"SFX"
 position = Vector2(60, 0)

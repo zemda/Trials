@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_hound.tscn" id="hound"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/hunt_hound.gd" id="script"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gorgon/hall_viper.tres" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_hound/hunt_hound_shape.png" id="art"]
+
+[node name="HuntHound" instance=ExtResource("hound")]
+script = ExtResource("script")
+
+[node name="Art" parent="." index="0"]
+material = ExtResource("skin")
+texture = ExtResource("art")
+region_enabled = true
+region_rect = Rect2(0, 0, 84, 48)
+
+[node name="Edge" parent="Art" index="0"]
+visible = false
+
+[node name="Shade" type="Sprite2D" parent="Art" index="1"]
+modulate = Color(0, 0, 0, 0.5)
+show_behind_parent = true
+position = Vector2(-4, 6)
+texture = ExtResource("art")
+offset = Vector2(0, 14)
+region_enabled = true
+region_rect = Rect2(0, 0, 84, 48)
+
+[node name="Flank" type="Marker2D" parent="Art" index="2"]
+position = Vector2(-18, 6)

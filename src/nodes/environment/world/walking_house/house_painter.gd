@@ -98,6 +98,16 @@ func paint(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0, sh
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
+# on a canvas of its own, which 0 or 1 for the near ones
+func paint_leg(canvas: CanvasItem, pose: HousePose, center: Vector2, which: int) -> void:
+	_canvas = canvas
+	_shift = 0.0
+	_center = center
+	_base = 1.0
+	_up = 1.0
+	_one_leg(pose, which)
+
+
 # on a canvas of their own, over a house that is painted dead
 func paint_windows(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0) -> void:
 	_canvas = canvas
@@ -254,14 +264,18 @@ func _legs(pose: HousePose, first: int) -> void:
 		return
 	_solid = _legs_shown
 	for i in 2:
-		var side := i * 2.0 - 1.0
-		var hip := Vector3(pose.at.x + build.hips * side, build.stands + 4.0 - pose.sink, pose.at.y + (build.depth if first > 0 else 0.0))
-		var ankle := pose.feet[first + i] + Vector3(0.0, FOOT.y - BED, 0.0)
-		var knee := TwoBone.joint_in_space(hip, ankle, build.upper, build.lower, Vector3(build.knee.x * side, build.knee.y, build.knee.z))
-		_foot(ankle, ankle.y - pose.grounds[first + i])
-		_bone(build.shin, knee, ankle)
-		_bone(build.thigh, hip, knee)
+		_one_leg(pose, first + i)
 	_solid = 1.0
+
+
+func _one_leg(pose: HousePose, which: int) -> void:
+	var side := which % 2 * 2.0 - 1.0
+	var hip := Vector3(pose.at.x + build.hips * side, build.stands + 4.0 - pose.sink, pose.at.y + (build.depth if which > 1 else 0.0))
+	var ankle := pose.feet[which] + Vector3(0.0, FOOT.y - BED, 0.0)
+	var knee := TwoBone.joint_in_space(hip, ankle, build.upper, build.lower, Vector3(build.knee.x * side, build.knee.y, build.knee.z))
+	_foot(ankle, ankle.y - pose.grounds[which])
+	_bone(build.shin, knee, ankle)
+	_bone(build.thigh, hip, knee)
 
 
 func _bone(art: Texture2D, from: Vector3, to: Vector3) -> void:

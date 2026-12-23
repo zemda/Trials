@@ -51,7 +51,7 @@ round_from = 0.3
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("09_yard")
-volume_db = 8
+volume_db = 3
 max_distance = 700
 attenuation = 1.6
 bus = &"SFX"

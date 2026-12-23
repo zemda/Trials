@@ -15,19 +15,23 @@ func _ready() -> void:
 	_light.set_shader_parameter(&"every", every)
 	_light.set_shader_parameter(&"first", global_position)
 	for level in LevelCatalog.levels:
-		var hung: Bill = bill.instantiate()
-		hung.position.x = every * _bills.size()
-		add_child(hung)
-		hung.announce(level)
-		_bills.append(hung)
+		var one: Bill = bill.instantiate()
+		one.position.x = every * _bills.size()
+		add_child(one)
+		one.announce(level)
+		_bills.append(one)
 	_power.resize(_bills.size())
 
 
+func hung() -> Array[Bill]:
+	return _bills
+
+
 func reset() -> void:
-	for hung in _bills:
-		hung.reset()
+	for one in _bills:
+		one.reset()
 	_power.fill(0.0)
-	_light.set_shader_parameter(&"power", _power)
+	_shine()
 
 
 func _physics_process(_delta: float) -> void:
@@ -43,4 +47,9 @@ func _process(delta: float) -> void:
 			_power[i] = _bills[i].power
 			changes = true
 	if changes:
-		_light.set_shader_parameter(&"power", _power)
+		_shine()
+
+
+func _shine() -> void:
+	_light.set_shader_parameter(&"power", _power)
+	UnderBoards.tell(get_tree(), "power", _power)

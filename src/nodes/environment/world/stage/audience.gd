@@ -22,7 +22,7 @@ func _ready() -> void:
 	for row in _rows:
 		row.hang(global_transform)
 	_roses.position = global_transform * _roses.position
-	var record := GameManager.session.record
+	var record := GameManager.session.record if GameManager.session != null else RunRecord.new()
 	for i in regulars + record.total_deaths():
 		_seat_one(true)
 	record.death_added.connect(_seat_one)

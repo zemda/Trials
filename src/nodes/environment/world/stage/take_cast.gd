@@ -15,6 +15,9 @@ var tick := 0
 ## he landed on one of them in the air, all wait
 var is_caught := false
 
+## something else has the stage, the next round waits for it
+var _is_kept_off := false
+
 @onready var _player := GameManager.get_player()
 
 
@@ -28,7 +31,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not knows_anyone():
+	if _is_kept_off or not knows_anyone():
 		return
 	if _is_over():
 		if not is_needed:
@@ -72,11 +75,19 @@ func wears(costume: Costume) -> bool:
 
 
 func start_over() -> void:
-	for puppet in puppets:
-		puppet.start_over()
-	is_caught = false
+	_send_away()
 	if knows_anyone():
 		_begin_round()
+
+
+## the round is over at once and the next one waits until the stage is free
+func keep_off() -> void:
+	_send_away()
+	_is_kept_off = true
+
+
+func let_on() -> void:
+	_is_kept_off = false
 
 
 func pack() -> Array[PackedByteArray]:
@@ -91,6 +102,13 @@ func unpack(packed: Array[PackedByteArray]) -> void:
 	for i in puppets.size():
 		puppets[i].learn(RecordingPart.unpack(packed[i]) if i < packed.size() else null)
 	start_over()
+
+
+func _send_away() -> void:
+	for puppet in puppets:
+		puppet.start_over()
+	is_caught = false
+	_is_kept_off = false
 
 
 func _begin_at_nought() -> void:

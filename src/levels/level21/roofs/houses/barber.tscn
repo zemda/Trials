@@ -308,14 +308,14 @@ rotation = 1.5708
 [node name="Groan" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("house_groan")
 stream = ExtResource("11_groan")
-volume_db = 3
+volume_db = -1
 max_distance = 1200
 bus = &"SFX"
 
 [node name="Shop" type="AudioStreamPlayer2D" parent="Frame"]
 script = ExtResource("clock_sound")
 stream = ExtResource("12_shop")
-volume_db = -2.0
+volume_db = -6
 max_distance = 800
 attenuation = 1.6
 bus = &"SFX"
@@ -324,7 +324,7 @@ position = Vector2(-76, 130)
 [node name="Splash" type="AudioStreamPlayer2D" parent="Frame"]
 script = ExtResource("clock_sound")
 stream = ExtResource("12_splash")
-volume_db = 2
+volume_db = -2
 max_distance = 700
 attenuation = 1.6
 bus = &"SFX"

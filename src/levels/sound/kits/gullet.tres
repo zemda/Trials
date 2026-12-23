@@ -12,3 +12,18 @@ now_and_then = Dictionary[StringName, float]({
 &"drip": 7.0,
 &"gurgle": 13.0
 })
+trims = Dictionary[StringName, float]({
+&"bed": -7.0,
+&"room": -7.0,
+&"blood": -11.0,
+&"worm": -10.0,
+&"worm_high": -8.0,
+&"in_rock": -4.0,
+&"lake": -6.0,
+&"mouth_open": -3.0,
+&"snap": -4.0,
+&"teeth": -4.0,
+&"wind": -4.0,
+&"ring_shut": -4.0,
+&"throw_off": -3.0
+})

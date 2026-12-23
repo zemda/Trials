@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_fh8vk"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="4_6pcif"]
 [ext_resource type="Script" path="res://nodes/environment/hazards/deep_fall/deep_fall.gd" id="deep_fall"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/spears.tscn" id="spears"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="taker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_4_arm.svg" id="2_4_arm"]
@@ -11,6 +10,7 @@
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_4_clasp.svg" id="2_4_clasp"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/doves.tscn" id="doves"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/rising_frame.gd" id="rising"]
 
 [sub_resource type="Gradient" id="Breath"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -131,10 +131,12 @@ texture = SubResource("Moon")
 position = Vector2(1368, -704)
 tiles = 3
 
-[node name="View" parent="." instance=ExtResource("view")]
-position = Vector2(784, -768)
-size = Vector2i(42, 24)
-middle = Vector2(16, 48)
+[node name="View" type="Node2D" parent="."]
+position = Vector2(784, -792)
+script = ExtResource("rising")
+above = Rect2(448, -1008, 392, 208)
+size = Vector2i(42, 27)
+middle = Vector2(16, 72)
 
 [node name="Arm" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
 z_index = 1

@@ -17,8 +17,19 @@
 [node name="Up" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
 z_index = 1
 script = ExtResource("seen_stone")
-stones = [NodePath("Heap"), NodePath("Rope"), NodePath("Under"), NodePath("Climbs"), NodePath("ClimbsB"), NodePath("Hangs"), NodePath("Waits"), NodePath("Old"), NodePath("Mother")]
+stones = [NodePath("Urn"), NodePath("Heap"), NodePath("Rope"), NodePath("Under"), NodePath("Climbs"), NodePath("ClimbsB"), NodePath("Hangs"), NodePath("Waits"), NodePath("Old"), NodePath("Mother")]
 most = 0.66
+
+[node name="Urn" type="Sprite2D" parent="Up"]
+z_index = -2
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1022, 961)
+texture = ExtResource("1_2_heap")
+centered = false
+offset = Vector2(-10, -53)
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 55)
 
 [node name="Heap" type="Sprite2D" parent="Up"]
 texture_filter = 2
@@ -26,7 +37,9 @@ material = ExtResource("smooth")
 position = Vector2(1116, 961)
 texture = ExtResource("1_2_heap")
 centered = false
-offset = Vector2(-72, -53)
+offset = Vector2(-52, -53)
+region_enabled = true
+region_rect = Rect2(20, 0, 126, 55)
 
 [node name="Rope" type="Sprite2D" parent="Up"]
 texture_filter = 2
@@ -95,4 +108,4 @@ centered = false
 offset = Vector2(-14.96, -47.72)
 
 [node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Up"]
-rect = Rect2(1020, 696, 232, 291)
+rect = Rect2(1012, 696, 240, 291)

@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_nqqjn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/ability_shrine/AbilityShrine.tscn" id="4_wgxpd"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_body.tscn" id="stone"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="view"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_2_knee.svg" id="2_2_knee"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
@@ -13,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_2_embers.svg" id="2_2_embers"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_puff.svg" id="2_puff"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_2_left.svg" id="2_2_left"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/rising_frame.gd" id="rising"]
 
 [sub_resource type="Gradient" id="SmokeFades"]
 offsets = PackedFloat32Array(0, 0.18, 1)
@@ -59,10 +59,13 @@ modulate = Color(1.6, 1.6, 1.6, 1)
 position = Vector2(-96, -256)
 leap = Vector2(200, -120)
 
-[node name="View" parent="." instance=ExtResource("view")]
-position = Vector2(0, -224)
-size = Vector2i(52, 32)
-middle = Vector2(0, 64)
+[node name="View" type="Node2D" parent="."]
+position = Vector2(-16, -224)
+script = ExtResource("rising")
+above = Rect2(-224, -496, 352, 232)
+rises = 88.0
+size = Vector2i(50, 32)
+middle = Vector2(16, 64)
 
 [node name="Robe" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
 z_index = 1

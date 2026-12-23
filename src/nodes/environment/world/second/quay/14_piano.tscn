@@ -133,7 +133,7 @@ script = ExtResource("landing_mark")
 [node name="Chord" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("piano_chord")
 stream = ExtResource("14_chord")
-volume_db = -3.0
+volume_db = -6
 max_distance = 1400
 attenuation = 0.8
 bus = &"SFX"
@@ -143,4 +143,4 @@ position = Vector2(0, 14)
 
 [node name="Sound" parent="Crash"]
 stream = ExtResource("14_crash")
-volume_db = -1.0
+volume_db = -4

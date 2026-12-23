@@ -56,5 +56,4 @@ position = Vector2(260, -72)
 size = Vector2i(37, 12)
 middle = Vector2(0, -32)
 picture = Vector2i(200, 30)
-ease_time = 0.8
 release_speed = 320.0

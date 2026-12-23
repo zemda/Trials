@@ -298,7 +298,7 @@ enable_node_path = NodePath("../Man2Kicks")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("08_hose_")
-volume_db = 1.0
+volume_db = -4
 max_distance = 900
 attenuation = 1.6
 bus = &"SFX"

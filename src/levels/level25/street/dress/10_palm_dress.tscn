@@ -12,8 +12,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_paving_b.svg" id="1_ground_paving_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_cornice.svg" id="1_ground_cornice"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_arch_m.svg" id="1_ground_arch_m"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/statuary_pier.tscn" id="column"]
 
 [node name="Dress10" type="Node2D"]
+
+[node name="Column" parent="." instance=ExtResource("column")]
+z_index = -3
+position = Vector2(6448, -676)
+length = 308.0
 
 [node name="Rooms" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
 z_index = -4

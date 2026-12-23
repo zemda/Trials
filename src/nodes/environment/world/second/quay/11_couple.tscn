@@ -63,7 +63,7 @@ enable_node_path = NodePath("../PairCaught")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("11_couple_")
-volume_db = 13
+volume_db = 10
 max_distance = 560
 attenuation = 1.6
 bus = &"SFX"

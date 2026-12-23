@@ -98,7 +98,7 @@ enable_node_path = NodePath("../WoodSwings")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("piece_sound")
 stream = ExtResource("14_mast")
-volume_db = -5.0
+volume_db = -10
 max_distance = 1400
 attenuation = 1.6
 bus = &"SFX"

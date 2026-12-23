@@ -20,12 +20,13 @@ stream = ExtResource("storm")
 max_distance = 1000000.0
 attenuation = 0.001
 panning_strength = 0.0
+volume_db = -3
 bus = &"SFX"
 script = ExtResource("weather_sound")
 
 [node name="First" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("first")
-volume_db = -6.0
+volume_db = -9
 max_distance = 1000000.0
 attenuation = 0.001
 panning_strength = 0.0
@@ -35,6 +36,7 @@ loops = false
 
 [node name="Still" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("note")
+volume_db = -3
 bus = &"SFX"
 script = ExtResource("still")
 
@@ -44,5 +46,5 @@ script = ExtResource("ring")
 
 [node name="Sound" type="AudioStreamPlayer" parent="BackRing"]
 stream = ExtResource("back")
-volume_db = 3.0
+volume_db = 0
 bus = &"SFX"

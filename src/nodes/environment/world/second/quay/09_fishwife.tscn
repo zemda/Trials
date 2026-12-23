@@ -63,7 +63,7 @@ scale = Vector2(1.087, 1.087)
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("09_fishwife_")
-volume_db = 7.0
+volume_db = 4
 max_distance = 640
 attenuation = 1.6
 bus = &"SFX"

@@ -1,17 +1,7 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3]
 
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
-[ext_resource type="Script" path="res://core/game/layered_music.gd" id="2"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom_weaving.ogg" id="3"]
 [ext_resource type="Script" path="res://core/run/level_view.gd" id="4_view"]
-
-[sub_resource type="AudioStreamSynchronized" id="Music"]
-script = ExtResource("2")
-rise = 0.05
-fall = 0.6
-stream_count = 2
-stream_0/stream = ExtResource("3")
-stream_1/volume = -80.0
 
 [sub_resource type="Resource" id="View"]
 script = ExtResource("4_view")
@@ -26,5 +16,6 @@ title = "Level 24"
 place = "Loom"
 view = SubResource("View")
 board = "level_time_Level24"
+pack = "world24"
 hit_stays = true
-music = SubResource("Music")
+music = "res://levels/level24/level24_music.tres"

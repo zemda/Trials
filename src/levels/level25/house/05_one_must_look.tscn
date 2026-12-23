@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ognvv"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="4_8a586"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hound_wire.tscn" id="5_qkhvr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hunt_hound.tscn" id="hunt_hound"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hall_snake.tscn" id="hall_snake"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/kennel.svg" id="kennel"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="stone"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
@@ -52,11 +54,15 @@ rect = Rect2(4660, -44, 100, 44)
 z_index = -1
 position = Vector2(5028.8, -433.6)
 curve = SubResource("Slant")
+hound = ExtResource("hunt_hound")
 count = 10
 apart = 87.5
 first = 614.0
 beat = Rect2(-581, -130, 660, 580)
 rides = true
+
+[node name="Wire" parent="HoundWire" index="0"]
+visible = false
 
 [node name="Mouth" parent="HoundWire" index="1"]
 visible = false
@@ -69,5 +75,23 @@ polygon = PackedVector2Array(-24, -24, 24, -24, 24, 28, -24, 28)
 
 [node name="Stones" parent="HoundWire/FarMouth" index="0"]
 visible = false
+
+[node name="HallSnake1" parent="." instance=ExtResource("hall_snake")]
+position = Vector2(4742, -100)
+lies = Vector2(-12, 42)
+rears = Vector2(-34, 20)
+lies_turned = 1.92
+rears_turned = 3.3
+root = Vector2(0, 0)
+grows = Vector2(6, 46)
+
+[node name="HallSnake2" parent="." instance=ExtResource("hall_snake")]
+position = Vector2(4926, -238)
+lies = Vector2(-10, 44)
+rears = Vector2(-34, 18)
+lies_turned = 1.85
+rears_turned = 3.3
+root = Vector2(0, 0)
+grows = Vector2(8, 48)
 
 [editable path="HoundWire"]

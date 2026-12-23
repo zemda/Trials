@@ -11,6 +11,8 @@ signal twanged
 const OWN := &"own_strings"
 const LINK := 6.0
 const LENGTH := 4200.0
+## px an edge has to be over his hands for them to follow the string to it
+const NEAR := 4.0
 
 @export var line: BackString
 ## falls from what is in its way when he pulls
@@ -111,6 +113,10 @@ func is_climbed() -> bool:
 	return _held and _speed > 0.0
 
 
+func is_tight() -> bool:
+	return true
+
+
 func grab(player: Player) -> void:
 	_held = true
 	_time = 0.0
@@ -143,20 +149,32 @@ func let_go() -> void:
 
 
 func held_length() -> float:
-	return hands_of(_player).y - (_hold.y - LENGTH)
+	var hands := hands_of(_player)
+	var corner := corner_above()
+	return hands.y - _top().y if corner == Vector2.INF else hands.distance_to(corner) + corner.distance_to(_top())
 
 
 func held_link() -> int:
 	return floori(held_length() / LINK)
 
 
+## it ends at the edge it lies on, no hand gets past that
 func point_at(link: int) -> Vector2:
-	return Vector2(_hold.x, _hold.y - LENGTH + link * LINK)
+	var corner := corner_above()
+	if corner == Vector2.INF:
+		return _top() + Vector2(0.0, link * LINK)
+	return corner.move_toward(hands_of(_player), maxf(link * LINK - corner.distance_to(_top()), 0.0))
 
 
 func corner_above() -> Vector2:
-	return Vector2.INF
+	var corner := line.bends_at()
+	return corner if corner.y < hands_of(_player).y - NEAR else Vector2.INF
 
 
 func bend_points() -> PackedVector2Array:
-	return PackedVector2Array([Vector2(_hold.x, _hold.y - LENGTH)])
+	var corner := corner_above()
+	return PackedVector2Array([_top()]) if corner == Vector2.INF else PackedVector2Array([_top(), corner])
+
+
+func _top() -> Vector2:
+	return Vector2(_hold.x, _hold.y - LENGTH)

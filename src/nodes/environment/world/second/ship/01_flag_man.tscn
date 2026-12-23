@@ -104,7 +104,7 @@ enable_node_path = NodePath("../LineSwings")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("01_flag")
-volume_db = 2.0
+volume_db = -3
 max_distance = 900
 attenuation = 1.6
 bus = &"SFX"

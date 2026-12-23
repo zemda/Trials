@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_o0vdm"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_v4fdc"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="flag"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_3_throne.svg" id="2_3_throne"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
@@ -10,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_3_knee.svg" id="2_3_knee"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_3_train.svg" id="2_3_train"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/2_2_left.svg" id="2_2_left"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/loom/rising_frame.gd" id="rising"]
 
 [node name="B03HisOwn" type="Node2D" unique_id=1622978169]
 
@@ -32,10 +32,13 @@ position = Vector2(584, -276)
 [node name="Checkpoint9" parent="." unique_id=2089555925 instance=ExtResource("3_v4fdc")]
 position = Vector2(1288, -276)
 
-[node name="View" parent="." instance=ExtResource("view")]
-position = Vector2(1024, -224)
-size = Vector2i(52, 32)
-middle = Vector2(0, 64)
+[node name="View" type="Node2D" parent="."]
+position = Vector2(1008, -224)
+script = ExtResource("rising")
+above = Rect2(736, -480, 432, 240)
+rises = 64.0
+size = Vector2i(50, 32)
+middle = Vector2(16, 64)
 
 [node name="Checkpoint6" parent="." instance=ExtResource("flag")]
 position = Vector2(2040, -532)

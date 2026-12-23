@@ -51,3 +51,4 @@ func _on_struck(at: Vector2) -> void:
 		_boards.restart()
 		hand.hold()
 		church.burst()
+		church.stage.cast.start_over()

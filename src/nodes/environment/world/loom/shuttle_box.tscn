@@ -10,16 +10,15 @@
 blend_mode = 1
 
 [node name="ShuttleBox" type="Node2D"]
-z_index = 1
 script = ExtResource("1_box")
 
 [node name="Dark" type="Polygon2D" parent="."]
+z_index = -1
 position = Vector2(-23, -16)
 color = Color(0.043, 0.035, 0.05, 1)
 polygon = PackedVector2Array(-23, -7.5, 23, -7.5, 23, 7.5, -23, 7.5)
 
 [node name="Stick" type="Sprite2D" parent="."]
-z_index = 2
 position = Vector2(-37, 11)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_stick")
@@ -27,21 +26,18 @@ centered = false
 offset = Vector2(-13, -140)
 
 [node name="Body" type="Sprite2D" parent="."]
-z_index = 2
 position = Vector2(-27, -7.5)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_body")
 hframes = 2
 
 [node name="Lamp" type="Sprite2D" parent="."]
-z_index = 2
 position = Vector2(-15, -46)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_lamp")
 hframes = 2
 
 [node name="Glow" type="Sprite2D" parent="."]
-z_index = 2
 material = SubResource("add")
 position = Vector2(-15, -44)
 texture = ExtResource("5_glow")

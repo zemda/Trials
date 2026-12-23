@@ -2,15 +2,12 @@ shader_type canvas_item;
 render_mode skip_vertex_transform, blend_mul;
 
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
+#include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
 
 uniform vec2 eyes;
 // from -1 to 1 while he turns
 uniform float side = 1.0;
 uniform vec3 shade : source_color = vec3(0.3, 0.42, 0.5);
-// px its edge is wide
-uniform float soft = 46.0;
-// how far the edge leans forward above and below him
-uniform float lean = 0.24;
 // px after which his light is spent, and what is left of it there
 uniform vec2 spent = vec2(560.0, 0.62);
 // blocks are drawn over it
@@ -33,7 +30,7 @@ void fragment() {
 		discard;
 	}
 	vec2 away = p - eyes;
-	float lit = smoothstep(-soft, soft, away.x * side - abs(away.y) * lean * abs(side) + soft * 0.5);
+	float lit = looked_at(away, side);
 	if (lit > 0.0) {
 		lit *= mix(1.0, spent.y, smoothstep(0.0, spent.x, length(away)));
 	}

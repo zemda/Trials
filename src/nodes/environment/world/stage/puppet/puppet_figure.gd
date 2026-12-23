@@ -84,7 +84,6 @@ func _ready() -> void:
 	_climbed.fades = 0.0
 	_climbed.knot = 0.0
 	_climbed.head = 0.0
-	_climbed.is_led = true
 	add_child(_climbed)
 	move_child(_rigging, -1)
 	_fists.painter = RigPainter.paint_held
@@ -176,7 +175,7 @@ func fold(down: float) -> void:
 	_cross_before = cross
 	cross.y += (_folded - _folded_before) * GIVES
 	if shows_strings:
-		_lead_string(_shown.points[RigPose.HEAD] + CROWN, NAN, 0.0, 1.0 / Engine.physics_ticks_per_second)
+		_lead_string(_shown.points[RigPose.HEAD] + CROWN, NAN, 1.0 / Engine.physics_ticks_per_second)
 
 
 func act(track: RecordedPlayer, sample: int, place: Vector2, is_first: bool) -> void:
@@ -197,20 +196,21 @@ func act(track: RecordedPlayer, sample: int, place: Vector2, is_first: bool) -> 
 	if shows_strings:
 		var crown: Vector2 = _rig.view.current_pose().points[RigPose.HEAD] + CROWN
 		var held_at := _rig.input.rope_grip.x if _rig.input.on_rope else NAN
-		_lead_string(crown, held_at, _rig.input.climbed, step)
+		if _rig.input.on_rope:
+			_climbed.hold_by(_rig.view.current_pose())
+		_lead_string(crown, held_at, step)
 
 
 ## the string at its neck while it climbs it, the other times that one is drawn like the rest
-func _lead_string(crown: Vector2, held_at: float, climbed: float, delta: float) -> void:
+func _lead_string(crown: Vector2, held_at: float, delta: float) -> void:
 	var takes_hold := is_nan(_climbed.held_at) and not is_nan(held_at)
 	_climbed.held_at = held_at
 	_climbed.visible = not is_nan(held_at) or _climbed.is_used()
 	if not _climbed.visible:
 		_climbed.restart()
 		return
-	_climbed.length = crown.y - cross.y
-	_climbed.lean = (crown.x if is_nan(held_at) else held_at) - cross.x
-	_climbed.step(crown, crown.x, climbed, delta)
+	_climbed.led_from = cross
+	_climbed.step(crown, delta)
 	if takes_hold:
 		_climbed.pluck()
 
@@ -228,7 +228,7 @@ func pull(to: Vector2) -> void:
 		var step := 1.0 / Engine.physics_ticks_per_second
 		_bones.step(GRAVITY, step)
 		if not _wants_to:
-			_lead_string(_bones.points[HEAD] - HALF_HEAD, NAN, 0.0, step)
+			_lead_string(_bones.points[HEAD] - HALF_HEAD, NAN, step)
 
 
 func _lose_will(from: RigPose) -> void:

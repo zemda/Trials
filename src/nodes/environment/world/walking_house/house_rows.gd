@@ -11,18 +11,23 @@ const FRONTS: Array[ShaderMaterial] = [preload("res://levels/depth/life/herd/hou
 static var row := 0.0
 static var _eye := 0.0
 static var _last_eye := 0.0
+static var _him := Vector2.ZERO
+static var _him_before := Vector2.ZERO
 
 # between the picture and the row, when he left a house on its way over
 var _off := 0.0
 var _goes_to := 0.0
 var _fresh := true
-var _him := Vector2.ZERO
-var _him_before := Vector2.ZERO
 var _opens := false
 
 
 static func eye() -> float:
 	return lerpf(_last_eye, _eye, Engine.get_physics_interpolation_fraction())
+
+
+# where he is seen
+static func him() -> Vector2:
+	return _him_before.lerp(_him, Engine.get_physics_interpolation_fraction())
 
 
 # only the picture, shapes would hang on the frame rate
@@ -84,7 +89,7 @@ func _physics_process(delta: float) -> void:
 func _process(_delta: float) -> void:
 	var opens := eye() > 1.0
 	if opens or _opens:
-		_open_around(_him_before.lerp(_him, Engine.get_physics_interpolation_fraction()))
+		_open_around(him())
 	_opens = opens
 
 

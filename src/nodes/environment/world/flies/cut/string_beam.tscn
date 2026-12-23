@@ -83,7 +83,7 @@ color = Color(0.78, 0.68, 0.52, 0.85)
 
 [node name="Tone" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("tone")
-volume_db = 6.0
+volume_db = 2.0
 max_polyphony = 5
 max_distance = 1600.0
 bus = &"SFX"

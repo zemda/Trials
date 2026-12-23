@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/beast_hoop.tscn" id="hoop"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/beast_arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/harbour_tackle.tscn" id="tackle"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/harbour_ropes.tscn" id="ropes"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/beast_baleen.tscn" id="baleen"]
 
 [node name="EncoreBeastForeground" type="Node2D"]
 
@@ -27,10 +30,10 @@ seed_value = 7
 z_index = 30
 texture_filter = 1
 script = ExtResource("edge")
-spots = PackedVector2Array(332, 142, 1724, 146)
+spots = PackedVector2Array(332, 142, 1724, 146, 2440, 142)
 depth_scale = 1.5
 piece_scene = ExtResource("arch")
-count = 2
+count = 3
 period = 30000.0
 period_across = 30000.0
 grows = 1
@@ -39,3 +42,57 @@ reach = 0.35
 size_range = Vector2(0.8, 0.9)
 drift = 0.0
 seed_value = 11
+
+[node name="Tackle" type="Node2D" parent="."]
+modulate = Color(0.9, 0.6, 0.56, 1)
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(264, -292, 1672, -292)
+depth_scale = 1.5
+piece_scene = ExtResource("tackle")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 3
+
+[node name="Weights" type="Node2D" parent="."]
+modulate = Color(0.9, 0.6, 0.56, 1)
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(2696, -290, 4552, -288)
+depth_scale = 1.5
+piece_scene = ExtResource("ropes")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 5
+
+[node name="Baleen" type="Node2D" parent="."]
+modulate = Color(1, 0.72, 0.68, 1)
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(5640, -300, 6728, -300)
+depth_scale = 1.5
+piece_scene = ExtResource("baleen")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 9

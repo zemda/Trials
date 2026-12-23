@@ -55,7 +55,7 @@ enable_node_path = NodePath("../ArtRiderCaught")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("13_rider")
-volume_db = 5.0
+volume_db = 0
 max_distance = 760
 attenuation = 1.6
 bus = &"SFX"

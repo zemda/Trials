@@ -1,5 +1,7 @@
 // Her skin in the light of the hall: his look is cold and uncovers her, her own eyes are gold. What is stone has no gleam left.
 
+#include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
+
 const vec3 HIS = vec3(0.74, 0.78, 0.86);
 const vec3 HERS = vec3(1.0, 0.70, 0.27);
 const vec3 STARRY = vec3(0.16, 0.195, 0.30);
@@ -25,6 +27,8 @@ uniform float near : hint_range(0.0, 1.0) = 0.5;
 uniform float bounce = 0.0;
 // s she has lived
 uniform float clock = 0.0;
+// px of gold where the stone ends
+uniform float seam = 14.0;
 // place and px around it that are stone
 instance uniform vec2 from;
 instance uniform float turned = 0.0;
@@ -41,7 +45,8 @@ struct Skin {
 };
 
 float his_light(vec2 at) {
-	return clamp((at.x - eyes.x) * side / 120.0 + 0.5, 0.0, 1.0);
+	vec2 lit = clamp((reach_of(side) + (at.x - eyes.x) * vec2(-1.0, 1.0)) / 120.0 + 0.5, 0.0, 1.0);
+	return lit.x * lit.y;
 }
 
 // half the way between the light and the picture

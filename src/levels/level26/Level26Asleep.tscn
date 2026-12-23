@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/asleep/bill_row.tscn" id="bill_row"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/asleep/lodge.tscn" id="lodge"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/house/front_door.tscn" id="front_door"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/asleep/cellar.tscn" id="cellar"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/asleep/dawn.ogg" id="dawn"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="threshold"]
 
@@ -150,6 +151,11 @@ position = Vector2(440, 0)
 [node name="BillRow" parent="." instance=ExtResource("bill_row")]
 position = Vector2(796, -178)
 
+[node name="Cellar" parent="." instance=ExtResource("cellar")]
+
+[node name="Worlds" parent="Cellar/Sets" index="0" node_paths=PackedStringArray("bills")]
+bills = NodePath("../../../BillRow")
+
 [node name="Lodge" parent="." instance=ExtResource("lodge")]
 position = Vector2(2752, 0)
 
@@ -186,3 +192,4 @@ size = Vector2i(2, 6)
 [connection signal="body_entered" from="Comes" to="FrontDoor" method="open" unbinds=1]
 
 [editable path="FrontDoor"]
+[editable path="Cellar"]

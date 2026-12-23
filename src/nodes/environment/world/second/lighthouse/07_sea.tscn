@@ -65,7 +65,7 @@ enable_node_path = NodePath("../Rides")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("07_sea")
-volume_db = 2.0
+volume_db = -6
 max_distance = 760
 attenuation = 1.6
 bus = &"SFX"

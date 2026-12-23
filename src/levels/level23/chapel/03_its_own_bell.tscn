@@ -11,4 +11,3 @@ position = Vector2(288, -36)
 [node name="View" parent="." instance=ExtResource("rest")]
 position = Vector2(288, 72)
 size = Vector2i(54, 26)
-pans = 0.35

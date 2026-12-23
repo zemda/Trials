@@ -33,6 +33,11 @@ func announce(level: LevelInfo) -> void:
 		$Picture.texture = load(picture)
 
 
+## what hangs there, its back while the level is not done
+func painted() -> Texture2D:
+	return $Picture.texture if is_done else $Turned.texture
+
+
 func light() -> void:
 	if is_done and _since < 0.0:
 		_since = 0.0

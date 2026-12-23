@@ -510,6 +510,8 @@ func _lay_stones() -> void:
 		return
 	gait.ground = _on_stones
 	gait.plant(at)
+	for side in 2:
+		_figure.leg_before_him(gait.feet[side], side)
 
 
 # the near feet are those in the play plane of its row

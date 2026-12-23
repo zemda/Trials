@@ -1,6 +1,6 @@
 class_name TryCrowd
 extends Node2D
-## All his tries at one scene at once. What failed hangs where it failed, the one that made it sets out last and walks through them.
+## All his tries at one scene at once, let down on their strings. What failed hangs where it failed, the one that made it comes last and walks through them.
 
 ## where they play, the picture of the scene is made smaller to fit in
 @export var boards := Rect2(-384.0, -320.0, 768.0, 320.0)
@@ -10,6 +10,10 @@ extends Node2D
 ## s the one that made it starts after them
 @export var last_waits := 1.2
 @export var bows_for := 1.6
+## s to let one down
+@export var comes_in := 0.8
+## s from the first of them to the last
+@export var apart := 0.4
 @export var smallest := 0.35
 ## he himself stays that large in a small picture of the scene
 @export var figures_at_least := 0.8
@@ -20,6 +24,10 @@ extends Node2D
 ## px below the lowest ground where the strings hold who falls
 const CAUGHT := 40.0
 const OVER_HEAD := 40.0
+const SETTLES := 0.12
+## px beside its place and above the boards where one still hangs unseen
+const ASIDE := 34.0
+const UNSEEN := 130.0
 const STRINGS_SEEN := 0.32
 const STRINGS_OF_ALL := 0.9
 
@@ -89,6 +97,11 @@ func _add(track: RecordedPlayer, nth: int, is_last: bool) -> void:
 	add_child(puppet)
 	puppet.act_in(_room, track, nth)
 	puppet.waits = last_waits if is_last else 0.0
+	puppet.comes_in = comes_in
+	puppet.stands_at = puppet.waits - SETTLES
+	if not is_last:
+		puppet.stands_at -= apart * (1.0 - (nth + 1.0) / (_tries.size() - 1.0))
+	time = minf(time, puppet.comes_at())
 	var seconds := track.size() / GhostRecorder.SAMPLE_RATE
 	puppet.rate = clampf(seconds / plays_for, 1.0, fastest)
 	puppet.first_sample = maxf(puppet.last_sample - plays_for * puppet.rate * GhostRecorder.SAMPLE_RATE, 0.0)
@@ -98,7 +111,8 @@ func _add(track: RecordedPlayer, nth: int, is_last: bool) -> void:
 	puppet.z_index = 1 if is_last else 0
 	for row in range(int(puppet.first_sample), track.size()):
 		if FigureState.has(track.figure_at(row), 0):
-			_ground.tread(track.place_at(row), puppet.waits + (row - puppet.first_sample) / (puppet.rate * GhostRecorder.SAMPLE_RATE))
+			var after := (row - puppet.first_sample) / (puppet.rate * GhostRecorder.SAMPLE_RATE)
+			_ground.tread(track.place_at(row), puppet.waits + after if after > 0.0 else puppet.stands_at)
 	puppets.append(puppet)
 
 
@@ -120,7 +134,10 @@ func _fit() -> void:
 	var size := clampf(minf(boards.size.x / box.size.x, boards.size.y / box.size.y), smallest, 1.0)
 	scale = Vector2.ONE * size
 	position = Vector2(boards.get_center().x - box.get_center().x * size, boards.end.y - box.end.y * size)
-	for puppet in puppets:
+	for i in puppets.size():
+		var puppet := puppets[i]
+		var above := (boards.position.y - UNSEEN - position.y) / size - puppet.track.place_between(puppet.first_sample).y
+		puppet.comes_from = Vector2(ASIDE * sqrt(puppets.size()) * (fposmod(i * 0.618 + 0.8, 1.0) * 2.0 - 1.0), above)
 		puppet.ceiling = (boards.position.y - 400.0 - position.y) / size
 		puppet.scale = Vector2.ONE * maxf(figures_at_least / size, 1.0)
 
@@ -142,7 +159,7 @@ func _physics_process(delta: float) -> void:
 			puppet.swing(delta)
 			if rest > 0.0:
 				puppet.thank(clampf(rest / 0.5, 0.0, 1.0), sin(clampf((rest - 0.4) / (bows_for - 0.6), 0.0, 1.0) * PI))
-		elif i % 2 == _turn or time < 0.05:
+		elif time >= puppet.comes_at() and (i % 2 == _turn or puppet.is_new()):
 			# every other tick
 			puppet.act(time, delta * 2.0)
 			if time >= puppet.ends_at():

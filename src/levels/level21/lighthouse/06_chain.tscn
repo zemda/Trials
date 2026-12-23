@@ -109,7 +109,7 @@ position = Vector2(144, 0)
 [node name="JetSound" type="AudioStreamPlayer2D" parent="." unique_id=956464577]
 position = Vector2(40, -224)
 stream = ExtResource("21_c90cd5")
-volume_db = 6
+volume_db = -2
 max_distance = 560
 attenuation = 1.6
 bus = &"SFX"
@@ -119,7 +119,7 @@ before = 0.05
 [node name="Jet2Sound" type="AudioStreamPlayer2D" parent="." unique_id=113647631]
 position = Vector2(248, -944)
 stream = ExtResource("23_e849a2")
-volume_db = 3.0
+volume_db = -5
 max_distance = 560
 attenuation = 1.6
 bus = &"SFX"
@@ -129,7 +129,7 @@ before = -0.1
 [node name="ChainSound" type="AudioStreamPlayer2D" parent="." unique_id=431656438]
 position = Vector2(144, -480)
 stream = ExtResource("24_8cff79")
-volume_db = -3.0
+volume_db = -11
 max_distance = 1300
 attenuation = 1.6
 bus = &"SFX"
@@ -139,7 +139,7 @@ loops = false
 [node name="LanternSound" type="AudioStreamPlayer2D" parent="." unique_id=284133258]
 position = Vector2(120, -10)
 stream = ExtResource("25_2ade38f")
-volume_db = -3.0
+volume_db = -11
 max_distance = 600
 attenuation = 1.6
 bus = &"SFX"

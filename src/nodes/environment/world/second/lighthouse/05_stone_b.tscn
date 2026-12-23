@@ -49,7 +49,7 @@ script = ExtResource("landing_mark")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("05_stone")
-volume_db = 5
+volume_db = -3
 max_distance = 1100.0
 attenuation = 1.6
 bus = &"SFX"

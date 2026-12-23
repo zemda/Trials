@@ -274,7 +274,7 @@ begins_at = 7496
 [node name="Sound" type="AudioStreamPlayer2D" parent="Behind/Boat"]
 script = ExtResource("clock_sound")
 stream = ExtResource("10_rowers")
-volume_db = 2.0
+volume_db = -3
 max_distance = 1100
 attenuation = 1.6
 bus = &"SFX"

@@ -12,8 +12,6 @@ const LIDS := &"lids"
 const CLOCK := &"clock"
 ## px her eye lies before the plane he walks in
 const EYE_DEPTH := 112.0
-## a second, how fast his light follows him round
-const TURNS := 9.0
 const LEANS := 0.05
 ## with her mouth less open than that her fangs are behind her lip
 const FANGS_AT := 0.12
@@ -40,7 +38,6 @@ var _breath := 0.0
 var _clock := 0.0
 var _glow := 0.0
 var _gaze: PlayerGaze
-var _side := 1.0
 var _home := Vector2.ZERO
 var _was := Transform2D()
 var _is := Transform2D()
@@ -133,7 +130,6 @@ func _light(delta: float) -> void:
 	if _gaze == null:
 		_gaze = PlayerGaze.of(self)
 		return
-	_side = move_toward(_side, float(_gaze.side), delta * TURNS)
 	if is_stone:
 		_glow = move_toward(_glow, 0.0, delta * 1.5)
 	else:
@@ -142,7 +138,7 @@ func _light(delta: float) -> void:
 	var eye := _eye.global_position
 	for skin in skins:
 		skin.set_shader_parameter(EYES, _gaze.eyes())
-		skin.set_shader_parameter(SIDE, _side)
+		skin.set_shader_parameter(SIDE, _gaze.light_side)
 		skin.set_shader_parameter(HER, Vector3(eye.x, eye.y, EYE_DEPTH))
 		skin.set_shader_parameter(LIDS, _glow)
 		skin.set_shader_parameter(CLOCK, _clock)

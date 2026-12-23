@@ -179,7 +179,7 @@ enable_node_path = NodePath("../LightCaught")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("12_roar")
-volume_db = 4.0
+volume_db = -1
 max_distance = 1500
 attenuation = 1.6
 bus = &"SFX"

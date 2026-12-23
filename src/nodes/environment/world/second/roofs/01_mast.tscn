@@ -59,6 +59,6 @@ angle_max = 360.0
 
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("12_crash")
-volume_db = 2.0
+volume_db = -2
 max_distance = 1200
 bus = &"SFX"

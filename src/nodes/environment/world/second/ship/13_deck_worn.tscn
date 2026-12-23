@@ -93,13 +93,13 @@ frame = 1
 
 [node name="Creak" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("creak")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1000
 bus = &"SFX"
 
 [node name="Snap" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("snap")
-volume_db = -2.0
+volume_db = -7
 max_distance = 1000
 bus = &"SFX"
 

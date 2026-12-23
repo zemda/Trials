@@ -27,7 +27,7 @@ script = ExtResource("caught_paint")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("wave_sound")
 stream = ExtResource("03_roar")
-volume_db = 1.0
+volume_db = -3
 max_distance = 2200
 attenuation = 1.6
 bus = &"SFX"

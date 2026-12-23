@@ -28,7 +28,7 @@ texture = ExtResource("11_chip")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("piece_sound")
 stream = ExtResource("11_cup_")
-volume_db = -2.0
+volume_db = -5
 max_distance = 600
 attenuation = 1.6
 bus = &"SFX"

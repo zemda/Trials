@@ -35,7 +35,7 @@ func update(delta: float) -> void:
 			weaver.blow.threaten(weaver.spot)
 	var waits_at := weaver.spot - Vector2(0.0, weaver.over * Weaver.TILE)
 	leg.glow = 1.0 if _white else 0.0
-	leg.raised = weaver.hides(waits_at)
+	leg.raised = true
 	leg.reach(waits_at, 6.0 if _white else 3.4, 0.85)
 
 

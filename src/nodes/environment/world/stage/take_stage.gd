@@ -46,11 +46,11 @@ var mark: ChalkMark
 var is_played := false
 ## the next time the curtain falls the puppet forgets what it knows
 var is_cleared := false
+var begins_at := Vector2.ZERO
 
 @export_storage var kept_parts: Array[PackedByteArray] = []
 
 var _shown_parts: Array[PackedByteArray] = []
-var _begins_at := Vector2.ZERO
 
 
 func _enter_tree() -> void:
@@ -63,7 +63,7 @@ func _ready() -> void:
 	add_to_group(LevelManager.STANDS_STILL)
 	# after he has moved
 	process_physics_priority = 10
-	_begins_at = (start if start != null else LevelManager.of(self).player_start_point).global_position
+	begins_at = (start if start != null else LevelManager.of(self).player_start_point).global_position
 	for child in get_children():
 		if child is ChalkMark:
 			marks.append(child)
@@ -144,7 +144,7 @@ func set_back() -> void:
 
 
 func _set_back_to() -> Vector2:
-	return refuge.global_position if refuge != null and cast.knows_anyone() else _begins_at
+	return refuge.global_position if refuge != null and cast.knows_anyone() else begins_at
 
 
 func reset() -> void:

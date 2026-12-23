@@ -43,6 +43,7 @@ var _target := Vector2.ZERO
 var _way := Vector2.ZERO
 var _arrives := Vector2.ZERO
 var _before := Vector2.ZERO
+var _ends_at := Callable()
 var _ray := PhysicsRayQueryParameters2D.new()
 
 @onready var _player: Player = GameManager.get_player()
@@ -72,7 +73,8 @@ func is_pulling() -> bool:
 
 func pull(delta: float) -> Vector2:
 	var feet := _feet()
-	_line.tighten(feet - ThreadSpool.BACK, dyed, delta)
+	_line.tighten(_ends_at, dyed, delta)
+	_line.z_index = _front()
 	var along := Vector2(_start.x - feet.x, 0.0)
 	_dragged = _dragged and absf(along.x) > speed * delta
 	if _dragged:
@@ -89,6 +91,10 @@ func pull(delta: float) -> Vector2:
 		_let_line_go()
 		return thrown
 	return _wind(feet, way, _way, delta)
+
+
+func comes_from() -> Vector2:
+	return _line.began if is_pulling() else Vector2.INF
 
 
 func _wind(feet: Vector2, way: Vector2, along: Vector2, delta: float) -> Vector2:
@@ -186,6 +192,7 @@ func _take(line: ThreadLine) -> void:
 	_arrives = Vector2.ZERO if _player.is_on_floor() else _player.velocity
 	_before = _feet()
 	haul(_player)
+	_ends_at = _near_end.bind(_feet() - ThreadSpool.BACK - _player.global_position)
 
 
 func _let_line_go() -> void:

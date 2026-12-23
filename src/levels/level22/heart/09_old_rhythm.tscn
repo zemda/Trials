@@ -87,6 +87,7 @@ position = Vector2(-24, -8)
 [node name="Way" parent="." instance=ExtResource("p1_vein_way")]
 points = PackedVector2Array(-96, -44.8, 400, -44.8, 432, -60.8, 640, -60.8, 640, -201)
 begins = 12
+echo = 1.5
 
 [node name="Jaw" parent="." node_paths=PackedStringArray("way") instance=ExtResource("p2_vein_bra")]
 way = NodePath("../Way")

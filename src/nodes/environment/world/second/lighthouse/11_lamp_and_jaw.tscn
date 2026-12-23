@@ -344,7 +344,7 @@ update_scale = false
 
 [node name="Whump" type="AudioStreamPlayer2D" parent="Lamp"]
 stream = ExtResource("11_light")
-volume_db = -7.0
+volume_db = -15
 bus = &"SFX"
 
 [node name="Shine" type="PointLight2D" parent="Lamp" node_paths=PackedStringArray("lamp")]
@@ -361,7 +361,7 @@ full = 1.7
 
 [node name="Clockwork" type="AudioStreamPlayer2D" parent="Lamp/Shine"]
 stream = ExtResource("11_clockwork")
-volume_db = 4.0
+volume_db = -4
 max_distance = 900.0
 bus = &"SFX"
 
@@ -433,20 +433,20 @@ material = SubResource("LowerNearPaint")
 [node name="Groan" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("11_mouth")
-volume_db = -80.0
+volume_db = -88
 max_distance = 1000.0
 attenuation = 0.0001
 bus = &"SFX"
 
 [node name="Slam" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("11_shut")
-volume_db = -4.0
+volume_db = -12
 bus = &"SFX"
 
 [node name="Roar" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("lamp")]
 script = ExtResource("leap_sound")
 stream = ExtResource("11_roar")
-volume_db = -6.0
+volume_db = -14
 max_distance = 2000.0
 attenuation = 0.0001
 bus = &"SFX"

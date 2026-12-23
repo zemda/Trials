@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_lamp.tscn" id="p_lamp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/hanged.svg" id="p_hanged"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="x_sways"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/wall_in_front.tres" id="x_infront"]
 
 [node name="B06GallowsArms" type="Node2D" unique_id=850634547]
 
@@ -45,26 +46,10 @@ position = Vector2(104, -88)
 deep = true
 reach = 320.0
 
-[node name="RingGallows" type="Sprite2D" parent="Front"]
-z_index = -1
-position = Vector2(304, 248)
-texture = ExtResource("x_gallows")
-centered = false
-offset = Vector2(-19, -384)
-flip_h = true
-
 [node name="Ring" parent="Front" instance=ExtResource("x_ring")]
 position = Vector2(312, -128)
 x_scale = 3
 one_time_use_chance = 0.35
-
-[node name="LastRingGallows" type="Sprite2D" parent="Front"]
-z_index = -1
-position = Vector2(992, 248)
-texture = ExtResource("x_gallows")
-centered = false
-offset = Vector2(-19, -384)
-flip_h = true
 
 [node name="LastRing" parent="Front" instance=ExtResource("x_ring")]
 position = Vector2(1000, -128)
@@ -75,7 +60,30 @@ z_index = -1
 position = Vector2(8, 0)
 scale = Vector2(-1, 1)
 
-[node name="HangedGallows" type="Sprite2D" parent="Front"]
+[node name="Posts" type="Node2D" parent="."]
+script = ExtResource("x_inrow")
+before = Color(0.58, 0.63, 0.66, 1)
+
+[node name="RingGallows" type="Sprite2D" parent="Posts"]
+material = ExtResource("x_infront")
+z_index = -1
+position = Vector2(304, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true
+
+[node name="LastRingGallows" type="Sprite2D" parent="Posts"]
+material = ExtResource("x_infront")
+z_index = -1
+position = Vector2(992, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true
+
+[node name="HangedGallows" type="Sprite2D" parent="Posts"]
+material = ExtResource("x_infront")
 z_index = -1
 position = Vector2(738, 248)
 texture = ExtResource("x_gallows")
@@ -83,7 +91,7 @@ centered = false
 offset = Vector2(-19, -384)
 flip_h = true
 
-[node name="Wind" type="Node2D" parent="Front" node_paths=PackedStringArray("swings")]
+[node name="Wind" type="Node2D" parent="Posts" node_paths=PackedStringArray("swings")]
 z_index = -1
 position = Vector2(738, -126)
 script = ExtResource("x_sways")
@@ -91,7 +99,8 @@ swings = [NodePath("Hanged")]
 swing = 0.07
 pace = 0.12
 
-[node name="Hanged" type="Sprite2D" parent="Front/Wind"]
+[node name="Hanged" type="Sprite2D" parent="Posts/Wind"]
+material = ExtResource("x_infront")
 texture_filter = 1
 texture = ExtResource("p_hanged")
 centered = false

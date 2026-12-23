@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" path="res://levels/level25/street/08_between_two.tscn" id="15_vmgjp"]
 [ext_resource type="PackedScene" path="res://levels/level25/street/09_channel.tscn" id="16_yyl2m"]
 [ext_resource type="PackedScene" path="res://levels/level25/street/10_palm.tscn" id="17_60l0o"]
-[ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="18_vck3s"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/gaze/gaze.tscn" id="18_vck3s"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="19_fa3ks"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_elder.tscn" id="20_mxasp"]
 

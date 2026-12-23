@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+#include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
+
 // Stone people. Their picture is no colour: red and green are the way a pixel faces, blue is its own shade, from 128 on it is bronze.
 // So the light on them is right at every angle and comes from where he stands. Turned pictures are drawn anew on the pixels of the world.
 
@@ -56,9 +58,6 @@ const float TONES = 40.0;
 // the same relief once more, larger and turned, so that it is not seen to repeat
 const mat2 BROAD = mat2(vec2(0.239, 0.164), vec2(-0.164, 0.239));
 const float BROAD_DEEP = 1.38;
-// px the edge of his light is wide, and how far it leans forward above and below him, as in gaze_light
-const float SOFT = 46.0;
-const float LEAN = 0.24;
 
 // px from him over which it gets as bright as it is
 const vec2 AROUND = vec2(20.0, 110.0);
@@ -128,7 +127,7 @@ void fragment() {
 	float beam = gain * max(dot(n, to_eyes / far), 0.0) / (1.0 + far * far / (reach * reach));
 	float lit = look;
 	if (abs(side) <= 1.0) {
-		lit *= smoothstep(-SOFT, SOFT, -to_eyes.x * side - abs(to_eyes.y) * LEAN * abs(side) + SOFT * 0.5);
+		lit *= looked_at(-to_eyes.xy, side);
 		// brightest where he looks, not where he stands
 		beam *= 0.12 + 0.88 * smoothstep(-0.1, 0.92, dot(-to_eyes / far, normalize(vec3(side, 0.0, -0.42))));
 	}

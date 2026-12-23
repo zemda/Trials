@@ -21,6 +21,11 @@ var track: RecordedPlayer
 var ceiling := 0.0
 ## of its strings, many of them would be a curtain
 var strings_seen := 0.32
+## px beside its place from where they let it down, none for one who comes on his own feet
+var comes_from := Vector2.ZERO
+var comes_in := 0.7
+## s when it has come down
+var stands_at := 0.0
 
 var _rig: PlayerRig
 var _drawn := RigPose.new()
@@ -31,6 +36,7 @@ var _place := Vector2.ZERO
 var _last_place := Vector2.ZERO
 var _last_velocity := Vector2.ZERO
 var _is_first := true
+var _is_new := true
 var _hangs := false
 var _hung := 0.0
 var _phase := 0.0
@@ -45,6 +51,17 @@ func act_in(room: SubViewport, tries: RecordedPlayer, nth: int) -> void:
 	last_sample = track.size() - 1
 	_rig = PuppetFigure.RIG.instantiate()
 	room.add_child(_rig)
+	# it blends between its own ticks
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	visible = false
+
+
+func comes_at() -> float:
+	return stands_at - comes_in
+
+
+func is_new() -> bool:
+	return _is_new
 
 
 ## s until it has come to its end
@@ -58,21 +75,31 @@ func hangs() -> bool:
 
 func act(time: float, delta: float) -> void:
 	var sample := clampf(first_sample + (time - waits) * rate * GhostRecorder.SAMPLE_RATE, first_sample, last_sample)
-	_place = track.place_between(sample)
+	if _is_new:
+		_step(sample, Vector2.ZERO, delta)
+		_stands.copy_from(_rig.view.current_pose())
+		_stood_at = _place
+		_is_first = true
+		_is_new = false
+		visible = true
+	_step(sample, comes_from * (1.0 - smoothstep(0.0, 1.0, (time - comes_at()) / comes_in)), delta)
+
+
+func _step(sample: float, beside: Vector2, delta: float) -> void:
+	_place = track.place_between(sample) + beside
 	var row := int(sample)
 	var flip := track.is_flipped_at(row)
 	if _is_first:
 		_rig.reset_pose(_place, -1.0 if flip else 1.0)
 	var state := track.figure_at(row)
+	if beside != Vector2.ZERO:
+		state &= ~RigStateCodec.BIT_FLOOR
 	RigStateCodec.apply(_rig.input, state, _place, flip, delta, _is_first, _last_place, _last_velocity)
 	FigureState.apply(_rig.input, state, _place)
 	_last_place = _place
 	_last_velocity = _rig.input.velocity
 	_rig.step(delta)
-	if _is_first:
-		_stands.copy_from(_rig.view.current_pose())
-		_stood_at = _place
-		_is_first = false
+	_is_first = false
 
 
 ## nobody pulls any more

@@ -22,7 +22,7 @@ script = ExtResource("caught_paint")
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")
 stream = ExtResource("01_sea")
-volume_db = 8
+volume_db = 0
 max_distance = 640
 attenuation = 1.6
 bus = &"SFX"

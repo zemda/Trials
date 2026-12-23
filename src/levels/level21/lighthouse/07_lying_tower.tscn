@@ -107,7 +107,7 @@ speed = 13.0
 [node name="JetSound" type="AudioStreamPlayer2D" parent="." unique_id=472995807]
 position = Vector2(392, -20)
 stream = ExtResource("15_1632431")
-volume_db = 3.0
+volume_db = -5
 max_distance = 620
 attenuation = 1.6
 bus = &"SFX"
@@ -117,7 +117,7 @@ before = 0
 [node name="Jet2Sound" type="AudioStreamPlayer2D" parent="." unique_id=191569617]
 position = Vector2(712, -20)
 stream = ExtResource("15_1632431")
-volume_db = 3.0
+volume_db = -5
 max_distance = 620
 attenuation = 1.6
 bus = &"SFX"
@@ -127,7 +127,7 @@ before = -0.4
 [node name="Jet3Sound" type="AudioStreamPlayer2D" parent="." unique_id=1077398901]
 position = Vector2(1032, -20)
 stream = ExtResource("15_1632431")
-volume_db = 3.0
+volume_db = -5
 max_distance = 620
 attenuation = 1.6
 bus = &"SFX"
@@ -137,7 +137,7 @@ before = -0.8
 [node name="ThingsSound" type="AudioStreamPlayer2D" parent="." unique_id=517378677]
 position = Vector2(150, -60)
 stream = ExtResource("17_760f67")
-volume_db = 2.0
+volume_db = -6
 max_distance = 900
 attenuation = 1.6
 bus = &"SFX"

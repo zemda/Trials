@@ -7,8 +7,8 @@ const TILE := 16.0
 const JOINTS := 14.0
 ## px and px/s from where it stands again
 const SETTLED := Vector2(3.0, 60.0)
-## tiles from its hip to its foot, between them a raised leg folds
-const FOLDS_UP := Vector2(18.0, 11.0)
+## how far the shin of a raised leg leans out from straight down, tiles sideways for one down
+const LEAN := 0.3
 
 ## in tiles, where it grows out of her, from her middle
 @export var hip := Vector2.ZERO
@@ -30,7 +30,7 @@ var foot := Vector2.ZERO
 var stands := true
 ## from 0 to 1, its tip before it comes down
 var glow := 0.0
-## she would hide its tip: its knee goes up and out, its shin in front of her until it comes down
+## over a spot: its knee goes up over it, its shin in front of her until it comes down
 var raised := false:
 	set(on):
 		raised = on
@@ -162,11 +162,11 @@ func tick(middle: Vector2, turn: float, delta: float) -> void:
 
 func _bent() -> Vector2:
 	var long := lerpf(1.0, _folded, _fold.value) * TILE
-	if raised:
-		var folds_up := smoothstep(FOLDS_UP.x, FOLDS_UP.y, root.distance_to(foot) / TILE)
+	# the thigh is as short or long as it takes, the tip has to point at the spot
+	if raised and _goal != home():
 		# what is a little inside of its hip still lies on its own side
 		var aside := signf(_goal.x - hip.x * TILE * 0.65)
-		return TwoBone.joint(root, foot, lerpf(upper, lower * 0.9, folds_up) * long, lower * long, Vector2(aside, -0.6))
+		return foot + Vector2(-aside * LEAN, -1.0).normalized() * lower * long
 	return TwoBone.joint(root, foot, upper * long, lower * long, bends_tied if _tucked else bends)
 
 

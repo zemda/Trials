@@ -65,6 +65,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _stands_in():
 		_take()
+	_line.z_index = _front() if is_pulling() else 0
 	_taut = move_toward(_taut, 1.0 if is_pulling() else 0.0, delta / 0.09)
 	var back := _back()
 	_start = _start.move_toward(_leads_from(back), 900.0 * delta)
@@ -85,12 +86,18 @@ func _process(_delta: float) -> void:
 	_drawn[0] = sewn
 	var from := _before[0].lerp(_body.points[0], fraction)
 	var to := _before[STICKS].lerp(_body.points[STICKS], fraction)
+	if is_pulling():
+		to = to_local(_near_end(fraction, BACK))
 	for i in _before.size():
 		var share := i / float(STICKS)
 		var tight := from.lerp(to, share) + Vector2(sin(share * PI * 3.0) * tremble * sin(_time * 95.0), 0.0)
 		_drawn[i + 1] = _before[i].lerp(_body.points[i], fraction).lerp(tight, _taut)
 	_line.points = _drawn
 	_line.default_color = color.lightened(0.35 * _taut)
+
+
+func comes_from() -> Vector2:
+	return to_global(_start) if is_pulling() else Vector2.INF
 
 
 ## from the cloth to him, unless he starts up there

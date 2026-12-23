@@ -291,7 +291,7 @@ script = ExtResource("landing_mark")
 [node name="Hoofs" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("room_sound")
 stream = ExtResource("08_gallop")
-volume_db = 3.0
+volume_db = 0
 max_distance = 1000
 bus = &"SFX"
 position = Vector2(40, 0)

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_strokes.svg" id="strokes"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_hop.svg" id="hop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_board.svg" id="board"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/harbour/quay_stage.tscn" id="stage"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/harbour/1_5_pile.svg" id="pile"]
@@ -364,10 +365,11 @@ stage = NodePath("..")
 
 [node name="Mark" parent="Stage" index="0" node_paths=PackedStringArray("strokes")]
 times = 5
+patience = 2.0
 strokes = NodePath("Chalk")
 
 [node name="Chalk" parent="Stage/Mark" index="0"]
-position = Vector2(0, -30)
+position = Vector2(-32, -23.5)
 texture = ExtResource("strokes")
 hframes = 6
 
@@ -444,6 +446,22 @@ visible = false
 [node name="Mark" parent="Ring" index="2"]
 script = null
 
+[node name="Board" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 2
+position = Vector2(272, -23.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("board")
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 46)
+
+[node name="Foot" type="Sprite2D" parent="Board"]
+texture_filter = 2
+position = Vector2(1, 35)
+texture = ExtResource("board")
+region_enabled = true
+region_rect = Rect2(24, 80, 34, 24)
+
 [node name="Hop" type="Sprite2D" parent="."]
 z_index = -1
 texture_filter = 2
@@ -456,7 +474,7 @@ between = Vector2(4672, 5488)
 left = 4664
 
 [node name="Strokes" type="Node2D" parent="." node_paths=PackedStringArray("strokes")]
-position = Vector2(304, -30)
+position = Vector2(272, -23.5)
 script = ExtResource("stroke_cue")
 strokes = NodePath("../Stage/Mark/Chalk")
 

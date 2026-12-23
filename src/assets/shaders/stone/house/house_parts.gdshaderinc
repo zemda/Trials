@@ -1,6 +1,8 @@
 // What stands in her house. A place is x, y of the world and px behind the play plane.
 // Every pixel follows the way of the eye through it, the eye passes the play plane at 1 of its way.
 
+#include "res://assets/shaders/stone/gaze_edge.gdshaderinc"
+
 uniform vec2 view_center;
 // px the eye is in front of the play plane
 uniform float eye = 640.0;
@@ -35,6 +37,9 @@ uniform vec4 crowded = vec4(1.4, 0.0, 90.0, 230.0);
 // a slab on a broken column: left, top, right, bottom
 uniform vec4 ledges[2];
 uniform vec3 ledge_column = vec3(56.0, 27.0, 116.0);
+// a hunt cut into the flank of a fallen stair, right behind where he walks: left, top, px it is thick
+uniform sampler2D hunt : filter_nearest, repeat_disable, hint_default_transparent;
+uniform vec3 hunt_lies = vec3(0.0);
 // three snakes wound round each other: x, px behind the play plane, px thick
 uniform vec3 coil = vec3(0.0);
 // a column that broke: x, px behind the play plane, px of it that still stand. The rest lies before it, turned into the depth
@@ -71,8 +76,6 @@ varying flat ivec2 span;
 // y of the floors under the ledges
 varying flat vec2 feet;
 
-const float SOFT = 46.0;
-const float LEAN = 0.24;
 const float FLUTES = 16.0;
 const float NOTHING = 1e5;
 const float FAR_OUT = 9e4;
@@ -122,8 +125,7 @@ int hall_of(float x) {
 
 // what of his light lies on that pixel of the view, however deep it goes
 float seen_by_him(vec2 pixel) {
-	vec2 away = pixel - eyes;
-	return smoothstep(-SOFT, SOFT, away.x * side - abs(away.y) * LEAN * abs(side) + SOFT * 0.5);
+	return looked_at(pixel - eyes, side);
 }
 
 vec3 worked(vec2 rg) {
@@ -263,19 +265,19 @@ void ledge_at(vec2 from, vec2 along, vec4 slab, float foot, float start, inout S
 	}
 	float middle = (slab.x + slab.z) * 0.5;
 	column_at(from, along, vec2(middle, ledge_column.x), ledge_column.y, foot, slab.w, start, seen);
-	vec2 a = (slab.xy - from) / along;
-	vec2 b = (slab.zw - from) / along;
-	vec2 near = min(a, b);
-	vec2 far = max(a, b);
-	float way = max(max(near.x, near.y), max(start, 1.0));
-	if (way > min(min(far.x, far.y), 1.0 + ledge_column.z / eye) || way > seen.way) {
+	// nothing of it shows beside the ledge he stands on
+	float beside = from.x + along.x;
+	vec2 faces = (slab.yw - from.y) / along.y;
+	float near = min(faces.x, faces.y);
+	float way = max(near, max(start, 1.0));
+	if (beside < slab.x || beside > slab.z || way > min(max(faces.x, faces.y), 1.0 + ledge_column.z / eye) || way > seen.way) {
 		return;
 	}
 	seen.way = way;
 	seen.at = place(from, along, way);
-	seen.n = way == near.x ? vec3(-sign(along.x), 0.0, 0.0) : way == near.y ? vec3(0.0, -sign(along.y), 0.0) : vec3(0.0, 0.0, -1.0);
+	seen.n = way == near ? vec3(0.0, -sign(along.y), 0.0) : vec3(0.0, 0.0, -1.0);
 	seen.what = SIDE;
-	seen.own = way == near.y && along.y < 0.0 ? 0.6 : 1.0;
+	seen.own = way == near && along.y < 0.0 ? 0.6 : 1.0;
 	seen.stone = vec3(-1.0);
 	seen.uv = seen.at.zy + seen.at.x;
 	seen.hall = hall_of(middle);
@@ -336,6 +338,42 @@ void crowd_at(vec2 from, vec2 along, float row, float start, float free, inout S
 	seen.what = FIGURE;
 	seen.own = min(stone.b * 255.0 / 120.0, 1.0);
 	seen.stone = vec3(0.19, 0.19, 0.185);
+}
+
+vec4 hunt_texel(vec2 at) {
+	return textureLod(hunt, (at - hunt_lies.xy) / vec2(textureSize(hunt, 0)), 0.0);
+}
+
+// its face, and in its arches how thick it is
+void hunt_at(vec2 from, vec2 along, float start, inout Seen seen) {
+	vec2 inside = (from + along * start - hunt_lies.xy) / vec2(textureSize(hunt, 0));
+	if (any(lessThan(inside, vec2(-0.1))) || any(greaterThan(inside, vec2(1.1)))) {
+		return;
+	}
+	for (float deep = 0.0; deep <= 1.0; deep += 0.125) {
+		vec3 there = place(from, along, 1.0 + hunt_lies.z * deep / eye);
+		float way = 1.0 + there.z / eye;
+		if (way < start || way > seen.way) {
+			continue;
+		}
+		vec4 stone = hunt_texel(there.xy);
+		if (stone.a < 0.5) {
+			continue;
+		}
+		seen.way = way;
+		seen.at = there;
+		seen.what = FIGURE;
+		seen.stone = (0.10 + 0.13 * textureLod(marble, there.xy / 512.0, 0.0).rgb);
+		if (deep == 0.0) {
+			seen.n = worked(stone.rg);
+			seen.own = stone.b;
+		} else {
+			vec2 open = vec2(hunt_texel(there.xy - vec2(9.0, 0.0)).a - hunt_texel(there.xy + vec2(9.0, 0.0)).a, hunt_texel(there.xy - vec2(0.0, 9.0)).a - hunt_texel(there.xy + vec2(0.0, 9.0)).a);
+			seen.n = normalize(vec3(open, -0.25));
+			seen.own = 0.8 - 0.45 * deep;
+		}
+		return;
+	}
 }
 
 void roof_at(vec2 from, vec2 along, inout Seen seen) {

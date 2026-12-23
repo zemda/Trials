@@ -226,7 +226,7 @@ delay = 4.318
 
 [node name="Crash" type="AudioStreamPlayer2D" parent="BurstingLoad" unique_id=1965223991]
 stream = ExtResource("18_2a2ee4e")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1200.0
 attenuation = 1.6
 bus = &"SFX"
@@ -236,7 +236,7 @@ loops = false
 
 [node name="Crash" type="AudioStreamPlayer2D" parent="BurstingLoad2" unique_id=27560640]
 stream = ExtResource("18_2a2ee4e")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1200.0
 attenuation = 1.6
 bus = &"SFX"
@@ -246,7 +246,7 @@ loops = false
 
 [node name="Crash" type="AudioStreamPlayer2D" parent="BurstingLoad3" unique_id=1257789722]
 stream = ExtResource("18_2a2ee4e")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1200.0
 attenuation = 1.6
 bus = &"SFX"
@@ -256,7 +256,7 @@ loops = false
 
 [node name="Crash" type="AudioStreamPlayer2D" parent="BurstingLoad4" unique_id=1476225442]
 stream = ExtResource("18_2a2ee4e")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1200.0
 attenuation = 1.6
 bus = &"SFX"
@@ -266,7 +266,7 @@ loops = false
 
 [node name="Crash" type="AudioStreamPlayer2D" parent="BurstingLoad5" unique_id=480360968]
 stream = ExtResource("18_2a2ee4e")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1200.0
 attenuation = 1.6
 bus = &"SFX"
@@ -276,7 +276,7 @@ loops = false
 
 [node name="Crash" type="AudioStreamPlayer2D" parent="BurstingLoad6" unique_id=439732393]
 stream = ExtResource("18_2a2ee4e")
-volume_db = -4.0
+volume_db = -9
 max_distance = 1200.0
 attenuation = 1.6
 bus = &"SFX"

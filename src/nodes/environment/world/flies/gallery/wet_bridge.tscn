@@ -1,0 +1,112 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/gallery/wet_bridge.gd" id="bridge_gd"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="tiles"]
+[ext_resource type="Script" path="res://nodes/environment/world/beast/set_ground.gd" id="boards_gd"]
+[ext_resource type="Shader" path="res://assets/shaders/lamp/wet_paint.gdshader" id="wet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/wet_coat.svg" id="coat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/paint_drop.svg" id="drop"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue_gd"]
+
+[sub_resource type="RectangleShape2D" id="half"]
+size = Vector2(64, 16)
+
+[sub_resource type="ShaderMaterial" id="shines"]
+shader = ExtResource("wet")
+
+[node name="WetBridge" type="Node2D"]
+script = ExtResource("bridge_gd")
+
+[node name="Drips" type="CPUParticles2D" parent="."]
+physics_interpolation_mode = 2
+position = Vector2(0, 20)
+amount = 2
+lifetime = 0.73
+randomness = 0.6
+local_coords = true
+texture = ExtResource("drop")
+emission_shape = 5
+emission_points = PackedVector2Array(44, 0, 72, 0, 108, 0)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 420)
+
+[node name="Left" type="AnimatableBody2D" parent="."]
+position = Vector2(0, 16)
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape2D" parent="Left"]
+position = Vector2(32, -8)
+shape = SubResource("half")
+
+[node name="Look" type="Node2D" parent="Left"]
+
+[node name="Boards" parent="Left/Look" instance=ExtResource("tiles")]
+position = Vector2(0, -16)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAA=")
+collision_enabled = false
+script = ExtResource("boards_gd")
+
+[node name="Coat" type="Sprite2D" parent="Left/Look" groups=["lamplit"]]
+material = SubResource("shines")
+position = Vector2(0, -16)
+texture = ExtResource("coat")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 44)
+
+[node name="Right" type="AnimatableBody2D" parent="."]
+position = Vector2(128, 16)
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape2D" parent="Right"]
+position = Vector2(-32, -8)
+shape = SubResource("half")
+
+[node name="Look" type="Node2D" parent="Right"]
+
+[node name="Boards" parent="Right/Look" instance=ExtResource("tiles")]
+position = Vector2(-64, -16)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQACAAMAAAA=")
+collision_enabled = false
+script = ExtResource("boards_gd")
+
+[node name="Coat" type="Sprite2D" parent="Right/Look" groups=["lamplit"]]
+material = SubResource("shines")
+position = Vector2(-64, -16)
+texture = ExtResource("coat")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 44)
+
+[node name="Spatter" type="CPUParticles2D" parent="."]
+physics_interpolation_mode = 2
+position = Vector2(64, 18)
+emitting = false
+amount = 14
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.85
+local_coords = false
+texture = ExtResource("drop")
+emission_shape = 3
+emission_rect_extents = Vector2(56, 2)
+direction = Vector2(0, 1)
+spread = 50.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 5.0
+initial_velocity_max = 45.0
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(0, 0, 128, 128)
+enable_node_path = NodePath("../Drips")
+
+[node name="Sound" type="Node2D" parent="."]
+position = Vector2(64, 8)
+script = ExtResource("cue_gd")
+
+[connection signal="creaked" from="." to="Sound" method="say" binds= [&"creak"]]
+[connection signal="creaked" from="." to="Spatter" method="restart"]
+[connection signal="gave_way" from="." to="Sound" method="say" binds= [&"crack"]]
+[connection signal="gave_way" from="." to="Spatter" method="restart"]
+[connection signal="is_up" from="." to="Sound" method="say" binds= [&"creak", 0.5]]

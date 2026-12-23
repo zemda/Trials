@@ -47,7 +47,7 @@ color = Color(0.8, 0.7, 0.54, 0.9)
 
 [node name="Pulled" type="AudioStreamPlayer" parent="OwnString"]
 stream = ExtResource("snd_string")
-volume_db = -3.0
+volume_db = -8.0
 bus = &"SFX"
 
 [node name="Dull" type="AudioStreamPlayer" parent="OwnString"]

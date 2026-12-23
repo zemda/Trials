@@ -9,6 +9,8 @@ const float SADDLE = 46.0;
 uniform vec3 back : source_color = vec3(0.060, 0.078, 0.058);
 uniform vec3 flank : source_color = vec3(0.120, 0.142, 0.098);
 uniform vec3 belly : source_color = vec3(0.36, 0.35, 0.26);
+// no WorldPixels paints it, still each pixel is one of the world
+uniform bool own_pixels = false;
 
 // 1 the belly lies left of the way out of its head, -1 right of it
 instance uniform float roll = 1.0;
@@ -34,15 +36,20 @@ void vertex() {
 }
 
 void fragment() {
-	float s = max(UV.x * WIDTH, 0.0);
+	vec2 uv = UV;
+	if (own_pixels) {
+		vec2 off = (floor(world) + 0.5 - world) / vec2(dFdx(world.x), dFdy(world.y));
+		uv += dFdx(UV) * off.x + dFdy(UV) * off.y;
+	}
+	float s = max(uv.x * WIDTH, 0.0);
 	float breath = turned > 0.0 ? 0.0 : 0.035 * sin(s * 0.045 - clock * 2.2);
 	float wide = (8.2 + 3.3 * smoothstep(4.0, 26.0, s) + 5.0 * smoothstep(120.0, 240.0, s)) * (1.0 + breath);
-	float x = (0.5 - UV.y) * WIDTH / wide;
+	float x = (0.5 - uv.y) * WIDTH / wide;
 	if (abs(x) >= 1.0) {
 		discard;
 	}
 	vec3 stone = textureLod(marble, world / 512.0, 0.0).rgb;
-	if (gone > 0.0 && s < gone + (stone.r - 0.5) * 60.0 + 14.0 * sin(UV.y * 9.0)) {
+	if (gone > 0.0 && s < gone + (stone.r - 0.5) * 60.0 + 14.0 * sin(uv.y * 9.0)) {
 		discard;
 	}
 	float inside = stone_at(world, stone.g);
@@ -79,11 +86,11 @@ void fragment() {
 	skin.glow = vec3(0.0);
 	if (inside >= 0.0) {
 		skin = stony(skin, stone);
-		float seam = min(abs(stone.b - 0.42), abs(stone.r - 0.5));
-		skin.paint *= 1.0 - 0.9 * cracked * smoothstep(190.0, 150.0, s) * smoothstep(0.035, 0.012, seam);
+		float joint = min(abs(stone.b - 0.42), abs(stone.r - 0.5));
+		skin.paint *= 1.0 - 0.9 * cracked * smoothstep(190.0, 150.0, s) * smoothstep(0.035, 0.012, joint);
 	} else {
 		float runs = 0.5 + 0.5 * cos(s * 0.035 - clock * 5.0);
-		skin.glow = inside > -14.0 ? HERS : HERS * called * runs * runs * (0.1 + 0.5 * z) * gap * (0.4 + own);
+		skin.glow = inside > -seam ? HERS : HERS * called * runs * runs * (0.1 + 0.5 * z) * gap * (0.4 + own);
 		skin.glow += rim(out_of.y * x) * (0.6 + 1.6 * gap);
 		skin.glow += comes_near(skin, gape) * gap * smoothstep(320.0, 0.0, s);
 	}
