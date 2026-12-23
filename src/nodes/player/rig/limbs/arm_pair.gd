@@ -40,6 +40,11 @@ func reset(shoulders: PackedVector2Array) -> void:
 		gripping[side] = 0
 
 
+## for hands that change to another hold, they close in on it as on the first one
+func regrip() -> void:
+	_grab_left.fill(GRAB_TICKS)
+
+
 func update(intent: RigIntent, shoulders: PackedVector2Array, floor_y: float, room: RigRoom, delta: float) -> void:
 	var front := intent.side_of(0)
 	var follow := intent.hand_follow

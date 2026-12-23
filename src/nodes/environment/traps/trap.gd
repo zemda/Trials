@@ -148,11 +148,8 @@ func _world_ray_clear(from: Vector2, to: Vector2, mask: int = 1) -> bool:
 
 
 func _shake_near(point: Vector2, strength: float, duration: float) -> void:
-	if _player == null or _player.global_position.distance_to(point) > SHAKE_RANGE:
-		return
-	var camera := _player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(strength, duration)
+	if _player != null:
+		_player.camera.shake_near(point, strength, duration, SHAKE_RANGE)
 
 
 func _make_dust(amount: int, lifetime: float, speed: Vector2, direction: Vector2, spread: float, color: Color, extents: Vector2) -> CPUParticles2D:

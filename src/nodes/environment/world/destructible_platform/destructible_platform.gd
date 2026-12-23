@@ -28,7 +28,7 @@ var _shake_rng := RandomNumberGenerator.new()
 
 
 func _init() -> void:
-	add_to_group("storable")
+	add_to_group(LevelManager.STORABLE)
 
 
 func _ready() -> void:
@@ -124,7 +124,7 @@ func _drop_tile(order: int) -> void:
 	sprite.region_rect = Rect2(Vector2(TilePlatformBuilder.atlas_coords(coords.x, platform_length)) * tile_size, tile_size)
 	sprite.centered = false
 	sprite.material = _base.material
-	sprite.add_to_group("debris")
+	sprite.add_to_group(LevelManager.DEBRIS)
 	_base.set_cell(coords, -1)
 	get_parent().add_child(sprite)
 	sprite.global_position = _base.to_global(_base.map_to_local(coords)) - tile_size * 0.5
@@ -149,5 +149,5 @@ func _particles(coords: Vector2i, color: Color) -> CPUParticles2D:
 	particles.direction = Vector2(0, -1)
 	particles.color = color
 	particles.position = _base.map_to_local(coords)
-	particles.add_to_group("debris")
+	particles.add_to_group(LevelManager.DEBRIS)
 	return particles

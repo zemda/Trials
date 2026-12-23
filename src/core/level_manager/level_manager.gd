@@ -4,6 +4,7 @@ class_name LevelManager
 ## the run got further or was set back, a good moment to save it
 signal progressed
 
+const GROUP := &"level_manager"
 const STORABLE := &"storable"
 const DEBRIS := &"debris"
 ## level objects in it have reset(), called at the moment of death or, where the hit stays, once the picture is black
@@ -63,7 +64,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	add_to_group("level_manager")
+	add_to_group(GROUP)
 	RestartInput.register()
 	GameManager.enter_level(scene_file_path)
 
@@ -83,9 +84,9 @@ func _ready() -> void:
 	GhostPlayback.show_best_in(self, _player)
 	_store_initial_level_state()
 	_kept_at_start = KeptState.capture(self)
-	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+	for checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		checkpoint.checkpoint_activated.connect(_on_checkpoint_activated)
-	for exit in get_tree().get_nodes_in_group("level_exit"):
+	for exit in get_tree().get_nodes_in_group(LevelDoneArea.GROUP):
 		exit.area_level_completed.connect(complete)
 
 
@@ -276,7 +277,7 @@ func _come_back() -> void:
 	# some objects join the level late
 	await get_tree().physics_frame
 	_go_back()
-	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+	for flag: Checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		flag.restore_look()
 	_recreate_nodes()
 	await progressed

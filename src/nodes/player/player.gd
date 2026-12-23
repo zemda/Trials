@@ -6,6 +6,7 @@ signal jumped
 ## with the px/s he fell
 signal landed(speed: float)
 
+const GROUP := &"Player"
 const KNOCKBACK_FORCE := 100.0
 
 @export var movement_data: PlayerMovementData
@@ -57,7 +58,7 @@ var ward: PlayerWard:
 
 
 func _ready() -> void:
-	add_to_group("Player")
+	add_to_group(GROUP)
 	fsm.set_host(self)
 
 

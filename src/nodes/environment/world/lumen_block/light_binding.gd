@@ -36,7 +36,7 @@ func register(block: PhaseBlock) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var lanterns := get_tree().get_nodes_in_group("light_source")
+	var lanterns := get_tree().get_nodes_in_group(Lantern.GROUP)
 	for block in _blocks:
 		var lit := false
 		var steady := false

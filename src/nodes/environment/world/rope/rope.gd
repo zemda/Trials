@@ -70,7 +70,7 @@ func _update_reach_glow(delta: float) -> void:
 
 
 func _player_in_reach() -> bool:
-	var player := get_tree().get_first_node_in_group(&"Player") as Player
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player == null or player.is_dead:
 		return false
 	var reach := segment_count * segment_spacing + 64.0

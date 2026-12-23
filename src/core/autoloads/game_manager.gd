@@ -19,6 +19,10 @@ var _is_new_level := false
 var _is_level_over := false
 
 
+func _init() -> void:
+	add_child(_players)
+
+
 func _ready() -> void:
 	MenuKeys.register()
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -26,7 +30,6 @@ func _ready() -> void:
 	for level in _results.best.level_times():
 		progress.mark_finished(level)
 	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
-	add_child(_players)
 	add_child(saves)
 	add_child(_music)
 	_pause_screen = SceneManager.get_pause_screen_instance()
@@ -100,6 +103,7 @@ func enter_level(scene: String) -> void:
 		prepare_for_new_game()
 		enable_player_input()
 		_music.play_for(scene)
+		_wait_for_player()
 	if session == null:
 		session = RunSession.editor_run(scene)
 	var level := LevelCatalog.level_of(scene)
@@ -111,6 +115,14 @@ func enter_level(scene: String) -> void:
 	if session.stays_in_level(scene):
 		# once the level has its player, godot locks up for good when two threads load the same new scripts
 		SceneChanger.load_ahead.call_deferred(session.next_scene(scene))
+
+
+func _wait_for_player() -> void:
+	if get_player().is_node_ready():
+		return
+	get_tree().paused = true
+	await get_player().ready
+	get_tree().paused = false
 
 
 func finish_scene(scene: String) -> void:

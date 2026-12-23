@@ -51,7 +51,7 @@ var _edge := Color.WHITE
 func _ready() -> void:
 	_edge = MapKit.edge_of(self)
 	process_physics_priority = -20
-	_point.add_to_group("ride_hook")
+	_point.add_to_group(GrapplingHook.RIDE)
 	_point.area_entered.connect(_on_area_entered)
 	_point.area_exited.connect(_on_area_exited)
 	_path = RoutePath.new(points if points.size() >= 2 else PackedVector2Array([Vector2.ZERO, Vector2.ZERO]), loop)
@@ -60,7 +60,7 @@ func _ready() -> void:
 	if channel != "":
 		_input = SwitchInput.new(self)
 		_input.channel = channel
-		add_to_group("switch_driven")
+		add_to_group(SwitchTarget.DRIVEN)
 		SwitchLink.bump()
 		active = _input.wanted()
 	_rewind()
@@ -185,7 +185,7 @@ func _tint() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("grapple_anchor") and not _anchors.has(area):
+	if area.is_in_group(GrappleAnchor.GROUP) and not _anchors.has(area):
 		_anchors.append(area)
 
 

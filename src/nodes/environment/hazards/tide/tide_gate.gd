@@ -43,7 +43,7 @@ func reset() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if _used or not body is Player:
 		return
-	var tide := get_tree().get_first_node_in_group("tide") as Tide
+	var tide := get_tree().get_first_node_in_group(Tide.GROUP) as Tide
 	if tide == null:
 		return
 	_used = true

@@ -28,7 +28,7 @@ func refresh(on: bool, enabled: bool) -> void:
 		return
 	var mine := SwitchLink.channels(_host.channel)
 	var world := _host.get_world_2d()
-	for node in _host.get_tree().get_nodes_in_group("switch_driven"):
+	for node in _host.get_tree().get_nodes_in_group(SwitchTarget.DRIVEN):
 		if node.get_world_2d() == world and SwitchLink.shares(mine, SwitchLink.channels(node.channel)):
 			_lines.append(_make(node))
 	paint(on)

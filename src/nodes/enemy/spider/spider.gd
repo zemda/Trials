@@ -281,9 +281,7 @@ func _touch_player() -> void:
 	if away == 0.0:
 		away = signf(body.facing)
 	player.knockback((Vector2(away, 0.0) + Vector2(0.0, -0.35)).normalized(), knockback_force)
-	var camera := player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(2.0, 0.12)
+	player.camera.shake(2.0, 0.12)
 
 
 ## Where the thread is fixed while the spider hangs on it.

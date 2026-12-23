@@ -22,12 +22,15 @@ const BITE_TIME := 0.1
 const BITE_DEPTH := 2.5
 const BITE_REST := 1.0
 const RETRACT_TIME := 0.15
+const GATHER_TIME := 0.08
 const WHIP_WAVE := 2.5
 const FRONT := 3
 const ROPE_Z := 2
 
 ## the held rope from the hand out, in the world
 var held_path := Callable()
+## where fists end the held rope part of the way through a tick, INF when it runs on to this node
+var fists := Callable()
 
 # _flying, _attached or _retracting while the rope is shown
 var _shape := Callable()
@@ -46,6 +49,9 @@ var _puff_normal := Vector2.UP
 var _puff_time := -1.0
 var _shift := Vector2.ZERO
 var _fraction := 1.0
+var _end := Vector2.ZERO
+var _fist_at := Vector2.ZERO
+var _in_fists := 0.0
 var _driven := false
 
 @onready var _rope: Line2D = $Rope
@@ -163,6 +169,7 @@ func advance(delta: float) -> void:
 		if _puff_time >= PUFF_TIME:
 			_puff_time = -1.0
 	_update_view()
+	_gather(delta)
 	_head_visible = false
 	var points: PackedVector2Array = _shape.call() if _shape.is_valid() else PackedVector2Array()
 	_rope.points = points
@@ -197,7 +204,7 @@ func _attached() -> PackedVector2Array:
 	var world: PackedVector2Array = held_path.call()
 	if world.size() < 2:
 		return PackedVector2Array()
-	var path := PackedVector2Array([Vector2.ZERO])
+	var path := PackedVector2Array([_end])
 	for i in range(1, world.size()):
 		path.append(_shown(world[i]))
 	if is_instance_valid(_anchor) and _anchor_before_tick != _anchor.global_position:
@@ -210,8 +217,18 @@ func _attached() -> PackedVector2Array:
 			else lerpf(BITE_DEPTH, BITE_REST, smoothstep(CLOSE_TIME, BITE_TIME, _time))
 	path[-1] += Vector2.from_angle(angle) * depth
 	_show_head(path[-1], angle, CLOSING if _time < CLOSE_TIME else BITING)
+	_head_visible = HookLinePath.length_of(path) > HEAD_EYE
 	var amplitude := RECOIL_WAVE * exp(-_time / RECOIL_DECAY) * sin(_time * TAU * RECOIL_RATE)
 	return _rope_from_head(path, amplitude, false)
+
+
+# the end of the rope slides from this node into his fists and back
+func _gather(delta: float) -> void:
+	var fist: Vector2 = fists.call(_fraction) if fists.is_valid() else Vector2.INF
+	if fist.is_finite():
+		_fist_at = _shown(fist)
+	_in_fists = move_toward(_in_fists, float(fist.is_finite()), delta / GATHER_TIME)
+	_end = Vector2.ZERO.lerp(_fist_at, _in_fists)
 
 
 func _retracting() -> PackedVector2Array:
@@ -219,7 +236,7 @@ func _retracting() -> PackedVector2Array:
 	if progress >= 1.0:
 		_shape = Callable()
 		return PackedVector2Array()
-	var path := PackedVector2Array([Vector2.ZERO])
+	var path := PackedVector2Array([_end])
 	for i in range(1, _path.size()):
 		path.append(_shown(_path[i]))
 	var keep := HookLinePath.length_of(path) * (1.0 - progress * progress)

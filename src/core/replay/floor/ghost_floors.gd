@@ -24,6 +24,7 @@ class Shown:
 	var strength := 0.0
 
 
+var _player: Player
 var _part: RecordingPart
 var _shown: Array[Shown] = []
 var _feet := Vector2.ZERO
@@ -31,8 +32,8 @@ var _ray := PhysicsRayQueryParameters2D.new()
 
 
 func _init(player: Player) -> void:
+	_player = player
 	_feet = Vector2(0.0, player.body_rect().end.y - player.global_position.y)
-	_ray.collision_mask = player.collision_mask
 	modulate = GhostPlayback.TINT
 	z_as_relative = false
 	z_index = OVER_GROUND
@@ -41,6 +42,10 @@ func _init(player: Player) -> void:
 func show_at(part: RecordingPart, at: float, fade: float) -> void:
 	if part != _part:
 		_turn_to(part)
+	if _player.collision_mask != 0:
+		_ray.collision_mask = _player.collision_mask
+	if _ray.collision_mask == 0:
+		return
 	for shown in _shown:
 		var row := at - shown.track.first
 		shown.line.visible = row >= -RecordedFloor.AROUND and row < shown.track.size() + _after(shown.track)

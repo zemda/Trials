@@ -79,7 +79,7 @@ func _play_feedback(dir: Vector2) -> void:
 	burst.scale_amount_max = 2.0
 	burst.texture = DEBRIS
 	burst.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	burst.add_to_group("debris")
+	burst.add_to_group(LevelManager.DEBRIS)
 	get_parent().add_child(burst)
 	burst.global_position = global_position + dir * PAD_HEIGHT
 	get_tree().create_timer(burst.lifetime * 1.5).timeout.connect(func():

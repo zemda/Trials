@@ -4,6 +4,7 @@ extends Area2D
 signal caught_fire
 signal went_out
 
+const GROUP := &"light_source"
 const KIT_KEY: StringName = &"lantern"
 const BODY: Texture2D = preload("res://assets/sprites/world/lantern/lantern.svg")
 const FLAME_MAX := Vector2(0.85, 0.8)
@@ -40,7 +41,7 @@ var _player: Player
 func _init() -> void:
 	collision_layer = 1 << 11
 	collision_mask = 2
-	add_to_group("light_source")
+	add_to_group(GROUP)
 	set_physics_process(false)
 	set_process(false)
 

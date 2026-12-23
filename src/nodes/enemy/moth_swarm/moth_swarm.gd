@@ -2,7 +2,6 @@ class_name MothSwarm
 extends Node2D
 
 const CHEST := Vector2(0.0, -14.0)
-const LIGHT_GROUP := &"light_source"
 
 ## the player's distance from the centre inside which it follows them
 @export_range(16.0, 800.0, 1.0, "or_greater") var sight_range: float = 240.0
@@ -55,7 +54,7 @@ func player_in_sight() -> bool:
 func lit_light_in_range() -> Node2D:
 	var best: Node2D = null
 	var best_distance := draw_range
-	for light: Node2D in get_tree().get_nodes_in_group(LIGHT_GROUP):
+	for light: Node2D in get_tree().get_nodes_in_group(Lantern.GROUP):
 		var distance := global_position.distance_to(light.light_position())
 		if light.is_lit() and distance <= best_distance:
 			best = light

@@ -3,9 +3,6 @@ extends RefCounted
 ## The dead zone, smoothing and limits of the engine's camera for a level whose picture can hang upside down.
 ## Under a flipped zoom the engine's own dead zone snaps to one edge and its limits let go.
 
-## from the limits of one frame to those of the next, per second and in px per second at most
-const FRAME_GLIDE := 5.0
-const FRAME_PAN := 900.0
 ## px he may step out of a frame before the picture cuts to one that does not touch it
 const LINGER := 32.0
 ## px outside the picture he may be and it still pans to a frame that touches
@@ -24,6 +21,11 @@ var _at := Vector2.ZERO
 var _shown := Vector2.ZERO
 var _low := Vector2.ZERO
 var _high := Vector2.ZERO
+# from one frame to the next
+var _glide := CameraGlide.new()
+var _goal := Vector2.ZERO
+var _place := Vector2.ZERO
+var _drift := Vector2.ZERO
 
 
 func _init(camera: Camera2D, player: Player, halls: HallMirror) -> void:
@@ -36,9 +38,11 @@ func cut() -> void:
 	_aim = _target()
 	_at = _aim
 	_frame = Rect2()
-	_low = Vector2.INF
-	_reach_limits(0.0)
+	_glide.stop()
+	_reach_limits()
 	_shown = _at.clamp(_low, _high)
+	_place = _shown
+	_drift = Vector2.ZERO
 	_look_through(_halls.over)
 
 
@@ -53,10 +57,28 @@ func step(lead: Vector2, shake: Vector2, delta: float) -> void:
 	var him := _him()
 	var reach := _reach()
 	_at = (_at + (_aim - _at) * ease_in).clamp(him - reach, him + reach)
-	_reach_limits(delta)
+	if _reach_limits():
+		_goal = Vector2.INF
+		if _glide.is_going():
+			_glide.turn()
+		else:
+			_glide.start(_place, _drift)
 	turn()
-	_shown = (_at.clamp(_low, _high) + lead).clamp(_low, _high) + shake
+	_follow(lead, delta)
+	_shown = _place + shake
 	_camera.global_position = _halls.picture() * _shown
+
+
+func _follow(lead: Vector2, delta: float) -> void:
+	var goal := (_at.clamp(_low, _high) + lead).clamp(_low, _high)
+	var before := _place
+	_place = goal
+	if _glide.is_going():
+		var drift := (goal - _goal) / delta if _goal.is_finite() else Vector2.ZERO
+		_glide.step(goal, drift, _him(), _halls.picture().basis_xform(_player.velocity), _half_view(), delta)
+		_place = _glide.at
+	_goal = goal
+	_drift = (_place - before) / delta
 
 
 func turn() -> bool:
@@ -114,30 +136,19 @@ func _frame_at(target: Vector2) -> Rect2:
 	return frame
 
 
-func _reach_limits(delta: float) -> void:
+# true when it is another frame than before
+func _reach_limits() -> bool:
 	var frame := _frame_at(_target())
 	var is_new := frame != _frame
 	_frame = frame
 	if not frame.has_area():
 		frame = Rect2(_camera.limit_left, _camera.limit_top, _camera.limit_right - _camera.limit_left, _camera.limit_bottom - _camera.limit_top)
-	var low := frame.position + _half_view()
-	var high := frame.end - _half_view()
-	var middle := (low + high) * 0.5
-	low = low.min(middle)
-	high = high.max(middle)
-	if not _low.is_finite():
-		_low = low
-		_high = high
-		return
-	if is_new:
-		# a limit far out of the picture would let go of it only after a while
-		_low = _low.max(low.min(_shown))
-		_high = _high.min(high.max(_shown))
-	var pan := FRAME_PAN * delta
-	_low += ((low - _low) * FRAME_GLIDE * delta).clampf(-pan, pan)
-	_high += ((high - _high) * FRAME_GLIDE * delta).clampf(-pan, pan)
-	_low = _low.min(low.max(_him() + _reach()))
-	_high = _high.max(high.min(_him() - _reach()))
+	_low = frame.position + _half_view()
+	_high = frame.end - _half_view()
+	var middle := (_low + _high) * 0.5
+	_low = _low.min(middle)
+	_high = _high.max(middle)
+	return is_new
 
 
 func _him() -> Vector2:

@@ -45,7 +45,7 @@ func _ready() -> void:
 	context.back_scale = back_scale
 	context.quality = quality
 	context.pacer = pacer
-	context.player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	context.player = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	var background := get_parent().get_node_or_null("Background") as Background
 	if background != null:
 		context.read_background(background)

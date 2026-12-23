@@ -16,7 +16,7 @@ var _player: Player
 func _ready() -> void:
 	_twin = duplicate(0)
 	add_child(_twin)
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Player
+	_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if _player != null:
 		_player.landed.connect(_on_landed)
 

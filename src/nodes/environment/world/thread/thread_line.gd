@@ -17,6 +17,8 @@ const STIFF := 12.0
 const OVERLAP := 5.0
 ## px beside it that are still on it
 const WEIGHED_FROM := 12.0
+## seconds a loose one takes to lie close under a wheel
+const PRESS_TIME := 0.06
 ## the notes of the music, a thread rings on the one next to its length
 const NOTES: Array[float] = [0.5, 0.595, 0.667, 0.749, 0.891, 1.0, 1.189, 1.335, 1.498, 1.782, 2.0]
 
@@ -80,6 +82,12 @@ var _led := -2
 var _weight := 0.0
 var _weight_at := 0.5
 var _weighed := -2
+## how close the loose one lies under a wheel, its middle in the last tick and in this one, and the physics frame of that
+var _pressed := 0.0
+var _wheel_was := Vector2.ZERO
+var _wheel := Vector2.ZERO
+var _wheel_size := 0.0
+var _wheeled := -2
 
 @onready var ladder: ThreadLadder = $Ladder
 @onready var _box: CollisionShape2D = $Box
@@ -98,7 +106,7 @@ func _ready() -> void:
 			_sines.append(sin((k + 1) * PI * i / float(POINTS - 1)))
 	_put_away()
 	add_to_group(GROUP)
-	add_to_group(&"slam_receivers")
+	add_to_group(SlamShockwave.RECEIVERS)
 
 
 ## it trails from where he took off, hung with a belly
@@ -116,7 +124,9 @@ func trail(from: Vector2, to: Vector2, would_hold: bool, delta: float) -> void:
 	_lead(from, to)
 	holds = would_hold
 	_age += delta
-	_string.step(delta, 6.0 + left.distance_to(right) * 0.09)
+	var is_pressed := Engine.get_physics_frames() == _wheeled
+	_pressed = move_toward(_pressed, float(is_pressed), delta / PRESS_TIME)
+	_string.step(delta, 0.0 if is_pressed else 6.0 + left.distance_to(right) * 0.09)
 	_cord.self_modulate = _cord.self_modulate.lerp(bright if holds else dull, 1.0 - exp(-18.0 * delta))
 
 
@@ -293,6 +303,14 @@ func weigh(at: Vector2, px: float) -> void:
 	_weighed = Engine.get_physics_frames()
 
 
+## the loose one bears a wheel in this tick, that pulls it taut
+func press(wheel: Vector2, radius: float) -> void:
+	_wheel_was = wheel if _pressed == 0.0 else _wheel
+	_wheel = wheel
+	_wheel_size = radius
+	_wheeled = Engine.get_physics_frames()
+
+
 func length() -> float:
 	return left.distance_to(right)
 
@@ -335,6 +353,7 @@ func carries(player: Player) -> bool:
 
 func _physics_process(delta: float) -> void:
 	_age += delta
+	_pressed = move_toward(_pressed, 0.0, delta / PRESS_TIME)
 	match way:
 		Way.TIED:
 			_bear(delta)
@@ -388,9 +407,37 @@ func _process(_delta: float) -> void:
 		for k in StringShape.TONES:
 			at.y += _tones[k] * _sines[i * StringShape.TONES + k]
 		_points[i] = at
+	if _pressed > 0.0:
+		_lay_under_wheel(a, b)
 	if _trim != Vector2.ZERO and way == Way.TIED:
 		_points = ThreadCut.shorten(_points, _trim.x / length(), 1.0 - _trim.y / length())
 	_cord.points = _points
+
+
+## straight to its rim, round below it and straight on, a wheel over the line is touched by its foot alone
+func _lay_under_wheel(a: Vector2, b: Vector2) -> void:
+	var wheel := to_local(_wheel_was.lerp(_wheel, Engine.get_physics_interpolation_fraction()))
+	if (wheel.x - a.x) * (wheel.x - b.x) >= 0.0:
+		return
+	var side := signf(b.x - a.x)
+	var first := (a - wheel).angle() - side * acos(minf(_wheel_size / wheel.distance_to(a), 1.0))
+	var round_it := angle_difference(first, (b - wheel).angle() + side * acos(minf(_wheel_size / wheel.distance_to(b), 1.0)))
+	if round_it * side > 0.0:
+		first = PI * 0.5
+		round_it = 0.0
+	var on := wheel + Vector2.from_angle(first) * _wheel_size
+	var off := wheel + Vector2.from_angle(first + round_it) * _wheel_size
+	var to_rim := a.distance_to(on)
+	var past_rim := to_rim + absf(round_it) * _wheel_size
+	var whole := past_rim + off.distance_to(b)
+	for i in POINTS:
+		var way_on := whole * i / float(POINTS - 1)
+		var at := a.move_toward(on, way_on)
+		if way_on >= past_rim:
+			at = off.move_toward(b, way_on - past_rim)
+		elif way_on > to_rim:
+			at = wheel + Vector2.from_angle(first + side * (to_rim - way_on) / _wheel_size) * _wheel_size
+		_points[i] = _points[i].lerp(at, _pressed)
 
 
 func _is_led() -> bool:
@@ -461,5 +508,6 @@ func _put_away() -> void:
 	collision_layer = 0
 	hangs_on.clear()
 	stays = false
+	_pressed = 0.0
 	set_physics_process(false)
 	set_process(false)

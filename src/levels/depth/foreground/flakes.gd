@@ -13,7 +13,7 @@ var _player: Node2D
 
 
 func _ready() -> void:
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	_player = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	var quad := QuadMesh.new()
 	quad.size = Vector2(picture, picture)
 	multimesh = MultiMesh.new()

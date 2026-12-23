@@ -6,6 +6,7 @@ signal failed
 signal missed(at: Vector2, normal: Vector2)
 signal carried(motion: Vector2)
 
+const GROUP := &"grapple_anchor"
 const SPEED := 800.0
 const MAX_DISTANCE := 500.0
 const LOOKAHEAD := 10.0
@@ -29,7 +30,7 @@ func _ready() -> void:
 	set_physics_process(false)
 	# flies before the player each tick
 	process_physics_priority = -1
-	add_to_group("grapple_anchor")
+	add_to_group(GROUP)
 
 
 func shoot(start_pos: Vector2, target_pos: Vector2) -> void:
@@ -80,7 +81,7 @@ func _physics_process(delta: float) -> void:
 
 	global_position = result.position
 	var collider: Object = result.collider
-	if collider.is_in_group("Hookable"):
+	if collider.is_in_group(GrapplingHook.HOOKABLE):
 		_is_hooked = true
 		_carrier = collider as Node2D
 		if _carrier != null:
@@ -89,7 +90,7 @@ func _physics_process(delta: float) -> void:
 		hit_hookable.emit(result.position, _carrier)
 	else:
 		set_physics_process(false)
-		if collider.is_in_group("switch_targets"):
+		if collider.is_in_group(SwitchTarget.GROUP):
 			collider.hit(&"hook")
 		elif collider.has_method(&"hit_by_hook"):
 			collider.hit_by_hook()

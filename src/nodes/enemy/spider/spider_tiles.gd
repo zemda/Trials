@@ -31,7 +31,7 @@ static func find_tile_map(from: Node2D, preferred: TileMapLayer = null) -> TileM
 		if best != null:
 			return best
 		ancestor = ancestor.get_parent()
-	for manager in from.get_tree().get_nodes_in_group("pathfinder_manager"):
+	for manager in from.get_tree().get_nodes_in_group(PathfinderManager.GROUP):
 		var layer = manager.get("tile_map")
 		if layer is TileMapLayer:
 			return layer

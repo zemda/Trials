@@ -27,8 +27,8 @@ var _on_player := false
 
 
 func _init() -> void:
-	add_to_group("Hookable")
-	add_to_group("hook_pullable")
+	add_to_group(GrapplingHook.HOOKABLE)
+	add_to_group(GrapplingHook.PULLABLE)
 	add_to_group(GROUP)
 
 

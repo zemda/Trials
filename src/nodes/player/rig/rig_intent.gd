@@ -37,6 +37,12 @@ var hidden := false
 ## hanging or flung along, the spine gets long and does not fold
 var stretched := false
 var arms_up := false
+## the mode has springs of its own for its shift, nothing follows it once more
+var placed := false
+## he hangs still, then he breathes and looks about as when he stands
+var resting := false
+## the line of the hook ends in his fists
+var line_in_hand := false
 
 
 func clear(facing_now: float, look_at: Vector2) -> void:
@@ -59,6 +65,9 @@ func clear(facing_now: float, look_at: Vector2) -> void:
 	hidden = false
 	stretched = false
 	arms_up = false
+	placed = false
+	resting = false
+	line_in_hand = false
 
 
 ## limb to side of the screen (0 left, 1 right) and back

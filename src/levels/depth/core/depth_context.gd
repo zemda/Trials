@@ -1,7 +1,6 @@
 class_name DepthContext
 extends RefCounted
 
-const PLAYER_GROUP := &"Player"
 ## how much of a surface must be in reach of the view to be worth dressing
 const LIMIT_MARGIN := 8.0
 

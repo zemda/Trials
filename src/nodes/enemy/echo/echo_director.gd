@@ -73,7 +73,7 @@ func _ready() -> void:
 		return
 	_sampler = EchoSampler.new(_player)
 	add_to_group(LevelManager.RESETS)
-	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+	for checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		if get_parent().is_ancestor_of(checkpoint):
 			_checkpoints.append(checkpoint)
 			checkpoint.checkpoint_activated.connect(_on_checkpoint_activated)
@@ -199,7 +199,7 @@ func _kill_if_touching(body: Rect2) -> void:
 
 
 func player_rect() -> Rect2:
-	return _sampler.body_rect()
+	return _player.body_rect()
 
 
 func thread_points() -> PackedVector2Array:

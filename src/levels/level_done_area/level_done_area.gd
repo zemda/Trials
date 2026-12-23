@@ -3,6 +3,7 @@ extends Area2D
 
 signal area_level_completed
 
+const GROUP := &"level_exit"
 const CHECKER := preload("res://assets/shaders/checker_pattern.gdshader")
 const RING := preload("res://assets/shaders/ring_of_power.gdshader")
 const SMALLEST := 60.0
@@ -19,7 +20,7 @@ const OPENING := Rect2(-12.0, -40.0, 24.0, 34.0)
 
 
 func _ready() -> void:
-	add_to_group("level_exit")
+	add_to_group(GROUP)
 	body_entered.connect(_on_body_entered)
 	_build(_color(), maxf(SMALLEST, SMALLEST * scale_factor))
 

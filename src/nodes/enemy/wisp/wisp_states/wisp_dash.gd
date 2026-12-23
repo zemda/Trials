@@ -15,7 +15,7 @@ func update(delta: float) -> void:
 	var motion: Vector2 = host.aim_direction * step
 	var start: Vector2 = host.global_position
 	var collision: KinematicCollision2D = host.move_and_collide(motion)
-	if collision != null and collision.get_collider().is_in_group("switch_targets"):
+	if collision != null and collision.get_collider().is_in_group(SwitchTarget.GROUP):
 		collision.get_collider().hit(&"dash")
 	var moved: float = start.distance_to(host.global_position)
 	_travelled += moved
@@ -35,7 +35,7 @@ func _break_blocks(first: CrackedBlock) -> void:
 	var remaining: float = host.dash_distance - _travelled
 	var reach := remaining + CrackedBlock.SIZE
 	var candidates: Array = []
-	for block in host.get_tree().get_nodes_in_group("cracked_blocks"):
+	for block in host.get_tree().get_nodes_in_group(CrackedBlock.GROUP):
 		if not block.breaks_from_dash:
 			continue
 		var offset: Vector2 = block.global_position - host.global_position
@@ -78,7 +78,5 @@ func _hit() -> void:
 	host.hit_player = true
 	var push: Vector2 = (host.aim_direction + Vector2(0.0, -0.35)).normalized()
 	target.knockback(push, host.knockback_force)
-	var camera := target.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(2.5, 0.15)
+	target.camera.shake(2.5, 0.15)
 	_done = true

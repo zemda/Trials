@@ -10,8 +10,11 @@ extends PropRule
 
 func place(context: DepthContext, into: PropLayer) -> void:
 	# a mount needs a tick to find out what it hangs from
-	await into.get_tree().physics_frame
-	await into.get_tree().physics_frame
+	var tree := into.get_tree()
+	for tick in 2:
+		await tree.physics_frame
+	if not is_instance_valid(into):
+		return
 	for mount: ChainMount in context.level.find_children("*", "ChainMount", true, false):
 		if not await into.pacer.pace():
 			return

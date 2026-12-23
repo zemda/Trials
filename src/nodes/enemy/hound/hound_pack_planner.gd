@@ -119,7 +119,7 @@ func _lead(mates: Array[Hound]) -> Hound:
 
 
 func _passes(hound: Hound, chosen: NavRoute, player: Player) -> bool:
-	var body := hound.player_body(player).grow(4.0)
+	var body := player.body_rect().grow(4.0)
 	var at := hound.global_position
 	for step in chosen.steps:
 		if step.type == NavStep.Type.WALK:

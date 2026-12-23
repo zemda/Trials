@@ -24,7 +24,7 @@ var _steps: int = 0
 
 
 func _ready() -> void:
-	add_to_group("debris")
+	add_to_group(LevelManager.DEBRIS)
 	_dress_head($Sprite2D)
 	_trail = Line2D.new()
 	_trail.top_level = true
@@ -110,7 +110,7 @@ func _hit(collider: Node, _normal: Vector2) -> void:
 		collider.break_block()
 	if reflected and collider is Enemy:
 		collider.shot_down()
-	if collider.is_in_group("switch_targets"):
+	if collider.is_in_group(SwitchTarget.GROUP):
 		collider.hit(&"projectile")
 	if collider is Player:
 		collider.knockback(_knockback_direction(collider), knockback_force)

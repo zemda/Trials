@@ -46,7 +46,7 @@ static func find_sources(node: Node, text: String) -> Array:
 	if wanted.is_empty() or not node.is_inside_tree():
 		return out
 	var world: World2D = node.get_world_2d()
-	for trigger in node.get_tree().get_nodes_in_group("switch_triggers"):
+	for trigger in node.get_tree().get_nodes_in_group(SwitchTarget.TRIGGERS):
 		if trigger.get_world_2d() == world and shares(wanted, channels(trigger.channel)):
 			out.append(trigger)
 	return out
@@ -92,7 +92,7 @@ static func glyph(node: Node, symbol: int, channel: String) -> Texture2D:
 static func _number(tree: SceneTree, world: World2D) -> Dictionary:
 	var left := {}
 	var out := {}
-	for group in ["switch_triggers", "switch_driven"]:
+	for group in [SwitchTarget.TRIGGERS, SwitchTarget.DRIVEN]:
 		for node in tree.get_nodes_in_group(group):
 			var names := channels(node.channel)
 			if names.is_empty() or node.get_world_2d() != world:

@@ -26,7 +26,7 @@ var _player: Player:
 
 
 func _ready() -> void:
-	add_to_group("level_exit")
+	add_to_group(LevelDoneArea.GROUP)
 	var extent := Vector2(size) * TILE
 	_opening = Rect2(global_position - extent / 2.0, extent)
 

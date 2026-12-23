@@ -5,8 +5,11 @@ extends Area2D
 const TILE := 16.0
 ## tiles past its border before it lets go of him
 const LETS_GO := 1.0
-## seconds in which it takes him over and hands him back
+## seconds in which it takes him over and hands him back, longer over a long way
 const HANDS_OVER := 0.5
+## seconds before he runs out of it in which the view already goes back to him, and px he sees ahead by then
+const LEAVES := 0.4
+const SEES := 160.0
 ## px he may be above or below the middle of the view
 const IN_SIGHT := 200.0
 
@@ -14,10 +17,8 @@ const IN_SIGHT := 200.0
 @export var size := Vector2i(46, 26)
 ## from the middle to where the camera rests, in tiles
 @export var look := Vector2.ZERO
-## tiles from the left and right border over which it goes there with him, 0 pans at once on every side
+## tiles from the left and right border over which it goes there with him, 0 pans on every side once he is not in a jump
 @export var glide := 0.0
-## seconds in which the view comes here and goes back, 0 is as fast as it can
-@export var pans := 0.0
 
 ## the ones he is in, the last has the camera
 static var _around: Array[CameraRest] = []
@@ -26,9 +27,9 @@ var _holds := false
 ## how far it has taken him over, 0 to 1
 var _held := 0.0
 var _was := Vector2.ZERO
-## where the view was and how long ago
-var _from := Vector2.ZERO
-var _since := 0.0
+var _aloft := 0.0
+var _is_led := false
+var _has_left := false
 
 @onready var _looks := look
 @onready var _shape: CollisionShape2D = $Shape
@@ -67,44 +68,58 @@ func turn_to(place: Vector2) -> void:
 func _physics_process(delta: float) -> void:
 	var player := GameManager.get_player()
 	if glide <= 0.0:
-		_pan(player, delta)
+		_wait(player, delta)
 		return
 	var him := player.global_position
 	var inside := Vector2(size) * TILE / 2.0 - (player.body_rect().get_center() - global_position).abs()
 	var deep := minf(inside.x, inside.y)
 	_holds = deep > 0.0 or _holds and deep > -LETS_GO * TILE
+	var way := _place() - him
+	way.y = clampf(way.y, -IN_SIGHT, IN_SIGHT)
 	var came_back := him.distance_to(_was) > PlayerCamera.MAX_STEP
-	_held = move_toward(_held, float(_holds), 1.0 if came_back else delta / HANDS_OVER)
+	# a smoothstep is one and a half times as fast in its middle
+	var seconds := maxf(HANDS_OVER, absf(way.y) * 1.5 / CameraGlide.SPEED)
+	_held = move_toward(_held, float(_holds), 1.0 if came_back else delta / seconds)
 	_was = him
 	var pull := smoothstep(0.0, glide * TILE, inside.x) * smoothstep(0.0, 1.0, _held)
 	if not _holds and pull == 0.0:
 		_let_go(player)
 		return
-	var way := (_place() - him) * pull
-	player.camera.rest_on(him + Vector2(way.x, clampf(way.y, -IN_SIGHT, IN_SIGHT)))
+	if _is_led:
+		player.camera.rest_on(him + way * pull)
+	else:
+		player.camera.pan_to(him + way * pull)
+	_is_led = true
 
 
-func _pan(player: Player, delta: float) -> void:
-	_since += delta
-	var share := smoothstep(0.0, pans, _since)
-	player.camera.rest_on(_from.lerp(_place() if _has_him() else player.global_position, share))
-	if share < 1.0:
+func _wait(player: Player, delta: float) -> void:
+	_aloft = 0.0 if player.is_on_floor() else _aloft + delta
+	if player.is_dead or not player.camera.may_go(_aloft):
 		return
-	set_physics_process(false)
 	if not _has_him():
-		player.camera.follow()
+		set_physics_process(false)
+		if _around.is_empty():
+			player.camera.pan_back()
+		return
+	if player.camera.has_cut():
+		_has_left = false
+	var stays := _stays(player)
+	if stays and not _is_led:
+		player.camera.pan_to(_place())
+	elif not stays and not _has_left:
+		player.camera.pan_back()
+	_is_led = stays
+	_has_left = not stays
 
 
-func _start_pan(player: Player) -> void:
-	_from = player.camera.get_screen_center_position() - player.camera.offset
-	_since = 0.0
-	set_physics_process(true)
-
-
-## he did not walk over the border
-func _came_from_afar(player: Player) -> bool:
-	var inside := Vector2(size) * TILE / 2.0 - (player.global_position - global_position).abs()
-	return absf(minf(inside.x, inside.y)) > PlayerCamera.MAX_STEP * 2.0
+# once let go he has to turn round for it
+func _stays(player: Player) -> bool:
+	var side := signf(player.velocity.x)
+	var out := (player.global_position.x - global_position.x) * side
+	if _has_left:
+		return out < 0.0
+	var sees := player.camera.half_view().x - (player.global_position.x - _place().x) * side
+	return side == 0.0 or sees > SEES or _around.size() > 1 or size.x * TILE * 0.5 - out > absf(player.velocity.x) * LEAVES
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -113,10 +128,6 @@ func _on_body_entered(body: Node2D) -> void:
 		_around.back().set_physics_process(false)
 	_around.append(self)
 	_take(body as Player)
-	if pans > 0.0 and _came_from_afar(body as Player):
-		_since = pans
-		(body as Player).camera.rest_on(_place())
-		(body as Player).camera.cut()
 
 
 func _on_body_exited(body: Node2D) -> void:
@@ -129,12 +140,9 @@ func _has_him() -> bool:
 
 
 func _take(player: Player) -> void:
-	if pans > 0.0:
-		_start_pan(player)
-		return
-	if glide <= 0.0:
-		player.camera.rest_on(_place())
-		return
+	_is_led = false
+	_has_left = false
+	_aloft = 0.0
 	_holds = true
 	_was = player.global_position
 	set_physics_process(true)
@@ -149,10 +157,11 @@ func _let_go(player: Player) -> void:
 	if not had_him:
 		return
 	if _around.is_empty():
-		if pans > 0.0 and not _came_from_afar(player):
-			_start_pan(player)
+		if glide > 0.0:
+			player.camera.pan_back()
 		else:
-			player.camera.follow()
+			_aloft = 0.0
+			set_physics_process(true)
 	else:
 		_around.back()._take(player)
 

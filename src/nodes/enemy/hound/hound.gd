@@ -169,15 +169,6 @@ func player_hanging(player: Player) -> bool:
 	return state != null and String(state.state_name) in ["GRAPPLING", "SWINGING"]
 
 
-func player_body(player: Player) -> Rect2:
-	var collision := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if collision == null or collision.shape == null:
-		return Rect2(player.global_position + Vector2(-7.0, -28.0), Vector2(14.0, 31.0))
-	var rect := collision.shape.get_rect()
-	return collision.global_transform * rect
-
-
-
 func predicted_player_spot() -> Vector2:
 	return _lunge.predicted_spot()
 
@@ -197,11 +188,11 @@ func can_lunge() -> bool:
 	var launch := _lunge.aim_for(player, direction)
 	if not launch.is_finite():
 		return false
-	var rise := (global_position.y + _radius) - player_body(player).end.y
+	var rise := (global_position.y + _radius) - player.body_rect().end.y
 	if rise > LUNGE_ABOVE or rise < -LUNGE_BELOW:
 		return false
 	var query := PhysicsRayQueryParameters2D.create(global_position + Vector2(0.0, -4.0),
-			player_body(player).get_center(), WORLD_MASK)
+			player.body_rect().get_center(), WORLD_MASK)
 	if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
 		return false
 	return _lunge.lands(launch, player)
@@ -217,7 +208,7 @@ func lunge_velocity() -> Vector2:
 
 
 func touches_player(player: Player) -> bool:
-	var body := player_body(player)
+	var body := player.body_rect()
 	var jaw := global_position + Vector2(JAW_REACH.x * lunge_direction, JAW_REACH.y)
 	return circle_hits(global_position, _radius, body) or circle_hits(jaw, JAW_RADIUS, body)
 
@@ -229,9 +220,7 @@ static func circle_hits(center: Vector2, circle_radius: float, rect: Rect2) -> b
 
 func catch_player(player: Player) -> void:
 	catches += 1
-	var camera := player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(3.0, 0.2)
+	player.camera.shake(3.0, 0.2)
 	if lethal:
 		player.die()
 	else:

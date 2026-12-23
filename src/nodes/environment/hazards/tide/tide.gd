@@ -3,6 +3,8 @@ extends Node2D
 
 signal started
 
+const GROUP := &"tide"
+
 @export var start_height: float = 0.0
 @export var start_on_ready: bool = false
 @export var speed: float = 40.0
@@ -27,7 +29,7 @@ var _level := TideLevel.new(null)
 
 
 func _ready() -> void:
-	add_to_group("tide")
+	add_to_group(GROUP)
 	var material := _rect.material.duplicate() as ShaderMaterial
 	_rect.material = material
 	_dress(material)

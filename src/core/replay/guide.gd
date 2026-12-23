@@ -22,7 +22,7 @@ static func leg_for(level: LevelManager) -> GuideLeg:
 
 
 static func respawn_point(level: LevelManager) -> Vector2:
-	for checkpoint: Checkpoint in level.get_tree().get_nodes_in_group("checkpoints"):
+	for checkpoint: Checkpoint in level.get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		if checkpoint.is_latest() and level.is_ancestor_of(checkpoint):
 			return checkpoint.global_position
 	return level.player_start_point.global_position

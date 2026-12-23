@@ -15,6 +15,10 @@ const SLOPE_FLAT := 0.999
 const HALF_WIDTH := 7.0
 ## from standing to a run or back (1/s)
 const RUN_RATE := 10.0
+## how he gets back to where his body is, and how gently after a hold he let go of (Hz)
+const SHIFT_HZ := 6.0
+const LET_DOWN_HZ := 2.0
+const THERE := 0.5
 
 var spine: RigSpine
 var legs: LegPair
@@ -28,9 +32,13 @@ var root := Vector2.ZERO
 var ground_distance := INF
 ## a tick ago, the landing has already taken it from the input (px/s)
 var fall_speed := 0.0
+## how far he is from where his body is (px)
+var shift: Vector2:
+	get:
+		return _shift.value
 
 var _probe: TerrainProbe
-var _shift := RigSpringVector.new(6.0, 0.9)
+var _shift := RigSpringVector.new(SHIFT_HZ, 0.9)
 ## on a slope the body rests on its uphill corner, the figure sinks onto the ground under its middle
 var _slope := RigSpring.new(15.0, 1.0)
 var _slope_below := 0.0
@@ -90,7 +98,11 @@ func step(intent: RigIntent, input: MotionInput, carried: Vector2, delta: float)
 	var stepper := legs.stepper
 	var stand := input.position + FLOOR
 	room.look(stand, delta, input.wall_face)
-	stand += _shift.step(intent.shift + Vector2(room.aside(input.position.x), 0.0), delta)
+	if intent.placed:
+		carried += _place(intent.shift, delta)
+	else:
+		_come_back(intent.shift + Vector2(room.aside(input.position.x), 0.0), delta)
+	stand += _shift.value
 	if stand != _looked_from:
 		_look_down(stand)
 	var floor_at := stand + Vector2(0.0, _slope.step(_slope_below if on_ground else 0.0, delta))
@@ -99,7 +111,7 @@ func step(intent: RigIntent, input: MotionInput, carried: Vector2, delta: float)
 		_rests[intent.side_of(1)] -= facing * intent.stance
 		legs.walk(floor_at, _rests, input, delta)
 	_running = move_toward(_running, stepper.pace if on_ground else 0.0, RUN_RATE * delta)
-	habits.step(on_ground and stepper.standing, stepper.pace, input.tick, delta)
+	habits.step(on_ground and stepper.standing or intent.resting, stepper.pace, input.tick, delta)
 	if input.acceleration.y > 0.0:
 		spine.fall(minf(input.acceleration.y, GRAVITY) * delta)
 	spine.step(floor_at, carried, intent, habits, stepper.sink() if stepper.walking else 0.0, delta)
@@ -124,6 +136,20 @@ func shoulder(intent: RigIntent, limb: int) -> Vector2:
 
 func hip(intent: RigIntent, limb: int) -> Vector2:
 	return _hips[intent.side_of(limb)]
+
+
+func _place(at: Vector2, delta: float) -> Vector2:
+	var by := at - _shift.value
+	_shift.snap(at, by / delta)
+	_shift.frequency = LET_DOWN_HZ
+	spine.carry(by)
+	return by
+
+
+func _come_back(to: Vector2, delta: float) -> void:
+	if _shift.frequency != SHIFT_HZ and _shift.value.distance_to(to) < THERE:
+		_shift.frequency = SHIFT_HZ
+	_shift.step(to, delta)
 
 
 func _look_down(stand: Vector2) -> void:
@@ -175,6 +201,7 @@ func _write_pose(intent: RigIntent, stand: Vector2, delta: float) -> void:
 		planted[side] = int(legs.stands(side))
 	_arms_up = intent.arms_up or (_arms_up and minf(hands[0].y, hands[1].y) < spine.head.y)
 	pose.arms_up = _arms_up
+	pose.line_in_hand = intent.line_in_hand
 	pose.yaw = _yaw.value
 	pose.eyes = _eyes.step(_look(intent), delta)
 	pose.eyes_shut = intent.eyes_shut or habits.eyes_shut

@@ -60,7 +60,7 @@ func _ready() -> void:
 		_delay.append(uneven * 0.5)
 		_gazes.append(Gaze.new(looks, hash([Vector2i(global_position), i])))
 	_speed.resize(count)
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	_player = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	var enabler := VisibleOnScreenEnabler2D.new()
 	enabler.rect = Rect2(0.0, -8.0, count * spread, 8.0).grow(maxf(20.0, -head_corner.y))
 	enabler.screen_exited.connect(_settle)
@@ -177,7 +177,7 @@ func _settle() -> void:
 
 func _player_here() -> Vector2:
 	if not is_instance_valid(_player):
-		_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+		_player = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	if not is_instance_valid(_player):
 		return Vector2.INF
 	return VistaPlane.seen_from(self, _player.global_position + Vector2.UP * ScreenQuad.CHEST_HEIGHT)

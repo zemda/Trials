@@ -47,6 +47,7 @@ func _ready() -> void:
 	if _player != null:
 		process_physics_priority = AFTER_PLAYER
 		sense = PlayerSense.new(_player)
+		(_player.get_node(^"GrapplingHook") as GrapplingHook).end_line_at(view.line_held_at)
 		player_sprite.self_modulate.a = 0.0
 		for foot in body.legs.stepper.feet:
 			foot.set_down.connect(stepped.emit)
@@ -141,7 +142,7 @@ func wanted_mode() -> StringName:
 	if input.on_rope:
 		return &"ROPE"
 	if input.hook == MotionInput.Hook.ATTACHED and not input.on_floor:
-		return &"HANG"
+		return &"RING" if RingMode.is_near(input, _mode is RingMode) else &"HANG"
 	if input.on_floor:
 		return &"GROUND"
 	if input.wall != 0.0:

@@ -5,6 +5,9 @@ signal changed(on: bool)
 
 enum Mode { TOGGLE, LATCH, TIMED }
 
+const GROUP := &"switch_targets"
+const TRIGGERS := &"switch_triggers"
+const DRIVEN := &"switch_driven"
 const RING: Texture2D = preload("res://assets/sprites/switch/target_ring.svg")
 const STRUCK: Texture2D = preload("res://assets/sprites/switch/target_struck.svg")
 const RAYS: Texture2D = preload("res://assets/sprites/switch/target_rays.svg")
@@ -49,8 +52,8 @@ func _init() -> void:
 	process_physics_priority = -10
 	collision_layer = 1
 	collision_mask = 0
-	add_to_group("switch_targets")
-	add_to_group("switch_triggers")
+	add_to_group(GROUP)
+	add_to_group(TRIGGERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 	add_to_group(LevelManager.KEEPS)
@@ -153,7 +156,7 @@ static func see_through_bodies(tree: SceneTree) -> Array[RID]:
 	if _clear_version != SwitchLink.version:
 		_clear_version = SwitchLink.version
 		_clear = []
-		for target in tree.get_nodes_in_group("switch_targets"):
+		for target in tree.get_nodes_in_group(GROUP):
 			if target.see_through:
 				_clear.append(target.get_rid())
 	return _clear

@@ -79,12 +79,12 @@ var _held_for := 0.0
 
 
 func _init() -> void:
-	add_to_group("Hookable")
+	add_to_group(GrapplingHook.HOOKABLE)
 
 
 func _ready() -> void:
 	if is_fragile():
-		add_to_group("storable")
+		add_to_group(LevelManager.STORABLE)
 		_add_replay_track()
 	_reticle.layout = _place_lock
 	area_entered.connect(_on_area_entered)
@@ -220,7 +220,7 @@ func _process(delta: float) -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("grapple_anchor"):
+	if area.is_in_group(GrappleAnchor.GROUP):
 		_handle_anchor_entered(area)
 
 
@@ -241,7 +241,7 @@ func _handle_anchor_entered(anchor: Area2D) -> void:
 
 
 func _on_area_exited(area: Area2D) -> void:
-	if area.is_in_group("grapple_anchor") and area == _current_anchor:
+	if area.is_in_group(GrappleAnchor.GROUP) and area == _current_anchor:
 		_handle_anchor_exited()
 
 
@@ -266,7 +266,7 @@ func _physics_process(delta: float) -> void:
 func _break() -> void:
 	_create_break_effect()
 	hide()
-	remove_from_group("Hookable")
+	remove_from_group(GrapplingHook.HOOKABLE)
 	collision_layer = 0
 	set_deferred("monitoring", false)
 

@@ -54,10 +54,10 @@ func _knockback_direction(offset: Vector2) -> Vector2:
 
 
 func _break_blocks() -> void:
-	for block in host.get_tree().get_nodes_in_group("cracked_blocks"):
+	for block in host.get_tree().get_nodes_in_group(CrackedBlock.GROUP):
 		if block.breaks_from_blast and block.global_position.distance_to(host.global_position) <= host.blast_radius:
 			block.break_block()
-	for target in host.get_tree().get_nodes_in_group("switch_targets"):
+	for target in host.get_tree().get_nodes_in_group(SwitchTarget.GROUP):
 		if target.global_position.distance_to(host.global_position) <= host.blast_radius:
 			target.hit(&"blast")
 
@@ -65,6 +65,4 @@ func _break_blocks() -> void:
 func _shake_camera(player: Player, distance: float) -> void:
 	if distance >= SHAKE_RANGE:
 		return
-	var camera := player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(7.0 * (1.0 - distance / SHAKE_RANGE), 0.3)
+	player.camera.shake(7.0 * (1.0 - distance / SHAKE_RANGE), 0.3)

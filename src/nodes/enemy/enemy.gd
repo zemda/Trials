@@ -1,6 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
 
+const ENEMIES := &"Enemies"
+
 ## Run speed in px/s, the pathfinder plans this enemy's routes with it
 @export_range(20.0, 400.0) var move_speed: float = 160.0:
 	set(value):
@@ -40,8 +42,8 @@ var _gravity_enabled: bool = true
 
 
 func _ready() -> void:
-	add_to_group("Enemies")
-	add_to_group("storable")
+	add_to_group(ENEMIES)
+	add_to_group(LevelManager.STORABLE)
 	if projectile_scene != null:
 		weapon = ProjectileWeapon.new(self)
 	fsm.set_host(self)

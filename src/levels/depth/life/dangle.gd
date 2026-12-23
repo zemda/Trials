@@ -53,7 +53,7 @@ func settle() -> void:
 	_body.keep = KEEP
 	points = _body.points.duplicate()
 	_before = points.duplicate()
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	_player = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	var enabler := VisibleOnScreenEnabler2D.new()
 	enabler.rect = Rect2(Vector2.ZERO, Vector2.ZERO).grow(_reach + 16.0)
 	add_child(enabler)

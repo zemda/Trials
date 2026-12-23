@@ -55,8 +55,8 @@ func _init() -> void:
 	process_physics_priority = 10
 	collision_layer = 1
 	collision_mask = 0
-	add_to_group("switch_driven")
-	add_to_group("nav_blockers")
+	add_to_group(SwitchTarget.DRIVEN)
+	add_to_group(Pathfinder.BLOCKERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 	_query.shape = _query_shape

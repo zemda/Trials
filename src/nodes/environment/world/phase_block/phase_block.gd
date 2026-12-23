@@ -4,6 +4,7 @@ extends StaticBody2D
 enum State { GHOST, WAITING, SOLID }
 enum Look { SOLID, GHOST, WAITING, HOLLOW, FLASH, RISE }
 
+const GROUP := &"phase_blocks"
 const TILE := 16.0
 const BODY_MASK := 10
 const OVERLAP_INSET := 1.0
@@ -66,7 +67,7 @@ func _ready() -> void:
 	_query.shape = inner
 	_query.collision_mask = BODY_MASK
 	_query.collide_with_areas = false
-	add_to_group("phase_blocks")
+	add_to_group(GROUP)
 	_refresh()
 	PhaseBinding.attach(self)
 

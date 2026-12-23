@@ -39,6 +39,15 @@ func holds() -> bool:
 	return _captured and not _current.hidden and _current.holds()
 
 
+## where the line of the hook ends in his fists part of the way through this tick, INF while it runs on to his chest
+func line_held_at(fraction: float) -> Vector2:
+	if not _captured or _current.hidden or not _current.line_in_hand:
+		return Vector2.INF
+	var from: PackedVector2Array = _previous.points
+	var to: PackedVector2Array = _current.points
+	return (from[RigPose.HAND_L].lerp(to[RigPose.HAND_L], fraction) + from[RigPose.HAND_R].lerp(to[RigPose.HAND_R], fraction)) * 0.5
+
+
 func _draw_over(pose: RefCounted) -> void:
 	if debug and not pose.hidden:
 		_draw_debug(pose)

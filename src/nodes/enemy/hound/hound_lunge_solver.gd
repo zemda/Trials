@@ -31,7 +31,7 @@ func predicted_spot() -> Vector2:
 		return at
 	var tiles := graph.snapshot
 	var map := _hound.path_finder().tile_map
-	var body := _hound.player_body(player)
+	var body := player.body_rect()
 	var feet := body.end.y - at.y
 	var head := body.position.y - at.y
 	var half := body.size.x * 0.5 - 1.0
@@ -97,7 +97,7 @@ func lands(launch: Vector2, player: Player) -> bool:
 	if key == _key:
 		return _safe
 	_key = key
-	_safe = _flight_lands(launch, _hound.player_body(player))
+	_safe = _flight_lands(launch, player.body_rect())
 	return _safe
 
 

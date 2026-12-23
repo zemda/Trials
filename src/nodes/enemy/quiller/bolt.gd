@@ -70,7 +70,7 @@ func _go_out() -> void:
 
 ## switch targets only answer to a bolt a ward has turned back
 func _pass_through_targets(on: bool) -> void:
-	for node in get_tree().get_nodes_in_group("switch_targets"):
+	for node in get_tree().get_nodes_in_group(SwitchTarget.GROUP):
 		var target := node as PhysicsBody2D
 		if target == null:
 			continue

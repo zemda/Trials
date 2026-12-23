@@ -7,7 +7,7 @@ var _shown := false
 
 func _ready() -> void:
 	_screen = SceneManager.get_loading_screen_instance()
-	get_tree().root.add_child.call_deferred(_screen)
+	add_child(_screen)
 
 
 func is_shown() -> bool:

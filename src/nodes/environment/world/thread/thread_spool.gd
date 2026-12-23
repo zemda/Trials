@@ -4,8 +4,6 @@ extends Node2D
 
 signal laid(line: ThreadLine)
 
-## a body outside the tiles that is timber all the same
-const TIMBER := &"takes_knots"
 const HELD: Array[StringName] = [&"HAULED", &"CARRIED", &"RECALL"]
 ## px in one tick, more is a portal
 const LEAP := 40.0
@@ -183,7 +181,7 @@ func _on_timber(body: Rect2) -> bool:
 	for x: float in [body.get_center().x, body.position.x, body.end.x]:
 		if _look(Vector2(x, body.end.y - 4.0), body.end.y + 4.0):
 			var under := _probe.get_collider()
-			if under is TileMapLayer or (under as Node).is_in_group(TIMBER):
+			if under is TileMapLayer:
 				return true
 	return false
 

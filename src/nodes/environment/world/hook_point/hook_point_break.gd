@@ -20,7 +20,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	add_to_group("debris")
+	add_to_group(LevelManager.DEBRIS)
 	z_index = 1
 
 

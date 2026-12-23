@@ -120,13 +120,6 @@ func target() -> Player:
 	return player
 
 
-func player_body(player: Player) -> Rect2:
-	var collision := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if collision == null or collision.shape == null:
-		return Rect2(player.global_position + Vector2(-7.0, -28.0), Vector2(14.0, 31.0))
-	return collision.global_transform * collision.shape.get_rect()
-
-
 func back_top() -> float:
 	return global_position.y - BACK_HEIGHT
 
@@ -134,7 +127,7 @@ func back_top() -> float:
 func carries(player: Player) -> bool:
 	if player == null or not player.is_on_floor():
 		return false
-	var body := player_body(player)
+	var body := player.body_rect()
 	return absf(body.end.y - back_top()) <= RIDER_TOLERANCE \
 			and body.end.x > global_position.x - HALF_WIDTH and body.position.x < global_position.x + HALF_WIDTH
 
@@ -201,7 +194,7 @@ func head_zone() -> Rect2:
 func touches_with_head(player: Player) -> bool:
 	if player == null or absf(velocity.x) < HIT_SPEED:
 		return false
-	var body := player_body(player)
+	var body := player.body_rect()
 	if body.end.y <= back_top() + RIDER_TOLERANCE:
 		return false
 	return head_zone().intersects(body)
@@ -229,11 +222,8 @@ func crash() -> void:
 
 func shake_camera(strength: float, duration: float) -> void:
 	var player := target()
-	if player == null or player.global_position.distance_to(global_position) > SHAKE_RANGE:
-		return
-	var camera := player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(strength, duration)
+	if player != null:
+		player.camera.shake_near(global_position, strength, duration, SHAKE_RANGE)
 
 
 func set_back_solid(solid: bool) -> void:

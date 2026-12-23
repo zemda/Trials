@@ -63,7 +63,7 @@ func end_part(part: RecordingPart) -> void:
 
 
 func _stands_on(part: RecordingPart, feet: Vector2) -> Stint:
-	if not _player.is_on_floor() or _player.is_dead:
+	if not _player.can_process() or not _player.is_on_floor() or _player.is_dead:
 		return null
 	_mask = _player.collision_mask
 	if _on != null and _on.edge != null and _on.edge.read(_mask) and _on.edge.holds(feet):

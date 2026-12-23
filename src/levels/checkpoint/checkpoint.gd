@@ -3,6 +3,7 @@ class_name Checkpoint
 
 signal checkpoint_activated(checkpoint: Checkpoint)
 
+const GROUP := &"checkpoints"
 ## how far past its catch he may be reported and still count
 const SLACK := Vector2(35.0, 46.0)
 
@@ -14,7 +15,7 @@ const SLACK := Vector2(35.0, 46.0)
 
 
 func _init() -> void:
-	add_to_group("checkpoints")
+	add_to_group(GROUP)
 
 
 func _ready() -> void:

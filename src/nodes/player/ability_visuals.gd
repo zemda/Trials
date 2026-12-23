@@ -95,7 +95,7 @@ func _afterimage() -> void:
 		snap.z_index = 0
 		snap.z_as_relative = false
 		snap.self_modulate = AFTERIMAGE_TINT
-		snap.add_to_group("debris")
+		snap.add_to_group(LevelManager.DEBRIS)
 		get_tree().current_scene.add_child(snap)
 		snap.set_pose(_rig.view.last_pose())
 		var tween := snap.create_tween()
@@ -115,7 +115,7 @@ func _spawn_sprite(texture: Texture2D, at: Vector2) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
 	sprite.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	sprite.add_to_group("debris")
+	sprite.add_to_group(LevelManager.DEBRIS)
 	get_tree().current_scene.add_child(sprite)
 	sprite.global_position = at
 	return sprite
@@ -136,7 +136,7 @@ func _burst(at: Vector2, tint: Color, amount: int) -> void:
 	burst.gravity = Vector2(0.0, 320.0)
 	burst.color = tint
 	burst.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	burst.add_to_group("debris")
+	burst.add_to_group(LevelManager.DEBRIS)
 	get_tree().current_scene.add_child(burst)
 	burst.global_position = at
 	burst.finished.connect(burst.queue_free)

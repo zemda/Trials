@@ -42,8 +42,6 @@ var _rig_view: EchoRigView
 
 
 func _ready() -> void:
-	add_to_group(&"echo")
-	add_to_group(&"enemies")
 	_shown_ticks.resize(TRAIL * TRAIL_STEP + 1)
 	collision_layer = 0
 	_line.visible = false

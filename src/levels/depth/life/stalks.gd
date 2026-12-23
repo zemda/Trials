@@ -29,7 +29,7 @@ func _ready() -> void:
 	texture = variants[hash(Vector2i(global_position.round())) % variants.size()]
 	centered = false
 	offset = Vector2(-texture.get_width() * 0.5, -texture.get_height() + 1.0)
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as Node2D
+	_player = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	var enabler := VisibleOnScreenEnabler2D.new()
 	enabler.rect = get_rect()
 	add_child(enabler)

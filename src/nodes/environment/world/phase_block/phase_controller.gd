@@ -118,7 +118,7 @@ func _forget(block: PhaseBlock) -> void:
 
 
 func _bind_player() -> void:
-	var found := get_tree().get_first_node_in_group("Player") as Player
+	var found := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if found == null or found == _player:
 		return
 	_unbind_player()

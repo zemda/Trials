@@ -1,6 +1,7 @@
 class_name SlamShockwave
 extends RefCounted
 
+const RECEIVERS := &"slam_receivers"
 const FEET := Vector2(0.0, 3.0)
 const HALF_WIDTH := 7.0
 const WORLD_LAYER := 1
@@ -16,11 +17,11 @@ static func strike(player: Player) -> void:
 	for body in _bodies(player, Rect2(feet.x - reach, feet.y - 10.0, reach * 2.0, 20.0), WORLD_LAYER):
 		if body is CrackedBlock and body.breaks_from_slam:
 			body.break_block()
-	for node in player.get_tree().get_nodes_in_group("switch_triggers"):
+	for node in player.get_tree().get_nodes_in_group(SwitchTarget.TRIGGERS):
 		var offset: Vector2 = (node as Node2D).global_position - feet
 		if node is SwitchPlate and absf(offset.x) <= PLATE_REACH.x and absf(offset.y) <= PLATE_REACH.y:
 			node.heavy_press()
-	for node in player.get_tree().get_nodes_in_group(&"slam_receivers"):
+	for node in player.get_tree().get_nodes_in_group(RECEIVERS):
 		node.slammed(feet)
 	reach = data.slam_shockwave_reach
 	for body in _bodies(player, Rect2(feet.x - reach, feet.y - ENEMY_HEIGHT, reach * 2.0, ENEMY_HEIGHT + 8.0), ENEMY_LAYER):

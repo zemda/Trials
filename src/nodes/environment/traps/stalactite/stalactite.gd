@@ -91,7 +91,7 @@ func sees_player() -> bool:
 
 func shatter() -> void:
 	var at := tip()
-	for target in get_tree().get_nodes_in_group("switch_targets"):
+	for target in get_tree().get_nodes_in_group(SwitchTarget.GROUP):
 		if target.global_position.distance_to(at) <= 16.0:
 			target.hit(&"stalactite")
 	sprite.visible = false
@@ -133,7 +133,7 @@ func _spawn_debris(at: Vector2) -> void:
 	var puff := _make_dust(10, 0.7, Vector2(20.0, 80.0), Vector2.UP, 80.0, Color(0.7, 0.7, 0.75, 0.9), Vector2(7.0, 1.0))
 	for particles: CPUParticles2D in [chunks, puff]:
 		particles.modulate = MapKit.dust_of(self)
-		particles.add_to_group("debris")
+		particles.add_to_group(LevelManager.DEBRIS)
 		host.add_child(particles)
 		_burst(particles, at)
 		particles.finished.connect(particles.queue_free)

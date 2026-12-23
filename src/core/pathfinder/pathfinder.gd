@@ -1,6 +1,7 @@
 class_name Pathfinder
 extends Node2D
 
+const BLOCKERS := &"nav_blockers"
 const NO_CELL := Vector2i(-2147483648, -2147483648)
 const CELL_INSET := 0.5
 
@@ -324,7 +325,7 @@ func _blocker_cells(bounds: TileSnapshot) -> Dictionary[Vector2i, bool]:
 	if not is_inside_tree():
 		return cells
 	var world := tile_map.get_world_2d()
-	for node in get_tree().get_nodes_in_group("nav_blockers"):
+	for node in get_tree().get_nodes_in_group(BLOCKERS):
 		if node.is_queued_for_deletion() or node.get_world_2d() != world:
 			continue
 		for cell: Vector2i in node.nav_cells(tile_map):

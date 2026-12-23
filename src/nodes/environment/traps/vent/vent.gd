@@ -6,7 +6,6 @@ enum Stage { IDLE, WARN, ERUPT, COOL }
 const TILE: float = 16.0
 const LIP: float = 4.0
 const COOL_TICKS: int = 14
-const SLAM_GROUP: StringName = &"slam_receivers"
 const SURGE_TICKS: int = 8
 const SLAM_REACH: float = 8.0
 
@@ -47,7 +46,7 @@ func _setup() -> void:
 	art = $Art
 	_column = $Column
 	_column.lift = lift
-	add_to_group(SLAM_GROUP)
+	add_to_group(SlamShockwave.RECEIVERS)
 	var half := width * TILE * 0.5
 	_column.size = Vector2(width * TILE, height * TILE)
 	_column.position = Vector2(0.0, -LIP - height * TILE * 0.5)

@@ -34,7 +34,7 @@ var _active := false
 func _ready() -> void:
 	process_physics_priority = 10
 	add_to_group(PRESSERS)
-	_player = get_tree().get_first_node_in_group("Player")
+	_player = get_tree().get_first_node_in_group(Player.GROUP)
 	_hurt.area_entered.connect(_on_hazard_touched)
 	_hurt.monitoring = false
 	if axis == LEVEL:

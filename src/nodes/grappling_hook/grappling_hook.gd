@@ -16,6 +16,9 @@ class Hold:
 	var kick_blocked := false
 
 
+const HOOKABLE := &"Hookable"
+const PULLABLE := &"hook_pullable"
+const RIDE := &"ride_hook"
 # hits this close to a ray end are the ray's own surface, not an obstruction
 const HOOK_SURFACE_REACH := 12.0
 # sideways swing kept per tick on a ride hook so the rider hangs under it instead of circling
@@ -107,6 +110,11 @@ func pivot() -> Vector2:
 
 func get_rope_points() -> PackedVector2Array:
 	return _rope_points
+
+
+## fists says where they hold it part of the way through a tick, or INF
+func end_line_at(fists: Callable) -> void:
+	_line.fists = fists
 
 
 func get_bend_count() -> int:
@@ -235,10 +243,10 @@ func _on_anchor_bit(_at: Vector2, target: Node2D) -> void:
 	_hold.offset = _surface_offset(_anchor.global_position)
 	_hook_position = _anchor.global_position + _hold.offset
 	_pivot = _hook_position
-	_hold.riding = target != null and target.is_in_group("ride_hook")
+	_hold.riding = target != null and target.is_in_group(RIDE)
 	if target != null and target.has_method("hook_attached"):
 		_hold.holder = target
-		_hold.pulling = target.is_in_group("hook_pullable") and _player.is_on_floor()
+		_hold.pulling = target.is_in_group(PULLABLE) and _player.is_on_floor()
 		target.hook_attached(self)
 	bit.emit(_hook_position, target)
 

@@ -3,7 +3,6 @@ extends Node
 ## No stone comes into the light of a flame he has lit as long as he stands in it. It waits at the edge.
 
 const GROUP := &"flame_light"
-const FLAGS := &"checkpoints"
 ## px from a flag down to the floor it stands on, and how far off that floor is still in its light
 const POLE := 20.0
 const HEIGHT := 48.0
@@ -30,8 +29,8 @@ func _enter_tree() -> void:
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(_player):
 		return
-	if _flags.size() != get_tree().get_node_count_in_group(FLAGS):
-		_flags.assign(get_tree().get_nodes_in_group(FLAGS))
+	if _flags.size() != get_tree().get_node_count_in_group(Checkpoint.GROUP):
+		_flags.assign(get_tree().get_nodes_in_group(Checkpoint.GROUP))
 	var body := _player.body_rect()
 	var feet := Vector2(body.get_center().x, body.end.y)
 	_at = Vector2.INF

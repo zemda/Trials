@@ -1,7 +1,6 @@
 shader_type canvas_item;
 
 uniform sampler2D crest_tex : filter_nearest, repeat_enable;
-uniform int crest_frames = 5;
 uniform int crest_rows = 8;
 uniform int swell_rows = 3;
 uniform sampler2D depth_tex : filter_nearest, repeat_enable;

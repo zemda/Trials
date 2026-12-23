@@ -40,7 +40,7 @@ func can_aim() -> bool:
 
 func aim_from(from: Vector2, target: Vector2) -> void:
 	var hit := predict(from, target)
-	if not hit.is_empty() and hit.collider.is_in_group("Hookable"):
+	if not hit.is_empty() and hit.collider.is_in_group(GrapplingHook.HOOKABLE):
 		_aim_at(hit.collider as HookPoint, HookPoint.Aim.LOCKED, hit.position)
 	else:
 		_aim_at(_aimed_point(from, target), HookPoint.Aim.UNREACHABLE)

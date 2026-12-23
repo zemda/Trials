@@ -3,7 +3,7 @@ extends Node
 ## Knows what must stay visible: everything in the level with a body, and what the player can land on or grab next.
 
 ## objects without a body
-const BODILESS: Array[StringName] = [&"storable", &"switch_triggers", &"echo_shrines", &"echo_wards"]
+const BODILESS: Array[StringName] = [LevelManager.STORABLE, SwitchTarget.TRIGGERS, &"echo_shrines", &"echo_wards"]
 const PLAYER_SIZE := Vector2(16.0, 32.0)
 ## ground and ropes further from the player than this may pass behind a piece
 const REACH := 240.0
@@ -108,7 +108,7 @@ func _mark_tree_changed() -> void:
 
 func _refresh() -> void:
 	_tree_changed = false
-	_player = get_tree().get_first_node_in_group(DepthContext.PLAYER_GROUP) as CharacterBody2D
+	_player = get_tree().get_first_node_in_group(Player.GROUP) as CharacterBody2D
 	_bodiless.clear()
 	for group in BODILESS:
 		for node in get_tree().get_nodes_in_group(group):

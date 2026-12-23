@@ -30,7 +30,7 @@ func register_character(enemy: Enemy) -> void:
 
 
 func register_existing_characters() -> void:
-	for node in get_tree().get_nodes_in_group("Enemies"):
+	for node in get_tree().get_nodes_in_group(Enemy.ENEMIES):
 		var enemy := node as Enemy
 		if enemy != null and not enemy.is_queued_for_deletion():
 			register_character(enemy)

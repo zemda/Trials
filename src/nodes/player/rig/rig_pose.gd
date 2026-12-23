@@ -22,6 +22,8 @@ var gripping := PackedByteArray([0, 0])
 ## per side, 1 while the sole is flat on the ground
 var planted := PackedByteArray([0, 0])
 var arms_up := false
+## the line of the hook ends in his fists
+var line_in_hand := false
 
 
 func _init() -> void:
@@ -61,6 +63,7 @@ func _copy_states(other: RigPose) -> void:
 	eyes_shut = other.eyes_shut
 	hidden = other.hidden
 	arms_up = other.arms_up
+	line_in_hand = other.line_in_hand
 	for side in 2:
 		gripping[side] = other.gripping[side]
 		planted[side] = other.planted[side]

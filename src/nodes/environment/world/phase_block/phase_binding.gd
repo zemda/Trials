@@ -38,6 +38,6 @@ func register(_block: PhaseBlock) -> void:
 
 
 func register_existing() -> void:
-	for node in get_tree().get_nodes_in_group("phase_blocks"):
+	for node in get_tree().get_nodes_in_group(PhaseBlock.GROUP):
 		if node.binding_script == get_script():
 			register(node)

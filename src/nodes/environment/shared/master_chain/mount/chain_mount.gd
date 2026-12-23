@@ -10,7 +10,7 @@ extends Node2D
 ## How near beside and how far over the hung top the route may pass and the chain still runs up to a ceiling.
 @export var route_margin := Vector2(16.0, 8.0)
 ## Areas the rod must not cross, it ends under them without a bracket.
-@export var blocking_groups: Array[StringName] = [&"level_exit", &"teleport", &"Hookable", &"ride_hook"]
+@export var blocking_groups: Array[StringName] = [LevelDoneArea.GROUP, &"teleport", GrapplingHook.HOOKABLE, GrapplingHook.RIDE]
 
 ## Kit art the rod is drawn from, the same links the hung chain is made of.
 @export var link_key := &"chain_link"

@@ -124,7 +124,7 @@ func cut_tries() -> BackgroundJob:
 func advance(next_scene: String) -> void:
 	if _run == null:
 		return
-	_level = null
+	_leave_level()
 	_run.move_to(next_scene)
 	_write_state(0.0)
 	_run.recording.remove_leftovers()
@@ -156,8 +156,14 @@ func _let_go() -> void:
 		_run.recording.stop()
 		_run.session.record.death_added.disconnect(_keep_state)
 	_run = null
-	_level = null
+	_leave_level()
 	_failed = false
+
+
+func _leave_level() -> void:
+	if _level != null:
+		_level.progressed.disconnect(_keep_state)
+	_level = null
 
 
 # exact only while the clock stands, the next tick writes ahead again

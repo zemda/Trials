@@ -3,6 +3,7 @@ extends StaticBody2D
 
 signal broke
 
+const GROUP := &"cracked_blocks"
 const SIZE := 16.0
 const DEBRIS := preload("res://assets/sprites/world/cracked_block_debris.svg")
 const SHAKE_RANGE := 260.0
@@ -21,9 +22,9 @@ var _broken := false
 func _init() -> void:
 	collision_layer = 1
 	collision_mask = 0
-	add_to_group("storable")
-	add_to_group("cracked_blocks")
-	add_to_group("nav_blockers")
+	add_to_group(LevelManager.STORABLE)
+	add_to_group(GROUP)
+	add_to_group(Pathfinder.BLOCKERS)
 
 
 func _enter_tree() -> void:
@@ -88,7 +89,7 @@ func _spawn_debris() -> void:
 	burst.initial_velocity_min = 40.0
 	burst.initial_velocity_max = 120.0
 	burst.texture = MapKit.texture_for(self, &"cracked_debris", DEBRIS)
-	burst.add_to_group("debris")
+	burst.add_to_group(LevelManager.DEBRIS)
 	parent.add_child(burst)
 	burst.global_position = global_position
 	burst.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -96,9 +97,6 @@ func _spawn_debris() -> void:
 
 
 func _shake_camera() -> void:
-	var player := get_tree().get_first_node_in_group("Player") as Node2D
-	if player == null or player.global_position.distance_to(global_position) > SHAKE_RANGE:
-		return
-	var camera := player.get_node_or_null("Camera2D")
-	if camera != null and camera.has_method("shake"):
-		camera.shake(1.5, 0.12)
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player != null:
+		player.camera.shake_near(global_position, 1.5, 0.12, SHAKE_RANGE)
