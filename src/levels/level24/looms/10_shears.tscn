@@ -20,9 +20,6 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1279275768]
 position = Vector2(1872, -8)
 
-[node name="Checkpoint" parent="." unique_id=259074039 instance=ExtResource("3_sq484")]
-position = Vector2(1864, -20)
-
 [node name="Shears1" parent="." instance=ExtResource("shears")]
 position = Vector2(1728, 0)
 
@@ -33,3 +30,6 @@ close_time = 2.7
 [node name="Shears3" parent="." instance=ExtResource("shears")]
 position = Vector2(448, 0)
 close_time = 2.4
+
+[node name="Checkpoint" parent="." unique_id=259074039 instance=ExtResource("3_sq484")]
+position = Vector2(1864, -20)

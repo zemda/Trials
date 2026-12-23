@@ -179,9 +179,18 @@ func _body(pose: HousePose) -> void:
 	if pose.dark < 0.5 and pose.flare > -1.0:
 		_windows(pose)
 	if emblem != null and _up > 0.0:
-		_canvas.draw_texture_rect(emblem, Rect2(-emblem.get_width(), -build.wall * 0.7, emblem.get_width() * 2.0, emblem.get_height() * 2.0), false, PLAIN)
+		_sign(pose)
 	if pose.edge > 0.0 and _up > 0.0:
 		_canvas.draw_rect(Rect2(build.deck.x * pose.edge, -build.ridge - 1.0, (build.deck.y - build.deck.x) * pose.edge, 2.0), PLAIN)
+
+
+# under the eave, white while a ring that calls it goes by
+func _sign(pose: HousePose) -> void:
+	var spot := Vector2(-emblem.get_width() * 0.5, build.eave - build.ridge)
+	_canvas.draw_texture(emblem, spot, _tone(LIGHTS * (1.0 + maxf(pose.flare, 0.0))))
+	var struck := smoothstep(WalkingHouse.HEARD, 1.0, pose.flare)
+	if struck > 0.0:
+		_canvas.draw_texture(emblem, spot, Color(PLAIN, struck))
 
 
 func _rings(pose: HousePose) -> void:

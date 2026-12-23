@@ -4,7 +4,7 @@ extends Node2D
 
 signal passed(vat: DyeVat, wound: bool)
 
-const FRAMES_A_SECOND := 13.0
+const FRAMES_A_SECOND := 14.0
 const STRENGTHS := 3
 const POOL_RATE := 5.0
 

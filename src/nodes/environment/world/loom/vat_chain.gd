@@ -23,7 +23,7 @@ var _on := false
 func _init() -> void:
 	# after the reel, before the gates
 	process_physics_priority = 5
-	add_to_group("switch_triggers")
+	add_to_group(SwitchTarget.TRIGGERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 

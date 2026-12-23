@@ -72,4 +72,3 @@ middle = Vector2(0, 120)
 position = Vector2(160, 144)
 size = Vector2i(36, 16)
 middle = Vector2(0, -128)
-ease_time = 0.6

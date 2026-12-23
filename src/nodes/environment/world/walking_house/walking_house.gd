@@ -150,7 +150,7 @@ func _init() -> void:
 	process_physics_priority = -10
 	add_to_group(GROUP)
 	add_to_group(BellWave.HEARERS)
-	add_to_group(&"slam_receivers")
+	add_to_group(SlamShockwave.RECEIVERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 	add_to_group(GuidePlayback.WATCHERS)
@@ -423,6 +423,11 @@ func kneel() -> void:
 
 func is_gone() -> bool:
 	return _heave.is_drowned()
+
+
+# how bright its windows burn, none while the fog hides it
+func shines() -> float:
+	return modulate.a * lit * (1.0 + minf(_flare, 0.0))
 
 
 func walks_on(from: float, to: float, top: float) -> void:

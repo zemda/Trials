@@ -16,7 +16,7 @@ stream_1/volume = -80.0
 [sub_resource type="Resource" id="View"]
 script = ExtResource("4_view")
 theme = "res://levels/background/themes/loom_weaver.tres"
-spot = Vector2(400, 0)
+spot = Vector2(460, 800)
 
 [resource]
 script = ExtResource("1")

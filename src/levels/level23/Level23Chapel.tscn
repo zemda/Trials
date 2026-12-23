@@ -145,11 +145,12 @@ chapel = NodePath("../Chapel")
 house = NodePath("../Houses/Inn")
 after = 1.5
 
-[node name="LastHouses" type="Node" parent="." node_paths=PackedStringArray("chapel", "houses")]
+[node name="LastHouses" type="Node" parent="." node_paths=PackedStringArray("chapel", "houses", "glows")]
 script = ExtResource("20_last")
 chapel = NodePath("../Chapel")
 houses = [NodePath("../Houses/LastHut"), NodePath("../Houses/LastBarn"), NodePath("../Houses/LastInn")]
 rows = PackedFloat32Array(170, 260, 190)
+glows = [NodePath("../Beats/B07ItKneels/Shore/Turf/Hut"), NodePath("../Beats/B07ItKneels/Shore/Turf/Barn"), NodePath("../Beats/B07ItKneels/Shore/Turf/Inn")]
 
 [node name="CalfHome" type="Node" parent="." node_paths=PackedStringArray("chapel", "calf")]
 script = ExtResource("24_home")

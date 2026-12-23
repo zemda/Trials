@@ -24,7 +24,7 @@ var _glow := 0.0
 
 
 func _init() -> void:
-	add_to_group("switch_triggers")
+	add_to_group(SwitchTarget.TRIGGERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 

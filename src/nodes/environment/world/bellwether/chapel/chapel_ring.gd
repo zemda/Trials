@@ -28,9 +28,9 @@ var _swing := RigSpring.new(0.5, 0.36)
 
 
 func _init() -> void:
-	add_to_group(&"Hookable")
+	add_to_group(GrapplingHook.HOOKABLE)
 	# he hangs under it instead of circling
-	add_to_group(&"ride_hook")
+	add_to_group(GrapplingHook.RIDE)
 	add_to_group(Chapel.LOOSE)
 
 

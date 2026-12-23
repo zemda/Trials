@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/12_winch.tscn" id="8_1071a88"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="9_2769b4e"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/12_painter.tscn" id="10_painter"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/cellar_boat.tscn" id="cellar_boat"]
 
 [node name="B12Gate" type="Node2D" unique_id=1789966728]
 
@@ -57,3 +58,6 @@ position = Vector2(560, 0)
 
 [node name="CatSeat5" parent="." unique_id=1759124861 instance=ExtResource("9_2769b4e")]
 position = Vector2(730, 0)
+
+[node name="BoatCellar" parent="." instance=ExtResource("cellar_boat")]
+position = Vector2(300, 0)

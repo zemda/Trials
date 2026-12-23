@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://levels/level22/coils/pieces/01_hollows.tscn" id="hollows"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/view_shift/view_shift.tscn" id="p_higher"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_m75pu"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm_road.tscn" id="3_3g70o"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/road_crab.tscn" id="4_25h0k"]
@@ -141,5 +143,12 @@ position = Vector2(1168, 34)
 texture = ExtResource("d13_01_plank")
 centered = false
 flip_h = true
+
+[node name="Hollows" parent="." instance=ExtResource("hollows")]
+
+[node name="Higher" parent="." instance=ExtResource("p_higher")]
+position = Vector2(752, -8)
+size = Vector2i(88, 13)
+shift = Vector2(0, -2.5)
 
 [editable path="Road"]

@@ -7,6 +7,16 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/dye_tap.tscn" id="x6_dye_tap"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/rod.svg" id="d_rod"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/rod_nut.svg" id="d_rod_nut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/stain.png" id="d_stain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/bucket_hung.svg" id="d_hung"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/3_10_pipes.png" id="d_pipes"]
+[ext_resource type="PackedScene" path="res://levels/level24/dye/vat_window.tscn" id="d_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hook.svg" id="d_hook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hank_b.svg" id="d_hank_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hank_c.svg" id="d_hank_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/hank_d.svg" id="d_hank_d"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="d_cloth_gd"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/dye_drip.tscn" id="d_drip"]
 [sub_resource type="RectangleShape2D" id="shaft"]
 size = Vector2(168, 624)
 
@@ -141,3 +151,78 @@ z_index = -1
 position = Vector2(526.6, -865)
 texture = ExtResource("d_rod_nut")
 centered = false
+
+[node name="Wall" type="Node2D" parent="."]
+z_index = 1
+
+[node name="StainIndigo" type="Sprite2D" parent="Wall"]
+modulate = Color(0.27, 0.39, 0.92, 0.85)
+position = Vector2(128, 2)
+texture = ExtResource("d_stain")
+centered = false
+
+[node name="StainMadder" type="Sprite2D" parent="Wall"]
+modulate = Color(0.66, 0.14, 0.13, 0.85)
+position = Vector2(356, 2)
+texture = ExtResource("d_stain")
+centered = false
+flip_h = true
+
+[node name="TapBucket" type="Sprite2D" parent="Wall"]
+position = Vector2(104, 68)
+texture = ExtResource("d_hung")
+centered = false
+
+[node name="Pipes" type="Sprite2D" parent="Wall"]
+position = Vector2(48, 2)
+texture = ExtResource("d_pipes")
+centered = false
+
+[node name="Window" parent="Wall" instance=ExtResource("d_window")]
+position = Vector2(435, 60)
+
+[node name="HookA" type="Sprite2D" parent="Wall"]
+position = Vector2(245, 25)
+texture = ExtResource("d_hook")
+centered = false
+
+[node name="HankA" type="Node2D" parent="Wall"]
+position = Vector2(261, 39)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_hank_b")
+links = 5
+sway = 0.03
+push_radius = 0.0
+
+[node name="HookB" type="Sprite2D" parent="Wall"]
+position = Vector2(273, 25)
+texture = ExtResource("d_hook")
+centered = false
+
+[node name="HankB" type="Node2D" parent="Wall"]
+position = Vector2(289, 39)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_hank_d")
+links = 5
+sway = 0.03
+push_radius = 0.0
+
+[node name="HookC" type="Sprite2D" parent="Wall"]
+position = Vector2(306, 25)
+texture = ExtResource("d_hook")
+centered = false
+
+[node name="HankC" type="Node2D" parent="Wall"]
+position = Vector2(322, 39)
+script = ExtResource("d_cloth_gd")
+texture = ExtResource("d_hank_c")
+links = 5
+sway = 0.03
+push_radius = 0.0
+
+[node name="TapDrip" parent="Wall" instance=ExtResource("d_drip")]
+modulate = Color(0.45, 0.62, 1, 1)
+position = Vector2(118, 81)
+fall = 16.0
+min_wait = 0.9
+max_wait = 2.8

@@ -76,11 +76,6 @@ func runs() -> Array[Vector2i]:
 	return found
 
 
-func is_sewn(at: float) -> bool:
-	var piece := floori(at / CELL)
-	return piece >= 0 and piece < _sewn.size() and _sewn[piece] == 1
-
-
 func _left() -> float:
 	return _body.global_position.x + _from.x
 

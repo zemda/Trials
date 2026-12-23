@@ -71,12 +71,12 @@ func _swing(angle: float) -> void:
 
 
 func _on_ring_entered(area: Area2D) -> void:
-	if area.is_in_group(&"grapple_anchor"):
+	if area.is_in_group(GrappleAnchor.GROUP):
 		_hooked = true
 
 
 func _on_ring_left(area: Area2D) -> void:
-	if _hooked and area.is_in_group(&"grapple_anchor"):
+	if _hooked and area.is_in_group(GrappleAnchor.GROUP):
 		_hooked = false
 		_wide = THROWN
 		# away from whoever pulled at it

@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_lying_b.svg" id="4_ground_lying_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_b.svg" id="4_ground_head_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_hand_a.svg" id="4_ground_hand_a"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_a.svg" id="4_ground_head_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_torso.svg" id="4_ground_torso"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_old_wall.svg" id="4_ground_old_wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_7_well.svg" id="4_7_well"]
@@ -98,21 +97,21 @@ rect = Rect2(4952, 40, 1312, 142)
 [node name="Buried" type="Node2D" parent="." node_paths=PackedStringArray("stones", "turning")]
 z_index = 1
 script = ExtResource("watchers")
-turning = [NodePath("HeadC"), NodePath("HeadB"), NodePath("HeadA"), NodePath("HeadA2")]
+turning = [NodePath("HeadB"), NodePath("HeadC")]
 turn = 0.4
-stones = [NodePath("HeadC"), NodePath("Lying"), NodePath("Jars"), NodePath("Drums"), NodePath("HandB"), NodePath("Capital"), NodePath("LyingB"), NodePath("HeadB"), NodePath("HandA"), NodePath("HandB2"), NodePath("HeadA"), NodePath("Torso"), NodePath("LyingB2"), NodePath("OldWall"), NodePath("HeadA2"), NodePath("Torso2"), NodePath("HandB3"), NodePath("Drums2")]
+stones = [NodePath("Capital2"), NodePath("Lying"), NodePath("Jars"), NodePath("Drums"), NodePath("HandB"), NodePath("Capital"), NodePath("LyingB"), NodePath("HeadB"), NodePath("HandA"), NodePath("HandB2"), NodePath("Drums3"), NodePath("Torso"), NodePath("LyingB2"), NodePath("OldWall"), NodePath("HeadC"), NodePath("Torso2"), NodePath("HandB3"), NodePath("Drums2")]
 most = 0.46
 
-[node name="HeadC" type="Sprite2D" parent="Buried"]
+[node name="Capital2" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.238
 position = Vector2(5036.427, 155.429)
-rotation = 1.2
-scale = Vector2(0.955, 0.955)
-texture = ExtResource("4_ground_head_c")
+rotation = 0.5
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("4_ground_capital")
 centered = false
-offset = Vector2(-37, -51)
+offset = Vector2(-48, -50)
 
 [node name="Lying" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -213,16 +212,16 @@ texture = ExtResource("4_ground_hand_b")
 centered = false
 offset = Vector2(-24, -33)
 
-[node name="HeadA" type="Sprite2D" parent="Buried"]
+[node name="Drums3" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.423
 position = Vector2(5074.281, 263.022)
-rotation = 0.9
-scale = Vector2(1.095, 1.095)
-texture = ExtResource("4_ground_head_a")
+rotation = -0.08
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("4_ground_drums")
 centered = false
-offset = Vector2(-54, -62)
+offset = Vector2(-85, -84)
 
 [node name="Torso" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -257,16 +256,16 @@ texture = ExtResource("4_ground_old_wall")
 centered = false
 offset = Vector2(-116, -112)
 
-[node name="HeadA2" type="Sprite2D" parent="Buried"]
+[node name="HeadC" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.367
 position = Vector2(5693.783, 258.355)
-rotation = 0.9
-scale = Vector2(1.008, 1.008)
-texture = ExtResource("4_ground_head_a")
+rotation = 0.3
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_ground_head_c")
 centered = false
-offset = Vector2(-54, -62)
+offset = Vector2(-37, -51)
 
 [node name="Torso2" type="Sprite2D" parent="Buried"]
 texture_filter = 2

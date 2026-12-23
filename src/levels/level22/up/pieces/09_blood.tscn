@@ -1,10 +1,27 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://levels/level22/up/pieces/blood_behind.tscn" id="d1_blood_behind"]
-[ext_resource type="Script" path="res://nodes/environment/world/pulse/blood_look.gd" id="d2_blood_look"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/blood_flood.gd" id="d2_flood"]
+[ext_resource type="Shader" path="res://assets/shaders/blood_flood.gdshader" id="d3_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_board_a.svg" id="d4_board"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_board_b.svg" id="d5_hatch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/02_crate_b.svg" id="d6_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/10_oar.svg" id="d7_oar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/03_rag.svg" id="d8_rag"]
+
+[sub_resource type="ShaderMaterial" id="Flood"]
+shader = ExtResource("d3_shader")
+shader_parameter/rooms = PackedVector4Array(-1000, -64, 48, 5, 240, -64, 240, 64, 1136, -64, 48, 5, 1264, 16, 112, 26, 2576, -64, 48, 5)
+shader_parameter/tones = PackedColorArray(0.03, 0.003, 0.01, 1, 0.07, 0.006, 0.016, 1, 0.13, 0.012, 0.028, 1, 0.21, 0.022, 0.044, 1, 0.31, 0.04, 0.066, 1, 0.43, 0.075, 0.095, 1, 0.56, 0.14, 0.145, 1, 0.7, 0.26, 0.24, 1, 0.83, 0.43, 0.39, 1, 0.94, 0.66, 0.6, 1)
+shader_parameter/board = ExtResource("d4_board")
+shader_parameter/hatch = ExtResource("d5_hatch")
+shader_parameter/crate = ExtResource("d6_crate")
+shader_parameter/oar = ExtResource("d7_oar")
+shader_parameter/rag = ExtResource("d8_rag")
 
 [node name="Blood" instance=ExtResource("d1_blood_behind")]
 
 [node name="Water" parent="." index="1"]
-script = ExtResource("d2_blood_look")
+material = SubResource("Flood")
+script = ExtResource("d2_flood")
 hangs_by = Vector2(1, 0.5)

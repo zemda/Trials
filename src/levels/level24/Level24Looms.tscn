@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/iron_frame.tscn" id="p_frame"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle_gamble.tscn" id="p_gamble"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_silence.gd" id="p_silence"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/looms/4.5_begun.png" id="t_begun"]
 
 [node name="Level24Looms" type="Node2D" unique_id=1840773790 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_0bt1o")
@@ -101,12 +102,27 @@ clock = NodePath("../WarpClock")
 width = 6
 every = 2
 
+[node name="Begun" type="Sprite2D" parent="Frame5_1"]
+show_behind_parent = true
+position = Vector2(0, 42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t_begun")
+hframes = 5
+
 [node name="Frame5_2" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(2632, 516)
 travel = 12.0
 clock = NodePath("../WarpClock")
 width = 6
 every = 2
+
+[node name="Begun" type="Sprite2D" parent="Frame5_2"]
+show_behind_parent = true
+position = Vector2(0, 42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t_begun")
+hframes = 5
+frame = 1
 
 [node name="Frame5_3" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(2856, 708)
@@ -115,6 +131,14 @@ clock = NodePath("../WarpClock")
 width = 6
 every = 2
 
+[node name="Begun" type="Sprite2D" parent="Frame5_3"]
+show_behind_parent = true
+position = Vector2(0, 42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t_begun")
+hframes = 5
+frame = 2
+
 [node name="Frame5_4" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(3080, 516)
 travel = 12.0
@@ -122,12 +146,28 @@ clock = NodePath("../WarpClock")
 width = 6
 every = 2
 
+[node name="Begun" type="Sprite2D" parent="Frame5_4"]
+show_behind_parent = true
+position = Vector2(0, 42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t_begun")
+hframes = 5
+frame = 3
+
 [node name="Frame5_5" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
 position = Vector2(3304, 708)
 travel = -12.0
 clock = NodePath("../WarpClock")
 width = 6
 every = 2
+
+[node name="Begun" type="Sprite2D" parent="Frame5_5"]
+show_behind_parent = true
+position = Vector2(0, 42)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t_begun")
+hframes = 5
+frame = 4
 
 [node name="Shuttle5" parent="." node_paths=PackedStringArray("clock", "first_step", "under") instance=ExtResource("p_shuttle")]
 position = Vector2(3648, 800)

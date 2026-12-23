@@ -17,6 +17,8 @@ uniform float land = 0.0;
 uniform float gale = 0.0;
 // how much low cloud drives before what is far
 uniform float scud = 0.0;
+// how far it is torn open before the moon, 0 to 1
+uniform float opened = 0.0;
 // lights in the fog: world x and y, px behind the play plane, reach
 uniform vec4 lamps[2];
 uniform vec3 lamp_colors[2];

@@ -1,7 +1,0 @@
-[gd_resource type="Curve2D" format=3]
-
-[resource]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 360, 40, 0, 0, 0, 0, 280, -32, 0, 0, 0, 0, 40, -32, 0, 0, 0, 0, 16, 24)
-}
-point_count = 4

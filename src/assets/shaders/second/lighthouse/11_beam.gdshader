@@ -29,11 +29,7 @@ float bayer(vec2 at) {
 	return fract(wide.x * 0.5 + wide.y * wide.y * 0.75) * 0.25 + fract(near.x * 0.5 + near.y * near.y * 0.75) + 0.03125;
 }
 
-float hash(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
+#include "res://assets/shaders/parts/hash.gdshaderinc"
 
 void fragment() {
 	vec2 at = floor(world) + 0.5;

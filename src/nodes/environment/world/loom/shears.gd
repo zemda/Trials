@@ -1,14 +1,19 @@
 class_name Shears
 extends Trap
-## a pair of blades as long as a table: slides out behind him and shuts, whoever is at the tips by then is out
+## a pair of shears as long as a table: it lies there shut, springs open behind him and cuts, whoever is at the tips by then is out
 
 ## the upper blade lies on the table
 signal shut
 
 const TILE := 16.0
 const BLADE := 8.0
-## seconds it takes to slide out, it cannot cut yet
-const SLIDE := 0.3
+## px the blades are painted long
+const PAINTED := 576.0
+## seconds it takes to spring open, it cannot cut yet
+const SPRING := 0.3
+## the upper half at rest, and seconds until it is that dark again
+const DARK := Color(0.32, 0.38, 0.47)
+const DIM := 0.6
 ## px/s the view leads him while they shut, so he sees the tips
 const LOOK := 420.0
 
@@ -22,11 +27,16 @@ const LOOK := 420.0
 @export var close_time := 3.0
 ## tiles he is past the hinge when it comes
 @export var lead := 9.0
-## seconds it stays shut before it draws back
+## seconds it stays shut before it can spring again
 @export var hold := 0.8
 
+## how far the upper half has come out of the dark
+var lit := 0.0:
+	set(value):
+		lit = value
+		_upper.modulate = DARK.lerp(Color.WHITE, value)
+
 @onready var _upper: Node2D = $Upper
-@onready var _lower: Node2D = $Lower
 @onready var _cuts: CollisionShape2D = $Upper/HazardArea/CollisionShape2D
 @onready var _trigger: Area2D = $Trigger
 @onready var blades: SoundLoop = $Blades
@@ -39,8 +49,9 @@ func _setup() -> void:
 	rect.size = Vector2(run, BLADE)
 	_cuts.shape = rect
 	_cuts.position = Vector2(facing * run / 2.0, -BLADE / 2.0)
-	_grind($Upper/Steel, $Upper/Back, [Vector2(facing * run, 0.0), Vector2(facing * (run - 24.0), -BLADE), Vector2(0.0, -BLADE * 2.0)])
-	_grind($Lower/Steel, $Lower/Back, [Vector2(facing * run, BLADE), Vector2(facing * (run - 24.0), BLADE * 2.0), Vector2(0.0, BLADE * 3.0)])
+	for half: Node2D in [$Upper/Look, $Lower]:
+		half.scale.x = -facing
+		(half.get_node(^"Blade") as Node2D).scale.x *= run / PAINTED
 	blades.position.x = facing * run / 2.0
 	var column := RectangleShape2D.new()
 	column.size = Vector2(4.0, 16.0 * TILE)
@@ -48,12 +59,6 @@ func _setup() -> void:
 	shape.shape = column
 	_trigger.position = Vector2(facing * lead * TILE, -column.size.y / 2.0)
 	_trigger.body_entered.connect(_on_entered)
-
-
-## the blade and the light on its back, from the tip to the hinge
-func _grind(steel: Polygon2D, back: Line2D, outline: PackedVector2Array) -> void:
-	back.points = outline
-	steel.polygon = outline + PackedVector2Array([Vector2(0.0, outline[0].y)])
 
 
 func is_idle() -> bool:
@@ -95,10 +100,12 @@ func _apply_pose() -> void:
 	fsm.current_state.pose()
 
 
-## share of the way shut, how far it is out
-func pose_blades(closed: float, out: float) -> void:
-	var angle := deg_to_rad(open) * (1.0 - closed)
-	_upper.rotation = -facing * angle
-	_lower.rotation = facing * angle * 0.5
-	_upper.scale.x = out
-	_lower.scale.x = out
+func reset() -> void:
+	super()
+	lit = 0.0
+	_upper.reset_physics_interpolation()
+
+
+## share of the way shut, share of the spring
+func pose_blades(closed: float, sprung: float) -> void:
+	_upper.rotation = -facing * deg_to_rad(open) * (1.0 - closed) * sprung

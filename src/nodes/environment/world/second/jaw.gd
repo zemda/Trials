@@ -31,7 +31,7 @@ var _player: Player:
 
 
 func _ready() -> void:
-	add_to_group("level_exit")
+	add_to_group(LevelDoneArea.GROUP)
 	add_to_group(LevelManager.RESETS)
 	for row: Sprite2D in _rows.get_children():
 		# the shader puts it into the view, so it must never be culled

@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://levels/level22/heart/pieces/04_hollows.tscn" id="hollows"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/view_shift/view_shift.tscn" id="p_higher"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_skin.svg" id="4_4_skin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/rock_deep.svg" id="rock_deep"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_q8krt"]
@@ -133,6 +135,13 @@ reach = 420.0
 position = Vector2(3260, -328)
 script = ExtResource("d_cue")
 reach = 420.0
+
+[node name="Hollows" parent="." instance=ExtResource("hollows")]
+
+[node name="Higher" parent="." instance=ExtResource("p_higher")]
+position = Vector2(768, -40)
+size = Vector2i(74, 6)
+shift = Vector2(0, -2.5)
 
 [connection signal="flung" from="Cushion/Patch" to="Cushion/Riders/ThrowNear" method="say_by" binds=[&"throw_off"]]
 [connection signal="flung" from="Cushion/Patch" to="Cushion/Riders/ThrowFar" method="say_by" binds=[&"throw_off"]]

@@ -46,7 +46,7 @@ func route_crosses_blocks(route: NavRoute, path_finder: Pathfinder) -> bool:
 		return false
 	var map := path_finder.tile_map
 	var blocked := {}
-	for node in _ram.get_tree().get_nodes_in_group("cracked_blocks"):
+	for node in _ram.get_tree().get_nodes_in_group(CrackedBlock.GROUP):
 		var block := node as CrackedBlock
 		if block != null and not block.is_queued_for_deletion():
 			blocked[map.local_to_map(map.to_local(block.global_position))] = true

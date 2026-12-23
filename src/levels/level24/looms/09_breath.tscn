@@ -95,7 +95,6 @@ texture = ExtResource("glow")
 position = Vector2(168, -96)
 size = Vector2i(29, 14)
 middle = Vector2(-72, -36)
-ease_time = 0.7
 
 [node name="Before" type="Area2D" parent="."]
 position = Vector2(80, -28)

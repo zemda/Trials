@@ -42,24 +42,24 @@ region_rect = Rect2(150, 0, 236, 132)
 z_index = 1
 
 [node name="Front1" type="Sprite2D" parent="Houses"]
-position = Vector2(-448, -264)
+position = Vector2(-448, -304)
 texture = ExtResource("07_house")
 centered = false
 flip_h = true
 region_enabled = true
-region_rect = Rect2(0, 40, 640, 132)
+region_rect = Rect2(0, 0, 640, 172)
 
 [node name="Front2" type="Sprite2D" parent="Houses"]
-position = Vector2(192, -264)
+position = Vector2(192, -304)
 texture = ExtResource("07_house")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 40, 640, 132)
+region_rect = Rect2(0, 0, 640, 172)
 
 [node name="Front3" type="Sprite2D" parent="Houses"]
-position = Vector2(832, -264)
+position = Vector2(832, -304)
 texture = ExtResource("07_house")
 centered = false
 flip_h = true
 region_enabled = true
-region_rect = Rect2(0, 40, 352, 132)
+region_rect = Rect2(0, 0, 352, 172)

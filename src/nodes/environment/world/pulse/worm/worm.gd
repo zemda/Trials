@@ -13,21 +13,21 @@ const SHIES := 8.0 * PLATE
 ## px along its line from one picture of its steps to the next
 const STRIDE := 6.0
 const STEPS := 4
-## on anything steeper its plates stay upright
+## on anything steeper it stays upright
 const STEEP := 0.9
+## his tail trails so far behind his back
+const TRAILS := 100.0
 
 @export var leg_scene: PackedScene
-@export var plate_scene: PackedScene
 
 ## px along its line
 var front := 0.0
-var length := 0.0:
-	set(value):
-		length = value
-		_laid_on = -1
+var length := 0.0
 var speed := 0.0
 ## it crawls the other way since a ring cut it
 var turned := false
+## a ring took its tail
+var is_cut := false
 ## how much of its head has grown
 var grown := 1.0:
 	set(value):
@@ -38,15 +38,14 @@ var room_ahead := INF
 
 var _route: WormLine
 var _legs: Array[WormLeg] = []
-var _plates: Array[Sprite2D] = []
 var _stride := -1
-## the straight leg of the line it was drawn on and where its tail was then
+## the straight leg of the line its head was drawn on and where that was then
 var _laid_on := -1
 var _laid_at := Vector2.ZERO
 
 @onready var fsm: FSM = $FSM
+@onready var _body: WormBody = $Body
 @onready var _picture: Node2D = $Picture
-@onready var _body: Node2D = $Picture/Plates
 @onready var _head: Node2D = $Picture/Head
 @onready var _shine: Line2D = $Picture/Shine
 @onready var _skull: Sprite2D = $Picture/Head/Skull
@@ -74,11 +73,7 @@ func lay(route: WormLine, at: float, long: float, pace: float) -> void:
 		_legs[i].lay(route.point_at(span.x), route.point_at(span.y), span.x)
 	for i in range(count, _legs.size()):
 		_legs[i].lay(Vector2.ZERO, Vector2.ZERO, 0.0)
-	var plates := roundi(length / PLATE)
-	while _plates.size() < plates:
-		var plate: Sprite2D = plate_scene.instantiate()
-		_body.add_child(plate)
-		_plates.append(plate)
+	_body.lay(route, front, length)
 	show()
 	place(Vector2.ZERO)
 	reset_physics_interpolation()
@@ -115,7 +110,7 @@ func crawl(pace: float, delta: float) -> void:
 	carry(pace)
 	front += pace * delta
 	place(Vector2.ZERO)
-	if back() >= _route.total or pace < 0.0 and front < 0.0:
+	if back() >= _route.total + TRAILS or pace < 0.0 and front < 0.0:
 		leave()
 
 
@@ -128,33 +123,22 @@ func place(shake: Vector2) -> void:
 	var neck := front - HEAD * floorf(grown)
 	for leg in _legs:
 		leg.cover(back(), neck)
-	var leg := _route.leg_of(back(), front + SHINES)
-	if leg < 0 or leg != _laid_on or shake != Vector2.ZERO:
-		_draw_anew(neck, shake)
-		_laid_on = leg if shake == Vector2.ZERO else -1
-		_laid_at = _route.point_at(back())
+	_body.follow(front, length, grown, is_cut, shake)
+	var leg := _route.leg_of(front - HEAD, front + SHINES)
+	if leg < 0 or leg != _laid_on:
+		_draw_head()
+		_laid_on = leg
+		_laid_at = _route.point_at(front)
 		_picture.position = Vector2.ZERO
 	else:
-		_picture.position = _route.point_at(back()) - _laid_at
+		_picture.position = _route.point_at(front) - _laid_at
 	var stride := floori(front / STRIDE)
 	if stride != _stride:
 		_stride = stride
-		for i in _plates.size():
-			_plates[i].frame = posmod(stride + i, STEPS)
 		_skull.frame = posmod(stride / 2, STEPS)
 
 
-func _draw_anew(neck: float, shake: Vector2) -> void:
-	var joint := _route.point_at(back())
-	for i in _plates.size():
-		var at := back() + (i + 0.5) * PLATE
-		var next := _route.point_at(at + PLATE * 0.5)
-		var plate := _plates[i]
-		plate.visible = at < neck and at > 0.0 and at < _route.total
-		plate.position = (joint + next) * 0.5 + (shake if i % 2 == 0 else -shake)
-		plate.scale.x = -1.0 if next.x < joint.x else 1.0
-		_lean(plate, next - joint)
-		joint = next
+func _draw_head() -> void:
 	var brow := front - HEAD * 0.5
 	_head.visible = front > 0.0 and brow < _route.total
 	_bite.disabled = grown < 1.0 or not _head.visible

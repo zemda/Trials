@@ -9,11 +9,25 @@
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/13_timber.ogg" id="creak"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/second/burst.wav" id="snap"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/landing_mark.gd" id="landing_mark"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/whipping.gdshader" id="whipping"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/01_rope.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/13_knots.svg" id="knots"]
 
 [sub_resource type="ShaderMaterial" id="CrumbsPaint"]
 shader = ExtResource("caught_crumbs")
 shader_parameter/clock = 0
 shader_parameter/tone = Color(0.42, 0.271, 0.149, 1)
+
+[sub_resource type="ShaderMaterial" id="RopeSwings"]
+shader = ExtResource("whipping")
+shader_parameter/clock = 0.0
+shader_parameter/piece = ExtResource("rope")
+shader_parameter/way = Vector3(0, 3, 8)
+shader_parameter/swings = 3.5
+shader_parameter/wave = 54.0
+shader_parameter/seconds = 1.2
+shader_parameter/held = 0.0
+shader_parameter/torn = 6.0
 
 [node name="Deck" type="StaticBody2D"]
 script = ExtResource("worn_deck")
@@ -57,6 +71,25 @@ texture = ExtResource("13_deck_b")
 centered = false
 region_enabled = true
 region_rect = Rect2(73, 0, 73, 55)
+
+[node name="Rope" type="ColorRect" parent="Right"]
+material = SubResource("RopeSwings")
+offset_left = -50.0
+offset_top = 50.0
+offset_right = -10.0
+offset_bottom = 80.0
+scale = Vector2(1, -1)
+mouse_filter = 2
+
+[node name="CaughtPaint" type="Node" parent="Right/Rope"]
+script = ExtResource("caught_paint")
+
+[node name="Knot" type="Sprite2D" parent="Right"]
+position = Vector2(-41, 2)
+texture = ExtResource("knots")
+centered = false
+hframes = 3
+frame = 1
 
 [node name="Creak" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("creak")

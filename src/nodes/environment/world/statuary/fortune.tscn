@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/fortune_fingers.svg" id="fingers"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/fortune_palm_edge.svg" id="edge"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/palm_light.svg" id="shine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/fortune_coins.svg" id="coins"]
+[ext_resource type="Material" path="res://assets/shaders/stone/coins.tres" id="gold"]
 
 [node name="Fortune" instance=ExtResource("gamble")]
 script = ExtResource("fortune")
@@ -42,66 +44,77 @@ texture = ExtResource("lamp")
 visible = false
 texture = ExtResource("lit")
 
-[node name="Arm" type="Node2D" parent="."]
-position = Vector2(60, -130)
+[node name="Hand" type="Node2D" parent="."]
+position = Vector2(-23, 6)
 
-[node name="Fingers" type="Sprite2D" parent="Arm"]
+[node name="Fingers" type="Sprite2D" parent="Hand"]
 z_index = -1
-position = Vector2(-104, 129)
+position = Vector2(-21, -7)
 texture = ExtResource("fingers")
 centered = false
 offset = Vector2(-16, -46)
 material = ExtResource("palm")
+
+[node name="Stone" type="Sprite2D" parent="Hand"]
+z_index = -1
+position = Vector2(-55, -52)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 170, 160, 54)
+material = ExtResource("marble")
+
+[node name="Edge" type="Sprite2D" parent="Hand"]
+z_index = 1
+position = Vector2(-31, -12)
+texture = ExtResource("edge")
+centered = false
+material = ExtResource("palm")
+
+[node name="Palm" type="Marker2D" parent="Hand"]
+position = Vector2(1, -16)
+
+[node name="Wrist" type="Marker2D" parent="Hand"]
+position = Vector2(43, -41)
+
+[node name="Arm" type="Node2D" parent="."]
+position = Vector2(60, -130)
 
 [node name="Limb" type="Sprite2D" parent="Arm"]
 z_index = -1
 position = Vector2(-138, -86)
 texture = ExtResource("arm")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 182)
 material = ExtResource("marble")
-
-[node name="Edge" type="Sprite2D" parent="Arm"]
-z_index = 1
-position = Vector2(-114, 124)
-texture = ExtResource("edge")
-centered = false
-material = ExtResource("palm")
-
-[node name="Palm" type="Marker2D" parent="Arm"]
-position = Vector2(-82, 120)
 
 [node name="Shine" type="Sprite2D" parent="."]
 position = Vector2(-22, -20)
 texture = ExtResource("shine")
 
+[node name="CoinsAhead" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("coins")
+centered = false
+offset = Vector2(-31, -6)
+material = ExtResource("gold")
+
+[node name="CoinsBehind" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("coins")
+centered = false
+offset = Vector2(-38, -6)
+flip_h = true
+material = ExtResource("gold")
+
 [node name="Light" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
 script = ExtResource("seen")
-stones = [NodePath("../Figure"), NodePath("../Arm/Limb"), NodePath("../Arm/Fingers"), NodePath("../Arm/Edge")]
+stones = [NodePath("../Figure"), NodePath("../Arm/Limb"), NodePath("../Hand/Stone"), NodePath("../Hand/Fingers"), NodePath("../Hand/Edge"), NodePath("../CoinsAhead"), NodePath("../CoinsBehind")]
 most = 0.8
 
-[node name="Near" parent="Behind" index="0"]
-texture = ExtResource("lamp")
+[node name="Behind" parent="." index="3"]
+visible = false
 
-[node name="Lit" parent="Behind/Near" index="0"]
-texture = ExtResource("lit")
-
-[node name="Far" parent="Behind" index="1"]
-texture = ExtResource("lamp")
-
-[node name="Lit" parent="Behind/Far" index="0"]
-texture = ExtResource("lit")
-
-[node name="Near" parent="Ahead" index="0"]
-texture = ExtResource("lamp")
-
-[node name="Lit" parent="Ahead/Near" index="0"]
-texture = ExtResource("lit")
-
-[node name="Far" parent="Ahead" index="1"]
-texture = ExtResource("lamp")
-
-[node name="Lit" parent="Ahead/Far" index="0"]
-texture = ExtResource("lit")
-
-[editable path="Behind"]
-[editable path="Ahead"]
+[node name="Ahead" parent="." index="4"]
+visible = false

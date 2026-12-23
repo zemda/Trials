@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/cellar.gdshader" id="cellar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/oven_ring_mask.png" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/oven_wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/flames.svg" id="flames"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+
+[sub_resource type="ShaderMaterial" id="Paint"]
+shader = ExtResource("cellar")
+shader_parameter/wall = ExtResource("wall")
+shader_parameter/lamp = Vector2(116, 50)
+shader_parameter/reach = Vector2(96, 60)
+shader_parameter/flicker = 0.24
+shader_parameter/warm = Vector3(0.15, 0.062, 0.006)
+
+[sub_resource type="Animation" id="BurnsPose"]
+length = 0.66
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Behind/Things/Fire:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11, 0.22, 0.33, 0.44, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="BurnsLibrary"]
+_data = {
+&"caught": SubResource("BurnsPose")
+}
+
+[node name="OvenCellar" type="Node2D"]
+z_index = 1
+
+[node name="Room" type="Sprite2D" parent="."]
+material = SubResource("Paint")
+position = Vector2(-123, 24)
+texture = ExtResource("ring")
+centered = false
+
+[node name="CaughtPaint" type="Node" parent="Room"]
+script = ExtResource("caught_paint")
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+depth_scale = 0.93
+
+[node name="Things" type="Node2D" parent="Behind"]
+position = Vector2(-122.5806, 35.4839)
+scale = Vector2(1.0753, 1.0753)
+
+[node name="Fire" type="Sprite2D" parent="Behind/Things"]
+position = Vector2(101, 36)
+texture = ExtResource("flames")
+centered = false
+hframes = 6
+
+[node name="Burns" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("BurnsLibrary")
+}
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-123, 24, 246, 160)
+enable_node_path = NodePath("..")

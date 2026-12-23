@@ -41,7 +41,7 @@ const BLACK := 0.1
 @export var ends := 80.0
 @export_flags_2d_physics var carries := 64
 ## yarn of the ones he leaves behind, as bright in every light and darker than the one that runs with him
-@export var trace := Color(0.62, 0.55, 0.5)
+@export var trace := Color(0.45, 0.33, 0.6)
 
 ## how far the lowest row of each strip is, in yarns
 var fronts := PackedFloat32Array([0.0, 0.0, 0.0])

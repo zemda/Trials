@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/quay/07_plates.ogg" id="07_plates"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/room_sound.gd" id="room_sound"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="cat_seat"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/cellar_drip.tscn" id="cellar_drip"]
 
 [node name="B07ChinaShop" type="Node2D" unique_id=595470666]
 
@@ -69,6 +70,7 @@ ending = 1
 [node name="Rest" parent="." instance=ExtResource("camera_rest")]
 position = Vector2(272, -56)
 size = Vector2i(34, 9)
+look = Vector2(0, -3)
 glide = 12.0
 
 [node name="Rest2" parent="." instance=ExtResource("camera_rest")]
@@ -101,3 +103,6 @@ position = Vector2(784, 112)
 
 [node name="CatSeat6" parent="." instance=ExtResource("cat_seat")]
 position = Vector2(960, 112)
+
+[node name="DripCellar" parent="." instance=ExtResource("cellar_drip")]
+position = Vector2(190, 0)

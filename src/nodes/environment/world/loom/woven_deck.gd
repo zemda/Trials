@@ -19,7 +19,7 @@ extends StaticBody2D
 		queue_redraw()
 @export var thread := Color(0.92, 0.9, 0.84)
 
-@onready var _edge: TextureRect = $Edge
+@onready var _edge: NinePatchRect = $Edge
 @onready var _shape: CollisionShape2D = $Shape
 
 
@@ -34,7 +34,7 @@ func _fit() -> void:
 	box.size = Vector2(tiles * 16.0, 4.0)
 	_shape.shape = box
 	_shape.position = Vector2(tiles * 8.0, 2.0)
-	_edge.size = box.size
+	_edge.size = box.size / _edge.scale
 	_edge.visible = not is_old
 	queue_redraw()
 

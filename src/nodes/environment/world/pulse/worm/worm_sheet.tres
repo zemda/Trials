@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CreatureSheet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_body.png" id="1_body"]
+[ext_resource type="Script" path="res://core/creature/creature_sheet.gd" id="2_sheet"]
+
+[resource]
+script = ExtResource("2_sheet")
+picture = ExtResource("1_body")
+names = PackedStringArray("plate_0", "plate_1", "plate_2", "plate_3", "plate_4", "plate_5", "plate_6", "plate_7", "plate_8", "plate_9", "plate_10", "segment_0", "segment_1", "tail_0", "tail_1", "tail_2", "tail_3", "tail_4", "whips", "stump", "thigh", "shin", "shade")
+cuts = Array[Rect2]([Rect2(0, 0, 52, 56), Rect2(52, 0, 52, 56), Rect2(104, 0, 52, 56), Rect2(156, 0, 52, 56), Rect2(208, 0, 52, 56), Rect2(260, 0, 52, 56), Rect2(312, 0, 52, 56), Rect2(364, 0, 52, 56), Rect2(416, 0, 52, 56), Rect2(468, 0, 52, 56), Rect2(520, 0, 52, 56), Rect2(0, 56, 36, 50), Rect2(36, 56, 36, 50), Rect2(72, 56, 46, 50), Rect2(118, 56, 42, 42), Rect2(160, 56, 38, 34), Rect2(198, 56, 36, 27), Rect2(234, 56, 34, 20), Rect2(268, 56, 48, 16), Rect2(316, 56, 66, 52), Rect2(382, 56, 17, 11), Rect2(399, 56, 24, 11), Rect2(423, 56, 20, 16)])
+pivots = PackedVector2Array(32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 32, 54, 19, 49, 19, 49, 30, 49, 26, 41, 22, 33, 20, 26, 18, 19, 44, 15.5, 55, 51, 4, 5.5, 4, 5.5, 10, 16)

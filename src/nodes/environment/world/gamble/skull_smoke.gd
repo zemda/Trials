@@ -11,7 +11,7 @@ var _player: Player:
 
 func _ready() -> void:
 	add_to_group(LevelManager.DEBRIS)
-	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+	for flag: Checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		flag.checkpoint_activated.connect(queue_free.unbind(1))
 	_physics_process(0.0)
 

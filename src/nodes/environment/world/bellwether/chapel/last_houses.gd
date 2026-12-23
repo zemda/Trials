@@ -6,6 +6,8 @@ extends Node
 @export var houses: Array[WalkingHouse] = []
 ## where each one kneels, px behind the play plane
 @export var rows := PackedFloat32Array()
+## the light each throws on the turf before it
+@export var glows: Array[CanvasItem] = []
 @export var apart := 0.35
 ## seconds until the fog has let one go
 @export var clears := 1.4
@@ -29,6 +31,8 @@ func reset() -> void:
 	for house in houses:
 		house.hide()
 		house.modulate.a = 0.0
+	for glow in glows:
+		glow.modulate.a = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -47,3 +51,4 @@ func _physics_process(delta: float) -> void:
 			houses[i].ring_passes(Vector2(houses[i].at.x, 0.0), 0.0, INF, _call)
 		elif houses[i].visible and absf(houses[i].at.y - rows[i]) < WalkingHouse.HERE:
 			houses[i].kneel()
+		glows[i].modulate.a = houses[i].shines() * minf(rows[i] / houses[i].at.y, 1.0)

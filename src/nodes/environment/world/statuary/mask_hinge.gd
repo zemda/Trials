@@ -24,6 +24,6 @@ func reset() -> void:
 
 
 func _on_ring_entered(area: Area2D) -> void:
-	if area.is_in_group(&"grapple_anchor"):
+	if area.is_in_group(GrappleAnchor.GROUP):
 		mask.turn_round()
 		turned.emit()

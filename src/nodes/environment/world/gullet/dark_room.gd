@@ -19,6 +19,8 @@ const CHEST := Vector2(0.0, -16.0)
 @export var size := Vector2i(40, 16)
 ## tiles left out at its lower left, where another room lies
 @export var cut := Vector2i.ZERO
+## tiles around it that go dark with it
+@export var spread := 0.0
 ## tiles he sees around himself
 @export var sees := 3.0
 ## s the light of a strike holds
@@ -46,6 +48,7 @@ func _ready() -> void:
 	shader_material().set_shader_parameter(&"room_from", _rect.position)
 	shader_material().set_shader_parameter(&"room_to", _rect.end)
 	shader_material().set_shader_parameter(&"room_cut", Vector2(cut) * TILE)
+	shader_material().set_shader_parameter(&"spread", spread * TILE)
 	shader_material().set_shader_parameter(&"reach", sees * TILE)
 	add_to_group(LevelManager.RESETS)
 
@@ -56,7 +59,7 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_dark = move_toward(_dark, 1.0 if _holds(_player.global_position + CHEST) else 0.0, delta / CLOSES)
-	visible = _dark > 0.0 and (get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()).intersects(_rect)
+	visible = _dark > 0.0 and (get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()).intersects(_rect.grow(spread * TILE))
 	if not visible:
 		return
 	var painted := shader_material()

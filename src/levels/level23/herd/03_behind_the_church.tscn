@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="x_bell"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/drowned_church.svg" id="x_church"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/drowned_church_behind.svg" id="x_church_behind"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/wall_in_front.tres" id="x_infront"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="x_flag"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="x_inrow"]
@@ -69,21 +69,12 @@ position = Vector2(112, -20)
 
 [node name="Wall" type="Node2D" parent="."]
 script = ExtResource("x_inrow")
-before = Color(0.1, 0.12, 0.13, 0)
+before = Color(0.58, 0.63, 0.66, 1)
 
 [node name="Church" type="Sprite2D" parent="Wall"]
+material = ExtResource("x_infront")
 position = Vector2(422, -184)
 texture = ExtResource("x_church")
-centered = false
-
-[node name="WallFromBehind" type="Node2D" parent="."]
-script = ExtResource("x_inrow")
-here = Color(1, 1, 1, 0)
-before = Color(1, 1, 1, 1)
-
-[node name="Church" type="Sprite2D" parent="WallFromBehind"]
-position = Vector2(422, -184)
-texture = ExtResource("x_church_behind")
 centered = false
 
 [node name="Behind" type="Node2D" parent="."]

@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_window.svg" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dye/vat_window_light.png" id="light"]
+
+[sub_resource type="AtlasTexture" id="l0"]
+atlas = ExtResource("light")
+region = Rect2(0, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l1"]
+atlas = ExtResource("light")
+region = Rect2(50, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l2"]
+atlas = ExtResource("light")
+region = Rect2(100, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l3"]
+atlas = ExtResource("light")
+region = Rect2(150, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l4"]
+atlas = ExtResource("light")
+region = Rect2(200, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l5"]
+atlas = ExtResource("light")
+region = Rect2(250, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l6"]
+atlas = ExtResource("light")
+region = Rect2(300, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l7"]
+atlas = ExtResource("light")
+region = Rect2(350, 0, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l8"]
+atlas = ExtResource("light")
+region = Rect2(0, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l9"]
+atlas = ExtResource("light")
+region = Rect2(50, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l10"]
+atlas = ExtResource("light")
+region = Rect2(100, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l11"]
+atlas = ExtResource("light")
+region = Rect2(150, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l12"]
+atlas = ExtResource("light")
+region = Rect2(200, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l13"]
+atlas = ExtResource("light")
+region = Rect2(250, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l14"]
+atlas = ExtResource("light")
+region = Rect2(300, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l15"]
+atlas = ExtResource("light")
+region = Rect2(350, 40, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l16"]
+atlas = ExtResource("light")
+region = Rect2(0, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l17"]
+atlas = ExtResource("light")
+region = Rect2(50, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l18"]
+atlas = ExtResource("light")
+region = Rect2(100, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l19"]
+atlas = ExtResource("light")
+region = Rect2(150, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l20"]
+atlas = ExtResource("light")
+region = Rect2(200, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l21"]
+atlas = ExtResource("light")
+region = Rect2(250, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l22"]
+atlas = ExtResource("light")
+region = Rect2(300, 80, 50, 40)
+
+[sub_resource type="AtlasTexture" id="l23"]
+atlas = ExtResource("light")
+region = Rect2(350, 80, 50, 40)
+
+[sub_resource type="SpriteFrames" id="ripples"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("l2")
+}, {
+"duration": 1.0,
+"texture": SubResource("l3")
+}, {
+"duration": 1.0,
+"texture": SubResource("l4")
+}, {
+"duration": 1.0,
+"texture": SubResource("l5")
+}, {
+"duration": 1.0,
+"texture": SubResource("l6")
+}, {
+"duration": 1.0,
+"texture": SubResource("l7")
+}, {
+"duration": 1.0,
+"texture": SubResource("l8")
+}, {
+"duration": 1.0,
+"texture": SubResource("l9")
+}, {
+"duration": 1.0,
+"texture": SubResource("l10")
+}, {
+"duration": 1.0,
+"texture": SubResource("l11")
+}, {
+"duration": 1.0,
+"texture": SubResource("l12")
+}, {
+"duration": 1.0,
+"texture": SubResource("l13")
+}, {
+"duration": 1.0,
+"texture": SubResource("l14")
+}, {
+"duration": 1.0,
+"texture": SubResource("l15")
+}, {
+"duration": 1.0,
+"texture": SubResource("l16")
+}, {
+"duration": 1.0,
+"texture": SubResource("l17")
+}, {
+"duration": 1.0,
+"texture": SubResource("l18")
+}, {
+"duration": 1.0,
+"texture": SubResource("l19")
+}, {
+"duration": 1.0,
+"texture": SubResource("l20")
+}, {
+"duration": 1.0,
+"texture": SubResource("l21")
+}, {
+"duration": 1.0,
+"texture": SubResource("l22")
+}, {
+"duration": 1.0,
+"texture": SubResource("l23")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="VatWindow" type="Node2D"]
+
+[node name="Beyond" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("ripples")
+autoplay = "default"
+centered = false
+
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(-9, -9)
+texture = ExtResource("frame")
+centered = false

@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	if _gaze.holds(breast):
 		_figure.moon = 0.0
 		return
-	var bright := maxf(sqrt(near), RUNS if _figure.pace > 0.0 else 0.0)
+	var bright := maxf(sqrt(near), RUNS if _figure.pace > 0.0 else _figure.moonlit * _figure.risen)
 	_figure.moon = move_toward(_figure.moon, bright, FADES * delta)
 	# in the air he still is where he jumped off
 	if _player.is_on_floor():

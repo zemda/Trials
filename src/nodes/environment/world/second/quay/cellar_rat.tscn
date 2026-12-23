@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/cellar.gdshader" id="cellar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/sacks_ring_mask.png" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/sacks_wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/rat.svg" id="rat"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Paint"]
+shader = ExtResource("cellar")
+shader_parameter/wall = ExtResource("wall")
+shader_parameter/lamp = Vector2(107, 36)
+shader_parameter/reach = Vector2(92, 62)
+shader_parameter/flicker = 0.16
+
+[sub_resource type="Animation" id="RunsPose"]
+length = 7.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Things/Rat:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 2.2, 4.4, 5.2, 7.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(28, 72), Vector2(28, 72), Vector2(80, 72), Vector2(80, 72), Vector2(28, 72), Vector2(28, 72)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Things/Rat:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8, 1.1, 1.4, 1.48, 1.56, 1.64, 1.72, 1.8, 1.88, 1.96, 2.04, 2.12, 2.2, 2.5, 3, 3.3, 3.9, 4.15, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.6, 6.2, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 0, 1, 0, 1, 1, 0, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 0, 1, 0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Things/Rat:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.3, 7.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="RunsLibrary"]
+_data = {
+&"caught": SubResource("RunsPose")
+}
+
+[node name="RatCellar" type="Node2D"]
+z_index = 1
+
+[node name="Room" type="Sprite2D" parent="."]
+material = SubResource("Paint")
+position = Vector2(-125, 24)
+texture = ExtResource("ring")
+centered = false
+
+[node name="CaughtPaint" type="Node" parent="Room"]
+script = ExtResource("caught_paint")
+
+[node name="Things" type="Node2D" parent="."]
+position = Vector2(-116, 33)
+
+[node name="Rat" type="Sprite2D" parent="Things"]
+position = Vector2(30, 72)
+texture = ExtResource("rat")
+centered = false
+offset = Vector2(-17, -13)
+hframes = 4
+modulate = Color(0.66, 0.78, 0.6, 1)
+
+[node name="Runs" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RunsLibrary")
+}
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-125, 24, 250, 160)
+enable_node_path = NodePath("..")

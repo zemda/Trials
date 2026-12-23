@@ -7,6 +7,8 @@ const TILE := 16.0
 const JOINTS := 14.0
 ## px and px/s from where it stands again
 const SETTLED := Vector2(3.0, 60.0)
+## tiles from its hip to its foot, between them a raised leg folds
+const FOLDS_UP := Vector2(18.0, 11.0)
 
 ## in tiles, where it grows out of her, from her middle
 @export var hip := Vector2.ZERO
@@ -28,6 +30,11 @@ var foot := Vector2.ZERO
 var stands := true
 ## from 0 to 1, its tip before it comes down
 var glow := 0.0
+## she would hide its tip: its knee goes up and out, its shin in front of her until it comes down
+var raised := false:
+	set(on):
+		raised = on
+		_lower.z_index = 2 if on else 0
 
 var _goal := Vector2.ZERO
 var _bound := false
@@ -65,6 +72,7 @@ func put(at: Vector2) -> void:
 	_tucked = false
 	_stays = 0.0
 	glow = 0.0
+	_lower.z_index = 0
 
 
 ## as if it had been there for long
@@ -92,6 +100,7 @@ func bind() -> void:
 ## it hangs on her and goes where she goes
 func tuck(to := folds) -> void:
 	_folded = to
+	raised = false
 	glow = 0.0
 	_stays = 0.0
 	reach(foot, 3.0, 0.45)
@@ -105,6 +114,7 @@ func is_tucked() -> bool:
 func free_from_her() -> void:
 	_bound = false
 	_tucked = false
+	raised = false
 	z_index = 0
 
 
@@ -144,6 +154,7 @@ func tick(middle: Vector2, turn: float, delta: float) -> void:
 		stands = not _tucked and foot.distance_to(_goal) < SETTLED.x and _swing.velocity.length() < SETTLED.y
 		if stands:
 			foot = _goal
+			raised = raised and foot != home()
 	_fold.step(float(_tucked), delta)
 	_knee.step(_bent(), delta)
 	_pose()
@@ -151,6 +162,11 @@ func tick(middle: Vector2, turn: float, delta: float) -> void:
 
 func _bent() -> Vector2:
 	var long := lerpf(1.0, _folded, _fold.value) * TILE
+	if raised:
+		var folds_up := smoothstep(FOLDS_UP.x, FOLDS_UP.y, root.distance_to(foot) / TILE)
+		# what is a little inside of its hip still lies on its own side
+		var aside := signf(_goal.x - hip.x * TILE * 0.65)
+		return TwoBone.joint(root, foot, lerpf(upper, lower * 0.9, folds_up) * long, lower * long, Vector2(aside, -0.6))
 	return TwoBone.joint(root, foot, upper * long, lower * long, bends_tied if _tucked else bends)
 
 

@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_old_wall.svg" id="4_ground_old_wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_8_lining.svg" id="4_8_lining"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_8_rim.svg" id="4_8_rim"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_a.svg" id="4_ground_head_a"]
 
 [node name="Dress8" type="Node2D"]
 
@@ -87,21 +88,21 @@ rect = Rect2(6216, 40, 1488, 142)
 [node name="Buried" type="Node2D" parent="." node_paths=PackedStringArray("stones", "turning")]
 z_index = 1
 script = ExtResource("watchers")
-turning = [NodePath("HeadC"), NodePath("HeadC2"), NodePath("HeadB"), NodePath("HeadC3")]
+turning = [NodePath("HeadA"), NodePath("HeadC2"), NodePath("HeadB")]
 turn = 0.4
-stones = [NodePath("HeadC"), NodePath("HandA"), NodePath("LyingB"), NodePath("Drums"), NodePath("HandB"), NodePath("HeadC2"), NodePath("Torso"), NodePath("Capital"), NodePath("Lying"), NodePath("HandB2"), NodePath("HeadB"), NodePath("OldWall"), NodePath("HeadC3"), NodePath("Drums2"), NodePath("Torso2"), NodePath("LyingB2"), NodePath("Capital2")]
+stones = [NodePath("HeadA"), NodePath("HandA"), NodePath("LyingB"), NodePath("Drums"), NodePath("HandB"), NodePath("HeadC2"), NodePath("Torso"), NodePath("Capital"), NodePath("Lying"), NodePath("HandB2"), NodePath("HeadB"), NodePath("OldWall"), NodePath("Capital3"), NodePath("Drums2"), NodePath("Torso2"), NodePath("LyingB2"), NodePath("Capital2")]
 most = 0.46
 
-[node name="HeadC" type="Sprite2D" parent="Buried"]
+[node name="HeadA" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.24
 position = Vector2(6312.032, 165.752)
-rotation = -0.6
-scale = Vector2(-1.033, 1.033)
-texture = ExtResource("4_ground_head_c")
+rotation = 0.9
+scale = Vector2(-0.85, 0.85)
+texture = ExtResource("4_ground_head_a")
 centered = false
-offset = Vector2(-37, -51)
+offset = Vector2(-54, -62)
 
 [node name="HandA" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -224,16 +225,16 @@ texture = ExtResource("4_ground_old_wall")
 centered = false
 offset = Vector2(-116, -112)
 
-[node name="HeadC3" type="Sprite2D" parent="Buried"]
+[node name="Capital3" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.404
 position = Vector2(6545.315, 240.885)
-rotation = 0.3
-scale = Vector2(-0.931, 0.931)
-texture = ExtResource("4_ground_head_c")
+rotation = 0.5
+scale = Vector2(-0.95, 0.95)
+texture = ExtResource("4_ground_capital")
 centered = false
-offset = Vector2(-37, -51)
+offset = Vector2(-48, -50)
 
 [node name="Drums2" type="Sprite2D" parent="Buried"]
 texture_filter = 2

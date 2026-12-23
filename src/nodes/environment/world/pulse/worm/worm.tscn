@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm.gd" id="1_worm"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm_leg.tscn" id="2_leg"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/worm/worm_plate.tscn" id="3_plate"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_head.svg" id="4_head"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/worm_body.gd" id="3_body"]
+[ext_resource type="Shader" path="res://assets/shaders/worm_body.gdshader" id="3_look"]
+[ext_resource type="Resource" path="res://nodes/environment/world/pulse/worm/worm_sheet.tres" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/worm_head.png" id="4_head"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="5_hazard"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="6_fsm"]
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/worm/states/state_crawl.gd" id="7_crawl"]
@@ -16,6 +18,10 @@
 [sub_resource type="RectangleShape2D" id="Bite"]
 size = Vector2(38, 40)
 
+[sub_resource type="ShaderMaterial" id="Look"]
+resource_local_to_scene = true
+shader = ExtResource("3_look")
+
 [sub_resource type="Gradient" id="Fades"]
 colors = PackedColorArray(1, 0.95, 0.86, 0.95, 0.86, 0.78, 1, 0)
 
@@ -23,7 +29,12 @@ colors = PackedColorArray(1, 0.95, 0.86, 0.95, 0.86, 0.78, 1, 0)
 z_index = -1
 script = ExtResource("1_worm")
 leg_scene = ExtResource("2_leg")
-plate_scene = ExtResource("3_plate")
+
+[node name="Body" type="Node2D" parent="."]
+material = SubResource("Look")
+script = ExtResource("3_body")
+sheet = ExtResource("3_sheet")
+wears = PackedByteArray(0, 1, 7, 2, 1, 8, 0, 6, 6, 2, 0, 5, 1, 9, 0, 2, 3, 4, 1, 10, 0, 6, 2, 1, 5, 0, 1)
 
 [node name="Picture" type="Node2D" parent="."]
 
@@ -34,8 +45,6 @@ width = 8.0
 gradient = SubResource("Fades")
 texture = ExtResource("glints")
 texture_mode = 1
-
-[node name="Plates" type="Node2D" parent="Picture"]
 
 [node name="Head" type="Node2D" parent="Picture"]
 

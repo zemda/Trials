@@ -1334,7 +1334,7 @@ texture = ExtResource("park")
 centered = false
 offset = Vector2(0, 0)
 
-[node name="Hump" type="Sprite2D" parent="Middle"]
+[node name="HumpPicture" type="Sprite2D" parent="Middle"]
 position = Vector2(2000, -307)
 texture = ExtResource("hump")
 centered = false

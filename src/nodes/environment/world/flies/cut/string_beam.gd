@@ -47,7 +47,7 @@ var time := 0.0
 
 
 func _ready() -> void:
-	add_to_group(&"slam_receivers")
+	add_to_group(SlamShockwave.RECEIVERS)
 	add_to_group(LevelManager.RESETS)
 	var box := RectangleShape2D.new()
 	box.size = Vector2(width, 1.0) * TILE

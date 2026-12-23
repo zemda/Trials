@@ -21,7 +21,7 @@ const BOOM := Vector2(2.0, 0.2)
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	add_to_group(&"slam_receivers")
+	add_to_group(SlamShockwave.RECEIVERS)
 	add_to_group(LevelManager.RESETS)
 
 

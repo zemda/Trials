@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/shore.gd" id="shore"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_7_bank.svg" id="bank"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/gate_threads.gd" id="threads"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_7_turf.png" id="turf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_7_turf_light.png" id="turf_light"]
 
 [node name="B07ItKneels" type="Node2D" unique_id=476317764]
 
@@ -17,6 +19,32 @@ texture_filter = 1
 position = Vector2(616, -2)
 texture = ExtResource("bank")
 centered = false
+
+[node name="Turf" type="Sprite2D" parent="Shore"]
+texture_filter = 1
+position = Vector2(636, -12)
+texture = ExtResource("turf")
+centered = false
+
+[node name="Hut" type="Sprite2D" parent="Shore/Turf"]
+texture = ExtResource("turf_light")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 196, 46)
+
+[node name="Barn" type="Sprite2D" parent="Shore/Turf"]
+position = Vector2(196, 0)
+texture = ExtResource("turf_light")
+centered = false
+region_enabled = true
+region_rect = Rect2(196, 0, 240, 46)
+
+[node name="Inn" type="Sprite2D" parent="Shore/Turf"]
+position = Vector2(436, 0)
+texture = ExtResource("turf_light")
+centered = false
+region_enabled = true
+region_rect = Rect2(436, 0, 400, 46)
 
 [node name="Threads" type="Node2D" parent="Shore"]
 z_index = 4

@@ -10,7 +10,7 @@ extends Node2D
 
 
 func _init() -> void:
-	add_to_group(&"switch_triggers")
+	add_to_group(SwitchTarget.TRIGGERS)
 
 
 func _enter_tree() -> void:

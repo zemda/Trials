@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/13_gulls.gdshader" id="gulls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/birds/gull.svg" id="gull"]
+
+[sub_resource type="ShaderMaterial" id="FlockPaint"]
+shader = ExtResource("gulls")
+shader_parameter/clock = 0.0
+
+[node name="Gulls" type="Node2D"]
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("further_back")
+z_index = -3
+depth_scale = 0.88
+
+[node name="Flock" type="MultiMeshInstance2D" parent="Behind"]
+script = ExtResource("caught_swarm")
+material = SubResource("FlockPaint")
+texture = ExtResource("gull")
+count = 13
+area = Rect2(0, 0, 1, 1)
+quad = Rect2(-30, -25, 60, 50)
+salt = 13
+
+[node name="CaughtPaint" type="Node" parent="Behind/Flock"]
+script = ExtResource("caught_paint")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-140, -1200, 280, 1220)
+enable_node_path = NodePath("../Behind")

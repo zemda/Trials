@@ -7,9 +7,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/watchers.gd" id="watchers"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_capital.svg" id="4_ground_capital"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_jars.svg" id="4_ground_jars"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_c.svg" id="4_ground_head_c"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_b.svg" id="4_ground_head_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_head_a.svg" id="4_ground_head_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_drums.svg" id="4_ground_drums"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_ashlar.svg" id="4_ground_ashlar"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_2_gate.svg" id="4_2_gate"]
@@ -20,6 +18,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_6_lamp.svg" id="4_6_lamp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_6_flame.svg" id="4_6_flame"]
 [ext_resource type="Material" path="res://assets/shaders/stone/gaze_fires.tres" id="fires"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_hand_b.svg" id="4_ground_hand_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/market/4_ground_torso.svg" id="4_ground_torso"]
 
 [node name="Dress2" type="Node2D"]
 
@@ -57,9 +57,9 @@ rect = Rect2(888, -24, 544, 94)
 [node name="Buried" type="Node2D" parent="." node_paths=PackedStringArray("stones", "turning")]
 z_index = 1
 script = ExtResource("watchers")
-turning = [NodePath("HeadC"), NodePath("HeadB"), NodePath("HeadA")]
+turning = [NodePath("HeadB")]
 turn = 0.4
-stones = [NodePath("Capital"), NodePath("Jars"), NodePath("HeadC"), NodePath("HeadB"), NodePath("HeadA"), NodePath("Drums")]
+stones = [NodePath("Capital"), NodePath("Jars"), NodePath("HandB"), NodePath("HeadB"), NodePath("Torso"), NodePath("Drums")]
 most = 0.46
 
 [node name="Capital" type="Sprite2D" parent="Buried"]
@@ -84,16 +84,16 @@ texture = ExtResource("4_ground_jars")
 centered = false
 offset = Vector2(-85, -63)
 
-[node name="HeadC" type="Sprite2D" parent="Buried"]
+[node name="HandB" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.192
 position = Vector2(1279.898, 97.299)
-rotation = 0.3
-scale = Vector2(-1.086, 1.086)
-texture = ExtResource("4_ground_head_c")
+rotation = -0.6
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("4_ground_hand_b")
 centered = false
-offset = Vector2(-37, -51)
+offset = Vector2(-24, -33)
 
 [node name="HeadB" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -106,16 +106,16 @@ texture = ExtResource("4_ground_head_b")
 centered = false
 offset = Vector2(-67, -65)
 
-[node name="HeadA" type="Sprite2D" parent="Buried"]
+[node name="Torso" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.375
 position = Vector2(1138.76, 187.147)
-rotation = 0.2
-scale = Vector2(0.939, 0.939)
-texture = ExtResource("4_ground_head_a")
+rotation = 0.4
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("4_ground_torso")
 centered = false
-offset = Vector2(-54, -62)
+offset = Vector2(-53, -69)
 
 [node name="Drums" type="Sprite2D" parent="Buried"]
 texture_filter = 2

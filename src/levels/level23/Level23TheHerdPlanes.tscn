@@ -55,15 +55,31 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/front_stakes.svg" id="p_fstakes"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/front_rushes.svg" id="p_frushes"]
 
+[ext_resource type="Script" path="res://levels/depth/life/herd/moon_night.gd" id="n_moonnight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/stars.svg" id="n_stars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/moon.svg" id="n_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/herd/drowned_tower.png" id="n_tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/herd/drowned_tower_bell.svg" id="n_bell"]
+
+[sub_resource type="Curve" id="Opened"]
+_limits = [0.0, 1.0, 10000.0, 12416.0]
+_data = [Vector2(10000, 0), 0.0, 0.0, 0, 0, Vector2(10600, 0), 0.0, 0.0, 0, 0, Vector2(11350, 1), 0.0, 0.0, 0, 0, Vector2(12416, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Starry"]
+_limits = [0.0, 1.0, 10000.0, 12416.0]
+_data = [Vector2(10000, 0.2), 0.0, 0.0, 0, 0, Vector2(12416, 0.45), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="Curve" id="Hours"]
 _limits = [0.0, 1, 0.0, 12416.0]
-_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(700, 0.4), 0.0, 0.0, 0, 0, Vector2(1300, 0.5), 0.0, 0.0, 0, 0, Vector2(1750, 0.5), 0.0, 0.0, 0, 0, Vector2(2400, 0.26), 0.0, 0.0, 0, 0, Vector2(3050, 0.56), 0.0, 0.0, 0, 0, Vector2(4150, 0.56), 0.0, 0.0, 0, 0, Vector2(4560, 1), 0.0, 0.0, 0, 0, Vector2(5900, 1), 0.0, 0.0, 0, 0, Vector2(6300, 0.24), 0.0, 0.0, 0, 0, Vector2(7200, 0.3), 0.0, 0.0, 0, 0, Vector2(7700, 0.54), 0.0, 0.0, 0, 0, Vector2(12900, 0.56), 0.0, 0.0, 0, 0]
-point_count = 13
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(700, 0.4), 0.0, 0.0, 0, 0, Vector2(1300, 0.5), 0.0, 0.0, 0, 0, Vector2(1750, 0.5), 0.0, 0.0, 0, 0, Vector2(2400, 0.26), 0.0, 0.0, 0, 0, Vector2(3050, 0.56), 0.0, 0.0, 0, 0, Vector2(4150, 0.56), 0.0, 0.0, 0, 0, Vector2(4560, 1), 0.0, 0.0, 0, 0, Vector2(5900, 1), 0.0, 0.0, 0, 0, Vector2(6300, 0.24), 0.0, 0.0, 0, 0, Vector2(7200, 0.3), 0.0, 0.0, 0, 0, Vector2(7700, 0.54), 0.0, 0.0, 0, 0, Vector2(9900, 0.54), 0.0, 0.0, 0, 0, Vector2(10600, 0.34), 0.0, 0.0, 0, 0, Vector2(11350, 0.8), 0.0, 0.0, 0, 0, Vector2(12900, 0.8), 0.0, 0.0, 0, 0]
+point_count = 16
 
 [sub_resource type="Curve" id="Thickness"]
 _limits = [0.0, 620, 0.0, 12416.0]
-_data = [Vector2(0, 215), 0.0, 0.0, 0, 0, Vector2(4150, 215), 0.0, 0.0, 0, 0, Vector2(4560, 620), 0.0, 0.0, 0, 0, Vector2(5900, 620), 0.0, 0.0, 0, 0, Vector2(6300, 215), 0.0, 0.0, 0, 0, Vector2(12416, 215), 0.0, 0.0, 0, 0]
-point_count = 6
+_data = [Vector2(0, 215), 0.0, 0.0, 0, 0, Vector2(4150, 215), 0.0, 0.0, 0, 0, Vector2(4560, 620), 0.0, 0.0, 0, 0, Vector2(5900, 620), 0.0, 0.0, 0, 0, Vector2(6300, 215), 0.0, 0.0, 0, 0, Vector2(9900, 215), 0.0, 0.0, 0, 0, Vector2(10600, 180), 0.0, 0.0, 0, 0, Vector2(11350, 460), 0.0, 0.0, 0, 0, Vector2(12416, 460), 0.0, 0.0, 0, 0]
+point_count = 9
 
 [sub_resource type="Curve" id="Burns"]
 _limits = [0.0, 1, 0.0, 12416.0]
@@ -114,6 +130,14 @@ burns = SubResource("Glows")
 [node name="Sky" type="Node2D" parent="."]
 z_index = -5
 script = ExtResource("4_herdair")
+
+[node name="Night" type="Node2D" parent="."]
+script = ExtResource("n_moonnight")
+opened = SubResource("Opened")
+starlight = SubResource("Starry")
+stars = ExtResource("n_stars")
+moon_face = ExtResource("n_moon")
+moon_at = Vector2(185, 118)
 
 [node name="Hillside" type="Node2D" parent="."]
 script = ExtResource("5_herdstretc")
@@ -921,6 +945,40 @@ dice = 33
 ticks_per_picture = 2
 row = 480.0
 haze = 215.0
+
+[node name="Parish" type="Node2D" parent="."]
+script = ExtResource("5_herdstretc")
+from = 10600.0
+to = 13000.0
+fades = 200.0
+
+[node name="Tower" type="Node2D" parent="Parish"]
+z_index = -5
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("n_tower")
+haze = 170.0
+sunk = 14.0
+row = 900.0
+
+[node name="Tower0" type="Marker2D" parent="Parish/Tower"]
+position = Vector2(11932, 0)
+scale = Vector2(2.5, 2.5)
+
+[node name="Bell" type="Node2D" parent="Parish"]
+z_index = -5
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("n_bell")
+swings = 4.0
+swing_time = 5.0
+haze = 150.0
+sunk = 0.0
+row = 900.0
+
+[node name="Bell0" type="Marker2D" parent="Parish/Bell"]
+position = Vector2(11999.5, 0)
+scale = Vector2(2.5, 2.5)
 
 [node name="Piers" type="Node2D" parent="Behind"]
 z_index = -3

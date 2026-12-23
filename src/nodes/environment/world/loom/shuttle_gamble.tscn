@@ -1,15 +1,40 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="1_gamble"]
-[ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_gamble.gd" id="2_script"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_gamble.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/thread_way.tscn" id="2_way"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/lint.tscn" id="3_lint"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/gamble_hull.svg" id="4_hull"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/gamble_lamps.svg" id="5_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/gamble_hull_lit.svg" id="6_lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp_lit.svg" id="7_glow"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/tick.wav" id="8_tick"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/shot.wav" id="9_shot"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="10_cue"]
 
-[node name="ShuttleGamble" instance=ExtResource("1_gamble")]
-script = ExtResource("2_script")
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+light_mode = 1
+
+[node name="ShuttleGamble" type="Node2D" groups=["storable"]]
+script = ExtResource("1_script")
 mouth = Vector2(3, 2)
 mark = ExtResource("3_lint")
+
+[node name="Behind" parent="." instance=ExtResource("2_way")]
+eye = Vector2(-10, -95)
+
+[node name="Ahead" parent="." instance=ExtResource("2_way")]
+eye = Vector2(6.5, -37)
+
+[node name="Tick" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_tick")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="Shot" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_shot")
+max_distance = 6000.0
+bus = &"SFX"
 
 [node name="BackLamp" type="Sprite2D" parent="."]
 texture = ExtResource("5_lamps")
@@ -39,3 +64,17 @@ frame = 3
 [node name="Hull" type="Sprite2D" parent="."]
 texture = ExtResource("4_hull")
 offset = Vector2(0, -7)
+
+[node name="Lit" type="Sprite2D" parent="Hull"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("6_lit")
+offset = Vector2(0, -7)
+
+[node name="Glow" type="Sprite2D" parent="Hull/Lit"]
+material = SubResource("CanvasItemMaterial_glow")
+position = Vector2(0, -10)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_glow")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("10_cue")

@@ -45,7 +45,7 @@ var _trigger: SwitchTrigger
 
 func _init() -> void:
 	process_physics_priority = 5
-	add_to_group("switch_triggers")
+	add_to_group(SwitchTarget.TRIGGERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 	add_to_group(LevelManager.KEEPS)

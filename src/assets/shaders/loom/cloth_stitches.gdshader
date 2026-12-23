@@ -11,6 +11,8 @@ uniform vec3 warp : source_color = vec3(0.80, 0.70, 0.60);
 // what is brighter is sewn on, in stitches of so many px
 uniform float sewn = 0.76;
 uniform float stitch = 2.0;
+// the tint of the yarn that is drawn as yarn already and only laid into the cloth
+uniform vec3 spun = vec3(1.0, 0.980, 0.929);
 // yarn no light falls on and none is missing on, and how bright it is
 uniform vec3 trace = vec3(-1.0);
 uniform float trace_light = 0.8;
@@ -91,13 +93,18 @@ void fragment() {
 	vec2 away = (place - him.xy) * vec2(1.0, 0.85);
 	float near = him.z * exp(-dot(away, away) / 1500.0);
 	vec3 color;
-	if (luma(best) > sewn) {
+	if (luma(best) > sewn && distance(best / best.r, spun) < 0.012) {
+		color = seen(q, place, per_pixel, SCREEN_PIXEL_SIZE, SCREEN_UV);
+	} else if (luma(best) > sewn) {
 		// one slanted stitch of thick yarn
 		float off = abs(t.x + t.y - 1.0);
 		color = best * mix(0.36, 1.06 - 0.45 * off * off, 1.0 - smoothstep(0.46, 0.74, off));
 	} else {
 		// what is sewn on lies higher and throws a shadow
-		float shadow = luma(seen(q - vec2(2.4, 2.8), place, per_pixel, SCREEN_PIXEL_SIZE, SCREEN_UV)) > sewn ? 0.42 : 1.0;
+		float high = luma(seen(q - vec2(2.4, 2.8), place, per_pixel, SCREEN_PIXEL_SIZE, SCREEN_UV));
+		// the furrows of the yarn throw one too
+		high = max(high, luma(seen(q - vec2(1.2, 1.6), place, per_pixel, SCREEN_PIXEL_SIZE, SCREEN_UV)));
+		float shadow = high > sewn ? 0.42 : 1.0;
 		if (left >= 0.0) {
 			vec2 row = row_of(c);
 			// weft over weft, every row a stitch aside

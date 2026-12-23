@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/side/lining.svg" id="lining"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/burst/edge.svg" id="edge"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/burst/step.svg" id="step"]
-[ext_resource type="Shader" path="res://assets/shaders/second/ship/glass_fire.gdshader" id="glass_fire"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/petals.svg" id="petals"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/fire.gdshader" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/billows_shape.png" id="billows_shape"]
 [ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/deck/far.svg" id="far"]
@@ -54,6 +54,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/side/arms.svg" id="arms"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/side/crown.svg" id="crown"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/burst/piece_rib.svg" id="piece_rib"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/planks.svg" id="planks"]
 
 [sub_resource type="ShaderMaterial" id="WaterPaint"]
 shader = ExtResource("wall_of_water")
@@ -93,54 +95,59 @@ _data = {
 }
 
 [sub_resource type="ShaderMaterial" id="DeckFirePaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.027, 0.027, 0.024, 1, 0.071, 0.043, 0.031, 1, 0.133, 0.067, 0.035, 1, 0.212, 0.098, 0.043, 1, 0.306, 0.141, 0.055, 1, 0.408, 0.2, 0.075, 1, 0.518, 0.275, 0.106, 1, 0.627, 0.376, 0.161, 1, 0.722, 0.502, 0.267, 1)
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.027, 0.022, 0.02, 1, 0.075, 0.034, 0.023, 1, 0.15, 0.046, 0.025, 1, 0.24, 0.066, 0.027, 1, 0.345, 0.1, 0.03, 1, 0.46, 0.16, 0.04, 1, 0.575, 0.25, 0.065, 1, 0.68, 0.36, 0.115, 1, 0.79, 0.52, 0.22, 1, 0.9, 0.73, 0.43, 1)
 shader_parameter/radius = 235
-shader_parameter/seed = 7
+shader_parameter/seed = 0.7
+shader_parameter/every = 5.3
 
 [sub_resource type="ShaderMaterial" id="SleepersFirePaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.027, 0.027, 0.024, 1, 0.071, 0.043, 0.031, 1, 0.133, 0.067, 0.035, 1, 0.212, 0.098, 0.043, 1, 0.306, 0.141, 0.055, 1, 0.408, 0.2, 0.075, 1, 0.518, 0.275, 0.106, 1, 0.627, 0.376, 0.161, 1, 0.722, 0.502, 0.267, 1)
-shader_parameter/radius = 250
-shader_parameter/seed = 11
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.027, 0.022, 0.02, 1, 0.075, 0.034, 0.023, 1, 0.15, 0.046, 0.025, 1, 0.24, 0.066, 0.027, 1, 0.345, 0.1, 0.03, 1, 0.46, 0.16, 0.04, 1, 0.575, 0.25, 0.065, 1, 0.68, 0.36, 0.115, 1, 0.79, 0.52, 0.22, 1, 0.9, 0.73, 0.43, 1)
+shader_parameter/radius = 230
+shader_parameter/seed = 0.15
+shader_parameter/every = 4.7
 
 [sub_resource type="ShaderMaterial" id="HoldFirePaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.027, 0.027, 0.024, 1, 0.071, 0.043, 0.031, 1, 0.133, 0.067, 0.035, 1, 0.212, 0.098, 0.043, 1, 0.306, 0.141, 0.055, 1, 0.408, 0.2, 0.075, 1, 0.518, 0.275, 0.106, 1, 0.627, 0.376, 0.161, 1, 0.722, 0.502, 0.267, 1)
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.027, 0.022, 0.02, 1, 0.075, 0.034, 0.023, 1, 0.15, 0.046, 0.025, 1, 0.24, 0.066, 0.027, 1, 0.345, 0.1, 0.03, 1, 0.46, 0.16, 0.04, 1, 0.575, 0.25, 0.065, 1, 0.68, 0.36, 0.115, 1, 0.79, 0.52, 0.22, 1, 0.9, 0.73, 0.43, 1)
 shader_parameter/radius = 215
-shader_parameter/seed = 19
+shader_parameter/seed = 0.45
+shader_parameter/every = 5.9
 
 [sub_resource type="ShaderMaterial" id="BilgeFirePaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.027, 0.027, 0.024, 1, 0.071, 0.043, 0.031, 1, 0.133, 0.067, 0.035, 1, 0.212, 0.098, 0.043, 1, 0.306, 0.141, 0.055, 1, 0.408, 0.2, 0.075, 1, 0.518, 0.275, 0.106, 1, 0.627, 0.376, 0.161, 1, 0.722, 0.502, 0.267, 1)
-shader_parameter/radius = 215
-shader_parameter/seed = 23
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.027, 0.022, 0.02, 1, 0.075, 0.034, 0.023, 1, 0.15, 0.046, 0.025, 1, 0.24, 0.066, 0.027, 1, 0.345, 0.1, 0.03, 1, 0.46, 0.16, 0.04, 1, 0.575, 0.25, 0.065, 1, 0.68, 0.36, 0.115, 1, 0.79, 0.52, 0.22, 1, 0.9, 0.73, 0.43, 1)
+shader_parameter/radius = 200
+shader_parameter/seed = 0.85
+shader_parameter/every = 5.1
 
 [sub_resource type="ShaderMaterial" id="NaveFirePaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.027, 0.027, 0.024, 1, 0.071, 0.043, 0.031, 1, 0.133, 0.067, 0.035, 1, 0.212, 0.098, 0.043, 1, 0.306, 0.141, 0.055, 1, 0.408, 0.2, 0.075, 1, 0.518, 0.275, 0.106, 1, 0.627, 0.376, 0.161, 1, 0.722, 0.502, 0.267, 1)
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.027, 0.022, 0.02, 1, 0.075, 0.034, 0.023, 1, 0.15, 0.046, 0.025, 1, 0.24, 0.066, 0.027, 1, 0.345, 0.1, 0.03, 1, 0.46, 0.16, 0.04, 1, 0.575, 0.25, 0.065, 1, 0.68, 0.36, 0.115, 1, 0.79, 0.52, 0.22, 1, 0.9, 0.73, 0.43, 1)
 shader_parameter/radius = 235
-shader_parameter/seed = 3
+shader_parameter/seed = 0.3
+shader_parameter/every = 4.9
 
 [sub_resource type="ShaderMaterial" id="BurstFirePaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.027, 0.027, 0.024, 1, 0.071, 0.043, 0.031, 1, 0.133, 0.067, 0.035, 1, 0.212, 0.098, 0.043, 1, 0.306, 0.141, 0.055, 1, 0.408, 0.2, 0.075, 1, 0.518, 0.275, 0.106, 1, 0.627, 0.376, 0.161, 1, 0.722, 0.502, 0.267, 1)
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.027, 0.022, 0.02, 1, 0.075, 0.034, 0.023, 1, 0.15, 0.046, 0.025, 1, 0.24, 0.066, 0.027, 1, 0.345, 0.1, 0.03, 1, 0.46, 0.16, 0.04, 1, 0.575, 0.25, 0.065, 1, 0.68, 0.36, 0.115, 1, 0.79, 0.52, 0.22, 1, 0.9, 0.73, 0.43, 1)
 shader_parameter/radius = 255
-shader_parameter/seed = 31
-shader_parameter/open = true
 shader_parameter/rising = 0.6
+shader_parameter/seed = 0.6
+shader_parameter/every = 5.5
 
 [sub_resource type="ShaderMaterial" id="HoldEmbersFarPaint"]
 shader = ExtResource("caught_trickle")
@@ -554,6 +561,78 @@ _data = {
 &"caught": SubResource("RibFlying2FliesPose")
 }
 
+[sub_resource type="ShaderMaterial" id="DeckPlanksPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/every = 5.3
+shader_parameter/gravity = 210
+shader_parameter/ground = 700
+shader_parameter/thrown = Vector2(70, 330)
+shader_parameter/fan = 4.2
+shader_parameter/dark = Color(0.03, 0.02, 0.014, 1)
+shader_parameter/pale = Color(0.3, 0.165, 0.08, 1)
+shader_parameter/ember = Color(0.82, 0.42, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="SleepersPlanksPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/every = 4.7
+shader_parameter/gravity = 210
+shader_parameter/ground = 700
+shader_parameter/thrown = Vector2(70, 330)
+shader_parameter/fan = 4.2
+shader_parameter/dark = Color(0.03, 0.02, 0.014, 1)
+shader_parameter/pale = Color(0.3, 0.165, 0.08, 1)
+shader_parameter/ember = Color(0.82, 0.42, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="HoldPlanksPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/every = 5.9
+shader_parameter/gravity = 210
+shader_parameter/ground = 700
+shader_parameter/thrown = Vector2(70, 330)
+shader_parameter/fan = 4.2
+shader_parameter/dark = Color(0.03, 0.02, 0.014, 1)
+shader_parameter/pale = Color(0.3, 0.165, 0.08, 1)
+shader_parameter/ember = Color(0.82, 0.42, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="BilgePlanksPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/every = 5.1
+shader_parameter/gravity = 210
+shader_parameter/ground = 700
+shader_parameter/thrown = Vector2(70, 330)
+shader_parameter/fan = 4.2
+shader_parameter/dark = Color(0.03, 0.02, 0.014, 1)
+shader_parameter/pale = Color(0.3, 0.165, 0.08, 1)
+shader_parameter/ember = Color(0.82, 0.42, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="NavePlanksPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/every = 4.9
+shader_parameter/gravity = 210
+shader_parameter/ground = 700
+shader_parameter/thrown = Vector2(70, 330)
+shader_parameter/fan = 4.2
+shader_parameter/dark = Color(0.03, 0.02, 0.014, 1)
+shader_parameter/pale = Color(0.3, 0.165, 0.08, 1)
+shader_parameter/ember = Color(0.82, 0.42, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="BurstPlanksPaint"]
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/every = 5.5
+shader_parameter/gravity = 210
+shader_parameter/ground = 700
+shader_parameter/thrown = Vector2(70, 330)
+shader_parameter/fan = 4.2
+shader_parameter/dark = Color(0.03, 0.02, 0.014, 1)
+shader_parameter/pale = Color(0.3, 0.165, 0.08, 1)
+shader_parameter/ember = Color(0.82, 0.42, 0.14, 1)
+
 [node name="Vista" type="Node2D"]
 script = ExtResource("vista")
 z_index = -5
@@ -707,6 +786,20 @@ polygon = PackedVector2Array(-200, -230, 210, -230, 210, 20, -200, 20)
 [node name="CaughtPaint" type="Node" parent="Far/DeckFire"]
 script = ExtResource("caught_paint")
 
+[node name="DeckPlanks" type="MultiMeshInstance2D" parent="Far"]
+position = Vector2(213, 17)
+script = ExtResource("caught_swarm")
+material = SubResource("DeckPlanksPaint")
+count = 18
+quad = Rect2(-15, -6, 30, 12)
+salt = 113
+area = Rect2(-30, -30, 60, 40)
+texture = ExtResource("planks")
+
+[node name="CaughtPaint" type="Node" parent="Far/DeckPlanks"]
+script = ExtResource("caught_paint")
+before = 3.71
+
 [node name="SleepersFire" type="Polygon2D" parent="Far"]
 position = Vector2(692, -147)
 material = SubResource("SleepersFirePaint")
@@ -714,6 +807,20 @@ polygon = PackedVector2Array(-200, -250, 200, -250, 200, 20, -200, 20)
 
 [node name="CaughtPaint" type="Node" parent="Far/SleepersFire"]
 script = ExtResource("caught_paint")
+
+[node name="SleepersPlanks" type="MultiMeshInstance2D" parent="Far"]
+position = Vector2(692, -147)
+script = ExtResource("caught_swarm")
+material = SubResource("SleepersPlanksPaint")
+count = 18
+quad = Rect2(-15, -6, 30, 12)
+salt = 107
+area = Rect2(-30, -30, 60, 40)
+texture = ExtResource("planks")
+
+[node name="CaughtPaint" type="Node" parent="Far/SleepersPlanks"]
+script = ExtResource("caught_paint")
+before = 0.705
 
 [node name="HoldFire" type="Polygon2D" parent="Far"]
 position = Vector2(2408, -298)
@@ -723,6 +830,20 @@ polygon = PackedVector2Array(-270, -200, 270, -200, 270, 190, -270, 190)
 [node name="CaughtPaint" type="Node" parent="Far/HoldFire"]
 script = ExtResource("caught_paint")
 
+[node name="HoldPlanks" type="MultiMeshInstance2D" parent="Far"]
+position = Vector2(2408, -298)
+script = ExtResource("caught_swarm")
+material = SubResource("HoldPlanksPaint")
+count = 18
+quad = Rect2(-15, -6, 30, 12)
+salt = 119
+area = Rect2(-30, -30, 60, 40)
+texture = ExtResource("planks")
+
+[node name="CaughtPaint" type="Node" parent="Far/HoldPlanks"]
+script = ExtResource("caught_paint")
+before = 2.655
+
 [node name="BilgeFire" type="Polygon2D" parent="Far"]
 position = Vector2(2911, -368)
 material = SubResource("BilgeFirePaint")
@@ -731,21 +852,63 @@ polygon = PackedVector2Array(-210, -170, 230, -170, 230, 20, -210, 20)
 [node name="CaughtPaint" type="Node" parent="Far/BilgeFire"]
 script = ExtResource("caught_paint")
 
+[node name="BilgePlanks" type="MultiMeshInstance2D" parent="Far"]
+position = Vector2(2911, -368)
+script = ExtResource("caught_swarm")
+material = SubResource("BilgePlanksPaint")
+count = 18
+quad = Rect2(-15, -6, 30, 12)
+salt = 111
+area = Rect2(-30, -30, 60, 40)
+texture = ExtResource("planks")
+
+[node name="CaughtPaint" type="Node" parent="Far/BilgePlanks"]
+script = ExtResource("caught_paint")
+before = 4.335
+
 [node name="NaveFire" type="Polygon2D" parent="Far"]
 position = Vector2(3382, -396)
 material = SubResource("NaveFirePaint")
-polygon = PackedVector2Array(-300, -330, 300, -330, 300, 230, -300, 230)
+polygon = PackedVector2Array(-360, -430, 360, -430, 360, 230, -360, 230)
 
 [node name="CaughtPaint" type="Node" parent="Far/NaveFire"]
 script = ExtResource("caught_paint")
 
+[node name="NavePlanks" type="MultiMeshInstance2D" parent="Far"]
+position = Vector2(3382, -396)
+script = ExtResource("caught_swarm")
+material = SubResource("NavePlanksPaint")
+count = 18
+quad = Rect2(-15, -6, 30, 12)
+salt = 109
+area = Rect2(-30, -30, 60, 40)
+texture = ExtResource("planks")
+
+[node name="CaughtPaint" type="Node" parent="Far/NavePlanks"]
+script = ExtResource("caught_paint")
+before = 1.47
+
 [node name="BurstFire" type="Polygon2D" parent="Far"]
 position = Vector2(4962, -450)
 material = SubResource("BurstFirePaint")
-polygon = PackedVector2Array(-350, -540, 350, -540, 350, 190, -350, 190)
+polygon = PackedVector2Array(-400, -560, 400, -560, 400, 190, -400, 190)
 
 [node name="CaughtPaint" type="Node" parent="Far/BurstFire"]
 script = ExtResource("caught_paint")
+
+[node name="BurstPlanks" type="MultiMeshInstance2D" parent="Far"]
+position = Vector2(4962, -450)
+script = ExtResource("caught_swarm")
+material = SubResource("BurstPlanksPaint")
+count = 18
+quad = Rect2(-15, -6, 30, 12)
+salt = 115
+area = Rect2(-30, -30, 60, 40)
+texture = ExtResource("planks")
+
+[node name="CaughtPaint" type="Node" parent="Far/BurstPlanks"]
+script = ExtResource("caught_paint")
+before = 3.3
 
 [node name="HoldEmbers" type="MultiMeshInstance2D" parent="Far"]
 script = ExtResource("caught_swarm")

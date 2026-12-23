@@ -166,20 +166,17 @@ centered = false
 flip_v = true
 
 [node name="MouthOne" type="Sprite2D" parent="."]
-z_index = 1
 position = Vector2(-60, -446)
 texture = ExtResource("d9_08_mouth")
 centered = false
 
 [node name="MouthTwo" type="Sprite2D" parent="."]
-z_index = 1
 position = Vector2(88, -734)
 texture = ExtResource("d10_08_mouth_two")
 centered = false
 flip_h = true
 
 [node name="MouthThree" type="Sprite2D" parent="."]
-z_index = 1
 position = Vector2(-60, -1022)
 texture = ExtResource("d11_08_mouth_roof")
 centered = false

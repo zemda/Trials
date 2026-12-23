@@ -21,7 +21,7 @@ func _begin() -> void:
 	_record = GameManager.session.record
 	_record.death_added.connect(_tries.fall)
 	_tries.enter(owner.scene_file_path, GameManager.get_level_time())
-	for flag: Checkpoint in get_tree().get_nodes_in_group(&"checkpoints"):
+	for flag: Checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		flag.checkpoint_activated.connect(_on_flag)
 
 

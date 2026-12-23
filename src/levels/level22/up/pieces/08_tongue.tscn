@@ -10,13 +10,13 @@ lip_left = null
 lip_right = null
 
 [node name="Skin" parent="." index="2"]
-width = 16.0
+width = 11.0
 texture = ExtResource("d4_08_tongue")
 
 [node name="Tip" parent="." index="3"]
 z_index = -2
 texture = ExtResource("d5_08_tip")
-offset = Vector2(-13, -4)
+offset = Vector2(-10, -4)
 
 [node name="LipLeft" parent="." index="4"]
 visible = false

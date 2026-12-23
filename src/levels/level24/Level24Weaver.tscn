@@ -24,7 +24,8 @@
 
 [node name="Level24Weaver" type="Node2D" unique_id=552460287 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_jk4y4")
-camera_limit_right = 832.0
+camera_limit_left = 3.0
+camera_limit_right = 829.0
 camera_limit_top = 384.0
 camera_limit_bottom = 864.0
 level_name = "Level24Weaver"

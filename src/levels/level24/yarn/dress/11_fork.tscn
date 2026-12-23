@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_high.svg" id="p6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_stand.svg" id="p7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_rods.svg" id="p8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_low_a.png" id="p9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_low_b.png" id="p10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/loom/yarn/1_11_low_c.png" id="p11"]
 
 [node name="ForkDress" type="Node2D"]
 
@@ -26,6 +29,21 @@ centered = false
 
 [node name="In" type="Node2D" parent="."]
 z_index = 1
+
+[node name="LowA" type="Sprite2D" parent="In"]
+position = Vector2(425, 196)
+texture = ExtResource("p9")
+centered = false
+
+[node name="LowB" type="Sprite2D" parent="In"]
+position = Vector2(575, 195)
+texture = ExtResource("p10")
+centered = false
+
+[node name="LowC" type="Sprite2D" parent="In"]
+position = Vector2(901, 213)
+texture = ExtResource("p11")
+centered = false
 
 [node name="Rolls" type="Sprite2D" parent="In"]
 position = Vector2(85, 88)

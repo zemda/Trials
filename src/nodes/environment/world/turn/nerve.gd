@@ -129,9 +129,9 @@ func _rest(spent: bool) -> void:
 	var live := is_live()
 	collision_layer = LAYER if live or not _awake else 0
 	if live:
-		add_to_group(&"Hookable")
+		add_to_group(GrapplingHook.HOOKABLE)
 	else:
-		remove_from_group(&"Hookable")
+		remove_from_group(GrapplingHook.HOOKABLE)
 		set_aim(HookPoint.Aim.NONE)
 		_reticle.visible = false
 		_knot.scale = Vector2.ONE * 0.8

@@ -190,6 +190,7 @@ func _clear_until() -> float:
 
 
 func _shorten(worm: Worm, left: float) -> void:
+	worm.is_cut = true
 	worm.length = floorf(left / TILE) * TILE
 	if worm.length < LEAST * TILE:
 		worm.length = maxf(worm.length, TILE)
@@ -199,6 +200,7 @@ func _shorten(worm: Worm, left: float) -> void:
 func _turn_round(tail: float, left: float, turned: bool) -> void:
 	var half := _idle()
 	half.grown = 0.0
+	half.is_cut = turns_back
 	if not turns_back:
 		half.turned = false
 		half.lay(_forward, tail + left, floorf(left / TILE) * TILE, 0.0)
@@ -215,6 +217,7 @@ func _turn_round(tail: float, left: float, turned: bool) -> void:
 func _send() -> void:
 	var worm := _idle()
 	worm.turned = false
+	worm.is_cut = false
 	worm.grown = 1.0
 	worm.lay(_forward, -_due, plates * TILE, speed * TILE)
 	worm.fsm.change_state_to_default()

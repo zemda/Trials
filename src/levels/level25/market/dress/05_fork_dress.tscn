@@ -84,9 +84,9 @@ rect = Rect2(2952, 40, 1504, 94)
 [node name="Buried" type="Node2D" parent="." node_paths=PackedStringArray("stones", "turning")]
 z_index = 1
 script = ExtResource("watchers")
-turning = [NodePath("HeadB"), NodePath("HeadC"), NodePath("HeadA"), NodePath("HeadC2"), NodePath("HeadB2"), NodePath("HeadA2")]
+turning = [NodePath("HeadB"), NodePath("HeadA"), NodePath("HeadC")]
 turn = 0.4
-stones = [NodePath("HeadB"), NodePath("Torso"), NodePath("HeadC"), NodePath("Lying"), NodePath("Drums"), NodePath("HandB"), NodePath("OldWall"), NodePath("LyingB"), NodePath("HeadA"), NodePath("HandA"), NodePath("Jars"), NodePath("Capital"), NodePath("HeadC2"), NodePath("HandA2"), NodePath("Jars2"), NodePath("Lying2"), NodePath("HeadB2"), NodePath("Drums2"), NodePath("Capital2"), NodePath("HeadA2"), NodePath("HandB2")]
+stones = [NodePath("HeadB"), NodePath("Torso"), NodePath("LyingB2"), NodePath("Lying"), NodePath("Drums"), NodePath("HandB"), NodePath("OldWall"), NodePath("LyingB"), NodePath("HeadA"), NodePath("HandA"), NodePath("Jars"), NodePath("Capital"), NodePath("HandB3"), NodePath("HandA2"), NodePath("Jars2"), NodePath("Lying2"), NodePath("HeadC"), NodePath("Drums2"), NodePath("Capital2"), NodePath("Jars3"), NodePath("HandB2")]
 most = 0.46
 
 [node name="HeadB" type="Sprite2D" parent="Buried"]
@@ -111,16 +111,16 @@ texture = ExtResource("4_ground_torso")
 centered = false
 offset = Vector2(-53, -69)
 
-[node name="HeadC" type="Sprite2D" parent="Buried"]
+[node name="LyingB2" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.208
 position = Vector2(3377.48, 158.426)
-rotation = 1.2
-scale = Vector2(-0.994, 0.994)
-texture = ExtResource("4_ground_head_c")
+rotation = 1.4
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("4_ground_lying_b")
 centered = false
-offset = Vector2(-37, -51)
+offset = Vector2(-19, -85)
 
 [node name="Lying" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -182,8 +182,8 @@ texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.143
 position = Vector2(4237.051, 172.323)
-rotation = -1
-scale = Vector2(0.956, 0.956)
+rotation = 0.2
+scale = Vector2(0.92, 0.92)
 texture = ExtResource("4_ground_head_a")
 centered = false
 offset = Vector2(-54, -62)
@@ -221,16 +221,16 @@ texture = ExtResource("4_ground_capital")
 centered = false
 offset = Vector2(-48, -50)
 
-[node name="HeadC2" type="Sprite2D" parent="Buried"]
+[node name="HandB3" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.416
 position = Vector2(3312.149, 235.592)
-rotation = -1.5
-scale = Vector2(-0.833, 0.833)
-texture = ExtResource("4_ground_head_c")
+rotation = 1.7
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("4_ground_hand_b")
 centered = false
-offset = Vector2(-37, -51)
+offset = Vector2(-24, -33)
 
 [node name="HandA2" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -265,16 +265,16 @@ texture = ExtResource("4_ground_lying")
 centered = false
 offset = Vector2(-29, -84)
 
-[node name="HeadB2" type="Sprite2D" parent="Buried"]
+[node name="HeadC" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.359
 position = Vector2(3852.858, 260.926)
-rotation = -0.2
-scale = Vector2(-0.93, 0.93)
-texture = ExtResource("4_ground_head_b")
+rotation = 0.3
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("4_ground_head_c")
 centered = false
-offset = Vector2(-67, -65)
+offset = Vector2(-37, -51)
 
 [node name="Drums2" type="Sprite2D" parent="Buried"]
 texture_filter = 2
@@ -298,16 +298,16 @@ texture = ExtResource("4_ground_capital")
 centered = false
 offset = Vector2(-48, -50)
 
-[node name="HeadA2" type="Sprite2D" parent="Buried"]
+[node name="Jars3" type="Sprite2D" parent="Buried"]
 texture_filter = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.361
 position = Vector2(4288.327, 249.41)
-rotation = 0.2
-scale = Vector2(-1.045, 1.045)
-texture = ExtResource("4_ground_head_a")
+rotation = -0.06
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("4_ground_jars")
 centered = false
-offset = Vector2(-54, -62)
+offset = Vector2(-85, -63)
 
 [node name="HandB2" type="Sprite2D" parent="Buried"]
 texture_filter = 2

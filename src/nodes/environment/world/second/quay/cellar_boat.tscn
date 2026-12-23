@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/quay/cellar.gdshader" id="cellar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/boat_ring_mask.png" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/boat_wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_quay/cellar/skiff.svg" id="skiff"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+
+[sub_resource type="ShaderMaterial" id="Paint"]
+shader = ExtResource("cellar")
+shader_parameter/wall = ExtResource("wall")
+shader_parameter/lamp = Vector2(96, 71)
+shader_parameter/reach = Vector2(112, 88)
+shader_parameter/cord = 0.6
+shader_parameter/flicker = 0.08
+shader_parameter/water = 100.0
+
+[sub_resource type="Animation" id="RocksPose"]
+length = 3.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Things/Boat:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2125, 0.425, 0.6375, 0.85, 1.0625, 1.275, 1.4875, 1.7, 1.9125, 2.125, 2.3375, 2.55, 2.7625, 2.975, 3.1875, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0134, 0.0247, 0.0323, 0.035, 0.0323, 0.0247, 0.0134, 0, -0.0134, -0.0247, -0.0323, -0.035, -0.0323, -0.0247, -0.0134, -0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Things/Boat:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2125, 0.425, 0.6375, 0.85, 1.0625, 1.275, 1.4875, 1.7, 1.9125, 2.125, 2.3375, 2.55, 2.7625, 2.975, 3.1875, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(136, 101.2), Vector2(136, 101.1087), Vector2(136, 100.8485), Vector2(136, 100.4592), Vector2(136, 100), Vector2(136, 99.5408), Vector2(136, 99.1515), Vector2(136, 98.8913), Vector2(136, 98.8), Vector2(136, 98.8913), Vector2(136, 99.1515), Vector2(136, 99.5408), Vector2(136, 100), Vector2(136, 100.4592), Vector2(136, 100.8485), Vector2(136, 101.1087), Vector2(136, 101.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="RocksLibrary"]
+_data = {
+&"caught": SubResource("RocksPose")
+}
+
+[node name="BoatCellar" type="Node2D"]
+z_index = 1
+
+[node name="Room" type="Sprite2D" parent="."]
+material = SubResource("Paint")
+position = Vector2(-134, 24)
+texture = ExtResource("ring")
+centered = false
+
+[node name="CaughtPaint" type="Node" parent="Room"]
+script = ExtResource("caught_paint")
+
+[node name="Things" type="Node2D" parent="."]
+position = Vector2(-125, 33)
+
+[node name="Boat" type="Sprite2D" parent="Things"]
+position = Vector2(136, 100)
+texture = ExtResource("skiff")
+centered = false
+offset = Vector2(-52, -37)
+
+[node name="Rocks" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("RocksLibrary")
+}
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-134, 24, 268, 160)
+enable_node_path = NodePath("..")

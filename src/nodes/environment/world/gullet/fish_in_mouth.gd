@@ -15,7 +15,7 @@ var _player: Player:
 
 func _ready() -> void:
 	add_to_group(LevelManager.DEBRIS)
-	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+	for flag: Checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		if flag.global_position.distance_to(_player.global_position) > HERE:
 			flag.checkpoint_activated.connect(queue_free.unbind(1))
 	_process(0.0)

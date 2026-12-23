@@ -96,8 +96,10 @@ func _physics_process(delta: float) -> void:
 		if _grounded:
 			_left_ground = global_position.y
 		_grounded = false
-		if thread != null and velocity.y > 0.0:
-			next.y = minf(next.y, _loose_height(next) - radius)
+		var borne := _loose_height(next) - radius if thread != null and velocity.y > 0.0 else INF
+		if borne < next.y:
+			next.y = borne
+			thread.newest().press(next, radius)
 	if not visible:
 		return
 	if thread != null and bump > 0.0 and not _brittle:

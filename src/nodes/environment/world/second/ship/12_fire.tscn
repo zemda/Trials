@@ -1,19 +1,101 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/wave.tscn" id="wave"]
-[ext_resource type="Shader" path="res://assets/shaders/second/ship/12_fire_front.gdshader" id="12_fire_front"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/petals.svg" id="petals"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/fire.gdshader" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/billows_shape.png" id="billows_shape"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/12_roar.ogg" id="12_roar"]
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/fire_smoke.gdshader" id="fire_smoke"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/caught_trickle.gdshader" id="caught_trickle"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/glow_shape.png" id="glow_shape"]
 
 [sub_resource type="ShaderMaterial" id="Fire"]
-shader = ExtResource("12_fire_front")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.036, 0.036, 0.031, 1, 0.092, 0.056, 0.041, 1, 0.173, 0.087, 0.046, 1, 0.275, 0.127, 0.056, 1, 0.398, 0.184, 0.071, 1, 0.53, 0.26, 0.097, 1, 0.673, 0.357, 0.138, 1, 0.816, 0.489, 0.209, 1, 0.938, 0.653, 0.347, 1)
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.035, 0.028, 0.026, 1, 0.115, 0.045, 0.03, 1, 0.25, 0.066, 0.032, 1, 0.43, 0.105, 0.036, 1, 0.64, 0.185, 0.045, 1, 0.83, 0.32, 0.07, 1, 0.95, 0.51, 0.14, 1, 1, 0.72, 0.31, 1, 1, 0.89, 0.6, 1, 1, 0.98, 0.9, 1)
 shader_parameter/ends = true
-shader_parameter/corner = 110
+shader_parameter/corner = 48
+
+[sub_resource type="ShaderMaterial" id="SmokeBehindPaint"]
+shader = ExtResource("fire_smoke")
+shader_parameter/clock = 0
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/life = 1.7
+shader_parameter/way = Vector2(124, -34)
+shader_parameter/spread = Vector2(12, 12)
+shader_parameter/widths = Vector2(30, 104)
+shader_parameter/fire = Vector2(-1, 0.4)
+shader_parameter/thin = 0.34
+
+[sub_resource type="ShaderMaterial" id="SmokeBeforePaint"]
+shader = ExtResource("fire_smoke")
+shader_parameter/clock = 0
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/life = 1.3
+shader_parameter/way = Vector2(70, -34)
+shader_parameter/spread = Vector2(16, 10)
+shader_parameter/widths = Vector2(14, 46)
+shader_parameter/fire = Vector2(-1, 0.4)
+shader_parameter/thin = 0.62
+
+[sub_resource type="ShaderMaterial" id="SparksPaint"]
+shader = ExtResource("caught_trickle")
+shader_parameter/clock = 0
+shader_parameter/drop = -46
+shader_parameter/speed = 62
+shader_parameter/slant = 190
+shader_parameter/spread = 40
+shader_parameter/pale = Color(1, 0.8, 0.42, 1)
+shader_parameter/deep = Color(0.93, 0.36, 0.08, 1)
+
+[sub_resource type="Animation" id="Flicker"]
+length = 1.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.31, 0.52, 0.66, 0.83, 1.05, 1.19, 1.42, 1.58, 1.76, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.2, 2.464, 1.98, 2.332, 1.848, 2.42, 2.09, 2.552, 1.936, 2.266, 2.024, 2.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Light:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.31, 0.52, 0.66, 0.83, 1.05, 1.19, 1.42, 1.58, 1.76, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08, -0.032, 0.128, 0.016, -0.096, -0.144, -0.016, 0.064, -0.08, 0.048, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light:texture_scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.31, 0.52, 0.66, 0.83, 1.05, 1.19, 1.42, 1.58, 1.76, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [5.2, 5.356, 5.044, 5.46, 5.096, 5.304, 4.94, 5.408, 5.2, 4.992, 5.356, 5.2]
+}
+
+[sub_resource type="AnimationLibrary" id="FlickerLibrary"]
+_data = {
+&"caught": SubResource("Flicker")
+}
 
 [node name="Fire" instance=ExtResource("wave")]
 
@@ -22,6 +104,74 @@ material = SubResource("Fire")
 
 [node name="CaughtPaint" type="Node" parent="Water"]
 script = ExtResource("caught_paint")
+
+[node name="SmokeBehind" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("SmokeBehindPaint")
+count = 8
+quad = Rect2(-1, -1, 2, 2)
+salt = 51
+area = Rect2(-44, -4, 30, 56)
+z_index = -1
+
+[node name="CaughtPaint" type="Node" parent="SmokeBehind"]
+script = ExtResource("caught_paint")
+
+[node name="SmokeBefore" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("SmokeBeforePaint")
+count = 4
+quad = Rect2(-1, -1, 2, 2)
+salt = 52
+area = Rect2(-20, 4, 18, 50)
+z_index = 6
+
+[node name="CaughtPaint" type="Node" parent="SmokeBefore"]
+script = ExtResource("caught_paint")
+
+[node name="SparksBehind" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("SparksPaint")
+count = 46
+quad = Rect2(-1, -1, 2, 2)
+salt = 53
+area = Rect2(-22, -8, 16, 70)
+z_index = -1
+
+[node name="CaughtPaint" type="Node" parent="SparksBehind"]
+script = ExtResource("caught_paint")
+
+[node name="SparksBefore" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("SparksPaint")
+count = 9
+quad = Rect2(-1, -1, 2, 2)
+salt = 54
+area = Rect2(-22, 0, 16, 60)
+z_index = 6
+
+[node name="CaughtPaint" type="Node" parent="SparksBefore"]
+script = ExtResource("caught_paint")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(-14, 26)
+color = Color(1, 0.47, 0.15, 1)
+energy = 2.2
+texture = ExtResource("glow_shape")
+texture_scale = 5.2
+range_z_min = -4
+range_z_max = 0
+
+[node name="LightCaught" type="AnimationPlayer" parent="."]
+script = ExtResource("caught")
+libraries = {
+&"": SubResource("FlickerLibrary")
+}
+
+[node name="LightSeen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-264, -224)
+rect = Rect2(0, 0, 500, 500)
+enable_node_path = NodePath("../LightCaught")
 
 [node name="Sound" type="AudioStreamPlayer2D" parent="."]
 script = ExtResource("clock_sound")

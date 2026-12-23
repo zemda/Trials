@@ -20,11 +20,7 @@ void vertex() {
 	VERTEX = (inverse(to_view) * vec4(UV * 2.0 - 1.0, 0.0, 1.0)).xy;
 }
 
-float hash(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
+#include "res://assets/shaders/parts/hash.gdshaderinc"
 
 float drops(vec2 p, float wide, float fast, float thick) {
 	vec2 q = vec2(dot(p, drift), dot(p, vec2(-drift.y, drift.x)));

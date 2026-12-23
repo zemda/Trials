@@ -27,7 +27,7 @@ func _init(player: Player, from: Vector2, head_start: float, longest: float, lon
 	_recorder = PartRecorder.new(player)
 	_most = roundi(longest / _interval)
 	_longest_rest = longest_rest / _interval
-	_wardrobe = player.get_tree().get_nodes_in_group(Costume.GROUP)
+	_wardrobe = GameManager.get_tree().get_nodes_in_group(Costume.GROUP)
 
 
 ## he has left his place

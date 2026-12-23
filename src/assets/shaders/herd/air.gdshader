@@ -81,6 +81,23 @@ vec3 night_at(vec2 at, float dots, float time) {
 	return color + moonlight * (halo * (1.0 + cloud) + cloud * 0.05 + cloud * 0.5 * exp(-away / 60.0));
 }
 
+// 0 to 1, the hole grows from the moon and leaves shreds
+float hole_at(vec2 at, float time) {
+	float ragged = shreds(vec2(at.x + view_center.x * 0.05, at.y * 2.2) * 0.6, time * 0.5);
+	float away = length((at - moon_at) * vec2(0.55, 1.0));
+	return smoothstep(0.0, 70.0, opened * 560.0 - away + ragged * 260.0 * sqrt(opened)) * smoothstep(4.0, 44.0, at.y + ragged * 40.0);
+}
+
+// the moon on the waves, every line of the water for itself
+vec3 glitter_at(vec2 at, float line, float time) {
+	float size = max(at.y / line, 0.16);
+	float strip = at.y < line * 0.6 ? floor(at.y * 0.5) : floor(at.y) + 300.0;
+	float wave = texture(fog_noise, vec2((view_center.x + at.x / size) * 0.0072 + strip * 0.317, strip * 0.137 + time * 0.045)).r;
+	float column = (at.x - moon_at.x) / (20.0 - at.y * 0.44);
+	column = exp(-column * column);
+	return moonlight * column * smoothstep(0.66, 0.8, wave + column * 0.2) * smoothstep(0.0, 34.0, -at.y);
+}
+
 void fragment() {
 	vec2 at = vec2(world.x - view_center.x, view_center.y - world.y);
 	vec2 fine = at;
@@ -102,10 +119,17 @@ void fragment() {
 		}
 	} else if (at.y > 0.0) {
 		color = air_at(at, dots, TIME);
+		if (opened > 0.0) {
+			float hole = hole_at(at, TIME);
+			color = mix(color, night_at(fine, dots, TIME), hole) + moonlight * hole * (1.0 - hole) * 0.22;
+		}
 	} else {
 		color = water_at(at, line, TIME, dots);
 		if (swell > 0.0) {
 			color += fog_at(4.0, 0.0) * swell * white_water(at, line, TIME);
+		}
+		if (opened > 0.0) {
+			color += glitter_at(at, line, TIME) * 0.62 * opened;
 		}
 		if (melts > 0.0) {
 			color = mix(color, air_at(vec2(at.x, 0.5), dots, TIME), melts * smoothstep(melts_from - 160.0, melts_from, view_center.x) * smoothstep(-64.0, 0.0, at.y));

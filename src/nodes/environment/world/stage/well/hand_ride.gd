@@ -70,10 +70,6 @@ func _lay_finger_ends(at: int) -> void:
 			fingers[i].z_index = at
 
 
-func is_riding() -> bool:
-	return _rides >= 0.0
-
-
 func _on_struck(at: Vector2) -> void:
 	if stage != null and not stage.cast.knows_anyone():
 		return

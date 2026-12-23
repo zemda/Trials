@@ -21,7 +21,7 @@ extends AnimatableBody2D
 var _foot := 0
 
 @onready var _body: Sprite2D = $Body
-@onready var _edge: TextureRect = $Edge
+@onready var _edge: NinePatchRect = $Edge
 @onready var _shape: CollisionShape2D = $Roof
 @onready var _cue: SoundCue = $Cue
 @onready var _legs: Array[Sprite2D] = [$Leg1, $Leg2, $Leg3, $Leg4]
@@ -49,7 +49,7 @@ func _fit() -> void:
 	_shape.shape = box
 	_shape.position = Vector2(tiles * 8.0, 2.0 - height * 16.0)
 	_edge.position = Vector2(0.0, -height * 16.0)
-	_edge.size = box.size
+	_edge.size = box.size / _edge.scale
 	_body.texture = look
 	_body.position = Vector2(0.0, -height * 16.0)
 	for i in 4:

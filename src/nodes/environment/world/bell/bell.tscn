@@ -47,8 +47,7 @@ mouse_filter = 2
 color = Color(0.29, 0.49, 1, 1)
 
 [node name="Emblem" type="Sprite2D" parent="Body"]
-position = Vector2(0, 44)
-scale = Vector2(2, 2)
+position = Vector2(0, 53)
 
 [node name="Sight" type="VisibleOnScreenNotifier2D" parent="."]
 rect = Rect2(-32, -96, 64, 208)

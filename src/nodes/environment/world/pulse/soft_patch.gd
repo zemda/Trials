@@ -185,10 +185,10 @@ func _rest(spent: bool) -> void:
 	_spent = spent
 	collision_layer = 0 if spent else LAYER
 	if spent:
-		remove_from_group(&"Hookable")
+		remove_from_group(GrapplingHook.HOOKABLE)
 		set_aim(HookPoint.Aim.NONE)
 	else:
-		add_to_group(&"Hookable")
+		add_to_group(GrapplingHook.HOOKABLE)
 	_reticle.visible = not spent and _aim != HookPoint.Aim.NONE
 	set_process(not spent)
 

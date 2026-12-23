@@ -40,7 +40,7 @@ func hook_attached(hook: GrapplingHook) -> void:
 
 
 func fall() -> void:
-	if not is_in_group(&"Hookable"):
+	if not is_in_group(GrapplingHook.HOOKABLE):
 		return
 	_hold(false)
 	_falling = true
@@ -92,7 +92,7 @@ func _pay_out() -> void:
 func _hold(hangs: bool) -> void:
 	collision_layer = LAYER if hangs else 0
 	if hangs:
-		add_to_group(&"Hookable")
+		add_to_group(GrapplingHook.HOOKABLE)
 	else:
-		remove_from_group(&"Hookable")
+		remove_from_group(GrapplingHook.HOOKABLE)
 		_picture.frame = 0

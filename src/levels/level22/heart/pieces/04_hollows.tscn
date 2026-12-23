@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_hollow_strings.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_strings.png" id="r2"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/plays_on_beat.gd" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_hollow_plumes.png" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_plumes.png" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_hollow_gills.png" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart/4_4_gills.png" id="r7"]
+
+[sub_resource type="Animation" id="RESET0"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Taut:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [11]
+}
+
+[sub_resource type="Animation" id="beat1"]
+resource_name = "beat"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Taut:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.075, 0.15, 0.225, 0.3, 0.375, 0.45, 0.525, 0.6, 0.675, 0.75, 0.825),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rock:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.4, 1.3, 1.25, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib2"]
+_data = {
+&"RESET": SubResource("RESET0"),
+&"beat": SubResource("beat1")
+}
+
+[sub_resource type="Animation" id="RESET3"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Many:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="beat4"]
+resource_name = "beat"
+length = 2.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Many:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 1.2, 1.31, 1.42, 1.53, 1.64, 1.75, 1.86, 1.97, 2.08, 2.19, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib5"]
+_data = {
+&"RESET": SubResource("RESET3"),
+&"beat": SubResource("beat4")
+}
+
+[sub_resource type="Animation" id="breathe6"]
+resource_name = "breathe"
+length = 2.24
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Row:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42, 0.56, 0.7, 0.84, 0.98, 1.12, 1.26, 1.4, 1.54, 1.68, 1.82, 1.96, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rock:self_modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.28, 0.56, 0.84, 1.12, 1.4, 1.68, 1.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1.046, 1.046, 1.046, 1), Color(1.113, 1.113, 1.113, 1), Color(1.107, 1.107, 1.107, 1), Color(1.033, 1.033, 1.033, 1), Color(0.9336, 0.9336, 0.9336, 1), Color(0.8673, 0.8673, 0.8673, 1), Color(0.8729, 0.8729, 0.8729, 1), Color(0.9471, 0.9471, 0.9471, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Lib7"]
+_data = {
+&"breathe": SubResource("breathe6")
+}
+
+[node name="Hollows" type="Node2D"]
+
+[node name="Strings" type="Node2D" parent="."]
+position = Vector2(296, 112)
+modulate = Color(0.74, 0.72, 0.74, 1)
+
+[node name="Rock" type="Sprite2D" parent="Strings"]
+z_index = 1
+position = Vector2(0, 0)
+texture = ExtResource("r1")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Strings"]
+rect = Rect2(-136, -80, 272, 160)
+
+[node name="Taut" type="Sprite2D" parent="Strings"]
+z_index = 1
+position = Vector2(0, 4)
+texture = ExtResource("r2")
+hframes = 12
+frame = 11
+
+[node name="Pluck" type="AnimationPlayer" parent="Strings"]
+libraries = {
+&"": SubResource("Lib2")
+}
+script = ExtResource("r3")
+
+[node name="Plumes" type="Node2D" parent="."]
+position = Vector2(664, 116)
+modulate = Color(0.74, 0.72, 0.74, 1)
+
+[node name="Rock" type="Sprite2D" parent="Plumes"]
+z_index = 1
+position = Vector2(0, 0)
+texture = ExtResource("r4")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Plumes"]
+rect = Rect2(-160, -56, 320, 112)
+
+[node name="Many" type="Sprite2D" parent="Plumes"]
+z_index = 1
+position = Vector2(0, 12)
+texture = ExtResource("r5")
+hframes = 12
+frame = 0
+
+[node name="Duck" type="AnimationPlayer" parent="Plumes"]
+libraries = {
+&"": SubResource("Lib5")
+}
+script = ExtResource("r3")
+
+[node name="Gills" type="Node2D" parent="."]
+position = Vector2(1072, 104)
+modulate = Color(0.74, 0.72, 0.74, 1)
+
+[node name="Rock" type="Sprite2D" parent="Gills"]
+z_index = 1
+position = Vector2(0, 0)
+texture = ExtResource("r6")
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Gills"]
+rect = Rect2(-106, -75, 212, 150)
+
+[node name="Row" type="Sprite2D" parent="Gills"]
+z_index = 1
+position = Vector2(4, 2)
+texture = ExtResource("r7")
+hframes = 16
+frame = 0
+
+[node name="Breathe" type="AnimationPlayer" parent="Gills"]
+libraries = {
+&"": SubResource("Lib7")
+}
+autoplay = &"breathe"

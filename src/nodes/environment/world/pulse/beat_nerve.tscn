@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/nerve_vein.tscn" id="1_vein"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/beat_nerve.gd" id="2_beat"]
+[ext_resource type="Shader" path="res://assets/shaders/nerve_vein.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/nerve_sunk.svg" id="4_sunk"]
+
+[sub_resource type="ShaderMaterial" id="Light"]
+resource_local_to_scene = true
+shader = ExtResource("3_shader")
+shader_parameter/tail = 0.7
+shader_parameter/rest = Color(0.52, 0.32, 0.4, 1)
+
+[sub_resource type="Curve" id="Ends"]
+_data = [Vector2(0, 0.3), 0.0, 14.0, 0, 0, Vector2(0.05, 1), 0.0, 0.0, 0, 0, Vector2(0.95, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), -14.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="BeatNerve" instance=ExtResource("1_vein")]
+material = SubResource("Light")
+width = 21.0
+width_curve = SubResource("Ends")
+texture = ExtResource("4_sunk")
+script = ExtResource("2_beat")

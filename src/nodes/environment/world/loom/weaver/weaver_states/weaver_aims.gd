@@ -33,8 +33,10 @@ func update(delta: float) -> void:
 			weaver.spot = _under_him(weaver.warning * 0.7 if weaver.stabs_on(_clack - 1) else 0.0)
 		if _white:
 			weaver.blow.threaten(weaver.spot)
+	var waits_at := weaver.spot - Vector2(0.0, weaver.over * Weaver.TILE)
 	leg.glow = 1.0 if _white else 0.0
-	leg.reach(weaver.spot - Vector2(0.0, weaver.over * Weaver.TILE), 6.0 if _white else 3.4, 0.85)
+	leg.raised = weaver.hides(waits_at)
+	leg.reach(waits_at, 6.0 if _white else 3.4, 0.85)
 
 
 func _exit() -> void:

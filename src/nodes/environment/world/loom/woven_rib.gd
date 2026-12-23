@@ -26,7 +26,7 @@ func _fit() -> void:
 	var half := Vector2(tiles, height) * 8.0
 	var middle := Vector2(half.x, -half.y)
 	_edge.position = Vector2(0.0, -half.y * 2.0)
-	_edge.size = half * 2.0
+	_edge.size = half * 2.0 / _edge.scale
 	for i in 3:
 		var box := RectangleShape2D.new()
 		box.size = Vector2((half.y if i > 0 else half.x) * 2.0 - 2.0, 4.0)

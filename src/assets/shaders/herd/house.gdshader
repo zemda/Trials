@@ -5,6 +5,7 @@ render_mode skip_vertex_transform;
 #include "res://assets/shaders/herd/lake.gdshaderinc"
 #include "res://assets/shaders/herd/window_light.gdshaderinc"
 #include "res://assets/shaders/herd/street.gdshaderinc"
+#include "res://assets/shaders/herd/in_front.gdshaderinc"
 
 // px behind the play plane
 instance uniform float depth = 0.0;
@@ -25,6 +26,13 @@ uniform vec3 edge_color : source_color = vec3(0.78, 0.86, 0.84);
 varying flat vec4 part;
 const vec3 BEFORE = vec3(0.012, 0.02, 0.024);
 const float BEFORE_ALPHA = 0.4;
+// a house of the row before his is no plane near the eye
+const float NEARER = -100.0;
+const float SHADED = 0.6;
+const float OUTLINE = 1.6;
+// windows of one that stands, and the flare of one that walks to a bell
+const float RESTING = 0.5;
+const float CALLED = 0.5;
 // wet wood without a light on it
 const vec3 ASLEEP = vec3(0.56, 0.5, 0.39);
 // px behind which the low clouds pass before a thing
@@ -50,6 +58,7 @@ void fragment() {
 		float sway = texture(fog_noise, vec2(line * 0.31 + TIME * 0.05, line * 0.117 - TIME * 0.11)).r * 2.0 - 1.0;
 		uv += dFdx(UV) / dFdx(world.x) * sway * min(under * 0.14, 7.0) * mix(1.0, 0.4, through);
 	}
+	vec2 beside = dFdx(UV) / dFdx(world.x);
 	vec2 below = dFdy(UV) / dFdy(world.y);
 	vec4 paint = texture(TEXTURE, uv);
 	if (paint.a < 0.02 || (part.g > 0.5 && world.y < waterline) || (rises > 0.5 && world.y > waterline)) {
@@ -118,10 +127,20 @@ void fragment() {
 		alpha *= breaks > 0.0 ? smoothstep(0.2, 1.0, under / breaks) * mix(0.25, 1.0, smoothstep(0.42, 0.56, waves)) : 1.0;
 		alpha = mix(alpha, paint.a * smoothstep(320.0, 0.0, under), through);
 	}
-	// thick fog lies on the water and hides where a thing meets its image
-	float lies = min(gone * 3.0, 1.0) * smoothstep(290.0, 225.0, thick) * (1.0 - through);
+	// thick fog, and the rest of one that is torn open, lies on the water and hides where a thing meets its image
+	float lies = min(gone * 3.0, 1.0) * max(smoothstep(290.0, 225.0, thick), opened) * (1.0 - through);
 	alpha *= mix(1.0, smoothstep(0.0, 40.0 * size, abs(waterline - world.y)), lies);
 	// it stands between him and the eye
 	float before = clamp(-depth / 150.0, 0.0, 1.0);
-	COLOR = vec4(mix(color, BEFORE, before), alpha * mix(1.0, BEFORE_ALPHA, before));
+	if (before > 0.0 && depth + him.z > NEARER) {
+		if (part.r > 0.5) {
+			alpha *= mix(1.0, mix(RESTING, 1.0, clamp((part.r - 1.0) / CALLED, 0.0, 1.0)), before);
+		} else {
+			float around = min(min(texture(TEXTURE, uv + beside * OUTLINE).a, texture(TEXTURE, uv - beside * OUTLINE).a), min(texture(TEXTURE, uv + below * OUTLINE).a, texture(TEXTURE, uv - below * OUTLINE).a));
+			color = mix(color, BEFORE, before * mix(1.0, SHADED, smoothstep(0.2, 0.8, around)));
+		}
+		COLOR = vec4(color, alpha * mix(1.0, shut_at(world, noise), before));
+	} else {
+		COLOR = vec4(mix(color, BEFORE, before), alpha * mix(1.0, BEFORE_ALPHA, before));
+	}
 }

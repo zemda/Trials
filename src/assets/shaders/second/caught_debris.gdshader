@@ -2,6 +2,8 @@ shader_type canvas_item;
 // planks of a ship that has just burst: thrown out, falling, then lying where they fell
 
 uniform float clock = 0.0;
+// seconds from one burst to the next, 0 for a single one
+uniform float every = 0.0;
 uniform float gravity = 120.0;
 // where they come down, from the origin of the swarm
 uniform float ground = 60.0;
@@ -23,8 +25,9 @@ void vertex() {
 	vec2 speed = vec2(sin(way), -cos(way)) * mix(thrown.x, thrown.y, luck.y * luck.y);
 	float drop = ground + 10.0 * luck.w;
 	float lands = (-speed.y + sqrt(speed.y * speed.y + 2.0 * gravity * drop)) / gravity;
-	float t = min(clock, lands);
-	bool lies = clock >= lands;
+	float since = every > 0.0 ? mod(clock, every) : clock;
+	float t = min(since, lands);
+	bool lies = since >= lands;
 	float turn = lies ? (luck.z - 0.5) * 0.5 : luck.z * 6.28 + t * (luck.w - 0.5) * 9.0;
 	float roll = lies ? 0.5 : cos(luck.x * 40.0 + t * (3.0 + 5.0 * luck.z));
 	vec2 corner = VERTEX * vec2(0.6 + 0.7 * luck.w, abs(roll) * 0.8 + 0.2);

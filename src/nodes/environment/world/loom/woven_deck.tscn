@@ -12,7 +12,10 @@ script = ExtResource("1_deck")
 one_way_collision = true
 one_way_collision_margin = 4.0
 
-[node name="Edge" type="TextureRect" parent="."]
+[node name="Edge" type="NinePatchRect" parent="."]
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("2_edge")
-stretch_mode = 1
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 1

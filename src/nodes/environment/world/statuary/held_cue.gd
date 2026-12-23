@@ -10,5 +10,5 @@ func _ready() -> void:
 
 
 func _on_held(area: Area2D) -> void:
-	if area.is_in_group("grapple_anchor"):
+	if area.is_in_group(GrappleAnchor.GROUP):
 		say(key)

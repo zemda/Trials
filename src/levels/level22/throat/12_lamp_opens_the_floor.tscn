@@ -423,6 +423,7 @@ size = Vector2i(130, 24)
 [node name="Dark" parent="." instance=ExtResource("p_dark")]
 position = Vector2(1040, 96)
 size = Vector2i(130, 32)
+spread = 64.0
 
 [node name="Anchor" parent="." instance=ExtResource("p_weight")]
 position = Vector2(80, -104)

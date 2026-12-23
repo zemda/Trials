@@ -8,8 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_3_boot.svg" id="1_3_boot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_3_float.svg" id="1_3_float"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_11_mast.svg" id="mast"]
-[ext_resource type="Script" path="res://nodes/environment/world/pulse/beat_nerve.gd" id="nerve"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/nerve_vein.tscn" id="vein"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/beat_nerve.tscn" id="vein"]
 
 [sub_resource type="Animation" id="BootToss"]
 resource_name = "toss"
@@ -118,9 +117,7 @@ scale = Vector2(1.25, 1.25)
 texture = ExtResource("mast")
 
 [node name="Nerve" parent="." instance=ExtResource("vein")]
-modulate = Color(0.7, 0.5, 0.55, 1)
 position = Vector2(560, -300)
-script = ExtResource("nerve")
 way = PackedVector2Array(-128, 160, -40, 172, 80, 150, 130, 40, 104, -100, 140, -260, 108, -400, 130, -520)
 
 [node name="Crate" type="Sprite2D" parent="."]

@@ -26,8 +26,8 @@
 
 [node name="Level24Cloth" type="Node2D" unique_id=1716781822 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_kr1ba")
-camera_limit_left = 338.0
-camera_limit_right = 1166.0
+camera_limit_left = 339.0
+camera_limit_right = 1165.0
 camera_limit_top = 120.0
 camera_limit_bottom = 600.0
 level_name = "Level24Cloth"

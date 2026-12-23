@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://levels/level22/up/pieces/09_hollows.tscn" id="hollows"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/view_shift/view_shift.tscn" id="p_higher"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_3dla7"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_wseu1"]
 
@@ -359,3 +361,10 @@ rotation = 1.5708
 texture = ExtResource("d8_wall_strap")
 centered = false
 flip_v = true
+
+[node name="Hollows" parent="." instance=ExtResource("hollows")]
+
+[node name="Higher" parent="." instance=ExtResource("p_higher")]
+position = Vector2(1752, 0)
+size = Vector2i(77, 6)
+shift = Vector2(0, -2.5)

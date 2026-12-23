@@ -40,7 +40,7 @@ light = ExtResource("light")
 [node name="Vista" type="Node2D" parent="."]
 z_index = -5
 script = ExtResource("vista")
-region = Rect2(0, -448, 832, 1312)
+region = Rect2(-416, -448, 1664, 1312)
 closed = true
 calm = 0.4
 

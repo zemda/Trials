@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://levels/depth/props/further_back.gd" id="further_back"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_room_shot.svg" id="12_room_shot"]
-[ext_resource type="Shader" path="res://assets/shaders/second/ship/glass_fire.gdshader" id="glass_fire"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/petals.svg" id="petals"]
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/fire.gdshader" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/billows_shape.png" id="billows_shape"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_gun.svg" id="12_gun"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/caught/12_gunner.svg" id="12_gunner"]
@@ -12,15 +12,13 @@
 [ext_resource type="Script" path="res://nodes/environment/world/law/clock_sound.gd" id="clock_sound"]
 
 [sub_resource type="ShaderMaterial" id="FlashPaint"]
-shader = ExtResource("glass_fire")
+shader = ExtResource("fire")
 shader_parameter/clock = 0
-shader_parameter/petals = ExtResource("petals")
-shader_parameter/ramp = PackedColorArray(0.033, 0.033, 0.028, 1, 0.085, 0.052, 0.038, 1, 0.16, 0.08, 0.042, 1, 0.254, 0.118, 0.052, 1, 0.367, 0.169, 0.066, 1, 0.489, 0.24, 0.089, 1, 0.621, 0.329, 0.127, 1, 0.753, 0.452, 0.193, 1, 0.866, 0.602, 0.32, 1)
-shader_parameter/radius = 58
-shader_parameter/seed = 5
-shader_parameter/exposure = 1.6
-shader_parameter/period = 6
-shader_parameter/open = true
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.031, 0.025, 0.023, 1, 0.095, 0.04, 0.026, 1, 0.2, 0.056, 0.028, 1, 0.335, 0.085, 0.032, 1, 0.492, 0.143, 0.038, 1, 0.645, 0.24, 0.055, 1, 0.762, 0.38, 0.103, 1, 0.84, 0.54, 0.212, 1, 0.895, 0.705, 0.41, 1, 0.95, 0.855, 0.665, 1)
+shader_parameter/radius = 62
+shader_parameter/seed = 0.4
+shader_parameter/every = 7
 
 [sub_resource type="Animation" id="GunnerCaughtPose"]
 length = 0.8667

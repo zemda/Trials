@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/11_house.tscn" id="7_b13cf8"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/11_couple.tscn" id="8_38ebab1"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="9_266eba1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/cellar_clocks.tscn" id="cellar_clocks"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="camera_frame"]
 
 [node name="B11PilotsHouse" type="Node2D" unique_id=1536823193]
 
@@ -45,3 +47,14 @@ not_before = 1
 
 [node name="CatSeat2" parent="." unique_id=1232113297 instance=ExtResource("9_266eba1")]
 position = Vector2(510, 0)
+
+[node name="ClockCellar" parent="." instance=ExtResource("cellar_clocks")]
+position = Vector2(340, 0)
+
+[node name="HouseFrame" parent="." instance=ExtResource("camera_frame")]
+position = Vector2(260, -72)
+size = Vector2i(37, 12)
+middle = Vector2(0, -32)
+picture = Vector2i(200, 30)
+ease_time = 0.8
+release_speed = 320.0

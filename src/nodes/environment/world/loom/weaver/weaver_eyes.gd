@@ -47,15 +47,16 @@ func _physics_process(delta: float) -> void:
 		_was_in = false
 		return
 	var goal := him + beside
-	if is_in and not _was_in and not _pair.visible:
+	var is_new := is_in and not _was_in and not _pair.visible
+	if is_new:
 		_at.snap(goal)
-		_pair.visible = true
-		_pair.position = goal
-		_pair.reset_physics_interpolation()
 	_was_in = is_in
 	_at.step(goal, delta)
 	_open.step(float(is_in), delta)
 	_pair.position = _at.value + (goal - _at.value).limit_length(120.0) / 120.0 * peers
 	_pair.scale.y = maxf(_open.value, 0.0)
-	if not is_in and _open.value < 0.02:
+	if is_new:
+		_pair.visible = true
+		_pair.reset_physics_interpolation()
+	elif not is_in and _open.value < 0.02:
 		_pair.visible = false

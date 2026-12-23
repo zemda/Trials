@@ -26,7 +26,7 @@ void fragment() {
 	float up = water - world.y;
 	float shape = up > 0.0 ? smoothstep(high, 8.0, up) : smoothstep(-90.0, 0.0, up);
 	float noise = shreds(vec2((world.x + land) * 0.9 + TIME * 9.0, world.y * 1.3), TIME * 1.3);
-	float veil = most * shape * clamp(0.55 + noise * 1.1, 0.0, 1.0);
+	float veil = most * (1.0 - 0.7 * opened) * shape * clamp(0.55 + noise * 1.1, 0.0, 1.0);
 	vec3 color;
 	if (lake > 0.0) {
 		vec2 at = vec2(world.x - view_center.x, view_center.y - world.y);

@@ -40,10 +40,13 @@ offset = Vector2(-4, -3)
 centered = false
 offset = Vector2(-4, 0)
 
-[node name="Edge" type="TextureRect" parent="."]
+[node name="Edge" type="NinePatchRect" parent="."]
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("3_edge")
-stretch_mode = 1
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 1
 
 [node name="Cue" type="Node2D" parent="."]
 script = ExtResource("4_cue")

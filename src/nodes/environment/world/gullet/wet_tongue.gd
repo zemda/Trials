@@ -6,6 +6,8 @@ signal shivered
 signal chewed
 
 const GLOW := 6.0
+const ROUNDED: Array[float] = [0.94, 0.8, 0.5]
+const END_STEP := 2.5
 const PARTED := 4.0
 const PARTS_FROM := 70.0
 const SHUT := 3.0
@@ -57,11 +59,11 @@ func _press(amount: float) -> void:
 
 
 func _draw() -> void:
-	var line := _hanging()
+	var line := _hanging(SHIVER * signf(sin(_held * 90.0)) if is_held() and _held <= delay else 0.0)
 	if line.size() < 2:
 		return
 	if _reach_glow > 0.0:
-		draw_polyline(line, Color(REACH_GLOW, 0.7 * _reach_glow), _skin.width + GLOW)
+		_draw_reach(_evened(_hanging(0.0)))
 	_tip.position = line[-1]
 	_tip.rotation = (line[-1] - line[-2]).angle() - PI * 0.5
 	# from the tip up, so the skin goes with it when it is reeled in
@@ -74,11 +76,29 @@ func _draw() -> void:
 	lip_right.position.x = parted - _shut
 
 
-func _hanging() -> PackedVector2Array:
+func _draw_reach(line: PackedVector2Array) -> void:
+	var tint := Color(REACH_GLOW, 0.7 * _reach_glow)
+	var wide := _skin.width + GLOW
+	var way := (line[-1] - line[-2]).normalized()
+	line.append(line[-1] + way * maxf(tip_length * 0.6, 1.0))
+	draw_polyline(line, tint, wide, true)
+	var end := line[-1]
+	for part in ROUNDED:
+		draw_line(end, end + way * END_STEP, tint, wide * part)
+		end += way * END_STEP
+
+
+func _evened(line: PackedVector2Array) -> PackedVector2Array:
+	var even := line.duplicate()
+	for i in range(1, line.size() - 1):
+		even[i] = (line[i - 1] + line[i] * 2.0 + line[i + 1]) * 0.25
+	return even
+
+
+func _hanging(shiver: float) -> PackedVector2Array:
 	var points := _shown_points()
 	var line := PackedVector2Array()
 	var left := maxf(_shown - tip_length, 1.0)
-	var shiver := SHIVER * signf(sin(_held * 90.0)) if is_held() and _held <= delay else 0.0
 	for i in points.size():
 		var at := to_local(points[i])
 		if i > 0:

@@ -15,15 +15,19 @@ func _ready() -> void:
 	var room := RoomClock.around(get_parent() as Node2D)
 	_ticks = room.ticks
 	room.moved.connect(_on_moved)
-	_paint.set_shader_parameter(CLOCK, 0.0)
+	_show(0.0)
 	set_process(false)
 
 
 func _process(_delta: float) -> void:
 	var moves := _moved_at == Engine.get_physics_frames()
 	var ahead := _step * (1.0 - Engine.get_physics_interpolation_fraction()) if moves else 0.0
-	_paint.set_shader_parameter(CLOCK, (_ticks - ahead) / Engine.physics_ticks_per_second)
+	_show((_ticks - ahead) / Engine.physics_ticks_per_second)
 	set_process(moves)
+
+
+func _show(seconds: float) -> void:
+	_paint.set_shader_parameter(CLOCK, seconds)
 
 
 func _on_moved(ticks: int) -> void:

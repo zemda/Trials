@@ -12,8 +12,10 @@ const DULL := 1.4
 const WIND := Vector2(0.035, 1.1)
 const DIM := Color(0.75, 0.75, 0.75)
 const LIT := Color(1.9, 1.9, 1.9)
-const ASLEEP := Color(0.16, 0.19, 0.23)
+const ASLEEP := Color(0.42, 0.48, 0.56)
 const WAKING := 4.0
+const STRUCK := Color(7.0, 7.0, 7.0)
+const STRUCK_TIME := 1.0
 
 ## calls houses over from the row behind
 @export var deep := false
@@ -35,6 +37,7 @@ var _swing := RigSpring.new(0.85, 0.07)
 var _tongue := RigSpring.new(1.3, 0.1)
 var _time := 0.0
 var _awake := 1.0
+var _white := 0.0
 var _spent := false
 
 @onready var _wave: BellWave = $Wave
@@ -54,7 +57,8 @@ func _ready() -> void:
 		_mark.texture = emblem.art
 	if wakes > 0.0:
 		_awake = 0.0
-		_mark.modulate = ASLEEP
+		_show_mark()
+	rang.connect(_flash)
 	if _sleeps_unseen():
 		var sight: VisibleOnScreenNotifier2D = $Sight
 		set_physics_process(false)
@@ -79,6 +83,9 @@ func _physics_process(delta: float) -> void:
 	_clapper.rotation = _tongue.value
 	if wakes > 0.0:
 		_wake(delta)
+	if _white > 0.0:
+		_white = maxf(_white - delta / STRUCK_TIME, 0.0)
+		_show_mark()
 
 
 func _wake(delta: float) -> void:
@@ -87,7 +94,15 @@ func _wake(delta: float) -> void:
 	var awake := move_toward(_awake, float(near), WAKING * delta)
 	if awake != _awake:
 		_awake = awake
-		_mark.modulate = ASLEEP.lerp(Color.WHITE, awake)
+		_show_mark()
+
+
+func _flash() -> void:
+	_white = float(is_physics_processing())
+
+
+func _show_mark() -> void:
+	_mark.modulate = ASLEEP.lerp(Color.WHITE, _awake).lerp(STRUCK, _white * _white)
 
 
 func hit_by_hook() -> void:

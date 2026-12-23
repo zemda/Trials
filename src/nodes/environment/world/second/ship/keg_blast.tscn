@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/second/ship/fire.gdshader" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/billows_shape.png" id="billows_shape"]
+[ext_resource type="Shader" path="res://assets/shaders/second/caught_debris.gdshader" id="caught_debris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/bits/planks.svg" id="planks"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_swarm.gd" id="caught_swarm"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/keg_blast.gd" id="keg_blast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/fire/glow_shape.png" id="glow_shape"]
+
+[sub_resource type="ShaderMaterial" id="BlastPaint"]
+resource_local_to_scene = true
+shader = ExtResource("fire")
+shader_parameter/clock = 0
+shader_parameter/billows = ExtResource("billows_shape")
+shader_parameter/ramp = PackedColorArray(0.035, 0.028, 0.026, 1, 0.115, 0.045, 0.03, 1, 0.25, 0.066, 0.032, 1, 0.43, 0.105, 0.036, 1, 0.64, 0.185, 0.045, 1, 0.83, 0.32, 0.07, 1, 0.95, 0.51, 0.14, 1, 1, 0.72, 0.31, 1, 1, 0.89, 0.6, 1, 1, 0.98, 0.9, 1)
+shader_parameter/radius = 92.0
+shader_parameter/rising = 0.5
+shader_parameter/seed = 0.4
+
+[sub_resource type="ShaderMaterial" id="PlanksPaint"]
+resource_local_to_scene = true
+shader = ExtResource("caught_debris")
+shader_parameter/clock = 0
+shader_parameter/gravity = 560.0
+shader_parameter/ground = 420.0
+shader_parameter/thrown = Vector2(110, 380)
+shader_parameter/fan = 4.4
+shader_parameter/dark = Color(0.071, 0.039, 0.024, 1)
+shader_parameter/pale = Color(0.541, 0.353, 0.188, 1)
+shader_parameter/ember = Color(1, 0.604, 0.251, 1)
+
+[node name="Blast" type="Polygon2D"]
+material = SubResource("BlastPaint")
+polygon = PackedVector2Array(-140, -190, 140, -190, 140, 110, -140, 110)
+
+[node name="Planks" type="MultiMeshInstance2D" parent="."]
+script = ExtResource("caught_swarm")
+material = SubResource("PlanksPaint")
+count = 16
+quad = Rect2(-10, -4, 20, 8)
+salt = 23
+area = Rect2(-12, -12, 24, 20)
+texture = ExtResource("planks")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.55, 0.22, 1)
+energy = 2.4
+texture = ExtResource("glow_shape")
+texture_scale = 4.4
+range_z_min = -4
+range_z_max = 0
+
+[node name="KegBlast" type="Node" parent="." node_paths=PackedStringArray("planks", "light")]
+script = ExtResource("keg_blast")
+planks = NodePath("../Planks")
+light = NodePath("../Light")

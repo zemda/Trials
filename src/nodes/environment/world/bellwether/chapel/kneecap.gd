@@ -3,7 +3,6 @@ extends StaticBody2D
 
 signal struck
 
-const SLAMS := &"slam_receivers"
 const EDGE_TIME := 0.22
 const BLINK := 0.12
 const REACH := 8.0
@@ -29,7 +28,7 @@ var _time := 0.0
 
 
 func _ready() -> void:
-	add_to_group(SLAMS)
+	add_to_group(SlamShockwave.RECEIVERS)
 	carries = false
 
 

@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="w3"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="w4"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="w5"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/barn_shut.tres" id="o1"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="w6"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="w7"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="w8"]
@@ -514,6 +515,7 @@ land = NodePath("../../Land")
 
 [node name="Tired4" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
 position = Vector2(8752, 648)
+build = ExtResource("o1")
 pasture = Vector2(8752, 8752)
 stroll = 0.0
 ducks = false

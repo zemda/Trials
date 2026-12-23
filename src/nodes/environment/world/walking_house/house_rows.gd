@@ -4,6 +4,9 @@ extends Node
 const BEHIND := 211.0
 const HALF := BEHIND * 0.5
 const SETTLES := 5.0
+const HIM := &"him"
+# they open around him while they stand between him and the eye
+const FRONTS: Array[ShaderMaterial] = [preload("res://levels/depth/life/herd/house_material.tres"), preload("res://levels/depth/life/herd/wall_in_front.tres")]
 
 static var row := 0.0
 static var _eye := 0.0
@@ -13,6 +16,9 @@ static var _last_eye := 0.0
 var _off := 0.0
 var _goes_to := 0.0
 var _fresh := true
+var _him := Vector2.ZERO
+var _him_before := Vector2.ZERO
+var _opens := false
 
 
 static func eye() -> float:
@@ -35,6 +41,7 @@ func _init() -> void:
 func _exit_tree() -> void:
 	row = 0.0
 	_cut()
+	_open_around(Vector2.ZERO)
 
 
 func reset() -> void:
@@ -69,3 +76,18 @@ func _physics_process(delta: float) -> void:
 	_off *= exp(-SETTLES * delta)
 	_last_eye = _eye
 	_eye = to + _off
+	_him_before = _him
+	if player != null:
+		_him = player.global_position
+
+
+func _process(_delta: float) -> void:
+	var opens := eye() > 1.0
+	if opens or _opens:
+		_open_around(_him_before.lerp(_him, Engine.get_physics_interpolation_fraction()))
+	_opens = opens
+
+
+func _open_around(him: Vector2) -> void:
+	for front in FRONTS:
+		front.set_shader_parameter(HIM, Vector3(him.x, him.y, eye()))

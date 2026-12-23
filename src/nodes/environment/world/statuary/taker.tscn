@@ -12,6 +12,7 @@
 [node name="Taker" node_paths=PackedStringArray("limbs") instance=ExtResource("figure")]
 limbs = [NodePath("Hands/Upper"), NodePath("Hands/Lower")]
 shuns_fire = true
+moonlit = 0.3
 
 [node name="Grind" parent="." index="4"]
 moves = &"shuffle"

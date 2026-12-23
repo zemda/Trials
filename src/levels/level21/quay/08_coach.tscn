@@ -12,6 +12,10 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/08_crash.tscn" id="08_crash"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/08_coach.tscn" id="08_coach"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/second/cat_seat.tscn" id="cat_seat"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/cellar_rat.tscn" id="cellar_rat"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/cellar_oven.tscn" id="cellar_oven"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/quay/cellar_cat.tscn" id="cellar_cat"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="camera_frame"]
 
 [node name="B08Coach" type="Node2D" unique_id=1999898367]
 
@@ -88,3 +92,20 @@ position = Vector2(1264, 0)
 
 [node name="CatSeat9" parent="." instance=ExtResource("cat_seat")]
 position = Vector2(1488, 0)
+
+[node name="RatCellar" parent="." instance=ExtResource("cellar_rat")]
+position = Vector2(250, 0)
+
+[node name="OvenCellar" parent="." instance=ExtResource("cellar_oven")]
+position = Vector2(640, 0)
+
+[node name="CatCellar" parent="." instance=ExtResource("cellar_cat")]
+position = Vector2(1384, 0)
+
+[node name="StreetFrame" parent="." instance=ExtResource("camera_frame")]
+position = Vector2(436, -88)
+size = Vector2i(57, 14)
+middle = Vector2(0, -16)
+picture = Vector2i(200, 30)
+ease_time = 0.6
+release_speed = 320.0

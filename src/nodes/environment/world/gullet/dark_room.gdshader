@@ -8,6 +8,8 @@ uniform vec2 room_to = vec2(0.0);
 // left out at its lower left
 uniform vec2 room_cut = vec2(0.0);
 uniform float edge = 32.0;
+// how far the dark reaches past the room before it has gone
+uniform float spread = 0.0;
 // how far in from its left and right end it is black
 uniform float side = 32.0;
 // how far the dark has closed around him, 0 to 1
@@ -34,6 +36,9 @@ void fragment() {
 	vec2 depth = min(at - room_from, room_to - at);
 	float past_cut = max(smoothstep(0.0, side, at.x - room_from.x - room_cut.x), (room_to.y - room_cut.y - at.y) / edge);
 	float inside = min(smoothstep(0.0, side, depth.x), clamp(min(depth.y / edge, past_cut), 0.0, 1.0));
+	if (spread > 0.0) {
+		inside = 1.0 - smoothstep(spread * 0.7, spread, length(max(-depth, vec2(0.0))));
+	}
 	float near = 1.0 - smoothstep(reach * 0.6, reach * 1.3, distance(at, light_from));
 	float struck = struck_light * (1.0 - smoothstep(struck_front - 24.0, struck_front, distance(at, struck_at)));
 	float lit = max(near, max(beat_light, struck));

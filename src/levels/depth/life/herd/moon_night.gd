@@ -1,8 +1,8 @@
 class_name MoonNight
 extends Node2D
-# a clear night, the fog has sunk to a sheet over the water. the fleets under it leave their wakes in it
+# a clear night, the fog has sunk to a sheet over the water or is torn open. the fleets under a sheet leave their wakes in it
 
-const LAKE: Array[StringName] = [&"lake", &"lake_thick", &"moon_at", &"moonlight", &"moon_face", &"moon_size", &"stars", &"starlight", &"billows", &"bows"]
+const LAKE: Array[StringName] = [&"lake", &"lake_thick", &"moon_at", &"moonlight", &"moon_face", &"moon_size", &"stars", &"starlight", &"billows", &"bows", &"opened"]
 const BILLOWS := preload("res://levels/depth/life/herd/fog_noise.tres")
 # the eye stays over it by so many px
 const OVER := 60.0
@@ -11,10 +11,12 @@ const ROOFS := Vector2(110.0, 170.0)
 # and from further away nobody sees it
 const FAR := 1000.0
 
-## px from the water to the top of the fog, over the x of the view
+## px from the water to the top of the fog, over the x of the view, none without one
 @export var lake: Curve
 ## px of way through it in which two thirds of a thing are gone
 @export var lake_thick := 150.0
+## how far a fog that does not lie below is torn open, over the x of the view
+@export var opened: Curve
 @export var starlight: Curve
 @export var stars: Texture2D
 @export var moon_face: Texture2D
@@ -26,7 +28,7 @@ const FAR := 1000.0
 @export var moonlight := Color(0.74, 0.84, 0.88)
 @export var water := 648.0
 
-var _now := Vector3(-1.0, -1.0, 0.0)
+var _now := Vector4(-1.0, -1.0, 0.0, 0.0)
 var _share := 0.0
 var _bows := PackedVector4Array()
 
@@ -50,16 +52,21 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	var center := DepthPlane.view_center(get_viewport())
-	var now := Vector3(minf(lake.sample_baked(center.x), water - center.y - OVER), starlight.sample_baked(center.x), moon_wanders.sample_baked(center.x))
+	var now := Vector4(minf(_over(lake, center.x), water - center.y - OVER), _over(starlight, center.x), _over(moon_wanders, center.x), _over(opened, center.x))
 	if not now.is_equal_approx(_now):
 		_now = now
 		_give(&"lake", now.x)
 		_give(&"starlight", now.y)
 		_give(&"moon_at", moon_at + Vector2(now.z, 0.0))
+		_give(&"opened", now.w)
 	var share := smoothstep(ROOFS.x, ROOFS.y, now.x)
 	if share > 0.0 or _share > 0.0:
 		_leave_wakes(share)
 	_share = share
+
+
+func _over(curve: Curve, x: float) -> float:
+	return curve.sample_baked(x) if curve != null else 0.0
 
 
 func _leave_wakes(share: float) -> void:

@@ -48,7 +48,7 @@ func _ready() -> void:
 	for hand in hands:
 		hand.crushed.connect(_on_crushed)
 		hand.struck.connect(_on_struck.bind(hand))
-	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+	for flag: Checkpoint in get_tree().get_nodes_in_group(Checkpoint.GROUP):
 		flag.checkpoint_activated.connect(_begin_take.unbind(1))
 	_fsm.set_host(self)
 	if not rehearsed.is_empty():
