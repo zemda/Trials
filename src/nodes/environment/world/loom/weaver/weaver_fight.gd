@@ -5,6 +5,8 @@ extends Node2D
 signal stage_began(stage: WeaverStage)
 
 const TILE := 16.0
+## pixels from where he came back that count as a step
+const STEP := 4.0
 
 ## how she hangs without a knot, with one and so on, the last with all of them
 @export var stages: Array[WeaverStage] = []
@@ -17,6 +19,8 @@ const TILE := 16.0
 @export var climbs := 60.0
 ## tiles from the middle of the floor, she comes once he is that near
 @export var wakes_at := Vector2(26.0, 30.0)
+## seconds after a key that moved him nowhere, at a knot she waits for his step
+@export var waits := 4.0
 
 ## where the threads that hold her were tied, two ends each
 @export_storage var _knots := PackedVector2Array()
@@ -25,6 +29,9 @@ var _fresh := true
 var _last: ThreadLine
 var _hung_at := 0.0
 var _player: Player
+## where he stood when she began to wait
+var _stood := Vector2.INF
+var _waited := 0.0
 
 @onready var weaver: Weaver = $Weaver
 @onready var beat: LoomBeat = $Beat
@@ -72,11 +79,11 @@ func is_over() -> bool:
 	return knots() >= stages.size() - 1
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not _player.is_node_ready():
 		return
 	if _fresh:
-		if _is_near():
+		if _is_near() and _may_begin(delta):
 			_begin()
 		return
 	weaver.bonds.feel(spool.newest())
@@ -112,8 +119,24 @@ func _is_near() -> bool:
 	return him.x < wakes_at.x and him.y < wakes_at.y
 
 
+## nothing ever hurts him at a flag while he stands
+func _may_begin(delta: float) -> bool:
+	if knots() == 0 or is_over():
+		return true
+	if _stood == Vector2.INF:
+		_stood = _player.global_position
+	var held := Input.is_anything_pressed() and not Input.is_action_pressed(RestartInput.ACTION)
+	if _waited > 0.0 or held:
+		_waited += delta
+	var gone := _player.global_position - _stood
+	# he may still be settling down onto the flag
+	return absf(gone.x) > STEP or gone.y < -STEP or _waited > waits
+
+
 func _place() -> void:
 	_fresh = true
+	_stood = Vector2.INF
+	_waited = 0.0
 	_last = null
 	lift.put_away()
 	_open_roof(false)

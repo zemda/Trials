@@ -6,4 +6,5 @@ func update(delta: float) -> void:
 
 
 func _transition() -> int:
-	return states.AIMS if weaver.next_stab() <= weaver.warning + weaver.hunts else states.NONE
+	var soon := weaver.beat.runs and weaver.next_stab() <= weaver.warning + weaver.hunts
+	return states.AIMS if soon else states.NONE

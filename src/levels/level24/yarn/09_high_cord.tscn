@@ -8,6 +8,40 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="a_rope"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/knot.svg" id="a_knot"]
 [ext_resource type="PackedScene" path="res://levels/level24/yarn/dress/09_high_cord.tscn" id="dress"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/lint.svg" id="a_tuft"]
+
+[sub_resource type="Animation" id="slides"]
+length = 4.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tuft:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.05, 1.45, 1.8, 2.2, 2.65, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(320, -147), Vector2(256, -103), Vector2(235, -79), Vector2(215, -62), Vector2(195, -50), Vector2(163, -39), Vector2(129, -16), Vector2(112, -4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tuft:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 2.7, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="tuft"]
+_data = {
+&"slides": SubResource("slides")
+}
 
 [node name="B09HighCord" type="Node2D" unique_id=971590612]
 
@@ -64,6 +98,36 @@ flip_h = true
 [node name="KnotLeft" type="Sprite2D" parent="TornThread"]
 position = Vector2(112, 0)
 texture = ExtResource("a_knot")
+
+[node name="Tuft" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(320, -147)
+
+[node name="Head" type="Sprite2D" parent="Tuft"]
+modulate = Color(1.35, 1.3, 1.2, 1)
+texture = ExtResource("a_tuft")
+hframes = 4
+
+[node name="Tail" type="Sprite2D" parent="Tuft"]
+modulate = Color(1.2, 1.16, 1.08, 0.85)
+position = Vector2(7, -5)
+texture = ExtResource("a_tuft")
+hframes = 4
+frame = 1
+
+[node name="End" type="Sprite2D" parent="Tuft"]
+modulate = Color(1.1, 1.06, 1, 0.55)
+position = Vector2(14, -9)
+texture = ExtResource("a_tuft")
+hframes = 4
+frame = 2
+
+[node name="TuftSlides" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("tuft")
+}
+autoplay = &"slides"
 
 [node name="Cord" parent="." instance=ExtResource("a_cord")]
 position = Vector2(208, -83.2)
