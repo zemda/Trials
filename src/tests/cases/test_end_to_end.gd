@@ -196,13 +196,13 @@ func _walk_through(level: LevelManager, door: Node2D, from: Vector2) -> bool:
 	SceneChanger.scene_loaded.connect(arrive)
 	var taken := func() -> bool:
 		return arrived[0] or GameManager.is_loading() or (LoadingScreen.is_shown() and not player().is_dead)
-	# a walking house hands him to such a door, nobody walks into it
-	var handed := door is Threshold and not door.get_incoming_connections().is_empty()
+	# a walking house or the scene itself hands him to such a door, nobody walks into it
+	var handed := door is Threshold and (opening.size == Vector2.ZERO or not door.get_incoming_connections().is_empty())
 	if handed:
 		# the clock of the run has to move before it is taken
-		await physics_frames(2)
+		await physics_frames(10)
 		(door as Threshold).take()
-		await _until(taken, 90)
+		await _until(taken, 600)
 	for spot: Vector2 in [] if handed else _spots_at(opening, from):
 		player().teleport(spot)
 		player().velocity = Vector2.ZERO

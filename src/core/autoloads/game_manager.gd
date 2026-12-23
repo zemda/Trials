@@ -157,6 +157,9 @@ func restart_game() -> void:
 func go_to_main_menu() -> void:
 	saves.leave()
 	_leave_pause()
+	# the level still ticks while the menu loads, nothing may strike him there
+	if _players.has_player():
+		_players.get_player().set_untouchable(true)
 	_change_scene(SceneManager.StartScreenPath)
 
 
