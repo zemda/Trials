@@ -6,6 +6,22 @@
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_plb07"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="p_figure"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="p_view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/step.svg" id="step"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_figure/drag.svg" id="drag"]
+[ext_resource type="Script" path="res://nodes/enemy/stone_figure/stone_trail.gd" id="trail"]
+[ext_resource type="Shader" path="res://assets/shaders/stone/stone.gdshader" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/grain.svg" id="grain"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/moon_shaft.gd" id="shaft"]
+[ext_resource type="Material" path="res://assets/shaders/stone/moon_shaft.tres" id="moonlight"]
+
+[sub_resource type="ShaderMaterial" id="Pale"]
+shader = ExtResource("stone")
+shader_parameter/grain = ExtResource("grain")
+shader_parameter/worn = 0.7
+shader_parameter/front = 64.0
+shader_parameter/reach = 520.0
+shader_parameter/gain = 1.0
+shader_parameter/marble = Color(0.8, 0.8, 0.76, 1)
 
 [node name="B05Head" type="Node2D" unique_id=476570412]
 
@@ -58,8 +74,52 @@ leash = Vector2(200, 16)
 facing = -1
 storey = 64.0
 beat = NodePath("../Frame")
+moonlit = 0.6
+plinth = 27.0
+
+[node name="Plinth" parent="BeggarInPoints" index="0"]
+z_index = 0
+material = SubResource("Pale")
+texture = ExtResource("step")
+offset = Vector2(-23, -27)
+
+[node name="Art" parent="BeggarInPoints" index="1"]
+material = SubResource("Pale")
+instance_shader_parameters/most = 1.35
+
+[node name="Dust" parent="BeggarInPoints" index="3"]
+amount = 40
+lifetime = 1.6
+
+[node name="Trail" type="Sprite2D" parent="BeggarInPoints"]
+z_index = 1
+texture_repeat = 2
+material = SubResource("Pale")
+instance_shader_parameters/look = 1.0
+instance_shader_parameters/most = 1.5
+texture = ExtResource("drag")
+centered = false
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(0, 0, 0, 9)
+script = ExtResource("trail")
+
+[node name="Shaft" type="Node2D" parent="."]
+position = Vector2(2560, 330)
+
+[node name="Light" type="ColorRect" parent="Shaft"]
+material = ExtResource("moonlight")
+mouse_filter = 2
+script = ExtResource("shaft")
+opening = 66.0
+fall = 440.0
+slant = 80.0
+strength = 0.2
+foot = 0.7
 
 [node name="View" parent="." instance=ExtResource("p_view")]
 position = Vector2(2448, 688)
 size = Vector2i(32, 16)
-middle = Vector2(80, 0)
+middle = Vector2(128, 0)
+
+[editable path="BeggarInPoints"]

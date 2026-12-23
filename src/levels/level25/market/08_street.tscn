@@ -25,6 +25,10 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=921581036]
 position = Vector2(6280, 56)
 
+[node name="PoolMist" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7056, 66, 7504, 66, 7504, 114, 7056, 114)
+vertex_colors = PackedColorArray(0.42, 0.52, 0.68, 0, 0.42, 0.52, 0.68, 0, 0.42, 0.52, 0.68, 0.65, 0.42, 0.52, 0.68, 0.65)
+
 [node name="Spikes4" parent="." unique_id=156945302 instance=ExtResource("3_b1qwp")]
 position = Vector2(6480, 48)
 

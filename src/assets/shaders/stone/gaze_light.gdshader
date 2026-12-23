@@ -13,6 +13,10 @@ uniform float soft = 46.0;
 uniform float lean = 0.24;
 // px after which his light is spent, and what is left of it there
 uniform vec2 spent = vec2(560.0, 0.62);
+// blocks are drawn over it
+uniform sampler2D solid_mask : filter_nearest;
+uniform vec2 grid_origin;
+uniform float cell_size = 16.0;
 
 void vertex() {
 	mat4 to_world = view_to_world(SCREEN_MATRIX, CANVAS_MATRIX);
@@ -24,8 +28,14 @@ void vertex() {
 
 void fragment() {
 	vec2 p = world_pixel(view_center + view_offset(FRAGCOORD, SCREEN_PIXEL_SIZE));
+	ivec2 cell = ivec2(floor((p - grid_origin) / cell_size));
+	if (all(greaterThanEqual(cell, ivec2(0))) && all(lessThan(cell, textureSize(solid_mask, 0))) && texelFetch(solid_mask, cell, 0).r > 0.5) {
+		discard;
+	}
 	vec2 away = p - eyes;
 	float lit = smoothstep(-soft, soft, away.x * side - abs(away.y) * lean * abs(side) + soft * 0.5);
-	lit *= mix(1.0, spent.y, smoothstep(0.0, spent.x, length(away)));
+	if (lit > 0.0) {
+		lit *= mix(1.0, spent.y, smoothstep(0.0, spent.x, length(away)));
+	}
 	COLOR = vec4(mix(shade, vec3(1.0), lit), 1.0);
 }

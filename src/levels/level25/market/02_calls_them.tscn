@@ -30,7 +30,7 @@ figure = ExtResource("taker")
 count = 3
 every = 0.35
 leash = Vector2(400, 1600)
-beat = Rect2(128, -256, 416, 512)
+beat = Rect2(128, -256, 336, 512)
 
 [node name="Disc" parent="." instance=ExtResource("disc")]
 position = Vector2(1056, 0)

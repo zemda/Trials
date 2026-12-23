@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone/moon_shaft.gdshader" id="1_shaft"]
+
+[resource]
+shader = ExtResource("1_shaft")

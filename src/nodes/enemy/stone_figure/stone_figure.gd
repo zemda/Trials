@@ -9,6 +9,7 @@ signal rose
 const LOOK := &"look"
 const EYES := &"eyes"
 const THERE := &"there"
+const MOON := &"moon"
 const GROUP := &"stone_figures"
 ## hearts beside his own, a figure goes to the nearest
 const BAIT := &"stone_bait"
@@ -21,7 +22,7 @@ const GHOST := 0.1
 const SETTLES := 0.35
 ## of its breast
 const HEART := Vector2(0.0, -30.0)
-## px of its shoulders and half their width
+## px of its shoulders and half their width, as it is drawn
 const HEIGHT := 46.0
 ## px of a gate over its floor once it took it on, he fits through that
 const KNELT := 35.0
@@ -42,12 +43,18 @@ enum Pose { KNEELS, RISES, STANDS, REACHES, BEGS }
 @export_range(-1, 1, 2) var facing := 1
 ## it waits on its feet instead of on its knees
 @export var stands := false
+## px of its shoulders over its floor, all of it grows with them
+@export var shoulders := HEIGHT
 ## it sleeps until he stands in here, the frame of its beat
 @export var beat: Control
 ## px above or below its floor that still are its storey
 @export var storey := 48.0
 ## what it wears of the same stone
 @export var limbs: Array[Sprite2D] = []
+## it stays out of the light of the flame he stands at
+@export var shuns_fire := false
+## 0 to 1, moonlight on its edges that is always there
+@export_range(0.0, 1.0, 0.05) var moonlit := 0.0
 @export_group("Rocking")
 ## it walks like a heavy statue that is moved from edge to edge: px of one turn, and rad it leans
 @export var stride := 15.0
@@ -67,6 +74,9 @@ var pace := 0.0
 var top := HEIGHT
 ## world x of the weight it carries
 var load_x := 0.0
+## 0 to 1, how bright its edges are in the dark
+var moon := 0.0
+var flame: FlameLight
 
 var _gaze: PlayerGaze
 var _player: Player
@@ -74,6 +84,7 @@ var _look := 0.0
 var _there := 1.0
 
 @onready var _home := position
+@onready var _size := shoulders / HEIGHT
 @onready var _art: Sprite2D = $Art
 @onready var _shape: CollisionShape2D = $Shape
 @onready var _dust: CPUParticles2D = $Dust
@@ -94,14 +105,24 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_gaze = PlayerGaze.of(self)
+	flame = FlameLight.of(self)
 	_player = GameManager.get_player()
 	_plinth.global_position = global_position
-	_plinth.scale.x = facing
+	_plinth.scale = Vector2(facing, 1.0) * _size
+	plinth *= _size
+	if _size != 1.0:
+		var box := RectangleShape2D.new()
+		box.size = (_shape.shape as RectangleShape2D).size * _size
+		_shape.shape = box
+		_shape.position.y = box.size.y * -0.5
 	_fsm.host = self
 	reset()
 
 
 func _physics_process(delta: float) -> void:
+	# a restart frees him while the level is still up
+	if not is_instance_valid(_player):
+		return
 	# it has to pass close by to be woken
 	if risen == 0.0 and absf(_player.global_position.x - global_position.x) > ReplayTrack.REACH.x:
 		return
@@ -126,13 +147,17 @@ func _process(_delta: float) -> void:
 	if not _screen.is_on_screen():
 		return
 	var lit := 1.0 if _gaze.sees(_art.global_position) else _look
-	_light(_art, lit)
+	_come_out(_art, lit)
 	_light(_plinth, 1.0 if _gaze.sees(_plinth.global_position) else _look)
 	for limb in limbs:
-		_light(limb, lit)
-		limb.set_instance_shader_parameter(THERE, _there)
-	_art.set_instance_shader_parameter(THERE, _there)
+		_come_out(limb, lit)
 	_art.position.x = PlayerGaze.shiver(_look)
+
+
+func _come_out(part: Sprite2D, look: float) -> void:
+	_light(part, look)
+	part.set_instance_shader_parameter(THERE, _there)
+	part.set_instance_shader_parameter(MOON, moon)
 
 
 func _light(stone: Sprite2D, look: float) -> void:
@@ -146,9 +171,10 @@ func reset() -> void:
 	risen = 1.0 if stands else 0.0
 	walked = 0.0
 	pace = 0.0
-	top = HEIGHT
+	top = shoulders
 	_look = 0.0
 	_there = 1.0
+	moon = moonlit
 	face(facing)
 	pose(Pose.STANDS if stands else Pose.KNEELS, not stands)
 	if stands:
@@ -161,6 +187,11 @@ func reset() -> void:
 
 func is_up() -> bool:
 	return risen == 1.0
+
+
+## he stands in the light of a flame it does not dare into
+func is_shone_out() -> bool:
+	return shuns_fire and flame != null and flame.falls_on(global_position.y)
 
 
 ## seen or not, on its knees it is too light
@@ -209,7 +240,7 @@ func bear(x: float) -> void:
 
 
 func face(way: float) -> void:
-	_art.scale.x = way
+	_art.scale = Vector2(way, 1.0) * _size
 
 
 func faces_left() -> bool:

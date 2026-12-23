@@ -22,6 +22,9 @@ colors = PackedColorArray(0.62, 0.68, 0.82, 0, 0.62, 0.68, 0.82, 0.2, 0.62, 0.68
 _data = [Vector2(0, 0.23), 0.0, 0.9, 0, 0, Vector2(1, 1), 0.4, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="RectangleShape2D" id="shrine_reach"]
+size = Vector2(20, 320)
+
 [node name="B02Stranger" type="Node2D" unique_id=1064763093]
 
 [node name="Tiles" parent="." unique_id=1741332327 instance=ExtResource("1_7r13q")]
@@ -46,6 +49,10 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 ability = 8
+
+[node name="CollisionShape2D" parent="AbilityShrine" index="2"]
+position = Vector2(0, -152)
+shape = SubResource("shrine_reach")
 
 [node name="Stranger" parent="." instance=ExtResource("stone")]
 modulate = Color(1.6, 1.6, 1.6, 1)
@@ -150,3 +157,5 @@ frame = 3
 
 [node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Left"]
 rect = Rect2(-120, -34, 230, 34)
+
+[editable path="AbilityShrine"]

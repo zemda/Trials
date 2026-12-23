@@ -47,6 +47,8 @@ func update(delta: float) -> void:
 	if way != 0.0:
 		figure.face(way)
 		var step := minf(minf(far, figure.speed * delta), _room(figure, way))
+		if figure.is_shone_out():
+			step = _to_edge(figure, step, figure.speed * delta)
 		figure.position.x = clampf(before + way * step, _span.x, _span.y)
 	_crosses = _ford != null and _ford.carries(figure.global_position)
 	var went := absf(figure.position.x - before)
@@ -73,6 +75,22 @@ func _room(figure: StoneFigure, way: float) -> float:
 			var near := rect.position.x if way > 0.0 else rect.end.x
 			room = minf(room, maxf((near - at.x) * way - StoneFigure.HALF, 0.0))
 	return room
+
+
+## px towards him that end at the light of his flame, back out of it if it is in there, behind whoever goes first
+func _to_edge(figure: StoneFigure, step: float, most: float) -> float:
+	var x := figure.global_position.x
+	var side := signf(x - figure.flame.middle())
+	var ahead := 0
+	for other in _peers:
+		var off := (other.global_position.x - x) * side
+		if other.risen > 0.0 and other.shuns_fire and signf(other.global_position.x - figure.flame.middle()) == side \
+				and (off < 0.0 or off == 0.0 and other.get_index() < figure.get_index()):
+			ahead += 1
+	var room := figure.flame.to_edge(x) - ahead * BEHIND
+	if room < 0.0:
+		return maxf(maxf(room, -most), -_room(figure, -signf(figure.heart().x - x)))
+	return minf(step, room)
 
 
 ## who shares its floor
@@ -107,7 +125,7 @@ func _end(figure: StoneFigure, way: float, limit: float) -> float:
 		var next := move_toward(at, limit, PROBE)
 		var front := next + way * (StoneFigure.HALF - 1.0)
 		if not _ground(figure, Vector2(front, floor_y + 4.0)) or _ground(figure, Vector2(front, floor_y - 8.0)) \
-				or _ground(figure, Vector2(front, floor_y - StoneFigure.HEIGHT + 4.0)):
+				or _ground(figure, Vector2(front, floor_y - figure.shoulders + 4.0)):
 			break
 		at = next
 	return at

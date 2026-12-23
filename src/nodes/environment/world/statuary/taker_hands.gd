@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 	if near and not _near:
 		_held = minf(_held, 0.0)
 	_near = near
-	var armed := not seen and _figure.is_up() and absf(off) <= within and rise <= hears and not _rides(body)
+	var armed := not seen and _figure.is_up() and absf(off) <= within and rise <= hears and not _rides(body) and not _figure.is_shone_out()
 	if armed:
 		_held += delta
 	elif _held != 0.0:

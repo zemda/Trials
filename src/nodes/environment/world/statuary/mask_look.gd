@@ -55,6 +55,8 @@ var _gaze: PlayerGaze
 var _since := 0.0
 var _ends := PackedFloat32Array()
 var _shades: Array[Rect2] = []
+## the near sides of the pillars among them, no head reaches in front of those
+var _walled := PackedFloat32Array()
 ## from and to of what is not lit from top to bottom
 var _slants: Array[Vector2] = []
 var _corners := PackedVector2Array()
@@ -178,6 +180,7 @@ func _find_gaps() -> void:
 func _find_shades() -> bool:
 	var count := 0
 	var changed := false
+	_walled.clear()
 	for thrower in LookShade.all:
 		var box := _to_local * thrower.box()
 		if not thrower.is_visible_in_tree() or not _band().intersects(box):
@@ -185,6 +188,7 @@ func _find_shades() -> bool:
 		var shade := Rect2(box.end.x, box.position.y, thrower.length if thrower.length > 0.0 else far, box.size.y)
 		if thrower.is_pillar:
 			shade = shade.expand(box.position)
+			_walled.append(shade.position.x)
 		if count == _shades.size():
 			_shades.append(shade)
 			_let_through(thrower)
@@ -313,7 +317,7 @@ func _find_slants() -> void:
 		_slants.append(Vector2(0.0, opens))
 	for shade in _shades:
 		if _is_slanting(shade):
-			_slants.append(Vector2(shade.position.x - BACK, shade.end.x + DOWN))
+			_slants.append(Vector2(shade.position.x - _back(shade), shade.end.x + DOWN))
 	_slants.sort()
 	for i in range(_slants.size() - 1, 0, -1):
 		if _slants[i].x <= _slants[i - 1].y:
@@ -333,12 +337,16 @@ func _shade_at(x: float) -> float:
 			continue
 		var past := x - shade.position.x
 		var all := shade.size.x + DOWN
-		if past < -BACK or past > all:
+		if past < -_back(shade) or past > all:
 			continue
 		var top := -shade.position.y - SOFT
 		var bend := log(1.0 - minf(LOW / top, 0.9)) / log(shade.size.x / all)
 		height = maxf(height, lerpf(top, -SOFT, pow(maxf(past, 0.0) / all, bend)))
 	return height
+
+
+func _back(shade: Rect2) -> float:
+	return 0.0 if _walled.has(shade.position.x) else BACK
 
 
 func _fan_at(x: float) -> float:

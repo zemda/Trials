@@ -1,6 +1,6 @@
 class_name RestlessStone
 extends SeenStone
-## One giant in several poses. Behind his back it takes the next one, whoever looks again finds it stone.
+## One figure in several poses, far on a sheet or in the room. Behind his back it takes the next one, whoever looks again finds it stone.
 
 const THERE := &"there"
 ## s behind his back until it stirs
@@ -21,7 +21,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super(delta)
 	var next := (_pose + 1) % stones.size()
-	if _gaze.sees(_sheet.in_front(stones[_pose].position)):
+	var stands := stones[_pose]
+	if _gaze.sees(stands.global_position if _sheet == null else _sheet.in_front(stands.position)):
 		if _unseen > WAITS:
 			_stand(next)
 		_unseen = 0.0

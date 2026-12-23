@@ -7,9 +7,11 @@
 [ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="stone"]
 [ext_resource type="Script" path="res://levels/sound/sound_fuse.gd" id="fuse"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/taker_moon.gd" id="moon"]
 
 [node name="Taker" node_paths=PackedStringArray("limbs") instance=ExtResource("figure")]
 limbs = [NodePath("Hands/Upper"), NodePath("Hands/Lower")]
+shuns_fire = true
 
 [node name="Grind" parent="." index="4"]
 moves = &"shuffle"
@@ -50,3 +52,6 @@ key = &"arms_close"
 [node name="Sound" type="Node2D" parent="Hands" index="3"]
 script = ExtResource("cue")
 reach = 1100.0
+
+[node name="Moon" type="Node" parent="."]
+script = ExtResource("moon")

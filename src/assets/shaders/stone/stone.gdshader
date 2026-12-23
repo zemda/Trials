@@ -23,6 +23,8 @@ instance uniform float side = 2.0;
 instance uniform float awake : hint_range(0.0, 1.0) = 1.0;
 // how bright it gets, what he only runs past less than what he deals with
 instance uniform float most = 1.0;
+// moonlight on its upper edges, for what comes after him in the dark
+instance uniform float moon : hint_range(0.0, 1.0) = 0.0;
 // veins, pores and rain in the stone, half grey is untouched
 uniform sampler2D grain : repeat_enable, filter_nearest;
 uniform float worn : hint_range(0.0, 2.0) = 1.0;
@@ -45,6 +47,9 @@ uniform vec3 bare : source_color = vec3(0.0);
 uniform vec2 starry = vec2(0.10, 0.75);
 uniform vec3 night : source_color = vec3(0.030, 0.052, 0.066);
 uniform vec3 haze : source_color = vec3(0.075, 0.115, 0.125);
+uniform vec3 moonlight : source_color = vec3(0.90, 1.0, 1.0);
+// how much more of its stone shows in it
+uniform float moonlit = 2.2;
 
 const vec3 GREY = vec3(0.3, 0.5, 0.2);
 const float TONES = 40.0;
@@ -82,6 +87,11 @@ float tone(float value) {
 
 vec2 slope(vec4 cut) {
 	return cut.rg * 255.0 / 127.0 - 1.0;
+}
+
+// how far a px of the world lies on the edge towards the sky
+float moon_edge(float over, float higher, float left, float right) {
+	return max(1.0 - step(0.5, over), max(0.45 * (1.0 - step(0.5, higher)), 0.8 * (1.0 - step(0.5, min(left, right)))));
 }
 
 void fragment() {
@@ -126,12 +136,20 @@ void fragment() {
 	float seen = own * most * (0.08 + 0.35 * rim + beam);
 	float starlit = own * (0.05 + starry.x * max(dot(n, vec3(-0.5, -0.7, 0.3)), 0.0) + starry.y * rim);
 	vec3 warm = night * 0.8 + tone(seen) * (metal ? bronze : marble);
-	vec3 cold = night + tone(starlit) * mix(vec3(dot(star, GREY)), star, awake) * (metal ? star_on_bronze : vec3(1.0));
+	vec3 cold = night + tone(starlit * (1.0 + moonlit * moon)) * mix(vec3(dot(star, GREY)), star, awake) * (metal ? star_on_bronze : vec3(1.0));
 	cold += edge * smoothstep(0.2, 0.5, rim) * EDGE;
 	vec3 rgb = mix(cold, warm, lit);
 	if (metal) {
 		rgb = max(rgb, bare * own);
 	}
+	if (moon > 0.0) {
+		vec2 at = UV + from_corner * TEXTURE_PIXEL_SIZE;
+		vec2 down = back * vec2(0.0, 1.0) * TEXTURE_PIXEL_SIZE;
+		vec2 across = back * vec2(1.0, 0.0) * TEXTURE_PIXEL_SIZE;
+		float open_sky = moon_edge(textureLod(TEXTURE, at - 2.0 * down, 0.0).a, textureLod(TEXTURE, at - 3.0 * down, 0.0).a,
+			textureLod(TEXTURE, at - across, 0.0).a, textureLod(TEXTURE, at + across, 0.0).a);
+		rgb = mix(rgb, moonlight, open_sky * moon * (1.0 - lit));
+	}
 	float open = hole * (1.0 - smoothstep(OPEN.x, OPEN.y, length(to_eyes.xy + vec2(0.0, HEART))));
-	COLOR = vec4(mix(rgb, haze, air), mix(there, 1.0, lit) * veil * shown * mix(1.0, LEFT, open));
+	COLOR = vec4(mix(rgb, haze, air), mix(max(there, moon), 1.0, lit) * veil * shown * mix(1.0, LEFT, open));
 }

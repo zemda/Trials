@@ -2,6 +2,10 @@ class_name GorgonReplayTrack
 extends ReplayTrack
 
 
+func shows_floor() -> bool:
+	return false
+
+
 func make_pose() -> ReplayPose:
 	return GorgonReplayPose.new(target() as Gorgon)
 

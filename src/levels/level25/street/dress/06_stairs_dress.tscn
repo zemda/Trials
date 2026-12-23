@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_hangs.svg" id="1_3_hangs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_store.svg" id="1_3_store"]
 [ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="smooth"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_home.svg" id="1_3_home"]
@@ -104,15 +105,16 @@ offset = Vector2(-2, -2)
 rect = Rect2(2854, 422, 644, 581)
 
 [node name="Lights" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
-z_index = -3
+z_index = -2
 script = ExtResource("seen_stone")
-stones = [NodePath("Blaze"), NodePath("Blaze2"), NodePath("Blaze3"), NodePath("Blaze4"), NodePath("Shine"), NodePath("Shine2"), NodePath("Shine3")]
+stones = [NodePath("Blaze"), NodePath("Blaze2"), NodePath("Blaze3"), NodePath("Blaze4"), NodePath("Shine"), NodePath("Shine2"), NodePath("Shine3"), NodePath("Lamp"), NodePath("Lamp2"), NodePath("Lamp3"), NodePath("Lamp4"), NodePath("Small"), NodePath("Small2"), NodePath("Small3")]
 most = 0.7
 
 [node name="Blaze" type="Sprite2D" parent="Lights"]
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(2880, 800)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_blaze")
 centered = false
 
@@ -120,6 +122,7 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(3040, 800)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_blaze")
 centered = false
 
@@ -127,6 +130,7 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(3200, 800)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_blaze")
 centered = false
 
@@ -134,6 +138,7 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(3360, 800)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_blaze")
 centered = false
 
@@ -141,6 +146,7 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(3328, 448)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_shine")
 centered = false
 
@@ -148,6 +154,7 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(3328, 576)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_shine")
 centered = false
 
@@ -155,8 +162,64 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(3424, 576)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_shine")
 centered = false
+
+[node name="Lamp" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2927, 800)
+texture = ExtResource("1_3_hangs")
+centered = false
+
+[node name="Lamp2" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3087, 800)
+texture = ExtResource("1_3_hangs")
+centered = false
+
+[node name="Lamp3" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3247, 800)
+texture = ExtResource("1_3_hangs")
+centered = false
+
+[node name="Lamp4" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3407, 800)
+texture = ExtResource("1_3_hangs")
+centered = false
+
+[node name="Small" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3336, 448)
+texture = ExtResource("1_3_hangs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 54, 18, 28)
+
+[node name="Small2" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3336, 576)
+texture = ExtResource("1_3_hangs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 54, 18, 28)
+
+[node name="Small3" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3432, 576)
+texture = ExtResource("1_3_hangs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 54, 18, 28)
 
 [node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Lights"]
 rect = Rect2(2856, 424, 640, 576)
@@ -213,11 +276,11 @@ texture_filter = 2
 texture_repeat = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.08
-position = Vector2(2816, 720)
+position = Vector2(2832, 720)
 texture = ExtResource("1_ground_paving_b")
 centered = false
 region_enabled = true
-region_rect = Rect2(256, 0, 256, 46)
+region_rect = Rect2(272, 0, 240, 46)
 
 [node name="PavingA" type="Sprite2D" parent="Ground"]
 texture_filter = 2
@@ -231,22 +294,24 @@ region_enabled = true
 region_rect = Rect2(0, 0, 192, 46)
 
 [node name="PavingB2" type="Sprite2D" parent="Ground"]
+z_index = 1
 texture_filter = 2
 texture_repeat = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.08
-position = Vector2(2832, 973)
+position = Vector2(2832, 969)
 texture = ExtResource("1_ground_paving_b")
 centered = false
 region_enabled = true
 region_rect = Rect2(272, 0, 240, 46)
 
 [node name="PavingA2" type="Sprite2D" parent="Ground"]
+z_index = 1
 texture_filter = 2
 texture_repeat = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.08
-position = Vector2(3072, 973)
+position = Vector2(3072, 969)
 texture = ExtResource("1_ground_paving_a")
 centered = false
 region_enabled = true

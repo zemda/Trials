@@ -29,7 +29,7 @@ position = Vector2(3360, 124)
 [node name="Doorman" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("p_taker")]
 position = Vector2(3576, 144)
 facing = -1
-leash = Vector2(144, 328)
+leash = Vector2(144, 200)
 beat = NodePath("../Frame")
 stands = true
 
@@ -39,7 +39,15 @@ patience = 1.4
 [editable path="Doorman"]
 
 [node name="HallElder" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("p_stone_elder")]
-position = Vector2(3752, 144)
+position = Vector2(3824, 144)
 facing = 1
-leash = Vector2(0, 144)
+leash = Vector2(0, 72)
+shoulders = 62.0
+beat = NodePath("../Frame")
+
+[node name="HallElder2" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("p_stone_elder")]
+position = Vector2(3792, 144)
+facing = 1
+leash = Vector2(0, 80)
+shoulders = 62.0
 beat = NodePath("../Frame")

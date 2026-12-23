@@ -46,7 +46,7 @@ map_theme = ExtResource("4_iuuja")
 [node name="DebugUi" parent="." unique_id=1118006516 instance=ExtResource("5_any6x")]
 
 [node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=1613031706]
-position = Vector2(56, -136)
+position = Vector2(72, -136)
 
 [node name="Pathfinder" type="Node2D" parent="." unique_id=1398666567 node_paths=PackedStringArray("tile_map") groups=["pathfinder_manager"]]
 script = ExtResource("6_4wm72")

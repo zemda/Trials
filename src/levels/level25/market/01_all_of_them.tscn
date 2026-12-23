@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" path="res://levels/level25/market/dress/01_all_of_them_dress.tscn" id="dress"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_11mnd"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_onlookers.tscn" id="onlookers"]
-[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
 
 [node name="B01AllOfThem" type="Node2D" unique_id=1484440091]
 
@@ -17,9 +16,6 @@ offset_top = -384.0
 offset_right = 832.0
 offset_bottom = 112.0
 mouse_filter = 2
-
-[node name="Checkpoint" parent="." instance=ExtResource("flag")]
-position = Vector2(88, -148)
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1937972940]
 position = Vector2(72, -136)

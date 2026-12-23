@@ -21,7 +21,7 @@ stream_1/volume = -80.0
 script = ExtResource("5")
 theme = "res://levels/background/themes/statuary_giant.tres"
 depth = "res://levels/level25/level25_view_depth.tscn"
-spot = Vector2(1400, -84)
+spot = Vector2(1400, -250)
 
 [resource]
 script = ExtResource("1")

@@ -16,6 +16,10 @@ class HandCopy:
 @export var hand: GiantHand
 
 
+func shows_floor() -> bool:
+	return false
+
+
 func read_pos() -> Vector2:
 	return hand.arm.hand_place()
 

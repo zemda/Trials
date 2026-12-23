@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_hangs.svg" id="1_3_hangs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_ground_ashlar_small.svg" id="1_ground_ashlar_small"]
 [ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/street/1_3_blaze.svg" id="1_3_blaze"]
@@ -52,15 +53,16 @@ region_rect = Rect2(6, 0, 160, 64)
 rect = Rect2(2248, 824, 432, 112)
 
 [node name="Lights" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
-z_index = -3
+z_index = -2
 script = ExtResource("seen_stone")
-stones = [NodePath("Blaze"), NodePath("Blaze2")]
+stones = [NodePath("Blaze"), NodePath("Blaze2"), NodePath("Lamp"), NodePath("Lamp2")]
 most = 0.7
 
 [node name="Blaze" type="Sprite2D" parent="Lights"]
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(2296, 828)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_blaze")
 centered = false
 
@@ -68,7 +70,22 @@ centered = false
 texture_filter = 2
 material = ExtResource("lamps")
 position = Vector2(2520, 828)
+instance_shader_parameters/house = 0.0
 texture = ExtResource("1_3_blaze")
+centered = false
+
+[node name="Lamp" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2343, 828)
+texture = ExtResource("1_3_hangs")
+centered = false
+
+[node name="Lamp2" type="Sprite2D" parent="Lights"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2567, 828)
+texture = ExtResource("1_3_hangs")
 centered = false
 
 [node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Lights"]
@@ -171,22 +188,24 @@ region_enabled = true
 region_rect = Rect2(0, 0, 96, 46)
 
 [node name="PavingA2" type="Sprite2D" parent="Ground"]
+z_index = 1
 texture_filter = 2
 texture_repeat = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.08
-position = Vector2(2272, 909)
+position = Vector2(2272, 905)
 texture = ExtResource("1_ground_paving_a")
 centered = false
 region_enabled = true
 region_rect = Rect2(224, 0, 288, 46)
 
 [node name="PavingB3" type="Sprite2D" parent="Ground"]
+z_index = 1
 texture_filter = 2
 texture_repeat = 2
 material = ExtResource("marble")
 instance_shader_parameters/air = 0.08
-position = Vector2(2560, 909)
+position = Vector2(2560, 905)
 texture = ExtResource("1_ground_paving_b")
 centered = false
 region_enabled = true
