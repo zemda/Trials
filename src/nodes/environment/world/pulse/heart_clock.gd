@@ -4,6 +4,10 @@ extends Heartbeat
 
 ## by itself
 signal struck
+## NEAR s before that
+signal nears
+
+const NEAR := 0.5
 
 ## s
 @export var bar := 4.0
@@ -12,6 +16,7 @@ signal struck
 
 var _tick := 0
 var _bar_ticks := 1
+var _near_ticks := 0
 var _at := PackedInt32Array()
 ## the age of the beat before the last, a muscle stays turned as long as either says so
 var _before := INF
@@ -26,6 +31,7 @@ func _ready() -> void:
 	super()
 	var tps := Engine.physics_ticks_per_second
 	_bar_ticks = maxi(roundi(bar * tps), 1)
+	_near_ticks = roundi(NEAR * tps)
 	for at in beats:
 		_at.append(roundi(at * tps) % _bar_ticks)
 
@@ -36,6 +42,8 @@ func _physics_process(delta: float) -> void:
 	if _tick in _at:
 		_beat()
 		struck.emit()
+	if (_tick + _near_ticks) % _bar_ticks in _at:
+		nears.emit()
 	_tick = (_tick + 1) % _bar_ticks
 
 
@@ -43,7 +51,6 @@ func place_in_bar() -> float:
 	return float(_tick) / Engine.physics_ticks_per_second
 
 
-## s
 func until_beat() -> float:
 	var ticks := _bar_ticks
 	for at in _at:
@@ -51,8 +58,8 @@ func until_beat() -> float:
 	return float(ticks) / Engine.physics_ticks_per_second
 
 
-func is_tense() -> bool:
-	return super() or (_before >= TENSE and _before < SLACK)
+func is_tense(from := TENSE, to := SLACK) -> bool:
+	return super(from, to) or (_before >= from and _before < to)
 
 
 func reset() -> void:

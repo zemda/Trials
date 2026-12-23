@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/held_by_ring.gd" id="held"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_2_oar.svg" id="1_2_oar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_8_collar_left.svg" id="collar_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_8_collar_right.svg" id="collar_r"]
 
 [sub_resource type="Animation" id="OarRest"]
 resource_name = "RESET"
@@ -109,8 +111,18 @@ tile_map_data = PackedByteArray("AAANAAEAAQAAAAEAAAANAAAAAQAAAAEAAAANAAIAAQAAAAE
 position = Vector2(24, -8)
 
 [node name="Room" parent="." instance=ExtResource("p_room")]
-position = Vector2(104, -64)
-size = Vector2i(13, 14)
+position = Vector2(56, -64)
+size = Vector2i(19, 14)
+
+[node name="Roots1" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(22, 16)
+texture = ExtResource("collar_l")
+
+[node name="Roots2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(234, 16)
+texture = ExtResource("collar_r")
 
 [node name="Ring" parent="." instance=ExtResource("p_ring")]
 position = Vector2(128, 32)

@@ -1,28 +1,25 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/tongue.tscn" id="d1_tongue"]
-[ext_resource type="Script" path="res://nodes/environment/world/gullet/slid_tongue.gd" id="d2_wet_tongue"]
-[ext_resource type="Shader" path="res://assets/shaders/gullet_tongue.gdshader" id="d3_gullet_tongue"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/wet_tongue.tscn" id="d1_tongue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/08_tongue.svg" id="d4_08_tongue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/08_tip.svg" id="d5_08_tip"]
 
-[sub_resource type="ShaderMaterial" id="Wet"]
-shader = ExtResource("d3_gullet_tongue")
-
 [node name="Tongue" instance=ExtResource("d1_tongue")]
-script = ExtResource("d2_wet_tongue")
+tip_length = 24.0
+lip_left = null
+lip_right = null
 
-[node name="Skin" type="Line2D" parent="."]
-material = SubResource("Wet")
-texture_repeat = 2
+[node name="Skin" parent="." index="2"]
 width = 16.0
 texture = ExtResource("d4_08_tongue")
-texture_mode = 1
-joint_mode = 2
 
-[node name="Tip" type="Sprite2D" parent="."]
+[node name="Tip" parent="." index="3"]
 z_index = -2
-position = Vector2(0, 0)
 texture = ExtResource("d5_08_tip")
-centered = false
 offset = Vector2(-13, -4)
+
+[node name="LipLeft" parent="." index="4"]
+visible = false
+
+[node name="LipRight" parent="." index="5"]
+visible = false

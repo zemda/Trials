@@ -36,12 +36,6 @@ position = Vector2(470, 40)
 texture = ExtResource("d1_wallrib")
 centered = false
 
-[node name="Thin" type="Sprite2D" parent="."]
-z_index = 1
-position = Vector2(150, 160)
-texture = ExtResource("d2_wallthin")
-centered = false
-
 [node name="Thin2" type="Sprite2D" parent="."]
 z_index = 1
 position = Vector2(960, -290)

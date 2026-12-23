@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/silent_room.tscn" id="5_54ewn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pulse_crab.tscn" id="6_dq5fl"]
 [ext_resource type="PackedScene" path="res://levels/level22/coils/pieces/worm.tscn" id="d1_worm"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/11_strand.svg" id="d2_11strand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/01_strand.svg" id="d2_11strand"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/09_trail.svg" id="d3_09trail"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="d4_spikes"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/07_clasp.svg" id="d5_07clasp"]
@@ -72,6 +72,7 @@ position = Vector2(880, -304)
 size = Vector2i(12, 8)
 
 [node name="Dark" type="Sprite2D" parent="."]
+z_index = -1
 texture_filter = 2
 position = Vector2(912, -286)
 scale = Vector2(5, 5)
@@ -145,13 +146,13 @@ centered = false
 flip_h = true
 
 [node name="Cut" type="Sprite2D" parent="."]
-z_index = 1
+z_index = -1
 position = Vector2(772, -344)
 texture = ExtResource("d6_11cut")
 centered = false
 
 [node name="Light" type="Sprite2D" parent="."]
-z_index = -3
+z_index = -1
 texture_filter = 2
 material = SubResource("Add")
 position = Vector2(812, 22)
@@ -175,7 +176,7 @@ texture = SubResource("Dark")
 centered = false
 
 [node name="Deep" type="Sprite2D" parent="."]
-z_index = 3
+z_index = -1
 position = Vector2(868, -330)
 scale = Vector2(0.55, 22)
 texture = SubResource("Dark")

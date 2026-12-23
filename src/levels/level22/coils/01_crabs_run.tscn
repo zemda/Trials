@@ -29,18 +29,21 @@ way = PackedVector2Array(3, 3, 90, 3)
 trail = PackedVector2Array()
 speed = 22.0
 gap = 28.0
-ahead = -24.0
+ahead = -46.0
+waits = true
 room = Rect2(0, -9, 92, 16)
 
 [node name="Crab1" parent="." unique_id=2005924546 node_paths=PackedStringArray("road") instance=ExtResource("4_25h0k")]
 position = Vector2(272, 48)
 road = NodePath("../Road")
 hole = Vector2(-4.2, 3)
+hears = 34.0
 
 [node name="Crab2" parent="." unique_id=1728143551 node_paths=PackedStringArray("road") instance=ExtResource("4_25h0k")]
 position = Vector2(320, 48)
 road = NodePath("../Road")
 hole = Vector2(-8.8, 3)
+hears = 34.0
 
 [node name="Crab3" parent="." unique_id=753965379 node_paths=PackedStringArray("road") instance=ExtResource("4_25h0k")]
 position = Vector2(384, 48)

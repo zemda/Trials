@@ -56,10 +56,12 @@ position = Vector2(592, -16)
 position = Vector2(296, 0)
 rotation = 3.141593
 stem = 34.0
+catch = 24.0
 
 [node name="NerveHigh" parent="Pieces" instance=ExtResource("b_Pale")]
 position = Vector2(504, -320)
 stem = 34.0
+catch = 24.0
 
 [node name="LampRib" parent="Pieces" instance=ExtResource("b_Lamp")]
 position = Vector2(392, -144)
@@ -78,8 +80,10 @@ position = Vector2(296, 2560)
 rotation = -3.141593
 scale = Vector2(1, -1)
 stem = 34.0
+catch = 24.0
 
 [node name="NerveHigh" parent="Over" instance=ExtResource("b_Pale")]
 position = Vector2(504, 2880)
 scale = Vector2(1, -1)
 stem = 34.0
+catch = 24.0

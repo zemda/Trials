@@ -14,12 +14,15 @@ var _age := OVER
 
 
 func _ready() -> void:
+	set_process(false)
 	var heart := Heartbeat.of(self)
+	# the window in the list of levels has none
+	if heart == null:
+		return
 	heart.beat.connect(func() -> void: _start(_deep))
 	heart.hurt.connect(_start_at)
 	if _halls != null:
 		_halls.turned.connect(func() -> void: _start_at(_halls.mirror.upright()))
-	set_process(false)
 
 
 func _process(delta: float) -> void:

@@ -15,7 +15,7 @@ var _was_tense := false
 
 @onready var _flesh: Node2D = $Flesh
 @onready var _curtain: NinePatchRect = $Flesh/Curtain
-@onready var _rim: Node2D = $Flesh/Rim
+@onready var _rim: Sprite2D = $Flesh/Rim
 
 
 func _ready() -> void:
@@ -27,6 +27,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_rim.visible = _road != null and _road.in_dark and _road.is_awake()
 	if _road == null or not _road.is_awake():
 		return
 	var tense := _heart.is_tense()
@@ -55,7 +56,7 @@ func _lay_out() -> void:
 	var long := extent.y * lerpf(1.0, DRAWN_IN, clampf(_open, 0.0, 1.0))
 	_curtain.position.x = -extent.x * 0.5 - HANGS_OVER.x
 	_curtain.size = Vector2(extent.x + HANGS_OVER.x * 2.0, long + HANGS_OVER.y)
-	_rim.scale = Vector2(extent.x, long)
+	_rim.position.y = long + HANGS_OVER.y * 0.3
 
 
 func _find_road() -> void:
@@ -66,6 +67,5 @@ func _find_road() -> void:
 			_road = road
 			_from = middle - half
 			_to = middle + half
-			_rim.visible = road.in_dark
 			return
 	push_error("%s is on no road" % name)

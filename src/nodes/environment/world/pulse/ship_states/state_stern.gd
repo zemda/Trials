@@ -23,4 +23,4 @@ func update(delta: float) -> void:
 
 func _transition() -> int:
 	var rests := absf(ship.spin) < LooseShip.STILL and ship.touches()
-	return states.BOW if rests and ship.is_turned_in_her_hall() and ship.player_at() < ship.bow_at else states.NONE
+	return states.BOW if rests and ship.is_turned_over() and ship.player_at() < ship.bow_at else states.NONE

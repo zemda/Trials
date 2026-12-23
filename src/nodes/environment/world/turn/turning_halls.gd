@@ -58,6 +58,8 @@ func _exit_tree() -> void:
 ## the ceiling is the floor from now on, or the other way round
 func turn_over() -> void:
 	_go(mirror.flip)
+	_player.camera.go_over()
+	_keep_up()
 	_light.flare()
 	turned.emit()
 
@@ -77,6 +79,11 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
+	_keep_up()
+
+
+# with the planes, also when he came back at a flag of the other hall
+func _keep_up() -> void:
 	if mirror.over == _hung_over:
 		return
 	_hung_over = mirror.over

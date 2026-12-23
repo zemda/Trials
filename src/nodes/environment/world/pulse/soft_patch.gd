@@ -26,6 +26,8 @@ const SKINS := "res://assets/sprites/world/pulse/patch/%d.svg"
 @export var long := 5.0
 ## tiles its picture is made for
 @export var drawn_for := 5.0
+## throws nobody before he has left it on his own, for the one a flag stands on
+@export var sleeps := false
 
 var _reach: Rect2
 var _swell := 1.0
@@ -36,6 +38,8 @@ var _heart: Heartbeat
 var _hook: GrapplingHook
 var _spent := false
 var _aim := HookPoint.Aim.NONE
+var _asleep := false
+var _stood_on := false
 
 @onready var _player: Player = GameManager.get_player()
 @onready var _shape: CollisionShape2D = $Shape
@@ -52,6 +56,14 @@ func _ready() -> void:
 	_stretch()
 	_reticle.layout = _place_lock
 	_rest(false)
+	if sleeps:
+		add_to_group(LevelManager.RESETS)
+		reset()
+
+
+func reset() -> void:
+	_asleep = sleeps
+	_stood_on = false
 
 
 func up() -> Vector2:
@@ -81,8 +93,10 @@ func set_aim(state: HookPoint.Aim, world_spot := Vector2.ZERO) -> void:
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
-	var drawn := _heart.age < WIND_UP
-	if not drawn and _heart.age - delta < WIND_UP:
+	if _asleep:
+		_sleep()
+	var drawn := not _asleep and _heart.age < WIND_UP
+	if not drawn and not _asleep and _heart.age - delta < WIND_UP:
 		_throw()
 	if _hook != null:
 		_held += delta
@@ -99,6 +113,13 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_reticle.advance(delta, false)
+
+
+func _sleep() -> void:
+	if _player.is_on_floor():
+		_stood_on = _reach.intersects(_player.body_rect())
+	elif _stood_on:
+		_asleep = false
 
 
 func _throw() -> void:

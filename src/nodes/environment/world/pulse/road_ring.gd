@@ -6,6 +6,6 @@ extends MuscleRing
 
 
 func _lay_out() -> void:
-	var shake := sin(_heart.age * 90.0) * SHAKE if _heart.is_trembling() else 0.0
+	var shake := _shake()
 	for half in _halves:
 		half.pose(clampf(_open, 0.0, 1.0), shake)

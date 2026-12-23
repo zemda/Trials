@@ -6,6 +6,8 @@ extends Sprite2D
 @export var reach := 24.0
 ## tiles it reaches into the picture
 @export var depth := 3.5
+## tiles it comes into the picture behind rock, before he can see it
+@export var covered := 0.0
 
 @onready var _blood := get_parent() as Node as Wave
 @onready var _player: Player = GameManager.get_player()
@@ -27,7 +29,7 @@ func _process(_delta: float) -> void:
 	var half := (seen.size * 0.5).dot(way.abs())
 	var gap := (seen.get_center() - _blood.global_position).dot(way) - half
 	var near := 1.0 - gap / (reach * RoomClock.TILE)
-	visible = gap > 0.0 and near > 0.0
+	visible = gap > -covered * RoomClock.TILE and near > 0.0
 	if not visible:
 		return
 	var deep := depth * RoomClock.TILE
@@ -35,4 +37,4 @@ func _process(_delta: float) -> void:
 	global_position = seen.get_center() - way * (half - deep * 0.5)
 	global_rotation = way.angle()
 	scale = Vector2(deep, across) / texture.get_size()
-	modulate.a = near
+	modulate.a = minf(near, 1.0)

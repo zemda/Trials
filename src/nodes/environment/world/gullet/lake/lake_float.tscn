@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/lake_float.gd" id="float"]
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/lake/float_look.gd" id="look"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/fitted_shape.gd" id="fitted"]
 
 [node name="LakeFloat" type="AnimatableBody2D" groups=["loose"]]
 collision_mask = 0
@@ -10,6 +11,7 @@ script = ExtResource("float")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 one_way_collision = true
+script = ExtResource("fitted")
 
 [node name="Look" type="Node2D" parent="."]
 physics_interpolation_mode = 2

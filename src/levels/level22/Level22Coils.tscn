@@ -23,10 +23,10 @@
 
 [node name="Level22Coils" type="Node2D" unique_id=45596853 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_sr64r")
-camera_limit_left = -1216.0
-camera_limit_right = 12896.0
-camera_limit_top = -992.0
-camera_limit_bottom = 256.0
+camera_limit_left = -1210.0
+camera_limit_right = 12890.0
+camera_limit_top = -954.0
+camera_limit_bottom = 250.0
 level_name = "Level 22 Coils"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 416.0
@@ -77,10 +77,17 @@ position = Vector2(1544, -20)
 [node name="Checkpoint7" parent="Checkpoints" unique_id=902270096 instance=ExtResource("7_ibnvx")]
 position = Vector2(4600, -20)
 
+[node name="Checkpoint9" parent="Checkpoints" instance=ExtResource("7_ibnvx")]
+position = Vector2(392, -20)
+
+[node name="Checkpoint10" parent="Checkpoints" instance=ExtResource("7_ibnvx")]
+position = Vector2(3432, -20)
+
 [node name="Checkpoint8" parent="Checkpoints" instance=ExtResource("7_ibnvx")]
 position = Vector2(11768, -596)
 
 [node name="LevelDoneArea" parent="." unique_id=1557500080 instance=ExtResource("8_ukw2g")]
+visible = false
 position = Vector2(12792, -840)
 scale_factor = 0.3
 

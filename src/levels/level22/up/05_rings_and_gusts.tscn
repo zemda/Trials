@@ -16,6 +16,36 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/gust_hairs.gd" id="d12_gusthairs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/05_tuft.svg" id="d13_05tuft"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pulse_crab.tscn" id="d14_pulsecrab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/far.svg" id="h_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/middle.svg" id="h_middle"]
+[ext_resource type="PackedScene" path="res://levels/level22/up/pieces/torn_hole.tscn" id="h_hole"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/seen_through.gd" id="h_through"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="h_shader"]
+[ext_resource type="Texture2D" path="res://levels/depth/light/behind/heat_crimson.tres" id="h_heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/far_thin.svg" id="h_far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/middle_thin.svg" id="h_middle_thin"]
+
+[sub_resource type="ShaderMaterial" id="h_far_lit"]
+shader = ExtResource("h_shader")
+shader_parameter/thin = ExtResource("h_far_thin")
+shader_parameter/heat = ExtResource("h_heat")
+shader_parameter/standing = 0.2
+shader_parameter/lamp = Vector2(185, 315)
+shader_parameter/power = 0.8
+shader_parameter/reach = 120.0
+shader_parameter/from = Vector2(185, 315)
+shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="h_middle_lit"]
+shader = ExtResource("h_shader")
+shader_parameter/thin = ExtResource("h_middle_thin")
+shader_parameter/heat = ExtResource("h_heat")
+shader_parameter/standing = 0.2
+shader_parameter/lamp = Vector2(185, 340)
+shader_parameter/power = 0.7
+shader_parameter/reach = 150.0
+shader_parameter/from = Vector2(185, 340)
+shader_parameter/strength = 0.5
 
 [sub_resource type="ShaderMaterial" id="Hair"]
 shader = ExtResource("d11_stalks")
@@ -41,13 +71,6 @@ z_index = 1
 position = Vector2(233, -520)
 texture = ExtResource("d1_wallrib")
 centered = false
-
-[node name="Thin" type="Sprite2D" parent="."]
-z_index = 1
-position = Vector2(430, -960)
-texture = ExtResource("d2_wallthin")
-centered = false
-flip_h = true
 
 [node name="Thin2" type="Sprite2D" parent="."]
 z_index = 1
@@ -124,7 +147,7 @@ region_rect = Rect2(0, 0, 124, 750)
 
 [node name="Trunk2" type="Sprite2D" parent="."]
 z_index = 1
-position = Vector2(300, -1344)
+position = Vector2(470, -1344)
 texture_repeat = 2
 texture = ExtResource("d6_wallvessel")
 centered = false
@@ -133,7 +156,7 @@ region_enabled = true
 region_rect = Rect2(0, 150, 124, 1600)
 
 [node name="Trunk2" type="Sprite2D" parent="Lit"]
-position = Vector2(300, -1344)
+position = Vector2(470, -1344)
 material = ExtResource("d4_litthrough")
 texture_repeat = 2
 texture = ExtResource("d7_wallvessel")
@@ -291,6 +314,51 @@ flip_h = true
 [node name="Tuft9" type="Sprite2D" parent="Hairs"]
 z_index = -1
 material = SubResource("Hair")
+position = Vector2(132, 2)
+texture = ExtResource("d13_05tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft10" type="Sprite2D" parent="Hairs"]
+z_index = -1
+material = SubResource("Hair")
+position = Vector2(192, 2)
+texture = ExtResource("d13_05tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft11" type="Sprite2D" parent="Hairs"]
+z_index = -1
+material = SubResource("Hair")
+position = Vector2(224, -74)
+rotation = -1.5708
+texture = ExtResource("d13_05tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft12" type="Sprite2D" parent="Hairs"]
+z_index = -1
+material = SubResource("Hair")
+position = Vector2(224, -168)
+rotation = -1.5708
+texture = ExtResource("d13_05tuft")
+centered = false
+offset = Vector2(-26, -48)
+flip_h = true
+
+[node name="Tuft13" type="Sprite2D" parent="Hairs"]
+z_index = -1
+material = SubResource("Hair")
+position = Vector2(0, -196)
+rotation = 1.5708
+texture = ExtResource("d13_05tuft")
+centered = false
+offset = Vector2(-26, -48)
+
+[node name="Tuft14" type="Sprite2D" parent="Hairs"]
+z_index = -1
+material = SubResource("Hair")
 position = Vector2(224, -80)
 rotation = -1.5708
 texture = ExtResource("d13_05tuft")
@@ -309,7 +377,22 @@ span = 22.0
 position = Vector2(-150, -896)
 span = 22.0
 
-[editable path="Ring1"]
-[editable path="Ring2"]
-[editable path="Ring3"]
-[editable path="Ring4"]
+[node name="HoleThroat" parent="." instance=ExtResource("h_hole")]
+position = Vector2(356, -800)
+
+[node name="Deep" type="Polygon2D" parent="HoleThroat/Mouth"]
+material = SubResource("h_far_lit")
+position = Vector2(100, 10)
+texture = ExtResource("h_far")
+script = ExtResource("h_through")
+away = 0.4
+
+[node name="Mast" type="Polygon2D" parent="HoleThroat/Mouth"]
+material = SubResource("h_middle_lit")
+position = Vector2(36, 20)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("h_middle")
+script = ExtResource("h_through")
+away = 0.15
+
+[editable path="HoleThroat"]

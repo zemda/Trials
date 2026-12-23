@@ -5,6 +5,7 @@ extends Node2D
 const STIFFNESS := 210.0
 const DAMPING := 13.0
 const STILL := 0.002
+const TWITCH := 4.0
 ## how much the shorter one is behind
 const LATER := 0.88
 
@@ -34,6 +35,12 @@ func _process(delta: float) -> void:
 	for index in _tusks.size():
 		var tusk := _tusks[index] as Node2D
 		tusk.rotation = -deg_to_rad(swings) * _open * (LATER if index % 2 == 1 else 1.0)
+
+
+## moves and stays as it was
+func twitch() -> void:
+	_speed += TWITCH
+	set_process(true)
 
 
 func _on_turned(solid: bool) -> void:

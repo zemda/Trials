@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="1_theme"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/palette.svg" id="2_pal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/palette_heart.svg" id="2_pal"]
 [ext_resource type="Resource" path="res://levels/depth/themes/gullet_heart_light.tres" id="3_light"]
 [ext_resource type="PackedScene" path="res://levels/depth/vista/gullet_heart_vista.tscn" id="4_vista"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/face_detail.svg" id="5_face"]

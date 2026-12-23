@@ -1,6 +1,6 @@
 class_name WormLeg
 extends StaticBody2D
-## the back of a worm on one straight piece of its line, it stands still and carries like a conveyor
+## the back of a worm on one straight piece of its line outside the rock, it stands still and carries like a conveyor
 
 var _start := 0.0
 var _end := 0.0
@@ -20,10 +20,6 @@ func lay(from: Vector2, to: Vector2, start: float) -> void:
 	_end = start + from.distance_to(to)
 	_solid = Vector2.ZERO
 	_collision.disabled = true
-
-
-func spans(from: float, to: float) -> bool:
-	return from >= _start and to <= _end
 
 
 func carry(pace: float) -> void:

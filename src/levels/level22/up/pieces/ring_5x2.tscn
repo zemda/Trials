@@ -7,6 +7,7 @@
 [node name="Ring" instance=ExtResource("d1_muscle_ring")]
 wide = 5
 thick = 2
+warns = 0.5
 daylight = false
 lips_for = Vector2(5, 2)
 

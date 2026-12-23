@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/rag.svg" id="rag_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/lantern.svg" id="lantern_15"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/stomach/draught/yard.svg" id="yard_17"]
 
 [sub_resource type="ShaderMaterial" id="FarSkin"]
 shader = ExtResource("beast_sheet_1")
@@ -110,7 +111,7 @@ lag = 1.68
 delay = 0.05
 
 [node name="Sail1" type="Node2D" parent="Middle"]
-position = Vector2(2382, 182)
+position = Vector2(2357, 182)
 script = ExtResource("hangs_down_12")
 over = 0.24
 delay = 0.05
@@ -127,8 +128,16 @@ centered = false
 offset = Vector2(-165, -54)
 script = ExtResource("beast_sheet_4")
 
+[node name="Yard" type="Sprite2D" parent="Middle/Sail1"]
+material = SubResource("Plain")
+rotation = -0.12
+scale = Vector2(1, 0.75)
+texture = ExtResource("yard_17")
+centered = false
+offset = Vector2(-13, -88)
+
 [node name="Sail2" type="Node2D" parent="Middle"]
-position = Vector2(2110, 112)
+position = Vector2(2098, 112)
 script = ExtResource("hangs_down_12")
 over = 0.24
 delay = 0.12
@@ -145,8 +154,16 @@ centered = false
 offset = Vector2(-211, -74)
 script = ExtResource("beast_sheet_4")
 
+[node name="Yard" type="Sprite2D" parent="Middle/Sail2"]
+material = SubResource("Plain")
+rotation = -0.12
+scale = Vector2(1, 1)
+texture = ExtResource("yard_17")
+centered = false
+offset = Vector2(-13, -88)
+
 [node name="Sail3" type="Node2D" parent="Middle"]
-position = Vector2(1842, 194)
+position = Vector2(1835, 194)
 script = ExtResource("hangs_down_12")
 over = 0.24
 delay = 0.19
@@ -163,8 +180,16 @@ centered = false
 offset = Vector2(-165, -54)
 script = ExtResource("beast_sheet_4")
 
+[node name="Yard" type="Sprite2D" parent="Middle/Sail3"]
+material = SubResource("Plain")
+rotation = -0.12
+scale = Vector2(1, 0.75)
+texture = ExtResource("yard_17")
+centered = false
+offset = Vector2(-13, -88)
+
 [node name="Sail4" type="Node2D" parent="Middle"]
-position = Vector2(1564, 136)
+position = Vector2(1582, 136)
 script = ExtResource("hangs_down_12")
 over = 0.24
 delay = 0.26
@@ -180,6 +205,14 @@ texture = ExtResource("rag_14")
 centered = false
 offset = Vector2(-211, -74)
 script = ExtResource("beast_sheet_4")
+
+[node name="Yard" type="Sprite2D" parent="Middle/Sail4"]
+material = SubResource("Plain")
+rotation = -0.12
+scale = Vector2(1, 1)
+texture = ExtResource("yard_17")
+centered = false
+offset = Vector2(-13, -88)
 
 [node name="Lamp1" type="Node2D" parent="Middle"]
 position = Vector2(2127, 37)

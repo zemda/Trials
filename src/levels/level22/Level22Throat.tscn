@@ -24,10 +24,10 @@
 
 [node name="Level22Throat" type="Node2D" unique_id=1216726466 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_yv866")
-camera_limit_left = -224.0
-camera_limit_right = 10016.0
-camera_limit_top = -1856.0
-camera_limit_bottom = 176.0
+camera_limit_left = -218.0
+camera_limit_right = 10010.0
+camera_limit_top = -1888.0
+camera_limit_bottom = 170.0
 level_name = "Level 22 Throat"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 336.0

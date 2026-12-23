@@ -30,6 +30,12 @@ func _start() -> void:
 func _process(delta: float) -> void:
 	_age = TIME if _player.is_dead else minf(_age + delta, TIME)
 	var left := 1.0 - ease(_age / TIME, 0.6)
-	var middle := (_view.shown_pose() as RigPose).points[RigPose.HIPS]
+	# what the view shows is one frame old, right after a turn that is the other hall
+	var share := Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0
+	var middle := _hips(_view.last_pose()).lerp(_hips(_view.current_pose()), share)
 	_view.global_transform = Transform2D(-PI * left * _way, middle) * Transform2D(0.0, -middle)
 	set_process(_age < TIME)
+
+
+func _hips(pose: RigPose) -> Vector2:
+	return pose.points[RigPose.HIPS]

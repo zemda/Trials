@@ -5,7 +5,7 @@
 
 [node name="GulletShipSide" type="Node2D"]
 script = ExtResource("1_fade")
-area = Rect2(-178, -172, 356, 172)
+area = Rect2(-178, -182, 356, 182)
 parts = Array[Rect2]([Rect2(-178, -126, 59, 126), Rect2(-119, -136, 59, 136), Rect2(-60, -172, 60, 172), Rect2(0, -102, 59, 102), Rect2(59, -98, 59, 98), Rect2(118, -157, 60, 157)])
 
 [node name="Sprite" type="Sprite2D" parent="."]

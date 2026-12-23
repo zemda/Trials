@@ -187,6 +187,23 @@ thin = ExtResource("fork_near_thin")
 [node name="Lit" type="Node" parent="Near/Skin"]
 script = ExtResource("lit")
 
+[node name="Under" type="ColorRect" parent="Near/Skin"]
+material = SubResource("Plain")
+offset_left = 626.0
+offset_top = 628.0
+offset_right = 1174.0
+offset_bottom = 852.0
+color = Color(0.075, 0.04, 0.055, 1)
+
+[node name="Bottom" type="Sprite2D" parent="Near/Skin"]
+material = SubResource("NearSkin")
+position = Vector2(626, 628)
+texture = ExtResource("fork_near")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(78, 628, 548, 224)
+
 [node name="Anchor" type="Node2D" parent="Near"]
 position = Vector2(5386, -1494)
 script = ExtResource("swings")

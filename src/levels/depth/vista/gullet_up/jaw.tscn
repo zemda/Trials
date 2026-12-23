@@ -68,7 +68,7 @@ shader_parameter/clouds = SubResource("Clouds")
 shader_parameter/color = Color(0.42, 0.52, 0.49, 1)
 shader_parameter/most = 0.62
 shader_parameter/drift = Vector2(0.0035, 0)
-shader_parameter/size = Vector2(713, 74)
+shader_parameter/size = Vector2(886, 74)
 
 [sub_resource type="ShaderMaterial" id="Fog1"]
 shader = ExtResource("fog_bank")
@@ -76,7 +76,7 @@ shader_parameter/clouds = SubResource("Clouds")
 shader_parameter/color = Color(0.2, 0.27, 0.27, 1)
 shader_parameter/most = 0.5
 shader_parameter/drift = Vector2(-0.006, 0)
-shader_parameter/size = Vector2(713, 120)
+shader_parameter/size = Vector2(886, 120)
 
 [sub_resource type="ShaderMaterial" id="JawMiddleSkin"]
 shader = ExtResource("skin_from_behind")
@@ -93,7 +93,7 @@ shader_parameter/strength = 0.8
 [node name="Jaw" type="Node2D"]
 script = ExtResource("vista")
 z_index = -5
-region = Rect2(5408, -7744, 736, 1360)
+region = Rect2(5392, -8000, 1008, 1616)
 closed = true
 
 [node name="Far" type="SubViewport" parent="."]
@@ -128,14 +128,14 @@ autoplay = "walk"
 material = SubResource("Fog0")
 offset_left = 1415
 offset_top = -2297
-offset_right = 2128
+offset_right = 2301
 offset_bottom = -2223
 
 [node name="FogBank2" type="ColorRect" parent="Far"]
 material = SubResource("Fog1")
 offset_left = 1415
 offset_top = -2249
-offset_right = 2128
+offset_right = 2301
 offset_bottom = -2129
 
 [node name="Middle" type="SubViewport" parent="."]

@@ -262,4 +262,4 @@ scale_factor = 0.3
 
 [node name="TurningHalls" parent="." unique_id=1589198903 instance=ExtResource("21_7xd1j")]
 mirror_sum = 1696.0
-frames = Array[Rect2]([Rect2(0, 224, 1216, 480)])
+frames = Array[Rect2]([Rect2(6, 224, 1204, 480)])

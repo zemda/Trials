@@ -121,7 +121,7 @@ position = Vector2(-60, -971)
 texture = ExtResource("4_6_rock_top")
 centered = false
 material = ExtResource("bare")
-instance_shader_parameters/under = Vector4(60, 60, 90, 0)
+instance_shader_parameters/under = Vector4(60, 0, 90, 0)
 
 [node name="Entry" type="Marker2D" parent="." unique_id=864907009]
 position = Vector2(24, -8)
@@ -242,4 +242,4 @@ strength = 1.0
 
 [node name="View" parent="." instance=ExtResource("p4_camera_r")]
 position = Vector2(224, -168)
-size = Vector2i(32, 35)
+size = Vector2i(32, 22)

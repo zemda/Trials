@@ -78,12 +78,17 @@ func place_in_bar() -> float:
 	return 0.0
 
 
-func is_tense() -> bool:
-	return age >= TENSE and age < SLACK
+## s until it beats by itself
+func until_beat() -> float:
+	return INF
 
 
-func is_trembling() -> bool:
-	return age >= SLACK - TREMBLE and age < SLACK
+func is_tense(from := TENSE, to := SLACK) -> bool:
+	return age >= from and age < to
+
+
+func is_trembling(to := SLACK) -> bool:
+	return age >= to - TREMBLE and age < to
 
 
 func is_hushed() -> bool:

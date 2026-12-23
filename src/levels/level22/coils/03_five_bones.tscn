@@ -153,37 +153,37 @@ centered = false
 
 [node name="Prop2" type="Sprite2D" parent="." unique_id=1923398113]
 z_index = -2
-position = Vector2(284, 36)
+position = Vector2(316, 36)
 texture = ExtResource("d10_01_prop_")
 centered = false
 
 [node name="Prop3" type="Sprite2D" parent="." unique_id=94603639]
 z_index = -2
-position = Vector2(524, 36)
+position = Vector2(572, 36)
 texture = ExtResource("d09_01_prop")
 centered = false
 
 [node name="Prop4" type="Sprite2D" parent="." unique_id=466033876]
 z_index = -2
-position = Vector2(780, 36)
+position = Vector2(828, 36)
 texture = ExtResource("d10_01_prop_")
 centered = false
 
 [node name="Prop5" type="Sprite2D" parent="." unique_id=1824533570]
 z_index = -2
-position = Vector2(1004, 36)
+position = Vector2(956, 36)
 texture = ExtResource("d09_01_prop")
 centered = false
 
 [node name="Prop6" type="Sprite2D" parent="." unique_id=1976139256]
 z_index = -2
-position = Vector2(1276, 36)
+position = Vector2(1212, 36)
 texture = ExtResource("d10_01_prop_")
 centered = false
 
 [node name="Prop7" type="Sprite2D" parent="." unique_id=47074670]
 z_index = -2
-position = Vector2(1612, 36)
+position = Vector2(1596, 36)
 texture = ExtResource("d09_01_prop")
 centered = false
 

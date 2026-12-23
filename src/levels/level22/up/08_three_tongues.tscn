@@ -45,6 +45,7 @@ position = Vector2(104, -928)
 [node name="Clock" parent="." instance=ExtResource("p_clock")]
 position = Vector2(-80, -104)
 size = Vector2i(38, 111)
+head_start = 4.0
 
 [node name="Blood" parent="." instance=ExtResource("p_blood")]
 position = Vector2(-64, 224)
@@ -61,13 +62,6 @@ z_index = 1
 position = Vector2(-230, -420)
 texture = ExtResource("d1_wall_thin")
 centered = false
-
-[node name="Thin2" type="Sprite2D" parent="."]
-z_index = 1
-position = Vector2(330, -640)
-texture = ExtResource("d1_wall_thin")
-centered = false
-flip_h = true
 
 [node name="Rib" type="Sprite2D" parent="."]
 z_index = 1

@@ -28,19 +28,22 @@ const CLINGS := 8.0
 @export var turns_back := true
 ## tiles the first head has come when he enters, below 0 it is still to come
 @export var ahead := 0.0
+## until his feet are down on the road none comes
+@export var waits := false
 ## heads and rings glimmer through a dark room
 @export var in_dark := false
 ## he has to be in here or they stand still, in tiles from here
 @export var room := Rect2(0.0, -20.0, 60.0, 30.0)
 
-var _forward: RoutePath
-var _backward: RoutePath
-var _over_trail: RoutePath
+var _forward: WormLine
+var _backward: WormLine
+var _over_trail: WormLine
 var _branch := -INF
 ## px until the next head comes out
 var _due := 0.0
 var _worms: Array[Worm] = []
 var _rides := false
+var _is_met := false
 
 @onready var _player: Player = GameManager.get_player()
 @onready var _snap := _player.floor_snap_length
@@ -56,25 +59,28 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	# before the rings and before him
 	process_physics_priority = -3
-	_forward = RoutePath.new(_to_px(way), false)
+	var ground := LevelManager.of(self).get_node(^"Map/base") as TileMapLayer
+	var onto_ground := ground.global_transform.affine_inverse() * global_transform
+	_forward = WormLine.new(_to_px(way), ground, onto_ground)
 	var home := _to_px(way)
 	home.reverse()
-	_backward = RoutePath.new(home, false)
+	_backward = WormLine.new(home, ground, onto_ground)
 	if trail.size() > 1:
 		_branch = _forward.nearest(trail[0] * TILE)
 		var out := PackedVector2Array()
 		for corner in home:
 			if _forward.nearest(corner) > _branch + 1.0:
 				out.append(corner)
-		_over_trail = RoutePath.new(out + _to_px(trail), false)
+		_over_trail = WormLine.new(out + _to_px(trail), ground, onto_ground)
 		$Trail.points = _to_px(trail)
-	$Line.points = _forward.corners
+	# drawn from left to right, or what hangs from it would stand up
+	$Line.points = _forward.corners if way[0].x < way[-1].x else _backward.corners
 	_fill()
 
 
 func _physics_process(delta: float) -> void:
 	_take(is_awake() and _player.is_on_floor() and _player.get_platform_velocity() != Vector2.ZERO)
-	if not is_awake():
+	if not is_awake() or not _is_expected():
 		return
 	var clear := _clear_until()
 	for worm in _worms:
@@ -92,6 +98,7 @@ func _physics_process(delta: float) -> void:
 
 # his death comes out of the physics, no shape may change there
 func reset() -> void:
+	_is_met = false
 	_fill.call_deferred()
 
 
@@ -105,6 +112,13 @@ func _fill() -> void:
 
 func _exit_tree() -> void:
 	_take(false)
+
+
+func _is_expected() -> bool:
+	if waits and not _is_met:
+		var feet := Vector2(_player.global_position.x, _player.body_rect().end.y)
+		_is_met = _player.is_on_floor() and feet.y > place_at(distance_of(feet)).y - TILE
+	return _is_met or not waits
 
 
 func is_awake() -> bool:

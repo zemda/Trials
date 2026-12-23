@@ -8,13 +8,15 @@
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_coil.svg" id="piles"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_ring.svg" id="ring"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player/hook/link.png" id="link"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_7_hemp.svg" id="link"]
+[ext_resource type="Resource" path="res://nodes/environment/world/gullet/wide_grip.tres" id="grip"]
 
 [node name="HangingCoil" type="Node2D"]
 z_index = 2
 script = ExtResource("coil")
 piles = ExtResource("piles")
 link = ExtResource("link")
+grip = ExtResource("grip")
 
 [node name="Ring" type="Sprite2D" parent="."]
 z_index = -1

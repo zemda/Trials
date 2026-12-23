@@ -13,6 +13,7 @@ position = Vector2(24, -8)
 
 [node name="Fold" parent="." instance=ExtResource("p_fold")]
 position = Vector2(120, -140)
-mouth = Vector2(3, 3.5)
-ahead = Vector2(32, 64.75)
-behind = Vector2(-65, 8.75)
+ahead = Vector2(27.75, 57.75)
+behind = Vector2(-62.75, 3.75)
+ahead_bends = PackedVector2Array(0, -24, 34, -50, 130, -42, 250, -62, 352, -50, 396, -14, 388, 130, 410, 300, 394, 470, 412, 640, 398, 800, 412, 880)
+behind_bends = PackedVector2Array(0, -24, -30, -48, -150, -40, -310, -64, -480, -46, -640, -66, -800, -48, -930, -62, -994, -30)

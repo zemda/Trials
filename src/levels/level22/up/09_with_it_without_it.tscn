@@ -175,33 +175,21 @@ position = Vector2(2186, 0)
 [node name="Lips8" parent="." instance=ExtResource("p_mouth")]
 position = Vector2(2350, 0)
 
-[node name="LipsBloodClock" parent="." instance=ExtResource("p_clock")]
-position = Vector2(1784, -64)
-size = Vector2i(113, 26)
+[node name="BloodClock" parent="." instance=ExtResource("p_clock")]
+position = Vector2(1264, -64)
+size = Vector2i(178, 26)
+head_start = 4.0
+falls_back = 23.5
 
-[node name="LipsBlood" parent="." instance=ExtResource("p_blood")]
-position = Vector2(896, -48)
-size = Vector2i(80, 20)
-travel = Vector2(101, 0)
-speed = 8.0
-delay = 1.5
-clipped = true
-
-[node name="BloodSign" parent="LipsBlood" instance=ExtResource("p_sign")]
-
-[node name="RoadBloodClock" parent="." instance=ExtResource("p_clock")]
-position = Vector2(464, -64)
-size = Vector2i(78, 26)
-
-[node name="RoadBlood" parent="." instance=ExtResource("p_blood")]
+[node name="Blood" parent="." instance=ExtResource("p_blood")]
 position = Vector2(-144, -48)
 size = Vector2i(80, 20)
-travel = Vector2(77, 0)
+travel = Vector2(166, 0)
 speed = 8.0
 delay = 1.5
 clipped = true
 
-[node name="BloodSign" parent="RoadBlood" instance=ExtResource("p_sign")]
+[node name="BloodSign" parent="Blood" instance=ExtResource("p_sign")]
 
 [node name="Rib" type="Sprite2D" parent="."]
 z_index = 1

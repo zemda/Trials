@@ -14,27 +14,53 @@ const BRANCH := 0.6
 @export var further := 0.0
 
 var _age := GONE
+var _speed := SPEED
 
 @onready var _light := material as ShaderMaterial
 
 
 func _ready() -> void:
-	points = _grown()
+	if not way.is_empty():
+		points = _grown()
 	if further > 0.0:
 		width *= BRANCH
-	TurningHalls.of(self).turned.connect(_start)
+	_listen()
 	set_process(false)
 
 
 func _process(delta: float) -> void:
 	_age += delta
-	_light.set_shader_parameter(HEAD, _age * SPEED / float(texture.get_width()))
-	set_process(_age < GONE)
+	_light.set_shader_parameter(HEAD, _age * _speed / float(texture.get_width()))
+	set_process(_age < _gone())
 
 
-func _start() -> void:
-	_age = -further / SPEED
+## the light sets out, fast enough to be at its end after that many s
+func shine(seconds := 0.0) -> void:
+	_speed = SPEED if seconds <= 0.0 else _length() / seconds
+	_age = -further / _speed
 	set_process(true)
+
+
+func lay(corners: PackedVector2Array) -> void:
+	way = corners
+	points = _grown()
+
+
+func _listen() -> void:
+	var halls := TurningHalls.of(self)
+	if halls != null:
+		halls.turned.connect(shine)
+
+
+func _gone() -> float:
+	return maxf(GONE, _length() / _speed + 0.4)
+
+
+func _length() -> float:
+	var length := 0.0
+	for i in way.size() - 1:
+		length += way[i].distance_to(way[i + 1])
+	return length
 
 
 func _grown() -> PackedVector2Array:

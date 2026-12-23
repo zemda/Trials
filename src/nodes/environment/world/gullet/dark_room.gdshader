@@ -10,6 +10,8 @@ uniform vec2 room_cut = vec2(0.0);
 uniform float edge = 32.0;
 // how far in from its left and right end it is black
 uniform float side = 32.0;
+// how far the dark has closed around him, 0 to 1
+uniform float dark = 1.0;
 uniform vec2 light_from = vec2(0.0);
 uniform float reach = 48.0;
 // what a beat lights, 0 to 1, everywhere
@@ -30,10 +32,10 @@ void vertex() {
 void fragment() {
 	vec2 at = floor(world) + 0.5;
 	vec2 depth = min(at - room_from, room_to - at);
-	float past_cut = max(at.x - room_from.x - room_cut.x, room_to.y - room_cut.y - at.y);
-	float inside = min(smoothstep(0.0, side, depth.x), clamp(min(depth.y, past_cut) / edge, 0.0, 1.0));
+	float past_cut = max(smoothstep(0.0, side, at.x - room_from.x - room_cut.x), (room_to.y - room_cut.y - at.y) / edge);
+	float inside = min(smoothstep(0.0, side, depth.x), clamp(min(depth.y / edge, past_cut), 0.0, 1.0));
 	float near = 1.0 - smoothstep(reach * 0.6, reach * 1.3, distance(at, light_from));
 	float struck = struck_light * (1.0 - smoothstep(struck_front - 24.0, struck_front, distance(at, struck_at)));
 	float lit = max(near, max(beat_light, struck));
-	COLOR = vec4(shade.rgb, inside * (1.0 - lit));
+	COLOR = vec4(shade.rgb, dark * inside * (1.0 - lit));
 }

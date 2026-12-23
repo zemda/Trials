@@ -10,6 +10,9 @@
 script = ExtResource("d2_road_ring")
 wide = 8
 thick = 2
+opens = 0.2
+shuts = 0.65
+warns = 0.5
 daylight = false
 lips_for = Vector2(8, 2)
 

@@ -10,9 +10,16 @@ signal crossed(map: Transform2D)
 
 func _ready() -> void:
 	set_physics_process(_halls != null)
+	if _halls != null:
+		# after everything else that hears of the turn, still in its tick
+		_halls.turned.connect(_go_along, CONNECT_DEFERRED)
 
 
 func _physics_process(_delta: float) -> void:
+	_go_along()
+
+
+func _go_along() -> void:
 	var mirror := _halls.mirror
 	if mirror.is_copy(_thing.global_position) == mirror.over:
 		return

@@ -37,7 +37,6 @@ light_mode = 1
 z_index = -5
 script = ExtResource("vista_13")
 region = Rect2(4464, -1040, 536, 1048)
-closed = true
 
 [node name="Far" type="SubViewport" parent="."]
 script = ExtResource("vista_plane_0")
@@ -58,6 +57,18 @@ script = ExtResource("lit_by_beat_6")
 script = ExtResource("sways_after_7")
 lag = 2
 delay = 0.1
+
+[node name="West" type="Sprite2D" parent="Far/Skin"]
+material = SubResource("FarSkin")
+position = Vector2(-300, 0)
+texture = ExtResource("far_3")
+flip_h = true
+
+[node name="East" type="Sprite2D" parent="Far/Skin"]
+material = SubResource("FarSkin")
+position = Vector2(300, 0)
+texture = ExtResource("far_3")
+flip_h = true
 
 [node name="Vapour" type="Node2D" parent="Far" node_paths=PackedStringArray("floor_side", "ceiling_side")]
 script = ExtResource("creeping_vapour_9")

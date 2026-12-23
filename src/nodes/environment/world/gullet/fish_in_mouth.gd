@@ -1,9 +1,11 @@
 class_name FishInMouth
 extends Sprite2D
-## flaps between his teeth until he takes a flag or dies
+## flaps between his teeth until he comes to another flag or dies
 
 const TEETH := Vector2(9.0, -15.0)
 const FLAPS := 9.0
+## px, a flag this near was there when he got it
+const HERE := 160.0
 
 var _age := 0.0
 var _player: Player:
@@ -14,7 +16,8 @@ var _player: Player:
 func _ready() -> void:
 	add_to_group(LevelManager.DEBRIS)
 	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
-		flag.checkpoint_activated.connect(queue_free.unbind(1))
+		if flag.global_position.distance_to(_player.global_position) > HERE:
+			flag.checkpoint_activated.connect(queue_free.unbind(1))
 	_process(0.0)
 
 

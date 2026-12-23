@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/barrel.svg" id="t_barrel"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/blood_look.gd" id="t_look"]
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_vxb4c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_53iek"]
 
@@ -84,8 +86,18 @@ position = Vector2(712, -384)
 position = Vector2(712, 9728)
 scale = Vector2(1, -1)
 
-[node name="BarrelOne" parent="." instance=ExtResource("p_barrel")]
-position = Vector2(1144, -96)
+[node name="StuckBarrel" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(1146, -286)
+rotation = -1.15
+texture = ExtResource("t_barrel")
+
+[node name="StuckBarrelOver" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(1146, 9630)
+rotation = 1.15
+scale = Vector2(1, -1)
+texture = ExtResource("t_barrel")
 
 [node name="BarrelTwo" parent="." instance=ExtResource("p_barrel")]
 position = Vector2(88, -32)
@@ -100,10 +112,17 @@ position = Vector2(1184, 9696)
 size = Vector2i(80, 4)
 travel = Vector2(-100, 0)
 speed = 11.0
-delay = 1.0
+delay = 2.0
 clipped = true
 
+[node name="Water" parent="Blood" index="1"]
+instance_shader_parameters/surface = 26.0
+script = ExtResource("t_look")
+hangs_by = Vector2(1, 0.5)
+deeper = 26.0
+
 [node name="BloodSign" parent="Blood" instance=ExtResource("p_sign")]
+covered = 6.0
 
 [node name="Hall" parent="." instance=ExtResource("d1_06_hall")]
 
@@ -119,3 +138,5 @@ span = 22.0
 position = Vector2(800, 9728)
 scale = Vector2(1, -1)
 span = 22.0
+
+[editable path="Blood"]

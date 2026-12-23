@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pale_nerve.tscn" id="b_Pale"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/loose_table.tscn" id="b_Table"]
 [ext_resource type="PackedScene" path="res://levels/level22/stomach/dress/04_cabin.tscn" id="d_Cabin"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/gullet/bell/fallen_wreck.tscn" id="b_Wreck"]
 
 [node name="B04Shaft" type="Node2D" unique_id=2138834587]
 
@@ -41,6 +42,10 @@ position = Vector2(376, -432)
 [node name="LampHigh" parent="Pieces" instance=ExtResource("b_Lamp")]
 position = Vector2(328, -928)
 
+[node name="Wreck" parent="Pieces" node_paths=PackedStringArray("nerve") instance=ExtResource("b_Wreck")]
+position = Vector2(144, -24)
+nerve = NodePath("../Nerve")
+
 [node name="Over" type="Node2D" parent="."]
 
 [node name="Cabin" parent="Over" instance=ExtResource("d_Cabin")]
@@ -51,3 +56,8 @@ scale = Vector2(1, -1)
 position = Vector2(280, 1776)
 scale = Vector2(1, -1)
 stem = 34.0
+
+[node name="Wreck" parent="Over" node_paths=PackedStringArray("nerve") instance=ExtResource("b_Wreck")]
+position = Vector2(144, 1368)
+scale = Vector2(1, -1)
+nerve = NodePath("../Nerve")

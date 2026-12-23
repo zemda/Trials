@@ -1,6 +1,8 @@
 class_name Lake
 extends Node2D
 
+signal tugged(way: float)
+
 const GROUP := &"lakes"
 const TILE := 16.0
 
@@ -78,6 +80,10 @@ func _ready() -> void:
 func holds(point: Vector2) -> bool:
 	var local := point - global_position
 	return absf(local.x) <= size.x * TILE / 2.0 and local.y <= 0.0 and local.y >= -(size.y + 2.0) * TILE
+
+
+func lies_still() -> bool:
+	return under == 1.0 and current == 0.0
 
 
 func join(raft: LakeFloat) -> void:

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/bell/fallen_wreck.gd" id="wreck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_1_boat.svg" id="boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_4_rope.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/stomach/24_spar.svg" id="spar"]
+
+[sub_resource type="RectangleShape2D" id="Way"]
+size = Vector2(32, 48)
+
+[node name="FallenWreck" type="StaticBody2D" groups=["sounds_like_ground"]]
+collision_mask = 0
+script = ExtResource("wreck")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Way")
+
+[node name="Hangs" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(-84, -130)
+
+[node name="Rope" type="Sprite2D" parent="Hangs"]
+texture_repeat = 2
+position = Vector2(0, -262)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(-3, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 204)
+
+[node name="RopeBow" type="Sprite2D" parent="Hangs"]
+texture_repeat = 2
+position = Vector2(0, -60)
+rotation = 0.72
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(-3, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 76)
+
+[node name="RopeStern" type="Sprite2D" parent="Hangs"]
+texture_repeat = 2
+position = Vector2(0, -60)
+rotation = -0.72
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(-3, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 70)
+
+[node name="Boat" type="Sprite2D" parent="Hangs"]
+rotation = 0.05
+texture = ExtResource("boat")
+
+[node name="Lies" type="Node2D" parent="."]
+visible = false
+z_index = -1
+
+[node name="End" type="Sprite2D" parent="Lies"]
+texture_repeat = 2
+position = Vector2(-84, -392)
+texture = ExtResource("rope")
+centered = false
+offset = Vector2(-3, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 118)
+
+[node name="Spar" type="Sprite2D" parent="Lies"]
+position = Vector2(-22, -14)
+rotation = 0.62
+texture = ExtResource("spar")
+
+[node name="Boat" type="Sprite2D" parent="Lies"]
+position = Vector2(-22, -6)
+rotation = -0.5
+texture = ExtResource("boat")

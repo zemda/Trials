@@ -1,9 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/drop_weight.gd" id="1"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/06_anchor.svg" id="picture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/turn/chain_link.svg" id="link"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 11.0
@@ -11,6 +12,16 @@ radius = 11.0
 [node name="DropWeight" type="Area2D"]
 collision_mask = 0
 script = ExtResource("1")
+
+[node name="Chain" type="Sprite2D" parent="."]
+z_index = -1
+z_as_relative = false
+texture_repeat = 2
+position = Vector2(-2, -32)
+texture = ExtResource("link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 9)
 
 [node name="Picture" type="Sprite2D" parent="."]
 position = Vector2(0, -10)

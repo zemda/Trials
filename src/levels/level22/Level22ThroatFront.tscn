@@ -40,7 +40,7 @@ reach = 0.6
 size_range = Vector2(0.96, 1.04)
 mirrors = false
 drift = 0.0
-spots = PackedVector2Array(107.9, -449.3, 1258.9, -994.8, 1860.5, -1315.6, 1478.6, -705.6, 7979.7, -1057.6)
+spots = PackedVector2Array(-150, -449.3, 1258.9, -994.8, 1860.5, -1315.6, 1478.6, -705.6, 7979.7, -1057.6)
 
 [node name="Block" type="Node2D" parent="."]
 z_index = 30

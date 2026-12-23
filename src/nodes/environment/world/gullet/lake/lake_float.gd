@@ -1,6 +1,8 @@
 class_name LakeFloat
 extends AnimatableBody2D
 
+signal placed
+
 const TILE := Lake.TILE
 
 ## in tiles
@@ -9,15 +11,15 @@ const TILE := Lake.TILE
 @export var freeboard := 0.5
 
 var speed := 0.0
+## the lake's, below zero while it hangs from a turned ceiling
+var up := 1.0
 
 var _home_x := 0.0
 
 
 func _ready() -> void:
 	_home_x = position.x
-	var shape := RectangleShape2D.new()
-	shape.size = size * TILE
-	($Shape as CollisionShape2D).shape = shape
+	($Shape as FittedShape).fit(size * TILE)
 	var lake := Lake.around(self)
 	if lake == null:
 		push_error("%s is in no lake" % name)
@@ -42,6 +44,8 @@ func lie_on(lake: Lake) -> void:
 	var depth := lake.size.y * TILE
 	var out := depth / 2.0 + (freeboard - size.y / 2.0) * TILE
 	global_position.y = lake.global_position.y - depth / 2.0 - lake.under * out
+	up = lake.under
+	placed.emit()
 
 
 func go_home() -> void:

@@ -2,12 +2,12 @@ class_name ThreadLight
 extends Node
 ## sends light through all threads that share a material, outwards from one spot
 
-const LASTS := 2.6
 const AGE := &"age"
 
 @export var threads: ShaderMaterial
+@export var lasts := 2.6
 
-var _age := LASTS
+var _age := 0.0
 
 
 func _ready() -> void:
@@ -22,13 +22,13 @@ func run_from(spot: Vector2) -> void:
 
 
 func reset() -> void:
-	_age = LASTS
-	threads.set_shader_parameter(AGE, LASTS)
+	_age = lasts
+	threads.set_shader_parameter(AGE, lasts)
 	set_process(false)
 
 
 func _process(delta: float) -> void:
 	_age += delta
 	threads.set_shader_parameter(AGE, _age)
-	if _age >= LASTS:
+	if _age >= lasts:
 		set_process(false)

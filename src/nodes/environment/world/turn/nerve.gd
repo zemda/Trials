@@ -13,6 +13,8 @@ const SLEEPERS := &"sleeping_nerves"
 
 ## how far the knot hangs from the rock, so that it looks out of the teeth around it
 @export_range(0.0, 64.0, 1.0, "suffix:px") var stem := 0.0
+## how far from the knot the hook still bites
+@export_range(14.0, 32.0, 1.0, "suffix:px") var catch := 14.0
 ## for a nerve in a wall: the room it turns by a quarter while the player is in it, and the way from there to the turned one
 @export var room := Rect2()
 @export var turned_to := Transform2D.IDENTITY
@@ -36,6 +38,9 @@ var _clock := 0.0
 func _ready() -> void:
 	for part: Node2D in [$Bite, _knot, _reticle]:
 		part.position.y += stem
+	var bite := CircleShape2D.new()
+	bite.radius = catch
+	($Bite as CollisionShape2D).shape = bite
 	($Cord as Sprite2D).region_rect.size.y = stem
 	_reticle.layout = _place_lock
 	_halls.landed.connect(_rest.bind(false))
@@ -58,7 +63,13 @@ func is_live() -> bool:
 
 
 func wake() -> void:
-	_awake = true
+	set_awake(true)
+
+
+func set_awake(awake: bool) -> void:
+	if awake == _awake:
+		return
+	_awake = awake
 	_rest(_spent)
 
 

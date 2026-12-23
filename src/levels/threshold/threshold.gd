@@ -15,6 +15,8 @@ const FASTEST := 480.0
 @export var way_out := Vector2.ZERO
 ## turns his movement on the way, in degrees
 @export var turn := 0.0
+## px/s he comes out with at most
+@export var fastest := FASTEST
 
 var _opening: Rect2
 # the one of a run that starts over is gone before its level is
@@ -38,7 +40,7 @@ func _physics_process(_delta: float) -> void:
 func take() -> void:
 	_player.hook.let_go()
 	_player.untouchable = true
-	var movement := _player.velocity.limit_length(FASTEST).rotated(deg_to_rad(turn))
+	var movement := _player.velocity.limit_length(fastest).rotated(deg_to_rad(turn))
 	var dark := await _go_dark()
 	if GameManager.is_loading():
 		return

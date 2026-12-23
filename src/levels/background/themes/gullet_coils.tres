@@ -5,6 +5,15 @@
 [ext_resource type="PackedScene" path="res://levels/level22/Level22CoilsPlanes.tscn" id="depth_res"]
 [ext_resource type="PackedScene" path="res://levels/level22/Level22CoilsFront.tscn" id="foreground_res"]
 [ext_resource type="Resource" path="res://levels/sound/kits/gullet.tres" id="sound_res"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="layer_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet/still/coils.svg" id="still"]
+
+[sub_resource type="Resource" id="flat_0"]
+script = ExtResource("layer_script")
+texture = ExtResource("still")
+loop_rows = 256
+scroll = Vector2(0.25, 0.25)
+offset = Vector2(0, 2000)
 
 [resource]
 script = ExtResource("1_theme")
@@ -22,5 +31,6 @@ params = Dictionary[StringName, Variant]({
 &"zenith_color": Color(0.022, 0.02, 0.05, 1)
 })
 depth_scene = ExtResource("depth_res")
+flat_layers = Array[ExtResource("layer_script")]([SubResource("flat_0")])
 foreground = ExtResource("foreground_res")
 sound = ExtResource("sound_res")

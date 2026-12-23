@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/play/torn_hole.svg" id="1_rim"]
+
+[node name="TornHole" type="Node2D"]
+z_index = 1
+
+[node name="Mouth" type="Polygon2D" parent="."]
+color = Color(0.035, 0.008, 0.02, 1)
+polygon = PackedVector2Array(74, 0, 75, 7, 77, 14, 81, 22, 88, 32, 83, 39, 74, 43, 69, 48, 67, 56, 66, 66, 62, 74, 58, 82, 51, 89, 42, 91, 34, 94, 26, 99, 19, 107, 9, 100, 0, 99, -9, 97, -17, 98, -26, 98, -36, 98, -44, 94, -51, 88, -60, 85, -71, 85, -69, 69, -70, 58, -73, 51, -76, 44, -78, 36, -81, 29, -80, 21, -80, 14, -82, 7, -82, 0, -82, -7, -80, -14, -86, -23, -86, -31, -79, -37, -76, -44, -73, -51, -69, -58, -64, -64, -59, -71, -54, -77, -51, -89, -49, -105, -35, -97, -24, -90, -16, -90, -8, -89, 0, -90, 8, -91, 16, -90, 23, -87, 31, -85, 37, -79, 43, -74, 51, -73, 61, -73, 59, -59, 61, -51, 65, -45, 68, -39, 69, -32, 72, -26, 73, -20, 73, -13, 74, -7)
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Mouth"]
+rect = Rect2(-120, -145, 240, 290)
+
+[node name="Rim" type="Sprite2D" parent="."]
+modulate = Color(0.86, 0.74, 0.76, 1)
+texture = ExtResource("1_rim")

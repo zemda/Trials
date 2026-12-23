@@ -24,7 +24,7 @@ var front := 0.0
 var length := 0.0:
 	set(value):
 		length = value
-		_laid_on = null
+		_laid_on = -1
 var speed := 0.0
 ## it crawls the other way since a ring cut it
 var turned := false
@@ -36,12 +36,12 @@ var grown := 1.0:
 ## px to the head of a half that comes back towards it
 var room_ahead := INF
 
-var _route: RoutePath
+var _route: WormLine
 var _legs: Array[WormLeg] = []
 var _plates: Array[Sprite2D] = []
 var _stride := -1
-## the straight leg it was drawn on and where its tail was then
-var _laid_on: WormLeg
+## the straight leg of the line it was drawn on and where its tail was then
+var _laid_on := -1
 var _laid_at := Vector2.ZERO
 
 @onready var fsm: FSM = $FSM
@@ -58,21 +58,20 @@ func _ready() -> void:
 	fsm.set_host(self)
 
 
-func lay(route: RoutePath, at: float, long: float, pace: float) -> void:
+func lay(route: WormLine, at: float, long: float, pace: float) -> void:
 	_route = route
 	front = at
 	length = long
 	speed = pace
 	room_ahead = INF
-	var count := route.corners.size() - 1
+	var count := route.bare.size()
 	while _legs.size() < count:
 		var leg: WormLeg = leg_scene.instantiate()
 		add_child(leg)
 		_legs.append(leg)
-	var start := 0.0
 	for i in count:
-		_legs[i].lay(route.corners[i], route.corners[i + 1], start)
-		start += route.corners[i].distance_to(route.corners[i + 1])
+		var span := route.bare[i]
+		_legs[i].lay(route.point_at(span.x), route.point_at(span.y), span.x)
 	for i in range(count, _legs.size()):
 		_legs[i].lay(Vector2.ZERO, Vector2.ZERO, 0.0)
 	var plates := roundi(length / PLATE)
@@ -93,7 +92,7 @@ func back() -> float:
 	return front - length
 
 
-func is_on(route: RoutePath) -> bool:
+func is_on(route: WormLine) -> bool:
 	return _route == route
 
 
@@ -129,10 +128,10 @@ func place(shake: Vector2) -> void:
 	var neck := front - HEAD * floorf(grown)
 	for leg in _legs:
 		leg.cover(back(), neck)
-	var leg := _leg_under(back(), front + SHINES)
-	if leg == null or leg != _laid_on or shake != Vector2.ZERO:
+	var leg := _route.leg_of(back(), front + SHINES)
+	if leg < 0 or leg != _laid_on or shake != Vector2.ZERO:
 		_draw_anew(neck, shake)
-		_laid_on = leg if shake == Vector2.ZERO else null
+		_laid_on = leg if shake == Vector2.ZERO else -1
 		_laid_at = _route.point_at(back())
 		_picture.position = Vector2.ZERO
 	else:
@@ -143,13 +142,6 @@ func place(shake: Vector2) -> void:
 		for i in _plates.size():
 			_plates[i].frame = posmod(stride + i, STEPS)
 		_skull.frame = posmod(stride / 2, STEPS)
-
-
-func _leg_under(from: float, to: float) -> WormLeg:
-	for leg in _legs:
-		if leg.spans(from, to):
-			return leg
-	return null
 
 
 func _draw_anew(neck: float, shake: Vector2) -> void:
@@ -176,8 +168,8 @@ func _draw_anew(neck: float, shake: Vector2) -> void:
 		_shine.set_point_position(i, _route.point_at(clampf(front + SHINES * i / (SHINE_POINTS - 1), 0.0, _route.total)))
 
 
-## along the slope and still upright, like the band that carries him
+## along the slope and still upright, like the band that carries him. A mirrored piece turns the other way
 func _lean(piece: Node2D, way: Vector2) -> void:
-	var slope := Vector2(absf(way.x), way.y).angle()
+	var slope := Vector2(absf(way.x), way.y).angle() * signf(piece.scale.x)
 	piece.rotation = slope if absf(slope) < STEEP else 0.0
 	piece.skew = -piece.rotation

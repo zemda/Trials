@@ -2,6 +2,9 @@
 
 [ext_resource type="Material" path="res://nodes/environment/world/gullet/bell_threads.tres" id="light"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_8_roots.svg" id="roots"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_vein.svg" id="vein"]
+[ext_resource type="Material" path="res://nodes/environment/world/gullet/bell_vein.tres" id="vein_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_hull.svg" id="hull"]
 
 [node name="Threads" type="Node2D"]
 material = ExtResource("light")
@@ -126,3 +129,16 @@ texture = ExtResource("roots")
 centered = false
 region_enabled = true
 region_rect = Rect2(640, 0, 320, 64)
+
+[node name="Vein" type="Sprite2D" parent="."]
+z_index = 1
+material = ExtResource("vein_light")
+position = Vector2(-408, 60)
+texture = ExtResource("vein")
+centered = false
+
+[node name="Hull" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(24, 396)
+texture = ExtResource("hull")
+centered = false

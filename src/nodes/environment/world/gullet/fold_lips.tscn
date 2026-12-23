@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/gullet/fold_lips.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_7_back.svg" id="back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_7_lip_left.svg" id="left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_7_lip_right.svg" id="right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_7_light.svg" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="FoldLips" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+
+[node name="Back" type="Sprite2D" parent="."]
+z_index = -3
+texture = ExtResource("back")
+centered = false
+offset = Vector2(-26, -34)
+
+[node name="Left" type="Sprite2D" parent="."]
+position = Vector2(-24, 0)
+texture = ExtResource("left")
+centered = false
+offset = Vector2(-26, -8)
+
+[node name="Light" type="Sprite2D" parent="Left"]
+visible = false
+material = SubResource("add")
+position = Vector2(7.4, 31)
+texture = ExtResource("light")
+
+[node name="Right" type="Sprite2D" parent="."]
+position = Vector2(24, 0)
+texture = ExtResource("right")
+centered = false
+offset = Vector2(-26, -8)
+
+[node name="Light" type="Sprite2D" parent="Right"]
+visible = false
+material = SubResource("add")
+position = Vector2(-7.4, 31)
+texture = ExtResource("light")

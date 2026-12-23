@@ -15,6 +15,56 @@
 [ext_resource type="PackedScene" path="res://levels/level22/up/pieces/lips_short.tscn" id="d10_lipsshort"]
 [ext_resource type="PackedScene" path="res://levels/level22/up/pieces/lips_long.tscn" id="d11_lipslong"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pulse_crab.tscn" id="d12_pulsecrab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/heart_glow.svg" id="h_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/far.svg" id="h_gullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_heart/far/heart.svg" id="h_heart"]
+[ext_resource type="PackedScene" path="res://levels/level22/up/pieces/torn_hole.tscn" id="h_hole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/far.svg" id="h_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/whaler.svg" id="h_ship"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/far.svg" id="h_skin"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/throbs.gd" id="h_throbs"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/seen_through.gd" id="h_through"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="h_shader"]
+[ext_resource type="Texture2D" path="res://levels/depth/light/behind/heat_crimson.tres" id="h_heat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/far_thin.svg" id="h_hall_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/far_thin.svg" id="h_gullet_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/far_thin.svg" id="h_skin_thin"]
+
+[sub_resource type="ShaderMaterial" id="h_ribs_lit"]
+shader = ExtResource("h_shader")
+shader_parameter/thin = ExtResource("h_hall_thin")
+shader_parameter/heat = ExtResource("h_heat")
+shader_parameter/standing = 0.25
+shader_parameter/lamp = Vector2(715, 270)
+shader_parameter/power = 1.1
+shader_parameter/reach = 170.0
+shader_parameter/from = Vector2(715, 270)
+shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="h_heart_lit"]
+shader = ExtResource("h_shader")
+shader_parameter/thin = ExtResource("h_gullet_thin")
+shader_parameter/heat = ExtResource("h_heat")
+shader_parameter/standing = 0.2
+shader_parameter/lamp = Vector2(185, 315)
+shader_parameter/power = 1.0
+shader_parameter/reach = 150.0
+shader_parameter/from = Vector2(185, 315)
+shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="h_ship_lit"]
+shader = ExtResource("h_shader")
+shader_parameter/thin = ExtResource("h_skin_thin")
+shader_parameter/heat = ExtResource("h_heat")
+shader_parameter/standing = 0.2
+shader_parameter/lamp = Vector2(195, 480)
+shader_parameter/power = 0.8
+shader_parameter/reach = 130.0
+shader_parameter/from = Vector2(195, 480)
+shader_parameter/strength = 0.5
+
+[sub_resource type="CanvasItemMaterial" id="h_add"]
+blend_mode = 1
 
 [node name="B04LastDance" type="Node2D" unique_id=1804186399]
 
@@ -77,19 +127,6 @@ flip_h = true
 z_index = 1
 position = Vector2(264, -690)
 texture = ExtResource("d2_wallrib")
-centered = false
-
-[node name="Thin" type="Sprite2D" parent="."]
-z_index = 1
-position = Vector2(320, -1290)
-texture = ExtResource("d3_wallthin")
-centered = false
-flip_h = true
-
-[node name="Thin2" type="Sprite2D" parent="."]
-z_index = 1
-position = Vector2(-232, -850)
-texture = ExtResource("d3_wallthin")
 centered = false
 
 [node name="Lit" type="Node2D" parent="."]
@@ -243,3 +280,88 @@ span = 22.0
 [node name="Crab2" parent="." instance=ExtResource("d12_pulsecrab")]
 position = Vector2(430, -1312)
 span = 22.0
+
+[node name="HoleRibs" parent="." instance=ExtResource("h_hole")]
+position = Vector2(392, -170)
+
+[node name="Deep" type="Polygon2D" parent="HoleRibs/Mouth"]
+material = SubResource("h_ribs_lit")
+position = Vector2(80, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("h_hall")
+script = ExtResource("h_through")
+away = 0.3
+
+[node name="HoleHeart" parent="." instance=ExtResource("h_hole")]
+position = Vector2(-146, -712)
+scale = Vector2(-1, 1)
+
+[node name="Deep" type="Polygon2D" parent="HoleHeart/Mouth"]
+material = SubResource("h_heart_lit")
+position = Vector2(0, 0)
+texture = ExtResource("h_gullet")
+script = ExtResource("h_through")
+away = 0.4
+
+[node name="Glow" type="Polygon2D" parent="HoleHeart/Mouth"]
+modulate = Color(1, 0.6, 0.5, 0.9)
+position = Vector2(0, 0)
+material = SubResource("h_add")
+scale = Vector2(3, 3)
+texture = ExtResource("h_glow")
+script = ExtResource("h_through")
+away = 0.4
+
+[node name="Throbs" type="Node" parent="HoleHeart/Mouth/Glow"]
+script = ExtResource("h_throbs")
+by = 0.12
+
+[node name="Heart" type="Polygon2D" parent="HoleHeart/Mouth"]
+modulate = Color(0.5, 0.36, 0.42, 1)
+position = Vector2(86, -6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("h_heart")
+script = ExtResource("h_through")
+away = 0.3
+
+[node name="Throbs" type="Node" parent="HoleHeart/Mouth/Heart"]
+script = ExtResource("h_throbs")
+by = 0.09
+
+[node name="HoleShip" parent="." instance=ExtResource("h_hole")]
+position = Vector2(396, -1150)
+scale = Vector2(1, -1)
+
+[node name="Deep" type="Polygon2D" parent="HoleShip/Mouth"]
+material = SubResource("h_ship_lit")
+position = Vector2(0, 0)
+texture = ExtResource("h_skin")
+script = ExtResource("h_through")
+away = 0.4
+
+[node name="Glow" type="Polygon2D" parent="HoleShip/Mouth"]
+modulate = Color(1, 0.6, 0.5, 0.8)
+position = Vector2(0, 60)
+material = SubResource("h_add")
+scale = Vector2(4, 4)
+texture = ExtResource("h_glow")
+script = ExtResource("h_through")
+away = 0.35
+
+[node name="Throbs" type="Node" parent="HoleShip/Mouth/Glow"]
+script = ExtResource("h_throbs")
+by = 0.12
+
+[node name="Ship" type="Polygon2D" parent="HoleShip/Mouth"]
+modulate = Color(1, 0.85, 0.85, 1)
+position = Vector2(30, 10)
+rotation = 1.22
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+texture = ExtResource("h_ship")
+script = ExtResource("h_through")
+away = 0.22
+
+[editable path="HoleRibs"]
+[editable path="HoleHeart"]
+[editable path="HoleShip"]

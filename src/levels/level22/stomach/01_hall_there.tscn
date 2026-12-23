@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/oil_lamp.tscn" id="p5"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/loose_barrel.tscn" id="p6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/pulse/pulse_crab.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://levels/level22/stomach/dress/12_way_out.tscn" id="d_way"]
 
 [node name="B01HallThere" type="Node2D" unique_id=927940419]
 
@@ -39,6 +40,7 @@ position = Vector2(912, 32)
 
 [node name="MuscleRing" parent="Pieces" instance=ExtResource("p0")]
 position = Vector2(152, -384)
+daylight = false
 
 [node name="SoftPatch" parent="Pieces" instance=ExtResource("p1")]
 position = Vector2(280, 0)
@@ -98,11 +100,15 @@ span = 22.0
 position = Vector2(1016, -64)
 span = 26.0
 
+[node name="WayOut" parent="Pieces" instance=ExtResource("d_way")]
+position = Vector2(152, -384)
+
 [node name="Over" type="Node2D" parent="."]
 
 [node name="MuscleRing" parent="Over" instance=ExtResource("p0")]
 position = Vector2(152, 1600)
 scale = Vector2(1, -1)
+daylight = false
 
 [node name="SoftPatch" parent="Over" instance=ExtResource("p1")]
 position = Vector2(280, 1216)
@@ -150,3 +156,7 @@ position = Vector2(1016, 1576)
 scale = Vector2(1, -1)
 way = PackedVector2Array(-561, 394, -551, 376, -555, 362)
 further = 1296.0
+
+[node name="WayOut" parent="Over" instance=ExtResource("d_way")]
+position = Vector2(152, 1600)
+scale = Vector2(1, -1)

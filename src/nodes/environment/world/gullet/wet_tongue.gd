@@ -1,30 +1,34 @@
 class_name WetTongue
 extends Tongue
-## a tongue with a painted skin, the lips it comes out of part for him and shut on him
+## a tongue with a painted skin that slides up into the mouth, lips part for him and shut on him
 
 signal shivered
 signal chewed
 
-const GLOW_WIDTH := 17.0
+const GLOW := 6.0
 const PARTED := 4.0
 const PARTS_FROM := 70.0
 const SHUT := 3.0
 const SHUTS := 0.06
 const LETS_GO := 0.5
 
+## the skin ends this far above the end, the tip takes the rest
+@export_range(0.0, 48.0, 1.0, "suffix:px") var tip_length := 0.0
+@export var lip_left: Node2D
+@export var lip_right: Node2D
+
 var _shut := 0.0
 var _chew: Tween
 
 @onready var _skin: Line2D = $Skin
 @onready var _tip: Sprite2D = $Tip
-@onready var _left: Node2D = $LipLeft
-@onready var _right: Node2D = $LipRight
 
 
 func _ready() -> void:
 	super()
-	bit.connect(_close)
-	chewed.connect(_close)
+	if lip_left != null:
+		bit.connect(_close)
+		chewed.connect(_close)
 
 
 func grab(player: Player) -> void:
@@ -57,21 +61,23 @@ func _draw() -> void:
 	if line.size() < 2:
 		return
 	if _reach_glow > 0.0:
-		draw_polyline(line, Color(REACH_GLOW, 0.7 * _reach_glow), GLOW_WIDTH)
+		draw_polyline(line, Color(REACH_GLOW, 0.7 * _reach_glow), _skin.width + GLOW)
 	_tip.position = line[-1]
 	_tip.rotation = (line[-1] - line[-2]).angle() - PI * 0.5
 	# from the tip up, so the skin goes with it when it is reeled in
 	line.reverse()
 	_skin.points = line
+	if lip_left == null:
+		return
 	var parted := PARTED * clampf(1.0 - (_shown - bite) / PARTS_FROM, 0.0, 1.0) if is_held() else 0.0
-	_left.position.x = _shut - parted
-	_right.position.x = parted - _shut
+	lip_left.position.x = _shut - parted
+	lip_right.position.x = parted - _shut
 
 
 func _hanging() -> PackedVector2Array:
 	var points := _shown_points()
 	var line := PackedVector2Array()
-	var left := _shown
+	var left := maxf(_shown - tip_length, 1.0)
 	var shiver := SHIVER * signf(sin(_held * 90.0)) if is_held() and _held <= delay else 0.0
 	for i in points.size():
 		var at := to_local(points[i])

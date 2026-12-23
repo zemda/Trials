@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/pulse/held_by_ring.gd" id="held"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_4_harpoon.svg" id="1_4_harpoon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_8_collar_left.svg" id="collar_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_8_collar_right.svg" id="collar_r"]
 
 [sub_resource type="Animation" id="HarpoonRest"]
 resource_name = "RESET"
@@ -118,6 +120,18 @@ size = Vector2i(26, 22)
 position = Vector2(0, -184)
 rotation = 1.5707963
 long = 5.0
+
+[node name="Roots1" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(360, -298)
+rotation = 1.5707963
+texture = ExtResource("collar_l")
+
+[node name="Roots2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(360, -118)
+rotation = 1.5707963
+texture = ExtResource("collar_r")
 
 [node name="Ring" parent="." instance=ExtResource("p_ring")]
 position = Vector2(336, -208)

@@ -11,6 +11,8 @@ const RIMS := 2.4
 const RIM_LIGHT := 0.07
 const FRONT_SPEED := 2400.0
 const FADE := 0.4
+## s until it is dark around one who comes in
+const CLOSES := 0.45
 const CHEST := Vector2(0.0, -16.0)
 
 ## in tiles, around the node
@@ -23,6 +25,7 @@ const CHEST := Vector2(0.0, -16.0)
 @export var struck_holds := 1.4
 
 var _struck := INF
+var _dark := 0.0
 var _heart: Heartbeat
 var _rect: Rect2
 var _player: Player:
@@ -51,11 +54,13 @@ func _physics_process(delta: float) -> void:
 	_struck += delta
 
 
-func _process(_delta: float) -> void:
-	visible = (get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()).intersects(_rect)
+func _process(delta: float) -> void:
+	_dark = move_toward(_dark, 1.0 if _holds(_player.global_position + CHEST) else 0.0, delta / CLOSES)
+	visible = _dark > 0.0 and (get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()).intersects(_rect)
 	if not visible:
 		return
 	var painted := shader_material()
+	painted.set_shader_parameter(&"dark", _dark)
 	painted.set_shader_parameter(&"light_from", _player.global_position + CHEST)
 	painted.set_shader_parameter(&"beat_light", _beat_light(_heart.age))
 	painted.set_shader_parameter(&"struck_front", _struck * FRONT_SPEED if _struck < INF else 0.0)
@@ -64,6 +69,11 @@ func _process(_delta: float) -> void:
 
 func reset() -> void:
 	_struck = INF
+
+
+func _holds(at: Vector2) -> bool:
+	var left_out := Vector2(cut) * TILE
+	return _rect.has_point(at) and (at.x > _rect.position.x + left_out.x or at.y < _rect.end.y - left_out.y)
 
 
 func _beat_light(age: float) -> float:

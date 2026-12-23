@@ -12,6 +12,7 @@ const WHIRL := 0.035
 ## the pile as it pays out, side by side
 @export var piles: Texture2D
 @export var link: Texture2D
+@export var grip: RopeSettings
 
 ## out at the last flag, so death and a save leave it so
 @export_storage var kept_out := false
@@ -39,6 +40,8 @@ func _ready() -> void:
 		return
 	rope = ROPE.instantiate() as Rope
 	rope.segment_count = roundi(length * TILE / rope.segment_spacing)
+	rope.link = link
+	rope.settings = grip
 	add_child(rope)
 	_halls.turned.connect(_on_turned)
 	_fsm.host = self

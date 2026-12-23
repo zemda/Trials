@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_3_boot.svg" id="1_3_boot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_4_harpoon.svg" id="1_4_harpoon"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_5_tendon.svg" id="tendon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_8_collar_left.svg" id="collar_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_8_collar_right.svg" id="collar_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/throat/1_12_wrap.svg" id="wrap"]
 
 [sub_resource type="Animation" id="SwordfishRest"]
 resource_name = "RESET"
@@ -290,8 +293,8 @@ position = Vector2(272, 112)
 position = Vector2(336, 112)
 
 [node name="Room" parent="." instance=ExtResource("p_room")]
-position = Vector2(496, -288)
-size = Vector2i(62, 38)
+position = Vector2(440, -288)
+size = Vector2i(69, 38)
 
 [node name="View" parent="." instance=ExtResource("p_view")]
 position = Vector2(192, -112)
@@ -302,12 +305,60 @@ position = Vector2(0, -184)
 rotation = 1.5707963
 long = 5.0
 
+[node name="Knot1" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(382, -279)
+texture = ExtResource("wrap")
+centered = false
+
+[node name="Knot2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(405, -279)
+texture = ExtResource("wrap")
+centered = false
+flip_h = true
+
+[node name="Roots1" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(360, -298)
+rotation = 1.5707963
+texture = ExtResource("collar_l")
+
+[node name="Roots2" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(360, -118)
+rotation = 1.5707963
+texture = ExtResource("collar_r")
+
+[node name="Roots3" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(406, -256)
+texture = ExtResource("collar_l")
+
+[node name="Roots4" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(650, -256)
+texture = ExtResource("collar_r")
+
+[node name="Roots5" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(744, -570)
+rotation = 1.5707963
+texture = ExtResource("collar_l")
+
+[node name="Roots6" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(744, -390)
+rotation = 1.5707963
+texture = ExtResource("collar_r")
+
 [node name="RingFirst" parent="." instance=ExtResource("p_ring")]
 position = Vector2(336, -208)
 rotation = 1.5707963
 wide = 8
 thick = 3
 daylight = false
+shuts = 1.05
 
 [node name="PatchSecond" parent="." instance=ExtResource("p_patch")]
 position = Vector2(528, -48)
@@ -318,11 +369,12 @@ position = Vector2(528, -240)
 wide = 12
 thick = 2
 daylight = false
+shuts = 1.05
 
 [node name="PatchThird" parent="." instance=ExtResource("p_patch")]
-position = Vector2(384, -456)
+position = Vector2(384, -416)
 rotation = 1.5707963
-long = 5.0
+long = 7.0
 
 [node name="RingThird" parent="." instance=ExtResource("p_ring")]
 position = Vector2(720, -480)
@@ -330,6 +382,7 @@ rotation = 1.5707963
 wide = 8
 thick = 3
 daylight = false
+shuts = 1.05
 
 [node name="Swordfish" type="Node2D" parent="." node_paths=PackedStringArray("ring")]
 z_index = -2

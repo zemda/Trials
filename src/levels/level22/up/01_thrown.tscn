@@ -274,6 +274,7 @@ position = Vector2(304, 80)
 
 [node name="Shelf1" parent="." instance=ExtResource("d12_softshelf")]
 position = Vector2(72, 0)
+sleeps = true
 
 [node name="Shelf2" parent="." instance=ExtResource("d12_softshelf")]
 position = Vector2(280, -224)

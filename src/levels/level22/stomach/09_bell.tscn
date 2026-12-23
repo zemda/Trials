@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/gullet/thread_light.gd" id="d_light"]
 [ext_resource type="Material" path="res://nodes/environment/world/gullet/bell_threads.tres" id="m_light"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gullet/stomach/2_9_skin_8.svg" id="wide"]
+[ext_resource type="Material" path="res://nodes/environment/world/gullet/bell_vein.tres" id="m_vein"]
 
 [node name="B09Bell" type="Node2D" unique_id=227597532]
 
@@ -111,4 +112,10 @@ scale = Vector2(1, -1)
 script = ExtResource("d_light")
 threads = ExtResource("m_light")
 
+[node name="VeinLight" type="Node" parent="."]
+script = ExtResource("d_light")
+threads = ExtResource("m_vein")
+lasts = 8.0
+
 [connection signal="struck" from="Pieces/ChurchBell" to="Light" method="run_from"]
+[connection signal="struck" from="Pieces/ChurchBell" to="VeinLight" method="run_from"]

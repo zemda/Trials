@@ -17,8 +17,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/03_rib.svg" id="d16_03_rib"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/06_chain.svg" id="d17_06_chain"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/06_bar.svg" id="d18_06_bar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_coils/play/06_glints.svg" id="d19_06_glint"]
 [ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="d20_sound_lo"]
+
+[sub_resource type="RectangleShape2D" id="Gate"]
+size = Vector2(16, 224)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6m3tr"]
 shader = ExtResource("6_uwnh0")
@@ -104,7 +106,7 @@ way = PackedVector2Array(4, 3, 110, 3)
 trail = PackedVector2Array()
 speed = 10.0
 in_dark = true
-room = Rect2(0, -15, 111, 29)
+room = Rect2(0, -15, 111, 18.3)
 
 [node name="Dark" parent="." unique_id=1325942198 instance=ExtResource("5_4um2j")]
 physics_interpolation_mode = 2
@@ -116,6 +118,15 @@ cut = Vector2i(16, 7)
 [node name="Weight" parent="." unique_id=1702904752 instance=ExtResource("7_gsgex")]
 position = Vector2(80, -144)
 drop = 132.0
+
+[node name="RidesIn" type="Area2D" parent="."]
+position = Vector2(136, -64)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="RidesIn"]
+shape = SubResource("Gate")
 
 [node name="Ring1" parent="." unique_id=5560734 instance=ExtResource("8_27oyg")]
 position = Vector2(328, 48)
@@ -167,19 +178,19 @@ centered = false
 
 [node name="Prop2" type="Sprite2D" parent="." unique_id=1500707366]
 z_index = -2
-position = Vector2(700, 36)
+position = Vector2(668, 36)
 texture = ExtResource("d13_01_prop_")
 centered = false
 
 [node name="Prop3" type="Sprite2D" parent="." unique_id=779471536]
 z_index = -2
-position = Vector2(876, 36)
+position = Vector2(924, 36)
 texture = ExtResource("d12_01_prop")
 centered = false
 
 [node name="Prop4" type="Sprite2D" parent="." unique_id=806444819]
 z_index = -2
-position = Vector2(1100, 36)
+position = Vector2(1052, 36)
 texture = ExtResource("d13_01_prop_")
 centered = false
 
@@ -191,13 +202,13 @@ centered = false
 
 [node name="Prop6" type="Sprite2D" parent="." unique_id=1579105855]
 z_index = -2
-position = Vector2(1324, 36)
+position = Vector2(1308, 36)
 texture = ExtResource("d13_01_prop_")
 centered = false
 
 [node name="Prop7" type="Sprite2D" parent="." unique_id=689442473]
 z_index = -2
-position = Vector2(1612, 36)
+position = Vector2(1564, 36)
 texture = ExtResource("d12_01_prop")
 centered = false
 
@@ -276,24 +287,6 @@ texture = ExtResource("d18_06_bar")
 centered = false
 flip_h = true
 
-[node name="Rim" parent="Ring1/Flesh"]
-color = Color(1, 1, 1, 1)
-texture = ExtResource("d19_06_glint")
-uv = PackedVector2Array(0, 0, 48, 0, 48, 38, 0, 38)
-polygon = PackedVector2Array(-0.5, 0.6, 0.5, 0.6, 0.5, 1, -0.5, 1)
-
-[node name="Rim" parent="Ring2/Flesh"]
-color = Color(1, 1, 1, 1)
-texture = ExtResource("d19_06_glint")
-uv = PackedVector2Array(0, 0, 48, 0, 48, 38, 0, 38)
-polygon = PackedVector2Array(-0.5, 0.6, 0.5, 0.6, 0.5, 1, -0.5, 1)
-
-[node name="Rim" parent="Ring3/Flesh"]
-color = Color(1, 1, 1, 1)
-texture = ExtResource("d19_06_glint")
-uv = PackedVector2Array(0, 0, 48, 0, 48, 38, 0, 38)
-polygon = PackedVector2Array(-0.5, 0.6, 0.5, 0.6, 0.5, 1, -0.5, 1)
-
 [node name="Breath1" type="VisibleOnScreenNotifier2D" parent="." unique_id=97937136]
 script = ExtResource("d20_sound_lo")
 key = &"ring_breath"
@@ -312,6 +305,8 @@ key = &"ring_breath"
 position = Vector2(1288, 24)
 reach = 420.0
 
+[connection signal="body_entered" from="RidesIn" to="Weight" method="fall" flags=3 unbinds=1]
+
 [editable path="Road"]
 
 [editable path="Bone1"]
@@ -321,9 +316,3 @@ reach = 420.0
 [editable path="Bone3"]
 
 [editable path="Bone4"]
-
-[editable path="Ring1"]
-
-[editable path="Ring2"]
-
-[editable path="Ring3"]
