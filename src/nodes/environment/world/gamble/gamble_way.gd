@@ -1,40 +1,31 @@
 class_name GambleWay
 extends Node2D
-## one of the two ways a throw can go: dashes that set out, a lamp at their end and one where he comes down
-
-const DASH := 6.0
-## px of the way that are drawn, the first ones lie in the thing that throws
-const DRAWN := Vector2(48.0, 150.0)
-const UNLIT := 0.3
-## the far lamp hangs over his head
-const OVER_HEAD := Vector2(0.0, -56.0)
+## one of the two ways a throw can go
 
 var lit := false:
 	set(value):
 		lit = value
-		self_modulate.a = 1.0 if lit else UNLIT
-		_near.get_node("Lit").visible = lit
-		_far.get_node("Lit").visible = lit
+		_show_lit()
 
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 var _rise := 0.0
-
-@onready var _near: Sprite2D = $Near
-@onready var _far: Sprite2D = $Far
 
 
 func lead(from: Vector2, to: Vector2, rise: float) -> void:
 	_from = from
 	_to = to
 	_rise = rise
-	_near.global_position = at(_part_at(DRAWN.y + DASH))
-	_far.global_position = to + OVER_HEAD
 	lit = false
 
 
 func set_out_from(from: Vector2) -> void:
 	_from = from
+
+
+## its near end goes along with what throws
+func start_at(x: float) -> void:
+	global_position.x = x
 
 
 ## where he is after this part of the flight, 0 to 1
@@ -51,11 +42,5 @@ func side() -> float:
 	return signf(_to.x - _from.x)
 
 
-func _part_at(distance: float) -> float:
-	return distance / ((at(0.01) - at(0.0)).length() * 100.0)
-
-
-func _draw() -> void:
-	var step := _part_at(DASH)
-	for i in range(int(DRAWN.x / DASH), int(DRAWN.y / DASH), 2):
-		draw_line(to_local(at(step * i)), to_local(at(step * (i + 1))), Color.WHITE, 2.0)
+func _show_lit() -> void:
+	pass

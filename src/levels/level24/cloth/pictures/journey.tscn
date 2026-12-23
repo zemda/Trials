@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_picture.gd" id="pic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/journey.svg" id="texture"]
+
+[node name="Journey" type="Node2D"]
+script = ExtResource("pic")
+texture = ExtResource("texture")
+steps = Array[Vector3i]([Vector3i(516, 56, 108), Vector3i(4, 56, 110), Vector3i(524, 56, 104)])
+sewn_from = 0
+last_reach = 52.0
+rests = 3.6
+is_visited = true

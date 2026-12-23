@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_h0tcw"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_a511p"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_k03s5"]
-[ext_resource type="Resource" path="res://levels/background/themes/statuary.tres" id="4_onlbm"]
+[ext_resource type="Resource" path="res://levels/background/themes/statuary_house.tres" id="4_onlbm"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_oub8b"]
 [ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_vyfbg"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_vhell"]
@@ -17,6 +17,11 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="15_u4dbu"]
 [ext_resource type="PackedScene" path="res://levels/level_done_area/LevelDoneArea.tscn" id="16_qgoap"]
 [ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="17_kqopw"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_creep.tscn" id="18_g11ue"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/left_body.tscn" id="19_t4pru"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hall_mask.tscn" id="20_vf0at"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask_mirror.tscn" id="21_45qf2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/last_veil.tscn" id="22_0geh1"]
 
 [node name="Level 25 house" type="Node2D" unique_id=85663243 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_h0tcw")
@@ -26,7 +31,7 @@ camera_limit_bottom = 144.0
 level_name = "Level 25 house"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 192.0
-abilities = 53
+abilities = 29
 
 [node name="Timer" type="CanvasLayer" parent="." unique_id=905532495]
 layer = 0
@@ -74,19 +79,56 @@ tile_map_data = PackedByteArray("AAD7AQ8A///////////6AQ8A///////////5AQ8A///////
 [node name="HookPoints" type="Node" parent="." unique_id=933595147]
 
 [node name="HookPoint" parent="HookPoints" unique_id=1289418622 instance=ExtResource("15_u4dbu")]
-position = Vector2(2688, -176)
+position = Vector2(2704, -208)
 
 [node name="HookPoint2" parent="HookPoints" unique_id=115535505 instance=ExtResource("15_u4dbu")]
-position = Vector2(3040, -176)
+position = Vector2(3040, -208)
 
 [node name="HookPoint3" parent="HookPoints" unique_id=719170283 instance=ExtResource("15_u4dbu")]
-position = Vector2(3392, -176)
+position = Vector2(3376, -208)
 
 [node name="LevelDoneArea" parent="." unique_id=227903051 instance=ExtResource("16_qgoap")]
-position = Vector2(7880, 24)
+position = Vector2(7752, 24)
 scale_factor = 0.3
 
 [node name="Objects" type="Node" parent="." unique_id=238520044]
 
 [node name="Gaze" parent="Objects" unique_id=1440691949 instance=ExtResource("17_kqopw")]
 position = Vector2(144, -48)
+
+[node name="StoneCreep" parent="Objects" unique_id=231295626 instance=ExtResource("18_g11ue")]
+position = Vector2(-40, -232)
+
+[node name="LeftBody" parent="Objects" unique_id=1238498602 instance=ExtResource("19_t4pru")]
+
+[node name="HerEyes" parent="Objects" unique_id=114085829 instance=ExtResource("20_vf0at")]
+position = Vector2(5016, 0)
+
+[node name="Look" parent="Objects/HerEyes" index="0"]
+light = Color(1, 0.9, 0.68, 0.12)
+edge = Color(1, 0.93, 0.74, 0.8)
+falls = 136.0
+thick = 448.0
+far = 4280.0
+
+[node name="Face" parent="Objects/HerEyes" index="0"]
+visible = false
+
+[node name="MaskMirror" parent="Objects" unique_id=2021009243 node_paths=PackedStringArray("mask") instance=ExtResource("21_45qf2")]
+position = Vector2(3720, 0)
+mask = NodePath("../HerEyes")
+
+[node name="Look" parent="Objects/MaskMirror" index="0"]
+light = Color(1, 0.9, 0.68, 0.12)
+edge = Color(1, 0.93, 0.74, 0.8)
+falls = 136.0
+thick = 128.0
+far = 780.0
+
+[node name="LastVeil" parent="Objects" unique_id=1551217404 instance=ExtResource("22_0geh1")]
+position = Vector2(7736, 32)
+pose = 1
+behind = NodePath("../../LevelDoneArea")
+
+[editable path="Objects/HerEyes"]
+[editable path="Objects/MaskMirror"]

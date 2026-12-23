@@ -41,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	_come(_way.step(float(_time > waits and _time < waits + stays), delta))
 	if not _is_down and _way.value > 0.97:
 		_is_down = true
+		($Cue as SoundCue).say(&"leg_down")
 		_give.ring(_stand - _cloth.corner(), weight)
 	if _time > waits + stays and _way.value < 0.01:
 		reset()

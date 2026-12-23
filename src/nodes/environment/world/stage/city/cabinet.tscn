@@ -4,6 +4,14 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble_way.tscn" id="way"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/tick.wav" id="tick"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/gamble/shot.wav" id="shot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/cabinet_open.svg" id="open"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/cabinet_shut.svg" id="shut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/cabinet_foot.svg" id="foot"]
+
+[sub_resource type="Gradient" id="Paper"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5, 0.78)
+colors = PackedColorArray(0.66, 0.6, 0.49, 1, 0.38, 0.1, 0.1, 1, 0.5, 0.37, 0.16, 1)
 
 [node name="Cabinet" type="Node2D" node_paths=PackedStringArray("box", "door", "ahead_box", "behind_box", "confetti") groups=["storable"]]
 z_index = -1
@@ -15,47 +23,40 @@ behind_box = NodePath("BehindBox")
 confetti = NodePath("Confetti")
 ahead_rise = 0.0
 behind_rise = 0.0
-fuse = 3.0
+fuse = 1.5
 flight = 0.3
 
-[node name="Foot" type="Polygon2D" parent="."]
-color = Color(0.2, 0.14, 0.16, 1)
-polygon = PackedVector2Array(-22, 2, 22, 2, 24, 16, -24, 16)
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("foot")
+centered = false
+offset = Vector2(-25, -1)
 
 [node name="Box" type="Node2D" parent="."]
 
-[node name="Wood" type="Polygon2D" parent="Box"]
-color = Color(0.3, 0.2, 0.22, 1)
-polygon = PackedVector2Array(-18, -52, 18, -52, 18, 2, -18, 2)
+[node name="Wood" type="Sprite2D" parent="Box"]
+texture = ExtResource("open")
+centered = false
+offset = Vector2(-20, -54)
 
-[node name="Dark" type="Polygon2D" parent="Box"]
-color = Color(0.05, 0.05, 0.07, 1)
-polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
-
-[node name="Door" type="Polygon2D" parent="Box"]
+[node name="Door" type="Sprite2D" parent="Box"]
 visible = false
-color = Color(0.42, 0.26, 0.28, 1)
-polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+texture = ExtResource("shut")
+centered = false
+offset = Vector2(-14, -48)
 
 [node name="AheadBox" type="Node2D" parent="."]
 
-[node name="Wood" type="Polygon2D" parent="AheadBox"]
-color = Color(0.3, 0.2, 0.22, 1)
-polygon = PackedVector2Array(-18, -52, 18, -52, 18, 2, -18, 2)
-
-[node name="Dark" type="Polygon2D" parent="AheadBox"]
-color = Color(0.05, 0.05, 0.07, 1)
-polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+[node name="Wood" type="Sprite2D" parent="AheadBox"]
+texture = ExtResource("open")
+centered = false
+offset = Vector2(-20, -54)
 
 [node name="BehindBox" type="Node2D" parent="."]
 
-[node name="Wood" type="Polygon2D" parent="BehindBox"]
-color = Color(0.3, 0.2, 0.22, 1)
-polygon = PackedVector2Array(-18, -52, 18, -52, 18, 2, -18, 2)
-
-[node name="Dark" type="Polygon2D" parent="BehindBox"]
-color = Color(0.05, 0.05, 0.07, 1)
-polygon = PackedVector2Array(-13, -46, 13, -46, 13, 2, -13, 2)
+[node name="Wood" type="Sprite2D" parent="BehindBox"]
+texture = ExtResource("open")
+centered = false
+offset = Vector2(-20, -54)
 
 [node name="Behind" parent="." instance=ExtResource("way")]
 
@@ -86,5 +87,4 @@ initial_velocity_min = 60.0
 initial_velocity_max = 190.0
 scale_amount_min = 1.5
 scale_amount_max = 3.0
-hue_variation_max = 1.0
-color = Color(0.85, 0.35, 0.3, 1)
+color_initial_ramp = SubResource("Paper")

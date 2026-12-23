@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="support"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/post.svg" id="post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/post_foot.svg" id="post_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/post_cap.svg" id="post_cap"]
+
+[node name="EncorePost" type="Node2D"]
+script = ExtResource("support")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("post")
+centered = false
+offset = Vector2(-6, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 96)
+
+[node name="Foot" type="Sprite2D" parent="."]
+texture = ExtResource("post_foot")
+centered = false
+offset = Vector2(-13, -9)
+
+[node name="Cap" type="Sprite2D" parent="."]
+texture = ExtResource("post_cap")
+centered = false
+offset = Vector2(-26, 0)

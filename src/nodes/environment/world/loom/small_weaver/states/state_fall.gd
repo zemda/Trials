@@ -25,6 +25,7 @@ func update(delta: float) -> void:
 	var hit := weaver.get_world_2d().direct_space_state.intersect_ray(_ray)
 	weaver.position.y += (hit.position.y - at.y) if hit else _speed * delta
 	if hit:
+		weaver.cue.say(&"thud", 0.6)
 		transition_to.emit(states.LIE)
 	elif weaver.position.y > weaver.home.y + LOST:
 		transition_to.emit(states.HOME)

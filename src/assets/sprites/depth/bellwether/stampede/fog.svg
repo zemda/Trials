@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="2" viewBox="0 0 512 2">
+<defs>
+<linearGradient id="hour0" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#030406"/><stop offset="0.17" stop-color="#040608"/><stop offset="0.29" stop-color="#06090b"/><stop offset="0.365" stop-color="#090d10"/><stop offset="0.427" stop-color="#0e1316"/><stop offset="0.477" stop-color="#141b1e"/><stop offset="0.527" stop-color="#1f2729"/><stop offset="0.596" stop-color="#2d3638"/><stop offset="0.683" stop-color="#30393a"/><stop offset="0.769" stop-color="#1f2627"/><stop offset="0.865" stop-color="#0f1415"/><stop offset="1" stop-color="#07090b"/></linearGradient>
+<linearGradient id="hour1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#040609"/><stop offset="0.17" stop-color="#06080c"/><stop offset="0.29" stop-color="#090c11"/><stop offset="0.365" stop-color="#0d1217"/><stop offset="0.427" stop-color="#12191e"/><stop offset="0.477" stop-color="#1b2328"/><stop offset="0.527" stop-color="#283135"/><stop offset="0.596" stop-color="#3a4345"/><stop offset="0.683" stop-color="#3b4445"/><stop offset="0.769" stop-color="#242c2e"/><stop offset="0.865" stop-color="#111618"/><stop offset="1" stop-color="#080a0c"/></linearGradient>
+</defs>
+<rect y="0" width="512" height="1" fill="url(#hour0)"/>
+<rect y="1" width="512" height="1" fill="url(#hour1)"/>
+</svg>

@@ -15,12 +15,21 @@ extends Node2D
 @export var rests := 0.4
 ## he is woven into it himself
 @export var shows_him := false
+## what he sews comes on the other side, a white one of him runs there
+@export var mirrors := false
+## px of a hole whose ends hang down in violet, no small weaver gets over it, with 0 none do
+@export var frays_from := 0.0
 ## the shadow of her leg falls on it when it is done
 @export var is_visited := false
 
 var cloth: LoomCloth:
 	get:
-		return owner as LoomCloth
+		if cloth == null:
+			var above := get_parent()
+			while not above is LoomCloth:
+				above = above.get_parent()
+			cloth = above
+		return cloth
 
 
 func turn_on(on: bool) -> void:

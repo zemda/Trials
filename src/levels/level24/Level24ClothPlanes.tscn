@@ -1,0 +1,363 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="sides"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="joints"]
+[ext_resource type="Resource" path="res://levels/level24/Level24ClothLight.tres" id="light"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/hall_hours.gd" id="hall_hours"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/hall_thing.gd" id="hall_thing"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/hall_lamp.gd" id="hall_lamp"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/hall_sway.gd" id="hall_sway"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/hall_dust.gd" id="hall_dust"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/cloth_glow.gd" id="cloth_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/hall.svg" id="hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_1.svg" id="lamp_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_2.svg" id="lamp_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_3.svg" id="lamp_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_4.svg" id="lamp_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_5.svg" id="lamp_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_6.svg" id="lamp_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_1_body.svg" id="lamp_1_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_2_body.svg" id="lamp_2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/lamp_3_body.svg" id="lamp_3_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/hall_shine.svg" id="hall_shine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/posts.svg" id="posts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/posts_lamp.svg" id="posts_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/posts_shine.svg" id="posts_shine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/her_cloth.svg" id="her_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/her_cloth_lamp.svg" id="her_cloth_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/her_cloth_shine.svg" id="her_cloth_shine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/his_cloth.svg" id="his_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/his_cloth_lamp.svg" id="his_cloth_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/his_cloth_shine.svg" id="his_cloth_shine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/leg_far.svg" id="leg_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/leg.svg" id="leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/leg_near.svg" id="leg_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/leg_near_shine.svg" id="leg_near_shine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/cloth/post_light.svg" id="post_light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.12, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="ducks"]
+_limits = [0.0, 1.0, 0.0, 0.6]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.09, 0.16), 0.0, 0.0, 1, 1, Vector2(0.16, 0.16), 0.0, 0.0, 1, 1, Vector2(0.32, 0.72), 0.0, 0.0, 1, 1, Vector2(0.6, 1), 0.0, 0.0, 1, 1]
+point_count = 5
+
+[sub_resource type="Curve" id="goes_out"]
+_limits = [0.0, 1.0, 0.0, 0.9]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.09, 0.1), 0.0, 0.0, 1, 1, Vector2(0.2, 0.1), 0.0, 0.0, 1, 1, Vector2(0.3, 0.62), 0.0, 0.0, 1, 1, Vector2(0.36, 0.2), 0.0, 0.0, 1, 1, Vector2(0.44, 0.42), 0.0, 0.0, 1, 1, Vector2(0.55, 0.12), 0.0, 0.0, 1, 1, Vector2(0.62, 0.16), 0.0, 0.0, 1, 1, Vector2(0.9, 0), 0.0, 0.0, 1, 1]
+point_count = 9
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Hours" type="Node" parent="."]
+script = ExtResource("hall_hours")
+
+[node name="Vista" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(320, 112, 864, 512)
+closed = true
+calm = 0.4
+
+[node name="Hall" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+structure = ExtResource("hall")
+art_offset = Vector2(-110, -103)
+stacked = false
+distant = true
+still = true
+level_shadows = false
+near_scale = 0.44
+far_scale = 0.44
+
+[node name="Lamp6" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(319, -80)
+texture = ExtResource("lamp_6")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(0, 2)
+flame = 6
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Lamp5" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(305, -80)
+texture = ExtResource("lamp_5")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(1, 2)
+flame = 5
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Lamp4" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(251, -80)
+texture = ExtResource("lamp_4")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(2, 1)
+flame = 4
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Lamp3" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(89, -90)
+texture = ExtResource("lamp_3")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(3, 2)
+flame = 3
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Shade" type="Sprite2D" parent="Vista/Hall/Lamp3" node_paths=PackedStringArray("hours")]
+position = Vector2(268, 10)
+texture = ExtResource("lamp_3_body")
+centered = false
+script = ExtResource("hall_sway")
+hours = NodePath("../../../../Hours")
+offset = Vector2(-5, 0)
+push = 0.24
+swings = 0.78
+
+[node name="Lamp2" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(-110, -103)
+texture = ExtResource("lamp_2")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(4, 1)
+flame = 2
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Shade" type="Sprite2D" parent="Vista/Hall/Lamp2" node_paths=PackedStringArray("hours")]
+position = Vector2(507, 64)
+texture = ExtResource("lamp_2_body")
+centered = false
+script = ExtResource("hall_sway")
+hours = NodePath("../../../../Hours")
+offset = Vector2(-8, 0)
+push = -0.26
+swings = 0.7
+
+[node name="Lamp1" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(-110, -103)
+texture = ExtResource("lamp_1")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(4, 3)
+flame = 1
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Shade" type="Sprite2D" parent="Vista/Hall/Lamp1" node_paths=PackedStringArray("hours")]
+position = Vector2(451, 0)
+texture = ExtResource("lamp_1_body")
+centered = false
+script = ExtResource("hall_sway")
+hours = NodePath("../../../../Hours")
+offset = Vector2(-14, 0)
+push = 0.3
+swings = 0.62
+
+[node name="Dust" type="CPUParticles2D" parent="Vista/Hall/Lamp1" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(455, 73)
+emitting = false
+amount = 70
+lifetime = 2.3
+one_shot = true
+explosiveness = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(170, 4)
+direction = Vector2(0, 1)
+spread = 10.0
+gravity = Vector2(0, 34)
+initial_velocity_min = 6.0
+initial_velocity_max = 46.0
+color = Color(0.36, 0.3, 0.23, 1)
+color_ramp = SubResource("fades")
+script = ExtResource("hall_dust")
+hours = NodePath("../../../../Hours")
+
+[node name="Shine" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(-110, -103)
+texture = ExtResource("hall_shine")
+centered = false
+script = ExtResource("cloth_glow")
+hours = NodePath("../../../Hours")
+
+[node name="LegFar" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+position = Vector2(366, -6)
+texture = ExtResource("leg_far")
+centered = false
+script = ExtResource("hall_thing")
+hours = NodePath("../../../Hours")
+from = Vector2i(2, 3)
+until = Vector2i(3, 3)
+
+[node name="Leg" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+position = Vector2(254, -17)
+texture = ExtResource("leg")
+centered = false
+script = ExtResource("hall_thing")
+hours = NodePath("../../../Hours")
+from = Vector2i(3, 3)
+until = Vector2i(4, 3)
+
+[node name="HerCloth" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+position = Vector2(-110, -103)
+texture = ExtResource("her_cloth")
+centered = false
+script = ExtResource("hall_thing")
+hours = NodePath("../../../Hours")
+until = Vector2i(0, 3)
+
+[node name="Lamp" type="Sprite2D" parent="Vista/Hall/HerCloth" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+texture = ExtResource("her_cloth_lamp")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../../Hours")
+until = Vector2i(4, 3)
+flame = 1
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Shine" type="Sprite2D" parent="Vista/Hall/HerCloth" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+texture = ExtResource("her_cloth_shine")
+centered = false
+script = ExtResource("cloth_glow")
+hours = NodePath("../../../../Hours")
+
+[node name="HisCloth" type="Sprite2D" parent="Vista/Hall" node_paths=PackedStringArray("hours")]
+position = Vector2(-110, -103)
+texture = ExtResource("his_cloth")
+centered = false
+script = ExtResource("hall_thing")
+hours = NodePath("../../../Hours")
+from = Vector2i(1, 3)
+
+[node name="Lamp" type="Sprite2D" parent="Vista/Hall/HisCloth" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+texture = ExtResource("his_cloth_lamp")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../../Hours")
+until = Vector2i(4, 3)
+flame = 1
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Shine" type="Sprite2D" parent="Vista/Hall/HisCloth" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+texture = ExtResource("his_cloth_shine")
+centered = false
+script = ExtResource("cloth_glow")
+hours = NodePath("../../../../Hours")
+
+[node name="Posts" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+structure = ExtResource("posts")
+art_offset = Vector2(56, -22)
+stacked = false
+still = true
+level_shadows = false
+near_scale = 0.66
+far_scale = 0.66
+
+[node name="Lamp" type="Sprite2D" parent="Vista/Posts" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(342, -22)
+texture = ExtResource("posts_lamp")
+centered = false
+script = ExtResource("hall_lamp")
+hours = NodePath("../../../Hours")
+until = Vector2i(4, 3)
+flame = 1
+ducks = SubResource("ducks")
+goes_out = SubResource("goes_out")
+
+[node name="Shine" type="Sprite2D" parent="Vista/Posts" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+position = Vector2(302, -22)
+texture = ExtResource("posts_shine")
+centered = false
+script = ExtResource("cloth_glow")
+hours = NodePath("../../../Hours")
+
+[node name="LegNear" type="Sprite2D" parent="Vista/Posts" node_paths=PackedStringArray("hours")]
+position = Vector2(699, -22)
+texture = ExtResource("leg_near")
+centered = false
+script = ExtResource("hall_thing")
+hours = NodePath("../../../Hours")
+from = Vector2i(4, 3)
+
+[node name="Shine" type="Sprite2D" parent="Vista/Posts/LegNear" node_paths=PackedStringArray("hours")]
+material = SubResource("add")
+texture = ExtResource("leg_near_shine")
+centered = false
+script = ExtResource("cloth_glow")
+hours = NodePath("../../../../Hours")
+
+[node name="PostLeft" type="PointLight2D" parent="." node_paths=PackedStringArray("hours")]
+position = Vector2(432, 580)
+scale = Vector2(-1, 1)
+color = Color(0.86, 0.74, 1, 1)
+energy = 2.2
+range_z_min = -1
+range_z_max = 8
+texture = ExtResource("post_light")
+offset = Vector2(48, -224)
+script = ExtResource("cloth_glow")
+hours = NodePath("../Hours")
+grows = NodePath("scale:y")
+span = Vector2(0.16, 0.9)
+
+[node name="PostRight" type="PointLight2D" parent="." node_paths=PackedStringArray("hours")]
+position = Vector2(1072, 580)
+scale = Vector2(1, 1)
+color = Color(0.86, 0.74, 1, 1)
+energy = 2.2
+range_z_min = -1
+range_z_max = 8
+texture = ExtResource("post_light")
+offset = Vector2(48, -224)
+script = ExtResource("cloth_glow")
+hours = NodePath("../Hours")
+grows = NodePath("scale:y")
+span = Vector2(0.16, 0.9)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("sides")
+face_detail = ExtResource("joints")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.86, 0.82, 0.76, 0.3)

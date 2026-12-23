@@ -40,7 +40,8 @@ func _physics_process(_delta: float) -> void:
 	if flow != _felt and (flow != 0 or _still > BLIP):
 		_felt = flow
 		felt.emit(flow)
-	if ticks != 0:
+	# his body still lies in the rooms that were just put back
+	if ticks != 0 and not GameManager.get_player().is_dead:
 		passed.emit(ticks)
 
 

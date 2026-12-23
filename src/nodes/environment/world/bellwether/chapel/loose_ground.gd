@@ -1,6 +1,9 @@
 class_name LooseGround
 extends Node2D
 
+signal threw
+
+const HEARD := 900.0
 const STONES := 9
 const ART := preload("res://assets/sprites/world/chapel/stone.svg")
 
@@ -20,6 +23,7 @@ func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 	add_to_group(Chapel.LOOSE)
+	threw.connect(SoundCue.under(self, HEARD).say.bind(&"throws"))
 
 
 func footfall() -> void:
@@ -54,6 +58,7 @@ func _throw() -> void:
 	_since_jump = INF
 	var risen := _took_off - _player.global_position.y
 	var up := sqrt(maxf(throws * throws - 2.0 * _player.get_gravity().y * risen, 0.0))
+	threw.emit()
 	_player.launch(Vector2(_player.velocity.x, -up))
 
 

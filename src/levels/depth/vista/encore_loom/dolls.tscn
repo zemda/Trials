@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/lamp_wall.gdshader" id="shade_lamp_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/rail.svg" id="rail"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_loom/limp_row.gd" id="limp_row"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/small_a.svg" id="small_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/small_b.svg" id="small_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/small_c.svg" id="small_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/doll_b.svg" id="doll_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/doll_a.svg" id="doll_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/doll_c.svg" id="doll_c"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Wall"]
+shader = ExtResource("shade_lamp_wall")
+shader_parameter/lamp = Vector2(424, 304)
+shader_parameter/reach = 120.0
+shader_parameter/glow = Color(0.26, 0.15, 0.085, 1)
+shader_parameter/dusk = Color(0.085, 0.072, 0.115, 1)
+shader_parameter/flicker = 0.12
+
+[node name="DollPlanes" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(3448, -640, 1008, 780)
+home = Vector2(3456, 0)
+closed = true
+
+[node name="Room" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.5
+far_scale = 0.496
+
+[node name="Wall" type="Sprite2D" parent="Room"]
+material = SubResource("Wall")
+position = Vector2(-216, -334)
+texture = ExtResource("wall")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 936, 480)
+
+[node name="RailLeft" type="Sprite2D" parent="Room"]
+material = SubResource("Plain")
+position = Vector2(-340, -262)
+texture = ExtResource("rail")
+centered = false
+
+[node name="RailRight" type="Sprite2D" parent="Room"]
+material = SubResource("Plain")
+position = Vector2(396, -262)
+texture = ExtResource("rail")
+centered = false
+
+[node name="Far" type="Node2D" parent="Room"]
+modulate = Color(0.55, 0.55, 0.64, 1)
+script = ExtResource("limp_row")
+sway = 0.5
+stirred = 3.0
+
+[node name="Doll1" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(-120, -248)
+texture = ExtResource("small_a")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+
+[node name="Doll2" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(-66, -248)
+texture = ExtResource("small_b")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+
+[node name="Doll3" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(-10, -248)
+texture = ExtResource("small_c")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+
+[node name="Doll4" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(48, -248)
+texture = ExtResource("small_a")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+
+[node name="Doll5" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(438, -248)
+texture = ExtResource("small_c")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll6" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(490, -248)
+texture = ExtResource("small_b")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll7" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(546, -248)
+texture = ExtResource("small_a")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll8" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(598, -248)
+texture = ExtResource("small_c")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll9" type="Sprite2D" parent="Room/Far"]
+material = SubResource("Plain")
+position = Vector2(652, -248)
+texture = ExtResource("small_b")
+centered = false
+offset = Vector2(-36, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Dolls" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.64
+far_scale = 0.636
+
+[node name="RailLeft" type="Sprite2D" parent="Dolls"]
+material = SubResource("Plain")
+position = Vector2(-340, -334)
+texture = ExtResource("rail")
+centered = false
+
+[node name="RailRight" type="Sprite2D" parent="Dolls"]
+material = SubResource("Plain")
+position = Vector2(520, -334)
+texture = ExtResource("rail")
+centered = false
+
+[node name="Near" type="Node2D" parent="Dolls"]
+modulate = Color(0.8, 0.8, 0.86, 1)
+script = ExtResource("limp_row")
+
+[node name="Doll1" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(-96, -318)
+texture = ExtResource("doll_b")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+
+[node name="Doll2" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(-18, -318)
+texture = ExtResource("doll_a")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+
+[node name="Doll3" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(56, -318)
+texture = ExtResource("doll_c")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+
+[node name="Doll4" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(118, -318)
+texture = ExtResource("doll_b")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+
+[node name="Doll5" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(566, -318)
+texture = ExtResource("doll_a")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll6" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(640, -318)
+texture = ExtResource("doll_c")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll7" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(712, -318)
+texture = ExtResource("doll_b")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+flip_h = true
+
+[node name="Doll8" type="Sprite2D" parent="Dolls/Near"]
+material = SubResource("Plain")
+position = Vector2(786, -318)
+texture = ExtResource("doll_a")
+centered = false
+offset = Vector2(-55, 0)
+texture_filter = 2
+flip_h = true

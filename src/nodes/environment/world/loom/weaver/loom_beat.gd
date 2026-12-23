@@ -3,6 +3,8 @@ extends PhaseBinding
 ## The clock of a loom, in seconds. While its floor shifts the two halves of the warp change places with every clack, else both carry.
 
 signal clacked(count: int)
+## it will not run again
+signal fell_silent
 
 const BOTH := -1
 const SOLID := preload("res://assets/sprites/loom/weaver/warp_solid.svg")
@@ -19,6 +21,7 @@ const FLASH := preload("res://assets/sprites/loom/weaver/warp_flash.svg")
 
 var count := 0
 var runs := false
+var is_spent := false
 ## the first half drops with this clack, 0 never
 var shifts_from := 0
 
@@ -26,13 +29,14 @@ var _time := 0.0
 var _carries := BOTH
 var _blocks: Array[PhaseBlock] = []
 
-@onready var _clack: AudioStreamPlayer = $Clack
+@onready var _voice: LoomVoice = $Voice
 
 
 func _init() -> void:
 	super()
 	process_physics_priority = -10
 	add_to_group(LevelManager.STANDS_STILL)
+	add_to_group(OnTheClack.CLOCK)
 
 
 func _ready() -> void:
@@ -55,10 +59,13 @@ func start() -> void:
 	_carry(BOTH, true)
 
 
-func stop() -> void:
+func stop(for_good := false) -> void:
 	runs = false
 	shifts_from = 0
 	_carry(BOTH, false)
+	if for_good and not is_spent:
+		is_spent = true
+		fell_silent.emit()
 
 
 ## seconds until that clack
@@ -67,6 +74,7 @@ func until(clack: int) -> float:
 
 
 func _physics_process(delta: float) -> void:
+	_voice.run(count * every + _time if runs else -1.0, delta)
 	if not runs:
 		return
 	_time += delta
@@ -79,7 +87,7 @@ func _physics_process(delta: float) -> void:
 	count += 1
 	if _shifts_on(count):
 		_carry(count % 2, false)
-	_clack.play()
+	_voice.strike(count % 2)
 	clacked.emit(count)
 
 

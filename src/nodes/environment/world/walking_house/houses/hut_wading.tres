@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="HouseBuild" format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_build.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_body.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_lights.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/thigh.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/shin.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/foot.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/hut_flank.svg" id="7"]
+
+[resource]
+script = ExtResource("1")
+body = ExtResource("2")
+lights = ExtResource("3")
+flank = ExtResource("7")
+floor_spot = Vector2(104, 150)
+ridge = 104.0
+deck = Vector2(-72, 72)
+wall = 68.0
+eave = 50.0
+thigh = ExtResource("4")
+shin = ExtResource("5")
+foot = ExtResource("6")
+girth = 0.92
+stands = 52.0
+hips = 54.0
+depth = 100.0
+upper = 40.0
+lower = 46.0

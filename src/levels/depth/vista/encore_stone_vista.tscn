@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/sky.svg" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/town.svg" id="town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/structure/middle.svg" id="middle"]
+
+[node name="EncoreStoneVista" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+closed = true
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+still = true
+structure = ExtResource("sky")
+art_offset = Vector2(-416, -245)
+stacked = false
+near_scale = 0.01
+far_scale = 0.01
+distant = true
+
+[node name="Town" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+still = true
+structure = ExtResource("town")
+art_offset = Vector2(-389, -262)
+stacked = false
+near_scale = 0.12
+far_scale = 0.12
+distant = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+still = true
+structure = ExtResource("far")
+art_offset = Vector2(-312, -290)
+stacked = false
+near_scale = 0.42
+far_scale = 0.405
+side_tone = Color(0.165, 0.165, 0.165, 1)
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+still = true
+structure = ExtResource("middle")
+art_offset = Vector2(-261, -290)
+stacked = false
+near_scale = 0.62
+far_scale = 0.59
+side_tone = Color(0.125, 0.125, 0.125, 1)

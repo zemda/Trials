@@ -27,11 +27,22 @@ const DROP_FALL := 150.0
 const DROP_SHINE := 0.55
 # the mirrored one first
 const TURNS: Array[float] = [-1.0, 1.0]
+# mud slides off in these, each that much of the time later
+const SLIDES: Array[float] = [0.18, 0.05, 0.42, 0.0, 0.3, 0.12, 0.5, 0.24]
+
+# of the small pictures: px of the world to one of theirs, floor in one, one of them, how many it gets up in, how many a stride has
+const FAR_PX := 4.0
+const FAR_FLOOR := Vector2(44.0, 72.0)
+const FAR_SIZE := Vector2(88.0, 76.0)
+const FAR_UP := 4
+const FAR_STEPS := 6
+const FAR_STRIDE := 90.0
 
 var build: HouseBuild
 var water := 0.0
 var emblem: Texture2D
 var walks := true
+var mirrored := true
 
 var _canvas: CanvasItem
 var _center := Vector2.ZERO
@@ -53,6 +64,8 @@ func paint(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0, sh
 	_center = center
 	_base = base
 	for up in TURNS:
+		if up < 0.0 and not mirrored:
+			continue
 		_up = up
 		if up > 0.0:
 			_rings(pose)
@@ -67,6 +80,47 @@ func paint(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0, sh
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
+# one small picture for all of it, a row draws its lights after all bodies
+func paint_far(canvas: CanvasItem, pose: HousePose, center: Vector2, base: float, shift: float, lit: bool) -> void:
+	if lit and pose.dark >= 0.5:
+		return
+	_canvas = canvas
+	_shift = shift
+	_center = center
+	_base = base
+	var picture := roundi(clampf(1.0 - pose.sink / HouseHeave.HIGH, 0.0, 1.0) * FAR_UP)
+	if picture == FAR_UP:
+		picture += posmod(floori(pose.at.x / FAR_STRIDE * FAR_STEPS), FAR_STEPS)
+	var part := Rect2(picture * FAR_SIZE.x, 0.0, FAR_SIZE.x, FAR_SIZE.y)
+	var size := size_at(pose.at.y) / _base * FAR_PX
+	for up in TURNS:
+		_up = up
+		canvas.draw_set_transform_matrix(Transform2D(Vector2(size, 0.0), Vector2(0.0, size * up), _seen(Vector3(pose.at.x, 0.0, pose.at.y))))
+		canvas.draw_texture_rect_region(build.far_lights if lit else build.far, Rect2(-FAR_FLOOR, FAR_SIZE), part, _tone(LIGHTS * (1.0 + pose.flare) if lit else BODY))
+
+
+# where a spot of the body is seen, x from its middle and y over the deck
+func place_of(pose: HousePose, spot: Vector2) -> Vector2:
+	return _seen(Vector3(pose.at.x + spot.x, build.stands - pose.sink + spot.y, pose.at.y))
+
+
+# after paint(), held 1 is how it lies on a house asleep
+func bury(art: Texture2D, pose: HousePose, held: float) -> void:
+	var wide := art.get_width() / float(SLIDES.size())
+	var size := size_at(pose.at.y) / _base
+	for up in TURNS:
+		_up = up
+		for i in SLIDES.size():
+			var gone := clampf((1.0 - held - SLIDES[i]) / 0.5, 0.0, 1.0)
+			var high := art.get_height() * (1.0 - gone * gone)
+			if high < 1.0:
+				continue
+			var spot := _seen(Vector3(pose.at.x + (i - SLIDES.size() * 0.5) * wide, high, pose.at.y))
+			_canvas.draw_set_transform_matrix(Transform2D(Vector2(size, 0.0), Vector2(0.0, size * up), spot))
+			_canvas.draw_texture_rect_region(art, Rect2(0.0, 0.0, wide, high), Rect2(i * wide, 0.0, wide, high), _tone(BODY))
+	_canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
 # x along the row, y over the water, z behind the play plane
 func _seen(place: Vector3) -> Vector2:
 	return _center + (Vector2(place.x + _shift, water - place.y * _up) - _center) * (size_at(place.z) / _base)
@@ -77,13 +131,15 @@ func _tone(part: Color) -> Color:
 
 
 func _body(pose: HousePose) -> void:
-	var size := size_at(pose.at.y) / _base
+	var size := size_at(pose.at.y) / _base * build.px
 	var spot := _seen(Vector3(pose.at.x, build.stands - pose.sink, pose.at.y))
 	_canvas.draw_set_transform_matrix(Transform2D(Vector2(size, 0.0), Vector2(0.0, size * _up), spot))
 	_canvas.draw_texture(build.body, -build.floor_spot, _tone(BODY))
 	if pose.dark < 0.5 and pose.flare > -1.0:
 		var shine := _tone(LIGHTS + LIGHTS * maxf(pose.flare, 0.0))
-		_canvas.draw_texture(build.lights, -build.floor_spot, Color(shine, 1.0 + minf(pose.flare, 0.0)))
+		var from := build.lit_from(pose.lit)
+		var part := Rect2(from, 0.0, build.lights.get_width() - from, build.lights.get_height())
+		_canvas.draw_texture_rect_region(build.lights, Rect2(part.position - build.floor_spot, part.size), part, Color(shine, 1.0 + minf(pose.flare, 0.0)))
 	if emblem != null and _up > 0.0:
 		_canvas.draw_texture_rect(emblem, Rect2(-emblem.get_width(), -build.wall * 0.7, emblem.get_width() * 2.0, emblem.get_height() * 2.0), false, PLAIN)
 	if pose.edge > 0.0 and _up > 0.0:

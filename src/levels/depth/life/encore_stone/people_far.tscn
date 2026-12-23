@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/stone_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/city_stone.gd" id="stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_cord.tres" id="cord"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/sits.svg" id="sits"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/crowd.svg" id="crowd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/crowd_top.svg" id="crowd_top"]
+
+[sub_resource type="Gradient" id="IntoTheDark"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Far" type="Node2D"]
+z_index = -5
+texture_filter = 1
+script = ExtResource("plane")
+depth_scale = 0.42
+
+[node name="Sits1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.3
+position = Vector2(6340, 48.571)
+scale = Vector2(2.381, 2.381)
+texture = ExtResource("sits")
+centered = false
+offset = Vector2(-135, -332)
+hframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1)
+heart = Vector2(0, -150)
+girth = 150
+
+[node name="Crowd1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.72
+instance_shader_parameters/air = 0.26
+position = Vector2(4842.857, -39.524)
+scale = Vector2(-2.381, 2.381)
+texture = ExtResource("crowd")
+centered = false
+offset = Vector2(-165, -66)
+vframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 2, 3)
+ends = true
+heart = Vector2(0, -29)
+girth = 70
+
+[node name="Crowd2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.72
+instance_shader_parameters/air = 0.29
+position = Vector2(4859.524, -110.952)
+scale = Vector2(2.381, 2.381)
+texture = ExtResource("crowd")
+centered = false
+offset = Vector2(-165, -66)
+vframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 2, 3)
+ends = true
+heart = Vector2(0, -29)
+girth = 70
+
+[node name="Crowd3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.72
+instance_shader_parameters/air = 0.32
+position = Vector2(4876.19, -182.381)
+scale = Vector2(-2.381, 2.381)
+texture = ExtResource("crowd")
+centered = false
+offset = Vector2(-165, -66)
+vframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 2, 3)
+ends = true
+heart = Vector2(0, -29)
+girth = 70
+
+[node name="CrowdTop1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.72
+instance_shader_parameters/air = 0.35
+position = Vector2(4902.381, -253.81)
+scale = Vector2(2.381, 2.381)
+texture = ExtResource("crowd_top")
+centered = false
+offset = Vector2(-105, -66)
+vframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 2, 3)
+ends = true
+heart = Vector2(0, -29)
+girth = 70
+
+[node name="CrowdTop2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.72
+instance_shader_parameters/air = 0.38
+position = Vector2(4914.286, -318.095)
+scale = Vector2(-2.381, 2.381)
+texture = ExtResource("crowd_top")
+centered = false
+offset = Vector2(-105, -66)
+vframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 2, 3)
+ends = true
+heart = Vector2(0, -29)
+girth = 70
+
+[node name="Thread1" type="Line2D" parent="."]
+material = ExtResource("cord")
+points = PackedVector2Array(4909.524, -491.905, 4909.524, -1277.619)
+width = 3.095
+gradient = SubResource("IntoTheDark")

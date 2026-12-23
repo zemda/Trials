@@ -5,15 +5,18 @@ extends StaticBody2D
 signal torn(at: Vector2)
 
 const TILE := 16.0
-const CANVAS := Color(0.5, 0.47, 0.42)
-const PAINT := Color(0.33, 0.31, 0.3)
 const DARK := Color(0.03, 0.03, 0.05)
 
 ## tiles, over its place
 @export var size := Vector2(0.5, 20.0)
-## tiles of the painted side that are seen behind the play plane, below 0 to the left
+## tiles of the wall that are seen behind the play plane, below 0 to the left
 @export var shows := -4.0
+## tiles over itself, its right end is the solid edge
+@export var skin: Texture2D
 @export var hole := 4.0
+## tiles over its place, a lamp behind it shines through there, 0 is none
+@export var lit := 0.0
+@export var light: Texture2D
 @export var stage: TakeStage
 ## s until a new one is let down, 0 waits for the next take
 @export var new_after := 0.0
@@ -37,6 +40,7 @@ var _comes_from := 1.0
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	for shape: CollisionShape2D in [_upper, _lower]:
 		shape.shape = RectangleShape2D.new()
 	if stage != null:
@@ -119,28 +123,33 @@ func watch() -> bool:
 func _draw() -> void:
 	var top := -size.y * TILE
 	var bottom := lerpf(top, 0.0, down)
-	var wide := size.x * TILE
-	_strip(Rect2(minf(shows, 0.0) * TILE, top, absf(shows) * TILE, bottom - top), PAINT.darkened(0.35))
-	_strip(Rect2(-wide * 0.5, top, wide, bottom - top), CANVAS)
-	for storey in range(1, int(size.y / 4.0)):
-		for column in 2:
-			var window := Rect2(minf(shows, 0.0) * TILE + 12.0 + column * 26.0, bottom - storey * 64.0 - 10.0, 12.0, 20.0)
-			if window.position.y > top:
-				_strip(window, PAINT.darkened(0.6))
+	var left := minf(shows, 0.0) * TILE
+	var whole := Rect2(left, top, size.x * TILE * 0.5 - left, bottom - top)
+	if gap == Vector2.ZERO or gap.x <= -bottom or gap.y >= -top:
+		_strip(whole, bottom)
+	else:
+		if -top > gap.x:
+			_strip(Rect2(whole.position, Vector2(whole.size.x, -gap.x - top)), bottom)
+		if -bottom < gap.y:
+			_strip(Rect2(left, -gap.y, whole.size.x, gap.y + bottom), bottom)
 	if _near > 0.0 and gap == Vector2.ZERO:
 		_draw_shadow()
 
 
-func _strip(rect: Rect2, tone: Color) -> void:
-	var from := -rect.position.y
-	var to := -rect.end.y
-	if gap == Vector2.ZERO or gap.x <= to or gap.y >= from:
-		draw_rect(rect, tone)
-		return
-	if from > gap.x:
-		draw_rect(Rect2(rect.position.x, -from, rect.size.x, from - gap.x), tone)
-	if to < gap.y:
-		draw_rect(Rect2(rect.position.x, -gap.y, rect.size.x, gap.y - to), tone)
+# the pattern hangs with it
+func _strip(rect: Rect2, bottom: float) -> void:
+	var from := Vector2(skin.get_width() - size.x * TILE * 0.5 + rect.position.x, rect.position.y - bottom)
+	draw_texture_rect_region(skin, rect, Rect2(from, rect.size))
+	if lit > 0.0:
+		_shine_through(rect)
+
+
+# the lamp stays where it is while the canvas comes down
+func _shine_through(rect: Rect2) -> void:
+	var pool := Rect2(Vector2(size.x * TILE * 0.5 - light.get_width(), -lit * TILE - light.get_height() * 0.5), light.get_size())
+	var seen := pool.intersection(rect)
+	if seen.has_area():
+		draw_texture_rect_region(light, seen, Rect2(seen.position - pool.position, seen.size))
 
 
 # a head with horns, as wide as the canvas when he is there

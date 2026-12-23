@@ -5,10 +5,9 @@ extends Node2D
 signal torn
 
 const TILE := 16.0
-const CANVAS := Color(0.31, 0.27, 0.25)
-const EDGE := Color(0.72, 0.68, 0.6)
 
 @export var hand: BoneHand
+@export var picture: Texture2D
 ## tiles, from its lower left corner
 @export var size := Vector2(12.0, 26.0)
 ## he only has to be in there, px round its place
@@ -60,8 +59,4 @@ func _draw() -> void:
 	var box := Rect2(Vector2(0.0, -size.y) * TILE, size * TILE)
 	var gone := maxf(_falls, 0.0)
 	draw_set_transform(Vector2(0.0, 420.0 * gone * gone), 0.5 * gone * gone, Vector2(1.0, maxf(1.0 - gone * 0.5, 0.1)))
-	draw_rect(box, Color(CANVAS, clampf(1.5 - gone, 0.0, 1.0)))
-	draw_rect(box, Color(EDGE, clampf(1.5 - gone, 0.0, 1.0)), false, 2.0)
-	for i in 3:
-		var y := box.position.y + box.size.y * (i + 1) / 4.0
-		draw_line(Vector2(0.0, y), Vector2(box.end.x, y), Color(EDGE, 0.3 * clampf(1.5 - gone, 0.0, 1.0)), 2.0)
+	draw_texture_rect(picture, box, false, Color(1.0, 1.0, 1.0, clampf(1.5 - gone, 0.0, 1.0)))

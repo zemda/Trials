@@ -1,0 +1,283 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/sky.svg" id="sky"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/sea_on_strings.gdshader" id="sea_on_strings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/sea.svg" id="sea"]
+[ext_resource type="Script" path="res://levels/depth/life/gullet/beast_sheet.gd" id="beast_sheet"]
+[ext_resource type="Script" path="res://nodes/environment/world/second/caught_paint.gd" id="caught_paint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/tower.svg" id="tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/water.svg" id="water"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/mole.svg" id="mole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/town.svg" id="town"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/hung_on_clock.gdshader" id="hung_on_clock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/half_moon.svg" id="half_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/boat_far.svg" id="boat_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/boat_near.svg" id="boat_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/glints.svg" id="glints"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/cloth_bow.svg" id="cloth_bow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/cloth_ship.svg" id="cloth_ship"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/lamp_behind_cloth.gdshader" id="lamp_behind_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/cloth_light.svg" id="cloth_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/cloth_quay.svg" id="cloth_quay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/cloth_moon.svg" id="cloth_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/landing.svg" id="landing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_harbour/last_cloth.svg" id="last_cloth"]
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = ExtResource("sea_on_strings")
+shader_parameter/lamp = Vector2(1688, 177)
+
+[sub_resource type="ShaderMaterial" id="Paint1"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/pivot = Vector2(52, 4)
+shader_parameter/swings = 0.13
+shader_parameter/seconds = 2.7
+shader_parameter/ahead = 0.62
+
+[sub_resource type="ShaderMaterial" id="Paint2"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/pivot = Vector2(125, 352)
+shader_parameter/swings = 0.045
+shader_parameter/moves = Vector2(0, 2)
+shader_parameter/seconds = 2.9
+shader_parameter/ahead = 0.1
+
+[sub_resource type="ShaderMaterial" id="Paint3"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/pivot = Vector2(165, 356)
+shader_parameter/swings = -0.035
+shader_parameter/moves = Vector2(0, 3)
+shader_parameter/seconds = 3.7
+shader_parameter/ahead = 0.8
+
+[sub_resource type="ShaderMaterial" id="Paint4"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/moves = Vector2(11, 1)
+shader_parameter/swings = 0
+shader_parameter/seconds = 2.3
+shader_parameter/ahead = 0.2
+
+[sub_resource type="ShaderMaterial" id="Paint5"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/moves = Vector2(11, 1)
+shader_parameter/swings = 0
+shader_parameter/seconds = 2.3
+shader_parameter/ahead = 0.7
+
+[sub_resource type="ShaderMaterial" id="Paint6"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/moves = Vector2(11, 1)
+shader_parameter/swings = 0
+shader_parameter/seconds = 2.3
+shader_parameter/ahead = 0.1
+
+[sub_resource type="ShaderMaterial" id="Paint7"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/moves = Vector2(11, 1)
+shader_parameter/swings = 0
+shader_parameter/seconds = 2.3
+shader_parameter/ahead = 0.5
+
+[sub_resource type="ShaderMaterial" id="Paint8"]
+shader = ExtResource("lamp_behind_cloth")
+shader_parameter/lamp = Vector2(492, 82)
+
+[sub_resource type="ShaderMaterial" id="Paint9"]
+shader = ExtResource("hung_on_clock")
+shader_parameter/pivot = Vector2(52, 4)
+shader_parameter/swings = 0.1
+shader_parameter/seconds = 3.1
+shader_parameter/ahead = 0.14
+
+[node name="EncoreHarbourVista" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(-176, -336, 7104, 512)
+closed = true
+calm = 0.6
+
+[node name="Night" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("sky")
+art_offset = Vector2(-60, -277)
+stacked = false
+distant = true
+still = true
+level_shadows = false
+near_scale = 0.16
+far_scale = 0.16
+
+[node name="Sea" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.44
+far_scale = 0.44
+
+[node name="Wave" type="Sprite2D" parent="Sea"]
+script = ExtResource("beast_sheet")
+position = Vector2(1080, -299)
+texture = ExtResource("sea")
+centered = false
+material = SubResource("Water")
+
+[node name="CaughtPaint" type="Node" parent="Sea/Wave"]
+script = ExtResource("caught_paint")
+
+[node name="Lighthouse" type="Sprite2D" parent="Sea"]
+position = Vector2(2518, -143)
+texture = ExtResource("tower")
+centered = false
+
+[node name="Cloth" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("water")
+art_offset = Vector2(0, 36)
+stacked = false
+distant = true
+still = true
+level_shadows = false
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Mole" type="Sprite2D" parent="Cloth"]
+position = Vector2(3470, -16)
+texture = ExtResource("mole")
+centered = false
+
+[node name="MoleFar" type="Sprite2D" parent="Cloth"]
+position = Vector2(3990, -10)
+texture = ExtResource("mole")
+centered = false
+flip_h = true
+
+[node name="Town" type="Sprite2D" parent="Cloth"]
+position = Vector2(2104, -314)
+texture = ExtResource("town")
+centered = false
+
+[node name="HalfMoon" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(2676, -271)
+texture = ExtResource("half_moon")
+centered = false
+material = SubResource("Paint1")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/HalfMoon"]
+script = ExtResource("caught_paint")
+
+[node name="BoatFar" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(3286, -314)
+texture = ExtResource("boat_far")
+centered = false
+material = SubResource("Paint2")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/BoatFar"]
+script = ExtResource("caught_paint")
+
+[node name="BoatNear" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(2966, -314)
+texture = ExtResource("boat_near")
+centered = false
+material = SubResource("Paint3")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/BoatNear"]
+script = ExtResource("caught_paint")
+
+[node name="Glints0" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(800, 38)
+texture = ExtResource("glints")
+centered = false
+material = SubResource("Paint4")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/Glints0"]
+script = ExtResource("caught_paint")
+
+[node name="Glints1" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(2080, 38)
+texture = ExtResource("glints")
+centered = false
+material = SubResource("Paint5")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/Glints1"]
+script = ExtResource("caught_paint")
+
+[node name="Glints2" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(2720, 38)
+texture = ExtResource("glints")
+centered = false
+material = SubResource("Paint6")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/Glints2"]
+script = ExtResource("caught_paint")
+
+[node name="Glints3" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(3300, 38)
+texture = ExtResource("glints")
+centered = false
+material = SubResource("Paint7")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/Glints3"]
+script = ExtResource("caught_paint")
+
+[node name="Bow" type="Sprite2D" parent="Cloth"]
+position = Vector2(1620, -314)
+texture = ExtResource("cloth_bow")
+centered = false
+
+[node name="Ship" type="Sprite2D" parent="Cloth"]
+position = Vector2(1310, -314)
+texture = ExtResource("cloth_ship")
+centered = false
+
+[node name="Light" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(548, -314)
+texture = ExtResource("cloth_light")
+centered = false
+material = SubResource("Paint8")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/Light"]
+script = ExtResource("caught_paint")
+
+[node name="Quay" type="Sprite2D" parent="Cloth"]
+position = Vector2(-272, -314)
+texture = ExtResource("cloth_quay")
+centered = false
+
+[node name="Moon" type="Sprite2D" parent="Cloth"]
+script = ExtResource("beast_sheet")
+position = Vector2(374, -285)
+texture = ExtResource("cloth_moon")
+centered = false
+material = SubResource("Paint9")
+
+[node name="CaughtPaint" type="Node" parent="Cloth/Moon"]
+script = ExtResource("caught_paint")
+
+[node name="Quay" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.84
+far_scale = 0.84
+
+[node name="Landing" type="Sprite2D" parent="Quay"]
+position = Vector2(3460, -53)
+texture = ExtResource("landing")
+centered = false
+
+[node name="LastCloth" type="Sprite2D" parent="Quay"]
+position = Vector2(5650, -331)
+texture = ExtResource("last_cloth")
+centered = false

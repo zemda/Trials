@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_kbic8"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_rsf5n"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="taker"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_disc.tscn" id="disc"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="gate"]
 
 [node name="B02CallsThem" type="Node2D" unique_id=367242104]
 
@@ -29,14 +33,19 @@ theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "4.2"
 
-[node name="4-2 n arch they come out of" type="Marker2D" parent="." unique_id=234868423]
+[node name="Arch" parent="." instance=ExtResource("arch")]
 position = Vector2(736, 0)
+figure = ExtResource("taker")
+count = 3
+every = 0.6
+leash = Vector2(400, 1600)
+beat = Rect2(128, -256, 416, 512)
 
-[node name="4-2 D bronze disc from 56 to 62, for three" type="Marker2D" parent="." unique_id=731723928]
+[node name="Disc" parent="." instance=ExtResource("disc")]
 position = Vector2(944, 0)
+channel = "market_disc"
 
-[node name="4-2 three lamps over the disc" type="Marker2D" parent="." unique_id=1215054228]
-position = Vector2(944, -96)
-
-[node name="4-2 G grille, 4 high" type="Marker2D" parent="." unique_id=315109409]
-position = Vector2(1160, 0)
+[node name="Grille" parent="." instance=ExtResource("gate")]
+position = Vector2(1152, -64)
+channel = "market_disc"
+tiles = 4

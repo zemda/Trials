@@ -3,6 +3,9 @@ class_name UnseenStone
 extends Node2D
 ## Stone of a scene, a child of its stage. It wakes a while after the last lamp has left it, in the tick one falls on it it stands.
 
+## it trembles, soon it moves
+signal woke
+
 const LOOK := &"look"
 const EYES := &"eyes"
 ## it trembles in the last part of that while
@@ -50,7 +53,10 @@ func _physics_process(delta: float) -> void:
 	is_lit = lamp != ManyEyes.NOBODY
 	if is_lit != was_lit:
 		_look_like(is_lit, lamp)
+	var was_dark := _dark
 	_dark = 0.0 if is_lit else _dark + delta
+	if was_dark <= wakes - TREMBLES and _dark > wakes - TREMBLES:
+		woke.emit()
 	var pace := 0.0
 	if _dark > wakes:
 		pace = stir(delta)

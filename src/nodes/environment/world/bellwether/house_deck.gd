@@ -2,14 +2,17 @@ class_name HouseDeck
 extends Node2D
 ## a small floor on a house, a chimney top, he jumps up through it and rides it
 
-const STONE := Color(0.24, 0.27, 0.28)
-const LINE := Color(0.72, 0.8, 0.8)
+const STACK: Texture2D = preload("res://assets/sprites/world/bellwether/inside/chimney.svg")
 const THICK := 8.0
+# weed hangs beside the slab
+const BESIDE := 4.0
 
 @export var house: WalkingHouse
 ## px: x of its middle from the house's, height over the ridge
 @export var spot := Vector2(0.0, 48.0)
 @export var width := 48.0
+
+var _carries := false
 
 
 func _init() -> void:
@@ -37,12 +40,17 @@ func _build() -> void:
 
 func _show() -> void:
 	visible = house.is_seen()
-	if visible:
-		HouseRows.show_at(self, house.on_picture(Vector2.ZERO))
+	if not visible:
+		return
+	HouseRows.show_at(self, house.on_picture(Vector2.ZERO))
+	if house.is_here() != _carries:
+		_carries = not _carries
+		queue_redraw()
 
 
+# the stack stops over the ridge, the edge of the roof runs on under it
 func _draw() -> void:
-	var left := spot.x - width * 0.5
-	draw_rect(Rect2(left + 8.0, -spot.y + THICK, width - 16.0, spot.y - THICK), STONE)
-	draw_rect(Rect2(left, -spot.y, width, THICK), STONE)
-	draw_rect(Rect2(left, -spot.y, width, 2.0), LINE)
+	var place := Rect2(spot.x - width * 0.5 - BESIDE, -spot.y, width + BESIDE * 2.0, spot.y - 1.0)
+	draw_texture_rect_region(STACK, place, Rect2(0.0, 0.0, STACK.get_width(), place.size.y))
+	if _carries:
+		draw_rect(Rect2(spot.x - width * 0.5, -spot.y, width, 2.0), InsidePainter.EDGE)

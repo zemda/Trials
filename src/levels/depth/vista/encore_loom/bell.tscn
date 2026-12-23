@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/candle_glow.gdshader" id="shade_candle_glow"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/lamp_wall.gdshader" id="shade_lamp_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/beam.svg" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/limp_bell.svg" id="limp_bell"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/candle.svg" id="candle"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_loom/warm_bell.gd" id="warm_bell"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/bell.svg" id="bell"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="motes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/candles.svg" id="candles"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+shader = ExtResource("shade_candle_glow")
+
+[sub_resource type="ShaderMaterial" id="Wall"]
+shader = ExtResource("shade_lamp_wall")
+shader_parameter/lamp = Vector2(256, 242)
+shader_parameter/reach = 150.0
+shader_parameter/glow = Color(0.62, 0.37, 0.22, 1)
+shader_parameter/dusk = Color(0.15, 0.125, 0.17, 1)
+shader_parameter/flicker = 0.07
+
+[node name="BellPlanes" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(1144, -640, 1008, 720)
+home = Vector2(1152, 0)
+closed = true
+
+[node name="Room" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.5
+far_scale = 0.496
+
+[node name="Wall" type="Sprite2D" parent="Room"]
+material = SubResource("Wall")
+position = Vector2(-216, -334)
+texture = ExtResource("wall")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 936, 460)
+
+[node name="Beam" type="Sprite2D" parent="Room"]
+material = SubResource("Plain")
+position = Vector2(-250, -352)
+texture = ExtResource("beam")
+centered = false
+
+[node name="Limp" type="Sprite2D" parent="Room"]
+material = SubResource("Plain")
+position = Vector2(430, -262)
+texture = ExtResource("limp_bell")
+centered = false
+offset = Vector2(-75, -132)
+
+[node name="Candle" type="Sprite2D" parent="Room"]
+material = SubResource("Lit")
+position = Vector2(40, -70)
+texture = ExtResource("candle")
+centered = false
+offset = Vector2(-95, -70)
+
+[node name="Bell" type="Sprite2D" parent="Room"]
+material = SubResource("Lit")
+position = Vector2(40, -255)
+texture = ExtResource("bell")
+centered = false
+offset = Vector2(-170, -145)
+script = ExtResource("warm_bell")
+texture_filter = 2
+
+[node name="Candles" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.64
+far_scale = 0.636
+
+[node name="Motes" type="CPUParticles2D" parent="Candles"]
+position = Vector2(266, -70)
+amount = 40
+lifetime = 9.0
+preprocess = 9.0
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(44, 150)
+direction = Vector2(0, -1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 26.0
+color = Color(0.8, 0.56, 0.33, 1)
+script = ExtResource("motes")
+
+[node name="Row" type="Sprite2D" parent="Candles"]
+material = SubResource("Plain")
+position = Vector2(336, -262)
+texture = ExtResource("candles")
+centered = false

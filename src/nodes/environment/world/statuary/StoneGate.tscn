@@ -2,8 +2,15 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="gate"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_gate.gd" id="script"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/piece_dress.gd" id="dress"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary/gate_housing.svg" id="housing"]
 
 [node name="StoneGate" instance=ExtResource("gate")]
 script = ExtResource("script")
 tiles = 4
 z_index = 1
+
+[node name="HousingDress" parent="." index="1"]
+script = ExtResource("dress")
+art = ExtResource("housing")
+key = &"gate_housing"

@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone/lamp_dust.gdshader" id="1_dust"]
+
+[resource]
+shader = ExtResource("1_dust")

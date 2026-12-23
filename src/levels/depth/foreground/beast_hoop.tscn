@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/front/hoop.svg" id="art"]
+
+[node name="BeastHoop" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-118, 0, 236, 137)
+parts = Array[Rect2]([Rect2(-118, 0, 36, 60), Rect2(-92, 40, 54, 70), Rect2(-44, 60, 80, 77), Rect2(36, 50, 48, 46), Rect2(76, 0, 42, 60)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-118, 0)

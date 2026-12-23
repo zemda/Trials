@@ -9,11 +9,15 @@ const ROOM := 40.0
 @export var build: HouseBuild
 
 var _body := ChapelBody.new()
+var _nave := ChapelRoom.new()
+var _front := ChapelFront.new()
 var _legs := ChapelLegs.new()
 var _falling := ChapelFalls.new()
 # who paints together on one canvas
 var _near_ones: Array[ChapelBrush] = [_legs, _body]
-var _body_only: Array[ChapelBrush] = [_body]
+var _behind_her: Array[ChapelBrush] = [_nave, _body]
+var _front_only: Array[ChapelBrush] = [_front]
+var _rear: Array[ChapelBrush] = [_front, _legs]
 var _falling_only: Array[ChapelBrush] = [_falling]
 
 @onready var _far: Node2D = $Far
@@ -27,7 +31,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	for brush: ChapelBrush in [_body, _legs, _falling]:
+	for brush: ChapelBrush in [_body, _nave, _front, _legs, _falling]:
 		brush.build = build
 		brush.water = global_position.y + ChapelBrush.BED_Y
 	_far.draw.connect(_paint_far)
@@ -69,15 +73,17 @@ func _paint(_canvas: CanvasItem, _pose: ChapelPose) -> void:
 
 
 func _paint_far() -> void:
-	_begin(_far, build.depth, _near_ones)
+	_begin(_far, build.depth, _rear)
+	if HouseRows.eye() > 1.0:
+		_front.rear()
 	_legs.legs(2)
 	_legs.end()
 
 
 func _paint_room() -> void:
-	_begin(_room, ROOM, _body_only)
+	_begin(_room, ROOM, _behind_her)
 	if shown_pose().inside > 0.0:
-		_body.room()
+		_nave.room()
 	_body.belly()
 	_body.end()
 
@@ -86,9 +92,9 @@ func _paint_facade() -> void:
 	var inside: float = shown_pose().inside
 	_facade.modulate.a = 1.0 - inside
 	if inside < 1.0:
-		_begin(_facade, 0.0, _body_only)
-		_body.facade()
-		_body.end()
+		_begin(_facade, 0.0, _front_only)
+		_front.facade()
+		_front.end()
 
 
 # in the row he is in, whichever that is

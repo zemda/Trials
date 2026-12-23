@@ -23,6 +23,7 @@
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/loose.wav" id="snd_loose"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/puffs.svg" id="puffs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pulse/splinters.svg" id="splinters"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="CanvasItemMaterial" id="Puffs"]
 particles_animation = true
@@ -188,7 +189,12 @@ script = ExtResource("lies")
 [node name="state_lifts" type="Node" parent="FSM"]
 script = ExtResource("lifts")
 
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
 [connection signal="fell" from="." to="Figure/Palm/Air" method="play"]
 [connection signal="loomed" from="." to="Gasp" method="play" unbinds=1]
 [connection signal="rose" from="." to="Figure/Palm/Loose" method="play"]
 [connection signal="struck" from="." to="Figure/Palm/Blow" method="play" unbinds=1]
+[connection signal="loomed" from="." to="Sound" method="say_at" binds=[&"hand_looms"]]

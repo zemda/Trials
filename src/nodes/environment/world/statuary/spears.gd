@@ -7,6 +7,8 @@ signal broke
 const TILE := 16.0
 const QUIVER := 1.0
 const HAZARDS := 4
+# heights of the rows in the picture, from the top
+const ROWS: Array[float] = [16.0, 22.0, 32.0, 48.0, 96.0]
 
 @export_range(1, 32) var tiles := 4
 @export_range(16.0, 96.0, 1.0, "suffix:px") var height := 32.0
@@ -37,7 +39,7 @@ func _ready() -> void:
 	var shape: CollisionShape2D = $HazardArea/Shape
 	shape.shape = points
 	shape.position.y = -points.size.y * 0.5
-	_shafts.region_rect.size = Vector2(width, height)
+	_shafts.region_rect = Rect2(0.0, _row(), width, height)
 	_shafts.offset = Vector2(-width * 0.5, -height)
 	_stumps.region_rect.size.x = width
 	_stumps.offset.x = -width * 0.5
@@ -78,3 +80,12 @@ func _stand(on: bool) -> void:
 	_stumps.visible = not on
 	_hazard.set_deferred(&"collision_layer", HAZARDS if on else 0)
 	set_physics_process(on)
+
+
+func _row() -> float:
+	var top := 0.0
+	for row in ROWS:
+		if row >= height:
+			break
+		top += row
+	return top

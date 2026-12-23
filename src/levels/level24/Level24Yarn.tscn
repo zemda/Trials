@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_4t3n5"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_j7nv6"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_n3gby"]
-[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_jwcmu"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom_yarn.tres" id="4_jwcmu"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_j0px8"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_aadua"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="7_m2fsc"]
@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://levels/level24/yarn/11_fork.tscn" id="18_w011u"]
 [ext_resource type="PackedScene" path="res://levels/level24/yarn/12_window.tscn" id="19_i5hi4"]
 [ext_resource type="PackedScene" path="res://levels/level24/yarn/13_hatch.tscn" id="20_keqr6"]
+[ext_resource type="PackedScene" path="res://levels/level24/Level24YarnFront.tscn" id="24_yarn_front"]
 
 [node name="Level24Yarn" type="Node2D" unique_id=1970599857 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_4t3n5")
@@ -72,6 +73,9 @@ position = Vector2(640, 800)
 [node name="B04Slope" parent="Beats" unique_id=1998740544 instance=ExtResource("11_3lr26")]
 position = Vector2(1152, 800)
 
+[node name="Cradle" parent="Beats/B04Slope" node_paths=PackedStringArray("spool")]
+spool = NodePath("../../../ThreadSpool")
+
 [node name="B05Cord" parent="Beats" unique_id=1722974860 instance=ExtResource("12_6xusu")]
 position = Vector2(1568, 800)
 
@@ -98,3 +102,5 @@ position = Vector2(4032, -32)
 
 [node name="B13Hatch" parent="Beats" unique_id=1302720432 instance=ExtResource("20_keqr6")]
 position = Vector2(4608, -32)
+
+[node name="YarnFront" parent="." instance=ExtResource("24_yarn_front")]

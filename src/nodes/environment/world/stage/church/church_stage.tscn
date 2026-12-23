@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_curtain.gd" id="falls"]
 
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/light_out.wav" id="out"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
 size = Vector2(728, 12)
@@ -137,3 +138,10 @@ script = ExtResource("knocks")
 script = ExtResource("falls")
 
 [editable path="Puppet"]
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 2200.0
+echo = 0.5
+
+[connection signal="knocked" from="." to="Sound" method="say" unbinds=1 binds=[&"baton"]]

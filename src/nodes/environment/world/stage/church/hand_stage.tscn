@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/church/board.svg" id="board"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/crash.wav" id="crash"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/church/blow.wav" id="blow"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="RectangleShape2D" id="Stop"]
 size = Vector2(16, 96)
@@ -306,3 +307,10 @@ script = ExtResource("falls")
 
 [editable path="Puppet"]
 [editable path="Hand"]
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 2200.0
+echo = 0.5
+
+[connection signal="knocked" from="." to="Sound" method="say" unbinds=1 binds=[&"baton"]]

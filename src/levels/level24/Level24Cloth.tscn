@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_kr1ba"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_ito26"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_ucc3x"]
-[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_svxwm"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom_cloth.tres" id="4_svxwm"]
+[ext_resource type="PackedScene" path="res://levels/level24/Level24ClothFront.tscn" id="4_front"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_ebq0l"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_myl0a"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/01_in.tscn" id="7_p8m4y"]
@@ -14,6 +15,13 @@
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/06_small_weaver.tscn" id="12_7m2gg"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/07_you.tscn" id="13_klwnm"]
 [ext_resource type="PackedScene" path="res://levels/level24/cloth/08_out.tscn" id="14_x4amx"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/loom.tscn" id="20_loom"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/journey.tscn" id="21_journey"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/quay.tscn" id="22_quay"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/ribs.tscn" id="23_ribs"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/herd.tscn" id="24_herd"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/weaver.tscn" id="25_weaver"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/pictures/you.tscn" id="26_you"]
 
 [node name="Level24Cloth" type="Node2D" unique_id=1716781822 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_kr1ba")
@@ -38,10 +46,12 @@ offset_right = 1968.0
 offset_bottom = 1208.0
 map_theme = ExtResource("4_svxwm")
 
+[node name="ClothFront" parent="." instance=ExtResource("4_front")]
+
 [node name="DebugUi" parent="." unique_id=685506228 instance=ExtResource("5_ebq0l")]
 
 [node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=2004202929]
-position = Vector2(496, 568)
+position = Vector2(496, 500)
 
 [node name="Map" type="Node" parent="." unique_id=1403968382]
 
@@ -72,3 +82,20 @@ position = Vector2(336, 576)
 
 [node name="B08Out" parent="Beats" unique_id=1563952243 instance=ExtResource("14_x4amx")]
 position = Vector2(336, 576)
+
+[node name="Loom" parent="." instance=ExtResource("20_loom")]
+position = Vector2(752, 392)
+
+[node name="Journey" parent="Loom/Web/Sunk/Pictures" index="0" instance=ExtResource("21_journey")]
+
+[node name="Quay" parent="Loom/Web/Sunk/Pictures" index="1" instance=ExtResource("22_quay")]
+
+[node name="Ribs" parent="Loom/Web/Sunk/Pictures" index="2" instance=ExtResource("23_ribs")]
+
+[node name="Herd" parent="Loom/Web/Sunk/Pictures" index="3" instance=ExtResource("24_herd")]
+
+[node name="Weaver" parent="Loom/Web/Sunk/Pictures" index="4" instance=ExtResource("25_weaver")]
+
+[node name="You" parent="Loom/Web/Sunk/Pictures" index="5" instance=ExtResource("26_you")]
+
+[editable path="Loom"]

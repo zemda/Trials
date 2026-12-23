@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_n3ylm"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_vs5te"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_o0jur"]
-[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_2byq3"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom_dye.tres" id="4_2byq3"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_6teom"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_c6ss8"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="7_sd5hr"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://levels/level24/dye/10_tower.tscn" id="17_uwx4v"]
 [ext_resource type="PackedScene" path="res://levels/level24/dye/11_rollers.tscn" id="18_tk6q6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/thread_reel.tscn" id="x19_thread_reel"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/spool/spool_cradle.tscn" id="x20_spool_cradle"]
 
 [node name="Level24Dye" type="Node2D" unique_id=605513456 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_n3ylm")
@@ -58,6 +59,12 @@ position = Vector2(2648, 0)
 size = Vector2i(333, 128)
 
 [node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("x19_thread_reel")]
+buffer = 0.25
+spool = NodePath("../ThreadSpool")
+
+[node name="SpoolCradle" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("x20_spool_cradle")]
+z_index = -1
+position = Vector2(3392, 128)
 spool = NodePath("../ThreadSpool")
 
 [node name="Beats" type="Node2D" parent="." unique_id=895032697]

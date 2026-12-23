@@ -4,6 +4,10 @@
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_3jm20"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_ytmhh"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_8irx6"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="still_view"]
+[ext_resource type="Curve2D" path="res://levels/level25/vaults/pack_wire.tres" id="pack_wire"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hound_wire.tscn" id="hound_wire"]
+[ext_resource type="PackedScene" path="res://levels/level25/vaults/pack_hound.tscn" id="pack_hound"]
 
 [node name="B08Pack" type="Node2D" unique_id=1832870759]
 
@@ -67,20 +71,17 @@ position = Vector2(5872, 240)
 [node name="Checkpoint2" parent="." unique_id=1021217825 instance=ExtResource("4_8irx6")]
 position = Vector2(5112, 60)
 
-[node name="3-8 h hound over the near half" type="Marker2D" parent="." unique_id=1065336059]
-position = Vector2(5264, 112)
+[node name="View" parent="." instance=ExtResource("still_view")]
+position = Vector2(5512, 0)
+size = Vector2i(51, 40)
+middle = Vector2(8, 16)
 
-[node name="3-8 h hound over the near half 2" type="Marker2D" parent="." unique_id=1684446025]
-position = Vector2(5376, 112)
-
-[node name="3-8 h hound over the near half 3" type="Marker2D" parent="." unique_id=1859744010]
-position = Vector2(5488, 112)
-
-[node name="3-8 h hound over the near half 4" type="Marker2D" parent="." unique_id=708976084]
-position = Vector2(5600, 112)
-
-[node name="3-8 wire of the hounds" type="Marker2D" parent="." unique_id=923118539]
-position = Vector2(5216, 128)
-
-[node name="3-8 step, the first hound hangs before his face" type="Marker2D" parent="." unique_id=1684396509]
-position = Vector2(6352, 128)
+[node name="Pack" parent="." instance=ExtResource("hound_wire")]
+position = Vector2(5224, 128)
+curve = ExtResource("pack_wire")
+count = 6
+first = 360.0
+ring = false
+beat = Rect2(-168, -320, 1448, 512)
+bank = 697.0
+hound = ExtResource("pack_hound")

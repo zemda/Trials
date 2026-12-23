@@ -4,6 +4,10 @@ extends Node2D
 
 @warning_ignore("unused_signal")
 signal landed
+@warning_ignore("unused_signal")
+signal fell
+@warning_ignore("unused_signal")
+signal rose
 
 
 func fall() -> void:

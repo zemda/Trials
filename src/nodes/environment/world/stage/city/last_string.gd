@@ -2,11 +2,14 @@ class_name LastString
 extends Node2D
 ## The light goes out and stays out. Strings begin to glow, down to each of his old selves, and one in his own back that lifts him.
 
+## it is dark from now on
+signal fell
 signal lifted
 
 ## it does not go at full speed from the start
 const LIFT_GAIN := 1.0 / 0.7
 
+## without one it begins wherever he stands in the place
 @export var stage: TakeStage
 ## where the light goes out once the scene is played
 @export var place := Rect2(0.0, -24.0, 64.0, 24.0)
@@ -36,15 +39,17 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	for figure in selves:
-		_places.append(figure.global_position)
-	stage.began.connect(reset)
+		# they are top level by now, their place is still one in here
+		_places.append(to_global(figure.position))
+	if stage != null:
+		stage.began.connect(reset)
 	light.open()
 	reset()
 
 
 func _physics_process(delta: float) -> void:
 	if _time < 0.0:
-		if stage.is_played and _stands_here():
+		if (stage == null or stage.is_played) and _stands_here():
 			_begin()
 		return
 	var pulls_at := dark_for + comes_in + shows_for
@@ -79,6 +84,7 @@ func _stands_here() -> bool:
 func _begin() -> void:
 	_time = 0.0
 	light.fall()
+	fell.emit()
 	own.process_mode = PROCESS_MODE_INHERIT
 	for i in selves.size():
 		selves[i].hang(_places[i])

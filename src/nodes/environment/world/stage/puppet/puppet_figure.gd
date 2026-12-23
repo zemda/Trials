@@ -2,6 +2,9 @@ class_name PuppetFigure
 extends LimpFigure
 ## The wooden one. It hangs on its strings without a will, or acts what he did, and goes over from one to the other.
 
+## a foot is set down
+signal stepped
+
 enum { NECK, WRIST_L, WRIST_R, SHIN_L, SHIN_R, STRINGS }
 
 const RIG := preload("res://nodes/player/rig/player_rig.tscn")
@@ -25,6 +28,8 @@ const PEG := Color(0.1, 0.06, 0.04)
 ## off when what it wears hangs on them
 @export var shows_strings := true
 
+## what it is cut from
+var wood := "pine"
 ## the hand up there
 var cross := Vector2.ZERO
 ## how large it looks, 1 on the play plane
@@ -62,6 +67,8 @@ func _ready() -> void:
 	_rig = RIG.instantiate()
 	add_child(_rig)
 	_rig.view.visible = false
+	for foot in _rig.body.legs.stepper.feet:
+		foot.set_down.connect(stepped.emit)
 	_climbed.z_index = 1
 	_climbed.fades = 0.0
 	_climbed.knot = 0.0
@@ -84,8 +91,10 @@ func _ready() -> void:
 
 
 ## the grain goes with each one, so it needs a material of its own
-func carve(wood: Material) -> void:
-	material = wood.duplicate() if wood != null else null
+func carve(from: Material) -> void:
+	material = from.duplicate() if from != null else null
+	if from != null and from.resource_path.ends_with(".tres"):
+		wood = from.resource_path.get_file().get_basename()
 	_figure.material = material
 	_fists.material = material
 

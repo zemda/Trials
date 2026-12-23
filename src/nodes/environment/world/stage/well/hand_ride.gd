@@ -10,6 +10,8 @@ const TILE := 16.0
 const EDGE := Color(0.92, 0.88, 0.76)
 
 @export var hand: BoneHand
+## in its take nobody gets on
+@export var stage: TakeStage
 ## tiles its back is over the ground, and how much of it carries him
 @export var back := 2.0
 @export var width := 6.0
@@ -56,6 +58,8 @@ func is_riding() -> bool:
 
 
 func _on_struck(at: Vector2) -> void:
+	if stage != null and not stage.cast.knows_anyone():
+		return
 	global_position = at
 	reset_physics_interpolation()
 	_open = 0.0

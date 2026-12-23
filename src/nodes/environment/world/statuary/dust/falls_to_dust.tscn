@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/dust/falls_to_dust.gd" id="falls"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_grind.wav" id="grind"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [node name="FallsToDust" type="Node2D"]
 script = ExtResource("falls")
@@ -24,6 +24,8 @@ initial_velocity_max = 34.0
 scale_amount_min = 0.35
 scale_amount_max = 1.1
 
-[node name="Sound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("grind")
-bus = &"SFX"
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 900.0
+
+[connection signal="began" from="." to="Sound" method="say" binds=[&"dust"]]

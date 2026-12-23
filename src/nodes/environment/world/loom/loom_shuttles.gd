@@ -11,7 +11,7 @@ var _seen := Vector2.INF
 var _started := 0
 var _cloth: LoomCloth
 
-@onready var _clack: AudioStreamPlayer2D = $Clack
+@onready var _cue: SoundCue = $Cue
 
 
 func _ready() -> void:
@@ -30,9 +30,8 @@ func _process(_delta: float) -> void:
 func _clatter(front: float) -> void:
 	var started := ceili(front / (_cloth.lag * LoomCloth.SHUTTLE))
 	if started > _started and started * LoomCloth.SHUTTLE <= _cloth.strip:
-		_clack.position = _cloth.corner() + Vector2(front * _cloth.cell if _cloth.ways[_cloth.done] > 0 else _cloth.extent().x - front * _cloth.cell, _cloth.extent().y - 60.0)
-		_clack.pitch_scale = randf_range(1.25, 1.5)
-		_clack.play()
+		_cue.position = _cloth.corner() + Vector2(front * _cloth.cell if _cloth.ways[_cloth.done] > 0 else _cloth.extent().x - front * _cloth.cell, _cloth.extent().y - 60.0)
+		_cue.say(&"weft")
 	_started = started
 
 

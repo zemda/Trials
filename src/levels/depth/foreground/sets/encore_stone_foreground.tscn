@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/encore_stone_stump.tscn" id="stump"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/encore_stone_watcher.tscn" id="watcher"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/encore_stone_watchers.tscn" id="watchers"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_bough.tscn" id="bough"]
+
+[node name="EncoreStoneForeground" type="Node2D"]
+
+[node name="Stumps" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+spots = PackedVector2Array(395, 129, 4080, 129)
+depth_scale = 1.5
+piece_scene = ExtResource("stump")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 48.0
+reach = 0.35
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+seed_value = 3
+
+[node name="Pairs" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+spots = PackedVector2Array(2440, 117, 4735, 117)
+depth_scale = 1.5
+piece_scene = ExtResource("watchers")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 48.0
+reach = 0.35
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+seed_value = 4
+
+[node name="Watchers" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+spots = PackedVector2Array(5085, 117, 5430, 117)
+depth_scale = 1.5
+piece_scene = ExtResource("watcher")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 48.0
+reach = 0.35
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+seed_value = 5
+
+[node name="Boughs" type="Node2D" parent="."]
+modulate = Color(0.62, 0.74, 0.8, 1)
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+spots = PackedVector2Array(1490, -284, 3330, -280)
+depth_scale = 1.5
+piece_scene = ExtResource("bough")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.35
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+seed_value = 6

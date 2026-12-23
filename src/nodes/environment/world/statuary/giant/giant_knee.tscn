@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="script"]
-[ext_resource type="Material" path="res://assets/shaders/stone/giant_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/knee.svg" id="knee"]
 
 [sub_resource type="RectangleShape2D" id="Box"]
@@ -12,7 +12,6 @@ z_index = -3
 script = ExtResource("script")
 most = 1.0
 stones = [NodePath("Art")]
-middle = 168.0
 
 [node name="Art" type="Sprite2D" parent="."]
 material = ExtResource("stone")

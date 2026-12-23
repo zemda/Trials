@@ -1,7 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_mlqok"]
-
 [node name="B07You" type="Node2D" unique_id=1159544452]
 
 [node name="Frame" type="ReferenceRect" parent="." unique_id=805266900]
@@ -10,35 +8,4 @@ offset_right = 736.0
 mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1529570693]
-position = Vector2(672, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1503836011]
-z_index = -4
-offset_left = 632.0
-offset_top = -120.0
-offset_right = 632.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("1_mlqok")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.7"
-
-[node name="2-7 7 strip 1 rib 13" type="Marker2D" parent="." unique_id=407531374]
-editor_description = "rib x 13 to 17, strip runs left"
-position = Vector2(336, -48)
-
-[node name="2-7 7 strip 2 rib 22" type="Marker2D" parent="." unique_id=2092660024]
-editor_description = "rib x 22 to 28, strip runs right"
-position = Vector2(496, -160)
-
-[node name="2-7 7 strip 3 rib 10" type="Marker2D" parent="." unique_id=1755725862]
-editor_description = "rib x 10 to 14, strip runs left"
-position = Vector2(288, -272)
-
-[node name="2-7 7 two eyes" type="Marker2D" parent="." unique_id=152339406]
-editor_description = "behind the threads, at his height"
-position = Vector2(416, -192)
-
-[node name="2-7 7 small weaver" type="Marker2D" parent="." unique_id=2119732275]
-editor_description = "17 t/s"
-position = Vector2(720, 0)
+position = Vector2(672, -35)

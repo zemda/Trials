@@ -2,25 +2,38 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/spool/loom_spool.gd" id="1_s"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2_replay"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/spool/spool_look.gd" id="3_look"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/spool_thread.svg" id="4_thread"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/spool_reel.svg" id="5_reel"]
 
 [node name="LoomSpool" type="Node2D"]
-z_index = 2
+z_index = 0
 script = ExtResource("1_s")
 
 [node name="Wheel" type="Node2D" parent="."]
+script = ExtResource("3_look")
 
-[node name="Disc" type="Polygon2D" parent="Wheel"]
-color = Color(0.58, 0.56, 0.6, 1)
-polygon = PackedVector2Array(24, 0, 22, 9, 17, 17, 9, 22, 0, 24, -9, 22, -17, 17, -22, 9, -24, 0, -22, -9, -17, -17, -9, -22, 0, -24, 9, -22, 17, -17, 22, -9)
+[node name="Thread" type="Sprite2D" parent="Wheel"]
+texture = ExtResource("4_thread")
+hframes = 6
 
-[node name="Core" type="Polygon2D" parent="Wheel"]
-color = Color(0.32, 0.3, 0.36, 1)
-polygon = PackedVector2Array(9, 0, 6, 6, 0, 9, -6, 6, -9, 0, -6, -6, 0, -9, 6, -6)
-
-[node name="Spoke" type="Line2D" parent="Wheel"]
-points = PackedVector2Array(-21, 0, 21, 0)
-width = 3.0
-default_color = Color(0.82, 0.8, 0.86, 1)
+[node name="Reel" type="Sprite2D" parent="Wheel"]
+texture = ExtResource("5_reel")
+hframes = 8
 
 [node name="Replay" type="Node" parent="."]
 script = ExtResource("2_replay")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.2
+
+[node name="Rolls" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"rolls"
+on = false
+reach = 900.0
+full_speed = 144.0

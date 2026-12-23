@@ -18,12 +18,15 @@ const IRON := Color(0.42, 0.38, 0.34)
 @export var waits := 0.6
 @export var step := 0.28
 @export var warms_in := 0.5
+## how bright they stay while something is played
+@export var dimmed := 0.3
 ## what lies over the house until then
 @export var dark: CanvasItem
 
 var _time := -1.0
 var _lit := 0
 var _light := PackedVector2Array()
+var _dims: Tween
 
 @onready var _click: AudioStreamPlayer2D = $Click
 
@@ -34,7 +37,16 @@ func _ready() -> void:
 	reset()
 
 
+func dim() -> void:
+	_go_to(dimmed)
+
+
+func brighten() -> void:
+	_go_to(1.0)
+
+
 func reset() -> void:
+	_go_to(1.0)
 	_time = -1.0
 	_lit = 0
 	set_physics_process(true)
@@ -55,6 +67,13 @@ func _physics_process(delta: float) -> void:
 	if _time > waits + step * lamps + warms_in:
 		set_physics_process(false)
 		up.emit()
+
+
+func _go_to(brightness: float) -> void:
+	if _dims != null:
+		_dims.kill()
+	_dims = create_tween()
+	_dims.tween_property(self, ^"modulate:a", brightness, warms_in)
 
 
 func _show() -> void:

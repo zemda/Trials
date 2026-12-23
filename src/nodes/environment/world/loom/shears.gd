@@ -7,10 +7,10 @@ signal shut
 
 const TILE := 16.0
 const BLADE := 8.0
-const STEEL := Color(0.62, 0.62, 0.62)
-const EDGE := Color.WHITE
 ## seconds it takes to slide out, it cannot cut yet
 const SLIDE := 0.3
+## px/s the view leads him while they shut, so he sees the tips
+const LOOK := 420.0
 
 ## the way he runs, -1 to the left
 @export_enum("Left:-1", "Right:1") var facing := -1
@@ -27,26 +27,33 @@ const SLIDE := 0.3
 
 @onready var _upper: Node2D = $Upper
 @onready var _lower: Node2D = $Lower
+@onready var _cuts: CollisionShape2D = $Upper/HazardArea/CollisionShape2D
 @onready var _trigger: Area2D = $Trigger
+@onready var blades: SoundLoop = $Blades
+@onready var cue: SoundCue = $Blades/Cue
 
 
 func _setup() -> void:
 	var run := length * TILE
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(run, BLADE)
-	var hazard: CollisionShape2D = $Upper/HazardArea/CollisionShape2D
-	hazard.shape = rect
-	hazard.position = Vector2(facing * run / 2.0, -BLADE / 2.0)
-	$Upper/Steel.polygon = PackedVector2Array([Vector2.ZERO, Vector2(facing * run, 0.0), Vector2(facing * (run - 24.0), -BLADE), Vector2(0.0, -BLADE * 2.0)])
-	$Lower/Steel.polygon = PackedVector2Array([Vector2(0.0, BLADE), Vector2(facing * run, BLADE), Vector2(facing * (run - 24.0), BLADE * 2.0), Vector2(0.0, BLADE * 3.0)])
-	for steel: Polygon2D in [$Upper/Steel, $Lower/Steel]:
-		steel.color = STEEL
+	_cuts.shape = rect
+	_cuts.position = Vector2(facing * run / 2.0, -BLADE / 2.0)
+	_grind($Upper/Steel, $Upper/Back, [Vector2(facing * run, 0.0), Vector2(facing * (run - 24.0), -BLADE), Vector2(0.0, -BLADE * 2.0)])
+	_grind($Lower/Steel, $Lower/Back, [Vector2(facing * run, BLADE), Vector2(facing * (run - 24.0), BLADE * 2.0), Vector2(0.0, BLADE * 3.0)])
+	blades.position.x = facing * run / 2.0
 	var column := RectangleShape2D.new()
 	column.size = Vector2(4.0, 16.0 * TILE)
 	var shape: CollisionShape2D = $Trigger/Shape
 	shape.shape = column
 	_trigger.position = Vector2(facing * lead * TILE, -column.size.y / 2.0)
 	_trigger.body_entered.connect(_on_entered)
+
+
+## the blade and the light on its back, from the tip to the hinge
+func _grind(steel: Polygon2D, back: Line2D, outline: PackedVector2Array) -> void:
+	back.points = outline
+	steel.polygon = outline + PackedVector2Array([Vector2(0.0, outline[0].y)])
 
 
 func is_idle() -> bool:
@@ -70,6 +77,13 @@ func _is_lethal() -> bool:
 	return (fsm.current_state as TrapState).is_lethal()
 
 
+## the open blade's box lies round him before it may cut, and a pair met that way never counts: so it is taken out
+func _sync_lethal(force: bool) -> void:
+	super(force)
+	if _cuts.disabled == _lethal:
+		_cuts.set_deferred(&"disabled", not _lethal)
+
+
 func _apply_pose() -> void:
 	fsm.current_state.pose()
 
@@ -81,8 +95,3 @@ func pose_blades(closed: float, out: float) -> void:
 	_lower.rotation = facing * angle * 0.5
 	_upper.scale.x = out
 	_lower.scale.x = out
-
-
-func _draw() -> void:
-	draw_circle(Vector2(0.0, 0.0), 6.0, STEEL)
-	draw_arc(Vector2.ZERO, 6.0, 0.0, TAU, 16, EDGE, 1.0)

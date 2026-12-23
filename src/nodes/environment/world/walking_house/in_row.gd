@@ -12,8 +12,7 @@ const BEHIND := Color(0.6, 0.66, 0.68, 0.75)
 ## no house has room between these x
 @export var fills := Vector2.ZERO
 
-var _things: Array[CollisionObject2D] = []
-var _layers := PackedInt32Array()
+var _layers: Dictionary[NodePath, int] = {}
 var _tiles: Array[TileMapLayer] = []
 var _counts := true
 
@@ -24,11 +23,12 @@ func _ready() -> void:
 	if fills != Vector2.ZERO:
 		add_to_group(FILLS)
 	for thing: CollisionObject2D in find_children("*", "CollisionObject2D", true, false):
-		_things.append(thing)
-		_layers.append(thing.collision_layer)
+		_layers[get_path_to(thing)] = thing.collision_layer
 	for tiles: TileMapLayer in find_children("*", "TileMapLayer", true, false):
 		_tiles.append(tiles)
 	_physics_process(0.0)
+	# a respawn builds the hooks again
+	child_entered_tree.connect(func(_again: Node) -> void: _counts = row != HouseRows.row)
 
 
 func _enter_tree() -> void:
@@ -44,8 +44,8 @@ func _physics_process(_delta: float) -> void:
 	if counts == _counts:
 		return
 	_counts = counts
-	for i in _things.size():
-		_things[i].collision_layer = _layers[i] if counts else 0
+	for thing: CollisionObject2D in find_children("*", "CollisionObject2D", true, false):
+		thing.collision_layer = _layers.get(get_path_to(thing), 0) if counts else 0
 	for tiles in _tiles:
 		tiles.collision_enabled = counts
 

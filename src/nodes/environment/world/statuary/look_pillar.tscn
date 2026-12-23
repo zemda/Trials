@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/look_shade.gd" id="look_shade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/pillar.svg" id="pillar"]
 
 [node name="LookPillar" type="Node2D"]
 z_index = -1
@@ -10,5 +11,6 @@ length = 0.0
 is_pillar = true
 
 [node name="Stone" type="Polygon2D" parent="."]
-color = Color(0.27, 0.27, 0.31, 1)
+texture = ExtResource("pillar")
+texture_offset = Vector2(8, 128)
 polygon = PackedVector2Array(-8, -128, 8, -128, 8, 0, -8, 0)

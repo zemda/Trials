@@ -9,6 +9,7 @@ var _lamps: Array[Sprite2D] = []
 var _weight := 0
 
 @onready var _plate: SwitchPlate = get_parent()
+@onready var _sound := SoundCue.under(self, 900.0)
 
 
 func _ready() -> void:
@@ -22,6 +23,8 @@ func _ready() -> void:
 
 
 func show_weight(weight: int) -> void:
+	if weight > _weight:
+		_sound.say(&"lantern_lit")
 	_weight = weight
 	_light()
 

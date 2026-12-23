@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="1_plane"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/loom_hank.tscn" id="2_hank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_rope.svg" id="3_rope"]
+
+[node name="WeaverFront" type="Node2D"]
+z_index = 30
+texture_filter = 1
+script = ExtResource("1_plane")
+depth_scale = 1.5
+
+[node name="HankDoor" parent="." instance=ExtResource("2_hank")]
+modulate = Color(0.4, 0.36, 0.43, 1)
+position = Vector2(147.667, 402)
+scale = Vector2(0.600, 0.600)
+
+[node name="HankFar" parent="." instance=ExtResource("2_hank")]
+modulate = Color(0.34, 0.31, 0.37, 1)
+position = Vector2(690.333, 404)
+scale = Vector2(-0.547, 0.547)
+
+[node name="HankRideLeft" parent="." instance=ExtResource("2_hank")]
+modulate = Color(0.36, 0.32, 0.4, 1)
+position = Vector2(222, 170)
+scale = Vector2(-0.58, 0.58)
+
+[node name="Cord" type="Line2D" parent="HankRideLeft"]
+texture_repeat = 2
+points = PackedVector2Array(0, 8, 0, -1400)
+width = 7.0
+texture = ExtResource("3_rope")
+texture_mode = 1
+
+[node name="HankRideRight" parent="." instance=ExtResource("2_hank")]
+modulate = Color(0.36, 0.32, 0.4, 1)
+position = Vector2(618, -30)
+scale = Vector2(0.62, 0.62)
+
+[node name="Cord" type="Line2D" parent="HankRideRight"]
+texture_repeat = 2
+points = PackedVector2Array(0, 8, 0, -1400)
+width = 7.0
+texture = ExtResource("3_rope")
+texture_mode = 1

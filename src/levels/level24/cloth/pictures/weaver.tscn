@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_picture.gd" id="pic"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/unpicking_weaver.tscn" id="weaver"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_rib.tscn" id="rib"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_deck.tscn" id="deck"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/woven_herd.gd" id="herd"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_house.tscn" id="house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_weaver.svg" id="texture"]
+
+[node name="Weaver" type="Node2D"]
+script = ExtResource("pic")
+texture = ExtResource("texture")
+ways = PackedInt32Array(1, -1, 1)
+frays_from = 96.0
+
+[node name="SmallWeaver" parent="." instance=ExtResource("weaver")]
+z_index = 23
+position = Vector2(16, 0)
+after = 1.7
+passed = 112.0
+
+[node name="Rib1" parent="." instance=ExtResource("rib")]
+position = Vector2(136, -48)
+tiles = 11.0
+
+[node name="Rib2" parent="." instance=ExtResource("rib")]
+position = Vector2(432, -48)
+tiles = 5.0
+
+[node name="Deck1" parent="." instance=ExtResource("deck")]
+position = Vector2(512, -56)
+tiles = 7.0
+
+[node name="SmallWeaver2" parent="." instance=ExtResource("weaver")]
+z_index = 23
+position = Vector2(624, -112)
+strip = 1
+way = -1.0
+after = 3.0
+
+[node name="Rib3" parent="." instance=ExtResource("rib")]
+position = Vector2(364.8, -160)
+tiles = 3.2
+
+[node name="Herd" type="Node2D" parent="."]
+position = Vector2(0, -112)
+script = ExtResource("herd")
+every = 4.0
+
+[node name="House1" parent="Herd" instance=ExtResource("house")]
+position = Vector2(-96, 0)
+
+[node name="House2" parent="Herd" instance=ExtResource("house")]
+position = Vector2(-96, 0)
+
+[node name="House3" parent="Herd" instance=ExtResource("house")]
+position = Vector2(-96, 0)
+
+[node name="SmallWeaver3" parent="." instance=ExtResource("weaver")]
+z_index = 23
+position = Vector2(624, -224)
+strip = 2
+way = -1.0
+after = 1.6
+
+[node name="Deck2" parent="." instance=ExtResource("deck")]
+position = Vector2(528, -280)
+tiles = 7.0

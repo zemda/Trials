@@ -17,6 +17,7 @@ func update(delta: float) -> void:
 	_speed += gravity * delta
 	weaver.height = maxf(weaver.height - _speed * delta, _floor())
 	if weaver.height == _floor():
+		weaver.cue.say(&"lies")
 		weaver.landed.emit()
 
 

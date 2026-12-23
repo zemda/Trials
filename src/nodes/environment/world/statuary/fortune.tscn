@@ -2,22 +2,25 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="gamble"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/fortune.gd" id="fortune"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/fortune.svg" id="figure"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp.svg" id="lamp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp_lit.svg" id="lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/blind_fortune.svg" id="figure"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/ear_lamp.svg" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/ear_lamp_lit.svg" id="lit"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="marble"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen"]
 
 [node name="Fortune" instance=ExtResource("gamble")]
 script = ExtResource("fortune")
-mouth = Vector2(3, 1)
+mouth = Vector2(6, 1)
 
 [node name="Figure" type="Sprite2D" parent="." index="0"]
 z_index = -1
-position = Vector2(-13, -216)
+position = Vector2(-54, -216)
 texture = ExtResource("figure")
 centered = false
+material = ExtResource("marble")
 
 [node name="EarAhead" type="Sprite2D" parent="." index="1"]
-position = Vector2(81, -187)
+position = Vector2(112, -187)
 texture = ExtResource("lamp")
 
 [node name="Lit" type="Sprite2D" parent="EarAhead" index="0"]
@@ -25,9 +28,41 @@ visible = false
 texture = ExtResource("lit")
 
 [node name="EarBehind" type="Sprite2D" parent="." index="2"]
-position = Vector2(27, -187)
+position = Vector2(58, -187)
 texture = ExtResource("lamp")
 
 [node name="Lit" type="Sprite2D" parent="EarBehind" index="0"]
 visible = false
 texture = ExtResource("lit")
+
+[node name="Light" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+script = ExtResource("seen")
+stones = [NodePath("../Figure")]
+most = 0.8
+
+[node name="Near" parent="Behind" index="0"]
+texture = ExtResource("lamp")
+
+[node name="Lit" parent="Behind/Near" index="0"]
+texture = ExtResource("lit")
+
+[node name="Far" parent="Behind" index="1"]
+texture = ExtResource("lamp")
+
+[node name="Lit" parent="Behind/Far" index="0"]
+texture = ExtResource("lit")
+
+[node name="Near" parent="Ahead" index="0"]
+texture = ExtResource("lamp")
+
+[node name="Lit" parent="Ahead/Near" index="0"]
+texture = ExtResource("lit")
+
+[node name="Far" parent="Ahead" index="1"]
+texture = ExtResource("lamp")
+
+[node name="Lit" parent="Ahead/Far" index="0"]
+texture = ExtResource("lit")
+
+[editable path="Behind"]
+[editable path="Ahead"]

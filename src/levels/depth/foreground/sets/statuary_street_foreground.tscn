@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_bough.tscn" id="statuary_bough"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="view_edge_layer"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flakes.gdshader" id="flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/front/leaves.svg" id="leaves"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="flakes_"]
+
+[sub_resource type="ShaderMaterial" id="Leaves"]
+shader = ExtResource("flakes")
+shader_parameter/pictures = 4
+shader_parameter/field = Vector2(1100, 760)
+shader_parameter/wind = Vector2(13, 15)
+shader_parameter/flutter = 20
+shader_parameter/size_range = Vector2(0.6, 1.5)
+
+[node name="StatuaryStreetForeground" type="Node2D"]
+
+[node name="Boughs" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("statuary_bough")
+count = 1
+period = 100000
+period_across = 216
+grows = 0
+reveal = 48
+reach = 0.6
+size_range = Vector2(0.95, 1.05)
+mirrors = false
+drift = 0
+seed_value = 66
+spots = PackedVector2Array(375, 655)
+
+[node name="Leaves" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+script = ExtResource("flakes_")
+z_index = 30
+texture_filter = 2
+material = SubResource("Leaves")
+texture = ExtResource("leaves")

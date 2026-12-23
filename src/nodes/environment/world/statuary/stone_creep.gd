@@ -8,7 +8,6 @@ const PALE := Color(0.78, 0.72, 0.58)
 ## of him over his feet, and of the edge of the stone under them
 const HEIGHT := 38.0
 const UNDER := 4.0
-const GRINDS := 116.0
 
 ## s in a look until he is stone
 @export_range(0.05, 2.0) var takes := 0.3
@@ -25,7 +24,8 @@ var _rig: PlayerRig
 
 @onready var _skin: StoneSkin = $Skin
 @onready var _crumbs: CPUParticles2D = $Crumbs
-@onready var _grind: StoneGrind = $Grind
+@onready var _creeps: SoundFuse = $Creeps
+@onready var _sound: SoundCue = $Sound
 
 
 static func of(node: Node) -> StoneCreep:
@@ -66,9 +66,13 @@ func _physics_process(delta: float) -> void:
 	if _player.is_dead:
 		return
 	amount = move_toward(amount, 1.0 if _stared else 0.0, delta / takes)
-	_grind.follow(GRINDS if _stared else 0.0)
+	_creeps.global_position = _player.global_position
+	_creeps.burn(amount, takes)
 	_crumbs.global_position = Vector2(_player.global_position.x, _edge())
-	_crumbs.emitting = not _stared and amount > 0.0
+	var sheds := not _stared and amount > 0.0
+	if sheds and not _crumbs.emitting:
+		_sound.say_at(_crumbs.global_position, &"crumbs")
+	_crumbs.emitting = sheds
 	_stared = false
 	if amount == 1.0:
 		_turn_to_stone()
@@ -103,6 +107,7 @@ func _turn_to_stone() -> void:
 	_is_statue = true
 	if _rig != null:
 		_rig.goes_limp = false
+	_sound.say_at(_player.global_position, &"stands")
 	_player.die()
 
 
@@ -114,7 +119,6 @@ func _rest() -> void:
 	_is_statue = false
 	_skin.visible = false
 	_crumbs.emitting = false
-	_grind.hush()
 	set_physics_process(false)
 	set_process(false)
 	if _rig != null:

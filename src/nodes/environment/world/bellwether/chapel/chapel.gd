@@ -2,9 +2,16 @@ class_name Chapel
 extends Node2D
 
 signal kneels
+signal trod
+signal knee_broke
+signal bell_tore
+signal gives_way
 
 # they have footfall()
 const LOOSE := &"loose"
+# seen only while he is in her too
+const INDOORS := &"indoors"
+const OUTDOORS := &"outdoors"
 const FAR_PAIR := 2
 const GONE := 3
 const THUD := Vector2(2.4, 0.22)
@@ -20,7 +27,7 @@ const BODY := Rect2(-20.0, -528.0, 616.0, 404.0)
 
 ## seconds on stiff legs
 @export var stands_for := 3.0
-@export var hands: Array[Node2D] = []
+@export var hands: Array[ChapelHand] = []
 ## one for each count of broken knees
 @export var flags: Array[Checkpoint] = []
 @export var shore: ChapelShore
@@ -33,11 +40,14 @@ var is_behind := false:
 		if is_behind != value:
 			is_behind = value
 			_set_knees()
+			_show_flags()
 var gait: ChapelGait
 # px she has come down
 var drop := 0.0
+var since_trod := HousePose.LONG_AGO
 
 var _stiff := false
+var _warns := false
 var _sink := RigSpring.new(1.1, 0.3)
 var _lean := RigSpring.new(0.6, 0.2)
 var _inside := 0.0
@@ -51,6 +61,7 @@ var _pose := ChapelPose.new()
 @onready var gallery: ChapelGallery = $Front/Gallery
 @onready var nave: ChapelNave = $Nave
 @onready var _figure: ChapelFigure = $Figure
+@onready var _music: MusicLead = $Music
 
 
 func _init() -> void:
@@ -69,6 +80,7 @@ func _ready() -> void:
 		hand.fell.connect(_on_hand_fell)
 	fsm.set_host(self)
 	reset()
+	_show_indoors()
 
 
 func reset() -> void:
@@ -103,6 +115,9 @@ func stiffen(on: bool) -> void:
 
 
 func warn(on: bool) -> void:
+	if on and not _warns:
+		gives_way.emit()
+	_warns = on
 	for knee in _knees:
 		knee.is_going = on and not knee.is_broken
 
@@ -113,6 +128,7 @@ func jolt() -> void:
 	toll()
 	if count() == GONE:
 		gallery.span = Vector2.ZERO
+		bell_tore.emit()
 	_set_scene()
 
 
@@ -137,7 +153,11 @@ func _physics_process(delta: float) -> void:
 	for knee in _knees:
 		knee.show_edge(delta)
 	_lean.step(_tilt(), delta)
-	_inside = move_toward(_inside, float(_has_him()), delta / OPENS)
+	since_trod += delta
+	var inside := move_toward(_inside, float(_has_him()), delta / OPENS)
+	if inside != _inside:
+		_inside = inside
+		_show_indoors()
 	for i in _fell.size():
 		_fell[i] += delta
 		_pose.fell[i] = _fell[i]
@@ -158,11 +178,16 @@ func _has_him() -> bool:
 	if player == null:
 		return false
 	var at := player.global_position - global_position
-	return BODY.has_point(at - Vector2(0.0, drop + 8.0)) or fsm.current_state == $States/Kneels and at.x < BODY.end.x
+	return BODY.has_point(at - Vector2(0.0, drop + 8.0)) or _is_down() and at.x < BODY.end.x
+
+
+func _is_down() -> bool:
+	return fsm.current_state == $States/Kneels
 
 
 func _set_knees() -> void:
 	for i in _knees.size():
+		_knees[i].is_down = _is_down()
 		_knees[i].is_broken = gait.is_lame(i)
 		_knees[i].carries = (i > 1) == is_behind and (_stiff or gait.is_lame(i))
 
@@ -173,27 +198,44 @@ func _set_scene() -> void:
 	bell.set_deferred("monitorable", at < GONE)
 	bell.collision_layer = 16 if at < GONE else 0
 	ring.is_free = at == GONE
+	# the first silence in this world
+	_music.silent = at == GONE
 	nave.tear_open(at == GONE)
 	for hand in hands:
 		hand.listens = at > 0
 	if at == GONE:
 		flags[GONE].global_position.x = _knees[2 if broken & 4 else 3].global_position.x
 	for i in flags.size():
-		flags[i].visible = i == at
 		flags[i].set_deferred("monitoring", i == at)
+	_show_flags()
+
+
+# what one stands on is not there from the other row, or gone
+func _show_flags() -> void:
+	var at := count()
+	for i in flags.size():
+		flags[i].visible = i == at and not _is_down() and (at == GONE or not is_behind)
 
 
 func _break(knee: int) -> void:
 	_fell[knee] = 0.0
 	_lean.velocity += REEL if knee % 2 == 1 else -REEL
 	broken |= 1 << knee
+	knee_broke.emit()
 	gait.lame = broken
 	stiffen(false)
 	fsm.change_state_to(fsm.states.BREAKS)
 
 
+func _show_indoors() -> void:
+	get_tree().set_group(INDOORS, &"modulate", Color(1.0, 1.0, 1.0, _inside))
+	get_tree().set_group(OUTDOORS, &"modulate", Color(1.0, 1.0, 1.0, 1.0 - _inside))
+
+
 func _on_footfall() -> void:
+	since_trod = 0.0
 	_sink.velocity += STAMP
+	trod.emit()
 	_shake(THUD)
 	get_tree().call_group(LOOSE, &"footfall")
 
@@ -201,8 +243,10 @@ func _on_footfall() -> void:
 func _on_hand_fell() -> void:
 	if count() == 1:
 		gallery.span = gallery.pulpit
-	if count() == GONE and hands.all(func(hand: Node2D) -> bool: return hand.is_lying()):
+	if count() == GONE and hands.all(func(hand: ChapelHand) -> bool: return hand.is_lying()):
 		fsm.change_state_to(fsm.states.KNEELS)
+		_set_knees()
+		_show_flags()
 
 
 func _shake(how: Vector2) -> void:

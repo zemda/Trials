@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundKit" format=3]
+
+[ext_resource type="Script" path="res://levels/sound/sound_kit.gd" id="1_kit"]
+
+[resource]
+script = ExtResource("1_kit")
+folder = "res://assets/effects_sounds/maps/bellwether"
+ground = "res://assets/effects_sounds/materials/bog"
+things = "res://assets/effects_sounds/materials/wetwood"
+bed = &"gale"
+room = &"inside"
+breath = 6.0
+answer = 0.0
+now_and_then = Dictionary[StringName, float]({
+&"wreck": 7.0
+})

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/deadly/thorn_roof.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/thicket.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/thicket_ends.svg" id="3"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/deadly/drip.gd" id="8"]
+
+[node name="ThicketLook" type="Node2D"]
+script = ExtResource("1")
+art = ExtResource("2")
+ends = ExtResource("3")
+
+[node name="Drip1" type="Node2D" parent="."]
+script = ExtResource("8")
+every = 1.7
+
+[node name="Drip2" type="Node2D" parent="."]
+script = ExtResource("8")
+every = 2.6
+
+[node name="Drip3" type="Node2D" parent="."]
+script = ExtResource("8")
+every = 3.7

@@ -4,6 +4,8 @@ extends CharacterBody2D
 ## and stands where it lands. Its head is a floor from above. Its place is where the feet are.
 
 signal landed
+signal crumbled
+signal sank
 
 const GROUP := &"stone_body"
 const HEART := Vector2(0.0, -18.0)
@@ -84,6 +86,7 @@ func _physics_process(delta: float) -> void:
 		landed.emit()
 	elif position.y > _deepest:
 		vanish()
+		sank.emit()
 
 
 func _process(_delta: float) -> void:
@@ -102,6 +105,14 @@ func appear(feet: Vector2, pose: RigPose, on_ground := false) -> void:
 	reset_physics_interpolation()
 
 
+## something comes up under its feet and takes it along
+func stand_on(floor_y: float) -> void:
+	if _asleep:
+		_asleep = false
+		_stood = true
+		global_position.y = minf(global_position.y, floor_y)
+
+
 func vanish() -> void:
 	_exist(false)
 
@@ -111,6 +122,7 @@ func crumble() -> void:
 		_rubble.global_position = heart()
 		_rubble.restart()
 		vanish()
+		crumbled.emit()
 
 
 func heart() -> Vector2:

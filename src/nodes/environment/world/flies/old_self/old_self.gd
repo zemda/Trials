@@ -16,6 +16,8 @@ extends Node2D
 @export var mark: ChalkMark
 ## those who pull in the same moment as it does
 @export var together_with: Array[OldSelf] = []
+## what it plays once before he has done anything
+@export var rehearsed: PackedByteArray
 
 @onready var figure: PuppetFigure = $Figure
 @onready var _fsm: FSM = $FSM
@@ -29,6 +31,7 @@ var taker: BoneHand
 var _take: Take
 var _pulls_at := 0.0
 var _player: Player
+var _is_rehearsal := false
 
 
 func _ready() -> void:
@@ -41,6 +44,9 @@ func _ready() -> void:
 	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
 		flag.checkpoint_activated.connect(_begin_take.unbind(1))
 	_fsm.set_host(self)
+	if not rehearsed.is_empty():
+		_learn(RecordingPart.unpack(rehearsed))
+		_is_rehearsal = part != null
 	# there may be no flag before it
 	_begin_take.call_deferred()
 
@@ -93,8 +99,13 @@ func _on_crushed() -> void:
 	var played := _take.finish()
 	_take = null
 	if played != null:
-		part = played
-		_pulls_at = _pull_in(played)
+		_learn(played)
+
+
+func _learn(played: RecordingPart) -> void:
+	part = played
+	_pulls_at = 0.0 if played == null else _pull_in(played)
+	_is_rehearsal = false
 
 
 # s from its first sample
@@ -110,4 +121,6 @@ func _on_struck(at: Vector2, hand: BoneHand) -> void:
 		return
 	taker = hand
 	hand.hold()
+	if _is_rehearsal:
+		part = null
 	_fsm.change_state_to(_fsm.states["TAKEN"])

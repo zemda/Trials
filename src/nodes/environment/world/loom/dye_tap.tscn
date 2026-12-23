@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/dye_tap.gd" id="1_tap"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/tap.svg" id="2_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/drop.svg" id="3_drop"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [node name="DyeTap" type="Node2D"]
 script = ExtResource("1_tap")
@@ -14,3 +15,8 @@ texture = ExtResource("3_drop")
 [node name="Body" type="Sprite2D" parent="."]
 position = Vector2(0, 20)
 texture = ExtResource("2_body")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.4

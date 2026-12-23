@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="1_gate"]
+
+[node name="Shutter" instance=ExtResource("1_gate")]
+tiles = 9
+step_ticks = 4

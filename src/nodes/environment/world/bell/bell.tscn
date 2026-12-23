@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/bell/bell_line.gd" id="3_line"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/bell.svg" id="4_body"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/clapper.svg" id="5_clapper"]
+[ext_resource type="Script" path="res://nodes/environment/world/bell/bell_voice.gd" id="6_voice"]
 
 [sub_resource type="CircleShape2D" id="Mouth"]
 radius = 17.0
@@ -56,3 +57,10 @@ rect = Rect2(-32, -96, 64, 208)
 z_index = -4
 z_as_relative = false
 script = ExtResource("2_wave")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("6_voice")
+reach = 1200.0
+echo = 0.2
+
+[connection signal="rang" from="." to="Sound" method="ring"]

@@ -1,6 +1,67 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/house_inside.gd" id="1"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/boards/splinters.svg" id="splinters"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/inside/porch_weed.svg" id="weed"]
+[ext_resource type="Shader" path="res://assets/shaders/herd/hangs.gdshader" id="hangs"]
+
+[sub_resource type="CanvasItemMaterial" id="Slivers"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Fades"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="Hangs"]
+shader = ExtResource("hangs")
 
 [node name="HouseInside" type="Node2D"]
 script = ExtResource("1")
+
+[node name="WeedLeft" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("Hangs")
+texture = ExtResource("weed")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 130, 22)
+
+[node name="WeedRight" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("Hangs")
+texture = ExtResource("weed")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 130, 22)
+
+[node name="Chips" type="CPUParticles2D" parent="."]
+material = SubResource("Slivers")
+emitting = false
+amount = 30
+texture = ExtResource("splinters")
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(24, 6)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 80.0
+initial_velocity_max = 300.0
+angular_velocity_min = -620.0
+angular_velocity_max = 620.0
+angle_max = 360.0
+anim_offset_max = 1.0
+color_ramp = SubResource("Fades")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="broke" from="." to="Sound" method="say" binds=[&"boards_break"]]
+[connection signal="entered" from="." to="Sound" method="say" binds=[&"door"]]

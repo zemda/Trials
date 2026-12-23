@@ -1,6 +1,6 @@
 extends FSMState
 
-const DUCKS := 5.0
+const DUCKS := Vector2(1.08, 0.68)
 
 var _crouched := 0.0
 
@@ -10,14 +10,16 @@ func _enter() -> void:
 
 
 func _exit() -> void:
-	host.body.position.y = 0.0
+	host.body.scale = Vector2.ONE
 
 
 func update(delta: float) -> void:
 	var at: float = host.back.position.x
 	if at == host.leaps_at and host.far() >= host.leaps_at + host.leap.x:
+		if _crouched == 0.0:
+			host.claws.play()
 		_crouched += delta
-		host.body.position.y = DUCKS
+		host.body.scale = Vector2.ONE.lerp(DUCKS, minf(_crouched / host.crouches * 2.0, 1.0))
 		return
 	var to := maxf(host.far(), at)
 	if at <= host.leaps_at:

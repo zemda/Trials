@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/strung_city.gd" id="city"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="plane"]
+[ext_resource type="Shader" path="res://assets/shaders/stone/strung.gdshader" id="strung"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/town.svg" id="town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/giant.svg" id="giant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/houses.svg" id="houses"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/pillars.svg" id="pillars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/strung/folk.svg" id="folk"]
+
+[sub_resource type="ShaderMaterial" id="town_strings"]
+shader = ExtResource("strung")
+shader_parameter/dim = Color(0.02, 0.045, 0.05, 1)
+shader_parameter/glow = Color(0.17, 0.27, 0.28, 1)
+shader_parameter/sways = 0.0
+shader_parameter/lifts = 3.0
+
+[sub_resource type="ShaderMaterial" id="giant_strings"]
+shader = ExtResource("strung")
+shader_parameter/dim = Color(0.02, 0.035, 0.04, 1)
+shader_parameter/glow = Color(0.5, 0.6, 0.55, 1)
+shader_parameter/sways = 0.6
+shader_parameter/lifts = 9.0
+
+[sub_resource type="ShaderMaterial" id="houses_strings"]
+shader = ExtResource("strung")
+shader_parameter/dim = Color(0.02, 0.04, 0.04, 1)
+shader_parameter/glow = Color(0.34, 0.45, 0.42, 1)
+shader_parameter/sways = 0.5
+shader_parameter/lifts = 7.0
+
+[sub_resource type="ShaderMaterial" id="pillars_strings"]
+shader = ExtResource("strung")
+shader_parameter/dim = Color(0.02, 0.035, 0.034, 1)
+shader_parameter/glow = Color(0.5, 0.56, 0.47, 1)
+shader_parameter/sways = 0.9
+shader_parameter/lifts = 12.0
+
+[sub_resource type="ShaderMaterial" id="folk_strings"]
+shader = ExtResource("strung")
+shader_parameter/dim = Color(0.025, 0.03, 0.026, 1)
+shader_parameter/glow = Color(0.86, 0.8, 0.61, 1)
+shader_parameter/sways = 1.4
+shader_parameter/lifts = 20.0
+
+[node name="StrungCity" type="Node2D"]
+z_index = 21
+texture_filter = 1
+script = ExtResource("city")
+
+[node name="Town" type="Node2D" parent="."]
+script = ExtResource("plane")
+depth_scale = 0.12
+
+[node name="Sheet" type="Sprite2D" parent="Town"]
+material = SubResource("town_strings")
+position = Vector2(2226.333, -2080.000)
+scale = Vector2(8.333333, 8.333333)
+texture = ExtResource("town")
+centered = false
+
+[node name="Giant" type="Node2D" parent="."]
+script = ExtResource("plane")
+depth_scale = 0.3
+
+[node name="Sheet" type="Sprite2D" parent="Giant"]
+material = SubResource("giant_strings")
+position = Vector2(4374.667, -880.000)
+scale = Vector2(3.333333, 3.333333)
+texture = ExtResource("giant")
+centered = false
+
+[node name="Houses" type="Node2D" parent="."]
+script = ExtResource("plane")
+depth_scale = 0.42
+
+[node name="Sheet" type="Sprite2D" parent="Houses"]
+material = SubResource("houses_strings")
+position = Vector2(4784.667, -651.429)
+scale = Vector2(2.380952, 2.380952)
+texture = ExtResource("houses")
+centered = false
+
+[node name="Pillars" type="Node2D" parent="."]
+script = ExtResource("plane")
+depth_scale = 0.62
+
+[node name="Sheet" type="Sprite2D" parent="Pillars"]
+material = SubResource("pillars_strings")
+position = Vector2(5114.774, -467.097)
+scale = Vector2(1.612903, 1.612903)
+texture = ExtResource("pillars")
+centered = false
+
+[node name="Folk" type="Node2D" parent="."]
+script = ExtResource("plane")
+depth_scale = 0.83
+
+[node name="Sheet" type="Sprite2D" parent="Folk"]
+material = SubResource("folk_strings")
+position = Vector2(5290.892, -369.157)
+scale = Vector2(1.204819, 1.204819)
+texture = ExtResource("folk")
+centered = false

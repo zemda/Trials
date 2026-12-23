@@ -8,4 +8,4 @@ func _enter() -> void:
 		host.own.give(true)
 	for glove: EmptyGlove in host.gloves:
 		glove.fill()
-	host.queue_redraw()
+	host.pose()

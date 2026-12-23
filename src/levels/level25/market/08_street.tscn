@@ -4,6 +4,9 @@
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ch8vt"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_b1qwp"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_n3kkq"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="b0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_arch.tscn" id="b1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_ford.tscn" id="ford"]
 
 [node name="B08Street" type="Node2D" unique_id=902041635]
 
@@ -35,13 +38,10 @@ text = "4.8"
 position = Vector2(6480, 48)
 
 [node name="Spikes5" parent="." unique_id=1165116345 instance=ExtResource("3_b1qwp")]
-position = Vector2(6640, 48)
+position = Vector2(6672, 48)
 
 [node name="Spikes6" parent="." unique_id=100430408 instance=ExtResource("3_b1qwp")]
-position = Vector2(6800, 48)
-
-[node name="Spikes7" parent="." unique_id=1099210811 instance=ExtResource("3_b1qwp")]
-position = Vector2(6960, 48)
+position = Vector2(6864, 48)
 
 [node name="Spikes8" parent="." unique_id=1148873967 instance=ExtResource("3_b1qwp")]
 position = Vector2(7056, 96)
@@ -70,38 +70,134 @@ position = Vector2(7472, 96)
 [node name="Checkpoint4" parent="." unique_id=430287419 instance=ExtResource("4_n3kkq")]
 position = Vector2(6264, 44)
 
-[node name="4-8 T taker in the pool, shoulders at the rim" type="Marker2D" parent="." unique_id=1079756294]
-position = Vector2(7096, 112)
+[node name="Arch1" parent="." instance=ExtResource("b1")]
+position = Vector2(6384, 64)
+figure = ExtResource("b0")
+count = 2
+every = 0.35
+leash = Vector2(96, 1136)
+beat = Rect2(-112, -256, 1408, 384)
 
-[node name="4-8 T taker in the pool, shoulders at the rim 2" type="Marker2D" parent="." unique_id=96154623]
-position = Vector2(7160, 112)
+[node name="Arch2" parent="." instance=ExtResource("b1")]
+position = Vector2(6576, 64)
+figure = ExtResource("b0")
+count = 2
+every = 0.35
+leash = Vector2(288, 944)
+beat = Rect2(-304, -256, 1408, 384)
 
-[node name="4-8 T taker in the pool, shoulders at the rim 3" type="Marker2D" parent="." unique_id=1811270480]
-position = Vector2(7224, 112)
+[node name="Arch3" parent="." instance=ExtResource("b1")]
+position = Vector2(6768, 64)
+figure = ExtResource("b0")
+count = 2
+every = 0.35
+leash = Vector2(480, 752)
+beat = Rect2(-496, -256, 1408, 384)
 
-[node name="4-8 T taker in the pool, shoulders at the rim 4" type="Marker2D" parent="." unique_id=6757156]
-position = Vector2(7288, 112)
+[node name="Ford" parent="." instance=ExtResource("ford")]
+position = Vector2(7040, 64)
 
-[node name="4-8 T taker in the pool, shoulders at the rim 5" type="Marker2D" parent="." unique_id=1160546124]
-position = Vector2(7352, 112)
+[node name="Pool" type="ReferenceRect" parent="."]
+offset_left = 7040.0
+offset_top = -64.0
+offset_right = 7536.0
+offset_bottom = 112.0
+mouse_filter = 2
 
-[node name="4-8 T taker in the pool, shoulders at the rim 6" type="Marker2D" parent="." unique_id=1699486298]
-position = Vector2(7416, 112)
+[node name="Pool1" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7110, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
 
-[node name="4-8 T taker in the pool, shoulders at the rim 7" type="Marker2D" parent="." unique_id=1227585199]
-position = Vector2(7480, 112)
+[node name="Pool2" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7136, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
 
-[node name="4-8 n arch they step out of" type="Marker2D" parent="." unique_id=1459634107]
-position = Vector2(6432, 64)
+[node name="Pool3" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7162, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
 
-[node name="4-8 n arch they step out of 2" type="Marker2D" parent="." unique_id=964402773]
-position = Vector2(6720, 64)
+[node name="Pool4" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7222, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
 
-[node name="4-8 n arch they step out of 3" type="Marker2D" parent="." unique_id=573820033]
-position = Vector2(7008, 64)
+[node name="Pool5" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7248, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
 
-[node name="4-8 n arch they step out of 4" type="Marker2D" parent="." unique_id=1841497454]
+[node name="Pool6" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7274, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Pool7" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7334, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Pool8" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7360, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Pool9" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7386, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Pool10" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7446, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Pool11" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7472, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Pool12" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7498, 112)
+leash = Vector2(640, 640)
+wakes = -100000.0
+beat = NodePath("../Pool")
+stands = true
+
+[node name="Arch4" parent="." instance=ExtResource("b1")]
 position = Vector2(7584, 64)
+figure = ExtResource("b0")
+count = 2
+leash = Vector2(64, 304)
+beat = Rect2(-64, -256, 512, 384)
 
-[node name="4-8 n arch they step out of 5" type="Marker2D" parent="." unique_id=1653129347]
+[node name="Arch5" parent="." instance=ExtResource("b1")]
 position = Vector2(7776, 64)
+figure = ExtResource("b0")
+count = 2
+leash = Vector2(256, 112)
+beat = Rect2(-256, -256, 512, 384)

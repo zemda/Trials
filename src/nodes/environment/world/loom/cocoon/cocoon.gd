@@ -16,6 +16,7 @@ var _phase := 0.0
 var _size := RigSpring.new(1.4, 0.8)
 
 @onready var _shell: Node2D = $Shell
+@onready var _cue: SoundCue = $Cue
 @onready var _string: Line2D = $String
 
 
@@ -32,6 +33,9 @@ func _physics_process(delta: float) -> void:
 	var away := player.global_position - global_position
 	var held := absf(away.x) < holds_within and away.y > -holds_within and away.y < holds_below
 	if not held:
-		_phase = fposmod(_phase + delta / breath, 1.0)
+		_phase += delta / breath
+		if _phase >= 1.0:
+			_phase -= 1.0
+			_cue.say(&"breath")
 	var full := _size.step(1.0 if held else sin(_phase * TAU), delta)
 	_shell.scale = Vector2(1.0 + swell * full, 1.0 + swell * 0.4 * full)

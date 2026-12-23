@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/iron_frame.gd" id="1_frame"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2_track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/frame_beam.svg" id="3_beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/frame_pointer.svg" id="4_pointer"]
 
 [node name="IronFrame" type="AnimatableBody2D"]
 collision_layer = 1
@@ -11,12 +14,26 @@ script = ExtResource("1_frame")
 [node name="Rail" type="Node2D" parent="."]
 top_level = true
 show_behind_parent = true
+texture_repeat = 2
 
-[node name="Iron" type="Polygon2D" parent="."]
+[node name="Iron" type="NinePatchRect" parent="."]
 show_behind_parent = true
+mouse_filter = 2
+texture = ExtResource("3_beam")
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 1
+
+[node name="Pointer" type="Sprite2D" parent="."]
+texture = ExtResource("4_pointer")
+hframes = 2
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 one_way_collision = true
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("2_track")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 640.0

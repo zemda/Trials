@@ -4,7 +4,11 @@
 [ext_resource type="Script" path="res://nodes/enemy/giant/giant_palm.gd" id="palm"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Material" path="res://assets/shaders/stage/city_people.tres" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/palm.svg" id="hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/palm_arm.svg" id="arm"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
 size = Vector2(96, 6)
@@ -15,7 +19,7 @@ size = Vector2(4, 22)
 [node name="RisingPalm" type="Node2D" node_paths=PackedStringArray("palm", "stones", "body", "grind", "dust")]
 script = ExtResource("rising")
 palm = NodePath("Palm")
-stones = [NodePath("Palm/Edge/Slab"), NodePath("Palm/Edge/Tips")]
+stones = [NodePath("Palm/Edge/Slab"), NodePath("Palm/Edge/Tips"), NodePath("Palm/Edge/Arm")]
 body = NodePath("Palm/Edge")
 grind = NodePath("Palm/Grind")
 dust = NodePath("Palm/Dust")
@@ -44,13 +48,29 @@ disabled = true
 
 [node name="Edge" type="Sprite2D" parent="Palm"]
 
-[node name="Slab" type="Polygon2D" parent="Palm/Edge"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(0, 0, 80, 0, 80, 15, 0, 15)
+[node name="Arm" type="Sprite2D" parent="Palm/Edge"]
+z_index = -1
+material = ExtResource("stone")
+texture = ExtResource("arm")
+centered = false
+offset = Vector2(-6, 0)
 
-[node name="Tips" type="Polygon2D" parent="Palm/Edge"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(82, 0, 98, -3, 100, 5, 94, 15, 82, 15)
+[node name="Slab" type="Sprite2D" parent="Palm/Edge"]
+material = ExtResource("stone")
+texture = ExtResource("hand")
+centered = false
+offset = Vector2(-6, -6)
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 26)
+
+[node name="Tips" type="Sprite2D" parent="Palm/Edge"]
+material = ExtResource("stone")
+position = Vector2(60, 0)
+texture = ExtResource("hand")
+centered = false
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(66, 0, 46, 26)
 
 [node name="Grind" parent="Palm" instance=ExtResource("grind")]
 loudest_at = 116
@@ -76,3 +96,9 @@ scale_amount_max = 1.1
 
 [node name="ReplayTrack" type="Node" parent="Palm"]
 script = ExtResource("track")
+
+[node name="Sound" type="Node2D" parent="Palm"]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[connection signal="woke" from="." to="Palm/Sound" method="say" binds=[&"stone_wakes"]]

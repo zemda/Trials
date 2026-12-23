@@ -14,6 +14,8 @@ const STIRS := 0.25
 const JAMMED := 0.45
 ## px over the floor something may hang and is still taken
 const GRASP := 40.0
+## px over or under his feet up to which it goes for somebody else
+const STOREY := 96.0
 
 @export var arm: GiantArm
 @export var fingers: Sprite2D
@@ -27,6 +29,7 @@ const GRASP := 40.0
 ## s until the fingers are shut over him, over nothing, and open again
 @export var shuts_in := 2.0
 @export var snaps_in := 0.12
+@export var eats_in := 0.6
 @export var opens_in := 0.35
 @export_group("Air")
 ## px over the head of whoever stands in its way
@@ -46,6 +49,8 @@ const GRASP := 40.0
 
 ## 0 open, 1 shut
 var shut := 0.0
+## something under him keeps the fingers apart
+var propped := false
 
 var _gaze: PlayerGaze
 var _player: Player
@@ -64,6 +69,9 @@ var _stones: Array[Sprite2D] = []
 
 @onready var _fsm: FSM = $FSM
 @onready var _fist_floor: CollisionShape2D = $Fist
+@onready var _palm_floor: CollisionShape2D = $Top
+@onready var _closing: SoundFuse = $Closing
+@onready var _sound: SoundCue = $Sound
 
 
 func _enter_tree() -> void:
@@ -100,14 +108,15 @@ func _physics_process(delta: float) -> void:
 	if _starts and _player.is_on_floor() and not _player.is_dead:
 		_starts = false
 		if place != null:
-			_home = _home_at(place)
-			_settle()
+			_hang(place)
 	if place == null:
 		if _place_now != null:
 			_place_now = null
 			halt()
 			arm.crumble(0.0)
 		return
+	if place != _place_now and _is_out_of_sight(global_position) and _is_out_of_sight(place.global_position):
+		_hang(place)
 	_place_now = place
 	_look = 1.0 if _gaze.sees(wrist_point()) else maxf(_look - delta / STIRS, 0.0)
 	var was := shut
@@ -118,6 +127,7 @@ func _physics_process(delta: float) -> void:
 		_fsm.step(delta)
 		arm.follow(self, delta)
 		_show_fingers()
+	_closing.burn(shut, shuts_in)
 	arm.crumble(pace if was == shut else lifts)
 
 
@@ -139,7 +149,7 @@ func go(to: float, fastest: float, delta: float) -> void:
 
 ## the height of the floor under the nearer of him and those who may be him, but never onto his head
 func wanted() -> float:
-	var floor_y := _nearest_feet().y
+	var floor_y := _his_feet.y if prey() != null else _nearest_feet().y
 	var line := floor_line()
 	var body := _player.body_rect()
 	if body.position.x < line.end.x and body.end.x > line.position.x and body.end.y > line.position.y + 8.0:
@@ -159,8 +169,17 @@ func prey() -> Node2D:
 	return null
 
 
+## who hung in the air goes with it from now on
+func seize(body: Node2D) -> void:
+	if body is StoneBody:
+		(body as StoneBody).stand_on(global_position.y)
+
+
 func close(by: float) -> void:
+	var was := shut
 	shut = minf(shut + by, 1.0 if _place_now.shuts else JAMMED)
+	if shut == 1.0 and was < 1.0:
+		_sound.say(&"fist")
 
 
 func open(by: float) -> void:
@@ -169,7 +188,9 @@ func open(by: float) -> void:
 
 ## the fist is stone all through, on its top one can stand
 func clench(on: bool) -> void:
-	_fist_floor.disabled = not on
+	# a death by a hazard gets here in the middle of a physics query
+	_fist_floor.set_deferred(&"disabled", not on)
+	_palm_floor.set_deferred(&"disabled", on and prey() == null)
 	var inside := Rect2(floor_line().position - Vector2(0.0, fist), Vector2(size.x, fist))
 	# the tips are thin, who is half off them gets away
 	if on and inside.grow_individual(-12.0, -2.0, -12.0, -2.0).intersects(_player.body_rect()):
@@ -184,6 +205,10 @@ func floor_line() -> Rect2:
 	return Rect2(global_position - Vector2(size.x * 0.5, 0.0), Vector2(size.x, 0.0))
 
 
+func top() -> float:
+	return global_position.y - (0.0 if _fist_floor.disabled else fist)
+
+
 func wrist() -> Vector2:
 	return Vector2(position.x, _home.y - _shown) + joint
 
@@ -195,6 +220,7 @@ func wrist_point() -> Vector2:
 
 func reset() -> void:
 	shut = 0.0
+	propped = false
 	_look = 1.0
 	_place_now = null
 	_chained = _chain != null and not _chain.snapshot()
@@ -209,8 +235,22 @@ func reset() -> void:
 	_starts = not _chained
 
 
-func _settle() -> void:
+func _hang(place: HandPlace) -> void:
+	_home = _home_at(place)
+	_settle(-place.hangs)
+
+
+func _is_out_of_sight(point: Vector2) -> bool:
+	var reach := size.x * 0.5
+	return not DepthPlane.view_rect(get_viewport()).grow(reach).has_point(point)
+
+
+func _settle(at := 0.0) -> void:
 	super.reset()
+	height = at
+	_place()
+	halt()
+	reset_physics_interpolation()
 	arm.settle(self)
 	_show_fingers()
 
@@ -229,7 +269,8 @@ func _home_at(place: HandPlace) -> Vector2:
 func _nearest_feet() -> Vector2:
 	var nearest := _his_feet
 	for body in _bodies:
-		if body.visible and body.global_position.distance_squared_to(global_position) < nearest.distance_squared_to(global_position):
+		var is_near := absf(body.global_position.y - _his_feet.y) < STOREY and _place_now.serves(body.global_position)
+		if body.visible and is_near and body.global_position.distance_squared_to(global_position) < nearest.distance_squared_to(global_position):
 			nearest = body.global_position
 	return nearest
 

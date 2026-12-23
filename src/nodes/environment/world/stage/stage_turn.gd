@@ -5,29 +5,34 @@ extends Node
 @export var stage: TakeStage
 ## go over to the other side
 @export var things: Array[Node2D] = []
-## are there on one side of the turn only, such as a ramp
-@export var in_the_take: Array[CollisionObject2D] = []
-@export var after_it: Array[CollisionObject2D] = []
+## are there on one side of the turn only, bodies such as a ramp or layers of tiles
+@export var in_the_take: Array[Node2D] = []
+@export var after_it: Array[Node2D] = []
 
 var _homes := PackedFloat32Array()
-var _layers: Dictionary[CollisionObject2D, int] = {}
+var _layers: Dictionary[Node2D, int] = {}
 
 
 func _ready() -> void:
 	for thing in things:
 		_homes.append(thing.global_position.x)
-	for body in in_the_take + after_it:
-		_layers[body] = body.collision_layer
+	for part in in_the_take + after_it:
+		if part is CollisionObject2D:
+			_layers[part] = part.collision_layer
 	stage.began.connect(_turn)
 	_turn()
 
 
 func _turn() -> void:
 	var has_turned := stage.cast.knows_anyone()
+	var axis := stage.global_position.x + stage.middle
 	for i in things.size():
-		things[i].global_position.x = _homes[i] if has_turned else 2.0 * stage.middle - _homes[i]
+		things[i].global_position.x = _homes[i] if has_turned else 2.0 * axis - _homes[i]
 		things[i].reset_physics_interpolation()
-	for body in _layers:
-		var is_here := in_the_take.has(body) != has_turned
-		body.visible = is_here
-		body.collision_layer = _layers[body] if is_here else 0
+	for part in in_the_take + after_it:
+		var is_here := in_the_take.has(part) != has_turned
+		part.visible = is_here
+		if part is TileMapLayer:
+			part.enabled = is_here
+		elif part is CollisionObject2D:
+			part.collision_layer = _layers[part] if is_here else 0

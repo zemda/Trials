@@ -1,0 +1,571 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/turns_with_set.gd" id="turns_with_set"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/far_thin.svg" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/far.svg" id="far"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/beast_hands.tres" id="beast_hands"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/throbs.gd" id="throbs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_palm.svg" id="bone_palm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_index.svg" id="bone_index"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_index_tip.svg" id="bone_index_tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_middle.svg" id="bone_middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_middle_tip.svg" id="bone_middle_tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_ring.svg" id="bone_ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_ring_tip.svg" id="bone_ring_tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_little.svg" id="bone_little"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_little_tip.svg" id="bone_little_tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_thumb.svg" id="bone_thumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/bone_thumb_tip.svg" id="bone_thumb_tip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/middle.svg" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/near_thin.svg" id="near_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/hands/near.svg" id="near"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("far_thin")
+shader_parameter/from = Vector2(401.08, 240)
+shader_parameter/strength = 0.6
+
+[sub_resource type="CanvasItemMaterial" id="Shadow"]
+light_mode = 1
+
+[sub_resource type="Animation" id="LeftHolds"]
+length = 13.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Index:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.54, 2.15, 2.55, 2.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0349, 0.0349, 0.1571, 0.1326, 0.0202, 0.0349]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Index/IndexTip:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.3, 1.64, 2.25, 2.65, 3.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0524, 0.0524, 0.2094, 0.178, 0.0335, 0.0524]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Middle:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.7, 2.04, 2.65, 3.05, 3.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0175, -0.0175, 0.0524, 0.0384, -0.0258, -0.0175]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Middle/MiddleTip:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.14, 2.75, 3.15, 3.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.1047, 0.0838, -0.0126, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ring:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 9.7, 10.04, 10.65, 11.05, 11.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0175, 0.0175, -0.0524, -0.0384, 0.0258, 0.0175]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ring/RingTip:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 9.8, 10.14, 10.75, 11.15, 11.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0349, 0.0349, -0.0873, -0.0628, 0.0496, 0.0349]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Little:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 9.3, 9.64, 10.25, 10.65, 11.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0698, 0.0698, -0.0524, -0.0279, 0.0845, 0.0698]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Little/LittleTip:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 9.4, 9.74, 10.35, 10.75, 11.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0698, -0.0698, -0.2094, -0.1815, -0.0531, -0.0698]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Thumb:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 6.4, 6.74, 7.35, 7.75, 8.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0698, -0.0698, -0.2094, -0.1815, -0.0531, -0.0698]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Thumb/ThumbTip:rotation")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 6.5, 6.84, 7.45, 7.85, 8.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.1047, 0.1047, -0.0698, -0.0349, 0.1257, 0.1047]
+}
+
+[sub_resource type="AnimationLibrary" id="LeftLibrary"]
+_data = {
+&"holds": SubResource("LeftHolds")
+}
+
+[sub_resource type="Animation" id="RightHolds"]
+length = 17.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Index:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.8, 4.14, 4.75, 5.15, 5.55, 12.3, 12.64, 13.25, 13.65, 14.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0524, -0.0524, 0.0349, 0.0175, -0.0628, -0.0524, -0.0524, 0.0524, 0.0314, -0.0649, -0.0524]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Index/IndexTip:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.9, 4.24, 4.85, 5.25, 5.65, 12.4, 12.74, 13.35, 13.75, 14.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0873, 0.0873, 0.2094, 0.185, 0.0726, 0.0873, 0.0873, 0.2269, 0.199, 0.0705, 0.0873]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Middle:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.8, 4.14, 4.75, 5.15, 5.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0349, 0.0349, -0.0175, -0.007, 0.0412, 0.0349]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Middle/MiddleTip:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.9, 4.24, 4.85, 5.25, 5.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0524, -0.0524, -0.1571, -0.1361, -0.0398, -0.0524]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ring:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.4, 3.74, 4.35, 4.75, 5.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0349, -0.0349, -0.1222, -0.1047, -0.0244, -0.0349]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ring/RingTip:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.5, 3.84, 4.45, 4.85, 5.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0698, 0.0698, -0.0698, -0.0419, 0.0866, 0.0698]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Little:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3, 3.34, 3.95, 4.35, 4.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0524, -0.0524, -0.192, -0.1641, -0.0356, -0.0524]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Little/LittleTip:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.1, 3.44, 4.05, 4.45, 4.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.1047, 0.1047, 0.0, 0.0209, 0.1173, 0.1047]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Thumb:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 11.6, 11.94, 12.55, 12.95, 13.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0873, 0.0873, 0.2443, 0.2129, 0.0684, 0.0873]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Thumb/ThumbTip:rotation")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 11.7, 12.04, 12.65, 13.05, 13.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0524, -0.0524, 0.1047, 0.0733, -0.0712, -0.0524]
+}
+
+[sub_resource type="AnimationLibrary" id="RightLibrary"]
+_data = {
+&"holds": SubResource("RightHolds")
+}
+
+[sub_resource type="ShaderMaterial" id="MiddleSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("middle_thin")
+shader_parameter/from = Vector2(432.84, 240)
+shader_parameter/strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("near_thin")
+shader_parameter/from = Vector2(470.56, 240)
+shader_parameter/strength = 0.3
+
+[node name="Hands" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(-160, -328, 1152, 432)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.44
+far_scale = 0.43
+
+[node name="Turned" type="Node2D" parent="Far"]
+script = ExtResource("turns_with_set")
+
+[node name="Far" type="Sprite2D" parent="Far/Turned"]
+material = SubResource("FarSkin")
+position = Vector2(-308, -293)
+texture = ExtResource("far")
+centered = false
+
+[node name="Lit" type="Node" parent="Far/Turned/Far"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_hands")
+
+[node name="Left" type="Node2D" parent="Far/Turned"]
+position = Vector2(-17.5019, 56.1974)
+rotation = -0.1047
+scale = Vector2(1, 1)
+
+[node name="Throbs" type="Node" parent="Far/Turned/Left"]
+script = ExtResource("throbs")
+by = 0.035
+
+[node name="Palm" type="Sprite2D" parent="Far/Turned/Left"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(0, 0)
+texture = ExtResource("bone_palm")
+centered = false
+offset = Vector2(-49, -57)
+
+[node name="Index" type="Sprite2D" parent="Far/Turned/Left"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-39.22, -50.71)
+texture = ExtResource("bone_index")
+centered = false
+offset = Vector2(-27.78, -75.29)
+
+[node name="IndexTip" type="Sprite2D" parent="Far/Turned/Left/Index"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-17.17, -74.36)
+texture = ExtResource("bone_index_tip")
+centered = false
+offset = Vector2(-28.61, -74.93)
+
+[node name="Middle" type="Sprite2D" parent="Far/Turned/Left"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-9.54, -55.12)
+texture = ExtResource("bone_middle")
+centered = false
+offset = Vector2(-17.46, -86.88)
+
+[node name="MiddleTip" type="Sprite2D" parent="Far/Turned/Left/Middle"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-4.55, -86.8)
+texture = ExtResource("bone_middle_tip")
+centered = false
+offset = Vector2(-13.91, -87.08)
+
+[node name="Ring" type="Sprite2D" parent="Far/Turned/Left"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(20.14, -51.81)
+texture = ExtResource("bone_ring")
+centered = false
+offset = Vector2(-14.14, -78.19)
+
+[node name="RingTip" type="Sprite2D" parent="Far/Turned/Left/Ring"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(10.92, -77.68)
+texture = ExtResource("bone_ring_tip")
+centered = false
+offset = Vector2(-10.06, -81.51)
+
+[node name="Little" type="Sprite2D" parent="Far/Turned/Left"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(45.58, -43.54)
+texture = ExtResource("bone_little")
+centered = false
+offset = Vector2(-8.58, -56.46)
+
+[node name="LittleTip" type="Sprite2D" parent="Far/Turned/Left/Little"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(20.3, -55.78)
+texture = ExtResource("bone_little_tip")
+centered = false
+offset = Vector2(-6.88, -56.68)
+
+[node name="Thumb" type="Sprite2D" parent="Far/Turned/Left"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-28.62, -11.02)
+texture = ExtResource("bone_thumb")
+centered = false
+offset = Vector2(-49.38, -46.98)
+
+[node name="ThumbTip" type="Sprite2D" parent="Far/Turned/Left/Thumb"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-42.7, -41.23)
+texture = ExtResource("bone_thumb_tip")
+centered = false
+offset = Vector2(-50.68, -78.74)
+
+[node name="Grip" type="AnimationPlayer" parent="Far/Turned/Left"]
+libraries = {
+&"": SubResource("LeftLibrary")
+}
+autoplay = &"holds"
+
+[node name="Right" type="Node2D" parent="Far/Turned"]
+position = Vector2(203.5019, 56.1974)
+rotation = 0.1047
+scale = Vector2(-1, 1)
+
+[node name="Throbs" type="Node" parent="Far/Turned/Right"]
+script = ExtResource("throbs")
+by = 0.035
+
+[node name="Palm" type="Sprite2D" parent="Far/Turned/Right"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(0, 0)
+texture = ExtResource("bone_palm")
+centered = false
+offset = Vector2(-49, -57)
+
+[node name="Index" type="Sprite2D" parent="Far/Turned/Right"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-39.22, -50.71)
+texture = ExtResource("bone_index")
+centered = false
+offset = Vector2(-27.78, -75.29)
+
+[node name="IndexTip" type="Sprite2D" parent="Far/Turned/Right/Index"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-17.17, -74.36)
+texture = ExtResource("bone_index_tip")
+centered = false
+offset = Vector2(-28.61, -74.93)
+
+[node name="Middle" type="Sprite2D" parent="Far/Turned/Right"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-9.54, -55.12)
+texture = ExtResource("bone_middle")
+centered = false
+offset = Vector2(-17.46, -86.88)
+
+[node name="MiddleTip" type="Sprite2D" parent="Far/Turned/Right/Middle"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-4.55, -86.8)
+texture = ExtResource("bone_middle_tip")
+centered = false
+offset = Vector2(-13.91, -87.08)
+
+[node name="Ring" type="Sprite2D" parent="Far/Turned/Right"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(20.14, -51.81)
+texture = ExtResource("bone_ring")
+centered = false
+offset = Vector2(-14.14, -78.19)
+
+[node name="RingTip" type="Sprite2D" parent="Far/Turned/Right/Ring"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(10.92, -77.68)
+texture = ExtResource("bone_ring_tip")
+centered = false
+offset = Vector2(-10.06, -81.51)
+
+[node name="Little" type="Sprite2D" parent="Far/Turned/Right"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(45.58, -43.54)
+texture = ExtResource("bone_little")
+centered = false
+offset = Vector2(-8.58, -56.46)
+
+[node name="LittleTip" type="Sprite2D" parent="Far/Turned/Right/Little"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(20.3, -55.78)
+texture = ExtResource("bone_little_tip")
+centered = false
+offset = Vector2(-6.88, -56.68)
+
+[node name="Thumb" type="Sprite2D" parent="Far/Turned/Right"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-28.62, -11.02)
+texture = ExtResource("bone_thumb")
+centered = false
+offset = Vector2(-49.38, -46.98)
+
+[node name="ThumbTip" type="Sprite2D" parent="Far/Turned/Right/Thumb"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(-42.7, -41.23)
+texture = ExtResource("bone_thumb_tip")
+centered = false
+offset = Vector2(-50.68, -78.74)
+
+[node name="Grip" type="AnimationPlayer" parent="Far/Turned/Right"]
+libraries = {
+&"": SubResource("RightLibrary")
+}
+autoplay = &"holds"
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.62
+far_scale = 0.61
+
+[node name="Turned" type="Node2D" parent="Middle"]
+script = ExtResource("turns_with_set")
+
+[node name="Middle" type="Sprite2D" parent="Middle/Turned"]
+material = SubResource("MiddleSkin")
+position = Vector2(-262, -308)
+texture = ExtResource("middle")
+centered = false
+
+[node name="Lit" type="Node" parent="Middle/Turned/Middle"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_hands")
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.83
+far_scale = 0.82
+
+[node name="Turned" type="Node2D" parent="Near"]
+script = ExtResource("turns_with_set")
+
+[node name="Near" type="Sprite2D" parent="Near/Turned"]
+material = SubResource("NearSkin")
+position = Vector2(-209, -324)
+texture = ExtResource("near")
+centered = false
+
+[node name="Lit" type="Node" parent="Near/Turned/Near"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_hands")

@@ -1,7 +1,27 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/haul_line.gd" id="1_haul"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dyed_cord.svg" id="t_cord"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
 
 [node name="HaulLine" type="Node2D"]
 physics_interpolation_mode = 2
 script = ExtResource("1_haul")
+
+[node name="Line" type="Line2D" parent="."]
+self_modulate = Color(1.35, 1.35, 1.35, 1)
+width = 4.0
+texture = ExtResource("t_cord")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 640.0
+
+[node name="Winds" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"winds"
+on = false
+spread = Vector2(0, 280)

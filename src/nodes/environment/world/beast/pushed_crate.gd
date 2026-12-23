@@ -3,6 +3,7 @@ extends AnimatableBody2D
 ## A crate in a groove. He pushes it along, his old self pushes it to where he did. Turned over, it falls out where the groove ends.
 
 signal fell(crate: PushedCrate)
+signal slid
 
 const FEET := 3.0
 const HALF_HIM := 7.0
@@ -53,16 +54,18 @@ func _physics_process(delta: float) -> void:
 		global_position.y += _speed * delta
 	elif house.is_turned:
 		_follow_the_puppets()
-	queue_redraw()
 	_meet(house.stage.player, pushed_by * delta if not house.is_turned else 0.0)
 
 
 func _follow_the_puppets() -> void:
 	if position.x >= _home.x + groove:
 		return
+	var before := position.x
 	for puppet in house.stage.cast.puppets:
 		if not puppet.is_held and absf(puppet.global_position.y - global_position.y) < side:
 			position.x = clampf(puppet.global_position.x + HALF_HIM + side / 2.0, position.x, _home.x + groove)
+	if position.x != before:
+		slid.emit()
 	if position.x >= _home.x + groove:
 		_is_loose = true
 		fell.emit(self)
@@ -81,17 +84,8 @@ func _meet(player: Player, most: float) -> void:
 	if player.is_on_floor() and signf(player.velocity.x) == way:
 		var to := clampf(position.x + way * minf(into, most), _home.x, _home.x + groove)
 		into -= absf(to - position.x)
+		if to != position.x:
+			slid.emit()
 		position.x = to
 		player.velocity.x = way * minf(absf(player.velocity.x), pushed_by)
 	player.global_position.x -= way * into
-
-
-func _draw() -> void:
-	var end := _home - position + Vector2(groove, 0.0)
-	var under := Vector2(side, side) / 2.0
-	draw_line(end - Vector2(groove + side / 2.0, -side / 2.0), end + under, Color(0.12, 0.1, 0.1), 5.0)
-	draw_rect(Rect2(end - under, Vector2.ONE * side), Color(0.9, 0.9, 0.85, 0.5), false, 1.0)
-	var box := Rect2(Vector2.ONE * -side / 2.0, Vector2.ONE * side)
-	draw_rect(box, Color(0.5, 0.36, 0.22))
-	draw_rect(box, Color(0.85, 0.65, 0.42), false, 2.0)
-	draw_line(box.position, box.end, Color(0.85, 0.65, 0.42), 1.0)

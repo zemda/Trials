@@ -3,6 +3,7 @@ extends AnimatableBody2D
 ## Its near end is up. What falls on that throws whoever stands on the other end.
 
 signal threw
+signal was_hit
 
 const FEET := 3.0
 const THICK := 6.0
@@ -52,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	elif absf(crate.global_position.x - global_position.x) < length / 2.0 and crate.global_position.y + crate.side / 2.0 >= _surface(crate.global_position.x):
 		_is_hit = true
 		crate.lies()
+		was_hit.emit()
 		_throw(house.stage.player)
 
 
@@ -76,9 +78,3 @@ func _surface(x: float) -> float:
 ## its near end is on the left, whichever way up it hangs
 func _lean() -> void:
 	global_transform = Transform2D(_slope() * (1.0 if house.is_turned else -1.0), global_position)
-
-
-func _draw() -> void:
-	draw_rect(Rect2(-length / 2.0, -THICK / 2.0, length, THICK), Color(0.6, 0.48, 0.34))
-	draw_circle(Vector2.ZERO, 5.0, Color(0.85, 0.65, 0.42))
-	draw_rect(Rect2(length / 2.0 - far_end, -THICK / 2.0, far_end, THICK), Color(0.85, 0.65, 0.42), false, 1.0)

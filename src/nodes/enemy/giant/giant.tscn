@@ -136,6 +136,9 @@ scale_amount_min = 0.7
 scale_amount_max = 1.5
 
 [node name="Grind" parent="Arm/Hand" instance=ExtResource("stone_grind")]
+moves = &"arm"
+stands = &"arm_stands"
+reach = 1800.0
 
 [node name="Palm" type="AnimatableBody2D" parent="."]
 script = ExtResource("giant_palm")

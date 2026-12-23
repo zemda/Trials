@@ -11,7 +11,9 @@ extends Node2D
 @export var last_waits := 1.2
 @export var bows_for := 1.6
 @export var smallest := 0.35
-@export var tone := Color(0.62, 0.6, 0.62)
+## he himself stays that large in a small picture of the scene
+@export var figures_at_least := 0.8
+@export var tone := Color(0.84, 0.8, 0.8)
 @export var tone_of_last := Color(1.25, 1.2, 1.1)
 @export var wood: Material
 
@@ -26,28 +28,53 @@ var puppets: Array[TryPuppet] = []
 
 var _ground: ChalkGround
 var _turn := 0
-var _many := 1
+var _tries: Array[RecordedPlayer] = []
+var _done := 0
+var _box := Rect2()
 var _acts_until := 0.0
 
 @onready var _room: SubViewport = $Room
 
 
 func fill(tries: Array[RecordedPlayer]) -> void:
+	prepare(tries)
+	while not is_prepared():
+		prepare_next()
+
+
+func prepare(tries: Array[RecordedPlayer]) -> void:
 	clear()
-	_many = tries.size()
+	_tries = tries
 	_ground = ChalkGround.new()
 	add_child(_ground)
-	for i in tries.size():
-		_add(tries[i], i, i == tries.size() - 1)
-	_room.add_child(_ground.body())
-	_fit()
+
+
+func is_prepared() -> bool:
+	return _done > _tries.size() * 2
+
+
+## one of them is hung up or measured
+func prepare_next() -> void:
+	var many := _tries.size()
+	if _done < many:
+		_add(_tries[_done], _done, _done == many - 1)
+	elif _done < many * 2:
+		_measure(puppets[_done - many])
+	else:
+		_room.add_child(_ground.body())
+		_fit()
+	_done += 1
 
 
 func clear() -> void:
 	for child in get_children() + _room.get_children():
 		if child != _room:
 			child.queue_free()
+	_ground = null
 	puppets.clear()
+	_tries = []
+	_done = 0
+	_box = Rect2()
 	_turn = 0
 	time = 0.0
 	_acts_until = 0.0
@@ -66,7 +93,7 @@ func _add(track: RecordedPlayer, nth: int, is_last: bool) -> void:
 	puppet.rate = clampf(seconds / plays_for, 1.0, fastest)
 	puppet.first_sample = maxf(puppet.last_sample - plays_for * puppet.rate * GhostRecorder.SAMPLE_RATE, 0.0)
 	puppet.material = wood
-	puppet.strings_seen = STRINGS_SEEN if is_last else minf(STRINGS_SEEN, STRINGS_OF_ALL / sqrt(_many))
+	puppet.strings_seen = STRINGS_SEEN if is_last else minf(STRINGS_SEEN, STRINGS_OF_ALL / sqrt(_tries.size()))
 	puppet.modulate = tone_of_last if is_last else tone
 	puppet.z_index = 1 if is_last else 0
 	for row in range(int(puppet.first_sample), track.size()):
@@ -75,24 +102,27 @@ func _add(track: RecordedPlayer, nth: int, is_last: bool) -> void:
 	puppets.append(puppet)
 
 
-func _fit() -> void:
+func _measure(puppet: TryPuppet) -> void:
 	var low := _ground.lowest()
-	var box := Rect2(puppets[0].track.place_at(0), Vector2.ZERO)
-	var deepest := low
-	for puppet in puppets:
-		if is_finite(low):
-			_catch(puppet, low + CAUGHT)
-		for row in range(int(puppet.first_sample), int(puppet.last_sample) + 1):
-			box = box.expand(puppet.track.place_at(row))
-		_acts_until = maxf(_acts_until, puppet.ends_at())
-	deepest = maxf(box.end.y, low)
-	box = box.grow_individual(16.0, OVER_HEAD, 16.0, 0.0)
+	if is_finite(low):
+		_catch(puppet, low + CAUGHT)
+	if not _box.has_area():
+		_box = Rect2(puppet.track.place_at(0), Vector2.ONE * 0.01)
+	for row in range(int(puppet.first_sample), int(puppet.last_sample) + 1):
+		_box = _box.expand(puppet.track.place_at(row))
+	_acts_until = maxf(_acts_until, puppet.ends_at())
+
+
+func _fit() -> void:
+	var deepest := maxf(_box.end.y, _ground.lowest())
+	var box := _box.grow_individual(16.0, OVER_HEAD, 16.0, 0.0)
 	box.end.y = deepest
 	var size := clampf(minf(boards.size.x / box.size.x, boards.size.y / box.size.y), smallest, 1.0)
 	scale = Vector2.ONE * size
 	position = Vector2(boards.get_center().x - box.get_center().x * size, boards.end.y - box.end.y * size)
 	for puppet in puppets:
 		puppet.ceiling = (boards.position.y - 400.0 - position.y) / size
+		puppet.scale = Vector2.ONE * maxf(figures_at_least / size, 1.0)
 
 
 func _catch(puppet: TryPuppet, depth: float) -> void:

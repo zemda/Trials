@@ -1,31 +1,9 @@
 [gd_scene format=4]
 
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_18ykv"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_4kh7j"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
 
 [node name="B03ItsOwnBell" type="Node2D" unique_id=465371202]
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=1767563028]
-offset_left = -128.0
-offset_top = -224.0
-offset_right = 704.0
-offset_bottom = 256.0
-mouse_filter = 2
-
-[node name="Entry" type="Marker2D" parent="." unique_id=1466475236]
-position = Vector2(288, -24)
-
-[node name="Number" type="Label" parent="." unique_id=857267588]
-z_index = -4
-offset_left = 248.0
-offset_top = -136.0
-offset_right = 248.0
-offset_bottom = -136.0
-theme_override_fonts/font = ExtResource("2_18ykv")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.3"
 
 [node name="Checkpoint" parent="." unique_id=361501847 instance=ExtResource("3_4kh7j")]
 position = Vector2(288, -36)
@@ -33,55 +11,3 @@ position = Vector2(288, -36)
 [node name="View" parent="." instance=ExtResource("rest")]
 position = Vector2(288, 72)
 size = Vector2i(54, 24)
-
-[node name="Pieces" type="Node2D" parent="." unique_id=1202998764]
-
-[node name="5_3 b own bell" type="Marker2D" parent="Pieces" unique_id=1008498946]
-editor_description = "5.3 b own bell: x 50, u 6. he strikes it, the chapel stops for 2.5 s"
-position = Vector2(288, -96)
-gizmo_extents = 16.0
-
-[node name="5_3 W kneecap left" type="Marker2D" parent="Pieces" unique_id=665245775]
-editor_description = "5.3 W kneecap left: x 30.8, u -2.4. x 28.8 to 32.8, white edge, slam, 12 t from the end of the gallery"
-position = Vector2(-19, 38)
-gizmo_extents = 16.0
-
-[node name="5_3 W kneecap right" type="Marker2D" parent="Pieces" unique_id=1299317559]
-editor_description = "5.3 W kneecap right: x 69.2, u -2.4. x 67.2 to 71.2, 7 t from the end of the gallery"
-position = Vector2(595, 38)
-gizmo_extents = 16.0
-
-[node name="5_3 c crow" type="Marker2D" parent="Pieces" unique_id=1760300716]
-editor_description = "5.3 c crow: x 32.5, u -12. wakes when the first leg breaks"
-position = Vector2(8, 192)
-gizmo_extents = 16.0
-
-[node name="5_3 c crow 2" type="Marker2D" parent="Pieces" unique_id=1705906420]
-editor_description = "5.3 c crow: x 67.5, u -12. wakes when the first leg breaks"
-position = Vector2(568, 192)
-gizmo_extents = 16.0
-
-[node name="5_3 F stones fall" type="Marker2D" parent="Pieces" unique_id=699629145]
-editor_description = "5.3 F stones fall: x 47, u 8. in turn at footfalls, sand 0.5 s before"
-position = Vector2(240, -128)
-gizmo_extents = 16.0
-
-[node name="5_3 F stones fall 2" type="Marker2D" parent="Pieces" unique_id=1927639649]
-editor_description = "5.3 F stones fall: x 52, u 8. in turn at footfalls, sand 0.5 s before"
-position = Vector2(320, -128)
-gizmo_extents = 16.0
-
-[node name="5_3 F stones fall 3" type="Marker2D" parent="Pieces" unique_id=1087517489]
-editor_description = "5.3 F stones fall: x 57, u 8. in turn at footfalls, sand 0.5 s before"
-position = Vector2(400, -128)
-gizmo_extents = 16.0
-
-[node name="5_3 F view rests" type="Marker2D" parent="Pieces" unique_id=1915346058]
-editor_description = "5.3 F view rests: x 50, u -1. x 24 to 76, u +14 to -16, from here on"
-position = Vector2(288, 16)
-gizmo_extents = 16.0
-
-[node name="5_3 F pulpit" type="Marker2D" parent="Pieces" unique_id=765175341]
-editor_description = "5.3 F pulpit: x 50, u 1. x 48.7 to 51.3 stays when the hands smash the gallery"
-position = Vector2(288, -16)
-gizmo_extents = 16.0

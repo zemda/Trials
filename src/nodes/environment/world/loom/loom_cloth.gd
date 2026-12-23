@@ -56,6 +56,10 @@ var sews := false
 var is_visited := true
 ## he is woven into it himself
 var shows_him := false
+## it sews on the other side of him
+var mirrors := false
+## px from which the ends of a hole hang down
+var frays_from := 0.0
 ## it is on its way down
 var sinks := false
 ## nobody has woven it
@@ -100,6 +104,8 @@ func weave(next: LoomPicture, last: Texture2D, is_last_black: bool) -> void:
 	last_reach = next.last_reach
 	is_visited = next.is_visited
 	shows_him = next.shows_him
+	mirrors = next.mirrors
+	frays_from = next.frays_from
 	_paint(&"below_dye", BLACK if is_last_black else 1.0)
 	_hang(last, 0 if last == picture else strip * ways.size())
 
@@ -122,7 +128,8 @@ func _physics_process(delta: float) -> void:
 	var level := level_of(at.y) if holds(at) else -1
 	sews = sewn_from > 0 and level >= 0 and level < ways.size() and _sews_at(level)
 	if sews:
-		edges[level + 1].sew(at.x - HALF, at.x + HALF)
+		var needle := needle_over(at.x)
+		edges[level + 1].sew(needle - HALF, needle + HALF)
 	if done == ways.size():
 		return
 	if level == done:
@@ -193,6 +200,11 @@ func leave_black() -> void:
 func _sews_at(level: int) -> bool:
 	var feet := to_local(_player.body_rect().end).y - corner().y
 	return extent().y - feet >= (hem + level * strip + sewn_from) * cell - 0.5
+
+
+## px from the left edge where his flight sews
+func needle_over(x: float) -> float:
+	return extent().x - x if mirrors else x
 
 
 func extent() -> Vector2:

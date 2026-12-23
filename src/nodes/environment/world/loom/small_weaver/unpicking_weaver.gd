@@ -2,8 +2,8 @@ class_name UnpickingWeaver
 extends SmallWeaver
 ## It wants its yarn back: unpicks the edge behind him and has to go round any hole that is wide enough.
 
-## the edge it stands on, anything with unpick(), gap_ahead() and ends_at()
-@export var edge: LoomEdge
+## the edge it stands on, 0 is the hem
+@export_range(0, 2) var strip := 0
 @export_range(-1.0, 1.0, 2.0) var way := 1.0
 ## px/s
 @export var speed := 192.0
@@ -16,6 +16,10 @@ extends SmallWeaver
 ## seconds it sits at a hole and seconds to get round it, together
 @export var sits := 1.2
 @export var round_time := 4.0
+
+var edge: ClothEdge:
+	get:
+		return (get_parent() as LoomPicture).cloth.edges[strip]
 
 
 func _may_sleep() -> bool:

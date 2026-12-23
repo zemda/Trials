@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stage/cue_light.gdshader" id="light"]
+
+[sub_resource type="ShaderMaterial" id="Lime"]
+shader = ExtResource("light")
+
+[node name="Limelight" type="Polygon2D"]
+material = SubResource("Lime")
+polygon = PackedVector2Array(-26, 0, 26, 0, 40, 356, -40, 356)

@@ -18,6 +18,9 @@ func _physics_process(delta: float) -> void:
 	_entry = Rect2(calf.global_position.x - half, calf.deck_height() - mouth.y * TILE, half * 2.0, mouth.y * TILE + 4.0)
 	if _show != null:
 		calf.lead(calf.at.x, delta)
+	else:
+		_ahead.start_at(calf.global_position.x)
+		_behind.start_at(calf.global_position.x)
 	super(delta)
 
 

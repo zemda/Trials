@@ -12,6 +12,11 @@ extends StaticBody2D
 	set(value):
 		is_old = value
 		queue_redraw()
+## px of the threads an old one hangs from
+@export var hangs := 44.0:
+	set(value):
+		hangs = value
+		queue_redraw()
 @export var thread := Color(0.92, 0.9, 0.84)
 
 @onready var _shape: CollisionShape2D = $Shape
@@ -32,4 +37,4 @@ func _draw() -> void:
 		for i in int(wide / 6.0):
 			draw_line(Vector2(4.0 + i * 6.0, 10.0), Vector2(3.0 + i * 6.0, 15.0 + 9.0 * absf(sin(i * 2.3))), Color(0.42, 0.38, 0.43), 1.0)
 		for x: float in [0.0, wide]:
-			draw_line(Vector2(x, 0.0), Vector2(x, -44.0), Color(0.6, 0.56, 0.56), 1.0)
+			draw_line(Vector2(x, 0.0), Vector2(x, -hangs), Color(0.6, 0.56, 0.56), 1.0)

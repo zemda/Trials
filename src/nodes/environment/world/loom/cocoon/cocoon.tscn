@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/cocoon/cocoon.gd" id="1_c"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cocoon.svg" id="2_skin"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [node name="Cocoon" type="Node2D"]
 script = ExtResource("1_c")
@@ -21,3 +22,7 @@ centered = false
 
 [node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
 rect = Rect2(-18, -36, 36, 76)
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 420.0

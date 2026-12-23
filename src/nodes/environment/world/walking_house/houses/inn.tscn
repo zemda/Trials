@@ -5,3 +5,5 @@
 
 [node name="Inn" instance=ExtResource("1")]
 build = ExtResource("2")
+
+[connection signal="trod" from="." to="Sound" method="say_by" binds=[&"tread_inn"]]

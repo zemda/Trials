@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Resource" path="res://levels/kit/kits/bellwether.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/level23/Level23TheHerdPlanes.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/bellwether.tres" id="sound_res"]
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.3, 0.36, 0.36, 1),
+&"horizon_depth": 270.0,
+&"horizon_top": -240.0,
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.97,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.0,
+&"star_color": Color(0.8, 0.85, 1, 1),
+&"star_density": 0.0,
+&"time_scale": 0.3,
+&"zenith_color": Color(0.03, 0.04, 0.05, 1)
+})
+light_tint = Color(0.88, 0.98, 0.98, 1)
+depth_scene = ExtResource("depth_res")
+sound = ExtResource("sound_res")

@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_take.gd" id="take"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_knocks.gd" id="knocks"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_curtain.gd" id="falls"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="DarkStage" type="Node2D"]
 script = ExtResource("stage")
@@ -38,3 +39,10 @@ script = ExtResource("knocks")
 
 [node name="state_curtain" type="Node" parent="FSM"]
 script = ExtResource("falls")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 2200.0
+echo = 0.5
+
+[connection signal="knocked" from="." to="Sound" method="say" unbinds=1 binds=[&"baton"]]

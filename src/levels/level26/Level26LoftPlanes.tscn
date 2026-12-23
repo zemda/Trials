@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
+[ext_resource type="Resource" path="res://levels/depth/themes/flies_light.tres" id="flies_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.svg" id="face_boards"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/flies_vista.tscn" id="flies_vista"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/planes/two_hands_planes.tscn" id="two_hands_planes"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/planes/gallery_planes.tscn" id="gallery_planes"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/planes/flats_planes.tscn" id="flats_planes"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/planes/hall_planes.tscn" id="hall_planes"]
+[ext_resource type="PackedScene" path="res://levels/level26/loft/planes/wings.tscn" id="wings"]
+
+[node name="Depth" instance=ExtResource("outdoor_depth")]
+light = ExtResource("flies_light")
+
+[node name="First" parent="." instance=ExtResource("flies_vista")]
+region = Rect2(-420, -1264, 1460, 1700)
+home = Vector2(0, -1184)
+
+[node name="TwoHands" parent="." instance=ExtResource("two_hands_planes")]
+
+[node name="Gallery" parent="." instance=ExtResource("gallery_planes")]
+
+[node name="Flats" parent="." instance=ExtResource("flats_planes")]
+
+[node name="Hall" parent="." instance=ExtResource("hall_planes")]
+
+[node name="Wings" parent="." instance=ExtResource("wings")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face_boards")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.95, 0.75, 0.5, 0.28)

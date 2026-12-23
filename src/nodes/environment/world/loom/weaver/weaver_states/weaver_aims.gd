@@ -29,6 +29,8 @@ func update(delta: float) -> void:
 		_white = left <= weaver.warning
 		# the second of two is for where he runs to
 		weaver.spot = _under_him(weaver.warning * 0.7 if weaver.stabs_on(_clack - 1) and weaver.thread == null else 0.0)
+		if _white:
+			weaver.blow.threaten(weaver.spot)
 	leg.glow = 1.0 if _white else 0.0
 	leg.reach(weaver.spot - Vector2(0.0, weaver.over * Weaver.TILE), 6.0 if _white else 3.4, 0.85)
 

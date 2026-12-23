@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Resource" path="res://levels/depth/themes/statuary_giant_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_vaults_vista.tscn" id="vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary_giant/skin/block.svg" id="face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_statuary_giant.svg" id="palette"]
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face")
+
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/arm.svg" id="arm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/chair.svg" id="chair"]
 [ext_resource type="Texture2D" path="res://assets/sprites/stage/rose.svg" id="rose"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="Audience" type="Node2D"]
 visibility_layer = 2
@@ -83,3 +84,11 @@ initial_velocity_min = 480.0
 initial_velocity_max = 660.0
 angular_velocity_min = -320.0
 angular_velocity_max = 320.0
+
+[node name="Sound" type="Node2D" parent="."]
+position = Vector2(496, 330)
+script = ExtResource("sound_cue")
+reach = 1800.0
+
+[connection signal="laughed" from="." to="Sound" method="say" binds=[&"laugh"]]
+[connection signal="rose" from="." to="Sound" method="say" binds=[&"house_rises"]]

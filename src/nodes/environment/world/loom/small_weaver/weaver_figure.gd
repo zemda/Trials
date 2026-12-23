@@ -1,6 +1,6 @@
 class_name WeaverFigure
 extends Node2D
-## Grey stand-in: a round body on six legs that walk with the ground it covers and fold when it ducks.
+## A round body on six legs that walk with the ground it covers and fold when it ducks.
 
 ## px of ground for one step
 @export var stride := 9.0

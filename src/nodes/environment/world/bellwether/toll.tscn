@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/toll.gd" id="1_toll"]
 [ext_resource type="Script" path="res://nodes/environment/world/bell/bell_wave.gd" id="2_wave"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [node name="Toll" type="Node2D"]
 script = ExtResource("1_toll")
@@ -10,3 +11,11 @@ script = ExtResource("1_toll")
 z_index = -4
 z_as_relative = false
 script = ExtResource("2_wave")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 6000.0
+note = 1.0
+echo = 0.3
+
+[connection signal="struck" from="." to="Sound" method="say_by" binds=[&"toll"]]

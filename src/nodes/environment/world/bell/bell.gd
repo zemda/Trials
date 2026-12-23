@@ -2,12 +2,15 @@ class_name Bell
 extends Area2D
 
 signal struck
+signal rang
 
 const PUSH := 5.2
 # radians, speed
 const WIND := Vector2(0.035, 1.1)
 const DIM := Color(0.75, 0.75, 0.75)
 const LIT := Color(1.9, 1.9, 1.9)
+const ASLEEP := Color(0.16, 0.19, 0.23)
+const WAKING := 4.0
 
 ## calls houses over from the row behind
 @export var deep := false
@@ -20,10 +23,13 @@ const LIT := Color(1.9, 1.9, 1.9)
 @export var hangs := 88.0
 ## its post stands on its right
 @export var post_right := false
+## px he has to be near for its emblem to light up, 0 it always does
+@export var wakes := 0.0
 
 var _swing := RigSpring.new(0.85, 0.07)
 var _tongue := RigSpring.new(1.3, 0.1)
 var _time := 0.0
+var _awake := 1.0
 
 @onready var _wave: BellWave = $Wave
 @onready var _line: BellLine = $Line
@@ -39,6 +45,9 @@ func _ready() -> void:
 	_line.scale.x = -1.0 if post_right else 1.0
 	if emblem != null:
 		_mark.texture = emblem.art
+	if wakes > 0.0:
+		_awake = 0.0
+		_mark.modulate = ASLEEP
 	var sight: VisibleOnScreenNotifier2D = $Sight
 	set_physics_process(false)
 	sight.screen_entered.connect(set_physics_process.bind(true))
@@ -52,17 +61,30 @@ func _physics_process(delta: float) -> void:
 	_tongue.step(-_swing.value, delta)
 	_body.rotation = _swing.value
 	_clapper.rotation = _tongue.value
+	if wakes > 0.0:
+		_wake(delta)
+
+
+func _wake(delta: float) -> void:
+	var player := GameManager.get_player()
+	var near := player != null and player.global_position.distance_to(global_position) < wakes
+	var awake := move_toward(_awake, float(near), WAKING * delta)
+	if awake != _awake:
+		_awake = awake
+		_mark.modulate = ASLEEP.lerp(Color.WHITE, awake)
 
 
 func hit_by_hook() -> void:
 	_push(PUSH)
 	_wave.ring(reach, deep, emblem)
+	rang.emit()
 	struck.emit()
 
 
 func ring() -> void:
 	_swing.velocity += PUSH
 	_wave.ring(reach, deep, emblem)
+	rang.emit()
 
 
 func _push(hard: float) -> void:

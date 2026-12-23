@@ -3,6 +3,14 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_an8nl"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_058lm"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_pau6q"]
+[ext_resource type="Material" path="res://nodes/environment/world/stage/puppet/woods/ash.tres" id="ash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_arrow.svg" id="chalk_arrow"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/look_mark.tscn" id="look"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/city/rising_palm.tscn" id="rising_palm"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/dark_stage.tscn" id="stage"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/city/stone_guards.tscn" id="stone_guards"]
 
 [node name="B03Palm" type="Node2D" unique_id=577924227]
 
@@ -29,27 +37,40 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "5.3"
 
 [node name="Checkpoint" parent="." unique_id=2013919038 instance=ExtResource("3_pau6q")]
-position = Vector2(88, -20)
+position = Vector2(240, -20)
 
-[node name="5-3 F place" type="Marker2D" parent="." unique_id=1520247911]
-position = Vector2(240, 0)
+[node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
+position = Vector2(160, 0)
+goal = Rect2(512, -172, 480, 24)
+start = NodePath("../Checkpoint")
 
-[node name="5-3 p palm" type="Marker2D" parent="." unique_id=1808970683]
-editor_description = "x 20-26 in the boards, unseen rises 7.25 t/s to u 10.5"
+[node name="Reach" type="Node" parent="Stage"]
+script = ExtResource("reach")
+area = Rect2(2358.4, -1000, 937.6, 1400)
+
+[node name="A" parent="Stage" instance=ExtResource("look")]
+position = Vector2(472, 0)
+looks = 1
+
+[node name="PuppetA" parent="Stage" instance=ExtResource("puppet")]
+wood = ExtResource("ash")
+stays = 3.0
+
+[node name="ChalkArrow" type="Sprite2D" parent="Stage"]
+z_index = -1
+texture_filter = 2
+position = Vector2(344, -72)
+flip_h = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("chalk_arrow")
+
+[node name="Palm" parent="Stage" instance=ExtResource("rising_palm")]
+position = Vector2(320, -16)
+
+[node name="GuardsR" parent="Stage" instance=ExtResource("stone_guards")]
 position = Vector2(528, 0)
+count = 6
+facing = -1
 
-[node name="5-3 * chalk eye" type="Marker2D" parent="." unique_id=571946471]
-editor_description = "it looks right"
-position = Vector2(632, 0)
-
-[node name="5-3 g guard 36" type="Marker2D" parent="." unique_id=2071518278]
-editor_description = "runs 16.9 t/s at him, spear to u 5"
-position = Vector2(736, 0)
-
-[node name="5-3 g guard 40" type="Marker2D" parent="." unique_id=2036518546]
-editor_description = "runs 16.9 t/s at him, spear to u 5"
-position = Vector2(800, 0)
-
-[node name="5-3 g guard 44" type="Marker2D" parent="." unique_id=886061886]
-editor_description = "runs 16.9 t/s at him, spear to u 5"
-position = Vector2(864, 0)
+[connection signal="entered" from="Stage/Reach" to="Stage" method="reset"]
+[connection signal="left" from="Stage/Reach" to="Stage/Curtain" method="open"]

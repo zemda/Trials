@@ -28,33 +28,3 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "4.5"
 
 [node name="Pieces" type="Node2D" parent="." unique_id=132005534]
-
-[node name="4_5 m barn" type="Marker2D" parent="Pieces" unique_id=1119771876]
-editor_description = "4.5 m barn: x 431, u -15.5. roof u 0. roof x 425 to 437. "
-position = Vector2(704, 248)
-gizmo_extents = 16.0
-
-[node name="4_5 ~ dyke 42" type="Marker2D" parent="Pieces" unique_id=1340815135]
-editor_description = "4.5 ~ dyke 42: x 435, u -12. comes with the land, 42 t from the flag roof middle, bare, lifts a house 6 t"
-position = Vector2(768, 192)
-gizmo_extents = 16.0
-
-[node name="4_5 ! dyke 122" type="Marker2D" parent="Pieces" unique_id=937041770]
-editor_description = "4.5 ! dyke 122: x 515, u -12. comes with the land, 122 t from the flag roof middle, with trees, thorns from u +3, lifts a house 6 t"
-position = Vector2(2048, 192)
-gizmo_extents = 16.0
-
-[node name="4_5 ~ dyke 162" type="Marker2D" parent="Pieces" unique_id=202352917]
-editor_description = "4.5 ~ dyke 162: x 555, u -12. comes with the land, 162 t from the flag roof middle, bare, lifts a house 6 t"
-position = Vector2(2688, 192)
-gizmo_extents = 16.0
-
-[node name="4_5 ! dyke 242" type="Marker2D" parent="Pieces" unique_id=157796397]
-editor_description = "4.5 ! dyke 242: x 635, u -12. comes with the land, 242 t from the flag roof middle, with trees, thorns from u +3, lifts a house 6 t"
-position = Vector2(3968, 192)
-gizmo_extents = 16.0
-
-[node name="4_5 ~ dyke 282" type="Marker2D" parent="Pieces" unique_id=1769134525]
-editor_description = "4.5 ~ dyke 282: x 675, u -12. comes with the land, 282 t from the flag roof middle, bare, lifts a house 6 t"
-position = Vector2(4608, 192)
-gizmo_extents = 16.0

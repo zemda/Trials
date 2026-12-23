@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loose_end.gd" id="1_end"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/peg.svg" id="2_peg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/loose_end.svg" id="3_yarn"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="4_hum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="4_cord"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [sub_resource type="RectangleShape2D" id="Reach"]
 size = Vector2(22, 56)
@@ -21,9 +22,12 @@ texture = ExtResource("2_peg")
 
 [node name="Tight" type="Line2D" parent="."]
 z_index = 1
+texture_repeat = 2
 points = PackedVector2Array(0, 0, 0, 44)
-width = 2.0
-default_color = Color(0.98, 0.95, 0.88, 1)
+width = 4.0
+default_color = Color(1, 1, 1, 1)
+texture = ExtResource("4_cord")
+texture_mode = 1
 
 [node name="Yarn" type="Sprite2D" parent="."]
 z_index = 1
@@ -35,9 +39,10 @@ offset = Vector2(-4, -2)
 position = Vector2(0, 24)
 shape = SubResource("Reach")
 
-[node name="Hum" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("4_hum")
-bus = &"SFX"
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.3
 
 [node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
 rect = Rect2(-46, -8, 64, 60)

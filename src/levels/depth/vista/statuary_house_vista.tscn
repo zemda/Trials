@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/house_view.gd" id="house_view"]
+[ext_resource type="Shader" path="res://assets/shaders/stone/house/house.gdshader" id="house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/marble.svg" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/wall_snakes.svg" id="wall_snakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/sky.svg" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/giant.svg" id="giant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/giant_arm.svg" id="giant_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/inlay.svg" id="inlay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/crowd.svg" id="crowd"]
+
+[sub_resource type="ShaderMaterial" id="House"]
+shader = ExtResource("house")
+shader_parameter/halls = PackedVector4Array(0, -256, 0, 420, 688, -80, 0, 60, 736, -256, 0, 1100, 2432, -320, 0, 1100, 2496, -320, 136, 1100, 3536, -320, 0, 560, 4416, -768, 0, 900, 5024, -768, -448, 900, 5184, -1088, -448, 1100, 6144, -4000, 32, 9000)
+shader_parameter/hall_count = 10
+shader_parameter/columns = PackedVector4Array(60, 208, 30, 1, 0, 1, 1, 0, 840, 208, 30, 7, 0, 1, 1, 0, 2620, 280, 36, 6, 3720, 280, 32, 1, 4500, 208, 30, 0, 0, 1, 1, 0, 5376, 448, 46, 4, 0, 1, 1, 0)
+shader_parameter/walls = PackedInt32Array(1, 3, 0, 0, 3, 2, 3, 3, 3, 3)
+shader_parameter/flooded = 4
+shader_parameter/marble = ExtResource("marble")
+shader_parameter/inlay = ExtResource("inlay")
+shader_parameter/inlay_lies = Vector3(12, -250, 1.66)
+shader_parameter/broken = Vector3(2088, 170, 58)
+shader_parameter/crowd = ExtResource("crowd")
+shader_parameter/crowded = Vector4(1.4, 3, 90, 230)
+shader_parameter/wall = ExtResource("wall_snakes")
+shader_parameter/snakes = Vector2(118, 216)
+shader_parameter/ledges = PackedVector4Array(5312, -672, 5440, -656, 5760, -896, 5888, -880)
+shader_parameter/coil = Vector3(4720, 400, 66)
+shader_parameter/niche = Vector3(5600, 250, 300)
+shader_parameter/sky = ExtResource("sky")
+shader_parameter/giant = ExtResource("giant")
+shader_parameter/giant_arm = ExtResource("giant_arm")
+
+[node name="StatuaryHouseVista" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+closed = true
+
+[node name="House" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 1.0
+far_scale = 1.0
+
+[node name="View" type="ColorRect" parent="House"]
+material = SubResource("House")
+mouse_filter = 2
+script = ExtResource("house_view")
+perches = PackedVector2Array(18, 46, 23, 45, 27, 46, 32, 80, 140, 73, 103, -1)
+rests = PackedVector2Array(110, -1, 134, 71, 96, -1, 147, 80, 128, 5, 88, 1)

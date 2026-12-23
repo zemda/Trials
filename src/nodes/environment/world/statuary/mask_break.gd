@@ -9,8 +9,12 @@ signal burst
 @export var first: Array[Node2D] = []
 @export var rest: Array[Node2D] = []
 @export var wall: FallingWall
+## px the eye that is left sees
+@export var weak_far := 256.0
 
 var _is_cracked := false
+
+@onready var _far := mask.look.far
 
 
 func _enter_tree() -> void:
@@ -23,6 +27,7 @@ func _ready() -> void:
 
 func reset() -> void:
 	_is_cracked = false
+	mask.look.far = _far
 	_show(first, true)
 	_show(rest, true)
 
@@ -31,6 +36,7 @@ func _on_turned_back() -> void:
 	if not _is_cracked:
 		_is_cracked = true
 		_show(first, false)
+		mask.look.far = weak_far
 		cracked.emit()
 		return
 	_show(rest, false)

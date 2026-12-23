@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/flies/flats/falling_flats.gd" id="flats"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/flats/flat_splinters.gd" id="splinters"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="FallingFlats" type="Node2D"]
 z_index = -1
@@ -28,4 +29,10 @@ scale_amount_max = 7.0
 color = Color(0.5, 0.47, 0.42, 1)
 script = ExtResource("splinters")
 
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 2200.0
+
 [connection signal="broke" from="." to="Splinters" method="burst_at"]
+[connection signal="announced" from="." to="Sound" method="say_at" binds=[&"flat_rope"]]
+[connection signal="broke" from="." to="Sound" method="say_at" binds=[&"flat_breaks"]]

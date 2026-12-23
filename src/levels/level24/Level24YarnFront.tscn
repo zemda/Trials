@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/front_skeins.svg" id="front_skeins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/front_reel.svg" id="front_reel"]
+
+[node name="YarnFront" type="Node2D"]
+z_index = 30
+texture_filter = 1
+script = ExtResource("depth_plane")
+depth_scale = 1.5
+
+[node name="SkeinsNet" type="Sprite2D" parent="."]
+modulate = Color(0.4, 0.36, 0.42, 1)
+position = Vector2(683.33, -515)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("front_skeins")
+centered = false
+offset = Vector2(-107, 0)
+script = ExtResource("swing")
+reach = 0.012
+period = 9.4
+
+[node name="SkeinsHoist" type="Sprite2D" parent="."]
+modulate = Color(0.36, 0.32, 0.37, 1)
+position = Vector2(2397.33, -762)
+scale = Vector2(-0.6667, 0.6667)
+texture = ExtResource("front_skeins")
+centered = false
+offset = Vector2(-107, 0)
+script = ExtResource("swing")
+reach = 0.012
+period = 8.3
+
+[node name="SkeinsHall" type="Sprite2D" parent="."]
+modulate = Color(0.4, 0.36, 0.42, 1)
+position = Vector2(2997.33, -822)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("front_skeins")
+centered = false
+offset = Vector2(-107, 0)
+script = ExtResource("swing")
+reach = 0.012
+period = 10.2
+
+[node name="SkeinsWindow" type="Sprite2D" parent="."]
+modulate = Color(0.34, 0.31, 0.35, 1)
+position = Vector2(4107.33, -800)
+scale = Vector2(-0.6667, 0.6667)
+texture = ExtResource("front_skeins")
+centered = false
+offset = Vector2(-107, 0)
+script = ExtResource("swing")
+reach = 0.012
+period = 9.1
+
+[node name="SkeinsDoor" type="Sprite2D" parent="."]
+modulate = Color(0.34, 0.31, 0.35, 1)
+position = Vector2(4893.33, -762)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("front_skeins")
+centered = false
+offset = Vector2(-107, 0)
+script = ExtResource("swing")
+reach = 0.012
+period = 8.8
+
+[node name="ReelWell" type="Sprite2D" parent="."]
+modulate = Color(0.4, 0.36, 0.42, 1)
+position = Vector2(760.67, 938)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("front_reel")
+centered = false
+offset = Vector2(-163, 0)
+
+[node name="ReelPit" type="Sprite2D" parent="."]
+modulate = Color(0.36, 0.32, 0.37, 1)
+position = Vector2(1240.67, 940)
+scale = Vector2(-0.6667, 0.6667)
+texture = ExtResource("front_reel")
+centered = false
+offset = Vector2(-163, 0)
+
+[node name="ReelShelves" type="Sprite2D" parent="."]
+modulate = Color(0.38, 0.34, 0.4, 1)
+position = Vector2(3108.67, 558)
+scale = Vector2(0.6667, 0.6667)
+texture = ExtResource("front_reel")
+centered = false
+offset = Vector2(-163, 0)

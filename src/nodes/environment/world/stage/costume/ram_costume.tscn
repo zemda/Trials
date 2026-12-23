@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/costume/costume.tscn" id="costume"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/village/ram_head.svg" id="head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/village/post.svg" id="post"]
+
+[node name="RamCostume" instance=ExtResource("costume")]
+lends = &"dash"
+
+[node name="Look" parent="." index="0"]
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("head")
+
+[node name="Post" type="Sprite2D" parent="." index="1"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-27, -20)
+texture = ExtResource("post")
+centered = false

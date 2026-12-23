@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_601ft"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_fqyvu"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_4wxi4"]
-[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="4_wije2"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether_ford.tres" id="4_wije2"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_h7iii"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_1emc8"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="7_yeqnf"]
@@ -22,11 +22,25 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="hut"]
 [ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/key.tres" id="key"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/cue.gd" id="cue"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="b_inn"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/jug.tres" id="b_jug"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_deck.tscn" id="b_deck"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/gable_bell.tscn" id="b_gable"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="b_barn"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/sheaf.tres" id="b_sheaf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="b_calf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/calf/calf_herding.tscn" id="b_herding"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/keeps_pace.gd" id="b_pace"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/key.tres" id="b_key"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="b_hut"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/house_run.gd" id="b_run"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/toll.tscn" id="b_toll"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/cue.gd" id="b_cue"]
 
 [node name="Level23Ford" type="Node2D" unique_id=1762933239 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_601ft")
 camera_limit_left = -112.0
-camera_limit_right = 7440.0
+camera_limit_right = 7920.0
 camera_limit_top = 228.0
 camera_limit_bottom = 708.0
 level_name = "Level23Ford"
@@ -111,4 +125,135 @@ script = ExtResource("cue")
 stands_on = NodePath("../Barn")
 after = 0.7
 
+[node name="FordInn" parent="Houses" instance=ExtResource("b_inn")]
+position = Vector2(3520, 648)
+pasture = Vector2(3520, 3808)
+stroll = 0.0
+emblem = ExtResource("b_jug")
+
+[node name="Chimney" parent="Houses/FordInn" node_paths=PackedStringArray("house") instance=ExtResource("b_deck")]
+house = NodePath("..")
+spot = Vector2(-48, 96)
+
+[node name="Gable" parent="Houses/FordInn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("b_gable")]
+position = Vector2(-110, -64)
+house = NodePath("../..")
+emblem = ExtResource("b_jug")
+wakes = 128.0
+hangs = 64.0
+
+[node name="FordBarn" parent="Houses" instance=ExtResource("b_barn")]
+position = Vector2(3808, 648)
+pasture = Vector2(3520, 3808)
+stroll = 0.0
+emblem = ExtResource("b_sheaf")
+
+[node name="PaceBarn" parent="Houses" instance=ExtResource("b_barn")]
+position = Vector2(4240, 648)
+row = 211.0
+pasture = Vector2(4240, 5900)
+stroll = 0.0
+trot = 210.0
+emblem = ExtResource("b_sheaf")
+
+[node name="PaceCalf" parent="Houses" instance=ExtResource("b_calf")]
+position = Vector2(4096, 648)
+row = 211.0
+pasture = Vector2(4096, 5800)
+
+[node name="Herding" parent="Houses/PaceCalf" node_paths=PackedStringArray("calf", "leader") instance=ExtResource("b_herding")]
+calf = NodePath("..")
+leader = NodePath("../../PaceBarn")
+
+[node name="Pace" type="Node" parent="Houses" node_paths=PackedStringArray("house")]
+script = ExtResource("b_pace")
+house = NodePath("../PaceBarn")
+between = Vector2(4420, 5952)
+
+[node name="MillBarn" parent="Houses" instance=ExtResource("b_barn")]
+position = Vector2(7424, 648)
+row = 211.0
+pasture = Vector2(7424, 7900)
+stroll = 0.0
+emblem = ExtResource("b_sheaf")
+
+[node name="MillCalf" parent="Houses" instance=ExtResource("b_calf")]
+position = Vector2(7504, 648)
+row = 211.0
+pasture = Vector2(7504, 7900)
+
+[node name="Herding" parent="Houses/MillCalf" node_paths=PackedStringArray("calf", "leader") instance=ExtResource("b_herding")]
+calf = NodePath("..")
+leader = NodePath("../../MillBarn")
+
+[node name="Village1" parent="Houses" instance=ExtResource("b_inn")]
+position = Vector2(6832, 648)
+row = 211.0
+pasture = Vector2(6832, 8500)
+slips_past = true
+stroll = 0.0
+trot = 210.0
+emblem = ExtResource("b_key")
+
+[node name="Village2" parent="Houses" instance=ExtResource("b_hut")]
+position = Vector2(7008, 648)
+row = 211.0
+pasture = Vector2(7008, 8500)
+slips_past = true
+stroll = 0.0
+trot = 210.0
+emblem = ExtResource("b_key")
+
+[node name="Village3" parent="Houses" instance=ExtResource("b_hut")]
+position = Vector2(7216, 648)
+row = 211.0
+pasture = Vector2(7216, 8500)
+slips_past = true
+stroll = 0.0
+trot = 210.0
+emblem = ExtResource("b_key")
+
+[node name="Ride" parent="Houses" instance=ExtResource("b_barn")]
+position = Vector2(7776, 648)
+pasture = Vector2(7424, 7900)
+stroll = 0.0
+trot = 210.0
+emblem = ExtResource("b_key")
+
+[node name="RideOn" type="Node" parent="Houses" node_paths=PackedStringArray("house", "rider_on")]
+script = ExtResource("b_run")
+house = NodePath("../Ride")
+rider_on = NodePath("../Ride")
+to = 7856.0
+
+[node name="Toll" parent="." instance=ExtResource("b_toll")]
+position = Vector2(8400, 400)
+calls = Vector2(1, 2)
+
+[node name="SendsUnder" type="Node" parent="Houses" node_paths=PackedStringArray("struck")]
+script = ExtResource("b_cue")
+struck = NodePath("../../Beats/B09TheMill/Pieces/Sheaf")
+after = 1.9
+
+[node name="Tolls" type="Node" parent="Houses" node_paths=PackedStringArray("struck")]
+script = ExtResource("b_cue")
+struck = NodePath("../../Beats/B09TheMill/Pieces/Sheaf")
+after = 3.8
+
+[node name="Bolts" type="Node" parent="Houses" node_paths=PackedStringArray("struck")]
+script = ExtResource("b_cue")
+struck = NodePath("../../Beats/B09TheMill/Pieces/Sheaf")
+after = 3.4
+
+[node name="Comes" type="Node" parent="Houses" node_paths=PackedStringArray("struck")]
+script = ExtResource("b_cue")
+struck = NodePath("../../Beats/B09TheMill/Pieces/Sheaf")
+after = 3.8
+
 [connection signal="fired" from="Houses/GetsUp" to="Houses/Barn" method="set_off"]
+[connection signal="fired" from="Houses/SendsUnder" to="Houses/MillBarn" method="go_under"]
+[connection signal="fired" from="Houses/Tolls" to="Toll" method="strike"]
+[connection signal="fired" from="Houses/Bolts" to="Houses/Village1" method="bolt" binds= [8400.0]]
+[connection signal="fired" from="Houses/Bolts" to="Houses/Village2" method="bolt" binds= [8250.0]]
+[connection signal="fired" from="Houses/Bolts" to="Houses/Village3" method="bolt" binds= [8100.0]]
+[connection signal="fired" from="Houses/Comes" to="Houses/Ride" method="bolt" binds= [7424.0]]

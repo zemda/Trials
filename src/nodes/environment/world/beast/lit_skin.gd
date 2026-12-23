@@ -4,7 +4,8 @@ extends StaticBody2D
 
 const TILE := 16.0
 const THICK := 6.0
-const STEP := 8.0
+## px, how far down it is drawn
+const HANGS := 56.0
 ## px, less than this of it does not bear him
 const LEAST := 6.0
 
@@ -12,6 +13,10 @@ const LEAST := 6.0
 @export var light: BellyLight
 ## tiles
 @export var length := 14
+
+## at x it bears him now, or no longer
+signal tightened(at: Vector2)
+signal gave(at: Vector2)
 
 var _box := RectangleShape2D.new()
 var _bright := Vector2.ZERO
@@ -35,6 +40,7 @@ func _ready() -> void:
 func _set_back() -> void:
 	_bright = light.bright()
 	_before = _bright
+	_skin.scale.y = -1.0 if house.is_turned else 1.0
 	_be_firm()
 
 
@@ -55,17 +61,12 @@ func _be_firm() -> void:
 	var is_firm := house.is_turned and to - from >= LEAST
 	if _shape.disabled == is_firm:
 		_shape.set_deferred(&"disabled", not is_firm)
+		(tightened if is_firm else gave).emit(Vector2((from + to) / 2.0, global_position.y))
 	if is_firm:
 		_box.size = Vector2(to - from, THICK)
 		_shape.global_transform = Transform2D(0.0, Vector2((from + to) / 2.0, global_position.y + THICK / 2.0))
 
 
 func _cut_skin() -> void:
-	var upper := PackedVector2Array()
-	var lower := PackedVector2Array()
-	for i in int(length * TILE / STEP) + 1:
-		upper.append(Vector2(i * STEP, 0.0))
-		lower.append(Vector2(i * STEP, THICK))
-	lower.reverse()
-	_skin.polygon = upper + lower
-	_skin.uv = _skin.polygon
+	var end := length * TILE
+	_skin.polygon = PackedVector2Array([Vector2.ZERO, Vector2(end, 0.0), Vector2(end, HANGS), Vector2(0.0, HANGS)])

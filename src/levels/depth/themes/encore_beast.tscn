@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://levels/depth/themes/encore_beast_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/beyond.svg" id="beyond"]
+[ext_resource type="Script" path="res://levels/depth/skin/endless_rock.gd" id="endless_rock"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/stage_heart.gd" id="stage_heart"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/hands.tscn" id="hands"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/drum.tscn" id="drum"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/spine.tscn" id="spine"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/candle.tscn" id="candle"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/tear.tscn" id="tear"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_beast/mouth.tscn" id="mouth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/face_hide.svg" id="face"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/dusk_air.gd" id="air"]
+[ext_resource type="Texture2D" path="res://levels/depth/life/encore_beast/dusk_ramp.tres" id="dusk_ramp"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_row.gd" id="row"]
+[ext_resource type="Shader" path="res://assets/shaders/herd/house.gdshader" id="house_shader"]
+[ext_resource type="Texture2D" path="res://levels/depth/life/herd/fog_noise.tres" id="fog_noise"]
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_build.gd" id="build"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/barn.tres" id="barn"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/hut.tres" id="hut"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/inn.tres" id="inn"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/chapel.tres" id="chapel"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+shader = ExtResource("house_shader")
+shader_parameter/fog_ramp = ExtResource("dusk_ramp")
+shader_parameter/fog_noise = ExtResource("fog_noise")
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="EndlessRock" type="Node2D" parent="."]
+z_index = -6
+script = ExtResource("endless_rock")
+rock = ExtResource("beyond")
+
+[node name="Outside" type="Control" parent="."]
+visible = false
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4448.0
+offset_top = -240.0
+offset_right = 6752.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="World" type="Node2D" parent="Outside"]
+position = Vector2(-4448, 240)
+
+[node name="Air" type="Node2D" parent="Outside/World"]
+z_index = -5
+script = ExtResource("air")
+ramp = ExtResource("dusk_ramp")
+water = 72.0
+melts = 1.0
+
+[node name="FarRow" type="Node2D" parent="Outside/World"]
+z_index = -5
+texture_filter = 1
+material = SubResource("look")
+script = ExtResource("row")
+length = 3600.0
+builds = Array[ExtResource("build")]([ExtResource("hut"), ExtResource("chapel"), ExtResource("inn"), ExtResource("hut"), ExtResource("barn")])
+row = 1150.0
+haze = 620.0
+speed = 18.0
+dice = 5
+ticks_per_picture = 3
+water = 72.0
+
+[node name="NearRow" type="Node2D" parent="Outside/World"]
+z_index = -5
+texture_filter = 1
+material = SubResource("look")
+script = ExtResource("row")
+length = 3000.0
+builds = Array[ExtResource("build")]([ExtResource("inn"), ExtResource("hut"), ExtResource("barn")])
+row = 560.0
+haze = 380.0
+first = 420.0
+speed = 30.0
+dice = 11
+water = 72.0
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(4448, -400)
+rect = Rect2(0, 0, 2304, 640)
+enable_node_path = NodePath("../Outside")
+
+[node name="Heart" type="Node2D" parent="."]
+script = ExtResource("stage_heart")
+
+[node name="Hands" parent="Heart" instance=ExtResource("hands")]
+
+[node name="Drum" parent="Heart" instance=ExtResource("drum")]
+
+[node name="Spine" parent="Heart" instance=ExtResource("spine")]
+
+[node name="Candle" parent="Heart" instance=ExtResource("candle")]
+
+[node name="Tear" parent="Heart" instance=ExtResource("tear")]
+
+[node name="Mouth" parent="Heart" instance=ExtResource("mouth")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face")
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])
+
+[connection signal="screen_entered" from="Seen" to="Outside" method="show"]
+[connection signal="screen_exited" from="Seen" to="Outside" method="hide"]

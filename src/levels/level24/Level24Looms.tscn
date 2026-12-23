@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_0bt1o"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_yxp68"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_6pxeo"]
-[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_r37dv"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom_looms.tres" id="4_r37dv"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_24e72"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_jjf1c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="7_l0a8o"]
@@ -18,6 +18,14 @@
 [ext_resource type="PackedScene" path="res://levels/level24/looms/09_breath.tscn" id="16_gapdt"]
 [ext_resource type="PackedScene" path="res://levels/level24/looms/10_shears.tscn" id="17_oayt0"]
 [ext_resource type="PackedScene" path="res://levels/level24/looms/11_silence.tscn" id="18_3auyg"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_clock.tscn" id="p_clock"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/thread_reel.tscn" id="p_reel"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle.tscn" id="p_shuttle"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/sitting_weaver.tscn" id="p_sit"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/following_weaver.tscn" id="p_weaver"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/iron_frame.tscn" id="p_frame"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle_gamble.tscn" id="p_gamble"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_silence.gd" id="p_silence"]
 
 [node name="Level24Looms" type="Node2D" unique_id=1840773790 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_0bt1o")
@@ -28,7 +36,7 @@ camera_limit_bottom = 1024.0
 level_name = "Level24Looms"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 1120.0
-abilities = 5
+abilities = 133
 
 [node name="Timer" type="CanvasLayer" parent="." unique_id=709313868]
 layer = 0
@@ -56,6 +64,66 @@ position = Vector2(96, 792)
 position = Vector2(2664, 288)
 size = Vector2i(335, 92)
 
+[node name="WarpClock" parent="." instance=ExtResource("p_clock")]
+
+[node name="ThreadReel" parent="." node_paths=PackedStringArray("spool") instance=ExtResource("p_reel")]
+spool = NodePath("../ThreadSpool")
+
+[node name="Shuttle2" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_shuttle")]
+position = Vector2(496, 800)
+clock = NodePath("../WarpClock")
+reach = 29.0
+
+[node name="Weaver2Near" parent="." node_paths=PackedStringArray("shuttle") instance=ExtResource("p_sit")]
+position = Vector2(532, 800)
+shuttle = NodePath("../Shuttle2")
+
+[node name="Weaver2Far" parent="." node_paths=PackedStringArray("shuttle") instance=ExtResource("p_sit")]
+position = Vector2(948, 800)
+shuttle = NodePath("../Shuttle2")
+
+[node name="Shuttle3" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_shuttle")]
+position = Vector2(1160, 784)
+clock = NodePath("../WarpClock")
+reach = 22.0
+
+[node name="Weaver4" parent="." node_paths=PackedStringArray("spool", "plate") instance=ExtResource("p_weaver")]
+position = Vector2(1736, 784)
+spool = NodePath("../ThreadSpool")
+plate = NodePath("../Beats/B04Bait/Plate")
+
+[node name="Frame5_1" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
+position = Vector2(2408, 708)
+travel = -12.0
+clock = NodePath("../WarpClock")
+
+[node name="Frame5_2" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
+position = Vector2(2632, 516)
+travel = 12.0
+clock = NodePath("../WarpClock")
+
+[node name="Frame5_3" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
+position = Vector2(2856, 708)
+travel = -12.0
+clock = NodePath("../WarpClock")
+
+[node name="Frame5_4" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
+position = Vector2(3080, 516)
+travel = 12.0
+clock = NodePath("../WarpClock")
+
+[node name="Frame5_5" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_frame")]
+position = Vector2(3304, 708)
+travel = -12.0
+clock = NodePath("../WarpClock")
+
+[node name="Shuttle5" parent="." node_paths=PackedStringArray("clock") instance=ExtResource("p_shuttle")]
+position = Vector2(3648, 800)
+reach = -86.0
+clock = NodePath("../WarpClock")
+after = 0.5
+in_turn = false
+
 [node name="Beats" type="Node2D" parent="." unique_id=1212811609]
 
 [node name="B01FirstClack" parent="Beats" unique_id=1333000006 instance=ExtResource("8_xmdw1")]
@@ -76,6 +144,12 @@ position = Vector2(2144, 736)
 [node name="B06Gamble" parent="Beats" unique_id=1746204785 instance=ExtResource("13_e5jih")]
 position = Vector2(0, 800)
 
+[node name="ShuttleGamble" parent="Beats/B06Gamble" node_paths=PackedStringArray("clock") instance=ExtResource("p_gamble")]
+position = Vector2(3712, -8)
+clock = NodePath("../../../WarpClock")
+ahead = Vector2(59.5, -6)
+behind = Vector2(-99.5, -4)
+
 [node name="B07ThreeEyes" parent="Beats" unique_id=2116877133 instance=ExtResource("14_2l3iy")]
 position = Vector2(3840, 800)
 
@@ -90,3 +164,11 @@ position = Vector2(1888, 32)
 
 [node name="B11Silence" parent="Beats" unique_id=1650551594 instance=ExtResource("18_3auyg")]
 position = Vector2(1216, 32)
+
+[node name="LoomSilence" type="Node2D" parent="Beats/B11Silence" node_paths=PackedStringArray("clock", "shears", "line", "weavers")]
+position = Vector2(200, 0)
+script = ExtResource("p_silence")
+clock = NodePath("../../../WarpClock")
+shears = NodePath("../../B10Shears/Shears3")
+line = NodePath("../Line")
+weavers = [NodePath("../Weaver1"), NodePath("../Weaver2"), NodePath("../Weaver3")]

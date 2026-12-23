@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="view_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_vaults_crowd_0.tscn" id="crowd_0"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_vaults_crowd_1.tscn" id="crowd_1"]
+
+[node name="StatuaryVaultsForeground" type="Node2D"]
+
+[node name="Crowd0" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 1
+depth_scale = 1.5
+piece_scene = ExtResource("crowd_0")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(350, 301, 1640, 301)
+
+[node name="Crowd1" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 1
+depth_scale = 1.5
+piece_scene = ExtResource("crowd_1")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(2010, 303, 6290, 303)

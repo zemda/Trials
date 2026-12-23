@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/small_weaver/small_weaver.tscn" id="1_base"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/sitting_weaver.gd" id="2_w"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_lurk.gd" id="3_lurk"]
+
+[node name="SittingWeaver" instance=ExtResource("1_base")]
+script = ExtResource("2_w")
+
+[node name="0_Lurk" type="Node" parent="FSM" index="0"]
+script = ExtResource("3_lurk")

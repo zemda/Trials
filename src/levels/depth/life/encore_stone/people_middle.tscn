@@ -1,0 +1,723 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/stone_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/city_stone.gd" id="stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_cord.tres" id="cord"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/thread.gd" id="thread"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/torso.svg" id="torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/head.svg" id="head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/hounds.svg" id="hounds"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/collar.svg" id="collar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/women.svg" id="women"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/two_faces.svg" id="two_faces"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/hand.svg" id="hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/folk.svg" id="folk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/tall.svg" id="tall"]
+
+[sub_resource type="Gradient" id="IntoTheDark"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Middle" type="Node2D"]
+z_index = -5
+texture_filter = 1
+script = ExtResource("plane")
+depth_scale = 0.62
+
+[node name="Torso1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.6
+instance_shader_parameters/air = 0.12
+position = Vector2(535.032, -32.258)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("torso")
+centered = false
+offset = Vector2(-240, -150)
+
+[node name="Head1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/stays = 1.0
+instance_shader_parameters/most = 0.85
+instance_shader_parameters/air = 0.06
+position = Vector2(356, -190.323)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("head")
+centered = false
+offset = Vector2(-170, -205)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 2, 4, 6, 7, 5, 3, 1)
+heart = Vector2(-20, -30)
+girth = 110
+
+[node name="Hounds1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(1330, -34.839)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("hounds")
+centered = false
+offset = Vector2(-112, -164)
+hframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 2, 3)
+heart = Vector2(0, -65)
+girth = 52
+
+[node name="Hounds2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(1660, -34.839)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("hounds")
+centered = false
+offset = Vector2(-112, -164)
+hframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 0, 1, 2)
+heart = Vector2(0, -65)
+girth = 52
+frame = 3
+
+[node name="Hounds3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(2320, -34.839)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("hounds")
+centered = false
+offset = Vector2(-112, -164)
+hframes = 4
+script = ExtResource("stone")
+poses = PackedInt32Array(2, 1, 0, 3)
+heart = Vector2(0, -65)
+girth = 52
+frame = 2
+
+[node name="Collar1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 1
+instance_shader_parameters/air = 0
+position = Vector2(1999.677, -196.774)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("collar")
+centered = false
+offset = Vector2(-13, -3)
+
+[node name="Thread1" type="Line2D" parent="."]
+material = ExtResource("cord")
+points = PackedVector2Array(1999.677, -193.548, 1999.677, -725.806)
+width = 2.097
+gradient = SubResource("IntoTheDark")
+
+[node name="Women1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.85
+instance_shader_parameters/air = 0.08
+position = Vector2(2417.419, 3.871)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("women")
+centered = false
+offset = Vector2(-105, -232)
+hframes = 5
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 0, 2)
+heart = Vector2(0, -100)
+girth = 80
+
+[node name="Women2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.85
+instance_shader_parameters/air = 0.08
+position = Vector2(2530.323, 3.871)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("women")
+centered = false
+offset = Vector2(-105, -232)
+hframes = 5
+script = ExtResource("stone")
+poses = PackedInt32Array(2, 0, 1, 0)
+heart = Vector2(0, -100)
+girth = 80
+frame = 2
+
+[node name="Thread2" type="Line2D" parent="Women2"]
+material = ExtResource("cord")
+points = PackedVector2Array(53, -95, 53, -425)
+width = 1.3
+gradient = SubResource("IntoTheDark")
+script = ExtResource("thread")
+holds = PackedVector2Array(20, -86, -45, -80, 53, -95, -75, -102, 95, -125)
+
+[node name="Women3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.85
+instance_shader_parameters/air = 0.08
+position = Vector2(2749.677, 3.871)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("women")
+centered = false
+offset = Vector2(-105, -232)
+hframes = 5
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 2, 0, 1)
+heart = Vector2(0, -100)
+girth = 80
+
+[node name="Women4" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.85
+instance_shader_parameters/air = 0.08
+position = Vector2(2862.581, 3.871)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("women")
+centered = false
+offset = Vector2(-105, -232)
+hframes = 5
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 0)
+leaves = 2
+heart = Vector2(0, -100)
+girth = 80
+frame = 1
+
+[node name="Women5" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.08
+position = Vector2(3140, 49.032)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("women")
+centered = false
+offset = Vector2(-105, -232)
+hframes = 5
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 1)
+comes = 2
+heart = Vector2(0, -100)
+girth = 80
+frame = 3
+
+[node name="TwoFaces1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/stays = 1.0
+instance_shader_parameters/most = 0.9
+instance_shader_parameters/air = 0.08
+position = Vector2(3830, 5.484)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("two_faces")
+centered = false
+offset = Vector2(-170, -250)
+hframes = 2
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 1, 3, 2)
+heart = Vector2(0, -115)
+girth = 92
+
+[node name="Hand1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 1
+instance_shader_parameters/air = 0
+position = Vector2(3923.548, -362.258)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("hand")
+centered = false
+offset = Vector2(-74, -122)
+script = ExtResource("stone")
+comes = 1
+heart = Vector2(-58, 110)
+girth = 90
+
+[node name="Folk1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0.25
+position = Vector2(4678.387, -125.161)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 4, 7, 2)
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 1
+
+[node name="Folk2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0.25
+position = Vector2(4771.935, -125.161)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(2, 5, 0, 3)
+comes = 1
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 2
+
+[node name="Folk3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0.25
+position = Vector2(4876.774, -125.161)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 6, 1, 4)
+comes = 2
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 3
+
+[node name="Folk4" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0.25
+position = Vector2(4944.516, -125.161)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(4, 7, 2, 5)
+comes = 3
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 4
+
+[node name="Folk5" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.68
+instance_shader_parameters/air = 0.2
+position = Vector2(4602.581, -81.613)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(5, 0, 3, 6)
+comes = 3
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 5
+
+[node name="Folk6" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.68
+instance_shader_parameters/air = 0.2
+position = Vector2(4700.968, -81.613)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(6, 1, 4, 7)
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 6
+
+[node name="Folk7" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.68
+instance_shader_parameters/air = 0.2
+position = Vector2(4813.871, -81.613)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(7, 2, 5, 0)
+comes = 1
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 7
+
+[node name="Folk8" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.68
+instance_shader_parameters/air = 0.2
+position = Vector2(4907.419, -81.613)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 3, 6, 1)
+comes = 2
+heart = Vector2(0, -42)
+girth = 33.6
+
+[node name="Folk9" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.68
+instance_shader_parameters/air = 0.2
+position = Vector2(5002.581, -81.613)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 4, 7, 2)
+comes = 3
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 1
+
+[node name="Folk10" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.74
+instance_shader_parameters/air = 0.15
+position = Vector2(4560.645, -38.065)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(2, 5, 0, 3)
+comes = 3
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 2
+
+[node name="Folk11" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.74
+instance_shader_parameters/air = 0.15
+position = Vector2(4641.29, -38.065)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 6, 1, 4)
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 3
+
+[node name="Folk12" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.74
+instance_shader_parameters/air = 0.15
+position = Vector2(4749.355, -38.065)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(4, 7, 2, 5)
+comes = 1
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 4
+
+[node name="Folk13" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.74
+instance_shader_parameters/air = 0.15
+position = Vector2(4826.774, -38.065)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(5, 0, 3, 6)
+comes = 2
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 5
+
+[node name="Folk14" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.74
+instance_shader_parameters/air = 0.15
+position = Vector2(4944.516, -38.065)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(6, 1, 4, 7)
+comes = 3
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 6
+
+[node name="Folk15" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.74
+instance_shader_parameters/air = 0.15
+position = Vector2(5038.065, -38.065)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(7, 2, 5, 0)
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 7
+
+[node name="Folk16" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(4518.71, 5.484)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 3, 6, 1)
+heart = Vector2(0, -42)
+girth = 33.6
+
+[node name="Folk17" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(4620.323, 5.484)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 4, 7, 2)
+comes = 1
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 1
+
+[node name="Folk18" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(4707.419, 5.484)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(2, 5, 0, 3)
+comes = 2
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 2
+
+[node name="Folk19" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(4788.065, 5.484)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 6, 1, 4)
+comes = 3
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 3
+
+[node name="Folk20" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(4899.355, 5.484)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(4, 7, 2, 5)
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 4
+
+[node name="Folk21" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(4986.452, 5.484)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(5, 0, 3, 6)
+comes = 1
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 5
+
+[node name="Folk22" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.8
+instance_shader_parameters/air = 0.1
+position = Vector2(5080, 5.484)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("folk")
+centered = false
+offset = Vector2(-37, -94)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(6, 1, 4, 7)
+comes = 2
+heart = Vector2(0, -42)
+girth = 33.6
+frame = 6
+
+[node name="Tall1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.7
+instance_shader_parameters/air = 0.12
+position = Vector2(5985, 49.032)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 2, 5)
+heart = Vector2(0, -61)
+girth = 48.8
+
+[node name="Tall2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.7
+instance_shader_parameters/air = 0.12
+position = Vector2(6075, 49.032)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 5, 0)
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 3
+
+[node name="Tall3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.7
+instance_shader_parameters/air = 0.12
+position = Vector2(6150, 49.032)
+scale = Vector2(1.613, 1.613)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(6, 0, 3)
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 6
+
+[node name="Tall4" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.7
+instance_shader_parameters/air = 0.12
+position = Vector2(6550, 49.032)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 3, 6)
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 1
+
+[node name="Tall5" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.7
+instance_shader_parameters/air = 0.12
+position = Vector2(6640, 49.032)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(4, 6, 1)
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 4
+
+[node name="Tall6" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.7
+instance_shader_parameters/air = 0.12
+position = Vector2(6735, 49.032)
+scale = Vector2(-1.613, 1.613)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(7, 1, 4)
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 7

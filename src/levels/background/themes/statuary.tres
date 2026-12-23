@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://levels/kit/kits/statuary.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/statuary.tscn" id="depth_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/statuary_foreground.tscn" id="front_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/statuary.tres" id="sound_res"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -20,3 +21,4 @@ params = Dictionary[StringName, Variant]({
 })
 depth_scene = ExtResource("depth_res")
 foreground = ExtResource("front_res")
+sound = ExtResource("sound_res")

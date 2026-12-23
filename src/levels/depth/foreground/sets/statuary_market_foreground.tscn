@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="view_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_market_crowd.tscn" id="statuary_market_crowd"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_market_jars.tscn" id="statuary_market_jars"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_market_awning.tscn" id="statuary_market_awning"]
+
+[node name="StatuaryMarketForeground" type="Node2D"]
+
+[node name="Crowd" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("statuary_market_crowd")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 12.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(1328, 162, 3856, 216)
+
+[node name="Jars" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("statuary_market_jars")
+count = 4
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 12.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(528, 154, 2528, 208, 5216, 208, 6368, 208)
+
+[node name="Awning" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("statuary_market_awning")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 12.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(6656, -192)

@@ -5,6 +5,16 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_k1xjq"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_pjqq8"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="5_d3f4k"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/curtain_up.gd" id="up"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/marks/stand_mark.gd" id="stand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/footing/rung.tscn" id="rung"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/room_clock.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/plank.tscn" id="boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/painted_door.svg" id="door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="feet"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yn8i8"]
 size = Vector2(256, 4.8)
@@ -65,7 +75,7 @@ position = Vector2(864, -16)
 position = Vector2(896, -16)
 
 [node name="Checkpoint" parent="." unique_id=855384526 instance=ExtResource("4_pjqq8")]
-position = Vector2(88, -20)
+position = Vector2(264, -20)
 
 [node name="Hooks" parent="." unique_id=1817066548 instance=ExtResource("5_d3f4k")]
 position = Vector2(704, 18.400002)
@@ -201,23 +211,58 @@ polygon = PackedVector2Array(113, -2.4, 119, -2.4, 116, 2.4)
 color = Color(0.78, 0.33, 0.2, 1)
 polygon = PackedVector2Array(121, -2.4, 127, -2.4, 124, 2.4)
 
-[node name="1-5 F place" type="Marker2D" parent="." unique_id=113872495]
-position = Vector2(240, 0)
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(272, -8)
 
-[node name="1-5 b boat" type="Marker2D" parent="." unique_id=901839734]
-editor_description = "deck x 17-23 at u 0, tow: .4 s of air, then 12 t/s for 23 t, back after 5.3 s"
-position = Vector2(432, 64)
-
-[node name="1-5 ~ cloth" type="Marker2D" parent="." unique_id=1310958108]
-position = Vector2(480, 96)
-
-[node name="1-5 x hooks" type="Marker2D" parent="." unique_id=940510588]
-editor_description = "x 26-42, .7 t over his skull in the boat"
-position = Vector2(704, 16)
-
-[node name="1-5 * chalk feet" type="Marker2D" parent="." unique_id=1808641151]
+[node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
 position = Vector2(1008, 0)
+start = NodePath("../Start")
+goal = Rect2(-112, 52, 288, 24)
 
-[node name="1-5 F painted door" type="Marker2D" parent="." unique_id=113780936]
-editor_description = "paint on a solid flat, the way out is under the pier"
-position = Vector2(1056, 0)
+[node name="Footlights" parent="Stage" index="1"]
+lamps = PackedVector2Array(-928, 0, -864, 0, -800, 0, -736, 0, -672, 0, -608, 0, -408, 0, -344, 0, -280, 0, -216, 0, -152, 0, -88, 0, -24, 0)
+
+[node name="Curtain" parent="Stage"]
+position = Vector2(-1088, -360)
+width = 1500
+
+[node name="CurtainUp" type="Node" parent="Stage" node_paths=PackedStringArray("stage")]
+script = ExtResource("up")
+stage = NodePath("..")
+
+[node name="Mark" parent="Stage" index="0"]
+z_index = -1
+script = ExtResource("stand")
+
+[node name="Chalk" parent="Stage/Mark" index="0"]
+position = Vector2(0, -5)
+texture = ExtResource("feet")
+
+[node name="Reach" type="Node" parent="Stage"]
+script = ExtResource("reach")
+area = Rect2(3328, -560, 1152, 800)
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector2(560, -96)
+size = Vector2i(68, 36)
+
+[node name="Boat" parent="." instance=ExtResource("boat")]
+position = Vector2(480, 72)
+size = Vector2i(6, 1)
+travel = Vector2(23, 0)
+speed = 12.0
+delay = 0.4
+
+[node name="Rung" parent="." instance=ExtResource("rung")]
+position = Vector2(408, 64)
+
+[node name="Door" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 2
+position = Vector2(1036, -25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("door")
+
+[node name="View" parent="." instance=ExtResource("view")]
+between = Vector2(3540, 4336)
+left = 3532

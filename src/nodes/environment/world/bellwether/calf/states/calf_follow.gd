@@ -14,7 +14,7 @@ func _spot(herding: CalfHerding) -> float:
 	var calf := herding.calf
 	if herding.leader != null:
 		return herding.leader.at.x - herding.leader.build.half() - calf.build.half() - herding.gap
-	var x := GameManager.get_player().global_position.x
+	var x := GameManager.get_player().global_position.x + herding.ahead
 	var off := calf.build.half() + herding.gap
 	return clampf(calf.at.x, x - off, x + off)
 

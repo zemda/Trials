@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/walking_house.tscn" id="1"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/hut_on_stilts.tres" id="2"]
+
+[node name="HutOnStilts" instance=ExtResource("1")]
+build = ExtResource("2")

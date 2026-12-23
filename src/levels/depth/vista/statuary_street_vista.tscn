@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.svg" id="sky"]
+[ext_resource type="Script" path="res://levels/depth/vista/seen_from.gd" id="seen_from"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/far_marble.tres" id="far_marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/far_b.svg" id="far_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/far_d.svg" id="far_d"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/fog_bank.gdshader" id="fog_bank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/town.svg" id="town"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_lamps.tres" id="lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/town_lamps.svg" id="town_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/pit.svg" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/grove.svg" id="grove"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/slope.svg" id="slope"]
+[ext_resource type="Material" path="res://assets/shaders/stone/crowd_stone.tres" id="crowd_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/gate.svg" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/street/gate_lamps.svg" id="gate_lamps"]
+
+[sub_resource type="FastNoiseLite" id="CloudNoise"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Clouds"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("CloudNoise")
+
+[sub_resource type="ShaderMaterial" id="Haze"]
+shader = ExtResource("fog_bank")
+shader_parameter/clouds = SubResource("Clouds")
+shader_parameter/color = Color(0.075, 0.105, 0.155, 1)
+shader_parameter/most = 0.58
+shader_parameter/drift = Vector2(0.0016, 0)
+shader_parameter/grain = Vector2(3.1, 0.5)
+shader_parameter/size = Vector2(980, 190)
+
+[node name="StatuaryStreetVista" type="Node2D"]
+script = ExtResource("vista")
+region = Rect2(2128, -4000, 5882, 8000)
+closed = true
+z_index = -5
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("sky")
+art_offset = Vector2(-438, -290)
+stacked = false
+near_scale = 0.02
+far_scale = 0.02
+distant = true
+
+[node name="Over" type="Node2D" parent="Sky"]
+script = ExtResource("seen_from")
+views = Rect2(1500, -2000, 1965, 4000)
+
+[node name="Giant" type="Node2D" parent="Sky/Over" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Stone")]
+most = 0.65
+
+[node name="Stone" type="Sprite2D" parent="Sky/Over/Giant"]
+material = ExtResource("far_marble")
+position = Vector2(262, 111)
+texture = ExtResource("far_b")
+centered = false
+offset = Vector2(-178, -319)
+instance_shader_parameters/air = 0.26
+
+[node name="Near" type="Node2D" parent="Sky"]
+script = ExtResource("seen_from")
+views = Rect2(3465, -2000, 1865, 4000)
+
+[node name="Giant" type="Node2D" parent="Sky/Near" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Stone")]
+most = 0.6
+
+[node name="Stone" type="Sprite2D" parent="Sky/Near/Giant"]
+material = ExtResource("far_marble")
+position = Vector2(310, 237)
+texture = ExtResource("far_d")
+centered = false
+offset = Vector2(-278, -498)
+instance_shader_parameters/air = 0.16
+
+[node name="Haze" type="ColorRect" parent="Sky"]
+material = SubResource("Haze")
+offset_left = -438
+offset_top = -120
+offset_right = 542
+offset_bottom = 70
+mouse_filter = 2
+
+[node name="Town" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+still = true
+structure = ExtResource("town")
+art_offset = Vector2(-62, -330)
+stacked = false
+near_scale = 0.17
+far_scale = 0.17
+distant = true
+
+[node name="Lamps" type="Node2D" parent="Town" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Glow")]
+most = 1
+
+[node name="Glow" type="Sprite2D" parent="Town/Lamps"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(-62, -153)
+texture = ExtResource("town_lamps")
+centered = false
+instance_shader_parameters/awake = 0.05
+
+[node name="Garden" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+near_scale = 0.42
+far_scale = 0.42
+distant = true
+
+[node name="Pit" type="Sprite2D" parent="Garden"]
+position = Vector2(640, 213)
+texture = ExtResource("pit")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Grove" type="Sprite2D" parent="Garden"]
+position = Vector2(1500, -63)
+texture = ExtResource("grove")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Slope" type="Sprite2D" parent="Garden"]
+position = Vector2(2177, -298)
+texture = ExtResource("slope")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="Gate" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+near_scale = 0.82
+far_scale = 0.82
+distant = true
+
+[node name="House" type="Node2D" parent="Gate" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Stone")]
+most = 0.55
+
+[node name="Stone" type="Sprite2D" parent="Gate/House"]
+material = ExtResource("crowd_stone")
+position = Vector2(4301, -716)
+texture = ExtResource("gate")
+centered = false
+offset = Vector2(0, 0)
+
+[node name="HouseLamps" type="Node2D" parent="Gate" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Glow")]
+most = 1
+
+[node name="Glow" type="Sprite2D" parent="Gate/HouseLamps"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(4354, -526)
+texture = ExtResource("gate_lamps")
+centered = false
+instance_shader_parameters/awake = 0.05

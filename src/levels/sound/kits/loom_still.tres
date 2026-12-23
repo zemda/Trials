@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundKit" format=3]
+
+[ext_resource type="Script" path="res://levels/sound/sound_kit.gd" id="1_kit"]
+
+[resource]
+script = ExtResource("1_kit")
+folder = "res://assets/effects_sounds/maps/loom"
+ground = "res://assets/effects_sounds/materials/wood"
+things = "res://assets/effects_sounds/materials/linen"
+bed = &"still"
+room = &"close"
+breath = 10.0
+answer = 0.0
+now_and_then = Dictionary[StringName, float]({
+&"far_line": 13.0, &"settles": 21.0
+})

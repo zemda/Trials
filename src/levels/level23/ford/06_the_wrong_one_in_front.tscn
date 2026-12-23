@@ -3,11 +3,17 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_s37ha"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_evudf"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_xo107"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/planks.tscn" id="b_planks"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/ford/broken_arch.tscn" id="b_arch"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="b_bell"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/sheaf.tres" id="b_sheaf"]
+[ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/jug.tres" id="b_jug"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="b_view"]
 
 [node name="B06TheWrongOneInFront" type="Node2D" unique_id=210349819]
 
 [node name="Tiles" parent="." unique_id=169100161 instance=ExtResource("1_s37ha")]
-tile_map_data = PackedByteArray("AAAAAAAAAQAEAAAAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQACAAMAAAAiAPL/AQAAAAMAAAAjAPL/AQABAAMAAAAkAPL/AQABAAMAAAAlAPL/AQABAAMAAAAmAPL/AQABAAMAAAAnAPL/AQABAAMAAAAoAPL/AQABAAMAAAApAPL/AQABAAMAAAAqAPL/AQABAAMAAAArAPL/AQABAAMAAAAsAPL/AQABAAMAAAAtAPL/AQABAAMAAAAuAPL/AQABAAMAAAAvAPL/AQABAAMAAAAwAPL/AQABAAMAAAAxAPL/AQABAAMAAAAyAPL/AQABAAMAAAAzAPL/AQABAAMAAAA0APL/AQABAAMAAAA1APL/AQABAAMAAAA2APL/AQABAAMAAAA3APL/AQABAAMAAAA4APL/AQABAAMAAAA5APL/AQABAAMAAAA6APL/AQABAAMAAAA7APL/AQABAAMAAAA8APL/AQABAAMAAAA9APL/AQABAAMAAAA+APL/AQABAAMAAAA/APL/AQABAAMAAABAAPL/AQABAAMAAABBAPL/AQABAAMAAABCAPL/AQABAAMAAABDAPL/AQABAAMAAABEAPL/AQABAAMAAABFAPL/AQABAAMAAABGAPL/AQABAAMAAABHAPL/AQABAAMAAABIAPL/AQABAAMAAABJAPL/AQACAAMAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQAEAAAAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQACAAMAAAAsAPP/AQAAAAMAAAAtAPP/AQABAAMAAAAuAPP/AQABAAMAAAAvAPP/AQABAAMAAAAwAPP/AQABAAMAAAAxAPP/AQABAAMAAAAyAPP/AQABAAMAAAAzAPP/AQABAAMAAAA0APP/AQABAAMAAAA1APP/AQABAAMAAAA2APP/AQABAAMAAAA3APP/AQABAAMAAAA4APP/AQABAAMAAAA5APP/AQABAAMAAAA6APP/AQABAAMAAAA7APP/AQABAAMAAAA8APP/AQABAAMAAAA9APP/AQABAAMAAAA+APP/AQABAAMAAAA/APP/AQABAAMAAABAAPP/AQABAAMAAABBAPP/AQABAAMAAABCAPP/AQABAAMAAABDAPP/AQABAAMAAABEAPP/AQABAAMAAABFAPP/AQABAAMAAABGAPP/AQABAAMAAABHAPP/AQABAAMAAABIAPP/AQABAAMAAABJAPP/AQACAAMAAAA=")
 
 [node name="Frame" type="ReferenceRect" parent="." unique_id=621163354]
 offset_top = -172.0
@@ -34,32 +40,32 @@ position = Vector2(32, -20)
 
 [node name="Pieces" type="Node2D" parent="." unique_id=911845984]
 
-[node name="3_6 m inn" type="Marker2D" parent="Pieces" unique_id=106097612]
-editor_description = "3.6 m inn: x 220, u -15.5. roof u 0. 16 t, stroll 0, pasture x 220 to 238, a small deck on its ridge at u +3, stands wrong"
-position = Vector2(320, 248)
-gizmo_extents = 16.0
+[node name="Planks" parent="Pieces" instance=ExtResource("b_planks")]
+position = Vector2(544, -208)
+size = Vector2(160, 8)
 
-[node name="3_6 m barn" type="Marker2D" parent="Pieces" unique_id=960990285]
-editor_description = "3.6 m barn: x 238, u -15.5. roof u 0. 12 t, stroll 0, pasture x 220 to 238"
-position = Vector2(608, 248)
-gizmo_extents = 16.0
-
-[node name="3_6 b gable bell of the inn" type="Marker2D" parent="Pieces" unique_id=993383848]
-editor_description = "3.6 b gable bell of the inn: x 227, u 4. its own, the inn steps back"
-position = Vector2(432, -64)
-gizmo_extents = 16.0
-
-[node name="3_6 b sheaf bell" type="Marker2D" parent="Pieces" unique_id=407779107]
-editor_description = "3.6 b sheaf bell: x 220, u 6. reach 40 t, the barn walks to 20"
+[node name="SheafArch" parent="Pieces" instance=ExtResource("b_arch")]
 position = Vector2(320, -96)
-gizmo_extents = 16.0
 
-[node name="3_6 b jug bell" type="Marker2D" parent="Pieces" unique_id=1428307337]
-editor_description = "3.6 b jug bell: x 238, u 6. reach 40 t, the inn comes out at 38"
+[node name="Sheaf" parent="Pieces" instance=ExtResource("b_bell")]
+position = Vector2(320, -96)
+hangs = 0.0
+emblem = ExtResource("b_sheaf")
+wakes = 224.0
+
+[node name="JugArch" parent="Pieces" instance=ExtResource("b_arch")]
 position = Vector2(608, -96)
-gizmo_extents = 16.0
 
-[node name="3_6 F planks" type="Marker2D" parent="Pieces" unique_id=853168779]
-editor_description = "3.6 F planks: x 239, u 14. the road is planks from x 234 to 244, no pillar under it"
-position = Vector2(624, -224)
-gizmo_extents = 16.0
+[node name="Jug" parent="Pieces" instance=ExtResource("b_bell")]
+position = Vector2(608, -96)
+hangs = 0.0
+deep = true
+emblem = ExtResource("b_jug")
+wakes = 224.0
+
+[node name="View" parent="Pieces" instance=ExtResource("b_view")]
+between = Vector2(3200, 4420)
+left = 3136.0
+top = 112.0
+bottom = 570.0
+further = Vector2(3904, 3808)

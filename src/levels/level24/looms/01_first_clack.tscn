@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_fvpy3"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_0ijh4"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_fvn17"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/warp_field.tscn" id="p_field"]
 
 [node name="B01FirstClack" type="Node2D" unique_id=1333000006]
 
@@ -32,14 +33,17 @@ text = "4.1"
 [node name="Checkpoint" parent="." unique_id=325354316 instance=ExtResource("3_fvn17")]
 position = Vector2(104, -20)
 
-[node name="4-1 1 warp A 10" type="Marker2D" parent="." unique_id=335414233]
-editor_description = "top u 0, x 10 to 16"
-position = Vector2(208, 0)
+[node name="WarpA10" parent="." instance=ExtResource("p_field")]
+position = Vector2(208, 8)
+group = 0
+cells = Vector2i(6, 1)
 
-[node name="4-1 1 warp B 16" type="Marker2D" parent="." unique_id=515181174]
-editor_description = "top u 0, x 16 to 22"
-position = Vector2(304, 0)
+[node name="WarpB16" parent="." instance=ExtResource("p_field")]
+position = Vector2(304, 8)
+group = 1
+cells = Vector2i(6, 1)
 
-[node name="4-1 1 warp A 22" type="Marker2D" parent="." unique_id=520422124]
-editor_description = "top u 0, x 22 to 28"
-position = Vector2(400, 0)
+[node name="WarpA22" parent="." instance=ExtResource("p_field")]
+position = Vector2(400, 8)
+group = 0
+cells = Vector2i(6, 1)

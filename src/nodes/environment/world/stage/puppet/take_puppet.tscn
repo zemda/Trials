@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_stays.gd" id="stays"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_hangs.gd" id="hangs"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/states/state_leaves.gd" id="leaves"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/puppet_sounds.gd" id="puppet_sounds"]
 
 [sub_resource type="RectangleShape2D" id="Head"]
 size = Vector2(26, 6)
@@ -70,3 +71,15 @@ script = ExtResource("hangs")
 
 [node name="state_leaves" type="Node" parent="FSM"]
 script = ExtResource("leaves")
+
+[node name="Sound" type="Node2D" parent="." node_paths=PackedStringArray("figure")]
+script = ExtResource("puppet_sounds")
+figure = NodePath("../Figure")
+reach = 900.0
+
+[connection signal="jumped" from="." to="Sound" method="tell" binds=[&"tug"]]
+[connection signal="landed" from="." to="Sound" method="tread" binds=["land"]]
+[connection signal="lost_floor" from="." to="Sound" method="tell" binds=[&"limp"]]
+[connection signal="was_caught" from="." to="Sound" method="tell" binds=[&"tug"]]
+[connection signal="entered" from="FSM/state_comes" to="Sound" method="tell" binds=[&"let_down"]]
+[connection signal="entered" from="FSM/state_leaves" to="Sound" method="tell" binds=[&"pull_up"]]

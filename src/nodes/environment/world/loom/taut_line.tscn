@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/taut_line.gd" id="1_line"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="2_cord"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dyed_cord.svg" id="t_cord"]
+
+[node name="TautLine" type="Node2D"]
+z_index = -1
+script = ExtResource("1_line")
+
+[node name="Line" type="Line2D" parent="."]
+self_modulate = Color(1.5, 1.5, 1.5, 1)
+width = 4.0
+texture = ExtResource("t_cord")
+texture_mode = 1
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_cord")
+pitch_scale = 0.5
+max_distance = 1200.0

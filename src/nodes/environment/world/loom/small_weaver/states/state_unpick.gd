@@ -12,15 +12,15 @@ func update(delta: float) -> void:
 	var from := weaver.global_position.x
 	var to := from + weaver.way * weaver.speed * delta
 	var hole := edge.gap_ahead(from, weaver.way, weaver.wide)
-	var at_hole := (to - hole.x) * weaver.way >= 0.0
+	var at_hole := (to - hole.x) * weaver.way > -ClothEdge.CELL
 	if at_hole:
 		to = hole.x
 	edge.unpick(from, to)
 	weaver.figure.face(weaver.way)
 	weaver.position.x += to - from
 	_rolled += absf(to - from)
-	if _rolled >= LoomEdge.TILE:
-		_rolled -= LoomEdge.TILE
+	if _rolled >= LoomCloth.TILE:
+		_rolled -= LoomCloth.TILE
 		weaver.tick()
 	if at_hole:
 		transition_to.emit(states.ROUND)

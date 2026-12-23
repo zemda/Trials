@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Resource" path="res://levels/kit/kits/statuary_giant.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/statuary_vaults.tscn" id="depth_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/statuary_vaults_foreground.tscn" id="front_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/statuary_vaults.tres" id="sound_res"]
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.03, 0.045, 0.065, 1),
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.985,
+&"shooting_star_chance": 0.0,
+&"star_density": 0.0,
+&"time_scale": 0.3,
+&"zenith_color": Color(0.012, 0.016, 0.026, 1)
+})
+depth_scene = ExtResource("depth_res")
+foreground = ExtResource("front_res")
+sound = ExtResource("sound_res")

@@ -10,12 +10,15 @@ var beats := 0
 
 var _kept_active := true
 
+@onready var _voice := get_node_or_null(^"Voice") as LoomVoice
+
 
 func _init() -> void:
 	super()
+	add_to_group(OnTheClack.CLOCK)
 	mode = Mode.BEAT
 	warn_ticks = 0
-	swapped.connect(func(_group: int) -> void: beats += 1)
+	swapped.connect(_count_clack)
 
 
 func _ready() -> void:
@@ -27,6 +30,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_count_beat()
 	super(delta)
+	if _voice != null:
+		_voice.run((beats * beat_ticks + beat_phase) / float(Engine.physics_ticks_per_second) if active else -1.0, delta)
 
 
 func register(block: PhaseBlock) -> void:
@@ -48,6 +53,12 @@ func reset() -> void:
 # the warp always begins with the same half, only a silenced one stays silent
 func keep() -> void:
 	_kept_active = active
+
+
+func _count_clack(_group: int) -> void:
+	beats += 1
+	if _voice != null:
+		_voice.strike(beats % 2)
 
 
 func _count_beat() -> void:

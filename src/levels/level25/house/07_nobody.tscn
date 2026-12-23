@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ay6a7"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_h3igf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/dust_elder.tscn" id="3_3uekx"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/dust/dust_veil.tscn" id="4_vv8cv"]
 
 [node name="B07Nobody" type="Node2D" unique_id=142097267]
 
@@ -29,23 +31,33 @@ theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "5.7"
 
-[node name="5-7 wall that stands open" type="Marker2D" parent="." unique_id=1051539959]
-position = Vector2(6048, -448)
+[node name="DustElder1" parent="." unique_id=423426933 instance=ExtResource("3_3uekx")]
+position = Vector2(6360, -368)
+pose = 1
 
-[node name="5-7 taker of stone on the stair" type="Marker2D" parent="." unique_id=1081328228]
-position = Vector2(6408, -352)
+[node name="DustVeil2" parent="." unique_id=1403317461 instance=ExtResource("4_vv8cv")]
+position = Vector2(6552, -304)
+pose = 2
 
-[node name="5-7 crowd of stone on the stair" type="Marker2D" parent="." unique_id=1657266379]
-position = Vector2(6696, -256)
+[node name="DustElder3" parent="." unique_id=266443726 instance=ExtResource("3_3uekx")]
+position = Vector2(6600, -288)
+pose = 3
 
-[node name="5-7 beggar of stone on the stair" type="Marker2D" parent="." unique_id=1715303012]
+[node name="DustVeil4" parent="." unique_id=586013720 instance=ExtResource("4_vv8cv")]
+position = Vector2(6792, -224)
+pose = 1
+
+[node name="DustElder5" parent="." unique_id=1388489513 instance=ExtResource("3_3uekx")]
+position = Vector2(6936, -176)
+
+[node name="DustVeil6" parent="." unique_id=134276177 instance=ExtResource("4_vv8cv")]
 position = Vector2(6984, -160)
+pose = 3
 
-[node name="5-7 crowd of stone on the stair 2" type="Marker2D" parent="." unique_id=126211272]
-position = Vector2(7272, -64)
+[node name="DustVeil7" parent="." unique_id=1617743800 instance=ExtResource("4_vv8cv")]
+position = Vector2(7176, -96)
+pose = 4
 
-[node name="5-7 veil of the first street, hand out" type="Marker2D" parent="." unique_id=349626210]
-position = Vector2(7720, 32)
-
-[node name="5-7 small door and its lamp" type="Marker2D" parent="." unique_id=1082193073]
-position = Vector2(7880, 32)
+[node name="DustElder8" parent="." unique_id=1169011914 instance=ExtResource("3_3uekx")]
+position = Vector2(7320, -48)
+pose = 2

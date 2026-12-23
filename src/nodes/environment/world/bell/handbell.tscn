@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/bell/handbell.gd" id="1_hand"]
 [ext_resource type="Script" path="res://nodes/environment/world/bell/bell_wave.gd" id="2_wave"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [node name="Handbell" type="Node2D"]
 script = ExtResource("1_hand")
@@ -10,3 +11,11 @@ script = ExtResource("1_hand")
 z_index = -4
 z_as_relative = false
 script = ExtResource("2_wave")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1200.0
+note = 1.0
+echo = 0.2
+
+[connection signal="rang" from="." to="Sound" method="say_at" binds=[&"handbell"]]

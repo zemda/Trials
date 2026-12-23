@@ -4,15 +4,54 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_hinge.gd" id="mask_hinge"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="hook_point"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/turning_replay_track.gd" id="replay_track"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/hung_chain.gd" id="hung_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/chain.svg" id="chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/chain_plate.svg" id="chain_plate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ring.svg" id="ring"]
+
+[sub_resource type="RectangleShape2D" id="RingHole"]
+size = Vector2(14, 16)
 
 [node name="HingedMask" instance=ExtResource("mask")]
 
-[node name="Pin" type="Polygon2D" parent="." index="0"]
-color = Color(0.2, 0.17, 0.13, 1)
-polygon = PackedVector2Array(-2, -128, 2, -128, 2, -78, -2, -78)
+[node name="Pin" type="Sprite2D" parent="." index="0" node_paths=PackedStringArray("plate")]
+texture_repeat = 2
+position = Vector2(0, -72)
+texture = ExtResource("chain")
+centered = false
+offset = Vector2(-7, -56)
+region_enabled = true
+region_rect = Rect2(0, 8, 14, 56)
+script = ExtResource("hung_chain")
+plate = NodePath("Plate")
+
+[node name="Plate" type="Sprite2D" parent="Pin" index="0"]
+position = Vector2(0, -56)
+texture = ExtResource("chain_plate")
+centered = false
+offset = Vector2(-7, 0)
+
+[node name="Post" parent="Face" index="0"]
+visible = false
 
 [node name="Ring" parent="." index="4" instance=ExtResource("hook_point")]
 position = Vector2(-7, -40)
+
+[node name="CollisionShape2D" parent="Ring" index="0"]
+shape = SubResource("RingHole")
+
+[node name="Rail" parent="Ring/Art" index="0"]
+texture = ExtResource("ring")
+offset = Vector2(0, -6)
+
+[node name="LeftCap" parent="Ring/Art" index="1"]
+visible = false
+
+[node name="RightCap" parent="Ring/Art" index="2"]
+visible = false
+
+[node name="RailDress" parent="Ring" index="2"]
+targets = []
 
 [node name="Hinge" type="Node" parent="." index="5" node_paths=PackedStringArray("mask", "ring")]
 script = ExtResource("mask_hinge")
@@ -22,3 +61,7 @@ ring = NodePath("../Ring")
 [node name="FaceTrack" type="Node" parent="." index="6"]
 script = ExtResource("replay_track")
 part = NodePath("../Face")
+
+[editable path="Ring"]
+
+[connection signal="turned" from="Hinge" to="Sound" method="say" binds=[&"hinge"]]

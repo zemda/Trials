@@ -46,9 +46,9 @@ func gap_ahead(x: float, way: float, wide: float) -> Vector2:
 		var hole := Vector2(sewn[i].y, sewn[i + 1].x) * CELL + Vector2.ONE * _left()
 		if hole.y - hole.x < wide:
 			continue
-		if way > 0.0 and hole.y > x:
+		if way > 0.0 and hole.x > x:
 			return hole
-		if way < 0.0 and hole.x < x:
+		if way < 0.0 and hole.y < x:
 			found = Vector2(hole.y, hole.x)
 	return found
 

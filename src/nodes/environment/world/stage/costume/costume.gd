@@ -3,6 +3,9 @@ extends Node2D
 ## Hangs on a hook, drops on him when he walks under it, goes up again when he comes back or walks under another.
 ## In a take it is part of what the puppet plays.
 
+## over his head or off again
+signal changed
+
 const GROUP := &"costumes"
 const DROPS_IN := 0.16
 const RISES_IN := 0.5
@@ -79,12 +82,15 @@ func _put_on() -> void:
 	for other: Costume in get_tree().get_nodes_in_group(GROUP):
 		other._put_off()
 	is_worn = true
+	changed.emit()
 
 
 func _put_off() -> void:
 	if is_on_him():
 		_lend(false)
-	is_worn = false
+	if is_worn:
+		is_worn = false
+		changed.emit()
 
 
 func _lend(on: bool) -> void:

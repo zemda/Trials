@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/enemy/giant/giant_arm.gd" id="arm"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/giant_hand.gd" id="hand"]
-[ext_resource type="Material" path="res://assets/shaders/stone/giant_stone.tres" id="stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/upper.svg" id="upper_art"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/lower.svg" id="lower_art"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/hand.svg" id="hand_art"]
@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_snaps.gd" id="snaps"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_states/state_fist.gd" id="fist"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_replay_track.gd" id="replay"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_fuse.gd" id="fuse"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
 size = Vector2(176, 6)
@@ -125,6 +127,9 @@ scale_amount_min = 0.7
 scale_amount_max = 1.8
 
 [node name="Grind" parent="Arm/Hand" instance=ExtResource("grind")]
+moves = &"arm"
+stands = &"arm_stands"
+reach = 1800.0
 
 [node name="Hand" type="AnimatableBody2D" parent="." node_paths=PackedStringArray("arm", "fingers")]
 sync_to_physics = false
@@ -164,3 +169,13 @@ script = ExtResource("fist")
 [node name="HandReplayTrack" type="Node" parent="Hand" node_paths=PackedStringArray("hand")]
 script = ExtResource("replay")
 hand = NodePath("..")
+
+[node name="Closing" type="AudioStreamPlayer2D" parent="Hand"]
+script = ExtResource("fuse")
+key = &"fingers"
+reach = 1400.0
+
+[node name="Sound" type="Node2D" parent="Hand"]
+script = ExtResource("cue")
+reach = 1400.0
+echo = 0.5

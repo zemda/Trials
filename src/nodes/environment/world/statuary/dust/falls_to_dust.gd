@@ -28,7 +28,6 @@ var _player: Player
 var _looked := 0.0
 
 @onready var _dust: CPUParticles2D = $Dust
-@onready var _sound: AudioStreamPlayer2D = $Sound
 
 
 func _enter_tree() -> void:
@@ -73,7 +72,6 @@ func let_go() -> void:
 	_dust.amount = clampi(roundi(size.x * size.y / 24.0), 24, 400)
 	_dust.emission_rect_extents = Vector2(size.x * 0.4, 3.0)
 	_dust.emitting = true
-	_sound.play()
 	set_process(true)
 	began.emit()
 

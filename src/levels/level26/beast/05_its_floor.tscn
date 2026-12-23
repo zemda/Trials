@@ -12,6 +12,10 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="tiles"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_2_cord.svg" id="d1_2_2_cord"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_post.svg" id="d2_2_5_post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_5_guts.svg" id="d3_2_5_guts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_3_seam.svg" id="d4_2_3_seam"]
 
 [node name="B05ItsFloor" type="Node2D"]
 
@@ -125,6 +129,102 @@ pieces = 4
 [node name="Chalk" type="RemoteTransform2D" parent="Set"]
 position = Vector2(912, 112)
 remote_path = NodePath("../../Stage/Mark")
+
+[node name="Behind" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(-4448, 0)
+
+[node name="Hide" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(-4448, 0)
+
+[node name="Line1a" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(220, 122)
+texture = ExtResource("d1_2_2_cord")
+centered = false
+region_rect = Rect2(0, 0, 5, 152)
+rotation = -1.5708
+texture_repeat = 2
+region_enabled = true
+
+[node name="Line1b" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(220, 126)
+texture = ExtResource("d1_2_2_cord")
+centered = false
+region_rect = Rect2(0, 5, 5, 152)
+rotation = -1.5708
+texture_repeat = 2
+region_enabled = true
+
+[node name="Line2a" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(412, 122)
+texture = ExtResource("d1_2_2_cord")
+centered = false
+region_rect = Rect2(0, 9, 5, 200)
+rotation = -1.5708
+texture_repeat = 2
+region_enabled = true
+
+[node name="Line2b" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(412, 126)
+texture = ExtResource("d1_2_2_cord")
+centered = false
+region_rect = Rect2(0, 14, 5, 200)
+rotation = -1.5708
+texture_repeat = 2
+region_enabled = true
+
+[node name="Line3a" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(652, 122)
+texture = ExtResource("d1_2_2_cord")
+centered = false
+region_rect = Rect2(0, 18, 5, 200)
+rotation = -1.5708
+texture_repeat = 2
+region_enabled = true
+
+[node name="Line3b" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(652, 126)
+texture = ExtResource("d1_2_2_cord")
+centered = false
+region_rect = Rect2(0, 23, 5, 200)
+rotation = -1.5708
+texture_repeat = 2
+region_enabled = true
+
+[node name="Post1" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(375, 126)
+texture = ExtResource("d2_2_5_post")
+centered = false
+flip_h = false
+
+[node name="Post2" type="Sprite2D" parent="Set"]
+z_index = -2
+position = Vector2(615, 126)
+texture = ExtResource("d2_2_5_post")
+centered = false
+flip_h = true
+
+[node name="Guts" type="Sprite2D" parent="Hide"]
+position = Vector2(4910, 60)
+texture = ExtResource("d3_2_5_guts")
+centered = false
+
+[node name="Joint" type="Sprite2D" parent="Set"]
+z_index = 1
+position = Vector2(985, 24)
+texture = ExtResource("d4_2_3_seam")
+centered = false
+region_rect = Rect2(0, 0, 14, 88)
+texture_repeat = 2
+region_enabled = true
 
 [connection signal="entered" from="Stage/Reach" to="Stage" method="reset"]
 [connection signal="left" from="Stage/Reach" to="Stage/Curtain" method="open"]

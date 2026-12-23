@@ -1,8 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="1_rwjqx"]
-[ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="2_nkbo1"]
-
 [node name="B08Out" type="Node2D" unique_id=1563952243]
 
 [node name="Frame" type="ReferenceRect" parent="." unique_id=1227453603]
@@ -11,23 +8,4 @@ offset_right = 736.0
 mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=353037042]
-position = Vector2(672, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1347214756]
-z_index = -4
-offset_left = 632.0
-offset_top = -120.0
-offset_right = 632.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("1_rwjqx")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "2.8"
-
-[node name="2-8 8 last figure" type="Marker2D" parent="." unique_id=1250500865]
-editor_description = "the cloth folds over him from the left"
-position = Vector2(128, -224)
-
-[node name="Threshold" parent="." unique_id=736194613 instance=ExtResource("2_nkbo1")]
-position = Vector2(712, -256)
-size = Vector2i(2, 4)
+position = Vector2(160, -35)

@@ -33,22 +33,22 @@ var _side := 1.0
 @onready var _player := GameManager.get_player()
 @onready var _upper: Sprite2D = $Upper
 @onready var _lower: Sprite2D = $Lower
-@onready var _beat: AudioStreamPlayer2D = $Beat
-@onready var _clap: AudioStreamPlayer2D = $Clap
+@onready var _closing: SoundFuse = $Closing
+@onready var _sound: SoundCue = $Sound
 
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
 	process_physics_priority = -19
+	_side = _figure.facing
 	_show()
 
 
 func reset() -> void:
 	_near = false
 	_held = 0.0
-	_side = 1.0
-	_beat.stop()
+	_side = _figure.facing
 	_show()
 	reset_physics_interpolation()
 
@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	var at := _figure.global_position
 	var off := body.get_center().x - at.x
 	var rise := absf(body.end.y - at.y)
-	var seen := _gaze.sees(at)
+	var seen := _gaze.holds(at + StoneFigure.HEART)
 	if not seen and off != 0.0:
 		_side = signf(off)
 	var over := at.y - body.end.y
@@ -77,8 +77,7 @@ func _physics_process(delta: float) -> void:
 		_held = 0.0
 	if _held >= patience:
 		_close(body)
-	if (_held > 0.0) != _beat.playing:
-		_beat.playing = _held > 0.0
+	_closing.burn(_held / patience, patience)
 	_show()
 
 
@@ -90,7 +89,7 @@ func _rides(body: Rect2) -> bool:
 
 func _close(body: Rect2) -> void:
 	_held = -REOPEN
-	_clap.play()
+	_sound.say(&"clap")
 	var arms := Rect2(_figure.global_position - Vector2(within, height), Vector2(within * 2.0, height))
 	if arms.intersects(body):
 		_player.die()

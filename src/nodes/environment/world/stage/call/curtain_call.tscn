@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/states/state_knocks.gd" id="knocks"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/states/state_calls.gd" id="calls"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/call/states/state_over.gd" id="over"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="CurtainCall" type="Node2D"]
 script = ExtResource("call")
@@ -43,3 +44,10 @@ script = ExtResource("calls")
 
 [node name="state_over" type="Node" parent="FSM"]
 script = ExtResource("over")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 2200.0
+echo = 0.5
+
+[connection signal="knocked" from="." to="Sound" method="say" binds=[&"knock"]]

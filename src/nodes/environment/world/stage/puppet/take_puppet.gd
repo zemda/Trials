@@ -6,6 +6,8 @@ extends AnimatableBody2D
 signal was_caught
 ## where he stood there is nothing now, it hangs limp and the house laughs
 signal lost_floor
+signal jumped
+signal landed
 
 ## he can stand on its head, this high over its place
 const TOP := -33.0
@@ -58,6 +60,7 @@ var _soles := PhysicsShapeQueryParameters2D.new()
 ## the costumes of its part, as its tracks go
 var _worn: Array[Costume] = []
 var _held := 0.0
+var _was_in_air := false
 
 
 func _ready() -> void:
@@ -69,6 +72,11 @@ func _ready() -> void:
 	_soles.collision_mask = GameManager.get_player().collision_mask
 	_soles.exclude = [get_rid()]
 	_fsm.set_host(self)
+
+
+## the spot it stands on
+func soles() -> Vector2:
+	return global_position + Vector2(0.0, FEET)
 
 
 func play(to: int, delta: float) -> void:
@@ -152,6 +160,10 @@ func show_sample(is_first := false) -> void:
 	global_position = _on_the_stage(sample())
 	_stand_behind(_depth_at(sample()))
 	figure.act(part.player, sample(), global_position, is_first)
+	var is_up := is_in_air(sample())
+	if is_up != _was_in_air and not is_first:
+		(jumped if is_up else landed).emit()
+	_was_in_air = is_up
 	figure.wear(costume(), looks() < 0)
 
 

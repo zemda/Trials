@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/top.tscn" id="top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/air/beam.svg" id="beam"]
+
+[node name="BrokenBeam" instance=ExtResource("top")]
+
+[node name="Art" parent="." index="1"]
+texture = ExtResource("beam")
+patch_margin_top = 0
+patch_margin_bottom = 0
+axis_stretch_horizontal = 1
+
+[node name="Edge" parent="." index="2"]
+texture = null

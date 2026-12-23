@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_vnfgb"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_7c31e"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_kxn25"]
-[ext_resource type="Resource" path="res://levels/background/themes/statuary.tres" id="4_4wnak"]
+[ext_resource type="Resource" path="res://levels/background/themes/statuary_giant.tres" id="4_4wnak"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_ugcx3"]
 [ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_smnfw"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_l75dj"]
@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" path="res://levels/level25/giant/07_food.tscn" id="14_m7m57"]
 [ext_resource type="PackedScene" path="res://levels/level25/giant/08_mouth.tscn" id="15_u1bre"]
 [ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="16_o6u0j"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/left_body.tscn" id="17_lb0dy"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/giant/front_giant.tscn" id="18_g1ant"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hand_place.gd" id="19_p1ace"]
 
 [node name="Level 25 giant" type="Node2D" unique_id=393524449 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_vnfgb")
@@ -77,3 +80,23 @@ tile_map_data = PackedByteArray("AACJAA8AAQACAAIAAACIAA8AAQABAAIAAACHAA8AAQABAAI
 
 [node name="Gaze" parent="Objects" unique_id=582586786 instance=ExtResource("16_o6u0j")]
 position = Vector2(144, -48)
+
+[node name="LeftBody" parent="Objects" instance=ExtResource("17_lb0dy")]
+position = Vector2(160, -48)
+
+[node name="FrontGiant" parent="Objects" instance=ExtResource("18_g1ant")]
+
+[node name="Chain" type="Marker2D" parent="Objects/FrontGiant/RightHand" index="0"]
+position = Vector2(-120, -432)
+script = ExtResource("19_p1ace")
+ground = Rect2(0, 0, 0, 0)
+
+[node name="Hand" parent="Objects/FrontGiant/RightHand" index="1" node_paths=PackedStringArray("chained_at")]
+channel = "fist_one,fist_two,fist_three"
+chained_at = NodePath("../Chain")
+
+[node name="Belt" parent="Objects/FrontGiant/LeftHand" index="3"]
+hangs = 112.0
+
+[editable path="Objects/FrontGiant"]
+[editable path="Objects/FrontGiant/RightHand"]

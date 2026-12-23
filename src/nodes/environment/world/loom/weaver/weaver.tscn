@@ -14,10 +14,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/eye_glow.svg" id="12"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_bonds.gd" id="13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="14"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="15"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_fray.gd" id="16"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_blow.gd" id="17"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/wood.wav" id="18"]
 [ext_resource type="Script" path="res://core/fsm/fsm.gd" id="19"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_away.gd" id="20"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_comes.gd" id="21"]
@@ -29,6 +27,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_spent.gd" id="27"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_falls.gd" id="28"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_states/weaver_lies.gd" id="29"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [sub_resource type="CanvasItemMaterial" id="Glow"]
 blend_mode = 1
@@ -222,18 +221,19 @@ width = 6.0
 texture = ExtResource("14")
 texture_mode = 1
 
-[node name="Twang" type="AudioStreamPlayer2D" parent="Body"]
-stream = ExtResource("15")
-pitch_scale = 0.6
+[node name="Cue" type="Node2D" parent="Body"]
+script = ExtResource("s_cue")
+reach = 1100.0
+echo = 0.6
 
 [node name="Fray" type="Node2D" parent="."]
 z_index = 2
 script = ExtResource("16")
 
-[node name="Snap" type="AudioStreamPlayer2D" parent="Fray"]
-stream = ExtResource("15")
-volume_db = -9.0
-pitch_scale = 1.7
+[node name="Cue" type="Node2D" parent="Fray"]
+script = ExtResource("s_cue")
+reach = 1100.0
+echo = 0.4
 
 [node name="Blow" type="CPUParticles2D" parent="."]
 z_index = 2
@@ -254,10 +254,10 @@ scale_amount_max = 2.6
 color = Color(0.79, 0.71, 0.61, 1)
 script = ExtResource("17")
 
-[node name="Thud" type="AudioStreamPlayer2D" parent="Blow"]
-stream = ExtResource("18")
-volume_db = -4.0
-pitch_scale = 0.55
+[node name="Cue" type="Node2D" parent="Blow"]
+script = ExtResource("s_cue")
+reach = 1100.0
+echo = 0.3
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("19")

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_eo01e"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_htxht"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_ip6hg"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="p_taker"]
 
 [node name="B07Doorway" type="Node2D" unique_id=1429358107]
 
@@ -31,7 +32,16 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "1.7"
 
 [node name="Checkpoint3" parent="." unique_id=797916441 instance=ExtResource("3_ip6hg")]
-position = Vector2(3352, 124)
+position = Vector2(3360, 124)
 
-[node name="1-7 T taker in the only door" type="Marker2D" parent="." unique_id=1649993424]
+[node name="Doorman" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("p_taker")]
 position = Vector2(3576, 144)
+facing = -1
+leash = Vector2(144, 328)
+beat = NodePath("../Frame")
+stands = true
+
+[node name="Hands" parent="Doorman" index="5"]
+patience = 1.4
+
+[editable path="Doorman"]

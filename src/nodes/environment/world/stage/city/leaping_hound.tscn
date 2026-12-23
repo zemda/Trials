@@ -7,13 +7,18 @@
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Material" path="res://assets/shaders/stone/figure_stone.tres" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/stone_hound/stone_hound.svg" id="art"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/maps/gullet/claws_on_teeth_1.ogg" id="claws"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
-size = Vector2(50, 6)
+size = Vector2(60, 6)
 
-[node name="LeapingHound" type="Node2D" node_paths=PackedStringArray("back", "stones", "body", "grind", "dust")]
+[node name="LeapingHound" type="Node2D" node_paths=PackedStringArray("back", "stones", "body", "grind", "dust", "claws")]
 script = ExtResource("hound")
 back = NodePath("Back")
+claws = NodePath("Back/Claws")
 stones = [NodePath("Back/Art/Dog")]
 body = NodePath("Back/Art")
 grind = NodePath("Back/Grind")
@@ -23,19 +28,25 @@ dust = NodePath("Back/Dust")
 sync_to_physics = false
 
 [node name="Floor" type="CollisionShape2D" parent="Back"]
-position = Vector2(-1, -26)
+position = Vector2(2, -24)
 shape = SubResource("Floor")
 one_way_collision = true
 
 [node name="Art" type="Node2D" parent="Back"]
 
-[node name="Dog" type="Polygon2D" parent="Back/Art"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(-26, -20, -14, -29, 8, -29, 14, -38, 24, -38, 34, -30, 34, -24, 22, -22, 16, -12, 24, 0, 18, 0, 8, -12, -10, -12, -20, 0, -26, 0, -18, -14)
+[node name="Dog" type="Sprite2D" parent="Back/Art"]
+material = ExtResource("stone")
+position = Vector2(0, -13)
+texture = ExtResource("art")
 
 [node name="Grind" parent="Back" instance=ExtResource("grind")]
 loudest_at = 270
 loudness = 0.5
+
+[node name="Claws" type="AudioStreamPlayer2D" parent="Back"]
+stream = ExtResource("claws")
+volume_db = 2.0
+bus = &"SFX"
 
 [node name="Dust" type="CPUParticles2D" parent="Back"]
 z_index = -1
@@ -67,3 +78,16 @@ script = ExtResource("runs")
 
 [node name="state_leaps" type="Node" parent="FSM"]
 script = ExtResource("leaps")
+
+[node name="Sound" type="Node2D" parent="Back"]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[node name="Leap" type="Node2D" parent="Back"]
+script = ExtResource("sound_cue")
+reach = 1100.0
+note = 1.35
+
+[connection signal="woke" from="." to="Back/Sound" method="say" binds=[&"stone_wakes"]]
+[connection signal="leapt" from="." to="Back/Leap" method="say" binds=[&"stone_wakes"]]
+[connection signal="landed" from="." to="Back/Sound" method="say" binds=[&"stone_shuts"]]

@@ -4,6 +4,7 @@ extends Node2D
 
 ## behind the dark everything goes back to where it was, a round of the puppet alone does not say this
 signal went_back
+signal turned
 
 @export var stage: TakeStage
 
@@ -21,6 +22,7 @@ func _ready() -> void:
 	boards.assign(find_children("*", "CanvasBoard"))
 	stage.clears_on_tap = true
 	stage.began.connect(_set_back)
+	turned.connect(SoundCue.under(self, 1800.0).say.bind(&"drum"))
 	_set_back()
 
 
@@ -30,4 +32,5 @@ func _set_back() -> void:
 		is_turned = turns
 		scale.y = -1.0 if turns else 1.0
 		reset_physics_interpolation()
+		turned.emit()
 	went_back.emit()

@@ -6,7 +6,13 @@ const TOO_LATE := 0.15
 
 
 func update(delta: float) -> void:
-	hand.close(delta / hand.shuts_in)
+	if hand.propped:
+		hand.halt()
+		return
+	var prey := hand.prey()
+	if prey != null:
+		hand.seize(prey)
+	hand.close(delta / (hand.shuts_in if prey == null or hand.holds_him() else hand.eats_in))
 	if hand.holds_him():
 		hand.go(hand.place_now().rise, hand.lifts, delta)
 	else:

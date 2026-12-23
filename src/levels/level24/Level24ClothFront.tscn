@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="1_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="2_swing"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/loom_hank.tscn" id="3_hank"]
+
+[node name="ClothFront" type="Node2D"]
+z_index = 30
+texture_filter = 1
+script = ExtResource("1_plane")
+depth_scale = 1.5
+
+[node name="Left" type="Node2D" parent="."]
+position = Vector2(500, 196)
+script = ExtResource("2_swing")
+reach = 0.012
+period = 8.0
+
+[node name="Hank" parent="Left" instance=ExtResource("3_hank")]
+modulate = Color(0.3, 0.27, 0.34, 1)
+scale = Vector2(0.42, 0.42)
+
+[node name="Right" type="Node2D" parent="."]
+position = Vector2(1006, 190)
+script = ExtResource("2_swing")
+reach = 0.014
+period = 9.5
+
+[node name="Hank" parent="Right" instance=ExtResource("3_hank")]
+modulate = Color(0.26, 0.235, 0.3, 1)
+scale = Vector2(-0.6, 0.6)

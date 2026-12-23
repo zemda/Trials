@@ -2,7 +2,7 @@ class_name HoundWire
 extends Path2D
 
 @export var hound: PackedScene
-@export_range(1, 8) var count := 2
+@export_range(1, 12) var count := 2
 ## px of the curve, the curve is where their backs go
 @export var apart := 112.0
 ## px of the curve where the first one hangs at the start, the others behind it, below 0 they wait in the arch
@@ -14,8 +14,10 @@ extends Path2D
 @export var beat := Rect2(-512.0, -256.0, 1024.0, 512.0)
 ## s unseen until one stirs
 @export var stirs_after := 0.25
+## his weight alone does not hold it, it takes him along unless he looks up the wire
+@export var rides := false
 @export_group("Chase")
-## px of the curve: up to here they wait for him and keep off him, once he is past it they bite. 0: never
+## px of the curve: up to here they wait for him and keep off him, once he stands on the ground past it they bite. 0: never
 @export var bank := 0.0
 ## px they stay behind him until then
 @export var keeps := 112.0
@@ -25,6 +27,7 @@ var _player: Player
 var _hounds: Array[StoneHound] = []
 var _queue: Array[StoneHound] = []
 var _stirring := false
+var _landed := false
 
 @onready var _wire: Line2D = $Wire
 @onready var _mouth: Node2D = $Mouth
@@ -47,7 +50,7 @@ func _ready() -> void:
 		var one := hound.instantiate() as StoneHound
 		add_child(one)
 		_hounds.append(one)
-	reset()
+	reset.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -60,12 +63,12 @@ func _physics_process(delta: float) -> void:
 		return
 	_stirring = true
 	var at := curve.get_closest_offset(to_local(body.get_center())) if bank > 0.0 else 0.0
-	var past := bank > 0.0 and at > bank
+	var past := _is_over(at)
 	var length := curve.get_baked_length()
 	var limit := INF if ring else length
 	for one in _queue:
 		var in_world := one.along >= 0.0 and one.along <= length
-		var seen := in_world and (_gaze.sees(one.global_position) or one.carries(_player))
+		var seen := in_world and (_gaze.holds(one.global_position) or one.carries(_player) and (not rides or _gaze.side * one.heading < 0.0))
 		one.held = 1.0 if seen else maxf(one.held - delta / stirs_after, 0.0)
 		var pace := 0.0
 		if one.held == 0.0:
@@ -89,11 +92,22 @@ func _physics_process(delta: float) -> void:
 		_go_round(length)
 
 
+## over the pit nothing bites, and as he lands they need as long as ever to stir
+func _is_over(at: float) -> bool:
+	if bank <= 0.0 or at <= bank:
+		_landed = false
+	elif not _landed and _player.is_on_floor() and not _queue.any(func(one: StoneHound) -> bool: return one.carries(_player)):
+		_landed = true
+		for one in _queue:
+			one.held = 1.0
+	return _landed
+
+
 func _process(_delta: float) -> void:
 	if not _is_awake(_player.body_rect()):
 		return
 	for one in _hounds:
-		one.light(_gaze.eyes(), _gaze.sees(one.global_position))
+		one.light(_gaze.eyes(), _gaze.holds(one.global_position))
 
 
 func reset() -> void:
@@ -104,7 +118,7 @@ func reset() -> void:
 		one.along = first - apart * i
 		_place(one, length)
 		one.hush()
-		one.light(_gaze.eyes(), _gaze.sees(one.global_position))
+		one.light(_gaze.eyes(), _gaze.holds(one.global_position))
 
 
 func _is_awake(body: Rect2) -> bool:

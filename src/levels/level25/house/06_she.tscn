@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_0pdpe"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_jg8yi"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_q6rut"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/gorgon/gorgon.tscn" id="4_cgdw8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="5_heg8c"]
 
 [node name="B06She" type="Node2D" unique_id=1393476347]
 
@@ -33,35 +35,13 @@ text = "5.6"
 [node name="Checkpoint" parent="." unique_id=817888639 instance=ExtResource("3_q6rut")]
 position = Vector2(5128, -468)
 
-[node name="5-6 a ledge, 14 up" type="Marker2D" parent="." unique_id=917648306]
-position = Vector2(5376, -672)
+[node name="Gorgon" parent="." unique_id=422393723 instance=ExtResource("4_cgdw8")]
+position = Vector2(5960, -448)
 
-[node name="5-6 c ledge, 28 up" type="Marker2D" parent="." unique_id=1956076796]
-position = Vector2(5824, -896)
+[node name="CameraRest" parent="." unique_id=917843060 instance=ExtResource("5_heg8c")]
+position = Vector2(5656, -648)
+size = Vector2i(48, 23)
 
-[node name="5-6 o round spot where her look falls straight" type="Marker2D" parent="." unique_id=826052914]
-position = Vector2(5512, -448)
-
-[node name="5-6 snake from the ceiling" type="Marker2D" parent="." unique_id=305060753]
-position = Vector2(5264, -1088)
-
-[node name="5-6 snake from the ceiling 2" type="Marker2D" parent="." unique_id=1511658459]
-position = Vector2(5360, -1088)
-
-[node name="5-6 snake from the ceiling 3" type="Marker2D" parent="." unique_id=715578793]
-position = Vector2(5456, -1088)
-
-[node name="5-6 snake from the ceiling 4" type="Marker2D" parent="." unique_id=2089974142]
-position = Vector2(5680, -1088)
-
-[node name="5-6 snake from the ceiling 5" type="Marker2D" parent="." unique_id=1046675113]
-position = Vector2(5776, -1088)
-
-[node name="5-6 snake from the ceiling 6" type="Marker2D" parent="." unique_id=1372480949]
-position = Vector2(5872, -1088)
-
-[node name="5-6 her head, 16 high" type="Marker2D" parent="." unique_id=963365037]
-position = Vector2(6016, -736)
-
-[node name="5-6 her eyes" type="Marker2D" parent="." unique_id=1314233191]
-position = Vector2(5968, -864)
+[node name="CameraRest2" parent="." unique_id=954399586 instance=ExtResource("5_heg8c")]
+position = Vector2(5656, -936)
+size = Vector2i(48, 9)

@@ -5,11 +5,16 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/front/states/state_whole.gd" id="whole"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/front/states/state_torn.gd" id="torn"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/front/states/state_comes.gd" id="comes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/village/house_front.svg" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/village/lamp_behind.svg" id="light"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="PaintedFront" type="StaticBody2D"]
-z_index = -1
+z_index = -2
 collision_mask = 0
 script = ExtResource("front")
+skin = ExtResource("skin")
+light = ExtResource("light")
 
 [node name="Upper" type="CollisionShape2D" parent="."]
 
@@ -32,7 +37,7 @@ angular_velocity_min = -400.0
 angular_velocity_max = 400.0
 scale_amount_min = 2.0
 scale_amount_max = 6.0
-color = Color(0.5, 0.47, 0.42, 1)
+color = Color(0.3, 0.29, 0.26, 1)
 
 [node name="FSM" type="Node" parent="."]
 script = ExtResource("fsm")
@@ -47,3 +52,10 @@ script = ExtResource("torn")
 
 [node name="state_comes" type="Node" parent="FSM"]
 script = ExtResource("comes")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[connection signal="torn" from="." to="Sound" method="say_at" binds=[&"rip"]]
+[connection signal="entered" from="FSM/state_comes" to="Sound" method="say" binds=[&"curtain_falls"]]

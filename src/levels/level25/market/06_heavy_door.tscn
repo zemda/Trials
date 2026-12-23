@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_p4oxb"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_rvtot"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="b0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/PushDoor.tscn" id="b1"]
 
 [node name="B06HeavyDoor" type="Node2D" unique_id=1720087193]
 
@@ -29,11 +31,15 @@ theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "4.6"
 
-[node name="4-6 L stone door, pushed from 276 to 298" type="Marker2D" parent="." unique_id=1250321866]
-position = Vector2(4456, 64)
+[node name="Taker" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(4512, 64)
+leash = Vector2(64, 192)
+beat = NodePath("../Frame")
 
-[node name="4-6 T taker behind him" type="Marker2D" parent="." unique_id=1365846489]
-position = Vector2(4520, 64)
+[node name="Taker2" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(4608, 64)
+leash = Vector2(160, 96)
+beat = NodePath("../Frame")
 
-[node name="4-6 T taker behind him 2" type="Marker2D" parent="." unique_id=577859669]
-position = Vector2(4616, 64)
+[node name="Door" parent="." instance=ExtResource("b1")]
+position = Vector2(4744, 64)

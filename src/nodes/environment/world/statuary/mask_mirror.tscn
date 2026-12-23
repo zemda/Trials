@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_mirror.gd" id="mask_mirror"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_look.gd" id="mask_look"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/mirror_rim.svg" id="mirror_rim"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/mirror.svg" id="mirror"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/mirror_broken.svg" id="mirror_broken"]
 
 [node name="MaskMirror" type="Node2D" node_paths=PackedStringArray("look", "whole", "shards")]
 z_index = -1
@@ -16,16 +20,24 @@ thick = 256.0
 
 [node name="Bronze" type="Polygon2D" parent="."]
 position = Vector2(0, -56)
-color = Color(0.55, 0.42, 0.22, 1)
-polygon = PackedVector2Array(-9, -22, 9, -22, 22, -9, 22, 9, 9, 22, -9, 22, -22, 9, -22, -9)
+texture = ExtResource("mirror_rim")
+texture_offset = Vector2(26, 34)
+polygon = PackedVector2Array(-26, -34, 26, -34, 26, 26, -26, 26)
 
 [node name="Glass" type="Polygon2D" parent="."]
 position = Vector2(0, -56)
-color = Color(0.16, 0.14, 0.11, 1)
-polygon = PackedVector2Array(-7, -17, 7, -17, 17, -7, 17, 7, 7, 17, -7, 17, -17, 7, -17, -7)
+texture = ExtResource("mirror")
+texture_offset = Vector2(26, 34)
+polygon = PackedVector2Array(-26, -34, 26, -34, 26, 26, -26, 26)
 
 [node name="Shards" type="Polygon2D" parent="."]
 visible = false
 position = Vector2(0, -56)
-color = Color(0.16, 0.14, 0.11, 1)
-polygon = PackedVector2Array(-7, -17, 1, -17, -3, -4, 4, -9, 9, -16, 17, -7, 6, -1, 17, 7, 8, 16, 3, 6, -2, 17, -7, 17, -6, 5, -17, 7, -17, -7, -8, -3)
+texture = ExtResource("mirror_broken")
+texture_offset = Vector2(26, 34)
+polygon = PackedVector2Array(-26, -34, 26, -34, 26, 26, -26, 26)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="broke" from="." to="Sound" method="say" binds=[&"crack"]]

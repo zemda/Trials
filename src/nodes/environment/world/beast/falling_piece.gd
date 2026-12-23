@@ -2,6 +2,9 @@ class_name FallingPiece
 extends AnimatableBody2D
 ## One piece of a falling floor. Where it is follows from the time since the step on it.
 
+signal cracked
+signal landed
+
 const TILE := 16.0
 const THICK := 8.0
 const FEET := 3.0
@@ -12,29 +15,36 @@ const SINKS := 0.35
 const SINKS_BY := 26.0
 const OUT_OF_SIGHT := 1.1
 const WHOLE := -1.0
+const LOOKS := 3
+## px the waves come up from under it, and s
+const COMES_UP := 18.0
+const COMES_IN := 0.14
 
 var row: FallingFloor
 
 var _since := WHOLE
 var _is_wanted_back := false
 var _lands_after := 0.0
-var _shape := CollisionShape2D.new()
 var _home := Vector2.ZERO
+
+@onready var _shape: CollisionShape2D = $Shape
+@onready var _look: Sprite2D = $Look
+@onready var _waves: Sprite2D = $Waves
+@onready var _look_home := _look.position
+@onready var _waves_home := _waves.position
 
 
 func _ready() -> void:
 	# after the puppets, before him
 	process_physics_priority = -5
-	collision_layer = 64
-	collision_mask = 0
-	sync_to_physics = false
 	_lands_after = row.breaks_after + sqrt(2.0 * row.falls / GRAVITY)
 	var box := RectangleShape2D.new()
 	box.size = Vector2(row.piece_length * TILE, THICK)
 	_shape.shape = box
-	_shape.one_way_collision = true
-	_shape.one_way_collision_margin = 10.0
-	add_child(_shape)
+	_look.frame_coords.y = get_index() % LOOKS
+	var cue := SoundCue.under(self, 1100.0)
+	cracked.connect(cue.say.bind(&"crack"))
+	landed.connect(cue.say.bind(&"tin"))
 	row.house.went_back.connect(_be_whole)
 	row.house.stage.cast.round_began.connect(func() -> void: _is_wanted_back = true)
 	_be_whole()
@@ -44,9 +54,13 @@ func _physics_process(delta: float) -> void:
 	if _since == WHOLE:
 		if _is_stepped_on():
 			_since = 0.0
+			_look.frame_coords.x = 1
+			cracked.emit()
 			_is_wanted_back = false
 		return
 	_since += delta
+	if row.house.is_turned and _since >= _lands_after and _since - delta < _lands_after:
+		landed.emit()
 	if _is_gone():
 		_shape.disabled = true
 		visible = false
@@ -54,7 +68,9 @@ func _physics_process(delta: float) -> void:
 			_be_whole()
 		return
 	global_position = _home + Vector2(0.0, _fallen())
-	queue_redraw()
+	_look.position.y = _look_home.y + (1.5 * sin(_since * 90.0) if _since < row.breaks_after else 0.0)
+	_waves.visible = row.house.is_turned and _since >= _lands_after
+	_waves.position.y = _waves_home.y + COMES_UP * (1.0 - smoothstep(0.0, COMES_IN, _since - _lands_after))
 
 
 func _be_whole() -> void:
@@ -67,8 +83,11 @@ func _be_whole() -> void:
 	# a death puts it back in the middle of a physics step
 	_shape.set_deferred(&"disabled", false)
 	visible = true
+	_look.frame_coords.x = 0
+	_look.flip_v = row.house.is_turned
+	_look.position = _look_home
+	_waves.visible = false
 	reset_physics_interpolation()
-	queue_redraw()
 
 
 func _fallen() -> float:
@@ -95,10 +114,3 @@ func _is_stepped_on() -> bool:
 
 func _is_at(soles: Vector2) -> bool:
 	return absf(soles.y - _home.y) < TOUCHES and soles.x >= _home.x and soles.x < _home.x + row.piece_length * TILE
-
-
-func _draw() -> void:
-	var shake := 1.5 * sin(_since * 90.0) if _since >= 0.0 and _since < row.breaks_after else 0.0
-	var piece := Rect2(1.0, shake, row.piece_length * TILE - 2.0, THICK)
-	draw_rect(piece, Color(0.75, 0.42, 0.3) if _since >= 0.0 else Color(0.5, 0.4, 0.34))
-	draw_rect(piece, Color(0.95, 0.75, 0.6), false, 1.0)

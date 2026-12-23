@@ -4,13 +4,13 @@ extends Trap
 
 ## its box lights, what sits on the warp has time to duck
 signal warned(from_far: bool)
+signal shot(from_far: bool)
+signal landed(from_far: bool)
 
 const TILE := 16.0
-const BOX := Vector2(8.0, 22.0)
-const CASE := Color(0.24, 0.24, 0.24)
-const RIM := Color(0.6, 0.6, 0.6)
-## above his head, he stands in front of the box
-const LAMP_Y := -42.0
+## tiles it lies back in its box, and its nose looks out while the box is lit
+const RESTS := -1.9
+const NOSE := -0.5
 
 ## tiles to the other box, negative to the left
 @export var reach := 30.0
@@ -33,10 +33,12 @@ var from_far := false
 ## ticks until it leaves the box
 var wait := 0
 var travelled := 0.0
-## px it looks out of its box before it flies
-var peek := 0.0
+## px it has come out of its box before it flies
+var peek := RESTS * TILE
 
 @onready var _blade: Node2D = $Blade
+@onready var cue: SoundCue = $Blade/Cue
+@onready var flies: SoundLoop = $Blade/Flies
 
 
 func _setup() -> void:
@@ -100,23 +102,16 @@ func _apply_pose() -> void:
 func _reset_state() -> void:
 	wait = 0
 	travelled = 0.0
-	peek = 0.0
 	super()
+	from_far = false
+	lie_back()
+
+
+## in the box it is shot from next
+func lie_back() -> void:
+	peek = RESTS * TILE
+	_apply_pose()
 	_blade.reset_physics_interpolation()
-	queue_redraw()
-
-
-func _draw() -> void:
-	for x: float in [0.0, reach * TILE]:
-		var outer := signf(x - reach * TILE / 2.0)
-		var case := Rect2(x + outer * (length() / 2.0) - BOX.x / 2.0, -BOX.y - 2.0, BOX.x, BOX.y + 2.0)
-		var lit := is_coming() and is_lit() and (x != 0.0) == from_far
-		draw_rect(case, Color.WHITE if lit else CASE)
-		draw_rect(case.grow(-0.5), CASE if lit else RIM, false, 1.0)
-		var lamp := Vector2(case.get_center().x, LAMP_Y)
-		draw_line(lamp, Vector2(lamp.x, case.position.y), CASE, 2.0)
-		draw_circle(lamp, 6.0 if lit else 4.0, CASE)
-		draw_circle(lamp, 4.0 if lit else 2.0, Color.WHITE if lit else RIM)
 
 
 func length() -> float:

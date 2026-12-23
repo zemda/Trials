@@ -1,7 +1,33 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/eye.gd" id="1_eye"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/eye_sleeve.svg" id="2_sleeve"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/eye_ring.svg" id="3_ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/eye_lamp.svg" id="4_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/eye_light.svg" id="5_light"]
 
 [node name="Eye" type="Node2D"]
 z_index = 2
 script = ExtResource("1_eye")
+
+[node name="Sleeve" type="Sprite2D" parent="."]
+texture = ExtResource("2_sleeve")
+
+[node name="Ring" type="Sprite2D" parent="."]
+texture = ExtResource("3_ring")
+
+[node name="Lamp" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("4_lamp")
+hframes = 2
+
+[node name="Light" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-15, -21)
+texture = ExtResource("5_light")
+centered = false
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 640.0

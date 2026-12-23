@@ -11,6 +11,8 @@ const GROUP := &"stone_figures"
 const BAIT := &"stone_bait"
 ## what it cannot walk through, wall_rect() in world px
 const WALLS := &"stone_walls"
+## what carries it besides the ground of the level
+const FLOORS := &"stone_floors"
 ## s until it has gone dark, it does not stir before
 const FADE := 0.25
 ## nobody sees it move: what is left of it then, and s until it can be made out again
@@ -37,6 +39,8 @@ enum Pose { KNEELS, RISES, STANDS, REACHES, BEGS }
 @export var getting_up := 0.35
 ## 1 kneels looking right, -1 left
 @export_range(-1, 1, 2) var facing := 1
+## it waits on its feet instead of on its knees
+@export var stands := false
 ## it sleeps until he stands in here, the frame of its beat
 @export var beat: Control
 ## px above or below its floor that still are its storey
@@ -127,15 +131,17 @@ func _process(_delta: float) -> void:
 func reset() -> void:
 	position = _home
 	stirs = false
-	risen = 0.0
+	risen = 1.0 if stands else 0.0
 	walked = 0.0
 	pace = 0.0
 	top = HEIGHT
 	_look = 0.0
 	_there = 1.0
 	face(facing)
-	pose(Pose.KNEELS, true)
-	_shape.disabled = true
+	pose(Pose.STANDS if stands else Pose.KNEELS, not stands)
+	if stands:
+		_plinth.hide()
+	_shape.set_deferred(&"disabled", true)
 	_grind.hush()
 	_fsm.change_state_to_default()
 	reset_physics_interpolation()
@@ -150,14 +156,19 @@ func press_rect() -> Rect2:
 	return Rect2(global_position - Vector2(9.0, 4.0), Vector2(18.0, 5.0)) if is_up() else Rect2()
 
 
-## past its face, on its storey, in its beat
+## he or his stone body is past its face, on its storey, in its beat
 func woken() -> bool:
 	var body := _player.body_rect()
-	if (body.get_center().x - global_position.x) * facing < wakes:
-		return false
-	if not _player.is_on_floor() or absf(body.end.y - global_position.y) > storey:
-		return false
-	return beat == null or beat.get_global_rect().has_point(body.get_center())
+	if _player.is_on_floor() and _is_past(Vector2(body.get_center().x, body.end.y)):
+		return true
+	for bait: Node2D in get_tree().get_nodes_in_group(BAIT):
+		if bait.is_visible_in_tree() and _is_past(bait.global_position):
+			return true
+	return false
+
+
+func _is_past(point: Vector2) -> bool:
+	return (point.x - global_position.x) * facing >= wakes and absf(point.y - global_position.y) <= storey 			and (beat == null or beat.get_global_rect().has_point(point + HEART * 0.5))
 
 
 ## what it goes to, his heart or whatever is nearer than that

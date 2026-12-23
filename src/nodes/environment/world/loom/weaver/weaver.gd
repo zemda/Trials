@@ -61,7 +61,7 @@ var _player: Player
 @onready var fray: WeaverFray = $Fray
 @onready var blow: WeaverBlow = $Blow
 @onready var _line: Line2D = $Line
-@onready var _twang: AudioStreamPlayer2D = $Body/Twang
+@onready var cue: SoundCue = $Body/Cue
 
 
 func _ready() -> void:
@@ -129,7 +129,7 @@ func be_struck(push: Vector2) -> void:
 	_middle.velocity += push
 	_turn.velocity += push.x * 0.01
 	body.jolt(push.x * 0.006)
-	_twang.play()
+	cue.say(&"bound")
 	_player.camera.shake(4.0, 0.3)
 
 
@@ -160,6 +160,7 @@ func stand(knots: int) -> void:
 func step_on(line: ThreadLine) -> void:
 	thread = line
 	_holder = nearest_leg(to_local((line.left + line.right) * 0.5))
+	cue.say_at((line.left + line.right) * 0.5, &"taut", 0.7)
 	if _holder != null:
 		_holder.reach(to_local(line.left.lerp(line.right, 0.5 + 0.12 * signf(_holder.hip.x))))
 

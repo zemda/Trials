@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/encore_loom_reels.tscn" id="reels"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/encore_loom_pile.tscn" id="pile"]
+
+[node name="EncoreLoomForeground" type="Node2D"]
+
+[node name="Reels" type="Node2D" parent="."]
+z_index = 18
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(1041, -424, 3345, -445, 4497, -420)
+depth_scale = 1.5
+piece_scene = ExtResource("reels")
+count = 3
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.42
+size_range = Vector2(0.6667, 0.6667)
+drift = 0.0
+seed_value = 5
+
+[node name="Piles" type="Node2D" parent="."]
+z_index = 18
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(1014, 147, 4250, 153, 3324, 127)
+depth_scale = 1.5
+piece_scene = ExtResource("pile")
+count = 3
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 64.0
+reach = 0.35
+size_range = Vector2(0.6667, 0.6667)
+drift = 0.0
+seed_value = 8

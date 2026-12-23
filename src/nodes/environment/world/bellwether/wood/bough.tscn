@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/wood/bough_look.tscn" id="2"]
 
 [node name="Bough" type="Node2D"]
 script = ExtResource("1")
 size = Vector2(32, 128)
 chain = 60.0
+look = ExtResource("2")

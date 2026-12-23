@@ -19,6 +19,7 @@ var _player: Player
 @onready var _cloth: LoomCloth = owner
 @onready var _lines: LoomEightLines = $"../Web/Sunk/EightLines"
 @onready var _next_act: Threshold = $NextAct
+@onready var _turns: SoundLoop = $"../Turns"
 
 
 func _ready() -> void:
@@ -46,6 +47,7 @@ func _physics_process(delta: float) -> void:
 		_lines.rise(_time / stands)
 		return
 	queue_redraw()
+	_turns.stir()
 	var share := (_time - stands) / comes_in
 	if share < 1.0:
 		_edge = (him + 24.0) * share * share

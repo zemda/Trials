@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/house/house_lights.gd" id="lights"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string_dull.wav" id="click"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="HouseLights" type="Node2D"]
 z_index = -2
@@ -12,3 +13,9 @@ stream = ExtResource("click")
 volume_db = -8.0
 max_distance = 1600.0
 bus = &"SFX"
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1800.0
+
+[connection signal="up" from="." to="Sound" method="say" binds=[&"house_rises"]]

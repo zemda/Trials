@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/thread_reel.gd" id="1_reel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/reel_glow.svg" id="2_glow"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
 
 [node name="ThreadReel" type="Node2D"]
 script = ExtResource("1_reel")
@@ -11,3 +13,12 @@ physics_interpolation_mode = 2
 visible = false
 z_index = 2
 texture = ExtResource("2_glow")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 640.0
+
+[node name="Winds" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"winds"
+on = false

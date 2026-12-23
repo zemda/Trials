@@ -2,6 +2,8 @@ class_name FrontDoor
 extends StaticBody2D
 ## The way out of the house. It opens to the side and lets the grey of the quay in.
 
+signal opened
+
 const TILE := 16.0
 const LEAF := Color(0.27, 0.2, 0.17)
 const EDGE := Color(0.7, 0.6, 0.48)
@@ -41,6 +43,7 @@ func open() -> void:
 	if is_open:
 		return
 	is_open = true
+	opened.emit()
 	_shape.set_deferred(&"disabled", true)
 	set_process(true)
 

@@ -1,10 +1,32 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/beast/upper_jaw.gd" id="jaw"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_6_jaw.svg" id="look"]
 
 [node name="UpperJaw" type="Area2D" groups=["hazards"]]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("jaw")
 
+[node name="Look" type="Sprite2D" parent="."]
+position = Vector2(0, -208)
+texture = ExtResource("look")
+centered = false
+flip_v = true
+
 [node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Sound" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"jaw"
+reach = 1100.0
+full_speed = 96.0
+spread = Vector2(96, 8)
+
+[node name="Bites" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[connection signal="bit" from="." to="Bites" method="say" binds=[&"jaw_bites"]]

@@ -1,6 +1,26 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/flies/cut/empty_glove.gd" id="glove"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/empty_cloth.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/glove.svg" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/glove/heap.svg" id="heap"]
+
+[sub_resource type="ShaderMaterial" id="Falling"]
+shader = ExtResource("shader")
 
 [node name="EmptyGlove" type="Node2D"]
 script = ExtResource("glove")
+
+[node name="Cloth" type="Sprite2D" parent="."]
+material = SubResource("Falling")
+texture = ExtResource("cloth")
+centered = false
+offset = Vector2(-64, -102)
+hframes = 2
+
+[node name="Heap" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("heap")
+centered = false
+offset = Vector2(-74, -27)
+hframes = 2

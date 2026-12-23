@@ -65,6 +65,8 @@ func ring_passes(from: Vector2, was: float, now: float, what: BellWave.Call) -> 
 		_machine.change_state_to(_machine.states.RISES)
 		_figure.wake(side)
 		set_physics_process(true)
+	else:
+		_figure.stir()
 	return true
 
 

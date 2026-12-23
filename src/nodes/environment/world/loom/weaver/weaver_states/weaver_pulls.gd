@@ -15,6 +15,7 @@ func _enter() -> void:
 	_time = 0.0
 	_leg = weaver.nearest_leg(beam * Vector2(Weaver.TILE, -Weaver.TILE))
 	_leg.reach(beam * Vector2(Weaver.TILE, -Weaver.TILE), 3.0, 0.8)
+	weaver.cue.say(&"pull")
 
 
 func update(delta: float) -> void:

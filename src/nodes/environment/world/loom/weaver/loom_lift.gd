@@ -36,7 +36,7 @@ var _player: Player
 @onready var _pattern: Sprite2D = $Cloth/Pattern
 @onready var _trail: LoomTrail = $Cloth/Trail
 @onready var _shuttle: Sprite2D = $Shuttle
-@onready var _clack: AudioStreamPlayer2D = $Clack
+@onready var _cue: SoundCue = $Cue
 @onready var _box: CollisionShape2D = $Box
 
 
@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 		var rows := int(_time / row)
 		_time += delta
 		if int(_time / row) > rows:
-			_clack.play()
+			_cue.say(&"row")
 	if _her.visible and not _is_picture():
 		_her.rest()
 	_show()

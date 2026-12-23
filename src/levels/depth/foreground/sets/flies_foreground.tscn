@@ -1,174 +1,255 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
 [ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes.svg" id="ropes"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes_n.svg" id="ropes_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block.svg" id="block"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block_n.svg" id="block_n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags.svg" id="bags"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags_n.svg" id="bags_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/leg.svg" id="leg_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/leg_n.svg" id="leg_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes.svg" id="front_ropes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_ropes_n.svg" id="front_ropes_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block.svg" id="front_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_block_n.svg" id="front_block_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags.svg" id="front_bags"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/front_bags_n.svg" id="front_bags_n"]
 
 [sub_resource type="ShaderMaterial" id="Dark"]
 shader = ExtResource("lamplit")
 shader_parameter/lamp_power = 0.0
 shader_parameter/night = Color(0.17, 0.165, 0.2, 1)
 shader_parameter/deep_power = 0.34
-shader_parameter/deep_span = Vector2(-300, 1500)
+shader_parameter/deep_span = Vector2(-1484, 316)
+
+[sub_resource type="ShaderMaterial" id="High"]
+shader = ExtResource("lamplit")
+shader_parameter/lamp_power = 0.0
+shader_parameter/night = Color(0.36, 0.34, 0.4, 1)
+shader_parameter/deep_power = 0.0
+shader_parameter/deep_span = Vector2(-1484, 316)
+
+[sub_resource type="CanvasTexture" id="leg_c"]
+diffuse_texture = ExtResource("leg_2")
+normal_texture = ExtResource("leg_n")
 
 [sub_resource type="CanvasTexture" id="ropes_c"]
-diffuse_texture = ExtResource("ropes")
-normal_texture = ExtResource("ropes_n")
+diffuse_texture = ExtResource("front_ropes")
+normal_texture = ExtResource("front_ropes_n")
 
 [sub_resource type="CanvasTexture" id="block_c"]
-diffuse_texture = ExtResource("block")
-normal_texture = ExtResource("block_n")
+diffuse_texture = ExtResource("front_block")
+normal_texture = ExtResource("front_block_n")
 
 [sub_resource type="CanvasTexture" id="bags_c"]
-diffuse_texture = ExtResource("bags")
-normal_texture = ExtResource("bags_n")
+diffuse_texture = ExtResource("front_bags")
+normal_texture = ExtResource("front_bags_n")
 
 [node name="FliesForeground" type="Node2D"]
 z_index = 30
 texture_filter = 1
 texture_repeat = 2
-script = ExtResource("plane")
+script = ExtResource("depth_plane")
 depth_scale = 1.5
 
-[node name="Ropes" type="Sprite2D" parent="."]
+[node name="Leg1" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(118, -60)
+position = Vector2(762, -2210)
+texture = SubResource("leg_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 2440)
+
+[node name="Ropes1" type="Sprite2D" parent="."]
+material = SubResource("Dark")
+position = Vector2(112, -560)
 texture = SubResource("ropes_c")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 74, 1460)
+region_rect = Rect2(0, 0, 74, 776)
 
-[node name="Block" type="Sprite2D" parent="."]
+[node name="Block1" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(624, 808)
+position = Vector2(66, -890)
+texture = SubResource("block_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 330)
+flip_h = true
+
+[node name="Block2" type="Sprite2D" parent="."]
+material = SubResource("Dark")
+position = Vector2(66, -1050)
+texture = SubResource("block_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 160)
+flip_h = true
+
+[node name="Block3" type="Sprite2D" parent="."]
+material = SubResource("Dark")
+position = Vector2(66, -1210)
+texture = SubResource("block_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 160)
+flip_h = true
+
+[node name="Block4" type="Sprite2D" parent="."]
+material = SubResource("Dark")
+position = Vector2(66, -1370)
+texture = SubResource("block_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 160)
+flip_h = true
+
+[node name="Block5" type="Sprite2D" parent="."]
+material = SubResource("Dark")
+position = Vector2(742, -390)
 texture = SubResource("block_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 120, 330)
 
-[node name="BlockLine0" type="Sprite2D" parent="."]
+[node name="Block6" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(624, -152)
+position = Vector2(742, -550)
 texture = SubResource("block_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 120, 160)
 
-[node name="BlockLine1" type="Sprite2D" parent="."]
+[node name="Bags1" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(624, 8)
-texture = SubResource("block_c")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 120, 160)
-
-[node name="BlockLine2" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(624, 168)
-texture = SubResource("block_c")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 120, 160)
-
-[node name="BlockLine3" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(624, 328)
-texture = SubResource("block_c")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 120, 160)
-
-[node name="BlockLine4" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(624, 488)
-texture = SubResource("block_c")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 120, 160)
-
-[node name="BlockLine5" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(624, 648)
-texture = SubResource("block_c")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 120, 160)
-
-[node name="Bags" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(611, 440)
+position = Vector2(736, -940)
 texture = SubResource("bags_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 170, 300)
 
-[node name="BagsLine0" type="Sprite2D" parent="."]
+[node name="Bags2" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(611, -40)
+position = Vector2(736, -1020)
 texture = SubResource("bags_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 170, 80)
 
-[node name="BagsLine1" type="Sprite2D" parent="."]
+[node name="Bags3" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(611, 40)
+position = Vector2(736, -1100)
 texture = SubResource("bags_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 170, 80)
 
-[node name="BagsLine2" type="Sprite2D" parent="."]
+[node name="Bags4" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(611, 120)
+position = Vector2(736, -1180)
 texture = SubResource("bags_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 170, 80)
 
-[node name="BagsLine3" type="Sprite2D" parent="."]
+[node name="Bags5" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(611, 200)
+position = Vector2(736, -1260)
 texture = SubResource("bags_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 170, 80)
 
-[node name="BagsLine4" type="Sprite2D" parent="."]
+[node name="Bags6" type="Sprite2D" parent="."]
 material = SubResource("Dark")
-position = Vector2(611, 280)
+position = Vector2(736, -1340)
 texture = SubResource("bags_c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 170, 80)
 
-[node name="BagsLine5" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(611, 360)
-texture = SubResource("bags_c")
+[node name="Ropes2" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(112, -2210)
+texture = SubResource("ropes_c")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 170, 80)
+region_rect = Rect2(0, 0, 74, 880)
 
-[node name="HighBlockLine" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(114, -73)
+[node name="Block7" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(742, -2760)
 texture = SubResource("block_c")
 centered = false
-flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 330)
+
+[node name="Block8" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(742, -2920)
+texture = SubResource("block_c")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 120, 160)
 
-[node name="HighBlock" type="Sprite2D" parent="."]
-material = SubResource("Dark")
-position = Vector2(114, 87)
+[node name="Ropes3" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(752, -3110)
+texture = SubResource("ropes_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 74, 290)
+
+[node name="Bags7" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(16, -3630)
+texture = SubResource("bags_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 300)
+flip_h = true
+
+[node name="Bags8" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(16, -3710)
+texture = SubResource("bags_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 80)
+flip_h = true
+
+[node name="Leg2" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(58, -4080)
+texture = SubResource("leg_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 380)
+
+[node name="Ropes4" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(748, -3480)
+texture = SubResource("ropes_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 74, 370)
+
+[node name="Block9" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(738, -3890)
 texture = SubResource("block_c")
 centered = false
-flip_h = true
 region_enabled = true
 region_rect = Rect2(0, 0, 120, 330)
+
+[node name="Block10" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(738, -4050)
+texture = SubResource("block_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 160)
+
+[node name="Block11" type="Sprite2D" parent="."]
+material = SubResource("High")
+position = Vector2(738, -4210)
+texture = SubResource("block_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 160)

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/pale_chapel/wall.svg" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/pale_chapel/far.svg" id="3_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/pale_chapel/near.svg" id="4_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
+[ext_resource type="Resource" path="res://levels/kit/kits/loom.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/level24/Level24LoomsPlanes.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/loom_great.tres" id="sound_res"]
+[ext_resource type="PackedScene" path="res://levels/level24/Level24LoomsFront.tscn" id="foreground_res"]
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+depth_scene = ExtResource("depth_res")
+sound = ExtResource("sound_res")
+foreground = ExtResource("foreground_res")
+kind = 1
+params = Dictionary[StringName, Variant]({
+&"dust_color": Color(0.8, 0.72, 0.6, 1),
+&"dust_fall": 4.0,
+&"far_rim": Color(0.12, 0.1, 0.11, 1),
+&"far_tex": ExtResource("3_far"),
+&"glow_worm": Color(0, 0, 0, 1),
+&"layers": PackedVector2Array(0.4, 150, 0.55, 40, 0.72, -60),
+&"mouth_tex": ExtResource("5_mouth"),
+&"near_rim": Color(0.1, 0.085, 0.095, 1),
+&"near_tex": ExtResource("4_near"),
+&"shaft_color": Color(0.05, 0.045, 0.04, 1),
+&"wall_haze": Color(0.05, 0.042, 0.052, 1),
+&"wall_light": Color(0.02, 0.018, 0.016, 1),
+&"wall_rim": Color(0.3, 0.26, 0.25, 1),
+&"wall_tex": ExtResource("2_wall")
+})

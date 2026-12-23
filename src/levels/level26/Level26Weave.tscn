@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_eex57"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_f176w"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_k1u5h"]
-[ext_resource type="Resource" path="res://levels/background/themes/encore.tres" id="4_sjhoq"]
+[ext_resource type="Resource" path="res://levels/background/themes/encore_loom.tres" id="4_sjhoq"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_jhexr"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_ym2lu"]
 [ext_resource type="PackedScene" path="res://levels/level26/weave/01_first_thread.tscn" id="7_mjuke"]
@@ -20,7 +20,7 @@ camera_limit_top = -416.0
 camera_limit_bottom = 160.0
 level_name = "Level26Weave"
 player_start_point = NodePath("PlayerStartPoint")
-respawn_height = 224.0
+respawn_height = 420
 
 [node name="Timer" type="CanvasLayer" parent="." unique_id=395308275]
 layer = 0

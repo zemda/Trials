@@ -27,12 +27,16 @@ var _to := Vector2.ZERO
 var _side := 1.0
 var _swung := 0.0
 
+@onready var _cord: Line2D = $Cord
 @onready var _loop: Sprite2D = $Loop
 
 
 func _ready() -> void:
 	super()
 	set_physics_process(false)
+	_cord.width = width + 2.0
+	_cord.points = PackedVector2Array([Vector2(0.0, hangs_from), Vector2.ZERO])
+	_tie()
 
 
 func pull(delta: float) -> Vector2:
@@ -62,13 +66,12 @@ func _process(delta: float) -> void:
 		_loop.position = _from.lerp(_to, Engine.get_physics_interpolation_fraction()) + Vector2(sin(time * 95.0) * tremble, 0.0)
 	else:
 		_loop.position = _loop.position.move_toward(Vector2(sin(time * sway_speed) * sway, 0.0), falls * delta)
-	queue_redraw()
+	_tie()
 
 
-func _draw() -> void:
-	var knot := _loop.position - Vector2(0.0, _loop.texture.get_height() * 0.5)
-	draw_line(Vector2(0.0, hangs_from), knot, Color(0.03, 0.02, 0.04), width + 2.0)
-	draw_line(Vector2(0.0, hangs_from), knot, color.lightened(0.35) if is_pulling() else color, width)
+func _tie() -> void:
+	_cord.set_point_position(1, _loop.position - Vector2(0.0, _loop.texture.get_height() * 0.5))
+	_cord.default_color = color.lightened(0.35) if is_pulling() else color
 
 
 func _loop_place() -> Vector2:

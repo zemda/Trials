@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_voice.gd" id="1_voice"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/loom_music.gd" id="2_music"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
+
+[node name="LoomVoice" type="Node2D"]
+script = ExtResource("1_voice")
+reach = 1400.0
+echo = 0.3
+note = 1.0
+
+[node name="Works" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"works"
+on = false
+reach = 900.0
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("2_music")

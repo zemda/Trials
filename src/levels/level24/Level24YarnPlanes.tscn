@@ -1,0 +1,464 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Shader" path="res://assets/shaders/loom/running_cloth.gdshader" id="running_cloth"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/rows.svg" id="rows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/cloth.svg" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/mid.svg" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/hank_b.svg" id="hank_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/hank_a.svg" id="hank_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/hank_c.svg" id="hank_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/wheel.svg" id="wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/load.svg" id="load"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/basket.svg" id="basket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/scales.svg" id="scales"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/pan_yarn.svg" id="pan_yarn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/pan_iron.svg" id="pan_iron"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="vista_motes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/near.svg" id="near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/town.svg" id="town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/tower.svg" id="tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/beat_1.svg" id="beat_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/beat_2.svg" id="beat_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/beat_3.svg" id="beat_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/beat_4.svg" id="beat_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/yarn/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="sides"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="joints"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
+[ext_resource type="Resource" path="res://levels/level24/Level24YarnLight.tres" id="Level24YarnLight"]
+
+[sub_resource type="ShaderMaterial" id="climbing"]
+shader = ExtResource("running_cloth")
+shader_parameter/pace = 0.05
+
+[sub_resource type="Animation" id="work"]
+resource_name = "work"
+length = 84.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wheel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 38, 42, 80, 84),
+"transitions": PackedFloat32Array(-1.4, -1.4, -1.4, -1.4, -1.4),
+"update": 0,
+"values": [0.0, 16.5, 16.5, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Load:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 38, 42, 80, 84),
+"transitions": PackedFloat32Array(-1.4, -1.4, -1.4, -1.4, -1.4),
+"update": 0,
+"values": [Vector2(1812, -14), Vector2(1812, -222), Vector2(1812, -222), Vector2(1812, -14), Vector2(1812, -14)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Basket:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4, 40, 45, 84),
+"transitions": PackedFloat32Array(-1.4, -1.4, -1.4, -1.4, -1.4),
+"update": 0,
+"values": [Vector2(346, 372), Vector2(346, 372), Vector2(346, 672), Vector2(346, 672), Vector2(346, 372)]
+}
+
+[sub_resource type="AnimationLibrary" id="works"]
+_data = {
+&"work": SubResource("work")
+}
+
+[sub_resource type="Animation" id="sway"]
+resource_name = "sway"
+length = 11.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scales:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.1, 6.6, 8.8, 11),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.000, 0.052, -0.044, 0.030, -0.024, 0.000]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Scales/Yarn:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.1, 6.6, 8.8, 11),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [-0.000, -0.052, 0.044, -0.030, 0.024, -0.000]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Scales/Iron:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.1, 6.6, 8.8, 11),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [-0.000, -0.052, 0.044, -0.030, 0.024, -0.000]
+}
+
+[sub_resource type="AnimationLibrary" id="sways"]
+_data = {
+&"sway": SubResource("sway")
+}
+
+[sub_resource type="ShaderMaterial" id="running"]
+shader = ExtResource("running_cloth")
+shader_parameter/pace = 0.09
+
+[sub_resource type="Animation" id="beats"]
+resource_name = "beats"
+length = 2.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Beat1:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Beat2:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.55, 0.89),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Beat3:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.44),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Beat4:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.65, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="looms"]
+_data = {
+&"beats": SubResource("beats")
+}
+
+[node name="Depth" instance=ExtResource("outdoor_depth")]
+light = ExtResource("Level24YarnLight")
+
+[node name="Store" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(-64, -512, 4096, 1664)
+closed = true
+calm = 0.4
+
+[node name="Far" type="SubViewport" parent="Store"]
+script = ExtResource("vista_plane")
+structure = ExtResource("far")
+art_offset = Vector2(-280, -322)
+stacked = false
+near_scale = 0.3
+far_scale = 0.3
+still = true
+distant = true
+
+[node name="Rows" type="SubViewport" parent="Store"]
+script = ExtResource("vista_plane")
+structure = ExtResource("rows")
+art_offset = Vector2(-217, -360)
+stacked = false
+near_scale = 0.44
+far_scale = 0.435
+
+[node name="Climbing" type="Polygon2D" parent="Store/Rows"]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("climbing")
+texture = ExtResource("cloth")
+polygon = PackedVector2Array(911, -380, 991, -380, 911, -190, 991, -190, 914.2, -120, 991.8, -120, 912.8, -60, 991.2, -60, 911, -10, 991, -10, 910.2, 100, 987.8, 100, 911, 212, 991, 212, 911, 322, 991, 322, 914.2, 520, 991.8, 520)
+uv = PackedVector2Array(0, -380, 80, -380, 0, -190, 80, -190, 0, -120, 80, -120, 0, -60, 80, -60, 0, -10, 80, -10, 0, 100, 80, 100, 0, 212, 80, 212, 0, 322, 80, 322, 0, 520, 80, 520)
+vertex_colors = PackedColorArray(0.85, 0.74, 0.61, 1, 0.85, 0.74, 0.61, 1, 1.11, 0.98, 0.8, 1, 1.11, 0.98, 0.8, 1, 1.01, 0.88, 0.72, 1, 1.01, 0.88, 0.72, 1, 0.58, 0.51, 0.42, 1, 0.58, 0.51, 0.42, 1, 0.3, 0.26, 0.21, 1, 0.3, 0.26, 0.21, 1, 0.17, 0.15, 0.12, 1, 0.17, 0.15, 0.12, 1, 0.16, 0.14, 0.11, 1, 0.16, 0.14, 0.11, 1, 0.23, 0.2, 0.17, 1, 0.23, 0.2, 0.17, 1, 0.13, 0.11, 0.09, 1, 0.13, 0.11, 0.09, 1)
+polygons = [PackedInt32Array(0, 1, 3, 2), PackedInt32Array(2, 3, 5, 4), PackedInt32Array(4, 5, 7, 6), PackedInt32Array(6, 7, 9, 8), PackedInt32Array(8, 9, 11, 10), PackedInt32Array(10, 11, 13, 12), PackedInt32Array(12, 13, 15, 14), PackedInt32Array(14, 15, 17, 16)]
+
+[node name="Mid" type="SubViewport" parent="Store"]
+script = ExtResource("vista_plane")
+structure = ExtResource("mid")
+art_offset = Vector2(-137, -409)
+stacked = false
+near_scale = 0.62
+far_scale = 0.605
+
+[node name="Skein1" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(523, 34)
+texture = ExtResource("hank_b")
+centered = false
+offset = Vector2(-11, 0)
+script = ExtResource("swing")
+reach = 0.03
+period = 8.3
+z_index = -1
+
+[node name="Skein2" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(551, 34)
+texture = ExtResource("hank_a")
+centered = false
+offset = Vector2(-13, 0)
+script = ExtResource("swing")
+reach = 0.024
+period = 9.7
+z_index = -1
+
+[node name="Skein3" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(581, 34)
+texture = ExtResource("hank_b")
+centered = false
+offset = Vector2(-11, 0)
+script = ExtResource("swing")
+reach = 0.034
+period = 7.6
+z_index = -1
+
+[node name="Skein4" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(612, 34)
+texture = ExtResource("hank_c")
+centered = false
+offset = Vector2(-14, 0)
+script = ExtResource("swing")
+reach = 0.02
+period = 11.2
+z_index = -1
+
+[node name="Skein5" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(838, 42)
+texture = ExtResource("hank_a")
+centered = false
+offset = Vector2(-13, 0)
+script = ExtResource("swing")
+reach = 0.026
+period = 9.1
+z_index = -1
+
+[node name="Skein6" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(866, 42)
+texture = ExtResource("hank_c")
+centered = false
+offset = Vector2(-14, 0)
+script = ExtResource("swing")
+reach = 0.022
+period = 10.6
+z_index = -1
+
+[node name="Skein7" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(893, 42)
+texture = ExtResource("hank_b")
+centered = false
+offset = Vector2(-11, 0)
+script = ExtResource("swing")
+reach = 0.032
+period = 7.9
+z_index = -1
+
+[node name="Wheel" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(1690, -130)
+texture = ExtResource("wheel")
+centered = false
+offset = Vector2(-86, -86)
+
+[node name="Load" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(1812, -14)
+texture = ExtResource("load")
+centered = false
+offset = Vector2(-32, -420)
+z_index = -1
+
+[node name="Basket" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(346, 660)
+texture = ExtResource("basket")
+centered = false
+offset = Vector2(-27, -520)
+z_index = -1
+
+[node name="Scales" type="Sprite2D" parent="Store/Mid"]
+position = Vector2(1837, 82)
+texture = ExtResource("scales")
+centered = false
+offset = Vector2(-64, -34)
+
+[node name="Yarn" type="Sprite2D" parent="Store/Mid/Scales"]
+position = Vector2(-54, 3)
+texture = ExtResource("pan_yarn")
+centered = false
+offset = Vector2(-24, -4)
+
+[node name="Iron" type="Sprite2D" parent="Store/Mid/Scales"]
+position = Vector2(54, 3)
+texture = ExtResource("pan_iron")
+centered = false
+offset = Vector2(-24, -4)
+
+[node name="Sway" type="AnimationPlayer" parent="Store/Mid"]
+libraries = {
+&"": SubResource("sways")
+}
+autoplay = "sway"
+
+[node name="Work" type="AnimationPlayer" parent="Store/Mid"]
+libraries = {
+&"": SubResource("works")
+}
+autoplay = "work"
+
+[node name="Motes" type="CPUParticles2D" parent="Store/Mid"]
+z_index = 2
+amount = 30
+lifetime = 14.0
+preprocess = 14.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(1, 0.4)
+spread = 70.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+color = Color(1.5, 1.42, 1.25, 1)
+script = ExtResource("vista_motes")
+scale_amount_min = 1.0
+scale_amount_max = 1.0
+
+[node name="Near" type="SubViewport" parent="Store"]
+script = ExtResource("vista_plane")
+structure = ExtResource("near")
+art_offset = Vector2(-21, -479)
+stacked = false
+near_scale = 0.88
+far_scale = 0.855
+still = true
+
+[node name="Window" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(4032, -512, 1056, 1664)
+closed = true
+
+[node name="Town" type="SubViewport" parent="Window"]
+script = ExtResource("vista_plane")
+structure = ExtResource("town")
+art_offset = Vector2(810, -281)
+stacked = false
+near_scale = 0.3
+far_scale = 0.3
+still = true
+distant = true
+
+[node name="River" type="Polygon2D" parent="Window/Town"]
+texture_filter = 3
+texture_repeat = 2
+material = SubResource("running")
+texture = ExtResource("cloth")
+polygon = PackedVector2Array(1113.55, -196.19, 1122.13, -196.24, 1113.72, -196, 1122.39, -196.06, 1113.92, -195.77, 1122.73, -195.82, 1114.17, -195.48, 1123.13, -195.53, 1114.46, -195.14, 1123.6, -195.19, 1114.79, -194.75, 1124.14, -194.81, 1115.15, -194.32, 1124.73, -194.39, 1115.56, -193.86, 1125.39, -193.92, 1116, -193.35, 1126.1, -193.42, 1116.48, -192.82, 1126.87, -192.9, 1117, -192.28, 1127.67, -192.36, 1117.53, -191.72, 1128.51, -191.8, 1118.1, -191.16, 1129.36, -191.25, 1118.67, -190.63, 1130.22, -190.72, 1119.24, -190.12, 1131.06, -190.23, 1119.78, -189.63, 1131.87, -189.73, 1120.32, -189.12, 1132.68, -189.23, 1120.86, -188.61, 1133.49, -188.73, 1121.41, -188.1, 1134.31, -188.22, 1121.98, -187.58, 1135.16, -187.7, 1122.6, -187.05, 1136.05, -187.19, 1123.27, -186.52, 1136.99, -186.66, 1124.02, -185.98, 1138.02, -186.13, 1124.86, -185.43, 1139.13, -185.6, 1125.82, -184.87, 1140.36, -185.06, 1126.91, -184.3, 1141.73, -184.51, 1128.17, -183.72, 1143.25, -183.95, 1129.62, -183.13, 1144.96, -183.38, 1131.29, -182.53, 1146.87, -182.8, 1133.19, -181.92, 1148.99, -182.23, 1135.3, -181.32, 1151.32, -181.66, 1137.61, -180.71, 1153.84, -181.08, 1140.1, -180.11, 1156.53, -180.51, 1142.74, -179.5, 1159.38, -179.93, 1145.53, -178.9, 1162.36, -179.36, 1148.42, -178.29, 1165.47, -178.77, 1151.41, -177.67, 1168.68, -178.18, 1154.45, -177.06, 1171.98, -177.59, 1157.53, -176.43, 1175.33, -176.98, 1160.62, -175.8, 1178.72, -176.36, 1163.7, -175.15, 1182.12, -175.73, 1166.79, -174.49, 1185.47, -175.08, 1170.08, -173.81, 1188.93, -174.44, 1173.55, -173.12, 1192.54, -173.81, 1177.16, -172.44, 1196.31, -173.16, 1180.86, -171.76, 1200.2, -172.52, 1184.62, -171.07, 1204.17, -171.87, 1188.38, -170.39, 1208.18, -171.21, 1192.11, -169.71, 1212.21, -170.55, 1195.75, -169.04, 1216.22, -169.88, 1199.26, -168.36, 1220.15, -169.2, 1202.57, -167.69, 1223.96, -168.51, 1205.64, -167.02, 1227.61, -167.8, 1208.41, -166.35, 1231.04, -167.08, 1210.85, -165.69, 1234.16, -166.34, 1213, -165.02, 1236.93, -165.6, 1214.91, -164.36, 1239.41, -164.88, 1216.55, -163.71, 1241.62, -164.16, 1217.94, -163.08, 1243.57, -163.45, 1219.06, -162.45, 1245.25, -162.73, 1219.93, -161.84, 1246.66, -162.01, 1220.55, -161.23, 1247.79, -161.29, 1220.94, -160.63, 1248.64, -160.57, 1221.08, -160.02, 1249.22, -159.83, 1221, -159.4, 1249.52, -159.08, 1220.68, -158.77, 1249.55, -158.32, 1220.14, -158.12, 1249.33, -157.54, 1219.37, -157.44, 1248.85, -156.74, 1218.4, -156.76, 1248.1, -155.89, 1217.07, -156.09, 1246.78, -154.98, 1215.26, -155.41, 1244.88, -154.05, 1212.99, -154.69, 1242.47, -153.11, 1210.28, -153.95, 1239.61, -152.18, 1207.17, -153.18, 1236.37, -151.23, 1203.7, -152.39, 1232.81, -150.29, 1199.92, -151.57, 1229, -149.34, 1195.87, -150.74, 1225, -148.38, 1191.63, -149.88, 1220.88, -147.43, 1187.24, -149, 1216.73, -146.47, 1182.77, -148.1, 1212.62, -145.52, 1178.29, -147.18, 1208.64, -144.59, 1173.94, -146.26, 1204.82, -143.65, 1169.88, -145.37, 1200.88, -142.65, 1165.76, -144.52, 1196.51, -141.62, 1161.39, -143.67, 1191.93, -140.58, 1156.79, -142.79, 1187.19, -139.56, 1152, -141.91, 1182.37, -138.54, 1147.06, -141, 1177.51, -137.53, 1142.01, -140.08, 1172.69, -136.53, 1136.89, -139.14, 1167.96, -135.53, 1131.75, -138.17, 1163.41, -134.55, 1126.63, -137.16, 1159.09, -133.58, 1121.58, -136.12, 1155.09, -132.64, 1116.65, -135.03, 1151.47, -131.71, 1111.91, -133.89, 1148.3, -130.82, 1107.61, -132.73, 1145.47, -129.9, 1103.74, -131.6, 1142.73, -128.93, 1100.1, -130.46, 1140.13, -127.95, 1096.62, -129.31, 1137.76, -126.99, 1093.32, -128.12, 1135.65, -126.03, 1090.23, -126.9, 1133.81, -125.1, 1087.37, -125.64, 1132.25, -124.19, 1084.8, -124.33, 1130.97, -123.3, 1082.55, -122.99, 1129.98, -122.44, 1080.66, -121.6, 1129.29, -121.59, 1079.19, -120.16, 1128.88, -120.76, 1078.19, -118.68, 1128.77, -119.95, 1077.72, -117.16, 1128.96, -119.15, 1077.83, -115.58, 1129.45, -118.36, 1078.68, -113.89, 1130.21, -117.63, 1080.51, -112.16, 1131.43, -116.9, 1083.17, -110.46, 1133.22, -116.08, 1086.54, -108.81, 1135.61, -115.19, 1090.52, -107.18, 1138.57, -114.24, 1095.02, -105.59, 1142.08, -113.25, 1099.97, -104.02, 1146.09, -112.21, 1105.28, -102.47, 1150.53, -111.15, 1110.87, -100.95, 1155.33, -110.07, 1116.67, -99.45, 1160.44, -108.97, 1122.58, -97.99, 1165.78, -107.87, 1128.5, -96.56, 1171.28, -106.76, 1134.34, -95.18, 1176.85, -105.65, 1140.35, -93.76, 1182.05, -104.62, 1147.18, -92.26, 1186.91, -103.72, 1154.69, -90.78, 1192.04, -102.86, 1162.49, -89.37, 1197.64, -102, 1170.52, -88.02, 1203.65, -101.14, 1178.68, -86.73, 1210.01, -100.28, 1186.87, -85.5, 1216.64, -99.42, 1195.01, -84.31, 1223.48, -98.56, 1202.99, -83.17, 1230.46, -97.7, 1210.7, -82.08, 1237.52, -96.84, 1218.01, -81.04, 1244.62, -95.97, 1224.8, -80.04, 1251.7, -95.08, 1230.9, -79.11, 1258.76, -94.15, 1236.2, -78.24, 1265.71, -93.17, 1241.04, -77.38, 1272.18, -92.19, 1245.89, -76.47, 1278.11, -91.24, 1250.56, -75.56, 1283.75, -90.31, 1255.01, -74.66, 1289.11, -89.38, 1259.23, -73.77, 1294.2, -88.47, 1263.25, -72.9, 1298.99, -87.59, 1267.07, -72.04, 1303.48, -86.74, 1270.69, -71.22, 1307.65, -85.94, 1274.15, -70.41, 1311.46, -85.19, 1277.46, -69.63, 1314.9, -84.51, 1280.67, -68.88, 1317.91, -83.91, 1283.83, -68.13, 1320.43, -83.41, 1287.06, -67.39, 1322.36, -83.04, 1289.86, -66.77, 1324.15, -82.7, 1278.76, -62.76, 1359.05, -62.76, 1279.87, -61.52, 1361.14, -61.52, 1280.96, -61.46, 1363.2, -61.46, 1281.99, -62.63, 1365.14, -62.63, 1282.91, -65.03, 1366.87, -65.03, 1283.68, -68.58, 1368.32, -68.58, 1284.26, -73.15, 1369.42, -73.15, 1284.62, -78.56, 1370.1, -78.56, 1284.74, -84.56, 1370.33, -84.56, 1284.74, -92, 1370.33, -92, 1284.74, -105.46, 1370.33, -105.46, 1284.74, -118.91, 1370.33, -118.91, 1284.74, -132.37, 1370.33, -132.37, 1284.74, -145.83, 1370.33, -145.83, 1284.74, -159.29, 1370.33, -159.29, 1284.74, -172.74, 1370.33, -172.74, 1284.74, -186.2, 1370.33, -186.2, 1284.74, -199.66, 1370.33, -199.66, 1284.74, -213.12, 1370.33, -213.12, 1284.74, -226.57, 1370.33, -226.57, 1284.74, -240.03, 1370.33, -240.03, 1284.74, -253.49, 1370.33, -253.49, 1284.74, -266.95, 1370.33, -266.95, 1284.74, -280.4, 1370.33, -280.4, 1284.74, -293.86, 1370.33, -293.86)
+uv = PackedVector2Array(0, 0, 80, 0, 0, 48.94, 80, 48.94, 0, 110.47, 80, 110.47, 0, 182.76, 80, 182.76, 0, 264.01, 80, 264.01, 0, 352.4, 80, 352.4, 0, 446.13, 80, 446.13, 0, 543.36, 80, 543.36, 0, 642.31, 80, 642.31, 0, 741.14, 80, 741.14, 0, 838.05, 80, 838.05, 0, 931.22, 80, 931.22, 0, 1018.85, 80, 1018.85, 0, 1099.12, 80, 1099.12, 0, 1171.03, 80, 1171.03, 0, 1239.32, 80, 1239.32, 0, 1305.19, 80, 1305.19, 0, 1368.8, 80, 1368.8, 0, 1430.29, 80, 1430.29, 0, 1489.79, 80, 1489.79, 0, 1547.44, 80, 1547.44, 0, 1603.4, 80, 1603.4, 0, 1657.8, 80, 1657.8, 0, 1710.79, 80, 1710.79, 0, 1762.51, 80, 1762.51, 0, 1813.12, 80, 1813.12, 0, 1862.77, 80, 1862.77, 0, 1911.61, 80, 1911.61, 0, 1959.35, 80, 1959.35, 0, 2005.45, 80, 2005.45, 0, 2050.04, 80, 2050.04, 0, 2093.22, 80, 2093.22, 0, 2135.1, 80, 2135.1, 0, 2175.77, 80, 2175.77, 0, 2215.32, 80, 2215.32, 0, 2253.85, 80, 2253.85, 0, 2291.44, 80, 2291.44, 0, 2328.17, 80, 2328.17, 0, 2364.13, 80, 2364.13, 0, 2399.39, 80, 2399.39, 0, 2434.04, 80, 2434.04, 0, 2468.13, 80, 2468.13, 0, 2501.46, 80, 2501.46, 0, 2533.96, 80, 2533.96, 0, 2565.64, 80, 2565.64, 0, 2596.47, 80, 2596.47, 0, 2626.47, 80, 2626.47, 0, 2655.62, 80, 2655.62, 0, 2683.91, 80, 2683.91, 0, 2711.33, 80, 2711.33, 0, 2737.87, 80, 2737.87, 0, 2763.53, 80, 2763.53, 0, 2788.33, 80, 2788.33, 0, 2812.29, 80, 2812.29, 0, 2835.44, 80, 2835.44, 0, 2857.68, 80, 2857.68, 0, 2878.78, 80, 2878.78, 0, 2898.84, 80, 2898.84, 0, 2918, 80, 2918, 0, 2936.37, 80, 2936.37, 0, 2954.09, 80, 2954.09, 0, 2971.28, 80, 2971.28, 0, 2988.06, 80, 2988.06, 0, 3004.57, 80, 3004.57, 0, 3020.92, 80, 3020.92, 0, 3037.25, 80, 3037.25, 0, 3053.65, 80, 3053.65, 0, 3070.25, 80, 3070.25, 0, 3087.14, 80, 3087.14, 0, 3104.3, 80, 3104.3, 0, 3121.71, 80, 3121.71, 0, 3139.37, 80, 3139.37, 0, 3157.25, 80, 3157.25, 0, 3175.29, 80, 3175.29, 0, 3193.43, 80, 3193.43, 0, 3211.58, 80, 3211.58, 0, 3229.66, 80, 3229.66, 0, 3247.57, 80, 3247.57, 0, 3265.21, 80, 3265.21, 0, 3282.49, 80, 3282.49, 0, 3299.29, 80, 3299.29, 0, 3315.54, 80, 3315.54, 0, 3331.29, 80, 3331.29, 0, 3346.9, 80, 3346.9, 0, 3362.36, 80, 3362.36, 0, 3377.66, 80, 3377.66, 0, 3392.75, 80, 3392.75, 0, 3407.59, 80, 3407.59, 0, 3422.15, 80, 3422.15, 0, 3436.38, 80, 3436.38, 0, 3450.24, 80, 3450.24, 0, 3463.7, 80, 3463.7, 0, 3476.72, 80, 3476.72, 0, 3489.29, 80, 3489.29, 0, 3501.4, 80, 3501.4, 0, 3513.06, 80, 3513.06, 0, 3524.34, 80, 3524.34, 0, 3535.28, 80, 3535.28, 0, 3545.89, 80, 3545.89, 0, 3556.18, 80, 3556.18, 0, 3566.19, 80, 3566.19, 0, 3575.92, 80, 3575.92, 0, 3585.41, 80, 3585.41, 0, 3594.69, 80, 3594.69, 0, 3603.8, 80, 3603.8, 0, 3612.78, 80, 3612.78, 0, 3621.67, 80, 3621.67, 0, 3630.54, 80, 3630.54, 0, 3639.43, 80, 3639.43, 0, 3648.45, 80, 3648.45, 0, 3657.75, 80, 3657.75, 0, 3667.37, 80, 3667.37, 0, 3677.3, 80, 3677.3, 0, 3687.52, 80, 3687.52, 0, 3697.97, 80, 3697.97, 0, 3708.6, 80, 3708.6, 0, 3719.34, 80, 3719.34, 0, 3730.1, 80, 3730.1, 0, 3740.81, 80, 3740.81, 0, 3751.38, 80, 3751.38, 0, 3761.72, 80, 3761.72, 0, 3771.74, 80, 3771.74, 0, 3781.35, 80, 3781.35, 0, 3790.86, 80, 3790.86, 0, 3800.49, 80, 3800.49, 0, 3810.21, 80, 3810.21, 0, 3819.98, 80, 3819.98, 0, 3829.73, 80, 3829.73, 0, 3839.41, 80, 3839.41, 0, 3848.95, 80, 3848.95, 0, 3858.3, 80, 3858.3, 0, 3867.37, 80, 3867.37, 0, 3876.12, 80, 3876.12, 0, 3884.46, 80, 3884.46, 0, 3892.33, 80, 3892.33, 0, 3899.68, 80, 3899.68, 0, 3906.49, 80, 3906.49, 0, 3912.96, 80, 3912.96, 0, 3919.12, 80, 3919.12, 0, 3924.97, 80, 3924.97, 0, 3930.5, 80, 3930.5, 0, 3935.71, 80, 3935.71, 0, 3940.6, 80, 3940.6, 0, 3945.16, 80, 3945.16, 0, 3949.4, 80, 3949.4, 0, 3953.29, 80, 3953.29, 0, 3956.84, 80, 3956.84, 0, 3960.04, 80, 3960.04, 0, 3962.89, 80, 3962.89, 0, 3965.38, 80, 3965.38, 0, 4005.38, 80, 4005.38, 0, 4010.72, 80, 4010.72, 0, 4016.06, 80, 4016.06, 0, 4021.4, 80, 4021.4, 0, 4026.74, 80, 4026.74, 0, 4032.08, 80, 4032.08, 0, 4037.42, 80, 4037.42, 0, 4042.76, 80, 4042.76, 0, 4048.1, 80, 4048.1, 0, 4054.5, 80, 4054.5, 0, 4066.08, 80, 4066.08, 0, 4077.65, 80, 4077.65, 0, 4089.22, 80, 4089.22, 0, 4100.8, 80, 4100.8, 0, 4112.37, 80, 4112.37, 0, 4123.94, 80, 4123.94, 0, 4135.52, 80, 4135.52, 0, 4147.09, 80, 4147.09, 0, 4158.66, 80, 4158.66, 0, 4170.24, 80, 4170.24, 0, 4181.81, 80, 4181.81, 0, 4193.38, 80, 4193.38, 0, 4204.96, 80, 4204.96, 0, 4216.53, 80, 4216.53, 0, 4228.1, 80, 4228.1)
+vertex_colors = PackedColorArray(0.18, 0.16, 0.14, 1, 0.18, 0.16, 0.14, 1, 0.18, 0.17, 0.14, 1, 0.18, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.14, 1, 0.19, 0.17, 0.15, 1, 0.19, 0.17, 0.15, 1, 0.2, 0.17, 0.15, 1, 0.2, 0.17, 0.15, 1, 0.2, 0.18, 0.15, 1, 0.2, 0.18, 0.15, 1, 0.2, 0.18, 0.15, 1, 0.2, 0.18, 0.15, 1, 0.2, 0.18, 0.15, 1, 0.2, 0.18, 0.15, 1, 0.21, 0.19, 0.16, 1, 0.21, 0.19, 0.16, 1, 0.21, 0.19, 0.16, 1, 0.21, 0.19, 0.16, 1, 0.22, 0.19, 0.16, 1, 0.22, 0.19, 0.16, 1, 0.22, 0.2, 0.17, 1, 0.22, 0.2, 0.17, 1, 0.22, 0.2, 0.17, 1, 0.22, 0.2, 0.17, 1, 0.23, 0.21, 0.17, 1, 0.23, 0.21, 0.17, 1, 0.23, 0.21, 0.18, 1, 0.23, 0.21, 0.18, 1, 0.24, 0.21, 0.18, 1, 0.24, 0.21, 0.18, 1, 0.24, 0.22, 0.18, 1, 0.24, 0.22, 0.18, 1, 0.25, 0.22, 0.19, 1, 0.25, 0.22, 0.19, 1, 0.25, 0.23, 0.19, 1, 0.25, 0.23, 0.19, 1, 0.26, 0.23, 0.19, 1, 0.26, 0.23, 0.19, 1, 0.26, 0.24, 0.2, 1, 0.26, 0.24, 0.2, 1, 0.27, 0.24, 0.2, 1, 0.27, 0.24, 0.2, 1, 0.27, 0.25, 0.21, 1, 0.27, 0.25, 0.21, 1, 0.28, 0.25, 0.21, 1, 0.28, 0.25, 0.21, 1, 0.29, 0.26, 0.22, 1, 0.29, 0.26, 0.22, 1, 0.29, 0.26, 0.22, 1, 0.29, 0.26, 0.22, 1, 0.3, 0.27, 0.23, 1, 0.3, 0.27, 0.23, 1, 0.31, 0.27, 0.23, 1, 0.31, 0.27, 0.23, 1, 0.31, 0.28, 0.24, 1, 0.31, 0.28, 0.24, 1, 0.32, 0.29, 0.24, 1, 0.32, 0.29, 0.24, 1, 0.32, 0.29, 0.25, 1, 0.32, 0.29, 0.25, 1, 0.33, 0.3, 0.25, 1, 0.33, 0.3, 0.25, 1, 0.34, 0.3, 0.26, 1, 0.34, 0.3, 0.26, 1, 0.34, 0.31, 0.26, 1, 0.34, 0.31, 0.26, 1, 0.35, 0.32, 0.27, 1, 0.35, 0.32, 0.27, 1, 0.36, 0.32, 0.27, 1, 0.36, 0.32, 0.27, 1, 0.37, 0.33, 0.28, 1, 0.37, 0.33, 0.28, 1, 0.37, 0.33, 0.28, 1, 0.37, 0.33, 0.28, 1, 0.38, 0.34, 0.29, 1, 0.38, 0.34, 0.29, 1, 0.39, 0.35, 0.29, 1, 0.39, 0.35, 0.29, 1, 0.4, 0.35, 0.3, 1, 0.4, 0.35, 0.3, 1, 0.4, 0.36, 0.3, 1, 0.4, 0.36, 0.3, 1, 0.41, 0.37, 0.31, 1, 0.41, 0.37, 0.31, 1, 0.42, 0.37, 0.32, 1, 0.42, 0.37, 0.32, 1, 0.43, 0.38, 0.32, 1, 0.43, 0.38, 0.32, 1, 0.43, 0.39, 0.33, 1, 0.43, 0.39, 0.33, 1, 0.44, 0.39, 0.33, 1, 0.44, 0.39, 0.33, 1, 0.45, 0.4, 0.34, 1, 0.45, 0.4, 0.34, 1, 0.46, 0.41, 0.34, 1, 0.46, 0.41, 0.34, 1, 0.46, 0.42, 0.35, 1, 0.46, 0.42, 0.35, 1, 0.47, 0.42, 0.36, 1, 0.47, 0.42, 0.36, 1, 0.48, 0.43, 0.36, 1, 0.48, 0.43, 0.36, 1, 0.49, 0.44, 0.37, 1, 0.49, 0.44, 0.37, 1, 0.49, 0.44, 0.37, 1, 0.49, 0.44, 0.37, 1, 0.5, 0.45, 0.38, 1, 0.5, 0.45, 0.38, 1, 0.51, 0.46, 0.38, 1, 0.51, 0.46, 0.38, 1, 0.52, 0.46, 0.39, 1, 0.52, 0.46, 0.39, 1, 0.52, 0.47, 0.39, 1, 0.52, 0.47, 0.39, 1, 0.53, 0.47, 0.4, 1, 0.53, 0.47, 0.4, 1, 0.54, 0.48, 0.4, 1, 0.54, 0.48, 0.4, 1, 0.54, 0.49, 0.41, 1, 0.54, 0.49, 0.41, 1, 0.55, 0.49, 0.42, 1, 0.55, 0.49, 0.42, 1, 0.56, 0.5, 0.42, 1, 0.56, 0.5, 0.42, 1, 0.56, 0.51, 0.43, 1, 0.56, 0.51, 0.43, 1, 0.57, 0.51, 0.43, 1, 0.57, 0.51, 0.43, 1, 0.58, 0.52, 0.44, 1, 0.58, 0.52, 0.44, 1, 0.59, 0.53, 0.44, 1, 0.59, 0.53, 0.44, 1, 0.59, 0.53, 0.45, 1, 0.59, 0.53, 0.45, 1, 0.6, 0.54, 0.45, 1, 0.6, 0.54, 0.45, 1, 0.61, 0.55, 0.46, 1, 0.61, 0.55, 0.46, 1, 0.62, 0.55, 0.47, 1, 0.62, 0.55, 0.47, 1, 0.63, 0.56, 0.47, 1, 0.63, 0.56, 0.47, 1, 0.63, 0.57, 0.48, 1, 0.63, 0.57, 0.48, 1, 0.64, 0.58, 0.49, 1, 0.64, 0.58, 0.49, 1, 0.65, 0.58, 0.49, 1, 0.65, 0.58, 0.49, 1, 0.66, 0.59, 0.5, 1, 0.66, 0.59, 0.5, 1, 0.67, 0.6, 0.5, 1, 0.67, 0.6, 0.5, 1, 0.68, 0.61, 0.51, 1, 0.68, 0.61, 0.51, 1, 0.68, 0.61, 0.52, 1, 0.68, 0.61, 0.52, 1, 0.69, 0.62, 0.52, 1, 0.69, 0.62, 0.52, 1, 0.7, 0.63, 0.53, 1, 0.7, 0.63, 0.53, 1, 0.71, 0.63, 0.53, 1, 0.71, 0.63, 0.53, 1, 0.71, 0.64, 0.54, 1, 0.71, 0.64, 0.54, 1, 0.72, 0.65, 0.55, 1, 0.72, 0.65, 0.55, 1, 0.73, 0.65, 0.55, 1, 0.73, 0.65, 0.55, 1, 0.74, 0.66, 0.56, 1, 0.74, 0.66, 0.56, 1, 0.75, 0.67, 0.56, 1, 0.75, 0.67, 0.56, 1, 0.75, 0.67, 0.57, 1, 0.75, 0.67, 0.57, 1, 0.76, 0.68, 0.57, 1, 0.76, 0.68, 0.57, 1, 0.77, 0.69, 0.58, 1, 0.77, 0.69, 0.58, 1, 0.77, 0.69, 0.58, 1, 0.77, 0.69, 0.58, 1, 0.78, 0.7, 0.59, 1, 0.78, 0.7, 0.59, 1, 0.79, 0.71, 0.6, 1, 0.79, 0.71, 0.6, 1, 0.8, 0.71, 0.6, 1, 0.8, 0.71, 0.6, 1, 0.8, 0.72, 0.61, 1, 0.8, 0.72, 0.61, 1, 0.81, 0.73, 0.61, 1, 0.81, 0.73, 0.61, 1, 0.82, 0.73, 0.62, 1, 0.82, 0.73, 0.62, 1, 0.83, 0.74, 0.62, 1, 0.83, 0.74, 0.62, 1, 0.83, 0.75, 0.63, 1, 0.83, 0.75, 0.63, 1, 0.84, 0.75, 0.63, 1, 0.84, 0.75, 0.63, 1, 0.85, 0.76, 0.64, 1, 0.85, 0.76, 0.64, 1, 0.85, 0.77, 0.65, 1, 0.85, 0.77, 0.65, 1, 0.86, 0.77, 0.65, 1, 0.86, 0.77, 0.65, 1, 0.87, 0.78, 0.66, 1, 0.87, 0.78, 0.66, 1, 0.88, 0.79, 0.66, 1, 0.88, 0.79, 0.66, 1, 0.88, 0.79, 0.67, 1, 0.88, 0.79, 0.67, 1, 0.89, 0.8, 0.67, 1, 0.89, 0.8, 0.67, 1, 0.9, 0.8, 0.68, 1, 0.9, 0.8, 0.68, 1, 0.9, 0.81, 0.68, 1, 0.9, 0.81, 0.68, 1, 0.91, 0.82, 0.69, 1, 0.91, 0.82, 0.69, 1, 0.92, 0.82, 0.69, 1, 0.92, 0.82, 0.69, 1, 0.92, 0.83, 0.7, 1, 0.92, 0.83, 0.7, 1, 0.93, 0.83, 0.7, 1, 0.93, 0.83, 0.7, 1, 0.94, 0.84, 0.71, 1, 0.94, 0.84, 0.71, 1, 0.94, 0.85, 0.71, 1, 0.94, 0.85, 0.71, 1, 0.95, 0.85, 0.72, 1, 0.95, 0.85, 0.72, 1, 0.96, 0.86, 0.72, 1, 0.96, 0.86, 0.72, 1, 0.96, 0.86, 0.73, 1, 0.96, 0.86, 0.73, 1, 0.97, 0.87, 0.73, 1, 0.97, 0.87, 0.73, 1, 0.98, 0.87, 0.74, 1, 0.98, 0.87, 0.74, 1, 0.98, 0.88, 0.74, 1, 0.98, 0.88, 0.74, 1, 0.99, 0.88, 0.74, 1, 0.99, 0.88, 0.74, 1, 0.99, 0.89, 0.75, 1, 0.99, 0.89, 0.75, 1, 1, 0.89, 0.75, 1, 1, 0.89, 0.75, 1, 1, 0.9, 0.76, 1, 1, 0.9, 0.76, 1, 1.01, 0.9, 0.76, 1, 1.01, 0.9, 0.76, 1, 1.01, 0.91, 0.76, 1, 1.01, 0.91, 0.76, 1, 1.01, 0.91, 0.77, 1, 1.01, 0.91, 0.77, 1, 1.02, 0.91, 0.77, 1, 1.02, 0.91, 0.77, 1, 1.02, 0.92, 0.77, 1, 1.02, 0.92, 0.77, 1, 1.03, 0.92, 0.77, 1, 1.03, 0.92, 0.77, 1, 1.03, 0.92, 0.78, 1, 1.03, 0.92, 0.78, 1, 1.03, 0.93, 0.78, 1, 1.03, 0.93, 0.78, 1, 1.04, 0.93, 0.78, 1, 1.04, 0.93, 0.78, 1, 1.04, 0.93, 0.79, 1, 1.04, 0.93, 0.79, 1, 1.05, 0.94, 0.79, 1, 1.05, 0.94, 0.79, 1, 1.05, 0.94, 0.79, 1, 1.05, 0.94, 0.79, 1, 1.05, 0.94, 0.79, 1, 1.05, 0.94, 0.79, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 1.06, 0.95, 0.8, 1, 0.66, 0.59, 0.5, 1, 0.66, 0.59, 0.5, 1, 0.72, 0.64, 0.54, 1, 0.72, 0.64, 0.54, 1, 0.84, 0.75, 0.63, 1, 0.84, 0.75, 0.63, 1, 0.95, 0.86, 0.72, 1, 0.95, 0.86, 0.72, 1, 1.04, 0.94, 0.79, 1, 1.04, 0.94, 0.79, 1, 1.08, 0.97, 0.81, 1, 1.08, 0.97, 0.81, 1, 1.05, 0.94, 0.79, 1, 1.05, 0.94, 0.79, 1, 0.95, 0.85, 0.72, 1, 0.95, 0.85, 0.72, 1, 0.81, 0.72, 0.61, 1, 0.81, 0.72, 0.61, 1, 0.83, 0.74, 0.63, 1, 0.83, 0.74, 0.63, 1, 0.76, 0.68, 0.58, 1, 0.76, 0.68, 0.58, 1, 0.7, 0.63, 0.53, 1, 0.7, 0.63, 0.53, 1, 0.65, 0.58, 0.49, 1, 0.65, 0.58, 0.49, 1, 0.6, 0.54, 0.45, 1, 0.6, 0.54, 0.45, 1, 0.55, 0.5, 0.42, 1, 0.55, 0.5, 0.42, 1, 0.51, 0.46, 0.39, 1, 0.51, 0.46, 0.39, 1, 0.47, 0.43, 0.36, 1, 0.47, 0.43, 0.36, 1, 0.44, 0.39, 0.33, 1, 0.44, 0.39, 0.33, 1, 0.35, 0.31, 0.26, 1, 0.35, 0.31, 0.26, 1, 0.24, 0.22, 0.18, 1, 0.24, 0.22, 0.18, 1, 0.17, 0.15, 0.13, 1, 0.17, 0.15, 0.13, 1, 0.12, 0.11, 0.09, 1, 0.12, 0.11, 0.09, 1, 0.08, 0.07, 0.06, 1, 0.08, 0.07, 0.06, 1, 0.06, 0.05, 0.04, 1, 0.06, 0.05, 0.04, 1, 0.04, 0.04, 0.03, 1, 0.04, 0.04, 0.03, 1)
+polygons = [PackedInt32Array(0, 1, 3, 2), PackedInt32Array(2, 3, 5, 4), PackedInt32Array(4, 5, 7, 6), PackedInt32Array(6, 7, 9, 8), PackedInt32Array(8, 9, 11, 10), PackedInt32Array(10, 11, 13, 12), PackedInt32Array(12, 13, 15, 14), PackedInt32Array(14, 15, 17, 16), PackedInt32Array(16, 17, 19, 18), PackedInt32Array(18, 19, 21, 20), PackedInt32Array(20, 21, 23, 22), PackedInt32Array(22, 23, 25, 24), PackedInt32Array(24, 25, 27, 26), PackedInt32Array(26, 27, 29, 28), PackedInt32Array(28, 29, 31, 30), PackedInt32Array(30, 31, 33, 32), PackedInt32Array(32, 33, 35, 34), PackedInt32Array(34, 35, 37, 36), PackedInt32Array(36, 37, 39, 38), PackedInt32Array(38, 39, 41, 40), PackedInt32Array(40, 41, 43, 42), PackedInt32Array(42, 43, 45, 44), PackedInt32Array(44, 45, 47, 46), PackedInt32Array(46, 47, 49, 48), PackedInt32Array(48, 49, 51, 50), PackedInt32Array(50, 51, 53, 52), PackedInt32Array(52, 53, 55, 54), PackedInt32Array(54, 55, 57, 56), PackedInt32Array(56, 57, 59, 58), PackedInt32Array(58, 59, 61, 60), PackedInt32Array(60, 61, 63, 62), PackedInt32Array(62, 63, 65, 64), PackedInt32Array(64, 65, 67, 66), PackedInt32Array(66, 67, 69, 68), PackedInt32Array(68, 69, 71, 70), PackedInt32Array(70, 71, 73, 72), PackedInt32Array(72, 73, 75, 74), PackedInt32Array(74, 75, 77, 76), PackedInt32Array(76, 77, 79, 78), PackedInt32Array(78, 79, 81, 80), PackedInt32Array(80, 81, 83, 82), PackedInt32Array(82, 83, 85, 84), PackedInt32Array(84, 85, 87, 86), PackedInt32Array(86, 87, 89, 88), PackedInt32Array(88, 89, 91, 90), PackedInt32Array(90, 91, 93, 92), PackedInt32Array(92, 93, 95, 94), PackedInt32Array(94, 95, 97, 96), PackedInt32Array(96, 97, 99, 98), PackedInt32Array(98, 99, 101, 100), PackedInt32Array(100, 101, 103, 102), PackedInt32Array(102, 103, 105, 104), PackedInt32Array(104, 105, 107, 106), PackedInt32Array(106, 107, 109, 108), PackedInt32Array(108, 109, 111, 110), PackedInt32Array(110, 111, 113, 112), PackedInt32Array(112, 113, 115, 114), PackedInt32Array(114, 115, 117, 116), PackedInt32Array(116, 117, 119, 118), PackedInt32Array(118, 119, 121, 120), PackedInt32Array(120, 121, 123, 122), PackedInt32Array(122, 123, 125, 124), PackedInt32Array(124, 125, 127, 126), PackedInt32Array(126, 127, 129, 128), PackedInt32Array(128, 129, 131, 130), PackedInt32Array(130, 131, 133, 132), PackedInt32Array(132, 133, 135, 134), PackedInt32Array(134, 135, 137, 136), PackedInt32Array(136, 137, 139, 138), PackedInt32Array(138, 139, 141, 140), PackedInt32Array(140, 141, 143, 142), PackedInt32Array(142, 143, 145, 144), PackedInt32Array(144, 145, 147, 146), PackedInt32Array(146, 147, 149, 148), PackedInt32Array(148, 149, 151, 150), PackedInt32Array(150, 151, 153, 152), PackedInt32Array(152, 153, 155, 154), PackedInt32Array(154, 155, 157, 156), PackedInt32Array(156, 157, 159, 158), PackedInt32Array(158, 159, 161, 160), PackedInt32Array(160, 161, 163, 162), PackedInt32Array(162, 163, 165, 164), PackedInt32Array(164, 165, 167, 166), PackedInt32Array(166, 167, 169, 168), PackedInt32Array(168, 169, 171, 170), PackedInt32Array(170, 171, 173, 172), PackedInt32Array(172, 173, 175, 174), PackedInt32Array(174, 175, 177, 176), PackedInt32Array(176, 177, 179, 178), PackedInt32Array(178, 179, 181, 180), PackedInt32Array(180, 181, 183, 182), PackedInt32Array(182, 183, 185, 184), PackedInt32Array(184, 185, 187, 186), PackedInt32Array(186, 187, 189, 188), PackedInt32Array(188, 189, 191, 190), PackedInt32Array(190, 191, 193, 192), PackedInt32Array(192, 193, 195, 194), PackedInt32Array(194, 195, 197, 196), PackedInt32Array(196, 197, 199, 198), PackedInt32Array(198, 199, 201, 200), PackedInt32Array(200, 201, 203, 202), PackedInt32Array(202, 203, 205, 204), PackedInt32Array(204, 205, 207, 206), PackedInt32Array(206, 207, 209, 208), PackedInt32Array(208, 209, 211, 210), PackedInt32Array(210, 211, 213, 212), PackedInt32Array(212, 213, 215, 214), PackedInt32Array(214, 215, 217, 216), PackedInt32Array(216, 217, 219, 218), PackedInt32Array(218, 219, 221, 220), PackedInt32Array(220, 221, 223, 222), PackedInt32Array(222, 223, 225, 224), PackedInt32Array(224, 225, 227, 226), PackedInt32Array(226, 227, 229, 228), PackedInt32Array(228, 229, 231, 230), PackedInt32Array(230, 231, 233, 232), PackedInt32Array(232, 233, 235, 234), PackedInt32Array(234, 235, 237, 236), PackedInt32Array(236, 237, 239, 238), PackedInt32Array(238, 239, 241, 240), PackedInt32Array(240, 241, 243, 242), PackedInt32Array(242, 243, 245, 244), PackedInt32Array(244, 245, 247, 246), PackedInt32Array(246, 247, 249, 248), PackedInt32Array(248, 249, 251, 250), PackedInt32Array(250, 251, 253, 252), PackedInt32Array(252, 253, 255, 254), PackedInt32Array(254, 255, 257, 256), PackedInt32Array(256, 257, 259, 258), PackedInt32Array(258, 259, 261, 260), PackedInt32Array(260, 261, 263, 262), PackedInt32Array(262, 263, 265, 264), PackedInt32Array(264, 265, 267, 266), PackedInt32Array(266, 267, 269, 268), PackedInt32Array(268, 269, 271, 270), PackedInt32Array(270, 271, 273, 272), PackedInt32Array(272, 273, 275, 274), PackedInt32Array(274, 275, 277, 276), PackedInt32Array(276, 277, 279, 278), PackedInt32Array(278, 279, 281, 280), PackedInt32Array(280, 281, 283, 282), PackedInt32Array(282, 283, 285, 284), PackedInt32Array(284, 285, 287, 286), PackedInt32Array(286, 287, 289, 288), PackedInt32Array(288, 289, 291, 290), PackedInt32Array(290, 291, 293, 292), PackedInt32Array(292, 293, 295, 294), PackedInt32Array(294, 295, 297, 296), PackedInt32Array(296, 297, 299, 298), PackedInt32Array(298, 299, 301, 300), PackedInt32Array(300, 301, 303, 302), PackedInt32Array(302, 303, 305, 304), PackedInt32Array(304, 305, 307, 306), PackedInt32Array(306, 307, 309, 308), PackedInt32Array(308, 309, 311, 310), PackedInt32Array(310, 311, 313, 312), PackedInt32Array(312, 313, 315, 314), PackedInt32Array(314, 315, 317, 316), PackedInt32Array(316, 317, 319, 318), PackedInt32Array(318, 319, 321, 320), PackedInt32Array(320, 321, 323, 322), PackedInt32Array(322, 323, 325, 324), PackedInt32Array(324, 325, 327, 326), PackedInt32Array(326, 327, 329, 328), PackedInt32Array(328, 329, 331, 330), PackedInt32Array(330, 331, 333, 332), PackedInt32Array(332, 333, 335, 334), PackedInt32Array(334, 335, 337, 336), PackedInt32Array(336, 337, 339, 338), PackedInt32Array(338, 339, 341, 340), PackedInt32Array(340, 341, 343, 342), PackedInt32Array(342, 343, 345, 344), PackedInt32Array(344, 345, 347, 346), PackedInt32Array(346, 347, 349, 348)]
+
+[node name="Tower" type="Sprite2D" parent="Window/Town"]
+position = Vector2(1254, -281)
+texture = ExtResource("tower")
+centered = false
+
+[node name="Beat1" type="Sprite2D" parent="Window/Town"]
+position = Vector2(810, -205)
+texture = ExtResource("beat_1")
+centered = false
+visible = false
+
+[node name="Beat2" type="Sprite2D" parent="Window/Town"]
+position = Vector2(810, -205)
+texture = ExtResource("beat_2")
+centered = false
+visible = false
+
+[node name="Beat3" type="Sprite2D" parent="Window/Town"]
+position = Vector2(810, -205)
+texture = ExtResource("beat_3")
+centered = false
+visible = false
+
+[node name="Beat4" type="Sprite2D" parent="Window/Town"]
+position = Vector2(810, -205)
+texture = ExtResource("beat_4")
+centered = false
+visible = false
+
+[node name="Looms" type="AnimationPlayer" parent="Window/Town"]
+libraries = {
+&"": SubResource("looms")
+}
+autoplay = "beats"
+
+[node name="Wall" type="SubViewport" parent="Window"]
+script = ExtResource("vista_plane")
+structure = ExtResource("wall")
+art_offset = Vector2(3490, -345)
+stacked = false
+near_scale = 0.88
+far_scale = 0.855
+still = true
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("sides")
+face_detail = ExtResource("joints")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.86, 0.78, 0.66, 0.3)

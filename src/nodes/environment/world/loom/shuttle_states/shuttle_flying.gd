@@ -5,12 +5,16 @@ extends TrapState
 
 func _enter() -> void:
 	shuttle.travelled = 0.0
-	var blade := shuttle.get_node("Blade") as Node2D
-	blade.position = shuttle.middle(0.0)
-	blade.scale.x = -1.0 if (shuttle.reach < 0.0) != shuttle.from_far else 1.0
-	blade.reset_physics_interpolation()
-	blade.show()
-	shuttle.queue_redraw()
+	shuttle.peek = 0.0
+	shuttle.flies.turn(true)
+	shuttle.shot.emit(shuttle.from_far)
+
+
+func _exit() -> void:
+	shuttle.flies.turn(false)
+	if shuttle.travelled > 0.0:
+		shuttle.cue.say(&"home")
+		shuttle.landed.emit(shuttle.from_far)
 
 
 func update(delta: float) -> void:

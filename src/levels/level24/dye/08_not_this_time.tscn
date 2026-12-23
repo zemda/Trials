@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_xjfy0"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_m5ubl"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_kih32"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/eye.tscn" id="x4_eye"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="x5_SwitchGate"]
 
 [node name="B08NotThisTime" type="Node2D" unique_id=474264754]
 
@@ -32,10 +34,13 @@ text = "3.8"
 [node name="Checkpoint" parent="." unique_id=325251753 instance=ExtResource("3_kih32")]
 position = Vector2(8, -20)
 
-[node name="3-8 8 hatch" type="Marker2D" parent="." unique_id=1165900440]
-editor_description = "x 206 to 209, shut until the lamp burns"
-position = Vector2(56, 0)
-
-[node name="3-8 8 eye" type="Marker2D" parent="." unique_id=1174635515]
-editor_description = "over the gap, opens the hatch"
+[node name="Eye" parent="." instance=ExtResource("x4_eye")]
 position = Vector2(256, 0)
+channel = "eye38"
+
+[node name="Hatch" parent="." instance=ExtResource("x5_SwitchGate")]
+position = Vector2(32, 0)
+channel = "eye38"
+tiles = 3
+direction = 1
+step_ticks = 4

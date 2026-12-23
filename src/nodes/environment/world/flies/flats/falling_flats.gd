@@ -2,6 +2,8 @@ class_name FallingFlats
 extends Node2D
 ## They throw the scenery down the shaft. Each flat is as wide as it and has one opening, light falls through that before the flat comes.
 
+## its light goes on, it will fall there
+signal announced(at: Vector2)
 signal thrown(at: Vector2)
 ## on the ledges over the floor
 signal broke(at: Vector2)
@@ -12,6 +14,7 @@ const TONES: Array[Color] = [Color(0.2, 0.27, 0.33), Color(0.33, 0.21, 0.2), Col
 const EDGE := Color(0.72, 0.68, 0.6)
 ## one is just gone and the next lit at most
 const AT_ONCE := 5
+const MANY := 1 << 30
 
 ## of the shaft in tiles, its place is the left end of its floor
 @export var width := 36.0
@@ -31,7 +34,10 @@ const AT_ONCE := 5
 ## s since the first was thrown, below 0 none is
 var time := -1.0
 
+var _last := MANY
+
 var _sees_him := false
+var _last_announced := -1
 var _last_heard := -1
 var _last_broken := -1
 
@@ -46,9 +52,16 @@ func _ready() -> void:
 
 func reset() -> void:
 	time = -1.0
+	_last = MANY
+	_last_announced = -1
 	_last_heard = -1
 	_last_broken = -1
 	queue_redraw()
+
+
+## none is thrown any more, those on their way still come down
+func stop() -> void:
+	_last = _newest() if time >= light else -1
 
 
 ## px of the lower edge of one over the floor
@@ -78,19 +91,26 @@ func _physics_process(delta: float) -> void:
 		return
 	# the first one is on its way to him at once
 	time = maxf(time, 0.0) + delta
-	var newest := int(maxf(time - light, 0.0) / every)
-	if newest > _last_heard and time >= light:
+	if _last_announced < _last and int(time / every) > _last_announced:
+		_last_announced = int(time / every)
+		announced.emit(global_position + Vector2(middle_of(_last_announced), -height * TILE))
+	var newest := _newest()
+	if newest > _last_heard and newest <= _last and time >= light:
 		_last_heard = newest
 		thrown.emit(global_position + Vector2(middle_of(newest), -height * TILE))
-	if comes_in(_last_broken + 1, from_height * TILE) <= 0.0:
+	if _last_broken < _last and comes_in(_last_broken + 1, from_height * TILE) <= 0.0:
 		_last_broken += 1
 		broke.emit(global_position + Vector2(width * 0.5, -from_height) * TILE)
 	if _sees_him and not _player.is_dead:
 		_strike(body, newest)
 
 
+func _newest() -> int:
+	return int(maxf(time - light, 0.0) / every)
+
+
 func _strike(body: Rect2, newest: int) -> void:
-	for nth in range(maxi(newest - AT_ONCE, 0), newest + 1):
+	for nth in range(maxi(newest - AT_ONCE, 0), mini(newest, _last) + 1):
 		var edge := edge_of(nth)
 		if edge < from_height * TILE:
 			continue
@@ -113,7 +133,7 @@ func _draw() -> void:
 	var view := DepthPlane.view_rect(get_viewport())
 	view.position -= global_position
 	var his := maxf(height_of(_player.body_rect()), from_height * TILE)
-	var newest := int(time / every)
+	var newest := mini(int(time / every), _last)
 	for nth in range(maxi(newest - AT_ONCE, 0), newest + 1):
 		_draw_light(nth, his, view)
 	for nth in range(maxi(newest - AT_ONCE, 0), newest + 1):

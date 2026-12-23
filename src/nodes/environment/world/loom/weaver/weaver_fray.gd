@@ -15,7 +15,7 @@ var _time := 0.0
 ## where, how long and how far they lean
 var _fibres := PackedVector3Array()
 
-@onready var _snap: AudioStreamPlayer2D = $Snap
+@onready var _cue: SoundCue = $Cue
 
 
 func _ready() -> void:
@@ -40,7 +40,7 @@ func take_off() -> void:
 
 func snap() -> void:
 	_count = mini(_count + 3, most)
-	_snap.play()
+	_cue.say_at(_line.point_at(_fibres[_count - 1].x), &"fray")
 
 
 func _physics_process(delta: float) -> void:

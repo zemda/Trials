@@ -19,7 +19,7 @@ var _time := 0.0
 @onready var _peg: Sprite2D = $Peg
 @onready var _yarn: Sprite2D = $Yarn
 @onready var _tight: Line2D = $Tight
-@onready var _hum: AudioStreamPlayer2D = $Hum
+@onready var _cue: SoundCue = $Cue
 @onready var _seen: VisibleOnScreenNotifier2D = $Seen
 
 
@@ -30,7 +30,7 @@ func _init() -> void:
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
-	_hum.pitch_scale = note
+	_cue.note = note
 	if from_right:
 		_peg.flip_h = true
 		_peg.position.x *= -1.0
@@ -53,7 +53,7 @@ func tie(to: Vector2) -> void:
 	_yarn.visible = false
 	_tight.visible = true
 	_tight.set_point_position(1, to_local(to))
-	_hum.play()
+	_cue.say(&"hum")
 
 
 func _process(delta: float) -> void:

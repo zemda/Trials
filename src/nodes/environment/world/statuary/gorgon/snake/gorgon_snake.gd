@@ -209,6 +209,7 @@ func strike() -> void:
 func catches_him(from: Vector2, to: Vector2) -> void:
 	var box := Rect2(to_global(from), Vector2.ZERO).expand(to_global(to)).grow_individual(deadly.x * 0.5, deadly.y * 0.5, deadly.x * 0.5, 0.0)
 	if not _player.is_dead and box.intersects(_player.body_rect()):
+		_mark.bang()
 		_player.die()
 
 

@@ -8,6 +8,14 @@
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_lids/lids_stir.gd" id="stir"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/mask_lids/lids_blind.gd" id="blind"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/turning_replay_track.gd" id="replay_track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Material" path="res://assets/shaders/stone/mask_light.tres" id="mask_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/post.svg" id="post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/mask.svg" id="mask_face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/mask_eye_left.svg" id="mask_eye_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/mask_eye_right.svg" id="mask_eye_right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/mask_lid_left.svg" id="mask_lid_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/mask_lid_right.svg" id="mask_lid_right"]
 
 [node name="Mask" type="Node2D" node_paths=PackedStringArray("look", "lids")]
 z_index = -1
@@ -16,36 +24,47 @@ look = NodePath("Look")
 lids = NodePath("Lids")
 
 [node name="Look" type="Node2D" parent="."]
+material = ExtResource("mask_light")
 scale = Vector2(-1, 1)
 script = ExtResource("mask_look")
 
 [node name="Face" type="Node2D" parent="."]
 position = Vector2(0, -56)
 
-[node name="Bronze" type="Polygon2D" parent="Face"]
-color = Color(0.4, 0.31, 0.17, 1)
-polygon = PackedVector2Array(-16, -24, 16, -24, 22, -10, 20, 8, 8, 24, -8, 24, -20, 8, -22, -10)
+[node name="Post" type="Sprite2D" parent="Face"]
+texture = ExtResource("post")
+centered = false
+offset = Vector2(-13, 12)
+
+[node name="Bronze" type="Sprite2D" parent="Face"]
+texture = ExtResource("mask_face")
+centered = false
+offset = Vector2(-31, -40)
 
 [node name="Eyes" type="Node2D" parent="Face"]
 
-[node name="Left" type="Polygon2D" parent="Face/Eyes"]
-color = Color(1, 0.9, 0.5, 1)
-polygon = PackedVector2Array(-16, -6, -10, -10, -4, -6, -10, -2)
+[node name="Left" type="Sprite2D" parent="Face/Eyes"]
+texture = ExtResource("mask_eye_left")
+centered = false
+offset = Vector2(-31, -40)
 
-[node name="Right" type="Polygon2D" parent="Face/Eyes"]
-color = Color(1, 0.9, 0.5, 1)
-polygon = PackedVector2Array(4, -6, 10, -10, 16, -6, 10, -2)
+[node name="Right" type="Sprite2D" parent="Face/Eyes"]
+texture = ExtResource("mask_eye_right")
+centered = false
+offset = Vector2(-31, -40)
 
 [node name="Shut" type="Node2D" parent="Face"]
 visible = false
 
-[node name="Left" type="Polygon2D" parent="Face/Shut"]
-color = Color(0.12, 0.09, 0.05, 1)
-polygon = PackedVector2Array(-16, -7, -4, -7, -4, -5, -16, -5)
+[node name="Left" type="Sprite2D" parent="Face/Shut"]
+texture = ExtResource("mask_lid_left")
+centered = false
+offset = Vector2(-31, -40)
 
-[node name="Right" type="Polygon2D" parent="Face/Shut"]
-color = Color(0.12, 0.09, 0.05, 1)
-polygon = PackedVector2Array(4, -7, 16, -7, 16, -5, 4, -5)
+[node name="Right" type="Sprite2D" parent="Face/Shut"]
+texture = ExtResource("mask_lid_right")
+centered = false
+offset = Vector2(-31, -40)
 
 [node name="Lids" type="Node" parent="."]
 script = ExtResource("fsm")
@@ -67,3 +86,12 @@ script = ExtResource("blind")
 [node name="LidsTrack" type="Node" parent="."]
 script = ExtResource("replay_track")
 part = NodePath("../Face/Shut")
+
+[node name="Sound" type="Node2D" parent="."]
+position = Vector2(0, -56)
+script = ExtResource("cue")
+reach = 760.0
+
+[connection signal="stirred" from="." to="Sound" method="say" binds=[&"lids_tremble"]]
+[connection signal="opened" from="." to="Sound" method="say" binds=[&"lids_open"]]
+[connection signal="closed" from="." to="Sound" method="say" binds=[&"lids_shut"]]

@@ -6,6 +6,8 @@ extends Node2D
 ## what is sewn over a strip that is not woven yet
 @export var loose := Color(0.95, 0.93, 0.86)
 @export var pale := Color(0.62, 0.58, 0.5)
+## ends of a hole no small weaver gets over
+@export var frayed := Color(0.6, 0.4, 0.86)
 ## px the needle waits over the edge
 @export var lift := 13.0
 
@@ -38,7 +40,7 @@ func _process(delta: float) -> void:
 		return
 	var at := _cloth.to_local(_player.global_position) - _cloth.corner()
 	_dip = move_toward(_dip, float(_cloth.sews), delta / 0.07)
-	_needle.position = Vector2(at.x, -(level + 1) * _cloth.strip * _cloth.cell - lift * (1.0 - _dip))
+	_needle.position = Vector2(_cloth.needle_over(at.x), -(level + 1) * _cloth.strip * _cloth.cell - lift * (1.0 - _dip))
 
 
 func _draw() -> void:
@@ -54,6 +56,20 @@ func _draw() -> void:
 				draw_rect(Rect2(from, y, to - from, 4.0), white)
 			else:
 				draw_dashed_line(Vector2(from, y + 2.0), Vector2(to, y + 2.0), loose, 2.0, 5.0)
+		if _cloth.frays_from > 0.0:
+			_draw_frays(edge.runs(), y)
 		if _cloth.sewn_from > 0:
 			var line := y + (_cloth.strip - _cloth.sewn_from) * _cloth.cell
 			draw_dashed_line(Vector2(0.0, line), Vector2(_cloth.extent().x, line), pale, 1.0, 9.0)
+
+
+func _draw_frays(sewn: Array[Vector2i], y: float) -> void:
+	for i in sewn.size() - 1:
+		var near := sewn[i].y * ClothEdge.CELL
+		var far := sewn[i + 1].x * ClothEdge.CELL
+		if far - near < _cloth.frays_from:
+			continue
+		for k in 3:
+			var hangs := Vector2(1.0 + k, 11.0 - k * 3.0)
+			draw_line(Vector2(near - k * 3.0, y + 3.0), Vector2(near - k * 3.0, y + 3.0) + hangs, frayed, 1.0)
+			draw_line(Vector2(far + k * 3.0, y + 3.0), Vector2(far + k * 3.0 - hangs.x, y + 3.0 + hangs.y), frayed, 1.0)

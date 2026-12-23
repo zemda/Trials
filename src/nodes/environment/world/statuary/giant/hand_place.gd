@@ -8,6 +8,8 @@ extends Marker2D
 @export var rise := 160.0
 @export var rise_fed := 160.0
 @export var drop := 0.0
+## px under it where it hangs until he has looked away once
+@export var hangs := 0.0
 ## off: the fingers stay at his knees
 @export var shuts := true
 

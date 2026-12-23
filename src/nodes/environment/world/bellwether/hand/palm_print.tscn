@@ -1,27 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/hand/print.svg" id="print"]
+
 [node name="PalmPrint" type="Node2D"]
 
-[node name="Palm" type="Polygon2D" parent="."]
-color = Color(0.09, 0.11, 0.11, 1)
-polygon = PackedVector2Array(-32, -4, -28, -6, -19, -6, -17, -3, -17, 4, -20, 6, -28, 5, -32, 3)
-
-[node name="Finger1" type="Polygon2D" parent="."]
-color = Color(0.09, 0.11, 0.11, 1)
-polygon = PackedVector2Array(-18, -6, -5, -7, -4, -6, -5, -5, -18, -4)
-
-[node name="Finger2" type="Polygon2D" parent="."]
-color = Color(0.09, 0.11, 0.11, 1)
-polygon = PackedVector2Array(-17, -3, -1, -3, 0, -2, -1, -1, -17, -1)
-
-[node name="Finger3" type="Polygon2D" parent="."]
-color = Color(0.09, 0.11, 0.11, 1)
-polygon = PackedVector2Array(-17, 0, -2, 1, -1, 2, -2, 3, -17, 2)
-
-[node name="Finger4" type="Polygon2D" parent="."]
-color = Color(0.09, 0.11, 0.11, 1)
-polygon = PackedVector2Array(-18, 3, -7, 5, -6, 6, -7, 7, -18, 5)
-
-[node name="Thumb" type="Polygon2D" parent="."]
-color = Color(0.09, 0.11, 0.11, 1)
-polygon = PackedVector2Array(-27, 4, -24, 3, -17, 7, -18, 8, -20, 8)
+[node name="Hollow" type="Sprite2D" parent="."]
+position = Vector2(-36, -12)
+texture = ExtResource("print")
+centered = false

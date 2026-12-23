@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundKit" format=3]
+
+[ext_resource type="Script" path="res://levels/sound/sound_kit.gd" id="1_kit"]
+
+[resource]
+script = ExtResource("1_kit")
+folder = "res://assets/effects_sounds/maps/statuary"
+ground = "res://assets/effects_sounds/materials/granite"
+things = "res://assets/effects_sounds/materials/iron"
+room = &"hall"
+answer = 0.35
+now_and_then = Dictionary[StringName, float]({ &"crumbs": 16.0 })

@@ -3,6 +3,15 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ognvv"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_pb1cq"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_41xib"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/turned_flag.tscn" id="4_8a586"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/hound_wire.tscn" id="5_qkhvr"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/house/kennel.svg" id="kennel"]
+
+[sub_resource type="Curve2D" id="Slant"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -505, 420.8)
+}
+point_count = 2
 
 [node name="B05OneMustLook" type="Node2D" unique_id=2111612295]
 
@@ -30,26 +39,36 @@ theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "5.5"
 
-[node name="Checkpoint5" parent="." unique_id=914871837 instance=ExtResource("3_41xib")]
+[node name="TurnedFlag" parent="." unique_id=527128088 instance=ExtResource("4_8a586")]
 position = Vector2(4488, -20)
 
-[node name="5-5 foot of the wire" type="Marker2D" parent="." unique_id=1409255340]
-position = Vector2(4544, 0)
+[node name="HoundWire" parent="." unique_id=2144393321 instance=ExtResource("5_qkhvr")]
+z_index = -1
+position = Vector2(5028.8, -433.6)
+curve = SubResource("Slant")
+count = 10
+apart = 87.5
+first = 614.0
+beat = Rect2(-581, -130, 660, 580)
+rides = true
 
-[node name="5-5 h hound on the wire" type="Marker2D" parent="." unique_id=240977339]
-position = Vector2(4616, -64)
+[node name="Mouth" parent="HoundWire" index="1"]
+scale = Vector2(0.7, 0.7)
+color = Color(1, 1, 1, 1)
+texture = ExtResource("kennel")
+texture_offset = Vector2(24, 24)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 28, -24, 28)
 
-[node name="5-5 h hound on the wire 2" type="Marker2D" parent="." unique_id=1026220556]
-position = Vector2(4688, -128)
+[node name="Stones" parent="HoundWire/Mouth" index="0"]
+visible = false
 
-[node name="5-5 h hound on the wire 3" type="Marker2D" parent="." unique_id=1349123881]
-position = Vector2(4760, -192)
+[node name="FarMouth" parent="HoundWire" index="2"]
+color = Color(1, 1, 1, 1)
+texture = ExtResource("kennel")
+texture_offset = Vector2(24, 24)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 28, -24, 28)
 
-[node name="5-5 h hound on the wire 4" type="Marker2D" parent="." unique_id=1888425760]
-position = Vector2(4832, -256)
+[node name="Stones" parent="HoundWire/FarMouth" index="0"]
+visible = false
 
-[node name="5-5 h hound on the wire 5" type="Marker2D" parent="." unique_id=396198496]
-position = Vector2(4904, -320)
-
-[node name="5-5 h hound on the wire 6" type="Marker2D" parent="." unique_id=2033217247]
-position = Vector2(4976, -384)
+[editable path="HoundWire"]

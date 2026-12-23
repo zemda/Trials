@@ -2,9 +2,6 @@ class_name Eye
 extends Node2D
 ## An iron ring with a lamp. A switch, on while a tied thread runs through it.
 
-const RIM := 2.0
-const SLEEVE := 14.0
-
 @export var channel := ""
 ## Colour and glyph index, -1 derives them from the channel
 @export var symbol := -1
@@ -12,11 +9,12 @@ const SLEEVE := 14.0
 @export var radius := 12.0
 ## degrees a thread may be off the sleeve, which lies along the rotation. 90 is a plain ring, any way
 @export_range(1.0, 90.0) var slack := 90.0
-@export var iron := Color(0.78, 0.78, 0.84)
-@export var dark := Color(0.36, 0.34, 0.42)
 
 var _seen := -1
 var _trigger: SwitchTrigger
+
+@onready var _lamp: Sprite2D = $Lamp
+@onready var _light: Sprite2D = $Light
 
 
 func _init() -> void:
@@ -38,7 +36,8 @@ func _ready() -> void:
 	glyph.centered = false
 	glyph.position = Vector2(-3.0, radius + 3.0)
 	add_child(glyph)
-	_trigger = SwitchTrigger.new(self, queue_redraw, func(_on: bool) -> void: queue_redraw())
+	($Sleeve as Sprite2D).visible = slack < 90.0
+	_trigger = SwitchTrigger.new(self, _paint, _open)
 	_trigger.bind(glyph)
 	_trigger.paint_glyph()
 
@@ -52,21 +51,17 @@ func _physics_process(_delta: float) -> void:
 	var lit := _is_threaded()
 	if lit != _trigger.on:
 		_trigger.set_on(lit)
+		($Cue as SoundCue).say_either(lit, &"eye_on", &"eye_off")
 		_trigger.paint_glyph()
 
 
-func _draw() -> void:
-	var lit := is_on()
-	var colour := SwitchLink.accent(self, symbol, channel)
-	if slack < 90.0:
-		for side: float in [-1.0, 1.0]:
-			draw_rect(Rect2(-SLEEVE, side * radius - RIM * 0.5, SLEEVE * 2.0, RIM), iron)
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 24, iron, RIM)
-	var lamp := Vector2(0.0, -radius - 4.0)
-	draw_circle(lamp, 3.5, colour if lit else dark)
-	draw_arc(lamp, 4.0, 0.0, TAU, 12, iron, 1.5)
-	if lit:
-		draw_circle(lamp, 7.0, Color(colour, 0.25))
+func _paint() -> void:
+	_light.modulate = SwitchLink.accent(self, symbol, channel)
+
+
+func _open(on: bool) -> void:
+	_lamp.frame = int(on)
+	_light.visible = on
 
 
 func is_on() -> bool:

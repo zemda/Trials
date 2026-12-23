@@ -6,8 +6,18 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_states/shuttle_waiting.gd" id="4_waiting"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_states/shuttle_flying.gd" id="5_flying"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="6_hazard"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/wood.wav" id="8_wood"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="7_track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/shuttle_blade.svg" id="w_blade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="w_cord"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_weft.gd" id="w_weft"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle_box.tscn" id="w_box"]
+
+[sub_resource type="Gradient" id="weft"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0, 0.0005, 0.001, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(48, 16)
@@ -15,27 +25,28 @@ size = Vector2(48, 16)
 [node name="Shuttle" type="Node2D"]
 script = ExtResource("1_shuttle")
 
+[node name="Weft" type="Line2D" parent="." node_paths=PackedStringArray("shuttle")]
+self_modulate = Color(0.78, 0.52, 1, 1)
+z_index = 1
+texture_repeat = 2
+width = 3.0
+gradient = SubResource("weft")
+texture = ExtResource("w_cord")
+texture_mode = 1
+script = ExtResource("w_weft")
+shuttle = NodePath("..")
+
 [node name="Blade" type="Node2D" parent="."]
-visible = false
+z_index = 2
 
-[node name="Wood" type="Polygon2D" parent="Blade"]
-color = Color(0.7, 0.7, 0.7, 1)
-polygon = PackedVector2Array(-24, 0, -12, -8, 12, -8, 24, 0, 12, 8, -12, 8)
+[node name="Skin" type="Sprite2D" parent="Blade"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("w_blade")
 
-[node name="Yarn" type="Polygon2D" parent="Blade"]
-color = Color(0.3, 0.3, 0.3, 1)
-polygon = PackedVector2Array(-10, -3, 10, -3, 10, 3, -10, 3)
-
-[node name="Tip" type="Polygon2D" parent="Blade"]
-color = Color(1, 1, 1, 1)
-polygon = PackedVector2Array(14, -5, 24, 0, 14, 5)
-
-[node name="Knock" type="AudioStreamPlayer2D" parent="Blade"]
-stream = ExtResource("8_wood")
-volume_db = -6.0
-pitch_scale = 1.6
-max_distance = 1200.0
-bus = &"SFX"
+[node name="Cue" type="Node2D" parent="Blade"]
+script = ExtResource("s_cue")
+reach = 1100.0
+echo = 0.3
 
 [node name="HazardArea" parent="Blade" instance=ExtResource("6_hazard")]
 
@@ -57,3 +68,16 @@ script = ExtResource("5_flying")
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("7_track")
 part = NodePath("../Blade")
+
+[node name="Flies" type="VisibleOnScreenNotifier2D" parent="Blade"]
+script = ExtResource("s_loop")
+key = &"shuttle"
+on = false
+reach = 1100.0
+
+[node name="BoxNear" parent="." node_paths=PackedStringArray("shuttle") instance=ExtResource("w_box")]
+shuttle = NodePath("..")
+
+[node name="BoxFar" parent="." node_paths=PackedStringArray("shuttle") instance=ExtResource("w_box")]
+shuttle = NodePath("..")
+is_far = true

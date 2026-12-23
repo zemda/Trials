@@ -3,6 +3,9 @@ extends PalmState
 
 
 func update(delta: float) -> void:
+	if hand.propped:
+		hand.halt()
+		return
 	hand.close(delta / hand.snaps_in)
 	hand.go(hand.height, hand.comes, delta)
 

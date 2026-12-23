@@ -1,0 +1,366 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Resource" path="res://levels/depth/themes/statuary_giant_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_giant_vista.tscn" id="vista"]
+[ext_resource type="Script" path="res://nodes/player/gaze/gaze_light.gd" id="gaze_light"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/watchers.gd" id="watchers"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/fog_bank.gdshader" id="fog_bank"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/doves.tscn" id="doves"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_lamps.tres" id="lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/citadel_lamps.svg" id="citadel_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/roofs_lamps.svg" id="roofs_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/gold_window.svg" id="gold_window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sphinx.svg" id="sphinx"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/plinth.svg" id="plinth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/column.svg" id="column"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary_giant/skin/block.svg" id="face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_statuary_giant.svg" id="palette"]
+
+[sub_resource type="FastNoiseLite" id="CloudNoise"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Clouds"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("CloudNoise")
+
+[sub_resource type="ShaderMaterial" id="Mist0"]
+shader = ExtResource("fog_bank")
+shader_parameter/clouds = SubResource("Clouds")
+shader_parameter/color = Color(0.115, 0.14, 0.215, 1)
+shader_parameter/most = 0.62
+shader_parameter/drift = Vector2(0.0022, 0)
+shader_parameter/grain = Vector2(3.2, 0.55)
+shader_parameter/size = Vector2(1640, 150)
+
+[sub_resource type="ShaderMaterial" id="Mist1"]
+shader = ExtResource("fog_bank")
+shader_parameter/clouds = SubResource("Clouds")
+shader_parameter/color = Color(0.075, 0.092, 0.145, 1)
+shader_parameter/most = 0.5
+shader_parameter/drift = Vector2(-0.0035, 0)
+shader_parameter/grain = Vector2(3.4, 0.5)
+shader_parameter/size = Vector2(2000, 120)
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]
+
+[node name="GazeLight" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("gaze_light")
+shade = Color(0.5, 0.54, 0.7, 1)
+
+[node name="OnCitadel" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.17
+
+[node name="City" type="Node2D" parent="OnCitadel" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamps")]
+most = 1
+
+[node name="Lamps" type="Sprite2D" parent="OnCitadel/City"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(-2788.2353, -2029.4118)
+scale = Vector2(5.8824, 5.8824)
+texture = ExtResource("citadel_lamps")
+centered = false
+instance_shader_parameters/awake = 0.05
+
+[node name="GoldWindow" type="Node2D" parent="OnCitadel" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamps")]
+most = 1
+
+[node name="Lamps" type="Sprite2D" parent="OnCitadel/GoldWindow"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(-1811.7647, -2535.2941)
+scale = Vector2(5.8824, 5.8824)
+texture = ExtResource("gold_window")
+centered = false
+instance_shader_parameters/awake = 1.00
+
+[node name="OnRoofs" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.3
+
+[node name="City" type="Node2D" parent="OnRoofs" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamps")]
+most = 1
+
+[node name="Lamps" type="Sprite2D" parent="OnRoofs/City"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(-2040, -186.6667)
+scale = Vector2(3.3333, 3.3333)
+texture = ExtResource("roofs_lamps")
+centered = false
+instance_shader_parameters/awake = 0.05
+
+[node name="Mist0" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.24
+
+[node name="Bank" type="ColorRect" parent="Mist0"]
+material = SubResource("Mist0")
+offset_left = -3000
+offset_top = -400
+offset_right = 3833.3333
+offset_bottom = 225
+mouse_filter = 2
+
+[node name="Mist1" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.36
+
+[node name="Bank" type="ColorRect" parent="Mist1"]
+material = SubResource("Mist1")
+offset_left = -2277.7778
+offset_top = -122.2222
+offset_right = 3277.7778
+offset_bottom = 211.1111
+mouse_filter = 2
+
+[node name="Forecourt" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.42
+
+[node name="Votives" type="Node2D" parent="Forecourt" node_paths=PackedStringArray("stones", "turning")]
+script = ExtResource("watchers")
+stones = [NodePath("Column0"), NodePath("Sphinx0"), NodePath("Column1"), NodePath("Sphinx1"), NodePath("Column2"), NodePath("Sphinx2"), NodePath("Column3"), NodePath("Sphinx3"), NodePath("Column4"), NodePath("Sphinx4"), NodePath("Column5"), NodePath("Sphinx5"), NodePath("Column6"), NodePath("Sphinx6")]
+most = 0.5
+turning = [NodePath("Sphinx0"), NodePath("Sphinx1"), NodePath("Sphinx2"), NodePath("Sphinx3"), NodePath("Sphinx4"), NodePath("Sphinx5"), NodePath("Sphinx6")]
+
+[node name="Column0" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-1438.0952, 228.5714)
+scale = Vector2(1.1905, 1.1905)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx0" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-1438.0952, -258.3333)
+scale = Vector2(0.8095, 0.8095)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="Column1" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-1071.4286, 238.0952)
+scale = Vector2(1.3333, 1.3333)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx1" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-1071.4286, -307.2381)
+scale = Vector2(0.9067, 0.9067)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="Column2" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(804.7619, 223.8095)
+scale = Vector2(1.1905, 1.1905)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx2" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(804.7619, -263.0952)
+scale = Vector2(-0.8095, 0.8095)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="Column3" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1009.5238, 242.8571)
+scale = Vector2(1.4524, 1.4524)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx3" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1009.5238, -351.1667)
+scale = Vector2(-0.9876, 0.9876)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="Column4" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1766.6667, 233.3333)
+scale = Vector2(1.3333, 1.3333)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx4" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1766.6667, -312)
+scale = Vector2(-0.9067, 0.9067)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="Column5" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1995.2381, 219.0476)
+scale = Vector2(1.119, 1.119)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx5" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1995.2381, -238.6429)
+scale = Vector2(-0.761, 0.761)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="Column6" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2485.7143, 242.8571)
+scale = Vector2(1.4286, 1.4286)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.40
+
+[node name="Sphinx6" type="Sprite2D" parent="Forecourt/Votives"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2485.7143, -341.4286)
+scale = Vector2(-0.9714, 0.9714)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+instance_shader_parameters/air = 0.40
+
+[node name="ThroneBack" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.84
+
+[node name="Posts" type="Node2D" parent="ThroneBack" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Left"), NodePath("Right")]
+most = 0.5
+
+[node name="Left" type="Sprite2D" parent="ThroneBack/Posts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(-511.9048, 47.619)
+scale = Vector2(-3.5714, 3.5714)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.12
+
+[node name="Right" type="Sprite2D" parent="ThroneBack/Posts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(511.9048, 47.619)
+scale = Vector2(3.5714, 3.5714)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+instance_shader_parameters/air = 0.12
+
+[node name="ThroneArm" type="Node2D" parent="." node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Plinth"), NodePath("Sphinx")]
+most = 0.55
+z_index = -4
+
+[node name="Plinth" type="Sprite2D" parent="ThroneArm"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1392, -256)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("plinth")
+centered = false
+offset = Vector2(-74, -62)
+
+[node name="Sphinx" type="Sprite2D" parent="ThroneArm"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1392, -346)
+scale = Vector2(-1.55, 1.55)
+texture = ExtResource("sphinx")
+centered = false
+offset = Vector2(-74, -188)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face")
+
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])
+
+[node name="DovesOnTheArm" parent="." instance=ExtResource("doves")]
+position = Vector2(1088, -704)
+wing_color = Color(0.52, 0.52, 0.58, 1)
+count = 3
+spread = 13
+shy = 74
+
+[node name="DovesAtHisFeet" parent="." instance=ExtResource("doves")]
+position = Vector2(116, 0)
+wing_color = Color(0.52, 0.52, 0.58, 1)
+count = 4
+spread = 12
+shy = 80

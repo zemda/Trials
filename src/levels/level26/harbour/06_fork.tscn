@@ -5,6 +5,15 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_ek2ew"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_m65jk"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="5_w8w62"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/curtain_up.gd" id="up"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/room_clock.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/plank.tscn" id="boat"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/second/ring.tscn" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_strokes.svg" id="strokes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_hop.svg" id="hop"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r2nd7"]
 size = Vector2(32, 232)
@@ -71,10 +80,10 @@ position = Vector2(944, 48)
 position = Vector2(960, 48)
 
 [node name="Checkpoint" parent="." unique_id=1788130588 instance=ExtResource("4_m65jk")]
-position = Vector2(88, -20)
+position = Vector2(232, -20)
 
 [node name="Hooks" parent="." unique_id=1223449847 instance=ExtResource("5_w8w62")]
-position = Vector2(544, -204)
+position = Vector2(552, -279)
 
 [node name="Shape" type="CollisionShape2D" parent="Hooks" unique_id=749361168]
 shape = SubResource("RectangleShape2D_r2nd7")
@@ -96,7 +105,7 @@ color = Color(0.78, 0.33, 0.2, 1)
 polygon = PackedVector2Array(9, -116, 15, -116, 12, 116)
 
 [node name="Hooks2" parent="." unique_id=1921343579 instance=ExtResource("5_w8w62")]
-position = Vector2(768, -204)
+position = Vector2(768, -279)
 
 [node name="Shape" type="CollisionShape2D" parent="Hooks2" unique_id=1363108027]
 shape = SubResource("RectangleShape2D_bm6f4")
@@ -117,23 +126,68 @@ polygon = PackedVector2Array(1, -116, 7, -116, 4, 116)
 color = Color(0.78, 0.33, 0.2, 1)
 polygon = PackedVector2Array(9, -116, 15, -116, 12, 116)
 
-[node name="1-6 F place" type="Marker2D" parent="." unique_id=337096108]
-position = Vector2(240, 0)
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(240, -8)
 
-[node name="1-6 * chalk strokes" type="Marker2D" parent="." unique_id=1405560801]
-editor_description = "five strokes"
+[node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
 position = Vector2(304, 0)
+start = NodePath("../Start")
+goal = Rect2(704, -12, 208, 24)
 
-[node name="1-6 b boat" type="Marker2D" parent="." unique_id=1941000482]
-editor_description = "deck x 12.5-18.5, tow as in 1.5, 34 t"
-position = Vector2(360, 0)
+[node name="Footlights" parent="Stage" index="1"]
+lamps = PackedVector2Array(-224, 0, -160, 0, -96, 0, -32, 0, 32, 0, 736, 0, 800, 0, 864, 0)
 
-[node name="1-6 O mast ring" type="Marker2D" parent="." unique_id=46102592]
-editor_description = "3 t from the stern, rides with the boat"
+[node name="Curtain" parent="Stage"]
+position = Vector2(-384, -360)
+width = 1500
+
+[node name="CurtainUp" type="Node" parent="Stage" node_paths=PackedStringArray("stage")]
+script = ExtResource("up")
+stage = NodePath("..")
+
+[node name="Mark" parent="Stage" index="0" node_paths=PackedStringArray("strokes")]
+times = 5
+strokes = NodePath("Chalk")
+
+[node name="Chalk" parent="Stage/Mark" index="0"]
+position = Vector2(0, -30)
+texture = ExtResource("strokes")
+hframes = 6
+
+[node name="Reach" type="Node" parent="Stage"]
+script = ExtResource("reach")
+area = Rect2(4480, -560, 1344, 800)
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+position = Vector2(656, -176)
+size = Vector2i(76, 40)
+
+[node name="Boat" parent="." instance=ExtResource("boat")]
+position = Vector2(408, 8)
+size = Vector2i(6, 1)
+travel = Vector2(34, 0)
+speed = 12.0
+delay = 0.4
+
+[node name="Mast" type="Line2D" parent="Boat"]
+z_index = -1
+points = PackedVector2Array(0, -8, 0, -160)
+width = 3.0
+default_color = Color(0.36, 0.25, 0.17, 1)
+
+[node name="Ring" parent="." instance=ExtResource("ring")]
 position = Vector2(408, -144)
+travel = Vector2(34, 0)
+speed = 12.0
+delay = 0.4
 
-[node name="1-6 x hooks left" type="Marker2D" parent="." unique_id=992785503]
-position = Vector2(544, -88)
+[node name="Hop" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 2
+position = Vector2(304, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("hop")
 
-[node name="1-6 x hooks right" type="Marker2D" parent="." unique_id=1946771053]
-position = Vector2(768, -88)
+[node name="View" parent="." instance=ExtResource("view")]
+between = Vector2(4672, 5488)
+left = 4664

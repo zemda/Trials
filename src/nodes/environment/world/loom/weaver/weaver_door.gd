@@ -10,7 +10,7 @@ var _leaf_at := RigSpring.new(4.5, 0.42)
 
 @onready var _leaf: Sprite2D = $Leaf
 @onready var _light: CanvasItem = $Light
-@onready var _thud: AudioStreamPlayer2D = $Thud
+@onready var _cue: SoundCue = $Cue
 
 
 func put(shut_already: bool) -> void:
@@ -24,7 +24,7 @@ func shut() -> void:
 	if is_shut:
 		return
 	is_shut = true
-	_thud.play()
+	_cue.say(&"door")
 	set_physics_process(true)
 
 

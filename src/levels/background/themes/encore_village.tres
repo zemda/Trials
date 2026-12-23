@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
 [ext_resource type="Resource" path="res://levels/kit/kits/bellwether.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/encore_village.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/encore_village.tres" id="sound_res"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -23,3 +24,4 @@ params = Dictionary[StringName, Variant]({
 })
 light_tint = Color(0.77, 0.86, 0.86, 1)
 depth_scene = ExtResource("depth_res")
+sound = ExtResource("sound_res")

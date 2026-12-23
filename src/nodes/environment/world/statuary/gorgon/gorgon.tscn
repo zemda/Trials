@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/jaw.svg" id="jaw"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/lid.svg" id="lid"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/eye.svg" id="eye"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [sub_resource type="RectangleShape2D" id="Wall"]
 size = Vector2(32, 640)
@@ -198,3 +199,11 @@ visible = false
 script = ExtResource("track")
 
 [editable path="Eyes"]
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1600.0
+echo = 0.4
+
+[connection signal="stirred" from="Eyes" to="Sound" method="say" binds=[&"hiss"]]
+[connection signal="began" from="Body" to="Sound" method="say" binds=[&"falls"]]

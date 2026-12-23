@@ -1,29 +1,36 @@
 class_name SeenStone
 extends Node2D
-## The part of the giant that never moves: it only shows whether he looks its way.
+## The part of the giant that never moves: what he looks at lies in his light, the rest behind his back in the dark.
 
-## s until the stone has gone dark
+const SIDE := &"side"
+const MOST := &"most"
+## s until a stone behind his back has gone dark
 const FADE := 0.3
 
 @export var stones: Array[Sprite2D] = []
-## what counts as its middle, at his own height
-@export var middle := 0.0
 ## how bright it gets, less than the hands so that they and he stand out before it
-@export_range(0.0, 1.0) var most := 0.45
+@export_range(0.0, 1.0) var most := 0.6
+## s the light needs to come round with him, as long as that on the planes
+@export_range(0.01, 1.0) var sweep := 0.1
 
 var _gaze: PlayerGaze
-var _player: Player
-var _look := 0.0
+var _side := 1.0
+# far behind the play plane it stands on a sheet
+var _sheet: VistaPlane
 
 
 func _ready() -> void:
 	_gaze = PlayerGaze.of(self)
-	_player = GameManager.get_player()
+	_sheet = get_viewport() as VistaPlane
+	_side = _gaze.side
+	for stone in stones:
+		stone.set_instance_shader_parameter(GiantHand.LOOK, 1.0)
+		stone.set_instance_shader_parameter(MOST, most)
 
 
 func _process(delta: float) -> void:
-	var seen := _gaze.sees(Vector2(to_global(Vector2(middle, 0.0)).x, _player.global_position.y))
-	_look = move_toward(_look, most if seen else 0.0, delta / FADE)
+	_side = move_toward(_side, _gaze.side, delta * 2.0 / sweep)
+	var eyes := _gaze.eyes() if _sheet == null else _sheet.behind(_gaze.eyes())
 	for stone in stones:
-		stone.set_instance_shader_parameter(GiantHand.LOOK, _look)
-		stone.set_instance_shader_parameter(GiantHand.EYES, _gaze.eyes())
+		stone.set_instance_shader_parameter(SIDE, _side)
+		stone.set_instance_shader_parameter(GiantHand.EYES, eyes)

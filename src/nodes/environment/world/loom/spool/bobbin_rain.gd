@@ -35,7 +35,7 @@ func _ready() -> void:
 	($Wake/Shape as CollisionShape2D).shape = box
 	($Wake as Area2D).position = Vector2(width * 0.5, wakes.y * 4.0)
 	($Wake as Area2D).body_entered.connect(func(_body: Node2D) -> void: set_physics_process(true))
-	($Wake as Area2D).body_exited.connect(func(_body: Node2D) -> void: reset())
+	($Wake as Area2D).body_exited.connect(func(_body: Node2D) -> void: _sleep())
 	set_physics_process(false)
 
 
@@ -46,6 +46,9 @@ func _physics_process(delta: float) -> void:
 		var shift := i * stagger
 		if _clock >= shift and floorf((_clock - shift) / every) > floorf((before - shift) / every):
 			var at := global_position + Vector2(width * (i + 0.5) / columns, 0.0)
+			# one for the row, the rest of it is heard where it lands
+			if i == 0:
+				($Cue as SoundCue).say_at(at, &"falls")
 			_pool[_next].launch(at, Vector2.ZERO, drift)
 			_next = (_next + 1) % _pool.size()
 
@@ -55,4 +58,8 @@ func reset() -> void:
 	_next = 0
 	for one in _pool:
 		one.put_away()
+
+
+func _sleep() -> void:
+	reset()
 	set_physics_process(false)

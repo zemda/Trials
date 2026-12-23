@@ -16,7 +16,7 @@ var _spring := RigSpring.new(1.7, 0.7, 0.0)
 var _down := 0.0
 var _cloth: LoomCloth
 
-@onready var _blow: AudioStreamPlayer2D = $Blow
+@onready var _cue: SoundCue = $Cue
 
 
 func _ready() -> void:
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 		if _down <= 0.0:
 			_spring.snap(position.y)
 			beaten.emit()
-			_blow.play()
+			_cue.say(&"batten")
 	else:
 		_rest = _height(_cloth.done)
 		position.y = _spring.step(_rest, delta)

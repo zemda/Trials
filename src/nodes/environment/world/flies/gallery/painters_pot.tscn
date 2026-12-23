@@ -1,0 +1,227 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/flies/gallery/paint_pot.gd" id="pot_gd"]
+[ext_resource type="Script" path="res://nodes/environment/world/flies/gallery/paint_on_skull.gd" id="skull_gd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/paint_pot.svg" id="paint_pot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/cloud_painter.svg" id="cloud_painter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/painter_brush.svg" id="painter_brush"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/painter_haul.svg" id="painter_haul"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/cloud_flat.svg" id="cloud_flat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/haul_rope.svg" id="haul_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/pulley.svg" id="pulley"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/paint_splash.svg" id="paint_splash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/paint_drop.svg" id="paint_drop"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/shared/rope_1.ogg" id="rope1"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/shared/rope_2.ogg" id="rope2"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/shared/rope_3.ogg" id="rope3"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/roofs/12_splash.ogg" id="splash"]
+
+[sub_resource type="ConvexPolygonShape2D" id="tub"]
+points = PackedVector2Array(0, 0, 64, 0, 64, 7, 53, 44, 11, 44, 0, 7)
+
+[sub_resource type="AudioStreamRandomizer" id="ropes"]
+random_pitch = 1.08
+streams_count = 3
+stream_0/stream = ExtResource("rope1")
+stream_1/stream = ExtResource("rope2")
+stream_2/stream = ExtResource("rope3")
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.72, 0.36, 0.42, 1, 0.55, 0.22, 0.14, 1, 0.45, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="adds"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="paint"]
+resource_name = "paint"
+length = 5.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Brush:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.95, 1.4, 1.9, 2.5, 3.3, 3.8, 4.3, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.25, 0.2, -0.2, 0.25, -0.3, 0.75, 0.75, -0.1, 0.2, -0.05]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Glow:self_modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.7, 2.4, 3.1, 4.2, 4.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.86), Color(1, 1, 1, 0.97), Color(1, 1, 1, 0.82), Color(1, 1, 1, 1), Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.98), Color(1, 1, 1, 0.85)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"paint": SubResource("paint")
+}
+
+[node name="PaintersPot" type="Node2D"]
+
+[node name="Over" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+position = Vector2(104, -251)
+rotation = 1.5707964
+texture = ExtResource("haul_rope")
+centered = false
+offset = Vector2(-2, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 66)
+
+[node name="Tail" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+position = Vector2(110, -246)
+texture = ExtResource("haul_rope")
+centered = false
+offset = Vector2(-2, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 134)
+
+[node name="Pot" type="AnimatableBody2D" parent="." node_paths=PackedStringArray("picture", "rope", "tail", "arm")]
+sync_to_physics = false
+script = ExtResource("pot_gd")
+picture = NodePath("Picture")
+rope = NodePath("Picture/Rope")
+tail = [NodePath("../Tail"), NodePath("../Over")]
+arm = NodePath("../Painter/Haul")
+wind_up = 0.5
+grind = 0.0
+size = Vector2(64, 44)
+
+[node name="Tub" type="CollisionShape2D" parent="Pot"]
+shape = SubResource("tub")
+
+[node name="Picture" type="Node2D" parent="Pot"]
+z_index = -1
+
+[node name="Rope" type="Sprite2D" parent="Pot/Picture"]
+texture_repeat = 2
+position = Vector2(32, -33)
+texture = ExtResource("haul_rope")
+centered = false
+offset = Vector2(-2, 0)
+flip_v = true
+scale = Vector2(1, -1)
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 212)
+
+[node name="Tub" type="Sprite2D" parent="Pot/Picture"]
+position = Vector2(-1, -34)
+texture = ExtResource("paint_pot")
+centered = false
+
+[node name="Creak" type="AudioStreamPlayer2D" parent="Pot"]
+position = Vector2(32, 0)
+stream = SubResource("ropes")
+volume_db = -6.0
+max_distance = 700.0
+bus = &"SFX"
+
+[node name="Spill" type="AudioStreamPlayer2D" parent="Pot"]
+position = Vector2(32, 44)
+stream = ExtResource("splash")
+volume_db = -6.0
+pitch_scale = 1.5
+bus = &"SFX"
+
+[node name="Wheel" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(38, -246)
+texture = ExtResource("pulley")
+
+[node name="Wheel2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(104, -246)
+texture = ExtResource("pulley")
+
+[node name="Painter" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(110, -112)
+
+[node name="Flat" type="Sprite2D" parent="Painter"]
+position = Vector2(29, -54)
+texture = ExtResource("cloud_flat")
+centered = false
+
+[node name="Haul" type="Sprite2D" parent="Painter"]
+position = Vector2(13, -19)
+texture = ExtResource("painter_haul")
+centered = false
+offset = Vector2(-14, -3)
+
+[node name="Man" type="Sprite2D" parent="Painter"]
+position = Vector2(0, -40)
+texture = ExtResource("cloud_painter")
+centered = false
+
+[node name="Brush" type="Sprite2D" parent="Painter"]
+position = Vector2(13, -19)
+texture = ExtResource("painter_brush")
+centered = false
+offset = Vector2(-2, -3)
+
+[node name="Glow" type="Sprite2D" parent="Painter"]
+material = SubResource("adds")
+position = Vector2(20, -34)
+texture = SubResource("glow")
+
+[node name="Paints" type="AnimationPlayer" parent="Painter"]
+libraries/ = SubResource("library")
+autoplay = &"paint"
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="Painter"]
+rect = Rect2(-10, -100, 100, 110)
+enable_node_path = NodePath("../Paints")
+
+[node name="OnSkull" type="Sprite2D" parent="." node_paths=PackedStringArray("drops")]
+physics_interpolation_mode = 2
+top_level = true
+z_index = 2
+z_as_relative = false
+texture = ExtResource("paint_splash")
+script = ExtResource("skull_gd")
+drops = NodePath("../Drops")
+
+[node name="Drops" type="CPUParticles2D" parent="."]
+physics_interpolation_mode = 2
+z_index = 2
+z_as_relative = false
+emitting = false
+amount = 14
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+local_coords = false
+texture = ExtResource("paint_drop")
+emission_shape = 3
+emission_rect_extents = Vector2(12, 2)
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+
+[connection signal="spilt" from="Pot" to="Pot/Spill" method="play"]
+[connection signal="spilt" from="Pot" to="OnSkull" method="splash"]
+[connection signal="starts" from="Pot" to="Pot/Creak" method="play"]

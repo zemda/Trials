@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_710e4"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_sfo8q"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_330cm"]
-[ext_resource type="Resource" path="res://levels/background/themes/statuary.tres" id="4_mpi8b"]
+[ext_resource type="Resource" path="res://levels/background/themes/statuary_street.tres" id="4_mpi8b"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_y82s5"]
 [ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_n17ga"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_e2fur"]
@@ -20,7 +20,6 @@
 [ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="18_vck3s"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="19_fa3ks"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_elder.tscn" id="20_mxasp"]
-[ext_resource type="PackedScene" path="res://nodes/enemy/giant/giant.tscn" id="21_y71pe"]
 
 [node name="Level 25" type="Node2D" unique_id=814259982 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_710e4")
@@ -94,6 +93,3 @@ leash = Vector2(120, 190)
 [node name="StoneElder" parent="Objects" unique_id=515207476 instance=ExtResource("20_mxasp")]
 position = Vector2(760, 960)
 leash = Vector2(90, 250)
-
-[node name="Giant" parent="Objects" unique_id=525058223 instance=ExtResource("21_y71pe")]
-position = Vector2(6408, -416)

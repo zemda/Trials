@@ -1,6 +1,20 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3]
 
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
+[ext_resource type="Script" path="res://core/game/layered_music.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/statuary_walking.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/statuary_stone.ogg" id="4"]
+
+[sub_resource type="AudioStreamSynchronized" id="Music"]
+script = ExtResource("2")
+rise = 0.25
+fall = 0.03
+joins = true
+yields = -3.0
+stream_count = 2
+stream_0/stream = ExtResource("3")
+stream_1/stream = ExtResource("4")
+stream_1/volume = -80.0
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +22,4 @@ path = "res://levels/level25/Level25Street.tscn"
 acts = PackedStringArray("res://levels/level25/Level25Giant.tscn", "res://levels/level25/Level25Vaults.tscn", "res://levels/level25/Level25Market.tscn", "res://levels/level25/Level25House.tscn")
 title = "Level 25"
 board = "level_time_Level25"
+music = SubResource("Music")

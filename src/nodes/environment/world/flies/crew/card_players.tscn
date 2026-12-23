@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/card_players.svg" id="men"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/card_player_leg.svg" id="leg"]
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.72, 0.36, 0.42, 1, 0.55, 0.22, 0.14, 1, 0.45, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fades")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="adds"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 6.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Leg:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.6, 2.9, 4.3, 4.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.42, 0.42, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Glow:self_modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7, 1.5, 1.9, 2.7, 3.6, 4.1, 5.2, 5.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.86), Color(1, 1, 1, 1), Color(1, 1, 1, 0.93), Color(1, 1, 1, 0.8), Color(1, 1, 1, 1), Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.98), Color(1, 1, 1, 0.84), Color(1, 1, 1, 0.96)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="CardPlayers" type="Node2D"]
+z_index = -1
+
+[node name="Men" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+texture = ExtResource("men")
+
+[node name="Leg" type="Sprite2D" parent="."]
+position = Vector2(17, -13)
+texture = ExtResource("leg")
+offset = Vector2(-4, 6)
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("adds")
+position = Vector2(-1, -30)
+scale = Vector2(1.7, 1.3)
+texture = SubResource("glow")
+
+[node name="Plays" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("library")
+autoplay = &"play"
+
+[node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-110, -110, 220, 120)
+enable_node_path = NodePath("../Plays")

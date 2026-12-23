@@ -99,6 +99,7 @@ rect = Rect2(-24, -44, 48, 56)
 
 [node name="Sound" type="Node2D" parent="."]
 script = ExtResource("cue")
+reach = 900.0
 
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("track")
@@ -106,3 +107,5 @@ script = ExtResource("track")
 [connection signal="landed" from="." to="Sound" method="say" binds=[&"crusher_hit", 0.7]]
 [connection signal="screen_entered" from="Seen" to="." method="set_process" binds=[true]]
 [connection signal="screen_exited" from="Seen" to="." method="set_process" binds=[false]]
+[connection signal="crumbled" from="." to="Sound" method="say" binds=[&"dust"]]
+[connection signal="sank" from="." to="Sound" method="say" binds=[&"swallowed"]]

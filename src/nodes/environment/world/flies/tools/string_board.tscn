@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/string_board.svg" id="board"]
+
+[node name="StringBoard" type="Node2D"]
+z_index = -2
+
+[node name="Lines" type="Line2D" parent="."]
+points = PackedVector2Array(-24, -110, -24, -21)
+width = 2.0
+default_color = Color(0.3, 0.23, 0.17, 1)
+
+[node name="Lines2" type="Line2D" parent="."]
+points = PackedVector2Array(24, -110, 24, -21)
+width = 2.0
+default_color = Color(0.3, 0.23, 0.17, 1)
+
+[node name="Board" type="Sprite2D" parent="."]
+texture = ExtResource("board")

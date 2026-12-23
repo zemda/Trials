@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/candle.svg" id="candle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/flame.svg" id="flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/loom/glass.svg" id="glass"]
+
+[node name="Lamp" type="Node2D"]
+z_index = -1
+
+[node name="Candle" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-14, -44)
+centered = false
+texture = ExtResource("candle")
+
+[node name="Flame" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("flame")
+
+[node name="Glass" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -52)
+texture = ExtResource("glass")

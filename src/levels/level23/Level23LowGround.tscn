@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_mfj1m"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_2burd"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_dhjux"]
-[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="4_k51cd"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether_low_ground.tres" id="4_k51cd"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_goxbh"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_4f4en"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="7_kaiqq"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://levels/level23/low_ground/08_the_peal.tscn" id="15_7x28n"]
 [ext_resource type="PackedScene" path="res://levels/level23/low_ground/09_the_last_porch.tscn" id="16_fqh62"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="inside"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/last_village.tscn" id="village"]
 
 [node name="Level23LowGround" type="Node2D" unique_id=1143843208 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_mfj1m")
@@ -131,6 +132,8 @@ pasture = Vector2(1376, 1376)
 stroll = 0.0
 asleep = true
 
+[node name="LastVillage" parent="Houses" instance=ExtResource("village")]
+
 [node name="Objects" type="Node" parent="." unique_id=1271654242]
 
 [node name="Inn" parent="Houses" unique_id=498419244 instance=ExtResource("7_kaiqq")]
@@ -199,3 +202,7 @@ after = 0.8
 [connection signal="fired" from="Cues/Off" to="Houses/FirstHut" method="set_off"]
 [connection signal="fired" from="Cues/Off" to="Houses/FirstBarn" method="set_off"]
 [connection signal="fired" from="Cues/AfterThem" to="Beats/B03AfterThem/Pieces/Mud" method="go"]
+[connection signal="fired" from="Beats/B09TheLastPorch/SetsOff" to="Houses/LastVillage/LastBarn" method="set_off"]
+[connection signal="entered" from="Houses/LastVillage/LastBarn/Inside" to="Beats/B09TheLastPorch/Threshold" method="take"]
+
+[editable path="Houses/LastVillage"]

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/roller.svg" id="1_roller"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/roller_arm.svg" id="2_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/roller_slot.svg" id="3_slot"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/spool/spool_look.gd" id="4_look"]
+
+[sub_resource type="Animation" id="turn"]
+length = 1.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Upper:rotation")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Lower:rotation")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"turn": SubResource("turn")
+}
+
+[node name="VatRollers" type="Node2D"]
+
+[node name="Slot" type="Sprite2D" parent="."]
+position = Vector2(0, 20)
+texture = ExtResource("3_slot")
+
+[node name="Arm" type="Sprite2D" parent="."]
+position = Vector2(0, -100)
+texture = ExtResource("2_arm")
+
+[node name="Upper" type="Node2D" parent="."]
+position = Vector2(0, -72)
+
+[node name="Wheel" type="Node2D" parent="Upper"]
+script = ExtResource("4_look")
+symmetry = 6
+
+[node name="Reel" type="Sprite2D" parent="Upper/Wheel"]
+texture = ExtResource("1_roller")
+hframes = 6
+
+[node name="Lower" type="Node2D" parent="."]
+position = Vector2(0, 24)
+
+[node name="Wheel" type="Node2D" parent="Lower"]
+script = ExtResource("4_look")
+symmetry = 6
+
+[node name="Reel" type="Sprite2D" parent="Lower/Wheel"]
+texture = ExtResource("1_roller")
+hframes = 6
+
+[node name="Turn" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+autoplay = "turn"

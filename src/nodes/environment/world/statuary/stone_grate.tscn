@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/stone_grate.gd" id="grate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/grate.svg" id="bars"]
+
+[node name="StoneGrate" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("grate")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+one_way_collision = true
+one_way_collision_margin = 6.0
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("bars")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 9)

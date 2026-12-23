@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffc878" stop-opacity=".6"/><stop offset=".25" stop-color="#ffb860" stop-opacity=".26"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient></defs>
+<circle cx="48" cy="46" r="46" fill="url(#glow)"/>
+<path fill="#ce7a2e" shape-rendering="crispEdges" d="M47 39h2v1h-2zM47 40h4v1h-4zM46 41h5v1h-5zM45 42h6v1h-6zM44 43h7v1h-7zM44 44h7v1h-7zM45 45h6v1h-6zM45 46h6v1h-6zM46 47h5v1h-5zM46 48h4v1h-4zM46 49h4v1h-4z"/>
+<path fill="#f6be62" shape-rendering="crispEdges" d="M48 41h2v1h-2zM46 42h4v1h-4zM45 43h5v1h-5zM45 44h5v1h-5zM45 45h5v1h-5zM46 46h5v1h-5zM46 47h4v1h-4zM46 48h4v1h-4zM47 49h2v1h-2z"/>
+<path fill="#fff0ce" shape-rendering="crispEdges" d="M47 43h1v1h-1zM46 44h3v1h-3zM46 45h3v1h-3zM47 46h3v1h-3zM47 47h3v1h-3zM47 48h2v1h-2zM47 49h2v1h-2z"/>
+</svg>

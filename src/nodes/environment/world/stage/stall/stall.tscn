@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/church/stall.svg" id="art"]
+
+[sub_resource type="RectangleShape2D" id="top"]
+size = Vector2(64, 8)
+
+[node name="Stall" type="StaticBody2D"]
+collision_layer = 1024
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-38, -80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("top")
+one_way_collision = true
+one_way_collision_margin = 4.0

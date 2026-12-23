@@ -1,6 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/flies/fork/torn_flat.gd" id="flat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/night_flat.svg" id="picture"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [node name="TornFlat" type="Node2D"]
 script = ExtResource("flat")
+picture = ExtResource("picture")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[connection signal="torn" from="." to="Sound" method="say" binds=[&"rip"]]

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Resource" path="res://levels/kit/kits/statuary.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/themes/encore_stone.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/encore_stone.tres" id="sound_res"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/encore_stone_foreground.tscn" id="foreground_res"]
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.03, 0.055, 0.065, 1),
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 1.0,
+&"shooting_star_chance": 0.0,
+&"star_density": 0.0,
+&"time_scale": 0.0,
+&"zenith_color": Color(0.012, 0.022, 0.03, 1)
+})
+depth_scene = ExtResource("depth_res")
+sound = ExtResource("sound_res")
+foreground = ExtResource("foreground_res")

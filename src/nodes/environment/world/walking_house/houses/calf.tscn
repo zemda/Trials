@@ -10,3 +10,6 @@ trot = 230.0
 gathers = 400.0
 slips_past = true
 ducks = false
+
+[connection signal="called" from="." to="Sound" method="say" binds=[&"calf_calls"]]
+[connection signal="trod" from="." to="Sound" method="say_by" binds=[&"tread_calf"]]

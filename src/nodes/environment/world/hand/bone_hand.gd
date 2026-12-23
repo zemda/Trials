@@ -93,6 +93,10 @@ func grip() -> Vector2:
 	return to_global(figure.wrist + Vector2(0.0, 118.0))
 
 
+func is_lifting() -> bool:
+	return _fsm.current_state.state_name == &"LIFTS"
+
+
 func is_lying() -> bool:
 	return _fsm.current_state.state_name == &"LIES"
 

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/beast_hoop.tscn" id="hoop"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/beast_arch.tscn" id="arch"]
+
+[node name="EncoreBeastForeground" type="Node2D"]
+
+[node name="Hoop" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(-60, -250)
+depth_scale = 1.5
+piece_scene = ExtResource("hoop")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(0.94, 1.08)
+drift = 0.0
+seed_value = 7
+
+[node name="Arches" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(332, 142, 1724, 146)
+depth_scale = 1.5
+piece_scene = ExtResource("arch")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 64.0
+reach = 0.35
+size_range = Vector2(0.8, 0.9)
+drift = 0.0
+seed_value = 11

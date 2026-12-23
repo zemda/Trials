@@ -7,6 +7,10 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/shears_states/shears_shut.gd" id="5_shut"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="6_hazard"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="7_track"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/shears_blade.svg" id="8_blade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/shears_hinge.svg" id="9_hinge"]
 
 [node name="Shears" type="Node2D"]
 script = ExtResource("1_shears")
@@ -14,14 +18,33 @@ script = ExtResource("1_shears")
 [node name="Lower" type="Node2D" parent="."]
 
 [node name="Steel" type="Polygon2D" parent="Lower"]
+texture_repeat = 2
+texture = ExtResource("8_blade")
+texture_offset = Vector2(0, -24)
+texture_scale = Vector2(1, -1)
+
+[node name="Back" type="Line2D" parent="Lower"]
+width = 1.0
+default_color = Color(0.6, 0.576, 0.635, 1)
 
 [node name="Upper" type="Node2D" parent="."]
 
 [node name="Steel" type="Polygon2D" parent="Upper"]
+texture_repeat = 2
+texture = ExtResource("8_blade")
+texture_offset = Vector2(0, 16)
+
+[node name="Back" type="Line2D" parent="Upper"]
+width = 1.0
+default_color = Color(0.6, 0.576, 0.635, 1)
 
 [node name="HazardArea" parent="Upper" instance=ExtResource("6_hazard")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Upper/HazardArea"]
+
+[node name="Hinge" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+texture = ExtResource("9_hinge")
 
 [node name="Trigger" type="Area2D" parent="."]
 collision_layer = 0
@@ -44,3 +67,15 @@ script = ExtResource("5_shut")
 [node name="UpperTrack" type="Node" parent="."]
 script = ExtResource("7_track")
 part = NodePath("../Upper")
+
+[node name="Blades" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"blades"
+on = false
+reach = 1100.0
+spread = Vector2(288, 60)
+
+[node name="Cue" type="Node2D" parent="Blades"]
+script = ExtResource("s_cue")
+reach = 1400.0
+echo = 0.6

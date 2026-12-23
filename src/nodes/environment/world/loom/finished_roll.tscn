@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/finished_rolls.svg" id="1_rolls"]
+[ext_resource type="Shader" path="res://assets/shaders/herd/hangs.gdshader" id="2_hangs"]
+
+[sub_resource type="ShaderMaterial" id="Hangs"]
+shader = ExtResource("2_hangs")
+shader_parameter/reach = 2.0
+shader_parameter/pace = 0.8
+
+[node name="FinishedRoll" type="Sprite2D"]
+editor_description = "A roll that is done, somebody is woven into its end. `frame` 0 to 2 says who, its place is where the irons are fixed."
+material = SubResource("Hangs")
+texture = ExtResource("1_rolls")
+offset = Vector2(0, 56)
+hframes = 3

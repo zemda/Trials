@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_sl8ti"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_oycyd"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="3_5d3nc"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="b0"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_elder.tscn" id="b1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/PushDoor.tscn" id="b2"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_knock.wav" id="b3"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/blink.tscn" id="b4"]
 
 [node name="B09Doors" type="Node2D" unique_id=257483869]
 
@@ -30,12 +35,25 @@ theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "4.9"
 
-[node name="Threshold" parent="." unique_id=2100990875 instance=ExtResource("3_5d3nc")]
+[node name="Veil" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b0")]
+position = Vector2(7744, 64)
+leash = Vector2(64, 144)
+beat = NodePath("../Frame")
+
+[node name="Elder" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("b1")]
+position = Vector2(7800, 64)
+leash = Vector2(128, 88)
+beat = NodePath("../Frame")
+
+[node name="Door" parent="." instance=ExtResource("b2")]
+position = Vector2(7920, 64)
+way = -1
+shuts = true
+
+[node name="Threshold" parent="." instance=ExtResource("b4")]
 position = Vector2(7976, 32)
-size = Vector2i(3, 4)
+size = Vector2i(0, 0)
+shut = 1.2
+sound = ExtResource("b3")
 
-[node name="4-9 L leaf he pushes shut, to the left" type="Marker2D" parent="." unique_id=1626865119]
-position = Vector2(7896, 64)
-
-[node name="4-9 veil and elder of the first street" type="Marker2D" parent="." unique_id=754635142]
-position = Vector2(7776, 64)
+[connection signal="swung" from="Door" to="Threshold" method="take"]

@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_bffmh"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_7xwb7"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_khfyx"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/look_pillar.tscn" id="4_9kbnq"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="5_k6jyt"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="6_mz2jf"]
 
 [node name="B03HoldsThem" type="Node2D" unique_id=1413032135]
 
@@ -33,14 +36,23 @@ text = "3.3"
 [node name="Checkpoint4" parent="." unique_id=146155721 instance=ExtResource("3_khfyx")]
 position = Vector2(1480, 108)
 
-[node name="3-3 T taker kneels" type="Marker2D" parent="." unique_id=1371580773]
-position = Vector2(1544, 128)
+[node name="Pillar" parent="." unique_id=629129200 instance=ExtResource("4_9kbnq")]
+position = Vector2(2120, 128)
 
-[node name="3-3 T taker kneels 2" type="Marker2D" parent="." unique_id=849634871]
-position = Vector2(1736, 128)
-
-[node name="3-3 T taker stands" type="Marker2D" parent="." unique_id=983331865]
-position = Vector2(1928, 128)
-
-[node name="3-3 M mask, light from 134 to 148" type="Marker2D" parent="." unique_id=1053687468]
+[node name="Mask" parent="." unique_id=1936983078 instance=ExtResource("5_k6jyt")]
 position = Vector2(2376, 128)
+
+[node name="Taker" parent="." unique_id=803302291 node_paths=PackedStringArray("beat") instance=ExtResource("6_mz2jf")]
+position = Vector2(1544, 128)
+leash = Vector2(40, 796)
+beat = NodePath("../Frame")
+
+[node name="Taker2" parent="." unique_id=1449926146 node_paths=PackedStringArray("beat") instance=ExtResource("6_mz2jf")]
+position = Vector2(1736, 128)
+leash = Vector2(40, 604)
+beat = NodePath("../Frame")
+
+[node name="Taker3" parent="." unique_id=1150970690 node_paths=PackedStringArray("beat") instance=ExtResource("6_mz2jf")]
+position = Vector2(1928, 128)
+leash = Vector2(40, 412)
+beat = NodePath("../Frame")

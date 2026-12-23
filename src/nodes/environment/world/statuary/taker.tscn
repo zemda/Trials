@@ -3,10 +3,13 @@
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="figure"]
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/taker_hands.gd" id="hands"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/taker_arm.svg" id="arm"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/gullet_beating.ogg" id="beat"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/shared/crusher_hit_1.ogg" id="clap"]
+[ext_resource type="Script" path="res://levels/sound/sound_fuse.gd" id="fuse"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [node name="Taker" instance=ExtResource("figure")]
+
+[node name="Grind" parent="." index="4"]
+moves = &"shuffle"
 
 [node name="Hands" type="Node2D" parent="." index="5"]
 z_index = 1
@@ -25,12 +28,10 @@ texture = ExtResource("arm")
 centered = false
 offset = Vector2(0, -4)
 
-[node name="Beat" type="AudioStreamPlayer2D" parent="Hands" index="2"]
-stream = ExtResource("beat")
-max_distance = 600.0
-bus = &"SFX"
+[node name="Closing" type="AudioStreamPlayer2D" parent="Hands" index="2"]
+script = ExtResource("fuse")
+key = &"arms_close"
 
-[node name="Clap" type="AudioStreamPlayer2D" parent="Hands" index="3"]
-stream = ExtResource("clap")
-max_distance = 700.0
-bus = &"SFX"
+[node name="Sound" type="Node2D" parent="Hands" index="3"]
+script = ExtResource("cue")
+reach = 1100.0

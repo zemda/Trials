@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_plays.gd" id="plays"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_taken.gd" id="taken"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/old_self/states/state_leaves.gd" id="leaves"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/puppet/puppet_sounds.gd" id="puppet_sounds"]
 
 [sub_resource type="ShaderMaterial" id="Wood"]
 shader = ExtResource("wood")
@@ -52,3 +53,12 @@ script = ExtResource("taken")
 
 [node name="state_leaves" type="Node" parent="FSM"]
 script = ExtResource("leaves")
+
+[node name="Sound" type="Node2D" parent="." node_paths=PackedStringArray("figure")]
+script = ExtResource("puppet_sounds")
+figure = NodePath("../Figure")
+reach = 900.0
+
+[connection signal="entered" from="FSM/state_comes" to="Sound" method="tell" binds=[&"let_down"]]
+[connection signal="entered" from="FSM/state_taken" to="Sound" method="tell" binds=[&"limp"]]
+[connection signal="entered" from="FSM/state_leaves" to="Sound" method="tell" binds=[&"pull_up"]]

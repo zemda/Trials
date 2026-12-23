@@ -64,11 +64,13 @@ func _ready() -> void:
 func fall() -> void:
 	_wants = 1.0
 	_wake()
+	fell.emit()
 
 
 func rise() -> void:
 	_wants = 0.0
 	_wake()
+	rose.emit()
 
 
 ## up at once, nobody waits for it

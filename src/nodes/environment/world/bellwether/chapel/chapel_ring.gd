@@ -1,6 +1,8 @@
 class_name ChapelRing
 extends Area2D
 
+signal jerked
+
 const LAYER := 16
 const ART := preload("res://assets/sprites/world/chapel/ring.svg")
 # up to the roof of the nave
@@ -34,6 +36,8 @@ func reset() -> void:
 
 func footfall() -> void:
 	_swing.velocity += KICK
+	if is_free:
+		jerked.emit()
 
 
 func hang(drop: float, delta: float) -> void:
@@ -53,5 +57,5 @@ func let_go() -> void:
 
 
 func _draw() -> void:
-	draw_line(Vector2(0.0, -20.0), Vector2(0.0, -HIGH), ChapelGallery.CHAIN, 3.0)
+	ChapelGallery.draw_chain(self, Vector2(0.0, -18.0), HIGH)
 	draw_texture(ART, Vector2(-15.0, -23.0))

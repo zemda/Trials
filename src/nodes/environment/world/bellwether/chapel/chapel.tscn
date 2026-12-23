@@ -15,11 +15,14 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/chapel/kneecap.tscn" id="knee"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
-[ext_resource type="PackedScene" path="res://tests/fixtures/bellwether/grey_hand.tscn" id="hand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="hand"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/chapel_hand.gd" id="claps"]
+[ext_resource type="Script" path="res://core/game/music_lead.gd" id="lead"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="row"]
 [ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="look"]
 [ext_resource type="Resource" path="res://nodes/environment/world/bellwether/chapel/chapel_build.tres" id="build"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/stone.svg" id="stone_art"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [sub_resource type="RectangleShape2D" id="S_BackWall"]
 size = Vector2(16, 304)
@@ -178,7 +181,7 @@ position = Vector2(219, -149)
 [node name="Shape" type="CollisionShape2D" parent="Nave/Water"]
 shape = SubResource("S_Water")
 
-[node name="Pew" type="StaticBody2D" parent="."]
+[node name="Pew" type="StaticBody2D" parent="." groups=["indoors"]]
 position = Vector2(88, -160)
 collision_layer = 1024
 collision_mask = 0
@@ -208,6 +211,7 @@ position = Vector2(595, 38)
 script = ExtResource("row")
 
 [node name="Gallery" type="StaticBody2D" parent="Front"]
+texture_repeat = 2
 position = Vector2(288, -16)
 collision_layer = 1024
 collision_mask = 0
@@ -219,12 +223,20 @@ one_way_collision = true
 one_way_collision_margin = 4.0
 
 [node name="HandLeft" parent="Front" instance=ExtResource("hand")]
-position = Vector2(8, 0)
+position = Vector2(8, 192)
+script = ExtResource("claps")
+rises = 0.4
+looms = 0.2
 
 [node name="HandRight" parent="Front" instance=ExtResource("hand")]
-position = Vector2(568, 0)
+position = Vector2(568, 192)
+script = ExtResource("claps")
+rises = 0.4
+looms = 0.2
 
 [node name="Stones" type="Node2D" parent="." node_paths=PackedStringArray("chapel")]
+texture_filter = 1
+texture_repeat = 2
 position = Vector2(288, -128)
 script = ExtResource("stones")
 chapel = NodePath("..")
@@ -245,6 +257,7 @@ position = Vector2(288, -96)
 visible = false
 
 [node name="Ring" type="Area2D" parent="."]
+texture_repeat = 2
 position = Vector2(288, -96)
 collision_layer = 0
 collision_mask = 0
@@ -253,5 +266,55 @@ script = ExtResource("ring")
 
 [node name="Shape" type="CollisionShape2D" parent="Ring"]
 shape = SubResource("S_Ring")
+
+[node name="Sound" parent="Bell" index="7"]
+reach = 6000.0
+echo = 0.6
+key = &"toll"
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+position = Vector2(288, 0)
+reach = 2200.0
+echo = 0.5
+
+[node name="Organ" type="Node2D" parent="."]
+script = ExtResource("cue")
+position = Vector2(500, -300)
+reach = 560.0
+echo = 0.7
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("lead")
+
+[node name="Sound" type="Node2D" parent="Stones"]
+script = ExtResource("cue")
+reach = 1100.0
+
+[node name="Sound" type="Node2D" parent="Pew"]
+script = ExtResource("cue")
+reach = 1200.0
+
+[node name="Sound" type="Node2D" parent="Front/Gallery"]
+script = ExtResource("cue")
+reach = 1400.0
+
+[node name="Sound" type="Node2D" parent="Ring"]
+script = ExtResource("cue")
+reach = 900.0
+
+[connection signal="trod" from="." to="Sound" method="say" binds=[&"chapel_step"]]
+[connection signal="trod" from="." to="Organ" method="say" binds=[&"organ"]]
+[connection signal="knee_broke" from="." to="Sound" method="say" binds=[&"knee_breaks"]]
+[connection signal="bell_tore" from="." to="Sound" method="say" binds=[&"bell_falls"]]
+[connection signal="gives_way" from="." to="Sound" method="say" binds=[&"chapel_goes"]]
+[connection signal="kneels" from="." to="Sound" method="say" binds=[&"chapel_kneels"]]
+[connection signal="kneels" from="." to="Music" method="set" binds=[&"silent", false]]
+[connection signal="entered" from="States/Braced" to="Sound" method="say" binds=[&"chapel_stands"]]
+[connection signal="loosened" from="Stones" to="Stones/Sound" method="say_at" binds=[&"sand"]]
+[connection signal="fell" from="Stones" to="Stones/Sound" method="say_at" binds=[&"stone_falls"]]
+[connection signal="slid" from="Pew" to="Pew/Sound" method="say" binds=[&"pew"]]
+[connection signal="broke" from="Front/Gallery" to="Front/Gallery/Sound" method="say" binds=[&"gallery_breaks"]]
+[connection signal="jerked" from="Ring" to="Ring/Sound" method="say" binds=[&"chain"]]
 
 [editable path="Bell"]

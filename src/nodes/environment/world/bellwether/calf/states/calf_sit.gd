@@ -10,5 +10,9 @@ func update(delta: float) -> void:
 	calf.heel(calf.at.x)
 
 
+func _exit() -> void:
+	(host as CalfHerding).calf.called.emit()
+
+
 func _transition() -> int:
 	return states.FOLLOW if (host as CalfHerding).still == 0.0 else states.NONE

@@ -37,6 +37,7 @@ func _on_plate(on: bool) -> void:
 		return
 	_total = maxi(roundi(delay * Engine.physics_ticks_per_second), 1)
 	_left = _total
+	($Cue as SoundCue).say(&"tap")
 	set_physics_process(true)
 	_show()
 
@@ -51,6 +52,7 @@ func _physics_process(_delta: float) -> void:
 		_left -= 1
 		_show()
 		if _left == 0:
+			($Cue as SoundCue).say_at(_drop.global_position, &"drop")
 			tide.start()
 	set_physics_process(_left > 0)
 

@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/beast/lit_skin.gd" id="skin"]
 [ext_resource type="Shader" path="res://nodes/environment/world/beast/lit_skin.gdshader" id="look"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_slack.svg" id="slack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/beast/2_4_tight.svg" id="tight"]
 
 [sub_resource type="ShaderMaterial" id="Look"]
 resource_local_to_scene = true
 shader = ExtResource("look")
+shader_parameter/slack = ExtResource("slack")
+shader_parameter/tight = ExtResource("tight")
 
 [node name="LitSkin" type="StaticBody2D"]
 collision_layer = 64
@@ -17,3 +22,15 @@ one_way_collision = true
 
 [node name="Skin" type="Polygon2D" parent="."]
 material = SubResource("Look")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[node name="Slack" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+note = 0.75
+
+[connection signal="tightened" from="." to="Sound" method="say_at" binds=[&"skin"]]
+[connection signal="gave" from="." to="Slack" method="say_at" binds=[&"skin"]]

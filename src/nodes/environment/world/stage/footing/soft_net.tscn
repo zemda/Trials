@@ -1,7 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/footing/soft_net.gd" id="floor"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/net.gdshader" id="gives"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/net.svg" id="mesh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/net_end.svg" id="ring"]
 
+[sub_resource type="ShaderMaterial" id="Giving"]
+shader = ExtResource("gives")
 
 [node name="SoftNet" type="StaticBody2D"]
 collision_layer = 64
@@ -12,3 +18,27 @@ script = ExtResource("floor")
 one_way_collision = true
 one_way_collision_margin = 6.0
 
+[node name="Mesh" type="Sprite2D" parent="."]
+texture_repeat = 2
+material = SubResource("Giving")
+position = Vector2(8, 0)
+texture = ExtResource("mesh")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 240, 24)
+
+[node name="Near" type="Sprite2D" parent="."]
+texture = ExtResource("ring")
+centered = false
+
+[node name="Far" type="Sprite2D" parent="."]
+position = Vector2(256, 0)
+texture = ExtResource("ring")
+centered = false
+offset = Vector2(-8, 0)
+flip_h = true
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="took_him" from="." to="Sound" method="say" binds=[&"tug"]]

@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="barn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/stage/church/church_stage.tscn" id="stage"]
 [ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/stage_turn.gd" id="turn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/village/buffer.svg" id="buffer"]
 
 [node name="B01Train" type="Node2D" unique_id=787159558]
 
@@ -71,6 +73,18 @@ water = 184.0
 [node name="Reach" type="Node" parent="ChurchStage"]
 script = ExtResource("reach")
 area = Rect2(832, -1000, 1392, 1400)
+
+[node name="Buffer" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1296, 0)
+texture = ExtResource("buffer")
+centered = false
+offset = Vector2(0, -44)
+
+[node name="Turn" type="Node" parent="." node_paths=PackedStringArray("stage", "in_the_take")]
+script = ExtResource("turn")
+stage = NodePath("../ChurchStage")
+in_the_take = [NodePath("../Buffer")]
 
 [connection signal="entered" from="ChurchStage/Reach" to="ChurchStage" method="reset"]
 [connection signal="left" from="ChurchStage/Reach" to="ChurchStage/Curtain" method="open"]

@@ -19,8 +19,12 @@ const STANDS := 16.0
 @export var after := 1.0
 ## px/s along the thread
 @export var speed := 160.0
+## seconds they are behind him all the way, 0 lets them go at their own pace
+@export var behind := 0.0
 
 var _eaten := 0.0
+## px he had laid, one for each tick they are behind
+var _laid := PackedFloat32Array()
 
 
 func _ready() -> void:
@@ -32,6 +36,8 @@ func _ready() -> void:
 
 func reset() -> void:
 	_eaten = 0.0
+	_laid.resize(roundi(behind * Engine.physics_ticks_per_second))
+	_laid.fill(0.0)
 	global_position = threads[0].global_position + Vector2(0.0, -STANDS)
 	rotation = -PI / 2.0
 	queue_redraw()
@@ -43,7 +49,11 @@ func _physics_process(_delta: float) -> void:
 		if _eaten > 0.0:
 			reset()
 		return
-	_eaten = maxf(age / float(Engine.physics_ticks_per_second) - after, 0.0) * speed
+	if _laid.is_empty():
+		_eaten = maxf(age / float(Engine.physics_ticks_per_second) - after, 0.0) * speed
+	else:
+		_eaten = maxf(_eaten, _laid[age % _laid.size()])
+		_laid[age % _laid.size()] = _length()
 	if _eaten == 0.0:
 		return
 	var left := _eaten
@@ -55,6 +65,13 @@ func _physics_process(_delta: float) -> void:
 			rotation = (thread.along(length) - thread.global_position).angle()
 		left = maxf(left - length, 0.0)
 	queue_redraw()
+
+
+func _length() -> float:
+	var all := 0.0
+	for thread in threads:
+		all += thread.length()
+	return all
 
 
 func _draw() -> void:

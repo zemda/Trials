@@ -2,9 +2,40 @@
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/gamble.tscn" id="1_gamble"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/shuttle_gamble.gd" id="2_script"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/gamble/skull_smoke.tscn" id="3_lint"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/lint.tscn" id="3_lint"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/gamble_hull.svg" id="4_hull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/gamble_lamps.svg" id="5_lamps"]
 
 [node name="ShuttleGamble" instance=ExtResource("1_gamble")]
 script = ExtResource("2_script")
 mouth = Vector2(3, 2)
 mark = ExtResource("3_lint")
+
+[node name="BackLamp" type="Sprite2D" parent="."]
+texture = ExtResource("5_lamps")
+offset = Vector2(0, -28)
+hframes = 4
+
+[node name="Lit" type="Sprite2D" parent="BackLamp"]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("5_lamps")
+offset = Vector2(0, -28)
+hframes = 4
+frame = 2
+
+[node name="AheadLamp" type="Sprite2D" parent="."]
+texture = ExtResource("5_lamps")
+offset = Vector2(0, -28)
+hframes = 4
+frame = 1
+
+[node name="Lit" type="Sprite2D" parent="AheadLamp"]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("5_lamps")
+offset = Vector2(0, -28)
+hframes = 4
+frame = 3
+
+[node name="Hull" type="Sprite2D" parent="."]
+texture = ExtResource("4_hull")
+offset = Vector2(0, -7)

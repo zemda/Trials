@@ -4,6 +4,7 @@ extends Node2D
 
 ## he came in under the roof
 signal entered
+signal broke
 
 const DOOR := 48.0
 const WALL := 8.0
@@ -17,11 +18,6 @@ const SLAB := 8.0
 # a dash breaks the lid this far before it gets there
 const REACH := Vector2(4.0, 16.0)
 const FADES := 0.25
-const BACK := Color(0.1, 0.11, 0.12)
-const STONE := Color(0.24, 0.27, 0.28)
-const LINE := Color(0.72, 0.8, 0.8)
-const CARRIES := Color.WHITE
-const WARM := Color(1.0, 0.62, 0.26, 0.5)
 
 @export var house: WalkingHouse
 ## px of porch beside the left and the right wall, 0 for none
@@ -45,7 +41,13 @@ var _open := 0.0:
 		if room != null:
 			room.modulate.a = value
 var _carries := false
+var _dark := false
 var _inside := false
+var _painter := InsidePainter.new()
+
+@onready var _chips: CPUParticles2D = $Chips
+@onready var _weed_left: Sprite2D = $WeedLeft
+@onready var _weed_right: Sprite2D = $WeedRight
 
 
 func _init() -> void:
@@ -117,6 +119,14 @@ func _build() -> void:
 		_walls.append(wall)
 		_doors.append(house.add_shape(Rect2(x - WALL * 0.5, high, WALL, DOOR)))
 	_set_shut(false)
+	_hang(_weed_left, -half, porches.x)
+	_hang(_weed_right, half, porches.y)
+
+
+func _hang(weed: Sprite2D, x: float, porch: float) -> void:
+	weed.visible = porch > 0.0
+	weed.position = Vector2(minf(x, x + signf(x) * porch), house.build.ridge + SLAB)
+	weed.region_rect.size.x = porch
 
 
 func _set_shut(shut_now: bool) -> void:
@@ -148,9 +158,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			_leave()
 	var open := move_toward(_open, float(inside), delta / FADES)
-	if open != _open or here != _carries:
+	if open != _open or here != _carries or house.blackout != _dark:
 		_open = open
 		_carries = here
+		_dark = house.blackout
 		queue_redraw()
 
 
@@ -162,7 +173,11 @@ func _leave() -> void:
 func _break() -> void:
 	is_broken = true
 	_lid.set_deferred(&"disabled", true)
+	_chips.position = Vector2(hatch.x + hatch.y * 0.5, LID * 0.5)
+	_chips.emission_rect_extents = Vector2(hatch.y, LID) * 0.5
+	_chips.restart()
 	GameManager.get_player().camera.shake(4.0, 0.2)
+	broke.emit()
 	queue_redraw()
 
 
@@ -175,34 +190,9 @@ func _show() -> void:
 func _draw() -> void:
 	var half := house.build.wall
 	var floor_y := house.build.ridge
-	var top := CEILING_TOP + CEILING_DEEP
 	if _open > 0.0:
-		draw_rect(Rect2(-half, top, half * 2.0, floor_y - top), Color(BACK, _open))
-		draw_line(Vector2(-half, floor_y), Vector2(half, floor_y), Color(LINE, _open), 2.0)
-		draw_line(Vector2(-half, top), Vector2(half, top), Color(LINE, _open), 1.0)
-		for side: float in [-1.0, 1.0]:
-			draw_line(Vector2(side * half, top), Vector2(side * half, floor_y - DOOR), Color(LINE, _open), WALL * 0.5)
-	for side: float in [-1.0, 1.0]:
-		var door := Rect2(side * half - (WALL if side > 0.0 else 0.0), floor_y - DOOR, WALL, DOOR)
-		draw_rect(door, STONE if is_shut else BACK)
-		draw_rect(door, LINE, false, 1.0)
-		var porch_wide := porches.x if side < 0.0 else porches.y
-		if porch_wide > 0.0 and not is_shut:
-			_draw_light(side * half, side * porch_wide, floor_y)
-	for porch in [Rect2(-half - porches.x, floor_y, porches.x, SLAB), Rect2(half, floor_y, porches.y, SLAB)]:
-		if porch.size.x > 0.0:
-			draw_rect(porch, STONE)
-			draw_rect(Rect2(porch.position, Vector2(porch.size.x, 2.0)), CARRIES if _carries else LINE)
-	if _lid != null and not is_broken:
-		var lid := Rect2(hatch.x, 0.0, hatch.y, LID)
-		draw_rect(lid, STONE)
-		draw_rect(lid, CARRIES if _carries else LINE, false, 1.0)
-		for i in range(1, 4):
-			draw_line(Vector2(hatch.x + hatch.y * i / 4.0 - 4.0, 0.0), Vector2(hatch.x + hatch.y * i / 4.0 + 4.0, LID), LINE, 1.0)
-
-
-# falls out of the open door onto the porch
-func _draw_light(x: float, reach: float, y: float) -> void:
-	var gone := Color(WARM, 0.0)
-	draw_polygon([Vector2(x, y - DOOR), Vector2(x + reach, y), Vector2(x, y)], [WARM, gone, WARM])
-	draw_rect(Rect2(minf(x, x - signf(reach) * WALL), y - DOOR, WALL, DOOR), WARM)
+		_painter.room(self, half, CEILING_TOP + CEILING_DEEP, floor_y, _open)
+	_painter.end_wall(self, -1.0, half, floor_y, porches.x, is_shut, not _dark, _carries)
+	_painter.end_wall(self, 1.0, half, floor_y, porches.y, is_shut, not _dark, _carries)
+	if _lid != null:
+		_painter.hatch(self, hatch.x, hatch.y, LID, is_broken, _carries)

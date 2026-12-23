@@ -5,6 +5,7 @@ extends TrapState
 
 func _enter() -> void:
 	pose()
+	shears.cue.say(&"shut")
 	shears.shut.emit()
 
 

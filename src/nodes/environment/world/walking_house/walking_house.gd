@@ -3,6 +3,15 @@ extends Node2D
 
 # a near foot came down in his row
 signal stamped(x: float)
+# any foot, 1 in his row at a trot
+signal trod(force: float)
+signal ducked
+signal leapt
+signal woke
+signal went_under
+signal knelt
+signal trembled
+signal called
 
 const GROUP := &"walking_houses"
 const BESIDE := 160.0
@@ -16,6 +25,9 @@ const GOES_OUT := 0.7
 const STAMP := Vector2(34.0, 62.0)
 const SAG := 2.5
 const THUD := 30.0
+# how hard it treads at a stroll and in another row
+const STROLLS := 0.7
+const BESIDE_HIM := 0.6
 # from more than 9 t up
 const HARD_FALL := 530.0
 const RIDER_REACH := 3.0
@@ -58,6 +70,8 @@ const SETTLED := 2.0
 @export var slips_past := false
 ## gives way under a hard landing or a slam
 @export var ducks := true
+## stiff knees only give way under a slam
+@export var stiff := false
 
 static var _herd: Array[WalkingHouse] = []
 # he stands on it, or stood there last
@@ -75,6 +89,8 @@ var lift := 0.0:
 		lift = value
 # neither window nor edge is lit
 var blackout := false
+# share of its windows that burn, they go out from behind
+var lit := 1.0
 
 var _start := Vector2.ZERO
 var _goal := Vector2.ZERO
@@ -127,6 +143,7 @@ func _ready() -> void:
 	_start = Vector2(global_position.x, row)
 	gait = HouseGait.new(build.hips, build.depth)
 	gait.foot_down.connect(_on_foot_down)
+	_heave.woke.connect(woke.emit)
 	_lay_stones()
 	var shape := RectangleShape2D.new()
 	shape.size = Vector2(build.deck.y - build.deck.x, _deck_shape.shape.get_rect().size.y)
@@ -146,6 +163,7 @@ func reset() -> void:
 	_led = false
 	lift = 0.0
 	blackout = false
+	lit = 1.0
 	_waits = 0.0
 	_held = held
 	_still = 0.0
@@ -275,7 +293,7 @@ func add_floor(part: Rect2, one_way := true) -> CollisionShape2D:
 	_floors.append(part)
 	var shape := add_shape(part)
 	shape.one_way_collision = one_way
-	shape.one_way_collision_margin = 4.0
+	shape.one_way_collision_margin = 14.0
 	return shape
 
 
@@ -286,7 +304,13 @@ func open_roof(from: float, to: float) -> void:
 	_deck_shape.position.x = build.deck.x + box.size.x * 0.5
 	var rest := add_shape(Rect2(to, 0.0, build.deck.y - to, box.size.y))
 	rest.one_way_collision = true
-	rest.one_way_collision_margin = 4.0
+	rest.one_way_collision_margin = 14.0
+
+
+## comes back to x from now on, and goes there now
+func move_home(x: float) -> void:
+	_start.x = x
+	run_home()
 
 
 func run_home() -> void:
@@ -298,23 +322,31 @@ func run_home() -> void:
 func slammed(_feet: Vector2) -> void:
 	if ducks and _rider() != null:
 		_still = 0.0
-		_heave.duck()
+		_duck()
+
+
+func _duck() -> void:
+	if _heave.duck():
+		ducked.emit()
 
 
 func leap() -> void:
 	_still = 0.0
 	_heave.leap()
+	leapt.emit()
 
 
 func go_under() -> void:
 	_still = 0.0
-	_heave.drown()
+	if _heave.drown():
+		went_under.emit()
 
 
 func kneel() -> void:
 	if not _heave.stays_down():
 		_still = 0.0
 		_heave.kneel()
+		knelt.emit()
 
 
 func is_gone() -> bool:
@@ -434,8 +466,8 @@ func _place() -> void:
 	var rider := _rider()
 	if rider != null and not _carries:
 		_sink.velocity += THUD
-		if ducks and _fall > HARD_FALL:
-			_heave.duck()
+		if ducks and not stiff and _fall > HARD_FALL:
+			_duck()
 	var player := GameManager.get_player()
 	_fall = player.velocity.y if player != null else 0.0
 	_carries = rider != null
@@ -506,6 +538,7 @@ func _show() -> void:
 	_pose.edge = 0.0 if blackout else _edge
 	_pose.flare = -1.0 if blackout else _flare
 	_pose.dark = _heave.dark()
+	_pose.lit = lit
 	_pose.take_feet(gait, _on_land().x - at.x, maxf(_heave.value + lift, 0.0))
 	_pose = _figure.capture(_pose)
 
@@ -513,4 +546,6 @@ func _show() -> void:
 func _on_foot_down(foot: HouseFoot) -> void:
 	if foot.at.z < build.depth * 0.5 and is_here():
 		stamped.emit(foot.at.x)
-	_sink.velocity += lerpf(STAMP.x, STAMP.y, clampf((velocity.length() + _land_speed()) / trot, 0.0, 1.0))
+	var pace := clampf((velocity.length() + _land_speed()) / trot, 0.0, 1.0)
+	_sink.velocity += lerpf(STAMP.x, STAMP.y, pace)
+	trod.emit(lerpf(STROLLS, 1.0, pace) * (1.0 if is_here() else BESIDE_HIM))

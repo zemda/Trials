@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
 [ext_resource type="Resource" path="res://levels/kit/kits/encore.tres" id="kit_res"]
 [ext_resource type="PackedScene" path="res://levels/depth/themes/encore.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/encore.tres" id="sound_res"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -29,3 +30,4 @@ params = Dictionary[StringName, Variant]({
 &"wall_rim": Color(0.3, 0.297, 0.285, 1),
 &"wall_tex": ExtResource("2_wall")
 })
+sound = ExtResource("sound_res")

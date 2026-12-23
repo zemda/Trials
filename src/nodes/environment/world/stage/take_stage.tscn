@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_take.gd" id="take"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_knocks.gd" id="knocks"]
 [ext_resource type="Script" path="res://nodes/environment/world/stage/states/state_curtain.gd" id="falls"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="Gradient" id="Fall"]
 offsets = PackedFloat32Array(0, 0.14, 0.34, 0.62, 1)
@@ -139,6 +140,7 @@ script = ExtResource("curtain")
 texture = ExtResource("velvet")
 
 [node name="Audience" parent="." node_paths=PackedStringArray("stage") instance=ExtResource("audience")]
+position = Vector2(-488, -352)
 stage = NodePath("..")
 
 [node name="Lamps" type="Node" parent="." node_paths=PackedStringArray("stage", "limelight", "footlights", "dust", "his_shadow")]
@@ -168,3 +170,24 @@ script = ExtResource("knocks")
 
 [node name="state_curtain" type="Node" parent="FSM"]
 script = ExtResource("falls")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 2200.0
+echo = 0.5
+
+[node name="Falls" type="Node2D" parent="Curtain"]
+position = Vector2(504, 200)
+script = ExtResource("sound_cue")
+reach = 1800.0
+
+[node name="Rises" type="Node2D" parent="Curtain"]
+position = Vector2(504, 200)
+script = ExtResource("sound_cue")
+reach = 1800.0
+note = 1.2
+
+[connection signal="knocked" from="." to="Sound" method="say" unbinds=1 binds=[&"knock"]]
+[connection signal="fell" from="Curtain" to="Curtain/Falls" method="say" binds=[&"curtain_falls"]]
+[connection signal="rose" from="Curtain" to="Curtain/Rises" method="say" binds=[&"curtain_falls"]]
+[connection signal="landed" from="Curtain" to="Curtain/Falls" method="say" binds=[&"curtain_lands"]]

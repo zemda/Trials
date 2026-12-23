@@ -6,11 +6,42 @@
 [ext_resource type="Script" path="res://nodes/environment/world/flies/cut/states/state_snaps.gd" id="snaps"]
 [ext_resource type="Script" path="res://nodes/environment/world/flies/cut/states/state_cut.gd" id="cut"]
 [ext_resource type="AudioStream" path="res://assets/effects_sounds/world/flies/string.wav" id="tone"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/air/rafter.svg" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/air/beam.svg" id="torn"]
 
 [node name="StringBeam" type="StaticBody2D"]
 script = ExtResource("beam")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Left" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("wood")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 16)
+
+[node name="End" type="Sprite2D" parent="Left"]
+texture = ExtResource("torn")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Right" type="Sprite2D" parent="."]
+visible = false
+texture_repeat = 2
+texture = ExtResource("wood")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 16)
+
+[node name="End" type="Sprite2D" parent="Right"]
+texture = ExtResource("torn")
+centered = false
+offset = Vector2(-16, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
 
 [node name="Tone" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("tone")
@@ -45,3 +76,9 @@ script = ExtResource("snaps")
 
 [node name="state_cut" type="Node" parent="FSM"]
 script = ExtResource("cut")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[connection signal="split" from="." to="Sound" method="say_at" binds=[&"flat_breaks"]]

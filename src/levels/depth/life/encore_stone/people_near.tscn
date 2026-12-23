@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/stone_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_stone/city_stone.gd" id="stone"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/column.svg" id="column"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/people/tall.svg" id="tall"]
+
+[node name="Near" type="Node2D"]
+z_index = -5
+texture_filter = 1
+script = ExtResource("plane")
+depth_scale = 0.83
+
+[node name="Column1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/air = 0
+position = Vector2(1070, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+
+[node name="Column2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/air = 0
+position = Vector2(2225, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+
+[node name="Column3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/air = 0
+position = Vector2(3385, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+
+[node name="Column4" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/air = 0
+position = Vector2(4530, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+
+[node name="Column5" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/air = 0
+position = Vector2(5690, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("column")
+centered = false
+offset = Vector2(-38, -420)
+
+[node name="Tall1" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0
+position = Vector2(4640, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(1, 4, 7)
+comes = 1
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 1
+
+[node name="Tall2" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0
+position = Vector2(4700, 16.386)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(6, 1, 4)
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 6
+
+[node name="Tall3" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0
+position = Vector2(4965, 16.386)
+scale = Vector2(-1.205, 1.205)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(3, 6, 1)
+comes = 2
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 3
+
+[node name="Tall4" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0
+position = Vector2(5030, 16.386)
+scale = Vector2(-1.205, 1.205)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(0, 3, 6)
+comes = 1
+heart = Vector2(0, -61)
+girth = 48.8
+
+[node name="Tall5" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.62
+instance_shader_parameters/air = 0
+position = Vector2(5085, 16.386)
+scale = Vector2(-1.205, 1.205)
+texture = ExtResource("tall")
+centered = false
+offset = Vector2(-54, -137)
+hframes = 4
+vframes = 2
+script = ExtResource("stone")
+poses = PackedInt32Array(5, 0, 3)
+comes = 3
+heart = Vector2(0, -61)
+girth = 48.8
+frame = 5

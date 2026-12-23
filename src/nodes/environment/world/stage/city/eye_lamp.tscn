@@ -1,11 +1,11 @@
 [gd_scene format=3]
 
-[sub_resource type="CanvasItemMaterial" id="glow"]
-blend_mode = 1
-light_mode = 1
+[ext_resource type="Shader" path="res://assets/shaders/stage/eye_lamp.gdshader" id="lamp"]
+
+[sub_resource type="ShaderMaterial" id="glow"]
+shader = ExtResource("lamp")
 
 [node name="EyeLamp" type="Polygon2D"]
 z_index = -2
 material = SubResource("glow")
 polygon = PackedVector2Array(0, -3, 24, -40, 480, -40, 480, 40, 24, 40, 0, 3)
-vertex_colors = PackedColorArray(1, 0.95, 0.8, 0.5, 1, 0.95, 0.8, 0.22, 1, 0.95, 0.8, 0.05, 1, 0.95, 0.8, 0.05, 1, 0.95, 0.8, 0.22, 1, 0.95, 0.8, 0.5)

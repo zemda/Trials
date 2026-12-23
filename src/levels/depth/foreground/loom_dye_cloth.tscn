@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/dye/near_cloth.svg" id="art"]
+
+[node name="LoomDyeCloth" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-154, 0, 318, 177)
+parts = Array[Rect2]([Rect2(-154, 0, 63, 176), Rect2(-91, 0, 64, 177), Rect2(-27, 0, 63, 174), Rect2(36, 0, 64, 173), Rect2(100, 0, 64, 172)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-154, 0)

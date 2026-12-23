@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/flies/hall.gdshader" id="hall"]
+[ext_resource type="Script" path="res://levels/depth/life/flies/house_show.gd" id="house_show"]
+[ext_resource type="Script" path="res://levels/depth/life/flies/halo.gd" id="halo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/hall.svg" id="hall_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/dead_a.svg" id="dead_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/dead_b.svg" id="dead_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/hall_front.svg" id="hall_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/chandelier.svg" id="chandelier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/stalls_far.svg" id="stalls_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/stalls.svg" id="stalls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/drape.svg" id="drape"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/side.svg" id="side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/morning.svg" id="morning"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/hall/quay.svg" id="quay"]
+
+[sub_resource type="ShaderMaterial" id="House"]
+shader = ExtResource("hall")
+shader_parameter/span = Vector2(0.0932, 0.9068)
+
+[sub_resource type="ShaderMaterial" id="Dead"]
+shader = ExtResource("hall")
+shader_parameter/span = Vector2(0.0932, 0.9068)
+shader_parameter/up = 11.0
+
+[sub_resource type="ShaderMaterial" id="Far"]
+shader = ExtResource("hall")
+shader_parameter/span = Vector2(0.05, 0.95)
+shader_parameter/up = 24.0
+shader_parameter/seat = 27.0
+shader_parameter/night = Color(0.1, 0.1, 0.15, 1)
+
+[sub_resource type="ShaderMaterial" id="Rows"]
+shader = ExtResource("hall")
+shader_parameter/span = Vector2(0.05, 0.95)
+shader_parameter/up = 27.0
+shader_parameter/seat = 35.0
+shader_parameter/night = Color(0.1, 0.1, 0.15, 1)
+
+[sub_resource type="ShaderMaterial" id="Cloth"]
+shader = ExtResource("hall")
+shader_parameter/span = Vector2(0, 5)
+shader_parameter/night = Color(0.14, 0.13, 0.2, 1)
+
+[sub_resource type="ShaderMaterial" id="Lustre"]
+shader = ExtResource("hall")
+shader_parameter/only = 7
+shader_parameter/night = Color(0.13, 0.13, 0.19, 1)
+
+[sub_resource type="ShaderMaterial" id="Dawn"]
+shader = ExtResource("hall")
+shader_parameter/only = 8
+shader_parameter/night = Color(0.42, 0.46, 0.6, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fades"]
+offsets = PackedFloat32Array(0, 0.12, 0.36, 1)
+colors = PackedColorArray(0.62, 0.4, 0.2, 1, 0.27, 0.155, 0.07, 1, 0.07, 0.036, 0.016, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("Fades")
+width = 640
+height = 640
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="ShaderMaterial" id="Side"]
+shader = ExtResource("hall")
+shader_parameter/span = Vector2(1, 8.5)
+shader_parameter/night = Color(0.15, 0.14, 0.19, 1)
+
+[node name="Hall" type="Node2D"]
+z_index = -5
+
+[node name="House" type="Node2D" parent="."]
+script = ExtResource("vista")
+region = Rect2(1040, -560, 904, 576)
+hidden_edge = 110.0
+home = Vector2(1440, -56)
+closed = true
+
+[node name="Tiers" type="SubViewport" parent="House"]
+script = ExtResource("vista_plane")
+near_scale = 0.34
+far_scale = 0.336
+distant = true
+level_shadows = false
+
+[node name="Below" type="ColorRect" parent="House/Tiers"]
+material = SubResource("Plain")
+offset_left = -590.0
+offset_top = 106.0
+offset_right = 590.0
+offset_bottom = 330.0
+color = Color(0.045, 0.028, 0.026, 1)
+
+[node name="Walls" type="Sprite2D" parent="House/Tiers"]
+material = SubResource("House")
+position = Vector2(-590, -490)
+texture = ExtResource("hall_2")
+centered = false
+
+[node name="DeadA" type="Sprite2D" parent="House/Tiers"]
+material = SubResource("Dead")
+position = Vector2(-590, -490)
+texture = ExtResource("dead_a")
+centered = false
+
+[node name="DeadB" type="Sprite2D" parent="House/Tiers"]
+material = SubResource("Dead")
+position = Vector2(-590, -490)
+texture = ExtResource("dead_b")
+centered = false
+
+[node name="Fronts" type="Sprite2D" parent="House/Tiers"]
+material = SubResource("House")
+position = Vector2(-590, -490)
+texture = ExtResource("hall_front")
+centered = false
+
+[node name="Halo" type="Sprite2D" parent="House/Tiers"]
+material = SubResource("Add")
+position = Vector2(0, -190)
+texture = SubResource("Glow")
+script = ExtResource("halo")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="Show" type="Node" parent="House/Tiers" node_paths=PackedStringArray("halo")]
+script = ExtResource("house_show")
+pictures = Array[ShaderMaterial]([SubResource("House"), SubResource("Dead"), SubResource("Far"), SubResource("Rows"), SubResource("Cloth"), SubResource("Lustre"), SubResource("Dawn"), SubResource("Side")])
+halo = NodePath("../Halo")
+
+[node name="Chandelier" type="SubViewport" parent="House"]
+script = ExtResource("vista_plane")
+near_scale = 0.5
+far_scale = 0.496
+distant = true
+level_shadows = false
+
+[node name="Bones" type="Sprite2D" parent="House/Chandelier"]
+material = SubResource("Lustre")
+position = Vector2(-95, -382)
+texture = ExtResource("chandelier")
+centered = false
+
+[node name="Far" type="SubViewport" parent="House"]
+script = ExtResource("vista_plane")
+near_scale = 0.6
+far_scale = 0.596
+distant = true
+level_shadows = false
+
+[node name="Row" type="Sprite2D" parent="House/Far"]
+material = SubResource("Far")
+position = Vector2(-480, -27)
+texture = ExtResource("stalls_far")
+centered = false
+
+[node name="Rows" type="SubViewport" parent="House"]
+script = ExtResource("vista_plane")
+near_scale = 0.76
+far_scale = 0.756
+distant = true
+level_shadows = false
+
+[node name="Row" type="Sprite2D" parent="House/Rows"]
+material = SubResource("Rows")
+position = Vector2(-560, -11)
+texture = ExtResource("stalls")
+centered = false
+
+[node name="Near" type="SubViewport" parent="House"]
+script = ExtResource("vista_plane")
+near_scale = 0.9
+far_scale = 0.896
+distant = true
+level_shadows = false
+
+[node name="Curtain" type="Sprite2D" parent="House/Near"]
+material = SubResource("Cloth")
+position = Vector2(-415, -517)
+texture = ExtResource("drape")
+centered = false
+
+[node name="Side" type="Sprite2D" parent="."]
+z_index = 2
+z_as_relative = false
+material = SubResource("Side")
+position = Vector2(768, -618)
+texture = ExtResource("side")
+centered = false
+
+[node name="Quay" type="Node2D" parent="."]
+script = ExtResource("vista")
+region = Rect2(1944, -560, 120, 576)
+hidden_edge = 8.0
+home = Vector2(1440, -56)
+
+[node name="Sea" type="SubViewport" parent="Quay"]
+script = ExtResource("vista_plane")
+near_scale = 0.05
+far_scale = 0.046
+distant = true
+level_shadows = false
+
+[node name="Morning" type="Sprite2D" parent="Quay/Sea"]
+material = SubResource("Dawn")
+position = Vector2(262, -550)
+texture = ExtResource("morning")
+centered = false
+
+[node name="Edge" type="SubViewport" parent="Quay"]
+script = ExtResource("vista_plane")
+near_scale = 0.9
+far_scale = 0.896
+distant = true
+level_shadows = false
+
+[node name="Bollards" type="Sprite2D" parent="Quay/Edge"]
+material = SubResource("Dawn")
+position = Vector2(472, 2)
+texture = ExtResource("quay")
+centered = false

@@ -2,6 +2,8 @@ class_name FallingWall
 extends StaticBody2D
 ## A wall that falls away from him in one piece and leaves the way open. Its place is its outer foot.
 
+signal landed
+
 ## 1 falls to the right
 @export_range(-1, 1, 2) var way := 1
 @export_range(0.1, 3.0, 0.1) var takes := 0.7
@@ -28,6 +30,7 @@ func _physics_process(delta: float) -> void:
 	if _over == 1.0:
 		set_physics_process(false)
 		GameManager.get_player().camera.shake(shake, 0.35)
+		landed.emit()
 
 
 func fall() -> void:

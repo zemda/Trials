@@ -2,16 +2,32 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/spool/spool_cradle.gd" id="1_c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/spool/loom_spool.tscn" id="2_s"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/spool_cradle.svg" id="3_frame"]
 
 [node name="SpoolCradle" type="Node2D"]
 script = ExtResource("1_c")
 
-[node name="Frame" type="Line2D" parent="."]
-points = PackedVector2Array(-40, 0, -34, -34, -28, -6, 4, -6, 6, -14)
-width = 3.0
-default_color = Color(0.46, 0.44, 0.5, 1)
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(-41, -37)
+texture = ExtResource("3_frame")
+centered = false
 
 [node name="A" parent="." instance=ExtResource("2_s")]
+speed = 300.0
+pickup = 600.0
+crushes = true
+bump = 0.28
+thuds = false
 
 [node name="B" parent="." instance=ExtResource("2_s")]
+speed = 300.0
+pickup = 600.0
+crushes = true
+bump = 0.28
+thuds = false
 visible = false
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0

@@ -2,19 +2,36 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/hung_stone.gd" id="1"]
 
-[sub_resource type="RectangleShape2D" id="Box"]
-size = Vector2(80, 24)
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/chain_bar.svg" id="bar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/chain_links_wide.svg" id="links"]
 
 [node name="HungStone" type="AnimatableBody2D"]
 sync_to_physics = false
 script = ExtResource("1")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
-position = Vector2(0, -12)
-shape = SubResource("Box")
 
 [node name="Art" type="Node2D" parent="."]
 
-[node name="Grey" type="Polygon2D" parent="Art"]
-color = Color(0.35, 0.42, 0.4, 1)
-polygon = PackedVector2Array(-40, -24, 40, -24, 40, 0, -40, 0)
+[node name="Chain" type="Line2D" parent="Art"]
+modulate = Color(0.56, 0.5, 0.42, 1)
+z_index = -2
+texture_repeat = 2
+width = 9.0
+texture = ExtResource("links")
+texture_mode = 1
+
+[node name="Bar" type="NinePatchRect" parent="Art"]
+material = ExtResource("stone")
+mouse_filter = 2
+offset_left = -40.0
+offset_top = -24.0
+offset_right = 40.0
+texture = ExtResource("bar")
+region_rect = Rect2(0, 0, 48, 24)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1

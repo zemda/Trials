@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/core/depth_dressing.gd" id="dressing"]
+[ext_resource type="Resource" path="res://levels/depth/themes/statuary_house_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_house_vista.tscn" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/house_floor.gd" id="floor"]
+[ext_resource type="Shader" path="res://assets/shaders/stone/house/house_floor.gdshader" id="ground"]
+[ext_resource type="Script" path="res://levels/depth/skin/skin_layer.gd" id="skin"]
+
+[sub_resource type="ShaderMaterial" id="Ground"]
+shader = ExtResource("ground")
+
+[node name="Depth" type="Node2D"]
+script = ExtResource("dressing")
+light = ExtResource("light")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]
+
+[node name="Floor" type="Node2D" parent="." node_paths=PackedStringArray("house") groups=["depth_full"]]
+z_index = 1
+script = ExtResource("floor")
+house = NodePath("../Vista/House")
+floors = PackedVector4Array(-64, 0, 2496, 200, 3536, 0, 5024, 200, 5024, -448, 6144, 90, 7536, 32, 8128, 200)
+
+[node name="Ground" type="ColorRect" parent="Floor"]
+material = SubResource("Ground")
+mouse_filter = 2
+
+[node name="Skin" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("skin")
+enabled = true

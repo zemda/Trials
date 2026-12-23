@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant.svg" id="slant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_eye_left.svg" id="slant_eye_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_eye_right.svg" id="slant_eye_right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_lid_left.svg" id="slant_lid_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/slant_lid_right.svg" id="slant_lid_right"]
+
+[node name="SlantMask" instance=ExtResource("mask")]
+open_for = 1.0
+shut_for = 1.2
+stirs_for = 0.4
+
+[node name="Look" parent="." index="0"]
+position = Vector2(20, 34)
+rotation = -0.523599
+thick = 72.0
+
+[node name="Face" parent="." index="1"]
+position = Vector2(0, 0)
+
+[node name="Post" parent="Face" index="0"]
+visible = false
+
+[node name="Bronze" parent="Face" index="1"]
+texture = ExtResource("slant")
+offset = Vector2(-31, -34)
+
+[node name="Left" parent="Face/Eyes" index="0"]
+texture = ExtResource("slant_eye_left")
+offset = Vector2(-31, -34)
+
+[node name="Right" parent="Face/Eyes" index="1"]
+texture = ExtResource("slant_eye_right")
+offset = Vector2(-31, -34)
+
+[node name="Left" parent="Face/Shut" index="0"]
+texture = ExtResource("slant_lid_left")
+offset = Vector2(-31, -34)
+
+[node name="Right" parent="Face/Shut" index="1"]
+texture = ExtResource("slant_lid_right")
+offset = Vector2(-31, -34)

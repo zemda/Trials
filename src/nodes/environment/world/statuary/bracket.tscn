@@ -4,3 +4,4 @@
 
 [node name="Bracket" instance=ExtResource("hook")]
 one_time_use_chance = 0.5
+x_scale = 2

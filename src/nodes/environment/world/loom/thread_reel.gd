@@ -1,6 +1,6 @@
 class_name ThreadReel
 extends Hauler
-## X winds him back along his newest thread to where it began. A flat one throws him on along its line, a ladder throws him up. Once until he has stood again.
+## X winds him back along the thread he went over last, to where he came onto it. A flat one throws him on along its line, a ladder throws him up. Once until he has stood again.
 
 ## the ability and its key
 const ACTION := &"reel"
@@ -9,6 +9,8 @@ const NEAR := 0.5
 ## share of the way he should make in a tick, under it something is in his way
 const STUCK := 0.25
 const STUCK_TIME := 0.05
+## px from its end where he steps onto a thread
+const STEP := 24.0
 
 @export var spool: ThreadSpool
 @export var speed := 600.0
@@ -25,6 +27,10 @@ const STUCK_TIME := 0.05
 @export var dyed := Color(0.72, 0.47, 0.86)
 
 var _line: ThreadLine
+## in the order he went over them
+var _crossed: Array[ThreadLine] = []
+var _walked: ThreadLine
+var _came := Vector2.INF
 var _asked := 0.0
 var _spent := false
 var _time := 0.0
@@ -37,15 +43,20 @@ var _before := Vector2.ZERO
 
 @onready var _player: Player = GameManager.get_player()
 @onready var _glow: Sprite2D = $Glow
+@onready var _cue: SoundCue = $Cue
+@onready var _winds: SoundLoop = $Winds
 
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 	# after the spool
 	process_physics_priority = 15
+	spool.laid.connect(_went_over)
 
 
 func reset() -> void:
+	_crossed.clear()
+	_walked = null
 	_asked = 0.0
 	_spent = false
 
@@ -61,10 +72,13 @@ func pull(delta: float) -> Vector2:
 	if _time < tight_time:
 		var left := 1.0 - _time / tight_time
 		return (_start + _arrives * _time * left * left - feet) / delta
+	_winds.global_position = feet
+	_winds.turn(true)
 	var way := _target - feet
 	if way.dot(_way) <= NEAR:
 		var thrown := _throw()
 		_player.jump.launch()
+		_cue.say_at(feet, &"flung")
 		_let_line_go()
 		return thrown
 	_stuck = _stuck + delta if (feet - _before).dot(_way) < speed * delta * STUCK else 0.0
@@ -93,6 +107,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_asked = buffer if Input.is_action_just_pressed(ACTION) else maxf(_asked - delta, 0.0)
 	_spent = _spent and not _player.is_on_floor()
+	_watch_feet()
 	var line := _ready_line()
 	_show_end(line)
 	if _asked > 0.0 and line != null and _touches(line) and can_haul(_player):
@@ -102,8 +117,40 @@ func _physics_process(delta: float) -> void:
 func _ready_line() -> ThreadLine:
 	if _spent or is_pulling() or not _player.abilities.has(ACTION):
 		return null
-	var line := spool.newest()
+	var line := _last_crossed()
 	return line if line != null and line.holds and line.way in [ThreadLine.Way.LOOSE, ThreadLine.Way.TIED] else null
+
+
+func _last_crossed() -> ThreadLine:
+	var newest := spool.newest()
+	if newest != null and newest.way == ThreadLine.Way.LOOSE:
+		return newest
+	while not _crossed.is_empty() and _crossed.back() not in spool.lines():
+		_crossed.pop_back()
+	return newest if _crossed.is_empty() else _crossed.back()
+
+
+func _watch_feet() -> void:
+	var under: ThreadLine = null
+	for line in spool.lines():
+		if line.carries(_player):
+			under = line
+	if under == _walked:
+		return
+	var feet := _feet()
+	if _walked != null and _came != Vector2.INF and _player.is_on_floor() and feet.distance_to(_came) > _walked.length() - STEP:
+		_walked.began = _came
+		_went_over(_walked)
+	_walked = under
+	_came = Vector2.INF
+	if under != null:
+		var end := under.left if feet.distance_to(under.left) < feet.distance_to(under.right) else under.right
+		_came = end if feet.distance_to(end) < STEP else Vector2.INF
+
+
+func _went_over(line: ThreadLine) -> void:
+	_crossed.erase(line)
+	_crossed.append(line)
 
 
 func _take(line: ThreadLine) -> void:
@@ -129,6 +176,8 @@ func _take(line: ThreadLine) -> void:
 
 func _let_line_go() -> void:
 	_spent = true
+	if _winds.is_inside_tree():
+		_winds.turn(false)
 	_line.roll_up()
 	_line = null
 

@@ -34,6 +34,11 @@ func sees(point: Vector2) -> bool:
 	return lamp_on(Rect2(point, Vector2.ZERO)) != NOBODY
 
 
+## his first, then those of his old selves, the ones that are out are hidden
+func lamps() -> Array[Node2D]:
+	return _lights
+
+
 ## the eyes it is seen with. way is where they have to look, 0 any
 func lamp_on(body: Rect2, way := 0) -> Vector2:
 	if way != -side and _shines(eyes(), side, body):

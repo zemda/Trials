@@ -1,34 +1,37 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_08fkg"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_o817l"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_circ2"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/loose_ground.gd" id="loose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_ruin.svg" id="ruin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_pier.svg" id="pier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_ledge.svg" id="ledge"]
 
 [node name="B01ItThrows" type="Node2D" unique_id=796949553]
+
+[node name="Ruin" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(-460, -160)
+texture = ExtResource("ruin")
+centered = false
 
 [node name="Tiles" parent="." unique_id=867790547 instance=ExtResource("1_08fkg")]
 tile_map_data = PackedByteArray("AADo//7/AQAAAAAAAADo////AQAAAAEAAADo/wAAAQAAAAEAAADo/wEAAQAAAAEAAADo/wIAAQAAAAEAAADo/wMAAQAAAAEAAADo/wQAAQAAAAEAAADo/wUAAQAAAAEAAADo/wYAAQAAAAEAAADo/wcAAQAAAAEAAADo/wgAAQAAAAEAAADo/wkAAQAAAAEAAADo/woAAQAAAAEAAADo/wsAAQAAAAEAAADo/wwAAQAAAAEAAADo/w0AAQAAAAEAAADo/w4AAQAAAAEAAADo/w8AAQAAAAEAAADo/xAAAQAAAAIAAADp//7/AQABAAAAAADp////AQABAAEAAADp/wAAAQABAAEAAADp/wEAAQABAAEAAADp/wIAAQABAAEAAADp/wMAAQABAAEAAADp/wQAAQABAAEAAADp/wUAAQABAAEAAADp/wYAAQABAAEAAADp/wcAAQABAAEAAADp/wgAAQABAAEAAADp/wkAAQABAAEAAADp/woAAQABAAEAAADp/wsAAQABAAEAAADp/wwAAQABAAEAAADp/w0AAQABAAEAAADp/w4AAQABAAEAAADp/w8AAQABAAEAAADp/xAAAQABAAIAAADq//7/AQABAAAAAADq////AQABAAEAAADq/wAAAQABAAEAAADq/wEAAQABAAEAAADq/wIAAQABAAEAAADq/wMAAQABAAEAAADq/wQAAQABAAEAAADq/wUAAQABAAEAAADq/wYAAQABAAEAAADq/wcAAQABAAEAAADq/wgAAQABAAEAAADq/wkAAQABAAEAAADq/woAAQABAAEAAADq/wsAAQABAAEAAADq/wwAAQABAAEAAADq/w0AAQABAAEAAADq/w4AAQABAAEAAADq/w8AAQABAAEAAADq/xAAAQABAAIAAADr//7/AQABAAAAAADr////AQABAAEAAADr/wAAAQABAAEAAADr/wEAAQABAAEAAADr/wIAAQABAAEAAADr/wMAAQABAAEAAADr/wQAAQABAAEAAADr/wUAAQABAAEAAADr/wYAAQABAAEAAADr/wcAAQABAAEAAADr/wgAAQABAAEAAADr/wkAAQABAAEAAADr/woAAQABAAEAAADr/wsAAQABAAEAAADr/wwAAQABAAEAAADr/w0AAQABAAEAAADr/w4AAQABAAEAAADr/w8AAQABAAEAAADr/xAAAQABAAIAAADs//7/AQABAAAAAADs////AQABAAEAAADs/wAAAQABAAEAAADs/wEAAQABAAEAAADs/wIAAQABAAEAAADs/wMAAQABAAEAAADs/wQAAQABAAEAAADs/wUAAQABAAEAAADs/wYAAQABAAEAAADs/wcAAQABAAEAAADs/wgAAQABAAEAAADs/wkAAQABAAEAAADs/woAAQABAAEAAADs/wsAAQABAAEAAADs/wwAAQABAAEAAADs/w0AAQABAAEAAADs/w4AAQABAAEAAADs/w8AAQABAAEAAADs/xAAAQABAAIAAADt//7/AQACAAAAAADt////AQACAAEAAADt/wAAAQACAAEAAADt/wEAAQACAAEAAADt/wIAAQACAAEAAADt/wMAAQACAAEAAADt/wQAAQACAAEAAADt/wUAAQACAAEAAADt/wYAAQACAAEAAADt/wcAAQACAAEAAADt/wgAAQACAAEAAADt/wkAAQACAAEAAADt/woAAQACAAEAAADt/wsAAQACAAEAAADt/wwAAQACAAEAAADt/w0AAQACAAEAAADt/w4AAQACAAEAAADt/w8AAQACAAEAAADt/xAAAQACAAIAAADw/+7/AQAAAAMAAADx/+7/AQABAAMAAADy/+7/AQABAAMAAADz/+7/AQABAAMAAAD0/+7/AQABAAMAAAD1/+7/AQABAAMAAAD2/+7/AQABAAMAAAD3/+7/AQACAAMAAAA=")
 
-[node name="Frame" type="ReferenceRect" parent="." unique_id=1009138470]
-offset_left = -416.0
-offset_top = -544.0
-offset_bottom = 308.0
-mouse_filter = 2
+[node name="Pier" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(-384, -29)
+texture = ExtResource("pier")
+centered = false
 
-[node name="Entry" type="Marker2D" parent="." unique_id=573482153]
-position = Vector2(-336, -40)
-
-[node name="Number" type="Label" parent="." unique_id=235931390]
-z_index = -4
-offset_left = -376.0
-offset_top = -152.0
-offset_right = -376.0
-offset_bottom = -152.0
-theme_override_fonts/font = ExtResource("2_o817l")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "5.1"
+[node name="Ledge" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(-256, -285)
+texture = ExtResource("ledge")
+centered = false
 
 [node name="Checkpoint" parent="." unique_id=1798930513 instance=ExtResource("3_circ2")]
 position = Vector2(-336, -52)
@@ -36,15 +39,3 @@ position = Vector2(-336, -52)
 [node name="LooseGround" type="Node2D" parent="."]
 position = Vector2(-336, -32)
 script = ExtResource("loose")
-
-[node name="Pieces" type="Node2D" parent="." unique_id=444444002]
-
-[node name="5_1 F footfall" type="Marker2D" parent="Pieces" unique_id=2059807521]
-editor_description = "5.1 F footfall: x 11, u 2. every 2 s, loose stones hop 3 t, a jump within 0.15 s of the thud goes 10 t"
-position = Vector2(-336, -32)
-gizmo_extents = 16.0
-
-[node name="5_1 k calf swims after" type="Marker2D" parent="Pieces" unique_id=1077264573]
-editor_description = "5.1 k calf swims after: x 2, u -15.5. roof u -3. "
-position = Vector2(-480, 248)
-gizmo_extents = 16.0

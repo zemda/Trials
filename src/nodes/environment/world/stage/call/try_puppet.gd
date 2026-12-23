@@ -119,15 +119,20 @@ func show_at(fraction: float) -> void:
 	if _up > 0.0:
 		_get_up()
 	if not _hangs:
-		position = at
+		position = at + _lifted()
 	queue_redraw()
 
 
 func _sway() -> void:
 	var calm := smoothstep(0.0, SETTLES, _hung) * (1.0 - _up)
 	var aside := SWAY.x * calm * sin(_hung * SWAY.y + _phase)
-	position = _place + Vector2(aside, 0.0)
+	position = _place + _lifted() + Vector2(aside, 0.0)
 	rotation = aside / 200.0
+
+
+## a larger one stands on the same ground
+func _lifted() -> Vector2:
+	return FEET * (1.0 - scale.y)
 
 
 func _get_up() -> void:
@@ -146,7 +151,7 @@ func _draw() -> void:
 	var tone := Color(STRING, strings_seen)
 	for i in STRINGS:
 		var end := _drawn.points[PuppetFigure.SEEN_AT[i]] + (PuppetFigure.CROWN if i == PuppetFigure.NECK else Vector2.ZERO)
-		draw_line(end, Vector2(PuppetFigure.TIED_AT[i].x * 0.4, ceiling - position.y), tone, 1.0)
+		draw_line(end, Vector2(PuppetFigure.TIED_AT[i].x * 0.4, (ceiling - position.y) / scale.y), tone, 1.0)
 	RigPainter.paint(self, _drawn)
 	if _drawn.holds():
 		RigPainter.paint_held(self, _drawn)

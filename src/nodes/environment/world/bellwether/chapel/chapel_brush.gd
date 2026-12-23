@@ -4,6 +4,8 @@ extends HousePainter
 const ART := "res://assets/sprites/world/chapel/"
 const SILL := preload(ART + "sill.svg")
 const STUMP := preload(ART + "stump.svg")
+const BOARDS := preload(ART + "boards.svg")
+const POOL := preload(ART + "pool.svg")
 # from her back wall and the play height of the roofs, y down
 const BED_Y := 248.0
 const PIVOT := Vector2(288.0, -144.0)
@@ -11,6 +13,9 @@ const DEEP := 208.0
 const RIDGE := -520.0
 const FLOOR := -144.0
 const BELLY := -128.0
+const WATER := -150.0
+const POOL_ENDS := Vector2(48.0, 390.0)
+const FRONT_WALL := 560.0
 const SILL_AT := Vector2(-16.0, -176.0)
 # what the bell tears out of the sill
 const HOLE := Vector2(256.0, 320.0)
@@ -20,8 +25,7 @@ const SPLASH_LIFE := 2.4
 var pose: ChapelPose
 
 var _line := PackedVector2Array()
-var _quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
-var _quad_uv := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _slabs := DeepSheet.new(Vector2(0.0, DEEP / 48.0), Vector2(6.0, 0.0))
 
 
 func begin(canvas: CanvasItem, shown: ChapelPose, center: Vector2) -> void:
@@ -50,15 +54,17 @@ func _panel(art: Texture2D, corner: Vector2, z: float, tone := BODY, part := Rec
 
 
 func _slab(art: Texture2D, from: float, to: float, y: float) -> void:
+	_sheet(_slabs, art, Vector2(from, y), Vector2(to, y))
+
+
+func _sheet(sheet: DeepSheet, art: Texture2D, foot: Vector2, head: Vector2) -> void:
 	_canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
-	var step := (to - from) / 6.0
-	for i in 6:
-		for corner in 4:
-			var right := corner == 1 or corner == 2
-			var z := DEEP if corner > 1 else 0.0
-			_quad[corner] = _seen(_over(Vector2(from + step * (i + float(right)), y), z))
-			_quad_uv[corner] = Vector2(float(right), z / 48.0)
-		_canvas.draw_colored_polygon(_quad, BODY, _quad_uv, art)
+	sheet.draw(_canvas, art, _near(foot), _near(head), _center, DEEP, BODY)
+
+
+func _near(spot: Vector2) -> Vector2:
+	var at := _over(spot, 0.0)
+	return Vector2(at.x, water - at.y)
 
 
 func _waves(place: Vector2, since: float, reach: float) -> void:

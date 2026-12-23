@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/candle_glow.gdshader" id="shade_candle_glow"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/lamp_wall.gdshader" id="shade_lamp_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wall.svg" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/dyed.svg" id="dyed"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_loom/shears_shadow.gd" id="shears_shadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/shears_fingers.svg" id="shears_fingers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/shears_thumb.svg" id="shears_thumb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/beam.svg" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/post_l.svg" id="post_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/post_r.svg" id="post_r"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+shader = ExtResource("shade_candle_glow")
+shader_parameter/flicker = 0.05
+shader_parameter/seed = 4.0
+
+[sub_resource type="ShaderMaterial" id="Wall"]
+shader = ExtResource("shade_lamp_wall")
+shader_parameter/lamp = Vector2(486, 294)
+shader_parameter/reach = 210.0
+shader_parameter/glow = Color(0.17, 0.12, 0.24, 1)
+shader_parameter/dusk = Color(0.105, 0.085, 0.135, 1)
+shader_parameter/flicker = 0.07
+
+[node name="ShearsPlanes" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(2296, -640, 1008, 780)
+home = Vector2(2304, 0)
+closed = true
+
+[node name="Room" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.5
+far_scale = 0.496
+
+[node name="Wall" type="Sprite2D" parent="Room"]
+material = SubResource("Wall")
+position = Vector2(-216, -334)
+texture = ExtResource("wall")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 936, 480)
+
+[node name="Cloth" type="Sprite2D" parent="Room"]
+material = SubResource("Lit")
+position = Vector2(-40, -310)
+texture = ExtResource("dyed")
+centered = false
+
+[node name="Somebody" type="Node2D" parent="Room" node_paths=PackedStringArray("fingers", "thumb")]
+position = Vector2(262, -142)
+script = ExtResource("shears_shadow")
+fingers = NodePath("Fingers")
+thumb = NodePath("Thumb")
+
+[node name="Fingers" type="Sprite2D" parent="Room/Somebody"]
+material = SubResource("Plain")
+position = Vector2(0, 0)
+texture = ExtResource("shears_fingers")
+centered = false
+offset = Vector2(-202, -342)
+texture_filter = 2
+
+[node name="Thumb" type="Sprite2D" parent="Room/Somebody"]
+material = SubResource("Plain")
+position = Vector2(0, 0)
+texture = ExtResource("shears_thumb")
+centered = false
+offset = Vector2(-202, -342)
+texture_filter = 2
+
+[node name="Beam" type="Sprite2D" parent="Room"]
+material = SubResource("Plain")
+position = Vector2(-250, -340)
+texture = ExtResource("beam")
+centered = false
+
+[node name="Posts" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.64
+far_scale = 0.636
+still = true
+
+[node name="Left" type="Sprite2D" parent="Posts"]
+material = SubResource("Plain")
+position = Vector2(-150, -400)
+texture = ExtResource("post_l")
+centered = false
+
+[node name="Right" type="Sprite2D" parent="Posts"]
+material = SubResource("Plain")
+position = Vector2(640, -400)
+texture = ExtResource("post_r")
+centered = false

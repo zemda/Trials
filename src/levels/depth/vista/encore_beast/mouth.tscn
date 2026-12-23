@@ -1,0 +1,454 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/turns_with_set.gd" id="turns_with_set"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/mouth/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/mouth/middle.svg" id="middle"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/beast_mouth.tres" id="beast_mouth"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/one_after_another.gd" id="one_after_another"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/mouth/plates.svg" id="plates"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/mouth/near_thin.svg" id="near_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/mouth/near.svg" id="near"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="MiddleSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("middle_thin")
+shader_parameter/from = Vector2(256.88, 330)
+shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="NearSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("near_thin")
+shader_parameter/from = Vector2(300.92, 330)
+shader_parameter/strength = 0.3
+
+[node name="Mouth" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(5600, -332, 1152, 440)
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.62
+far_scale = 0.61
+
+[node name="Turned" type="Node2D" parent="Middle"]
+script = ExtResource("turns_with_set")
+
+[node name="Middle" type="Sprite2D" parent="Middle/Turned"]
+material = SubResource("MiddleSkin")
+position = Vector2(3309, -334)
+texture = ExtResource("middle")
+centered = false
+
+[node name="Lit" type="Node" parent="Middle/Turned/Middle"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_mouth")
+
+[node name="Plates" type="Node2D" parent="Middle/Turned"]
+script = ExtResource("one_after_another")
+lift = 0
+turn = 0.045
+breath = 4.6
+apart = 0.22
+jolt = 2
+jolt_turn = 0.16
+pace = 46
+
+[node name="Plate1" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3784, -123)
+scale = Vector2(1, 0.31)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 0
+
+[node name="Plate2" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3798, -133)
+scale = Vector2(1, 0.32)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 1
+
+[node name="Plate3" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3814, -141)
+scale = Vector2(1, 0.39)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 2
+
+[node name="Plate4" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3827, -146)
+scale = Vector2(1, 0.52)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 3
+
+[node name="Plate5" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3843, -152)
+scale = Vector2(1, 0.57)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 4
+
+[node name="Plate6" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3859, -158)
+scale = Vector2(1, 0.69)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 5
+
+[node name="Plate7" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3878, -164)
+scale = Vector2(1, 0.75)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 0
+
+[node name="Plate8" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3891, -167)
+scale = Vector2(1, 0.82)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 1
+
+[node name="Plate9" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3909, -171)
+scale = Vector2(1, 0.83)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 2
+
+[node name="Plate10" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3927, -174)
+scale = Vector2(1, 0.89)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 3
+
+[node name="Plate11" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3955, -180)
+scale = Vector2(1, 0.82)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 4
+
+[node name="Plate12" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3973, -183)
+scale = Vector2(1, 0.91)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 5
+
+[node name="Plate13" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(3989, -184)
+scale = Vector2(1, 0.86)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 0
+
+[node name="Plate14" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4005, -185)
+scale = Vector2(1, 0.83)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 1
+
+[node name="Plate15" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4023, -187)
+scale = Vector2(1, 0.87)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 2
+
+[node name="Plate16" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4038, -188)
+scale = Vector2(1, 0.79)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 3
+
+[node name="Plate17" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4054, -189)
+scale = Vector2(1, 0.73)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 4
+
+[node name="Plate18" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4067, -190)
+scale = Vector2(1, 0.76)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 5
+
+[node name="Plate19" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4085, -192)
+scale = Vector2(1, 0.73)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 0
+
+[node name="Plate20" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4103, -192)
+scale = Vector2(1, 0.76)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 1
+
+[node name="Plate21" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4118, -193)
+scale = Vector2(1, 0.65)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 2
+
+[node name="Plate22" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4132, -193)
+scale = Vector2(1, 0.63)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 3
+
+[node name="Plate23" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4144, -193)
+scale = Vector2(1, 0.61)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 4
+
+[node name="Plate24" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4159, -194)
+scale = Vector2(1, 0.67)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 5
+
+[node name="Plate25" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4175, -194)
+scale = Vector2(1, 0.67)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 0
+
+[node name="Plate26" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4191, -195)
+scale = Vector2(1, 0.63)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 1
+
+[node name="Plate27" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4209, -195)
+scale = Vector2(1, 0.65)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 2
+
+[node name="Plate28" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4242, -196)
+scale = Vector2(1, 0.6)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 3
+
+[node name="Plate29" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4261, -196)
+scale = Vector2(1, 0.56)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 4
+
+[node name="Plate30" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4290, -195)
+scale = Vector2(1, 0.67)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 5
+
+[node name="Plate31" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4318, -195)
+scale = Vector2(1, 0.69)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 0
+
+[node name="Plate32" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4333, -195)
+scale = Vector2(1, 0.56)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 1
+
+[node name="Plate33" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4348, -195)
+scale = Vector2(1, 0.63)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 2
+
+[node name="Plate34" type="Sprite2D" parent="Middle/Turned/Plates"]
+texture_filter = 1
+material = SubResource("Plain")
+position = Vector2(4361, -195)
+scale = Vector2(1, 0.59)
+texture = ExtResource("plates")
+centered = false
+offset = Vector2(-15, -8)
+hframes = 6
+frame = 3
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.83
+far_scale = 0.82
+
+[node name="Turned" type="Node2D" parent="Near"]
+script = ExtResource("turns_with_set")
+
+[node name="Near" type="Sprite2D" parent="Near/Turned"]
+material = SubResource("NearSkin")
+position = Vector2(4572, -350)
+texture = ExtResource("near")
+centered = false
+
+[node name="Lit" type="Node" parent="Near/Turned/Near"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_mouth")

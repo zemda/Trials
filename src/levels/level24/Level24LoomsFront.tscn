@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/looms_weights.tscn" id="weights"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/looms_limp.tscn" id="limp"]
+
+[node name="LoomsFront" type="Node2D"]
+
+[node name="Weights" type="Node2D" parent="."]
+modulate = Color(0.38, 0.36, 0.44, 1)
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("weights")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.667, 0.667)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(150, 296)
+
+[node name="Limp" type="Node2D" parent="."]
+modulate = Color(0.15, 0.14, 0.18, 1)
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.5
+piece_scene = ExtResource("limp")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(0.667, 0.667)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(1930, -340)

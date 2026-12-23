@@ -32,7 +32,9 @@ func _turn(degrees: float, time: float, ease_type: Tween.EaseType) -> void:
 
 func _on_below_body_entered(_body: Node2D) -> void:
 	_turn(opens, swing_time, Tween.EASE_OUT)
+	($Cue as SoundCue).say(&"flap")
 
 
 func _on_below_body_exited(_body: Node2D) -> void:
 	_turn(0.0, shut_time, Tween.EASE_IN)
+	($Cue as SoundCue).say(&"flap", 0.6)

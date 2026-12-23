@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_jk4y4"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_ocuks"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_6ncgf"]
-[ext_resource type="Resource" path="res://levels/background/themes/loom.tres" id="4_p7uy5"]
+[ext_resource type="Resource" path="res://levels/background/themes/loom_weaver.tres" id="4_p7uy5"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_l2tg5"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_pj822"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_spool.tscn" id="7_go5w3"]
@@ -17,6 +17,9 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_fight.tscn" id="15_fight"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shuttle.tscn" id="16_shuttle"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_shuttle_cue.gd" id="16_shuttle_cue"]
+[ext_resource type="PackedScene" path="res://levels/level24/Level24WeaverFront.tscn" id="22_front"]
+[ext_resource type="PackedScene" path="res://levels/level24/Level24WeaverHall.tscn" id="23_hall"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/lift_tackle.tscn" id="24_tackle"]
 
 [node name="Level24Weaver" type="Node2D" unique_id=552460287 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_jk4y4")
@@ -49,6 +52,17 @@ position = Vector2(656, 504)
 [node name="Map" type="Node" parent="." unique_id=1340911977]
 
 [node name="base" parent="Map" unique_id=1641181278 groups=["Wrappable"] instance=ExtResource("6_pj822")]
+
+[node name="WeaverHall" parent="." instance=ExtResource("23_hall")]
+
+[node name="TackleLeft" parent="." node_paths=PackedStringArray("lift") instance=ExtResource("24_tackle")]
+position = Vector2(318, -322)
+lift = NodePath("../WeaverFight/Lift")
+
+[node name="TackleRight" parent="." node_paths=PackedStringArray("lift") instance=ExtResource("24_tackle")]
+position = Vector2(514, -322)
+scale = Vector2(-1, 1)
+lift = NodePath("../WeaverFight/Lift")
 
 [node name="ThreadSpool" parent="." unique_id=1684964345 instance=ExtResource("7_go5w3")]
 position = Vector2(416, 624)
@@ -91,3 +105,4 @@ script = ExtResource("16_shuttle_cue")
 fight = NodePath("../../WeaverFight")
 shuttle = NodePath("..")
 
+[node name="WeaverFront" parent="." instance=ExtResource("22_front")]

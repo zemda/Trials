@@ -3,6 +3,17 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_rlo5y"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_s8ipl"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_0yua8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/take_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://nodes/environment/shared/reach/reach.gd" id="reach"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/curtain_up.gd" id="up"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/marks/stand_mark.gd" id="stand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/marks/stand_mark.tscn" id="stand_mark"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/puppet/take_puppet.tscn" id="puppet"]
+[ext_resource type="Resource" path="res://nodes/environment/world/stage/puppet/woods/cherry.tres" id="cherry"]
+[ext_resource type="Resource" path="res://nodes/environment/world/stage/puppet/woods/pine.tres" id="pine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_feet.svg" id="feet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/chalk_board.svg" id="board"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
 
 [node name="B04TwoOfMe" type="Node2D" unique_id=1519340737]
 
@@ -31,17 +42,55 @@ text = "1.4"
 [node name="Checkpoint" parent="." unique_id=138405758 instance=ExtResource("3_0yua8")]
 position = Vector2(88, -20)
 
-[node name="1-4 F place" type="Marker2D" parent="." unique_id=265464376]
-position = Vector2(240, 0)
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(240, -8)
 
-[node name="1-4 * chalk feet A" type="Marker2D" parent="." unique_id=1204382771]
-editor_description = "take A stands"
+[node name="Stage" parent="." node_paths=PackedStringArray("start") instance=ExtResource("stage")]
 position = Vector2(488, 0)
+start = NodePath("../Start")
+goal = Rect2(56, -140, 560, 24)
 
-[node name="1-4 * chalk feet B" type="Marker2D" parent="." unique_id=1892999553]
-editor_description = "take B stands on the head of A"
-position = Vector2(488, -36)
+[node name="Footlights" parent="Stage" index="1"]
+lamps = PackedVector2Array(-408, 0, -344, 0, -280, 0, -216, 0, -152, 0, -88, 0, -24, 0, 40, 0)
 
-[node name="1-4 = edge" type="Marker2D" parent="." unique_id=1649727753]
-editor_description = "free edge x 24-62"
-position = Vector2(544, -128)
+[node name="Curtain" parent="Stage"]
+position = Vector2(-568, -360)
+width = 1300
+
+[node name="CurtainUp" type="Node" parent="Stage" node_paths=PackedStringArray("stage")]
+script = ExtResource("up")
+stage = NodePath("..")
+
+[node name="Mark" parent="Stage" index="0"]
+z_index = -1
+script = ExtResource("stand")
+
+[node name="Chalk" parent="Stage/Mark" index="0"]
+position = Vector2(0, -5)
+texture = ExtResource("feet")
+
+[node name="Reach" type="Node" parent="Stage"]
+script = ExtResource("reach")
+area = Rect2(2176, -560, 1152, 800)
+
+[node name="Puppet" parent="Stage" index="4"]
+wood = ExtResource("pine")
+stays = 8.0
+
+[node name="B" parent="Stage" instance=ExtResource("stand_mark")]
+position = Vector2(0, -36)
+
+[node name="PuppetB" parent="Stage" instance=ExtResource("puppet")]
+wood = ExtResource("cherry")
+stays = 8.0
+
+[node name="Board" type="Sprite2D" parent="." ]
+z_index = -2
+texture_filter = 2
+position = Vector2(488, -26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("board")
+
+[node name="View" parent="." instance=ExtResource("view")]
+between = Vector2(2208, 2844)
+left = 2200

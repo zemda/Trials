@@ -31,9 +31,12 @@ var _body := VerletBody.new()
 var _before := PackedVector2Array()
 var _drawn := PackedVector2Array()
 
+@onready var _line: Line2D = $Line
+
 
 func _ready() -> void:
 	super()
+	_line.width = width + 2.0
 	add_to_group(LevelManager.STANDS_STILL)
 	for i in STICKS + 1:
 		_body.add_point(sewn)
@@ -76,11 +79,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if visible:
-		queue_redraw()
-
-
-func _draw() -> void:
+	if not visible:
+		return
 	var fraction := Engine.get_physics_interpolation_fraction()
 	_drawn[0] = sewn
 	var from := _before[0].lerp(_body.points[0], fraction)
@@ -89,8 +89,8 @@ func _draw() -> void:
 		var share := i / float(STICKS)
 		var tight := from.lerp(to, share) + Vector2(sin(share * PI * 3.0) * tremble * sin(_time * 95.0), 0.0)
 		_drawn[i + 1] = _before[i].lerp(_body.points[i], fraction).lerp(tight, _taut)
-	draw_polyline(_drawn, Color(0.03, 0.02, 0.04), width + 2.0)
-	draw_polyline(_drawn, color.lightened(0.35 * _taut), width)
+	_line.points = _drawn
+	_line.default_color = color.lightened(0.35 * _taut)
 
 
 ## from the cloth to him, unless he starts up there

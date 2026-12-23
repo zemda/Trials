@@ -3,6 +3,8 @@ extends UnseenStone
 ## Fingers over a way. A lamp on its back from outside opens it, unseen it shuts, holds whom it has and lets him out where he came from.
 ## Its place is the end of the floor he comes from.
 
+signal closed
+
 @export var way := Vector2(192.0, 48.0)
 ## seconds
 @export var opens_in := 0.35
@@ -17,6 +19,7 @@ var _shut := 1.0
 var _held := 0.0
 
 @onready var _wall: CollisionShape2D = fingers.get_child(0)
+@onready var _bones: Array[Node] = body.get_children()
 
 
 func _physics_process(delta: float) -> void:
@@ -41,6 +44,8 @@ func stir(delta: float) -> float:
 	if _shut >= 1.0:
 		return 0.0
 	_move(delta / shuts_in)
+	if _shut >= 1.0:
+		closed.emit()
 	if _shut >= 1.0 and _inside().has_point(_player.global_position):
 		_held = holds
 		_player.carry(Vector2.ZERO)
@@ -75,8 +80,18 @@ func _hold(delta: float) -> void:
 func _move(by: float) -> void:
 	_shut = clampf(_shut + by, 0.0, 1.0)
 	fingers.position.y = -way.y * (1.0 - _shut)
+	_bend()
 	# he is never pushed, whoever is under it is taken
 	_wall.set_deferred(&"disabled", _shut < 1.0)
+
+
+# each picture bends them by a third of the way more, the tips stay where the wall ends
+func _bend() -> void:
+	for finger: Sprite2D in _bones:
+		var last := finger.vframes - 1
+		var row := roundi((1.0 - _shut) * last)
+		finger.frame_coords.y = row
+		finger.position.y = way.y * row / last
 
 
 func _inside() -> Rect2:

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_uajkx"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_0g5ui"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_sq484"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/shears.tscn" id="shears"]
 
 [node name="B10Shears" type="Node2D" unique_id=923188830]
 
@@ -31,14 +32,13 @@ text = "4.10"
 [node name="Checkpoint" parent="." unique_id=259074039 instance=ExtResource("3_sq484")]
 position = Vector2(1864, -20)
 
-[node name="4-10 A shears 1" type="Marker2D" parent="." unique_id=1028435262]
-editor_description = "hinge, blades 36 t to the left, 34 degrees, closes in 3.0 s"
+[node name="Shears1" parent="." instance=ExtResource("shears")]
 position = Vector2(1728, 0)
 
-[node name="4-10 A shears 2" type="Marker2D" parent="." unique_id=795409621]
-editor_description = "hinge, blades 36 t to the left, 34 degrees, closes in 2.7 s"
+[node name="Shears2" parent="." instance=ExtResource("shears")]
 position = Vector2(1088, 0)
+close_time = 2.7
 
-[node name="4-10 A shears 3" type="Marker2D" parent="." unique_id=1497344211]
-editor_description = "hinge, blades 36 t to the left, 34 degrees, closes in 2.4 s"
+[node name="Shears3" parent="." instance=ExtResource("shears")]
 position = Vector2(448, 0)
+close_time = 2.4

@@ -1,0 +1,286 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/well_c.svg" id="well_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gridiron.svg" id="gridiron"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/gridiron_n.svg" id="gridiron_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/falls.svg" id="falls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/falls_n.svg" id="falls_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/rope.svg" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/hoops.svg" id="hoops"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/tongue.svg" id="tongue"]
+[ext_resource type="Script" path="res://levels/depth/life/flies/empty_hand.gd" id="empty_hand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/glove.svg" id="glove"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines.svg" id="lines"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/lines_n.svg" id="lines_n"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="ShaderMaterial" id="Far"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -260.0
+shader_parameter/night = Color(0.09, 0.09, 0.125, 1)
+shader_parameter/deep_power = 0.0
+shader_parameter/lamp_reach = 620.0
+shader_parameter/gain = 3.0
+
+[sub_resource type="ShaderMaterial" id="Falls"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -420.0
+shader_parameter/night = Color(0.06, 0.06, 0.085, 1)
+shader_parameter/deep_power = 0.0
+shader_parameter/lamp_reach = 620.0
+shader_parameter/gain = 1.7
+
+[sub_resource type="ShaderMaterial" id="Loft"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -60.0
+shader_parameter/night = Color(0.08, 0.08, 0.115, 1)
+shader_parameter/deep_power = 0.0
+shader_parameter/lamp_reach = 420.0
+shader_parameter/gain = 2.3
+
+[sub_resource type="CanvasTexture" id="gridiron_c"]
+diffuse_texture = ExtResource("gridiron")
+normal_texture = ExtResource("gridiron_n")
+
+[sub_resource type="CanvasTexture" id="falls_c"]
+diffuse_texture = ExtResource("falls")
+normal_texture = ExtResource("falls_n")
+
+[sub_resource type="CanvasTexture" id="lines_c"]
+diffuse_texture = ExtResource("lines")
+normal_texture = ExtResource("lines_n")
+
+[node name="FlatsPlanes" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(-420, -4080, 1460, 976)
+home = Vector2(416, -3824)
+closed = true
+
+[node name="Deep" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.05
+far_scale = 0.046
+still = true
+
+[node name="WellC1" type="Sprite2D" parent="Deep"]
+material = SubResource("Plain")
+position = Vector2(-450, -280)
+texture = ExtResource("well_c")
+centered = false
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.36
+far_scale = 0.356
+
+[node name="Gridiron2" type="Sprite2D" parent="Far" groups=["lamplit"]]
+material = SubResource("Far")
+position = Vector2(-400, -222)
+texture = SubResource("gridiron_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 130)
+texture_repeat = 2
+
+[node name="Falls3" type="Sprite2D" parent="Far" groups=["lamplit"]]
+material = SubResource("Falls")
+position = Vector2(-400, -92)
+texture = SubResource("falls_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 768)
+texture_repeat = 2
+
+[node name="Hoops4" type="Node2D" parent="Far"]
+position = Vector2(-150, -450)
+script = ExtResource("swing")
+reach = 0.006
+period = 13.0
+modulate = Color(0.62, 0.62, 0.66, 1)
+
+[node name="Rope5" type="Sprite2D" parent="Far/Hoops4"]
+material = SubResource("Plain")
+position = Vector2(-37, 0)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 422)
+texture_repeat = 2
+
+[node name="Rope6" type="Sprite2D" parent="Far/Hoops4"]
+material = SubResource("Plain")
+position = Vector2(-29, 0)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 422)
+texture_repeat = 2
+
+[node name="Rope7" type="Sprite2D" parent="Far/Hoops4"]
+material = SubResource("Plain")
+position = Vector2(33, 0)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 422)
+texture_repeat = 2
+
+[node name="Hoops8" type="Sprite2D" parent="Far/Hoops4"]
+material = SubResource("Plain")
+position = Vector2(-150, 420)
+texture = ExtResource("hoops")
+centered = false
+
+[node name="Tongue9" type="Node2D" parent="Far"]
+position = Vector2(216, -440)
+script = ExtResource("swing")
+reach = 0.008
+period = 10.0
+modulate = Color(0.42, 0.42, 0.48, 1)
+
+[node name="Rope10" type="Sprite2D" parent="Far/Tongue9"]
+material = SubResource("Plain")
+position = Vector2(-47, 0)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 422)
+texture_repeat = 2
+
+[node name="Rope11" type="Sprite2D" parent="Far/Tongue9"]
+material = SubResource("Plain")
+position = Vector2(37, 0)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 422)
+texture_repeat = 2
+
+[node name="Tongue12" type="Sprite2D" parent="Far/Tongue9"]
+material = SubResource("Plain")
+position = Vector2(-80, 420)
+texture = ExtResource("tongue")
+centered = false
+
+[node name="Hand" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.5
+far_scale = 0.496
+
+[node name="Hand13" type="Node2D" parent="Hand"]
+position = Vector2(-170, -214)
+script = ExtResource("empty_hand")
+
+[node name="String14" type="ColorRect" parent="Hand/Hand13"]
+material = SubResource("Plain")
+offset_left = 146.0
+offset_top = 449.0
+offset_right = 147.0
+offset_bottom = 1149.0
+color = Color(0.33, 0.23, 0.14, 1)
+
+[node name="String15" type="ColorRect" parent="Hand/Hand13"]
+material = SubResource("Plain")
+offset_left = 188.0
+offset_top = 449.0
+offset_right = 189.0
+offset_bottom = 1149.0
+color = Color(0.33, 0.23, 0.14, 1)
+
+[node name="String16" type="ColorRect" parent="Hand/Hand13"]
+material = SubResource("Plain")
+offset_left = 227.0
+offset_top = 449.0
+offset_right = 228.0
+offset_bottom = 1149.0
+color = Color(0.33, 0.23, 0.14, 1)
+
+[node name="Rope17" type="Sprite2D" parent="Hand/Hand13"]
+material = SubResource("Plain")
+position = Vector2(166.44, -300)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 334)
+texture_repeat = 2
+
+[node name="Glove18" type="Sprite2D" parent="Hand/Hand13"]
+material = SubResource("Plain")
+position = Vector2(0, 0)
+texture = ExtResource("glove")
+centered = false
+
+[node name="String19" type="ColorRect" parent="Hand/Hand13"]
+material = SubResource("Plain")
+offset_left = 75.0
+offset_top = 388.0
+offset_right = 76.0
+offset_bottom = 1149.0
+color = Color(0.33, 0.23, 0.14, 1)
+
+[node name="String20" type="ColorRect" parent="Hand/Hand13"]
+material = SubResource("Plain")
+offset_left = 106.0
+offset_top = 425.0
+offset_right = 107.0
+offset_bottom = 1149.0
+color = Color(0.33, 0.23, 0.14, 1)
+
+[node name="Rope21" type="Sprite2D" parent="Hand/Hand13"]
+material = SubResource("Plain")
+position = Vector2(78, -300)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 352)
+texture_repeat = 2
+
+[node name="Rope22" type="Sprite2D" parent="Hand/Hand13"]
+material = SubResource("Plain")
+position = Vector2(239, -300)
+texture = ExtResource("rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 354)
+texture_repeat = 2
+
+[node name="Loft" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.76
+far_scale = 0.756
+
+[node name="Lines23" type="Sprite2D" parent="Loft" groups=["lamplit"]]
+material = SubResource("Loft")
+position = Vector2(-330, -230)
+texture = SubResource("lines_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 62, 1100)
+texture_repeat = 2
+
+[node name="Lines24" type="Sprite2D" parent="Loft" groups=["lamplit"]]
+material = SubResource("Loft")
+position = Vector2(262, -230)
+texture = SubResource("lines_c")
+centered = false
+region_enabled = true
+region_rect = Rect2(258, 0, 62, 1100)
+texture_repeat = 2

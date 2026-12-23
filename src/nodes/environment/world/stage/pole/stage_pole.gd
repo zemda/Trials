@@ -9,7 +9,8 @@ const TILE := 16.0
 ## px before the pole that count as there
 const NEAR := 24.0
 const RISES := 0.15
-const WOOD := Color(0.75, 0.75, 0.78)
+## px it comes off the boards while he takes the strain
+const LOOSE := 5.0
 
 @export var stage: TakeStage
 ## seconds
@@ -21,6 +22,9 @@ var _counted := 0
 var _risen := 0.0
 
 @onready var _shape: CollisionShape2D = $Shape
+@onready var _rod: Sprite2D = $Rod
+@onready var _rope: Sprite2D = $Rope
+@onready var _hand: Sprite2D = $Hand
 
 
 func _ready() -> void:
@@ -29,6 +33,10 @@ func _ready() -> void:
 	box.size = Vector2(height * TILE, 4.0)
 	_shape.shape = box
 	_shape.position = Vector2(0.0, -height * TILE / 2.0)
+	_rod.offset.y = -height * TILE
+	_rod.region_rect = Rect2(0.0, _rod.texture.get_height() - height * TILE, _rod.texture.get_width(), height * TILE)
+	_rope.region_rect.size.y = height * TILE + _hand.position.y
+	_rope.position.y = -height * TILE
 	if not stage.is_node_ready():
 		await stage.ready
 	stage.began.connect(close)
@@ -43,19 +51,19 @@ func close() -> void:
 	_counted = 0
 	_risen = 0.0
 	_shape.set_deferred(&"disabled", false)
-	queue_redraw()
+	_pull()
 
 
 func _physics_process(delta: float) -> void:
 	if is_up():
 		if _risen < 1.0:
 			_risen = minf(_risen + delta / RISES, 1.0)
-			queue_redraw()
+			_pull()
 		return
 	if _counted == 0 and not _is_waited_for():
 		return
 	_counted += 1
-	queue_redraw()
+	_pull()
 	if is_up():
 		_shape.set_deferred(&"disabled", true)
 		lifted.emit()
@@ -77,12 +85,8 @@ func _is_before(feet: Vector2) -> bool:
 	return at.x > -NEAR and at.x <= 0.0 and at.y > -48.0 and at.y < 8.0
 
 
-func _draw() -> void:
-	var lift := Vector2(0.0, -_risen * (height * TILE - 40.0))
-	draw_line(lift, lift + Vector2(0.0, -height * TILE), WOOD, 4.0)
-	# the stagehand, and how far he has got with his count
-	draw_rect(Rect2(6.0, -26.0, 10.0, 26.0), Color(0.3, 0.3, 0.34))
-	draw_circle(Vector2(11.0, -31.0), 5.0, Color(0.3, 0.3, 0.34))
-	draw_line(Vector2(6.0, -20.0), lift * 0.15 + Vector2(0.0, -20.0), WOOD, 2.0)
-	if _counted > 0 and not is_up():
-		draw_arc(Vector2(11.0, -46.0), 6.0, -PI / 2.0, -PI / 2.0 + TAU * _counted / _due(), 24, Color.WHITE, 2.0)
+func _pull() -> void:
+	var up := maxf(LOOSE * minf(float(_counted) / _due(), 1.0), _risen * (height * TILE - 40.0))
+	_rod.position.y = -roundf(up)
+	_rope.region_rect.position.y = -roundf(up)
+	_hand.frame = 2 if is_up() else mini(_counted, 1)

@@ -3,18 +3,25 @@ extends UnseenStone
 ## A stone dog behind his place. In the first take it hunts him, from then on whoever led it that time. A look holds it anywhere,
 ## in the air as well, and its back carries. Its place is the ground under its middle, it goes right.
 
+@warning_ignore("unused_signal")
+signal leapt
+@warning_ignore("unused_signal")
+signal landed
+
 @export var speed := 270.4
 ## px it keeps behind an old self, him it bites
 @export var keeps := 40.0
 ## px from its place to the edge it leaps from
 @export var leaps_at := 378.0
 ## s it crouches there first
-@export var crouches := 0.2
-@export var leap := Vector2(176.0, 41.6)
-@export var leap_takes := 0.58
+@export var crouches := 0.3
+@export var leap := Vector2(176.0, 56.0)
+@export var leap_takes := 1.0
 ## px from its middle
 @export var jaws := Rect2(6.0, -30.0, 24.0, 28.0)
 @export var back: AnimatableBody2D
+## heard as soon as it crouches
+@export var claws: AudioStreamPlayer2D
 
 var _goes_home := false
 
@@ -34,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if prey() == null and back.position != Vector2.ZERO:
 		# soon it lies at home again, he had better get off it
 		body.position.x = 1.0 if body.position.x <= 0.0 else -1.0
-	if not is_lit and not is_asleep() and Rect2(back.global_position + jaws.position, jaws.size).intersects(_player.body_rect()) and not carries():
+	if _dark > wakes and not is_asleep() and Rect2(back.global_position + jaws.position, jaws.size).intersects(_player.body_rect()) and not carries():
 		_player.die()
 
 
@@ -70,7 +77,9 @@ func far() -> float:
 
 func carries() -> bool:
 	var feet := _player.body_rect().end.y
-	return absf(feet - _floor.global_position.y + 3.0) < 4.0 and absf(_player.global_position.x - back.global_position.x) < 30.0
+	var size := (_floor.shape as RectangleShape2D).size
+	return absf(feet - _floor.global_position.y + size.y * 0.5) < 4.0 \
+			and absf(_player.global_position.x - _floor.global_position.x) < (size.x + _player.body_rect().size.x) * 0.5
 
 
 func go_back() -> void:

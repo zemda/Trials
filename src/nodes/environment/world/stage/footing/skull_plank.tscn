@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/footing/skull_plank.gd" id="floor"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/plank.svg" id="board"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/plank_break.svg" id="break"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/footing/skull.svg" id="skull"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/dangle.gdshader" id="dangle"]
+
+[sub_resource type="ShaderMaterial" id="Dangling"]
+shader = ExtResource("dangle")
 
 [node name="SkullPlank" type="StaticBody2D"]
 collision_layer = 64
@@ -12,5 +20,53 @@ script = ExtResource("floor")
 one_way_collision = true
 one_way_collision_margin = 6.0
 
+[node name="Halves" type="Node" parent="."]
+
+[node name="Left" type="Node2D" parent="Halves"]
+
+[node name="Skulls" type="Sprite2D" parent="Halves/Left"]
+texture_repeat = 2
+material = SubResource("Dangling")
+position = Vector2(9, 5)
+texture = ExtResource("skull")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 20)
+
+[node name="Board" type="Sprite2D" parent="Halves/Left"]
+texture_repeat = 2
+texture = ExtResource("board")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 6)
+
+[node name="Break" type="Sprite2D" parent="Halves/Left"]
+visible = false
+texture = ExtResource("break")
+centered = false
+hframes = 2
+
+[node name="Right" type="Node2D" parent="Halves"]
+
+[node name="Board" type="Sprite2D" parent="Halves/Right"]
+texture_repeat = 2
+texture = ExtResource("board")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 6)
+
+[node name="Break" type="Sprite2D" parent="Halves/Right"]
+visible = false
+texture = ExtResource("break")
+centered = false
+hframes = 2
+frame = 1
+
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("track")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+
+[connection signal="creaked" from="." to="Sound" method="say" binds=[&"creak"]]
+[connection signal="broke" from="." to="Sound" method="say" binds=[&"crack"]]

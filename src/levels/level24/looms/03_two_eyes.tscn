@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_bw6sa"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_0xmgq"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_aodj8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/eye.tscn" id="p_eye"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="p_gate"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/camera_frame.tscn" id="p_view"]
 
 [node name="B03TwoEyes" type="Node2D" unique_id=2095806215]
 
@@ -32,19 +35,22 @@ text = "4.3"
 [node name="Checkpoint" parent="." unique_id=1311102511 instance=ExtResource("3_aodj8")]
 position = Vector2(-72, -20)
 
-[node name="4-3 3 eye 1" type="Marker2D" parent="." unique_id=1559788330]
+[node name="Eye1" parent="." instance=ExtResource("p_eye")]
 position = Vector2(80, 32)
+channel = "looms3"
 
-[node name="4-3 3 eye 2" type="Marker2D" parent="." unique_id=1182321874]
+[node name="Eye2" parent="." instance=ExtResource("p_eye")]
 position = Vector2(320, 32)
+channel = "looms3"
 
-[node name="4-3 3 shutter" type="Marker2D" parent="." unique_id=51593989]
-position = Vector2(464, 0)
+[node name="Shutter3" parent="." instance=ExtResource("p_gate")]
+position = Vector2(464, -192)
+channel = "looms3"
+logic = 1
+tiles = 12
+step_ticks = 3
 
-[node name="4-3 3 shuttle lane" type="Marker2D" parent="." unique_id=489132946]
-editor_description = "u 1.5 to 2.5, every 2.5 s"
-position = Vector2(0, 32)
-
-[node name="4-3 3 view" type="Marker2D" parent="." unique_id=723905006]
-editor_description = "one view"
-position = Vector2(224, 0)
+[node name="View" parent="." instance=ExtResource("p_view")]
+position = Vector2(184, -32)
+size = Vector2i(37, 26)
+middle = Vector2(2.5, 0)

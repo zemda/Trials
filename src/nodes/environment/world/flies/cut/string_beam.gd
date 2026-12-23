@@ -8,13 +8,15 @@ signal snapped(nth: int)
 signal fell
 
 const TILE := 16.0
-const WOOD := Color(0.3, 0.26, 0.22)
-const EDGE := Color(0.72, 0.66, 0.56)
 const THREAD := Color(0.86, 0.84, 0.78)
 ## px round its top his feet have to be
 const FEET := 10.0
 const ABOVE := 520.0
 const BELOW := 700.0
+## px of its splinters on each side of the break
+const TORN := 6.0
+## px after 1 s, what lies on it when it gives way
+const DROPS := 480.0
 
 ## tiles, from its place to the right
 @export var width := 40.0
@@ -35,6 +37,10 @@ var time := 0.0
 @onready var _shape: CollisionShape2D = $Shape
 @onready var _tone: AudioStreamPlayer2D = $Tone
 @onready var _chips: CPUParticles2D = $Chips
+@onready var _left: Sprite2D = $Left
+@onready var _left_end: Sprite2D = $Left/End
+@onready var _right: Sprite2D = $Right
+@onready var _right_end: Sprite2D = $Right/End
 @onready var _fsm: FSM = $FSM
 
 
@@ -45,6 +51,7 @@ func _ready() -> void:
 	box.size = Vector2(width, 1.0) * TILE
 	_shape.shape = box
 	_shape.position = box.size * 0.5
+	_right.position.x = width * TILE
 	_fsm.set_host(self)
 
 
@@ -95,30 +102,39 @@ func play_tone(nth: int) -> void:
 
 func _process(_delta: float) -> void:
 	if time > 0.0 and time < ends_at() + 2.0:
-		queue_redraw()
+		pose()
+
+
+func pose() -> void:
+	queue_redraw()
+	var full := width * TILE
+	var is_whole := time <= 0.0
+	_left_end.visible = not is_whole
+	_right.visible = not is_whole
+	if is_whole:
+		_left.region_rect.size.x = full
+		_left.rotation = 0.0
+		return
+	var falls := maxf(time - ends_at(), 0.0)
+	var bends := 0.05 * minf(time * 8.0, 1.0)
+	var turned := minf(bends + falls * falls * 5.0, PI * 0.5)
+	var left := maxf(broken_at - TORN, 0.0)
+	var right := minf(broken_at + TORN, full)
+	_left.region_rect.size.x = left
+	_left_end.position.x = left
+	_left.rotation = turned
+	_right.region_rect = Rect2(right, 0.0, full - right, TILE)
+	_right.offset.x = right - full
+	_right_end.position.x = right - full
+	_right.rotation = -turned
+	for glove in gloves:
+		var at := to_local(glove.global_position).x
+		glove.sink(sin(bends) * minf(at, full - at) + DROPS * falls * falls)
 
 
 func _draw() -> void:
 	for nth in strings:
 		_draw_string(nth)
-	var full := width * TILE
-	if time <= 0.0:
-		_draw_half(Rect2(0.0, 0.0, full, TILE), 0.0, 0.0)
-		return
-	var bends := 0.05 * minf(time * 8.0, 1.0)
-	var falls := maxf(time - ends_at(), 0.0)
-	var turned := minf(bends + falls * falls * 5.0, PI * 0.5)
-	_draw_half(Rect2(0.0, 0.0, broken_at, TILE), 0.0, turned)
-	_draw_half(Rect2(broken_at - full, 0.0, full - broken_at, TILE), full, -turned)
-
-
-func _draw_half(box: Rect2, hinge: float, turned: float) -> void:
-	draw_set_transform(Vector2(hinge, 0.0), turned)
-	draw_rect(box, WOOD)
-	draw_rect(box, EDGE, false, 1.5)
-	for i in floori(box.size.x / TILE / 4.0):
-		draw_line(box.position + Vector2(64.0 * i + 20.0, 4.0), box.position + Vector2(64.0 * i + 58.0, 11.0), Color(EDGE, 0.25), 1.0)
-	draw_set_transform(Vector2.ZERO)
 
 
 # after it snaps its upper end whips up and the lower one falls

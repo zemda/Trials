@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://levels/depth/themes/encore_loom_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Script" path="res://levels/depth/skin/endless_rock.gd" id="endless_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/boards.svg" id="boards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="joints"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_loom/moth.tscn" id="moth"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_loom/wheel.tscn" id="wheel"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_loom/dolls.tscn" id="dolls"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_loom/shears.tscn" id="shears"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_loom/bell.tscn" id="bell"]
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Boards" type="Node2D" parent="."]
+z_index = -6
+script = ExtResource("endless_rock")
+rock = ExtResource("boards")
+
+[node name="Moth" parent="." instance=ExtResource("moth")]
+
+[node name="Wheel" parent="." instance=ExtResource("wheel")]
+
+[node name="Dolls" parent="." instance=ExtResource("dolls")]
+
+[node name="Shears" parent="." instance=ExtResource("shears")]
+
+[node name="Bell" parent="." instance=ExtResource("bell")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("joints")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])

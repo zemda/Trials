@@ -1,11 +1,18 @@
 class_name ChapelPew
 extends StaticBody2D
 
+signal slid
+
 const RIDER_REACH := 3.0
 const ART := preload("res://assets/sprites/world/chapel/pew.svg")
 const DEAD: Array[Texture2D] = [preload("res://assets/sprites/world/chapel/dead_a.svg"), preload("res://assets/sprites/world/chapel/dead_b.svg")]
 # one is empty
 const SEATS: Array[float] = [-31.0, -12.0, 31.0]
+const EMPTY := 11.0
+const CANDLE := preload("res://assets/sprites/world/chapel/candle.svg")
+const CANDLE_FOOT := Vector2(28.0, 42.0)
+# seconds until the light at the empty seat burns, he sits in it
+const CATCHES := 0.35
 
 @export var width := 80.0
 @export var goes := 256.0
@@ -13,6 +20,7 @@ const SEATS: Array[float] = [-31.0, -12.0, 31.0]
 var _start := 0.0
 var _is_over := false
 var _sways := 0.0
+var _burns := 0.0
 var _swim := RigSpring.new(0.5, 0.95)
 
 
@@ -30,11 +38,13 @@ func _ready() -> void:
 
 func footfall() -> void:
 	_is_over = not _is_over
+	slid.emit()
 
 
 func reset() -> void:
 	_is_over = false
 	_swim.snap(0.0)
+	_burns = 0.0
 	position.x = _start
 
 
@@ -43,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	var was := position.x
 	position.x = _start + _swim.step(goes if _is_over else 0.0, delta)
 	force_update_transform()
+	_burns = move_toward(_burns, float(rider != null), delta / CATCHES)
 	if rider != null:
 		rider.global_position.x += position.x - was
 
@@ -56,8 +67,8 @@ func _rider() -> Player:
 	return player if on_it else null
 
 
-func _process(_delta: float) -> void:
-	_sways += _delta
+func _process(delta: float) -> void:
+	_sways += delta
 	queue_redraw()
 
 
@@ -67,3 +78,7 @@ func _draw() -> void:
 		draw_texture(DEAD[int(x > 0.0)], Vector2(-11.0, -38.0))
 	draw_set_transform(Vector2.ZERO)
 	draw_texture(ART, Vector2(-46.0, -17.0))
+	for x in SEATS:
+		draw_texture(CANDLE, Vector2(x + 7.0, 4.0) - CANDLE_FOOT)
+	if _burns > 0.0:
+		draw_texture(CANDLE, Vector2(EMPTY, 4.0) - CANDLE_FOOT, Color(1.0, 1.0, 1.0, _burns))

@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ucoa7"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ncqp4"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_6gjt7"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="b_ring"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="b_hand"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="b_view"]
 
 [node name="B08TheClap" type="Node2D" unique_id=2086874585]
 
@@ -34,17 +37,22 @@ position = Vector2(32, -20)
 
 [node name="Pieces" type="Node2D" parent="." unique_id=974305246]
 
-[node name="3_8 o ring" type="Marker2D" parent="Pieces" unique_id=456315383]
-editor_description = "3.8 o ring: x 401, u 7. hang until still, 28 to 30, then X"
-position = Vector2(464, -112)
-gizmo_extents = 16.0
+[node name="Ring" parent="Pieces" instance=ExtResource("b_ring")]
+position = Vector2(456, -114)
 
-[node name="3_8 c crow" type="Marker2D" parent="Pieces" unique_id=257946211]
-editor_description = "3.8 c crow: x 383.5, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. both arms rise and clap under his feet"
+[node name="Left" parent="Pieces" instance=ExtResource("b_hand")]
 position = Vector2(184, 192)
-gizmo_extents = 16.0
+hears = Vector2(-320, 336)
+length = 276.0
+lies = 3.2
 
-[node name="3_8 c crow 2" type="Marker2D" parent="Pieces" unique_id=2043119997]
-editor_description = "3.8 c crow: x 418.5, u -12. on a wet knob, marks an elbow, hears bells and X within 20 t. the fingers close to one floor x 383.5 to 418.5"
-position = Vector2(744, 192)
-gizmo_extents = 16.0
+[node name="Right" parent="Pieces" instance=ExtResource("b_hand")]
+position = Vector2(784, 192)
+hears = Vector2(-376, 88)
+length = 320.0
+lies = 3.2
+
+[node name="View" parent="Pieces" instance=ExtResource("b_view")]
+between = Vector2(5952, 6864)
+left = 5888.0
+further = Vector2(6336, 6144)

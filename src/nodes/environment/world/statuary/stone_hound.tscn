@@ -10,6 +10,7 @@
 size = Vector2(40, 6)
 
 [node name="StoneHound" type="AnimatableBody2D"]
+collision_layer = 1024
 collision_mask = 0
 script = ExtResource("script")
 sync_to_physics = false
@@ -44,3 +45,4 @@ scale_amount_max = 1.0
 [node name="Grind" parent="." instance=ExtResource("grind")]
 loudest_at = 208
 loudness = 0.35
+moves = &"hound"

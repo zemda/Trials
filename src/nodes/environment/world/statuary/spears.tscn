@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/statuary/spears.gd" id="spears"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/spears.svg" id="shafts"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/spears_broken.svg" id="stumps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones.svg" id="shafts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones_broken.svg" id="stumps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/cones_root.svg" id="roots"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
 [ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/spears_root.gd" id="root"]
 
 [node name="Spears" type="Node2D"]
 script = ExtResource("spears")
@@ -30,6 +32,17 @@ texture = ExtResource("shafts")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 32)
+
+[node name="Root" type="Sprite2D" parent="Shafts" node_paths=PackedStringArray("shafts", "stumps")]
+visible = false
+texture_repeat = 2
+texture = ExtResource("roots")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 24)
+script = ExtResource("root")
+shafts = NodePath("..")
+stumps = NodePath("../../Stumps")
 
 [node name="Splinters" type="CPUParticles2D" parent="."]
 emitting = false

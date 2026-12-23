@@ -10,7 +10,7 @@ class DoorCopy:
 	func place(pos: Vector2, _rot: float, _flip: bool) -> void:
 		root.visible = pos.x > 0.0
 		art.position = Vector2(way * (size.x * 0.5 - pos.x) - (pos.x if way < 0 else 0.0), -size.y)
-		art.region_rect = Rect2(0.0, 0.0, pos.x, size.y)
+		art.scale.x = pos.x / art.texture.get_width()
 
 
 func read_pos() -> Vector2:

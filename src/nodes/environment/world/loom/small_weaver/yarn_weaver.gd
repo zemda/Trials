@@ -25,7 +25,7 @@ func reset() -> void:
 	_wait_first()
 
 
-func _leave() -> void:
+func leave() -> void:
 	super()
 	yarn.roll_up()
 

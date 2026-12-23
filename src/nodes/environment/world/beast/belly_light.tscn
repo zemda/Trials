@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/beast/belly_light.gd" id="light"]
 [ext_resource type="Shader" path="res://nodes/environment/world/beast/belly_light.gdshader" id="shader"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [sub_resource type="ShaderMaterial" id="Glass"]
 resource_local_to_scene = true
@@ -12,3 +13,8 @@ z_index = 15
 material = SubResource("Glass")
 mouse_filter = 2
 script = ExtResource("light")
+
+[node name="Lamp" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"lamp"
+reach = 900.0

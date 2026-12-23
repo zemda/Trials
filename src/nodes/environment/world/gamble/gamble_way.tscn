@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://nodes/environment/world/gamble/gamble_way.gd" id="1_way"]
+[ext_resource type="Script" path="res://nodes/environment/world/gamble/lamp_way.gd" id="1_way"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp.svg" id="2_lamp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/gamble/lamp_lit.svg" id="3_lit"]
 

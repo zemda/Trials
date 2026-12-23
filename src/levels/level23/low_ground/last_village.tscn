@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="barn"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="hut"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/inn.tscn" id="inn"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="calf"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="inside"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/calf/calf_herding.tscn" id="herding"]
+
+[node name="LastVillage" type="Node2D"]
+
+[node name="TowerBarn" parent="." instance=ExtResource("barn")]
+position = Vector2(5952, 648)
+pasture = Vector2(5312, 5952)
+
+[node name="TowerHut" parent="." instance=ExtResource("hut")]
+position = Vector2(6176, 648)
+pasture = Vector2(5504, 6176)
+
+[node name="TowerInn" parent="." instance=ExtResource("inn")]
+position = Vector2(6432, 648)
+pasture = Vector2(5728, 6432)
+
+[node name="MiddleBarn" parent="." instance=ExtResource("barn")]
+position = Vector2(6712, 648)
+pasture = Vector2(5976, 6712)
+
+[node name="FarHut" parent="." instance=ExtResource("hut")]
+position = Vector2(6936, 648)
+pasture = Vector2(6168, 6936)
+
+[node name="FarBarn" parent="." instance=ExtResource("barn")]
+position = Vector2(7160, 648)
+pasture = Vector2(6360, 7160)
+
+[node name="GapBarn" parent="." instance=ExtResource("barn")]
+position = Vector2(8000, 648)
+row = 211.0
+pasture = Vector2(8000, 8000)
+stroll = 0.0
+
+[node name="GapBarn3" parent="." instance=ExtResource("barn")]
+position = Vector2(8608, 648)
+row = 211.0
+pasture = Vector2(8608, 8608)
+stroll = 0.0
+
+[node name="GapInn" parent="." instance=ExtResource("inn")]
+position = Vector2(9216, 648)
+row = 211.0
+pasture = Vector2(9216, 9216)
+stroll = 0.0
+
+[node name="GapBarn2" parent="." instance=ExtResource("barn")]
+position = Vector2(9824, 648)
+row = 211.0
+pasture = Vector2(9824, 9824)
+stroll = 0.0
+
+[node name="LastBarn" parent="." instance=ExtResource("barn")]
+position = Vector2(10588, 648)
+pasture = Vector2(10588, 11228)
+held = true
+
+[node name="Inside" parent="LastBarn" node_paths=PackedStringArray("house") instance=ExtResource("inside")]
+house = NodePath("..")
+porches = Vector2(64, 0)
+
+[node name="Calf" parent="." instance=ExtResource("calf")]
+position = Vector2(10436, 648)
+row = 211.0
+pasture = Vector2(9948, 11228)
+stroll = 0.0
+trot = 230.0
+gathers = 400.0
+
+[node name="Herding" parent="Calf" node_paths=PackedStringArray("calf", "leader") instance=ExtResource("herding")]
+calf = NodePath("..")
+leader = NodePath("../../LastBarn")

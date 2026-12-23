@@ -14,10 +14,12 @@ var _rim := PackedVector2Array()
 
 @onready var _dust: CPUParticles2D = $Dust
 @onready var _burst: CPUParticles2D = $Burst
-@onready var _bang: AudioStreamPlayer2D = $Bang
+@onready var _aims: SoundFuse = $Aims
+@onready var _sound: SoundCue = $Sound
 
 
 func _ready() -> void:
+	set_physics_process(false)
 	for i in EDGE + 1:
 		_rim.append(Vector2.from_angle(TAU * i / EDGE) * WIDE)
 
@@ -29,6 +31,7 @@ func show_at(at: Vector2, takes: float) -> void:
 	visible = takes > 0.0
 	_dust.emitting = takes > 0.0
 	set_process(takes > 0.0)
+	set_physics_process(takes > 0.0)
 	if takes > 0.0:
 		global_position = at
 		queue_redraw()
@@ -37,12 +40,19 @@ func show_at(at: Vector2, takes: float) -> void:
 func hit() -> void:
 	_burst.global_position = global_position
 	_burst.restart()
-	_bang.global_position = global_position
-	_bang.play()
+	bang()
 
 
-func _process(delta: float) -> void:
+func bang() -> void:
+	_sound.say_at(global_position, &"strike")
+
+
+func _physics_process(delta: float) -> void:
 	_runs = minf(_runs + delta, _takes)
+	_aims.burn(_runs / _takes, _takes)
+
+
+func _process(_delta: float) -> void:
 	queue_redraw()
 
 

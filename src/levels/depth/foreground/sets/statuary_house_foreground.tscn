@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_house_veil.tscn" id="veil"]
+
+[node name="StatuaryHouseForeground" type="Node2D"]
+
+[node name="Veil" type="Node2D" parent="."]
+script = ExtResource("layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("veil")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(213, -276)

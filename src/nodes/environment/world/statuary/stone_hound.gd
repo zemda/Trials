@@ -11,8 +11,8 @@ const EYES := &"eyes"
 var along := 0.0
 ## 1 held by his look, 0 it goes
 var held := 1.0
-
-var _facing := 1.0
+## the side it runs to
+var heading := 1.0
 
 @onready var _art: Sprite2D = $Art
 @onready var _shape: CollisionShape2D = $Shape
@@ -20,11 +20,11 @@ var _facing := 1.0
 @onready var _grind: StoneGrind = $Grind
 
 
-func put(at: Vector2, heading: float, there: bool) -> void:
+func put(at: Vector2, to: float, there: bool) -> void:
 	position = at
-	if heading != 0.0:
-		_facing = signf(heading)
-	_art.scale.x = _facing
+	if to != 0.0:
+		heading = signf(to)
+	_art.scale.x = heading
 	visible = there
 	if _shape.disabled == there:
 		_shape.set_deferred(&"disabled", not there)
@@ -50,8 +50,9 @@ func carries(player: Player) -> bool:
 
 
 func bites(body: Rect2) -> bool:
-	var reach := Rect2(jaws.position * Vector2(_facing, 1.0), jaws.size * Vector2(_facing, 1.0)).abs()
-	return visible and body.intersects(Rect2(global_position + reach.position, reach.size))
+	var reach := Rect2(jaws.position * Vector2(heading, 1.0), jaws.size * Vector2(heading, 1.0)).abs()
+	# who comes down on its back is carried
+	return visible and body.end.y > global_position.y + 4.0 and body.intersects(Rect2(global_position + reach.position, reach.size))
 
 
 func hush() -> void:

@@ -31,6 +31,7 @@ func _ready() -> void:
 	for i in range(1, count):
 		var next: Sprite2D = guard.duplicate()
 		next.position.x = -apart * i
+		next.frame = mini(i, guard.hframes - 1)
 		body.add_child(next)
 		_file.append(next)
 	stones.assign(_file)

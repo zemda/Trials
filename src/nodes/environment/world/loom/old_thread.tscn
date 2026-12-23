@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/old_thread.gd" id="1_old"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/thread/thread_line.tscn" id="2_line"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [node name="OldThread" type="Node2D"]
 z_index = 2
@@ -9,3 +10,7 @@ script = ExtResource("1_old")
 
 [node name="Line" parent="." instance=ExtResource("2_line")]
 z_as_relative = false
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0

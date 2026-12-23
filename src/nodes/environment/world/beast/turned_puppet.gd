@@ -56,6 +56,10 @@ func shown_at() -> Vector2:
 	return global_position if figure.visible else house.mirror * begins_at()
 
 
+func soles() -> Vector2:
+	return global_position - Vector2(0.0, FEET)
+
+
 ## its head hangs down
 func can_carry() -> void:
 	pass

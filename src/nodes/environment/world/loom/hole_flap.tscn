@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/hole_flap.gd" id="1_flap"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/flap.svg" id="2_leaf"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
 resource_local_to_scene = true
@@ -41,6 +42,9 @@ monitorable = false
 [node name="Shape" type="CollisionShape2D" parent="Below"]
 position = Vector2(0, 32)
 shape = SubResource("Below")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
 
 [connection signal="body_entered" from="Below" to="." method="_on_below_body_entered"]
 [connection signal="body_exited" from="Below" to="." method="_on_below_body_exited"]

@@ -1,9 +1,13 @@
 class_name SinkingLand
 extends Node2D
 
+signal tore
+signal gave_way(at: Vector2)
+
 const DEEP := 160.0
 const CREEPS := 4.0
 const FALLS := 320.0
+const HEARD := 1800.0
 const FOAM := Color(0.85, 0.93, 0.95)
 
 ## px a second
@@ -29,6 +33,9 @@ func _ready() -> void:
 		_pieces.append(piece)
 		_places.append(piece.position)
 	_since.resize(_pieces.size())
+	var sound := SoundCue.under(self, HEARD)
+	tore.connect(sound.say.bind(&"land_rips"))
+	gave_way.connect(sound.say_at.bind(&"land_goes"))
 	reset()
 
 
@@ -45,6 +52,7 @@ func reset() -> void:
 
 func go() -> void:
 	set_physics_process(true)
+	tore.emit()
 
 
 func _physics_process(delta: float) -> void:
@@ -54,6 +62,8 @@ func _physics_process(delta: float) -> void:
 		if _places[i].x > _front or not _pieces[i].visible:
 			done = done and not _pieces[i].visible
 			continue
+		if _since[i] == 0.0:
+			gave_way.emit(global_position + _places[i])
 		_since[i] += delta
 		var falls := maxf(_since[i] - holds, 0.0)
 		var deep := CREEPS * minf(_since[i] / holds, 1.0) + 0.5 * FALLS * falls * falls

@@ -1,7 +1,8 @@
 [gd_scene format=4]
-
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_x6jim"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_6cpf4"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/haul_cord.tscn" id="p_cord"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/hole_flap.tscn" id="p_flap"]
 
 [node name="B05Cord" type="Node2D" unique_id=1722974860]
 
@@ -17,17 +18,11 @@ mouse_filter = 2
 [node name="Entry" type="Marker2D" parent="." unique_id=1369401824]
 position = Vector2(48, -8)
 
-[node name="Number" type="Label" parent="." unique_id=2004060126]
-z_index = -4
-offset_left = 8.0
-offset_top = -120.0
-offset_right = 8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_6cpf4")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.5"
+[node name="Cord" parent="." instance=ExtResource("p_cord")]
+position = Vector2(208, -16)
+hangs_from = -384.0
+top = -284.0
 
-[node name="1-5 5 cord" type="Marker2D" parent="." unique_id=1227619719]
-editor_description = "violet loop over the middle, takes him to u 17, flap shuts under him"
-position = Vector2(208, -48)
+[node name="Flap" parent="." instance=ExtResource("p_flap")]
+position = Vector2(208, -272)
+tiles = 4

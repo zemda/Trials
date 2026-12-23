@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.svg" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/citadel.svg" id="citadel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/roofs.svg" id="roofs"]
+
+[node name="StatuaryGiantVista" type="Node2D"]
+script = ExtResource("vista")
+closed = true
+z_index = -5
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("sky")
+art_offset = Vector2(-490, -290)
+stacked = false
+near_scale = 0.02
+far_scale = 0.02
+distant = true
+
+[node name="Citadel" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("citadel")
+art_offset = Vector2(-526, -470)
+stacked = false
+near_scale = 0.17
+far_scale = 0.17
+distant = true
+
+[node name="Roofs" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("roofs")
+art_offset = Vector2(-612, -96)
+stacked = false
+near_scale = 0.3
+far_scale = 0.3
+distant = true

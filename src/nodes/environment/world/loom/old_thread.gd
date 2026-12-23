@@ -3,8 +3,11 @@ extends Node2D
 ## Somebody's thread, tied before he came. A slam on its frayed spot tears it, or it tears behind him. A switch, on once it is torn.
 
 const HAIRS := 3
-const BALE := Vector2(22.0, 20.0)
+const BALE := preload("res://assets/sprites/loom/bale.svg")
+## where its cord comes in
+const BALE_KNOT := Vector2(13.0, 3.0)
 const CORD := 14.0
+const HAIR_GAP := 22.0
 
 ## the right end, from here which is the left one
 @export var to := Vector2(160.0, 0.0)
@@ -37,6 +40,7 @@ var _speed := 0.0
 var _trigger: SwitchTrigger
 
 @onready var _line: ThreadLine = $Line
+@onready var _cue: SoundCue = $Cue
 
 
 func _init() -> void:
@@ -74,6 +78,8 @@ func _physics_process(delta: float) -> void:
 		if _fallen < drop:
 			_speed += fall * delta
 			_fallen = minf(_fallen + _speed * delta, drop)
+			if _fallen == drop:
+				_cue.say_at(to_global(to * frayed + Vector2(0.0, CORD + drop)), &"thud")
 			queue_redraw()
 	elif tear_speed > 0.0:
 		_tear_behind(delta)
@@ -81,27 +87,59 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var length := to.length()
-	var along := to / length
-	var spot := to * frayed
-	if not _torn:
-		# hairs where it is worn, all along when it will not hold
-		var from := 0.0 if tear_speed > 0.0 else frayed * length - reach
-		var until := length if tear_speed > 0.0 else frayed * length + reach
-		var x := maxf(from, _front if not _from_right else 0.0)
-		while x < minf(until, length - (_front if _from_right else 0.0)):
-			for i in HAIRS:
-				var root := along * (x + i * 2.0)
-				draw_line(root, root + Vector2(i * 5.0 - 5.0, 9.0 - i * 8.0), frays, 1.0)
-			x += 9.0 if tear_speed == 0.0 else 22.0
+	if _torn:
+		_draw_stub(Vector2.ZERO, 8.0)
+		_draw_stub(to, -8.0)
 	else:
-		for end: Vector2 in [Vector2.ZERO, to]:
-			draw_line(end, end + Vector2((8.0 if end == Vector2.ZERO else -8.0), 22.0), worn, 2.0)
+		var gone := Vector2(0.0, length - _front) if _from_right else Vector2(_front, length)
+		if tear_speed > 0.0:
+			_draw_hairs(0.0, length, HAIR_GAP, gone)
+		elif reach > 0.0:
+			_draw_strands(frayed * length)
+			_draw_hairs(frayed * length - reach, frayed * length + reach, 7.0, gone)
 	if drop > 0.0:
-		var top := spot + Vector2(0.0, CORD + _fallen)
+		var top := to * frayed + Vector2(0.0, CORD + _fallen)
 		if not _torn:
-			draw_line(spot, top, worn, 2.0)
-		draw_rect(Rect2(top - Vector2(BALE.x * 0.5, 0.0), BALE), worn.darkened(0.2))
-		draw_rect(Rect2(top - Vector2(BALE.x * 0.5, 0.0), BALE), frays, false, 2.0)
+			draw_line(to * frayed, top, worn, 1.5)
+		draw_texture(BALE, top - BALE_KNOT)
+
+
+## fibres that stand off, only between the two ends of `whole`
+func _draw_hairs(from: float, until: float, gap: float, whole: Vector2) -> void:
+	var along := to.normalized()
+	var hairs := PackedVector2Array()
+	for at in floori((until - from) / gap):
+		for i in HAIRS:
+			var x := from + at * gap + i * 2.5
+			if x < whole.x or x > whole.y:
+				continue
+			var side := 1.0 if (at + i) % 2 == 0 else -1.0
+			var root := along * x
+			var bend := root + Vector2(1.0 + (at * 3 + i) % 3, side * 2.0)
+			hairs.append_array([root, bend, bend, bend + Vector2(2.0 - (at + i * 2) % 4, side * (1.5 + (at * 5 + i * 3) % 4))])
+	if not hairs.is_empty():
+		draw_multiline(hairs, frays, 0.7)
+
+
+## where a slam tears it the strands have come apart
+func _draw_strands(middle: float) -> void:
+	var along := to.normalized()
+	for strand in 3:
+		var points := PackedVector2Array()
+		for step in 13:
+			var share := step / 12.0
+			points.append(along * (middle + (share * 2.0 - 1.0) * reach) + Vector2(0.0, sin(PI * share) * sin(share * 7.0 + strand * TAU / 3.0) * 3.2))
+		draw_polyline(points, worn.lerp(frays, strand * 0.5), 0.8)
+
+
+func _draw_stub(end: Vector2, aside: float) -> void:
+	var points := PackedVector2Array()
+	for step in 7:
+		var share := step / 6.0
+		points.append(end + Vector2(aside * sqrt(share), 22.0 * share))
+	draw_polyline(points, worn, 1.5)
+	var tip := points[6]
+	draw_multiline([tip, tip + Vector2(-2.0, 4.0), tip, tip + Vector2(0.5, 5.0), tip, tip + Vector2(2.5, 3.0)], frays, 0.7)
 
 
 func is_on() -> bool:
@@ -152,7 +190,10 @@ func _tear_behind(delta: float) -> void:
 	_since += delta
 	if _since <= tear_delay:
 		return
+	var hairs := int(_front / HAIR_GAP)
 	_front += tear_speed * delta
+	if int(_front / HAIR_GAP) > hairs:
+		_cue.say_at(to_global(to.normalized() * (to.length() - _front if _from_right else _front)), &"fray")
 	if _front >= _line.length():
 		_tear()
 		return

@@ -64,8 +64,16 @@ func _physics_process(delta: float) -> void:
 	if away.x > NEAR.x or away.y > NEAR.y:
 		return
 	_turn_to(_phase + WAITING_PACE * delta, WAITING_LEAN)
-	if _entry.has_point(_player.global_position) and _player.velocity.y >= 0.0 and not _player.is_dead and not _player.is_carried:
+	if _has_him() and not _player.is_dead and not _player.is_carried:
 		_play()
+
+
+func _has_him() -> bool:
+	return _entry.has_point(_player.global_position) and _player.velocity.y >= 0.0
+
+
+func _is_heard() -> bool:
+	return true
 
 
 ## what it is near to is measured from here
@@ -111,7 +119,8 @@ func _turn_to(phase: float, reach: float) -> void:
 	if _ahead.lit != (lean >= 0.0) or _ahead.lit == _behind.lit:
 		_ahead.lit = lean >= 0.0
 		_behind.lit = not _ahead.lit
-		_tick.play()
+		if _is_heard():
+			_tick.play()
 
 
 func _throw(way: GambleWay) -> void:

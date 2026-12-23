@@ -1,6 +1,8 @@
 class_name Handbell
 extends Node2D
 
+signal rang(at: Vector2)
+
 const ABILITY := &"handbell"
 
 @export var pause := 1.5
@@ -32,3 +34,4 @@ func _physics_process(delta: float) -> void:
 	_rest = pause
 	_wave.global_position = player.global_position
 	_wave.ring(reach, false)
+	rang.emit(player.global_position)

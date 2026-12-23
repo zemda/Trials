@@ -11,6 +11,8 @@ signal stirred
 signal lids_moved(open: bool, glow: float)
 
 const FAINT := 0.22
+const SOURCE := &"source"
+const IS_LINE := &"is_line"
 
 @export var look: MaskLook
 @export var lids: FSM
@@ -40,6 +42,8 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	look.set_instance_shader_parameter(SOURCE, look.to_local(_eyes.global_position))
+	look.set_instance_shader_parameter(IS_LINE, (look.light.b + look.edge.b) / 2.0)
 	look.turned_back.connect(_on_turned_back)
 	lids.host = self
 	reset()
@@ -69,6 +73,11 @@ func go_blind() -> void:
 	lids.change_state_to(lids.states.BLIND)
 
 
+## its eyes are open or about to
+func is_awake() -> bool:
+	return look.modulate.a > 0.0
+
+
 func turn_round() -> void:
 	look.turn_round()
 	_face.scale.x = -_face.scale.x
@@ -83,5 +92,7 @@ func show_lids(open: bool, glow: float) -> void:
 
 
 func _on_turned_back() -> void:
+	if lids.current_state == lids.state_list[lids.states.BLIND]:
+		return
 	lids.change_state_to(lids.states.SHUT)
 	left = blinded_for

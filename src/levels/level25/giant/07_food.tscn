@@ -28,15 +28,3 @@ theme_override_fonts/font = ExtResource("2_1mxfn")
 theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "2.7"
-
-[node name="2-7 P palm at 84, left" type="Marker2D" parent="." unique_id=1963195774]
-position = Vector2(-120, -1344)
-
-[node name="2-7 P palm at 84, right" type="Marker2D" parent="." unique_id=981137183]
-position = Vector2(120, -1344)
-
-[node name="2-7 fist, carries its food up 18" type="Marker2D" parent="." unique_id=181255259]
-position = Vector2(-120, -1392)
-
-[node name="2-7 o what he was, in the left fist" type="Marker2D" parent="." unique_id=169614781]
-position = Vector2(-120, -1376)

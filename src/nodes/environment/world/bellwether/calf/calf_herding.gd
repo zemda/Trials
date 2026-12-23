@@ -7,6 +7,8 @@ extends Node
 @export var leader: WalkingHouse
 ## px between it and what it follows
 @export var gap := 24.0
+## px in front of him that it keeps to
+@export var ahead := 0.0
 ## seconds he stands before it sits
 @export var sits_after := 3.0
 

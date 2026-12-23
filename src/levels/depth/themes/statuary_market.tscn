@@ -1,0 +1,1560 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Resource" path="res://levels/depth/themes/statuary_giant_light.tres" id="light"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/statuary_market_vista.tscn" id="vista"]
+[ext_resource type="Script" path="res://nodes/player/gaze/gaze_light.gd" id="gaze_light"]
+[ext_resource type="Script" path="res://levels/depth/life/nearing.gd" id="nearing"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_lamps.tres" id="lamps"]
+[ext_resource type="Material" path="res://assets/shaders/stone/gaze_fires.tres" id="fires"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/window.svg" id="window"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/palette_statuary_giant.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/statuary_giant/skin/block.svg" id="face"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/doves.tscn" id="doves"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="depth_plane"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/seen_stone.gd" id="seen_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/streets_lamps.svg" id="streets_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/houses_lamps.svg" id="houses_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/houses_fires.svg" id="houses_fires"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="marble"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/unwatched.gd" id="unwatched"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/sail_c.svg" id="sail_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/sail_a.svg" id="sail_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/sail_b.svg" id="sail_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/stall_cloth.svg" id="stall_cloth"]
+[ext_resource type="Material" path="res://assets/shaders/stone/market_marble.tres" id="smooth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/crowd_small.svg" id="crowd_small"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/stall_jars.svg" id="stall_jars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/crowd.svg" id="crowd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/stall_fruit.svg" id="stall_fruit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/garden.svg" id="garden"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/fountain.svg" id="fountain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/weigher.svg" id="weigher"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/lane.svg" id="lane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/lane_line.svg" id="lane_line"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/wash_a.svg" id="wash_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/wash_b.svg" id="wash_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/wash_c.svg" id="wash_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/stair.svg" id="stair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/bowl.svg" id="bowl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/bowl_fire.svg" id="bowl_fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/lane_lamps.svg" id="lane_lamps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_stall_jars.svg" id="near_stall_jars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_crowd.svg" id="near_crowd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_cart.svg" id="near_cart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_stall_fruit.svg" id="near_stall_fruit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_juggler.svg" id="near_juggler"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_apples.svg" id="near_apples"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_scales.svg" id="near_scales"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/watchers.gd" id="watchers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_pointing.svg" id="near_pointing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_shading.svg" id="near_shading"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_calling.svg" id="near_calling"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_reaching.svg" id="near_reaching"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_vase.svg" id="near_vase"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_stall_cloth.svg" id="near_stall_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_carrying.svg" id="near_carrying"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_standing.svg" id="near_standing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_queue.svg" id="near_queue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_bowl.svg" id="near_bowl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/near_bowl_fire.svg" id="near_bowl_fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/shrine.svg" id="shrine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/house_a.svg" id="house_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/house_b.svg" id="house_b"]
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Vista" parent="." instance=ExtResource("vista")]
+
+[node name="GazeLight" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("gaze_light")
+shade = Color(0.5, 0.54, 0.7, 1)
+
+[node name="InTheStreets" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.2
+
+[node name="Lit" type="Node2D" parent="InTheStreets" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamps")]
+most = 1
+
+[node name="Lamps" type="Sprite2D" parent="InTheStreets/Lit"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(-675, -565)
+scale = Vector2(5, 5)
+texture = ExtResource("streets_lamps")
+centered = false
+instance_shader_parameters/awake = 0.05
+
+[node name="Hers" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("nearing")
+way = Vector2(416, 7600)
+from = Vector2(186, -164)
+to = Vector2(34, -176)
+grows = Vector2(0.4, 1)
+
+[node name="Window" type="Sprite2D" parent="Hers"]
+texture_filter = 4
+material = ExtResource("lamps")
+texture = ExtResource("window")
+centered = false
+offset = Vector2(-110, -113)
+instance_shader_parameters/awake = 1.0
+
+[node name="RoundTheSquare" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.32
+
+[node name="Lit" type="Node2D" parent="RoundTheSquare" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Lamps"), NodePath("Bowls")]
+most = 1
+
+[node name="Lamps" type="Sprite2D" parent="RoundTheSquare/Lit"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(-937.5, -403.125)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("houses_lamps")
+centered = false
+instance_shader_parameters/awake = 0.05
+
+[node name="Bowls" type="Sprite2D" parent="RoundTheSquare/Lit"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(-246.875, -240.625)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("houses_fires")
+centered = false
+instance_shader_parameters/awake = 0.05
+
+[node name="Stalls" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.44
+
+[node name="BigSails" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones", "blows")]
+script = ExtResource("unwatched")
+blows = [NodePath("SailC"), NodePath("SailA"), NodePath("SailB"), NodePath("SailB2"), NodePath("SailC2")]
+blow = 0.022
+period = 5.5
+stones = [NodePath("SailC"), NodePath("SailA"), NodePath("SailB"), NodePath("SailB2"), NodePath("SailC2")]
+most = 1
+
+[node name="SailC" type="Sprite2D" parent="Stalls/BigSails"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(662.4, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("sail_c")
+centered = false
+offset = Vector2(-115, -177)
+instance_shader_parameters/air = 0.22
+
+[node name="SailA" type="Sprite2D" parent="Stalls/BigSails"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1208, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("sail_a")
+centered = false
+offset = Vector2(-148, -159)
+instance_shader_parameters/air = 0.22
+
+[node name="SailB" type="Sprite2D" parent="Stalls/BigSails"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2094.4, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("sail_b")
+centered = false
+offset = Vector2(-129, -143)
+instance_shader_parameters/air = 0.22
+
+[node name="SailB2" type="Sprite2D" parent="Stalls/BigSails"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(3280, 81.8182)
+scale = Vector2(-2.2727, 2.2727)
+texture = ExtResource("sail_b")
+centered = false
+offset = Vector2(-129, -143)
+instance_shader_parameters/air = 0.22
+
+[node name="SailC2" type="Sprite2D" parent="Stalls/BigSails"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(5984, 81.8182)
+scale = Vector2(-2.2727, 2.2727)
+texture = ExtResource("sail_c")
+centered = false
+offset = Vector2(-115, -177)
+instance_shader_parameters/air = 0.22
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/BigSails"]
+rect = Rect2(346, -439, 5954, 580)
+
+[node name="Square" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("StallCloth"), NodePath("CrowdSmall"), NodePath("StallJars"), NodePath("Crowd"), NodePath("StallFruit"), NodePath("CrowdSmall2")]
+most = 0.56
+
+[node name="StallCloth" type="Sprite2D" parent="Stalls/Square"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(776, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("stall_cloth")
+centered = false
+offset = Vector2(-52, -54)
+instance_shader_parameters/air = 0.28
+
+[node name="CrowdSmall" type="Sprite2D" parent="Stalls/Square"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1072, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("crowd_small")
+centered = false
+offset = Vector2(-52, -28)
+instance_shader_parameters/air = 0.28
+
+[node name="StallJars" type="Sprite2D" parent="Stalls/Square"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1299.2, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("stall_jars")
+centered = false
+offset = Vector2(-56, -53)
+instance_shader_parameters/air = 0.28
+
+[node name="Crowd" type="Sprite2D" parent="Stalls/Square"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1593.6, 22.7273)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("crowd")
+centered = false
+offset = Vector2(-66, -30)
+instance_shader_parameters/air = 0.28
+
+[node name="StallFruit" type="Sprite2D" parent="Stalls/Square"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1888, 18.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("stall_fruit")
+centered = false
+offset = Vector2(-58, -51)
+instance_shader_parameters/air = 0.28
+
+[node name="CrowdSmall2" type="Sprite2D" parent="Stalls/Square"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2185.6, 18.1818)
+scale = Vector2(-2.2727, 2.2727)
+texture = ExtResource("crowd_small")
+centered = false
+offset = Vector2(-52, -28)
+instance_shader_parameters/air = 0.28
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Square"]
+rect = Rect2(603, -159, 1755, 241)
+
+[node name="Garden" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Garden"), NodePath("Fountain")]
+most = 0.62
+
+[node name="Garden" type="Sprite2D" parent="Stalls/Garden"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2688, 77.2727)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("garden")
+centered = false
+offset = Vector2(-156, -148)
+instance_shader_parameters/air = 0.26
+
+[node name="Fountain" type="Sprite2D" parent="Stalls/Garden"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2688, 93.1818)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("fountain")
+centered = false
+offset = Vector2(-66, -102)
+instance_shader_parameters/air = 0.26
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Garden"]
+rect = Rect2(2279, -314, 818, 462)
+
+[node name="UnderTheScales" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("StallJars"), NodePath("CrowdSmall"), NodePath("Weigher"), NodePath("Crowd"), NodePath("StallCloth")]
+most = 0.72
+
+[node name="StallJars" type="Sprite2D" parent="Stalls/UnderTheScales"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3296, 81.8182)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("stall_jars")
+centered = false
+offset = Vector2(-56, -53)
+instance_shader_parameters/air = 0.24
+
+[node name="CrowdSmall" type="Sprite2D" parent="Stalls/UnderTheScales"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3616, 84.0909)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("crowd_small")
+centered = false
+offset = Vector2(-52, -28)
+instance_shader_parameters/air = 0.24
+
+[node name="Weigher" type="Sprite2D" parent="Stalls/UnderTheScales"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(3904, 77.2727)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("weigher")
+centered = false
+offset = Vector2(-129, -263)
+instance_shader_parameters/air = 0.24
+
+[node name="Crowd" type="Sprite2D" parent="Stalls/UnderTheScales"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3888, 95.4545)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("crowd")
+centered = false
+offset = Vector2(-66, -30)
+instance_shader_parameters/air = 0.24
+
+[node name="StallCloth" type="Sprite2D" parent="Stalls/UnderTheScales"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4336, 81.8182)
+scale = Vector2(-2.2727, 2.2727)
+texture = ExtResource("stall_cloth")
+centered = false
+offset = Vector2(-52, -54)
+instance_shader_parameters/air = 0.24
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/UnderTheScales"]
+rect = Rect2(3114, -575, 1395, 730)
+
+[node name="Lane" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Lane"), NodePath("LaneLine"), NodePath("LaneLine2")]
+most = 0.66
+
+[node name="Lane" type="Sprite2D" parent="Stalls/Lane"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(5152, 77.2727)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("lane")
+centered = false
+offset = Vector2(-130, -166)
+instance_shader_parameters/air = 0.22
+
+[node name="LaneLine" type="Sprite2D" parent="Stalls/Lane"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5152, -220.4545)
+rotation = 0.115
+scale = Vector2(2.1364, 2.1364)
+texture = ExtResource("lane_line")
+centered = false
+offset = Vector2(-66, -5)
+instance_shader_parameters/air = 0.22
+
+[node name="LaneLine2" type="Sprite2D" parent="Stalls/Lane"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5152, -165.9091)
+rotation = 0.018
+scale = Vector2(2.1364, 2.1364)
+texture = ExtResource("lane_line")
+centered = false
+offset = Vector2(-66, -5)
+instance_shader_parameters/air = 0.22
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Lane"]
+rect = Rect2(4802, -355, 707, 496)
+
+[node name="Washing" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones", "blows")]
+script = ExtResource("unwatched")
+blows = [NodePath("WashA"), NodePath("WashB"), NodePath("WashC"), NodePath("WashC2"), NodePath("WashB2"), NodePath("WashA2"), NodePath("WashB3")]
+blow = 0.16
+period = 2.6
+stones = [NodePath("WashA"), NodePath("WashB"), NodePath("WashC"), NodePath("WashC2"), NodePath("WashB2"), NodePath("WashA2"), NodePath("WashB3")]
+most = 0.8
+
+[node name="WashA" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5047.4545, -234.8122)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_a")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="WashB" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5113.3636, -219.5737)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_b")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="WashC" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5202, -207.3125)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_c")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="WashC2" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5036.0909, -172.2048)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_c")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="WashB2" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5072.4545, -166.1741)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_b")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="WashA2" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5161.0909, -158.1325)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_a")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="WashB3" type="Sprite2D" parent="Stalls/Washing"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5211.0909, -157.7618)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("wash_b")
+centered = false
+offset = Vector2(0, -2)
+instance_shader_parameters/air = 0.22
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Washing"]
+rect = Rect2(4982, -294, 350, 256)
+
+[node name="WellCourt" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("StallJars"), NodePath("CrowdSmall")]
+most = 0.56
+
+[node name="StallJars" type="Sprite2D" parent="Stalls/WellCourt"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5952, 81.8182)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("stall_jars")
+centered = false
+offset = Vector2(-56, -53)
+instance_shader_parameters/air = 0.28
+
+[node name="CrowdSmall" type="Sprite2D" parent="Stalls/WellCourt"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(6144, 84.0909)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("crowd_small")
+centered = false
+offset = Vector2(-52, -28)
+instance_shader_parameters/air = 0.28
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/WellCourt"]
+rect = Rect2(5770, -93, 558, 236)
+
+[node name="PoolGarden" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Garden")]
+most = 0.55
+
+[node name="Garden" type="Sprite2D" parent="Stalls/PoolGarden"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(7136, 77.2727)
+scale = Vector2(-2.2727, 2.2727)
+texture = ExtResource("garden")
+centered = false
+offset = Vector2(-156, -148)
+instance_shader_parameters/air = 0.26
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/PoolGarden"]
+rect = Rect2(6727, -314, 818, 453)
+
+[node name="Stair" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Stair")]
+most = 0.8
+
+[node name="Stair" type="Sprite2D" parent="Stalls/Stair"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(7769.6, 77.2727)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("stair")
+centered = false
+offset = Vector2(-60, -163)
+instance_shader_parameters/air = 0.22
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Stair"]
+rect = Rect2(7579, -348, 382, 480)
+
+[node name="Bowls" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Bowl"), NodePath("Bowl2"), NodePath("Bowl3"), NodePath("Bowl4"), NodePath("Bowl5"), NodePath("Bowl6"), NodePath("Bowl7"), NodePath("Bowl8"), NodePath("Bowl9"), NodePath("Bowl10"), NodePath("Bowl11"), NodePath("Bowl12"), NodePath("Bowl13"), NodePath("Bowl14"), NodePath("Bowl15"), NodePath("Bowl16"), NodePath("Bowl17"), NodePath("Bowl18")]
+most = 0.6
+
+[node name="Bowl" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(920, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl2" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1432, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl3" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1737.6, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl4" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2022.4, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl5" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2326.4, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl6" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2518.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl7" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2860.8, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl8" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3449.6, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl9" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3766.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl10" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4096, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl11" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4496, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl12" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4934.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl13" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5372.8, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl14" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(6089.6, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl15" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(6976, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl16" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(7302.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl17" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(7641.6, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Bowl18" type="Sprite2D" parent="Stalls/Bowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(7894.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl")
+centered = false
+offset = Vector2(-9, -33)
+instance_shader_parameters/air = 0.2
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Bowls"]
+rect = Rect2(845, -105, 7124, 250)
+
+[node name="Fires" type="Node2D" parent="Stalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("BowlFire"), NodePath("BowlFire2"), NodePath("BowlFire3"), NodePath("BowlFire4"), NodePath("BowlFire5"), NodePath("BowlFire6"), NodePath("BowlFire7"), NodePath("BowlFire8"), NodePath("BowlFire9"), NodePath("BowlFire10"), NodePath("BowlFire11"), NodePath("BowlFire12"), NodePath("BowlFire13"), NodePath("BowlFire14"), NodePath("BowlFire15"), NodePath("BowlFire16"), NodePath("BowlFire17"), NodePath("BowlFire18"), NodePath("LaneLamps")]
+most = 1
+
+[node name="BowlFire" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(920, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire2" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(1432, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire3" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(1737.6, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire4" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(2022.4, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire5" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(2326.4, 25)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire6" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(2518.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire7" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(2860.8, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire8" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(3449.6, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire9" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(3766.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire10" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(4096, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire11" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(4496, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire12" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(4934.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire13" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(5372.8, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire14" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(6089.6, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire15" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(6976, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire16" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(7302.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire17" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(7641.6, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="BowlFire18" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(7894.4, 88.6364)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("bowl_fire")
+centered = false
+offset = Vector2(-39, -70.02)
+instance_shader_parameters/awake = 0.05
+
+[node name="LaneLamps" type="Sprite2D" parent="Stalls/Fires"]
+texture_filter = 2
+material = ExtResource("lamps")
+position = Vector2(5152, 77.2727)
+scale = Vector2(2.2727, 2.2727)
+texture = ExtResource("lane_lamps")
+centered = false
+offset = Vector2(-130, -166)
+instance_shader_parameters/awake = 0.05
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Stalls/Fires"]
+rect = Rect2(777, -355, 7261, 516)
+
+[node name="NearStalls" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("depth_plane")
+depth_scale = 0.66
+
+[node name="SquareStalls" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearStallJars"), NodePath("NearCrowd"), NodePath("NearCart"), NodePath("NearStallFruit")]
+most = 0.5
+
+[node name="NearStallJars" type="Sprite2D" parent="NearStalls/SquareStalls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(844.8, 18.1818)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_stall_jars")
+centered = false
+offset = Vector2(-82, -73)
+instance_shader_parameters/air = 0.14
+
+[node name="NearCrowd" type="Sprite2D" parent="NearStalls/SquareStalls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1025.6, 18.1818)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_crowd")
+centered = false
+offset = Vector2(-46, -47)
+instance_shader_parameters/air = 0.14
+
+[node name="NearCart" type="Sprite2D" parent="NearStalls/SquareStalls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1464, 19.697)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_cart")
+centered = false
+offset = Vector2(-54, -45)
+instance_shader_parameters/air = 0.14
+
+[node name="NearStallFruit" type="Sprite2D" parent="NearStalls/SquareStalls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1844.8, 18.1818)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_stall_fruit")
+centered = false
+offset = Vector2(-90, -70)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/SquareStalls"]
+rect = Rect2(684, -129, 1335, 191)
+
+[node name="Juggler" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones", "turns")]
+script = ExtResource("unwatched")
+turns = [NodePath("NearApples")]
+period = 1.9
+stones = [NodePath("NearJuggler"), NodePath("NearApples")]
+most = 0.55
+
+[node name="NearJuggler" type="Sprite2D" parent="NearStalls/Juggler"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1216, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_juggler")
+centered = false
+offset = Vector2(-18, -53)
+instance_shader_parameters/air = 0.14
+
+[node name="NearApples" type="Sprite2D" parent="NearStalls/Juggler"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1218.4, -78.7879)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_apples")
+centered = false
+offset = Vector2(-18, -19)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/Juggler"]
+rect = Rect2(1152, -144, 128, 202)
+
+[node name="HungScales" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones", "swings")]
+script = ExtResource("unwatched")
+swings = [NodePath("NearScales"), NodePath("NearScales2")]
+swing = 0.2
+period = 2.8
+stones = [NodePath("NearScales"), NodePath("NearScales2")]
+most = 0.8
+
+[node name="NearScales" type="Sprite2D" parent="NearStalls/HungScales"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1755.2, -60.6061)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_scales")
+centered = false
+offset = Vector2(-23, -1)
+instance_shader_parameters/air = 0.14
+
+[node name="NearScales2" type="Sprite2D" parent="NearStalls/HungScales"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3510.4, 1.5152)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_scales")
+centered = false
+offset = Vector2(-23, -1)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/HungScales"]
+rect = Rect2(1684, -98, 1898, 192)
+
+[node name="Buyers" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones", "turning")]
+script = ExtResource("watchers")
+turning = [NodePath("NearPointing"), NodePath("NearShading"), NodePath("NearCalling"), NodePath("NearReaching")]
+stones = [NodePath("NearPointing"), NodePath("NearShading"), NodePath("NearCalling"), NodePath("NearReaching")]
+most = 0.45
+
+[node name="NearPointing" type="Sprite2D" parent="NearStalls/Buyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1352, 19.697)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_pointing")
+centered = false
+offset = Vector2(-8, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="NearShading" type="Sprite2D" parent="NearStalls/Buyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1654.4, 19.697)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_shading")
+centered = false
+offset = Vector2(-9, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="NearCalling" type="Sprite2D" parent="NearStalls/Buyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2048, 19.697)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_calling")
+centered = false
+offset = Vector2(-13, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="NearReaching" type="Sprite2D" parent="NearStalls/Buyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2134.4, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_reaching")
+centered = false
+offset = Vector2(-8, -40)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/Buyers"]
+rect = Rect2(1304, -76, 897, 137)
+
+[node name="GardenVases" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearVase"), NodePath("NearVase2"), NodePath("NearShading"), NodePath("NearPointing")]
+most = 0.5
+
+[node name="NearVase" type="Sprite2D" parent="NearStalls/GardenVases"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2408, 81.8182)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_vase")
+centered = false
+offset = Vector2(-25, -91)
+instance_shader_parameters/air = 0.14
+
+[node name="NearVase2" type="Sprite2D" parent="NearStalls/GardenVases"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2952, 81.8182)
+scale = Vector2(-1.5152, 1.5152)
+texture = ExtResource("near_vase")
+centered = false
+offset = Vector2(-25, -91)
+instance_shader_parameters/air = 0.14
+
+[node name="NearShading" type="Sprite2D" parent="NearStalls/GardenVases"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2504, 83.3333)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_shading")
+centered = false
+offset = Vector2(-9, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="NearPointing" type="Sprite2D" parent="NearStalls/GardenVases"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(2889.6, 83.3333)
+scale = Vector2(-1.5152, 1.5152)
+texture = ExtResource("near_pointing")
+centered = false
+offset = Vector2(-8, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/GardenVases"]
+rect = Rect2(2334, -92, 692, 215)
+
+[node name="ForkStalls" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearStallCloth"), NodePath("NearStallJars")]
+most = 0.5
+
+[node name="NearStallCloth" type="Sprite2D" parent="NearStalls/ForkStalls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3424, 81.8182)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_stall_cloth")
+centered = false
+offset = Vector2(-84, -73)
+instance_shader_parameters/air = 0.14
+
+[node name="NearStallJars" type="Sprite2D" parent="NearStalls/ForkStalls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4208, 81.8182)
+scale = Vector2(-1.5152, 1.5152)
+texture = ExtResource("near_stall_jars")
+centered = false
+offset = Vector2(-82, -73)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/ForkStalls"]
+rect = Rect2(3260, -65, 1109, 189)
+
+[node name="ForkBuyers" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones", "turning")]
+script = ExtResource("watchers")
+turning = [NodePath("NearCarrying"), NodePath("NearPointing"), NodePath("NearStanding")]
+stones = [NodePath("NearCarrying"), NodePath("NearPointing"), NodePath("NearStanding")]
+most = 0.45
+
+[node name="NearCarrying" type="Sprite2D" parent="NearStalls/ForkBuyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3593.6, 83.3333)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_carrying")
+centered = false
+offset = Vector2(-10, -46)
+instance_shader_parameters/air = 0.14
+
+[node name="NearPointing" type="Sprite2D" parent="NearStalls/ForkBuyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4070.4, 83.3333)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_pointing")
+centered = false
+offset = Vector2(-8, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="NearStanding" type="Sprite2D" parent="NearStalls/ForkBuyers"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4400, 83.3333)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_standing")
+centered = false
+offset = Vector2(-9, -39)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/ForkBuyers"]
+rect = Rect2(3542, -23, 914, 146)
+
+[node name="WellQueue" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearCart"), NodePath("NearQueue")]
+most = 0.45
+
+[node name="NearCart" type="Sprite2D" parent="NearStalls/WellQueue"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5424, 83.3333)
+scale = Vector2(-1.5152, 1.5152)
+texture = ExtResource("near_cart")
+centered = false
+offset = Vector2(-54, -45)
+instance_shader_parameters/air = 0.14
+
+[node name="NearQueue" type="Sprite2D" parent="NearStalls/WellQueue"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5993.6, 83.3333)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_queue")
+centered = false
+offset = Vector2(-79, -45)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/WellQueue"]
+rect = Rect2(5285, -21, 872, 145)
+
+[node name="PoolVases" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearVase"), NodePath("NearVase2")]
+most = 0.5
+
+[node name="NearVase" type="Sprite2D" parent="NearStalls/PoolVases"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(6953.6, 81.8182)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_vase")
+centered = false
+offset = Vector2(-25, -91)
+instance_shader_parameters/air = 0.14
+
+[node name="NearVase2" type="Sprite2D" parent="NearStalls/PoolVases"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(7432, 81.8182)
+scale = Vector2(-1.5152, 1.5152)
+texture = ExtResource("near_vase")
+centered = false
+offset = Vector2(-25, -91)
+instance_shader_parameters/air = 0.14
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/PoolVases"]
+rect = Rect2(6879, -92, 627, 210)
+
+[node name="NearBowls" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearBowl"), NodePath("NearBowl2"), NodePath("NearBowl3"), NodePath("NearBowl4"), NodePath("NearBowl5"), NodePath("NearBowl6"), NodePath("NearBowl7"), NodePath("NearBowl8")]
+most = 0.55
+
+[node name="NearBowl" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(940.8, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl2" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1558.4, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl3" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(1945.6, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl4" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(3353.6, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl5" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(4300.8, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl6" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(5497.6, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl7" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(6092.8, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="NearBowl8" type="Sprite2D" parent="NearStalls/NearBowls"]
+texture_filter = 2
+material = ExtResource("smooth")
+position = Vector2(6854.4, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl")
+centered = false
+offset = Vector2(-13, -48)
+instance_shader_parameters/air = 0.12
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/NearBowls"]
+rect = Rect2(885, -88, 6025, 212)
+
+[node name="NearFires" type="Node2D" parent="NearStalls" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("NearBowlFire"), NodePath("NearBowlFire2"), NodePath("NearBowlFire3"), NodePath("NearBowlFire4"), NodePath("NearBowlFire5"), NodePath("NearBowlFire6"), NodePath("NearBowlFire7"), NodePath("NearBowlFire8")]
+most = 1
+
+[node name="NearBowlFire" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(940.8, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire2" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(1558.4, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire3" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(1945.6, 21.2121)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire4" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(3353.6, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire5" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(4300.8, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire6" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(5497.6, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire7" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(6092.8, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="NearBowlFire8" type="Sprite2D" parent="NearStalls/NearFires"]
+texture_filter = 2
+material = ExtResource("fires")
+position = Vector2(6854.4, 84.8485)
+scale = Vector2(1.5152, 1.5152)
+texture = ExtResource("near_bowl_fire")
+centered = false
+offset = Vector2(-58, -104.06)
+instance_shader_parameters/awake = 0.05
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="NearStalls/NearFires"]
+rect = Rect2(817, -173, 6162, 312)
+
+[node name="Fronts" type="Node2D" parent="."]
+z_index = -4
+
+[node name="SquareFronts" type="Node2D" parent="Fronts" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Shrine"), NodePath("Shrine2"), NodePath("Shrine3")]
+most = 0.34
+
+[node name="Shrine" type="Sprite2D" parent="Fronts/SquareFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1600, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("shrine")
+centered = false
+offset = Vector2(-56, -141)
+
+[node name="Shrine2" type="Sprite2D" parent="Fronts/SquareFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(1984, 0)
+scale = Vector2(-1, 1)
+texture = ExtResource("shrine")
+centered = false
+offset = Vector2(-56, -141)
+
+[node name="Shrine3" type="Sprite2D" parent="Fronts/SquareFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(2208, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("shrine")
+centered = false
+offset = Vector2(-56, -141)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Fronts/SquareFronts"]
+rect = Rect2(1520, -165, 768, 189)
+
+[node name="StreetFronts" type="Node2D" parent="Fronts" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("HouseA"), NodePath("HouseB"), NodePath("Shrine")]
+most = 0.34
+
+[node name="HouseA" type="Sprite2D" parent="Fronts/StreetFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(6384, 64)
+scale = Vector2(1, 1)
+texture = ExtResource("house_a")
+centered = false
+offset = Vector2(-105, -226)
+
+[node name="HouseB" type="Sprite2D" parent="Fronts/StreetFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(6576, 64)
+scale = Vector2(1, 1)
+texture = ExtResource("house_b")
+centered = false
+offset = Vector2(-99, -299)
+
+[node name="Shrine" type="Sprite2D" parent="Fronts/StreetFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(6768, 64)
+scale = Vector2(-1, 1)
+texture = ExtResource("shrine")
+centered = false
+offset = Vector2(-56, -141)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Fronts/StreetFronts"]
+rect = Rect2(6255, -259, 593, 347)
+
+[node name="LastFronts" type="Node2D" parent="Fronts" node_paths=PackedStringArray("stones")]
+script = ExtResource("seen_stone")
+stones = [NodePath("Shrine"), NodePath("Shrine2")]
+most = 0.34
+
+[node name="Shrine" type="Sprite2D" parent="Fronts/LastFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(7584, 64)
+scale = Vector2(1, 1)
+texture = ExtResource("shrine")
+centered = false
+offset = Vector2(-56, -141)
+
+[node name="Shrine2" type="Sprite2D" parent="Fronts/LastFronts"]
+texture_filter = 2
+material = ExtResource("marble")
+position = Vector2(7776, 64)
+scale = Vector2(-1, 1)
+texture = ExtResource("shrine")
+centered = false
+offset = Vector2(-56, -141)
+
+[node name="Asleep" type="VisibleOnScreenEnabler2D" parent="Fronts/LastFronts"]
+rect = Rect2(7504, -101, 352, 189)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face")
+
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])
+
+[node name="DovesOnTheSquare" parent="." instance=ExtResource("doves")]
+position = Vector2(1798.4, 0)
+wing_color = Color(0.52, 0.52, 0.58, 1)
+count = 5
+spread = 26
+shy = 84
+
+[node name="DovesAtTheDoor" parent="." instance=ExtResource("doves")]
+position = Vector2(4848, 64)
+wing_color = Color(0.52, 0.52, 0.58, 1)
+count = 3
+spread = 16
+shy = 80

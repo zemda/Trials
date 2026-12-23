@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3]
 
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/bellwether_walking.ogg" id="2"]
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +9,4 @@ path = "res://levels/level23/Level23Herd.tscn"
 acts = PackedStringArray("res://levels/level23/Level23LowGround.tscn", "res://levels/level23/Level23TheHerd.tscn", "res://levels/level23/Level23Ford.tscn", "res://levels/level23/Level23Stampede.tscn", "res://levels/level23/Level23Chapel.tscn")
 title = "Level 23"
 board = "level_time_Level23"
+music = ExtResource("2")

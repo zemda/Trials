@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_hound.tscn" id="hound"]
+
+[sub_resource type="RectangleShape2D" id="Back"]
+size = Vector2(54, 6)
+
+[node name="PackHound" instance=ExtResource("hound")]
+
+[node name="Shape" parent="." index="1"]
+shape = SubResource("Back")

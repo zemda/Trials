@@ -4,6 +4,14 @@ extends Node2D
 
 ## px, how far under its path it stays on the ground
 const STICK := 8.0
+## px/s down that one hears when it lands
+const HARD := 60.0
+## px a knot may lie beside its path
+const KNOT := 14.0
+## share of its hop at the far end of a thread
+const LOW_HOP := 0.25
+## share of its radius, who is nearer lies under it
+const OVER := 0.6
 
 @export var radius := 24.0
 ## px/s it rolls at
@@ -12,12 +20,20 @@ const STICK := 8.0
 @export var gravity := 900.0
 @export var top_fall := 420.0
 @export var deadly := false
+## kills whom it rolls over or meets at a wall
+@export var crushes := false
 ## px/s it knocks him with
 @export var blow := 260.0
+## whose threads have knots for it, and bear it while he still flies
+@export var thread: ThreadSpool
+## share of its speed a knot takes, and px/s it hops where the thread begins over a gap
+@export_range(0.0, 1.0) var bump := 0.0
+@export var hop := 180.0
 ## a drop onto level ground stops it
 @export var thuds := true
 ## gone when a wall stops it, else it stays lying
 @export var breaks := false
+@export var lands_with := &"thud"
 ## px below where it set off before it is gone
 @export var lost := 640.0
 @export_flags_2d_physics var ground := 1089
@@ -33,6 +49,9 @@ var _touching := false
 var _ray := PhysicsRayQueryParameters2D.new()
 var _hit: Dictionary
 
+@onready var _cue: SoundCue = $Cue
+@onready var _rolls := get_node_or_null(^"Rolls") as SoundLoop
+
 
 func _init() -> void:
 	add_to_group(SwitchPlate.STONES)
@@ -44,8 +63,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var rolls := velocity.x != 0.0
 	velocity.y = minf(velocity.y + gravity * delta, top_fall)
-	if _grounded:
+	if _grounded and velocity.x * _way < speed:
 		velocity.x = move_toward(velocity.x, _way * speed, pickup * delta)
 	var next := global_position + velocity * delta
 	if velocity.x != 0.0 and _cast(global_position, next + Vector2(signf(velocity.x) * radius, -velocity.y * delta), walls):
@@ -62,9 +82,15 @@ func _physics_process(delta: float) -> void:
 		if _grounded:
 			_left_ground = global_position.y
 		_grounded = false
+		if thread != null and velocity.y > 0.0:
+			next.y = minf(next.y, _loose_height(next) - radius)
+	if thread != null and bump > 0.0:
+		_meet_knots(next)
 	global_position = next
+	if _rolls != null:
+		_rolls.turn(_grounded)
 	rotation = wrapf(rotation + velocity.x * delta / radius, -PI, PI)
-	_strike()
+	_strike(rolls)
 	if next.y > _from + lost:
 		put_away()
 
@@ -92,6 +118,8 @@ func launch(at: Vector2, push: Vector2, way: float) -> void:
 func put_away() -> void:
 	hide()
 	set_physics_process(false)
+	if _rolls != null:
+		_rolls.turn(false)
 
 
 ## what a plate feels of it
@@ -102,6 +130,8 @@ func press_rect() -> Rect2:
 
 
 func _land(height: float, normal: Vector2) -> void:
+	if not _grounded and velocity.y > HARD:
+		_cue.say(lands_with, clampf(velocity.y / top_fall * 1.4, 0.3, 1.0))
 	if absf(normal.x) > 0.05:
 		_way = signf(normal.x)
 	elif thuds and not _grounded and height - _left_ground > 32.0:
@@ -111,17 +141,51 @@ func _land(height: float, normal: Vector2) -> void:
 	_grounded = true
 
 
-func _strike() -> void:
+func _meet_knots(next: Vector2) -> void:
+	for line in thread.lines():
+		_meet_knot(line.left, line.right, next)
+		_meet_knot(line.right, line.left, next)
+	var loose := thread.newest()
+	if loose != null and loose.way == ThreadLine.Way.LOOSE:
+		_meet_knot(loose.left, loose.right, next)
+
+
+func _meet_knot(knot: Vector2, other: Vector2, next: Vector2) -> void:
+	if (knot.x - global_position.x) * (knot.x - next.x) > 0.0 or knot.x == global_position.x or absf(global_position.y + radius - knot.y) > KNOT:
+		return
+	velocity.x *= 1.0 - bump
+	var ahead := knot + Vector2(_way * radius, -KNOT)
+	var leaps := (other.x - knot.x) * _way > 0.0 and not _cast(ahead, ahead + Vector2(0.0, KNOT + radius * 2.0), walls)
+	velocity.y = -hop * (1.0 if leaps else LOW_HOP)
+	_grounded = false
+
+
+## of the thread behind him, never above its knot, INF where there is none
+func _loose_height(at: Vector2) -> float:
+	var line := thread.newest()
+	if line == null or line.way != ThreadLine.Way.LOOSE or (at.x - line.left.x) * (at.x - line.right.x) > 0.0:
+		return INF
+	var height := maxf(lerpf(line.left.y, line.right.y, inverse_lerp(line.left.x, line.right.x, at.x)), line.left.y if _way > 0.0 else line.right.y)
+	return height if height > global_position.y else INF
+
+
+func _strike(rolls: bool) -> void:
 	var player := GameManager.get_player()
 	var body := player.body_rect()
 	var near := global_position.clamp(body.position, body.end)
-	var touching := near.distance_to(global_position) < radius - 2.0
-	if touching and deadly:
+	var away := near.distance_to(global_position)
+	var touching := away < radius - 2.0
+	if touching and (deadly or crushes and rolls and (away < radius * OVER or _has_wall(body))):
 		player.die()
 	elif touching and not _touching and velocity.length() > 30.0:
 		var side := signf(velocity.x) if velocity.x != 0.0 else signf(player.global_position.x - global_position.x)
 		player.knockback(Vector2(side, 0.0), blow, true)
 	_touching = touching
+
+
+func _has_wall(body: Rect2) -> bool:
+	var at := body.get_center()
+	return _cast(at, at + Vector2(signf(at.x - global_position.x) * (body.size.x * 0.5 + 6.0), 0.0), walls)
 
 
 func _cast(from: Vector2, to: Vector2, mask: int) -> bool:

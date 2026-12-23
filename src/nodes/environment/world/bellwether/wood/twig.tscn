@@ -1,8 +1,16 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/deadly/wood_stem.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/wood/twigs.svg" id="2"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="3"]
+
 [node name="Twig" type="Node2D"]
 z_index = 2
 
-[node name="Stem" type="Polygon2D" parent="."]
-color = Color(0.05, 0.06, 0.06, 1)
-polygon = PackedVector2Array(-4, -190, 4, -190, 3, -90, 1, -20, 12, 6, 9, 8, -2, -12, -10, 10, -13, 9, -4, -20)
+[node name="Stem" type="Node2D" parent="."]
+material = ExtResource("3")
+script = ExtResource("1")
+art = ExtResource("2")
+corner = Vector2(26, 200)
+hangs = true
+box = Vector2(0, 200)

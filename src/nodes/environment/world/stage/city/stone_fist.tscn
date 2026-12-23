@@ -3,7 +3,11 @@
 [ext_resource type="Script" path="res://nodes/environment/world/stage/city/stone_fist.gd" id="fist"]
 [ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Material" path="res://assets/shaders/stage/city_people.tres" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/fist.svg" id="fingers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stage/city/fist_back.svg" id="hand"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
 
 [sub_resource type="RectangleShape2D" id="Wall"]
 size = Vector2(176, 48)
@@ -12,10 +16,16 @@ size = Vector2(176, 48)
 z_index = 1
 script = ExtResource("fist")
 fingers = NodePath("Fingers")
-stones = [NodePath("Fingers/Art/Finger0"), NodePath("Fingers/Art/Finger1"), NodePath("Fingers/Art/Finger2"), NodePath("Fingers/Art/Finger3")]
+stones = [NodePath("Fingers/Art/Finger0"), NodePath("Fingers/Art/Finger1"), NodePath("Fingers/Art/Finger2"), NodePath("Fingers/Art/Finger3"), NodePath("Hand")]
 body = NodePath("Fingers/Art")
 grind = NodePath("Grind")
 dust = NodePath("Dust")
+
+[node name="Hand" type="Sprite2D" parent="."]
+material = ExtResource("stone")
+texture = ExtResource("hand")
+centered = false
+offset = Vector2(-6, -270)
 
 [node name="Fingers" type="AnimatableBody2D" parent="."]
 sync_to_physics = false
@@ -26,21 +36,45 @@ shape = SubResource("Wall")
 
 [node name="Art" type="Node2D" parent="Fingers"]
 
-[node name="Finger0" type="Polygon2D" parent="Fingers/Art"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(2, -60, 46, -60, 46, -8, 36, 0, 12, 0, 2, -8)
+[node name="Finger0" type="Sprite2D" parent="Fingers/Art"]
+material = ExtResource("stone")
+position = Vector2(0, 0)
+texture = ExtResource("fingers")
+centered = false
+offset = Vector2(0, -184)
+hframes = 4
+vframes = 4
+frame = 0
 
-[node name="Finger1" type="Polygon2D" parent="Fingers/Art"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(50, -60, 94, -60, 94, -8, 84, 0, 60, 0, 50, -8)
+[node name="Finger1" type="Sprite2D" parent="Fingers/Art"]
+material = ExtResource("stone")
+position = Vector2(48, 0)
+texture = ExtResource("fingers")
+centered = false
+offset = Vector2(0, -184)
+hframes = 4
+vframes = 4
+frame = 1
 
-[node name="Finger2" type="Polygon2D" parent="Fingers/Art"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(98, -60, 142, -60, 142, -8, 132, 0, 108, 0, 98, -8)
+[node name="Finger2" type="Sprite2D" parent="Fingers/Art"]
+material = ExtResource("stone")
+position = Vector2(96, 0)
+texture = ExtResource("fingers")
+centered = false
+offset = Vector2(0, -184)
+hframes = 4
+vframes = 4
+frame = 2
 
-[node name="Finger3" type="Polygon2D" parent="Fingers/Art"]
-color = Color(0.72, 0.7, 0.62, 1)
-polygon = PackedVector2Array(146, -60, 190, -60, 190, -8, 180, 0, 156, 0, 146, -8)
+[node name="Finger3" type="Sprite2D" parent="Fingers/Art"]
+material = ExtResource("stone")
+position = Vector2(144, 0)
+texture = ExtResource("fingers")
+centered = false
+offset = Vector2(0, -184)
+hframes = 4
+vframes = 4
+frame = 3
 
 [node name="Grind" parent="." instance=ExtResource("grind")]
 loudest_at = 300
@@ -66,3 +100,10 @@ scale_amount_max = 1.1
 
 [node name="ReplayTrack" type="Node" parent="Fingers"]
 script = ExtResource("track")
+
+[node name="Sound" type="Node2D" parent="Fingers"]
+script = ExtResource("sound_cue")
+reach = 1100.0
+
+[connection signal="woke" from="." to="Fingers/Sound" method="say" binds=[&"stone_wakes"]]
+[connection signal="closed" from="." to="Fingers/Sound" method="say" binds=[&"stone_shuts"]]

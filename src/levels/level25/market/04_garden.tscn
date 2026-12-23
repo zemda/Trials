@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ixine"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_kxjb1"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_v0gnw"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="figure"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/taker.tscn" id="taker"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/knee_crack.gd" id="knee"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/owl.tscn" id="owl"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/fortune.tscn" id="fortune"]
 
 [node name="B04Garden" type="Node2D" unique_id=1593829740]
 
@@ -13,6 +18,13 @@ tile_map_data = PackedByteArray("AAC8AA8AAQABAAIAAAC7AA8AAQABAAIAAAC6AA8AAQABAAI
 offset_left = 2400.0
 offset_top = -320.0
 offset_right = 3040.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="Garden" type="ReferenceRect" parent="."]
+offset_left = 2400.0
+offset_top = -320.0
+offset_right = 2992.0
 offset_bottom = 176.0
 mouse_filter = 2
 
@@ -33,14 +45,128 @@ text = "4.4"
 [node name="Checkpoint" parent="." unique_id=1240064 instance=ExtResource("3_v0gnw")]
 position = Vector2(3016, 44)
 
+[node name="CheckpointGate" parent="." instance=ExtResource("3_v0gnw")]
+position = Vector2(2376, 44)
+
 [node name="4-4 water" type="Marker2D" parent="." unique_id=2134199949]
 position = Vector2(2624, 64)
 
-[node name="4-4 b fourteen kneel, faces to the wall, owls on them" type="Marker2D" parent="." unique_id=1098668591]
-position = Vector2(2624, 64)
+[node name="Kneeling1" parent="." instance=ExtResource("figure")]
+position = Vector2(2424, 64)
+facing = 1
+wakes = 100000.0
 
-[node name="4-4 P blind Fortune, 14 high, palm on the paving" type="Marker2D" parent="." unique_id=645135408]
-position = Vector2(2824, 64)
+[node name="Owl1" parent="." instance=ExtResource("owl")]
+position = Vector2(2436, 31)
 
-[node name="4-4 two lamps at her ears" type="Marker2D" parent="." unique_id=1526315861]
-position = Vector2(2824, -160)
+[node name="Kneeling2" parent="." instance=ExtResource("figure")]
+position = Vector2(2450, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl2" parent="." instance=ExtResource("owl")]
+position = Vector2(2438, 31)
+
+[node name="Kneeling3" parent="." instance=ExtResource("figure")]
+position = Vector2(2476, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl3" parent="." instance=ExtResource("owl")]
+position = Vector2(2464, 31)
+
+[node name="Kneeling4" parent="." instance=ExtResource("figure")]
+position = Vector2(2502, 64)
+facing = 1
+wakes = 100000.0
+
+[node name="Owl4" parent="." instance=ExtResource("owl")]
+position = Vector2(2514, 31)
+
+[node name="Kneeling5" parent="." instance=ExtResource("figure")]
+position = Vector2(2528, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl5" parent="." instance=ExtResource("owl")]
+position = Vector2(2516, 31)
+
+[node name="Kneeling6" parent="." instance=ExtResource("figure")]
+position = Vector2(2554, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl6" parent="." instance=ExtResource("owl")]
+position = Vector2(2542, 31)
+
+[node name="Kneeling7" parent="." instance=ExtResource("taker") node_paths=PackedStringArray("beat")]
+position = Vector2(2580, 64)
+facing = 1
+getting_up = 0.5
+leash = Vector2(40, 380)
+beat = NodePath("../Garden")
+
+[node name="Knee" type="Node2D" parent="Kneeling7"]
+script = ExtResource("knee")
+reach = 1100.0
+
+[node name="Kneeling8" parent="." instance=ExtResource("figure")]
+position = Vector2(2606, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl8" parent="." instance=ExtResource("owl")]
+position = Vector2(2594, 31)
+
+[node name="Kneeling9" parent="." instance=ExtResource("figure")]
+position = Vector2(2632, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl9" parent="." instance=ExtResource("owl")]
+position = Vector2(2620, 31)
+
+[node name="Kneeling10" parent="." instance=ExtResource("figure")]
+position = Vector2(2658, 64)
+facing = 1
+wakes = 100000.0
+
+[node name="Owl10" parent="." instance=ExtResource("owl")]
+position = Vector2(2670, 31)
+
+[node name="Kneeling11" parent="." instance=ExtResource("figure")]
+position = Vector2(2684, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl11" parent="." instance=ExtResource("owl")]
+position = Vector2(2672, 31)
+
+[node name="Kneeling12" parent="." instance=ExtResource("figure")]
+position = Vector2(2710, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl12" parent="." instance=ExtResource("owl")]
+position = Vector2(2698, 31)
+
+[node name="Kneeling13" parent="." instance=ExtResource("figure")]
+position = Vector2(2736, 64)
+facing = 1
+wakes = 100000.0
+
+[node name="Owl13" parent="." instance=ExtResource("owl")]
+position = Vector2(2748, 31)
+
+[node name="Kneeling14" parent="." instance=ExtResource("figure")]
+position = Vector2(2762, 64)
+facing = -1
+wakes = 100000.0
+
+[node name="Owl14" parent="." instance=ExtResource("owl")]
+position = Vector2(2750, 31)
+
+[node name="Fortune" parent="." instance=ExtResource("fortune")]
+position = Vector2(2832, 56)
+ahead = Vector2(97.5, 0)
+behind = Vector2(-171.5, -12)

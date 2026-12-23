@@ -1,6 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/mask.tscn" id="mask"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling.svg" id="ceiling"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_eye_left.svg" id="ceiling_eye_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_eye_right.svg" id="ceiling_eye_right"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_lid_left.svg" id="ceiling_lid_left"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/mask/ceiling_lid_right.svg" id="ceiling_lid_right"]
 
 [node name="CeilingMask" instance=ExtResource("mask")]
 open_for = 1.5
@@ -12,4 +17,26 @@ thick = 80.0
 
 [node name="Face" parent="." index="1"]
 position = Vector2(0, 0)
-rotation = 0.5
+
+[node name="Post" parent="Face" index="0"]
+visible = false
+
+[node name="Bronze" parent="Face" index="1"]
+texture = ExtResource("ceiling")
+offset = Vector2(-31, -34)
+
+[node name="Left" parent="Face/Eyes" index="0"]
+texture = ExtResource("ceiling_eye_left")
+offset = Vector2(-31, -34)
+
+[node name="Right" parent="Face/Eyes" index="1"]
+texture = ExtResource("ceiling_eye_right")
+offset = Vector2(-31, -34)
+
+[node name="Left" parent="Face/Shut" index="0"]
+texture = ExtResource("ceiling_lid_left")
+offset = Vector2(-31, -34)
+
+[node name="Right" parent="Face/Shut" index="1"]
+texture = ExtResource("ceiling_lid_right")
+offset = Vector2(-31, -34)

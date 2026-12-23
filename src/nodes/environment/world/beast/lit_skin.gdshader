@@ -1,25 +1,38 @@
 shader_type canvas_item;
 
+uniform sampler2D slack : source_color, filter_nearest;
+uniform sampler2D tight : source_color, filter_nearest;
+// px from its left end
 uniform float length = 224.0;
 uniform vec2 bright;
-uniform float sag = 22.0;
-uniform float edge = 20.0;
-uniform vec4 skin : source_color = vec4(0.36, 0.12, 0.11, 1.0);
-uniform vec4 rim : source_color = vec4(0.95, 0.72, 0.5, 1.0);
+uniform float sag = 24.0;
+uniform vec4 glow : source_color = vec4(1.0, 0.5, 0.2, 0.3);
 
-varying float firm;
+const float TAUT = 9.0;
+const float SHINES = 40.0;
+
+varying vec2 place;
+
+float belly(float x, float from, float to) {
+	float t = clamp((x - from) / max(to - from, 1.0), 0.0, 1.0);
+	return min(sag, (to - from) * 0.28) * 4.0 * t * (1.0 - t);
+}
 
 void vertex() {
-	float x = VERTEX.x;
-	firm = smoothstep(bright.x - edge, bright.x + edge * 0.2, x) * (1.0 - smoothstep(bright.y - edge * 0.2, bright.y + edge, x));
-	// it is sewn on every few tiles
-	float hangs = abs(sin(x / length * PI)) * 0.5 + abs(sin(x / 37.0)) * 0.5;
-	hangs *= smoothstep(0.0, 24.0, min(x, length - x));
-	float down = MODEL_MATRIX[1][1] < 0.0 ? -1.0 : 1.0;
-	VERTEX.y = (down < 0.0 ? 6.0 - VERTEX.y : VERTEX.y);
-	VERTEX.y = down < 0.0 ? VERTEX.y - 6.0 - hangs * sag * (1.0 - firm) : VERTEX.y + hangs * sag * (1.0 - firm);
+	place = VERTEX;
 }
 
 void fragment() {
-	COLOR = mix(skin, rim, firm * (1.0 - smoothstep(0.25, 0.6, UV.y / 6.0)) + (1.0 - firm) * 0.12);
+	vec2 at = floor(place);
+	vec2 lit = clamp(bright, vec2(0.0), vec2(length));
+	float hangs = at.x < lit.x ? belly(at.x, 0.0, lit.x) : at.x > lit.y ? belly(at.x, lit.y, length) : 0.0;
+	at.y -= floor(hangs + 0.5);
+	float firm = smoothstep(0.0, 12.0, min(at.x - bright.x, bright.y - at.x));
+	float centre = 1.0 - abs(2.0 * at.x - bright.x - bright.y) / max(bright.y - bright.x, 1.0);
+	vec4 loose = at.y < 0.0 ? vec4(0.0) : textureLod(slack, (at + 0.5) / vec2(textureSize(slack, 0)), 0.0) * step(at.y + 1.0, float(textureSize(slack, 0).y));
+	vec4 taut = at.y < 0.0 ? vec4(0.0) : textureLod(tight, (at + 0.5) / vec2(textureSize(tight, 0)), 0.0) * step(at.y + 1.0, float(textureSize(tight, 0).y));
+	taut.rgb *= mix(0.62, 1.06, smoothstep(0.0, 0.7, centre));
+	float falls = clamp((at.y - TAUT) / (SHINES - TAUT), 0.0, 1.0);
+	taut = at.y > TAUT ? vec4(glow.rgb, glow.a * (1.0 - falls) * (1.0 - falls) * centre) : taut;
+	COLOR = mix(loose, taut, firm);
 }

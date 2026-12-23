@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lamp/lamplit.gdshader" id="lamplit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/wing.svg" id="wing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/flies/loft/wing_n.svg" id="wing_n"]
+
+[sub_resource type="CanvasTexture" id="Brick"]
+diffuse_texture = ExtResource("wing")
+normal_texture = ExtResource("wing_n")
+
+[sub_resource type="ShaderMaterial" id="Wing"]
+shader = ExtResource("lamplit")
+shader_parameter/depth = -40.0
+shader_parameter/night = Color(0.16, 0.15, 0.17, 1)
+shader_parameter/deep_power = 0.3
+shader_parameter/lamp_reach = 420.0
+shader_parameter/gain = 1.6
+
+[node name="Wings" type="Node2D"]
+z_index = 1
+z_as_relative = false
+
+[node name="Wall0" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(-32, -4032)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(224, 64, 112, 4304)
+
+[node name="Wall1" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(80, -4032)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 64, 64, 944)
+
+[node name="Wall2" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(752, -4032)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(240, 64, 288, 4304)
+
+[node name="Wall3" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(144, -3120)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(144, 208, 608, 32)
+
+[node name="Wall4" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(80, -2224)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 80, 672, 32)
+
+[node name="Wall5" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(80, -1328)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 208, 672, 128)
+
+[node name="Wall6" type="Sprite2D" parent="." groups=["lamplit"]]
+texture_repeat = 2
+material = SubResource("Wing")
+position = Vector2(80, 240)
+texture = SubResource("Brick")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 240, 672, 32)

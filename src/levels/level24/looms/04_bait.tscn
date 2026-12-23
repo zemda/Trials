@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_6nb2i"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_57ctq"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_u0oyr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchPlate.tscn" id="p_plate"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/switch/SwitchGate.tscn" id="p_gate"]
 
 [node name="B04Bait" type="Node2D" unique_id=690065420]
 
@@ -32,13 +34,17 @@ text = "4.4"
 [node name="Checkpoint" parent="." unique_id=1296843987 instance=ExtResource("3_u0oyr")]
 position = Vector2(8, -20)
 
-[node name="4-4 4 small weaver" type="Marker2D" parent="." unique_id=1974279290]
-editor_description = "under the left lip"
-position = Vector2(72, 48)
-
-[node name="4-4 4 plate" type="Marker2D" parent="." unique_id=1178773444]
-editor_description = "x 114 to 118"
+[node name="Plate" parent="." instance=ExtResource("p_plate")]
 position = Vector2(192, 128)
+channel = "looms4"
+by_player = false
+by_enemies = false
+by_stone = true
+latch = true
+tiles = 4
 
-[node name="4-4 4 shutter" type="Marker2D" parent="." unique_id=854904971]
-position = Vector2(416, 0)
+[node name="Shutter4" parent="." instance=ExtResource("p_gate")]
+position = Vector2(416, -192)
+channel = "looms4"
+tiles = 12
+step_ticks = 3

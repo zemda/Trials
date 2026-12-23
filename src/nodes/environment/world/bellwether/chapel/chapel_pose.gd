@@ -10,6 +10,8 @@ var walked := 0.0
 var opens := 0.0
 # 1 when he is in her and her near wall is gone
 var inside := 0.0
+# seconds since a foot of hers came down
+var breath := LONG_AGO
 var lame := 0
 var torn := false
 # seconds since each knee went
@@ -21,6 +23,7 @@ func read(chapel: Chapel) -> void:
 	drop = chapel.drop
 	walked = chapel.gait.walked
 	opens = chapel.nave.opens()
+	breath = chapel.since_trod
 	lame = chapel.broken
 	torn = chapel.count() == Chapel.GONE
 	for i in LEGS:
@@ -49,6 +52,7 @@ func _take(a: ChapelPose, b: ChapelPose, t: float) -> void:
 	walked = lerpf(a.walked, b.walked, t)
 	opens = lerpf(a.opens, b.opens, t)
 	inside = lerpf(a.inside, b.inside, t)
+	breath = b.breath
 	lame = b.lame
 	torn = b.torn
 	for i in LEGS:

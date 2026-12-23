@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/spool/loom_spool.gd" id="1_s"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="2_replay"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/loom/spool/spool_look.gd" id="3_look"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/bobbin.svg" id="4_reel"]
 
 [node name="Bobbin" type="Node2D"]
 z_index = 2
@@ -12,16 +15,19 @@ top_fall = 200.0
 deadly = true
 thuds = false
 breaks = true
+lands_with = &"bobbin"
 
 [node name="Wheel" type="Node2D" parent="."]
+script = ExtResource("3_look")
+symmetry = 1
 
-[node name="Wood" type="Polygon2D" parent="Wheel"]
-color = Color(0.62, 0.6, 0.66, 1)
-polygon = PackedVector2Array(-5, -7, 5, -7, 3, 0, 5, 5, -5, 5, -3, 0)
-
-[node name="Tip" type="Polygon2D" parent="Wheel"]
-color = Color(0.95, 0.95, 1, 1)
-polygon = PackedVector2Array(-3, 5, 3, 5, 0, 10)
+[node name="Reel" type="Sprite2D" parent="Wheel"]
+texture = ExtResource("4_reel")
+hframes = 16
 
 [node name="Replay" type="Node" parent="."]
 script = ExtResource("2_replay")
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 900.0

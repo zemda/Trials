@@ -14,6 +14,8 @@ const AWAKE := Vector2(640.0, 320.0)
 const WALLS_EVERY := 0.05
 const EDGE := 1.0
 const FLOOR := 2.0
+## px between two looks for the ground under it
+const GROUND := 8.0
 ## px of the eyes over the lower edge
 const HEAD := 56.0
 
@@ -23,6 +25,8 @@ const HEAD := 56.0
 @export_flags_2d_physics var walls := 1
 @export var light := Color(0.96, 0.74, 0.26, 0.3)
 @export var edge := Color(1.0, 0.86, 0.45, 0.95)
+## px its light goes on down where the ground is missing, without a line
+@export_range(0.0, 256.0, 8.0) var falls := 0.0
 
 var is_open := true
 
@@ -30,6 +34,8 @@ var _gaze: PlayerGaze
 var _since := 0.0
 var _ends := PackedFloat32Array()
 var _shades: Array[Rect2] = []
+var _gaps := PackedVector2Array()
+var _knows_ground := false
 var _to_local := Transform2D()
 var _ray := PhysicsRayQueryParameters2D.new()
 
@@ -56,6 +62,8 @@ func _physics_process(delta: float) -> void:
 	_since += delta
 	if not _band().grow_individual(AWAKE.x, AWAKE.y, AWAKE.x, AWAKE.y).has_point(to_local(_gaze.eyes())):
 		return
+	if falls > 0.0 and not _knows_ground:
+		_find_gaps()
 	if _since >= WALLS_EVERY:
 		_look_around()
 	elif _find_shades():
@@ -121,6 +129,23 @@ func _find_walls() -> bool:
 	return changed
 
 
+func _find_gaps() -> void:
+	_knows_ground = true
+	var space := get_world_2d().direct_space_state
+	var from := -1.0
+	for i in ceili(far / GROUND) + 1:
+		var x := i * GROUND
+		_ray.from = to_global(Vector2(x + GROUND * 0.5, -1.0))
+		_ray.to = to_global(Vector2(x + GROUND * 0.5, GROUND))
+		var is_gap := x < far and space.intersect_ray(_ray).is_empty()
+		if is_gap and from < 0.0:
+			from = x
+		elif not is_gap and from >= 0.0:
+			_gaps.append(Vector2(from, x))
+			from = -1.0
+	queue_redraw()
+
+
 func _find_shades() -> bool:
 	var count := 0
 	var changed := false
@@ -171,7 +196,21 @@ func _draw_part(part: Vector2, top: float, bottom: float) -> void:
 	for x: float in [part.x, part.y - EDGE]:
 		draw_rect(Rect2(x, top, EDGE, bottom - top), edge)
 	if bottom == 0.0:
-		draw_rect(Rect2(part.x, -FLOOR, part.y - part.x, FLOOR), edge)
+		_draw_floor(part)
+
+
+func _draw_floor(part: Vector2) -> void:
+	var x := part.x
+	for gap in _gaps:
+		var from := maxf(gap.x, part.x)
+		var to := minf(gap.y, part.y)
+		if from >= to:
+			continue
+		draw_rect(Rect2(x, -FLOOR, from - x, FLOOR), edge)
+		var gone := Color(light, 0.0)
+		draw_polygon([Vector2(from, 0.0), Vector2(to, 0.0), Vector2(to, falls), Vector2(from, falls)], [light, light, gone, gone])
+		x = to
+	draw_rect(Rect2(x, -FLOOR, part.y - x, FLOOR), edge)
 
 
 ## from and to of what is lit in this strip

@@ -4,6 +4,8 @@
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_4gtng"]
 [ext_resource type="PackedScene" path="res://nodes/environment/traps/spikes.tscn" id="3_87dyk"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="4_plb07"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_figure.tscn" id="p_figure"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/still_view.tscn" id="p_view"]
 
 [node name="B05Head" type="Node2D" unique_id=476570412]
 
@@ -58,8 +60,14 @@ position = Vector2(2184, 700)
 [node name="Checkpoint6" parent="." unique_id=801553445 instance=ExtResource("4_plb07")]
 position = Vector2(2712, 700)
 
-[node name="1-5 b beggar in the points, leash 152-5" type="Marker2D" parent="." unique_id=1662238792]
+[node name="BeggarInPoints" parent="." node_paths=PackedStringArray("beat") instance=ExtResource("p_figure")]
 position = Vector2(2664, 768)
+leash = Vector2(224, 16)
+facing = -1
+storey = 64.0
+beat = NodePath("../Frame")
 
-[node name="1-5 fallen column" type="Marker2D" parent="." unique_id=1376568035]
-position = Vector2(2440, 768)
+[node name="View" parent="." instance=ExtResource("p_view")]
+position = Vector2(2448, 688)
+size = Vector2i(32, 16)
+middle = Vector2(80, 0)

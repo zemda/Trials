@@ -8,6 +8,7 @@ signal let_loose
 ## something is over him, it is of no use
 signal twanged
 
+const OWN := &"own_strings"
 const LINK := 6.0
 const LENGTH := 4200.0
 
@@ -21,6 +22,7 @@ const LENGTH := 4200.0
 @export var sky := -INF
 
 var _player: Player
+var _is_given := true
 var _offers := false
 var _held := false
 var _time := 0.0
@@ -30,6 +32,7 @@ var _hold := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	add_to_group(OWN)
 	add_to_group(LevelManager.RESETS)
 	# after he has moved
 	process_physics_priority = 10
@@ -46,12 +49,13 @@ func reset() -> void:
 	let_go()
 
 
-## off where he is out of its place
+## off where he is out of its place, another one may have him then
 func give(has: bool) -> void:
 	if not has:
 		let_go()
 		line.held_at = NAN
-	_player.owns_string = has
+	_is_given = has
+	_player.owns_string = get_tree().get_nodes_in_group(OWN).any(func(string: OwnString) -> bool: return string._is_given)
 
 
 func _physics_process(delta: float) -> void:

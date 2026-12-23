@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/cloth_thief.gd" id="1_thief"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/cloth.svg" id="2_cloth"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_leg.tscn" id="3_leg"]
+
+[node name="ClothThief" type="Node2D"]
+z_index = -4
+script = ExtResource("1_thief")
+depth_scale = 0.6
+
+[node name="Cloth" type="Sprite2D" parent="."]
+modulate = Color(1.15, 1, 1.1, 1)
+texture = ExtResource("2_cloth")
+centered = false
+offset = Vector2(-112, 0)
+
+[node name="Leg" parent="." instance=ExtResource("3_leg")]
+modulate = Color(0.75, 0.68, 0.75, 1)
+scale = Vector2(2.6, 2.6)
+bends = Vector2(1, 0)

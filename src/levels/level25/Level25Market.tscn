@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_ejbqp"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_v2r3e"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_p821g"]
-[ext_resource type="Resource" path="res://levels/background/themes/statuary.tres" id="4_iuuja"]
+[ext_resource type="Resource" path="res://levels/background/themes/statuary_market.tres" id="4_iuuja"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_any6x"]
 [ext_resource type="Script" path="res://core/pathfinder/pathfinder_manager.gd" id="6_4wm72"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="7_kubq1"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://levels/level25/market/08_street.tscn" id="15_u1bm2"]
 [ext_resource type="PackedScene" path="res://levels/level25/market/09_doors.tscn" id="16_0uus8"]
 [ext_resource type="PackedScene" path="res://nodes/player/gaze/gaze.tscn" id="17_iygvh"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/left_body.tscn" id="18_lb0dy"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/statuary/stone_creep.tscn" id="19_cr33p"]
 
 [node name="Level 25 market" type="Node2D" unique_id=38298956 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ejbqp")
@@ -26,7 +28,7 @@ camera_limit_bottom = 224.0
 level_name = "Level 25 market"
 player_start_point = NodePath("PlayerStartPoint")
 respawn_height = 320.0
-abilities = 53
+abilities = 29
 
 [node name="Timer" type="CanvasLayer" parent="." unique_id=872091136]
 layer = 0
@@ -79,3 +81,9 @@ tile_map_data = PackedByteArray("AAD7AQ8A///////////6AQ8A///////////5AQ8A///////
 
 [node name="Gaze" parent="Objects" unique_id=3155642 instance=ExtResource("17_iygvh")]
 position = Vector2(144, -48)
+
+[node name="LeftBody" parent="Objects" instance=ExtResource("18_lb0dy")]
+position = Vector2(160, -48)
+
+[node name="StoneCreep" parent="Objects" instance=ExtResource("19_cr33p")]
+position = Vector2(176, -48)

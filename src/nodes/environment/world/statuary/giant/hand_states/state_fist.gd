@@ -1,5 +1,5 @@
 extends PalmState
-## shut. With something in it it carries whoever stands on top, an empty one only waits until he is gone and opens
+## shut. With something in it it carries whoever stands on it, an empty one only waits until he is gone and opens
 
 ## s an empty one stays shut
 const EMPTY := 0.8
@@ -20,7 +20,7 @@ func update(delta: float) -> void:
 	_left -= delta
 	if hand.prey() == null:
 		hand.go(hand.height, hand.comes, delta)
-	elif hand.is_on_fist():
+	elif hand.holds_him():
 		hand.go(hand.place_now().rise_fed, hand.feeds, delta)
 	else:
 		hand.go(hand.wanted(), hand.comes, delta)

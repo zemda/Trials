@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/turns_with_set.gd" id="turns_with_set"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/skin_from_behind.gdshader" id="skin_from_behind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/far_thin.svg" id="far_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/far.svg" id="far"]
+[ext_resource type="Resource" path="res://levels/depth/light/behind/beast_drum.tres" id="beast_drum"]
+[ext_resource type="Script" path="res://nodes/environment/world/pulse/lit_from_behind.gd" id="lit_from_behind"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_beast/beating_shadow.gd" id="beating_shadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/mallet.svg" id="mallet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/middle_thin.svg" id="middle_thin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_beast/drum/middle.svg" id="middle"]
+
+[sub_resource type="ShaderMaterial" id="FarSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("far_thin")
+shader_parameter/from = Vector2(530.96, 196)
+shader_parameter/strength = 0.7
+
+[sub_resource type="CanvasItemMaterial" id="Shadow"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="MiddleSkin"]
+shader = ExtResource("skin_from_behind")
+shader_parameter/thin = ExtResource("middle_thin")
+shader_parameter/from = Vector2(563.08, 196)
+shader_parameter/strength = 0.4
+
+[node name="Drum" type="Node2D"]
+script = ExtResource("vista")
+z_index = -5
+region = Rect2(992, -316, 1152, 328)
+closed = true
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.44
+far_scale = 0.43
+
+[node name="Turned" type="Node2D" parent="Far"]
+script = ExtResource("turns_with_set")
+
+[node name="Far" type="Sprite2D" parent="Far/Turned"]
+material = SubResource("FarSkin")
+position = Vector2(199, -303)
+texture = ExtResource("far")
+centered = false
+
+[node name="Lit" type="Node" parent="Far/Turned/Far"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_drum")
+
+[node name="Mallet" type="Node2D" parent="Far/Turned"]
+script = ExtResource("beating_shadow")
+position = Vector2(950, -224)
+rotation = 1.4
+swing = 0.4
+
+[node name="Head" type="Sprite2D" parent="Far/Turned/Mallet"]
+texture_filter = 2
+material = SubResource("Shadow")
+position = Vector2(0, 250)
+texture = ExtResource("mallet")
+centered = false
+offset = Vector2(-90, -330)
+
+[node name="Middle" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+near_scale = 0.62
+far_scale = 0.61
+
+[node name="Turned" type="Node2D" parent="Middle"]
+script = ExtResource("turns_with_set")
+
+[node name="Middle" type="Sprite2D" parent="Middle/Turned"]
+material = SubResource("MiddleSkin")
+position = Vector2(452, -318)
+texture = ExtResource("middle")
+centered = false
+
+[node name="Lit" type="Node" parent="Middle/Turned/Middle"]
+script = ExtResource("lit_from_behind")
+light = ExtResource("beast_drum")

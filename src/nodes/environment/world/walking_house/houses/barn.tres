@@ -7,17 +7,30 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/shin.svg" id="5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/foot.svg" id="6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/barn_flank.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/far.svg" id="far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/far_lights.svg" id="far_lights"]
+
+[sub_resource type="AtlasTexture" id="far_line"]
+atlas = ExtResource("far")
+region = Rect2(0, 0, 880, 76)
+
+[sub_resource type="AtlasTexture" id="far_lights_line"]
+atlas = ExtResource("far_lights")
+region = Rect2(0, 0, 880, 76)
 
 [resource]
 script = ExtResource("1")
 body = ExtResource("2")
 lights = ExtResource("3")
 flank = ExtResource("7")
+between_windows = PackedFloat32Array(92, 170)
 floor_spot = Vector2(128, 142)
 ridge = 112.0
 deck = Vector2(-96, 96)
 wall = 92.0
 eave = 56.0
+far = SubResource("far_line")
+far_lights = SubResource("far_lights_line")
 thigh = ExtResource("4")
 shin = ExtResource("5")
 foot = ExtResource("6")

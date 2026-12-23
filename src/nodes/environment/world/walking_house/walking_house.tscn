@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_figure.gd" id="2_figure"]
 
 [ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="3_look"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
 
 [sub_resource type="RectangleShape2D" id="Deck"]
 size = Vector2(192, 12)
@@ -20,10 +21,21 @@ collision_mask = 0
 position = Vector2(0, 6)
 shape = SubResource("Deck")
 one_way_collision = true
-one_way_collision_margin = 4.0
+one_way_collision_margin = 14.0
 
 [node name="Figure" type="Node2D" parent="."]
 z_index = -2
 material = ExtResource("3_look")
 texture_filter = 1
 script = ExtResource("2_figure")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 1300.0
+
+[connection signal="ducked" from="." to="Sound" method="say" binds=[&"house_ducks"]]
+[connection signal="leapt" from="." to="Sound" method="say" binds=[&"house_leaps"]]
+[connection signal="woke" from="." to="Sound" method="say" binds=[&"house_wakes"]]
+[connection signal="went_under" from="." to="Sound" method="say" binds=[&"house_under"]]
+[connection signal="knelt" from="." to="Sound" method="say" binds=[&"house_kneels"]]
+[connection signal="trembled" from="." to="Sound" method="say" binds=[&"house_trembles"]]

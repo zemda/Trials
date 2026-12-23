@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone/city_stone.gdshader" id="1_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/grain.svg" id="2_grain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/relief.svg" id="3_relief"]
+
+[resource]
+shader = ExtResource("1_stone")
+shader_parameter/grain = ExtResource("2_grain")
+shader_parameter/relief = ExtResource("3_relief")

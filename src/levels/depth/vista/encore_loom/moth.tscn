@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="motes"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_loom/linen_moth.gd" id="moth"]
+[ext_resource type="Script" path="res://levels/depth/life/encore_loom/held_string.gd" id="string"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/candle_glow.gdshader" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/linen.svg" id="linen"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/shadow_hind.svg" id="moth_shadow_hind"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/shadow_fore.svg" id="moth_shadow_fore"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/shadow_body.svg" id="moth_shadow_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/hind_r.svg" id="moth_hind_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/hind_l.svg" id="moth_hind_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/fore_r.svg" id="moth_fore_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/fore_l.svg" id="moth_fore_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/moth/body.svg" id="moth_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/hand_a.svg" id="hand_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/hand_b.svg" id="hand_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/post_l.svg" id="post_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/post_r.svg" id="post_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_loom/wool.svg" id="wool"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+shader = ExtResource("glow")
+
+[node name="MothPlanes" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(-176, -640, 1176, 720)
+closed = true
+
+[node name="Cloth" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.5
+far_scale = 0.496
+still = true
+
+[node name="Linen" type="Sprite2D" parent="Cloth"]
+material = SubResource("Lit")
+position = Vector2(-300, -334)
+texture = ExtResource("linen")
+centered = false
+
+[node name="Moth" type="Node2D" parent="Cloth" node_paths=PackedStringArray("fore", "hind", "hands")]
+position = Vector2(262, -112)
+script = ExtResource("moth")
+fore = [NodePath("ForeRight"), NodePath("ForeLeft"), NodePath("Shadows/ForeRight"), NodePath("Shadows/ForeLeft")]
+hind = [NodePath("HindRight"), NodePath("HindLeft"), NodePath("Shadows/HindRight"), NodePath("Shadows/HindLeft")]
+hands = [NodePath("../../Hands/Left"), NodePath("../../Hands/Right")]
+lift = 104.0
+
+[node name="Shadows" type="Node2D" parent="Cloth/Moth"]
+texture_filter = 2
+position = Vector2(4, 20)
+
+[node name="HindRight" type="Sprite2D" parent="Cloth/Moth/Shadows"]
+material = SubResource("Plain")
+position = Vector2(20, 6)
+texture = ExtResource("moth_shadow_hind")
+centered = false
+offset = Vector2(-34, -50)
+
+[node name="HindLeft" type="Sprite2D" parent="Cloth/Moth/Shadows"]
+material = SubResource("Plain")
+position = Vector2(-20, 6)
+texture = ExtResource("moth_shadow_hind")
+centered = false
+offset = Vector2(-249, -50)
+flip_h = true
+
+[node name="ForeRight" type="Sprite2D" parent="Cloth/Moth/Shadows"]
+material = SubResource("Plain")
+position = Vector2(24, -24)
+texture = ExtResource("moth_shadow_fore")
+centered = false
+offset = Vector2(-38, -154)
+
+[node name="ForeLeft" type="Sprite2D" parent="Cloth/Moth/Shadows"]
+material = SubResource("Plain")
+position = Vector2(-24, -24)
+texture = ExtResource("moth_shadow_fore")
+centered = false
+offset = Vector2(-389, -154)
+flip_h = true
+
+[node name="Body" type="Sprite2D" parent="Cloth/Moth/Shadows"]
+material = SubResource("Plain")
+position = Vector2(0, 0)
+texture = ExtResource("moth_shadow_body")
+centered = false
+offset = Vector2(-138, -166)
+
+[node name="HindRight" type="Sprite2D" parent="Cloth/Moth"]
+material = SubResource("Plain")
+position = Vector2(20, 6)
+texture = ExtResource("moth_hind_r")
+centered = false
+offset = Vector2(-10, -26)
+texture_filter = 2
+
+[node name="HindLeft" type="Sprite2D" parent="Cloth/Moth"]
+material = SubResource("Plain")
+position = Vector2(-20, 6)
+texture = ExtResource("moth_hind_l")
+centered = false
+offset = Vector2(-225, -26)
+texture_filter = 2
+
+[node name="ForeRight" type="Sprite2D" parent="Cloth/Moth"]
+material = SubResource("Plain")
+position = Vector2(24, -24)
+texture = ExtResource("moth_fore_r")
+centered = false
+offset = Vector2(-14, -130)
+texture_filter = 2
+
+[node name="ForeLeft" type="Sprite2D" parent="Cloth/Moth"]
+material = SubResource("Plain")
+position = Vector2(-24, -24)
+texture = ExtResource("moth_fore_l")
+centered = false
+offset = Vector2(-365, -130)
+texture_filter = 2
+
+[node name="Near" type="Marker2D" parent="Cloth/Moth/ForeRight"]
+position = Vector2(134, -70)
+
+[node name="Far" type="Marker2D" parent="Cloth/Moth/ForeRight"]
+position = Vector2(288, -98)
+
+[node name="Near" type="Marker2D" parent="Cloth/Moth/ForeLeft"]
+position = Vector2(-134, -70)
+
+[node name="Far" type="Marker2D" parent="Cloth/Moth/ForeLeft"]
+position = Vector2(-288, -98)
+
+[node name="Body" type="Sprite2D" parent="Cloth/Moth"]
+material = SubResource("Plain")
+position = Vector2(0, 0)
+texture = ExtResource("moth_body")
+centered = false
+offset = Vector2(-114, -142)
+
+[node name="LeftNear" type="Line2D" parent="Cloth/Moth" node_paths=PackedStringArray("finger", "end")]
+material = SubResource("Plain")
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.5, 0.42, 0.34, 1)
+script = ExtResource("string")
+finger = NodePath("../../../Hands/Left/Near")
+end = NodePath("../ForeLeft/Near")
+
+[node name="LeftFar" type="Line2D" parent="Cloth/Moth" node_paths=PackedStringArray("finger", "end")]
+material = SubResource("Plain")
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.5, 0.42, 0.34, 1)
+script = ExtResource("string")
+finger = NodePath("../../../Hands/Left/Far")
+end = NodePath("../ForeLeft/Far")
+
+[node name="RightNear" type="Line2D" parent="Cloth/Moth" node_paths=PackedStringArray("finger", "end")]
+material = SubResource("Plain")
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.5, 0.42, 0.34, 1)
+script = ExtResource("string")
+finger = NodePath("../../../Hands/Right/Near")
+end = NodePath("../ForeRight/Near")
+
+[node name="RightFar" type="Line2D" parent="Cloth/Moth" node_paths=PackedStringArray("finger", "end")]
+material = SubResource("Plain")
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.5, 0.42, 0.34, 1)
+script = ExtResource("string")
+finger = NodePath("../../../Hands/Right/Far")
+end = NodePath("../ForeRight/Far")
+
+[node name="Hands" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.64
+far_scale = 0.636
+
+[node name="Motes" type="CPUParticles2D" parent="Hands"]
+amount = 46
+lifetime = 12.0
+preprocess = 12.0
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(420, 210)
+direction = Vector2(0.4, -1)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+color = Color(0.75, 0.52, 0.3, 1)
+script = ExtResource("motes")
+
+[node name="Left" type="Sprite2D" parent="Hands"]
+material = SubResource("Plain")
+position = Vector2(94, -604)
+texture = ExtResource("hand_a")
+centered = false
+
+[node name="Near" type="Marker2D" parent="Hands/Left"]
+position = Vector2(65, 256)
+
+[node name="Far" type="Marker2D" parent="Hands/Left"]
+position = Vector2(34, 254)
+
+[node name="Right" type="Sprite2D" parent="Hands"]
+material = SubResource("Plain")
+position = Vector2(424, -604)
+texture = ExtResource("hand_b")
+centered = false
+
+[node name="Near" type="Marker2D" parent="Hands/Right"]
+position = Vector2(87, 272)
+
+[node name="Far" type="Marker2D" parent="Hands/Right"]
+position = Vector2(122, 258)
+
+[node name="PostLeft" type="Sprite2D" parent="Hands"]
+material = SubResource("Plain")
+position = Vector2(-130, -400)
+texture = ExtResource("post_l")
+centered = false
+
+[node name="PostRight" type="Sprite2D" parent="Hands"]
+material = SubResource("Plain")
+position = Vector2(740, -400)
+texture = ExtResource("post_r")
+centered = false
+
+[node name="Wool" type="SubViewport" parent="."]
+script = ExtResource("plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.82
+far_scale = 0.815
+
+[node name="Heap" type="Sprite2D" parent="Wool"]
+material = SubResource("Plain")
+position = Vector2(160, -78)
+texture = ExtResource("wool")
+centered = false

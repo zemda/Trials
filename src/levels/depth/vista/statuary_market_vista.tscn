@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/life/nearing.gd" id="nearing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/sky.svg" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/hill.svg" id="hill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/streets.svg" id="streets"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/market/houses.svg" id="houses"]
+
+[node name="StatuaryMarketVista" type="Node2D"]
+script = ExtResource("vista")
+closed = true
+z_index = -5
+
+[node name="Sky" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("sky")
+art_offset = Vector2(-410, -290)
+stacked = false
+near_scale = 0.02
+far_scale = 0.02
+distant = true
+
+[node name="Hill" type="Node2D" parent="Sky"]
+script = ExtResource("nearing")
+way = Vector2(416, 7600)
+from = Vector2(186, -164)
+to = Vector2(34, -176)
+grows = Vector2(0.4, 1)
+
+[node name="House" type="Sprite2D" parent="Sky/Hill"]
+texture_filter = 4
+texture = ExtResource("hill")
+centered = false
+offset = Vector2(-390, -132)
+
+[node name="Streets" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("streets")
+art_offset = Vector2(-360, -170)
+stacked = false
+near_scale = 0.2
+far_scale = 0.2
+distant = true
+
+[node name="Houses" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+structure = ExtResource("houses")
+art_offset = Vector2(-300, -190)
+stacked = false
+near_scale = 0.32
+far_scale = 0.32
+distant = true

@@ -2,6 +2,9 @@ class_name CanvasBoard
 extends AnimatableBody2D
 ## Stretched canvas, from its left end. It sinks under the one who walks on it and rises over the one who walks on its other side, head down. With both on it it floats.
 
+## nobody is on it any more and it is back
+signal came_home
+
 const TILE := 16.0
 const FEET := 3.0
 const TOUCHES := 6.0
@@ -72,7 +75,10 @@ func _physics_process(delta: float) -> void:
 		sunk = clampf(sunk + _speed * delta, -travel, travel)
 	else:
 		_speed = 0.0
-		sunk = move_toward(sunk, 0.0, comes_home * delta)
+		if sunk != 0.0:
+			sunk = move_toward(sunk, 0.0, comes_home * delta)
+			if sunk == 0.0:
+				came_home.emit()
 	global_position = _home + Vector2(0.0, sunk)
 	_let_step_up(house.stage.player)
 
@@ -90,7 +96,6 @@ func _go_over() -> void:
 	_home = house.mirror * _first_home if house.is_turned else _first_home
 	global_position = _home + Vector2(0.0, sunk)
 	_shape.global_transform = Transform2D(0.0, global_position + Vector2(length * TILE, PLANK - other_side) / 2.0)
-	queue_redraw()
 
 
 ## onto it, also out of the air, and from its end onto what lies beside it
@@ -125,13 +130,3 @@ func _is_walked_under() -> bool:
 
 func _is_along(x: float) -> bool:
 	return x > _first_home.x - EDGE and x < _first_home.x + length * TILE + EDGE
-
-
-func _draw() -> void:
-	var half := other_side / 2.0
-	var long := length * TILE
-	for side: float in [-half, half - PLANK]:
-		draw_rect(Rect2(0.0, side, long, PLANK), Color(0.62, 0.5, 0.4))
-		draw_rect(Rect2(0.0, side, long, PLANK), Color(0.8, 0.68, 0.55), false, 1.0)
-	for i in range(0, length + 1, 5):
-		draw_line(Vector2(i * TILE, -half), Vector2(i * TILE, half), Color(0.8, 0.68, 0.55, 0.6), 2.0)

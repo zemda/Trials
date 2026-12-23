@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="view_edge_layer"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_giant_locks.tscn" id="locks"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/statuary_giant_post.tscn" id="post"]
+
+[node name="StatuaryGiantForeground" type="Node2D"]
+
+[node name="Locks" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("locks")
+count = 2
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(-250, -1939, 228, -1939)
+
+[node name="Post" type="Node2D" parent="."]
+script = ExtResource("view_edge_layer")
+z_index = 30
+texture_filter = 2
+depth_scale = 1.5
+piece_scene = ExtResource("post")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 1
+reveal = 48.0
+reach = 0.6
+size_range = Vector2(1, 1)
+mirrors = false
+drift = 0.0
+spots = PackedVector2Array(1644, -469)

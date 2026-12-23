@@ -16,7 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/statuary/gorgon/snake_eye.svg" id="snake_eye"]
 [ext_resource type="Material" path="res://assets/shaders/stone/turned.tres" id="turned"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/enemy/stone_knock.wav" id="knock"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_fuse.gd" id="fuse"]
 
 [sub_resource type="Curve" id="Width"]
 _data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
@@ -105,10 +106,13 @@ initial_velocity_min = 60.0
 initial_velocity_max = 190.0
 scale_amount_max = 2.0
 
-[node name="Bang" type="AudioStreamPlayer2D" parent="Mark"]
-top_level = true
-stream = ExtResource("knock")
-bus = &"SFX"
+[node name="Aims" type="AudioStreamPlayer2D" parent="Mark"]
+script = ExtResource("fuse")
+key = &"aims"
+
+[node name="Sound" type="Node2D" parent="Mark"]
+script = ExtResource("cue")
+reach = 1100.0
 
 [node name="Fsm" type="Node" parent="."]
 script = ExtResource("fsm")

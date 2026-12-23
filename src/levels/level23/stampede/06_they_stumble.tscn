@@ -28,28 +28,3 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "4.6"
 
 [node name="Pieces" type="Node2D" parent="." unique_id=1638104578]
-
-[node name="4_6 m barn tired" type="Marker2D" parent="Pieces" unique_id=1050824232]
-editor_description = "4.6 m barn tired: x 489, u -15.5. roof u 0. roof x 483 to 495. goes down 2.2 s after he lands"
-position = Vector2(416, 248)
-gizmo_extents = 16.0
-
-[node name="4_6 m barn tired 2" type="Marker2D" parent="Pieces" unique_id=1193289414]
-editor_description = "4.6 m barn tired: x 509, u -15.5. roof u 0. roof x 503 to 515. goes down 2.2 s after he lands"
-position = Vector2(736, 248)
-gizmo_extents = 16.0
-
-[node name="4_6 m barn tired 3" type="Marker2D" parent="Pieces" unique_id=1287584340]
-editor_description = "4.6 m barn tired: x 529, u -15.5. roof u 0. roof x 523 to 535. goes down 2.2 s after he lands"
-position = Vector2(1056, 248)
-gizmo_extents = 16.0
-
-[node name="4_6 m barn tired 4" type="Marker2D" parent="Pieces" unique_id=1689723738]
-editor_description = "4.6 m barn tired: x 549, u -15.5. roof u 0. roof x 543 to 555. buckles at once to u -10 and bears him 4.5 s"
-position = Vector2(1376, 248)
-gizmo_extents = 16.0
-
-[node name="4_6 F falls back to X" type="Marker2D" parent="Pieces" unique_id=1721148387]
-editor_description = "4.6 F falls back to X: x 575, u 0. the roof at x 569 is 14 t off, after X 9 t"
-position = Vector2(1792, 0)
-gizmo_extents = 16.0

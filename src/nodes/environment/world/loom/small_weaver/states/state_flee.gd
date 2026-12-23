@@ -13,6 +13,8 @@ func _enter() -> void:
 
 
 func update(delta: float) -> void:
+	if _left > 0.0 and _left <= delta:
+		weaver.cue.say(&"scurry")
 	_left -= delta
 	if _left > 0.0:
 		weaver.face(weaver.player.global_position.x)

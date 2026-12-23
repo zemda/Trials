@@ -2,6 +2,9 @@ class_name StoneGate
 extends SwitchBarrier
 ## a stone gate that takes a moment before it falls, stops on the shoulders of whoever stands under it and stays there
 
+const LEAF: Texture2D = preload("res://assets/sprites/world/statuary/gate_leaf.svg")
+const HATCH: Texture2D = preload("res://assets/sprites/world/statuary/gate_hatch.svg")
+
 ## s before it falls
 @export var wait := 0.5
 ## px per s
@@ -16,6 +19,11 @@ func _ready() -> void:
 	step_ticks = maxi(1, roundi(16.0 * Engine.physics_ticks_per_second / fall))
 	super()
 	_figures = get_tree().get_nodes_in_group(StoneFigure.GROUP)
+	_glyph.self_modulate = StonePlate.BONE
+	_body.texture = LEAF if direction % 2 == 0 else HATCH
+	_body.flip_v = direction == Dir.UP
+	_body.flip_h = direction == Dir.LEFT
+	_apply_length()
 
 
 func _physics_process(delta: float) -> void:
@@ -43,3 +51,10 @@ func _blocked(next_length: int) -> bool:
 			figure.bear(next.get_center().x)
 			borne = true
 	return borne or super(next_length)
+
+
+# the picture hangs on the end that moves
+func _apply_length() -> void:
+	super()
+	_lip.visible = false
+	_body.region_rect.position = _body.texture.get_size() - _body.region_rect.size

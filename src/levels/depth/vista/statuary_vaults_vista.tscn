@@ -1,0 +1,658 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="vista_plane"]
+[ext_resource type="Script" path="res://levels/depth/vista/other_depth.gd" id="other_depth"]
+[ext_resource type="Script" path="res://nodes/player/gaze/gaze_on_sheets.gd" id="gaze_on_sheets"]
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/vaults/turned_away.gd" id="turned_away"]
+[ext_resource type="Shader" path="res://assets/shaders/stone/vault_stone.gdshader" id="stone"]
+[ext_resource type="Shader" path="res://assets/shaders/stone/vault_air.gdshader" id="air"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/relief.svg" id="relief"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/night.svg" id="night"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/mist.svg" id="mist"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_7.svg" id="air_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_0.svg" id="piers_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_1.svg" id="piers_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_2.svg" id="piers_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_3.svg" id="piers_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_4.svg" id="piers_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_5.svg" id="piers_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_6.svg" id="piers_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_7.svg" id="piers_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_8.svg" id="piers_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_9.svg" id="piers_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_10.svg" id="piers_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_11.svg" id="piers_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_12.svg" id="piers_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/piers_13.svg" id="piers_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_0.svg" id="near_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_1.svg" id="near_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_2.svg" id="near_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_3.svg" id="near_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_4.svg" id="near_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_5.svg" id="near_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_6.svg" id="near_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_7.svg" id="near_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_8.svg" id="near_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/near_9.svg" id="near_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_0.svg" id="crowd_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_1.svg" id="crowd_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_2.svg" id="crowd_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_3.svg" id="crowd_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_4.svg" id="crowd_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_5.svg" id="crowd_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_6.svg" id="crowd_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/crowd_7.svg" id="crowd_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/far_0.svg" id="far_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/far_1.svg" id="far_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/far_2.svg" id="far_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/far_3.svg" id="far_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/far_4.svg" id="far_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/far_5.svg" id="far_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_0.svg" id="turns_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_1.svg" id="turns_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_2.svg" id="turns_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_3.svg" id="turns_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_4.svg" id="turns_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_5.svg" id="turns_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_6.svg" id="turns_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_7.svg" id="turns_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_8.svg" id="turns_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_9.svg" id="turns_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_10.svg" id="turns_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_11.svg" id="turns_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/turns_12.svg" id="turns_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_0.svg" id="air_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_1.svg" id="air_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_2.svg" id="air_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_3.svg" id="air_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_4.svg" id="air_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_5.svg" id="air_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/vaults/air_6.svg" id="air_6"]
+
+[sub_resource type="FastNoiseLite" id="DustNoise"]
+frequency = 0.03
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Dust"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("DustNoise")
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="ShaderMaterial" id="StonePiers"]
+shader = ExtResource("stone")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/most = 0.55
+
+[sub_resource type="ShaderMaterial" id="StoneNear"]
+shader = ExtResource("stone")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/most = 1.0
+shader_parameter/air = 0.05
+shader_parameter/haze = Color(0.03, 0.045, 0.065, 1)
+
+[sub_resource type="ShaderMaterial" id="AirNear"]
+shader = ExtResource("air")
+shader_parameter/dust = SubResource("Dust")
+
+[sub_resource type="ShaderMaterial" id="StoneCrowd"]
+shader = ExtResource("stone")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/air = 0.17
+shader_parameter/haze = Color(0.046, 0.068, 0.098, 1)
+
+[sub_resource type="ShaderMaterial" id="AirCrowd"]
+shader = ExtResource("air")
+shader_parameter/dust = SubResource("Dust")
+
+[sub_resource type="ShaderMaterial" id="StoneFar"]
+shader = ExtResource("stone")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/air = 0.42
+shader_parameter/haze = Color(0.05, 0.076, 0.108, 1)
+
+[sub_resource type="ShaderMaterial" id="AirFar"]
+shader = ExtResource("air")
+shader_parameter/dust = SubResource("Dust")
+
+[sub_resource type="ShaderMaterial" id="Mist"]
+shader = ExtResource("air")
+shader_parameter/dust = SubResource("Dust")
+shader_parameter/tone = Color(0.055, 0.078, 0.108, 1)
+
+[node name="StatuaryVaultsVista" type="Node2D"]
+z_index = -5
+script = ExtResource("vista")
+closed = true
+
+[node name="Gaze" type="Node" parent="."]
+script = ExtResource("gaze_on_sheets")
+
+[node name="Far" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.24
+far_scale = 0.24
+
+[node name="Dark" type="ColorRect" parent="Far"]
+material = SubResource("Plain")
+offset_left = -1000.0
+offset_top = -700.0
+offset_right = 2800.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.03, 0.045, 0.065, 1)
+
+[node name="Far0" type="Sprite2D" parent="Far"]
+material = SubResource("StoneFar")
+position = Vector2(-272, -99)
+texture = ExtResource("far_0")
+centered = false
+
+[node name="Far1" type="Sprite2D" parent="Far"]
+material = SubResource("StoneFar")
+position = Vector2(664, -150)
+texture = ExtResource("far_1")
+centered = false
+
+[node name="Far2" type="Sprite2D" parent="Far"]
+material = SubResource("StoneFar")
+position = Vector2(1688, -270)
+texture = ExtResource("far_2")
+centered = false
+
+[node name="Far3" type="Sprite2D" parent="Far"]
+material = SubResource("StoneFar")
+position = Vector2(-227, 30)
+texture = ExtResource("far_3")
+centered = false
+
+[node name="Far4" type="Sprite2D" parent="Far"]
+material = SubResource("StoneFar")
+position = Vector2(664, 30)
+texture = ExtResource("far_4")
+centered = false
+
+[node name="Far5" type="Sprite2D" parent="Far"]
+material = SubResource("StoneFar")
+position = Vector2(1936, 30)
+texture = ExtResource("far_5")
+centered = false
+
+[node name="Night" type="Sprite2D" parent="Far"]
+material = SubResource("Plain")
+position = Vector2(1926, -262)
+texture = ExtResource("night")
+centered = false
+
+[node name="Mist" type="Sprite2D" parent="Far"]
+texture_filter = 2
+material = SubResource("Mist")
+position = Vector2(960, 34)
+scale = Vector2(18, 1.7)
+texture = ExtResource("mist")
+
+[node name="FarLight" type="Node2D" parent="Far"]
+texture_filter = 2
+script = ExtResource("other_depth")
+near_scale = 0.42
+
+[node name="Air0" type="Sprite2D" parent="Far/FarLight"]
+material = SubResource("AirFar")
+position = Vector2(78, -90)
+scale = Vector2(2, 2)
+texture = ExtResource("air_0")
+centered = false
+
+[node name="Air1" type="Sprite2D" parent="Far/FarLight"]
+material = SubResource("AirFar")
+position = Vector2(620, -112)
+scale = Vector2(2, 2)
+texture = ExtResource("air_1")
+centered = false
+
+[node name="Air2" type="Sprite2D" parent="Far/FarLight"]
+material = SubResource("AirFar")
+position = Vector2(1540, -122)
+scale = Vector2(2, 2)
+texture = ExtResource("air_2")
+centered = false
+
+[node name="Air3" type="Sprite2D" parent="Far/FarLight"]
+material = SubResource("AirFar")
+position = Vector2(2460, -164)
+scale = Vector2(2, 2)
+texture = ExtResource("air_3")
+centered = false
+
+[node name="Air7" type="Sprite2D" parent="Far/FarLight"]
+material = SubResource("AirFar")
+position = Vector2(1086, -164)
+scale = Vector2(2, 2)
+texture = ExtResource("air_7")
+centered = false
+
+[node name="NearLight" type="Node2D" parent="Far"]
+texture_filter = 2
+script = ExtResource("other_depth")
+near_scale = 0.62
+
+[node name="Air4" type="Sprite2D" parent="Far/NearLight"]
+material = SubResource("AirFar")
+position = Vector2(-52, -134)
+scale = Vector2(2, 2)
+texture = ExtResource("air_4")
+centered = false
+
+[node name="Air5" type="Sprite2D" parent="Far/NearLight"]
+material = SubResource("AirFar")
+position = Vector2(2774, -98)
+scale = Vector2(2, 2)
+texture = ExtResource("air_5")
+centered = false
+
+[node name="Air6" type="Sprite2D" parent="Far/NearLight"]
+material = SubResource("AirFar")
+position = Vector2(3963, -166)
+scale = Vector2(2, 2)
+texture = ExtResource("air_6")
+centered = false
+
+[node name="Crowd" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.42
+far_scale = 0.42
+
+[node name="Crowd0" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(-261, -142)
+texture = ExtResource("crowd_0")
+centered = false
+
+[node name="Crowd1" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(736, -117)
+texture = ExtResource("crowd_1")
+centered = false
+
+[node name="Crowd2" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(1760, -152)
+texture = ExtResource("crowd_2")
+centered = false
+
+[node name="Crowd3" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(2784, -162)
+texture = ExtResource("crowd_3")
+centered = false
+
+[node name="Crowd4" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(-211, 18)
+texture = ExtResource("crowd_4")
+centered = false
+
+[node name="Crowd5" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(736, 18)
+texture = ExtResource("crowd_5")
+centered = false
+
+[node name="Crowd6" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(1760, 18)
+texture = ExtResource("crowd_6")
+centered = false
+
+[node name="Crowd7" type="Sprite2D" parent="Crowd"]
+material = SubResource("StoneCrowd")
+position = Vector2(2784, 18)
+texture = ExtResource("crowd_7")
+centered = false
+
+[node name="People" type="Node2D" parent="Crowd"]
+script = ExtResource("turned_away")
+
+[node name="Turns12" type="Sprite2D" parent="Crowd/People"]
+material = SubResource("StoneCrowd")
+position = Vector2(1408, 63)
+texture = ExtResource("turns_12")
+centered = false
+hframes = 2
+
+[node name="FarLight" type="Node2D" parent="Crowd"]
+texture_filter = 2
+
+[node name="Air0" type="Sprite2D" parent="Crowd/FarLight"]
+material = SubResource("AirCrowd")
+position = Vector2(78, -90)
+scale = Vector2(2, 2)
+texture = ExtResource("air_0")
+centered = false
+
+[node name="Air1" type="Sprite2D" parent="Crowd/FarLight"]
+material = SubResource("AirCrowd")
+position = Vector2(620, -112)
+scale = Vector2(2, 2)
+texture = ExtResource("air_1")
+centered = false
+
+[node name="Air2" type="Sprite2D" parent="Crowd/FarLight"]
+material = SubResource("AirCrowd")
+position = Vector2(1540, -122)
+scale = Vector2(2, 2)
+texture = ExtResource("air_2")
+centered = false
+
+[node name="Air3" type="Sprite2D" parent="Crowd/FarLight"]
+material = SubResource("AirCrowd")
+position = Vector2(2460, -164)
+scale = Vector2(2, 2)
+texture = ExtResource("air_3")
+centered = false
+
+[node name="NearLight" type="Node2D" parent="Crowd"]
+texture_filter = 2
+script = ExtResource("other_depth")
+near_scale = 0.62
+
+[node name="Air4" type="Sprite2D" parent="Crowd/NearLight"]
+material = SubResource("AirCrowd")
+position = Vector2(-52, -134)
+scale = Vector2(2, 2)
+texture = ExtResource("air_4")
+centered = false
+
+[node name="Air5" type="Sprite2D" parent="Crowd/NearLight"]
+material = SubResource("AirCrowd")
+position = Vector2(2774, -98)
+scale = Vector2(2, 2)
+texture = ExtResource("air_5")
+centered = false
+
+[node name="Air6" type="Sprite2D" parent="Crowd/NearLight"]
+material = SubResource("AirCrowd")
+position = Vector2(3963, -166)
+scale = Vector2(2, 2)
+texture = ExtResource("air_6")
+centered = false
+
+[node name="Near" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Near0" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(-222, -183)
+texture = ExtResource("near_0")
+centered = false
+
+[node name="Near1" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(832, -90)
+texture = ExtResource("near_1")
+centered = false
+
+[node name="Near2" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(1824, -90)
+texture = ExtResource("near_2")
+centered = false
+
+[node name="Near3" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(2892, -147)
+texture = ExtResource("near_3")
+centered = false
+
+[node name="Near4" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(3872, -162)
+texture = ExtResource("near_4")
+centered = false
+
+[node name="Near5" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(-222, 6)
+texture = ExtResource("near_5")
+centered = false
+
+[node name="Near6" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(800, 6)
+texture = ExtResource("near_6")
+centered = false
+
+[node name="Near7" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(1826, 6)
+texture = ExtResource("near_7")
+centered = false
+
+[node name="Near8" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(2848, 6)
+texture = ExtResource("near_8")
+centered = false
+
+[node name="Near9" type="Sprite2D" parent="Near"]
+material = SubResource("StoneNear")
+position = Vector2(3872, 6)
+texture = ExtResource("near_9")
+centered = false
+
+[node name="People" type="Node2D" parent="Near"]
+script = ExtResource("turned_away")
+
+[node name="Turns0" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(281, -42)
+texture = ExtResource("turns_0")
+centered = false
+hframes = 2
+
+[node name="Turns1" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(1174, -18)
+texture = ExtResource("turns_1")
+centered = false
+hframes = 2
+
+[node name="Turns2" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(1567, 80)
+texture = ExtResource("turns_2")
+centered = false
+hframes = 2
+
+[node name="Turns3" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(1732, 105)
+texture = ExtResource("turns_3")
+centered = false
+hframes = 2
+
+[node name="Turns4" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(2373, 14)
+texture = ExtResource("turns_4")
+centered = false
+hframes = 2
+
+[node name="Turns5" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(2428, 14)
+texture = ExtResource("turns_5")
+centered = false
+hframes = 2
+
+[node name="Turns6" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(2480, 16)
+texture = ExtResource("turns_6")
+centered = false
+hframes = 2
+
+[node name="Turns7" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(2539, 21)
+texture = ExtResource("turns_7")
+centered = false
+hframes = 2
+
+[node name="Turns8" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(2650, 21)
+texture = ExtResource("turns_8")
+centered = false
+hframes = 2
+
+[node name="Turns9" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(2702, 19)
+texture = ExtResource("turns_9")
+centered = false
+hframes = 2
+
+[node name="Turns10" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(4109, 4)
+texture = ExtResource("turns_10")
+centered = false
+hframes = 2
+
+[node name="Turns11" type="Sprite2D" parent="Near/People"]
+material = SubResource("StoneNear")
+position = Vector2(4184, -18)
+texture = ExtResource("turns_11")
+centered = false
+hframes = 2
+
+[node name="NearLight" type="Node2D" parent="Near"]
+texture_filter = 2
+
+[node name="Air4" type="Sprite2D" parent="Near/NearLight"]
+material = SubResource("AirNear")
+position = Vector2(-52, -134)
+scale = Vector2(2, 2)
+texture = ExtResource("air_4")
+centered = false
+
+[node name="Air5" type="Sprite2D" parent="Near/NearLight"]
+material = SubResource("AirNear")
+position = Vector2(2774, -98)
+scale = Vector2(2, 2)
+texture = ExtResource("air_5")
+centered = false
+
+[node name="Air6" type="Sprite2D" parent="Near/NearLight"]
+material = SubResource("AirNear")
+position = Vector2(3963, -166)
+scale = Vector2(2, 2)
+texture = ExtResource("air_6")
+centered = false
+
+[node name="Piers" type="SubViewport" parent="."]
+script = ExtResource("vista_plane")
+stacked = false
+distant = true
+level_shadows = false
+near_scale = 0.84
+far_scale = 0.84
+
+[node name="Piers0" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(-150, -311)
+texture = ExtResource("piers_0")
+centered = false
+
+[node name="Piers1" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(929, -49)
+texture = ExtResource("piers_1")
+centered = false
+
+[node name="Piers2" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(2010, -50)
+texture = ExtResource("piers_2")
+centered = false
+
+[node name="Piers3" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(3086, -43)
+texture = ExtResource("piers_3")
+centered = false
+
+[node name="Piers4" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(4205, -105)
+texture = ExtResource("piers_4")
+centered = false
+
+[node name="Piers5" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(5025, -157)
+texture = ExtResource("piers_5")
+centered = false
+
+[node name="Piers6" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(5988, -157)
+texture = ExtResource("piers_6")
+centered = false
+
+[node name="Piers7" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(-150, -6)
+texture = ExtResource("piers_7")
+centered = false
+
+[node name="Piers8" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(868, -6)
+texture = ExtResource("piers_8")
+centered = false
+
+[node name="Piers9" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(1892, 56)
+texture = ExtResource("piers_9")
+centered = false
+
+[node name="Piers10" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(2916, 91)
+texture = ExtResource("piers_10")
+centered = false
+
+[node name="Piers11" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(3940, -6)
+texture = ExtResource("piers_11")
+centered = false
+
+[node name="Piers12" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(4964, -6)
+texture = ExtResource("piers_12")
+centered = false
+
+[node name="Piers13" type="Sprite2D" parent="Piers"]
+material = SubResource("StonePiers")
+position = Vector2(5988, -6)
+texture = ExtResource("piers_13")
+centered = false

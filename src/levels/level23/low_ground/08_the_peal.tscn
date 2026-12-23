@@ -1,13 +1,12 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_ubh5u"]
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_rhw2y"]
-[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_ld2gr"]
+[ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/sinking_land.gd" id="sinking"]
 
 [node name="B08ThePeal" type="Node2D" unique_id=1661019339]
-
-[node name="Tiles" parent="." unique_id=1375863041 instance=ExtResource("1_ubh5u")]
-tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQABAAMAAAAKAAAAAQABAAMAAAALAAAAAQABAAMAAAAMAAAAAQABAAMAAAANAAAAAQABAAMAAAAOAAAAAQABAAMAAAAPAAAAAQABAAMAAAAQAAAAAQABAAMAAAARAAAAAQABAAMAAAASAAAAAQABAAMAAAATAAAAAQABAAMAAAAUAAAAAQABAAMAAAAVAAAAAQABAAMAAAAWAAAAAQABAAMAAAAXAAAAAQACAAMAAAA0AAAAAQAAAAMAAAA1AAAAAQABAAMAAAA2AAAAAQABAAMAAAA3AAAAAQABAAMAAAA4AAAAAQABAAMAAAA5AAAAAQABAAMAAAA6AAAAAQABAAMAAAA7AAAAAQABAAMAAAA8AAAAAQABAAMAAAA9AAAAAQACAAMAAABaAAAAAQAAAAMAAABbAAAAAQABAAMAAABcAAAAAQABAAMAAABdAAAAAQABAAMAAABeAAAAAQABAAMAAABfAAAAAQABAAMAAABgAAAAAQABAAMAAABhAAAAAQABAAMAAABiAAAAAQABAAMAAABjAAAAAQACAAMAAACAAAAAAQAAAAMAAACBAAAAAQABAAMAAACCAAAAAQABAAMAAACDAAAAAQABAAMAAACEAAAAAQABAAMAAACFAAAAAQABAAMAAACGAAAAAQABAAMAAACHAAAAAQABAAMAAACIAAAAAQABAAMAAACJAAAAAQACAAMAAACmAAAAAQAAAAMAAACnAAAAAQABAAMAAACoAAAAAQABAAMAAACpAAAAAQABAAMAAACqAAAAAQABAAMAAACrAAAAAQABAAMAAACsAAAAAQABAAMAAACtAAAAAQABAAMAAACuAAAAAQABAAMAAACvAAAAAQACAAMAAAA=")
 
 [node name="Frame" type="ReferenceRect" parent="." unique_id=1948215150]
 offset_top = -172.0
@@ -29,52 +28,90 @@ theme_override_font_sizes/font_size = 96
 theme_override_colors/font_color = Color(1, 1, 1, 0.16)
 text = "1.8"
 
-[node name="Checkpoint" parent="." unique_id=452693044 instance=ExtResource("3_ld2gr")]
+[node name="Land" type="Node2D" parent="."]
+position = Vector2(-400, 248)
+script = ExtResource("sinking")
+runs_to = 3216.0
+
+[node name="Piece0" parent="Land" instance=ExtResource("map")]
+position = Vector2(400, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
+
+[node name="Checkpoint" parent="Land/Piece0" instance=ExtResource("flag")]
 position = Vector2(32, -20)
 
-[node name="Pieces" type="Node2D" parent="." unique_id=239386954]
+[node name="Piece1" parent="Land" instance=ExtResource("map")]
+position = Vector2(480, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="1_8 ~ sinking land" type="Marker2D" parent="Pieces" unique_id=343051172]
-editor_description = "1.8 ~ sinking land: x 448, u 0. white water at 11 t/s from 1 s after his first strike, first 14 t behind the pier"
-position = Vector2(-224, 0)
-gizmo_extents = 16.0
+[node name="Piece2" parent="Land" instance=ExtResource("map")]
+position = Vector2(560, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAA=")
 
-[node name="1_8 n barn waits" type="Marker2D" parent="Pieces" unique_id=738413445]
-editor_description = "1.8 n barn waits: x 500, u -15.5. roof u 0. in the fog beside the gap, stroll 0"
-position = Vector2(608, 248)
-gizmo_extents = 16.0
+[node name="Piece3" parent="Land" instance=ExtResource("map")]
+position = Vector2(624, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="1_8 n hut waits" type="Marker2D" parent="Pieces" unique_id=1512241337]
-editor_description = "1.8 n hut waits: x 538, u -15.5. roof u 0. in the fog beside the gap, stroll 0"
-position = Vector2(1216, 248)
-gizmo_extents = 16.0
+[node name="Piece4" parent="Land" instance=ExtResource("map")]
+position = Vector2(704, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
 
-[node name="1_8 n inn waits" type="Marker2D" parent="Pieces" unique_id=1331470078]
-editor_description = "1.8 n inn waits: x 576, u -15.5. roof u 0. in the fog beside the gap, stroll 0"
-position = Vector2(1824, 248)
-gizmo_extents = 16.0
+[node name="Piece5" parent="Land" instance=ExtResource("map")]
+position = Vector2(1232, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="1_8 n barn waits 2" type="Marker2D" parent="Pieces" unique_id=2134469149]
-editor_description = "1.8 n barn waits: x 614, u -15.5. roof u 0. in the fog beside the gap, stroll 0"
-position = Vector2(2432, 248)
-gizmo_extents = 16.0
+[node name="Piece6" parent="Land" instance=ExtResource("map")]
+position = Vector2(1312, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
 
-[node name="1_8 b deep bell" type="Marker2D" parent="Pieces" unique_id=1917279125]
-editor_description = "1.8 b deep bell: x 472, u 6. reach 40 t, calls the house of the next gap"
+[node name="Piece7" parent="Land" instance=ExtResource("map")]
+position = Vector2(1840, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
+
+[node name="Piece8" parent="Land" instance=ExtResource("map")]
+position = Vector2(1920, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
+
+[node name="Piece9" parent="Land" instance=ExtResource("map")]
+position = Vector2(2448, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
+
+[node name="Piece10" parent="Land" instance=ExtResource("map")]
+position = Vector2(2528, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
+
+[node name="Piece11" parent="Land" instance=ExtResource("map")]
+position = Vector2(3056, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
+
+[node name="Piece12" parent="Land" instance=ExtResource("map")]
+position = Vector2(3136, -248)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
+
+[node name="Bell1" parent="." instance=ExtResource("bell")]
 position = Vector2(160, -96)
-gizmo_extents = 16.0
+deep = true
+hangs = 96.0
 
-[node name="1_8 b deep bell 2" type="Marker2D" parent="Pieces" unique_id=879406469]
-editor_description = "1.8 b deep bell: x 502, u 6. reach 40 t, calls the house of the next gap"
+[node name="Bell2" parent="." instance=ExtResource("bell")]
 position = Vector2(640, -96)
-gizmo_extents = 16.0
+deep = true
+masts = Vector2(-272, 208)
+hangs = 96.0
 
-[node name="1_8 b deep bell 3" type="Marker2D" parent="Pieces" unique_id=1595960374]
-editor_description = "1.8 b deep bell: x 540, u 6. reach 40 t, calls the house of the next gap"
+[node name="Bell3" parent="." instance=ExtResource("bell")]
 position = Vector2(1248, -96)
-gizmo_extents = 16.0
+deep = true
+masts = Vector2(-272, 208)
+hangs = 96.0
 
-[node name="1_8 b deep bell 4" type="Marker2D" parent="Pieces" unique_id=292127555]
-editor_description = "1.8 b deep bell: x 578, u 6. reach 40 t, calls the house of the next gap"
+[node name="Bell4" parent="." instance=ExtResource("bell")]
 position = Vector2(1856, -96)
-gizmo_extents = 16.0
+deep = true
+masts = Vector2(-272, 208)
+hangs = 96.0
+
+[connection signal="struck" from="Bell1" to="Land" method="go"]
+[connection signal="struck" from="Bell2" to="Land" method="go"]
+[connection signal="struck" from="Bell3" to="Land" method="go"]
+[connection signal="struck" from="Bell4" to="Land" method="go"]

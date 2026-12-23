@@ -1,33 +1,19 @@
 [gd_resource type="Resource" script_class="HouseBuild" format=3]
 
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_build.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/calf_body.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/calf_lights.svg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/thigh.svg" id="4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/shin.svg" id="5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/foot.svg" id="6"]
-
-[sub_resource type="Gradient" id="Grey"]
-colors = PackedColorArray(0.2, 0.16, 0.13, 1, 0.12, 0.1, 0.09, 1)
-
-[sub_resource type="Gradient" id="Lamp"]
-offsets = PackedFloat32Array(0, 0.4, 0.41, 0.6, 0.61)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 1, 0.7, 0.3, 1, 1, 0.7, 0.3, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="Body"]
-gradient = SubResource("Grey")
-width = 72
-height = 48
-fill_to = Vector2(0, 1)
-
-[sub_resource type="GradientTexture2D" id="Lights"]
-gradient = SubResource("Lamp")
-width = 72
-height = 48
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/calf_flank.svg" id="7"]
 
 [resource]
 script = ExtResource("1")
-body = SubResource("Body")
-lights = SubResource("Lights")
-floor_spot = Vector2(36, 48)
+body = ExtResource("2")
+lights = ExtResource("3")
+flank = ExtResource("7")
+floor_spot = Vector2(56, 72)
 ridge = 48.0
 deck = Vector2(-32, 32)
 wall = 32.0

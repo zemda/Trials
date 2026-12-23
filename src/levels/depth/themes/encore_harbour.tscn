@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://levels/depth/themes/encore_harbour_light.tres" id="encore_harbour_light"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/encore_harbour_vista.tscn" id="encore_harbour_vista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.svg" id="face_boards"]
+[ext_resource type="Script" path="res://levels/depth/props/support_rule.gd" id="support_rule"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/encore_post.tscn" id="encore_post"]
+
+[sub_resource type="Resource" id="Posts"]
+script = ExtResource("support_rule")
+scene = ExtResource("encore_post")
+min_length = 25
+max_drop = 12
+min_drop = 3
+spacing = 13
+keep_clear = 20
+
+[node name="Depth" instance=ExtResource("outdoor_depth")]
+light = ExtResource("encore_harbour_light")
+
+[node name="Vista" parent="." instance=ExtResource("encore_harbour_vista")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face_boards")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([SubResource("Posts")])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.62, 0.72, 0.62, 0.2)

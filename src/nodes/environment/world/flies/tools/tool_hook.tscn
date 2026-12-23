@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/ability_shrine/ability_shrine.gd" id="shrine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flies/tool_hook.svg" id="hook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_dash.svg" id="icon"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="RectangleShape2D" id="touch"]
+size = Vector2(20, 336)
+
+[node name="ToolHook" type="Area2D"]
+z_index = -1
+script = ExtResource("shrine")
+taken_tint = Color(1, 1, 1, 0)
+
+[node name="Line" type="Line2D" parent="."]
+points = PackedVector2Array(0, -336, 0, -62)
+width = 2.0
+default_color = Color(0.3, 0.23, 0.17, 1)
+
+[node name="Hook" type="Sprite2D" parent="."]
+position = Vector2(0, -50)
+texture = ExtResource("hook")
+
+[node name="Icon" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
+position = Vector2(0, -30)
+texture = ExtResource("icon")
+
+[node name="Touch" type="CollisionShape2D" parent="."]
+position = Vector2(0, -168)
+shape = SubResource("touch")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+
+[connection signal="taken" from="." to="Sound" method="say" binds= [&"checkpoint"]]

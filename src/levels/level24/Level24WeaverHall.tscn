@@ -1,0 +1,381 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/loom/on_the_clack.gd" id="clack"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/when_silent.gd" id="silent"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="cloth"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="loop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cord.svg" id="cord"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.1_stool.svg" id="10_stool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_stack.svg" id="11_stack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.1_shears.svg" id="12_shears"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.1_pole.svg" id="13_pole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.1_hank_linen.svg" id="14_hank_linen"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.1_hank_violet.svg" id="15_hank_violet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_rack.svg" id="30_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.2_creel.svg" id="16_creel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.2_bobbins.svg" id="17_bobbins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.2_winder.svg" id="18_winder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.2_swift.svg" id="19_swift"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.3_basket.svg" id="20_basket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.3_crate.svg" id="21_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_sheet.svg" id="22_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_laundry.svg" id="23_laundry"]
+
+[node name="WeaverHall" type="Node2D"]
+
+[node name="WayOut" type="Node2D" parent="."]
+z_index = -1
+modulate = Color(0.86, 0.82, 0.88, 1)
+
+[node name="Stool" type="Sprite2D" parent="WayOut"]
+position = Vector2(226, 512)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_stool")
+centered = false
+offset = Vector2(-74, -116)
+
+[node name="Stack" type="Sprite2D" parent="WayOut"]
+position = Vector2(594, 512)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_stack")
+centered = false
+offset = Vector2(-68, -106)
+
+[node name="Shears" type="Node2D" parent="WayOut"]
+position = Vector2(596, 384)
+script = ExtResource("swing")
+reach = 0.07
+period = 2.8
+
+[node name="Sprite" type="Sprite2D" parent="WayOut/Shears"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_shears")
+centered = false
+offset = Vector2(-28, 0)
+
+[node name="PoleLeft" type="Sprite2D" parent="WayOut"]
+position = Vector2(62, 420)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_pole")
+centered = false
+offset = Vector2(-4, -15)
+
+[node name="HankLeft1" type="Node2D" parent="WayOut"]
+position = Vector2(74, 421)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 20.0
+
+[node name="HankLeft2" type="Node2D" parent="WayOut"]
+position = Vector2(91, 421)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 20.0
+
+[node name="HankLeft3" type="Node2D" parent="WayOut"]
+position = Vector2(108, 421)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 20.0
+
+[node name="PoleRight" type="Sprite2D" parent="WayOut"]
+position = Vector2(770, 420)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("13_pole")
+centered = false
+offset = Vector2(-4, -15)
+
+[node name="HankRight1" type="Node2D" parent="WayOut"]
+position = Vector2(758, 421)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 20.0
+
+[node name="HankRight2" type="Node2D" parent="WayOut"]
+position = Vector2(741, 421)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 20.0
+
+[node name="HankRight3" type="Node2D" parent="WayOut"]
+position = Vector2(724, 421)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 20.0
+
+[node name="Stabs" type="Node2D" parent="."]
+z_index = -1
+modulate = Color(0.86, 0.82, 0.88, 1)
+
+[node name="Creel" type="Sprite2D" parent="Stabs"]
+position = Vector2(182, 624)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_creel")
+centered = false
+offset = Vector2(-106, -174)
+
+[node name="Bobbins" type="Sprite2D" parent="Stabs/Creel"]
+texture = ExtResource("17_bobbins")
+centered = false
+offset = Vector2(-106, -174)
+vframes = 3
+
+[node name="Clack" type="Node" parent="Stabs/Creel/Bobbins"]
+script = ExtResource("clack")
+
+[node name="Winder" type="Sprite2D" parent="Stabs"]
+position = Vector2(640, 624)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_winder")
+centered = false
+offset = Vector2(-68, -126)
+
+[node name="Swift" type="Sprite2D" parent="Stabs/Winder"]
+position = Vector2(0, -92)
+texture = ExtResource("19_swift")
+
+[node name="Clack" type="Node" parent="Stabs/Winder/Swift"]
+script = ExtResource("clack")
+turn = -0.7854
+
+[node name="Silent" type="Node" parent="Stabs/Winder/Swift"]
+script = ExtResource("silent")
+tilts = 2.4
+hz = 0.3
+damping = 0.24
+
+[node name="Floor" type="Node2D" parent="."]
+z_index = -1
+modulate = Color(0.86, 0.82, 0.88, 1)
+
+[node name="Basket" type="Sprite2D" parent="Floor"]
+position = Vector2(182, 730)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_basket")
+centered = false
+offset = Vector2(-88, -82)
+
+[node name="Crate" type="Sprite2D" parent="Floor"]
+position = Vector2(662, 730)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_crate")
+centered = false
+offset = Vector2(-66, -98)
+
+[node name="WovenIn" type="Node2D" parent="."]
+modulate = Color(0.86, 0.82, 0.88, 1)
+
+[node name="Wall1" type="Node2D" parent="WovenIn"]
+z_index = 1
+position = Vector2(186, 242)
+
+[node name="Rack" type="Sprite2D" parent="WovenIn/Wall1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_rack")
+centered = false
+offset = Vector2(-70, -16)
+
+[node name="Hank1" type="Node2D" parent="WovenIn/Wall1"]
+position = Vector2(-17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Hank2" type="Node2D" parent="WovenIn/Wall1"]
+position = Vector2(0, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Hank3" type="Node2D" parent="WovenIn/Wall1"]
+position = Vector2(17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Wall2" type="Node2D" parent="WovenIn"]
+z_index = 1
+position = Vector2(652, 152)
+
+[node name="Rack" type="Sprite2D" parent="WovenIn/Wall2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_rack")
+centered = false
+offset = Vector2(-70, -16)
+
+[node name="Hank1" type="Node2D" parent="WovenIn/Wall2"]
+position = Vector2(-17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Shears" type="Sprite2D" parent="WovenIn/Wall2"]
+position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_shears")
+centered = false
+offset = Vector2(-28, 0)
+
+[node name="Hank3" type="Node2D" parent="WovenIn/Wall2"]
+position = Vector2(17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Wall3" type="Node2D" parent="WovenIn"]
+z_index = 1
+position = Vector2(170, 14)
+
+[node name="Rack" type="Sprite2D" parent="WovenIn/Wall3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_rack")
+centered = false
+offset = Vector2(-70, -16)
+
+[node name="Hank1" type="Node2D" parent="WovenIn/Wall3"]
+position = Vector2(-17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Hank3" type="Node2D" parent="WovenIn/Wall3"]
+position = Vector2(17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Wall4" type="Node2D" parent="WovenIn"]
+z_index = 1
+position = Vector2(640, -70)
+
+[node name="Rack" type="Sprite2D" parent="WovenIn/Wall4"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_rack")
+centered = false
+offset = Vector2(-70, -16)
+
+[node name="Hank1" type="Node2D" parent="WovenIn/Wall4"]
+position = Vector2(-17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("14_hank_linen")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Hank2" type="Node2D" parent="WovenIn/Wall4"]
+position = Vector2(0, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Hank3" type="Node2D" parent="WovenIn/Wall4"]
+position = Vector2(17, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("15_hank_violet")
+links = 5
+sway = 0.05
+push_radius = 0.0
+
+[node name="Line" type="Line2D" parent="WovenIn"]
+z_index = -1
+texture_repeat = 2
+points = PackedVector2Array(536, -320, 560, -314, 590, -309, 624, -305, 660, -303, 700, -304, 736, -307, 768, -312)
+width = 3.0
+texture = ExtResource("cord")
+texture_mode = 1
+
+[node name="Sheet" type="Node2D" parent="WovenIn"]
+z_index = -1
+position = Vector2(612, -306)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("cloth")
+texture = ExtResource("22_sheet")
+links = 6
+sway = 0.12
+push_radius = 0.0
+
+[node name="Laundry" type="Sprite2D" parent="WovenIn"]
+position = Vector2(590, -160)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("23_laundry")
+centered = false
+offset = Vector2(-56, -76)
+z_index = -1
+
+[node name="Wind" type="VisibleOnScreenNotifier2D" parent="WovenIn"]
+position = Vector2(416, -270)
+script = ExtResource("loop")
+key = &"wind"
+reach = 460.0
+spread = Vector2(340, 40)
+
+[node name="Lint" type="CPUParticles2D" parent="."]
+modulate = Color(0.86, 0.8, 0.84, 1)
+position = Vector2(416, 480)
+emitting = false
+amount = 46
+lifetime = 5.0
+one_shot = true
+explosiveness = 0.35
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(104, 60)
+direction = Vector2(0, 1)
+spread = 60.0
+gravity = Vector2(0, 11)
+initial_velocity_min = 1.0
+initial_velocity_max = 9.0
+damping_min = 1.0
+damping_max = 4.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.72, 0.66, 0.62, 0.8)
+
+[node name="Silent" type="Node" parent="Lint"]
+script = ExtResource("silent")
+after = 0.3

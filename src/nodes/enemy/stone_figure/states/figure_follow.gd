@@ -10,14 +10,28 @@ var _span := Vector2.ZERO
 var _peers: Array[StoneFigure] = []
 var _walls: Array[Node] = []
 var _looked := false
+var _ford: StoneFord
+## since it last stood still it went over the shoulders of others
+var _crosses := false
+## figures in the level when the peers were gathered, an arch adds and takes them
+var _crowd := 0
+
+
+func _enter() -> void:
+	_crowd = 0
 
 
 func update(delta: float) -> void:
 	var figure := host as StoneFigure
 	if not figure.stirs:
+		if _crosses:
+			_crosses = false
+			figure.global_position.x = _ford.footing(figure)
 		return
 	if not _looked:
 		_look_around(figure)
+	if _crowd != get_tree().get_node_count_in_group(StoneFigure.GROUP):
+		_gather(figure)
 	if figure.risen < 1.0:
 		figure.risen = minf(figure.risen + delta / figure.getting_up, 1.0)
 		if figure.risen < 1.0:
@@ -32,6 +46,7 @@ func update(delta: float) -> void:
 		figure.face(way)
 		var step := minf(minf(far, figure.speed * delta), _room(figure, way))
 		figure.position.x = clampf(before + way * step, _span.x, _span.y)
+	_crosses = _ford != null and _ford.carries(figure.global_position)
 	var went := absf(figure.position.x - before)
 	figure.walked += went
 	figure.pace = went / delta
@@ -58,13 +73,22 @@ func _room(figure: StoneFigure, way: float) -> float:
 	return room
 
 
-## once, when the ground is there: who shares its floor, and where that floor ends
-func _look_around(figure: StoneFigure) -> void:
-	_looked = true
-	_walls = get_tree().get_nodes_in_group(StoneFigure.WALLS)
+## who shares its floor
+func _gather(figure: StoneFigure) -> void:
+	_crowd = get_tree().get_node_count_in_group(StoneFigure.GROUP)
+	_peers.clear()
 	for other: StoneFigure in get_tree().get_nodes_in_group(StoneFigure.GROUP):
 		if other != figure and absf(other.global_position.y - figure.global_position.y) < 8.0:
 			_peers.append(other)
+
+
+## once, when the ground is there: what stands in its way and where its floor ends
+func _look_around(figure: StoneFigure) -> void:
+	_looked = true
+	_walls = get_tree().get_nodes_in_group(StoneFigure.WALLS)
+	for ford: StoneFord in get_tree().get_nodes_in_group(StoneFord.GROUP):
+		if absf(ford.global_position.y - figure.global_position.y) < 8.0:
+			_ford = ford
 	var home := figure.position.x
 	_span = Vector2(home - figure.leash.x, home + figure.leash.y)
 	var to_world := figure.global_position - figure.position
@@ -88,10 +112,12 @@ func _end(figure: StoneFigure, way: float, limit: float) -> float:
 
 
 func _ground(figure: StoneFigure, point: Vector2) -> bool:
+	if _ford != null and _ford.carries(point):
+		return true
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = point
 	query.collision_mask = 1
 	for hit: Dictionary in figure.get_world_2d().direct_space_state.intersect_point(query, 4):
-		if hit.collider is TileMapLayer:
+		if hit.collider is TileMapLayer or (hit.collider as Node).is_in_group(StoneFigure.FLOORS):
 			return true
 	return false

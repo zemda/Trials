@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_ucdre"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_2o21j"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_t58ur"]
-[ext_resource type="Resource" path="res://levels/background/themes/encore.tres" id="4_lkkp1"]
+[ext_resource type="Resource" path="res://levels/background/themes/encore_stone.tres" id="4_lkkp1"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_dt8uu"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_1hijr"]
 [ext_resource type="PackedScene" path="res://levels/level26/stone/01_fist.tscn" id="7_ertls"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://levels/level26/stone/04_back_to_back.tscn" id="10_phf65"]
 [ext_resource type="PackedScene" path="res://levels/level26/stone/05_tower_of_three.tscn" id="11_5v540"]
 [ext_resource type="PackedScene" path="res://levels/level26/stone/06_no_curtain.tscn" id="12_funv2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/city/many_eyes.tscn" id="many_eyes"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/encore_stone/strung_city.tscn" id="strung_city"]
 
 [node name="Level26Stone" type="Node2D" unique_id=1564061272 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_ucdre")
@@ -35,6 +37,9 @@ offset_top = -920.0
 offset_right = 7712.0
 offset_bottom = 760.0
 map_theme = ExtResource("4_lkkp1")
+
+[node name="StrungCity" parent="." node_paths=PackedStringArray("last") instance=ExtResource("strung_city")]
+last = NodePath("../Beats/B06NoCurtain/Last")
 
 [node name="DebugUi" parent="." unique_id=1737558101 instance=ExtResource("5_dt8uu")]
 
@@ -64,3 +69,5 @@ position = Vector2(4448, 0)
 
 [node name="B06NoCurtain" parent="Beats" unique_id=911920518 instance=ExtResource("12_funv2")]
 position = Vector2(5600, 0)
+
+[node name="Eyes" parent="." instance=ExtResource("many_eyes")]

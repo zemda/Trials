@@ -18,7 +18,7 @@ var _dark := 0.0
 
 @onready var _shadow: Sprite2D = $Shadow
 @onready var _dust: CPUParticles2D = $Dust
-@onready var _feet: AudioStreamPlayer2D = $Feet
+@onready var _feet: SoundCue = $Feet
 
 
 func _enter_tree() -> void:
@@ -57,10 +57,10 @@ func _physics_process(delta: float) -> void:
 
 
 func reset() -> void:
-	for one in _waiting:
-		if one.get_parent() == self:
-			# a death can come while the physics server is busy
-			remove_child.call_deferred(one)
+	# one that has been out is thrown away, its machine does not come back with it into the tree
+	for i in _out:
+		_waiting[i].queue_free()
+		_waiting[i] = _prepare()
 	_out = 0
 	_dark = 0.0
 	_show_coming()
@@ -77,15 +77,11 @@ func _prepare() -> StoneFigure:
 
 
 func _let_out() -> void:
-	var one := _waiting[_out]
-	var again := one.is_node_ready()
-	add_child(one)
-	if again:
-		one.reset()
+	add_child(_waiting[_out])
 	_out += 1
 	_dark = 0.0
 	_dust.restart()
-	_feet.play()
+	_feet.say(&"crowd")
 
 
 func _show_coming() -> void:

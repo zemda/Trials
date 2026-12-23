@@ -23,6 +23,10 @@ func strike() -> void:
 	_is_struck = true
 
 
+func is_struck() -> bool:
+	return _is_struck
+
+
 func forget() -> void:
 	_top = INF
 	_is_struck = false

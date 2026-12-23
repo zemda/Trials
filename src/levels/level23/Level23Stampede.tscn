@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_dpgpn"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_f3k5i"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_p43uy"]
-[ext_resource type="Resource" path="res://levels/background/themes/bellwether.tres" id="4_1smod"]
+[ext_resource type="Resource" path="res://levels/background/themes/bellwether_stampede.tres" id="4_1smod"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_yav4c"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_of4d5"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/handbell.tscn" id="7_agh3r"]
@@ -15,6 +15,15 @@
 [ext_resource type="PackedScene" path="res://levels/level23/stampede/06_they_stumble.tscn" id="13_pu8ea"]
 [ext_resource type="PackedScene" path="res://levels/level23/stampede/07_the_kitchen_goes_under.tscn" id="14_7pimc"]
 [ext_resource type="PackedScene" path="res://levels/level23/stampede/08_the_wood_ends.tscn" id="15_w0cp0"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/wood/wooded_dyke.tscn" id="b1"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/stumble.tscn" id="b2"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="b3"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/thicket.gd" id="b4"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/shallows_end.gd" id="b5"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="b6"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/calf/calf_herding.tscn" id="b7"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut_on_stilts.tscn" id="b8"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut_wading.tscn" id="b9"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_rows.gd" id="w1"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sliding_land.gd" id="w2"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="w3"]
@@ -33,12 +42,11 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/wood/hedge.tscn" id="w16"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/wood/bough.tscn" id="w17"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/wood/canopy.tscn" id="w18"]
-[ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="w19"]
 
 [node name="Level23Stampede" type="Node2D" unique_id=2067433384 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_dpgpn")
 camera_limit_right = 13344.0
-camera_limit_top = 228.0
+camera_limit_top = 132.0
 camera_limit_bottom = 708.0
 level_name = "Level23Stampede"
 player_start_point = NodePath("PlayerStartPoint")
@@ -78,6 +86,8 @@ script = ExtResource("w2")
 [node name="View" parent="." instance=ExtResource("w3")]
 between = Vector2(0, 13344)
 leads_him = true
+headroom = 72.0
+rises_between = Vector2(6192, 7520)
 
 [node name="Herd" type="Node2D" parent="."]
 
@@ -433,159 +443,165 @@ position = Vector2(4096, 384)
 [node name="Branches" parent="LowWood/Seen" index="1" node_paths=PackedStringArray("land")]
 land = NodePath("../../../Land")
 
-[node name="GreyWood" type="Node2D" parent="."]
+[node name="Dykes1" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("b8")]
+position = Vector2(6780, 648)
+pasture = Vector2(6780, 6780)
+stroll = 0.0
+stiff = true
+land = NodePath("../../Land")
 
-[node name="Black" type="Node2D" parent="GreyWood"]
-script = ExtResource("w19")
-row = -110.0
+[node name="Dykes2" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("b9")]
+position = Vector2(7048, 648)
+pasture = Vector2(7048, 7048)
+stroll = 0.0
+stiff = true
+land = NodePath("../../Land")
 
-[node name="Trees" type="Node2D" parent="GreyWood/Black" node_paths=PackedStringArray("land")]
+[node name="Tired1" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(7824, 648)
+pasture = Vector2(7824, 7824)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Tired2" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(8144, 648)
+pasture = Vector2(8144, 8144)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Tired3" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(8464, 648)
+pasture = Vector2(8464, 8464)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Tired4" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(8752, 648)
+pasture = Vector2(8752, 8752)
+stroll = 0.0
+ducks = false
+land = NodePath("../../Land")
+
+[node name="LastKitchen" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w4")]
+position = Vector2(9608, 648)
+pasture = Vector2(9608, 9608)
+stroll = 0.0
+ducks = false
+land = NodePath("../../Land")
+
+[node name="Shallows1" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(10288, 648)
+pasture = Vector2(10288, 10288)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows2" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(10608, 648)
+pasture = Vector2(10608, 10608)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows3" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(10928, 648)
+pasture = Vector2(10928, 10928)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows4" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(11248, 648)
+pasture = Vector2(11248, 11248)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows5" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(11568, 648)
+pasture = Vector2(11568, 11568)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows6" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(11888, 648)
+pasture = Vector2(11888, 11888)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows7" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(12208, 648)
+pasture = Vector2(12208, 12208)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Shallows8" parent="Herd" node_paths=PackedStringArray("land") instance=ExtResource("w5")]
+position = Vector2(12544, 648)
+pasture = Vector2(12544, 12544)
+stroll = 0.0
+land = NodePath("../../Land")
+
+[node name="Dykes" type="Node2D" parent="." node_paths=PackedStringArray("land", "starts_on", "stops_on")]
 script = ExtResource("w13")
-land = NodePath("../../../Land")
-period = 3200.0
+land = NodePath("../Land")
+period = 4000.0
+ends = 5920.0
+starts_on = NodePath("../Herd/Flag5")
+stops_on = NodePath("../Herd/Flag6")
 
-[node name="Trunk1" type="Polygon2D" parent="GreyWood/Black/Trees"]
-position = Vector2(364, 648)
-color = Color(0.03, 0.0345, 0.0345, 1)
-polygon = PackedVector2Array(-9, 0, -5, -191, -32, -251, 0, -211, 35, -271, 5, -191, 9, 0)
+[node name="Bare1" parent="Dykes" node_paths=PackedStringArray("land") instance=ExtResource("w14")]
+position = Vector2(6960, 648)
+land = NodePath("../../Land")
 
-[node name="Trunk2" type="Polygon2D" parent="GreyWood/Black/Trees"]
-position = Vector2(1379, 648)
-color = Color(0.03, 0.0345, 0.0345, 1)
-polygon = PackedVector2Array(-9, 0, -5, -187, -32, -247, 0, -207, 35, -267, 5, -187, 9, 0)
+[node name="Wooded1" parent="Dykes" node_paths=PackedStringArray("land") instance=ExtResource("b1")]
+position = Vector2(8240, 648)
+land = NodePath("../../Land")
 
-[node name="Trunk3" type="Polygon2D" parent="GreyWood/Black/Trees"]
-position = Vector2(2934, 648)
-color = Color(0.03, 0.0345, 0.0345, 1)
-polygon = PackedVector2Array(-12, 0, -7, -268, -44, -328, 0, -288, 49, -348, 7, -268, 12, 0)
+[node name="Bare2" parent="Dykes" node_paths=PackedStringArray("land") instance=ExtResource("w14")]
+position = Vector2(9200, 648)
+land = NodePath("../../Land")
 
-[node name="Near" type="Node2D" parent="GreyWood"]
-script = ExtResource("w19")
-row = 260.0
+[node name="Stumble1" parent="." node_paths=PackedStringArray("house") instance=ExtResource("b2")]
+house = NodePath("../Herd/Tired1")
 
-[node name="Trees" type="Node2D" parent="GreyWood/Near" node_paths=PackedStringArray("land")]
-script = ExtResource("w13")
-land = NodePath("../../../Land")
-period = 2720.0
+[node name="Stumble2" parent="." node_paths=PackedStringArray("house") instance=ExtResource("b2")]
+house = NodePath("../Herd/Tired2")
 
-[node name="Trunk1" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(101, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-6, 0, -4, -270, -21, -330, 0, -290, 24, -350, 4, -270, 6, 0)
+[node name="Stumble3" parent="." node_paths=PackedStringArray("house") instance=ExtResource("b2")]
+house = NodePath("../Herd/Tired3")
 
-[node name="Trunk2" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(394, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-6, 0, -3, -214, -20, -274, 0, -234, 22, -294, 3, -214, 6, 0)
+[node name="Stumble4" parent="." node_paths=PackedStringArray("house") instance=ExtResource("b2")]
+house = NodePath("../Herd/Tired4")
+holds = 5.0
+buckles = 160.0
+rallies = true
 
-[node name="Trunk3" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(833, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-10, 0, -6, -308, -35, -368, 0, -328, 39, -388, 6, -308, 10, 0)
+[node name="Inside" parent="Herd/LastKitchen" node_paths=PackedStringArray("house") instance=ExtResource("b3")]
+house = NodePath("..")
+porches = Vector2(72, 72)
+hatch = Vector2(-56, 48)
 
-[node name="Trunk4" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(1112, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-6, 0, -4, -225, -22, -285, 0, -245, 25, -305, 4, -225, 6, 0)
+[node name="KitchenStumbles" parent="." node_paths=PackedStringArray("house") instance=ExtResource("b2")]
+house = NodePath("../Herd/LastKitchen")
+starts_itself = false
+sinks = 32.0
+holds = 0.6
 
-[node name="Trunk5" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(1383, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-10, 0, -6, -295, -36, -355, 0, -315, 40, -375, 6, -295, 10, 0)
+[node name="KitchenWood" type="Node2D" parent="." node_paths=PackedStringArray("land")]
+position = Vector2(9376, 384)
+script = ExtResource("b4")
+land = NodePath("../Land")
+size = Vector2(464, 176)
 
-[node name="Trunk6" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(1731, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-8, 0, -5, -211, -30, -271, 0, -231, 33, -291, 5, -211, 8, 0)
+[node name="ShallowsEnd" type="Node" parent="." node_paths=PackedStringArray("houses", "starts_on")]
+script = ExtResource("b5")
+houses = [NodePath("../Herd/Flag8"), NodePath("../Herd/Shallows1"), NodePath("../Herd/Shallows2"), NodePath("../Herd/Shallows3"), NodePath("../Herd/Shallows4"), NodePath("../Herd/Shallows5"), NodePath("../Herd/Shallows6"), NodePath("../Herd/Shallows7"), NodePath("../Herd/Shallows8")]
+starts_on = NodePath("../Herd/Shallows1")
 
-[node name="Trunk7" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(1996, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-5, 0, -3, -266, -19, -326, 0, -286, 21, -346, 3, -266, 5, 0)
+[node name="LastCalf" parent="Herd" instance=ExtResource("b6")]
+position = Vector2(13000, 648)
+pasture = Vector2(12976, 12976)
+stroll = 0.0
+swims = true
 
-[node name="Trunk8" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(2262, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-11, 0, -6, -212, -38, -272, 0, -232, 42, -292, 6, -212, 11, 0)
-
-[node name="Trunk9" type="Polygon2D" parent="GreyWood/Near/Trees"]
-position = Vector2(2635, 648)
-color = Color(0.13, 0.1495, 0.1495, 1)
-polygon = PackedVector2Array(-6, 0, -4, -271, -22, -331, 0, -291, 24, -351, 4, -271, 6, 0)
-
-[node name="Far" type="Node2D" parent="GreyWood"]
-script = ExtResource("w19")
-row = 620.0
-
-[node name="Trees" type="Node2D" parent="GreyWood/Far" node_paths=PackedStringArray("land")]
-script = ExtResource("w13")
-land = NodePath("../../../Land")
-period = 3680.0
-
-[node name="Trunk1" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(211, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-10, 0, -6, -327, -37, -387, 0, -347, 41, -407, 6, -327, 10, 0)
-
-[node name="Trunk2" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(484, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-7, 0, -4, -316, -25, -376, 0, -336, 28, -396, 4, -316, 7, 0)
-
-[node name="Trunk3" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(724, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-5, 0, -3, -303, -18, -363, 0, -323, 21, -383, 3, -303, 5, 0)
-
-[node name="Trunk4" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(958, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-4, 0, -3, -368, -15, -428, 0, -388, 17, -448, 3, -368, 4, 0)
-
-[node name="Trunk5" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(1197, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-6, 0, -4, -336, -21, -396, 0, -356, 24, -416, 4, -336, 6, 0)
-
-[node name="Trunk6" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(1563, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-6, 0, -4, -310, -23, -370, 0, -330, 26, -390, 4, -310, 6, 0)
-
-[node name="Trunk7" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(1924, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-7, 0, -4, -263, -25, -323, 0, -283, 28, -343, 4, -263, 7, 0)
-
-[node name="Trunk8" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(2073, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-6, 0, -4, -338, -21, -398, 0, -358, 24, -418, 4, -338, 6, 0)
-
-[node name="Trunk9" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(2382, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-6, 0, -4, -357, -22, -417, 0, -377, 25, -437, 4, -357, 6, 0)
-
-[node name="Trunk10" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(2699, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-5, 0, -3, -384, -17, -444, 0, -404, 19, -464, 3, -384, 5, 0)
-
-[node name="Trunk11" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(2898, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-9, 0, -6, -269, -34, -329, 0, -289, 37, -349, 6, -269, 9, 0)
-
-[node name="Trunk12" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(3275, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-6, 0, -4, -270, -23, -330, 0, -290, 25, -350, 4, -270, 6, 0)
-
-[node name="Trunk13" type="Polygon2D" parent="GreyWood/Far/Trees"]
-position = Vector2(3484, 648)
-color = Color(0.2, 0.23, 0.23, 1)
-polygon = PackedVector2Array(-4, 0, -3, -308, -15, -368, 0, -328, 17, -388, 3, -308, 4, 0)
+[node name="Herding" parent="Herd/LastCalf" node_paths=PackedStringArray("calf") instance=ExtResource("b7")]
+calf = NodePath("..")
 
 [node name="Beats" type="Node2D" parent="." unique_id=1897231420]
 
@@ -612,5 +628,9 @@ position = Vector2(9104, 400)
 
 [node name="B08TheWoodEnds" parent="Beats" unique_id=1604721307 instance=ExtResource("15_w0cp0")]
 position = Vector2(9872, 400)
+
+[connection signal="entered" from="Herd/LastKitchen/Inside" to="KitchenStumbles" method="start"]
+[connection signal="entered" from="Herd/LastKitchen/Inside" to="KitchenWood" method="pass_by"]
+[connection signal="stumbled" from="KitchenStumbles" to="Herd/LastKitchen/Inside" method="shut"]
 
 [editable path="LowWood"]

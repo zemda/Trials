@@ -22,6 +22,8 @@
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/last_houses.gd" id="20_last"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="21_barn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="22_hut"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="23_calf"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/calf_home.gd" id="24_home"]
 
 [node name="Level23Chapel" type="Node2D" unique_id=2097004131 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_78uvr")
@@ -99,7 +101,7 @@ stroll = 0.0
 trot = 230.0
 gathers = 260.0
 
-[node name="Gable" parent="Houses/Inn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("18_gable")]
+[node name="Gable" parent="Houses/Inn/Deck" node_paths=PackedStringArray("house") groups=["outdoors"] instance=ExtResource("18_gable")]
 position = Vector2(92, -64)
 house = NodePath("../..")
 
@@ -124,6 +126,13 @@ pasture = Vector2(1712, 1712)
 stroll = 0.0
 trot = 190.0
 
+[node name="Calf" parent="Houses" instance=ExtResource("23_calf")]
+position = Vector2(1216, 400)
+row = 64.0
+pasture = Vector2(1216, 1800)
+trot = 380.0
+gathers = 900.0
+
 [node name="CaughtUp" type="Node" parent="." node_paths=PackedStringArray("chapel", "house")]
 script = ExtResource("19_caught")
 chapel = NodePath("../Chapel")
@@ -135,3 +144,8 @@ script = ExtResource("20_last")
 chapel = NodePath("../Chapel")
 houses = [NodePath("../Houses/LastHut"), NodePath("../Houses/LastBarn"), NodePath("../Houses/LastInn")]
 rows = PackedFloat32Array(170, 260, 190)
+
+[node name="CalfHome" type="Node" parent="." node_paths=PackedStringArray("chapel", "calf")]
+script = ExtResource("24_home")
+chapel = NodePath("../Chapel")
+calf = NodePath("../Houses/Calf")

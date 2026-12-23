@@ -22,9 +22,13 @@ var drag := 0.0
 
 var _rests: Array[Vector2] = []
 var _since_lift := 1.0
+var _bulk := 1.0
+var _tempo := 1.0
 
 
-func _init(half_width: float, depth: float) -> void:
+func _init(half_width: float, depth: float, bulk := 1.0) -> void:
+	_bulk = bulk
+	_tempo = sqrt(bulk)
 	for z: float in [0.0, depth]:
 		for x: float in [-half_width, half_width]:
 			_rests.append(Vector2(x, z))
@@ -47,9 +51,9 @@ func in_the_air() -> int:
 
 func step(at: Vector2, velocity: Vector2, delta: float) -> void:
 	var speed := velocity.length()
-	var pace := clampf(inverse_lerp(PACES.x, PACES.y, speed), 0.0, 1.0)
-	var swing := lerpf(SWING.x, SWING.y, pace)
-	var ahead := velocity * lerpf(STANCE.x, STANCE.y, pace) * 0.5
+	var pace := clampf(inverse_lerp(PACES.x, PACES.y, speed / _bulk), 0.0, 1.0)
+	var swing := lerpf(SWING.x, SWING.y, pace) * _tempo
+	var ahead := velocity * lerpf(STANCE.x, STANCE.y, pace) * _tempo * 0.5
 	_since_lift += delta
 	for i in feet.size():
 		if feet[i].swings:
@@ -60,14 +64,14 @@ func step(at: Vector2, velocity: Vector2, delta: float) -> void:
 		else:
 			feet[i].rests += delta
 	var way := velocity / speed if speed > 8.0 else Vector2.ZERO
-	var far := maxf(ahead.length() * REACH, LOOSE)
+	var far := maxf(ahead.length() * REACH, LOOSE * _bulk)
 	_pull(at, way, far, delta)
-	if _since_lift < lerpf(APART.x, APART.y, pace) or in_the_air() > int(pace > 0.4):
+	if _since_lift < lerpf(APART.x, APART.y, pace) * _tempo or in_the_air() > int(pace > 0.4):
 		return
 	var next := _most_strained(at, way, far)
 	if next >= 0:
 		var place := at + _rests[next] + velocity * swing + ahead
-		feet[next].step_to(place, swing, lerpf(LIFT.x, LIFT.y, pace), _ground_at(place))
+		feet[next].step_to(place, swing, lerpf(LIFT.x, LIFT.y, pace) * _bulk, _ground_at(place))
 		_since_lift = 0.0
 
 

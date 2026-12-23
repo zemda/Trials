@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="sides"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="joints"]
+[ext_resource type="Resource" path="res://levels/level24/Level24WeaverLight.tres" id="light"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/on_the_clack.gd" id="clack"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/when_silent.gd" id="silent"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/slack_warp.gd" id="slack"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="cloth"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="motes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/close.svg" id="close"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/frame.svg" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/rows.svg" id="rows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/deep.svg" id="deep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/fan_a.svg" id="fan_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/fan_b.svg" id="fan_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/harness_a.svg" id="harness_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/harness_b.svg" id="harness_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/wheel.svg" id="wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/roller.svg" id="roller"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/linen_a.svg" id="linen_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/linen_b.svg" id="linen_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/linen_c.svg" id="linen_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/warp.svg" id="warp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/weaver/shaft.svg" id="shaft"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="mote"]
+offsets = PackedFloat32Array(0, 0.2, 0.45, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0.35, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Depth" instance=ExtResource("base")]
+light = ExtResource("light")
+
+[node name="Vista" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(0, -448, 832, 1312)
+closed = true
+calm = 0.4
+
+[node name="Deep" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+structure = ExtResource("deep")
+art_offset = Vector2(-233, -280)
+stacked = false
+near_scale = 0.3
+far_scale = 0.3
+still = true
+distant = true
+
+[node name="Rows" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+structure = ExtResource("rows")
+art_offset = Vector2(-175, -295)
+stacked = false
+near_scale = 0.44
+far_scale = 0.435
+
+[node name="Frame" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+structure = ExtResource("frame")
+art_offset = Vector2(-100, -315)
+stacked = false
+near_scale = 0.62
+far_scale = 0.605
+still = true
+
+[node name="LinenA" type="Node2D" parent="Vista/Frame"]
+position = Vector2(100, -245)
+modulate = Color(0.78, 0.76, 0.83, 1)
+script = ExtResource("cloth")
+texture = ExtResource("linen_c")
+links = 5
+sway = 0.1
+push_radius = 0.0
+
+[node name="LinenC" type="Node2D" parent="Vista/Frame"]
+position = Vector2(402, -246)
+modulate = Color(0.78, 0.76, 0.83, 1)
+script = ExtResource("cloth")
+texture = ExtResource("linen_c")
+links = 5
+sway = 0.1
+push_radius = 0.0
+
+[node name="LinenD" type="Node2D" parent="Vista/Frame"]
+position = Vector2(486, -243)
+modulate = Color(0.78, 0.76, 0.83, 1)
+script = ExtResource("cloth")
+texture = ExtResource("linen_b")
+links = 5
+sway = 0.1
+push_radius = 0.0
+
+[node name="LinenE" type="Node2D" parent="Vista/Frame"]
+position = Vector2(572, -246)
+modulate = Color(0.78, 0.76, 0.83, 1)
+script = ExtResource("cloth")
+texture = ExtResource("linen_a")
+links = 5
+sway = 0.1
+push_radius = 0.0
+
+[node name="Close" type="SubViewport" parent="Vista"]
+script = ExtResource("plane")
+structure = ExtResource("close")
+art_offset = Vector2(0, -350)
+stacked = false
+near_scale = 0.88
+far_scale = 0.855
+still = true
+
+[node name="HarnessBack" type="Sprite2D" parent="Vista/Close"]
+position = Vector2(248, 357)
+texture = ExtResource("harness_b")
+centered = false
+z_index = -2
+
+[node name="Clack" type="Node" parent="Vista/Close/HarnessBack"]
+script = ExtResource("clack")
+travel = Vector2(0, -16)
+tones = Vector2(0.6, 0.6)
+
+[node name="Silent" type="Node" parent="Vista/Close/HarnessBack"]
+script = ExtResource("silent")
+drops = Vector2(0, 16)
+tilts = -0.085
+dims = 0.7
+hz = 1.7
+damping = 0.16
+
+[node name="Harness" type="Sprite2D" parent="Vista/Close"]
+position = Vector2(248, 341)
+texture = ExtResource("harness_a")
+centered = false
+z_index = -2
+
+[node name="Clack" type="Node" parent="Vista/Close/Harness"]
+script = ExtResource("clack")
+travel = Vector2(0, 16)
+tones = Vector2(0.6, 0.6)
+
+[node name="Silent" type="Node" parent="Vista/Close/Harness"]
+script = ExtResource("silent")
+after = 0.3
+drops = Vector2(0, 6)
+tilts = 0.1
+dims = 0.74
+hz = 1.4
+damping = 0.14
+
+[node name="WarpAbove" type="Sprite2D" parent="Vista/Close"]
+position = Vector2(266, -262)
+texture = ExtResource("warp")
+centered = false
+z_index = -1
+
+[node name="WarpBack" type="Node2D" parent="Vista/Close"]
+z_index = -1
+position = Vector2(136, 287)
+script = ExtResource("slack")
+texture = ExtResource("fan_b")
+bows = Vector2(-11, 8)
+phase = 1.9
+
+[node name="Clack" type="Node" parent="Vista/Close/WarpBack"]
+script = ExtResource("clack")
+tones = Vector2(0.62, 1)
+
+[node name="Silent" type="Node" parent="Vista/Close/WarpBack"]
+script = ExtResource("silent")
+dims = 0.45
+damping = 1.0
+
+[node name="Warp" type="Node2D" parent="Vista/Close"]
+z_index = -1
+position = Vector2(136, 287)
+script = ExtResource("slack")
+texture = ExtResource("fan_a")
+bows = Vector2(13, 10)
+phase = 0.0
+
+[node name="Clack" type="Node" parent="Vista/Close/Warp"]
+script = ExtResource("clack")
+tones = Vector2(1, 0.62)
+
+[node name="Silent" type="Node" parent="Vista/Close/Warp"]
+script = ExtResource("silent")
+dims = 0.45
+damping = 1.0
+
+[node name="Roller" type="Sprite2D" parent="Vista/Close"]
+position = Vector2(366, 677)
+texture = ExtResource("roller")
+z_index = -1
+vframes = 3
+
+[node name="Clack" type="Node" parent="Vista/Close/Roller"]
+script = ExtResource("clack")
+
+[node name="Wheel" type="Sprite2D" parent="Vista/Close"]
+position = Vector2(546, 677)
+texture = ExtResource("wheel")
+
+[node name="Clack" type="Node" parent="Vista/Close/Wheel"]
+script = ExtResource("clack")
+turn = 0.2618
+
+[node name="Silent" type="Node" parent="Vista/Close/Wheel"]
+script = ExtResource("silent")
+tilts = -0.85
+dims = 0.8
+hz = 0.55
+damping = 0.22
+
+[node name="Shaft" type="Sprite2D" parent="Air"]
+z_index = -3
+material = SubResource("add")
+position = Vector2(268, 150)
+texture = ExtResource("shaft")
+centered = false
+
+[node name="Silent" type="Node" parent="Air/Shaft"]
+script = ExtResource("silent")
+after = 0.4
+dims = 0.5
+damping = 1.0
+hz = 0.7
+
+[node name="Motes" type="CPUParticles2D" parent="Air" groups=["depth_full"]]
+material = SubResource("add")
+position = Vector2(416, 545)
+amount = 44
+lifetime = 11.0
+preprocess = 11.0
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(100, 125)
+direction = Vector2(0.3, 1)
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+scale_amount_max = 1.6
+color = Color(0.66, 0.6, 0.66, 1)
+color_ramp = SubResource("mote")
+
+[node name="Awake" type="VisibleOnScreenEnabler2D" parent="Air/Motes"]
+rect = Rect2(-150, -190, 300, 420)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("sides")
+face_detail = ExtResource("joints")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.86, 0.82, 0.76, 0.3)

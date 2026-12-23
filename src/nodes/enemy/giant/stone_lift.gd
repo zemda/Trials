@@ -2,6 +2,11 @@ class_name StoneLift
 extends AnimatableBody2D
 ## A hand of stone as floor. It grinds up and down, and stops when there is stone over the head of whoever stands on it.
 
+## px/s with which it comes to its end
+const SLOWEST := 12.0
+## px, one that stops a hair lower would be a step he cannot walk off
+const ARRIVED := 1.5
+
 ## s until it goes at full speed
 @export var wind_up := 0.7
 ## px between two jerks of the grinding stone, and how much of the speed they take
@@ -27,9 +32,9 @@ func climb(to: float, fastest: float, delta: float, who: Player) -> void:
 	var way := to - height
 	var brake := fastest / wind_up
 	# slows down before the end, sqrt(2as)
-	var most := minf(fastest, sqrt(2.0 * brake * absf(way)) + 2.0)
+	var most := minf(fastest, sqrt(2.0 * brake * absf(way)) + SLOWEST)
 	pace = move_toward(pace, signf(way) * most, brake * delta)
-	if absf(way) < 0.5:
+	if absf(way) < ARRIVED:
 		pace = 0.0
 		height = to
 	var jerk := 1.0 - grind * (0.5 + 0.5 * cos(height * TAU / notch))
@@ -61,6 +66,11 @@ func over_floor(point: Vector2, above: float) -> bool:
 ## its floor in the world, without height
 func floor_line() -> Rect2:
 	return Rect2(global_position, Vector2(size.x, 0.0))
+
+
+## the height one stands at
+func top() -> float:
+	return global_position.y
 
 
 ## where the arm holds it

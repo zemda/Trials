@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/stage/air/cue_clock.gd" id="clock"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/room_replay_track.gd" id="track"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="sound_loop"]
 
 [node name="CueClock" type="Node2D"]
 script = ExtResource("clock")
@@ -9,3 +10,11 @@ script = ExtResource("clock")
 [node name="ReplayTrack" type="Node" parent="."]
 script = ExtResource("track")
 everywhere = true
+
+[node name="Sound" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("sound_loop")
+key = &"wind_machine"
+on = false
+reach = 900.0
+
+[connection signal="moved" from="." to="Sound" method="stir" unbinds=1]

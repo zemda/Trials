@@ -1,11 +1,15 @@
 class_name Stomp
 extends Node2D
 
+signal lifted(at: Vector2)
+signal fell(at: Vector2)
+
 const HALF := 24.0
 const HIGH := 32.0
 const FLAT := 0.22
 const WET := Color(0.85, 0.93, 0.95)
 const FAR := 800.0
+const HEARD := 1100.0
 
 @export var length := 512.0
 ## whose near feet come down here
@@ -14,6 +18,8 @@ const FAR := 800.0
 # x, seconds left, seconds in all
 var _marks: Array[Vector3] = []
 var _shown := false
+# one bit for each near foot in the air
+var _in_air := 0
 
 
 func _init() -> void:
@@ -27,16 +33,21 @@ func _ready() -> void:
 	for house in houses:
 		house.walks_on(global_position.x, global_position.x + length, global_position.y)
 		house.stamped.connect(_fall)
+	var sound := SoundCue.under(self, HEARD)
+	lifted.connect(sound.say_at.bind(&"stomp_comes"))
+	fell.connect(sound.say_at.bind(&"stomp"))
 
 
 func reset() -> void:
 	_marks.clear()
+	_in_air = 0
 	queue_redraw()
 
 
 # for what falls without a house, x as global
 func mark(x: float, after: float) -> void:
 	_marks.append(Vector3(x, after, after))
+	lifted.emit(Vector2(x, global_position.y))
 
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		if _marks[i].y <= 0.0:
 			_fall(_marks[i].x)
 			_marks.remove_at(i)
+	_watch_feet()
 	var player := GameManager.get_player()
 	if player == null:
 		return
@@ -53,9 +65,29 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 
 
+func _watch_feet() -> void:
+	for i in houses.size():
+		for side in 2:
+			var foot := houses[i].near_foot(side)
+			var bit := 1 << (i * 2 + side)
+			if foot == null or not foot.swings:
+				_in_air &= ~bit
+			elif _in_air & bit == 0:
+				_in_air |= bit
+				if _is_over(foot.lands_at().x):
+					lifted.emit(Vector2(foot.lands_at().x, global_position.y))
+
+
+func _is_over(x: float) -> bool:
+	return x >= global_position.x and x <= global_position.x + length
+
+
 func _fall(x: float) -> void:
+	if not _is_over(x):
+		return
+	fell.emit(Vector2(x, global_position.y))
 	var player := GameManager.get_player()
-	if x < global_position.x or x > global_position.x + length or player == null or player.is_dead:
+	if player == null or player.is_dead:
 		return
 	var body := player.body_rect()
 	if body.end.x > x - HALF and body.position.x < x + HALF and body.end.y > global_position.y - HIGH:

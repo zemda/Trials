@@ -1,6 +1,8 @@
 class_name HouseHeave
 extends RefCounted
 
+signal woke
+
 const HIGH := 96.0
 # down, there, up again
 const DUCK := Vector3(0.35, 1.0, 0.9)
@@ -47,6 +49,7 @@ func dark() -> float:
 func wake() -> void:
 	_asleep = false
 	_turned = 0.0
+	woke.emit()
 
 
 func sleeps() -> bool:
@@ -70,9 +73,11 @@ func is_still() -> bool:
 
 
 # again while it is down keeps it there
-func duck() -> void:
+func duck() -> bool:
+	var falls := _ducks >= DUCK.x + DUCK.y
 	if _ducks > DUCK.x:
-		_ducks = DUCK.x if _ducks < DUCK.x + DUCK.y else 0.0
+		_ducks = 0.0 if falls else DUCK.x
+	return falls
 
 
 func kneel() -> void:
@@ -89,9 +94,11 @@ func leap() -> void:
 		_leaps = 0.0
 
 
-func drown() -> void:
-	if _drowns == INF:
-		_drowns = 0.0
+func drown() -> bool:
+	if _drowns != INF:
+		return false
+	_drowns = 0.0
+	return true
 
 
 func is_drowned() -> bool:

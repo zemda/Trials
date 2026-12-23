@@ -6,7 +6,16 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_flee.gd" id="4_flee"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/small_weaver/states/state_gone.gd" id="5_gone"]
 [ext_resource type="Script" path="res://core/replay/replay_track.gd" id="6_replay"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/cord.wav" id="7_tick"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/small_weaver.svg" id="7_fur"]
+
+[sub_resource type="Curve" id="thin"]
+_data = [Vector2(0, 0.7), 0.0, 0.0, 0, 0, Vector2(0.45, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.45), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="chitin"]
+offsets = PackedFloat32Array(0, 0.4, 0.6, 1)
+colors = PackedColorArray(0.133, 0.075, 0.184, 1, 0.741, 0.573, 0.855, 1, 0.478, 0.298, 0.612, 1, 0.22, 0.125, 0.298, 1)
 
 [node name="SmallWeaver" type="Node2D"]
 z_index = 2
@@ -19,48 +28,53 @@ script = ExtResource("2_f")
 
 [node name="0" type="Line2D" parent="Rig/Legs"]
 points = PackedVector2Array(-4, -9, -8, -11, -7, 0)
-width = 1.5
-default_color = Color(0.6, 0.6, 0.66, 1)
+width = 2.0
+width_curve = SubResource("thin")
+gradient = SubResource("chitin")
+joint_mode = 2
 
 [node name="1" type="Line2D" parent="Rig/Legs"]
 points = PackedVector2Array(-4, -9, -10, -11, -10, 0)
-width = 1.5
-default_color = Color(0.6, 0.6, 0.66, 1)
+width = 2.0
+width_curve = SubResource("thin")
+gradient = SubResource("chitin")
+joint_mode = 2
 
 [node name="2" type="Line2D" parent="Rig/Legs"]
 points = PackedVector2Array(-4, -9, -11, -11, -13, 0)
-width = 1.5
-default_color = Color(0.6, 0.6, 0.66, 1)
+width = 2.0
+width_curve = SubResource("thin")
+gradient = SubResource("chitin")
+joint_mode = 2
 
 [node name="3" type="Line2D" parent="Rig/Legs"]
 points = PackedVector2Array(4, -9, 8, -11, 7, 0)
-width = 1.5
-default_color = Color(0.6, 0.6, 0.66, 1)
+width = 2.0
+width_curve = SubResource("thin")
+gradient = SubResource("chitin")
+joint_mode = 2
 
 [node name="4" type="Line2D" parent="Rig/Legs"]
 points = PackedVector2Array(4, -9, 10, -11, 10, 0)
-width = 1.5
-default_color = Color(0.6, 0.6, 0.66, 1)
+width = 2.0
+width_curve = SubResource("thin")
+gradient = SubResource("chitin")
+joint_mode = 2
 
 [node name="5" type="Line2D" parent="Rig/Legs"]
 points = PackedVector2Array(4, -9, 11, -11, 13, 0)
-width = 1.5
-default_color = Color(0.6, 0.6, 0.66, 1)
+width = 2.0
+width_curve = SubResource("thin")
+gradient = SubResource("chitin")
+joint_mode = 2
 
 [node name="Body" type="Node2D" parent="Rig"]
 position = Vector2(0, -9)
 
-[node name="Belly" type="Polygon2D" parent="Rig/Body"]
-color = Color(0.72, 0.72, 0.78, 1)
-polygon = PackedVector2Array(-7, -3, -3, -6, 3, -6, 6, -2, 4, 3, -4, 3)
-
-[node name="Head" type="Polygon2D" parent="Rig/Body"]
-color = Color(0.86, 0.86, 0.9, 1)
-polygon = PackedVector2Array(4, -4, 9, -3, 10, 1, 6, 3, 3, 1)
-
-[node name="Eye" type="Polygon2D" parent="Rig/Body"]
-color = Color(0.12, 0.1, 0.16, 1)
-polygon = PackedVector2Array(7, -2, 9, -2, 9, 0, 7, 0)
+[node name="Fur" type="Sprite2D" parent="Rig/Body"]
+texture = ExtResource("7_fur")
+centered = false
+offset = Vector2(-12, -11)
 
 [node name="FSM" type="Node" parent="." node_paths=PackedStringArray()]
 script = ExtResource("3_fsm")
@@ -79,11 +93,9 @@ monitorable = false
 
 [node name="Shape" type="CollisionShape2D" parent="Wake"]
 
-[node name="Work" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_tick")
-volume_db = -22.0
-pitch_scale = 2.6
-max_distance = 500.0
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 480.0
 
 [node name="Replay" type="Node" parent="."]
 script = ExtResource("6_replay")

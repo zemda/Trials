@@ -1,8 +1,13 @@
 class_name FallingStones
 extends Node2D
 
+signal loosened(at: Vector2)
+signal fell(at: Vector2)
+
 const SAND := 0.5
 const HALF := 9.0
+const GRAINS := preload("res://assets/sprites/world/chapel/sand.svg")
+const RUNS := 150.0
 
 @export var chapel: Chapel
 ## x of each, from here
@@ -36,6 +41,7 @@ func footfall() -> void:
 	_at = _next
 	_next = (_next + 1) % places.size()
 	_since = 0.0
+	loosened.emit(to_global(Vector2(places[_at], 0.0)))
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	_since += delta
 	var low := gravity * 0.5 * pow(maxf(_since - SAND, 0.0), 2.0)
 	if low >= falls:
+		fell.emit(to_global(Vector2(places[_at], falls)))
 		_since = INF
 	_place(low)
 
@@ -57,7 +64,6 @@ func _place(low: float) -> void:
 
 
 func _draw() -> void:
-	if _since < SAND + 0.2:
-		for i in 6:
-			var gone := fmod(_since * 2.4 + i * 0.17, 1.0)
-			draw_rect(Rect2(places[_at] + sin(i * 5.0) * 4.0, falls * gone * gone, 1.5, 5.0), Color(0.8, 0.75, 0.6, 1.0 - gone * 0.6))
+	if _since != INF:
+		var wide := GRAINS.get_width()
+		Pour.draw(self, GRAINS, Vector2(places[_at] - wide * 0.5, 0.0), Vector2(wide, falls), gravity, _since, _since - SAND, RUNS)

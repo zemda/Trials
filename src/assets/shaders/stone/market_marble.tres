@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone/stone.gdshader" id="1_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/grain.svg" id="2_grain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/statuary/giant/relief.svg" id="3_relief"]
+
+[resource]
+shader = ExtResource("1_stone")
+shader_parameter/grain = ExtResource("2_grain")
+shader_parameter/relief = ExtResource("3_relief")
+shader_parameter/worn = 1.0
+shader_parameter/carved = 0.0
+shader_parameter/near = 0.3
+shader_parameter/bronze = Color(0.4, 0.31, 0.2, 1)
+shader_parameter/star = Color(0.33, 0.39, 0.6, 1)
+shader_parameter/star_on_bronze = Vector3(1, 0.86, 0.66)
+shader_parameter/starry = Vector2(0.2, 0.7)
+shader_parameter/night = Color(0.028, 0.036, 0.062, 1)
+shader_parameter/haze = Color(0.07, 0.085, 0.13, 1)

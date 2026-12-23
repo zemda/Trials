@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LightBehind" format=3]
+
+[ext_resource type="Script" path="res://levels/depth/light/light_behind.gd" id="1_light"]
+[ext_resource type="Texture2D" path="res://levels/depth/light/behind/heat_beast.tres" id="2_heat"]
+
+[resource]
+script = ExtResource("1_light")
+heat = ExtResource("2_heat")
+standing = 0.1
+at = Vector2(4822, 234)
+far_scale = 0.44
+power = 0.3
+reach = 210

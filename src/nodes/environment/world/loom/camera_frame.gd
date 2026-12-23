@@ -10,6 +10,8 @@ const LEAP := 64.0
 @export var size := Vector2i(52, 30)
 ## middle of the picture, from here
 @export var middle := Vector2.ZERO
+## in tiles, a picture larger than the view goes with him up to its edges
+@export var picture := Vector2i.ZERO
 @export var ease_time := 0.95
 ## px/s its edges draw back once he has left, the view never moves faster to him
 @export var release_speed := 480.0
@@ -71,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	if _share == 0.0:
 		_from = camera.get_screen_center_position() - camera.offset
 	_share = 1.0 if _cut else minf(_share + delta / ease_time, 1.0)
-	var half := camera.get_viewport_rect().size / camera.zoom * 0.5
+	var half := (camera.get_viewport_rect().size / camera.zoom).max(Vector2(picture) * TILE) * 0.5
 	var at := _from.lerp(global_position + middle, smoothstep(0.0, 1.0, _share))
 	var corner := Vector2i((at - half).floor())
 	_limit(Rect2i(corner, Vector2i((at + half).ceil()) - corner))

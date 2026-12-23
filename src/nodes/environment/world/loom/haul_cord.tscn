@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://nodes/environment/world/loom/haul_cord.gd" id="1_cord"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/loop.svg" id="2_loop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/dyed_cord.svg" id="t_cord"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
 
 [sub_resource type="RectangleShape2D" id="Near"]
 size = Vector2(56, 72)
@@ -9,6 +12,12 @@ size = Vector2(56, 72)
 [node name="HaulCord" type="Node2D"]
 physics_interpolation_mode = 2
 script = ExtResource("1_cord")
+
+[node name="Cord" type="Line2D" parent="."]
+self_modulate = Color(1.35, 1.35, 1.35, 1)
+width = 4.0
+texture = ExtResource("t_cord")
+texture_mode = 1
 
 [node name="Loop" type="Sprite2D" parent="."]
 texture = ExtResource("2_loop")
@@ -23,6 +32,16 @@ shape = SubResource("Near")
 
 [node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
 rect = Rect2(-24, -320, 48, 352)
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("s_cue")
+reach = 640.0
+
+[node name="Winds" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"winds"
+on = false
+spread = Vector2(0, 280)
 
 [connection signal="body_entered" from="Near" to="." method="_on_near_body_entered"]
 [connection signal="body_exited" from="Near" to="." method="_on_near_body_exited"]

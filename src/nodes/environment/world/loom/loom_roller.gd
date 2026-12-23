@@ -30,6 +30,7 @@ var _cloth: LoomCloth
 @onready var _sunk: Node2D = $"../Web/Sunk"
 @onready var _flag: Checkpoint = $"../Flag"
 @onready var _batten: LoomBatten = $"../Batten"
+@onready var _turns: SoundLoop = $"../Turns"
 @onready var _figures: LoomFigures = $"../Web/Sunk/Figures"
 
 
@@ -108,6 +109,7 @@ func _take() -> void:
 
 
 func _sink(share: float) -> void:
+	_turns.stir()
 	var rows := smoothstep(0.0, 1.0, share) * _cloth.strip * _cloth.ways.size()
 	_cloth.sink(rows)
 	_ride_shape.set_deferred(&"disabled", false)

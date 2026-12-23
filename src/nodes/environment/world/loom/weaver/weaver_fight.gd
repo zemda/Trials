@@ -98,7 +98,7 @@ func _place() -> void:
 	_open_roof(false)
 	door.put(knots() > 0)
 	weaver.bonds.put(_knots)
-	beat.stop()
+	beat.stop(is_over())
 	if knots() == 0:
 		weaver.wait_above()
 	elif not is_over():
@@ -145,7 +145,7 @@ func _on_laid(line: ThreadLine) -> void:
 	if is_over():
 		_last = line
 		_last.stays = true
-		beat.stop()
+		beat.stop(true)
 		weaver.spend(_last, knots())
 	else:
 		spool.give_away(line)

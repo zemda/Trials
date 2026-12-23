@@ -1,0 +1,2356 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="r1"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/warp_far.svg" id="r3"]
+[ext_resource type="Script" path="res://levels/depth/life/loom/on_the_clack.gd" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/wheel_a.svg" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/wheel_b.svg" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/shed.svg" id="r7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/leaf.svg" id="r8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/reed_a.svg" id="r9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/frame_b.svg" id="r10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/frame_a.svg" id="r11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/lams.svg" id="r12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/beam_a.svg" id="r13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/trunk_b.svg" id="r14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/trunk_c.svg" id="r15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/trunk_a.svg" id="r16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/drum_a.svg" id="r17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/cards.svg" id="r18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/cords_a.svg" id="r19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/cords_b.svg" id="r20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/beam_b.svg" id="r21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/rolls.svg" id="r22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/bolts.svg" id="r23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/shears_a.svg" id="r24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/hook.svg" id="r25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/limp.svg" id="r26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/window.svg" id="r27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/lengths_farthest.svg" id="r28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/lengths_far.svg" id="r29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_far_one.svg" id="r30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/boards.svg" id="r31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_mid_0.svg" id="r32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_mid_1.svg" id="r33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_mid_2.svg" id="r34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_mid_3.svg" id="r35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_near_0.svg" id="r36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_near_3.svg" id="r37"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_near_1.svg" id="r38"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_near_2.svg" id="r39"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/length_near_4.svg" id="r40"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/rays_a.svg" id="r41"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/looms/rays_b.svg" id="r42"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="r43"]
+[ext_resource type="Resource" path="res://levels/level24/Level24LoomsLight.tres" id="r44"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/sides.svg" id="r45"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/loom/props/joints.svg" id="r46"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver_eyes.tscn" id="r47"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="r48"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="light"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fall"]
+offsets = PackedFloat32Array(0, 0.12, 0.28, 0.48, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.5, 1, 1, 1, 0.22, 1, 1, 1, 0.055, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fall")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Depth" instance=ExtResource("r43")]
+light = ExtResource("r44")
+
+[node name="Shed" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("r1")
+region = Rect2(-16, 440, 2160, 584)
+closed = true
+calm = 0.45
+
+[node name="Back" type="SubViewport" parent="Shed"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.44
+far_scale = 0.44
+distant = true
+level_shadows = false
+
+[node name="Dark" type="ColorRect" parent="Shed/Back"]
+offset_left = -430
+offset_top = -200
+offset_right = 1500
+offset_bottom = 1000
+mouse_filter = 2
+color = Color(0.034, 0.03, 0.05, 0.75)
+
+[node name="Light0" type="Sprite2D" parent="Shed/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.3944)
+material = SubResource("add")
+position = Vector2(133.6, 279.76)
+rotation = 0
+scale = Vector2(3.90625, 2.65625)
+texture = SubResource("glow")
+
+[node name="Light1" type="Sprite2D" parent="Shed/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.2784)
+material = SubResource("add")
+position = Vector2(438.4, 289.76)
+rotation = 0
+scale = Vector2(2.65625, 2.34375)
+texture = SubResource("glow")
+
+[node name="Light2" type="Sprite2D" parent="Shed/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.3828)
+material = SubResource("add")
+position = Vector2(605.2, 279.76)
+rotation = 0
+scale = Vector2(3.59375, 2.96875)
+texture = SubResource("glow")
+
+[node name="Light3" type="Sprite2D" parent="Shed/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.3828)
+material = SubResource("add")
+position = Vector2(887.2, 239.76)
+rotation = 0
+scale = Vector2(3.59375, 3.28125)
+texture = SubResource("glow")
+
+[node name="WarpA" type="Sprite2D" parent="Shed/Back"]
+texture_repeat = 2
+position = Vector2(-430, 109.76)
+texture = ExtResource("r3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1930, 440)
+
+[node name="Clack" type="Node" parent="Shed/Back/WarpA"]
+script = ExtResource("r4")
+tones = Vector2(0.95, 0.26)
+
+[node name="WarpB" type="Sprite2D" parent="Shed/Back"]
+texture_repeat = 2
+position = Vector2(-427, 109.76)
+texture = ExtResource("r3")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1930, 440)
+
+[node name="Clack" type="Node" parent="Shed/Back/WarpB"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.95)
+
+[node name="Middle" type="SubViewport" parent="Shed"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+level_shadows = false
+
+[node name="Wheel" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(1283.2, 626.48)
+texture = ExtResource("r5")
+
+[node name="Clack" type="Node" parent="Shed/Middle/Wheel"]
+script = ExtResource("r4")
+turn = 0.12083
+tones = Vector2(1.3, 1.3)
+
+[node name="Cog" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(1033.2, 346.48)
+texture = ExtResource("r6")
+
+[node name="Clack" type="Node" parent="Shed/Middle/Cog"]
+script = ExtResource("r4")
+turn = -0.241661
+tones = Vector2(1.1, 1.1)
+
+[node name="Shed" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(-250, 313.48)
+texture = ExtResource("r7")
+centered = false
+vframes = 2
+
+[node name="Clack" type="Node" parent="Shed/Middle/Shed"]
+script = ExtResource("r4")
+takes = 0.16
+tones = Vector2(1.1, 1.1)
+
+[node name="LeafA" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(-40, 276.48)
+texture = ExtResource("r8")
+centered = false
+
+[node name="Clack" type="Node" parent="Shed/Middle/LeafA"]
+script = ExtResource("r4")
+travel = Vector2(0, 26)
+tones = Vector2(1.2, 0.8)
+
+[node name="LeafB" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(-12, 302.48)
+texture = ExtResource("r8")
+centered = false
+
+[node name="Clack" type="Node" parent="Shed/Middle/LeafB"]
+script = ExtResource("r4")
+travel = Vector2(0, -26)
+tones = Vector2(0.8, 1.2)
+
+[node name="Reed" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(236, 308.48)
+texture = ExtResource("r9")
+centered = false
+
+[node name="Clack" type="Node" parent="Shed/Middle/Reed"]
+script = ExtResource("r4")
+travel = Vector2(-20, 0)
+tones = Vector2(1.1, 1.1)
+
+[node name="FrameB" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(742, 146.48)
+texture = ExtResource("r10")
+centered = false
+
+[node name="Clack" type="Node" parent="Shed/Middle/FrameB"]
+script = ExtResource("r4")
+travel = Vector2(0, -34)
+tones = Vector2(0.6, 1)
+
+[node name="FrameA" type="Sprite2D" parent="Shed/Middle"]
+position = Vector2(690, 112.48)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Clack" type="Node" parent="Shed/Middle/FrameA"]
+script = ExtResource("r4")
+travel = Vector2(0, 34)
+tones = Vector2(1.3, 0.8)
+
+[node name="Lams" type="Sprite2D" parent="Shed/Middle"]
+modulate = Color(1.1, 1.1, 1.1, 1)
+position = Vector2(823.2, 528.48)
+texture = ExtResource("r12")
+centered = false
+
+[node name="Near" type="SubViewport" parent="Shed"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="Sill0" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(-80, 703)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Sill1" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(610, 703)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Sill2" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(1300, 703)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Post0" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(20, 300)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Post1" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(508, 300)
+texture = ExtResource("r15")
+centered = false
+
+[node name="Post2" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(905, 300)
+texture = ExtResource("r14")
+centered = false
+flip_h = true
+
+[node name="Post3" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(1391, 300)
+texture = ExtResource("r16")
+centered = false
+flip_h = true
+
+[node name="Split" type="Sprite2D" parent="Shed/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(1822, 110)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Hall" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("r1")
+region = Rect2(2144, 160, 2464, 864)
+closed = true
+calm = 0.45
+
+[node name="Back" type="SubViewport" parent="Hall"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.44
+far_scale = 0.44
+distant = true
+level_shadows = false
+
+[node name="Dark" type="ColorRect" parent="Hall/Back"]
+offset_left = 500
+offset_top = -400
+offset_right = 2600
+offset_bottom = 1100
+mouse_filter = 2
+color = Color(0.034, 0.03, 0.05, 0.75)
+
+[node name="Light0" type="Sprite2D" parent="Hall/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.4176)
+material = SubResource("add")
+position = Vector2(941.2, 321.6)
+rotation = 0
+scale = Vector2(3.90625, 4.53125)
+texture = SubResource("glow")
+
+[node name="Light1" type="Sprite2D" parent="Hall/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.3828)
+material = SubResource("add")
+position = Vector2(1326.4, 221.6)
+rotation = 0
+scale = Vector2(3.75, 4.0625)
+texture = SubResource("glow")
+
+[node name="Light2" type="Sprite2D" parent="Hall/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.1508)
+material = SubResource("add")
+position = Vector2(1688, 301.6)
+rotation = 0
+scale = Vector2(3.125, 3.4375)
+texture = SubResource("glow")
+
+[node name="Light3" type="Sprite2D" parent="Hall/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.3712)
+material = SubResource("add")
+position = Vector2(1948.56, 221.6)
+rotation = 0
+scale = Vector2(4.0625, 4.6875)
+texture = SubResource("glow")
+
+[node name="Wheel" type="Sprite2D" parent="Hall/Back"]
+position = Vector2(1466, 301.6)
+texture = ExtResource("r5")
+
+[node name="Clack" type="Node" parent="Hall/Back/Wheel"]
+script = ExtResource("r4")
+turn = 0.12083
+tones = Vector2(1.3, 1.3)
+
+[node name="WarpA" type="Sprite2D" parent="Hall/Back"]
+texture_repeat = 2
+position = Vector2(600, -60)
+texture = ExtResource("r3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1900, 440)
+
+[node name="Clack" type="Node" parent="Hall/Back/WarpA"]
+script = ExtResource("r4")
+tones = Vector2(0.95, 0.26)
+
+[node name="WarpB" type="Sprite2D" parent="Hall/Back"]
+texture_repeat = 2
+position = Vector2(603, -60)
+texture = ExtResource("r3")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1900, 440)
+
+[node name="Clack" type="Node" parent="Hall/Back/WarpB"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.95)
+
+[node name="WarpA1" type="Sprite2D" parent="Hall/Back"]
+texture_repeat = 2
+position = Vector2(600, 380)
+texture = ExtResource("r3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1900, 440)
+
+[node name="Clack" type="Node" parent="Hall/Back/WarpA1"]
+script = ExtResource("r4")
+tones = Vector2(0.95, 0.26)
+
+[node name="WarpB1" type="Sprite2D" parent="Hall/Back"]
+texture_repeat = 2
+position = Vector2(603, 380)
+texture = ExtResource("r3")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1900, 440)
+
+[node name="Clack" type="Node" parent="Hall/Back/WarpB1"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.95)
+
+[node name="Middle" type="SubViewport" parent="Hall"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+distant = true
+level_shadows = false
+
+[node name="Drum" type="Sprite2D" parent="Hall/Middle"]
+modulate = Color(0.95, 0.95, 0.95, 1)
+position = Vector2(1282, 136.8)
+texture = ExtResource("r17")
+centered = false
+
+[node name="FrameB" type="Sprite2D" parent="Hall/Middle"]
+position = Vector2(1608, 166.8)
+texture = ExtResource("r10")
+centered = false
+
+[node name="Clack" type="Node" parent="Hall/Middle/FrameB"]
+script = ExtResource("r4")
+travel = Vector2(0, -56)
+tones = Vector2(0.6, 1)
+
+[node name="FrameA" type="Sprite2D" parent="Hall/Middle"]
+position = Vector2(1528, 106.8)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Clack" type="Node" parent="Hall/Middle/FrameA"]
+script = ExtResource("r4")
+travel = Vector2(0, 56)
+tones = Vector2(1.3, 0.8)
+
+[node name="FrameD" type="Sprite2D" parent="Hall/Middle"]
+position = Vector2(2106, 126.8)
+texture = ExtResource("r10")
+centered = false
+flip_h = true
+
+[node name="Clack" type="Node" parent="Hall/Middle/FrameD"]
+script = ExtResource("r4")
+travel = Vector2(0, 56)
+tones = Vector2(1.1, 0.6)
+
+[node name="CardsA" type="Sprite2D" parent="Hall/Middle"]
+position = Vector2(2358.88, 180)
+texture = ExtResource("r18")
+centered = false
+vframes = 3
+
+[node name="Clack" type="Node" parent="Hall/Middle/CardsA"]
+script = ExtResource("r4")
+tones = Vector2(1.1, 1.1)
+
+[node name="CardsB" type="Sprite2D" parent="Hall/Middle"]
+position = Vector2(2648.88, 130)
+texture = ExtResource("r18")
+centered = false
+vframes = 3
+
+[node name="Clack" type="Node" parent="Hall/Middle/CardsB"]
+script = ExtResource("r4")
+tones = Vector2(0.8, 0.8)
+
+[node name="CardsC" type="Sprite2D" parent="Hall/Middle"]
+position = Vector2(2868.88, 210)
+texture = ExtResource("r18")
+centered = false
+vframes = 3
+
+[node name="Clack" type="Node" parent="Hall/Middle/CardsC"]
+script = ExtResource("r4")
+tones = Vector2(1, 1)
+
+[node name="Near" type="SubViewport" parent="Hall"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="SplitTop" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(1822, -650)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Top1" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(2392, -560)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Top2" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(2910, -560)
+texture = ExtResource("r16")
+centered = false
+flip_h = true
+
+[node name="Top3" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3200, -500)
+texture = ExtResource("r15")
+centered = false
+
+[node name="TopRight" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3996, -560)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Split" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(1822, 110)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Post1" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(2392, 200)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Post2" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(2910, 200)
+texture = ExtResource("r16")
+centered = false
+flip_h = true
+
+[node name="Post3" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3200, 200)
+texture = ExtResource("r15")
+centered = false
+
+[node name="UnderA" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3380, 455)
+texture = ExtResource("r15")
+centered = false
+
+[node name="UnderB" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3588, 663)
+texture = ExtResource("r15")
+centered = false
+flip_h = true
+
+[node name="UnderC" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3732, 519)
+texture = ExtResource("r15")
+centered = false
+
+[node name="SplitRight" type="Sprite2D" parent="Hall/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3996, 200)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Beam" type="Sprite2D" parent="Hall/Near"]
+z_index = -1
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(2420, 330)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Beam2" type="Sprite2D" parent="Hall/Near"]
+z_index = -1
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(2960, 300)
+texture = ExtResource("r13")
+centered = false
+flip_h = true
+
+[node name="Shaft" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("r1")
+region = Rect2(4608, 72, 736, 952)
+closed = true
+calm = 0.4
+
+[node name="Back" type="SubViewport" parent="Shaft"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.44
+far_scale = 0.44
+distant = true
+level_shadows = false
+
+[node name="Dark" type="ColorRect" parent="Shaft/Back"]
+offset_left = 1700
+offset_top = -400
+offset_right = 2700
+offset_bottom = 1000
+mouse_filter = 2
+color = Color(0.034, 0.03, 0.05, 0.75)
+
+[node name="Top" type="Sprite2D" parent="Shaft/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.4176)
+material = SubResource("add")
+position = Vector2(2278.32, 40)
+rotation = 0
+scale = Vector2(3.59375, 5.625)
+texture = SubResource("glow")
+
+[node name="Low" type="Sprite2D" parent="Shaft/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.1972)
+material = SubResource("add")
+position = Vector2(2088.32, 310)
+rotation = 0
+scale = Vector2(4.0625, 2.34375)
+texture = SubResource("glow")
+
+[node name="WarpA" type="Sprite2D" parent="Shaft/Back"]
+texture_repeat = 2
+position = Vector2(1700, -260)
+texture = ExtResource("r3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 440)
+
+[node name="Clack" type="Node" parent="Shaft/Back/WarpA"]
+script = ExtResource("r4")
+tones = Vector2(0.95, 0.26)
+
+[node name="WarpB" type="Sprite2D" parent="Shaft/Back"]
+texture_repeat = 2
+position = Vector2(1703, -260)
+texture = ExtResource("r3")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 440)
+
+[node name="Clack" type="Node" parent="Shaft/Back/WarpB"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.95)
+
+[node name="WarpA1" type="Sprite2D" parent="Shaft/Back"]
+texture_repeat = 2
+position = Vector2(1700, 180)
+texture = ExtResource("r3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 440)
+
+[node name="Clack" type="Node" parent="Shaft/Back/WarpA1"]
+script = ExtResource("r4")
+tones = Vector2(0.95, 0.26)
+
+[node name="WarpB1" type="Sprite2D" parent="Shaft/Back"]
+texture_repeat = 2
+position = Vector2(1703, 180)
+texture = ExtResource("r3")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 440)
+
+[node name="Clack" type="Node" parent="Shaft/Back/WarpB1"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.95)
+
+[node name="WarpA2" type="Sprite2D" parent="Shaft/Back"]
+texture_repeat = 2
+position = Vector2(1700, 620)
+texture = ExtResource("r3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 440)
+
+[node name="Clack" type="Node" parent="Shaft/Back/WarpA2"]
+script = ExtResource("r4")
+tones = Vector2(0.95, 0.26)
+
+[node name="WarpB2" type="Sprite2D" parent="Shaft/Back"]
+texture_repeat = 2
+position = Vector2(1703, 620)
+texture = ExtResource("r3")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1000, 440)
+
+[node name="Clack" type="Node" parent="Shaft/Back/WarpB2"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.95)
+
+[node name="Middle" type="SubViewport" parent="Shaft"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+distant = true
+level_shadows = false
+
+[node name="CordsA" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(2785.36, -20)
+texture = ExtResource("r19")
+centered = false
+
+[node name="Clack" type="Node" parent="Shaft/Middle/CordsA"]
+script = ExtResource("r4")
+travel = Vector2(0, 60)
+tones = Vector2(1.2, 1)
+
+[node name="CordsB" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(2985.36, 40)
+texture = ExtResource("r20")
+centered = false
+
+[node name="Clack" type="Node" parent="Shaft/Middle/CordsB"]
+script = ExtResource("r4")
+travel = Vector2(0, -60)
+tones = Vector2(0.9, 1.1)
+
+[node name="CordsC" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(3145.36, 30)
+texture = ExtResource("r19")
+centered = false
+flip_h = true
+
+[node name="Clack" type="Node" parent="Shaft/Middle/CordsC"]
+script = ExtResource("r4")
+travel = Vector2(0, -60)
+tones = Vector2(1, 1.2)
+
+[node name="CordsD" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(3285.36, -30)
+texture = ExtResource("r20")
+centered = false
+flip_h = true
+
+[node name="Clack" type="Node" parent="Shaft/Middle/CordsD"]
+script = ExtResource("r4")
+travel = Vector2(0, 60)
+tones = Vector2(1.2, 0.9)
+
+[node name="Pulley0" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(2869.36, -30)
+texture = ExtResource("r6")
+
+[node name="Clack" type="Node" parent="Shaft/Middle/Pulley0"]
+script = ExtResource("r4")
+turn = 0.241661
+tones = Vector2(1.1, 1.1)
+
+[node name="Pulley1" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(3069.36, -30)
+texture = ExtResource("r6")
+
+[node name="Clack" type="Node" parent="Shaft/Middle/Pulley1"]
+script = ExtResource("r4")
+turn = -0.241661
+tones = Vector2(1.1, 1.1)
+
+[node name="Pulley2" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(3229.36, -30)
+texture = ExtResource("r6")
+
+[node name="Clack" type="Node" parent="Shaft/Middle/Pulley2"]
+script = ExtResource("r4")
+turn = 0.241661
+tones = Vector2(1.1, 1.1)
+
+[node name="Pulley3" type="Sprite2D" parent="Shaft/Middle"]
+position = Vector2(3369.36, -30)
+texture = ExtResource("r6")
+
+[node name="Clack" type="Node" parent="Shaft/Middle/Pulley3"]
+script = ExtResource("r4")
+turn = -0.241661
+tones = Vector2(1.1, 1.1)
+
+[node name="Rail" type="Sprite2D" parent="Shaft/Middle"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(2875.36, -52)
+texture = ExtResource("r21")
+centered = false
+
+[node name="Near" type="SubViewport" parent="Shaft"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="SplitLeft" type="Sprite2D" parent="Shaft/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3996, 200)
+texture = ExtResource("r16")
+centered = false
+
+[node name="PostA" type="Sprite2D" parent="Shaft/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(4180, -40)
+texture = ExtResource("r15")
+centered = false
+flip_h = true
+
+[node name="PostB" type="Sprite2D" parent="Shaft/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(4610, -40)
+texture = ExtResource("r14")
+centered = false
+
+[node name="PostC" type="Sprite2D" parent="Shaft/Near"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(4610, 700)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Beam" type="Sprite2D" parent="Shaft/Near"]
+z_index = 1
+texture_repeat = 2
+position = Vector2(4290, 31)
+texture = ExtResource("r13")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 416, 76)
+
+[node name="Table" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("r1")
+region = Rect2(1200, -448, 2576, 548)
+closed = true
+calm = 0.4
+
+[node name="Back" type="SubViewport" parent="Table"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.44
+far_scale = 0.44
+distant = true
+level_shadows = false
+
+[node name="Dark" type="ColorRect" parent="Table/Back"]
+offset_left = 0
+offset_top = -700
+offset_right = 2300
+offset_bottom = 500
+mouse_filter = 2
+color = Color(0.026, 0.022, 0.038, 0.75)
+
+[node name="Rolls0" type="Sprite2D" parent="Table/Back"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(-40, -330)
+texture = ExtResource("r22")
+centered = false
+
+[node name="Under0" type="Sprite2D" parent="Table/Back"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(-40, -74)
+texture = ExtResource("r22")
+centered = false
+flip_h = true
+
+[node name="Rolls1" type="Sprite2D" parent="Table/Back"]
+modulate = Color(0.95, 0.95, 0.95, 1)
+position = Vector2(344, -330)
+texture = ExtResource("r22")
+centered = false
+
+[node name="Under1" type="Sprite2D" parent="Table/Back"]
+modulate = Color(0.95, 0.95, 0.95, 1)
+position = Vector2(344, -74)
+texture = ExtResource("r22")
+centered = false
+flip_h = true
+
+[node name="Rolls2" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.15, 1.15, 1.15, 1)
+position = Vector2(728, -330)
+texture = ExtResource("r22")
+centered = false
+
+[node name="Under2" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.15, 1.15, 1.15, 1)
+position = Vector2(728, -74)
+texture = ExtResource("r22")
+centered = false
+flip_h = true
+
+[node name="Rolls3" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.4, 1.4, 1.4, 1)
+position = Vector2(1112, -330)
+texture = ExtResource("r22")
+centered = false
+
+[node name="Under3" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.4, 1.4, 1.4, 1)
+position = Vector2(1112, -74)
+texture = ExtResource("r22")
+centered = false
+flip_h = true
+
+[node name="Rolls4" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.7, 1.7, 1.7, 1)
+position = Vector2(1496, -330)
+texture = ExtResource("r22")
+centered = false
+
+[node name="Under4" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.7, 1.7, 1.7, 1)
+position = Vector2(1496, -74)
+texture = ExtResource("r22")
+centered = false
+flip_h = true
+
+[node name="Rolls5" type="Sprite2D" parent="Table/Back"]
+modulate = Color(2, 2, 2, 1)
+position = Vector2(1880, -330)
+texture = ExtResource("r22")
+centered = false
+
+[node name="Under5" type="Sprite2D" parent="Table/Back"]
+modulate = Color(2, 2, 2, 1)
+position = Vector2(1880, -74)
+texture = ExtResource("r22")
+centered = false
+flip_h = true
+
+[node name="Light" type="Sprite2D" parent="Table/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.1972)
+material = SubResource("add")
+position = Vector2(1756, -40)
+rotation = 0
+scale = Vector2(6.5625, 4.6875)
+texture = SubResource("glow")
+
+[node name="Door" type="Sprite2D" parent="Table/Back"]
+texture_filter = 2
+modulate = Color(0.6897, 0.7759, 1, 0.0928)
+material = SubResource("add")
+position = Vector2(511.04, 40)
+rotation = 0
+scale = Vector2(3.125, 3.125)
+texture = SubResource("glow")
+
+[node name="StillWheel" type="Sprite2D" parent="Table/Back"]
+modulate = Color(1.9, 1.9, 1.9, 1)
+position = Vector2(771.04, -20)
+texture = ExtResource("r5")
+
+[node name="Middle" type="SubViewport" parent="Table"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+level_shadows = false
+
+[node name="Bolts0" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(1.1, 1.1, 1.1, 1)
+position = Vector2(2360, -150)
+texture = ExtResource("r23")
+centered = false
+
+[node name="Bolts1" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(0.95, 0.95, 0.95, 1)
+position = Vector2(2080, -176)
+texture = ExtResource("r23")
+centered = false
+flip_h = true
+
+[node name="Bolts2" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(0.7, 0.7, 0.7, 1)
+position = Vector2(1500, -138)
+texture = ExtResource("r23")
+centered = false
+
+[node name="Bolts3" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(1270, -166)
+texture = ExtResource("r23")
+centered = false
+flip_h = true
+
+[node name="Rail" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(0.95, 0.95, 0.95, 1)
+position = Vector2(1560, -230)
+texture = ExtResource("r21")
+centered = false
+
+[node name="ShearsA" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(1.5, 1.5, 1.5, 1)
+position = Vector2(1640, -200)
+texture = ExtResource("r24")
+centered = false
+
+[node name="Hook" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(1.1, 1.1, 1.1, 1)
+position = Vector2(1818, -200)
+texture = ExtResource("r25")
+centered = false
+
+[node name="ShearsB" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(1.6, 1.6, 1.6, 1)
+position = Vector2(1940, -202)
+texture = ExtResource("r24")
+centered = false
+flip_h = true
+
+[node name="RailCut" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(700, -224)
+texture = ExtResource("r21")
+centered = false
+
+[node name="Limp" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(1, 1, 1, 1)
+position = Vector2(700, -184)
+texture = ExtResource("r26")
+centered = false
+
+[node name="Limp2" type="Sprite2D" parent="Table/Middle"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(1100, -184)
+texture = ExtResource("r26")
+centered = false
+flip_h = true
+
+[node name="Near" type="SubViewport" parent="Table"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="SplitTop" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(3258, -1240)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Top1" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(2700, -1240)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Top2" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(2236, -1180)
+texture = ExtResource("r15")
+centered = false
+flip_h = true
+
+[node name="Top3" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(1700, -1240)
+texture = ExtResource("r16")
+centered = false
+flip_h = true
+
+[node name="Top4" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(1330, -1240)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Split" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(3258, -480)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Post1" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(2700, -480)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Post2" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(2236, -480)
+texture = ExtResource("r15")
+centered = false
+flip_h = true
+
+[node name="Post3" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(1700, -480)
+texture = ExtResource("r16")
+centered = false
+flip_h = true
+
+[node name="Post4" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.85, 0.85, 0.85, 1)
+position = Vector2(1330, -480)
+texture = ExtResource("r14")
+centered = false
+
+[node name="Edge0" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.75, 0.75, 0.75, 1)
+position = Vector2(1020, 27)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Edge1" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.75, 0.75, 0.75, 1)
+position = Vector2(1710, 27)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Edge2" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.75, 0.75, 0.75, 1)
+position = Vector2(2400, 27)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Edge3" type="Sprite2D" parent="Table/Near"]
+modulate = Color(0.75, 0.75, 0.75, 1)
+position = Vector2(3090, 27)
+texture = ExtResource("r13")
+centered = false
+
+[node name="Cloths" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("r1")
+region = Rect2(3776, -448, 1568, 520)
+closed = true
+
+[node name="Wall" type="SubViewport" parent="Cloths"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.3
+far_scale = 0.3
+distant = true
+
+[node name="Dark" type="ColorRect" parent="Cloths/Wall"]
+offset_left = 500
+offset_top = -500
+offset_right = 2000
+offset_bottom = 400
+mouse_filter = 2
+color = Color(0.03, 0.024, 0.043, 0.75)
+
+[node name="Window0" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(1, 1, 1, 1)
+position = Vector2(1624.4, -172)
+texture = ExtResource("r27")
+centered = false
+
+[node name="Halo0" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.2987)
+material = SubResource("add")
+position = Vector2(1670.4, -70)
+rotation = 0
+scale = Vector2(3.59375, 2.65625)
+texture = SubResource("glow")
+
+[node name="Lengths0" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.62, 0.62, 0.62, 1)
+texture_repeat = 2
+position = Vector2(1410.4, -124)
+texture = ExtResource("r28")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 141)
+
+[node name="Window1" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.74, 0.74, 0.74, 1)
+position = Vector2(1294.4, -172)
+texture = ExtResource("r27")
+centered = false
+
+[node name="Halo1" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.221)
+material = SubResource("add")
+position = Vector2(1340.4, -70)
+rotation = 0
+scale = Vector2(2.96875, 2.65625)
+texture = SubResource("glow")
+
+[node name="Lengths1" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.56, 0.56, 0.56, 1)
+texture_repeat = 2
+position = Vector2(1080.4, -124)
+texture = ExtResource("r28")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 141)
+
+[node name="Window2" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(964.4, -172)
+texture = ExtResource("r27")
+centered = false
+
+[node name="Halo2" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.1792)
+material = SubResource("add")
+position = Vector2(1010.4, -70)
+rotation = 0
+scale = Vector2(2.96875, 2.65625)
+texture = SubResource("glow")
+
+[node name="Lengths2" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.5, 0.5, 0.5, 1)
+texture_repeat = 2
+position = Vector2(750.4, -124)
+texture = ExtResource("r28")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 141)
+
+[node name="Window3" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(634.4, -172)
+texture = ExtResource("r27")
+centered = false
+
+[node name="Halo3" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.1493)
+material = SubResource("add")
+position = Vector2(680.4, -70)
+rotation = 0
+scale = Vector2(2.96875, 2.65625)
+texture = SubResource("glow")
+
+[node name="Lengths3" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+texture_repeat = 2
+position = Vector2(420.4, -124)
+texture = ExtResource("r28")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 141)
+
+[node name="LengthsRight" type="Sprite2D" parent="Cloths/Wall"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(1730.4, -124)
+texture = ExtResource("r28")
+centered = false
+
+[node name="Floor" type="ColorRect" parent="Cloths/Wall"]
+offset_left = 500
+offset_top = 10
+offset_right = 2000
+offset_bottom = 60
+mouse_filter = 2
+color = Color(0.05, 0.042, 0.058, 0.75)
+
+[node name="OnFloor0" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.4223)
+material = SubResource("add")
+position = Vector2(1670.4, 14)
+rotation = 0
+scale = Vector2(1.875, 0.25)
+texture = SubResource("glow")
+
+[node name="OnFloor1" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3125)
+material = SubResource("add")
+position = Vector2(1340.4, 14)
+rotation = 0
+scale = Vector2(1.875, 0.25)
+texture = SubResource("glow")
+
+[node name="OnFloor2" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.2534)
+material = SubResource("add")
+position = Vector2(1010.4, 14)
+rotation = 0
+scale = Vector2(1.875, 0.25)
+texture = SubResource("glow")
+
+[node name="OnFloor3" type="Sprite2D" parent="Cloths/Wall"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.2112)
+material = SubResource("add")
+position = Vector2(680.4, 14)
+rotation = 0
+scale = Vector2(1.875, 0.25)
+texture = SubResource("glow")
+
+[node name="Third" type="SubViewport" parent="Cloths"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.44
+far_scale = 0.44
+
+[node name="Lengths0" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.84, 0.84, 0.84, 1)
+texture_repeat = 2
+position = Vector2(2116.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 131, 153)
+
+[node name="Lengths1" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.81, 0.81, 0.81, 1)
+texture_repeat = 2
+position = Vector2(1972.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 87, 153)
+
+[node name="Lengths2" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.78, 0.78, 0.78, 1)
+texture_repeat = 2
+position = Vector2(1816.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 131, 153)
+
+[node name="Lengths3" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.75, 0.75, 0.75, 1)
+texture_repeat = 2
+position = Vector2(1688.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 87, 153)
+
+[node name="Lengths4" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.72, 0.72, 0.72, 1)
+texture_repeat = 2
+position = Vector2(1528.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 131, 153)
+
+[node name="Lengths5" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.69, 0.69, 0.69, 1)
+texture_repeat = 2
+position = Vector2(1398.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 87, 153)
+
+[node name="Lengths6" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.66, 0.66, 0.66, 1)
+texture_repeat = 2
+position = Vector2(1238.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 131, 153)
+
+[node name="Lengths7" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.63, 0.63, 0.63, 1)
+texture_repeat = 2
+position = Vector2(1098.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 131, 153)
+
+[node name="Lengths8" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.62, 0.62, 0.62, 1)
+texture_repeat = 2
+position = Vector2(928.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 131, 153)
+
+[node name="Lengths9" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.62, 0.62, 0.62, 1)
+texture_repeat = 2
+position = Vector2(778.32, -128)
+texture = ExtResource("r29")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 87, 153)
+
+[node name="Oldest" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(2344.32, -124)
+texture = ExtResource("r30")
+centered = false
+
+[node name="LengthsRight" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(0.55, 0.55, 0.55, 1)
+position = Vector2(2430.32, -128)
+texture = ExtResource("r29")
+centered = false
+flip_h = true
+
+[node name="Floor" type="Sprite2D" parent="Cloths/Third"]
+modulate = Color(1, 1, 1, 1)
+texture_repeat = 2
+position = Vector2(1300, 14)
+texture = ExtResource("r31")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1560, 40)
+
+[node name="LightLeft" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9688, 0.9167, 0.48)
+material = SubResource("add")
+position = Vector2(2314.32, 27)
+rotation = 0
+scale = Vector2(0.96875, 0.265625)
+texture = SubResource("glow")
+
+[node name="LightRight" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9674, 0.913, 0.46)
+material = SubResource("add")
+position = Vector2(2394.32, 27)
+rotation = 0
+scale = Vector2(0.84375, 0.265625)
+texture = SubResource("glow")
+
+[node name="OnFloor" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9688, 0.9062, 0.16)
+material = SubResource("add")
+position = Vector2(2358.32, 24)
+rotation = 0
+scale = Vector2(3.59375, 0.40625)
+texture = SubResource("glow")
+
+[node name="Haze" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9833, 0.9333, 0.12)
+material = SubResource("add")
+position = Vector2(2358.32, -60)
+rotation = 0
+scale = Vector2(3.28125, 2.96875)
+texture = SubResource("glow")
+
+[node name="Light0" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.4738)
+material = SubResource("add")
+position = Vector2(2038.32, 27)
+rotation = 0
+scale = Vector2(1.71875, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze0" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.1421)
+material = SubResource("add")
+position = Vector2(2038.32, -50)
+rotation = 0
+scale = Vector2(3.125, 2.65625)
+texture = SubResource("glow")
+
+[node name="Light1" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.4326)
+material = SubResource("add")
+position = Vector2(1748.32, 27)
+rotation = 0
+scale = Vector2(1.71875, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze1" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.1298)
+material = SubResource("add")
+position = Vector2(1748.32, -50)
+rotation = 0
+scale = Vector2(3.125, 2.65625)
+texture = SubResource("glow")
+
+[node name="Light2" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3914)
+material = SubResource("add")
+position = Vector2(1462.32, 27)
+rotation = 0
+scale = Vector2(1.71875, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze2" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.1174)
+material = SubResource("add")
+position = Vector2(1462.32, -50)
+rotation = 0
+scale = Vector2(3.125, 2.65625)
+texture = SubResource("glow")
+
+[node name="Light3" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3502)
+material = SubResource("add")
+position = Vector2(1168.32, 27)
+rotation = 0
+scale = Vector2(1.71875, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze3" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.1051)
+material = SubResource("add")
+position = Vector2(1168.32, -50)
+rotation = 0
+scale = Vector2(3.125, 2.65625)
+texture = SubResource("glow")
+
+[node name="Light4" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.309)
+material = SubResource("add")
+position = Vector2(858.32, 27)
+rotation = 0
+scale = Vector2(1.71875, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze4" type="Sprite2D" parent="Cloths/Third"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.0927)
+material = SubResource("add")
+position = Vector2(858.32, -50)
+rotation = 0
+scale = Vector2(3.125, 2.65625)
+texture = SubResource("glow")
+
+[node name="Second" type="SubViewport" parent="Cloths"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.62
+far_scale = 0.62
+
+[node name="Length0" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3115.36, -150)
+texture = ExtResource("r32")
+centered = false
+
+[node name="Length1" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.72, 0.72, 0.72, 1)
+position = Vector2(3053.36, -148)
+texture = ExtResource("r33")
+centered = false
+
+[node name="Length2" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.64, 0.64, 0.64, 1)
+position = Vector2(2959.36, -146)
+texture = ExtResource("r34")
+centered = false
+
+[node name="Length3" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.58, 0.58, 0.58, 1)
+position = Vector2(2895.36, -149)
+texture = ExtResource("r35")
+centered = false
+
+[node name="Length4" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.52, 0.52, 0.52, 1)
+position = Vector2(2791.36, -147)
+texture = ExtResource("r33")
+centered = false
+
+[node name="Length5" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(2705.36, -150)
+texture = ExtResource("r32")
+centered = false
+
+[node name="Length6" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.48, 0.48, 0.48, 1)
+position = Vector2(2643.36, -148)
+texture = ExtResource("r34")
+centered = false
+
+[node name="Length7" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(2535.36, -146)
+texture = ExtResource("r35")
+centered = false
+
+[node name="Length8" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.45, 0.45, 0.45, 1)
+position = Vector2(2445.36, -149)
+texture = ExtResource("r32")
+centered = false
+
+[node name="Length9" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.45, 0.45, 0.45, 1)
+position = Vector2(2383.36, -147)
+texture = ExtResource("r33")
+centered = false
+
+[node name="Length10" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(2271.36, -150)
+texture = ExtResource("r35")
+centered = false
+
+[node name="Length11" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(2183.36, -148)
+texture = ExtResource("r34")
+centered = false
+
+[node name="Length12" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(2121.36, -146)
+texture = ExtResource("r32")
+centered = false
+
+[node name="Length13" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(2009.36, -149)
+texture = ExtResource("r33")
+centered = false
+
+[node name="Length14" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(1915.36, -147)
+texture = ExtResource("r34")
+centered = false
+
+[node name="Length15" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(1855.36, -150)
+texture = ExtResource("r35")
+centered = false
+
+[node name="Length16" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.44, 0.44, 0.44, 1)
+position = Vector2(1745.36, -148)
+texture = ExtResource("r32")
+centered = false
+
+[node name="Length17" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.9, 0.9, 0.9, 1)
+position = Vector2(3317.36, -146)
+texture = ExtResource("r35")
+centered = false
+flip_h = true
+
+[node name="Length18" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.72, 0.72, 0.72, 1)
+position = Vector2(3377.36, -149)
+texture = ExtResource("r34")
+centered = false
+flip_h = true
+
+[node name="Length19" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(0.58, 0.58, 0.58, 1)
+position = Vector2(3439.36, -147)
+texture = ExtResource("r32")
+centered = false
+flip_h = true
+
+[node name="Floor" type="Sprite2D" parent="Cloths/Second"]
+modulate = Color(1, 1, 1, 1)
+texture_repeat = 2
+position = Vector2(1700, 20)
+texture = ExtResource("r31")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1900, 40)
+
+[node name="LightLeft" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9667, 0.9, 0.3)
+material = SubResource("add")
+position = Vector2(3177.36, 38)
+rotation = 0
+scale = Vector2(1.5, 0.265625)
+texture = SubResource("glow")
+
+[node name="LightRight" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9643, 0.8929, 0.28)
+material = SubResource("add")
+position = Vector2(3283.36, 38)
+rotation = 0
+scale = Vector2(1.375, 0.265625)
+texture = SubResource("glow")
+
+[node name="OnFloor" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.975, 0.9167, 0.12)
+material = SubResource("add")
+position = Vector2(3237.36, 34)
+rotation = 0
+scale = Vector2(4.6875, 0.5)
+texture = SubResource("glow")
+
+[node name="Light0" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.412)
+material = SubResource("add")
+position = Vector2(3003.36, 34)
+rotation = 0
+scale = Vector2(1.5625, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze0" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.05356)
+material = SubResource("add")
+position = Vector2(3003.36, -40)
+rotation = 0
+scale = Vector2(3.28125, 2.34375)
+texture = SubResource("glow")
+
+[node name="Light1" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.412)
+material = SubResource("add")
+position = Vector2(2830.36, 34)
+rotation = 0
+scale = Vector2(1.5625, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze1" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.05356)
+material = SubResource("add")
+position = Vector2(2830.36, -40)
+rotation = 0
+scale = Vector2(3.28125, 2.34375)
+texture = SubResource("glow")
+
+[node name="Light2" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3811)
+material = SubResource("add")
+position = Vector2(2577.36, 34)
+rotation = 0
+scale = Vector2(1.5625, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze2" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.04954)
+material = SubResource("add")
+position = Vector2(2577.36, -40)
+rotation = 0
+scale = Vector2(3.28125, 2.34375)
+texture = SubResource("glow")
+
+[node name="Light3" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3502)
+material = SubResource("add")
+position = Vector2(2315.36, 34)
+rotation = 0
+scale = Vector2(1.5625, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze3" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.04553)
+material = SubResource("add")
+position = Vector2(2315.36, -40)
+rotation = 0
+scale = Vector2(3.28125, 2.34375)
+texture = SubResource("glow")
+
+[node name="Light4" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3193)
+material = SubResource("add")
+position = Vector2(2053.36, 34)
+rotation = 0
+scale = Vector2(1.5625, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze4" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.04151)
+material = SubResource("add")
+position = Vector2(2053.36, -40)
+rotation = 0
+scale = Vector2(3.28125, 2.34375)
+texture = SubResource("glow")
+
+[node name="Light5" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.2884)
+material = SubResource("add")
+position = Vector2(1793.36, 34)
+rotation = 0
+scale = Vector2(1.5625, 0.234375)
+texture = SubResource("glow")
+
+[node name="Haze5" type="Sprite2D" parent="Cloths/Second"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.03749)
+material = SubResource("add")
+position = Vector2(1793.36, -40)
+rotation = 0
+scale = Vector2(3.28125, 2.34375)
+texture = SubResource("glow")
+
+[node name="First" type="SubViewport" parent="Cloths"]
+script = ExtResource("r2")
+stacked = false
+near_scale = 0.88
+far_scale = 0.88
+
+[node name="Length0" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.72, 0.72, 0.72, 1)
+position = Vector2(4314.64, -172)
+texture = ExtResource("r36")
+centered = false
+
+[node name="Length1" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(4232.64, -171)
+texture = ExtResource("r37")
+centered = false
+
+[node name="Length2" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.54, 0.54, 0.54, 1)
+position = Vector2(4104.64, -170)
+texture = ExtResource("r38")
+centered = false
+
+[node name="Length3" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(4022.64, -169)
+texture = ExtResource("r39")
+centered = false
+
+[node name="Length4" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.48, 0.48, 0.48, 1)
+position = Vector2(3890.64, -172)
+texture = ExtResource("r40")
+centered = false
+
+[node name="Length5" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3762.64, -171)
+texture = ExtResource("r36")
+centered = false
+
+[node name="Length6" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3680.64, -170)
+texture = ExtResource("r38")
+centered = false
+
+[node name="Length7" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3548.64, -169)
+texture = ExtResource("r37")
+centered = false
+
+[node name="Length8" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3420.64, -172)
+texture = ExtResource("r39")
+centered = false
+
+[node name="Length9" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3336.64, -171)
+texture = ExtResource("r40")
+centered = false
+
+[node name="Length10" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3206.64, -170)
+texture = ExtResource("r37")
+centered = false
+
+[node name="Length11" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(3074.64, -169)
+texture = ExtResource("r36")
+centered = false
+
+[node name="Length12" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.46, 0.46, 0.46, 1)
+position = Vector2(2990.64, -172)
+texture = ExtResource("r38")
+centered = false
+
+[node name="Length13" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(4652.64, -171)
+texture = ExtResource("r40")
+centered = false
+flip_h = true
+
+[node name="Length14" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(4734.64, -170)
+texture = ExtResource("r38")
+centered = false
+flip_h = true
+
+[node name="Floor" type="Sprite2D" parent="Cloths/First"]
+modulate = Color(0.8, 0.8, 0.8, 1)
+texture_repeat = 2
+position = Vector2(2900, 19)
+texture = ExtResource("r31")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 40)
+
+[node name="OnFloor" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.98, 0.92, 0.1)
+material = SubResource("add")
+position = Vector2(4506.64, 34)
+rotation = 0
+scale = Vector2(5.15625, 0.46875)
+texture = SubResource("glow")
+
+[node name="Light0" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3708)
+material = SubResource("add")
+position = Vector2(4176.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Light1" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3543)
+material = SubResource("add")
+position = Vector2(3964.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Light2" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3378)
+material = SubResource("add")
+position = Vector2(3826.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Light3" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3214)
+material = SubResource("add")
+position = Vector2(3622.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Light4" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.3049)
+material = SubResource("add")
+position = Vector2(3484.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Light5" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.2884)
+material = SubResource("add")
+position = Vector2(3276.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Light6" type="Sprite2D" parent="Cloths/First"]
+texture_filter = 2
+modulate = Color(1, 0.9709, 0.9126, 0.2719)
+material = SubResource("add")
+position = Vector2(3136.64, 30)
+rotation = 0
+scale = Vector2(1.3125, 0.203125)
+texture = SubResource("glow")
+
+[node name="Post" type="Sprite2D" parent="Cloths/First"]
+z_index = 1
+position = Vector2(3258, -480)
+texture = ExtResource("r16")
+centered = false
+
+[node name="PostTop" type="Sprite2D" parent="Cloths/First"]
+position = Vector2(3258, -1240)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Beam" type="Sprite2D" parent="Cloths/First"]
+z_index = 1
+texture_repeat = 2
+position = Vector2(4290, 31)
+texture = ExtResource("r13")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 416, 76)
+
+[node name="Rays1A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(90, 500)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays1A"]
+script = ExtResource("r4")
+tones = Vector2(0.34, 0.05)
+
+[node name="Rays1B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(300, 500)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays1B"]
+script = ExtResource("r4")
+tones = Vector2(0.05, 0.34)
+
+[node name="Rays2A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(600, 500)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays2A"]
+script = ExtResource("r4")
+tones = Vector2(0.34, 0.05)
+
+[node name="Rays2B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(810, 500)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays2B"]
+script = ExtResource("r4")
+tones = Vector2(0.05, 0.34)
+
+[node name="Rays3A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(1080, 480)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays3A"]
+script = ExtResource("r4")
+tones = Vector2(0.34, 0.05)
+
+[node name="Rays3B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(1290, 480)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays3B"]
+script = ExtResource("r4")
+tones = Vector2(0.05, 0.34)
+
+[node name="Rays4A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(1660, 480)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays4A"]
+script = ExtResource("r4")
+tones = Vector2(0.34, 0.05)
+
+[node name="Rays4B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(1870, 480)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays4B"]
+script = ExtResource("r4")
+tones = Vector2(0.05, 0.34)
+
+[node name="Rays5A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(2180, 360)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays5A"]
+script = ExtResource("r4")
+tones = Vector2(0.38, 0.06)
+
+[node name="Rays5B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(2390, 360)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays5B"]
+script = ExtResource("r4")
+tones = Vector2(0.06, 0.38)
+
+[node name="Rays6A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(2620, 330)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays6A"]
+script = ExtResource("r4")
+tones = Vector2(0.38, 0.06)
+
+[node name="Rays6B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(2830, 330)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays6B"]
+script = ExtResource("r4")
+tones = Vector2(0.06, 0.38)
+
+[node name="Rays7A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(3060, 380)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays7A"]
+script = ExtResource("r4")
+tones = Vector2(0.34, 0.05)
+
+[node name="Rays7B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(3270, 380)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays7B"]
+script = ExtResource("r4")
+tones = Vector2(0.05, 0.34)
+
+[node name="Rays8A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(3820, 330)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays8A"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.04)
+
+[node name="Rays8B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(4030, 330)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays8B"]
+script = ExtResource("r4")
+tones = Vector2(0.04, 0.26)
+
+[node name="Rays9A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(4640, 420)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays9A"]
+script = ExtResource("r4")
+tones = Vector2(0.26, 0.04)
+
+[node name="Rays9B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(4850, 420)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays9B"]
+script = ExtResource("r4")
+tones = Vector2(0.04, 0.26)
+
+[node name="Rays10A" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(4700, 60)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays10A"]
+script = ExtResource("r4")
+tones = Vector2(0.36, 0.05)
+
+[node name="Rays10B" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(1, 1, 1, 1)
+material = SubResource("light")
+position = Vector2(4910, 60)
+texture = ExtResource("r42")
+centered = false
+
+[node name="Clack" type="Node" parent="Air/Rays10B"]
+script = ExtResource("r4")
+tones = Vector2(0.05, 0.36)
+
+[node name="Still1" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(0.2, 0.2, 0.2, 1)
+material = SubResource("light")
+position = Vector2(1240, -380)
+texture = ExtResource("r41")
+centered = false
+
+[node name="Still2" type="Sprite2D" parent="Air"]
+texture_filter = 2
+modulate = Color(0.16, 0.16, 0.16, 1)
+material = SubResource("light")
+position = Vector2(3380, -400)
+texture = ExtResource("r42")
+centered = false
+
+[node name="EyesAtTheThread" parent="Air" instance=ExtResource("r47")]
+position = Vector2(3712, 760)
+room = Rect2(-52, -70, 104, 120)
+beside = Vector2(46, -8)
+
+[node name="EyesAtTheShaft" parent="Air" instance=ExtResource("r47")]
+position = Vector2(4656, 660)
+room = Rect2(-26, -70, 52, 120)
+beside = Vector2(86, -8)
+
+[node name="Lint" type="CPUParticles2D" parent="Shed/Middle" groups=["depth_full"]]
+amount = 26
+lifetime = 11
+preprocess = 11
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.2, 1)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 8
+color = Color(1.7, 1.72, 1.8, 1)
+script = ExtResource("r48")
+
+[node name="Lint" type="CPUParticles2D" parent="Hall/Middle" groups=["depth_full"]]
+amount = 30
+lifetime = 11
+preprocess = 11
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.2, 1)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 8
+color = Color(1.7, 1.72, 1.8, 1)
+script = ExtResource("r48")
+
+[node name="Lint" type="CPUParticles2D" parent="Shaft/Middle" groups=["depth_full"]]
+amount = 26
+lifetime = 11
+preprocess = 11
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.2, 1)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 8
+color = Color(1.7, 1.72, 1.8, 1)
+script = ExtResource("r48")
+
+[node name="Lint" type="CPUParticles2D" parent="Cloths/Second" groups=["depth_full"]]
+amount = 24
+lifetime = 11
+preprocess = 11
+emission_shape = 3
+emission_rect_extents = Vector2(440, 270)
+direction = Vector2(0.2, 1)
+spread = 40
+gravity = Vector2(0, 0)
+initial_velocity_min = 1
+initial_velocity_max = 3
+color = Color(1.7, 1.72, 1.8, 1)
+script = ExtResource("r48")
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("r45")
+face_detail = ExtResource("r46")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.86, 0.82, 0.76, 0.3)

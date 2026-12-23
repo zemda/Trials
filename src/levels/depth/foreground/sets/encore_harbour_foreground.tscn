@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/harbour_ropes.tscn" id="ropes"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/harbour_rag.tscn" id="rag"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/harbour_net.tscn" id="net"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/harbour_tackle.tscn" id="tackle"]
+
+[node name="EncoreHarbourForeground" type="Node2D"]
+
+[node name="Ropes" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(2400, -250)
+depth_scale = 1.5
+piece_scene = ExtResource("ropes")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 7
+
+[node name="Rag" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(3220, -250)
+depth_scale = 1.5
+piece_scene = ExtResource("rag")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 5
+
+[node name="Net" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(4560, -250)
+depth_scale = 1.5
+piece_scene = ExtResource("net")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 3
+
+[node name="Tackle" type="Node2D" parent="."]
+z_index = 30
+texture_filter = 1
+script = ExtResource("edge")
+spots = PackedVector2Array(5640, -250)
+depth_scale = 1.5
+piece_scene = ExtResource("tackle")
+count = 1
+period = 30000.0
+period_across = 30000.0
+grows = 0
+reveal = 64.0
+reach = 0.55
+size_range = Vector2(1, 1)
+drift = 0.0
+seed_value = 9

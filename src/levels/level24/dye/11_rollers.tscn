@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_ol3vp"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_j871b"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_yrhdr"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/vat_rollers.tscn" id="5_rollers"]
 
 [node name="B11Rollers" type="Node2D" unique_id=1394741707]
 
@@ -32,8 +33,8 @@ text = "3.11"
 [node name="Checkpoint" parent="." unique_id=1171661645 instance=ExtResource("3_j871b")]
 position = Vector2(216, -20)
 
-[node name="3-11 B rollers" type="Marker2D" parent="." unique_id=923454104]
-editor_description = "turn against each other, let him out into act 4"
+[node name="VatRollers" parent="." instance=ExtResource("5_rollers")]
+z_index = 1
 position = Vector2(96, 0)
 
 [node name="Threshold" parent="." unique_id=2073626938 instance=ExtResource("4_yrhdr")]

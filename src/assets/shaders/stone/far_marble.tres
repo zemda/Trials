@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stone/stone.gdshader" id="1_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/grain.svg" id="2_grain"]
+
+[resource]
+shader = ExtResource("1_stone")
+shader_parameter/grain = ExtResource("2_grain")
+shader_parameter/worn = 0.8
+shader_parameter/front = 420.0
+shader_parameter/reach = 1600.0
+shader_parameter/gain = 1.15
+shader_parameter/near = 0.3
+shader_parameter/star = Color(0.33, 0.39, 0.6, 1)
+shader_parameter/starry = Vector2(0.2, 0.7)
+shader_parameter/night = Color(0.028, 0.036, 0.062, 1)
+shader_parameter/haze = Color(0.07, 0.085, 0.13, 1)

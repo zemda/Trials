@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/props/support.gd" id="support"]
+[ext_resource type="Material" path="res://assets/shaders/stone/city_marble.tres" id="marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/shaft.svg" id="shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/head.svg" id="head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_stone/pier/foot.svg" id="foot"]
+
+[node name="EncoreStonePier" type="Node2D"]
+texture_filter = 1
+script = ExtResource("support")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_repeat = 2
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/there = 0.8
+texture = ExtResource("shaft")
+centered = false
+offset = Vector2(-26, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 52, 184)
+
+[node name="Head" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/there = 0.8
+texture = ExtResource("head")
+centered = false
+offset = Vector2(-36, 0)
+
+[node name="Foot" type="Sprite2D" parent="."]
+material = ExtResource("marble")
+instance_shader_parameters/most = 0.5
+instance_shader_parameters/there = 0.8
+texture = ExtResource("foot")
+centered = false
+offset = Vector2(-36, -20)

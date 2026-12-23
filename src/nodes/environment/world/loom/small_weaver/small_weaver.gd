@@ -20,7 +20,7 @@ var _ducked := 0.0
 
 @onready var fsm: FSM = $FSM
 @onready var figure: WeaverFigure = $Rig
-@onready var _work: AudioStreamPlayer2D = $Work
+@onready var cue: SoundCue = $Cue
 
 
 func _ready() -> void:
@@ -34,7 +34,7 @@ func _ready() -> void:
 	($Wake as Area2D).body_entered.connect(_wake)
 	($Wake as Area2D).body_exited.connect(_sleep)
 	if hum != null:
-		hum.began.connect(_leave)
+		hum.began.connect(leave)
 	set_physics_process(false)
 
 
@@ -61,7 +61,7 @@ func duck(seconds: float) -> void:
 ## one beat of its work, seen and heard
 func tick() -> void:
 	figure.nod()
-	_work.play()
+	cue.say(&"work")
 
 
 func face(x: float) -> void:
@@ -75,7 +75,7 @@ func walk(to: Vector2, speed: float, delta: float) -> bool:
 	return position == to
 
 
-func _leave() -> void:
+func leave() -> void:
 	if fsm.current_state.state_name not in [&"FLEE", &"GONE"]:
 		fsm.change_state_to(fsm.states["FLEE"])
 

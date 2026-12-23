@@ -23,6 +23,8 @@ func _follow_view() -> void:
 
 
 func _in_the_fog() -> float:
+	if haze >= 0.0 and row > 0.0:
+		return haze * (1.0 - HouseRows.eye() / row)
 	return (row if haze < 0.0 else haze) - HouseRows.eye()
 
 

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/level_manager/level_manager.gd" id="1_oqept"]
 [ext_resource type="PackedScene" path="res://ui/timer/TimerUI.tscn" id="2_61xh5"]
 [ext_resource type="PackedScene" path="res://levels/background/background.tscn" id="3_kl7he"]
-[ext_resource type="Resource" path="res://levels/background/themes/encore.tres" id="4_bo0wj"]
+[ext_resource type="Resource" path="res://levels/background/themes/encore_harbour.tres" id="4_bo0wj"]
 [ext_resource type="PackedScene" path="res://ui/debug/DebugUI.tscn" id="5_lh5o4"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="6_jfpyb"]
 [ext_resource type="PackedScene" path="res://levels/level26/harbour/02_gangway.tscn" id="7_phqny"]
@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" path="res://levels/level26/harbour/05_stand_still.tscn" id="10_k72pp"]
 [ext_resource type="PackedScene" path="res://levels/level26/harbour/06_fork.tscn" id="11_4anbf"]
 [ext_resource type="PackedScene" path="res://levels/level26/harbour/07_wave.tscn" id="12_d5lhw"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/air/either_air_law.gd" id="law"]
+[ext_resource type="Script" path="res://nodes/environment/world/law/air_time.gd" id="air_time"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/encore_harbour/rain.tscn" id="rain"]
 
 [node name="Level26Harbour" type="Node2D" unique_id=2095290653 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_oqept")
@@ -64,3 +67,13 @@ position = Vector2(4448, 0)
 
 [node name="B07Wave" parent="Beats" unique_id=830061855 instance=ExtResource("12_d5lhw")]
 position = Vector2(5600, 0)
+
+[node name="Law" type="Node2D" parent="." node_paths=PackedStringArray("stages")]
+script = ExtResource("law")
+stages = [NodePath("../Beats/B05StandStill/Stage"), NodePath("../Beats/B06Fork/Stage"), NodePath("../Beats/B07Wave/Stage")]
+comes_on = true
+
+[node name="AirTime" type="Node" parent="Law"]
+script = ExtResource("air_time")
+
+[node name="Rain" parent="." instance=ExtResource("rain")]

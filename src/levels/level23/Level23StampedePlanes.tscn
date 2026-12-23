@@ -1,0 +1,365 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/walking_house/house_build.gd" id="1_housebuild"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/mountain.svg" id="2_mountain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/mountain_lights.svg" id="3_mountainli"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/thigh.svg" id="4_thigh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/shin.svg" id="5_shin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/foot.svg" id="6_foot"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_weather.gd" id="7_herdweathe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/fog.svg" id="8_fog"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/fog_lamp.gd" id="9_foglamp"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_air.gd" id="10_herdair"]
+[ext_resource type="Material" path="res://levels/depth/life/herd/house_material.tres" id="11_housemater"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_row.gd" id="12_herdrow"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/hut.tres" id="13_hut"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/barn.tres" id="14_barn"]
+[ext_resource type="Resource" path="res://nodes/environment/world/walking_house/houses/inn.tres" id="15_inn"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/passing_land.gd" id="16_passinglan"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/water_prop.gd" id="17_waterprop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/far_a.svg" id="18_fara"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/far_b.svg" id="19_farb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/stranded.svg" id="20_stranded"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/bent.svg" id="21_bent"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/drowned.svg" id="22_drowned"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/drowned_lights.svg" id="23_drownedlig"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/wood_a.svg" id="24_wooda"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/wood_b.svg" id="25_woodb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/wood_c.svg" id="26_woodc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/vault.svg" id="27_vault"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/stem_a.svg" id="28_stema"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/stem_b.svg" id="29_stemb"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/herd_mist.gd" id="30_herdmist"]
+[ext_resource type="Shader" path="res://assets/shaders/herd/spray.gdshader" id="31_spray"]
+[ext_resource type="Script" path="res://levels/depth/foreground/flakes.gd" id="32_flakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/stampede/brush.svg" id="33_brush"]
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="34_outdoordep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/palette.svg" id="35_palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/timber_face.svg" id="36_timberface"]
+
+[sub_resource type="Curve" id="Hours"]
+_limits = [0.0, 1.0, 0.0, 13344.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(9300, 0), 0.0, 0.0, 0, 0, Vector2(10000, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Mountain"]
+script = ExtResource("1_housebuild")
+body = ExtResource("2_mountain")
+lights = ExtResource("3_mountainli")
+px = 9.166666666666668
+floor_spot = Vector2(480, 560)
+ridge = 2750.0
+deck = Vector2(-3850, 3850)
+thigh = ExtResource("4_thigh")
+shin = ExtResource("5_shin")
+foot = ExtResource("6_foot")
+girth = 19.166666666666664
+bulk = 16.0
+stands = 1400.0
+hips = 3166.666666666667
+depth = 1900.0
+upper = 868.0
+lower = 924.0000000000001
+
+[sub_resource type="ShaderMaterial" id="Spray"]
+shader = ExtResource("31_spray")
+
+[node name="Depth" instance=ExtResource("34_outdoordep")]
+
+[node name="Weather" type="Node" parent="." node_paths=PackedStringArray("land")]
+script = ExtResource("7_herdweathe")
+ramp = ExtResource("8_fog")
+clouds = 1.4
+gale = 26.0
+scud = 0.85
+swell = 1.1
+moon = Color(0.2, 0.25, 0.27, 1)
+hours = SubResource("Hours")
+land = NodePath("../Land")
+
+[node name="Hers" type="Marker2D" parent="Weather"]
+position = Vector2(15300, -500)
+script = ExtResource("9_foglamp")
+row = 9400.0
+reach = 5200.0
+color = Color(0.95, 0.4, 0.04, 1)
+
+[node name="Sky" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("10_herdair")
+
+[node name="Chapel" type="Node2D" parent="."]
+z_index = -5
+texture_filter = 1
+material = ExtResource("11_housemater")
+script = ExtResource("12_herdrow")
+length = 1000000.0
+builds = Array[ExtResource("1_housebuild")]([SubResource("Mountain")])
+first = 15270.0
+speed = 0.0
+dice = 3
+ticks_per_picture = 2
+row = 9400.0
+haze = 300.0
+gallops = true
+hears = 7.5
+
+[node name="Leaders" type="Node2D" parent="."]
+z_index = -5
+texture_filter = 1
+material = ExtResource("11_housemater")
+script = ExtResource("12_herdrow")
+length = 7000.0
+builds = Array[ExtResource("1_housebuild")]([ExtResource("13_hut"), ExtResource("14_barn"), ExtResource("15_inn"), ExtResource("13_hut"), ExtResource("14_barn"), ExtResource("13_hut"), ExtResource("15_inn"), ExtResource("14_barn"), ExtResource("13_hut")])
+first = 0.0
+speed = 5.0
+dice = 11
+ticks_per_picture = 2
+row = 4200.0
+haze = 330.0
+gallops = true
+hears = 3.5
+
+[node name="Flank" type="Node2D" parent="."]
+z_index = -5
+texture_filter = 1
+material = ExtResource("11_housemater")
+script = ExtResource("12_herdrow")
+length = 2700.0
+builds = Array[ExtResource("1_housebuild")]([ExtResource("14_barn"), ExtResource("13_hut"), ExtResource("15_inn"), ExtResource("14_barn"), ExtResource("13_hut")])
+first = 1900.0
+speed = 0.0
+dice = 23
+ticks_per_picture = 2
+row = 1050.0
+haze = 210.0
+gallops = true
+
+[node name="Land" type="Node2D" parent="."]
+script = ExtResource("16_passinglan")
+
+[node name="FarA" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("18_fara")
+sunk = 8.0
+period = 9200.0
+row = 1400.0
+haze = 330.0
+stretches = Array[Vector2]([Vector2(1900, 6700), Vector2(8000, 11000)])
+
+[node name="FarA0" type="Marker2D" parent="Land/FarA"]
+position = Vector2(-1000, 0)
+scale = Vector2(1.6, 1.6)
+
+[node name="FarA1" type="Marker2D" parent="Land/FarA"]
+position = Vector2(3600, 0)
+scale = Vector2(1.6, 1.6)
+
+[node name="FarB" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("19_farb")
+sunk = 8.0
+period = 9200.0
+row = 1400.0
+haze = 330.0
+stretches = Array[Vector2]([Vector2(1900, 6700), Vector2(8000, 11000)])
+
+[node name="FarB0" type="Marker2D" parent="Land/FarB"]
+position = Vector2(1300, 0)
+scale = Vector2(1.6, 1.6)
+
+[node name="FarB1" type="Marker2D" parent="Land/FarB"]
+position = Vector2(5900, 0)
+scale = Vector2(1.6, 1.6)
+
+[node name="Stranded" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("20_stranded")
+sunk = 10.0
+period = 6400.0
+row = 640.0
+haze = 150.0
+stretches = Array[Vector2]([Vector2(-2000, 2300)])
+
+[node name="Stranded0" type="Marker2D" parent="Land/Stranded"]
+position = Vector2(900, 0)
+scale = Vector2(1.1, 1.1)
+
+[node name="Bent" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("21_bent")
+sunk = 10.0
+period = 5200.0
+row = 560.0
+haze = 120.0
+stretches = Array[Vector2]([Vector2(6300, 7900)])
+
+[node name="Bent0" type="Marker2D" parent="Land/Bent"]
+position = Vector2(0, 0)
+scale = Vector2(1.15, 1.15)
+
+[node name="Bent1" type="Marker2D" parent="Land/Bent"]
+position = Vector2(2600, 0)
+scale = Vector2(1.15, 1.15)
+
+[node name="Drowned" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("22_drowned")
+sunk = 10.0
+period = 2260.0
+lights = ExtResource("23_drownedlig")
+row = 600.0
+haze = 130.0
+stretches = Array[Vector2]([Vector2(7600, 9300)])
+
+[node name="Drowned0" type="Marker2D" parent="Land/Drowned"]
+position = Vector2(0, 0)
+scale = Vector2(1.15, 1.15)
+
+[node name="WoodA" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("24_wooda")
+sunk = 10.0
+period = 4500.0
+row = 733.0
+haze = 165.0
+stretches = Array[Vector2]([Vector2(1500, 6000), Vector2(7000, 10500)])
+
+[node name="WoodA0" type="Marker2D" parent="Land/WoodA"]
+position = Vector2(200, 0)
+scale = Vector2(1.15, 1.15)
+
+[node name="WoodB" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("25_woodb")
+sunk = 10.0
+period = 4500.0
+row = 733.0
+haze = 165.0
+stretches = Array[Vector2]([Vector2(1500, 6000), Vector2(7000, 10500)])
+
+[node name="WoodB0" type="Marker2D" parent="Land/WoodB"]
+position = Vector2(1700, 0)
+scale = Vector2(1.15, 1.15)
+
+[node name="WoodC" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("26_woodc")
+sunk = 10.0
+period = 4500.0
+row = 733.0
+haze = 165.0
+stretches = Array[Vector2]([Vector2(1500, 6000), Vector2(7000, 10500)])
+
+[node name="WoodC0" type="Marker2D" parent="Land/WoodC"]
+position = Vector2(3200, 0)
+scale = Vector2(1.15, 1.15)
+
+[node name="Vault" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("27_vault")
+sunk = 10.0
+period = 2460.0
+row = 330.0
+haze = 95.0
+stretches = Array[Vector2]([Vector2(3900, 4900), Vector2(9000, 10200)])
+
+[node name="Vault0" type="Marker2D" parent="Land/Vault"]
+position = Vector2(0, 0)
+scale = Vector2(0.95, 0.95)
+
+[node name="Vault1" type="Marker2D" parent="Land/Vault"]
+position = Vector2(1230, 0)
+scale = Vector2(0.95, 0.95)
+
+[node name="StemA" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("28_stema")
+sunk = 12.0
+period = 3050.0
+row = 368.0
+haze = 58.0
+stretches = Array[Vector2]([Vector2(1400, 3700), Vector2(4900, 5900), Vector2(7300, 10300)])
+
+[node name="StemA0" type="Marker2D" parent="Land/StemA"]
+position = Vector2(-300, 0)
+scale = Vector2(0.95, 0.95)
+
+[node name="StemB" type="Node2D" parent="Land"]
+z_index = -5
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("29_stemb")
+sunk = 12.0
+period = 3050.0
+row = 368.0
+haze = 58.0
+stretches = Array[Vector2]([Vector2(1400, 3700), Vector2(4900, 5900), Vector2(7300, 10300)])
+
+[node name="StemB0" type="Marker2D" parent="Land/StemB"]
+position = Vector2(1350, 0)
+scale = Vector2(0.95, 0.95)
+
+[node name="Mist" type="Node2D" parent="." groups=["depth_full"]]
+z_index = 3
+script = ExtResource("30_herdmist")
+
+[node name="Spray" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
+z_index = 4
+material = SubResource("Spray")
+modulate = Color(0.62, 0.72, 0.74, 0.42)
+script = ExtResource("32_flakes")
+depth_scale = 1.3
+count = 96
+picture = 1.0
+clearing = 26.0
+
+[node name="Front" type="Node2D" parent="Land"]
+z_index = 30
+material = ExtResource("11_housemater")
+script = ExtResource("17_waterprop")
+art = ExtResource("33_brush")
+sunk = 104.0
+period = 3100.0
+mirrored = false
+row = -172.0
+haze = 0.0
+stretches = Array[Vector2]([Vector2(-2000, 1700), Vector2(4300, 4900), Vector2(7000, 8200)])
+
+[node name="Front0" type="Marker2D" parent="Land/Front"]
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+
+[node name="Front1" type="Marker2D" parent="Land/Front"]
+position = Vector2(1500, 0)
+scale = Vector2(0.5, 0.5)
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("35_palette")
+face_detail = ExtResource("36_timberface")
+
+[node name="Skin" parent="." index="1"]
+z_index = 1
+
+[node name="Structure" parent="." index="2"]
+rules = Array[Resource]([])

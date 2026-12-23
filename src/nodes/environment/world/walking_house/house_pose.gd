@@ -10,6 +10,8 @@ var edge := 0.0
 var flare := 0.0
 # 1 asleep
 var dark := 0.0
+# share of its windows that burn
+var lit := 1.0
 var feet := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])
 # the ground under each of them
 var grounds := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
@@ -31,6 +33,7 @@ func copy_from(other: HousePose) -> void:
 	edge = other.edge
 	flare = other.flare
 	dark = other.dark
+	lit = other.lit
 	for i in feet.size():
 		feet[i] = other.feet[i]
 		grounds[i] = other.grounds[i]
@@ -43,6 +46,7 @@ func blend(a: HousePose, b: HousePose, t: float) -> void:
 	edge = lerpf(a.edge, b.edge, t)
 	flare = lerpf(a.flare, b.flare, t)
 	dark = lerpf(a.dark, b.dark, t)
+	lit = b.lit
 	for i in feet.size():
 		feet[i] = a.feet[i].lerp(b.feet[i], t)
 		grounds[i] = lerpf(a.grounds[i], b.grounds[i], t)

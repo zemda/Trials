@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_41cxj"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_bqpya"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_vn14n"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/haul_line.tscn" id="a_line"]
 
 [node name="B13Hatch" type="Node2D" unique_id=1302720432]
 
@@ -33,10 +34,10 @@ text = "1.13"
 [node name="Checkpoint" parent="." unique_id=1635983903 instance=ExtResource("3_bqpya")]
 position = Vector2(40, -20)
 
-[node name="1-13 D cord" type="Marker2D" parent="." unique_id=1564938457]
-editor_description = "the line from his back, pulls him up through the hatch into act 2, the door then moves up to u 68"
-position = Vector2(176, -16)
-
 [node name="Threshold" parent="." unique_id=1170625778 instance=ExtResource("4_vn14n")]
-position = Vector2(176, -40)
+position = Vector2(176, -256)
 size = Vector2i(2, 4)
+
+[node name="HaulLine" parent="." instance=ExtResource("a_line")]
+position = Vector2(176, -4)
+catches = 176

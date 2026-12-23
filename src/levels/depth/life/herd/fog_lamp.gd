@@ -5,6 +5,8 @@ extends Marker2D
 @export var row := 0.0
 @export var reach := 300.0
 @export var color := Color.WHITE
+## how much of it burns over the x of the view, all of it without one
+@export var burns: Curve
 ## it is hers and goes out with her
 @export var light: ChapelLight
 ## share of it that is left when her knees are gone
@@ -12,6 +14,8 @@ extends Marker2D
 
 
 func shine() -> Color:
+	if burns != null:
+		return color * burns.sample_baked(DepthPlane.view_center(get_viewport()).x)
 	if light == null or light.chapel == null:
 		return color
 	var gone := light.chapel.count() / float(Chapel.GONE)

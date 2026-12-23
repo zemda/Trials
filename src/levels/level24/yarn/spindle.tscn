@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/spindle.svg" id="1_art"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="2_hazard"]
+
+[sub_resource type="RectangleShape2D" id="Bobbin"]
+size = Vector2(14, 44)
+
+[node name="Spindle" type="Node2D"]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -154)
+texture = ExtResource("1_art")
+
+[node name="HazardArea" parent="." groups=["impales"] instance=ExtResource("2_hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="HazardArea"]
+position = Vector2(0, -282)
+shape = SubResource("Bobbin")

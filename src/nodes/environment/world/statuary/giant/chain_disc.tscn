@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/statuary/giant/chain_disc.gd" id="disc"]
+[ext_resource type="Material" path="res://assets/shaders/stone/giant_marble.tres" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/front/chain_disc.svg" id="art"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="hazard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/giant/crumb.svg" id="crumb"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Script" path="res://core/replay/replay_track.gd" id="track"]
+[ext_resource type="PackedScene" path="res://nodes/enemy/stone_figure/stone_grind.tscn" id="grind"]
+
+[sub_resource type="CircleShape2D" id="Round"]
+radius = 17.0
+
+[sub_resource type="CircleShape2D" id="Hard"]
+radius = 15.0
+
+[node name="ChainDisc" type="Node2D"]
+script = ExtResource("disc")
+
+[node name="Art" type="Sprite2D" parent="."]
+z_index = -1
+material = ExtResource("stone")
+texture = ExtResource("art")
+offset = Vector2(0, -1)
+
+[node name="HazardArea" parent="." instance=ExtResource("hazard")]
+
+[node name="Shape" type="CollisionShape2D" parent="HazardArea"]
+shape = SubResource("Round")
+
+[node name="Stone" type="AnimatableBody2D" parent="."]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape2D" parent="Stone"]
+shape = SubResource("Hard")
+disabled = true
+
+[node name="Crumbs" type="CPUParticles2D" parent="."]
+position = Vector2(0, -16)
+emitting = false
+amount = 14
+lifetime = 0.7
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(14, 5)
+direction = Vector2(0, 1)
+spread = 20.0
+gravity = Vector2(0, 700)
+initial_velocity_max = 30.0
+scale_amount_min = 0.5
+scale_amount_max = 1.1
+
+[node name="Rubble" type="CPUParticles2D" parent="."]
+position = Vector2(0, 14)
+emitting = false
+amount = 46
+lifetime = 1.0
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+texture = ExtResource("crumb")
+emission_shape = 3
+emission_rect_extents = Vector2(19, 8)
+direction = Vector2(0, -1)
+spread = 85.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 40.0
+initial_velocity_max = 210.0
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+scale_amount_min = 0.8
+scale_amount_max = 2.6
+color = Color(0.72, 0.68, 0.6, 1)
+
+[node name="Seen" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-30, -34, 60, 64)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+echo = 0.4
+
+[node name="Grind" parent="." instance=ExtResource("grind")]
+loudness = 0.6
+
+[node name="ReplayTrack" type="Node" parent="."]
+script = ExtResource("track")
+part = NodePath("../Art")
+
+[connection signal="broke" from="." to="Sound" method="say" binds=[&"crusher_hit"]]
+[connection signal="landed" from="." to="Sound" method="say" binds=[&"crusher_hit"]]
+[connection signal="screen_entered" from="Seen" to="." method="set_process" binds=[true]]
+[connection signal="screen_exited" from="Seen" to="." method="set_process" binds=[false]]

@@ -8,8 +8,13 @@ extends Node2D
 @export var beside := Vector2(0.0, -4.0)
 ## px they look after him
 @export var peers := Vector2(3.0, 2.0)
+## they stay shut until this one has rung
+@export var hum: ThreadHum
+## seconds after its first thread
+@export var waits := 2.4
 
 var _was_in := false
+var _left := 0.0
 var _at := RigSpringVector.new(0.7, 1.0)
 var _open := RigSpring.new(1.5, 0.6)
 
@@ -18,16 +23,23 @@ var _open := RigSpring.new(1.5, 0.6)
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
+	if hum != null:
+		hum.began.connect(set_physics_process.bind(true))
 	reset()
 
 
 func reset() -> void:
 	_was_in = false
+	_left = waits if hum != null else 0.0
+	set_physics_process(hum == null)
 	_open.snap(0.0)
 	_pair.visible = false
 
 
 func _physics_process(delta: float) -> void:
+	_left -= delta
+	if _left > 0.0:
+		return
 	var player := GameManager.get_player()
 	var him := to_local(player.global_position)
 	var is_in := room.has_point(him) and not player.is_dead

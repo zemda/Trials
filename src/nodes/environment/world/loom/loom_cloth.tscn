@@ -10,9 +10,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/shuttle.svg" id="8_shuttle"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/batten.svg" id="9_batten"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/beam.svg" id="10_beam"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/wood.wav" id="13_wood"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/loom_leg.gd" id="11_leg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/leg_shadow.svg" id="12_leg"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
+[ext_resource type="Script" path="res://levels/sound/sound_loop.gd" id="s_loop"]
 
 [sub_resource type="ShaderMaterial" id="Picture"]
 shader = ExtResource("3_picture")
@@ -47,22 +48,18 @@ z_index = 24
 script = ExtResource("5_shuttles")
 texture = ExtResource("8_shuttle")
 
-[node name="Clack" type="AudioStreamPlayer2D" parent="Shuttles"]
-stream = ExtResource("13_wood")
-volume_db = -15.0
-max_polyphony = 4
-bus = &"SFX"
+[node name="Cue" type="Node2D" parent="Shuttles"]
+script = ExtResource("s_cue")
 
 [node name="Batten" type="Sprite2D" parent="."]
 z_index = 25
 texture = ExtResource("9_batten")
 script = ExtResource("6_batten")
 
-[node name="Blow" type="AudioStreamPlayer2D" parent="Batten"]
-stream = ExtResource("13_wood")
-volume_db = -3.0
-pitch_scale = 0.5
-bus = &"SFX"
+[node name="Cue" type="Node2D" parent="Batten"]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.3
 
 [node name="Beam" type="Sprite2D" parent="."]
 z_index = 24
@@ -82,3 +79,14 @@ script = ExtResource("11_leg")
 
 [node name="Seen" type="VisibleOnScreenEnabler2D" parent="."]
 enable_node_path = NodePath("../Give")
+
+[node name="Cue" type="Node2D" parent="Leg"]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.4
+
+[node name="Turns" type="VisibleOnScreenNotifier2D" parent="."]
+script = ExtResource("s_loop")
+key = &"turns"
+on = false
+spread = Vector2(200, 120)

@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_stage.gd" id="2_stage"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/weaver/weaver.tscn" id="3_weaver"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loom_beat.gd" id="4_beat"]
-[ext_resource type="AudioStream" path="res://assets/effects_sounds/loom/wood.wav" id="5_wood"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="6_flag"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/weaver_door.gd" id="8_door"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/weaver/loom_lift.gd" id="9_lift"]
@@ -19,6 +18,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/door_leaf.svg" id="24_leaf"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/door_frame.svg" id="25_frame"]
 [ext_resource type="Texture2D" path="res://assets/sprites/loom/beam.svg" id="26_beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/weaver/5.6_rim.svg" id="27_rim"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/loom/loom_voice.tscn" id="s_voice"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="s_cue"]
 
 [sub_resource type="Resource" id="Stage_0"]
 script = ExtResource("2_stage")
@@ -64,9 +66,7 @@ stages = Array[ExtResource("2_stage")]([SubResource("Stage_0"), SubResource("Sta
 [node name="Beat" type="Node" parent="."]
 script = ExtResource("4_beat")
 
-[node name="Clack" type="AudioStreamPlayer" parent="Beat"]
-stream = ExtResource("5_wood")
-volume_db = -8.0
+[node name="Voice" parent="Beat" instance=ExtResource("s_voice")]
 
 [node name="Roof" type="StaticBody2D" parent="."]
 position = Vector2(0, -424)
@@ -107,23 +107,21 @@ script = ExtResource("90_trail")
 stitch = ExtResource("91_stitch")
 bands = ExtResource("92_bands")
 
-[node name="Rim" type="ColorRect" parent="Lift"]
+[node name="Rim" type="Sprite2D" parent="Lift"]
 z_index = 1
-offset_left = -112.0
-offset_right = 112.0
-offset_bottom = 3.0
-mouse_filter = 2
-color = Color(0.97, 0.94, 0.86, 1)
+position = Vector2(-112, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("27_rim")
+centered = false
 
 [node name="Shuttle" type="Sprite2D" parent="Lift"]
 z_index = 1
 position = Vector2(0, 7)
 texture = ExtResource("22_shuttle")
 
-[node name="Clack" type="AudioStreamPlayer2D" parent="Lift"]
-stream = ExtResource("5_wood")
-volume_db = -10.0
-pitch_scale = 1.3
+[node name="Cue" type="Node2D" parent="Lift"]
+script = ExtResource("s_cue")
+reach = 900.0
 
 [node name="Box" type="CollisionShape2D" parent="Lift"]
 position = Vector2(0, 3)
@@ -152,9 +150,10 @@ position = Vector2(-23, -62)
 texture = ExtResource("25_frame")
 centered = false
 
-[node name="Thud" type="AudioStreamPlayer2D" parent="Door"]
-stream = ExtResource("5_wood")
-pitch_scale = 0.5
+[node name="Cue" type="Node2D" parent="Door"]
+script = ExtResource("s_cue")
+reach = 900.0
+echo = 0.5
 
 [node name="Flag" parent="." instance=ExtResource("6_flag")]
 visible = false
