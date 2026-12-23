@@ -83,7 +83,7 @@ func _theme_luminances(theme: BackgroundTheme) -> Array[float]:
 		if theme.params.has(param):
 			values.append(_luminance(theme.params[param]))
 	for layer in theme.layers:
-		if not layer.texture.resource_path.ends_with("moon.svg"):
+		if not layer.texture.resource_path.get_basename().ends_with("moon"):
 			values.append(_picture_luminance(layer.texture))
 	for param in WALL_TEXTURES:
 		if theme.params.has(param):

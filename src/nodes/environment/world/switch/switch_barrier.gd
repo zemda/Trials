@@ -26,6 +26,8 @@ const HOUSING_OFFSETS: Array[Vector2] = [Vector2(0, -5), Vector2(-5, 0), Vector2
 @export_enum("DOWN", "RIGHT", "UP", "LEFT") var direction: int = 0
 ## Ticks per tile of motion
 @export var step_ticks: int = 8
+## how many times faster it draws back than it comes out
+@export var hurry: int = 1
 ## False is a gate that is closed when off, true is a bridge that is extended when on
 @export var extends_when_on: bool = false
 ## Colour and glyph index, -1 derives them from the channel
@@ -116,7 +118,7 @@ func _physics_process(_delta: float) -> void:
 		if not _blocked(_len + 1):
 			_set_length(_len + 1)
 	elif _len > goal:
-		_set_length(_len - 1)
+		_set_length(maxi(_len - maxi(hurry, 1), goal))
 	_update_nav()
 	_paint(want)
 

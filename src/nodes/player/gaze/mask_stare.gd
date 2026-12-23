@@ -3,13 +3,12 @@ extends Node2D
 ## His face in the light of a mask: the stone begins to climb while he looks back into it, the shield shuts its eyes.
 ## A golden edge round him says that he is lit.
 
-const RIM := Color(1.0, 0.86, 0.45, 0.9)
-
 var _player: Player
+var _rig: PlayerRig
 var _creep: StoneCreep
-var _is_lit := false
 
 @onready var _gaze: PlayerGaze = get_parent()
+@onready var _rim: RigSnapshot = $Rim
 
 
 func _enter_tree() -> void:
@@ -20,6 +19,12 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_player = GameManager.get_player()
+	_rim.global_position = Vector2.ZERO
+	if GameOptions.rig_enabled():
+		_rig = _player.get_node(^"Rig") as PlayerRig
+	else:
+		_rim.painter = _paint_sprite
+	_light(false)
 
 
 func _physics_process(_delta: float) -> void:
@@ -31,17 +36,20 @@ func _physics_process(_delta: float) -> void:
 			met.turn_back()
 		else:
 			_stare(met.eyes())
-	var lit := _gaze.is_lit(_gaze.eyes())
-	if lit != _is_lit:
-		_is_lit = lit
-		queue_redraw()
-	if lit:
-		_follow.call_deferred()
+	var lit := _gaze.is_lit(_gaze.eyes()) and not _player.is_dead
+	if lit != _rim.visible:
+		_light(lit)
+
+
+func _process(_delta: float) -> void:
+	if _rig != null:
+		_rim.show_between(_rig.view.last_pose(), _rig.view.current_pose())
+	else:
+		_rim.set_pose(_rim.pose)
 
 
 func reset() -> void:
-	_is_lit = false
-	queue_redraw()
+	_light(false)
 
 
 func _stare(eyes: Vector2) -> void:
@@ -50,11 +58,15 @@ func _stare(eyes: Vector2) -> void:
 	_creep.stare(eyes)
 
 
-## once he has moved in this tick
-func _follow() -> void:
-	global_position = _player.body_rect().position
+func _light(on: bool) -> void:
+	_rim.visible = on
+	set_process(on)
 
 
-func _draw() -> void:
-	if _is_lit:
-		draw_rect(Rect2(Vector2.ZERO, _player.body_rect().size).grow(1.0), RIM, false, 1.0)
+## the figure of before the rig
+func _paint_sprite(canvas: CanvasItem, _pose: RigPose) -> void:
+	var sprite := _player.animated_sprite_2d
+	var picture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var size := picture.get_size()
+	canvas.draw_set_transform_matrix(sprite.get_global_transform_interpolated())
+	canvas.draw_texture_rect(picture, Rect2(sprite.offset - size * 0.5, size * Vector2(-1.0 if sprite.flip_h else 1.0, 1.0)), false)

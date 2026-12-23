@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0eqxjm3sepui"
-path="res://.godot/imported/spring_pad.svg-02bd2030ecf4725cb5b5edac458c6743.ctex"
+uid="uid://16tf0bgat63n"
+path="res://.godot/imported/icon_climb.svg-14d9a7989650274da0b16b83866bcff6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/kits/breaker/spring_pad.svg"
-dest_files=["res://.godot/imported/spring_pad.svg-02bd2030ecf4725cb5b5edac458c6743.ctex"]
+source_file="res://assets/sprites/ui/abilities/icon_climb.svg"
+dest_files=["res://.godot/imported/icon_climb.svg-14d9a7989650274da0b16b83866bcff6.ctex"]
 
 [params]
 

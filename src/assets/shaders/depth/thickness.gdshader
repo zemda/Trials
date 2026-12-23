@@ -4,6 +4,7 @@ render_mode skip_vertex_transform, blend_mix;
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
 #include "res://assets/shaders/depth/place_light.gdshaderinc"
 
+// red are the solid cells, green those that carry other_detail, blue is how many cells away the nearest solid one is
 uniform sampler2D solid_mask : filter_nearest;
 uniform vec2 grid_origin;
 uniform float cell_size = 16.0;
@@ -12,6 +13,7 @@ uniform float back_scale = 0.88;
 uniform sampler2D palette : filter_nearest;
 // alpha marks a detail pixel, red below half shades it darker and above half lighter
 uniform sampler2D face_detail : filter_nearest, repeat_enable, hint_default_transparent;
+uniform sampler2D other_detail : filter_nearest, repeat_enable, hint_default_transparent;
 uniform float seam_every = 0.0;
 uniform vec2 light_pos = vec2(1e9);
 uniform float light_radius = 96.0;
@@ -30,12 +32,9 @@ void vertex() {
 	view_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
 }
 
-bool solid(ivec2 cell) {
-	ivec2 size = textureSize(solid_mask, 0);
-	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, size))) {
-		return false;
-	}
-	return texelFetch(solid_mask, cell, 0).r > 0.5;
+// the outermost cells are free, so past them it stays free
+vec3 cell_at(ivec2 cell, ivec2 last) {
+	return texelFetch(solid_mask, clamp(cell, ivec2(0), last), 0).rgb;
 }
 
 void fragment() {
@@ -46,6 +45,13 @@ void fragment() {
 	vec2 pos = (p - grid_origin) / cell_size;
 	vec2 dir = reach / cell_size;
 	ivec2 cell = ivec2(floor(pos));
+	ivec2 last = textureSize(solid_mask, 0) - 1;
+	float nearest = round(cell_at(cell, last).b * 255.0);
+	vec2 away = abs(floor(pos + dir * 1.01) - vec2(cell));
+	if (nearest == 0.0 || nearest > max(away.x, away.y)) {
+		discard;
+	}
+
 	ivec2 stride = ivec2(sign(dir));
 	vec2 delta = vec2(dir.x != 0.0 ? abs(1.0 / dir.x) : 1e9, dir.y != 0.0 ? abs(1.0 / dir.y) : 1e9);
 	vec2 next = vec2(
@@ -55,26 +61,24 @@ void fragment() {
 	bool hit = false;
 	float t = 0.0;
 	int axis = 0;
-	if (!solid(cell)) {
-		for (int i = 0; i < MAX_CELLS && i < max_cells; i++) {
-			if (next.x < next.y) {
-				t = next.x;
-				next.x += delta.x;
-				cell.x += stride.x;
-				axis = 0;
-			} else {
-				t = next.y;
-				next.y += delta.y;
-				cell.y += stride.y;
-				axis = 1;
-			}
-			if (t > 1.0) {
-				break;
-			}
-			if (solid(cell)) {
-				hit = true;
-				break;
-			}
+	for (int i = 0; i < MAX_CELLS && i < max_cells; i++) {
+		if (next.x < next.y) {
+			t = next.x;
+			next.x += delta.x;
+			cell.x += stride.x;
+			axis = 0;
+		} else {
+			t = next.y;
+			next.y += delta.y;
+			cell.y += stride.y;
+			axis = 1;
+		}
+		if (t > 1.0) {
+			break;
+		}
+		if (cell_at(cell, last).r > 0.5) {
+			hit = true;
+			break;
 		}
 	}
 	if (!hit) {
@@ -92,8 +96,10 @@ void fragment() {
 	}
 
 	ivec2 ramp = textureSize(palette, 0);
-	vec2 detail_size = vec2(textureSize(face_detail, 0));
-	vec4 detail = texelFetch(face_detail, ivec2(mod(vec2(floor(along), floor(t * detail_size.y)), detail_size)), 0);
+	bool other = texelFetch(solid_mask, cell, 0).g > 0.5;
+	vec2 detail_size = vec2(other ? textureSize(other_detail, 0) : textureSize(face_detail, 0));
+	ivec2 spot_on_face = ivec2(mod(vec2(floor(along), floor(t * detail_size.y)), detail_size));
+	vec4 detail = other ? texelFetch(other_detail, spot_on_face, 0) : texelFetch(face_detail, spot_on_face, 0);
 	int band = clamp(int(t * float(ramp.x)), 0, ramp.x - 1);
 
 	vec3 to_light = vec3(light_pos - q, -t * light_depth);

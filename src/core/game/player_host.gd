@@ -25,6 +25,15 @@ func discard() -> void:
 	_controls_on = false
 
 
+## a new one, there before the next scene looks for him
+func renew() -> void:
+	if has_player():
+		for group in _player.get_groups():
+			_player.remove_from_group(group)
+	discard()
+	_spawn()
+
+
 func controls_enabled() -> bool:
 	return _controls_on
 

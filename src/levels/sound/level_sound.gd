@@ -12,10 +12,15 @@ const REPEAT_TICKS := 3
 const SETTLING_TICKS := 12
 const TIME_TO_DIE := 0.12
 const TIME_TO_WAKE := 0.7
+# takes for him who is in a room, where there are any
+const INDOORS := "%s_indoors"
 
 var kit: SoundKit
 var openness := 1.0
 var awake := 0.0
+## everything that lasts is still
+var hushed := false
+var indoors := false
 
 var _age := 0
 var _player: Player
@@ -75,7 +80,8 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_player):
 		return
 	_age += 1
-	awake = move_toward(awake, 0.0 if _player.is_dead else 1.0, delta / (TIME_TO_DIE if _player.is_dead else TIME_TO_WAKE))
+	var is_still := _player.is_dead or hushed
+	awake = move_toward(awake, 0.0 if is_still else 1.0, delta / (TIME_TO_DIE if is_still else TIME_TO_WAKE))
 	for i in range(_loops.size() - 1, -1, -1):
 		_carry(_loops[i], delta)
 
@@ -91,11 +97,13 @@ func new_voice() -> AudioStreamPlayer2D:
 
 # objects that go back to their places report that too
 func listens() -> bool:
-	return _age > SETTLING_TICKS and not _player.is_dead
+	return _age > SETTLING_TICKS and not _player.is_dead and not hushed
 
 
 func play(key: StringName, at: Vector2, force := 1.0, reach := 640.0, on_ground := false, note := 0.0) -> void:
-	var takes := kit.takes(key, on_ground)
+	var takes := kit.takes(INDOORS % key, on_ground) if indoors else []
+	if takes.is_empty():
+		takes = kit.takes(key, on_ground)
 	var tick := Engine.get_physics_frames()
 	var loudness := force * _carried(at, reach)
 	if takes.is_empty() or loudness < FAINT:

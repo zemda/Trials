@@ -21,7 +21,7 @@ static func of(vista: Vista, light: PlaceLight, background: Background) -> Still
 	var planes := vista.get_children().filter(func(child: Node) -> bool: return child is VistaPlane)
 	var sheets: Array[VistaPlane] = []
 	for plane: VistaPlane in planes:
-		if plane.still and sheets.size() < MOST_SHEETS:
+		if plane.still and plane.structure != null and sheets.size() < MOST_SHEETS:
 			sheets.push_front(plane)
 	if sheets.is_empty():
 		return null
@@ -34,14 +34,16 @@ func _init(vista: Vista, sheets: Array[VistaPlane], light: PlaceLight, backgroun
 	_light = light
 	_region = vista.region
 	_background = background
-	z_index = vista.z_index
+	z_index = vista.z_index - vista.still_under
 	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, _region)
 	var scales := PackedFloat32Array()
+	var alone: Array[bool] = []
 	var lights := PackedColorArray()
 	var hazes := PackedColorArray()
 	for i in sheets.size():
-		sheets[i].draw_into(shader_material(), "_%d" % i)
+		sheets[i].draw_still(shader_material(), "_%d" % i)
 		scales.append(sheets[i].near_scale)
+		alone.append(sheets[i].still_drawing != "")
 		lights.append(light.light_on_still(sheets[i].near_scale))
 		hazes.append(light.haze_on_still(sheets[i].near_scale))
 	var painted := shader_material()
@@ -49,6 +51,7 @@ func _init(vista: Vista, sheets: Array[VistaPlane], light: PlaceLight, backgroun
 	painted.set_shader_parameter(&"closed", background != null)
 	painted.set_shader_parameter(&"beyond", light.haze_shade)
 	painted.set_shader_parameter(&"scales", scales)
+	painted.set_shader_parameter(&"alone", alone)
 	painted.set_shader_parameter(&"lights", lights)
 	painted.set_shader_parameter(&"hazes", hazes)
 	painted.set_shader_parameter(&"dim", vista.still_light * (1.0 - vista.calm * CALM_SHARE))

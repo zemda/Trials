@@ -17,7 +17,11 @@ const DAWN := &"dawn"
 const STIRS := &"stirs"
 const LOWERED := &"lowered"
 const BIRDS := &"birds"
+const WOUND := &"wound"
+const COIL := &"coil"
 
+## px/s the column of snakes winds itself up while he does not look at it
+@export var winds := 11.0
 @export_group("The giant outside")
 ## x behind which he sees whoever looks at him
 @export var greets_from := 6400.0
@@ -37,6 +41,8 @@ var _her: MaskLook
 var _side := 1.0
 var _gold := 0.0
 var _stirs := 0.0
+var _wound := 0.0
+var _coil := Vector3.ZERO
 var _greeted := 0.0
 ## s since he moved
 var _flown := 0.0
@@ -54,6 +60,7 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	_paint = material as ShaderMaterial
 	_plane = get_viewport() as VistaPlane
+	_coil = _paint.get_shader_parameter(COIL)
 	_birds.resize(perches.size())
 	_fly()
 
@@ -63,6 +70,8 @@ func _process(delta: float) -> void:
 		return
 	_side = move_toward(_side, float(_gaze.side), delta * TURNS)
 	_stirs += delta
+	if (_coil.x - _gaze.eyes().x) * _side < 0.0:
+		_wound += winds * absf(_side) * delta
 	_meet_her(delta)
 	if _dawn() < 1.0:
 		_greeted = 0.0
@@ -129,6 +138,7 @@ func _show() -> void:
 	_paint.set_shader_parameter(GOLD, _gold)
 	_paint.set_shader_parameter(DAWN, _dawn())
 	_paint.set_shader_parameter(STIRS, _stirs)
+	_paint.set_shader_parameter(WOUND, _wound)
 	_paint.set_shader_parameter(LOWERED, lowers * smoothstep(0.0, 1.0, _greeted))
 	if _her != null:
 		var hers := _her.eyes()

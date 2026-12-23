@@ -39,6 +39,7 @@ var _last := Vector2.INF
 var _probe := RayCast2D.new()
 var _usual_snap := 1.0
 var _ray := PhysicsRayQueryParameters2D.new()
+var _spot := PhysicsPointQueryParameters2D.new()
 var _player: Player
 
 @onready var _pays: SoundLoop = $Pays
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	_usual_snap = _player.floor_snap_length
 	_ray.collision_mask = rock
+	_spot.collision_mask = rock
 	for child in get_children():
 		var line := child as ThreadLine
 		if line == null:
@@ -199,6 +201,8 @@ func _land(feet: Vector2, under: ThreadLine) -> void:
 	_pays.turn(false)
 	var a := _ground if _ground_line != null else _edge(_ground, feet)
 	var b := feet if under != null else _edge(feet, _ground)
+	if feet.y > _ground.y and _ends_at_wall(b, _ground):
+		b = Vector2.INF
 	var same := under == _ground_line and (under != null or a == Vector2.INF and absf(_ground.y - feet.y) < 4.0)
 	# the lower ground runs on under the upper one, there it stays where he stood
 	a = _ground if a == Vector2.INF else a
@@ -269,6 +273,14 @@ func _edge(from: Vector2, to: Vector2) -> Vector2:
 		if not _hits(Vector2(x, from.y - 6.0), Vector2(x, from.y + 6.0)):
 			return Vector2(roundf((x - STEP * 0.5 * side) / TILE) * TILE, roundf(from.y))
 	return Vector2.INF
+
+
+## the ground there does not end over a gap, a wall stands on it
+func _ends_at_wall(lip: Vector2, to: Vector2) -> bool:
+	if lip == Vector2.INF:
+		return false
+	_spot.position = lip + Vector2(signf(to.x - lip.x) * 2.0, -6.0)
+	return not get_world_2d().direct_space_state.intersect_point(_spot, 1).is_empty()
 
 
 func _is_clear(from: Vector2, to: Vector2) -> bool:

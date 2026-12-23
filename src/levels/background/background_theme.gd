@@ -32,6 +32,11 @@ func apply(target: ShaderMaterial) -> void:
 		target.set_shader_parameter(param, params[param])
 
 
+## a walled map with a far picture is hung like a sky once depth is off
+func draws_walls() -> bool:
+	return kind == Kind.WALLS and (flat_layers.is_empty() or GameOptions.depth_quality() != DepthQuality.OFF)
+
+
 func has_layers() -> bool:
 	var flat := not flat_layers.is_empty() and GameOptions.depth_quality() == DepthQuality.OFF
 	return flat or not layers.is_empty() or rain.a > 0.0 or lightning.a > 0.0

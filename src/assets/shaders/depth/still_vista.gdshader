@@ -16,6 +16,8 @@ uniform vec4 tones_1[64] : source_color;
 uniform vec4 tones_2[64] : source_color;
 uniform int count = 0;
 uniform float scales[3];
+// stands only once sideways too
+uniform bool alone[3];
 // the light and the haze every sheet stands in
 uniform vec3 lights[3];
 uniform vec3 hazes[3];
@@ -41,6 +43,10 @@ vec2 texel(float scale, vec2 o, vec2 pixel) {
 	return floor(floor(view_center * scale / pixel + 0.5) * pixel + o + 0.01) + 0.5;
 }
 
+vec4 painted(sampler2D drawing, vec4 lay, vec2 q, bool once) {
+	return once && (q.x < lay.x || q.x > lay.x + float(textureSize(drawing, 0).x)) ? vec4(0.0) : drawn(drawing, lay, q);
+}
+
 void fragment() {
 	vec2 o = view_offset(FRAGCOORD, SCREEN_PIXEL_SIZE);
 	vec2 p = view_center + o;
@@ -49,16 +55,16 @@ void fragment() {
 	}
 	vec2 pixel = view_scale * 2.0 * SCREEN_PIXEL_SIZE;
 	int sheet = 0;
-	vec4 paint = drawn(structure_0, lay_0, texel(scales[0], o, pixel));
+	vec4 paint = painted(structure_0, lay_0, texel(scales[0], o, pixel), alone[0]);
 	TONED(paint, lay_0, tones_0)
 	if (paint.a < 0.5 && count > 1) {
 		sheet = 1;
-		paint = drawn(structure_1, lay_1, texel(scales[1], o, pixel));
+		paint = painted(structure_1, lay_1, texel(scales[1], o, pixel), alone[1]);
 		TONED(paint, lay_1, tones_1)
 	}
 	if (paint.a < 0.5 && count > 2) {
 		sheet = 2;
-		paint = drawn(structure_2, lay_2, texel(scales[2], o, pixel));
+		paint = painted(structure_2, lay_2, texel(scales[2], o, pixel), alone[2]);
 		TONED(paint, lay_2, tones_2)
 	}
 	if (paint.a < 0.5 && !closed) {

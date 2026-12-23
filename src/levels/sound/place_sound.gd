@@ -11,6 +11,9 @@ const CHEST := Vector2(0.0, -14.0)
 const CHANGE_TIME := 0.8
 const FAR := Vector2(160.0, 400.0)
 const CARRY := 900.0
+# rad/s, two that never meet, and dB for a drift of 1
+const DRIFTS: Array[Vector2] = [Vector2(0.31, 0.13), Vector2(0.23, 0.17)]
+const SWELLS := 40.0
 
 var _level: LevelSound
 var _background: Background
@@ -21,6 +24,7 @@ var _player: Player
 var _beds: Array[AudioStreamPlayer2D] = []
 var _room: AudioStreamPlayer2D
 var _shown := 0.0
+var _time := 0.0
 var _playing: SoundKit
 var _tick := 0
 var _seen := PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
@@ -58,6 +62,7 @@ func _physics_process(delta: float) -> void:
 	_shown = move_toward(_shown, float(_playing == _level.kit), delta / CHANGE_TIME)
 	if _shown == 0.0 and _playing != _level.kit:
 		_start(_level.kit)
+	_time += delta
 	_breathe()
 	if _level.listens():
 		_now_and_then(delta)
@@ -112,6 +117,9 @@ func _breathe() -> void:
 	var here := _shown * _level.awake
 	for i in _beds.size():
 		var gust := Breeze.at(global_position.x + _beds[i].position.x) * _level.kit.breath
+		var drift := DRIFTS[i] * _time
+		_beds[i].pitch_scale = 1.0 + _level.kit.drifts * sin(drift.x)
+		gust += _level.kit.drifts * SWELLS * sin(drift.y)
 		_beds[i].volume_linear = here * sqrt(_level.openness) * db_to_linear(gust)
 	_room.volume_linear = here * sqrt(1.0 - _level.openness)
 

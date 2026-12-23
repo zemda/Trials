@@ -77,7 +77,7 @@ func _clear_path() -> void:
 
 
 func follow_route(delta: float) -> void:
-	if route == null:
+	if route == null or not is_instance_valid(host._path_finder):
 		return
 	var on_floor: bool = host.is_on_floor()
 	if not _replan_requested and not route_holds():

@@ -2,6 +2,7 @@ class_name PlayerSounds
 extends Node2D
 
 const GROUND := &"sounds_like_ground"
+const TIMBER := &"timber"
 const IMPALES := &"impales"
 const DROWNS := &"drowns"
 const RUN := 220.0
@@ -44,7 +45,7 @@ func _ready() -> void:
 	hook.released.connect(say.bind(&"reel"))
 	_player.jumped.connect(_on_jumped)
 	_player.landed.connect(_on_landed)
-	_player.player_death.connect(say.bind(&"death"))
+	_player.player_death.connect(_on_death)
 
 
 func _physics_process(delta: float) -> void:
@@ -104,7 +105,7 @@ func _feel_floor() -> void:
 
 
 func _is_ground(body: Node) -> bool:
-	return body is TileMapLayer or (body != null and body.is_in_group(GROUND))
+	return body != null and (body.is_in_group(GROUND) or body is TileMapLayer and not body.is_in_group(TIMBER))
 
 
 func _swing(side: float) -> void:
@@ -128,6 +129,14 @@ func _walk(by: float) -> void:
 
 func _on_stepped() -> void:
 	say(&"step", clampf(absf(_player.velocity.x) / RUN, 0.25, 1.0))
+
+
+func _on_death() -> void:
+	say(&"death")
+	var sound := LevelSound.of(self)
+	var level := null if sound == null else LevelManager.of(sound)
+	if level != null and global_position.y > level.respawn_height:
+		say(&"drown")
 
 
 func _on_jumped() -> void:

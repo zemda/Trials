@@ -19,6 +19,17 @@ static func of(node: Node) -> MusicLead:
 	return node.get_tree().get_first_node_in_group(GROUP) as MusicLead
 
 
+## the music, if this level says anything about it, stops for so many s
+static func hush(node: Node, seconds: float) -> void:
+	var lead := of(node)
+	if lead == null:
+		return
+	lead.silent = true
+	var rest := lead.create_tween()
+	rest.tween_interval(seconds)
+	rest.tween_callback(func() -> void: lead.silent = false)
+
+
 func _enter_tree() -> void:
 	add_to_group(GROUP)
 

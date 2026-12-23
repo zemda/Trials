@@ -5,7 +5,7 @@
 
 [node name="HarbourRag" type="Node2D"]
 script = ExtResource("fade")
-area = Rect2(-103, 0, 206, 82)
+area = Rect2(-103, 0, 206, 88)
 parts = Array[Rect2]([Rect2(-103, 0, 206, 22), Rect2(-103, 22, 122, 20), Rect2(-103, 42, 96, 20), Rect2(-103, 62, 50, 20), Rect2(30, 58, 56, 24)])
 
 [node name="Sprite" type="Sprite2D" parent="."]

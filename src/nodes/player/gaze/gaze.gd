@@ -10,6 +10,8 @@ const EYES := 8.0
 ## px before him his eyes rest on
 const AHEAD := 160.0
 const DEAD_ZONE := 0.2
+## s stone still holds after his look has left it
+const HOLDS := 0.3
 
 ## 1 looks right, -1 left
 @export_range(-1, 1, 2) var side := 1
@@ -19,10 +21,17 @@ var others: Array[MaskLook] = []
 
 var _first := 1
 var _player: Player
+var _sense: PlayerSense
+var _aim_before: Callable
 
 
 static func of(node: Node) -> PlayerGaze:
 	return node.get_tree().get_first_node_in_group(GROUP) as PlayerGaze
+
+
+## px a stone shakes to the side while its hold runs out, left goes from 1 to 0
+static func shiver(left: float) -> float:
+	return signf(sin(left * 24.0)) if left > 0.0 and left < 1.0 else 0.0
 
 
 func _enter_tree() -> void:
@@ -37,7 +46,14 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	var rig := _player.get_node_or_null(^"Rig") as PlayerRig
 	if rig != null and rig.sense != null:
-		rig.sense.aim = func() -> Vector2: return eyes() + Vector2(side * AHEAD, 0.0)
+		_sense = rig.sense
+		_aim_before = _sense.aim
+		_sense.aim = func() -> Vector2: return eyes() + Vector2(side * AHEAD, 0.0)
+
+
+func _exit_tree() -> void:
+	if _sense != null:
+		_sense.aim = _aim_before
 
 
 func _physics_process(_delta: float) -> void:

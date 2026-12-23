@@ -148,7 +148,8 @@ func _complete_game() -> void:
 
 func restart_game() -> void:
 	_leave_pause()
-	delete_player()
+	# not before, the leaving level still asks for the player until then
+	get_tree().current_scene.tree_exited.connect(_players.renew, CONNECT_ONE_SHOT)
 	start_session(session.restarted())
 
 

@@ -15,6 +15,8 @@ const FLUSH := 11.0
 ## px from there to where it gives freely
 const STIFF := 12.0
 const OVERLAP := 5.0
+## px beside it that are still on it
+const WEIGHED_FROM := 12.0
 ## the notes of the music, a thread rings on the one next to its length
 const NOTES: Array[float] = [0.5, 0.595, 0.667, 0.749, 0.891, 1.0, 1.189, 1.335, 1.498, 1.782, 2.0]
 
@@ -74,6 +76,10 @@ var _trim := Vector2.ZERO
 var _sag := 0.0
 ## physics frame somebody last moved its ends
 var _led := -2
+## px something heavy gives it, where, and the physics frame it last did
+var _weight := 0.0
+var _weight_at := 0.5
+var _weighed := -2
 
 @onready var ladder: ThreadLadder = $Ladder
 @onready var _box: CollisionShape2D = $Box
@@ -270,6 +276,23 @@ func hum(speed: float) -> void:
 	set_process(true)
 
 
+## tossed up, without a sound
+func fling(speed: float) -> void:
+	if way != Way.TIED:
+		return
+	_string.strike(-speed, 0.5)
+	set_process(true)
+
+
+## something else is on it in this tick, px it gives under that in the middle
+func weigh(at: Vector2, px: float) -> void:
+	if way != Way.TIED or is_steep() or not _spans(at.x) or absf(at.y - height_at(at.x)) > WEIGHED_FROM:
+		return
+	_weight = px
+	_weight_at = share_at(at.x)
+	_weighed = Engine.get_physics_frames()
+
+
 func length() -> float:
 	return left.distance_to(right)
 
@@ -326,7 +349,10 @@ func _bear(delta: float) -> void:
 	var player := GameManager.get_player()
 	var on := carries(player)
 	var at := share_at(player.global_position.x)
-	var asleep := not on and not _was_on and not _is_led() and _age > tie_time + 0.1 and _string.is_still()
+	var weighed := not on and Engine.get_physics_frames() - _weighed <= 1
+	if weighed:
+		at = _weight_at
+	var asleep := not on and not _was_on and not weighed and not _is_led() and _age > tie_time + 0.1 and _string.is_still()
 	set_process(not asleep)
 	if on:
 		borne = Engine.get_physics_frames()
@@ -339,7 +365,7 @@ func _bear(delta: float) -> void:
 		_fall = maxf(player.velocity.y, 0.0)
 		if asleep:
 			return
-		_string.step(delta)
+		_string.step(delta, _weight * minf(length() / gives_at, 1.3) if weighed else 0.0, at)
 	_was_on = on
 	_place_box(_give(at))
 

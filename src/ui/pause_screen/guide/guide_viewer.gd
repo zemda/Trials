@@ -17,10 +17,11 @@ func watch(leg: GuideLeg, level: LevelManager, player: Player) -> void:
 	_playback.finished.connect(_close)
 	var camera := Camera2D.new()
 	camera.limit_enabled = _player_camera.limit_enabled
-	camera.limit_left = _player_camera.limit_left
-	camera.limit_right = _player_camera.limit_right
-	camera.limit_top = _player_camera.limit_top
-	camera.limit_bottom = _player_camera.limit_bottom
+	# not the player camera's, a held view would let the figure run out of the picture
+	camera.limit_left = int(level.camera_limit_left)
+	camera.limit_right = int(level.camera_limit_right)
+	camera.limit_top = int(level.camera_limit_top)
+	camera.limit_bottom = int(level.camera_limit_bottom)
 	camera.zoom = _player_camera.zoom
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = CAMERA_SMOOTHING

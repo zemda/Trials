@@ -66,6 +66,9 @@ func _ready() -> void:
 	GameManager.enter_level(scene_file_path)
 
 	_player = GameManager.get_player()
+	# the level before may have ended with the view resting
+	if _player.is_node_ready() and _player.camera.halls == null:
+		_player.camera.follow()
 	_player.player_death.connect(_on_player_death)
 	_player.abilities.set_all(abilities | GameManager.session.carried)
 
@@ -94,8 +97,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	if _player.global_position.y > respawn_height:
 		_player.die()
-	elif Input.is_action_just_pressed(RestartInput.ACTION) and GameManager.is_player_input_enabled():
-		_player.die()
+	elif Input.is_action_just_pressed(RestartInput.ACTION) and GameManager.is_player_input_enabled() and not LoadingScreen.is_shown():
+		_player.give_up()
 
 
 static func of(node: Node) -> LevelManager:

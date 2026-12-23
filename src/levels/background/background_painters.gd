@@ -37,7 +37,7 @@ func use_sky(theme: BackgroundTheme, overrides: Dictionary[StringName, Variant],
 		sky_material.set_shader_parameter(param, overrides[param])
 	sky_material.set_shader_parameter(&"sky_seed", sky_seed)
 	_host.material = sky_material
-	_use_layers(theme, sky_material.get_shader_parameter(&"parallax_strength"))
+	_use_layers(theme, float(overrides.get(&"parallax_strength", theme.params.get(&"parallax_strength", 0.0))))
 
 
 func use_height(height: float) -> void:

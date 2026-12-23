@@ -43,9 +43,10 @@ func _leave_scene() -> void:
 			(node as Jaw).area_level_completed.emit()
 			return
 		if node is Threshold and (node as Threshold).way_out == Vector2.ZERO:
-			player().global_position = (node as Threshold).global_position
+			# some are not walked into, a house hands him over
+			(node as Threshold).take()
 			return
-	player().global_position = get_tree().current_scene.get_node("LevelDoneArea").global_position
+	player().global_position = (get_tree().current_scene.find_child("LevelDoneArea", true, false) as Node2D).global_position
 
 
 func _unranked_tag() -> Label:

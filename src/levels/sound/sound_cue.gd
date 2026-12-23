@@ -10,6 +10,8 @@ extends Node2D
 @export var on_ground := false
 ## how much faster than recorded, always the same, 0 is a little different each time
 @export var note := 0.0
+## silent while its place is not in the picture
+@export var has_to_be_seen := false
 
 
 ## for a piece that has no scene of its own
@@ -28,6 +30,8 @@ func say_at(at: Vector2, key: StringName, force := 1.0) -> void:
 	var sound := LevelSound.of(self)
 	if sound != null and sound.listens():
 		var place := LevelSound.seen_at(self, at)
+		if has_to_be_seen and not (get_canvas_transform().affine_inverse() * get_viewport_rect()).has_point(place):
+			return
 		sound.play(key, place, force, reach, on_ground, note)
 		sound.echo(place, force * echo, reach)
 

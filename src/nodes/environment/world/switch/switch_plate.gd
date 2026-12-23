@@ -37,6 +37,8 @@ const TILE := 16.0
 ## Colour and glyph index, -1 derives them from the channel
 @export var symbol: int = -1
 @export var cable: bool = true
+## px it gives under him when it is too stiff for him
+@export var gives := 1.0
 
 var _slammed: bool = false
 var _linger_ticks: int = 0
@@ -200,6 +202,6 @@ func _paint() -> void:
 	_trigger.paint_glyph()
 	_button.texture = _picture()
 	var size := Vector2(_sensor.x, _button.texture.get_height())
-	var sunk := 1.0 if _strained else 0.0
+	var sunk := gives if _strained else 0.0
 	_button.position = Vector2(-size.x / 2.0, -1.0 if _trigger.on else sunk - size.y)
 	_button.size = size

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="fade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore_village/front_leg.svg" id="art"]
+
+[node name="VillageLeg" type="Node2D"]
+script = ExtResource("fade")
+area = Rect2(-66, 0, 132, 168)
+parts = Array[Rect2]([Rect2(-32, 0, 76, 48), Rect2(-30, 40, 46, 90), Rect2(-32, 118, 66, 46)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-66, 0)

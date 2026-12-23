@@ -24,6 +24,8 @@ const SHARED := "res://assets/effects_sounds/shared"
 @export var room := &"room"
 ## dB the bed rises and falls with the breeze that leans the grass
 @export_range(0.0, 12.0, 0.5) var breath := 0.0
+## how far the two beds drift apart in pitch and loudness, so that no round of them is heard twice
+@export_range(0.0, 0.2, 0.01) var drifts := 0.0
 ## how much of a blow the place gives back
 @export_range(0.0, 1.0, 0.05) var answer := 1.0
 ## small sounds of the place itself and the seconds between two of a kind

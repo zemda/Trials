@@ -4,6 +4,10 @@ extends RefCounted
 const TEXTURE: Texture2D = preload("res://assets/sprites/switch/cable.svg")
 const OFF := Color(1, 1, 1, 0.45)
 
+var off := OFF
+## transparent takes the colour of the channel
+var lit := Color.TRANSPARENT
+
 var _host: Node2D
 var _lines: Array[Line2D] = []
 var _seen: int = -1
@@ -32,7 +36,9 @@ func refresh(on: bool, enabled: bool) -> void:
 
 # with less than all of left only that share next to the driven end stays lit, like a burning fuse
 func paint(on: bool, left: float = 1.0) -> void:
-	var colour := SwitchLink.accent(_host, _host.symbol, _host.channel) if on else OFF
+	var colour := off
+	if on:
+		colour = lit if lit.a > 0.0 else SwitchLink.accent(_host, _host.symbol, _host.channel)
 	var cut := clampf(1.0 - left, 0.0, 1.0) if on else 0.0
 	for line in _lines:
 		line.default_color = colour
@@ -42,7 +48,7 @@ func paint(on: bool, left: float = 1.0) -> void:
 		if line.gradient == null:
 			line.gradient = Gradient.new()
 			line.gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
-		line.gradient.set_color(0, OFF)
+		line.gradient.set_color(0, off)
 		line.gradient.set_color(1, colour)
 		line.gradient.set_offset(0, 0.0)
 		line.gradient.set_offset(1, cut)

@@ -3,6 +3,9 @@ extends Node
 
 signal changed
 signal gained(def: AbilityDef)
+## he needs it now
+signal pointed_at(def: AbilityDef)
+signal used(id: StringName)
 signal dash_charge_changed(charged: bool)
 
 const DASH: StringName = &"dash"
@@ -69,6 +72,11 @@ func grant(flag: int) -> bool:
 	return true
 
 
+func point_at(id: StringName) -> void:
+	if has(id):
+		pointed_at.emit(AbilityCatalog.def_of_flag(AbilityCatalog.flag(id)))
+
+
 func lend(flags: int, on: bool) -> void:
 	_lent = _lent | flags if on else _lent & ~flags
 	changed.emit()
@@ -119,6 +127,7 @@ func use_dash() -> void:
 	_dash_buffer_left = 0.0
 	_refill_block_left = data.dash_duration + data.dash_cooldown
 	_set_dash_charged(false)
+	used.emit(DASH)
 
 
 func refill_dash() -> void:
@@ -141,6 +150,7 @@ func wants_slam() -> bool:
 
 func use_slam() -> void:
 	_slam_buffer_left = 0.0
+	used.emit(SLAM)
 
 
 func wants_glide() -> bool:

@@ -180,7 +180,8 @@ func _door_of(level: LevelManager) -> Node2D:
 func _flag_nearest(level: LevelManager, spot: Vector2) -> Checkpoint:
 	var nearest: Checkpoint = null
 	for flag: Checkpoint in get_tree().get_nodes_in_group("checkpoints"):
-		if level.is_ancestor_of(flag) and (nearest == null
+		# one that is switched off cannot be taken yet
+		if level.is_ancestor_of(flag) and flag.monitoring and (nearest == null
 				or flag.global_position.distance_squared_to(spot) < nearest.global_position.distance_squared_to(spot)):
 			nearest = flag
 	return nearest
@@ -195,7 +196,14 @@ func _walk_through(level: LevelManager, door: Node2D, from: Vector2) -> bool:
 	SceneChanger.scene_loaded.connect(arrive)
 	var taken := func() -> bool:
 		return arrived[0] or GameManager.is_loading() or (LoadingScreen.is_shown() and not player().is_dead)
-	for spot in _spots_at(opening, from):
+	# a walking house hands him to such a door, nobody walks into it
+	var handed := door is Threshold and not door.get_incoming_connections().is_empty()
+	if handed:
+		# the clock of the run has to move before it is taken
+		await physics_frames(2)
+		(door as Threshold).take()
+		await _until(taken, 90)
+	for spot: Vector2 in [] if handed else _spots_at(opening, from):
 		player().teleport(spot)
 		player().velocity = Vector2.ZERO
 		player().camera.cut()

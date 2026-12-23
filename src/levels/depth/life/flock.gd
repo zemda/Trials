@@ -65,7 +65,18 @@ func _ready() -> void:
 	enabler.rect = Rect2(0.0, -8.0, count * spread, 8.0).grow(maxf(20.0, -head_corner.y))
 	enabler.screen_exited.connect(_settle)
 	add_child(enabler)
+	add_to_group(LevelManager.RESETS)
 	_settle()
+
+
+func reset() -> void:
+	_settle()
+
+
+func startle() -> void:
+	if _fright == 0.0:
+		flew_up.emit()
+		_fright = 0.001
 
 
 func _physics_process(delta: float) -> void:

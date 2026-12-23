@@ -12,7 +12,7 @@ const DOUBLE_EDGE := Color(1.0, 0.165, 0.24)
 		folder = value
 		textures.clear()
 		for file in ResourceLoader.list_directory(value):
-			if file.ends_with(".svg"):
+			if file.get_extension() in ["svg", "png"]:
 				textures[StringName(file.get_basename())] = load(value.path_join(file))
 ## what the back plates of static objects are multiplied with
 @export var plate_tint := Color(0.1, 0.11, 0.14, 1.0)

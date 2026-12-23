@@ -188,6 +188,13 @@ func die() -> void:
 	player_death.emit()
 
 
+## his own wish, it counts also while somebody carries him
+func give_up() -> void:
+	if is_carried:
+		fsm.change_state_to_default()
+	die()
+
+
 func set_untouchable(on: bool) -> void:
 	untouchable = on
 	_end_knockback()

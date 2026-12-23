@@ -17,6 +17,8 @@ uniform sampler2D foot : filter_nearest, repeat_enable;
 uniform float foot_top = 1.0e6;
 // how far a loose piece is from its place
 uniform vec2 gone = vec2(0.0);
+// y of the surface it can sink under
+uniform float water = 1.0e6;
 // how much redder than blue lamplight is
 uniform float glow = 1.0;
 
@@ -42,4 +44,5 @@ void fragment() {
 	}
 	near = max(near, smoothstep(glow, glow * 2.0, rock.r - rock.b));
 	COLOR.rgb = ink > 0.5 ? outline.rgb * ink : mix(deep.rgb, rock, near);
+	COLOR.a *= step(world.y + gone.y, water);
 }

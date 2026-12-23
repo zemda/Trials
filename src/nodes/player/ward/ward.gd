@@ -49,6 +49,15 @@ func is_cooling_down() -> bool:
 	return _cooldown_ticks > 0
 
 
+## what it met there throws him back
+func bounce_off(from: Vector2, speed := bounce_speed) -> void:
+	var away := (_player.global_position - from).normalized()
+	_player.launch((away + Vector2.UP * 0.4).normalized() * speed)
+	_player.abilities.refill_dash()
+	_connected = true
+	_view.flash()
+
+
 func _raise() -> void:
 	_ticks_left = ceili(active_for * Engine.physics_ticks_per_second)
 	_connected = false
@@ -78,11 +87,11 @@ func _sweep() -> void:
 		if body is Projectile and not body.reflected:
 			_turn(body)
 		elif body is Enemy and body.is_harmful() and not _connected:
-			_bounce(body)
+			bounce_off(body.global_position)
 	for area in _ring.get_overlapping_areas():
 		var owner_node := area.get_parent()
 		if owner_node is MothSwarm and owner_node.is_harmful() and not _connected:
-			_bounce(owner_node)
+			bounce_off(owner_node.global_position)
 
 
 func _turn(projectile: Projectile) -> void:
@@ -90,11 +99,3 @@ func _turn(projectile: Projectile) -> void:
 	_connected = true
 	_view.flash()
 	turned.emit(projectile)
-
-
-func _bounce(enemy: Node2D) -> void:
-	var away := (_player.global_position - enemy.global_position).normalized()
-	_player.launch((away + Vector2.UP * 0.4).normalized() * bounce_speed)
-	_player.abilities.refill_dash()
-	_connected = true
-	_view.flash()

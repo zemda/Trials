@@ -248,8 +248,8 @@ func _update_scenery() -> void:
 	var outside := map_theme
 	var inside := zone_theme
 	var list := zones() if inside != outside else ([] as Array[Rect2])
-	var outer: BackgroundTheme = outside if outside.kind == BackgroundTheme.Kind.WALLS else null
-	var inner: BackgroundTheme = inside if inside.kind == BackgroundTheme.Kind.WALLS and not list.is_empty() else null
+	var outer: BackgroundTheme = outside if outside.draws_walls() else null
+	var inner: BackgroundTheme = inside if inside.draws_walls() and not list.is_empty() else null
 	var sky := outside
 	if outer != null:
 		sky = inside if inner == null and not list.is_empty() else PLAIN_SKY

@@ -4,6 +4,8 @@ var covered := false:
 	set(value):
 		covered = value
 		visible = not covered
+## something behind it has to be seen
+var dimmed := false
 
 @onready var run_time_label = $Right/Panel/VBoxContainer/RunTimeLabel
 @onready var best_run_time_label = $Right/Panel/VBoxContainer/BestRunTimeLabel
@@ -18,7 +20,8 @@ func _ready() -> void:
 	_update_all_labels()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	modulate.a = move_toward(modulate.a, HudDim.LEFT if dimmed else 1.0, HudDim.FADE * delta)
 	if GameManager.current_level != "":
 		_update_run_time_label()
 		_update_unranked_label()

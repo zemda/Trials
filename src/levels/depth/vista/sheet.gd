@@ -1,7 +1,7 @@
 class_name Sheet
 extends Resource
 ## The drawing of a plane in a quarter of its memory: one byte for every texel names a colour from a short list.
-## Made from the svg and saved next to it when the project runs with a new or changed drawing, both get committed.
+## Made from the drawing and saved next to it when the project runs with a new or changed drawing, both get committed.
 
 const SUFFIX := ".sheet.res"
 ## as many as the shader takes, without the hole
