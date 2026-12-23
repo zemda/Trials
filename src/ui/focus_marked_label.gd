@@ -7,8 +7,6 @@ extends Label
 		label = value
 		_refresh()
 @export var widgets: Array[Control] = []
-## its look without the focus
-@export var resting := &"RowLabel"
 
 
 func _ready() -> void:
@@ -31,4 +29,4 @@ func _watch(widget: Control) -> void:
 func _refresh() -> void:
 	var focused := widgets.any(func(widget: Control) -> bool: return widget != null and widget.has_focus())
 	text = FocusMarkedButton.marked(label, focused)
-	theme_type_variation = &"RowLabelLit" if focused else resting
+	theme_type_variation = &"RowLabelLit" if focused else &"RowLabel"

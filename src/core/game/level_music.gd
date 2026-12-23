@@ -25,7 +25,7 @@ func _init() -> void:
 
 func play_for(scene: String) -> void:
 	var level := LevelCatalog.find(scene)
-	var track := level.music if level != null and level.music != null else USUAL
+	var track: AudioStream = load(level.music) if level != null and not level.music.is_empty() else USUAL
 	if stream != track or not playing:
 		stream = track
 		_share = 0.0

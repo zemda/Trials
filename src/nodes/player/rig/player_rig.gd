@@ -137,9 +137,9 @@ func wanted_mode() -> StringName:
 		return &"DEAD"
 	if input.flying:
 		return &"FLY"
-	if input.ability != &"":
+	if input.ability != &"" and not input.tight:
 		return input.ability
-	if input.on_rope:
+	if input.on_rope or input.tight:
 		return &"ROPE"
 	if input.hook == MotionInput.Hook.ATTACHED and not input.on_floor:
 		return &"RING" if RingMode.is_near(input, _mode is RingMode) else &"HANG"

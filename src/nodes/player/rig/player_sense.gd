@@ -7,6 +7,8 @@ const PUSH_FROM_HAZARD := 140.0
 const PUSH_KEEP := 0.5
 ## as much of a rope as hands get to, the rest is a straight line to where it hangs
 const LINKS_NEAR := 7
+## px from the end of what hauls him, from there on he only goes past it
+const PAST := 24.0
 
 ## Returns where the player aims, in world space; the mouse unless a script steers it.
 var aim: Callable
@@ -71,7 +73,9 @@ func _read_rope(into: MotionInput) -> void:
 	into.climbed = 0.0
 	if not into.on_rope:
 		_rope = null
+		_read_haul(into)
 		return
+	into.tight = false
 	if not is_instance_valid(_rope) or not _rope.is_held():
 		_rope = held_rope(_player)
 		if _rope == null:
@@ -81,15 +85,31 @@ func _read_rope(into: MotionInput) -> void:
 	into.rope_up = up_along_rope(_rope, into.rope_grip)
 	_trace_rope(into.rope_grip)
 	into.line = _rope_line
+	into.tight = _rope.is_tight()
 	into.climbed = _rope_held - _rope.held_length()
 	_rope_held = _rope.held_length()
+
+
+## his hands stay where they are on it
+func _read_haul(into: MotionInput) -> void:
+	var hauler := Hauler.of(_player)
+	var from := hauler.comes_from() if hauler != null else Vector2.INF
+	var was_held := into.tight
+	into.tight = from.is_finite()
+	if not into.tight:
+		return
+	into.rope_grip = hauler.passes(Climbable.hands_of(_player))
+	if not was_held or into.rope_grip.distance_to(from) > PAST:
+		into.rope_up = (from - into.rope_grip).normalized()
+	into.hold_straight(into.rope_grip, from)
 
 
 func _trace_rope(grip: Vector2) -> void:
 	var link := _rope.held_link()
 	var near := mini(link + 1, LINKS_NEAR)
 	_rope_line.resize(near + 2)
-	_rope_line[0] = grip
+	# past its end the fists stay on that
+	_rope_line[0] = grip if _rope.held_length() > 0.0 else _rope.point_at(0)
 	for i in near:
 		_rope_line[i + 1] = _rope.point_at(link - i)
 	_rope_line[near + 1] = _rope.point_at(0)

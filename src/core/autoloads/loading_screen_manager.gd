@@ -21,6 +21,13 @@ func show_loading_screen(show_progress: bool = true, title: String = "") -> void
 	_screen.show_loading_screen(show_progress, title)
 
 
+## the world is still on its way to the browser, which takes too long to wait in the dark
+func show_arrival(share: float, title: String) -> void:
+	if not _screen.visible:
+		_screen.show_loading_screen(true, title)
+	_screen.show_arrival(share)
+
+
 ## the light around the player goes out instead, done when nothing can be seen any more
 func go_dark(dark := Dark.new()) -> Dark:
 	_shown = true
@@ -34,11 +41,11 @@ func hide_loading_screen() -> void:
 	if not _shown:
 		return
 	_shown = false
-	if _dark == null:
+	if _dark == null or _screen.visible:
 		_screen.hide_loading_screen()
-		return
-	_dark.open()
-	_dark = null
+	if _dark != null:
+		_dark.open()
+		_dark = null
 
 
 func update_progress(value: float) -> void:

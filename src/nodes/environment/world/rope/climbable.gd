@@ -39,6 +39,11 @@ func is_climbed() -> bool:
 	return Input.get_axis(&"climb_rope_up", &"climb_rope_down") != 0.0
 
 
+## it does not swing with him, he leans along it
+func is_tight() -> bool:
+	return false
+
+
 @abstract func grab(player: Player) -> void
 
 

@@ -109,7 +109,7 @@ func play(key: StringName, at: Vector2, force := 1.0, reach := 640.0, on_ground 
 	if takes.is_empty() or loudness < FAINT:
 		return
 	if tick - _last_tick.get(key, -REPEAT_TICKS) < REPEAT_TICKS:
-		_bring_near(_last_shot[key], at, force, reach, loudness)
+		_bring_near(_last_shot[key], at, force * kit.gain(key), reach, loudness)
 		return
 	var i := _free_shot(loudness)
 	if i < 0:
@@ -121,7 +121,7 @@ func play(key: StringName, at: Vector2, force := 1.0, reach := 640.0, on_ground 
 	voice.stream = takes[_next_take(key, takes.size())]
 	voice.global_position = at
 	voice.max_distance = reach
-	voice.volume_linear = force if note > 0.0 else force * _dice.randf_range(0.84, 1.0)
+	voice.volume_linear = kit.gain(key) * (force if note > 0.0 else force * _dice.randf_range(0.84, 1.0))
 	voice.pitch_scale = note if note > 0.0 else _dice.randf_range(0.95, 1.05)
 	voice.play()
 
@@ -183,7 +183,7 @@ func _carry(loop: SoundLoop, delta: float) -> void:
 	if loop.voice == null:
 		return
 	loop.voice.global_position = at
-	loop.voice.volume_linear = strength
+	loop.voice.volume_linear = strength * kit.gain(loop.key)
 	loop.voice.pitch_scale = loop.pitch()
 	if loop.loudness < FAINT * 0.5:
 		_take_back(loop)

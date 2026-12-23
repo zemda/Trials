@@ -48,6 +48,10 @@ Navigate through intricate levels using these mechanics:
 | Slam | C |
 | Recall | X |
 | Ward | F |
+| Second back | X |
+| Heartbeat | X |
+| Handbell | X |
+| Reel | X |
 | Back to checkpoint | R |
 | Pause | P |
 | Skip level | ESC (debug builds only) |

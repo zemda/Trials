@@ -88,6 +88,9 @@ func still_fits() -> bool:
 
 # an exported scene lies somewhere else
 static func _hash_of(path: String) -> String:
+	var listed := SceneChanger.packs.hash_of(path)
+	if not listed.is_empty():
+		return listed
 	var remap := ConfigFile.new()
 	remap.load(path + ".remap")
 	return FileAccess.get_md5(remap.get_value("remap", "path", path))

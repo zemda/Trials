@@ -154,7 +154,7 @@ func _on_continue_pressed() -> void:
 
 
 func _guide_here() -> GuideLeg:
-	var level := get_tree().get_first_node_in_group("level_manager") as LevelManager
+	var level := get_tree().get_first_node_in_group(LevelManager.GROUP) as LevelManager
 	return Guide.leg_for(level) if level else null
 
 
@@ -162,18 +162,18 @@ func _on_guide_pressed() -> void:
 	hide_pause_screen(false)
 	var viewer: GuideViewer = GUIDE_VIEWER.instantiate()
 	get_tree().root.add_child(viewer)
-	viewer.watch(_guide, get_tree().get_first_node_in_group("level_manager"), GameManager.get_player())
+	viewer.watch(_guide, get_tree().get_first_node_in_group(LevelManager.GROUP), GameManager.get_player())
 
 
 func _on_settings_pressed() -> void:
 	_control_node.visible = false
-	get_tree().set_group(&"ability_hud", &"covered", true)
+	get_tree().set_group(AbilityHud.GROUP, &"covered", true)
 	_settings_container.show_settings()
 	_in_pause_screen_context = true
 
 
 func _on_settings_closed() -> void:
-	get_tree().set_group(&"ability_hud", &"covered", false)
+	get_tree().set_group(AbilityHud.GROUP, &"covered", false)
 	if _in_pause_screen_context:
 		_control_node.visible = true
 		_current_button_index = _buttons.find(_settings_button)

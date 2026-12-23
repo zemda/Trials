@@ -22,10 +22,15 @@ var _mask := 0
 var _on: Stint
 var _left: Array[Stint] = []
 var _floors: Array[RecordedFloor] = []
+var _drawn: Array[Node2D] = []
 
 
-func _init(player: Player) -> void:
+## the copies of the recording show these floors themselves
+func _init(player: Player, copied: Array[ReplayTrack]) -> void:
 	_player = player
+	for track in copied:
+		if track.shows_floor():
+			_drawn.append(track.target())
 	_feet = Vector2(0.0, player.body_rect().end.y - player.global_position.y)
 
 
@@ -70,7 +75,7 @@ func _stands_on(part: RecordingPart, feet: Vector2) -> Stint:
 		_on.from_feet = _on.edge.left - feet
 		_on.run = _on.edge.right - _on.edge.left
 		return _on
-	var edge := FloorEdge.under(_player, feet)
+	var edge := FloorEdge.under(_player, feet, _drawn)
 	if edge == null:
 		return null
 	if _on != null and _on.edge != null and _on.edge.is_same(edge):

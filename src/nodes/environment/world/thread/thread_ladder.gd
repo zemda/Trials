@@ -48,6 +48,10 @@ func is_held() -> bool:
 	return is_instance_valid(_holder)
 
 
+func is_tight() -> bool:
+	return true
+
+
 func grab(player: Player) -> void:
 	_holder = player
 	_held = _nearest(hands_of(player))
@@ -88,8 +92,9 @@ func point_at(link: int) -> Vector2:
 	return _at(minf(link * LINK, _length))
 
 
+## over the top he still leans the way it leads
 func corner_above() -> Vector2:
-	return Vector2.INF
+	return hands_of(_holder) - _down * UP if _held < 0.0 else Vector2.INF
 
 
 func bend_points() -> PackedVector2Array:

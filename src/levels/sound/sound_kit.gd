@@ -30,6 +30,8 @@ const SHARED := "res://assets/effects_sounds/shared"
 @export_range(0.0, 1.0, 0.05) var answer := 1.0
 ## small sounds of the place itself and the seconds between two of a kind
 @export var now_and_then: Dictionary[StringName, float] = {}
+## dB a sound is turned up or down on this map, by its key
+@export var trims: Dictionary[StringName, float] = {}
 
 var _own: Dictionary[StringName, Array] = {}
 var _ground: Dictionary[StringName, Array] = {}
@@ -41,6 +43,10 @@ func takes(key: StringName, on_ground := false) -> Array:
 	if _own.has(key):
 		return _own[key]
 	return (_ground if on_ground else _things).get(key, _shared.get(key, []))
+
+
+func gain(key: StringName) -> float:
+	return db_to_linear(trims.get(key, 0.0))
 
 
 # step_1 and step_2 are takes of step

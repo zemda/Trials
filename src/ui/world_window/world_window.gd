@@ -1,9 +1,6 @@
 class_name WorldWindow
 extends Control
 
-## a world is in place, still in the dark
-signal placed(world: Diorama)
-
 const DIORAMA := preload("res://ui/world_window/Diorama.tscn")
 const LEVEL_ZOOM := 0.6
 const DARK_PAN := 0.35
@@ -155,6 +152,9 @@ func _on_rested() -> void:
 
 
 func _fetch() -> void:
+	if not SceneChanger.packs.is_there(_asked.path):
+		_rest.start()
+		return
 	if _world != null:
 		_world.queue_free()
 		_world = null
@@ -182,7 +182,6 @@ func _place(level: LevelInfo, parts: Diorama.Parts) -> void:
 		_world.word.heart_beat.connect(_wanderer.heart.beat)
 	_set_down()
 	_stage.add_child(_world)
-	placed.emit(_world)
 
 
 func _set_down() -> void:

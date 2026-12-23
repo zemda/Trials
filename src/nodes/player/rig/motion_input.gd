@@ -29,6 +29,8 @@ var rope_grip := Vector2.ZERO
 var rope_up := Vector2.UP
 ## px up the held rope this tick
 var climbed := 0.0
+## what he holds does not swing with him, he leans along it
+var tight := false
 
 var hook := Hook.NONE
 var hook_from := Vector2.ZERO
@@ -66,7 +68,7 @@ func line_end() -> Vector2:
 
 
 func line_direction() -> Vector2:
-	return rope_up if on_rope else hook_direction()
+	return rope_up if on_rope or tight else hook_direction()
 
 
 func hook_direction() -> Vector2:

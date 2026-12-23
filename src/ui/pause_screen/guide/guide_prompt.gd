@@ -22,7 +22,7 @@ func _on_level_loaded() -> void:
 
 
 func _on_player_death() -> void:
-	var level := get_tree().get_first_node_in_group("level_manager") as LevelManager
+	var level := get_tree().get_first_node_in_group(LevelManager.GROUP) as LevelManager
 	if level == null or level.is_completed():
 		return
 	var origin := Guide.respawn_point(level)

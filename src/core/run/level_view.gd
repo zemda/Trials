@@ -8,8 +8,6 @@ extends Resource
 ## its origin comes to the spot
 @export_file_path("*.tscn") var ground := "res://ui/world_window/grounds/strip.tscn"
 @export var spot := Vector2.ZERO
-## on the ground next to the spot, where there is room for a thing
-@export var beside := Vector2(-34.0, 0.0)
 ## the name of the game, where it stands
 @export_file_path("*.tscn") var word: String
 ## on the screen

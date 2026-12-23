@@ -42,7 +42,8 @@ func _init() -> void:
 	leg("gallery", _gallery, Vector2(320.5, 16))
 	leg("kite", _kite, Vector2(404.5, 30))
 	leg("kite again", _kite_again, Vector2(473.5, 34))
-	leg("descent", _finish, Vector2(527.5, 40))
+	leg("descent", _descent, Vector2(527.5, 40))
+	leg("exit", _exit, Vector2(568.5, 84))
 
 
 ## a respawn skips the shrine, which the player has long passed
@@ -76,8 +77,14 @@ func _kite_again() -> bool:
 	return await play_kite(Vector2(484, 20), Vector2(506, 16), 475.3, 531.5, 40) and await walk_to_the_checkpoint()
 
 
-func _finish() -> bool:
+func _descent() -> bool:
 	return await play_descent(DESCENT_WAIT) and await run_on_to_the_checkpoint(1)
+
+
+func _exit() -> bool:
+	hold(0)
+	await wait(60)
+	return await run_on_to_the_checkpoint(1)
 
 
 func _ferry() -> bool:

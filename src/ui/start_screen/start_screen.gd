@@ -41,8 +41,6 @@ var _menu_fade: Tween
 
 
 func _ready() -> void:
-	add_to_group("ui_screen")
-	
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	level_select_button.pressed.connect(show_level_select)
 	settings_button.pressed.connect(show_settings)

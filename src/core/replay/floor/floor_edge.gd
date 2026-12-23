@@ -28,7 +28,7 @@ var _first_edge := ANY
 
 
 ## null on ground that never changes and on what a recording draws anyway
-static func under(player: Player, feet: Vector2) -> FloorEdge:
+static func under(player: Player, feet: Vector2, drawn: Array[Node2D]) -> FloorEdge:
 	var hit := player.move_and_collide(REACH, true)
 	if hit == null or hit.get_normal().y > -UP:
 		return null
@@ -41,7 +41,7 @@ static func under(player: Player, feet: Vector2) -> FloorEdge:
 		edge._cell = tiles.local_to_map(tiles.to_local(hit.get_position() - hit.get_normal() * INTO))
 	else:
 		edge.shape = hit.get_collider_shape() as Node2D
-		if edge.shape == null or _is_drawn(edge.body):
+		if edge.shape == null or _is_drawn(edge.body, drawn):
 			return null
 		edge.hung = HungFloor.of(edge.body)
 		var outline := edge._outline()
@@ -78,12 +78,9 @@ func is_same(other: FloorEdge) -> bool:
 	return body == other.body and (hung != null or shape != null and shape == other.shape and _first_edge == other._first_edge)
 
 
-static func _is_drawn(by: Node2D) -> bool:
-	for track: ReplayTrack in by.get_tree().get_nodes_in_group(ReplayTrack.GROUP):
-		var target := track.target()
-		if (target == by or target.is_ancestor_of(by)) and track.shows_floor() and not track.is_rooted() and not String(target.get_path()).contains("@"):
-			return true
-	return false
+static func _is_drawn(by: Node2D, drawn: Array[Node2D]) -> bool:
+	return drawn.any(func(target: Variant) -> bool:
+		return is_instance_valid(target) and (target == by or (target as Node).is_ancestor_of(by)))
 
 
 func _lay(a: Vector2, b: Vector2) -> void:

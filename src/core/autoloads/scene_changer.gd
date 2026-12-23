@@ -5,11 +5,17 @@ signal scene_load_failed(path: String)
 
 const QUIT_WAIT_MSEC := 3000
 
+var packs := WorldPacks.new()
+
 var _loading_path := ""
 var _is_quitting := false
 # not a task of the worker pool, godot 4.8 locks up for good when one compiles a script that preloads a scene
 var _loader := Thread.new()
 var _loader_path := ""
+
+
+func _ready() -> void:
+	add_child(packs)
 
 
 func is_changing_scene() -> bool:
@@ -18,12 +24,16 @@ func is_changing_scene() -> bool:
 
 func load_ahead(path: String) -> void:
 	# a build without threads says ok and starts nothing
-	if not _is_quitting and _loader.start(ResourceLoader.load.bind(path)) == OK and _loader.is_started():
+	if not _is_quitting and packs.is_there(path) and _loader.start(ResourceLoader.load.bind(path)) == OK and _loader.is_started():
 		_loader_path = path
 
 
 func is_loading_ahead() -> bool:
 	return _loader_path != "" and _loader.is_alive()
+
+
+func is_thread_busy() -> bool:
+	return _loader.is_alive()
 
 
 ## something smaller on the same thread, null when a scene change cuts in
@@ -86,11 +96,25 @@ func _load(path: String) -> PackedScene:
 	LoadingScreen.show_loading_screen(true, level.title if level != null else "")
 	if _loader.is_started():
 		await _take_loaded()
+	if not packs.is_there(path) and not await _has_come(path, level.title):
+		return null
 	load_ahead(path)
 	# a browser may refuse the thread
 	if not _loader.is_started():
 		return null if _is_quitting else load(path) as PackedScene
 	return await _take_loaded()
+
+
+## false when its world cannot be had
+func _has_come(path: String, title: String) -> bool:
+	packs.try_again()
+	while not packs.is_there(path):
+		if _is_quitting or packs.has_failed(path):
+			return false
+		if packs.share(path) < 1.0:
+			LoadingScreen.show_arrival(packs.share(path), title)
+		await get_tree().process_frame
+	return true
 
 
 func _take_loaded() -> PackedScene:

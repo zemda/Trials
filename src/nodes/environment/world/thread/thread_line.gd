@@ -19,6 +19,8 @@ const OVERLAP := 5.0
 const WEIGHED_FROM := 12.0
 ## seconds a loose one takes to lie close under a wheel
 const PRESS_TIME := 0.06
+## it runs over who holds on to it, under his fists
+const IN_FRONT := 2
 ## the notes of the music, a thread rings on the one next to its length
 const NOTES: Array[float] = [0.5, 0.595, 0.667, 0.749, 0.891, 1.0, 1.189, 1.335, 1.498, 1.782, 2.0]
 
@@ -76,6 +78,7 @@ var _was_on := false
 var _fall := 0.0
 var _trim := Vector2.ZERO
 var _sag := 0.0
+var _ends_at := Callable()
 ## physics frame somebody last moved its ends
 var _led := -2
 ## px something heavy gives it, where, and the physics frame it last did
@@ -200,10 +203,12 @@ func stretch(a: Vector2, b: Vector2) -> void:
 	set_process(true)
 
 
-## straight between where it began and somebody it hauls there
-func tighten(to: Vector2, tint: Color, delta: float) -> void:
+## straight between where it began and somebody it hauls there, who says where it ends a share of the tick on
+func tighten(ends_at: Callable, tint: Color, delta: float) -> void:
 	if way != Way.TIGHT:
 		way = Way.TIGHT
+		_ends_at = ends_at
+		z_index = 0
 		changes += 1
 		collision_layer = 0
 		ladder.take_down()
@@ -213,7 +218,7 @@ func tighten(to: Vector2, tint: Color, delta: float) -> void:
 		_string.tune(9.0, damping)
 		_pluck(140.0, 0.6, &"taut")
 		set_process(true)
-	_lead(began, to)
+	_lead(began, ends_at.call(1.0))
 	_string.step(delta)
 
 
@@ -395,7 +400,7 @@ func _process(_delta: float) -> void:
 	if _is_led():
 		pulled = Engine.get_physics_interpolation_fraction()
 	var a := to_local(_from_left.lerp(left, pulled))
-	var b := to_local(_from_right.lerp(right, pulled))
+	var b := to_local(_from_right.lerp(right, pulled) if way != Way.TIGHT else _ends_at.call(Engine.get_physics_interpolation_fraction()))
 	if way == Way.ROLLING:
 		var rolled := smoothstep(0.0, 1.0, minf(_age / roll_time, 1.0))
 		b = b.lerp(a, rolled)

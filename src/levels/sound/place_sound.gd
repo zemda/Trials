@@ -120,8 +120,8 @@ func _breathe() -> void:
 		var drift := DRIFTS[i] * _time
 		_beds[i].pitch_scale = 1.0 + _level.kit.drifts * sin(drift.x)
 		gust += _level.kit.drifts * SWELLS * sin(drift.y)
-		_beds[i].volume_linear = here * sqrt(_level.openness) * db_to_linear(gust)
-	_room.volume_linear = here * sqrt(1.0 - _level.openness)
+		_beds[i].volume_linear = _playing.gain(_playing.bed) * here * sqrt(_level.openness) * db_to_linear(gust)
+	_room.volume_linear = _playing.gain(_playing.room) * here * sqrt(1.0 - _level.openness)
 
 
 func _now_and_then(delta: float) -> void:

@@ -70,7 +70,7 @@ func _ready() -> void:
 
 	_player = GameManager.get_player()
 	# the level before may have ended with the view resting
-	if _player.is_node_ready() and _player.camera.halls == null:
+	if _player.is_node_ready() and _player.camera.follower == null:
 		_player.camera.follow()
 	_player.player_death.connect(_on_player_death)
 	_player.abilities.set_all(abilities | (GameManager.session.carried if carries_abilities else 0))

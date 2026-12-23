@@ -22,7 +22,7 @@ const RISES := 60.0
 ## goes along with him instead of the rest
 @export var leads_him := false
 ## the same with a house at speed, so his steps on it do not shake the picture
-@export var leads: WalkingHouse
+@export var leads: Node2D
 ## where he is in the picture then, from the left
 @export_range(0.1, 0.5, 0.01) var place := 0.25
 ## px over him that stay in the picture between these two, elsewhere it lies on its bottom limit
@@ -127,7 +127,7 @@ func _lies(camera: PlayerCamera) -> float:
 func _lead(player: Player, inside: bool) -> void:
 	var camera := player.camera
 	if inside:
-		var x := player.global_position.x if leads == null else leads.at.x
+		var x := player.global_position.x if leads == null else leads.global_position.x
 		var at := Vector2(x + camera.half_view().x * (1.0 - 2.0 * _place), _height(player))
 		if _holds and not _back:
 			camera.rest_on(at)

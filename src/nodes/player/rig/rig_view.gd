@@ -48,6 +48,20 @@ func line_held_at(fraction: float) -> Vector2:
 	return (from[RigPose.HAND_L].lerp(to[RigPose.HAND_L], fraction) + from[RigPose.HAND_R].lerp(to[RigPose.HAND_R], fraction)) * 0.5
 
 
+## a joint of the drawn figure part of the way through this tick, INF without one
+func joint_at(joint: int, fraction: float) -> Vector2:
+	if not _captured or _current.hidden:
+		return Vector2.INF
+	var from: PackedVector2Array = _previous.points
+	return from[joint].lerp(_current.points[joint], fraction)
+
+
+func further_fist(from: Vector2, fraction: float) -> Vector2:
+	var left := joint_at(RigPose.HAND_L, fraction)
+	var right := joint_at(RigPose.HAND_R, fraction)
+	return left if left.distance_squared_to(from) > right.distance_squared_to(from) else right
+
+
 func _draw_over(pose: RefCounted) -> void:
 	if debug and not pose.hidden:
 		_draw_debug(pose)

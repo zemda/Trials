@@ -2,8 +2,6 @@ class_name HouseView
 extends ColorRect
 ## Her whole house, which its shader draws as one room. Hands it his look, her eyes and the morning that comes when she is gone.
 
-## a second, how fast his light swings round
-const TURNS := 9.0
 ## a second, how fast the hall fills with hers
 const FLARES := 12.0
 ## px she may be behind the middle of the view
@@ -38,7 +36,6 @@ var _plane: VistaPlane
 var _gaze: PlayerGaze
 var _morning: CanvasItem
 var _her: MaskLook
-var _side := 1.0
 var _gold := 0.0
 var _stirs := 0.0
 var _wound := 0.0
@@ -68,10 +65,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _gaze == null and not _find_them():
 		return
-	_side = move_toward(_side, float(_gaze.side), delta * TURNS)
 	_stirs += delta
-	if (_coil.x - _gaze.eyes().x) * _side < 0.0:
-		_wound += winds * absf(_side) * delta
+	if (_coil.x - _gaze.eyes().x) * _gaze.light_side < 0.0:
+		_wound += winds * absf(_gaze.light_side) * delta
 	_meet_her(delta)
 	if _dawn() < 1.0:
 		_greeted = 0.0
@@ -134,7 +130,7 @@ func _show() -> void:
 	size = _plane.size
 	_paint.set_shader_parameter(VIEW, _plane.view_center())
 	_paint.set_shader_parameter(EYES, _gaze.eyes())
-	_paint.set_shader_parameter(SIDE, _side)
+	_paint.set_shader_parameter(SIDE, _gaze.light_side)
 	_paint.set_shader_parameter(GOLD, _gold)
 	_paint.set_shader_parameter(DAWN, _dawn())
 	_paint.set_shader_parameter(STIRS, _stirs)

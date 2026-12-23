@@ -15,7 +15,6 @@ script = ExtResource("3")
 theme = "res://levels/background/themes/moonlit.tres"
 ground = "res://ui/world_window/grounds/ledge.tscn"
 spot = Vector2(308, -240)
-beside = Vector2(-124, 0)
 word = "res://ui/title_word/TitleWord.tscn"
 anchor = Vector2(164, 128)
 backdrop_height = -100.0

@@ -67,6 +67,12 @@ func _stop_fade() -> void:
 		_fade_tween.kill()
 
 
+func show_arrival(share: float) -> void:
+	_dot_timer.stop()
+	_loading_text.text = "Loading %d %%" % int(share * 100.0)
+	update_progress(share)
+
+
 func update_progress(value: float) -> void:
 	var percent = value
 	if value <= 1.0:

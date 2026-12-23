@@ -14,8 +14,7 @@ func _init(player: Player, level: Node = null) -> void:
 	_player = player
 	_hook = player.get_node("GrapplingHook") as GrapplingHook
 	if level != null:
-		_collect(level)
-		_floors = FloorRecorder.new(player)
+		_floors = FloorRecorder.new(player, _collect(level))
 
 
 func begin(start: float, interval: float) -> void:
@@ -57,7 +56,7 @@ func take() -> RecordingPart:
 	return full
 
 
-func _collect(level: Node) -> void:
+func _collect(level: Node) -> Array[ReplayTrack]:
 	var tracks: Array[ReplayTrack] = []
 	for track: ReplayTrack in level.get_tree().get_nodes_in_group(ReplayTrack.GROUP):
 		# nodes made in play have no lasting name to find them by
@@ -67,3 +66,4 @@ func _collect(level: Node) -> void:
 	var names := NameTable.new()
 	for track in tracks:
 		_things.append(TrackRecorder.new(level, track, names))
+	return tracks

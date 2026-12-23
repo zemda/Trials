@@ -1,6 +1,7 @@
 class_name AbilityHud
 extends CanvasLayer
 
+const GROUP := &"ability_hud"
 const SLOT_FRAME: StyleBox = preload("res://ui/ability_hud/slot_frame.tres")
 const CARD_HOLD := 2.5
 const CARD_FADE := 0.4

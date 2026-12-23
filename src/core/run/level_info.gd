@@ -11,10 +11,10 @@ extends Resource
 @export var place: String
 @export var view: LevelView
 @export var board: String
+## where the web build keeps what only this level needs, empty for what is there from the start
+@export var pack: String
 ## none keeps the usual track
-@export var music: AudioStream
-## the end screen says it when a whole run ends here, empty keeps its usual words
-@export var farewell: String
+@export_file_path("*.ogg", "*.tres") var music: String
 ## what killed him stays in the picture until it is black, only then all goes back
 @export var hit_stays := false
 

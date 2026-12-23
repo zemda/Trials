@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" path="res://ui/world_window/WorldWindow.tscn" id="9_world"]
 [ext_resource type="PackedScene" path="res://ui/start_screen/saved_run/SavedRunPrompt.tscn" id="13_prompt"]
 
-[node name="StartScreen" type="CanvasLayer" groups=["ui_screen"]]
+[node name="StartScreen" type="CanvasLayer"]
 physics_interpolation_mode = 2
 script = ExtResource("1_j518t")
 

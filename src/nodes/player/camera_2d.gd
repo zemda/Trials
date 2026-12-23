@@ -14,11 +14,10 @@ const ALOFT := 1.6
 @export_range(1, 100.0) var max_smoothing_speed: float = 15.0
 @export_range(1, 100.0) var velocity_threshold: float = 300.0
 
-## the halls of a level that can turn over, there the camera follows by hand
-var halls: HallMirror = null:
+## set by a world that moves the view by hand, instead of the engine
+var follower: CameraFollower = null:
 	set(value):
-		halls = value
-		_follow = null if value == null else CameraFollow.new(self, _player, value)
+		follower = value
 		_leave_to_engine(value == null)
 
 var limits: CameraLimits
@@ -27,7 +26,6 @@ var _player: Player
 var _hook: GrapplingHook
 var _cut_at := -SETTLES
 var _lead: CameraLead
-var _follow: CameraFollow
 # middle of the view without the lead
 var _center := Vector2.ZERO
 
@@ -65,8 +63,8 @@ func _on_tick_start() -> void:
 func cut() -> void:
 	_cut_at = Engine.get_physics_frames()
 	limits.settle()
-	if _follow != null:
-		_follow.cut()
+	if follower != null:
+		follower.cut()
 	else:
 		var smoothing := position_smoothing_enabled
 		position_smoothing_enabled = false
@@ -81,7 +79,7 @@ func cut() -> void:
 
 ## the hall turned over with him in this tick, the picture stays the same
 func go_over() -> void:
-	if _follow != null and _follow.turn():
+	if follower != null and follower.turn():
 		_flip_centers()
 
 
@@ -104,11 +102,11 @@ func pan_back() -> void:
 
 
 func _pan(turn: Callable) -> void:
-	if _follow == null and not has_cut():
+	if follower == null and not has_cut():
 		limits.catch(turn)
 		return
 	turn.call()
-	if _follow == null:
+	if follower == null:
 		cut()
 
 
@@ -215,29 +213,29 @@ func _physics_process(delta: float) -> void:
 	# before the new offset, which the engine may or may not have applied yet
 	_new_center = get_screen_center_position()
 	# with smooth motion the engine would also smooth on every parent move, twice per tick in all
-	set_notify_transform(_follow != null or not is_physics_interpolated_and_enabled())
-	_lead.update(delta, get_viewport_rect().size / zoom.abs(), Transform2D.IDENTITY if halls == null else halls.picture())
-	if _follow == null:
+	set_notify_transform(follower != null or not is_physics_interpolated_and_enabled())
+	_lead.update(delta, get_viewport_rect().size / zoom.abs(), Transform2D.IDENTITY if follower == null else follower.picture())
+	if follower == null:
 		offset = _within_limits(_lead.offset) + _shake_offset(delta)
 	var speed_ratio := clampf(_player.velocity.length() / velocity_threshold, 0.0, 1.0)
 	if _player.velocity.y > 200:
 		speed_ratio = clampf(speed_ratio * 1.5, 0.0, 1.0)
 	position_smoothing_speed = lerpf(base_smoothing_speed, max_smoothing_speed, speed_ratio)
-	if _follow != null:
+	if follower != null:
 		_step_by_hand(delta)
 
 
 func _step_by_hand(delta: float) -> void:
 	var over := zoom.y < 0.0
-	_follow.step(_lead.offset, _shake_offset(delta), delta)
+	follower.step(_lead.offset, _shake_offset(delta), delta)
 	if zoom.y < 0.0 != over:
 		_flip_centers()
 
 
 func _flip_centers() -> void:
-	_new_center = halls.flip * _new_center
-	_last_center = halls.flip * _last_center
-	_older_center = halls.flip * _older_center
+	_new_center = follower.flip() * _new_center
+	_last_center = follower.flip() * _last_center
+	_older_center = follower.flip() * _older_center
 
 
 # the engine adds the offset after its limits, so a lead may only use the room left between the view and them

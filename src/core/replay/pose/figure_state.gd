@@ -10,6 +10,7 @@ const LOOKS := 21
 const CLIMBS := 25
 ## he took or let go of the rope on this very tick, not between two samples
 const GRIP_CHANGED := 26
+const TIGHT := 27
 
 ## a recording keeps one direction of a rope, to about where the fists are on it
 const FISTS := 18.0
@@ -24,15 +25,20 @@ static func of(player: Player) -> int:
 	var way := player.camera.mouse_world() - player.global_position - HEAD
 	var bits := RigStateCodec.pack_player(player)
 	var rope := PlayerSense.held_rope(player) if player.is_attached_to_rope else null
+	var hauler := Hauler.of(player)
+	var hauled := hauler != null and hauler.comes_from().is_finite()
 	if rope != null:
 		bits = RigStateCodec.pointing(bits, PlayerSense.up_along_rope(rope, Climbable.hands_of(player), FISTS))
+	elif hauled:
+		bits = RigStateCodec.pointing(bits, hauler.comes_from() - Climbable.hands_of(player))
 	return bits \
 			| _side(Input.get_axis(&"move_left", &"move_right")) << STEERS \
 			| _side(against) << LEANS_ON \
 			| int(player.ward.is_up()) << WARDS \
 			| posmod(roundi(way.angle() / TAU * WAYS), WAYS) << LOOKS \
 			| int(rope != null and rope.is_climbed()) << CLIMBS \
-			| int(player.rope_changed_at == Engine.get_physics_frames()) << GRIP_CHANGED
+			| int(player.rope_changed_at == Engine.get_physics_frames()) << GRIP_CHANGED \
+			| int(hauled or rope != null and rope.is_tight()) << TIGHT
 
 
 ## goes over what RigStateCodec.apply filled in
@@ -46,7 +52,10 @@ static func apply(into: MotionInput, state: int, place: Vector2) -> void:
 		into.wall_face = place.x + leans * RigBody.HALF_WIDTH
 	into.warding = (state >> WARDS) & 1 != 0
 	into.aim = place + HEAD + Vector2.from_angle((state >> LOOKS) * TAU / WAYS) * 48.0
-	if not into.on_rope:
+	into.tight = has(state, TIGHT)
+	if into.tight:
+		into.rope_up = RigStateCodec.decode_dir(state)
+	elif not into.on_rope:
 		return
 	# the codec takes any slide along the rope for climbing and hangs him higher than he does
 	if not has(state, CLIMBS):

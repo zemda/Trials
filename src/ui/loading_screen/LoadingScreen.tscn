@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ddf4yipqh1un5" path="res://ui/loading_screen/loading_screen.gd" id="1_qqmno"]
 [ext_resource type="Theme" path="res://ui/ui_theme.tres" id="2_theme"]
 
-[node name="LoadingScreen" type="CanvasLayer" groups=["ui_screen"]]
+[node name="LoadingScreen" type="CanvasLayer"]
 layer = 2
 physics_interpolation_mode = 2
 script = ExtResource("1_qqmno")

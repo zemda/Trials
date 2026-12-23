@@ -93,7 +93,8 @@ func prepare_for_new_game() -> void:
 
 
 func load_level(scene: String) -> void:
-	_music.play_for(scene)
+	if SceneChanger.packs.is_there(scene):
+		_music.play_for(scene)
 	_change_scene(scene)
 
 
@@ -202,6 +203,7 @@ func _on_scene_loaded() -> void:
 			delete_player()
 		return
 	var level := get_tree().current_scene as LevelManager
+	_music.play_for(level.scene_file_path)
 	saves.enter(level)
 	if not level.is_respawning():
 		enable_player_input()

@@ -34,13 +34,13 @@ func _process(_delta: float) -> void:
 	
 
 	text += "\nScene Info:\n"
-	var enemies_count = get_tree().get_nodes_in_group("Enemies").size()
-	var checkpoints_count = get_tree().get_nodes_in_group("checkpoints").size()
+	var enemies_count = get_tree().get_nodes_in_group(Enemy.ENEMIES).size()
+	var checkpoints_count = get_tree().get_nodes_in_group(Checkpoint.GROUP).size()
 	text += "- Enemies count: " + str(enemies_count) + "\n"
 	text += "- Checkpoints count: " + str(checkpoints_count) + "\n"
 	
 
-	var player = get_tree().get_first_node_in_group("Player")
+	var player = get_tree().get_first_node_in_group(Player.GROUP)
 	if player:
 		text += "\nPlayer Info:\n"
 		text += "- Position: " + str(Vector2i(player.global_position)) + "\n"
