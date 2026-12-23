@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="calf"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="inside"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/calf/calf_herding.tscn" id="herding"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/gable_bell.tscn" id="gable"]
+[ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
 
 [node name="LastVillage" type="Node2D"]
 
@@ -20,6 +22,9 @@ pasture = Vector2(5504, 6176)
 [node name="TowerInn" parent="." instance=ExtResource("inn")]
 position = Vector2(6432, 648)
 pasture = Vector2(5728, 6432)
+
+[node name="Checkpoint" parent="TowerInn/Deck" instance=ExtResource("flag")]
+position = Vector2(24, -20)
 
 [node name="MiddleBarn" parent="." instance=ExtResource("barn")]
 position = Vector2(6712, 648)
@@ -36,35 +41,47 @@ pasture = Vector2(6360, 7160)
 [node name="GapBarn" parent="." instance=ExtResource("barn")]
 position = Vector2(8000, 648)
 row = 211.0
+stands_back = true
 pasture = Vector2(8000, 8000)
 stroll = 0.0
 
 [node name="GapBarn3" parent="." instance=ExtResource("barn")]
 position = Vector2(8608, 648)
 row = 211.0
+stands_back = true
 pasture = Vector2(8608, 8608)
 stroll = 0.0
 
 [node name="GapInn" parent="." instance=ExtResource("inn")]
 position = Vector2(9216, 648)
 row = 211.0
+stands_back = true
 pasture = Vector2(9216, 9216)
 stroll = 0.0
 
 [node name="GapBarn2" parent="." instance=ExtResource("barn")]
 position = Vector2(9824, 648)
 row = 211.0
+stands_back = true
 pasture = Vector2(9824, 9824)
 stroll = 0.0
 
 [node name="LastBarn" parent="." instance=ExtResource("barn")]
-position = Vector2(10588, 648)
-pasture = Vector2(10588, 11228)
+position = Vector2(10652, 648)
+pasture = Vector2(10652, 11292)
+patience = 0.8
 held = true
 
 [node name="Inside" parent="LastBarn" node_paths=PackedStringArray("house") instance=ExtResource("inside")]
 house = NodePath("..")
 porches = Vector2(64, 0)
+
+[node name="Gable" parent="LastBarn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("gable")]
+position = Vector2(-86, -64)
+post_right = true
+house = NodePath("../..")
+comes_back = 64.0
+coaxes_below = 144.0
 
 [node name="Calf" parent="." instance=ExtResource("calf")]
 position = Vector2(10436, 648)

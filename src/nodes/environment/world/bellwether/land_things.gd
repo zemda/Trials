@@ -21,6 +21,8 @@ const GIVES_WAY := 0.4
 @export var stops_on: WalkingHouse
 ## px down that they go out of his way then
 @export var gives_way := 320.0
+## or they run on behind the houses and kill nobody
+@export var runs_on := false
 
 var _things: Array[Node2D] = []
 var _places := PackedVector2Array()
@@ -60,11 +62,13 @@ func _physics_process(delta: float) -> void:
 		if not _is_there():
 			return
 		_runs = true
+		_disarm(false)
 		for i in _things.size():
 			_things[i].visible = true
 			_put(i, _places[i])
 	if _over < 0.0 and stops_on != null and WalkingHouse.mount() == stops_on:
 		_over = 0.0
+		_disarm(runs_on)
 	elif _over >= 0.0:
 		_over += delta
 	for i in _things.size():
@@ -95,10 +99,16 @@ func _slide(i: int, gone: float) -> void:
 			_put_away(i)
 		return
 	thing.position.x = x
-	if _over >= 0.0 and (thing.position.y != _places[i].y or thing.global_position.x > stops_on.at.x + stops_on.build.deck.x):
+	if _over >= 0.0 and not runs_on and (thing.position.y != _places[i].y or thing.global_position.x > stops_on.at.x + stops_on.build.deck.x):
 		thing.position.y = _places[i].y + gives_way * _over / GIVES_WAY
 		if _over >= GIVES_WAY:
 			_put_away(i)
+
+
+func _disarm(harmless: bool) -> void:
+	for thing in _things:
+		if thing is Sweep:
+			(thing as Sweep).harmless = harmless
 
 
 func _go_round(gone: float) -> void:

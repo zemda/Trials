@@ -23,6 +23,7 @@ script = ExtResource("1")
 body = ExtResource("2")
 lights = ExtResource("3")
 flank = ExtResource("7")
+between_windows = PackedFloat32Array(84)
 floor_spot = Vector2(104, 150)
 ridge = 104.0
 chimneys = PackedVector2Array(58, 128)

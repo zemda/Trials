@@ -4,12 +4,6 @@
 
 [node name="B08TheChannel" type="Node2D" unique_id=718765909]
 
-[node name="Frame" type="ReferenceRect" parent="."]
-offset_top = -172.0
-offset_right = 176.0
-offset_bottom = 308.0
-mouse_filter = 2
-
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(-2784, -8)
 

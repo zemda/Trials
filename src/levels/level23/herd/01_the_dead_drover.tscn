@@ -1,20 +1,20 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_prpb2"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_wdduv"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_0xcrs"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/drover.tscn" id="x_drover"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/creel.svg" id="p_creel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/pail.svg" id="p_pail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/bollard.svg" id="p_bollard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/boat.svg" id="p_boat"]
+
+[sub_resource type="RectangleShape2D" id="Edge"]
+size = Vector2(16, 480)
 
 [node name="B01TheDeadDrover" type="Node2D" unique_id=1768860706]
 
 [node name="Tiles" parent="." unique_id=1800431598 instance=ExtResource("1_prpb2")]
-tile_map_data = PackedByteArray("AAAAAAoAAQAAAAMAAAABAAoAAQABAAMAAAACAAoAAQABAAMAAAADAAoAAQABAAMAAAAEAAoAAQABAAMAAAAFAAoAAQABAAMAAAAGAAoAAQABAAMAAAAHAAoAAQABAAMAAAAIAAoAAQABAAMAAAAJAAoAAQABAAMAAAAKAAoAAQABAAMAAAALAAoAAQABAAMAAAAMAAoAAQABAAMAAAANAAoAAQACAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=969818749]
-offset_top = -172.0
-offset_right = 1024.0
-offset_bottom = 308.0
-mouse_filter = 2
+tile_map_data = PackedByteArray("AAD5/woAAQAAAAMAAAD6/woAAQABAAMAAAD7/woAAQABAAMAAAD8/woAAQABAAMAAAD9/woAAQABAAMAAAD+/woAAQABAAMAAAD//woAAQABAAMAAAAAAAoAAQABAAMAAAABAAoAAQABAAMAAAACAAoAAQABAAMAAAADAAoAAQABAAMAAAAEAAoAAQABAAMAAAAFAAoAAQABAAMAAAAGAAoAAQABAAMAAAAHAAoAAQABAAMAAAAIAAoAAQABAAMAAAAJAAoAAQABAAMAAAAKAAoAAQABAAMAAAALAAoAAQABAAMAAAAMAAoAAQABAAMAAAANAAoAAQACAAMAAAA=")
 
 [node name="Entry" type="Marker2D" parent="." unique_id=2030030155]
 position = Vector2(48, 152)
@@ -24,5 +24,39 @@ position = Vector2(48, 140)
 
 [node name="Pieces" type="Node2D" parent="." unique_id=893438465]
 
+[node name="Creel" type="Sprite2D" parent="Pieces"]
+z_index = -1
+position = Vector2(92, 137)
+texture = ExtResource("p_creel")
+centered = false
+
+[node name="Pail" type="Sprite2D" parent="Pieces"]
+z_index = -1
+position = Vector2(150, 138)
+texture = ExtResource("p_pail")
+centered = false
+
+[node name="Bollard" type="Sprite2D" parent="Pieces"]
+z_index = -1
+position = Vector2(200, 130)
+texture = ExtResource("p_bollard")
+centered = false
+
 [node name="Drover" parent="Pieces" instance=ExtResource("x_drover")]
 position = Vector2(176, 160)
+
+[node name="Boat" type="StaticBody2D" parent="Pieces"]
+z_index = -1
+position = Vector2(-108, 160)
+
+[node name="Hull" type="Sprite2D" parent="Pieces/Boat"]
+position = Vector2(0, -37)
+texture = ExtResource("p_boat")
+centered = false
+
+[node name="Sides" type="CollisionPolygon2D" parent="Pieces/Boat"]
+polygon = PackedVector2Array(2, -21, 108, -21, 100, -8, 90, 0, 18, 0, 8, -10)
+
+[node name="Edge" type="CollisionShape2D" parent="Pieces/Boat"]
+position = Vector2(-12, -140)
+shape = SubResource("Edge")

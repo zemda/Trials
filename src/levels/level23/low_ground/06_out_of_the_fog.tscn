@@ -1,36 +1,19 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_1bwl3"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_8uoex"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_uapn4"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="4_u5ptm"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="5_h834t"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="6_fqwhc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_6_stage_deck.svg" id="1_6_stage_deck"]
 
 [node name="B06OutOfTheFog" type="Node2D" unique_id=814201855]
 
-[node name="Tiles" parent="." unique_id=1755175831 instance=ExtResource("1_1bwl3")]
+[node name="Tiles" parent="." unique_id=1755175831 groups=["timber"] instance=ExtResource("1_1bwl3")]
 tile_map_data = PackedByteArray("AAAaAAAAAQAAAAMAAAAbAAAAAQABAAMAAAAcAAAAAQABAAMAAAAdAAAAAQABAAMAAAAeAAAAAQABAAMAAAAfAAAAAQABAAMAAAAgAAAAAQABAAMAAAAhAAAAAQABAAMAAAAiAAAAAQABAAMAAAAjAAAAAQABAAMAAAAkAAAAAQABAAMAAAAlAAAAAQABAAMAAAAmAAAAAQABAAMAAAAnAAAAAQABAAMAAAAoAAAAAQABAAMAAAApAAAAAQABAAMAAAAqAAAAAQABAAMAAAArAAAAAQABAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=2048360004]
-offset_top = -172.0
-offset_right = 416.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=918981273]
 position = Vector2(-96, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1695464105]
-z_index = -4
-offset_left = -136.0
-offset_top = -120.0
-offset_right = -136.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_8uoex")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.6"
 
 [node name="Checkpoint" parent="." unique_id=1074605195 instance=ExtResource("3_uapn4")]
 position = Vector2(-96, -20)
@@ -56,3 +39,10 @@ position = Vector2(456, 0)
 count = 3
 spread = 19.0
 shy = 95.0
+
+[node name="Deck" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(382, -12)
+texture = ExtResource("1_6_stage_deck")
+centered = false

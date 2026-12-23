@@ -1,35 +1,18 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_4ojsl"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_xi4rm"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_u8fm2"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_4_stage_deck.svg" id="1_4_stage_deck"]
 
 [node name="B04TheFirstBell" type="Node2D" unique_id=1923307577]
 
-[node name="Tiles" parent="." unique_id=734855863 instance=ExtResource("1_4ojsl")]
+[node name="Tiles" parent="." unique_id=734855863 groups=["timber"] instance=ExtResource("1_4ojsl")]
 tile_map_data = PackedByteArray("AAA4AAAAAQAAAAMAAAA5AAAAAQABAAMAAAA6AAAAAQABAAMAAAA7AAAAAQABAAMAAAA8AAAAAQABAAMAAAA9AAAAAQABAAMAAAA+AAAAAQABAAMAAAA/AAAAAQABAAMAAABAAAAAAQABAAMAAABBAAAAAQACAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=2049004744]
-offset_top = -172.0
-offset_right = 1056.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1855226474]
 position = Vector2(32, -8)
-
-[node name="Number" type="Label" parent="." unique_id=2107081344]
-z_index = -4
-offset_left = -8.0
-offset_top = -120.0
-offset_right = -8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_xi4rm")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.4"
 
 [node name="Checkpoint" parent="." unique_id=1235003575 instance=ExtResource("3_u8fm2")]
 position = Vector2(32, -20)
@@ -49,3 +32,10 @@ hangs = 80.0
 position = Vector2(928, -80)
 reach = 800.0
 hangs = 80.0
+
+[node name="Deck" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(862, -12)
+texture = ExtResource("1_4_stage_deck")
+centered = false

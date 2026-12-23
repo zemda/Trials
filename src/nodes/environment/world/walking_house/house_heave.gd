@@ -10,13 +10,18 @@ const LEAP := 1.2
 const UNDER := 340.0
 const DROWNS := 0.9
 const WAKE := 1.6
+const SIGH := 2.6
 
 # px over where it walks
 var value := 0.0
+# px it goes down when it drowns
+var under := UNDER
 
 var _ducks := INF
 var _leaps := INF
 var _drowns := INF
+var _sighs := INF
+var _sigh := Vector2.ZERO
 var _asleep := false
 # it has lain down and no ring wakes it
 var _for_good := false
@@ -28,6 +33,7 @@ func reset(asleep := false) -> void:
 	_ducks = INF
 	_leaps = INF
 	_drowns = INF
+	_sighs = INF
 	_asleep = asleep
 	_for_good = false
 	_turned = INF
@@ -69,7 +75,7 @@ func holds_still() -> bool:
 func is_still() -> bool:
 	var settled := _turned >= (DUCK.x if _asleep else WAKE)
 	var drowning := _drowns != INF and not is_drowned()
-	return settled and not drowning and _ducks > DUCK.x + DUCK.y + DUCK.z and _leaps > LEAP
+	return settled and not drowning and _ducks > DUCK.x + DUCK.y + DUCK.z and _leaps > LEAP and _sighs > SIGH
 
 
 # again while it is down keeps it there
@@ -94,6 +100,20 @@ func leap() -> void:
 		_leaps = 0.0
 
 
+# y px down and up again like a breath, x px aside meanwhile
+func sigh(by: Vector2) -> bool:
+	if _sighs < SIGH:
+		return false
+	_sighs = 0.0
+	_sigh = by
+	return true
+
+
+# px it lies aside of its place
+func aside() -> float:
+	return _sigh.x * sin(PI * _sighs / SIGH) if _sighs < SIGH else 0.0
+
+
 func drown() -> bool:
 	if _drowns != INF:
 		return false
@@ -109,9 +129,12 @@ func step(delta: float) -> void:
 	_ducks += delta
 	_leaps += delta
 	_drowns += delta
+	_sighs += delta
 	_turned += delta
 	var down := smoothstep(0.0, DUCK.x, _ducks) - smoothstep(0.0, DUCK.z, _ducks - DUCK.x - DUCK.y)
 	var up := sin(PI * _leaps / LEAP) if _leaps < LEAP else 0.0
 	value = HIGH * (up - maxf(down, kneels()))
+	if _sighs < SIGH:
+		value -= _sigh.y * sin(TAU * _sighs / SIGH) * (1.0 - 0.4 * _sighs / SIGH)
 	if _drowns != INF:
-		value -= UNDER * pow(minf(_drowns / DROWNS, 1.0), 1.6)
+		value -= under * pow(minf(_drowns / DROWNS, 1.0), 1.6)

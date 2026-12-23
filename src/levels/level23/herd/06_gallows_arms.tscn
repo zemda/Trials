@@ -7,14 +7,13 @@
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="x_map"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="x_ring"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="x_sweep"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/irons.svg" id="p_irons"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_lamp.tscn" id="p_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/hanged.svg" id="p_hanged"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="x_sways"]
 
 [node name="B06GallowsArms" type="Node2D" unique_id=850634547]
-
-[node name="Frame" type="ReferenceRect" parent="."]
-offset_top = -172.0
-offset_right = 1376.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(64, -8)
@@ -24,6 +23,19 @@ script = ExtResource("x_inrow")
 
 [node name="Ground" parent="Front" instance=ExtResource("x_map")]
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQACAAMAAAA=")
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Deck" parent="Front" instance=ExtResource("p_deck")]
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 128.0
+offset_bottom = 30.0
+
+[node name="Irons" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(12, -36)
+texture = ExtResource("p_irons")
+centered = false
 
 [node name="Checkpoint" parent="Front" instance=ExtResource("x_flag")]
 position = Vector2(72, -20)
@@ -35,28 +47,55 @@ reach = 320.0
 
 [node name="RingGallows" type="Sprite2D" parent="Front"]
 z_index = -1
-position = Vector2(320, 248)
+position = Vector2(304, 248)
 texture = ExtResource("x_gallows")
 centered = false
 offset = Vector2(-19, -384)
 flip_h = true
 
 [node name="Ring" parent="Front" instance=ExtResource("x_ring")]
-position = Vector2(328, -128)
+position = Vector2(312, -128)
 x_scale = 3
 one_time_use_chance = 0.35
 
 [node name="LastRingGallows" type="Sprite2D" parent="Front"]
 z_index = -1
-position = Vector2(1032, 248)
+position = Vector2(992, 248)
 texture = ExtResource("x_gallows")
 centered = false
 offset = Vector2(-19, -384)
 flip_h = true
 
 [node name="LastRing" parent="Front" instance=ExtResource("x_ring")]
-position = Vector2(1040, -128)
+position = Vector2(1000, -128)
 x_scale = 3
+
+[node name="Lantern" parent="Front" instance=ExtResource("p_lamp")]
+z_index = -1
+position = Vector2(8, 0)
+scale = Vector2(-1, 1)
+
+[node name="HangedGallows" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(738, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true
+
+[node name="Wind" type="Node2D" parent="Front" node_paths=PackedStringArray("swings")]
+z_index = -1
+position = Vector2(738, -126)
+script = ExtResource("x_sways")
+swings = [NodePath("Hanged")]
+swing = 0.07
+pace = 0.12
+
+[node name="Hanged" type="Sprite2D" parent="Front/Wind"]
+texture_filter = 1
+texture = ExtResource("p_hanged")
+centered = false
+offset = Vector2(-12, 0)
 
 [node name="Behind" type="Node2D" parent="."]
 script = ExtResource("x_inrow")

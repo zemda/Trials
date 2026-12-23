@@ -14,7 +14,7 @@ const RIDGE := -520.0
 const FLOOR := -144.0
 const BELLY := -128.0
 const WATER := -150.0
-const POOL_ENDS := Vector2(48.0, 390.0)
+const POOL_ENDS := Vector2(80.0, 390.0)
 const FRONT_WALL := 560.0
 const SILL_AT := Vector2(-16.0, -176.0)
 # what the bell tears out of the sill

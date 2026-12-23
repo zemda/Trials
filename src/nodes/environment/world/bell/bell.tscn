@@ -64,3 +64,4 @@ reach = 1200.0
 echo = 0.2
 
 [connection signal="rang" from="." to="Sound" method="ring"]
+[connection signal="muffled" from="." to="Sound" method="say" binds=[&"clank"]]

@@ -11,8 +11,12 @@ instance uniform float depth = 0.0;
 // 1 asleep, its windows are dead
 instance uniform float dark = 0.0;
 instance uniform float waterline = 0.0;
+// 1 comes out of the water, what is still under it does not show
+instance uniform float rises = 0.0;
 // 0 on dry land
 uniform float mirrors = 1.0;
+// px of fog between a thing and its image, which is torn by it too
+uniform float breaks = 0.0;
 
 // the white edge and the rings on the water
 uniform vec3 edge_color : source_color = vec3(0.78, 0.86, 0.84);
@@ -21,6 +25,8 @@ uniform vec3 edge_color : source_color = vec3(0.78, 0.86, 0.84);
 varying flat vec4 part;
 const vec3 BEFORE = vec3(0.012, 0.02, 0.024);
 const float BEFORE_ALPHA = 0.4;
+// wet wood without a light on it
+const vec3 ASLEEP = vec3(0.56, 0.5, 0.39);
 // px behind which the low clouds pass before a thing
 const float FAR = 6000.0;
 const float STREET_ENDS = 330.0;
@@ -46,7 +52,7 @@ void fragment() {
 	}
 	vec2 below = dFdy(UV) / dFdy(world.y);
 	vec4 paint = texture(TEXTURE, uv);
-	if (paint.a < 0.02 || (part.g > 0.5 && world.y < waterline)) {
+	if (paint.a < 0.02 || (part.g > 0.5 && world.y < waterline) || (rises > 0.5 && world.y > waterline)) {
 		discard;
 	}
 	if (part.b > 0.5) {
@@ -64,7 +70,7 @@ void fragment() {
 		fog = water_at(vec2(world.x - view_center.x, up), (view_center.y - waterline) / size, TIME, 0.5);
 		veil = mix(veil, 1.0, mix(0.35, 0.12, through));
 	}
-	vec3 color = mix(paint.rgb, vec3(dot(paint.rgb, vec3(0.3, 0.6, 0.1)) * 0.5), dark);
+	vec3 color = mix(paint.rgb, dot(paint.rgb, vec3(0.3, 0.6, 0.1)) * ASLEEP, dark);
 	float alpha = paint.a * part.a;
 	if (part.r > 0.5) {
 		float flare = part.r - 1.0;
@@ -109,6 +115,7 @@ void fragment() {
 		float waves = texture(fog_noise, vec2(there.x * 0.0061, under / size * 0.052 - TIME * 0.05)).r;
 		alpha *= part.r > 0.5 ? 0.8 * smoothstep(210.0, 20.0, under) * mix(0.16, 1.0, smoothstep(0.36, 0.6, waves + 8.0 / (12.0 + under))) : 0.78 * smoothstep(170.0, 0.0, under);
 		alpha *= (1.0 - gone * 0.6) * mirrors;
+		alpha *= breaks > 0.0 ? smoothstep(0.2, 1.0, under / breaks) * mix(0.25, 1.0, smoothstep(0.42, 0.56, waves)) : 1.0;
 		alpha = mix(alpha, paint.a * smoothstep(320.0, 0.0, under), through);
 	}
 	// thick fog lies on the water and hides where a thing meets its image

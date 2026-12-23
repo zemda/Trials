@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/candle_window.gd" id="1"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/walking_house/inn_lights.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/calf_lamp_glow.svg" id="4"]
+
+[sub_resource type="AtlasTexture" id="Panes"]
+atlas = ExtResource("3")
+region = Rect2(62, 151, 20, 20)
+
+[node name="CandleWindow" type="Node2D"]
+z_index = -1
+physics_interpolation_mode = 2
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Glow" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+
+[node name="Panes" type="Sprite2D" parent="."]
+texture = SubResource("Panes")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("2")

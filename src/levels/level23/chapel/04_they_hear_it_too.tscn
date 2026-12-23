@@ -5,4 +5,4 @@
 [node name="B04TheyHearItToo" type="Node2D" unique_id=1634781194]
 
 [node name="Checkpoint" parent="." instance=ExtResource("cp")]
-position = Vector2(288, -36)
+position = Vector2(300, -36)

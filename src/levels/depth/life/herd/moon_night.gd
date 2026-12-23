@@ -20,11 +20,13 @@ const FAR := 1000.0
 @export var moon_face: Texture2D
 ## from the middle of the view, up is above 0
 @export var moon_at := Vector2(-250.0, 165.0)
+## px it has gone aside, over the x of the view
+@export var moon_wanders: Curve
 @export var moon_size := 22.0
 @export var moonlight := Color(0.74, 0.84, 0.88)
 @export var water := 648.0
 
-var _now := Vector2(-1.0, -1.0)
+var _now := Vector3(-1.0, -1.0, 0.0)
 var _share := 0.0
 var _bows := PackedVector4Array()
 
@@ -32,7 +34,6 @@ var _bows := PackedVector4Array()
 func _ready() -> void:
 	_bows.resize(8)
 	_give(&"lake_thick", lake_thick)
-	_give(&"moon_at", moon_at)
 	_give(&"moonlight", moonlight)
 	_give(&"moon_face", moon_face)
 	_give(&"moon_size", moon_size)
@@ -49,11 +50,12 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	var center := DepthPlane.view_center(get_viewport())
-	var now := Vector2(minf(lake.sample_baked(center.x), water - center.y - OVER), starlight.sample_baked(center.x))
+	var now := Vector3(minf(lake.sample_baked(center.x), water - center.y - OVER), starlight.sample_baked(center.x), moon_wanders.sample_baked(center.x))
 	if not now.is_equal_approx(_now):
 		_now = now
 		_give(&"lake", now.x)
 		_give(&"starlight", now.y)
+		_give(&"moon_at", moon_at + Vector2(now.z, 0.0))
 	var share := smoothstep(ROOFS.x, ROOFS.y, now.x)
 	if share > 0.0 or _share > 0.0:
 		_leave_wakes(share)

@@ -5,17 +5,13 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/palm_print.tscn" id="print"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="hand"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_3_bundle.svg" id="bundle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_3_hat.svg" id="hat"]
 
 [node name="B03AtYourFeet" type="Node2D" unique_id=180918229]
 
 [node name="Tiles" parent="." unique_id=1075623072 instance=ExtResource("1_1f1hp")]
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQABAAMAAAAKAAAAAQABAAMAAAALAAAAAQACAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=347175013]
-offset_top = -172.0
-offset_right = 608.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=2103594302]
 position = Vector2(32, -8)
@@ -33,6 +29,21 @@ scale = Vector2(-1, 1)
 position = Vector2(432, 192)
 hears = Vector2(-400, 128)
 lies = 3.0
+rests_to = -1
+
+[node name="Bundle" type="Sprite2D" parent="Pieces"]
+z_index = -1
+texture_filter = 1
+position = Vector2(74, -29)
+texture = ExtResource("bundle")
+centered = false
+
+[node name="Hat" type="Sprite2D" parent="Pieces"]
+z_index = -1
+texture_filter = 1
+position = Vector2(132, -13)
+texture = ExtResource("hat")
+centered = false
 
 [node name="View" parent="Pieces" instance=ExtResource("view")]
 between = Vector2(1392, 2000)

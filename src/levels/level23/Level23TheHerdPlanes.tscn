@@ -48,11 +48,17 @@
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="46_outdoordep"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/palette.svg" id="47_palette"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/timber_face.svg" id="48_timberface"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/piles.svg" id="p_piles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/boat.svg" id="p_boat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/boat_light.svg" id="p_boatlight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/front_piles.svg" id="p_fpiles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/front_stakes.svg" id="p_fstakes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/front_rushes.svg" id="p_frushes"]
 
 [sub_resource type="Curve" id="Hours"]
 _limits = [0.0, 1, 0.0, 12416.0]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(4150, 0), 0.0, 0.0, 0, 0, Vector2(4560, 1), 0.0, 0.0, 0, 0, Vector2(5900, 1), 0.0, 0.0, 0, 0, Vector2(6300, 0), 0.0, 0.0, 0, 0, Vector2(12416, 0), 0.0, 0.0, 0, 0]
-point_count = 6
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(700, 0.4), 0.0, 0.0, 0, 0, Vector2(1300, 0.5), 0.0, 0.0, 0, 0, Vector2(1750, 0.5), 0.0, 0.0, 0, 0, Vector2(2400, 0.26), 0.0, 0.0, 0, 0, Vector2(3050, 0.56), 0.0, 0.0, 0, 0, Vector2(4150, 0.56), 0.0, 0.0, 0, 0, Vector2(4560, 1), 0.0, 0.0, 0, 0, Vector2(5900, 1), 0.0, 0.0, 0, 0, Vector2(6300, 0.24), 0.0, 0.0, 0, 0, Vector2(7200, 0.3), 0.0, 0.0, 0, 0, Vector2(7700, 0.54), 0.0, 0.0, 0, 0, Vector2(12900, 0.56), 0.0, 0.0, 0, 0]
+point_count = 13
 
 [sub_resource type="Curve" id="Thickness"]
 _limits = [0.0, 620, 0.0, 12416.0]
@@ -450,24 +456,6 @@ scale = Vector2(1.15, 1.15)
 [node name="NearFold1" type="Marker2D" parent="Fold/NearFold"]
 position = Vector2(110, 0)
 scale = Vector2(-1.15, 1.15)
-
-[node name="FrontFold" type="Node2D" parent="Fold"]
-z_index = 30
-material = ExtResource("6_housemater")
-script = ExtResource("7_waterprop")
-art = ExtResource("24_fronthurdl")
-haze = 0.0
-sunk = 0.0
-mirrored = false
-row = -200.0
-
-[node name="FrontFold0" type="Marker2D" parent="Fold/FrontFold"]
-position = Vector2(560, 0)
-scale = Vector2(0.5, 0.5)
-
-[node name="FrontFold1" type="Marker2D" parent="Fold/FrontFold"]
-position = Vector2(1010, 0)
-scale = Vector2(-0.5, 0.5)
 
 [node name="Gallows" type="Node2D" parent="."]
 script = ExtResource("5_herdstretc")
@@ -880,24 +868,6 @@ scale = Vector2(1.25, 1.25)
 position = Vector2(11340, 0)
 scale = Vector2(-1.25, 1.25)
 
-[node name="FrontReed" type="Node2D" parent="Road"]
-z_index = 30
-material = ExtResource("6_housemater")
-script = ExtResource("7_waterprop")
-art = ExtResource("44_frontreed")
-haze = 0.0
-sunk = 0.0
-mirrored = false
-row = -200.0
-
-[node name="FrontReed0" type="Marker2D" parent="Road/FrontReed"]
-position = Vector2(7250, 0)
-scale = Vector2(0.5, 0.5)
-
-[node name="FrontReed1" type="Marker2D" parent="Road/FrontReed"]
-position = Vector2(9430, 0)
-scale = Vector2(-0.5, 0.5)
-
 [node name="ShePasses" type="Node2D" parent="."]
 script = ExtResource("5_herdstretc")
 from = 9100.0
@@ -930,8 +900,8 @@ texture_filter = 1
 material = ExtResource("6_housemater")
 script = ExtResource("16_herdrow")
 length = 2300.0
-builds = Array[ExtResource("15_housebuild")]([ExtResource("18_barn"), ExtResource("17_hut"), ExtResource("19_inn"), ExtResource("17_hut"), ExtResource("18_barn"), ExtResource("17_hut")])
-first = 11600.0
+builds = Array[ExtResource("15_housebuild")]([ExtResource("17_hut"), ExtResource("19_inn"), ExtResource("17_hut"), ExtResource("18_barn"), ExtResource("17_hut")])
+stands = PackedFloat32Array(12309, 12690, 12990, 13230, 13410)
 speed = 46.0
 dice = 31
 ticks_per_picture = 2
@@ -952,19 +922,390 @@ ticks_per_picture = 2
 row = 480.0
 haze = 215.0
 
-[node name="FrontFord" type="Node2D" parent="Ford"]
+[node name="Piers" type="Node2D" parent="Behind"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 16.0
+row = 0.0
+clears_view = true
+
+[node name="Piers0" type="Marker2D" parent="Behind/Piers"]
+position = Vector2(1064, 0)
+
+[node name="Piers1" type="Marker2D" parent="Behind/Piers"]
+position = Vector2(1144, 0)
+
+[node name="Piers2" type="Marker2D" parent="Behind/Piers"]
+position = Vector2(1880, 0)
+
+[node name="Piers3" type="Marker2D" parent="Behind/Piers"]
+position = Vector2(1960, 0)
+
+[node name="Piers4" type="Marker2D" parent="Behind/Piers"]
+position = Vector2(2924, 0)
+
+[node name="Piers5" type="Marker2D" parent="Behind/Piers"]
+position = Vector2(3028, 0)
+
+[node name="PiersFar" type="Node2D" parent="Behind"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 10.0
+row = 48.0
+
+[node name="PiersFar0" type="Marker2D" parent="Behind/PiersFar"]
+position = Vector2(1072, 0)
+
+[node name="PiersFar1" type="Marker2D" parent="Behind/PiersFar"]
+position = Vector2(1136, 0)
+
+[node name="PiersFar2" type="Marker2D" parent="Behind/PiersFar"]
+position = Vector2(1888, 0)
+
+[node name="PiersFar3" type="Marker2D" parent="Behind/PiersFar"]
+position = Vector2(1952, 0)
+
+[node name="PiersFar4" type="Marker2D" parent="Behind/PiersFar"]
+position = Vector2(2932, 0)
+
+[node name="PiersFar5" type="Marker2D" parent="Behind/PiersFar"]
+position = Vector2(3020, 0)
+
+[node name="PierUp" type="Node2D" parent="Hillside"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 16.0
+row = 0.0
+clears_view = true
+
+[node name="PierUp0" type="Marker2D" parent="Hillside/PierUp"]
+position = Vector2(4452, 0)
+
+[node name="PierUpFar" type="Node2D" parent="Hillside"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 10.0
+row = 48.0
+
+[node name="PierUpFar0" type="Marker2D" parent="Hillside/PierUpFar"]
+position = Vector2(4400, 0)
+
+[node name="PierUpFar1" type="Marker2D" parent="Hillside/PierUpFar"]
+position = Vector2(4460, 0)
+
+[node name="PiersOn" type="Node2D" parent="Ahead"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 16.0
+row = 0.0
+clears_view = true
+
+[node name="PiersOn0" type="Marker2D" parent="Ahead/PiersOn"]
+position = Vector2(5984, 0)
+
+[node name="PiersOn1" type="Marker2D" parent="Ahead/PiersOn"]
+position = Vector2(6048, 0)
+
+[node name="PiersOn2" type="Marker2D" parent="Ahead/PiersOn"]
+position = Vector2(7320, 0)
+
+[node name="PiersOn3" type="Marker2D" parent="Ahead/PiersOn"]
+position = Vector2(7416, 0)
+
+[node name="PiersOn4" type="Marker2D" parent="Ahead/PiersOn"]
+position = Vector2(9416, 0)
+
+[node name="PiersOn5" type="Marker2D" parent="Ahead/PiersOn"]
+position = Vector2(9496, 0)
+
+[node name="PiersOnFar" type="Node2D" parent="Ahead"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 10.0
+row = 48.0
+
+[node name="PiersOnFar0" type="Marker2D" parent="Ahead/PiersOnFar"]
+position = Vector2(5992, 0)
+
+[node name="PiersOnFar1" type="Marker2D" parent="Ahead/PiersOnFar"]
+position = Vector2(6040, 0)
+
+[node name="PiersOnFar2" type="Marker2D" parent="Ahead/PiersOnFar"]
+position = Vector2(7328, 0)
+
+[node name="PiersOnFar3" type="Marker2D" parent="Ahead/PiersOnFar"]
+position = Vector2(7408, 0)
+
+[node name="PiersOnFar4" type="Marker2D" parent="Ahead/PiersOnFar"]
+position = Vector2(9424, 0)
+
+[node name="PiersOnFar5" type="Marker2D" parent="Ahead/PiersOnFar"]
+position = Vector2(9488, 0)
+
+[node name="Jetty" type="Node2D" parent="Behind"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_piles")
+sunk = 178.0
+row = 0.0
+clears_view = true
+
+[node name="Jetty0" type="Marker2D" parent="Behind/Jetty"]
+position = Vector2(40, 0)
+
+[node name="Jetty1" type="Marker2D" parent="Behind/Jetty"]
+position = Vector2(128, 0)
+
+[node name="Jetty2" type="Marker2D" parent="Behind/Jetty"]
+position = Vector2(196, 0)
+
+[node name="Jetty3" type="Marker2D" parent="Behind/Jetty"]
+position = Vector2(-48, 0)
+
+[node name="Boat" type="Node2D" parent="Behind"]
+z_index = -3
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_boat")
+sunk = 6.0
+row = 30.0
+lights = ExtResource("p_boatlight")
+
+[node name="Boat0" type="Marker2D" parent="Behind/Boat"]
+position = Vector2(1106, 0)
+
+[node name="FrontStakes" type="Node2D" parent="Behind"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_fstakes")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontStakes0" type="Marker2D" parent="Behind/FrontStakes"]
+position = Vector2(490, 0)
+scale = Vector2(0.6, 0.6)
+
+[node name="FrontStakes1" type="Marker2D" parent="Behind/FrontStakes"]
+position = Vector2(1530, 0)
+scale = Vector2(-0.6, 0.6)
+
+[node name="FrontStakes2" type="Marker2D" parent="Behind/FrontStakes"]
+position = Vector2(2640, 0)
+scale = Vector2(0.6, 0.6)
+
+[node name="FrontHurdles" type="Node2D" parent="Behind"]
 z_index = 30
 material = ExtResource("6_housemater")
 script = ExtResource("7_waterprop")
 art = ExtResource("24_fronthurdl")
-haze = 0.0
 sunk = 0.0
+row = -160.0
+haze = 0.0
 mirrored = false
-row = -200.0
 
-[node name="FrontFord0" type="Marker2D" parent="Ford/FrontFord"]
-position = Vector2(12340, 0)
+[node name="FrontHurdles0" type="Marker2D" parent="Behind/FrontHurdles"]
+position = Vector2(910, 0)
+scale = Vector2(-0.8, 0.8)
+
+[node name="FrontHurdles1" type="Marker2D" parent="Behind/FrontHurdles"]
+position = Vector2(1240, 0)
+scale = Vector2(0.76, 0.76)
+
+[node name="FrontRushes" type="Node2D" parent="Behind"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_frushes")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontRushes0" type="Marker2D" parent="Behind/FrontRushes"]
+position = Vector2(1960, 0)
+scale = Vector2(0.7, 0.7)
+
+[node name="FrontRushes1" type="Marker2D" parent="Behind/FrontRushes"]
+position = Vector2(2310, 0)
+scale = Vector2(-0.66, 0.66)
+
+[node name="FrontPosts" type="Node2D" parent="Behind"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_fpiles")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontPosts0" type="Marker2D" parent="Behind/FrontPosts"]
+position = Vector2(1745, 0)
+scale = Vector2(0.56, 0.56)
+
+[node name="FrontPostsUp" type="Node2D" parent="Hillside"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_fpiles")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontPostsUp0" type="Marker2D" parent="Hillside/FrontPostsUp"]
+position = Vector2(4720, 0)
+scale = Vector2(0.5, 0.5)
+
+[node name="FrontPostsUp1" type="Marker2D" parent="Hillside/FrontPostsUp"]
+position = Vector2(5590, 0)
+scale = Vector2(-0.54, 0.54)
+
+[node name="FrontPostsOn" type="Node2D" parent="Ahead"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_fpiles")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontPostsOn0" type="Marker2D" parent="Ahead/FrontPostsOn"]
+position = Vector2(6260, 0)
+scale = Vector2(0.56, 0.56)
+
+[node name="FrontPostsOn1" type="Marker2D" parent="Ahead/FrontPostsOn"]
+position = Vector2(7080, 0)
 scale = Vector2(-0.5, 0.5)
+
+[node name="FrontPostsOn2" type="Marker2D" parent="Ahead/FrontPostsOn"]
+position = Vector2(9130, 0)
+scale = Vector2(0.54, 0.54)
+
+[node name="FrontPostsOn3" type="Marker2D" parent="Ahead/FrontPostsOn"]
+position = Vector2(12590, 0)
+scale = Vector2(-0.56, 0.56)
+
+[node name="FrontStakesOn" type="Node2D" parent="Ahead"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_fstakes")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontStakesOn0" type="Marker2D" parent="Ahead/FrontStakesOn"]
+position = Vector2(6720, 0)
+scale = Vector2(-0.6, 0.6)
+
+[node name="FrontStakesOn1" type="Marker2D" parent="Ahead/FrontStakesOn"]
+position = Vector2(8250, 0)
+scale = Vector2(0.6, 0.6)
+
+[node name="FrontStakesOn2" type="Marker2D" parent="Ahead/FrontStakesOn"]
+position = Vector2(10190, 0)
+scale = Vector2(-0.6, 0.6)
+
+[node name="FrontStakesOn3" type="Marker2D" parent="Ahead/FrontStakesOn"]
+position = Vector2(11830, 0)
+scale = Vector2(0.6, 0.6)
+
+[node name="FrontReedOn" type="Node2D" parent="Ahead"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("44_frontreed")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontReedOn0" type="Marker2D" parent="Ahead/FrontReedOn"]
+position = Vector2(7490, 0)
+scale = Vector2(0.84, 0.84)
+
+[node name="FrontReedOn1" type="Marker2D" parent="Ahead/FrontReedOn"]
+position = Vector2(8530, 0)
+scale = Vector2(-0.8, 0.8)
+
+[node name="FrontReedOn2" type="Marker2D" parent="Ahead/FrontReedOn"]
+position = Vector2(9450, 0)
+scale = Vector2(-0.84, 0.84)
+
+[node name="FrontReedOn3" type="Marker2D" parent="Ahead/FrontReedOn"]
+position = Vector2(10450, 0)
+scale = Vector2(0.8, 0.8)
+
+[node name="FrontReedOn4" type="Marker2D" parent="Ahead/FrontReedOn"]
+position = Vector2(11480, 0)
+scale = Vector2(0.84, 0.84)
+
+[node name="FrontRushesOn" type="Node2D" parent="Ahead"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("p_frushes")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontRushesOn0" type="Marker2D" parent="Ahead/FrontRushesOn"]
+position = Vector2(7900, 0)
+scale = Vector2(0.7, 0.7)
+
+[node name="FrontRushesOn1" type="Marker2D" parent="Ahead/FrontRushesOn"]
+position = Vector2(8840, 0)
+scale = Vector2(-0.66, 0.66)
+
+[node name="FrontRushesOn2" type="Marker2D" parent="Ahead/FrontRushesOn"]
+position = Vector2(9790, 0)
+scale = Vector2(0.7, 0.7)
+
+[node name="FrontRushesOn3" type="Marker2D" parent="Ahead/FrontRushesOn"]
+position = Vector2(11150, 0)
+scale = Vector2(-0.7, 0.7)
+
+[node name="FrontRushesOn4" type="Marker2D" parent="Ahead/FrontRushesOn"]
+position = Vector2(12210, 0)
+scale = Vector2(0.7, 0.7)
+
+[node name="FrontRushesOn5" type="Marker2D" parent="Ahead/FrontRushesOn"]
+position = Vector2(12900, 0)
+scale = Vector2(-0.7, 0.7)
+
+[node name="FrontHurdlesOn" type="Node2D" parent="Ahead"]
+z_index = 30
+material = ExtResource("6_housemater")
+script = ExtResource("7_waterprop")
+art = ExtResource("24_fronthurdl")
+sunk = 0.0
+row = -160.0
+haze = 0.0
+mirrored = false
+
+[node name="FrontHurdlesOn0" type="Marker2D" parent="Ahead/FrontHurdlesOn"]
+position = Vector2(10810, 0)
+scale = Vector2(0.8, 0.8)
 
 [node name="Mist" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 3

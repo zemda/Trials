@@ -19,6 +19,10 @@ func build_as(build: HouseBuild, water: float, walks := true, emblem: Texture2D 
 	_painter.water = water
 
 
+func glow_under_water() -> void:
+	_painter.glows = true
+
+
 # no new ticks come while he is dead, blending the last two would shake it
 func hold() -> void:
 	if _captured:
@@ -36,7 +40,7 @@ func on_roof(spot: Vector2) -> Transform2D:
 func _paint(_canvas: CanvasItem, pose: HousePose) -> void:
 	var center := DepthPlane.view_center(get_viewport())
 	var size := HousePainter.size_at(pose.at.y)
-	set_instance_shader_parameter(DEPTH, pose.at.y - HouseRows.eye())
+	set_instance_shader_parameter(DEPTH, pose.at.y + pose.haze - HouseRows.eye())
 	set_instance_shader_parameter(DARK, pose.dark)
 	set_instance_shader_parameter(WATERLINE, center.y + (_painter.water - center.y) * size)
 	_painter.paint(self, pose, center)

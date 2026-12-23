@@ -11,12 +11,6 @@
 
 [node name="Tiles" parent="." unique_id=2099287425 instance=ExtResource("1_qcjs8")]
 
-[node name="Frame" type="ReferenceRect" parent="." unique_id=169674927]
-offset_top = -172.0
-offset_right = 800.0
-offset_bottom = 308.0
-mouse_filter = 2
-
 [node name="Entry" type="Marker2D" parent="." unique_id=766316537]
 position = Vector2(128, 88)
 

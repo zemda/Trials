@@ -101,9 +101,15 @@ func _play() -> void:
 	_show.pause()
 	_show.tween_method(_spin, _phase, last, fuse - REST).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_show.tween_interval(REST)
+	_swing(way)
 	_show.tween_callback(_throw.bind(way))
 	_show.tween_method(func(part: float) -> void: _fly_to(way.at(part)), 0.0, 1.0, flight)
 	_show.tween_callback(_set_down.bind(way))
+
+
+## what it does with him between the last lamp and the throw
+func _swing(_way: GambleWay) -> void:
+	pass
 
 
 func _spin(phase: float) -> void:

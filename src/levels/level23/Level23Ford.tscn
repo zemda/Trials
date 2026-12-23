@@ -130,6 +130,7 @@ position = Vector2(3520, 648)
 pasture = Vector2(3520, 3808)
 stroll = 0.0
 emblem = ExtResource("b_jug")
+dim = 0.5
 
 [node name="Chimney" parent="Houses/FordInn" node_paths=PackedStringArray("house") instance=ExtResource("b_deck")]
 house = NodePath("..")
@@ -149,56 +150,45 @@ stroll = 0.0
 emblem = ExtResource("b_sheaf")
 
 [node name="PaceBarn" parent="Houses" instance=ExtResource("b_barn")]
-position = Vector2(4240, 648)
+position = Vector2(5500, 648)
 row = 211.0
-pasture = Vector2(4240, 5900)
+pasture = Vector2(4096, 5900)
+stands_back = true
 stroll = 0.0
 trot = 210.0
 emblem = ExtResource("b_sheaf")
 
 [node name="PaceCalf" parent="Houses" instance=ExtResource("b_calf")]
-position = Vector2(4096, 648)
+position = Vector2(5356, 648)
 row = 211.0
-pasture = Vector2(4096, 5800)
+pasture = Vector2(3900, 5800)
+stands_back = true
 
 [node name="Herding" parent="Houses/PaceCalf" node_paths=PackedStringArray("calf", "leader") instance=ExtResource("b_herding")]
 calf = NodePath("..")
 leader = NodePath("../../PaceBarn")
 
-[node name="Pace" type="Node" parent="Houses" node_paths=PackedStringArray("house")]
+[node name="Pace" type="Node" parent="Houses" node_paths=PackedStringArray("house", "others")]
 script = ExtResource("b_pace")
 house = NodePath("../PaceBarn")
 between = Vector2(4420, 5952)
+comes_in = 700.0
+others = [NodePath("../PaceCalf")]
 
 [node name="MillBarn" parent="Houses" instance=ExtResource("b_barn")]
-position = Vector2(7424, 648)
+position = Vector2(7520, 648)
 row = 211.0
-pasture = Vector2(7424, 7900)
+pasture = Vector2(7400, 7900)
+glows_on = 14.0
 stroll = 0.0
 emblem = ExtResource("b_sheaf")
 
-[node name="MillCalf" parent="Houses" instance=ExtResource("b_calf")]
-position = Vector2(7504, 648)
-row = 211.0
-pasture = Vector2(7504, 7900)
-
-[node name="Herding" parent="Houses/MillCalf" node_paths=PackedStringArray("calf", "leader") instance=ExtResource("b_herding")]
-calf = NodePath("..")
-leader = NodePath("../../MillBarn")
-
 [node name="Village1" parent="Houses" instance=ExtResource("b_inn")]
 position = Vector2(6832, 648)
-row = 211.0
+row = 262.0
 pasture = Vector2(6832, 8500)
-slips_past = true
-stroll = 0.0
-trot = 210.0
-emblem = ExtResource("b_key")
-
-[node name="Village2" parent="Houses" instance=ExtResource("b_hut")]
-position = Vector2(7008, 648)
-row = 211.0
-pasture = Vector2(7008, 8500)
+dim = 1.0
+stands_back = true
 slips_past = true
 stroll = 0.0
 trot = 210.0
@@ -206,16 +196,18 @@ emblem = ExtResource("b_key")
 
 [node name="Village3" parent="Houses" instance=ExtResource("b_hut")]
 position = Vector2(7216, 648)
-row = 211.0
+row = 330.0
 pasture = Vector2(7216, 8500)
+dim = 1.0
+stands_back = true
 slips_past = true
 stroll = 0.0
 trot = 210.0
 emblem = ExtResource("b_key")
 
 [node name="Ride" parent="Houses" instance=ExtResource("b_barn")]
-position = Vector2(7776, 648)
-pasture = Vector2(7424, 7900)
+position = Vector2(7980, 648)
+pasture = Vector2(7424, 7980)
 stroll = 0.0
 trot = 210.0
 emblem = ExtResource("b_key")
@@ -225,6 +217,7 @@ script = ExtResource("b_run")
 house = NodePath("../Ride")
 rider_on = NodePath("../Ride")
 to = 7856.0
+back_to = 7424.0
 
 [node name="Toll" parent="." instance=ExtResource("b_toll")]
 position = Vector2(8400, 400)
@@ -248,12 +241,11 @@ after = 3.4
 [node name="Comes" type="Node" parent="Houses" node_paths=PackedStringArray("struck")]
 script = ExtResource("b_cue")
 struck = NodePath("../../Beats/B09TheMill/Pieces/Sheaf")
-after = 3.8
+after = 2.8
 
 [connection signal="fired" from="Houses/GetsUp" to="Houses/Barn" method="set_off"]
 [connection signal="fired" from="Houses/SendsUnder" to="Houses/MillBarn" method="go_under"]
 [connection signal="fired" from="Houses/Tolls" to="Toll" method="strike"]
 [connection signal="fired" from="Houses/Bolts" to="Houses/Village1" method="bolt" binds= [8400.0]]
-[connection signal="fired" from="Houses/Bolts" to="Houses/Village2" method="bolt" binds= [8250.0]]
 [connection signal="fired" from="Houses/Bolts" to="Houses/Village3" method="bolt" binds= [8100.0]]
 [connection signal="fired" from="Houses/Comes" to="Houses/Ride" method="bolt" binds= [7424.0]]

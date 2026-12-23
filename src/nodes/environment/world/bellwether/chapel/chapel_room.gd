@@ -18,12 +18,12 @@ const ALTAR_AT := Vector3(466.0, -224.0, 84.0)
 # what is left of her back wall under the round window
 const REAR_WALL := -424.0
 const PEOPLE := 6
-const PEOPLE_AT := Vector3(70.0, 54.0, 104.0)
+const PEOPLE_AT := Vector3(100.0, 48.0, 104.0)
 const SWAY := 0.05
 # x of the first light and to the next, they lie in three rows
-const LIGHTS_AT := Vector2(60.0, 23.0)
+const LIGHTS_AT := Vector2(92.0, 23.0)
 const ROWS: Array[float] = [168.0, 74.0, 48.0]
-const AFLOAT := 14
+const AFLOAT := 13
 const BOWL := Vector2(28.0, 42.0)
 const STANDS: Array[Vector3] = [Vector3(452.0, -146.0, 196.0), Vector3(552.0, -146.0, 196.0), Vector3(534.0, -224.0, 100.0)]
 const STAND_FOOT := Vector2(42.0, 82.0)

@@ -10,6 +10,7 @@ const ROOM := 720.0
 @onready var _splash: CPUParticles2D = $Splash
 @onready var _runs: CPUParticles2D = $Runs
 @onready var _drips: CPUParticles2D = $Drips
+@onready var _dreams: Timer = $Dreams
 
 var _length := HandBones.LONG
 
@@ -47,6 +48,10 @@ func stir() -> void:
 	_arm.shiver()
 
 
+func call_out() -> void:
+	_crow.call_out()
+
+
 func cling() -> void:
 	_arm.cling()
 
@@ -66,8 +71,14 @@ func pose(elbow: Vector2, reach: float, turn: float, side: float, open: float) -
 func _on_near_screen_entered() -> void:
 	_crow.seen(true)
 	_drips.emitting = true
+	_dreams.start()
 
 
 func _on_near_screen_exited() -> void:
 	_crow.seen(false)
 	_drips.emitting = false
+	_dreams.stop()
+
+
+func _on_dreams_timeout() -> void:
+	_arm.dream(randi())

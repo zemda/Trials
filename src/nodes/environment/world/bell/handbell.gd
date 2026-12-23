@@ -11,6 +11,7 @@ const ABILITY := &"handbell"
 @export var given := false
 
 var _rest := 0.0
+var _has_it: Player
 
 @onready var _wave: BellWave = $Wave
 
@@ -27,6 +28,9 @@ func reset() -> void:
 func _physics_process(delta: float) -> void:
 	_rest = maxf(_rest - delta, 0.0)
 	var player := GameManager.get_player()
+	if not given and player != null and player != _has_it:
+		_has_it = player
+		player.abilities.lend(AbilityCatalog.flag(ABILITY), true)
 	if _rest > 0.0 or player == null or player.is_dead or not Input.is_action_just_pressed(ABILITY):
 		return
 	if given and not player.abilities.has(ABILITY):

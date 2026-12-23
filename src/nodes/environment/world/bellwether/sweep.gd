@@ -32,6 +32,8 @@ const LOOKS: Dictionary[StringName, PackedScene] = {
 @export var look: PackedScene
 
 var seen: SweepLook
+# it only passes by
+var harmless := false
 
 var _in_row: InRow
 
@@ -57,7 +59,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var player := GameManager.get_player()
-	var out_of_reach := HouseInside.shelters_him()
+	var out_of_reach := harmless or HouseInside.shelters_him()
 	z_index = BEHIND_Z if out_of_reach else 0
 	if out_of_reach or player == null or player.is_dead or (_in_row != null and _in_row.row != HouseRows.row):
 		return

@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_q16c4"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_v6w6k"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_086o5"]
 [ext_resource type="PackedScene" path="res://levels/threshold/threshold.tscn" id="4_0t71c"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="b_bell"]
@@ -9,31 +8,15 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="b_hand"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/planks.tscn" id="b_planks"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="b_view"]
+[ext_resource type="AudioStream" path="res://assets/effects_sounds/world/ship/13_timber.ogg" id="timber"]
 
 [node name="B09TheMill" type="Node2D" unique_id=1464772723]
 
 [node name="Tiles" parent="." unique_id=1770906172 instance=ExtResource("1_q16c4")]
 tile_map_data = PackedByteArray("AAACAAAAAQAAAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQABAAMAAAAKAAAAAQABAAMAAAALAAAAAQABAAMAAAAMAAAAAQABAAMAAAANAAAAAQABAAMAAAAOAPL/AQAAAAMAAAAOAAAAAQABAAMAAAAPAPL/AQAGAAAAAAAPAPP/AQAAAAEAAAAPAPT/AQAAAAEAAAAPAPX/AQAAAAEAAAAPAPb/AQAAAAEAAAAPAPf/AQAAAAEAAAAPAPj/AQAAAAEAAAAPAPn/AQAAAAEAAAAPAPr/AQAAAAEAAAAPAPv/AQAAAAEAAAAPAPz/AQAAAAEAAAAPAP3/AQAAAAEAAAAPAP7/AQAAAAEAAAAPAP//AQAAAAEAAAAPAAAAAQAGAAMAAAAQAPL/AQABAAAAAAAQAPP/AQABAAEAAAAQAPT/AQABAAEAAAAQAPX/AQABAAEAAAAQAPb/AQABAAEAAAAQAPf/AQABAAEAAAAQAPj/AQABAAEAAAAQAPn/AQABAAEAAAAQAPr/AQABAAEAAAAQAPv/AQABAAEAAAAQAPz/AQABAAEAAAAQAP3/AQABAAEAAAAQAP7/AQABAAEAAAAQAP//AQABAAEAAAAQAAAAAQABAAIAAAARAPL/AQABAAAAAAARAPP/AQABAAEAAAARAPT/AQABAAEAAAARAPX/AQABAAEAAAARAPb/AQABAAEAAAARAPf/AQABAAEAAAARAPj/AQABAAEAAAARAPn/AQABAAEAAAARAPr/AQABAAEAAAARAPv/AQABAAEAAAARAPz/AQABAAEAAAARAP3/AQABAAEAAAARAP7/AQABAAEAAAARAP//AQABAAEAAAARAAAAAQABAAIAAAASAPL/AQABAAAAAAASAPP/AQABAAEAAAASAPT/AQABAAEAAAASAPX/AQABAAEAAAASAPb/AQABAAEAAAASAPf/AQABAAEAAAASAPj/AQABAAEAAAASAPn/AQABAAEAAAASAPr/AQABAAEAAAASAPv/AQABAAEAAAASAPz/AQABAAEAAAASAP3/AQABAAEAAAASAP7/AQABAAEAAAASAP//AQABAAEAAAASAAAAAQABAAIAAAATAPL/AQABAAAAAAATAPP/AQABAAEAAAATAPT/AQABAAEAAAATAPX/AQABAAEAAAATAPb/AQABAAEAAAATAPf/AQABAAEAAAATAPj/AQABAAEAAAATAPn/AQABAAEAAAATAPr/AQABAAEAAAATAPv/AQABAAEAAAATAPz/AQABAAEAAAATAP3/AQABAAEAAAATAP7/AQABAAEAAAATAP//AQABAAEAAAATAAAAAQABAAIAAAAUAPL/AQAFAAAAAAAUAPP/AQACAAEAAAAUAPT/AQACAAEAAAAUAPX/AQACAAEAAAAUAPb/AQACAAEAAAAUAPf/AQACAAEAAAAUAPj/AQACAAEAAAAUAPn/AQACAAEAAAAUAPr/AQACAAEAAAAUAPv/AQACAAEAAAAUAPz/AQACAAEAAAAUAP3/AQACAAEAAAAUAP7/AQACAAEAAAAUAP//AQACAAEAAAAUAAAAAQAFAAMAAAAVAPL/AQACAAMAAAAVAAAAAQABAAMAAAAWAAAAAQABAAMAAAAXAAAAAQABAAMAAAAYAAAAAQABAAMAAAAZAAAAAQABAAMAAAAaAAAAAQABAAMAAAAbAAAAAQABAAMAAAAcAAAAAQABAAMAAAAdAAAAAQACAAMAAAA=")
 
-[node name="Frame" type="ReferenceRect" parent="." unique_id=1622849714]
-offset_top = -288.0
-offset_right = 576.0
-offset_bottom = 308.0
-mouse_filter = 2
-
 [node name="Entry" type="Marker2D" parent="." unique_id=388138878]
 position = Vector2(64, -8)
-
-[node name="Number" type="Label" parent="." unique_id=1808058470]
-z_index = -4
-offset_left = -8.0
-offset_top = -120.0
-offset_right = -8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_v6w6k")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "3.9"
 
 [node name="Checkpoint" parent="." unique_id=1934802051 instance=ExtResource("3_086o5")]
 position = Vector2(64, -20)
@@ -58,15 +41,38 @@ size = Vector2(72, 16)
 [node name="Sheaf" parent="Pieces" instance=ExtResource("b_bell")]
 position = Vector2(336, -272)
 hangs = 48.0
+once = true
 emblem = ExtResource("b_sheaf")
 
 [node name="Hand" parent="Pieces" instance=ExtResource("b_hand")]
+rests_to = -1
 position = Vector2(736, 192)
 hears = Vector2(-480, 0)
 lies = 3.2
+answers = ExtResource("b_sheaf")
+
+[node name="Timber" type="AudioStreamPlayer2D" parent="Pieces"]
+position = Vector2(300, -100)
+stream = ExtResource("timber")
+volume_db = -15.0
+autoplay = true
+max_distance = 480.0
+bus = &"SFX"
 
 [node name="View" parent="Pieces" instance=ExtResource("b_view")]
-between = Vector2(6864, 9000)
+between = Vector2(6864, 7216)
 left = 6800.0
-top = 80.0
+top = 75.0
+bottom = 555.0
 further = Vector2(7120, 7024)
+calm = true
+looks_down = 50.0
+
+[node name="ViewEast" parent="Pieces" instance=ExtResource("b_view")]
+between = Vector2(7216, 9000)
+left = 7024.0
+calm = true
+
+[connection signal="struck" from="Pieces/Sheaf" to="Pieces/View" method="look_down"]
+[connection signal="muffled" from="Pieces/Sheaf" to="Pieces/Hand" method="shrug"]
+[connection signal="finished" from="Pieces/Timber" to="Pieces/Timber" method="play"]

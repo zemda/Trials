@@ -4,6 +4,7 @@ extends Node2D
 signal threw
 
 const HEARD := 900.0
+const OVERHANG := 10.0
 const STONES := 9
 const ART := preload("res://assets/sprites/world/chapel/stone.svg")
 
@@ -48,7 +49,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_jumped() -> void:
 	var off := (_player.global_position - global_position).abs()
-	if off.x <= width * 0.5 and off.y < 24.0:
+	if off.x <= width * 0.5 + OVERHANG and off.y < 24.0:
 		_since_jump = 0.0
 		_took_off = _player.global_position.y
 

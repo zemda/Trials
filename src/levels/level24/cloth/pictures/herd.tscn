@@ -5,9 +5,12 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_deck.tscn" id="deck"]
 [ext_resource type="Script" path="res://nodes/environment/world/loom/woven_herd.gd" id="herd"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/loom/woven_house.tscn" id="house"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="ring"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/old_ring.svg" id="brass"]
-[ext_resource type="Texture2D" path="res://assets/sprites/loom/grey_herd.svg" id="texture"]
+[ext_resource type="PackedScene" path="res://levels/level24/cloth/old_ring.tscn" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_herd.png" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_inn.svg" id="l_inn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_hut.svg" id="l_hut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_barn.svg" id="l_barn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/loom/cloth/2.5_scrap.svg" id="scrap"]
 
 [node name="Herd" type="Node2D"]
 script = ExtResource("pic")
@@ -28,14 +31,17 @@ script = ExtResource("herd")
 
 [node name="House1" parent="Herd" instance=ExtResource("house")]
 position = Vector2(-96, 0)
+look = ExtResource("l_inn")
 height = 2.2
 
 [node name="House2" parent="Herd" instance=ExtResource("house")]
 position = Vector2(-96, 0)
+look = ExtResource("l_hut")
 height = 2.2
 
 [node name="House3" parent="Herd" instance=ExtResource("house")]
 position = Vector2(-96, 0)
+look = ExtResource("l_barn")
 height = 2.2
 
 [node name="Rib2" parent="." instance=ExtResource("rib")]
@@ -58,15 +64,11 @@ tiles = 7.0
 [node name="Deck4" parent="." instance=ExtResource("deck")]
 position = Vector2(224, -224)
 tiles = 8.0
-is_old = true
+
+[node name="Scrap" type="Sprite2D" parent="Deck4"]
+position = Vector2(0, -43)
+texture = ExtResource("scrap")
+centered = false
 
 [node name="OldRing" parent="." instance=ExtResource("ring")]
-z_index = 22
 position = Vector2(384, -248)
-one_time_use_chance = 0.5
-x_scale = 2
-
-[node name="Brass" type="Sprite2D" parent="OldRing"]
-position = Vector2(7, -14)
-scale = Vector2(0.5, 1)
-texture = ExtResource("brass")

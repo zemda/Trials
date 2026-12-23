@@ -22,9 +22,16 @@
 [ext_resource type="PackedScene" path="res://levels/level23/low_ground/09_the_last_porch.tscn" id="16_fqh62"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_inside.tscn" id="inside"]
 [ext_resource type="PackedScene" path="res://levels/level23/low_ground/last_village.tscn" id="village"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/rooms/cold_kitchen.tscn" id="cold_kitchen"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/mud_off.tscn" id="mud_off"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/leads_under.gd" id="leads_under"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/steps_in.gd" id="steps_in"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/calf_lamp_glow.svg" id="lamp_glow"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/candle_window.tscn" id="candle"]
 
 [node name="Level23LowGround" type="Node2D" unique_id=1143843208 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_mfj1m")
+camera_limit_left = 180.0
 camera_limit_right = 10880.0
 camera_limit_top = -112.0
 camera_limit_bottom = 708.0
@@ -49,7 +56,7 @@ map_theme = ExtResource("4_k51cd")
 [node name="DebugUi" parent="." unique_id=503247820 instance=ExtResource("5_goxbh")]
 
 [node name="PlayerStartPoint" type="Marker2D" parent="." unique_id=775067102]
-position = Vector2(80, 232)
+position = Vector2(368, 232)
 
 [node name="Map" type="Node" parent="." unique_id=1000530155]
 
@@ -60,13 +67,6 @@ script = ExtResource("17_rows")
 
 [node name="Houses" type="Node2D" parent="."]
 
-[node name="SleepingHut" parent="Houses" instance=ExtResource("hut")]
-process_physics_priority = -10
-position = Vector2(352, 648)
-pasture = Vector2(352, 352)
-stroll = 0.0
-asleep = true
-
 [node name="SleepingInn" parent="Houses" instance=ExtResource("7_kaiqq")]
 process_physics_priority = -10
 position = Vector2(640, 648)
@@ -74,8 +74,22 @@ pasture = Vector2(640, 640)
 stroll = 0.0
 asleep = true
 
-[node name="Inside" parent="Houses/SleepingInn" node_paths=PackedStringArray("house") instance=ExtResource("inside")]
+[node name="Candle" parent="Houses/SleepingInn" node_paths=PackedStringArray("house") instance=ExtResource("candle")]
+position = Vector2(-96, 117)
 house = NodePath("..")
+
+[node name="Inside" parent="Houses/SleepingInn" node_paths=PackedStringArray("house", "room") instance=ExtResource("inside")]
+house = NodePath("..")
+room = NodePath("Kitchen")
+
+[node name="Kitchen" parent="Houses/SleepingInn/Inside" instance=ExtResource("cold_kitchen")]
+modulate = Color(1, 1, 1, 0)
+
+[node name="MudOff" parent="Houses/SleepingInn" node_paths=PackedStringArray("house") instance=ExtResource("mud_off")]
+amount = 260
+emission_rect_extents = Vector2(134, 3)
+house = NodePath("..")
+eaves = 52.0
 
 [node name="RisingBarn" parent="Houses" instance=ExtResource("barn")]
 process_physics_priority = -10
@@ -83,6 +97,9 @@ position = Vector2(920, 648)
 pasture = Vector2(920, 920)
 stroll = 0.0
 asleep = true
+
+[node name="MudOff" parent="Houses/RisingBarn" node_paths=PackedStringArray("house") instance=ExtResource("mud_off")]
+house = NodePath("..")
 
 [node name="FirstHut" parent="Houses" instance=ExtResource("hut")]
 process_physics_priority = -10
@@ -110,6 +127,21 @@ pasture = Vector2(3152, 3600)
 patience = 5.0
 returns = true
 
+[node name="LeadingHut" parent="Houses" instance=ExtResource("hut")]
+process_physics_priority = -10
+position = Vector2(3352, 648)
+pasture = Vector2(3352, 3622)
+stroll = 0.0
+patience = 5.0
+returns = true
+slips_past = true
+
+[node name="LeadsUnder" type="Node" parent="Houses/LeadingHut" node_paths=PackedStringArray("house")]
+script = ExtResource("leads_under")
+house = NodePath("..")
+under = 3392.0
+past = 3610.0
+
 [node name="MeetingHut" parent="Houses" instance=ExtResource("hut")]
 process_physics_priority = -10
 position = Vector2(4016, 648)
@@ -118,9 +150,9 @@ stroll = 0.0
 
 [node name="HillBarn" parent="Houses" instance=ExtResource("barn")]
 process_physics_priority = -10
-position = Vector2(528, 648)
+position = Vector2(330, 648)
 row = 211.0
-pasture = Vector2(528, 528)
+pasture = Vector2(330, 330)
 stroll = 0.0
 asleep = true
 
@@ -142,6 +174,20 @@ position = Vector2(4568, 648)
 row = 211.0
 pasture = Vector2(4504, 4632)
 stroll = 0.0
+stands_back = true
+
+[node name="StepsIn" type="Node2D" parent="Houses" node_paths=PackedStringArray("house")]
+z_index = -3
+position = Vector2(4568, 648)
+script = ExtResource("steps_in")
+house = NodePath("../Inn")
+
+[node name="Light" type="Sprite2D" parent="Houses/StepsIn"]
+visible = false
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+texture = ExtResource("lamp_glow")
 
 [node name="Beats" type="Node2D" parent="." unique_id=656189701]
 
@@ -177,6 +223,25 @@ position = Vector2(10208, 400)
 [node name="AtTheFlag" type="Marker2D" parent="Cues"]
 position = Vector2(1096, 240)
 
+[node name="ByTheHedge" type="Marker2D" parent="Cues"]
+position = Vector2(392, 600)
+
+[node name="ByTheCart" type="Marker2D" parent="Cues"]
+position = Vector2(446, 600)
+
+[node name="Turns" type="Node" parent="Cues" node_paths=PackedStringArray("past")]
+script = ExtResource("cue")
+past = NodePath("../ByTheHedge")
+
+[node name="Snuffs" type="Node" parent="Cues" node_paths=PackedStringArray("past")]
+script = ExtResource("cue")
+past = NodePath("../ByTheCart")
+
+[node name="Breathes" type="Node" parent="Cues" node_paths=PackedStringArray("stands_on")]
+script = ExtResource("cue")
+stands_on = NodePath("../../Houses/SleepingInn")
+after = 0.25
+
 [node name="OnTheRoof" type="Node" parent="Cues" node_paths=PackedStringArray("stands_on")]
 script = ExtResource("cue")
 stands_on = NodePath("../../Houses/RisingBarn")
@@ -191,8 +256,15 @@ script = ExtResource("cue")
 past = NodePath("../AtTheFlag")
 after = 0.8
 
+[connection signal="fired" from="Cues/Turns" to="Houses/HillBarn" method="turn_over"]
+[connection signal="fired" from="Cues/Snuffs" to="Houses/SleepingInn/Candle" method="go_out"]
+[connection signal="fired" from="Cues/Breathes" to="Houses/SleepingInn" method="sigh"]
+[connection signal="entered" from="Houses/SleepingInn/Inside" to="Houses/SleepingInn" method="sigh"]
+[connection signal="fired" from="Cues/OnTheRoof" to="Beats/B01LowGround/Pieces/Rooks3" method="startle"]
+[connection signal="fired" from="Cues/OnTheRoof" to="Beats/B01LowGround/Pieces/Rooks2" method="startle"]
+[connection signal="fired" from="Cues/OnTheRoof" to="Beats/B01LowGround/Pieces/Rooks1" method="startle"]
+[connection signal="fired" from="Cues/OnTheRoof" to="Beats/B01LowGround/Pieces/Rooks0" method="startle"]
 [connection signal="fired" from="Cues/OnTheRoof" to="Beats/B02ItGetsUp/Pieces/Toll" method="strike"]
-[connection signal="fired" from="Cues/AfterThem" to="Houses/SleepingHut" method="wake"]
 [connection signal="fired" from="Cues/AfterThem" to="Houses/SleepingInn" method="wake"]
 [connection signal="fired" from="Cues/AfterThem" to="Houses/RisingBarn" method="wake"]
 [connection signal="fired" from="Cues/AfterThem" to="Houses/FirstHut" method="wake"]
@@ -202,6 +274,7 @@ after = 0.8
 [connection signal="fired" from="Cues/Off" to="Houses/FirstHut" method="set_off"]
 [connection signal="fired" from="Cues/Off" to="Houses/FirstBarn" method="set_off"]
 [connection signal="fired" from="Cues/AfterThem" to="Beats/B03AfterThem/Pieces/Mud" method="go"]
+[connection signal="struck" from="Beats/B05HandedOver/Pieces/Bell" to="Houses/LeadingHut/LeadsUnder" method="go"]
 [connection signal="fired" from="Beats/B09TheLastPorch/SetsOff" to="Houses/LastVillage/LastBarn" method="set_off"]
 [connection signal="entered" from="Houses/LastVillage/LastBarn/Inside" to="Beats/B09TheLastPorch/Threshold" method="take"]
 

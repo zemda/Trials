@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_ruin.svg" id="ruin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_pier.svg" id="pier"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/chapel/5_1_ledge.svg" id="ledge"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
 
 [node name="B01ItThrows" type="Node2D" unique_id=796949553]
 
@@ -39,3 +40,10 @@ position = Vector2(-336, -52)
 [node name="LooseGround" type="Node2D" parent="."]
 position = Vector2(-336, -32)
 script = ExtResource("loose")
+throws = 640.0
+
+[node name="View" parent="." instance=ExtResource("rest")]
+position = Vector2(-288, -136)
+size = Vector2i(22, 17)
+look = Vector2(15, -6.2)
+pans = 0.45

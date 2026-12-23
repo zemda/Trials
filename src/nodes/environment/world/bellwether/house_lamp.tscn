@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/house_lamp.gd" id="1_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/calf_lamp.svg" id="2_iron"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/calf_lamp_glow.svg" id="3_glow"]
+
+[node name="HouseLamp" type="Node2D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_lamp")
+
+[node name="Iron" type="Sprite2D" parent="."]
+position = Vector2(-6, -36)
+texture = ExtResource("2_iron")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(19.5, -15)
+texture = ExtResource("3_glow")

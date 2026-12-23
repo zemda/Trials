@@ -22,6 +22,8 @@ const EDGE_TIME := 0.22
 const CALM := 1.6
 const HEAVY := 0.3
 const GOES_OUT := 0.7
+# s its windows are out, it heard but it cannot
+const FLICKER := 0.16
 const STAMP := Vector2(34.0, 62.0)
 const SAG := 2.5
 const THUD := 30.0
@@ -38,8 +40,17 @@ const BEHIND_Z := -4
 const BEFORE_Z := 3
 # from row to row
 const CROSSES := 150.0
+# px aside and down in its sleep
+const BREATH := Vector2(0.0, 7.0)
+const TURNS := Vector2(20.0, -17.0)
 # s at rest, then nobody has to watch it settle
 const SETTLED := 2.0
+# one that stands back: how much smaller than its row makes it, the share of its light that is gone, px of fog before it
+const BACK_SIZE := 0.85
+const BACK_DIM := 0.67
+const BACK_HAZE := 420.0
+# the light that stays while it walks to a bell
+const HEARD := 0.5
 
 @export var build: HouseBuild
 ## px behind the play plane
@@ -66,12 +77,22 @@ const SETTLED := 2.0
 @export var emblem: Emblem
 ## no steps and no legs in the picture
 @export var swims := false
+## one that swims has the water up to its floor, and its legs when it stands up
+@export var wades := false
 ## goes between the legs of others, nobody makes room for it and it for nobody
 @export var slips_past := false
 ## gives way under a hard landing or a slam
 @export var ducks := true
 ## stiff knees only give way under a slam
 @export var stiff := false
+## share its windows are darker by until a bell reaches it, at 1 its sign is dark too
+@export var dim := 0.0
+## degrees it leans back
+@export var lean := 0.0
+## in the picture it is further away, hazy and dim until it comes into his row
+@export var stands_back := false
+## px its ridge lies under the water once it has gone under and its windows shine on, 0 it is gone
+@export var glows_on := 0.0
 
 static var _herd: Array[WalkingHouse] = []
 # he stands on it, or stood there last
@@ -91,10 +112,13 @@ var lift := 0.0:
 var blackout := false
 # share of its windows that burn, they go out from behind
 var lit := 1.0
+# degrees more than it leans anyway
+var tilt := 0.0
 
 var _start := Vector2.ZERO
 var _goal := Vector2.ZERO
 var _called := false
+var _heard := false
 var _crosses := false
 var _bolts := false
 var _led := false
@@ -103,6 +127,7 @@ var _floors: Array[Rect2] = []
 var _waits := 0.0
 var _edge := 0.0
 var _flare := 0.0
+var _flicker := 0.0
 var _fresh := true
 var _carries := false
 var _fall := 0.0
@@ -111,6 +136,7 @@ var _heave := HouseHeave.new()
 var _pose := HousePose.new()
 var _held := false
 var _still := 0.0
+var _swum := 0.0
 # x from, to and the top y of what its near feet stand on
 var _stones := Vector3.ZERO
 
@@ -127,6 +153,7 @@ func _init() -> void:
 	add_to_group(&"slam_receivers")
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
+	add_to_group(GuidePlayback.WATCHERS)
 
 
 func _enter_tree() -> void:
@@ -149,7 +176,10 @@ func _ready() -> void:
 	shape.size = Vector2(build.deck.y - build.deck.x, _deck_shape.shape.get_rect().size.y)
 	_deck_shape.shape = shape
 	_deck_shape.position = Vector2((build.deck.x + build.deck.y) * 0.5, shape.size.y * 0.5)
-	_figure.build_as(build, global_position.y, not swims, null if emblem == null else emblem.art)
+	_figure.build_as(build, global_position.y, wades or not swims, null if emblem == null or dim >= 1.0 else emblem.art)
+	if glows_on > 0.0:
+		_heave.under = build.top() + glows_on
+		_figure.glow_under_water()
 	reset()
 	_show()
 
@@ -158,12 +188,14 @@ func reset() -> void:
 	at = _start
 	velocity = Vector2.ZERO
 	_called = false
+	_heard = false
 	_crosses = false
 	_bolts = false
 	_led = false
 	lift = 0.0
 	blackout = false
 	lit = 1.0
+	tilt = 0.0
 	_waits = 0.0
 	_held = held
 	_still = 0.0
@@ -173,6 +205,7 @@ func reset() -> void:
 	_sink.snap(0.0)
 	_heave.reset(asleep)
 	_flare = 0.0
+	_flicker = 0.0
 	_edge = float(row < HERE and not asleep)
 	if land == null:
 		gait.plant(at)
@@ -195,13 +228,16 @@ func _physics_process(delta: float) -> void:
 	if _still >= SETTLED and not _figure.visible and not _fresh and not _in_view():
 		return
 	_walk(delta)
-	if not swims:
+	if swims:
+		_swum += delta
+	else:
 		gait.step(_on_land(), velocity + Vector2(_land_speed(), 0.0), delta)
 	_sink.step(SAG * gait.in_the_air(), delta)
 	_heave.step(delta)
 	_place()
 	_edge = move_toward(_edge, float(is_here() and not _crosses and not _heave.sleeps()), delta / EDGE_TIME)
-	_flare = move_toward(_flare, -1.0, delta / GOES_OUT) if _heave.stays_down() else _flare * exp(-CALM * delta)
+	_flare = move_toward(_flare, -1.0, delta / GOES_OUT) if _heave.stays_down() else maxf(_flare * exp(-CALM * delta), minf(_keeps_lit(), _flare + delta))
+	_flicker = maxf(_flicker - delta, 0.0)
 	_still = _still + delta if _rests() else 0.0
 	_show()
 
@@ -233,6 +269,11 @@ func cross() -> bool:
 	return true
 
 
+func flicker() -> void:
+	_flicker = FLICKER
+	_still = 0.0
+
+
 func wake() -> void:
 	if _heave.sleeps():
 		_flare = 1.0
@@ -245,6 +286,12 @@ func set_off() -> void:
 	if _heave.sleeps():
 		_heave.wake()
 	_still = 0.0
+
+
+# a near foot, for a house that stands
+func stamp(side: int, time: float) -> void:
+	_still = 0.0
+	gait.stamp(gait.feet[side], time)
 
 
 func bolt(x: float) -> void:
@@ -307,6 +354,16 @@ func open_roof(from: float, to: float) -> void:
 	rest.one_way_collision_margin = 14.0
 
 
+## stands there now, nobody sees how it came
+func put(x: float) -> void:
+	at.x = x
+	velocity = Vector2.ZERO
+	gait.plant(_on_land())
+	_place()
+	_still = 0.0
+	_fresh = true
+
+
 ## comes back to x from now on, and goes there now
 func move_home(x: float) -> void:
 	_start.x = x
@@ -321,13 +378,28 @@ func run_home() -> void:
 
 func slammed(_feet: Vector2) -> void:
 	if ducks and _rider() != null:
-		_still = 0.0
-		_duck()
+		duck()
 
 
-func _duck() -> void:
+func duck() -> void:
+	_still = 0.0
 	if _heave.duck():
 		ducked.emit()
+
+
+## breathes under him
+func sigh() -> void:
+	_sigh_by(BREATH)
+
+
+func turn_over() -> void:
+	_sigh_by(TURNS)
+
+
+func _sigh_by(by: Vector2) -> void:
+	if _heave.sigh(by):
+		_still = 0.0
+		trembled.emit()
 
 
 func leap() -> void:
@@ -388,6 +460,7 @@ func ring_passes(from: Vector2, _was: float, now: float, what: BellWave.Call) ->
 	if not _bolts and absf(at.x - from.x) < what.reach:
 		_goal = Vector2(from.x + what.beside, _goal.y if is_nan(what.row) else what.row)
 		_called = true
+		_heard = true
 		_waits = patience
 	return true
 
@@ -406,6 +479,7 @@ func _walk(delta: float) -> void:
 		_waits -= delta
 		if _waits <= 0.0:
 			_called = false
+			_heard = false
 			_goal = _start if returns else Vector2(pasture.y, _goal.y)
 	if _crosses:
 		velocity.x = move_toward(velocity.x, _speed_for(way.x, pace), gathers * delta)
@@ -414,6 +488,10 @@ func _walk(delta: float) -> void:
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO if far < 0.5 else way / far * _speed_for(far, pace), gathers * delta)
 	at += velocity * delta
+
+
+func _keeps_lit() -> float:
+	return HEARD if _heard and velocity != Vector2.ZERO else 0.0
 
 
 func _rests() -> bool:
@@ -437,7 +515,16 @@ func _on_stones(place: Vector2) -> float:
 
 func _in_view() -> bool:
 	var center := DepthPlane.view_center(get_viewport())
-	return absf(center.x - at.x) * HousePainter.size_at(at.y) < HALF_VIEW + build.half() + BESIDE
+	return absf(center.x - at.x) * HousePainter.size_at(at.y + _back_by(_back())) < HALF_VIEW + build.half() + BESIDE
+
+
+# 1 a whole row behind him
+func _back() -> float:
+	return clampf((at.y - HouseRows.eye()) / HouseRows.BEHIND, 0.0, 1.0) if stands_back else 0.0
+
+
+func _back_by(share: float) -> float:
+	return (HousePainter.EYE + HouseRows.BEHIND) * (1.0 / BACK_SIZE - 1.0) * share
 
 
 func _fall_into_step() -> void:
@@ -467,7 +554,7 @@ func _place() -> void:
 	if rider != null and not _carries:
 		_sink.velocity += THUD
 		if ducks and not stiff and _fall > HARD_FALL:
-			_duck()
+			duck()
 	var player := GameManager.get_player()
 	_fall = player.velocity.y if player != null else 0.0
 	_carries = rider != null
@@ -482,6 +569,10 @@ func _place() -> void:
 	elif has_over() and (takes_along or _is_inside(player.body_rect())):
 		player.global_position.x += _deck.global_position.x - was.x
 	_deck.collision_layer = DECK if is_here() else 0
+
+
+func carries() -> bool:
+	return _carries
 
 
 # he hops on it and was on no other since
@@ -522,6 +613,13 @@ func _rider() -> Player:
 	return player if _stands_on(player.body_rect()) else null
 
 
+# the world stands still under a guide, but its camera goes on
+func follow_guide(figure: Node2D) -> void:
+	var frame := get_tree().process_frame
+	frame.connect(_show)
+	figure.tree_exiting.connect(frame.disconnect.bind(_show))
+
+
 func _show() -> void:
 	var seen := _in_view()
 	if seen != _figure.visible or _fresh:
@@ -534,12 +632,22 @@ func _show() -> void:
 	var before := HouseRows.eye() - at.y
 	_figure.z_index = BEFORE_Z if before > HouseRows.HALF else (HERE_Z if before > -build.depth * 0.5 else BEHIND_Z)
 	_pose.at = at
+	_pose.at.x += _heave.aside()
 	_pose.sink = _sink.value - _heave.value - lift
 	_pose.edge = 0.0 if blackout else _edge
-	_pose.flare = -1.0 if blackout else _flare
+	var back := _back()
+	_pose.flare = -1.0 if blackout or _flicker > 0.0 else _flare - maxf(dim, BACK_DIM * back) * (1.0 - absf(_flare))
 	_pose.dark = _heave.dark()
 	_pose.lit = lit
-	_pose.take_feet(gait, _on_land().x - at.x, maxf(_heave.value + lift, 0.0))
+	_pose.slant = deg_to_rad(lean + tilt)
+	if wades:
+		_pose.take_feet(gait, _start.x - at.x, lift)
+		_pose.swum = _swum
+		_pose.wake = clampf(-lift / build.stands, 0.0, 1.0)
+	else:
+		_pose.take_feet(gait, _on_land().x - at.x, maxf(_heave.value + lift, 0.0))
+	_pose.push_back(_back_by(back))
+	_pose.haze = BACK_HAZE * back
 	_pose = _figure.capture(_pose)
 
 

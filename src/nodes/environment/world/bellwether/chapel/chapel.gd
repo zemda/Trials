@@ -16,6 +16,8 @@ const FAR_PAIR := 2
 const GONE := 3
 const THUD := Vector2(2.4, 0.22)
 const JOLT := Vector2(7.0, 0.6)
+# of the view, there is more over him than under him on the ring
+const LOOKS_UP := Vector2(0.0, -2.0)
 const SAG := 5.0
 const STAMP := 26.0
 const BLOW := 90.0
@@ -26,11 +28,12 @@ const OPENS := 0.4
 const BODY := Rect2(-20.0, -528.0, 616.0, 404.0)
 
 ## seconds on stiff legs
-@export var stands_for := 3.0
+@export var stands_for := 3.8
 @export var hands: Array[ChapelHand] = []
 ## one for each count of broken knees
 @export var flags: Array[Checkpoint] = []
 @export var shore: ChapelShore
+@export var view: CameraRest
 
 ## a bit for each knee that is gone
 @export_storage var broken := 0
@@ -77,6 +80,8 @@ func _ready() -> void:
 	for i in _knees.size():
 		_knees[i].struck.connect(_break.bind(i))
 	for hand in hands:
+		hand.gallery = gallery
+		ring.waited.connect(hand.call_out)
 		hand.fell.connect(_on_hand_fell)
 	fsm.set_host(self)
 	reset()
@@ -97,7 +102,7 @@ func reset() -> void:
 	fsm.change_state_to_default()
 	is_behind = HouseRows.row > 0.0
 	_set_knees()
-	gallery.span = [gallery.whole, gallery.pulpit, gallery.pulpit, Vector2.ZERO][count()]
+	gallery.span = [gallery.whole, gallery.wide, gallery.pulpit, Vector2.ZERO][count()]
 	gallery.reset()
 	ring.reset()
 	nave.reset()
@@ -150,6 +155,8 @@ func _physics_process(delta: float) -> void:
 	_sink.step(SAG * gait.in_the_air(), delta)
 	nave.position.y = drop
 	ring.hang(drop, delta)
+	for hand in hands:
+		hand.hung = ring.hung if ring.is_free else INF
 	for knee in _knees:
 		knee.show_edge(delta)
 	_lean.step(_tilt(), delta)
@@ -198,6 +205,8 @@ func _set_scene() -> void:
 	bell.set_deferred("monitorable", at < GONE)
 	bell.collision_layer = 16 if at < GONE else 0
 	ring.is_free = at == GONE
+	view.set_deferred("monitoring", true)
+	view.turn_to(LOOKS_UP if at == GONE else Vector2.ZERO)
 	# the first silence in this world
 	_music.silent = at == GONE
 	nave.tear_open(at == GONE)
@@ -241,8 +250,8 @@ func _on_footfall() -> void:
 
 
 func _on_hand_fell() -> void:
-	if count() == 1:
-		gallery.span = gallery.pulpit
+	if count() < GONE:
+		gallery.smash()
 	if count() == GONE and hands.all(func(hand: ChapelHand) -> bool: return hand.is_lying()):
 		fsm.change_state_to(fsm.states.KNEELS)
 		_set_knees()

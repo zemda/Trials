@@ -4,14 +4,13 @@
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="x_inrow"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="x_map"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="x_sweep"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/creel.svg" id="p_creel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/coil.svg" id="p_coil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/bollard.svg" id="p_bollard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
 
 [node name="B07bAfterTheCalfAgain" type="Node2D" unique_id=1631190538]
-
-[node name="Frame" type="ReferenceRect" parent="."]
-offset_top = -172.0
-offset_right = 2848.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(64, -8)
@@ -21,6 +20,31 @@ script = ExtResource("x_inrow")
 
 [node name="Ground" parent="Front" instance=ExtResource("x_map")]
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAA=")
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Deck" parent="Front" instance=ExtResource("p_deck")]
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 160.0
+offset_bottom = 30.0
+
+[node name="Creel" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(14, -23)
+texture = ExtResource("p_creel")
+centered = false
+
+[node name="Coil" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(88, -10)
+texture = ExtResource("p_coil")
+centered = false
+
+[node name="Bollard" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(132, -30)
+texture = ExtResource("p_bollard")
+centered = false
 
 [node name="Checkpoint" parent="Front" instance=ExtResource("x_flag")]
 position = Vector2(64, -20)
@@ -41,6 +65,15 @@ chain = 0.0
 script = ExtResource("x_sweep")
 position = Vector2(1492, -16)
 size = Vector2(24, 48)
+chain = 66.0
+
+[node name="Gibbet1Gallows" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(1496, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true
 
 [node name="Thorns3" type="Node2D" parent="Front"]
 script = ExtResource("x_sweep")
@@ -52,6 +85,15 @@ chain = 0.0
 script = ExtResource("x_sweep")
 position = Vector2(2228, -16)
 size = Vector2(24, 48)
+chain = 66.0
+
+[node name="Gibbet2Gallows" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(2232, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true
 
 [node name="Thorns4" type="Node2D" parent="Front"]
 script = ExtResource("x_sweep")
@@ -67,6 +109,15 @@ row = 211.0
 script = ExtResource("x_sweep")
 position = Vector2(980, -16)
 size = Vector2(24, 48)
+chain = 66.0
+
+[node name="GibbetGallows" type="Sprite2D" parent="Behind"]
+z_index = -1
+position = Vector2(984, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true
 
 [node name="Thorns1" type="Node2D" parent="Behind"]
 script = ExtResource("x_sweep")

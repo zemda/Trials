@@ -15,7 +15,7 @@ const CANDLE_FOOT := Vector2(28.0, 42.0)
 const CATCHES := 0.35
 
 @export var width := 80.0
-@export var goes := 256.0
+@export var goes := 224.0
 
 var _start := 0.0
 var _is_over := false

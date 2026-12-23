@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/causeway.svg" id="1_way"]
+
+[node name="Causeway" type="NinePatchRect"]
+z_index = -3
+offset_top = 194.0
+offset_right = 576.0
+offset_bottom = 208.0
+mouse_filter = 2
+texture = ExtResource("1_way")
+region_rect = Rect2(0, 0, 576, 14)
+patch_margin_left = 32
+patch_margin_right = 32
+axis_stretch_horizontal = 1
+
+[node name="Face" type="NinePatchRect" parent="."]
+z_index = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 102.0
+mouse_filter = 2
+texture = ExtResource("1_way")
+region_rect = Rect2(0, 14, 576, 88)
+patch_margin_left = 32
+patch_margin_right = 32
+axis_stretch_horizontal = 1

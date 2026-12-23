@@ -6,7 +6,7 @@ const SITS := 34.0
 const RISES := 70.0
 # px, he has to come this near before it gets up
 const NEAR := 330.0
-const AHEAD := 110.0
+const AHEAD := 290.0
 const THERE := 6.0
 
 @export var chapel: Chapel

@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/flooded_room.gd" id="1"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_kitchen.svg" id="kitchen"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_cook.svg" id="cook"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_spoon.svg" id="spoon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_lamp.svg" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_cradle.svg" id="cradle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_pail.svg" id="pail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_7_pendulum.svg" id="pendulum"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="gFire"]
+colors = PackedColorArray(1, 0.5, 0.16, 0.4, 1, 0.5, 0.16, 0)
+
+[sub_resource type="GradientTexture2D" id="tFire"]
+gradient = SubResource("gFire")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="gLamp"]
+colors = PackedColorArray(1, 0.64, 0.28, 0.42, 1, 0.64, 0.28, 0)
+
+[sub_resource type="GradientTexture2D" id="tLamp"]
+gradient = SubResource("gLamp")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Kitchen" type="Node2D" node_paths=PackedStringArray("lamps", "things", "water", "slides", "swings", "moon")]
+script = ExtResource("1")
+lamps = NodePath("Lamps")
+things = NodePath("Things")
+water = NodePath("Water")
+slides = [NodePath("Things/Pail")]
+slide = 3.0
+swings = [NodePath("Things/Spoon"), NodePath("Things/Pendulum")]
+moon = NodePath("Moon")
+
+[node name="Things" type="Node2D" parent="."]
+
+[node name="Walls" type="Sprite2D" parent="Things"]
+position = Vector2(-124, 12)
+texture = ExtResource("kitchen")
+centered = false
+
+[node name="Cook" type="Sprite2D" parent="Things"]
+position = Vector2(55, 104)
+texture = ExtResource("cook")
+centered = false
+flip_h = true
+
+[node name="Spoon" type="Sprite2D" parent="Things"]
+position = Vector2(60, 107)
+texture = ExtResource("spoon")
+centered = false
+offset = Vector2(-23, -3)
+flip_h = true
+
+[node name="Pail" type="Sprite2D" parent="Things"]
+position = Vector2(-38, 124)
+texture = ExtResource("pail")
+centered = false
+
+[node name="Pendulum" type="Sprite2D" parent="Things"]
+position = Vector2(98, 86)
+texture = ExtResource("pendulum")
+centered = false
+offset = Vector2(-2, 0)
+
+[node name="Slow" type="Node2D" parent="Things" node_paths=PackedStringArray("swings")]
+script = ExtResource("2")
+swings = [NodePath("Lamp"), NodePath("Cradle")]
+swing = 0.1
+
+[node name="Lamp" type="Sprite2D" parent="Things/Slow"]
+position = Vector2(74, 19)
+texture = ExtResource("lamp")
+centered = false
+offset = Vector2(-6, 0)
+
+[node name="Cradle" type="Sprite2D" parent="Things/Slow"]
+position = Vector2(101, 136)
+texture = ExtResource("cradle")
+centered = false
+offset = Vector2(-17, -20)
+
+[node name="Lamps" type="Node2D" parent="."]
+
+[node name="Fire" type="Sprite2D" parent="Lamps"]
+material = SubResource("add")
+position = Vector2(16, 124)
+scale = Vector2(1.4, 1.05)
+texture = SubResource("tFire")
+
+[node name="Lamp" type="Sprite2D" parent="Lamps"]
+material = SubResource("add")
+position = Vector2(74, 78)
+scale = Vector2(1.7, 1.4)
+texture = SubResource("tLamp")
+
+[node name="Moon" type="Polygon2D" parent="."]
+color = Color(0.62, 0.74, 0.86, 0.12)
+polygon = PackedVector2Array(-56, 12, -8, 12, 2, 136, -62, 136)
+
+[node name="Water" type="ColorRect" parent="."]
+visible = false
+offset_left = -120.0
+offset_right = 120.0
+offset_bottom = 144.0
+mouse_filter = 2
+color = Color(0.03, 0.055, 0.07, 0.86)

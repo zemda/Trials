@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/on_house.gd" id="1"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_2_ladder.svg" id="3"]
+
+[node name="Ladder" type="Node2D"]
+z_index = -3
+position = Vector2(30, 112)
+script = ExtResource("1")
+
+[node name="Gallop" type="Node2D" parent="." node_paths=PackedStringArray("swings")]
+script = ExtResource("2")
+swings = [NodePath("Rope")]
+swing = 0.12
+pace = 0.5
+
+[node name="Rope" type="Sprite2D" parent="Gallop"]
+texture_filter = 1
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-30, -2)

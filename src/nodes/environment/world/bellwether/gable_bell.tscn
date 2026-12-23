@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/gable_bell.gd" id="2_gable"]
 
 [sub_resource type="CircleShape2D" id="Mouth"]
+resource_local_to_scene = true
 radius = 22.0
 
 [node name="GableBell" instance=ExtResource("1_bell")]
@@ -15,5 +16,3 @@ shape = SubResource("Mouth")
 
 [node name="Sound" parent="." index="5"]
 key = &"gable"
-
-[connection signal="muffled" from="." to="Sound" method="say" binds=[&"clank"]]

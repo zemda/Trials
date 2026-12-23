@@ -11,6 +11,8 @@ const NEAR := 16.0
 @export var to := 0.0
 ## where it changes the row by itself, x of its middle
 @export var changes := PackedFloat32Array()
+## x it goes back to when he gets off on the way, home without one
+@export var back_to := NAN
 
 var _stood := 0.0
 var _runs := false
@@ -35,7 +37,10 @@ func _physics_process(delta: float) -> void:
 			_next += 1
 		# he got off before it was over
 		if WalkingHouse.mount() == null and house.at.x < to - NEAR:
-			house.run_home()
+			if is_nan(back_to):
+				house.run_home()
+			else:
+				house.bolt(back_to)
 			reset()
 		return
 	_stood = _stood + delta if WalkingHouse.mount() == rider_on else 0.0

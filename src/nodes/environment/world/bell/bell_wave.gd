@@ -12,6 +12,10 @@ const BLOW := 54.0
 const BLOW_TIME := 0.32
 const BLOW_CORNERS := 24
 
+## how bright its rings are, and how much of them the water swallows, over 1 they have gaps
+@export_range(0.0, 1.0, 0.05) var shine := 1.0
+@export_range(0.0, 3.0, 0.05) var broken := WaterRing.BROKEN
+
 
 class Call:
 	var reach := 0.0
@@ -81,12 +85,12 @@ func _draw() -> void:
 	draw_set_transform_matrix(global_transform.affine_inverse())
 	var blow := radius / SPEED / BLOW_TIME
 	if blow < 1.0:
-		_blow(BLOW * sqrt(blow), 0.7 * (1.0 - blow))
+		_blow(BLOW * sqrt(blow), 0.7 * shine * (1.0 - blow))
 	var center := DepthPlane.view_center(get_viewport())
 	for late in RINGS:
 		var size := radius - late
 		if size > 8.0 and size < _call.reach:
-			WaterRing.draw(self, center, _water, Vector2(_from.x, row), size, Color(COLOR, 1.0 - size / _call.reach), 1.0, WIDTH)
+			WaterRing.draw(self, center, _water, Vector2(_from.x, row), size, Color(COLOR, shine * (1.0 - size / _call.reach)), 1.0, WIDTH, broken)
 
 
 func _blow(size: float, shine: float) -> void:

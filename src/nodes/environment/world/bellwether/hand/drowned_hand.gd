@@ -18,6 +18,10 @@ const BLOW := Vector2(6.0, 0.35)
 @export var lifts := 192.0
 ## from the elbow at rest down to the water
 @export var stands := 56.0
+## where it sleeps, 1 to the right. It wakes to where the ring came from
+@export_enum("Left:-1", "Right:1") var rests_to := 1
+## only a bell of this emblem calls it, any when empty
+@export var answers: Emblem
 @export_group("Seconds")
 @export var rises := 0.45
 ## open over him before it falls, his time to get away
@@ -38,12 +42,14 @@ var side := 1.0
 @onready var _machine: FSM = $FSM
 @onready var _figure: HandFigure = $Figure
 @onready var _deck: HandDeck = $Deck
+@onready var _sound: SoundCue = $Sound
 
 
 func _ready() -> void:
 	add_to_group(BellWave.HEARERS)
 	add_to_group(LevelManager.RESETS)
 	add_to_group(LevelManager.STANDS_STILL)
+	side = rests_to
 	_figure.fit(length, stands)
 	_deck.fit(length)
 	_machine.host = self
@@ -60,7 +66,8 @@ func ring_passes(from: Vector2, was: float, now: float, what: BellWave.Call) -> 
 	if not BellWave.passes(from, was, now, Vector2(global_position.x, 0.0)):
 		return false
 	var off := from.x - global_position.x
-	if not is_physics_processing() and absf(off) < what.reach and off > hears.x and off < hears.y:
+	var calls := answers == null or what.emblem == answers
+	if calls and not is_physics_processing() and absf(off) < what.reach and off > hears.x and off < hears.y:
 		side = signf(off) if off != 0.0 else 1.0
 		_machine.change_state_to(_machine.states.RISES)
 		_figure.wake(side)
@@ -70,11 +77,19 @@ func ring_passes(from: Vector2, was: float, now: float, what: BellWave.Call) -> 
 	return true
 
 
+## a bell that was not heard, only the crow has something to say
+func shrug() -> void:
+	_figure.call_out()
+	_sound.say(&"crow")
+
+
 func rest() -> void:
 	lift = 0.0
 	reach = 1.0
 	turn = PI
 	open = 0.0
+	side = rests_to
+	_show()
 	_figure.sleep()
 	set_physics_process(false)
 

@@ -15,6 +15,7 @@ const COMES_IN := 1.3
 const SHOULDER := Vector2(5.0, -15.0)
 const ARM := 15.0
 const REST := Vector2(0.7, 4.2)
+const CALLS := 0.9
 
 var _does := SITS
 var _clock := 0.0
@@ -60,6 +61,16 @@ func flinch() -> void:
 		_duck.velocity += 9.0
 		_spread.velocity += 5.0
 		_looks = -_looks if _looks != 0.0 else 1.0
+
+
+## looks up at him and calls
+func call_out() -> void:
+	if _does == SITS:
+		_clock = 0.0
+		_next = CALLS
+		_looks = 0.0
+		_ducks = -1.6
+		_spread.velocity += 9.0
 
 
 func come_back() -> void:

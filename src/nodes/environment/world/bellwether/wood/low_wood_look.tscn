@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/wood/thicket_look.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_3_ends.svg" id="2"]
+
+[node name="LowWoodLook" instance=ExtResource("1")]
+ends = ExtResource("2")
+ends_out = 138.0

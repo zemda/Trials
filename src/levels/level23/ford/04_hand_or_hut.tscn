@@ -6,17 +6,16 @@
 [ext_resource type="Resource" path="res://nodes/environment/world/bell/emblems/key.tres" id="key"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/hand/drowned_hand.tscn" id="hand"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_4_stool.svg" id="stool"]
+
+[sub_resource type="Gradient" id="Steam"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.7, 0.82, 0.88, 0, 0.7, 0.82, 0.88, 0.34, 0.7, 0.82, 0.88, 0)
 
 [node name="B04HandOrHut" type="Node2D" unique_id=2098132961]
 
 [node name="Tiles" parent="." unique_id=1159683337 instance=ExtResource("1_yq20o")]
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAD//wAAAQAAAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=366609245]
-offset_top = -172.0
-offset_right = 752.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1342820514]
 position = Vector2(32, -8)
@@ -40,8 +39,35 @@ deep = true
 post_right = true
 
 [node name="Toward" parent="Pieces" instance=ExtResource("hand")]
-position = Vector2(400, 192)
-hears = Vector2(-320, 128)
+position = Vector2(378, 192)
+hears = Vector2(-298, 150)
+rests_to = -1
+
+[node name="Stool" type="Sprite2D" parent="Pieces"]
+z_index = -1
+texture_filter = 1
+position = Vector2(94, -57)
+texture = ExtResource("stool")
+centered = false
+
+[node name="Steam" type="CPUParticles2D" parent="Pieces/Stool"]
+position = Vector2(24.5, 31)
+amount = 7
+lifetime = 2.8
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(2, 0.5)
+direction = Vector2(0.2, -1)
+spread = 12.0
+gravity = Vector2(1.5, -3)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Steam")
+
+[node name="Sight" type="VisibleOnScreenEnabler2D" parent="Pieces/Stool/Steam"]
+rect = Rect2(-20, -40, 40, 50)
 
 [node name="View" parent="Pieces" instance=ExtResource("view")]
 between = Vector2(2000, 2752)

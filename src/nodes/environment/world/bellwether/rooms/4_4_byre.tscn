@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/rooms/swaying_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_byre.svg" id="byre"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_cow.svg" id="cow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_heifer.svg" id="heifer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/rooms/4_4_lantern.svg" id="lantern"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="gLantern"]
+colors = PackedColorArray(1, 0.6, 0.24, 0.38, 1, 0.6, 0.24, 0)
+
+[sub_resource type="GradientTexture2D" id="tLantern"]
+gradient = SubResource("gLantern")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Byre" type="Node2D" node_paths=PackedStringArray("slides", "swings")]
+script = ExtResource("1")
+slides = [NodePath("Cow"), NodePath("Heifer")]
+slide = 2.0
+swings = [NodePath("Lantern")]
+
+[node name="Walls" type="Sprite2D" parent="."]
+position = Vector2(-92, 12)
+texture = ExtResource("byre")
+centered = false
+
+[node name="Cow" type="Sprite2D" parent="."]
+position = Vector2(-76, 70)
+texture = ExtResource("cow")
+centered = false
+
+[node name="Heifer" type="Sprite2D" parent="."]
+position = Vector2(12, 70)
+texture = ExtResource("heifer")
+centered = false
+flip_h = true
+
+[node name="Lantern" type="Sprite2D" parent="."]
+position = Vector2(0, 18)
+texture = ExtResource("lantern")
+centered = false
+offset = Vector2(-5, 0)
+
+[node name="Glow" type="Sprite2D" parent="Lantern"]
+material = SubResource("add")
+position = Vector2(0, 17)
+scale = Vector2(1.6, 1.25)
+texture = SubResource("tLantern")

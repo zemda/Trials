@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/deck.svg" id="1_deck"]
+
+[node name="PierDeck" type="NinePatchRect"]
+offset_top = -2.0
+offset_right = 160.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("1_deck")
+patch_margin_left = 32
+patch_margin_right = 32
+axis_stretch_horizontal = 1

@@ -20,6 +20,14 @@ const PLAIN := Color(0.0, 0.0, 1.0)
 const RING_LIFE := 1.7
 const RING_REACH := Vector2(9.0, 62.0)
 const RING_SHINE := 0.5
+# one that swims: px from its middle to the bow, rings at a time, s one lasts, px they drift back, from and to
+const BOW := 30.0
+const WAKES := 6
+const WAKE_LIFE := 2.4
+const WAKE_DRIFT := 150.0
+const WAKE_REACH := Vector2(12.0, 84.0)
+# share of the way down between which its legs go out of sight
+const FOLDED := Vector2(0.75, 1.0)
 const RING_LATE: Array[float] = [0.0, 0.22]
 # x under the foot, share of the step at which it lets go
 const DROPS: Array[Vector2] = [Vector2(-13.0, 0.12), Vector2(5.0, 0.2), Vector2(14.0, 0.3), Vector2(-4.0, 0.42), Vector2(9.0, 0.55)]
@@ -43,6 +51,8 @@ var water := 0.0
 var emblem: Texture2D
 var walks := true
 var mirrored := true
+# its windows are seen through the water
+var glows := false
 
 var _canvas: CanvasItem
 var _center := Vector2.ZERO
@@ -51,6 +61,8 @@ var _base := 1.0
 var _up := 1.0
 var _shift := 0.0
 var _corners := PackedVector2Array(GABLE)
+var _legs_shown := 1.0
+var _solid := 1.0
 var _corners_uv := PackedVector2Array(GABLE)
 
 
@@ -63,12 +75,18 @@ func paint(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0, sh
 	_shift = shift
 	_center = center
 	_base = base
+	_legs_shown = 1.0 - smoothstep(FOLDED.x, FOLDED.y, pose.wake)
 	for up in TURNS:
 		if up < 0.0 and not mirrored:
 			continue
 		_up = up
 		if up > 0.0:
 			_rings(pose)
+			if glows:
+				_place_body(pose)
+				_windows(pose, MIRRORED * 2.0)
+			if pose.wake > 0.0:
+				_wake(pose)
 		if walks:
 			_legs(pose, 2)
 			if build.legs_behind:
@@ -78,6 +96,17 @@ func paint(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0, sh
 		if walks and not build.legs_behind:
 			_legs(pose, 0)
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+# on a canvas of their own, over a house that is painted dead
+func paint_windows(canvas: CanvasItem, pose: HousePose, center: Vector2, base := 1.0) -> void:
+	_canvas = canvas
+	_shift = 0.0
+	_center = center
+	_base = base
+	_up = 1.0
+	_place_body(pose)
+	_windows(pose)
 
 
 # one small picture for all of it, a row draws its lights after all bodies
@@ -127,19 +156,28 @@ func _seen(place: Vector3) -> Vector2:
 
 
 func _tone(part: Color) -> Color:
-	return Color(part.r, 0.0 if _up > 0.0 else 1.0, part.b)
+	return Color(part.r, 0.0 if _up > 0.0 else 1.0, part.b, _solid)
+
+
+func _place_body(pose: HousePose) -> void:
+	var size := size_at(pose.at.y) / _base * build.px
+	var spot := _seen(Vector3(pose.at.x, build.stands - pose.sink, pose.at.y))
+	var along := Vector2.from_angle(-pose.slant) * size
+	_canvas.draw_set_transform_matrix(Transform2D(Vector2(along.x, along.y * _up), Vector2(-along.y, along.x * _up), spot))
+
+
+func _windows(pose: HousePose, seen := Color.BLACK) -> void:
+	var shine := _tone(LIGHTS + LIGHTS * maxf(pose.flare, 0.0)) + seen
+	var from := build.lit_from(pose.lit)
+	var part := Rect2(from, 0.0, build.lights.get_width() - from, build.lights.get_height())
+	_canvas.draw_texture_rect_region(build.lights, Rect2(part.position - build.floor_spot, part.size), part, Color(shine, 1.0 + minf(pose.flare, 0.0)))
 
 
 func _body(pose: HousePose) -> void:
-	var size := size_at(pose.at.y) / _base * build.px
-	var spot := _seen(Vector3(pose.at.x, build.stands - pose.sink, pose.at.y))
-	_canvas.draw_set_transform_matrix(Transform2D(Vector2(size, 0.0), Vector2(0.0, size * _up), spot))
+	_place_body(pose)
 	_canvas.draw_texture(build.body, -build.floor_spot, _tone(BODY))
 	if pose.dark < 0.5 and pose.flare > -1.0:
-		var shine := _tone(LIGHTS + LIGHTS * maxf(pose.flare, 0.0))
-		var from := build.lit_from(pose.lit)
-		var part := Rect2(from, 0.0, build.lights.get_width() - from, build.lights.get_height())
-		_canvas.draw_texture_rect_region(build.lights, Rect2(part.position - build.floor_spot, part.size), part, Color(shine, 1.0 + minf(pose.flare, 0.0)))
+		_windows(pose)
 	if emblem != null and _up > 0.0:
 		_canvas.draw_texture_rect(emblem, Rect2(-emblem.get_width(), -build.wall * 0.7, emblem.get_width() * 2.0, emblem.get_height() * 2.0), false, PLAIN)
 	if pose.edge > 0.0 and _up > 0.0:
@@ -166,6 +204,15 @@ func _rings(pose: HousePose) -> void:
 			WaterRing.draw(_canvas, _center, water, Vector2(foot.x + _shift, foot.z), lerpf(RING_REACH.x, RING_REACH.y, sqrt(age - late)), color, _base)
 
 
+func _wake(pose: HousePose) -> void:
+	var color := PLAIN
+	for i in WAKES:
+		var age := fposmod(pose.swum / WAKE_LIFE + i / float(WAKES), 1.0)
+		color.a = RING_SHINE * pose.wake * (1.0 - age) * smoothstep(0.0, 0.1, age)
+		var place := Vector2(pose.at.x + _shift + BOW - WAKE_DRIFT * age, pose.at.y + build.depth * 0.3)
+		WaterRing.draw(_canvas, _center, water, place, lerpf(WAKE_REACH.x, WAKE_REACH.y, age), color, _base)
+
+
 func _drops(foot: Vector3, gone: float) -> void:
 	for drop in DROPS:
 		var falls := maxf(gone - drop.y, 0.0)
@@ -184,7 +231,8 @@ func _flank(pose: HousePose) -> void:
 		var corner := GABLE[i]
 		var out := build.deck.y if corner.y == 0.0 else build.wall
 		var high := foot_y + build.ridge * (1.0 - corner.y) if corner.y != 0.5 else foot_y + build.ridge - build.eave
-		_corners[i] = _seen(Vector3(pose.at.x + out * side, high, pose.at.y + corner.x * build.depth))
+		var spot := Vector2(out * side, high - foot_y).rotated(pose.slant)
+		_corners[i] = _seen(Vector3(pose.at.x + spot.x, foot_y + spot.y, pose.at.y + corner.x * build.depth))
 		_corners_uv[i] = Vector2(corner.x, (foot_y + build.ridge - high) / build.ridge)
 	if absf(_corners[4].x - _corners[0].x) < 2.0 or signf(_corners[4].x - _corners[0].x) != side:
 		return
@@ -193,6 +241,9 @@ func _flank(pose: HousePose) -> void:
 
 
 func _legs(pose: HousePose, first: int) -> void:
+	if _legs_shown <= 0.0:
+		return
+	_solid = _legs_shown
 	for i in 2:
 		var side := i * 2.0 - 1.0
 		var hip := Vector3(pose.at.x + build.hips * side, build.stands + 4.0 - pose.sink, pose.at.y + (build.depth if first > 0 else 0.0))
@@ -201,6 +252,7 @@ func _legs(pose: HousePose, first: int) -> void:
 		_foot(ankle, ankle.y - pose.grounds[first + i])
 		_bone(build.shin, knee, ankle)
 		_bone(build.thigh, hip, knee)
+	_solid = 1.0
 
 
 func _bone(art: Texture2D, from: Vector3, to: Vector3) -> void:

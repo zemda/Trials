@@ -11,6 +11,9 @@ const BEHIND := Color(0.6, 0.66, 0.68, 0.75)
 @export var row := 0.0
 ## no house has room between these x
 @export var fills := Vector2.ZERO
+## its tone while he is in this row and while he is in the one behind it
+@export var here := Color.WHITE
+@export var before := BEFORE
 
 var _layers: Dictionary[NodePath, int] = {}
 var _tiles: Array[TileMapLayer] = []
@@ -56,5 +59,5 @@ func _show() -> void:
 	var center := DepthPlane.view_center(get_viewport())
 	HouseRows.show_at(self, Transform2D(0.0, Vector2.ONE * size, 0.0, center * (1.0 - size)) * global_transform)
 	var off := clampf(behind / HouseRows.BEHIND, -1.0, 1.0)
-	modulate = Color.WHITE.lerp(BEHIND if off > 0.0 else BEFORE, absf(off))
+	modulate = here.lerp(BEHIND if off > 0.0 else before, absf(off))
 	z_index = BEFORE_Z if off < -0.5 else (BEHIND_Z if off > 0.5 else 0)

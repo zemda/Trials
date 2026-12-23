@@ -11,6 +11,8 @@ const BUCKLING := 480.0
 const RALLY := Vector3(0.3, 1.2, 1.0)
 const SHUDDER := 4.0
 const TIRES := 40.0
+# px a ring lifts the ridge
+const RISES := 10.0
 
 @export var house: WalkingHouse
 ## seconds from the start
@@ -23,6 +25,12 @@ const TIRES := 40.0
 @export var starts_itself := true
 ## a ring gets it up once more, then its windows go out and it is gone
 @export var rallies := false
+## s it holds once more when he rings
+@export var rung_holds := 0.0
+## degrees it leans back until it goes
+@export var leans := 0.0
+## its windows burn on as it goes
+@export var goes_lit := false
 
 var _time := -1.0
 var _dropped := 0.0
@@ -30,6 +38,8 @@ var _buckled := 0.0
 # _time of the ring, and when it is over
 var _rung := INF
 var _until := 0.0
+# _time he left it after his ring
+var _left := INF
 var _gone := false
 
 @onready var _straw: CPUParticles2D = $Straw
@@ -48,6 +58,7 @@ func reset() -> void:
 	_dropped = 0.0
 	_buckled = 0.0
 	_rung = INF
+	_left = INF
 	_gone = false
 	_straw.restart()
 	_straw.emitting = false
@@ -67,9 +78,9 @@ func start() -> void:
 func ring_passes(from: Vector2, _was: float, now: float, _what: BellWave.Call) -> bool:
 	if absf(house.at.x - from.x) >= now:
 		return false
-	if rallies and _time >= 0.0 and _time < _until and _rung == INF:
+	if (rallies or rung_holds > 0.0) and _time >= 0.0 and _time < _until and _rung == INF:
 		_rung = _time
-		_until = maxf(holds, _time + RALLY.x + RALLY.y + RALLY.z)
+		_until = maxf(holds, _time + RALLY.x + RALLY.y + RALLY.z) if rallies else _until + rung_holds
 		house.woke.emit()
 	return true
 
@@ -84,22 +95,29 @@ func _physics_process(delta: float) -> void:
 		_buckled = move_toward(_buckled, buckles, BUCKLING * delta)
 		_dropped = _buckled
 		var trembles := TREMBLE
-		if _rung == INF:
+		if not rallies and _rung < INF and _time < _rung + rung_holds:
+			_dropped -= RISES * sin(PI * (_time - _rung) / rung_holds)
+			house.blackout = false
+		elif _rung == INF or not rallies:
 			house.blackout = fmod(_time, FLICKER) < FLICKER * 0.4
 		else:
 			var up := _rung + RALLY.x + RALLY.y
-			var tired := clampf((_time - up) / (_until - up), 0.0, 1.0)
+			if _left == INF and _time > _rung + RALLY.x and not house.carries():
+				_left = _time
+			var tired := clampf((minf(_time, _left) - up) / (_until - up), 0.0, 1.0)
+			tired = lerpf(tired, 1.0, clampf((_time - _left) / RALLY.z, 0.0, 1.0))
 			_dropped = _buckled * (1.0 - smoothstep(_rung + RALLY.x, up, _time)) + TIRES * tired
 			trembles *= SHUDDER if _time < up else 1.0 + tired
 			house.blackout = false
 			house.lit = 1.0 - tired
 		house.lift = -_dropped + trembles * sin(TAU * _time / FLICKER)
+		house.tilt = leans * smoothstep(0.0, _until, _time)
 		_straw.transform = house.on_picture(Vector2(0.0, house.build.eave))
 		return
 	if not _gone:
 		_gone = true
 		_straw.emitting = false
-		house.blackout = true
+		house.blackout = not goes_lit
 		if sinks <= 0.0:
 			house.go_under()
 		else:

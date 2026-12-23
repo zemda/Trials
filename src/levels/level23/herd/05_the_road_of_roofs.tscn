@@ -4,12 +4,6 @@
 
 [node name="B05TheRoadOfRoofs" type="Node2D" unique_id=1177723946]
 
-[node name="Frame" type="ReferenceRect" parent="."]
-offset_top = -172.0
-offset_right = 1616.0
-offset_bottom = 308.0
-mouse_filter = 2
-
 [node name="Entry" type="Marker2D" parent="."]
 position = Vector2(64, -8)
 

@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/barn.tscn" id="x_barn"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/calf.tscn" id="x_calf"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/cue.gd" id="x_cue"]
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/ride_ends.gd" id="x_ends"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/gable_bell.tscn" id="x_gable"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/calf/calf_herding.tscn" id="x_herding"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/walking_house/houses/hut.tscn" id="x_hut"]
@@ -30,9 +31,11 @@
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/calf/calf_gamble.tscn" id="x_luck"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/house_run.gd" id="x_run"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/toll.tscn" id="x_toll"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/house_lamp.tscn" id="p_lamp"]
 
 [node name="Level23TheHerd" type="Node2D" unique_id=615409718 node_paths=PackedStringArray("player_start_point") groups=["gameplay_level"]]
 script = ExtResource("1_wiame")
+camera_limit_left = -112.0
 camera_limit_right = 12896.0
 camera_limit_top = 228.0
 camera_limit_bottom = 708.0
@@ -104,6 +107,13 @@ script = ExtResource("x_rows")
 between = Vector2(1104, 1792)
 left = 1072.0
 
+[node name="HangHigh" parent="Views" instance=ExtResource("x_view")]
+between = Vector2(1104, 1792)
+left = nan
+top = 180.0
+bottom = 660.0
+ease_rate = 6.6
+
 [node name="Church" parent="Views" instance=ExtResource("x_view")]
 between = Vector2(1824, 2576)
 left = 1872.0
@@ -113,21 +123,28 @@ between = Vector2(5904, 6432)
 left = 5888.0
 
 [node name="GallowsOn" parent="Views" instance=ExtResource("x_view")]
-between = Vector2(6432, 7328)
+between = Vector2(6432, 7360)
 leads_him = true
 place = 0.35
 
+[node name="GallowsHigh" parent="Views" instance=ExtResource("x_view")]
+between = Vector2(5904, 7312)
+left = nan
+top = 180.0
+bottom = 660.0
+ease_rate = 6.6
+
 [node name="Bolts" parent="Views" instance=ExtResource("x_view")]
-between = Vector2(7344, 7488)
+between = Vector2(7344, 7560)
 left = 7232.0
 
 [node name="Chase" parent="Views" node_paths=PackedStringArray("leads") instance=ExtResource("x_view")]
-between = Vector2(7488, 9264)
+between = Vector2(7488, 9376)
 leads = NodePath("../../Houses/Chase/Barn7")
 place = 0.25
 
 [node name="BoltsAgain" parent="Views" instance=ExtResource("x_view")]
-between = Vector2(9360, 9552)
+between = Vector2(9360, 9624)
 left = 9296.0
 
 [node name="ChaseOn" parent="Views" node_paths=PackedStringArray("leads") instance=ExtResource("x_view")]
@@ -146,6 +163,10 @@ pasture = Vector2(352, 560)
 [node name="Calf" parent="Houses/Drover" instance=ExtResource("x_calf")]
 position = Vector2(464, 648)
 pasture = Vector2(240, 560)
+
+[node name="Lamp" parent="Houses/Drover/Calf/Deck" node_paths=PackedStringArray("house") instance=ExtResource("p_lamp")]
+position = Vector2(24, 0)
+house = NodePath("../..")
 
 [node name="Herding" parent="Houses/Drover/Calf" node_paths=PackedStringArray("calf", "leader") instance=ExtResource("x_herding")]
 calf = NodePath("..")
@@ -187,12 +208,12 @@ held = true
 
 [node name="Inn" parent="Houses/Legs" instance=ExtResource("x_inn")]
 position = Vector2(3920, 648)
-pasture = Vector2(3920, 4880)
+pasture = Vector2(3920, 4200)
 held = true
 
 [node name="LastBarn" parent="Houses/Legs" instance=ExtResource("x_barn")]
 position = Vector2(4208, 648)
-pasture = Vector2(4208, 5168)
+pasture = Vector2(4208, 4208)
 held = true
 
 [node name="Stones" type="Node2D" parent="Houses/Legs" node_paths=PackedStringArray("houses")]
@@ -202,11 +223,16 @@ length = 1376.0
 houses = [NodePath("../Barn"), NodePath("../Hut"), NodePath("../Inn"), NodePath("../LastBarn")]
 
 [node name="Down" type="Marker2D" parent="Houses/Legs"]
-position = Vector2(3064, 608)
+position = Vector2(3258, 608)
+
+[node name="First" type="Node" parent="Houses/Legs" node_paths=PackedStringArray("past")]
+script = ExtResource("x_cue")
+past = NodePath("../Down")
 
 [node name="Off" type="Node" parent="Houses/Legs" node_paths=PackedStringArray("past")]
 script = ExtResource("x_cue")
 past = NodePath("../Down")
+after = 1.2
 
 [node name="Roofs" type="Node2D" parent="Houses"]
 
@@ -214,6 +240,10 @@ past = NodePath("../Down")
 position = Vector2(4688, 648)
 pasture = Vector2(4688, 4688)
 stroll = 0.0
+
+[node name="Lantern" parent="Houses/Roofs/Roof1/Deck" node_paths=PackedStringArray("house") instance=ExtResource("p_lamp")]
+position = Vector2(56, 0)
+house = NodePath("../..")
 
 [node name="Roof2" parent="Houses/Roofs" instance=ExtResource("x_hut")]
 position = Vector2(4936, 648)
@@ -240,14 +270,19 @@ position = Vector2(4560, 648)
 pasture = Vector2(4536, 5912)
 stroll = 0.0
 
+[node name="Lamp" parent="Houses/Roofs/Follower/Deck" node_paths=PackedStringArray("house") instance=ExtResource("p_lamp")]
+position = Vector2(24, 0)
+house = NodePath("../..")
+
 [node name="Herding" parent="Houses/Roofs/Follower" node_paths=PackedStringArray("calf") instance=ExtResource("x_herding")]
 calf = NodePath("..")
 gap = -16.0
 ahead = 56.0
 
-[node name="Luck" parent="Houses/Roofs" node_paths=PackedStringArray("calf") instance=ExtResource("x_luck")]
+[node name="Luck" parent="Houses/Roofs" node_paths=PackedStringArray("calf", "lamps") instance=ExtResource("x_luck")]
 position = Vector2(5048, 448)
 calf = NodePath("../Follower")
+lamps = [NodePath("../../../Beats/B06GallowsArms/Front/Lantern"), NodePath("../Roof1/Deck/Lantern")]
 ahead = Vector2(60, -3)
 behind = Vector2(-22.5, -3)
 
@@ -258,6 +293,11 @@ position = Vector2(6208, 648)
 pasture = Vector2(6208, 7168)
 row = 211.0
 stroll = 0.0
+stands_back = true
+
+[node name="DoorLamp" parent="Houses/Gallows/StepBarn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("p_lamp")]
+position = Vector2(24, 110)
+house = NodePath("../..")
 
 [node name="Gable6" parent="Houses/Gallows/StepBarn/Deck" node_paths=PackedStringArray("house") instance=ExtResource("x_gable")]
 position = Vector2(86, -64)
@@ -265,7 +305,8 @@ house = NodePath("../..")
 
 [node name="RingHut" parent="Houses/Gallows" instance=ExtResource("x_hut")]
 position = Vector2(6656, 648)
-pasture = Vector2(6496, 6656)
+pasture = Vector2(6592, 6656)
+dim = 0.7
 
 [node name="Chase" type="Node2D" parent="Houses"]
 
@@ -297,6 +338,10 @@ pasture = Vector2(7584, 12608)
 stroll = 0.0
 trot = 205.0
 
+[node name="Lamp" parent="Houses/Chase/Runaway/Deck" node_paths=PackedStringArray("house") instance=ExtResource("p_lamp")]
+position = Vector2(24, 0)
+house = NodePath("../..")
+
 [node name="Run" type="Node" parent="Houses/Chase" node_paths=PackedStringArray("house", "rider_on")]
 script = ExtResource("x_run")
 house = NodePath("../Barn7")
@@ -324,8 +369,8 @@ script = ExtResource("x_run")
 house = NodePath("../Runaway")
 rider_on = NodePath("../Barn8")
 after = 0.1
-to = 12384.0
-changes = PackedFloat32Array(9856, 10272, 10784, 11072, 11584, 11936)
+to = 12366.0
+changes = PackedFloat32Array(9856, 10272, 10784, 11072, 11584)
 
 [node name="RunawayHome" type="Node" parent="Houses/Chase" node_paths=PackedStringArray("house", "flag")]
 script = ExtResource("x_home")
@@ -336,20 +381,22 @@ x = 9872.0
 [node name="Herd" type="Node2D" parent="Houses"]
 
 [node name="HerdInn" parent="Houses/Herd" instance=ExtResource("x_inn")]
-position = Vector2(12872, 648)
-pasture = Vector2(12872, 14144)
-row = 211.0
+position = Vector2(12385, 648)
+pasture = Vector2(12385, 14144)
+row = 422.0
+stroll = 46.0
 held = true
 
 [node name="HerdHut" parent="Houses/Herd" instance=ExtResource("x_hut")]
-position = Vector2(13072, 648)
-pasture = Vector2(13072, 14384)
-row = 211.0
+position = Vector2(12760, 648)
+pasture = Vector2(12760, 14384)
+row = 422.0
+stroll = 46.0
 held = true
 
 [node name="Toll" parent="Houses/Herd" instance=ExtResource("x_toll")]
 position = Vector2(12704, 200)
-calls = Vector2(12700, 14000)
+calls = Vector2(15000, 16000)
 
 [node name="Deep" type="Marker2D" parent="Houses/Herd"]
 position = Vector2(12112, 400)
@@ -360,18 +407,29 @@ past = NodePath("../Deep")
 stands_on = NodePath("../../Chase/Barn8")
 after = 1.2
 
-[node name="Gone" type="Node" parent="Houses/Herd" node_paths=PackedStringArray("past", "stands_on")]
-script = ExtResource("x_cue")
-past = NodePath("../Deep")
-stands_on = NodePath("../../Chase/Barn8")
-after = 4.7
+[node name="Leaves" type="Marker2D" parent="Houses/Herd"]
+position = Vector2(11600, 400)
 
+[node name="Away" type="Node" parent="Houses/Herd" node_paths=PackedStringArray("past", "stands_on")]
+script = ExtResource("x_cue")
+past = NodePath("../Leaves")
+stands_on = NodePath("../../Chase/Barn8")
+
+[node name="RideEnds" type="Node" parent="Houses/Herd" node_paths=PackedStringArray("ride", "calf", "others")]
+script = ExtResource("x_ends")
+ride = NodePath("../../Chase/Barn8")
+calf = NodePath("../../Chase/Runaway")
+joins = 11700.0
+others = [NodePath("../HerdInn"), NodePath("../HerdHut")]
+
+[connection signal="fired" from="Houses/Legs/First" to="Houses/Legs/Barn" method="stamp" binds= [1, 0.8]]
 [connection signal="fired" from="Houses/Legs/Off" to="Houses/Legs/Barn" method="set_off"]
 [connection signal="fired" from="Houses/Legs/Off" to="Houses/Legs/Hut" method="set_off"]
 [connection signal="fired" from="Houses/Legs/Off" to="Houses/Legs/Inn" method="set_off"]
 [connection signal="fired" from="Houses/Legs/Off" to="Houses/Legs/LastBarn" method="set_off"]
+[connection signal="fired" from="Houses/Legs/Off" to="Houses/Legs/LastBarn" method="cross"]
 [connection signal="fired" from="Houses/Herd/Tired" to="Houses/Chase/Barn8" method="kneel"]
 [connection signal="fired" from="Houses/Herd/Tired" to="Houses/Herd/Toll" method="strike"]
-[connection signal="fired" from="Houses/Herd/Tired" to="Houses/Herd/HerdInn" method="set_off"]
-[connection signal="fired" from="Houses/Herd/Tired" to="Houses/Herd/HerdHut" method="set_off"]
-[connection signal="fired" from="Houses/Herd/Gone" to="Beats/B08TheChannel/Threshold" method="take"]
+[connection signal="fired" from="Houses/Herd/Away" to="Houses/Herd/HerdInn" method="set_off"]
+[connection signal="fired" from="Houses/Herd/Away" to="Houses/Herd/HerdHut" method="set_off"]
+[connection signal="over" from="Houses/Herd/RideEnds" to="Beats/B08TheChannel/Threshold" method="take"]

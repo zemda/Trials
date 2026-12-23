@@ -11,6 +11,9 @@ var listens := false:
 	set(value):
 		listens = value
 		visible = value
+var gallery: ChapelGallery
+# s he has hung on the ring, under it they come only to him
+var hung := INF
 
 var _usual := 0.0
 var _grown := 0.0
@@ -30,11 +33,16 @@ func reset() -> void:
 
 
 func ring_passes(from: Vector2, was: float, now: float, what: BellWave.Call) -> bool:
-	return listens and super(from, was, now, what)
+	return listens and HouseRows.row == 0.0 and hung >= now / BellWave.SPEED and super(from, was, now, what)
 
 
 func is_lying() -> bool:
 	return _machine.current_state == _machine.state_list[_machine.states.LIES]
+
+
+# nobody has called it for a while
+func call_out() -> void:
+	_figure.call_out()
 
 
 # does not let go any more
@@ -44,8 +52,9 @@ func hold() -> void:
 
 # from the row behind he only sees it
 func sweep(was: float) -> void:
-	if HouseRows.row == 0.0:
-		super(was)
+	if HouseRows.row != 0.0 or gallery.shelters(GameManager.get_player().body_rect()):
+		return
+	super(was)
 
 
 func _physics_process(delta: float) -> void:

@@ -34,7 +34,7 @@ size = Vector2(16, 16)
 size = Vector2(576, 16)
 
 [sub_resource type="RectangleShape2D" id="S_Sill"]
-size = Vector2(48, 16)
+size = Vector2(80, 16)
 
 [sub_resource type="RectangleShape2D" id="S_FloorLeft"]
 size = Vector2(256, 16)
@@ -55,7 +55,7 @@ size = Vector2(144, 16)
 size = Vector2(16, 368)
 
 [sub_resource type="RectangleShape2D" id="S_Water"]
-size = Vector2(342, 10)
+size = Vector2(310, 10)
 
 [sub_resource type="RectangleShape2D" id="S_Gallery"]
 size = Vector2(240, 12)
@@ -138,7 +138,7 @@ position = Vector2(288, -520)
 shape = SubResource("S_Roof")
 
 [node name="Sill" type="CollisionShape2D" parent="Nave"]
-position = Vector2(24, -152)
+position = Vector2(40, -152)
 shape = SubResource("S_Sill")
 one_way_collision_margin = 4.0
 
@@ -176,13 +176,13 @@ position = Vector2(8, -184)
 shape = SubResource("S_Shape")
 
 [node name="Water" parent="Nave" instance=ExtResource("hazard")]
-position = Vector2(219, -149)
+position = Vector2(235, -149)
 
 [node name="Shape" type="CollisionShape2D" parent="Nave/Water"]
 shape = SubResource("S_Water")
 
 [node name="Pew" type="StaticBody2D" parent="." groups=["indoors"]]
-position = Vector2(88, -160)
+position = Vector2(120, -160)
 collision_layer = 1024
 collision_mask = 0
 script = ExtResource("pew")
@@ -219,8 +219,10 @@ script = ExtResource("gallery")
 
 [node name="Shape" type="CollisionShape2D" parent="Front/Gallery"]
 shape = SubResource("S_Gallery")
-one_way_collision = true
-one_way_collision_margin = 4.0
+
+[node name="Pieces" type="Node2D" parent="Front/Gallery"]
+z_index = 1
+texture_filter = 1
 
 [node name="HandLeft" parent="Front" instance=ExtResource("hand")]
 position = Vector2(8, 192)
@@ -316,5 +318,6 @@ reach = 900.0
 [connection signal="slid" from="Pew" to="Pew/Sound" method="say" binds=[&"pew"]]
 [connection signal="broke" from="Front/Gallery" to="Front/Gallery/Sound" method="say" binds=[&"gallery_breaks"]]
 [connection signal="jerked" from="Ring" to="Ring/Sound" method="say" binds=[&"chain"]]
+[connection signal="waited" from="Ring" to="Ring/Sound" method="say" binds=[&"crow"]]
 
 [editable path="Bell"]

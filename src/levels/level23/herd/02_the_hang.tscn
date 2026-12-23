@@ -1,24 +1,22 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_5lr6b"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_um5iq"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_aswd6"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="x_bell"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="x_inrow"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/hook_point/HookPoint.tscn" id="x_ring"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="x_sweep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/doors.svg" id="p_doors"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/ladder.svg" id="p_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/line.svg" id="p_line"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/high_gallows.svg" id="p_high"]
 
 [node name="B02TheHang" type="Node2D" unique_id=623637688]
 
 [node name="Tiles" parent="." unique_id=669720509 instance=ExtResource("1_5lr6b")]
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=1373092956]
-offset_top = -172.0
-offset_right = 816.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1835508160]
 position = Vector2(104, -8)
@@ -27,6 +25,30 @@ position = Vector2(104, -8)
 position = Vector2(104, -20)
 
 [node name="Pieces" type="Node2D" parent="." unique_id=1460545225]
+
+[node name="Doors" type="Sprite2D" parent="Pieces"]
+z_index = -1
+position = Vector2(12, -41)
+texture = ExtResource("p_doors")
+centered = false
+
+[node name="Ladder" type="Sprite2D" parent="Pieces"]
+z_index = 2
+position = Vector2(-14, -2)
+texture = ExtResource("p_ladder")
+centered = false
+
+[node name="Line" type="Sprite2D" parent="Pieces"]
+z_index = 2
+position = Vector2(159, 3)
+texture = ExtResource("p_line")
+centered = false
+
+[node name="Deck" parent="Pieces" instance=ExtResource("p_deck")]
+z_index = 2
+offset_top = -2.0
+offset_right = 160.0
+offset_bottom = 30.0
 
 [node name="Gallows" type="Sprite2D" parent="Pieces"]
 z_index = -1
@@ -41,12 +63,21 @@ position = Vector2(360, -114)
 [node name="Hooks" type="Node2D" parent="Pieces"]
 position = Vector2(512, 48)
 script = ExtResource("x_sweep")
-size = Vector2(24, 260)
+size = Vector2(24, 250)
+chain = 4.0
+
+[node name="HooksGallows" type="Sprite2D" parent="Pieces"]
+z_index = -1
+position = Vector2(512, 248)
+texture = ExtResource("p_high")
+centered = false
+offset = Vector2(-19, -464)
+flip_h = true
 
 [node name="Shore" type="Node2D" parent="Pieces"]
 script = ExtResource("x_inrow")
 
 [node name="Bell" parent="Pieces/Shore" instance=ExtResource("x_bell")]
-position = Vector2(848, -80)
+position = Vector2(832, -80)
 reach = 640.0
 post_right = true

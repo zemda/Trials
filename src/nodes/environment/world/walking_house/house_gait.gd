@@ -75,6 +75,12 @@ func step(at: Vector2, velocity: Vector2, delta: float) -> void:
 		_since_lift = 0.0
 
 
+# up and down again on the same spot
+func stamp(foot: HouseFoot, time: float) -> void:
+	foot.step_to(foot.on_ground(), time, LIFT.y * _bulk, foot.ground)
+	_since_lift = 0.0
+
+
 # held up, the feet swing after what they hang from
 func dangle(at: Vector2, height: float, delta: float) -> void:
 	for i in feet.size():

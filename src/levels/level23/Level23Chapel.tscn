@@ -59,14 +59,16 @@ position = Vector2(176, 360)
 [node name="base" parent="Map" unique_id=1791246304 groups=["Wrappable"] instance=ExtResource("6_xbh4p")]
 
 [node name="Handbell" parent="." unique_id=1225018531 instance=ExtResource("7_k8q4d")]
+pause = 0.8
 
 [node name="Rows" type="Node" parent="."]
 script = ExtResource("16_rows")
 
-[node name="Chapel" parent="." node_paths=PackedStringArray("flags", "shore") instance=ExtResource("15_chapel")]
+[node name="Chapel" parent="." node_paths=PackedStringArray("flags", "shore", "view") instance=ExtResource("15_chapel")]
 position = Vector2(512, 400)
 flags = [NodePath("../Beats/B03ItsOwnBell/Checkpoint"), NodePath("../Beats/B04TheyHearItToo/Checkpoint"), NodePath("../Beats/B05TheFarSide/Checkpoint"), NodePath("../Beats/B06TheRing/Checkpoint")]
 shore = NodePath("../Beats/B07ItKneels/Shore")
+view = NodePath("../Beats/B03ItsOwnBell/View")
 
 [node name="Beats" type="Node2D" parent="." unique_id=17481356]
 

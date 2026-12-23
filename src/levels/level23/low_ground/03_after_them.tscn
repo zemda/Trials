@@ -1,36 +1,27 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://levels/room/room_tiles.tscn" id="1_p11t7"]
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_evtr0"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="3_cv58y"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/resting_view/resting_view.tscn" id="view"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sinking_land.gd" id="sinking"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="mud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_a_back.svg" id="1_3_bank_a_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_a.svg" id="1_3_bank_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_b_back.svg" id="1_3_bank_b_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_b.svg" id="1_3_bank_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_c_back.svg" id="1_3_bank_c_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_c.svg" id="1_3_bank_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_d_back.svg" id="1_3_bank_d_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_bank_d.svg" id="1_3_bank_d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_stage_deck.svg" id="1_3_stage_deck"]
 
 [node name="B03AfterThem" type="Node2D" unique_id=941718767]
 
-[node name="Tiles" parent="." unique_id=604708327 instance=ExtResource("1_p11t7")]
+[node name="Tiles" parent="." unique_id=604708327 groups=["timber"] instance=ExtResource("1_p11t7")]
 tile_map_data = PackedByteArray("AAAzAAAAAQAAAAMAAAA0AAAAAQABAAMAAAA1AAAAAQABAAMAAAA2AAAAAQABAAMAAAA3AAAAAQABAAMAAAA4AAAAAQABAAMAAAA5AAAAAQABAAMAAAA6AAAAAQABAAMAAAA7AAAAAQABAAMAAAA8AAAAAQABAAMAAAA9AAAAAQABAAMAAAA+AAAAAQABAAMAAAA/AAAAAQABAAMAAABAAAAAAQACAAMAAAA=")
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=1714251069]
-offset_top = -352.0
-offset_right = 816.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1008018145]
 position = Vector2(-32, -168)
-
-[node name="Number" type="Label" parent="." unique_id=1666523395]
-z_index = -4
-offset_left = -72.0
-offset_top = -280.0
-offset_right = -72.0
-offset_bottom = -280.0
-theme_override_fonts/font = ExtResource("2_evtr0")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.3"
 
 [node name="Checkpoint" parent="." unique_id=1290644277 instance=ExtResource("3_cv58y")]
 position = Vector2(-32, -180)
@@ -70,3 +61,94 @@ tile_map_data = PackedByteArray("AAAAAA0AAQABAAAAAAAAAA4AAQABAAEAAAAAAA8AAQABAAE
 [node name="Piece5" parent="Pieces/Mud" instance=ExtResource("mud")]
 position = Vector2(256, -248)
 tile_map_data = PackedByteArray("AAAAAA0AAQABAAAAAAAAAA4AAQABAAEAAAAAAA8AAQABAAEAAAAAABAAAQABAAIAAAABAAoAAQAAAAAAAAABAAsAAQAAAAEAAAABAAwAAQAAAAEAAAABAA0AAQAGAAIAAAABAA4AAQABAAEAAAABAA8AAQABAAEAAAABABAAAQABAAIAAAACAAoAAQACAAAAAAACAAsAAQACAAEAAAACAAwAAQACAAEAAAACAA0AAQAFAAIAAAACAA4AAQABAAEAAAACAA8AAQABAAEAAAACABAAAQABAAIAAAADAA0AAQACAAAAAAADAA4AAQACAAEAAAADAA8AAQACAAEAAAADABAAAQACAAIAAAA=")
+
+[node name="Behind" type="Sprite2D" parent="Pieces/Mud/Piece0"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_a_back")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Pieces/Mud/Piece0"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_a")
+centered = false
+
+[node name="Behind" type="Sprite2D" parent="Pieces/Mud/Piece1"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_b_back")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Pieces/Mud/Piece1"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_b")
+centered = false
+
+[node name="Behind" type="Sprite2D" parent="Pieces/Mud/Piece2"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_a_back")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Pieces/Mud/Piece2"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_a")
+centered = false
+
+[node name="Behind" type="Sprite2D" parent="Pieces/Mud/Piece3"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_b_back")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Pieces/Mud/Piece3"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_b")
+centered = false
+
+[node name="Behind" type="Sprite2D" parent="Pieces/Mud/Piece4"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_c_back")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Pieces/Mud/Piece4"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_c")
+centered = false
+
+[node name="Behind" type="Sprite2D" parent="Pieces/Mud/Piece5"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_d_back")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="Pieces/Mud/Piece5"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-8, 144)
+texture = ExtResource("1_3_bank_d")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(782, -12)
+texture = ExtResource("1_3_stage_deck")
+centered = false

@@ -5,4 +5,4 @@
 [node name="B05TheFarSide" type="Node2D" unique_id=667971830]
 
 [node name="Checkpoint" parent="." instance=ExtResource("cp")]
-position = Vector2(288, -36)
+position = Vector2(276, -36)

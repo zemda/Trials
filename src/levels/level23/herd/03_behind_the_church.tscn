@@ -1,21 +1,19 @@
 [gd_scene format=4]
 
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_rscln"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="x_bell"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/drowned_church.svg" id="x_church"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bell/drowned_church_behind.svg" id="x_church_behind"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="x_flag"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/bell/gallows.svg" id="x_gallows"]
 [ext_resource type="Script" path="res://nodes/environment/world/walking_house/in_row.gd" id="x_inrow"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="x_map"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sweep.gd" id="x_sweep"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/bellwether/pier/pier_deck.tscn" id="p_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/coil.svg" id="p_coil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/bollard.svg" id="p_bollard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/pier/creel.svg" id="p_creel"]
 
 [node name="B03BehindTheChurch" type="Node2D" unique_id=292266492]
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=526665729]
-offset_top = -172.0
-offset_right = 1056.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=823592793]
 position = Vector2(112, -8)
@@ -28,13 +26,64 @@ fills = Vector2(2288, 2544)
 
 [node name="Ground" parent="Front" instance=ExtResource("x_map")]
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAAFAAAAAQABAAMAAAAGAAAAAQABAAMAAAAHAAAAAQABAAMAAAAIAAAAAQABAAMAAAAJAAAAAQACAAMAAABBAAAAAQAAAAMAAABCAAAAAQABAAMAAABDAAAAAQABAAMAAABEAAAAAQABAAMAAABFAAAAAQABAAMAAABGAAAAAQABAAMAAABHAAAAAQABAAMAAABIAAAAAQABAAMAAABJAAAAAQABAAMAAABKAAAAAQABAAMAAABLAAAAAQACAAMAAAA=")
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="Deck" parent="Front" instance=ExtResource("p_deck")]
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 160.0
+offset_bottom = 30.0
+
+[node name="DeckEnd" parent="Front" instance=ExtResource("p_deck")]
+offset_left = 1040.0
+offset_top = -2.0
+offset_right = 1216.0
+offset_bottom = 30.0
+
+[node name="Coil" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(34, -10)
+texture = ExtResource("p_coil")
+centered = false
+
+[node name="Bollard" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(6, -30)
+texture = ExtResource("p_bollard")
+centered = false
+
+[node name="Creel" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(1050, -23)
+texture = ExtResource("p_creel")
+centered = false
+
+[node name="BollardEnd" type="Sprite2D" parent="Front"]
+z_index = -1
+position = Vector2(1186, -30)
+texture = ExtResource("p_bollard")
+centered = false
 
 [node name="Checkpoint" parent="Front" instance=ExtResource("x_flag")]
 position = Vector2(112, -20)
 
-[node name="Church" type="Sprite2D" parent="Front"]
-position = Vector2(448, -256)
+[node name="Wall" type="Node2D" parent="."]
+script = ExtResource("x_inrow")
+before = Color(0.1, 0.12, 0.13, 0)
+
+[node name="Church" type="Sprite2D" parent="Wall"]
+position = Vector2(422, -184)
 texture = ExtResource("x_church")
+centered = false
+
+[node name="WallFromBehind" type="Node2D" parent="."]
+script = ExtResource("x_inrow")
+here = Color(1, 1, 1, 0)
+before = Color(1, 1, 1, 1)
+
+[node name="Church" type="Sprite2D" parent="WallFromBehind"]
+position = Vector2(422, -184)
+texture = ExtResource("x_church_behind")
 centered = false
 
 [node name="Behind" type="Node2D" parent="."]
@@ -57,3 +106,12 @@ hangs = 0.0
 position = Vector2(564, -16)
 script = ExtResource("x_sweep")
 size = Vector2(24, 48)
+chain = 66.0
+
+[node name="GibbetGallows" type="Sprite2D" parent="Behind"]
+z_index = -1
+position = Vector2(568, 248)
+texture = ExtResource("x_gallows")
+centered = false
+offset = Vector2(-19, -384)
+flip_h = true

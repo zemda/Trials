@@ -4,16 +4,27 @@
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/chapel/loose_ground.gd" id="loose"]
 [ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
 
+[sub_resource type="RectangleShape2D" id="S_Catch"]
+size = Vector2(96, 240)
+
 [node name="B02TheEmptySeat" type="Node2D" unique_id=318259617 groups=["indoors"]]
 
 [node name="Checkpoint" parent="." unique_id=1359900482 instance=ExtResource("3_lri5a")]
 position = Vector2(16, -180)
 
+[node name="CollisionShape2D" parent="Checkpoint" index="1"]
+position = Vector2(32, -100)
+shape = SubResource("S_Catch")
+
 [node name="LooseGround" type="Node2D" parent="."]
-position = Vector2(24, -160)
+position = Vector2(40, -160)
 script = ExtResource("loose")
-width = 48.0
+width = 80.0
 
 [node name="View" parent="." instance=ExtResource("rest")]
-position = Vector2(288, -344)
-size = Vector2i(54, 24)
+position = Vector2(320, -344)
+size = Vector2i(50, 24)
+look = Vector2(-2, 0)
+pans = 0.35
+
+[editable path="Checkpoint"]

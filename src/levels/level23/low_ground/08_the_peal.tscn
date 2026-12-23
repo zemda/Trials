@@ -1,115 +1,291 @@
 [gd_scene format=4]
 
-[ext_resource type="FontFile" path="res://assets/font,themes/fonts/m5x7.ttf" id="2_rhw2y"]
 [ext_resource type="PackedScene" path="res://levels/level_tile_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://levels/checkpoint/Checkpoint.tscn" id="flag"]
-[ext_resource type="PackedScene" path="res://nodes/environment/world/bell/bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://levels/level23/low_ground/peal_bell.tscn" id="bell"]
 [ext_resource type="Script" path="res://nodes/environment/world/bellwether/sinking_land.gd" id="sinking"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_pier_a.svg" id="1_8_pier_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_pier_a_deck.svg" id="1_8_pier_a_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_pier_b.svg" id="1_8_pier_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_pier_b_deck.svg" id="1_8_pier_b_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_pier_c.svg" id="1_8_pier_c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_pier_c_deck.svg" id="1_8_pier_c_deck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_mast_pile.svg" id="1_8_mast_pile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_8_post_pile.svg" id="1_8_post_pile"]
 
 [node name="B08ThePeal" type="Node2D" unique_id=1661019339]
-
-[node name="Frame" type="ReferenceRect" parent="." unique_id=1948215150]
-offset_top = -172.0
-offset_right = 2816.0
-offset_bottom = 308.0
-mouse_filter = 2
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1806552744]
 position = Vector2(32, -8)
 
-[node name="Number" type="Label" parent="." unique_id=1167733662]
-z_index = -4
-offset_left = -8.0
-offset_top = -120.0
-offset_right = -8.0
-offset_bottom = -120.0
-theme_override_fonts/font = ExtResource("2_rhw2y")
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(1, 1, 1, 0.16)
-text = "1.8"
+[node name="Pile0" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(318, -8)
+texture = ExtResource("1_8_mast_pile")
+centered = false
+
+[node name="Pile1" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(798, -8)
+texture = ExtResource("1_8_mast_pile")
+centered = false
+
+[node name="Pile2" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(926, -8)
+texture = ExtResource("1_8_mast_pile")
+centered = false
+
+[node name="Pile3" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(1406, -8)
+texture = ExtResource("1_8_mast_pile")
+centered = false
+
+[node name="Pile4" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(1534, -8)
+texture = ExtResource("1_8_mast_pile")
+centered = false
+
+[node name="Pile5" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(2014, -8)
+texture = ExtResource("1_8_mast_pile")
+centered = false
+
+[node name="PostPile" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(94, -30)
+texture = ExtResource("1_8_post_pile")
+centered = false
 
 [node name="Land" type="Node2D" parent="."]
 position = Vector2(-400, 248)
 script = ExtResource("sinking")
-runs_to = 3216.0
+runs_to = 3040.0
+deep = 280.0
 
-[node name="Piece0" parent="Land" instance=ExtResource("map")]
+[node name="Piece0" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(400, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
 [node name="Checkpoint" parent="Land/Piece0" instance=ExtResource("flag")]
 position = Vector2(32, -20)
 
-[node name="Piece1" parent="Land" instance=ExtResource("map")]
+[node name="Piece1" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(480, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="Piece2" parent="Land" instance=ExtResource("map")]
+[node name="Piece2" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(560, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAA=")
 
-[node name="Piece3" parent="Land" instance=ExtResource("map")]
+[node name="Piece3" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(624, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="Piece4" parent="Land" instance=ExtResource("map")]
+[node name="Piece4" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(704, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
 
-[node name="Piece5" parent="Land" instance=ExtResource("map")]
+[node name="Piece5" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(1232, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="Piece6" parent="Land" instance=ExtResource("map")]
+[node name="Piece6" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(1312, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
 
-[node name="Piece7" parent="Land" instance=ExtResource("map")]
+[node name="Piece7" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(1840, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="Piece8" parent="Land" instance=ExtResource("map")]
+[node name="Piece8" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(1920, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
 
-[node name="Piece9" parent="Land" instance=ExtResource("map")]
+[node name="Piece9" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(2448, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
 
-[node name="Piece10" parent="Land" instance=ExtResource("map")]
+[node name="Piece10" parent="Land" groups=["timber"] instance=ExtResource("map")]
 position = Vector2(2528, -248)
-tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
-
-[node name="Piece11" parent="Land" instance=ExtResource("map")]
-position = Vector2(3056, -248)
-tile_map_data = PackedByteArray("AAAAAAAAAQAAAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQABAAMAAAA=")
-
-[node name="Piece12" parent="Land" instance=ExtResource("map")]
-position = Vector2(3136, -248)
 tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQABAAMAAAACAAAAAQABAAMAAAADAAAAAQABAAMAAAAEAAAAAQACAAMAAAA=")
 
 [node name="Bell1" parent="." instance=ExtResource("bell")]
 position = Vector2(160, -96)
-deep = true
-hangs = 96.0
+masts = Vector2(0, 0)
 
 [node name="Bell2" parent="." instance=ExtResource("bell")]
 position = Vector2(640, -96)
-deep = true
-masts = Vector2(-272, 208)
-hangs = 96.0
 
 [node name="Bell3" parent="." instance=ExtResource("bell")]
 position = Vector2(1248, -96)
-deep = true
-masts = Vector2(-272, 208)
-hangs = 96.0
 
 [node name="Bell4" parent="." instance=ExtResource("bell")]
 position = Vector2(1856, -96)
-deep = true
-masts = Vector2(-272, 208)
-hangs = 96.0
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece0"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece0"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece1"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece1"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece2"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_c")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece2"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_c_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece3"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece3"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece4"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece4"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece5"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece5"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece6"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece6"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece7"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece7"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece8"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece8"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece9"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece9"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_b_deck")
+centered = false
+
+[node name="Pier" type="Sprite2D" parent="Land/Piece10"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a")
+centered = false
+
+[node name="Deck" type="Sprite2D" parent="Land/Piece10"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-18, -12)
+texture = ExtResource("1_8_pier_a_deck")
+centered = false
 
 [connection signal="struck" from="Bell1" to="Land" method="go"]
 [connection signal="struck" from="Bell2" to="Land" method="go"]

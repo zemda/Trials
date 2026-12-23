@@ -3,6 +3,8 @@ extends Node
 ## the ground stops behind him, house after house goes under as the edge passes it
 
 @export var houses: Array[WalkingHouse] = []
+## or they give notice first, as long as they hold
+@export var warned: Array[Stumble] = []
 ## it comes once he stands on this one
 @export var starts_on: WalkingHouse
 ## px behind him at most
@@ -33,3 +35,6 @@ func _physics_process(delta: float) -> void:
 	for house in houses:
 		if house.at.x < _edge:
 			house.go_under()
+	for stumble in warned:
+		if stumble.house.at.x < _edge + speed * stumble.holds:
+			stumble.start()

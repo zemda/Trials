@@ -5,6 +5,8 @@ extends Node2D
 const EARLY := HouseHeave.LEAP * 0.5
 
 @export var land: SlidingLand
+## these do not leap over it
+@export var spares: Array[WalkingHouse] = []
 
 var _herd: Array[Node] = []
 var _ahead := PackedByteArray()
@@ -23,6 +25,6 @@ func _physics_process(_delta: float) -> void:
 	for i in _herd.size():
 		var house := _herd[i] as WalkingHouse
 		var ahead := int(x > house.at.x)
-		if _ahead[i] and not ahead and house.land == land:
+		if _ahead[i] and not ahead and house.land == land and not house in spares:
 			house.leap()
 		_ahead[i] = ahead

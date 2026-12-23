@@ -40,7 +40,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/chapel/front_grave.svg" id="38_frontgrave"]
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="39_outdoordep"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/palette.svg" id="40_palette"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/timber_face.svg" id="41_timberface"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/outdoor/face_masonry.svg" id="41_timberface"]
 
 [sub_resource type="Curve" id="Hours"]
 _limits = [0.0, 1.0, 400.0, 1600.0]

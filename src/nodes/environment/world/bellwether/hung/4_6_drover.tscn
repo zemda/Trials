@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/bellwether/hung/dead_drover.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether_drover.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/abilities/icon_handbell.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_6_tied.svg" id="4"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/stampede/4_6_crook.svg" id="6"]
+
+[node name="DeadDrover" type="Node2D" node_paths=PackedStringArray("bell", "dry")]
+z_index = -1
+texture_filter = 1
+script = ExtResource("1")
+bell = NodePath("Dry/Bell")
+dry = NodePath("Dry")
+
+[node name="Dry" type="Control" parent="."]
+clip_contents = true
+offset_left = -32.0
+offset_top = -40.0
+offset_right = 32.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Drover" type="Sprite2D" parent="Dry"]
+position = Vector2(32, 28)
+texture = ExtResource("2")
+
+[node name="Tied" type="Sprite2D" parent="Dry"]
+position = Vector2(28, 44)
+texture = ExtResource("4")
+
+[node name="Crook" type="Sprite2D" parent="Dry"]
+position = Vector2(42, 26)
+texture = ExtResource("6")
+
+[node name="Bell" type="Sprite2D" parent="Dry"]
+position = Vector2(45.5, 17)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-8, -1)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("5")
+note = 1.7
+
+[connection signal="struck" from="." to="Sound" method="say" binds=[&"handbell", 0.35]]

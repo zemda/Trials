@@ -52,6 +52,6 @@ vec3 lake_at(vec2 at, float high, float time) {
 	float column = (at.x - moon_at.x) / (56.0 + down * 0.9);
 	column = exp(-column * column);
 	vec3 color = fog_at(-down, 0.0) * (1.0 + crest * 0.9);
-	color += moonlight * max(wake, 0.0) * (0.13 + 0.26 * column);
+	color += moonlight * max(wake, 0.0) * (0.3 + 0.34 * column);
 	return color + moonlight * column * (0.6 + 0.7 * starlight) * (0.05 + 0.3 * smoothstep(-0.25, 0.6, crest)) * smoothstep(0.0, 26.0, down);
 }

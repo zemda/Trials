@@ -30,6 +30,7 @@ func _play() -> void:
 	while left < shortest:
 		left += clock.beat
 	fuse = left
+	_is_lucky = randf() < chance
 	super()
 
 

@@ -3,8 +3,11 @@ extends Area2D
 
 signal struck
 signal rang
+## it was not heard
+signal muffled
 
 const PUSH := 5.2
+const DULL := 1.4
 # radians, speed
 const WIND := Vector2(0.035, 1.1)
 const DIM := Color(0.75, 0.75, 0.75)
@@ -25,11 +28,14 @@ const WAKING := 4.0
 @export var post_right := false
 ## px he has to be near for its emblem to light up, 0 it always does
 @export var wakes := 0.0
+## only the first stroke is heard until he is back, the others are dull
+@export var once := false
 
 var _swing := RigSpring.new(0.85, 0.07)
 var _tongue := RigSpring.new(1.3, 0.1)
 var _time := 0.0
 var _awake := 1.0
+var _spent := false
 
 @onready var _wave: BellWave = $Wave
 @onready var _line: BellLine = $Line
@@ -40,6 +46,7 @@ var _awake := 1.0
 
 
 func _ready() -> void:
+	add_to_group(LevelManager.RESETS)
 	_line.masts = masts
 	_line.feet = hangs
 	_line.scale.x = -1.0 if post_right else 1.0
@@ -48,11 +55,20 @@ func _ready() -> void:
 	if wakes > 0.0:
 		_awake = 0.0
 		_mark.modulate = ASLEEP
-	var sight: VisibleOnScreenNotifier2D = $Sight
-	set_physics_process(false)
-	sight.screen_entered.connect(set_physics_process.bind(true))
-	sight.screen_exited.connect(set_physics_process.bind(false))
+	if _sleeps_unseen():
+		var sight: VisibleOnScreenNotifier2D = $Sight
+		set_physics_process(false)
+		sight.screen_entered.connect(set_physics_process.bind(true))
+		sight.screen_exited.connect(set_physics_process.bind(false))
 	set_aim(HookPoint.Aim.NONE)
+
+
+func _sleeps_unseen() -> bool:
+	return true
+
+
+func reset() -> void:
+	_spent = false
 
 
 func _physics_process(delta: float) -> void:
@@ -75,6 +91,11 @@ func _wake(delta: float) -> void:
 
 
 func hit_by_hook() -> void:
+	if _spent:
+		_push(DULL)
+		muffled.emit()
+		return
+	_spent = once
 	_push(PUSH)
 	_wave.ring(reach, deep, emblem)
 	rang.emit()

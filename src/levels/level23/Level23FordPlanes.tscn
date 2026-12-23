@@ -36,10 +36,37 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/head.svg" id="34_head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/stones.svg" id="35_stones"]
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="36_outdoordep"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/palette.svg" id="37_palette"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/timber_face.svg" id="38_timberface"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/herd/street_lamp.svg" id="39_lamp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/herd/street_lamp_lights.svg" id="40_lamplights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/palette.svg" id="37_palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/ford/stone_face.svg" id="38_timberface"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_1_skiff.svg" id="b_31_skiff"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_1_skiff_lights.svg" id="b_31_skiff_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_2_bow.svg" id="b_32_bow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_2_stern_lamp.svg" id="b_32_stern_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_2_stern_lamp_lights.svg" id="b_32_stern_lamp_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_8_raft.svg" id="b_38_raft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_8_raft_lights.svg" id="b_38_raft_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_brazier.svg" id="b_35_brazier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_brazier_lights.svg" id="b_35_brazier_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_den.svg" id="b_35_den"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_den_lights.svg" id="b_35_den_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_lamp.svg" id="b_35_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_lamp_lights.svg" id="b_35_lamp_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_gatehouse.svg" id="b_35_gatehouse"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_gatehouse_lights.svg" id="b_35_gatehouse_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_portcullis.svg" id="b_35_portcullis"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_3_lamp_post.svg" id="b_33_lamp_post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_3_lamp_post_lights.svg" id="b_33_lamp_post_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_5_winch.svg" id="b_35_winch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_7_hanging.svg" id="b_37_hanging"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_7_beam.svg" id="b_37_beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_6_lamp.svg" id="b_36_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_6_lamp_lights.svg" id="b_36_lamp_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_6_cart.svg" id="b_36_cart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_6_cart_lights.svg" id="b_36_cart_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_7_rod.svg" id="b_37_rod"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_9_mill.svg" id="b_39_mill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_9_mill_lights.svg" id="b_39_mill_lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/ford/3_9_sack.svg" id="b_39_sack"]
 
 [sub_resource type="Curve" id="Hours"]
 _limits = [0.0, 1.0, 300.0, 7027.0]
@@ -54,6 +81,11 @@ point_count = 4
 [sub_resource type="Curve" id="Starry"]
 _limits = [0.0, 1.2, 300.0, 7027.0]
 _data = [Vector2(300, 0.35), 0.0, 0.0, 0, 0, Vector2(3600, 0.6), 0.0, 0.0, 0, 0, Vector2(6500, 0.9), 0.0, 0.0, 0, 0, Vector2(7027, 1.15), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Wanders"]
+_limits = [-200.0, 0.0, 300.0, 7100.0]
+_data = [Vector2(300, 0), 0.0, 0.0, 0, 0, Vector2(6200, 0), 0.0, 0.0, 0, 0, Vector2(7000, -124), 0.0, 0.0, 0, 0, Vector2(7100, -124), 0.0, 0.0, 0, 0]
 point_count = 4
 
 [sub_resource type="ShaderMaterial" id="Lanes"]
@@ -153,6 +185,7 @@ script = ExtResource("14_moonnight")
 lake = SubResource("Lake")
 starlight = SubResource("Starry")
 stars = ExtResource("15_stars")
+moon_wanders = SubResource("Wanders")
 moon_face = ExtResource("16_moon")
 
 [node name="BridgeB" type="Node2D" parent="."]
@@ -331,7 +364,7 @@ to = Vector3(4470, 556, 420)
 lamp = Vector3(-413217, -274813, 1000000)
 
 [node name="Road" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("17_archb")
@@ -345,28 +378,8 @@ position = Vector2(3894, 0)
 [node name="Road1" type="Marker2D" parent="Road"]
 position = Vector2(4194, 0)
 
-[node name="RoadLamps" type="Node2D" parent="."]
-z_index = -5
-material = ExtResource("4_housemater")
-script = ExtResource("5_waterprop")
-art = ExtResource("39_lamp")
-lights = ExtResource("40_lamplights")
-sunk = 0.0
-mirrored = false
-answers = true
-row = 3.0
-water = 192.0
-
-[node name="RoadLamps0" type="Marker2D" parent="RoadLamps"]
-position = Vector2(3764, 0)
-scale = Vector2(0.5, 0.5)
-
-[node name="RoadLamps1" type="Marker2D" parent="RoadLamps"]
-position = Vector2(3856, 0)
-scale = Vector2(-0.5, 0.5)
-
 [node name="Gate" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("27_gate")
@@ -380,7 +393,7 @@ position = Vector2(3040, 0)
 scale = Vector2(0.8, 0.8)
 
 [node name="GatePier" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("28_undergate")
@@ -391,8 +404,22 @@ row = 12.0
 [node name="GatePier0" type="Marker2D" parent="GatePier"]
 position = Vector2(3064, 0)
 
+[node name="Brazier" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_brazier")
+lights = ExtResource("b_35_brazier_lights")
+sunk = 0.0
+mirrored = false
+row = 13.0
+water = 400.0
+
+[node name="Brazier0" type="Marker2D" parent="Brazier"]
+position = Vector2(2956, 0)
+
 [node name="PierA" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("29_piera")
@@ -413,7 +440,7 @@ position = Vector2(2812, 0)
 position = Vector2(4464, 0)
 
 [node name="PierB" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("30_pierb")
@@ -431,7 +458,7 @@ position = Vector2(3270, 0)
 position = Vector2(6032, 0)
 
 [node name="MillPier" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("31_undermill")
@@ -443,7 +470,7 @@ row = 10.0
 position = Vector2(7104, 0)
 
 [node name="Mill" type="Node2D" parent="."]
-z_index = -5
+z_index = -3
 material = ExtResource("4_housemater")
 script = ExtResource("5_waterprop")
 art = ExtResource("32_mill")
@@ -455,6 +482,262 @@ water = 400.0
 [node name="Mill0" type="Marker2D" parent="Mill"]
 position = Vector2(7152, 0)
 scale = Vector2(0.625, 0.625)
+
+[node name="Skiff" type="Node2D" parent="."]
+z_index = -5
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_31_skiff")
+lights = ExtResource("b_31_skiff_lights")
+sunk = 8.0
+swings = 0.7
+swing_time = 5.2
+row = 64.0
+
+[node name="Skiff0" type="Marker2D" parent="Skiff"]
+position = Vector2(450, 0)
+
+[node name="Bow" type="Node2D" parent="."]
+z_index = -5
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_32_bow")
+sunk = 10.0
+row = 8.0
+
+[node name="Bow0" type="Marker2D" parent="Bow"]
+position = Vector2(905, 0)
+
+[node name="SternLamp" type="Node2D" parent="."]
+z_index = -5
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_32_stern_lamp")
+lights = ExtResource("b_32_stern_lamp_lights")
+sunk = 0.0
+swings = 9.0
+swing_time = 3.4
+row = 8.0
+mirrored = false
+water = 566.0
+
+[node name="SternLamp0" type="Marker2D" parent="SternLamp"]
+position = Vector2(908, 0)
+
+[node name="LampPost" type="Node2D" parent="."]
+z_index = -5
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_33_lamp_post")
+lights = ExtResource("b_33_lamp_post_lights")
+sunk = 44.0
+row = 8.0
+
+[node name="LampPost0" type="Marker2D" parent="LampPost"]
+position = Vector2(1582, 0)
+
+[node name="Raft" type="Node2D" parent="."]
+z_index = -5
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_38_raft")
+lights = ExtResource("b_38_raft_lights")
+sunk = 10.0
+row = 8.0
+
+[node name="Raft0" type="Marker2D" parent="Raft"]
+position = Vector2(6408, 0)
+
+[node name="Den" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_den")
+lights = ExtResource("b_35_den_lights")
+sunk = 0.0
+mirrored = false
+row = 0.0
+water = 496.0
+
+[node name="Den0" type="Marker2D" parent="Den"]
+position = Vector2(2964, 0)
+
+[node name="DenLamp" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_lamp")
+lights = ExtResource("b_35_lamp_lights")
+sunk = 0.0
+mirrored = false
+swings = 5.0
+swing_time = 3.1
+row = 0.0
+water = 454.0
+
+[node name="DenLamp0" type="Marker2D" parent="DenLamp"]
+position = Vector2(2986, 0)
+
+[node name="GateFace" type="Node2D" parent="."]
+z_index = 2
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_gatehouse")
+lights = ExtResource("b_35_gatehouse_lights")
+sunk = 0.0
+mirrored = false
+row = 0.0
+water = 400.0
+
+[node name="GateFace0" type="Marker2D" parent="GateFace"]
+position = Vector2(3036, 0)
+
+[node name="Portcullis" type="Node2D" parent="."]
+z_index = 2
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_portcullis")
+sunk = 0.0
+mirrored = false
+row = 0.0
+water = 400.0
+
+[node name="Portcullis0" type="Marker2D" parent="Portcullis"]
+position = Vector2(3040, 0)
+
+[node name="GateLamp" type="Node2D" parent="."]
+z_index = 2
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_lamp")
+lights = ExtResource("b_35_lamp_lights")
+sunk = 0.0
+mirrored = false
+swings = 4.0
+swing_time = 4.3
+row = 0.0
+water = 330.0
+
+[node name="GateLamp0" type="Marker2D" parent="GateLamp"]
+position = Vector2(2996, 0)
+
+[node name="Winch" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_35_winch")
+sunk = 0.0
+mirrored = false
+water = 496.0
+
+[node name="Winch0" type="Marker2D" parent="Winch"]
+position = Vector2(3152, 0)
+
+[node name="Beam" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_37_beam")
+sunk = 0.0
+mirrored = false
+water = 490.0
+
+[node name="Beam0" type="Marker2D" parent="Beam"]
+position = Vector2(4622, 0)
+
+[node name="Beam1" type="Marker2D" parent="Beam"]
+position = Vector2(5038, 0)
+
+[node name="Beam2" type="Marker2D" parent="Beam"]
+position = Vector2(5454, 0)
+
+[node name="Hanging" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_37_hanging")
+sunk = 0.0
+swings = 2.5
+swing_time = 4.6
+water = 610.0
+
+[node name="Hanging0" type="Marker2D" parent="Hanging"]
+position = Vector2(4619, 0)
+
+[node name="Hanging1" type="Marker2D" parent="Hanging"]
+position = Vector2(5035, 0)
+
+[node name="Hanging2" type="Marker2D" parent="Hanging"]
+position = Vector2(5451, 0)
+
+[node name="RoadLamps" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_36_lamp")
+lights = ExtResource("b_36_lamp_lights")
+sunk = 0.0
+mirrored = false
+water = 192.0
+answers = true
+
+[node name="RoadLamps0" type="Marker2D" parent="RoadLamps"]
+position = Vector2(3764, 0)
+
+[node name="RoadLamps1" type="Marker2D" parent="RoadLamps"]
+position = Vector2(3856, 0)
+
+[node name="Cart" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_36_cart")
+lights = ExtResource("b_36_cart_lights")
+sunk = 0.0
+mirrored = false
+water = 192.0
+
+[node name="Cart0" type="Marker2D" parent="Cart"]
+position = Vector2(4132, 0)
+
+[node name="Rod" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_37_rod")
+sunk = 0.0
+mirrored = false
+water = 400.0
+
+[node name="Rod0" type="Marker2D" parent="Rod"]
+position = Vector2(4530, 0)
+
+[node name="MillFace" type="Node2D" parent="."]
+z_index = 2
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_39_mill")
+lights = ExtResource("b_39_mill_lights")
+sunk = 0.0
+mirrored = false
+water = 400.0
+
+[node name="MillFace0" type="Marker2D" parent="MillFace"]
+position = Vector2(7152, 0)
+
+[node name="Sack" type="Node2D" parent="."]
+z_index = 2
+material = ExtResource("4_housemater")
+script = ExtResource("5_waterprop")
+art = ExtResource("b_39_sack")
+sunk = 0.0
+mirrored = false
+water = 304.0
+swings = 3.0
+swing_time = 3.7
+
+[node name="Sack0" type="Marker2D" parent="Sack"]
+position = Vector2(7208, 0)
 
 [node name="Mist" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 3

@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/gallows.svg" id="30_gallows"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/hay_rack.svg" id="31_hayrack"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/willow_a.svg" id="32_willowa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/willow_mud.svg" id="willow_mud"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/chapel/reeds.svg" id="33_reeds"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/nets_a.svg" id="34_netsa"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/low_ground/reed_wall.svg" id="35_reedwall"]
@@ -46,10 +47,21 @@
 [ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="44_outdoordep"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/palette.svg" id="45_palette"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/bellwether/timber_face.svg" id="46_timberface"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_7_stone_face.svg" id="46_stoneface"]
+[ext_resource type="Script" path="res://levels/depth/life/herd/low_ground/near_water.gd" id="nearwater"]
+[ext_resource type="Shader" path="res://assets/shaders/herd/near_water.gdshader" id="nearwatershader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_5_sheerlegs.svg" id="1_5_sheerlegs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_5_dolphin.svg" id="1_5_dolphin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_4_corner.svg" id="1_4_corner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_3_stage.svg" id="1_3_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_4_stage.svg" id="1_4_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_5_stage.svg" id="1_5_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_6_stage.svg" id="1_6_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/bellwether/low_ground/1_7_foot.svg" id="1_7_foot"]
 
 [sub_resource type="Curve" id="Hours"]
 _limits = [0.0, 1.0, 400.0, 1600.0]
-_data = [Vector2(400, 0), 0.0, 0.0, 0, 0, Vector2(940, 0), 0.0, 0.0, 0, 0, Vector2(1400, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(400, 0.14), 0.0, 0.0, 0, 0, Vector2(940, 0.1), 0.0, 0.0, 0, 0, Vector2(1400, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="ShaderMaterial" id="Land"]
@@ -59,6 +71,11 @@ shader_parameter/fog_noise = ExtResource("1_fognoise")
 [sub_resource type="ShaderMaterial" id="Smoke"]
 shader = ExtResource("3_smoke")
 shader_parameter/fog_noise = ExtResource("1_fognoise")
+
+[sub_resource type="ShaderMaterial" id="NearWater"]
+shader = ExtResource("nearwatershader")
+shader_parameter/fog_noise = ExtResource("1_fognoise")
+shader_parameter/opens = Vector2(1000, 1400)
 
 [node name="Depth" instance=ExtResource("44_outdoordep")]
 
@@ -99,6 +116,12 @@ scale = Vector2(41, 41)
 z_index = -5
 script = ExtResource("11_lowland")
 look = SubResource("Land")
+ends = 1460.0
+
+[node name="NearWater" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("nearwater")
+look = SubResource("NearWater")
 
 [node name="FarLight" type="Node2D" parent="."]
 z_index = -5
@@ -649,7 +672,7 @@ sunk = 6.0
 row = 330.0
 
 [node name="Sweep0" type="Marker2D" parent="Sweep"]
-position = Vector2(214, 0)
+position = Vector2(406, 0)
 
 [node name="Willow2" type="Node2D" parent="."]
 z_index = -5
@@ -662,6 +685,17 @@ row = 300.0
 [node name="Willow20" type="Marker2D" parent="Willow2"]
 position = Vector2(1330, 0)
 scale = Vector2(-1, 1)
+
+[node name="WillowMud" type="Node2D" parent="."]
+z_index = -5
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("willow_mud")
+sunk = 12.0
+row = 298.0
+
+[node name="WillowMud0" type="Marker2D" parent="WillowMud"]
+position = Vector2(1330, 0)
 
 [node name="Chimney1" type="Node2D" parent="."]
 z_index = -5
@@ -801,7 +835,7 @@ row = -170.0
 haze = 0.0
 
 [node name="FrontRushes0" type="Marker2D" parent="FrontRushes"]
-position = Vector2(190, 0)
+position = Vector2(382, 0)
 scale = Vector2(0.5, 0.5)
 
 [node name="FrontRushes1" type="Marker2D" parent="FrontRushes"]
@@ -834,6 +868,103 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(9720, 0)
 scale = Vector2(-0.5, 0.5)
 
+[node name="Sheerlegs" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_5_sheerlegs")
+sunk = 14.0
+row = 8.0
+
+[node name="Sheerlegs0" type="Marker2D" parent="Sheerlegs"]
+position = Vector2(3252, 0)
+
+[node name="Sheerlegs1" type="Marker2D" parent="Sheerlegs"]
+position = Vector2(3440, 0)
+
+[node name="Sheerlegs2" type="Marker2D" parent="Sheerlegs"]
+position = Vector2(3912, 0)
+
+[node name="Dolphin" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_5_dolphin")
+sunk = 14.0
+row = 0.0
+
+[node name="Dolphin0" type="Marker2D" parent="Dolphin"]
+position = Vector2(3588, 0)
+
+[node name="Dolphin1" type="Marker2D" parent="Dolphin"]
+position = Vector2(4036, 0)
+
+[node name="Corner" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_4_corner")
+sunk = 14.0
+row = 0.0
+
+[node name="Corner0" type="Marker2D" parent="Corner"]
+position = Vector2(2850, 0)
+
+[node name="Pier3" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_3_stage")
+sunk = 12.0
+row = 0.0
+
+[node name="Pier30" type="Marker2D" parent="Pier3"]
+position = Vector2(2080, 0)
+
+[node name="Pier4" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_4_stage")
+sunk = 12.0
+row = 0.0
+
+[node name="Pier40" type="Marker2D" parent="Pier4"]
+position = Vector2(2944, 0)
+
+[node name="Pier5" type="Node2D" parent="." groups=["rattling_piles"]]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_5_stage")
+sunk = 12.0
+row = 0.0
+
+[node name="Pier50" type="Marker2D" parent="Pier5"]
+position = Vector2(4272, 0)
+
+[node name="Foot" type="Node2D" parent="."]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_7_foot")
+sunk = 12.0
+row = 0.0
+
+[node name="Foot0" type="Marker2D" parent="Foot"]
+position = Vector2(4856, 0)
+
+[node name="Pier6" type="Node2D" parent="." groups=["rattling_piles"]]
+z_index = -3
+material = ExtResource("8_housemater")
+script = ExtResource("12_waterprop")
+art = ExtResource("1_6_stage")
+sunk = 12.0
+row = 0.0
+
+[node name="Pier60" type="Marker2D" parent="Pier6"]
+position = Vector2(4912, 0)
+
 [node name="Mist" type="Node2D" parent="." groups=["depth_full"]]
 z_index = 3
 script = ExtResource("42_herdmist")
@@ -844,6 +975,9 @@ script = ExtResource("43_sinkingski")
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("45_palette")
 face_detail = ExtResource("46_timberface")
+bare = Array[Rect2i]([Rect2i(3, 35, 5, 3), Rect2i(14, 35, 2, 3), Rect2i(48, 35, 3, 3)])
+other_cells = Array[Rect2i]([Rect2i(316, 4, 10, 38), Rect2i(315, 4, 1, 1), Rect2i(302, 7, 3, 14)])
+other_detail = ExtResource("46_stoneface")
 
 [node name="Skin" parent="." index="1"]
 z_index = 1

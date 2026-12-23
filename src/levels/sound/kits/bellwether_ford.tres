@@ -9,6 +9,7 @@ ground = "res://assets/effects_sounds/materials/stone"
 things = "res://assets/effects_sounds/materials/wetwood"
 room = &"inside"
 breath = 2.0
+drifts = 0.07
 answer = 0.35
 now_and_then = Dictionary[StringName, float]({
 &"crow": 31.0,

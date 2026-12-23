@@ -71,6 +71,14 @@ splay = 0.05
 flex = Vector3(0.06, 0.62, 0.5)
 thumb = Vector2(0.55, 0.9)
 
+[sub_resource type="Resource" id="Sleeps"]
+script = ExtResource("pose")
+roll = 1.9
+bend = -0.9
+splay = 0.45
+flex = Vector3(0.2, 0.5, 0.5)
+thumb = Vector2(1.0, 0.3)
+
 [sub_resource type="Gradient" id="Spray"]
 offsets = PackedFloat32Array(0, 0.55, 1)
 colors = PackedColorArray(0.86, 0.95, 0.95, 0.85, 0.7, 0.8, 0.8, 0.6, 0.5, 0.6, 0.6, 0)
@@ -141,6 +149,8 @@ hangs = SubResource("Hangs")
 looms = SubResource("Looms")
 lies = SubResource("Lies")
 claws = SubResource("Claws")
+sleeps = SubResource("Sleeps")
+drowsy = 1.86
 
 [node name="Upper" type="Sprite2D" parent="Figure/Arm"]
 use_parent_material = true
@@ -600,6 +610,10 @@ scale_amount_min = 0.5
 scale_amount_max = 1.1
 color_ramp = SubResource("Drop")
 
+[node name="Dreams" type="Timer" parent="Figure"]
+wait_time = 2.3
+process_callback = 0
+
 [node name="Drips" type="CPUParticles2D" parent="Figure"]
 position = Vector2(720, 734)
 emitting = false
@@ -632,5 +646,6 @@ echo = 0.25
 [connection signal="loosened" from="FSM/Lies" to="Figure" method="cling"]
 [connection signal="loosened" from="FSM/Lies" to="Sound" method="say" binds=[&"hand_slips"]]
 [connection signal="entered" from="FSM/Sinks" to="Sound" method="say" binds=[&"hand_sinks"]]
+[connection signal="timeout" from="Figure/Dreams" to="Figure" method="_on_dreams_timeout"]
 [connection signal="screen_entered" from="Figure/Near" to="Figure" method="_on_near_screen_entered"]
 [connection signal="screen_exited" from="Figure/Near" to="Figure" method="_on_near_screen_exited"]

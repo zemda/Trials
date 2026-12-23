@@ -16,11 +16,17 @@ const MOST := Vector2(0.13, 0.34)
 # from the lying pose, to where it falls from and to where it slides off
 const FROM := 1.5
 const OFF := 0.7
+# seconds till a sleeping hand is under water and till it floats up again
+const DIVES := 0.16
+const FLOATS := 0.8
 
 @export var hangs: HandPose
 @export var looms: HandPose
 @export var lies: HandPose
 @export var claws: HandPose
+## out of the water where it will come down, the forearm lies that far from upright
+@export var sleeps: HandPose
+@export var drowsy := 1.95
 
 # the frame of the hand as we see it
 var wrist := Vector2.ZERO
@@ -36,6 +42,7 @@ var _was := PI
 var _open := 0.0
 var _long := FORE
 var _rests := false
+var _asleep := 1.0
 var _clings := 0.0
 var _clock := 0.0
 var _splay := 0.0
@@ -82,6 +89,12 @@ func rest() -> void:
 	_clings = 0.0
 
 
+## one finger moves in its sleep
+func dream(which: int) -> void:
+	_fingers[which % _fingers.size()].twitch()
+	set_physics_process(true)
+
+
 ## a ring went by that does not wake it
 func shiver() -> void:
 	if _rests:
@@ -113,9 +126,10 @@ func slam() -> void:
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
+	_asleep = move_toward(_asleep, 1.0 if _rests else 0.0, delta / (FLOATS if _rests else DIVES))
 	_swing(delta)
 	_lay(delta)
-	if _rests and _fold.velocity == 0.0 and _weeds.all(func(weed: HandWeed) -> bool: return weed.is_still()):
+	if _rests and _asleep == 1.0 and _fold.velocity == 0.0 and _fingers.all(func(finger: HandFinger) -> bool: return finger.is_still()) and _weeds.all(func(weed: HandWeed) -> bool: return weed.is_still()):
 		set_physics_process(false)
 
 
@@ -127,14 +141,15 @@ func _swing(delta: float) -> void:
 	var flat := clampf(1.0 - absf(off) / (OFF if off > 0.0 else FROM), 0.0, 1.0)
 	var loom := minf(_open, 1.0 - flat)
 	var hang := 1.0 - flat - loom
-	_fold.step(side * FOLD * clampf(1.0 + _elbow.y / OPENS, 0.0, 1.0), delta)
-	_roll.step(hangs.roll * hang + looms.roll * loom + lies.roll * flat, delta)
+	var sleep := _drowse()
+	_fold.step(side * FOLD * clampf(1.0 + _elbow.y / OPENS, 0.0, 1.0) * (1.0 - sleep), delta)
+	_roll.step(lerpf(hangs.roll * hang + looms.roll * loom + lies.roll * flat, sleeps.roll, sleep), delta)
 	# it comes up behind the arm that carries it
-	_back.step((hangs.back + acos(clampf(_reach, -1.0, 1.0))) * hang + looms.back * loom + lies.back * flat, delta)
-	_bend.step(hangs.bend * hang + looms.bend * loom + lies.bend * flat - clampf(rate * DRAG.x, -MOST.x, MOST.x), delta)
-	_splay = lerpf(_splay, hangs.splay * hang + looms.splay * loom + lies.splay * flat, minf(delta * 30.0, 1.0))
-	var flex := hangs.flex * hang + looms.flex * loom + lies.flex * flat
-	var thumb := hangs.thumb * hang + looms.thumb * loom + lies.thumb * flat
+	_back.step(lerpf((hangs.back + acos(clampf(_reach, -1.0, 1.0))) * hang + looms.back * loom + lies.back * flat, sleeps.back, sleep), delta)
+	_bend.step(lerpf(hangs.bend * hang + looms.bend * loom + lies.bend * flat - clampf(rate * DRAG.x, -MOST.x, MOST.x), sleeps.bend, sleep), delta)
+	_splay = lerpf(_splay, lerpf(hangs.splay * hang + looms.splay * loom + lies.splay * flat, sleeps.splay, sleep), minf(delta * 30.0, 1.0))
+	var flex := (hangs.flex * hang + looms.flex * loom + lies.flex * flat).lerp(sleeps.flex, sleep)
+	var thumb := (hangs.thumb * hang + looms.thumb * loom + lies.thumb * flat).lerp(sleeps.thumb, sleep)
 	if _clings > 0.0:
 		flex = flex.lerp(claws.flex, _clings)
 		thumb = thumb.lerp(claws.thumb, _clings)
@@ -148,14 +163,20 @@ func _swing(delta: float) -> void:
 	_spread = thumb.x
 
 
+func _drowse() -> float:
+	return smoothstep(0.0, 1.0, _asleep)
+
+
 func _lay(delta: float) -> void:
+	var sleep := _drowse()
 	_upper.transform = Transform2D(side * TILT * minf(-_elbow.y / LONG, 1.0) - _fold.value * 0.5, _elbow)
 	_knob.position = _elbow
-	var to := Vector2.UP.rotated(_turn + _fold.value)
+	var to := Vector2.UP.rotated(lerpf(_turn, side * drowsy, sleep) + _fold.value)
 	var down := Vector2(-to.y, to.x) * side
-	var seen := _reach * _long / FORE
+	var reach := lerpf(_reach, 1.0, sleep)
+	var seen := reach * _long / FORE
 	_fore.transform = Transform2D(down, -to * (seen if absf(seen) > 0.1 else 0.1), _elbow)
-	wrist = _elbow + to * _long * _reach
+	wrist = _elbow + to * _long * reach
 	to = to.rotated(side * _bend.value)
 	down = Vector2(-to.y, to.x) * side
 	var tipped := sin(_back.value)
