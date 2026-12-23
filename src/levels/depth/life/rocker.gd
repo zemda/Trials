@@ -1,6 +1,5 @@
 class_name Rocker
 extends Node2D
-## A cut-out that someone behind the stage pushes to and fro.
 
 @export var way := Vector2(9.0, 2.0)
 ## in radians

@@ -1,12 +1,10 @@
 @abstract
 class_name Dangle
 extends Node2D
-## A chain of points that hangs from its origin, gives way to the wind and to the player and sleeps off screen.
 
 const GRAVITY := 700.0
 const KEEP := 0.985
 const PUSH_SPEED := 0.25
-## px every point stays below the one above, so a loose end never folds up
 const DROP := 4.0
 
 ## how far the wind leans it, in radians
@@ -14,7 +12,6 @@ const DROP := 4.0
 ## px around the player it keeps out of, 0 for none
 @export var push_radius := 12.0
 
-## where the points are now, blended between the last two ticks
 var points := PackedVector2Array()
 
 var _body := VerletBody.new()

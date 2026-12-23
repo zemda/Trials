@@ -1,6 +1,5 @@
 extends FSMState
 
-## how far it was from home when it turned back
 var _way := 0.0
 
 

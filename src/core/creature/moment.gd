@@ -1,6 +1,5 @@
 class_name Moment
 extends Resource
-## where the weights of a body want to be, from some share of a state on
 
 @export var state := &""
 ## share of the state it begins at

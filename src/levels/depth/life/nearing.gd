@@ -1,6 +1,5 @@
 class_name Nearing
 extends Node2D
-## Something far off that he comes nearer to all the way: it grows and drifts over the view with the camera.
 
 ## px the middle of the view goes from the first door to the last
 @export var way := Vector2(416.0, 7600.0)

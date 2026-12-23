@@ -1,6 +1,5 @@
 class_name RestartPrompt
 extends Control
-## asks before the run being played is thrown away
 
 signal confirmed
 signal closed

@@ -73,7 +73,7 @@ func use_tint(outside: Color, inside: Color, zones: Array[Rect2]) -> void:
 	if _tint == null:
 		_tint = CanvasModulate.new()
 		_tint.name = "LightTint"
-		# below a plain node it still tints while the host hides
+		# under a plain node it still tints while the host hides
 		var apart := Node.new()
 		apart.add_child(_tint)
 		_host.add_child(apart, false, Node.INTERNAL_MODE_BACK)
@@ -118,7 +118,6 @@ func _use_layers(theme: BackgroundTheme, sky_parallax: float) -> void:
 	_layers.paint(theme, sky_parallax)
 
 
-# whatever walls hide the whole view get drawn by the host alone, so the view is filled once
 func _fit_walls(rect: Rect2) -> void:
 	var viewport := _host.get_viewport()
 	var view := _picture * (viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect())

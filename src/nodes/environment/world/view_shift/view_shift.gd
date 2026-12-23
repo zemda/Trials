@@ -1,6 +1,5 @@
 class_name ViewShift
 extends Area2D
-## while the player is in here the view rests off him, towards what he should see
 
 const TILE := 16.0
 

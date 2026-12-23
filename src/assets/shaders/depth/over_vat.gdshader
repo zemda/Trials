@@ -2,9 +2,7 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/depth/over_vat.gdshaderinc"
 
-// texels its lower end swings to either side
 instance uniform float sway = 0.0;
-// the same for a pull of air that soon dies down
 instance uniform float gust = 0.0;
 instance uniform float tone = 1.0;
 

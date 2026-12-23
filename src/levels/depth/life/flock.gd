@@ -1,6 +1,5 @@
 class_name Flock
 extends Node2D
-## Creatures that sit in a row, look up at the player and leave when he comes by. They are back once nobody looks, or once he is gone when they only hide.
 
 signal flew_up
 
@@ -9,9 +8,7 @@ const LIFT := 190.0
 const FALL := 60.0
 const TOP_SPEED := 95.0
 const RUN := 80.0
-## px to the side of a creature from which its head is turned all the way
 const BESIDE := 70.0
-## seconds he has to be gone until what hides comes back
 const RELIEVED := 1.0
 
 ## none when it is part of what they sit on
@@ -137,7 +134,6 @@ func _draw_picture(strip: Texture2D, pictures: int, which: int, corner: Vector2)
 	draw_texture_rect_region(strip, Rect2(corner, size), Rect2(Vector2(which * size.x, 0.0), size))
 
 
-# to the side first, then down or up
 func _run(i: int, goal: Vector2, delta: float) -> void:
 	if not is_equal_approx(_at[i].x, goal.x):
 		goal.y = _at[i].y
@@ -162,7 +158,6 @@ func _heading(i: int) -> float:
 	return _side(i) if is_zero_approx(way) else signf(way)
 
 
-# half of them sit the other way round, not a head on a painted body
 func _side(i: int) -> float:
 	return 1.0 if body == null or hash(i) % 2 == 0 else -1.0
 

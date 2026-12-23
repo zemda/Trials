@@ -1,8 +1,6 @@
 class_name GhostRope
 extends Node2D
-## the chain of a recording, stepped by the solver of the live one, which it leaves alone
 
-## after he let go it swings on for so long, then it fades and the live one is left
 const LINGER := 2.0
 const FADE_TIME := 0.5
 const SHAPE_ONLY := preload("res://nodes/environment/world/rope/ghost_rope.tres")
@@ -12,7 +10,6 @@ var rope: Rope
 var _grip: RecordedGrip
 var _swing: RecordedSwing
 var _solver: RopeSolver
-## the live one moves before the player does, so once more when he takes it and not when he lets go
 var _moves_first := false
 var _waits := false
 var _free_for := 0.0
@@ -38,7 +35,7 @@ static func nearest(ropes: Array[Rope], swinging: Dictionary[Rope, GhostRope], h
 	return found
 
 
-## the one he already hangs on, by the way his arms point
+## the live one moves before the player does, so once more when he takes it, not when he lets go
 static func hung_from(ropes: Array[Rope], hands: Vector2, up: Vector2) -> Rope:
 	var found: Rope = null
 	var best := INF

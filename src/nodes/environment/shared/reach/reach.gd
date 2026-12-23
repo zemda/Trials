@@ -1,6 +1,5 @@
 class_name Reach
 extends Node
-## The node it is under works only while he is in here, away from him it sleeps.
 
 signal entered
 signal left

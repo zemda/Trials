@@ -27,12 +27,9 @@ const WHIP_WAVE := 2.5
 const FRONT := 3
 const ROPE_Z := 2
 
-## the held rope from the hand out, in the world
 var held_path := Callable()
-## where fists end the held rope part of the way through a tick, INF when it runs on to this node
 var fists := Callable()
 
-# _flying, _attached or _retracting while the rope is shown
 var _shape := Callable()
 var _time := 0.0
 var _anchor: Node2D = null
@@ -76,7 +73,6 @@ func _notification(what: int) -> void:
 		drop_leftovers()
 
 
-## a recording steps it with advance() and it lies flat among the parts of a figure
 func drive() -> void:
 	_driven = true
 	z_index = 0
@@ -222,7 +218,6 @@ func _attached() -> PackedVector2Array:
 	return _rope_from_head(path, amplitude, false)
 
 
-# the end of the rope slides from this node into his fists and back
 func _gather(delta: float) -> void:
 	var fist: Vector2 = fists.call(_fraction) if fists.is_valid() else Vector2.INF
 	if fist.is_finite():
@@ -255,7 +250,6 @@ func _show_head(tip: Vector2, angle: float, frame: int) -> void:
 	_head_frame = frame
 
 
-# from the hook's eye back to the hand so the texture stays put at the hook while reeling
 func _rope_from_head(path: PackedVector2Array, amplitude: float, travelling: bool) -> PackedVector2Array:
 	var last := path.size() - 1
 	var forward := Vector2.from_angle(_head_angle)

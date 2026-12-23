@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// threads in the rock, a light runs through them from one spot, the same in both halls
 
 uniform float age = 10.0;
 uniform vec2 from;

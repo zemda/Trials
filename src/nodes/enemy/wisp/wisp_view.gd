@@ -5,46 +5,32 @@ enum Kind { LOCKED = 1, STUNG = 2 }
 enum Whim { BLINK, BUBBLE }
 
 const Weight := WispBody.Weight
-## seconds between two of the same whim, and how long they take
 const PAUSES: PackedVector2Array = [Vector2(1.6, 5.0), Vector2(1.2, 4.2)]
 const BLINK := 0.13
 const RISES := 0.9
 const FAR := 400.0
-## its water feels him from here on (px)
 const FEELS := 280.0
-## how long it knows of him until its bell leans too (s), and how far
 const LATE := Vector2(0.25, 0.8)
 const LEANS := 0.26
-## how far its water leans when he is close and when he is far, and how it swells meanwhile
 const WATER_LEANS := Vector2(0.8, 0.34)
 const SWELLS := Vector2(0.12, 2.7)
 const LOOKS := 1.3
-## what a stroke does to bell and skirt, and how far it throws it as it hovers and as it swims (px)
 const SQUEEZE := Vector2(-0.18, 0.15)
 const SKIRT_SQUEEZE := Vector2(-0.46, 0.08)
 const THROWS := Vector2(2.4, 6.0)
-## from these shares of its way home on it glides, then stands up
 const GLIDES := 0.86
 const STANDS_UP := 0.84
-## share of its rest after which it leaves for home
 const LEAVES := 0.86
-## nearer than this home is no direction (px)
 const AT_HOME := 10.0
-## how much it holds its arms straight: it hovers, swims home, aims and darts
 const HOLDS: PackedFloat32Array = [0.035, 0.09, 0.3, 0.45]
 const LOSES := 18.0
-## how near a wall is what it hit (px), and how long it stays flat there (s)
 const HITS := 14.0
 const STICKS := 0.12
-## the middle of a flat one off the wall
 const FLAT := 3.2
-## how far it sinks to lie on a floor, and how high above it the middle of a bell lies that is as large as drawn (px)
 const LIES := 12.0
 const ABOVE := 6.6
 const ROOM_TICKS := 4
-## how far it draws its water to it, on its way and at home (px)
 const DRINKS := Vector2(24.0, 400.0)
-## share of what is missing to its line it turns in a tick, once that stands
 const STEADIES := 0.4
 const WITHDRAWS := 0.1
 
@@ -56,10 +42,8 @@ var _stroke: WispStroke
 var _room := WispRoom.new()
 var _line := Vector2.UP
 var _lost_at := Vector2.ZERO
-## the way off what it hit, zero for nothing, and where it touched it
 var _wall := Vector2.ZERO
 var _hit_at := Vector2.ZERO
-## seconds since it noticed him
 var _knows := 0.0
 var _blinked := INF
 
@@ -121,7 +105,6 @@ func _state_changed(was: StringName) -> void:
 		&"HOVER":
 			_arms.slow(0.5)
 			if was == &"AIM":
-				# giving up puts it back to the middle of its rise
 				weights.at[Weight.OFF] -= speed * get_physics_process_delta_time()
 
 
@@ -132,7 +115,6 @@ func _feel_room() -> void:
 		_room.feel(probe, now.place, now.place + now.look if now.state == &"RETURN" else now.place)
 
 
-## against a wall, against him or at the end of its way
 func _stop() -> void:
 	var hit := probe.cast(now.place, now.place + _line * HITS)
 	_wall = Vector2.ZERO
@@ -155,7 +137,6 @@ func _sticks() -> bool:
 	return now.state == &"RECOVER" and since < STICKS and _wall != Vector2.ZERO
 
 
-## where its crown wants to go, from upright
 func _heading() -> float:
 	var to := now.look
 	match now.state:
@@ -187,7 +168,6 @@ func _aim(delta: float) -> void:
 	goals[Weight.FACE] = ahead * LOOKS * goals[Weight.FACE].x
 
 
-## the short way round
 func _turn_to(which: Weight, angle: float) -> void:
 	var from := weights.at[which].x
 	weights.goals[which].x = from + angle_difference(from, angle)
@@ -202,7 +182,6 @@ func _swim(delta: float) -> void:
 		_stroke.rest()
 
 
-## ahead and down as the moment has it, further ahead when a stroke throws it
 func _way_off(off: Vector2) -> Vector2:
 	if _sticks():
 		return _hit_at + _wall * FLAT - now.place
@@ -219,7 +198,6 @@ func _lies() -> bool:
 	return _down_to_floor() < LIES and _body.crown.y < -0.5
 
 
-## it is level, but it feels him before the bell does, and it is what he will be hit with
 func _water_leans() -> float:
 	if now.state == &"AIM" or now.state == &"DASH":
 		return _line.angle() - PI * 0.5
@@ -235,7 +213,6 @@ func _follow(delta: float) -> void:
 	if now.state == &"RECOVER" and Engine.get_physics_frames() % ROOM_TICKS == 0:
 		_feel_room()
 	if _sticks() and not now.kind & Kind.STUNG and probe.cast(_hit_at + _wall, _hit_at - _wall) == null:
-		# what it hit broke
 		_wall = Vector2.ZERO
 	_body.take(now.place, weights.at)
 	_body.keep_in(_room)
@@ -266,7 +243,6 @@ func _move_arms(delta: float) -> void:
 	_arms.step(_body.rim, _room, holds, sinks, delta)
 
 
-## the sting, and small things while nothing happens
 func _live(delta: float) -> void:
 	_blinked += delta
 	_body.awake = 0.2 if _blinked < BLINK else 1.0

@@ -1,17 +1,14 @@
 class_name CameraLimits
 extends RefCounted
-## The edges the view keeps to. What a place asks for lies over those of the level, the last one counts, and the view glides from one to the next.
 
-## an edge nobody asks for
 const NONE := INF
-## px in one tick, or out of the picture as a glide starts: he was put there
+## a move this far in one tick, in px, means he was put there
 const LEAPT := 64.0
 const LOST := 192.0
 
 var _camera: PlayerCamera
 var _player: Player
 var _glide := CameraGlide.new()
-## left, top, right and bottom, as the sides of the engine
 var _claims: Dictionary[Node, Vector4] = {}
 var _free := Vector4.ZERO
 var _goal := Vector4.ZERO
@@ -19,7 +16,6 @@ var _laid := Vector4.ZERO
 var _is_on := false
 var _starts := false
 var _turn := Callable()
-## the engine's own view, which goes on under the limits
 var _soft := Vector2.ZERO
 var _place := Vector2.ZERO
 var _him := Vector2.INF
@@ -30,7 +26,6 @@ func _init(camera: PlayerCamera, player: Player) -> void:
 	_player = player
 
 
-## to be called every tick he is there
 func claim(by: Node, edges: Vector4) -> void:
 	if _claims.get(by) == edges:
 		return
@@ -51,7 +46,6 @@ func drop(by: Node) -> void:
 		settle()
 
 
-## without a move, he is put somewhere else
 func forget(by: Node) -> void:
 	_claims.erase(by)
 
@@ -64,7 +58,6 @@ func edge(side: Side) -> float:
 	return _goal[side] if _is_on else float(_camera.get_limit(side))
 
 
-## from the next tick on the view goes softly to wherever it is sent by then, or by `turn`
 func catch(turn := Callable()) -> void:
 	if turn.is_valid():
 		_turn = turn
@@ -78,7 +71,6 @@ func catch(turn := Callable()) -> void:
 	_starts = true
 
 
-## everything in its place at once
 func settle() -> void:
 	if not _is_on:
 		return
@@ -146,7 +138,6 @@ func _start(half: Vector2) -> void:
 	_switch()
 
 
-# where the engine's view is on its way, the limits do not tell
 func _hidden(half: Vector2) -> Vector2:
 	var bare := _camera.middle() - _camera.offset
 	for axis in 2:

@@ -1,17 +1,14 @@
 class_name ThreadSpool
 extends Node2D
-## The law of the loom: a flight leaves a thread from where he took off to where he landed. He has three, a fourth rolls up the oldest.
 
 signal laid(line: ThreadLine)
 
 const HELD: Array[StringName] = [&"HAULED", &"CARRIED", &"RECALL"]
-## px in one tick, more is a portal
+## more px than this in one tick is a portal
 const LEAP := 40.0
 const STEP := 8.0
 const TILE := 16.0
-## px over the ground a thread has to be free
 const CLEAR := 5.0
-## px over his feet it is tied to him
 const BACK := Vector2(0.0, 17.0)
 
 ## in tiles, outside of it he has no thread
@@ -28,7 +25,6 @@ var _free: Array[ThreadLine] = []
 var _loose: ThreadLine
 var _ground := Vector2.INF
 var _ground_line: ThreadLine
-## the edge he left it over, and how far from him it was looked for
 var _lip := Vector2.INF
 var _looked := Vector2.INF
 var _knots_hold := false
@@ -69,7 +65,6 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# a level started on its own has him one tick later
 	if not is_instance_valid(_player) or not _player.is_node_ready():
 		return
 	var body := _player.body_rect()
@@ -81,7 +76,6 @@ func _physics_process(delta: float) -> void:
 		return
 	if _player.is_on_floor():
 		var under := _line_under()
-		# at a lip both bear him, the knot goes to the timber
 		if under != null and _on_timber(body):
 			under = null
 		if _loose != null:
@@ -107,12 +101,10 @@ func lines() -> Array[ThreadLine]:
 	return _tied
 
 
-## behind him in the air, else the last one that was tied
 func newest() -> ThreadLine:
 	return _loose if _loose != null or _tied.is_empty() else _tied.back()
 
 
-## from now on somebody else has it
 func give_away(line: ThreadLine) -> void:
 	_tied.erase(line)
 	if line == _loose:
@@ -120,7 +112,6 @@ func give_away(line: ThreadLine) -> void:
 		_pays.turn(false)
 
 
-## one that is there without a flight, null while all of them are still in use
 func lay(from: Vector2, to: Vector2) -> ThreadLine:
 	if _free.is_empty():
 		return null
@@ -142,7 +133,6 @@ func _fly(feet: Vector2, delta: float) -> void:
 	_pays.turn(_loose.holds)
 
 
-## where the thread would be tied behind him, looking only at the ground that is new under him
 func _begins(feet: Vector2) -> Vector2:
 	if _ground_line != null:
 		return _ground
@@ -157,7 +147,6 @@ func _begins(feet: Vector2) -> Vector2:
 
 
 func _would_hold(from: Vector2, feet: Vector2) -> bool:
-	# one ray down to the height he left
 	var low := maxf(_ground.y + 6.0, feet.y + 1.0)
 	var found := _look(Vector2(feet.x, minf(feet.y, _ground.y - 6.0)), low)
 	var below := _probe.get_collision_point().y if found else feet.y
@@ -170,12 +159,10 @@ func _would_hold(from: Vector2, feet: Vector2) -> bool:
 		return false
 	if not _over_gap and not other:
 		return false
-	# how high he flies above ground adds no length
 	var drop := below - from.y if found and other else maxf(feet.y - from.y, 0.0)
 	return Vector2(feet.x - from.x, drop).length() >= shortest and _is_clear(from, feet)
 
 
-## tiles take knots, iron, warp and cloth do not
 func _on_timber(body: Rect2) -> bool:
 	# he still stands with the last tenth of a px
 	for x: float in [body.get_center().x, body.position.x, body.end.x]:
@@ -202,7 +189,6 @@ func _land(feet: Vector2, under: ThreadLine) -> void:
 	if feet.y > _ground.y and _ends_at_wall(b, _ground):
 		b = Vector2.INF
 	var same := under == _ground_line and (under != null or a == Vector2.INF and absf(_ground.y - feet.y) < 4.0)
-	# the lower ground runs on under the upper one, there it stays where he stood
 	a = _ground if a == Vector2.INF else a
 	b = feet if b == Vector2.INF else b
 	var cut_off := _ground_line != null and _ground_line not in _tied
@@ -218,7 +204,6 @@ func _land(feet: Vector2, under: ThreadLine) -> void:
 	laid.emit(line)
 
 
-## not the one he stands on nor what the new one is tied to
 func _drop_oldest(newest: ThreadLine, under: ThreadLine) -> void:
 	for line in _tied:
 		if not line.stays and line != newest and line != under and line not in newest.hangs_on:
@@ -261,7 +246,6 @@ func _line_under() -> ThreadLine:
 	return null
 
 
-## the edge of the ground a spot is on towards the other one, INF when it goes on until there
 func _edge(from: Vector2, to: Vector2) -> Vector2:
 	var side := signf(to.x - from.x)
 	# his body still stands when its middle is past the edge
@@ -273,7 +257,6 @@ func _edge(from: Vector2, to: Vector2) -> Vector2:
 	return Vector2.INF
 
 
-## the ground there does not end over a gap, a wall stands on it
 func _ends_at_wall(lip: Vector2, to: Vector2) -> bool:
 	if lip == Vector2.INF:
 		return false

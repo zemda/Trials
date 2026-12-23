@@ -1,5 +1,4 @@
 extends RigMode
-## squashed into the floor with the arms thrown out, then it eases back up
 
 ## cells
 @export var squash := 4.0

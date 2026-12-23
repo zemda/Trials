@@ -1,6 +1,5 @@
 class_name LayeredMusic
 extends AudioStreamSynchronized
-## stream 0 plays while the world of the level stands, stream 1 while its WorldLaw lets time run
 
 ## seconds from stream 0 to stream 1
 @export var rise := 0.03

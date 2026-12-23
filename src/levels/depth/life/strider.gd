@@ -1,6 +1,5 @@
 class_name Strider
 extends Node2D
-## Something huge that walks along the horizon. A foot stays where it stands until the body has gone past it.
 
 signal stepped(at: Vector2)
 

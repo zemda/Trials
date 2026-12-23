@@ -1,6 +1,5 @@
 class_name SavedRunPrompt
 extends MenuPage
-## asks before a run that was left would be replaced by a new one
 
 signal continued(run: SavedRun)
 signal started_over

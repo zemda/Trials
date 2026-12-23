@@ -1,8 +1,6 @@
 class_name RamBody
 extends RefCounted
-## its parts, hung on its weights and its feet
 
-## places of three, then pairs: look and jaw, sway and ear, turn of the rump and breath, turn of head and chest, the locks of its back
 enum Weight { WITHERS, RUMP, HEAD, FACE, HAIR, LATE, TURN, WOOL }
 enum Part {
 	FAR_FORE, FAR_HIND = 3, TAIL = 6, RUMP, BARREL, WITHERS, LOCKS, SKIRT_HIND = 16, SKIRT_FORE, HIND, FORE = 21, NECK = 24, BEARD,
@@ -14,32 +12,21 @@ const HIPS: PackedVector2Array = [Vector2(2.0, 5.5), Vector2(1.5, 3.5), Vector2(
 const FORE_BONES := Vector2(9.5, 9.5)
 const HIND_BONES := Vector2(10.5, 10.0)
 const HOOF := Vector2(0.0, -2.2)
-## six locks of wool are its back, side by side from one end of what carries him to the other
 const LOCKS: PackedFloat32Array = [-12.6, -7.6, -2.5, 2.5, 7.6, 12.6]
 const LOCK_LONG := 16.0
-## half of the last one with its round end
 const END := 7.6
-## where its rump and its chest stand, they push the back along when they are further off than SLACK
 const STANDS := Vector2(-10.5, 8.0)
 const SLACK := 2.5
-## a dead one is a mound, so high over the middle of its body
 const HEAP: PackedFloat32Array = [4.0, 8.0, 9.5, 9.0, 7.5, 3.5]
 const NECK_LONG := 14.0
 const BARREL_LONG := 18.5
-## how much of its height the belly gains with a breath
 const BREATH := 0.15
 
-## its back is where he can stand on it, else it lies on the body
 var carries := true
-## 1 while he does, then the body moves under it and does not push it
 var ridden := 0.0
-## it sags when it is dead
 var flat := 1.0
-## no wool goes further than these
 var walls := Vector2(-INF, INF)
-## how far the head is thrown to one side
 var wag := 0.0
-## how far the head rolls on its horns
 var roll := 0.0
 
 var _figure: CreatureFigure
@@ -62,7 +49,6 @@ func lay(base: Vector2, at: PackedVector2Array, feet: Array[GaitFoot]) -> void:
 	var breath := at[Weight.LATE].y
 	var withers := base + at[Weight.WITHERS] + Vector2(0.4 * breath * side, 0.0)
 	var rump := base + at[Weight.RUMP] - Vector2(0.9 * breath * back, 0.0)
-	# legs that lie on the ground bend up
 	var knees := 0.0 if carries else -1.0
 	for i in 4:
 		var fore := i % 2 == 0
@@ -87,7 +73,6 @@ func lay(base: Vector2, at: PackedVector2Array, feet: Array[GaitFoot]) -> void:
 	_lay_head(base, withers, at, sway)
 
 
-## its top is where the game carries him, whatever the body does under it
 func _lay_back(base: Vector2, rump: Vector2, withers: Vector2, at: PackedVector2Array, side: float) -> void:
 	var left := rump if rump.x < withers.x else withers
 	var right := withers if rump.x < withers.x else rump
@@ -122,6 +107,5 @@ func _lay_head(base: Vector2, withers: Vector2, at: PackedVector2Array, sway: fl
 	_figure.lay(Part.EYE, skull.translated_local(Vector2(6.0, -1.2)))
 
 
-## hair that hangs from a place, as long as there is room above the ground
 func _hang(part: int, from: Vector2, sway: float, way: float, long: float, ground: float) -> void:
 	_figure.place(part, from, sway, Vector2(way, clampf((ground - from.y) / long, 0.2, 1.0)))

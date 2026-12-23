@@ -1,8 +1,6 @@
 class_name RecordedHook
 extends RecordedTrack
-## where the head of the grappling hook was, from the first shot of a part on
 
-## no node can have it
 const PATH := "@hook"
 
 

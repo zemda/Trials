@@ -7,7 +7,6 @@ const PLATFORM: PackedScene = preload("res://nodes/environment/world/cog/cog_pla
 const CHAIN_MOUNT := preload("res://nodes/environment/shared/master_chain/mount/ChainMount.tscn")
 const AXLE: Texture2D = preload("res://assets/sprites/world/cog/cog_axle.svg")
 const SPOKE_COLOR := Color(0.16, 0.13, 0.08)
-## what sticks out past the radius, teeth or platforms
 const RIM := 8.0
 
 ## distance from the axle to the rim, or to the platforms when ferris

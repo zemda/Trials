@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
 [ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="2_s"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="3_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_reeds_a.svg" id="4_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_reeds_a.png" id="4_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_reeds_b.svg" id="5_b"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_tussock.svg" id="6_g"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_tussock.png" id="6_g"]
 
 [sub_resource type="ShaderMaterial" id="Bend"]
 shader = ExtResource("3_b")

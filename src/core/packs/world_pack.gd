@@ -1,13 +1,10 @@
 class_name WorldPack
 extends Node
-## one pack of the web build, on its way from the server into the game
 
 enum State { AHEAD, COMING, WHOLE, THERE, FAILED }
 
 const FOLDER := "/tmp"
-## s before it is tried again
 const PAUSES: Array[float] = [2.0, 6.0, 15.0]
-## s without a single byte until the line counts as dead
 const PATIENCE := 20.0
 ## the most one long frame adds to that, the game stands while its page is hidden
 const LONGEST_FRAME := 0.25
@@ -43,7 +40,6 @@ func bring() -> void:
 	state = State.FAILED
 
 
-## the engine stands still for a few frames
 func mount() -> void:
 	state = State.THERE if ProjectSettings.load_resource_pack(_place(), false) else State.FAILED
 

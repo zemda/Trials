@@ -1,6 +1,5 @@
 class_name HoundRouteLine
 extends Node2D
-## where it is going to run and jump, and before a bite how far that reaches
 
 const SPACING := 6.0
 const LUNGE_SPACING := 4.0
@@ -12,7 +11,6 @@ const HOLD_TICKS := 8
 const ALPHA_NEAR := 1.0
 const ALPHA_FAR := 0.25
 const FADES := 0.8
-## a bite is a line of dashes that turns to what kills
 const DASH := Vector2(2.0, 1.0)
 const LUNGE_ALPHA := Vector2(0.7, 1.0)
 const DEADLY := Color(0.361, 0.949, 0.69)

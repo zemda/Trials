@@ -1,16 +1,10 @@
 shader_type canvas_item;
 
-// what a vent blows: fire over all that scalds, above it a breath that gets thin and narrow
-// the picture says how it looks: from thin to dense across, its lower half from the grate to where the scalding ends, its upper half from there to the top
-
 uniform sampler2D noise : repeat_enable, filter_linear;
-// px of a streak and px it rises in a second
 uniform vec2 streak = vec2(7.0, 24.0);
 uniform float speed = 190.0;
-// px the fire licks over the line, no spot below it is ever without fire
 uniform float lick = 13.0;
 uniform float narrowest = 0.45;
-// px
 instance uniform vec2 extent = vec2(32.0, 128.0);
 instance uniform float scald = 32.0;
 instance uniform float heat = 1.0;

@@ -11,9 +11,9 @@
 [ext_resource type="PackedScene" path="res://levels/depth/life/canyon_vultures.tscn" id="9_vultures"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/canyon_storm.tscn" id="9_storm"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/sky.svg" id="10_sky"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/mesas.svg" id="11_mesas"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/city.svg" id="12_city"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/arch.svg" id="13_arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/mesas.png" id="11_mesas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/city.png" id="12_city"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/structure/arch.png" id="13_arch"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/curtain_a.svg" id="14_wide"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/curtain_b.svg" id="15_narrow"]
 

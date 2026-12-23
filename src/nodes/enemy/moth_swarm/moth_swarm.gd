@@ -16,7 +16,6 @@ const CHEST := Vector2(0.0, -14.0)
 @export_range(0.2, 8.0, 0.1) var orbit_speed: float = 1.8
 
 var home := Vector2.ZERO
-## the light it is drawn to or circles while it burns
 var light: Node2D
 
 @onready var fsm: FSM = $FSM
@@ -50,7 +49,6 @@ func player_in_sight() -> bool:
 	return target != null and global_position.distance_to(target.global_position + CHEST) <= sight_range
 
 
-## the nearest lit light whose flame is inside draw_range
 func lit_light_in_range() -> Node2D:
 	var best: Node2D = null
 	var best_distance := draw_range

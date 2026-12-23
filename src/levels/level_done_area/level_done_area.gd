@@ -4,6 +4,7 @@ extends Area2D
 signal area_level_completed
 
 const GROUP := &"level_exit"
+const Portal := preload("res://levels/shared/portal_visual.gd")
 const CHECKER := preload("res://assets/shaders/checker_pattern.gdshader")
 const RING := preload("res://assets/shaders/ring_of_power.gdshader")
 const SMALLEST := 60.0
@@ -38,7 +39,6 @@ func _on_body_entered(body: Node2D) -> void:
 		area_level_completed.emit()
 
 
-## the frame's footprint in the level's space
 func art_rect() -> Rect2:
 	return Rect2(Vector2(-FRAME_SIZE.x / 2.0, ground - FRAME_SIZE.y), FRAME_SIZE)
 
@@ -51,9 +51,9 @@ func _build(color: Color, size: float) -> void:
 	($Art/Frame as Sprite2D).visible = framed
 	surface.visible = framed and themed
 	var center := OPENING.get_center()
-	art.add_child(_at(PortalVisual.glow(size * 2.0, color, 0.4), center))
+	art.add_child(_at(Portal.glow(size * 2.0, color, 0.4), center))
 	if surface.visible:
-		surface.material = PortalVisual.surface(color)
+		surface.material = Portal.surface(color)
 		return
 	if not themed:
 		art.add_child(_at(_checker(color), center))
@@ -66,7 +66,7 @@ func _at(item: Control, center: Vector2) -> Control:
 
 
 func _checker(color: Color) -> ColorRect:
-	return PortalVisual.panel("CheckerArea", OPENING.size, color, 0, CHECKER, {
+	return Portal.panel("CheckerArea", OPENING.size, color, 0, CHECKER, {
 		"color": color,
 		"background_color": Color(color.r * 0.7, color.g * 0.7, color.b * 0.7, color.a),
 		"checker_size": 12.0,
@@ -76,7 +76,7 @@ func _checker(color: Color) -> ColorRect:
 
 
 func _ring(color: Color) -> ColorRect:
-	return PortalVisual.square("PowerRing", OPENING.size.y * 1.3, color, 1, RING, {
+	return Portal.square("PowerRing", OPENING.size.y * 1.3, color, 1, RING, {
 		"radius": 0.85,
 		"thickness": 0.1,
 		"color": color,
@@ -84,5 +84,5 @@ func _ring(color: Color) -> ColorRect:
 		"angular_speed": 1.5,
 		"radial_speed": 0.7,
 		"alpha": 1.0,
-		"noise": PortalVisual.noise(0.1),
+		"noise": Portal.noise(0.1),
 	})

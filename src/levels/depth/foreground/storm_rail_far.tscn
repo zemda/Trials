@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/front/rail_far.svg" id="2"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/front/flag.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/front/flag.png" id="4"]
 
 [sub_resource type="Animation" id="Flutter_blow"]
 resource_name = "blow"

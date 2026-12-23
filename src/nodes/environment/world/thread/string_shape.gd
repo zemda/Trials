@@ -1,9 +1,7 @@
 class_name StringShape
 extends RefCounted
-## How far a tied string hangs from the straight line between its ends, as the sum of its tones. It swings the same at any tick rate.
 
 const TONES := 8
-## px and px/s under which it stands still
 const STILL := 0.06
 
 var _tones: Array[RigSpring] = []
@@ -16,14 +14,12 @@ func _init() -> void:
 	_before.resize(TONES)
 
 
-## Hz of the lowest tone, and how fast they die away
 func tune(pitch: float, damping: float) -> void:
 	for k in TONES:
 		_tones[k].frequency = pitch * (k + 1)
 		_tones[k].damping = damping
 
 
-## load is the px it gives when somebody stands in the middle, at runs from 0 to 1
 func step(delta: float, load := 0.0, at := 0.5) -> void:
 	for k in TONES:
 		var n := (k + 1) * PI
@@ -31,7 +27,6 @@ func step(delta: float, load := 0.0, at := 0.5) -> void:
 		_tones[k].step(8.0 * load / (n * n) * sin(n * at), delta)
 
 
-## how deep it hangs at one place while its load is at the other, as a share of the depth there
 static func loaded(at: float, load_at: float) -> float:
 	var here := 0.0
 	var there := 0.0
@@ -42,14 +37,12 @@ static func loaded(at: float, load_at: float) -> float:
 	return here / there if there > 0.0001 else 0.0
 
 
-## a blow at one place, px/s
 func strike(speed: float, at: float) -> void:
 	for k in TONES:
 		var n := k + 1
 		_tones[k].velocity += speed * sin(n * PI * at) / (1.0 + 0.35 * k * k)
 
 
-## hangs through by so much without moving
 func slacken(belly: float) -> void:
 	for k in TONES:
 		_tones[k].snap(belly if k == 0 else 0.0)

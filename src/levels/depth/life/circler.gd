@@ -1,6 +1,5 @@
 class_name Circler
 extends Node2D
-## A long bony thing that swims past outside, always about as high as the view. The body follows the head bone by bone.
 
 const LOST := 900.0
 const CLIMB := 26.0

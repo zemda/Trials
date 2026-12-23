@@ -1,6 +1,5 @@
 class_name RunKeeper
 extends Node
-## keeps the run being played on disk, so however the game is left the run can go on later
 
 const STATE := "state.save"
 const RESCUED := ".rescued"
@@ -8,7 +7,6 @@ const AUTOSAVE_SECONDS := 2.0
 
 var enabled := true
 
-# an exported game shares the user folder with the project but not its level files
 var _root := "user://editor_saves" if OS.has_feature("editor") else "user://saves"
 var _run: SavedRun
 var _level: LevelManager
@@ -26,10 +24,9 @@ func _ready() -> void:
 		_take_over(_page.take())
 
 
-## newest first
 func saved_runs() -> Array[SavedRun]:
 	var runs: Array[SavedRun] = []
-	for place in DirAccess.get_directories_at(_root):
+	for place in _places():
 		var run := find(place)
 		if run != null:
 			runs.append(run)
@@ -37,16 +34,19 @@ func saved_runs() -> Array[SavedRun]:
 	return runs
 
 
-## removes the runs this version of the game cannot go on with, true if there were any
 func drop_unfit() -> bool:
 	var dropped := false
 	if enabled:
-		for place in DirAccess.get_directories_at(_root):
+		for place in _places():
 			var run := find(place)
 			if run == null or not run.still_fits():
 				_remove_folder(_folder(place))
 				dropped = true
 	return dropped
+
+
+func _places() -> PackedStringArray:
+	return DirAccess.get_directories_at(_root) if DirAccess.dir_exists_absolute(_root) else PackedStringArray()
 
 
 func find(place: String) -> SavedRun:
@@ -57,7 +57,6 @@ func is_keeping() -> bool:
 	return _run != null
 
 
-## a new run takes the place of the one saved there
 func start(session: RunSession) -> void:
 	_let_go()
 	if not enabled or session.mode == RunSession.Mode.EDITOR:
@@ -74,7 +73,6 @@ func resume(run: SavedRun) -> void:
 	_hold(run)
 
 
-## whether the scene that was loaded goes on from where it was left
 func _is_resuming() -> bool:
 	return _run != null and _level == null and not _run.scene_state.is_empty()
 
@@ -98,7 +96,6 @@ func tick(delta: float) -> void:
 		_write_state(_setback() + AUTOSAVE_SECONDS)
 
 
-## false when the run could not be written
 func keep() -> bool:
 	_keep_state()
 	return not _failed
@@ -113,14 +110,12 @@ func keep_ghost(level: String, time: float) -> void:
 		SavedGhost.offer(level, time, _run.recording)
 
 
-## null when there is nothing to show
 func cut_tries() -> BackgroundJob:
 	if _run == null or _run.session.tries.dearest == null:
 		return null
 	return _run.recording.cut_tries(_run.session.tries.dearest)
 
 
-## the scene is done, the run stands before the next one
 func advance(next_scene: String) -> void:
 	if _run == null:
 		return
@@ -166,7 +161,6 @@ func _leave_level() -> void:
 	_level = null
 
 
-# exact only while the clock stands, the next tick writes ahead again
 func _keep_state() -> void:
 	if _level != null:
 		_write_state(_setback())
@@ -197,7 +191,6 @@ func _on_page_hidden() -> void:
 	_page.store(files)
 
 
-# what a closing page left counts if the files did not make it
 func _take_over(files: Dictionary) -> void:
 	var newer := false
 	for path: String in files:
@@ -219,7 +212,6 @@ func _take_over(files: Dictionary) -> void:
 func _remove_folder(folder: String) -> void:
 	var dir := DirAccess.open(folder)
 	if dir != null:
-		# such as .DS_Store, one left behind keeps the folder
 		dir.include_hidden = true
 		for file in dir.get_files():
 			DirAccess.remove_absolute(folder.path_join(file))

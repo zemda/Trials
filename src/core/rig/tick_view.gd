@@ -1,6 +1,5 @@
 class_name TickView
 extends Node2D
-## Draws a pose blended between its last two physics ticks, so planted feet stay put at any refresh rate.
 ## a pose needs copy_from(other), blend(a, b, t) and carry(by), the painter paint(canvas, pose)
 
 var painter: Callable
@@ -37,7 +36,6 @@ func shown_pose() -> RefCounted:
 	return _shown
 
 
-## where it is still drawn while this tick runs
 func last_pose() -> RefCounted:
 	return _previous
 
@@ -46,12 +44,10 @@ func restart() -> void:
 	_fresh = true
 
 
-## put down somewhere near, the pose still blends from the last one
 func carry(by: Vector2) -> void:
 	_current.carry(by)
 
 
-## takes a finished pose over and gives back an old one to write the next into
 func capture(pose: RefCounted) -> RefCounted:
 	var spare := _previous
 	_previous = _current

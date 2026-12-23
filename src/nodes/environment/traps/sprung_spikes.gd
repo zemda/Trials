@@ -10,7 +10,6 @@ const TOOTH_PITCH: float = 32.0
 var teeth: int = 1
 
 var _region := Rect2i()
-# rows from the floor to the highest drawn texel, per column
 var _heights := PackedInt32Array()
 var _sunk := Vector4.ZERO
 var _shift := Vector4.ZERO
@@ -37,7 +36,7 @@ func floor_point(tooth := -1) -> Vector2:
 	return art.to_global(Vector2(across, rect.end.y))
 
 
-## reads the drawing once, before the first height_between()
+## reads the drawing once, call it before the first height_between()
 func measure() -> void:
 	if not _heights.is_empty():
 		return
@@ -54,7 +53,6 @@ func measure() -> void:
 	teeth = clampi(roundi(_region.size.x * texel() / TOOTH_PITCH), 1, 4)
 
 
-## how far above the floor a tooth reaches between two points, zero when none of it is there
 func height_between(tooth: int, from: Vector2, to: Vector2) -> float:
 	var left := art.get_rect().position.x
 	var a := art.to_local(from).x - left
@@ -66,7 +64,6 @@ func height_between(tooth: int, from: Vector2, to: Vector2) -> float:
 	return height * texel()
 
 
-## whole texels down into the floor, negative lifts
 func sink(tooth: int, texels: int) -> void:
 	if int(_sunk[tooth]) != texels:
 		_sunk[tooth] = texels

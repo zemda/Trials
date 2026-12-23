@@ -1,6 +1,5 @@
 class_name SoundCue
 extends Node2D
-## says what happened here, the map's sound kit decides what is heard
 
 ## px it can be heard over
 @export var reach := 640.0
@@ -14,7 +13,6 @@ extends Node2D
 @export var has_to_be_seen := false
 
 
-## for a piece that has no scene of its own
 static func under(piece: Node2D, heard_over: float) -> SoundCue:
 	var cue := SoundCue.new()
 	cue.reach = heard_over

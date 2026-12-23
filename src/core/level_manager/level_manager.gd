@@ -1,13 +1,12 @@
 extends Node2D
 class_name LevelManager
 
-## the run got further or was set back, a good moment to save it
 signal progressed
 
 const GROUP := &"level_manager"
 const STORABLE := &"storable"
 const DEBRIS := &"debris"
-## level objects in it have reset(), called at the moment of death or, where the hit stays, once the picture is black
+## reset() of this group runs at death or, where the hit stays, once the picture is black
 const RESETS := &"resets"
 ## no physics ticks between death and respawn
 const STANDS_STILL := &"stands_still"
@@ -29,7 +28,6 @@ const KEEPS := &"keeps"
 ## off where the act is played without what the act before it gave
 @export var carries_abilities := true
 
-## the light of the map, it stays when depth is off
 var place_light: PlaceLight
 
 var _player: Player
@@ -40,7 +38,6 @@ var _kept_at_start := {}
 var _kept := {}
 var _keep_pending := false
 var _stopped: Array[Node] = []
-## for the dice of the next try, 0 until a save asks for it
 var _next_seed := 0
 var _hit_shown := false
 var _is_recreating_nodes: bool = false
@@ -69,7 +66,6 @@ func _ready() -> void:
 	GameManager.enter_level(scene_file_path)
 
 	_player = GameManager.get_player()
-	# the level before may have ended with the view resting
 	if _player.is_node_ready() and _player.camera.follower == null:
 		_player.camera.follow()
 	_player.player_death.connect(_on_player_death)
@@ -118,7 +114,6 @@ func map_theme() -> BackgroundTheme:
 	return null if background == null else background.map_theme
 
 
-## the map's kit, none for classic looks and with depth quality OFF
 func kit() -> MapKit:
 	var theme := map_theme()
 	if theme == null or GameOptions.depth_quality() == DepthQuality.OFF:
@@ -242,12 +237,10 @@ func _respawn() -> void:
 	progressed.emit()
 
 
-## seconds on the clock that going back to the checkpoint costs
 func setback() -> float:
 	return respawn_delay if GameOptions.rig_enabled() else 0.0
 
 
-## what a run needs to come back to this level as if the player had just respawned
 func save_state() -> Dictionary:
 	# picked ahead, the next try has the same luck now and in a run that goes on later
 	if _next_seed == 0:
@@ -268,7 +261,6 @@ func load_state(state: Dictionary) -> void:
 	_come_back()
 
 
-# like after a death, only unseen, so nothing stands better than after the restart key
 func _come_back() -> void:
 	_is_recreating_nodes = true
 	_player.is_dead = true
@@ -306,7 +298,6 @@ func _capture_kept() -> void:
 	_kept = KeptState.changes_since(_kept_at_start, self)
 
 
-## for what is won between two checkpoints and outlives a death
 func keep_now(node: Node) -> void:
 	_kept[String(get_path_to(node))] = KeptState.of(node)
 	progressed.emit()
@@ -335,4 +326,6 @@ func _apply_camera_limits() -> void:
 		camera.limit_right = int(camera_limit_right)
 		camera.limit_top = int(camera_limit_top)
 		camera.limit_bottom = int(camera_limit_bottom)
-		camera.cut()
+		var info := LevelCatalog.find(scene_file_path)
+		if info != null and info.view_begins_on_him:
+			camera.cut()

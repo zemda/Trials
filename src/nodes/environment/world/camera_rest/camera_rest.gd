@@ -1,16 +1,11 @@
 class_name CameraRest
 extends Area2D
-## while the player is in here the camera stays on its middle
 
 const TILE := 16.0
-## tiles past its border before it lets go of him
 const LETS_GO := 1.0
-## seconds in which it takes him over and hands him back, longer over a long way
 const HANDS_OVER := 0.5
-## seconds before he runs out of it in which the view already goes back to him, and px he sees ahead by then
 const LEAVES := 0.4
 const SEES := 160.0
-## px he may be above or below the middle of the view
 const IN_SIGHT := 200.0
 
 ## in tiles
@@ -20,11 +15,9 @@ const IN_SIGHT := 200.0
 ## tiles from the left and right border over which it goes there with him, 0 pans on every side once he is not in a jump
 @export var glide := 0.0
 
-## the ones he is in, the last has the camera
 static var _around: Array[CameraRest] = []
 
 var _holds := false
-## how far it has taken him over, 0 to 1
 var _held := 0.0
 var _was := Vector2.ZERO
 var _aloft := 0.0
@@ -56,7 +49,6 @@ func reset() -> void:
 	look = _looks
 
 
-## another place to rest on, in tiles from the middle
 func turn_to(place: Vector2) -> void:
 	if look == place:
 		return
@@ -112,7 +104,6 @@ func _wait(player: Player, delta: float) -> void:
 	_has_left = not stays
 
 
-# once let go he has to turn round for it
 func _stays(player: Player) -> bool:
 	var side := signf(player.velocity.x)
 	var out := (player.global_position.x - global_position.x) * side

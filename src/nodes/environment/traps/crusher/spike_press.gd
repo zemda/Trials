@@ -1,7 +1,6 @@
 class_name SpikePress
 extends Node
 
-## how far beside the face spikes still feel the blow
 const BESIDE: float = 40.0
 const DEEPEST_ART: float = 64.0
 const BOUNCE_TICKS: int = 24
@@ -13,7 +12,6 @@ const SHIVER_TEXELS: float = 2.4
 class Tooth:
 	var springs: SprungSpikes
 	var index: int
-	## travel at which the face meets the tip and the floor
 	var meets: float
 	var floor_at: float
 	var pressed := false
@@ -60,7 +58,6 @@ func _find_spikes() -> void:
 			tooth.index = index
 			tooth.floor_at = (springs.floor_point(index) - _home).dot(_down)
 			var height := springs.height_between(index, _home - across * half, _home + across * half)
-			# a tip just outside the face goes down with the rest
 			var reach := across * (half + DEEPEST_ART)
 			tooth.meets = tooth.floor_at - springs.height_between(index, _home - reach, _home + reach)
 			if height > 0.0 and tooth.meets < crusher.max_travel:
@@ -123,7 +120,6 @@ func _physics_process(_delta: float) -> void:
 		_sleep()
 
 
-# between ticks the face is drawn between them too
 func _process(_delta: float) -> void:
 	var fraction := Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0
 	_pose(lerpf(_travel_before, _travel, fraction))
@@ -161,7 +157,6 @@ func _strike() -> void:
 	splinters.emission_rect_extents = Vector2(crusher.pixel_size().x * 0.5 + 2.0, 1.0)
 	splinters.modulate = MapKit.dust_of(crusher)
 	splinters.reset_physics_interpolation()
-	# a fixed seed leaves the game's dice alone
 	splinters.seed = crusher.slam_count
 	splinters.restart()
 	splinters.emitting = true

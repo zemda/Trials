@@ -1,6 +1,5 @@
 class_name RigSpringVector
 extends RefCounted
-## the vector twin of spring.gd
 
 var value := Vector2.ZERO
 var velocity := Vector2.ZERO

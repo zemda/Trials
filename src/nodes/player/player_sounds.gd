@@ -7,7 +7,6 @@ const IMPALES := &"impales"
 const DROWNS := &"drowns"
 const RUN := 220.0
 const SOFT_FALL := 120.0
-# px between two steps of the old sprite, it has no feet that report them
 const STRIDE := 44.0
 const HARD_FALL := 560.0
 const SLAM_FALL := 900.0
@@ -71,7 +70,6 @@ func _physics_process(delta: float) -> void:
 		_swing(signf(_player.velocity.x))
 
 
-# does not ask if the level listens, his death is heard too
 func say(key: StringName, force := 1.0, echo := 0.0) -> void:
 	_sound(key, global_position, force, echo, _on_ground)
 
@@ -97,7 +95,7 @@ func _sound(key: StringName, at: Vector2, force: float, echo: float, on_ground: 
 		sound.echo(at, force * echo, REACH)
 
 
-# what he touched last, a snapped floor reports nothing
+# remembered, a snapped floor reports nothing
 func _feel_floor() -> void:
 	for i in _player.get_slide_collision_count():
 		_on_ground = _is_ground(_player.get_slide_collision(i).get_collider() as Node)
@@ -114,7 +112,6 @@ func _swing(side: float) -> void:
 	_swing_side = side
 
 
-# his own line is a rope, what hangs in the level is a chain
 func _groan(force: float) -> void:
 	_groan_left = GROAN_PAUSE
 	_sound(&"chain" if _player.is_attached_to_rope else &"rope", global_position, force, 0.0, false)

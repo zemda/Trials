@@ -3,7 +3,6 @@ class_name Player
 
 signal player_death
 signal jumped
-## with the px/s he fell
 signal landed(speed: float)
 
 const GROUP := &"Player"
@@ -12,18 +11,14 @@ const KNOCKBACK_FORCE := 100.0
 @export var movement_data: PlayerMovementData
 
 var is_dead: bool = false
-## nothing kills, pushes or knocks the player back while set
 var untouchable := false
 var is_attached_to_rope := false:
 	set(value):
 		if value != is_attached_to_rope:
 			rope_changed_at = Engine.get_physics_frames()
 		is_attached_to_rope = value
-## the tick he last took or let go of a rope
 var rope_changed_at := -1
-## somebody else moves him, see carry()
 var is_carried := false
-## the hook key pulls the string in his back, he has no hook
 var owns_string := false
 var _knockback_velocity := Vector2.ZERO
 var _is_in_knockback: bool = false
@@ -92,7 +87,6 @@ func teleport(to: Vector2) -> void:
 			child.propagate_notification(NOTIFICATION_RESET_PHYSICS_INTERPOLATION)
 
 
-## the standing body, also while the grapple capsule is the one colliding
 func body_rect() -> Rect2:
 	var size := (_body_shape.shape as RectangleShape2D).size
 	return Rect2(_body_shape.global_position - size / 2.0, size)
@@ -137,7 +131,6 @@ func launch(new_velocity: Vector2) -> void:
 		fsm.change_state_to(fsm.states["JUMP"])
 
 
-## somebody else moves him from now on, launch() gives him back
 func carry(new_velocity: Vector2) -> void:
 	_end_knockback()
 	fsm.change_state_to(fsm.states["CARRIED"])
@@ -196,7 +189,6 @@ func die() -> void:
 	player_death.emit()
 
 
-## his own wish, it counts also while somebody carries him
 func give_up() -> void:
 	if is_carried:
 		fsm.change_state_to_default()

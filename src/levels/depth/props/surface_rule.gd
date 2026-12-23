@@ -61,14 +61,12 @@ func _spans(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
 	return true
 
 
-# a piece that would start out faded over a checkpoint, a hook or a hazard is not worth placing
 func _keep_if_clear(prop: Node2D) -> void:
 	var piece := prop as ForegroundFade
 	if piece != null and piece.is_covered():
 		piece.free()
 
 
-# the underside of the lowest rock looks at nothing the camera ever shows
 func _faces_play(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
 	if away != Vector2i.DOWN:
 		return true

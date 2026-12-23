@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_foreground_fade"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/heap.svg" id="2_heap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/front/heap.png" id="2_heap"]
 
 [node name="FoundryHeap" type="Node2D"]
 script = ExtResource("1_foreground_fade")

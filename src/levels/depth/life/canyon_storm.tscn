@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dust.svg" id="1_far"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dust_front.svg" id="2_near"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dust.png" id="1_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/life/dust_front.png" id="2_near"]
 
 [sub_resource type="Animation" id="March"]
 resource_name = "march"

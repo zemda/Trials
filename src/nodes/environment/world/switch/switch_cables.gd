@@ -5,7 +5,6 @@ const TEXTURE: Texture2D = preload("res://assets/sprites/switch/cable.svg")
 const OFF := Color(1, 1, 1, 0.45)
 
 var off := OFF
-## transparent takes the colour of the channel
 var lit := Color.TRANSPARENT
 
 var _host: Node2D
@@ -34,7 +33,6 @@ func refresh(on: bool, enabled: bool) -> void:
 	paint(on)
 
 
-# with less than all of left only that share next to the driven end stays lit, like a burning fuse
 func paint(on: bool, left: float = 1.0) -> void:
 	var colour := off
 	if on:
@@ -68,7 +66,6 @@ func _make(node: Node) -> Line2D:
 	return line
 
 
-# an L or a dogleg along the side of what it drives, never through the opening it guards
 static func route(from: Vector2, to: Vector2, keep_out: Rect2, low: bool) -> PackedVector2Array:
 	var side := to.x - 16.0 if from.x < to.x else to.x + 16.0
 	var across := PackedVector2Array([from, Vector2(to.x, from.y), to])

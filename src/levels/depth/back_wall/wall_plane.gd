@@ -1,6 +1,5 @@
 class_name WallPlane
 extends VistaPlane
-## The back wall as a sheet: it ends where the rock is far and is open where it has windows.
 
 const WALL := preload("res://assets/shaders/depth/vista_wall.gdshader")
 const WINDOW := preload("res://assets/shaders/depth/wall_window.gdshader")

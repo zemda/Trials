@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="BackgroundTheme" format=3]
 
 [ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
-[ext_resource type="Texture2D" uid="uid://c4h43mdmgsav1" path="res://assets/sprites/background/crystal_grotto/wall.svg" id="2_wall"]
-[ext_resource type="Texture2D" uid="uid://dwu47p0w8iorb" path="res://assets/sprites/background/crystal_grotto/far.svg" id="3_far"]
-[ext_resource type="Texture2D" uid="uid://c54ehex8tx4yh" path="res://assets/sprites/background/crystal_grotto/near.svg" id="4_near"]
+[ext_resource type="Texture2D" uid="uid://c4h43mdmgsav1" path="res://assets/sprites/background/crystal_grotto/wall.png" id="2_wall"]
+[ext_resource type="Texture2D" uid="uid://dwu47p0w8iorb" path="res://assets/sprites/background/crystal_grotto/far.png" id="3_far"]
+[ext_resource type="Texture2D" uid="uid://c54ehex8tx4yh" path="res://assets/sprites/background/crystal_grotto/near.png" id="4_near"]
 [ext_resource type="Texture2D" uid="uid://bs8tcm4cwky3q" path="res://assets/sprites/world/background/cave_mouth.svg" id="5_mouth"]
 [ext_resource type="Resource" path="res://levels/kit/kits/crystal_grotto.tres" id="kit_res"]
 

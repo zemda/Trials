@@ -140,7 +140,6 @@ func launch_straight(direction: Vector2, speed: float, shooter_pos: Vector2) -> 
 	velocity = direction.normalized() * speed
 
 
-## sends the shot back, aimed so the shot lands on the spot it was fired from
 func reflect_to_shooter(speed_scale: float = 1.0) -> void:
 	var speed := velocity.length() * speed_scale
 	_switch_sides()
@@ -171,7 +170,6 @@ static func flight_ticks(from: Vector2, target: Vector2, arc_: float, pull: floa
 	return maxi(1, roundi(seconds / tick))
 
 
-## lands on target after flight_ticks steps of _physics_process
 static func launch_velocity(from: Vector2, target: Vector2, arc_: float, pull: float, tick: float, frame: int = -1) -> Vector2:
 	var ticks := flight_ticks(from, target, arc_, pull, tick)
 	var seconds := ticks * tick
@@ -185,7 +183,6 @@ static func launch_velocity(from: Vector2, target: Vector2, arc_: float, pull: f
 	return start
 
 
-## the speed that carries a shot from a spot to a target at roughly the given speed
 static func return_velocity(from: Vector2, target: Vector2, speed: float, pull: float, tick: float) -> Vector2:
 	var ticks := maxi(1, roundi(from.distance_to(target) / maxf(speed, 1.0) / tick))
 	return _velocity_over(from, target, ticks, pull, tick)

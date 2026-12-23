@@ -1,7 +1,6 @@
 class_name TrackRecorder
 extends RefCounted
 
-## stays near this much longer (px)
 const SLACK := 64.0
 
 var _level: Node
@@ -13,7 +12,6 @@ var _row := PackedInt32Array()
 var _at_rest := PackedInt32Array()
 var _changed := false
 var _near := false
-## the sample it came near at, or -1
 var _since := -1
 var _track: RecordedTrack
 var _missed := 0
@@ -58,7 +56,6 @@ func sample(part: RecordingPart, around: Vector2) -> void:
 	_track.rows.append_array(_row)
 
 
-# from where it came near if this is its first change, so it does not appear out of nothing
 func _begins(part: RecordingPart) -> bool:
 	var first := part.samples
 	if not _changed:
@@ -107,7 +104,6 @@ func _repeat(row: PackedInt32Array, times: int) -> void:
 		_track.rows.append_array(row)
 
 
-# a respawn builds many things anew
 func _find_source() -> bool:
 	if is_instance_valid(_source) and _source.is_inside_tree() and not _source.is_queued_for_deletion():
 		return true

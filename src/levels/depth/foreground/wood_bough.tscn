@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_bough.svg" id="bough"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_bough.png" id="bough"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_moss_a.svg" id="moss_a"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_moss_c.svg" id="moss_c"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/front_moss_b.svg" id="moss_b"]

@@ -1,10 +1,8 @@
 class_name Sheet
 extends Resource
-## The drawing of a plane in a quarter of its memory: one byte for every texel names a colour from a short list.
-## Made from the drawing and saved next to it when the project runs with a new or changed drawing, both get committed.
+## made anew when the project runs with a changed drawing, commit both
 
 const SUFFIX := ".sheet.res"
-## as many as the shader takes, without the hole
 const MOST_TONES := 63
 const TONES := &"tones"
 
@@ -16,7 +14,6 @@ const TONES := &"tones"
 @export var tones: PackedColorArray
 
 
-## swaps the pixels of a drawing for names of tones and returns the tones, none when it stays as it is
 static func shrink(drawing: Texture2D) -> PackedColorArray:
 	if drawing.has_meta(TONES):
 		return drawing.get_meta(TONES)
@@ -94,7 +91,7 @@ static func _made_from(path: String) -> Sheet:
 ## several runs may do it at once, a half written file must not be seen
 static func _save(sheet: Sheet, place: String) -> void:
 	var draft := place.get_basename() + ".%d.res" % OS.get_process_id()
-	# without a path it gets a random name inside and the same drawing never gives the same file
+	# without a path it gets a random name inside, so each save would differ
 	sheet.take_over_path(place)
 	if ResourceSaver.save(sheet, draft) == OK:
 		DirAccess.rename_absolute(draft, place)

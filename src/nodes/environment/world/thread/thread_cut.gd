@@ -1,6 +1,5 @@
 class_name ThreadCut
 extends RefCounted
-## The geometry of a thread that is cut or torn short.
 
 
 static func crosses(a: Vector2, b: Vector2, box: Rect2) -> bool:
@@ -13,7 +12,6 @@ static func crosses(a: Vector2, b: Vector2, box: Rect2) -> bool:
 	return false
 
 
-## pulls the points outside of from and to, both shares of the whole, onto the ends between
 static func shorten(points: PackedVector2Array, from: float, to: float) -> PackedVector2Array:
 	var last_index := points.size() - 1
 	var first := from * last_index

@@ -4,7 +4,6 @@ render_mode skip_vertex_transform, blend_mix;
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
 #include "res://assets/shaders/depth/drawing.gdshaderinc"
 
-// from the nearest to the farthest
 uniform sampler2D structure_0 : filter_nearest, hint_default_transparent;
 uniform sampler2D structure_1 : filter_nearest, hint_default_transparent;
 uniform sampler2D structure_2 : filter_nearest, hint_default_transparent;
@@ -16,13 +15,10 @@ uniform vec4 tones_1[64] : source_color;
 uniform vec4 tones_2[64] : source_color;
 uniform int count = 0;
 uniform float scales[3];
-// stands only once sideways too
 uniform bool alone[3];
-// the light and the haze every sheet stands in
 uniform vec3 lights[3];
 uniform vec3 hazes[3];
 uniform float dim = 1.0;
-// what a closed picture shows where every sheet is open
 uniform bool closed = false;
 uniform vec3 beyond;
 uniform vec3 daylight = vec3(1.0);
@@ -38,7 +34,6 @@ void vertex() {
 	VERTEX = view_world;
 }
 
-// the texel of a sheet behind the pixel, it moves by whole pixels of the screen
 vec2 texel(float scale, vec2 o, vec2 pixel) {
 	return floor(floor(view_center * scale / pixel + 0.5) * pixel + o + 0.01) + 0.5;
 }
@@ -70,7 +65,6 @@ void fragment() {
 	if (paint.a < 0.5 && !closed) {
 		discard;
 	}
-	// alpha below 0.9 shines by itself
 	vec3 color = paint.a < 0.9 ? paint.rgb : paint.rgb * lights[sheet] + hazes[sheet];
 	COLOR = vec4((paint.a < 0.5 ? beyond : color) * daylight * dim, 1.0);
 }

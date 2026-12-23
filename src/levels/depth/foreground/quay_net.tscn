@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/front/net.svg" id="net"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker/front/net.png" id="net"]
 [ext_resource type="Script" path="res://nodes/environment/world/second/caught.gd" id="caught"]
 
 [sub_resource type="Animation" id="SpriteSwingsPose"]

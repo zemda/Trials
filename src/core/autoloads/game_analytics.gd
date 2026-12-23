@@ -48,7 +48,6 @@ func _register() -> void:
 	_ensure_socket_connected()
 
 
-# talo keeps the socket state private
 func _ensure_socket_connected() -> void:
 	if Talo.socket._socket.get_ready_state() == WebSocketPeer.STATE_CLOSED:
 		Talo.socket.open_connection()
@@ -115,7 +114,6 @@ func _track(event: String, props: Dictionary) -> void:
 	Talo.events.track(event, props)
 
 
-## talo rejects an event equal to one sent less than a second ago
 func is_repeat(event: String, props: Dictionary, now_msec: int) -> bool:
 	var sent := {"name": event, "props": props}
 	if sent == _last_event and now_msec - _last_event_msec < REPEAT_WINDOW_MSEC:

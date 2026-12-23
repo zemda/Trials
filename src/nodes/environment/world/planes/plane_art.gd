@@ -1,6 +1,5 @@
 class_name PlaneArt
 extends Node2D
-## the picture of a thing that changes planes, small and hazy behind, edged in white on yours, huge and fading in front
 
 const Z_BEHIND := -3
 const Z_YOURS := -1
@@ -16,7 +15,6 @@ const Z_FRONT := 6
 @export var shadow: CanvasItem
 @export var shadow_faint := 0.3
 
-## where it comes from, px from its place on your plane
 var source := Vector2.ZERO
 
 
@@ -26,7 +24,6 @@ func _ready() -> void:
 	shadow.z_index = Z_BEHIND
 
 
-## 1 is far behind, 0 is the plane the player is on, -1 is past the viewer
 func show_depth(depth: float) -> void:
 	var behind := clampf(depth, 0.0, 1.0)
 	var front := clampf(-depth, 0.0, 1.0)
@@ -43,6 +40,5 @@ func show_edge(strength: float) -> void:
 	edge.modulate.a = strength
 
 
-# a thing that comes at a steady pace grows slowly at first and rushes at the end
 func _perspective(end_scale: float, way: float) -> float:
 	return 1.0 / (1.0 + (1.0 / end_scale - 1.0) * way)

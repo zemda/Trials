@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/nave_wall.svg" id="3_nave_wall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/nave_works.svg" id="4_nave_works"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/nave_wall.png" id="3_nave_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/structure/nave_works.png" id="4_nave_works"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="5_vista_motes"]
 
 [node name="BelfryNaveVista" type="Node2D"]

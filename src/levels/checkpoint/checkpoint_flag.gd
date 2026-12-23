@@ -7,7 +7,6 @@ const FADE_TIME := 0.5
 const POLE_X_UV := 0.15
 const POLE_TOP_UV := 0.25
 const MOTION_PARAMS: Array[StringName] = [&"wave_speed", &"wave_amplitude", &"pulse_min", &"pulse_max"]
-## how each look scales wave_speed, wave_amplitude, pulse_min and pulse_max of the material
 const MOTION := {
 	Look.INACTIVE: [1.0, 1.0, 1.0, 1.0],
 	Look.ACTIVE: [1.5, 1.2, 1.1, 1.1],
@@ -42,7 +41,6 @@ func _ready() -> void:
 	_set_color(inactive_color)
 
 
-## where the pole meets the ground, from the checkpoint's origin
 func pole_base() -> Vector2:
 	var corner := Vector2(offset_left, offset_top)
 	var rect := Vector2(offset_right, offset_bottom) - corner

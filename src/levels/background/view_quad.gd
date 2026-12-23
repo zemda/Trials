@@ -9,7 +9,7 @@ func _init(shader: Shader) -> void:
 	var painted := ShaderMaterial.new()
 	painted.shader = shader
 	material = painted
-	# the shader stretches the quad over the view, so it must never be culled
+	# the shader stretches the quad over the view, it must never be culled
 	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, Rect2(-FAR_AWAY, -FAR_AWAY, 2.0 * FAR_AWAY, 2.0 * FAR_AWAY))
 
 

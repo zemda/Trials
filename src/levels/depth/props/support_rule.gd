@@ -40,7 +40,6 @@ func _prop_run(context: DepthContext, into: PropLayer, first: int, last: int, ro
 		support.set("length", float(drop * SolidGrid.TILE))
 
 
-# where the pieces stand along a run, in cells
 func _spots(first: int, last: int) -> Array[float]:
 	var spots: Array[float] = []
 	if centred:

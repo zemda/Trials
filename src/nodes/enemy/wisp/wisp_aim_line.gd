@@ -1,13 +1,10 @@
 class_name WispAimLine
 extends Node2D
-## where it will dart. dashes while it still follows him, a line from the moment it no longer does
 
 const DEADLY := Color(0.361, 0.949, 0.69)
 const FOLLOWS := 0.3
 const STANDS := 0.62
-## from its middle to the tip of its sting (px)
 const TIP := 14.0
-## it turns to its deadly colour on the last stretch (px)
 const LAST := 56.0
 const DASH := 4.0
 

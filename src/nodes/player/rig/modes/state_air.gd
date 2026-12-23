@@ -1,5 +1,4 @@
 extends RigMode
-## only a running jump throws the arms, a standing one keeps them down
 
 ## limbs in cells from where they start, the one on the side he faces first
 @export var hop_feet: Array[Vector2] = [Vector2(0.6, 9.5), Vector2(-0.6, 9.8)]
@@ -38,7 +37,6 @@ extends RigMode
 const RISE_SPEED := 260.0
 const FALL_SPEED := 168.0
 const TOWARDS_WALL := 40.0
-## how far ahead of a fall the eyes go (s)
 const LOOK_AHEAD := 0.4
 
 var _time := 0.0

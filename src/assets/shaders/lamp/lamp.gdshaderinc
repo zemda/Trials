@@ -1,14 +1,10 @@
-// one lamp and the glow from far below
-// in the canvas it hangs in, z towards the viewer
 uniform vec3 lamp = vec3(0.0, 0.0, 70.0);
 uniform vec3 lamp_color : source_color = vec3(1.0, 0.78, 0.52);
 uniform float lamp_power = 1.0;
-// how well this thing takes its light
 uniform float gain = 1.0;
 uniform float lamp_reach = 300.0;
 uniform vec3 deep_color : source_color = vec3(0.86, 0.3, 0.16);
 uniform float deep_power = 0.55;
-// heights between which it fades, gone at x
 uniform vec2 deep_span = vec2(-1200.0, 300.0);
 uniform vec3 night : source_color = vec3(0.10, 0.11, 0.15);
 uniform float light_steps = 9.0;

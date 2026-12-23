@@ -3,9 +3,7 @@ extends Camera2D
 
 ## px the view moves in one tick at most, a longer way is a respawn or a portal
 const MAX_STEP := 32.0
-## ticks after a cut in which nothing glides
 const SETTLES := 3
-## share of the picture beside the border he heads for where it no longer waits for the ground, the same above him, and seconds he may be off it
 const NARROW := 0.12
 const NARROW_ABOVE := 0.05
 const ALOFT := 1.6
@@ -14,7 +12,6 @@ const ALOFT := 1.6
 @export_range(1, 100.0) var max_smoothing_speed: float = 15.0
 @export_range(1, 100.0) var velocity_threshold: float = 300.0
 
-## set by a world that moves the view by hand, instead of the engine
 var follower: CameraFollower = null:
 	set(value):
 		follower = value
@@ -26,10 +23,8 @@ var _player: Player
 var _hook: GrapplingHook
 var _cut_at := -SETTLES
 var _lead: CameraLead
-# middle of the view without the lead
 var _center := Vector2.ZERO
 
-# view of the last two ticks, what a 120 hz display draws lies halfway between them
 var _last_center := Vector2.ZERO
 var _older_center := Vector2.ZERO
 var _new_center := Vector2.ZERO
@@ -59,7 +54,6 @@ func _on_tick_start() -> void:
 		_last_center = _new_center
 
 
-## straight to the player, no glide from where it was
 func cut() -> void:
 	_cut_at = Engine.get_physics_frames()
 	limits.settle()
@@ -77,13 +71,11 @@ func cut() -> void:
 	_older_center = _new_center
 
 
-## the hall turned over with him in this tick, the picture stays the same
 func go_over() -> void:
 	if follower != null and follower.turn():
 		_flip_centers()
 
 
-## stays on that point, it pans there and back
 func rest_on(point: Vector2) -> void:
 	_rest(true, point)
 
@@ -92,7 +84,6 @@ func follow() -> void:
 	_rest(false, Vector2.ZERO)
 
 
-## goes softly to that point and stays there
 func pan_to(point: Vector2) -> void:
 	_pan(rest_on.bind(point))
 
@@ -114,7 +105,6 @@ func has_cut() -> bool:
 	return Engine.get_physics_frames() - _cut_at < SETTLES
 
 
-## not in a jump he has to aim, `aloft` is how long he has been off the ground
 func may_go(aloft: float) -> bool:
 	if aloft > ALOFT or _player.is_on_floor() or _hook.is_hooked() or has_cut():
 		return true
@@ -127,12 +117,10 @@ func half_view() -> Vector2:
 	return get_viewport_rect().size / zoom.abs() * 0.5
 
 
-## of the view in the last tick, with its lead
 func middle() -> Vector2:
 	return _new_center
 
 
-## px/s of the view
 func drift() -> Vector2:
 	return (_last_center - _older_center) * Engine.physics_ticks_per_second
 
@@ -141,7 +129,6 @@ func lead() -> Vector2:
 	return _lead.offset
 
 
-## where the engine sends the view in its next step
 func next_target() -> Vector2:
 	if top_level:
 		return global_position
@@ -175,7 +162,6 @@ func shake_near(at: Vector2, strength: float, duration: float, reach: float) -> 
 		shake(strength, duration)
 
 
-## the view goes ahead of the ground he rides on, to be called every tick
 func ride(velocity: Vector2) -> void:
 	_lead.ride = velocity
 
@@ -184,7 +170,7 @@ func stop_leading() -> void:
 	_lead.stop()
 
 
-## what the mouse points at, by the ticks since the drawn view depends on the frame rate
+## worked out from the ticks, the drawn view depends on the frame rate
 func mouse_world() -> Vector2:
 	var from_center := get_viewport().get_mouse_position() - get_viewport_rect().size * 0.5
 	return (_older_center + _last_center) * 0.5 + from_center / zoom
@@ -238,7 +224,7 @@ func _flip_centers() -> void:
 	_older_center = follower.flip() * _older_center
 
 
-# the engine adds the offset after its limits, so a lead may only use the room left between the view and them
+# the engine adds the offset after its limits, a lead only gets the room left inside them
 func _within_limits(lead: Vector2) -> Vector2:
 	var center := get_screen_center_position() - offset
 	# this lead is shown with the next step of the engine's own smoothing

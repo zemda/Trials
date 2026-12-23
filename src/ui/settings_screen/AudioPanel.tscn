@@ -18,7 +18,7 @@ columns = 2
 [node name="MasterLabel" type="Label" parent="Audio" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
 script = ExtResource("2_fml")
-label = "Master volume"
+label = "Master Volume"
 widgets = [NodePath("../MasterSlider")]
 
 [node name="MasterSlider" type="HSlider" parent="Audio"]
@@ -30,7 +30,7 @@ rounded = true
 [node name="MusicLabel" type="Label" parent="Audio" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
 script = ExtResource("2_fml")
-label = "Music volume"
+label = "Music Volume"
 widgets = [NodePath("../MusicSlider")]
 
 [node name="MusicSlider" type="HSlider" parent="Audio"]
@@ -42,7 +42,7 @@ rounded = true
 [node name="SFXLabel" type="Label" parent="Audio" node_paths=PackedStringArray("widgets")]
 layout_mode = 2
 script = ExtResource("2_fml")
-label = "SFX volume"
+label = "SFX Volume"
 widgets = [NodePath("../SFXSlider")]
 
 [node name="SFXSlider" type="HSlider" parent="Audio"]

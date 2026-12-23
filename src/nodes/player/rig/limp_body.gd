@@ -1,12 +1,9 @@
 class_name LimpBody
 extends LimpFigure
-## The dead one: thrown by the killing push it falls, tumbles and fades out.
 
 
 const SPIN: Array[float] = [1.2, 1.1, 1.0, 1.3, 1.3, 0.7, 0.7]
-## how high over the floor head, chest, hips and hands come to rest
 const LYING: Array[float] = [8.0 * RigPose.CELL, 9.0 * RigPose.CELL, 4.0 * RigPose.CELL, ArmPair.FIST, ArmPair.FIST]
-## he tips over the way he was pushed, or forward if that was hardly sideways (px/s)
 const TOPPLE := 25.0
 const SIDEWAYS := 40.0
 const SOLID := 0.25
@@ -17,7 +14,6 @@ var _age := 0.0
 var _life := 1.0
 
 
-## Fades out over life seconds, then is gone.
 func start(pose: RigPose, push: Vector2, life: float) -> void:
 	_life = life
 	_go_limp(pose)

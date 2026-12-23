@@ -1,5 +1,4 @@
 extends RigMode
-## the head leads and everything else streams out behind, straight down he dives feet first with the arms thrown up
 
 @export var lean := 8.4
 ## of the tick before the dash takes off (px)

@@ -1,6 +1,5 @@
 class_name LightBehind
 extends Resource
-## What shines through the skin of a place from outside: how much there is everywhere, and one light that stands far off.
 
 ## colours from no light to all of it
 @export var heat: Texture2D
@@ -31,14 +30,12 @@ func apply(skin: ShaderMaterial) -> void:
 	skin.set_shader_parameter(&"disc_power", disc_power)
 
 
-## the texel of a plane it stands behind
 func behind(plane: VistaPlane) -> Vector2:
 	var center := plane.view_center()
 	var down := sinks * maxf(center.x - sets_between.x, 0.0)
 	return center * plane.near_scale + (at - center) * far_scale + Vector2(0.0, down)
 
 
-## how much of it is still there
 func left_at(center: Vector2) -> float:
 	if sets_between.x >= sets_between.y:
 		return 1.0

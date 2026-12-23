@@ -10,7 +10,6 @@ const SHIFT_ABILITY := 6
 const SHIFT_DIR := 9
 const DIR_MASK := 127
 const HOOK_OFFSET := Vector2(0.0, -13.0)
-## slower along the rope it only swings (px/s)
 const CLIMBING := 45.0
 
 static var _no_line := PackedVector2Array()

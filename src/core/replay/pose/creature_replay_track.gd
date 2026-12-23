@@ -3,7 +3,6 @@ extends ReplayTrack
 
 @export var view: NodePath
 
-# it leaves its host when that dies
 @onready var _view: CreatureView = get_node(view)
 
 

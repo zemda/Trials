@@ -17,7 +17,6 @@ var light := 0.0:
 		_line.modulate.a = 1.0 - minf(light / LINE_GONE, 1.0)
 		(_black.material as ShaderMaterial).set_shader_parameter(&"radius", light * OPEN_RADIUS)
 
-## px at the right of the view that the line does not reach
 var rows := 0.0
 
 var _shining: Tween

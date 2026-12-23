@@ -7,18 +7,13 @@ const Weight := SpitterBody.Weight
 const Part := SpitterBody.Part
 const NECK: PackedInt32Array = [Weight.LOW, Weight.MID, Weight.HIGH, Weight.HEAD]
 const PAUSES: PackedVector2Array = [Vector2(3.0, 6.0), Vector2(5.0, 11.0), Vector2(1.6, 4.5)]
-## from its place to its feet
 const FEET := Vector2(0.0, 7.0)
 const HIS_CHEST := Vector2(0.0, -16.0)
-## it does not turn for less than that beside it (px, px/s)
 const TURNS := 12.0
 const AIRY := 0.04
 const LANDS := 150.0
-## so long after a shot its neck still flies (s)
 const THROWS := 0.2
-## running it notices a wall so much earlier (s)
 const RUSHES := 0.1
-## how far ahead of it its beak finds the ground (px)
 const PECKS_AT := 14.0
 
 var _body: SpitterBody
@@ -32,10 +27,8 @@ var _whims: Whims
 var _fall: SpitterFall
 var _seat := Vector2.ZERO
 var _whips := false
-## how long it is off the ground and how fast it came down (s, px/s)
 var _air := 0.0
 var _falls := 0.0
-## how fast it was when it died
 var _thrown := Vector2.ZERO
 
 
@@ -103,7 +96,6 @@ func _begin() -> void:
 	figure.fade(_fall != null)
 
 
-## it died out of sight, so it lies there already, on the ground below when it was in the air
 func _lie_down(way: float) -> void:
 	_fall = SpitterFall.new(way, probe)
 	_fall.lies = true
@@ -151,7 +143,6 @@ func _state_changed(was: StringName) -> void:
 		weights.rate[Weight.FACE] = Vector2(-16.0, 10.0)
 
 
-## its own shot is in its beak
 func _choke() -> void:
 	_gut.lump = 1.0
 	_body.lay_lump(_neck.joints[SpitterNeck.LINKS])
@@ -159,7 +150,6 @@ func _choke() -> void:
 	figure.cut_part(Part.CORE)
 
 
-## a pose becomes goals: turned its way, and what hangs on the body goes with it
 func _place_goals(turn: Vector2, lag: Vector2) -> void:
 	var goals := weights.goals
 	goals[Weight.BODY].x *= turn.y
@@ -265,7 +255,6 @@ func _head_way() -> float:
 	return 1.0 if weights.at[Weight.TURN].x >= 0.0 else -1.0
 
 
-## what it swallowed on its way up and down
 func _digest(delta: float) -> void:
 	match now.state:
 		&"WINDUP":
@@ -295,7 +284,6 @@ func _eat() -> void:
 		_take_in()
 
 
-## it lands in the belly and all that is in there makes room
 func _take_in() -> void:
 	weights.rate[Weight.GUT].y += 6.0
 	weights.rate[Weight.BELLY].y += 70.0
@@ -307,7 +295,6 @@ func _beak(far: float) -> Vector2:
 	return _neck.joints[SpitterNeck.LINKS] + Vector2(far, 1.0).rotated(weights.at[Weight.FACE].x) * Vector2(_head_way(), 1.0)
 
 
-## mint from the first sign of the warning until the shot is out of the beak
 func _show_lump() -> void:
 	var inside := _gut.lump
 	var place := _neck.throat(inside, _body.belly)
@@ -323,7 +310,6 @@ func _hit_ground() -> void:
 	_mess.burst(_seat, 8, 12.0, 70.0)
 
 
-## its host is freed in this tick
 func _on_died() -> void:
 	if skin == null:
 		return

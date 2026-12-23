@@ -1,5 +1,4 @@
 extends RigMode
-## arms up beside the head, legs straight down and close together
 
 ## cells
 @export var hands: Array[Vector2] = [Vector2(6.0, -5.0), Vector2(-6.0, -5.0)]

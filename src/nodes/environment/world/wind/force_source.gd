@@ -1,6 +1,5 @@
 class_name ForceSource
 extends Node2D
-## pushes the player while it is in the air, the player sums every source in the level
 
 static var _sources: Array[ForceSource] = []
 
@@ -9,7 +8,6 @@ static func any() -> bool:
 	return not _sources.is_empty()
 
 
-## acceleration in px/s2
 static func total_at(point: Vector2, frame: int = -1) -> Vector2:
 	if frame < 0:
 		frame = Engine.get_physics_frames()

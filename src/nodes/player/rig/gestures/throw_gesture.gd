@@ -1,6 +1,5 @@
 class_name ThrowGesture
 extends Node
-## the hook leaves on the press, so the arm cocks while its head already flies
 
 @export var cock_ticks := 2
 @export var recover_ticks := 8
@@ -12,7 +11,6 @@ extends Node
 @export var lean_level := 1.0
 @export var lean_up := -7.0
 
-## from the press until the arm is back
 var active := false
 
 var _ticks := 0

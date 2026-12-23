@@ -1,43 +1,35 @@
 class_name AssassinFall
 extends RefCounted
-## the blast throws it on its back, and its hands still go after the heart
 
 enum { HEAD, CHEST, HIPS, FOOT, FAR_FOOT, COUNT }
 
 const Weight := AssassinBody.Weight
 const GRAVITY := Vector2(0.0, 900.0)
 const THROW := Vector2(120.0, -145.0)
-## how much of the throw each one gets, the head goes first and the feet stay
 const SPIN: PackedVector2Array = [Vector2(1.55, 0.8), Vector2(1.3, 0.9), Vector2(1.0, 1.0), Vector2(0.3, 1.1), Vector2(0.45, 0.9)]
-## how high over the floor each comes to rest
 const HIGH: PackedFloat32Array = [4.0, 2.5, 2.2, 1.6, 1.6]
 const SLIDES := 0.4
 const HALF_HEAD := 6.0
 const KEEP := 0.35
-## its head comes down on the crown, tipped so far, and falls on its cheek in so many seconds, with one bounce
 const TIPS := 0.75
 const ROLLS := 0.3
 const NECK := 5.0
 const RESTS := 6.0
 const STRETCHES := 0.2
 const KICKS := 900.0
-## near and far hand from its chest: after the heart, limp, and once more after it
 const AFTER: PackedVector2Array = [Vector2(8.6, -2.0), Vector2(9.2, 0.6)]
 const LIMP: PackedVector2Array = [Vector2(8.6, 0.8), Vector2(4.6, 1.4)]
 const AGAIN: PackedVector2Array = [Vector2(7.6, -6.4), Vector2(4.6, 1.4)]
-## seconds from its landing in which they try again
 const TRIES := Vector2(0.35, 1.0)
 const DEEPEST := 1500.0
 const RAGS := Vector2(-1.45, -1.2)
 
 var lies := false
-## seconds since it came down
 var down := 0.0
 
 var _bones := VerletBody.new()
 var _way := 1.0
 var _from := 0.0
-## seconds since its head came down
 var _rolls := 0.0
 
 
@@ -56,7 +48,6 @@ func _init(body: AssassinBody, weights: Weights, way: float, delta: float) -> vo
 	_bones.link(HEAD, HIPS)
 	for side in 2:
 		_bones.tie(HIPS, FOOT + side, AssassinBody.LEG * 2.0 - 0.3)
-	# the heart is gone, its hands get those two springs
 	weights.at[Weight.HANDS] = body.hand - body.chest
 	weights.at[Weight.HEART] = body.far_hand - body.chest
 	weights.rate[Weight.HANDS] = Vector2.ZERO

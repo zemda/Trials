@@ -1,4 +1,3 @@
-// https://godotshaders.com/shader/electric-ball-canvas-item/
 shader_type canvas_item;
 render_mode blend_add;
 

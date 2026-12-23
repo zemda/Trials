@@ -8,7 +8,6 @@ const REST_GAP := 1.0
 const SWING := 3.0
 const SIZE := 4.0
 
-# called with gap in px to place the four corners
 var layout: Callable
 
 var _aim := HookPoint.Aim.NONE

@@ -1,6 +1,5 @@
 class_name FocusMarkedLabel
 extends Label
-## names a row and is marked while one of its widgets has the focus
 
 @export var label: String = "":
 	set(value):

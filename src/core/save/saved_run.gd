@@ -1,17 +1,13 @@
 class_name SavedRun
 extends RefCounted
-## a run that can go on later, what was played so far and where it stands
 
-## goes up with every change to what is saved, runs from before are dropped
+## goes up with every change to what is saved, older runs are dropped
 const VERSION := 7
 const FULL_RUN_PLACE := "run"
 
 var session: RunSession
-## the scene being played, a level can have several
 var scene := ""
-## of its file, a run cannot go on in a level that changed
 var scene_hash := ""
-## empty while the scene has not been entered yet
 var scene_state := {}
 var recording := LevelRecording.new()
 var saved_at := 0.0
@@ -25,7 +21,6 @@ static func short_name(path: String) -> String:
 	return path.get_file().get_basename().to_lower()
 
 
-## the full run and every level have a place of their own
 func place() -> String:
 	return FULL_RUN_PLACE if session.mode == RunSession.Mode.FULL_RUN else short_name(session.first_scene())
 
@@ -51,7 +46,6 @@ func move_to(next: String) -> void:
 	scene_state = {}
 
 
-## ahead is added to the clock, what continuing from here costs
 func to_save(ahead: float) -> Dictionary:
 	var saved_session := session.to_save()
 	saved_session.clock.time += ahead
@@ -66,7 +60,6 @@ func to_save(ahead: float) -> Dictionary:
 	}
 
 
-## null for anything but a run saved by this version of the format
 static func from_save(value: Variant) -> SavedRun:
 	if not value is Dictionary or not is_same(value.get("version"), VERSION):
 		return null

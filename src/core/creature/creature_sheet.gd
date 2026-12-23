@@ -1,6 +1,6 @@
 class_name CreatureSheet
 extends Resource
-## the parts of a body, cut from one small picture. they are drawn in the order they stand here
+## parts are drawn in the order they stand here
 
 ## not colours but data, see creature_skin.gdshader
 @export var picture: Texture2D

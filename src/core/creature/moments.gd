@@ -1,6 +1,5 @@
 class_name Moments
 extends Resource
-## what a body does in every state of its host
 
 ## for each weight: Hz across, Hz up, damping across, damping up
 @export var springs := PackedVector4Array()
@@ -11,7 +10,6 @@ extends Resource
 var _of: Dictionary[StringName, Array] = {}
 
 
-## in the order they begin
 func of(state: StringName) -> Array:
 	if _of.is_empty():
 		for moment in list:

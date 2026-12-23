@@ -1,6 +1,5 @@
 extends FSMState
 
-# ticks off the floor before a pull from the ground turns into a hang
 const FLOOR_GRACE := 6
 
 var _off_floor_ticks := 0

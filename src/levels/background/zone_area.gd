@@ -1,9 +1,7 @@
 class_name ZoneArea
 extends RefCounted
-## An area made of rectangles that may touch or overlap.
 
 
-## the parts and every rectangle two of them span together, so the seam between neighbours is no edge
 static func merged(parts: Array[Rect2]) -> Array[Rect2]:
 	var list: Array[Rect2] = parts.duplicate()
 	var i := 0
@@ -17,7 +15,6 @@ static func merged(parts: Array[Rect2]) -> Array[Rect2]:
 	return list
 
 
-## px from a point to the nearest edge, negative outside
 static func depth_in(rects: Array[Rect2], point: Vector2) -> float:
 	var depth := -ViewQuad.FAR_AWAY
 	for rect in rects:
@@ -27,7 +24,6 @@ static func depth_in(rects: Array[Rect2], point: Vector2) -> float:
 	return depth
 
 
-# runs through both along the axis, without area when they do not meet
 static func _span(a: Rect2, b: Rect2, axis: int) -> Rect2:
 	if maxf(a.position[axis], b.position[axis]) > minf(a.end[axis], b.end[axis]):
 		return Rect2()

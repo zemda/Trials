@@ -12,7 +12,6 @@ const PIECE := 16
 
 var _skin: TileSkin
 var _ground: TileMapLayer
-# tiles without a body that hide a room, they look like the ground around it
 var _covers: Array[TileMapLayer] = []
 var _grid: SolidGrid
 var _plain: Material

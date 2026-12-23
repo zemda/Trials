@@ -1,13 +1,9 @@
-// what the drawing names, the first is a hole
 uniform vec4 tones[64] : source_color;
-// half as big as the drawing: red lets the light through, green is slime
 uniform sampler2D thin : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D heat : filter_linear, repeat_disable;
-// texel the light comes from
 uniform vec2 deep;
 uniform float speed = 6000.0;
 uniform float strength : hint_range(0.0, 1.0) = 1.0;
-// s since the beat
 uniform float age = 9.0;
 uniform float grain : hint_range(0.0, 1.0) = 0.24;
 
@@ -29,7 +25,6 @@ float lumps(vec2 p) {
 	return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0)), f.x), f.y);
 }
 
-// drift is how far the sheet has moved past the view
 vec3 hide(vec3 own, vec2 below, vec2 texel, vec2 drift) {
 	float late = age - distance(texel, deep) / speed;
 	float rise = smoothstep(0.0, RISE, late);

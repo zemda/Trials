@@ -1,17 +1,14 @@
 class_name SpitterNeck
 extends RefCounted
-## a bare neck between chest and skull. its joints swing on their weights, its length stays
 
 const Weight := SpitterBody.Weight
 const LINKS := 4
 const LINK := 5.0
 const LONG := LINKS * LINK
 const PASSES := 3
-## which way its three joints leave the straight line when it folds, above zero is up and back
 const BOWED := Vector3(0.75, 1.0, 0.75)
 const BUCKLED := Vector3(-0.7, 0.0, 0.7)
 
-## in the world, the first is in its chest and the last in the skull
 var joints := PackedVector2Array()
 
 
@@ -19,7 +16,6 @@ func _init() -> void:
 	joints.resize(LINKS + 1)
 
 
-## the skull goes where its neck lets it
 func swing(chest: Vector2, seat: Vector2, weights: Weights) -> void:
 	joints[0] = chest
 	for i in LINKS:
@@ -27,7 +23,6 @@ func swing(chest: Vector2, seat: Vector2, weights: Weights) -> void:
 		weights.at[Weight.LOW + i] = joints[i + 1] - seat
 
 
-## the skull is led and the neck goes after it, by its weights or by a share of how it would fold
 func follow(chest: Vector2, seat: Vector2, weights: Weights, skull: Vector2, folds := 0.0, bends := BOWED, side := 1.0) -> void:
 	for i in LINKS:
 		joints[i + 1] = seat + weights.at[Weight.LOW + i]
@@ -44,7 +39,6 @@ func follow(chest: Vector2, seat: Vector2, weights: Weights, skull: Vector2, fol
 		weights.at[Weight.LOW + i] = joints[i + 1] - seat
 
 
-## 0 is in the belly, 1 under the jaw
 func throat(share: float, belly: Vector2) -> Vector2:
 	var along := clampf(share, 0.0, 1.0) * (LINKS + 1)
 	var i := mini(int(along), LINKS)

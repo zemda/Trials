@@ -4,7 +4,6 @@ class_name Checkpoint
 signal checkpoint_activated(checkpoint: Checkpoint)
 
 const GROUP := &"checkpoints"
-## how far past its catch he may be reported and still count
 const SLACK := Vector2(35.0, 46.0)
 
 @export_storage var _is_active := false
@@ -51,14 +50,12 @@ func take() -> void:
 	_flag.light()
 
 
-## as if he had never been there
 func forget() -> void:
 	_is_latest_checkpoint = false
 	_is_active = false
 	_flag.rest()
 
 
-## the look of a flag whose state was put back from a saved run
 func restore_look() -> void:
 	if _is_latest_checkpoint:
 		_flag.light()

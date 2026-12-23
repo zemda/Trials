@@ -1,7 +1,6 @@
 class_name KeptState
 extends RefCounted
-## what a checkpoint keeps, the variables marked @export_storage in a level's nodes and in their helper objects
-## a helper's variable is named "helper:variable", storables are left out since every respawn rebuilds them
+## a checkpoint keeps the @export_storage variables of level nodes and their helpers
 
 
 class Marks:
@@ -15,19 +14,16 @@ class Marks:
 static var _marks: Dictionary[Script, Marks] = {}
 
 
-## node path to its variables
 static func capture(level: Node) -> Dictionary:
 	var kept := {}
 	_collect(level, level, kept)
 	return kept
 
 
-## one node's variables
 static func of(node: Node) -> Dictionary:
 	return _values_of(node, _marks_of(node.get_script()))
 
 
-## what is not the same as in an earlier capture
 static func changes_since(start: Dictionary, level: Node) -> Dictionary:
 	var kept := capture(level)
 	for path: String in start:
@@ -44,7 +40,6 @@ static func changes_since(start: Dictionary, level: Node) -> Dictionary:
 static func apply(level: Node, kept: Dictionary) -> void:
 	for path: String in kept:
 		var node := level.get_node_or_null(path)
-		# spawned during play, gone like after a death
 		if node == null:
 			continue
 		for variable: String in kept[path]:

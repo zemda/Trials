@@ -1,10 +1,8 @@
 class_name RecordedPlayer
 extends RecordedTrack
-## finer than the rest, his figure works out its speed from where he was
 
 enum { ANIMATION = POSE, FIGURE }
 
-## the state of the figure in bits that change together
 const FIGURE_BITS: Array[int] = [9, 7, 5, 6]
 
 

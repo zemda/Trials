@@ -2,11 +2,8 @@ class_name PlatformGraphBuilder
 extends RefCounted
 
 var flights: FlightTemplates
-## cells the body covers when it stands in cell (0, 0)
 var footprint: Array[Vector2i] = []
-## sorted by x
 var row_nodes: Array[PackedInt32Array] = []
-## nodes with the same segment walk to each other along their row
 var segment := PackedInt32Array()
 
 var _graph: PlatformGraph
@@ -37,7 +34,6 @@ func build() -> void:
 	edges.publish(_graph)
 
 
-## kind of the tile under the grid cell when a body can stand in it, -1 when it cannot
 func support_at(x: int, y: int) -> int:
 	if x < 1 or y < 1 or x >= _snapshot.width - 1 or y >= _snapshot.height - 1:
 		return -1

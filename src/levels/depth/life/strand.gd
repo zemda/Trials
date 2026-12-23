@@ -1,6 +1,5 @@
 class_name Strand
 extends Dangle
-## A rope, loose with something at its end or tied to a second point. With a rail it is a rope bridge.
 
 ## where the other end is tied, zero leaves it loose
 @export var tied_to := Vector2.ZERO

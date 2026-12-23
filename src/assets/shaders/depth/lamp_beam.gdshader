@@ -1,19 +1,14 @@
 shader_type canvas_item;
 render_mode unshaded, blend_add;
 
-// two beams of a lamp that turns, seen from the side: they grow towards the eye and shrink away from it
-// of the quad, in px, the lamp is in the middle
 uniform vec2 box = vec2(1160.0, 560.0);
 uniform vec3 tint : source_color = vec3(1.0, 0.76, 0.42);
 uniform float turn = 9.0;
-// px, half of what a beam is wide at the lamp, how fast it opens
 uniform float reach = 520.0;
 uniform float width = 13.0;
 uniform float opening = 0.07;
-// how the lamp leans
 uniform float lean = -0.27;
 uniform float power : hint_range(0.0, 1.0) = 0.4;
-// 1 leaves only what falls on something behind the lamp
 uniform float behind : hint_range(0.0, 1.0) = 0.0;
 
 float cone(vec2 at, float angle) {
@@ -38,6 +33,6 @@ void fragment() {
 	float toward = pow(abs(sin(angle)), 24.0) * (1.0 - behind);
 	light += toward * exp(-length(at) / 60.0) * 0.5;
 	float edge = smoothstep(0.5, 0.38, max(abs(UV.x - 0.5), abs(UV.y - 0.5)));
-	// little alpha, so what is a hole in the sheet stays one
+	// little alpha, a hole in the sheet stays a hole
 	COLOR = vec4(tint, min(light * power * edge, 0.65));
 }

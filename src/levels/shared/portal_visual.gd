@@ -28,7 +28,6 @@ static func glow(size: float, color: Color, radius: float) -> ColorRect:
 	return square("Glow", size, color, -1, GLOW, {"color": color, "glow_radius": radius, "glow_intensity": 0.5})
 
 
-## living look for a portal surface drawn in its sprite's own colours
 static func surface(color: Color) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = SURFACE

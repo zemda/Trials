@@ -6,14 +6,10 @@ const LEVEL_ZOOM := 0.6
 const DARK_PAN := 0.35
 const LIGHT_PAN := 0.9
 const GOING := 0.1
-## px at the right that stay calm behind a list
 const LIST_SIDE := 284.0
-## and those with writing on them, where nothing bright or near may cross
 const LIST_ROWS := 236.0
 const SHADING := 0.2
-## he comes from this far outside when the name of the game waits for him
 const ENTRANCE := 140.0
-## and is seen this long when he leaves it
 const PARTING := 0.35
 
 ## px the picture gives way to the writing beside it
@@ -24,9 +20,7 @@ var _world: Diorama
 var _fetching := false
 var _is_close := false
 var _is_entering := false
-## no time to watch the light come
 var _is_hurried := false
-## px of the view where near things do not come
 var _calm := Rect2()
 
 @onready var _picture: TextureRect = $Picture
@@ -86,12 +80,10 @@ func step_back() -> void:
 		_camera.frame(anchor_of(_asked), LEVEL_ZOOM, LIGHT_PAN)
 
 
-## where he stands in the view
 func anchor_of(level: LevelInfo) -> Vector2:
 	return level.view.anchor + Vector2.LEFT * aside
 
 
-## the entrance ends at once
 func hurry() -> void:
 	if _is_entering:
 		_is_hurried = true
@@ -100,7 +92,6 @@ func hurry() -> void:
 		_world.word.hurry()
 
 
-## returns once the scene is loaded
 func leave(scene: String) -> void:
 	var sinking := PARTING if _world != null and _world.word != null else WorldDark.SINK
 	hurry()
@@ -118,7 +109,6 @@ func leave(scene: String) -> void:
 	await create_tween().tween_property(_picture, "modulate", Color.BLACK, GOING).finished
 
 
-# a narrow side needs less of it
 func _shade_side(side: float) -> void:
 	var shading := create_tween().set_parallel()
 	shading.tween_property(_shade, "offset_left", -side, SHADING)
@@ -131,7 +121,6 @@ func _keep_calm(area: Rect2) -> void:
 		_world.calm = area
 
 
-# near things keep a distance of their own
 func _list_side() -> Rect2:
 	var view := get_viewport_rect().size
 	var from := view.x - LIST_ROWS + ViewEdgeLayer.CLEARANCE * LEVEL_ZOOM
@@ -165,7 +154,6 @@ func _fetch() -> void:
 	if _asked == null:
 		return
 	if parts == null:
-		# a scene change has the thread
 		_rest.start()
 	elif level == _asked:
 		_place(level, parts)
@@ -202,7 +190,6 @@ func _is_open() -> bool:
 	return _world != null and _world.level == _asked and _world.is_dressed and _rest.is_stopped()
 
 
-# he stands in the gap and the word lights up
 func _greet() -> void:
 	if not _wanderer.is_there:
 		return

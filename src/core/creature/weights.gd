@@ -1,25 +1,20 @@
 class_name Weights
 extends RefCounted
-## all weights of a body in one loop, each two numbers on springs of their own
 
 const STILL := 0.6
 const WEIGHT := 900.0
 const BOUNCE := 0.12
-## px/s a fallen weight gives sideways
 const SLUMP := 45.0
 
-## from the place of the body
 var at := PackedVector2Array()
 var rate := PackedVector2Array()
 var goals := PackedVector2Array()
-## so many of the first ones no spring holds any more
 var loose := 0
 
 var _springs: PackedVector4Array
 var _feels: PackedVector2Array
 var _haste := 0.0
 var _delta := 0.0
-## RigSpring.motion_over() of each
 var _kept := PackedVector2Array()
 var _gained := PackedVector2Array()
 var _pulled := PackedVector2Array()
@@ -39,7 +34,6 @@ func settle() -> void:
 	rate.fill(Vector2.ZERO)
 
 
-## jolt is how much faster the body got since the last tick
 func step(jolt: Vector2, haste: float, delta: float) -> void:
 	if haste != _haste or delta != _delta:
 		_solve(haste, delta)
@@ -51,7 +45,6 @@ func step(jolt: Vector2, haste: float, delta: float) -> void:
 		rate[i] = _pulled[i] * off + _left[i] * going
 
 
-## the first ones let go one after the other and drop to their goals
 func fall(since: float, late: PackedFloat32Array, delta: float) -> void:
 	loose = late.size()
 	for i in late.size():
@@ -66,7 +59,6 @@ func fall(since: float, late: PackedFloat32Array, delta: float) -> void:
 		rate[i] = Vector2(0.0, going)
 
 
-## no further that way than room and no lower than lowest
 func keep(which: int, way: float, room: float, lowest: float) -> void:
 	if at[which].x * way > room:
 		at[which].x = room * way

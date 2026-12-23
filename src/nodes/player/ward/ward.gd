@@ -49,7 +49,6 @@ func is_cooling_down() -> bool:
 	return _cooldown_ticks > 0
 
 
-## what it met there throws him back
 func bounce_off(from: Vector2, speed := bounce_speed) -> void:
 	var away := (_player.global_position - from).normalized()
 	_player.launch((away + Vector2.UP * 0.4).normalized() * speed)

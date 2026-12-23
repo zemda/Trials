@@ -1,6 +1,5 @@
 class_name RigGroup
 extends CanvasGroup
-## A figure drawn into one flattened group so a tint or shader hits the whole figure once.
 
 
 func _init() -> void:

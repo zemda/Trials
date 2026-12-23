@@ -4,7 +4,6 @@ extends Node
 const GROUP := &"replay_track"
 const HIDE_POS_SQ: float = 4.0
 const HIDE_ROT: float = deg_to_rad(1.0)
-## half the view and some more, a recording holds what is this close to the player
 const REACH := Vector2(640.0, 440.0)
 
 ## part of the object that moves, the parent when empty
@@ -42,12 +41,10 @@ func is_near(point: Vector2, slack: float) -> bool:
 	return everywhere or (away.x < REACH.x + slack and away.y < REACH.y + slack)
 
 
-## it never leaves its place, a ghost of it would only lie on the live one
 func is_rooted() -> bool:
 	return false
 
 
-## no when its copy is hard to tell from what lies behind it
 func shows_floor() -> bool:
 	return true
 

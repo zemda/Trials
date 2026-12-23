@@ -10,7 +10,6 @@ const MAX_DROP_CELLS := 20
 const CONTACT_EPSILON := 0.02
 
 var max_rise := 0
-## horizontal reach in cells for each dy from -max_rise to MAX_DROP_CELLS, at index dy + max_rise
 var reach := PackedInt32Array()
 
 var _profile: MovementProfile
@@ -81,7 +80,6 @@ func is_clear(grid: Vector2i, template: Template) -> bool:
 	return true
 
 
-## cheapest first
 func templates_for(dx: int, dy: int) -> Array:
 	var key := _template_key(dx, dy)
 	if _templates.has(key):
@@ -161,7 +159,6 @@ func _sweep(template: Template) -> void:
 		flight = JumpTrajectory.simulate(_profile, template.velocity, size.x * 0.5, template.ticks + 1,
 				template.dy * size.y + 0.0)
 		if flight.landing_tick != template.ticks:
-			# the model disagrees with itself, a cell under the start makes the arc unusable
 			_add_swept_cell(template, Vector2i(0, 1))
 			return
 	var start := Vector2(size.x * 0.5, size.y - _profile.body_size.y * 0.5)

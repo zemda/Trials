@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="foreground_fade"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/front/cask.svg" id="cask"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/breaker_ship/front/cask.png" id="cask"]
 
 [node name="ShipCask" type="Node2D"]
 script = ExtResource("foreground_fade")

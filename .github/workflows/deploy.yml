@@ -95,12 +95,6 @@ jobs:
       - name: Export Web for GitHub Pages
         run: godot -v --export-release --headless "Web" ../exports/web-gh-pages/index.html src/project.godot
 
-      - name: Add CORS Service Worker
-        run: |
-          git clone https://github.com/gzuidhof/coi-serviceworker.git
-          mv coi-serviceworker/coi-serviceworker.js exports/web-gh-pages/coi-serviceworker.js
-          sed -i '3 i <script src="coi-serviceworker.js"></script>' exports/web-gh-pages/index.html
-
       - name: Create ZIP file for Web
         run: |
           apt-get update && apt-get install -y zip

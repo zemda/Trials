@@ -169,7 +169,6 @@ static var _sky_clock_frame: int = -1
 @onready var _home := position
 
 var _painters: BackgroundPainters
-# how much of the view closed vistas fill
 var _covered := 0.0
 var _sky_overrides: Dictionary[StringName, Variant] = {}
 
@@ -195,7 +194,6 @@ static func get_sky_time() -> float:
 	return _sky_clock
 
 
-## it rests while closed vistas side by side fill the whole view
 func cover(more: float) -> void:
 	_covered += more
 	visible = _covered < 0.999
@@ -205,7 +203,6 @@ func has_scenery() -> bool:
 	return _painters != null and _painters.has_walls()
 
 
-## shows the same scenery through a mirror, for a hall that hangs upside down
 func hang(picture: Transform2D) -> void:
 	position = picture * _home
 	scale.y = picture.y.y
@@ -222,7 +219,6 @@ func zones() -> Array[Rect2]:
 	return list
 
 
-## the zones where they can be seen
 func bounded_zones() -> Array[Rect2]:
 	if zone_bounds.is_empty():
 		return ZoneArea.merged(zones())

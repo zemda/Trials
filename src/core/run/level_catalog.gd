@@ -24,7 +24,6 @@ static func find(scene: String) -> LevelInfo:
 	return levels[index] if index >= 0 else null
 
 
-## the first scene stands for the whole level, one outside the catalog is a level of its own
 static func level_of(scene: String) -> String:
 	var level := find(scene)
 	return level.path if level != null else scene
@@ -47,7 +46,6 @@ static func route_from(scene: String) -> PackedStringArray:
 	return all.slice(all.find(scene)) if all.has(scene) else PackedStringArray([scene])
 
 
-## empty after the last level and for scenes that are not in the catalog
 static func next_after(scene: String) -> String:
 	var index := index_of(scene)
 	if index < 0 or index + 1 >= levels.size():

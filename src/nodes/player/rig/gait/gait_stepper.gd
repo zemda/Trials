@@ -1,28 +1,18 @@
 class_name GaitStepper
 extends RefCounted
-## the cycle is distance travelled, a foot stands for the first _share of it and swings for the rest, half a cycle apart
 
 const LOCK_RATE := 16.0
-## how fast a foot leaves the ground and comes down on it, 1 is the mean speed of its step
 const LEAVING := 0.2
 const ARRIVING := 0.65
-## slowing down harder than this is braking, not an uneven step (px/s2)
 const BRAKING := 700.0
-## and if he stands within this (px), before that he runs on
 const STOP := 14.0
-## and for longer than this, a tap on the keys is no stop (s)
 const TAP := 0.02
-## a foot on the ground lets go this far behind him, and none swings further than this from him, in reaches
 const OVERREACH := 1.25
 const WIDEST := 1.5
-## how much sooner than meant a step may end at an edge, in reaches
 const SHORT_STEP := 1.5
-## and how far off its place it may still come down
 const TOO_FAR := 2.0
-## past this point of the cycle the foot came down early and stays
 const EARLY := 0.85
 const FASTEST := 0.25
-## closer than this it is still the same speed (px/s), place (px) or part of the cycle
 const SAME_SPEED := 0.01
 const SAME_PLACE := 0.02
 const SAME_PHASE := 0.001
@@ -30,10 +20,8 @@ const SAME_PHASE := 0.001
 var settings: GaitSettings
 var feet: Array[GaitFoot] = [GaitFoot.new(), GaitFoot.new()]
 var phase := 0.0
-## 0 walking, 1 at full speed
 var pace := 0.0
 var walking := false
-## also on a platform that moves under him
 var standing := true
 var stance: GaitStance
 
@@ -44,14 +32,11 @@ var _speed := INF
 var _stride := 1.0
 var _reach := 1.0
 var _share := 0.5
-## where the feet land beside the body (px)
 var _tracks := PackedFloat32Array([0.0, 0.0])
-## the foot that came down last, what it stood on may be moving
 var _last_down := 0
 var _floor_speed := 0.0
 var _slowing := 0.0
 var _taken := 0
-## what is different about this step, the reach per foot
 var _higher := 0.0
 var _longer := PackedFloat32Array([0.0, 0.0])
 
@@ -67,12 +52,10 @@ func cycle_of(side: int) -> float:
 	return fposmod(phase + 0.5 * side, 1.0)
 
 
-## 1 ahead of the body, -1 behind it
 func leg_swing(side: int) -> float:
 	return cos(TAU * (cycle_of(side) + 0.06))
 
 
-## how far the hips sink onto this part of the step
 func sink() -> float:
 	var step_at := fposmod(phase * 2.0, 1.0)
 	var down := minf(2.0 * _share, 1.0)
@@ -164,7 +147,6 @@ func _walk(side: int, stand: Vector2, turned: float) -> void:
 	if not foot.swings:
 		return
 	foot.position.x = clampf(foot.position.x, middle - widest, middle + widest)
-	# the cycle waits for it
 	if late:
 		phase -= at
 
@@ -190,7 +172,6 @@ func _landing(side: int, x: float, to_go: float) -> float:
 	return x + _tracks[side] + _heading * (to_go * _stride + _reach * (1.0 + _longer[side] * 0.5))
 
 
-## over a drop he runs on in the air
 func _aim(x: float, stand: Vector2) -> TerrainProbe.Contact:
 	var hold := _ground.near(x, stand)
 	if hold != null and absf(hold.point.x - x) < _reach * SHORT_STEP:
@@ -207,7 +188,6 @@ func _measure(speed: float) -> void:
 	_share = 2.0 * _reach / _stride
 
 
-## off the foot furthest back, with both in the air the one that is nearly down comes down first
 func _set_off(stand: Vector2) -> void:
 	var pushing := -1
 	for side in 2:
@@ -220,7 +200,6 @@ func _set_off(stand: Vector2) -> void:
 		phase = lerpf(_share, 1.0, minf(feet[first].progress, 1.0)) - 0.5 * first
 
 
-## pulls the cycle to the foot on the ground, so it lifts at the end of its reach
 func _keep_pace(stand: Vector2, delta: float) -> void:
 	for side in 2:
 		if not feet[side].stands:

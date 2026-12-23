@@ -37,7 +37,6 @@ static func def_of_flag(flag_value: int) -> AbilityDef:
 	return null
 
 
-## "dash, slam" as flags, -1 for an unknown name
 static func flags_from(names: String) -> int:
 	var flags := 0
 	for word in names.split(",", false):
@@ -52,7 +51,6 @@ static func names() -> String:
 	return ", ".join(main().defs.map(func(def: AbilityDef) -> String: return def.id))
 
 
-## for @export_enum style hints: "Dash:1,Glide:2"
 static func enum_hint() -> String:
 	var parts: PackedStringArray = []
 	for def in main().defs:

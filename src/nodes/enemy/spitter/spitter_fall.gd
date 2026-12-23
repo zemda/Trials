@@ -1,23 +1,18 @@
 class_name SpitterFall
 extends RefCounted
-## its own shot goes down its throat. it stands for a moment, the legs give way, the neck buckles and the skull comes down last
 
 const Weight := SpitterBody.Weight
 const STANDS := 0.2
 const SWALLOWS := 0.13
 const LATE: PackedFloat32Array = [0.0, 0.0]
 const BURSTS := 1.4
-## how the skull falls and tips over ahead (px/s², px/s), and how it jumps when it is down (px/s)
 const HEAVY := 1500.0
 const TIPS := 190.0
 const JUMPS := Vector2(60.0, -70.0)
-## the neck folds in that time, then the skull tips over fully (s)
 const FOLDS := Vector2(0.08, 0.14)
-## the joints of a neck that lies are so high above the ground
 const THICK := Vector2(0.0, -2.2)
 const FEET: PackedFloat32Array = [8.0, -13.0]
 const SLIDES := 70.0
-## shot in a jump it flies on and comes down (px/s²), its place is so high above its feet and so far from a wall (px)
 const GRAVITY := 1300.0
 const HIGH := 7.0
 const DEEP := 600.0
@@ -26,11 +21,9 @@ var lies := false
 
 var _links: Links
 var _way := 1.0
-## when its legs give way (s)
 var _gives := STANDS
 var _rate := Vector2.ZERO
 var _flies := false
-## how fast its skull falls (px/s), and is it down, from then on the neck is a chain
 var _drops := 0.0
 var _is_down := false
 var _probe: TerrainProbe
@@ -43,7 +36,6 @@ func _init(way: float, probe: TerrainProbe) -> void:
 	_links.slides = 0.9
 
 
-## the place on the ground below, INF if there is none
 static func grounded(place: Vector2, probe: TerrainProbe) -> Vector2:
 	var under := probe.cast(place, place + Vector2(0.0, DEEP))
 	return Vector2.INF if under == null else Vector2(place.x, under.point.y - HIGH)
@@ -63,7 +55,6 @@ func is_up() -> bool:
 	return _flies
 
 
-## its next place, on the ground its legs give way
 func sink(place: Vector2, since: float, delta: float) -> Vector2:
 	_gives = maxf(STANDS, since)
 	_rate.y += GRAVITY * delta
@@ -82,7 +73,6 @@ func stands(since: float) -> bool:
 	return since < _gives and not lies
 
 
-## true in the tick it comes down
 func step(weights: Weights, legs: LegSet, seat: Vector2, since: float, delta: float) -> bool:
 	var fell := lies
 	if not stands(since):
@@ -93,7 +83,6 @@ func step(weights: Weights, legs: LegSet, seat: Vector2, since: float, delta: fl
 	return lies and not fell
 
 
-## true in the tick its skull comes down
 func bend_neck(neck: SpitterNeck, chest: Vector2, seat: Vector2, weights: Weights, since: float, delta: float) -> bool:
 	if stands(since):
 		neck.swing(chest, seat, weights)

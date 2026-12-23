@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// the picture's place in its texture and how far each tooth is pushed down or aside, in texels
 uniform vec4 region;
 uniform int teeth = 1;
 uniform vec4 sunk;
@@ -18,7 +17,6 @@ void fragment() {
 	float wide = region.z / float(teeth);
 	int tooth = clamp(int(at.x / wide), 0, teeth - 1);
 	vec2 from = at - vec2(shift[tooth], sunk[tooth]);
-	// a raised tooth keeps its foot on the floor
 	if (from.y > region.w - 1.0) {
 		from.y = at.y;
 	}

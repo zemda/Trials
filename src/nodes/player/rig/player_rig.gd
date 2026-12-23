@@ -1,17 +1,13 @@
 class_name PlayerRig
 extends Node2D
-## Draws the player as a procedural figure over the unchanged physics body. Each tick it reads the body after it moved,
-## lets the active mode and the gestures say what they want, steps the springs and limbs and hands the pose to the view.
 
 signal stepped
 
-## off for a death that keeps him standing
 var goes_limp := true
 
 ## after the player, its states and its hook have all moved it this tick
 const AFTER_PLAYER := 100
 const DEFAULT_CORPSE_LIFE := 0.6
-## further than anything moves in a tick (px)
 const TELEPORT := 60.0
 
 @export var spine: SpineSettings
@@ -105,7 +101,6 @@ func reset_pose(at: Vector2, facing_now := 1.0) -> void:
 	view.restart()
 
 
-## while he stands, a speed in px a second
 func toss(speed: float) -> void:
 	if input.on_floor and not input.dead and body.legs.stepper.standing and not body.pose.holds():
 		_toss.start(speed)
@@ -131,7 +126,6 @@ func _step_mode(delta: float) -> void:
 	_mode.pose(intent, input, body, delta)
 
 
-## The mode the body asks for, first match wins. A new ability adds its line and its mode.
 func wanted_mode() -> StringName:
 	if input.dead:
 		return &"DEAD"

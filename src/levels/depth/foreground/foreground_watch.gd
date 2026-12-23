@@ -1,25 +1,16 @@
 class_name ForegroundWatch
 extends Node
-## Knows what must stay visible: everything in the level with a body, and what the player can land on or grab next.
 
-## objects without a body
 const BODILESS: Array[StringName] = [LevelManager.STORABLE, SwitchTarget.TRIGGERS, &"echo_shrines", &"echo_wards"]
 const PLAYER_SIZE := Vector2(16.0, 32.0)
-## ground and ropes further from the player than this may pass behind a piece
 const REACH := 240.0
-## seconds ahead of him for which that holds, else pieces come in for a moment only
 const AHEAD := 0.5
-## things this close to the view are followed every frame
 const FOLLOW_MARGIN := 192.0
-## frames until a thing far from the view is looked at again
 const TURNS := 16
-## a view that moves further than this between two looks wakes the whole level
 const JUMP := 32.0
 
 var level: Node
-## px of the view that must stay free too
 var calm := Rect2()
-# where everything stands when the level starts, pieces are placed by it so that every load looks the same
 var _homes: Array[Rect2] = []
 var _things: Array[SeenThing] = []
 var _awake: Array[SeenThing] = []
@@ -30,7 +21,6 @@ var _solid_cells := {}
 var _landings: LandingSpots
 var _tree_changed := true
 var _player: CharacterBody2D
-# the player, what else is in the view, then the ground and ropes around him
 var _seen: Array[Rect2] = []
 var _in_view := 0
 var _seen_view := Rect2()
@@ -52,12 +42,10 @@ func _ready() -> void:
 	get_tree().node_removed.connect(_mark_tree_changed.unbind(1))
 
 
-## true when something the player must see starts inside the rect, anywhere in the level
 func covers(area: Rect2) -> bool:
 	return _homes.any(area.intersects)
 
 
-## everything in the level that starts in sight and every edge to land on
 func must_see() -> Array[Rect2]:
 	var seen := _homes.filter(func(home: Rect2) -> bool: return home.position.is_finite())
 	_landings.collect_all(seen)
@@ -74,13 +62,11 @@ func covers_ground(area: Rect2) -> bool:
 	return false
 
 
-## the areas asked for lie in the picture, what is seen may stand in a hall that hangs upside down
 func hang(picture: Transform2D) -> void:
 	_picture = picture
 	_seen_frame = -1
 
 
-## true when something the player must see is inside a rect near the view right now
 func hides(area: Rect2) -> bool:
 	_look()
 	for i in _in_view:
@@ -89,7 +75,6 @@ func hides(area: Rect2) -> bool:
 	return false
 
 
-## px between a rect near the view and what the player must see, land on or grab, at most limit
 func gap(area: Rect2, limit: float, bodies_only := false) -> float:
 	_look()
 	area = _picture * area
@@ -133,7 +118,6 @@ func _note_homes() -> void:
 			_homes.append(Rect2(point, Vector2.ZERO).grow(SolidGrid.TILE * 0.5))
 
 
-# gathers what is in the view once per frame, however many pieces ask
 func _look() -> void:
 	var shown := DepthPlane.view_rect(get_viewport())
 	var view := shown.grow(FOLLOW_MARGIN)
@@ -166,7 +150,6 @@ func _look() -> void:
 		_look_around(Rect2(_player.global_position, Vector2.ZERO).expand(_player.global_position + way))
 
 
-# what is far from the view sleeps, a share of the level is asked again every frame
 func _wake(around: Rect2, all: bool) -> void:
 	_turn = (_turn + 1) % TURNS
 	for i in range(0 if all else _turn, _things.size(), 1 if all else TURNS):
@@ -207,7 +190,6 @@ func _forget(thing: SeenThing) -> void:
 	_awake.erase(thing)
 
 
-# tiles that only cover a room carry nobody
 func _track_ground(layer: TileMapLayer) -> void:
 	if not layer.collision_enabled or layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
 		return

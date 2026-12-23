@@ -1,6 +1,5 @@
 class_name Landfall
 extends Node
-## the ground shakes under him each time he comes down hard from the door of the act
 
 @export var from_speed := 640.0
 @export var strength := 9.0

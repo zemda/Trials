@@ -1,7 +1,7 @@
 class_name GravityWell
 extends ForceSource
 
-const CORE_TEXTURE: Texture2D = preload("res://assets/sprites/world/gravity_well/well_core.svg")
+const CORE_TEXTURE: Texture2D = preload("res://assets/sprites/world/gravity_well/well_core.png")
 const MIN_DISTANCE: float = 1.0
 const RING_COUNT: int = 4
 const RING_CYCLE: float = 2.4

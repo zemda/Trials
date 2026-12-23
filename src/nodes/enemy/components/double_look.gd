@@ -1,9 +1,7 @@
 class_name DoubleLook
 extends RefCounted
-## the look of the player's figure turned against him: a dark hide, its edge and heart in the colour of the map
 
 const SHADER := preload("res://assets/shaders/double.gdshader")
-## linear luminance of the hide, lighter than the night behind it
 const HIDE_LIGHT := 0.08
 const HIDE_GREY := 0.5
 

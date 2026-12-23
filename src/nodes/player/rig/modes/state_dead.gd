@@ -1,5 +1,4 @@
 extends RigMode
-## a limp copy takes over where he fell, the live figure hides until the respawn
 
 
 func _enter() -> void:

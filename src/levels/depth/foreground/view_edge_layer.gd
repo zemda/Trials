@@ -3,27 +3,17 @@ extends DepthLayer
 
 enum Grows { FROM_ABOVE, FROM_BELOW, FROM_SIDES, FLOATS }
 
-## px from what the player must see at which a piece goes and at which it comes back
 const CLEARANCE := 48.0
 const RETURN := 72.0
-## px beyond the view that count as in it, for a view that starts to move
 const BESIDE := 32.0
-## px from the player and the things around him over which it goes at once
 const TOUCH := 16.0
-## seconds it takes to go and to come back
 const GOING := 0.2
 const COMING := 0.7
-## seconds it takes at least, also when something is suddenly there
 const HURRIED := 0.1
-## seconds it must be able to stay when it comes
 const STAY := 0.5
-## seconds over which the speed of the view is evened out
 const STEADY := 0.05
-## a slower frame counts as this long, so a piece never goes in one step
 const LONGEST_FRAME := 1.0 / 30.0
-## a view that moves further than this in one frame was sent there, that says nothing about where it goes
 const JUMP := 64.0
-## px on both sides of a cave mouth in which a piece stays as it is
 const MOUTH := 16.0
 const ENDLESS := 100000.0
 
@@ -61,13 +51,11 @@ var _pieces: Array[ForegroundFade] = []
 var _spots := PackedVector2Array()
 var _shifts := PackedFloat32Array()
 var _laps: Array[Vector2i] = []
-# 1 for a piece that stands there, 0 for one that made way
 var _presence := PackedFloat32Array()
 var _across := 0.0
 var _context: DepthContext
 var _time := 0.0
 var _view := Rect2(Vector2.INF, Vector2.ZERO)
-# px per second the view moves
 var _speed := Vector2.ZERO
 
 
@@ -101,7 +89,6 @@ func _ready() -> void:
 
 func build(context: DepthContext) -> void:
 	_context = context
-	# what does not belong in this view is gone at once, not in front of the player
 	_view = Rect2(Vector2.INF, Vector2.ZERO)
 
 
@@ -113,7 +100,6 @@ func _follow_view() -> void:
 	super()
 	var view := _picture * view_rect(get_viewport())
 	var moved := view.get_center() - _view.get_center()
-	# nothing that showed is still there
 	var elsewhere := not view.intersects(_view)
 	_view = view
 	var delta := minf(get_process_delta_time(), LONGEST_FRAME)
@@ -126,7 +112,6 @@ func _follow_view() -> void:
 		_shade(i, view, INF if elsewhere else delta)
 
 
-# a piece that comes round again has another size and place on the edge, so the pattern never repeats
 func _vary(i: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_value, i, _laps[i]])
@@ -142,7 +127,6 @@ func _place(i: int, view: Rect2, elsewhere: bool) -> void:
 	var window := _window(i, half)
 	var away := _spots[i] + Vector2(drift * _time, 0.0) - center
 	var lap := Vector2i(((away - window.position) / window.size).floor())
-	# one that still shows goes out where it stands
 	if _pieces[i].visible and not elsewhere:
 		lap = _laps[i]
 	away -= Vector2(lap) * window.size
@@ -156,7 +140,6 @@ func _place(i: int, view: Rect2, elsewhere: bool) -> void:
 	_pieces[i].position = center + away + _shift(i, half)
 
 
-# moves a piece along its edge, but never so far that it comes round again in view
 func _shift(i: int, half: Vector2) -> Vector2:
 	var piece := _pieces[i]
 	var room := Vector2(period, period) - half * 2.0 - piece.area.size * piece.scale.abs()
@@ -165,7 +148,6 @@ func _shift(i: int, half: Vector2) -> Vector2:
 	return Vector2(_shifts[i] * clampf(room.x, 0.0, period / count), 0.0)
 
 
-# where a piece may be, from the middle of the view: it leaves on one side out of view or faded and comes back on the other
 func _window(i: int, half: Vector2) -> Rect2:
 	if period_across <= 0.0:
 		return Rect2(-period * 0.5, -ENDLESS * 0.5, period, ENDLESS)
@@ -196,23 +178,19 @@ func _shade(i: int, view: Rect2, delta: float) -> void:
 	else:
 		var shown := covered.intersection(view)
 		var ends := _ends(covered, view, piece.scale.x < 0.0)
-		# the view by the time a piece that goes now is gone
 		var next := Rect2(view.position + _speed * depth_scale * GOING, view.size)
 		var root := maxf(ends.x, _ends(covered, next, piece.scale.x < 0.0).x)
 		var over := ends.y - reach * view.size.y
 		var place := _in_place(shown.get_center())
 		var room := _room(piece, covered.intersection(view.merge(next).grow(BESIDE)))
-		# in between a piece stays as it is, one that is half gone finishes what is closer
 		var goal := roundf(_presence[i])
 		if room < CLEARANCE or over > CLEARANCE or root > 0.0 or place < -MOUTH:
 			goal = 0.0
 		elif room >= RETURN and over <= 0.0 and place > MOUTH and (goal > 0.0 or _can_stay(piece, covered, view)):
 			goal = 1.0
 		_presence[i] = move_toward(_presence[i], goal, delta / (COMING if goal > 0.0 else GOING))
-		# what has not shown yet need not fade out
 		if not piece.visible:
 			_presence[i] = minf(_presence[i], goal)
-		# what is far from the wider strip is far from this one too
 		var touch := _room(piece, shown, true) if room < TOUCH and _presence[i] > 0.0 else TOUCH
 		alpha = minf(smoothstep(0.0, TOUCH, touch), 1.0 - smoothstep(0.15 * reveal, 0.85 * reveal, ends.x))
 		alpha = minf(alpha, smoothstep(0.0, 1.0, _presence[i]))
@@ -222,7 +200,6 @@ func _shade(i: int, view: Rect2, delta: float) -> void:
 	piece.visible = in_view and alpha > 0.0
 
 
-# whether a piece still has its place in the view when that has moved on for a while
 func _can_stay(piece: ForegroundFade, covered: Rect2, view: Rect2) -> bool:
 	var later := Rect2(view.position + _speed * STAY, view.size)
 	var slide := _speed * STAY * (1.0 - depth_scale)
@@ -235,7 +212,6 @@ func _can_stay(piece: ForegroundFade, covered: Rect2, view: Rect2) -> bool:
 		and _room(piece, shown, false, slide) >= CLEARANCE
 
 
-# px between a piece and what the player must see, at most RETURN, slide is how far the piece has moved until then
 func _room(piece: ForegroundFade, shown: Rect2, bodies_only := false, slide := Vector2.ZERO) -> float:
 	var room := _context.watch.gap(shown, RETURN, bodies_only)
 	if room >= RETURN or piece.parts.is_empty():
@@ -249,7 +225,6 @@ func _room(piece: ForegroundFade, shown: Rect2, bodies_only := false, slide := V
 	return room
 
 
-# how far the cut root of a piece and its tip have come into the view, a piece that floats has no root
 func _ends(covered: Rect2, view: Rect2, mirrored: bool) -> Vector2:
 	if period_across <= 0.0:
 		return Vector2(-ENDLESS, -ENDLESS)
@@ -266,7 +241,6 @@ func _ends(covered: Rect2, view: Rect2, mirrored: bool) -> Vector2:
 	return Vector2(-ENDLESS, minf(minf(from_start.x, from_end.x) + covered.size.x, minf(from_start.y, from_end.y) + covered.size.y))
 
 
-# px from a point to the next cave mouth or the end of the bounds, positive where the pieces belong
 func _in_place(point: Vector2) -> float:
 	var place := INF if bounds.is_empty() else ZoneArea.depth_in(bounds, point)
 	if caves and outdoors:

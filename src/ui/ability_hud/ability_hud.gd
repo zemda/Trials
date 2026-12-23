@@ -5,23 +5,19 @@ const GROUP := &"ability_hud"
 const SLOT_FRAME: StyleBox = preload("res://ui/ability_hud/slot_frame.tres")
 const CARD_HOLD := 2.5
 const CARD_FADE := 0.4
-## px down within which he has ground under him
 const GROUND_REACH := 112.0
 const BEHIND_ALPHA := 0.2
 const BEHIND_FADE := 5.0
 const BEHIND_ROOM := 4.0
-# how bright, how much bigger, s up and s down again
 const FLARE := Color(3.2, 2.6, 1.8)
 const SWELLS := 1.5
 const FLARES := Vector2(0.12, 0.9)
 
-## a page stands in its place
 var covered := false:
 	set(value):
 		covered = value
 		_refresh()
 
-## something behind it has to be seen
 var dimmed := false
 
 var _player: Player

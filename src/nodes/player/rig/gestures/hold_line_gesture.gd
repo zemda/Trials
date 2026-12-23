@@ -1,6 +1,5 @@
 class_name HoldLineGesture
 extends Node
-## standing while the hook holds he leans back against the line on the front fist
 
 ## px along the line
 @export var hold := 14.0

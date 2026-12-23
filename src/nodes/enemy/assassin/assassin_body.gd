@@ -1,9 +1,6 @@
 class_name AssassinBody
 extends RefCounted
-## its parts, hung on its weights and its feet, or on its bones once it is dead
 
-## places of four, then pairs: side its head and its body turn to, bend of its head and its breath, where its eyes look,
-## both rags, near hand on the heart
 enum Weight { HIPS, CHEST, HEAD, HEART, TURN, NOD, EYES, RAGS, HANDS }
 enum Part {
 	SHARD, FAR_ARM = 10, FAR_LEG = 12, RAG = 15, LEG = 17, HEM = 20, TRUNK, HEAD, EYES, FAR_HAND, HEART, ARM, HAND = 28,
@@ -16,14 +13,11 @@ const LEG := 4.4
 const ARM := 5.0
 const ANKLE := Vector2(0.0, -1.0)
 const ELBOW := -0.9
-## from the middle of the heart
 const FAR_HAND := Vector2(3.8, 2.0)
 const FACE := Vector2(1.7, 0.4)
-## its face when it lies on its cheek, and its eyes there are so many pictures further
 const CHEEK := Vector2(-1.0, 0.0)
 const LYING := Part.LOW_LIES - Part.EYES_LOW
 const NECK := 6.4
-## its shirt ends that high over the floor (px), and is so flat when it lies
 const HEM := 3.0
 const FLAT := 0.55
 const TOES := 1.1
@@ -35,7 +29,6 @@ var head := Vector2.ZERO
 var heart := Vector2.ZERO
 var hand := Vector2.ZERO
 var far_hand := Vector2.ZERO
-## near one first
 var feet: PackedVector2Array = [Vector2.ZERO, Vector2.ZERO]
 var turn := Vector2.ONE
 var nod := 0.0
@@ -54,7 +47,6 @@ var limp := false:
 			_planted.fill(0)
 		else:
 			crown = 0.0
-## the way its crown points once it lies on its cheek
 var crown := 0.0:
 	set(way):
 		if way != crown:
@@ -108,7 +100,6 @@ func lay() -> void:
 	_figure.place(Part.HEART, heart)
 
 
-## only its head turns freely, its eyes would lose their shape
 func _face() -> void:
 	if crown != 0.0:
 		var lies := Vector2(crown, 1.0)

@@ -1,7 +1,7 @@
 class_name MasterChain
 extends Node2D
 
-# solid chains sit on the Rope physics layer
+# the Rope physics layer
 const SOLID_LAYER := 32
 const LINK_KEY := &"chain_link"
 

@@ -1,7 +1,6 @@
 class_name WallWindow
 extends Sprite2D
-## Opens the back wall of a place with a light. It belongs right under Depth, at the spot where it is seen with the camera in front of it.
-## Solid texels of its picture are the frame, faint ones (alpha a quarter) the opening, the wall stays under empty ones.
+## solid texels are the frame, alpha a quarter is the opening, the wall stays under empty ones
 
 const FAINT := 0.1
 const SOLID := 0.5
@@ -15,7 +14,6 @@ func _ready() -> void:
 	hide()
 
 
-## takes the cells one can look through out of a wall, which has a texel per cell
 func cut(wall: Image, grid: SolidGrid, wall_scale: float) -> void:
 	var here := grid.cell_at(global_position)
 	if not grid.has_cell(here) or wall.get_pixelv(here - grid.first_cell).r < 0.5:
@@ -31,7 +29,6 @@ func cut(wall: Image, grid: SolidGrid, wall_scale: float) -> void:
 				wall.set_pixelv(cell - grid.first_cell, Color.BLACK)
 
 
-## one sees through more than half of an area
 func _is_open(area: Rect2, picture: Image, wall_scale: float) -> bool:
 	var open := 0
 	for y in SAMPLES:

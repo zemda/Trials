@@ -1,7 +1,6 @@
 extends Area2D
 class_name HookPoint
 
-## it will tear under him
 signal frayed
 
 enum Aim { NONE, LOCKED, UNREACHABLE }
@@ -257,7 +256,6 @@ func _handle_anchor_exited() -> void:
 func _physics_process(delta: float) -> void:
 	_held_for += delta
 	if _held_for >= tears_after:
-		# letting go is what breaks it
 		set_physics_process(false)
 		GameManager.get_player().hook.let_go()
 

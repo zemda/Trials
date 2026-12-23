@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/front_beam.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/front_beam.png" id="2_t"]
 [ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="3_r"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/front_fray.svg" id="4_e"]
 

@@ -1,7 +1,6 @@
 extends Node
 
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
-## so far outside of the view it is still stepped (px)
 const MARGIN := 64.0
 
 var rig: PlayerRig
@@ -74,7 +73,6 @@ func apply(echo: Echo, tape: EchoTape, target: int, clock: int, first_clock: int
 				_started = true
 			var dt := 1.0 / float(Engine.physics_ticks_per_second)
 			var figure := tape.rig_state_at(target)
-			# on a rope the way up it is in the figure, the drawn line turns further off at its bends
 			var line := PackedVector2Array() if figure & RigStateCodec.BIT_ROPE != 0 else line_points
 			RigStateCodec.apply(rig.input, figure, pos, flip, dt, fresh, _last_pos, _last_vel, line)
 			FigureState.apply(rig.input, figure, pos)

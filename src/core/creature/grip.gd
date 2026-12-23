@@ -1,18 +1,14 @@
 class_name Grip
 extends RefCounted
-## a hand under a ceiling: it holds, hangs loose, or feels its way back to where it held
 
-## how far a ceiling is looked for (px)
 const ABOVE := 24.0
 const BELOW := 4.0
 const ASIDE := 16
-## where it pats the ceiling on its way back: how far beside its hold (px), and at which share of the way
 const PATS: PackedVector2Array = [Vector2(3.4, 0.5), Vector2(-2.4, 0.76), Vector2(0.0, 1.0)]
 const DIP := 2.6
 
 var position := Vector2.ZERO
 var holds := false
-## share of its way back
 var found := 0.0
 
 var _probe: TerrainProbe
@@ -21,20 +17,17 @@ var _hold := TerrainProbe.Contact.new()
 var _from := Vector2.ZERO
 
 
-## half is how much room the hand needs to both sides
 func _init(probe: TerrainProbe, half: float) -> void:
 	_probe = probe
 	_half = half
 
 
-## it holds the underside at x, or the nearest one towards the place it hangs over
 func take(x: float, over: Vector2) -> void:
 	look_for(x, over)
 	holds = true
 	ride()
 
 
-## where it will hold next, height is that of a ceiling where there is none
 func look_for(x: float, over: Vector2, height := 5.0) -> void:
 	_from = position
 	found = 0.0
@@ -56,7 +49,6 @@ func ride() -> void:
 		position = _hold.follow()
 
 
-## there is no ceiling, something carries it
 func hold_air(at: Vector2) -> void:
 	_hold.point = at
 	_hold.carrier = null
@@ -69,7 +61,6 @@ func let_go() -> void:
 	found = 0.0
 
 
-## lost is how unsure it is of the way, from 0 to 1. true in the tick it holds again
 func feel(share: float, lost: float) -> bool:
 	found += share
 	var from := _from

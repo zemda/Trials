@@ -1,7 +1,6 @@
 class_name LongRopeSolver
 extends RopeSolver
 
-# stiff verlet links blow up once 2 * links * g * step^2 / spacing passes 4, substeps keep it under this
 const STEP_STIFFNESS := 0.8
 const NEWTON_PASSES := 6
 const LINK_TOLERANCE := 0.01
@@ -119,7 +118,7 @@ func _settle() -> void:
 	_local_previous = _local.duplicate()
 
 
-# a straight run between two fixed ends can't take up the swing, so the slack part moves on with the grip
+# two fixed ends cannot take up the swing, so the slack part moves with the grip
 func _follow_the_grip(grip_step: Vector2) -> void:
 	var free_length := _swing.free_length()
 	for i in range(1, mini(_held_links(), _count) + 1):
@@ -138,7 +137,6 @@ func _solve_chain(positions: PackedVector2Array, movable: PackedByteArray, rests
 		start = end
 
 
-# exact length projection of one free run, a tridiagonal solve per newton pass
 func _solve_run(positions: PackedVector2Array, movable: PackedByteArray, rests: PackedFloat32Array, start: int, end: int) -> void:
 	var count := end - start
 	var normals := PackedVector2Array()
@@ -182,7 +180,6 @@ func _solve_run(positions: PackedVector2Array, movable: PackedByteArray, rests: 
 				positions[a + 1] += push
 
 
-# damps motion relative to the neighbours, kills zig-zag jitter but leaves a rigid swing alone
 func _damp_relative_motion(chain: PackedInt32Array, movable: PackedByteArray, velocities: PackedVector2Array) -> void:
 	var last := chain.size() - 1
 	for k in range(1, chain.size()):

@@ -1,27 +1,20 @@
 class_name SpiderView
 extends CreatureView
 
-## places, then pairs: look and bite, turn of the head, and how far a front foot feels ahead
 enum Weight { BODY, HEAD, FORE, HIND, FACE, TURN, FEEL }
 enum Whim { STRUGGLE, TAP, FEEL }
 
-## seconds between two of the same whim
 const PAUSES: PackedVector2Array = [Vector2(2.0, 6.0), Vector2(1.4, 4.6), Vector2(0.5, 1.3)]
 const SIGHT := 150.0
-## he begs when somebody is this near
 const BEGS := 105.0
-## how far the two ends of the catch sag, and how far they come off their seats (px)
 const SAG := Vector2(0.5, 1.4)
 const SLACK := 6.0
-## he is what hurts, so his middle stays this close to where it hurts
 const CLOSE := 2.5
 const LONG := 12.0
-## where the line leaves it, behind his head
 const SPINNERET := Vector2(-12.5, -2.0)
 const STANDS := 7.0
 const HOLDS_STILL := 0.5
 const TAP := 0.16
-## of a cycle of steps (px)
 const STRIDE := 24.0
 const FEELS := 0.8
 
@@ -36,7 +29,6 @@ var _down := Vector2.DOWN
 var _seats := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var _bumps := 0
 var _laid := false
-## seconds since it took fright, tapped, felt ahead
 var _still := INF
 var _taps := INF
 var _tapping := 0
@@ -130,7 +122,6 @@ func _aim(delta: float) -> void:
 
 
 func _follow(delta: float) -> void:
-	# the last of a warning stands dead still, only the line falls on
 	if moment.still and _laid:
 		_parts.lay_silk(_in.silk, _tail())
 		return
@@ -148,7 +139,6 @@ func _follow(delta: float) -> void:
 	_lay(seat)
 
 
-## from how it would look on a floor to how it is turned now
 func _turn_goals() -> void:
 	_along = Vector2.from_angle(_in.tilt)
 	_down = Vector2(-_along.y, _along.x)
@@ -191,7 +181,6 @@ func _fidget(delta: float) -> void:
 		_tapping = dice.randi_range(0, SpiderLegs.COUNT - 1)
 
 
-## a front foot lets go and feels towards him
 func _reach_ahead() -> Vector2:
 	if _feels > FEELS or not now.noticed:
 		return Vector2.ZERO
@@ -219,7 +208,6 @@ func _hold(end: int, seat: Vector2) -> void:
 		weights.rate[Weight.BODY] += out * hard * 0.2
 
 
-## him, between his two ends. seen from the front he is shorter
 func _seat() -> Transform2D:
 	var fore := weights.at[Weight.FORE] - _seats[0]
 	var hind := weights.at[Weight.HIND] - _seats[1]

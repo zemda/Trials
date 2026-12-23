@@ -1,7 +1,6 @@
 class_name WallCoverage
 extends RefCounted
 
-## how far from rock the back wall reaches, in cells
 var reach := 4
 
 

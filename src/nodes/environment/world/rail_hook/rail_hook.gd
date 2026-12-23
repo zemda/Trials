@@ -211,7 +211,6 @@ func _draw() -> void:
 		draw_texture(JOINT_TEXTURE, (corner - JOINT_TEXTURE.get_size() / 2.0).round(), _edge)
 
 
-# bumper sits past the turn so the carriage never hides it
 func _draw_stop(end: Vector2, inner: Vector2) -> void:
 	var out := (end - inner).normalized() if end != inner else Vector2.RIGHT
 	var stop := (end + out * (CARRIAGE_HALF + STOP_TEXTURE.get_width() / 2.0)).round()

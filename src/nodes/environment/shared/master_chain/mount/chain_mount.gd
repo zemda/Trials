@@ -69,7 +69,6 @@ func _ready() -> void:
 	_holder.visible = not to_ceiling
 
 
-## where something has to hold it up, not finite when it hangs from a ceiling
 func holder_top() -> Vector2:
 	return _holder.global_position + Vector2(0.0, _holder.offset.y) if _holder.visible else Vector2.INF
 
@@ -112,7 +111,6 @@ func _gap_to(bounds: Rect2) -> float:
 	return gap
 
 
-## any drawn cell counts, solid or not
 func _gap_to_tile(layer: TileMapLayer) -> float:
 	if layer.tile_set == null or not layer.is_visible_in_tree():
 		return INF

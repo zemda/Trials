@@ -1,6 +1,5 @@
 class_name HoundSheet
 extends CreatureSheet
-## the parts of a hound, how long its bones are and how it runs. another breed is another one of these
 
 ## how far its place is over the floor
 @export var above := 7.0

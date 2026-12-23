@@ -17,7 +17,6 @@ func begin() -> void:
 	_slice_end = Time.get_ticks_usec() + _slice
 
 
-## waits a frame once the current slice of work has run long enough, false when the node is gone by then
 func pace() -> bool:
 	if not is_instance_valid(_node):
 		return false

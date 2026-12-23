@@ -6,7 +6,6 @@ uniform vec4 color : source_color = vec4(0.5, 0.6, 0.57, 1.0);
 uniform float most : hint_range(0.0, 1.0) = 0.6;
 uniform vec2 drift = vec2(0.006, 0.0);
 uniform vec2 grain = vec2(1.0, 0.5);
-// texels, it is drawn in whole ones like the land
 uniform vec2 size = vec2(700.0, 160.0);
 
 void fragment() {

@@ -1,5 +1,4 @@
 extends RigMode
-## the arms are the wings: they bank with the way he goes and rock slowly, the legs trail
 
 ## tilt at full speed, and how fast that is (rad, px/s)
 @export var bank := 0.34

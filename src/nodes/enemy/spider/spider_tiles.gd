@@ -1,6 +1,6 @@
 class_name SpiderTiles
 extends RefCounted
-## The collision polygons of a tile map, with their edges in quarter px so that shared edges match exactly.
+## edges are kept in quarter px so that shared ones match exactly
 
 const Q := 4.0
 const NO_EDGE := Vector4i.ZERO
@@ -163,7 +163,6 @@ func _edges_of(cell: Vector2i) -> Array:
 	return edges
 
 
-## The cell's collision polygons in the map's local space, wound the same way.
 func _shapes_of(cell: Vector2i) -> Array:
 	if _shape_cache.has(cell):
 		return _shape_cache[cell]

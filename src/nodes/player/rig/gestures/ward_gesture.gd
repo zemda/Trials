@@ -1,6 +1,5 @@
 class_name WardGesture
 extends Node
-## ducks and throws the free arms out while the ring is up
 
 @export var duck := 2.6
 ## cells

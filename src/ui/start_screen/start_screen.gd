@@ -5,9 +5,7 @@ const TITLE_ANCHOR := Vector2(112.0, 120.0)
 const TITLE_ZOOM := 1.0
 const TITLE_SIDE := 206.0
 const TITLE_ROWS := 138.0
-# the moon and the name, nothing near hangs over them
 const TITLE_CALM := Rect2(0.0, 0.0, 230.0, 120.0)
-# keeps the tip of the hill off the marks
 const PAGE_ASIDE := 10.0
 const TITLE_DELAY := 0.3
 const TITLE_FADE := 0.6
@@ -129,7 +127,6 @@ func show_main_menu() -> void:
 	_update_button_focus()
 
 
-# makes room for a page beside the world
 func hide_main_menu(aside := PAGE_ASIDE) -> void:
 	version_label.visible = false
 	_in_main_menu = false
@@ -174,7 +171,6 @@ func hide_all_screens() -> void:
 	control.visible = false
 
 
-# the full run and the level left last, other levels ask when they are picked
 func _offer_saved_runs() -> void:
 	dropped_run_note.visible = GameManager.saves.drop_unfit()
 	var offered: Array[RunSession.Mode] = []

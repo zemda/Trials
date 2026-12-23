@@ -1,6 +1,5 @@
 class_name SpiderThreadState
 extends SpiderState
-## On the thread the body follows the line of the descent and the free legs follow the body.
 
 const REPLANT_DISTANCE := 12.0
 

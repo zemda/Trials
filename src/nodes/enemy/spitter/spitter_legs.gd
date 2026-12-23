@@ -1,12 +1,9 @@
 class_name SpitterLegs
 extends LegSet
-## its two feet, one is always on the ground while it stands
 
 const REST: PackedFloat32Array = [-0.6, -8.4]
 const BEATS: PackedFloat32Array = [0.0, 0.5]
-## slower than this it stands (px/s)
 const WALKS := 14.0
-## from the hips in a jump, trailing behind and stretched for the ground
 const DRAWN := Vector2(-9.0, 15.0)
 const STRETCHED := Vector2(7.0, 20.0)
 const FALLS := 260.0

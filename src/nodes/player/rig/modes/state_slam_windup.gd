@@ -1,5 +1,4 @@
 extends RigMode
-## tucked, the fists pulled in to the chest
 
 ## cells
 @export var crouch := 3.0

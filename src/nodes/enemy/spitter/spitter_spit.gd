@@ -1,7 +1,6 @@
 class_name SpitterSpit
 extends Projectile
 
-## until then its beak shows it (s)
 var _leaves := INF
 var _flown := 0.0
 

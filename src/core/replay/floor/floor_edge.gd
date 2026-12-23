@@ -1,20 +1,14 @@
 class_name FloorEdge
 extends RefCounted
-## the upper edge of what he stands on
 
-## tiles are only recorded in here, the others are always where they were
 const MOVED_TILES := &"moved_tiles"
 const REACH := Vector2(0.0, 5.0)
-## px his feet may be off it, and lower than the ends of one that hangs
 const LOOSE := 5.0
 const GIVES := 30.0
-## how far up the normal of a floor points at least
 const UP := 0.6
-## edges of a polygon that turn less are one floor
 const BENT := 0.2
 const MOST_CELLS := 24
 const INTO := 2.0
-## a box may turn over, its upper edge is looked for each time
 const ANY := -1
 
 var body: Node2D
@@ -27,7 +21,6 @@ var _cell := Vector2i.ZERO
 var _first_edge := ANY
 
 
-## null on ground that never changes and on what a recording draws anyway
 static func under(player: Player, feet: Vector2, drawn: Array[Node2D]) -> FloorEdge:
 	var hit := player.move_and_collide(REACH, true)
 	if hit == null or hit.get_normal().y > -UP:
@@ -49,7 +42,6 @@ static func under(player: Player, feet: Vector2, drawn: Array[Node2D]) -> FloorE
 	return edge if edge.read(player.collision_mask) else null
 
 
-## false once it carries nobody
 func read(mask: int) -> bool:
 	if not is_instance_valid(body) or not body.is_inside_tree():
 		return false
@@ -127,7 +119,6 @@ static func _way(points: PackedVector2Array, edge: int) -> float:
 	return (points[posmod(edge + 1, points.size())] - points[posmod(edge, points.size())]).angle()
 
 
-# how much an edge looks up, outlines go round either way
 static func _faces_up(points: PackedVector2Array, edge: int) -> float:
 	var along := Vector2.from_angle(_way(points, edge)).x
 	return along if not Geometry2D.is_polygon_clockwise(points) else -along
@@ -157,7 +148,6 @@ static func _nearest_edge(points: PackedVector2Array, feet: Vector2) -> int:
 func _read_tiles(tiles: TileMapLayer) -> bool:
 	if not tiles.enabled or not tiles.collision_enabled or tiles.get_cell_source_id(_cell) < 0:
 		return false
-	# the layer may lie on its side or on its head
 	var up := Vector2i(tiles.global_transform.affine_inverse().basis_xform(Vector2.UP).normalized().round())
 	var along := Vector2i(-up.y, up.x)
 	var from := _cell

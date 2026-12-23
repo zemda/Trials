@@ -1,9 +1,7 @@
 class_name BackWallLayer
 extends ScreenQuad
-## The wall behind rooms. In a place with a light it is a sheet like the others, without one it is painted flat with a glow around the player.
 
 const SHADER := preload("res://assets/shaders/depth/back_wall.gdshader")
-## apparent size of its back against its front, how thick it is
 const THICKNESS := 0.965
 
 @export var wall_texture: Texture2D
@@ -74,7 +72,6 @@ func _hang_sheet(context: DepthContext) -> void:
 	sheet.far_scale = context.wall_scale
 	var view := Vista.new()
 	view.calm = calm
-	# smaller than the play plane, so at the edge of the view it stands this far off its place
 	view.region = context.walled_area().grow(SolidGrid.TILE * 6.0)
 	view.add_child(sheet)
 	add_child(view)

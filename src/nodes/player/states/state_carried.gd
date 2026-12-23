@@ -1,5 +1,4 @@
 extends PlayerState
-## somebody else moves him: his keys do nothing and nothing touches him until he is launched
 
 var _layer := 0
 var _mask := 0

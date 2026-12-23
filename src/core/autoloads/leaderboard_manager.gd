@@ -3,7 +3,6 @@ extends Node
 const GAME_COMPLETION_LEADERBOARD = "game_completion_time"
 const TOTAL_LEADERBOARD = "total_sum_of_bests"
 
-## fires before talo is asked, so offline runs show what would be sent
 signal entry_submitted(leaderboard_name: String, time_seconds: float)
 
 

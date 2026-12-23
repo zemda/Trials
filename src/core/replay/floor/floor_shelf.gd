@@ -1,10 +1,8 @@
 class_name FloorShelf
 extends RefCounted
-## how the floors lie in a recording: a row for each, and every third step of those that moved
 
 enum { FIRST, SIZE, LOOK }
 
-## no node can have one of them
 const FLOORS := "@floors"
 const STEPS := "@steps"
 const EVERY := 3
@@ -86,7 +84,6 @@ static func _table(path: String, columns: int) -> RecordedTrack:
 	return table
 
 
-# after the first one
 static func _kept_rows(size: int) -> Array[int]:
 	var kept: Array[int] = []
 	kept.assign(range(EVERY, size, EVERY))
@@ -102,7 +99,6 @@ static func _in_units(track: RecordedFloor, row: int) -> PackedInt32Array:
 	return values
 
 
-# from where he is, small numbers take less room
 static func _shift(head: PackedInt32Array, him: Vector2, way: int) -> void:
 	var at := him * RecordedTrack.GRAIN
 	if way > 0:
@@ -123,7 +119,6 @@ static func _lay_down(track: RecordedFloor, from: PackedInt32Array, to: PackedIn
 		track.rows[at + RecordedTrack.LOOK] = to[0] if row == rows else from[0] & to[0]
 
 
-# what carries him goes up and down with him, that way there is nothing to keep
 static func _measure_from_him(track: RecordedFloor, him: RecordedPlayer) -> void:
 	var last := 0
 	for row in track.size():
@@ -140,7 +135,6 @@ static func _measure_from_ground(track: RecordedFloor, him: RecordedPlayer) -> v
 		if not track.carries(row):
 			continue
 		track.rows[at] -= _down_to_him(track, row, him)
-		# he was in the air
 		for between in range(before + 1, row):
 			var share := float(between - before) / (row - before)
 			var from := track.rows[before * track.columns + RecordedTrack.Y]
@@ -150,7 +144,6 @@ static func _measure_from_ground(track: RecordedFloor, him: RecordedPlayer) -> v
 		track.rows[row * track.columns + RecordedTrack.Y] = track.rows[before * track.columns + RecordedTrack.Y]
 
 
-# from its left end to where he is, less his own height
 static func _down_to_him(track: RecordedFloor, row: int, him: RecordedPlayer) -> int:
 	var at := row * track.columns
 	var him_at := him.place_at(track.first + row) * track.grain

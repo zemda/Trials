@@ -30,7 +30,6 @@ var weapon: ProjectileWeapon
 
 var _player: Player
 var _path_finder: Pathfinder
-# the speed the route follower runs at, the hound slows it down to keep its pack spaced
 var _speed: float = 160.0
 var _movement_profile: MovementProfile
 var _gravity_enabled: bool = true
@@ -84,17 +83,14 @@ func get_player() -> Player:
 	return _player if is_instance_valid(_player) else null
 
 
-## a ward bounces the player off it while this is true
 func is_harmful() -> bool:
 	return false
 
 
-## a shot turned back by a ward reached it
 func shot_down() -> void:
 	pass
 
 
-## True while it shoots down from a ceiling with a fixed arc
 func is_hanging() -> bool:
 	return false
 

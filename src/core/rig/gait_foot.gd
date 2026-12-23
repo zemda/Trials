@@ -4,22 +4,16 @@ extends RefCounted
 signal set_down
 
 const PEAK_EARLY := 0.8
-## below 1 it is clear of the ground sooner and comes down steeper
 const ROUND := 0.6
 const HANG_RATE := 18.0
-## how far below the floor a foot over a drop hangs (px)
 const HANG := 1.0
-## past this share of a swing its goal stays
 const AIM_UNTIL := 0.75
 
 var position := Vector2.ZERO
-## both false over a drop
 var stands := false
 var swings := false
-## the leg is too short to get here
 var taut := false
 var progress := 0.0
-## x its goal was looked for at
 var aim := INF
 var hold := TerrainProbe.Contact.new()
 var goal := TerrainProbe.Contact.new()
@@ -35,7 +29,6 @@ func stand_on(found: TerrainProbe.Contact) -> void:
 	_come_down()
 
 
-## how fast it already moves as it lifts and still moves as it comes down, 1 is the mean speed of the step
 func swing_to(found: TerrainProbe.Contact, lift: float, leaving := 0.0, arriving := 0.0) -> void:
 	_from = position
 	_lift = maxf(lift - maxf(found.point.y - position.y, 0.0), 0.0)
@@ -48,7 +41,6 @@ func swing_to(found: TerrainProbe.Contact, lift: float, leaving := 0.0, arriving
 	stands = false
 
 
-## the ground carries it, in the middle of a step too
 func ride(by: Vector2) -> void:
 	if stands:
 		position = hold.follow()
@@ -60,7 +52,6 @@ func ride(by: Vector2) -> void:
 			goal.point += by
 
 
-## from where it is now it bends to another place
 func redirect(found: TerrainProbe.Contact) -> void:
 	var along := _along(progress)
 	_from += (goal.point - found.point) * along / (1.0 - along)

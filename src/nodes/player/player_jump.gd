@@ -2,10 +2,8 @@ class_name PlayerJump
 extends RefCounted
 
 const NO_COYOTE: Array[StringName] = [&"GRAPPLING", &"SWINGING", &"DASH", &"SLAM_WINDUP", &"SLAM"]
-## px within which two touches of a wall facing one way are the same wall
 const SAME_WALL := 8.0
 
-## set by a spring until the player falls again, a released key can't cut that rise short
 var launched := false
 var wall_normal := Vector2.ZERO
 
@@ -14,7 +12,6 @@ var _coyote_left := 0.0
 var _wall_grace_left := 0.0
 var _was_on_wall := false
 var _wall_x := 0.0
-## side of the wall already jumped off, 0 when none
 var _spent_side := 0.0
 var _spent_x := 0.0
 
@@ -63,7 +60,6 @@ func from_wall() -> bool:
 	var data := _player.movement_data
 	_player.velocity.x = normal.x * data.speed / 1.7 # tweak this rng nums for better wall-jumps
 	var up := Input.is_action_pressed("move_up")
-	# a spent wall only pushes off
 	if (up or Input.is_action_pressed("move_down")) and spend_wall(normal):
 		_player.velocity.y = data.jump_velocity * (0.7 if up else 0.35)
 		if up:
@@ -72,7 +68,6 @@ func from_wall() -> bool:
 	return true
 
 
-## false when this wall already gave its height
 func spend_wall(normal: Vector2) -> bool:
 	if _spent_side != 0.0:
 		return false
@@ -124,7 +119,6 @@ func _track_wall(delta: float) -> void:
 		_wall_grace_left -= delta
 
 
-# only walking off an edge grants it, so it never adds a second jump or boost
 func _track_coyote(delta: float) -> void:
 	if _player.is_on_floor():
 		_coyote_left = _player.movement_data.coyote_time

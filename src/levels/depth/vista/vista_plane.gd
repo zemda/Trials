@@ -1,10 +1,8 @@
 class_name VistaPlane
 extends SubViewport
-## One sheet of the world behind the play plane, drawn at the size of its texels. Children live on it in texels of the sheet.
 
 const SHADER := preload("res://assets/shaders/depth/vista_plane.gdshader")
 const LIFE_SHADER := preload("res://assets/shaders/depth/vista_life.gdshader")
-## px it is drawn past the view when things move on it, their shadows fade out there as in the shader
 const EDGE := 24.0
 const ASLEEP := Vector2i(2, 2)
 const CASTERS: Array[StringName] = [&"caster_0", &"caster_1"]
@@ -37,7 +35,6 @@ const LAYS: Array[StringName] = [&"lay_0", &"lay_1"]
 ## samples between front and back, fewer are cheaper and lose the sides of thin things
 @export_range(1, 32) var side_steps := 32
 
-## texel in the upper left corner
 var base := Vector2.ZERO
 
 var _sheet: ColorRect
@@ -60,7 +57,6 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 
-## the casters are the planes in front of it that shadow it
 func build(context: DepthContext, casters: Array[VistaPlane]) -> void:
 	_casters = casters
 	_lively = get_child_count() > 0
@@ -81,7 +77,6 @@ func build(context: DepthContext, casters: Array[VistaPlane]) -> void:
 	move_child(_sheet, 0)
 
 
-## moves what stands on the sheet, what is painted by its structure stays
 func shift(by: Vector2) -> void:
 	for child in get_children():
 		if child is Node2D or child is Control:
@@ -92,7 +87,6 @@ func depth() -> float:
 	return 1.0 / near_scale - 1.0
 
 
-## looks at the part of the sheet behind the view, half is half the size of the view
 func follow(center: Vector2, half: Vector2, daylight: Color) -> void:
 	_center = center
 	size = size.max(Vector2i(((half + Vector2.ONE * _margin) * 2.0).ceil()) + Vector2i.ONE)
@@ -108,7 +102,6 @@ func follow(center: Vector2, half: Vector2, daylight: Color) -> void:
 			each.set_shader_parameter(CASTER_BASES[i], _casters[i].base)
 
 
-## keeps no picture while it is not seen
 func wake(awake: bool) -> void:
 	render_target_update_mode = UPDATE_ALWAYS if awake else UPDATE_DISABLED
 	process_mode = PROCESS_MODE_INHERIT if awake else PROCESS_MODE_DISABLED
@@ -116,33 +109,27 @@ func wake(awake: bool) -> void:
 		size = ASLEEP
 
 
-## the point of the sheet in the middle of the view
 func middle() -> Vector2:
 	return _center * near_scale
 
 
-## the middle of the view in the world
 func view_center() -> Vector2:
 	return _center
 
 
-## the point of the sheet that is seen behind a point of the play plane
 func behind(world: Vector2) -> Vector2:
 	return world - _center * (1.0 - near_scale)
 
 
-## the point of the play plane that is seen in front of a point of the sheet
 func in_front(point: Vector2) -> Vector2:
 	return point + _center * (1.0 - near_scale)
 
 
-## where a thing sees a point of the play plane, be the thing on a sheet or in front of the level
 static func seen_from(thing: Node2D, world: Vector2) -> Vector2:
 	var plane := thing.get_viewport() as VistaPlane
 	return thing.to_local(plane.behind(world) if plane != null else world)
 
 
-## what draws the sheet itself, null when there are only things on it
 func _paint(context: DepthContext) -> ShaderMaterial:
 	if structure == null:
 		return null
@@ -151,7 +138,6 @@ func _paint(context: DepthContext) -> ShaderMaterial:
 	return paint
 
 
-## hands the drawing to a shader, as names of tones where it can be
 func draw_into(paint: ShaderMaterial, suffix := "") -> void:
 	_tones = Sheet.shrink(structure)
 	paint.set_shader_parameter("structure" + suffix, structure)
@@ -167,12 +153,10 @@ func draw_still(paint: ShaderMaterial, suffix: String) -> void:
 	draw_into(paint, suffix)
 
 
-## how the drawing lies on the sheet, for the shaders
 func _lay() -> Vector4:
 	return Vector4(art_offset.x, art_offset.y, storey_shift, float(stacked) + (0.0 if _tones.is_empty() else 2.0))
 
 
-## for what is as thick as the sheet
 func _face(shader: Shader, context: DepthContext) -> ShaderMaterial:
 	var fresh := _material(shader, context)
 	fresh.set_shader_parameter(&"far_scale", far_scale)

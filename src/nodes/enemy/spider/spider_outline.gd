@@ -1,6 +1,5 @@
 class_name SpiderOutline
 extends SpiderTiles
-## The outline of the tiles a spider walks, measured along it as u.
 
 const MAX_EDGES := 4096
 
@@ -12,7 +11,6 @@ var length := 0.0
 var start_u := 0.0
 
 
-## Traces `reach` px of outline to each side of the point nearest to `near`; false when no outline is within `snap_distance`.
 func trace(map: TileMapLayer, near: Vector2, reach: float, snap_distance: float) -> bool:
 	_use_map(map)
 	var local_near := map.to_local(near)
@@ -125,7 +123,6 @@ func point_at(u: float, edge: int) -> Vector2:
 	return a.lerp(b, clampf((u - lengths[edge]) / span, 0.0, 1.0)) if span > 0.0 else a
 
 
-## The edge normal, turned towards the neighbouring edge's within `blend` px of a corner so that lifted feet round it.
 func lift_normal_at(u: float, edge: int, blend: float) -> Vector2:
 	var count := normals.size()
 	var normal := normals[edge]
@@ -190,7 +187,6 @@ func _segment_distance(point: Vector2, edge: int) -> float:
 	return point.distance_to(Geometry2D.get_closest_point_to_segment(point, a, b))
 
 
-## The outline point straight along `way` within `most` px, on a face turned against it: x is its u, or -1.
 func vertical_hit(from: Vector2, way: Vector2, most: float, facing: float) -> Vector2:
 	var best := Vector2(-1.0, INF)
 	for k in normals.size():

@@ -19,7 +19,6 @@ static func arcs(base: float, fixed: bool) -> Array[float]:
 	return result
 
 
-## positions after each tick of the projectile's own steps, the last is the contact point if it hits the world
 static func path(space: PhysicsDirectSpaceState2D, shape: Shape2D, mask: int, from: Vector2, velocity: Vector2, ticks: int, gravity: float, tick: float, frame0: int = -1, exclude: Array[RID] = []) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	var query := PhysicsShapeQueryParameters2D.new()

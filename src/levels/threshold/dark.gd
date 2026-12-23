@@ -1,9 +1,7 @@
 class_name Dark
 extends ViewQuad
-## the light around the player goes out and comes back on, stands in for the loading screen
 
 const SHADER := preload("res://assets/shaders/dark.gdshader")
-## how far the light reaches in px: nothing is dark, only he is left, nothing is left
 const LIT := 3000.0
 const ALONE := 60.0
 const OUT := 0.2
@@ -16,7 +14,6 @@ var _power := log(LIT):
 	set(value):
 		_power = value
 		shader_material().set_shader_parameter(&"reach", exp(value))
-## px it stays open while he waits for the next act
 var alone := ALONE
 var _fade: Tween
 
@@ -32,12 +29,10 @@ func _process(_delta: float) -> void:
 	shader_material().set_shader_parameter(&"light_from", GameManager.get_player().global_position + CHEST if is_there else middle)
 
 
-## done when nothing can be seen any more
 func close() -> void:
 	await _fade_to(OUT, CLOSE_TIME, Tween.EASE_IN).finished
 
 
-## he alone is seen for as long as it takes
 func linger(is_busy: Callable) -> void:
 	_fade_to(alone, OPEN_TIME, Tween.EASE_OUT)
 	while is_busy.call():

@@ -1,6 +1,5 @@
 class_name TrackRule
 extends PropRule
-## Every moving platform runs along something: the piece is a line that takes the points of its way.
 
 
 func place(context: DepthContext, into: PropLayer) -> void:

@@ -15,7 +15,6 @@ static func load_for(level_scene: String) -> Guide:
 	return load(path) as Guide if ResourceLoader.exists(path) else null
 
 
-## the leg from where the player respawns now, null when the level has no guide for it
 static func leg_for(level: LevelManager) -> GuideLeg:
 	var guide := load_for(level.scene_file_path)
 	return guide.leg_from(respawn_point(level)) if guide else null
@@ -35,7 +34,6 @@ func leg_from(origin: Vector2) -> GuideLeg:
 	return null
 
 
-## whether the recorded player ever stood with its feet inside the area
 func passes(area: Rect2) -> bool:
 	for leg in legs:
 		var player := leg.player()

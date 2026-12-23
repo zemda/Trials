@@ -15,7 +15,6 @@ func _rest() -> int:
 	return states[spider.rest_state()]
 
 
-## Where it walks on from here, the rear legs on that side lead the first step.
 func _pick_lead() -> void:
 	if spider.patrols():
 		spider.legs.lead(spider.direction)

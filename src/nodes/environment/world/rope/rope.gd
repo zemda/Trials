@@ -159,12 +159,10 @@ func let_go() -> void:
 	_solver.wake()
 
 
-# anchor first
 func bend_points() -> PackedVector2Array:
 	return _swing.bends.points()
 
 
-## the corner the held part hangs from, INF when it hangs free
 func corner_above() -> Vector2:
 	return _swing.bends.pivot(Vector2.INF)
 

@@ -22,7 +22,6 @@ func _ready() -> void:
 		_plate(targets, art != null)
 
 
-## the kit's texture for the key, the given classic one when the level has no kit or no such art
 func texture(classic: Texture2D) -> Texture2D:
 	var kit := MapKit.of(self)
 	return classic if kit == null else kit.textures.get(key, classic)
@@ -32,7 +31,6 @@ func has_art() -> bool:
 	return texture(null) != null
 
 
-# a second row holds the pictures lit from the other side, for what hangs or points to the left
 func _show_variant(target: Sprite2D, art: Texture2D) -> void:
 	var variants := Vector2i(art.get_size()) / cell
 	var place := Vector2i(target.global_position.round())

@@ -5,7 +5,7 @@ const NONE := -1
 
 var _task := NONE
 var _result: Variant
-# a callable does not keep its object
+# a Callable does not keep its object alive
 var _worker: Variant
 
 

@@ -1,9 +1,7 @@
 class_name CheckpointKitArt
 extends Node2D
 
-## where the flame sits against the checkpoint's origin, every kit draws it there
 const FLAME := Vector2(0.0, -45.0)
-## the checkpoint stands on the ground this far below its origin
 const GROUND := 17.0
 
 var _glow: Sprite2D

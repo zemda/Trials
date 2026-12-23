@@ -1,6 +1,5 @@
 class_name GhostHook
 extends Node2D
-## the hook of a recording: the line of the live one, thrown and held by what was recorded
 
 const LINE := preload("res://nodes/grappling_hook/hook_line.tscn")
 
@@ -42,7 +41,6 @@ func clear() -> void:
 
 
 func step(now: MotionInput.Hook, hand: Vector2, head: Vector2, delta: float) -> void:
-	# put elsewhere, no line across the way there
 	if _hand.is_finite() and _hand.distance_to(hand) > RecordedTrack.JUMP:
 		clear()
 	_hand_before = _hand if _hand.is_finite() else hand

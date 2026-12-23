@@ -1,8 +1,7 @@
 class_name Spider
 extends Node2D
-## Walks the outline of the tiles it was placed on and works its thread: drops on a player below, yo-yos on a rhythm, abseils between a ceiling and the floor below it, or swings. Not an Enemy, as the pathfinder casts that group.
 
-## The FSM's states, in the order of its state nodes.
+## same order as the state nodes
 enum State { STAND, WALK, PAUSE, TENSE, DROP, HANG, CLIMB, LOST, REAR, SWING }
 
 const MODES: Array[String] = ["ambush", "yoyo", "abseil", "swing"]
@@ -240,7 +239,6 @@ func rest_state() -> StringName:
 	return &"WALK" if patrols() else &"STAND"
 
 
-## Hangs the body on a new thread from `top`, `length` px along `way`.
 func start_descent(top: Vector2, length: float, way: Vector2) -> void:
 	descent.begin(top, length, way, body.angle, body_angle)
 	descent.to_perch = perch_index
@@ -284,12 +282,10 @@ func _touch_player() -> void:
 	player.camera.shake(2.0, 0.12)
 
 
-## Where the thread is fixed while the spider hangs on it.
 func thread_anchor() -> Vector2:
 	return thread_anchor_point
 
 
-## Current thread length from its anchor to the spinnerets, 0 while walking.
 func thread_length() -> float:
 	if not on_thread:
 		return 0.0
@@ -316,7 +312,6 @@ func mode_name() -> String:
 	return mode.name
 
 
-## Hip, knee and foot of every leg at this tick, as the legs are drawn.
 func leg_joints() -> Array[PackedVector2Array]:
 	var hips := PackedVector2Array()
 	var knees := PackedVector2Array()

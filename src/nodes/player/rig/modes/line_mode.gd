@@ -1,6 +1,5 @@
 class_name LineMode
 extends RigMode
-## flung above what the line hangs from he holds on with one hand and balances with the other
 
 @export_range(0.0, 1.5) var max_tilt := 0.65
 ## how much lower than standing he hangs (px)
@@ -30,33 +29,25 @@ extends RigMode
 @export var fast_lean := 0.16
 @export var fast_roll := 0.06
 
-## the least he still weighs, so being flung does not turn him over
 const LIGHT := 250.0
 const HARDEST_PULL := 2200.0
-## how much of the line has to lead down for one hand to let go, and up again for it to come back
 const LEADS_DOWN := 0.25
 const LEADS_UP := -0.05
 const LOOK_SPEED := 160.0
 const LOOK_AWAY := 0.75
-## how far along a long line he looks (px)
 const LOOK_UP := 200.0
-## how far the line leans over the body before that swings through to its other side
 const SWING_THROUGH := 0.12
 const AHEAD := 0.06
-## share of a tight line to the side from which the legs only hang
 const SLANTED := 0.2
 const GRIP := Vector2(0.0, -Climbable.GRIP_HEIGHT)
-## px he hangs beside a line for one radian that he leans over to it
 const LEANS_OVER := 32.0
 
 var _pull := RigSpringVector.new(5.0, 1.0)
 var _beside := RigSpring.new(3.5, 0.9)
 var _fists := HandOverHand.new()
-## from one fist to the other as they pull
 var _heave := RigSpring.new(3.4, 0.5)
 var _facing := 1.0
 var _one_hand := false
-## the side of the line the body hangs on
 var _side := 1.0
 
 
@@ -64,7 +55,6 @@ func _enter() -> void:
 	var input: MotionInput = host.input
 	_one_hand = false
 	_facing = signf(input.velocity.x) if absf(input.velocity.x) > DRIFT else steer_facing(input, host.body.facing)
-	# the side it leans away from on its whole way
 	var aside := input.line_end().x - input.position.x if input.tight else 0.0
 	_side = -signf(aside) if absf(aside) > beside else _facing
 	_beside.snap(0.0)
@@ -87,7 +77,6 @@ func pose(intent: RigIntent, input: MotionInput, body: RigBody, delta: float) ->
 		_side = signf(off)
 	elif (way.x - ahead) * _side > SWING_THROUGH:
 		_side = -_side
-	# climbing along it he would look at nothing but the line
 	var look := clampf(input.velocity.x / LOOK_SPEED, -1.0, 1.0) if not (input.tight and input.on_rope) else 0.0
 	intent.turn = lerpf(LOOK_AWAY * _side, signf(look), absf(look)) * _facing
 	var swung := atan2(-weight.x, maxf(weight.y, LIGHT))

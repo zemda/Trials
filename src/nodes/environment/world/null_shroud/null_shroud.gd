@@ -2,7 +2,6 @@ class_name NullShroud
 extends Area2D
 
 const KIT_KEY: StringName = &"veil"
-## the lower edge of the veil, repeated sideways, a thin line goes round it without one
 const HEM_KIT_KEY: StringName = &"veil_hem"
 const TILE := 16.0
 const VEIL: Texture2D = preload("res://assets/sprites/world/shade/veil.svg")

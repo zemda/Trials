@@ -10,7 +10,6 @@ const TRAIL_WIDTH := 2.0
 @export_range(0.0, 2.0) var crumble_time: float = 0.5
 
 var _stuck_ticks_left := -1
-## until then it lies on the bow, and the quiller shows it
 var _is_off := false
 
 @onready var _head: Sprite2D = $Sprite2D
@@ -60,7 +59,6 @@ func _switch_sides() -> void:
 	_go_out()
 
 
-## it can no longer kill him
 func _go_out() -> void:
 	_tip.visible = false
 	color = MapKit.edge_of(self)
@@ -68,7 +66,6 @@ func _go_out() -> void:
 	_trail.gradient.set_color(1, Color(color, 0.9))
 
 
-## switch targets only answer to a bolt a ward has turned back
 func _pass_through_targets(on: bool) -> void:
 	for node in get_tree().get_nodes_in_group(SwitchTarget.GROUP):
 		var target := node as PhysicsBody2D

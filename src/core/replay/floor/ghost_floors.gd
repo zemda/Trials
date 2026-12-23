@@ -1,17 +1,12 @@
 class_name GhostFloors
 extends Node2D
-## a thin line for each floor of a recording that is not there now
 
 const THIN := 2.0
-## rows it takes to come and to go
 const FADE := 6.0
-## px a floor of today may be off it
 const CLOSE := 3.0
 const POINTS := 25
 const UNSEEN := -99
-## ground of today may lie where it was
 const OVER_GROUND := 1
-## where along it one of today is looked for
 const PROBES: Array[float] = [0.15, 0.5, 0.85]
 
 
@@ -91,7 +86,6 @@ func _place(shown: Shown, at: float, fade: float) -> void:
 		shown.line.points = [Vector2.ZERO, run]
 
 
-# a part may begin and end while he stands on it
 func _share_of_fade(track: RecordedFloor, at: float) -> float:
 	var comes := (at + RecordedFloor.AROUND + 1.0) / FADE if track.first > 0 else 1.0
 	var goes := (track.size() + _after(track) - at) / FADE if track.first + track.size() < _part.samples else 1.0
@@ -113,7 +107,6 @@ func _is_floor_now(left: Vector2, run: Vector2) -> bool:
 	return true
 
 
-# through his feet, and back once he is off it
 func _bend(shown: Shown, left: Vector2, run: Vector2, at: float) -> void:
 	var on := minf(at, shown.track.size() - 1)
 	while on >= 0.0 and not shown.track.carries(int(on)):

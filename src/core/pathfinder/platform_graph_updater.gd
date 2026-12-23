@@ -4,7 +4,6 @@ extends RefCounted
 var _graph: PlatformGraph
 var _builder: PlatformGraphBuilder
 var _candidates: Array[Vector2i] = [Vector2i.ZERO, Vector2i.UP]
-## cells around a changed cell whose nodes can have an edge the change breaks or opens
 var _influence := Rect2i()
 
 

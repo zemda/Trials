@@ -1,6 +1,6 @@
 class_name RigLayout
 extends RefCounted
-## a pose in whole cells. each leg counts them from its foot and a gripping arm from its hand, so those do not jitter
+## legs count cells from the foot and a gripping arm from its hand, so those do not jitter
 
 const HEAD_SIZE := Vector2(24.0, 16.0)
 const HEART_ROWS := 8
@@ -8,21 +8,16 @@ const TORSO_LEAST := 4
 const TORSO_MOST := 48
 const HEART_LEFT := -5.0
 const EYE := 4
-## from the middle of the head, for a figure facing us
 const EYE_LEFTS: Array[float] = [-6.0, 2.0]
 const EYE_ROW := 8
-## how far to the side of the head an eye can be seen
 const FACE := 8
 const EYE_SEEN := 2
 const OUTLINE := 2
 const ARM_WIDTH := 4
-## how far from its resting place a hand still counts as hanging
 const HAND_SLACK := 1.3
 const HIDDEN_SLACK := 2.6
 const HAND_REST := Vector2(2.0, 4.0)
-## a far hand this close to the middle of the torso is behind it
 const BEHIND := 8.5
-## how far a planted foot may be from under its hip to be drawn standing
 const FOOT_SLACK := 2.2
 const THIGH_WIDTH := 6
 const FOOT_WIDTH := 4
@@ -31,16 +26,11 @@ const FOOT_WIDTH := 4
 class Limb:
 	const MOST := 96
 	const SECTIONS := 3
-	## world place its cells count from
 	var origin := Vector2.ZERO
-	## top left cell of the brush at every step, from the joint out
 	var cells := PackedVector2Array()
 	var count := 0
-	## of the brush at the joint, one thinner with every section
 	var width := 0
-	## first step of each section, and the end
 	var starts := PackedInt32Array([0, 0, 0, 0])
-	## drawn as in the old idle frame
 	var resting := false
 	var hidden := false
 
@@ -76,29 +66,23 @@ class Limb:
 		var last := maxi(count - 1, 1)
 		for section in range(1, by + 1):
 			starts[section] = mini(floori((section - 0.5) * last / by) + 1, count)
-		# two cells thinner is one cell in from the left and the top
 		for i in range(starts[2], count):
 			cells[i] += Vector2.ONE
 
 
-## lines the cells up with a grid fixed in the world instead of moving with the body
 var world_grid := false
 var origin := Vector2.ZERO
-## top left cell of the head
 var head := Vector2.ZERO
-## x of the torso per row, from the chin down
 var torso_top := 0
 var torso := PackedInt32Array()
 var torso_rows := 0
 var heart_top := 0
 var heart_shift := 0
-## visible part of each eye, from the head
 var eyes: Array[Rect2] = [Rect2(), Rect2()]
 var eyes_shut := false
 var arms: Array[Limb] = [Limb.new(), Limb.new()]
 var legs: Array[Limb] = [Limb.new(), Limb.new()]
 var near := 0
-## the arms go up behind the head
 var hanging := false
 
 
@@ -155,7 +139,6 @@ func _read_arm(pose: RigPose, side: int, chest_x: float) -> void:
 	var rest := Vector2(HAND_REST.x if side == 1 else -HAND_REST.x, HAND_REST.y)
 	var off := (at - (shoulder - origin) / RigPose.CELL).distance_to(rest)
 	arm.resting = not gripping and off < (HIDDEN_SLACK if arm.hidden else HAND_SLACK)
-	# with the arms up the near one runs into the shoulder even while it rests
 	var traced := not arm.resting or (hanging and side == near)
 	if not traced or (arm.hidden and not gripping):
 		arm.clear(((shoulder - origin) / RigPose.CELL - Vector2.ONE * ARM_WIDTH * 0.5).round())
@@ -175,7 +158,6 @@ func _read_leg(pose: RigPose, side: int) -> void:
 	leg.trace(hip, pose.points[RigPose.KNEE_L + side], ankle, width, thinner)
 
 
-## the leg towards us is the wide one, as in the old sprite
 static func leg_width(yaw: float, side: int) -> int:
 	var turn := clampf(yaw, -0.5, 0.5) * 2.0
 	return 5 + roundi(turn if side == 0 else -turn)

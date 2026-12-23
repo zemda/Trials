@@ -1,19 +1,13 @@
 class_name RecordedFloor
 extends RecordedTrack
-## a floor he used that may be gone or elsewhere now, from its left end to its right one
 
 enum { RUN_X = POSE, RUN_Y }
 
 const ACROSS := RUN_Y + 1
-## he is on it in this row
 const CARRIES := 4
-## it hangs on its ends and gives under him
 const HANGS := 8
-## it was gone right after him
 const ENDS := 16
-## rows it is shown for before he comes and after he left
 const AROUND := 15
-## its ends are kept to a pixel, how high it is to half of one
 const COARSE := 4
 const SIDE := 8
 
@@ -32,7 +26,6 @@ func add(left: Vector2, right: Vector2, look: int) -> void:
 	rows[at + RUN_Y] = coarse(right.y * grain) - coarse(left.y * grain)
 
 
-## what came after he left it for good is not kept
 func close(rows_since: int, is_gone: bool) -> void:
 	rows.resize(rows.size() - rows_since * columns)
 	if is_gone:
@@ -70,7 +63,6 @@ static func coarse(steps: float, to := COARSE) -> int:
 	return roundi(steps / to) * to
 
 
-## before and after its rows it goes on as it went
 func left_between(at: float) -> Vector2:
 	var last := size() - 1
 	if at < 0.0:

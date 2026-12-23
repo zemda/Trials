@@ -5,14 +5,11 @@ enum { X, Y, TURN, LOOK, POSE }
 
 const SHOWN := 1
 const FLIPPED := 2
-## steps to a pixel and to a radian
 const GRAIN := 8.0
 const TURN_GRAIN := 4096.0 / TAU
-## further than this from one sample to the next it was put there (px)
 const JUMP := 160.0
 
 var path := ""
-## sample of the part its first row belongs to
 var first := 0
 var columns := POSE
 var grain := GRAIN

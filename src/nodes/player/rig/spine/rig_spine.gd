@@ -1,13 +1,9 @@
 class_name RigSpine
 extends RefCounted
-## hips, chest and head, each sprung above the one before it
 
-## each from the end of the one below
 const HIPS := Vector2(0.0, -6.0) * RigPose.CELL
 const TORSO := Vector2(0.0, -10.0) * RigPose.CELL
-## what a hanging body turns about, the middle of its hitbox
 const PIVOT := Vector2(0.0, -15.0) * RigPose.CELL
-## half a head, it leans over the chest but never turns
 const HEAD := Vector2(0.0, -8.0) * RigPose.CELL
 const HEAD_TILT := 0.6
 const GLANCE := RigPose.CELL
@@ -17,7 +13,6 @@ const HALF_TORSO := 8.0 * RigPose.CELL
 var hips := Vector2.ZERO
 var chest := Vector2.ZERO
 var head := Vector2.ZERO
-## positive with the head to the right (rad)
 var tilt := 0.0
 
 var _hips: RigMass
@@ -64,7 +59,6 @@ func step(stand: Vector2, carried: Vector2, intent: RigIntent, habits: RigHabits
 	head = _head.step(chest + neck + nod, delta, carried + chest - chest_was, give.z)
 
 
-## gravity pulls every part alike, so nothing hangs back in a free fall (px/s)
 func fall(speed: float) -> void:
 	_hips.velocity.y += speed
 	_chest.velocity.y += speed

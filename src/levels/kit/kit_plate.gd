@@ -1,15 +1,12 @@
 class_name KitPlate
 extends DepthPlane
 
-## where the copies sit between the play plane and the back of the ground, back one first
 const STEPS: Array[float] = [0.4, 0.2]
-## behind the art and the ground, in front of the ground's own depth
 const PLATE_Z := -1
 
 var _sources: Array[Sprite2D] = []
 
 
-## darker copies of static art that sink into the level like the ground does
 static func attach(owner: Node2D, tint: Color, depth: DepthDressing, sources: Array[Sprite2D]) -> void:
 	for step in STEPS:
 		var plate := KitPlate.new()

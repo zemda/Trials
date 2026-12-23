@@ -1,6 +1,5 @@
 class_name LightBinding
 extends PhaseBinding
-## lumen blocks are solid while their cell is inside the radius of a lit lantern
 
 const KIT_KEY: StringName = &"lumen"
 const GHOST_KEY: StringName = &"lumen_ghost"

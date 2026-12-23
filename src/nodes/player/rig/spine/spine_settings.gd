@@ -1,6 +1,5 @@
 class_name SpineSettings
 extends Resource
-## hz and damping are across and up, limits is how far a mass can be pulled out of its place (cells)
 
 @export_group("Hips", "hips_")
 @export var hips_hz := Vector2(11.0, 4.5)

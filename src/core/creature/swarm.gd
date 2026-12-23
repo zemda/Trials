@@ -1,28 +1,20 @@
 class_name Swarm
 extends RefCounted
-## many small bodies in the air, each on a spring of its own. every tick somebody says which of them do what
 
 enum Flight { LOOSE, FIRM, CALM }
 
-## a spring pulls no harder than from so far off (px), so whoever is late only flies
 const FAR: PackedFloat32Array = [26.0, 9.0, 12.0]
-## round a body that far apart nothing is left open
 const GOLDEN := 2.3999632
 
-## in the world: where they are, were a tick ago and want to be
 var at := PackedVector2Array()
 var was := PackedVector2Array()
 var goals := PackedVector2Array()
 var rate := PackedVector2Array()
-## 0 to 1, what makes one differ from the next
 var own := PackedFloat32Array()
-## round something: how far on its way each is (rad), how wide that is (px), how fast it goes (rad/s)
 var ways := PackedVector3Array()
-## in the mass, from its middle
 var places := PackedVector3Array()
 
 var _springs: PackedVector4Array
-## RigSpring.motion_over() of each body for each flight
 var _motions: Array[PackedVector4Array] = []
 var _delta := 0.0
 
@@ -41,7 +33,6 @@ func size() -> int:
 	return at.size()
 
 
-## these fill a ball evenly, the first ones its middle. nothing is nearer to it than hollow, a share of the whole
 func fill(from: int, to: int, wide: float, hollow := 0.0) -> void:
 	for i in range(from, to):
 		var nth := i - from + 0.5
@@ -57,7 +48,6 @@ func begin(delta: float) -> void:
 		_motions = [_solve(Flight.LOOSE), _solve(Flight.FIRM), _solve(Flight.CALM)]
 
 
-## all are where they want to be at once
 func settle() -> void:
 	at = goals.duplicate()
 	was = goals.duplicate()
@@ -73,7 +63,6 @@ func gather(who: PackedInt32Array, middle: Vector2, turned: Basis, air: OpenAir)
 	_pull(who, Flight.FIRM)
 
 
-## each on its own way round a place, the nearer to it the more there are. a floor throws them back
 func circle(who: PackedInt32Array, middle: Vector2, least: Vector2, most: Vector2, quick: float, air: OpenAir) -> void:
 	var from := air.from
 	var to := air.to
@@ -84,7 +73,6 @@ func circle(who: PackedInt32Array, middle: Vector2, least: Vector2, most: Vector
 	_pull(who, Flight.LOOSE)
 
 
-## along a path, forward on one side of it and back on the other. path is a ring, one place a tick, and the end of it sways
 func stream(who: PackedInt32Array, path: PackedVector2Array, latest: int, head: Vector2, wide: float, quick: float, sway: float, air: OpenAir) -> void:
 	var length := path.size()
 	var side := head.orthogonal()
@@ -96,7 +84,6 @@ func stream(who: PackedInt32Array, path: PackedVector2Array, latest: int, head: 
 	_pull(who, Flight.LOOSE)
 
 
-## two arms round a place that begin on one side of it and go no lower than that. the first ones reach the furthest
 func surround(who: PackedInt32Array, middle: Vector2, from: float, reach: float, wide: float, low: float) -> void:
 	for k in who.size():
 		var i := who[k]
@@ -107,7 +94,6 @@ func surround(who: PackedInt32Array, middle: Vector2, from: float, reach: float,
 	_pull(who, Flight.LOOSE)
 
 
-## down to the goals they already have
 func land(who: PackedInt32Array) -> void:
 	_pull(who, Flight.CALM)
 

@@ -1,8 +1,6 @@
 class_name RigPainter
 extends RefCounted
-## draws a pose from the parts of the old sprite, for the live figure, its ghosts and the limp body
 
-## all parts on one sheet, so the renderer draws the figure in one go
 const SHEET := preload("res://assets/sprites/player/rig/rig_sheet.svg")
 const HEAD := Rect2(0, 0, 24, 16)
 const EYE := Vector2(38, 6)
@@ -17,7 +15,6 @@ const SOLE := Vector2(44, 12)
 const ARM_NEAR := Vector2(44, 0)
 const ARM_FAR := Vector2(52, 0)
 const ARM_SIZE := Vector2(6, 10)
-## limb brushes by width, the edges are the same grown by the outline
 const BRUSHES: Array[Rect2] = [Rect2(), Rect2(), Rect2(), Rect2(),
 		Rect2(0, 18, 4, 4), Rect2(6, 18, 5, 5), Rect2(13, 18, 6, 6)]
 const EDGES: Array[Rect2] = [Rect2(), Rect2(), Rect2(), Rect2(),
@@ -27,11 +24,9 @@ const OUTLINE := Vector2(RigLayout.OUTLINE, RigLayout.OUTLINE)
 const TORSO_HALF := 8
 const EYE_SHUT_ROW := Vector2(0.0, 2.0)
 const EYE_SHUT_SIZE := 2.0
-## cells at the shoulder where an arm runs into the chest without a line
 const SHOULDER_OPEN := 3
 const HIP_OPEN := 6
 const FIST := 5
-## where the resting arms sit from the shoulder's first cell, left and right
 const ARM_AT: Array[Vector2] = [Vector2(-4, 0), Vector2(2, 0)]
 
 static var _passing := RigLayout.new()
@@ -71,13 +66,11 @@ static func paint(canvas: CanvasItem, pose: RigPose, layout := _passing) -> void
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-## only the fists that hold something, for a figure whose ropes run over it
 static func paint_held(canvas: CanvasItem, pose: RigPose) -> void:
 	_passing.read(pose)
 	paint_fists(canvas, pose, _passing)
 
 
-## the layout has to have read this pose
 static func paint_fists(canvas: CanvasItem, pose: RigPose, layout: RigLayout) -> void:
 	for side in 2:
 		if pose.gripping[side] == 1:
@@ -134,7 +127,6 @@ static func _torso(canvas: CanvasItem, layout: RigLayout) -> void:
 		row = next
 
 
-## over the legs, so it stays whole
 static func _heart(canvas: CanvasItem, layout: RigLayout) -> void:
 	canvas.draw_set_transform(layout.origin, 0.0, SCALE)
 	var first := layout.heart_top - layout.torso_top
@@ -151,7 +143,6 @@ static func _heart(canvas: CanvasItem, layout: RigLayout) -> void:
 		row = next
 
 
-## the row after the last one straight under this one
 static func _straight(layout: RigLayout, row: int, end: int) -> int:
 	var next := row + 1
 	while next < end and layout.torso[next] == layout.torso[row]:

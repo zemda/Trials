@@ -1,16 +1,11 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 
-// the drawing holds names of tones, see Sheet
 uniform vec4 tones[64] : source_color;
 uniform bool named = false;
-// s the world has gone on
 uniform float clock = 0.0;
-// rows of the drawing where nothing moves any more and where all of it does
 uniform vec2 rows = vec2(300.0, 160.0);
-// texels it is lifted at the left and at the right end
 uniform vec2 lifts = vec2(1.0, 9.0);
-// texel a lamp turns at, how far behind it the water stands
 uniform vec2 lamp = vec2(-1e4);
 uniform float behind = 120.0;
 uniform float turns = 0.8;
@@ -55,7 +50,6 @@ void fragment() {
 	if (own.a < 0.5) {
 		discard;
 	}
-	// foam runs down where the water comes over
 	float column = floor(at.x * 0.5);
 	float falls = fract(hash(column) * 7.0 + at.y * (0.004 + 0.004 * hash(column + 9.0)) - clock * (0.55 + 0.5 * hash(column + 3.0)));
 	float pale = smoothstep(0.12, 0.40, own.g);

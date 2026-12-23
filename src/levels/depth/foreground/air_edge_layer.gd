@@ -1,8 +1,6 @@
 class_name AirEdgeLayer
 extends ViewEdgeLayer
-## Front pieces of a world whose time stands while the player does: one that is half gone stays so until he moves or leaves the ground.
 
-## seconds in which they may still come after the level has started
 const SETTLES := 1.0
 
 var _law: WorldLaw

@@ -1,7 +1,6 @@
 @abstract
 class_name Climbable
 extends Node2D
-## What he holds on to and climbs.
 
 const GROUP := &"ropes"
 const GRIP_HEIGHT := 15.0
@@ -34,12 +33,10 @@ static func hands_of(player: Player) -> Vector2:
 @abstract func is_held() -> bool
 
 
-## his hands take turns on it, it does not only carry him along
 func is_climbed() -> bool:
 	return Input.get_axis(&"climb_rope_up", &"climb_rope_down") != 0.0
 
 
-## it does not swing with him, he leans along it
 func is_tight() -> bool:
 	return false
 
@@ -47,7 +44,6 @@ func is_tight() -> bool:
 @abstract func grab(player: Player) -> void
 
 
-## one tick with the player on it, returns his velocity
 @abstract func swing(input_axis: float, climb_axis: float, delta: float) -> Vector2
 
 
@@ -57,7 +53,6 @@ func is_tight() -> bool:
 @abstract func let_go() -> void
 
 
-## from its upper end to his hands
 @abstract func held_length() -> float
 
 
@@ -67,9 +62,7 @@ func is_tight() -> bool:
 @abstract func point_at(link: int) -> Vector2
 
 
-## the corner the held part hangs from, INF when it hangs free
 @abstract func corner_above() -> Vector2
 
 
-## its upper end first
 @abstract func bend_points() -> PackedVector2Array

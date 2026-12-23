@@ -1,7 +1,6 @@
 @abstract
 class_name LimpFigure
 extends Node2D
-## The figure without a will of its own: seven of its joints are points of a VerletBody, the rest of the pose follows them.
 
 
 enum { HEAD, CHEST, HIPS, HAND_L, HAND_R, FOOT_L, FOOT_R, COUNT }
@@ -9,9 +8,7 @@ enum { HEAD, CHEST, HIPS, HAND_L, HAND_R, FOOT_L, FOOT_R, COUNT }
 const FROM_POSE: Array[int] = [RigPose.HEAD, RigPose.CHEST, RigPose.HIPS, RigPose.HAND_L, RigPose.HAND_R, RigPose.FOOT_L,
 		RigPose.FOOT_R]
 const HALF_HEAD := Vector2(0.0, 8.0) * RigPose.CELL
-## wider than tall, so tipped over the head is further from the chest
 const HEAD_ASIDE := 7.0 * RigPose.CELL
-## it is always drawn upright, the hips at most this far beside the chest and at least this far below
 const TORSO := Vector2(3.0, 6.0) * RigPose.CELL
 const LEG := 7.5 * RigPose.CELL
 const GRAVITY := Vector2(0.0, 900.0)
@@ -27,7 +24,6 @@ func _go_limp(pose: RigPose) -> void:
 	_pose.eyes = Vector2.ZERO
 	_pose.gripping.fill(0)
 	_pose.planted.fill(0)
-	# behind the head
 	_pose.arms_up = true
 	_bones = VerletBody.new()
 	for i in COUNT:
@@ -66,7 +62,6 @@ func _follow_bones() -> void:
 		_bend(RigPose.HIP_L + side, RigPose.KNEE_L + side, RigPose.FOOT_L + side, LegPair.LENGTH, out.x)
 
 
-## outwards, or up when the limb lies on the floor
 func _bend(root: int, joint: int, tip: int, length: float, out: float) -> void:
 	var points := _pose.points
 	var sway := (points[tip] - points[root]).normalized().orthogonal().dot(Vector2(out, -0.6))

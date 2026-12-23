@@ -20,7 +20,6 @@ func watch(leg: GuideLeg, level: LevelManager, player: Player) -> void:
 	_playback.play(leg, player, level)
 	_playback.finished.connect(_close)
 	_camera.limit_enabled = _player_camera.limit_enabled
-	# not the player camera's, a held view would let the figure run out of the picture
 	_camera.limit_left = int(level.camera_limit_left)
 	_camera.limit_right = int(level.camera_limit_right)
 	_hold_figure()
@@ -42,7 +41,6 @@ func _process(_delta: float) -> void:
 		_hold_figure()
 
 
-# a room's own view goes past the level's top and bottom, he has to be seen there too
 func _hold_figure() -> void:
 	var y := int(_playback.figure().global_position.y)
 	var top := int(_level.camera_limit_top)
@@ -51,7 +49,6 @@ func _hold_figure() -> void:
 	_camera.limit_bottom = bottom + _past(y - bottom)
 
 
-# nothing while he is well inside, clear of the lines of text once he is out
 func _past(out: int) -> int:
 	var near := maxi(out + MARGIN, 0)
 	return near + mini(near, MARGIN)

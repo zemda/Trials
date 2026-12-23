@@ -1,6 +1,5 @@
 class_name TitleWord
 extends Node2D
-## the name of the game in stone, its origin is the ground in the gap where the I broke off
 
 signal heart_beat
 
@@ -35,14 +34,12 @@ func go_dark() -> void:
 	_show.advance(0.0)
 
 
-## a heartbeat, then the light runs from the gap to both ends
 func wake() -> void:
 	is_awake = true
 	_show.play(&"wake")
 	_show.queue(&"awake")
 
 
-## no time to watch it
 func hurry() -> void:
 	if _show.current_animation == &"wake":
 		light_up()

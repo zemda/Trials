@@ -2,9 +2,7 @@ extends MenuPage
 
 const SHOWN := 10
 const RANK_WIDTH := 28.0
-## a new board holds one entry that is no time
 const NO_TIME := 999000.0
-## the boards to pick from open no higher than the page
 const PICK_SIZE := Vector2i(236, 180)
 
 var _fetch_count := 0
@@ -57,7 +55,7 @@ func _load() -> void:
 	var board: String = LeaderboardManager.get_all_leaderboards()[_option.selected].id
 	say("Loading leaderboard data...")
 	if Talo.identity_check() != OK:
-		say("Not signed in. Check the network and restart the game.")
+		say("Player not authenticated. Please restart the game.")
 		return
 	var found := await Talo.leaderboards.get_entries(board, 0)
 	if fetch != _fetch_count:

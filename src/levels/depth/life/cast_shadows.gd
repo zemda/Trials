@@ -1,9 +1,7 @@
 class_name CastShadows
 extends Node2D
-## The footlights throw everyone on the stage large onto the sheet this lives on. A lamp left and a lamp right of him, so a second shadow takes over as he walks on.
 
 const SOFT := preload("res://assets/shaders/stage/thrown_shadow.gdshader")
-## share of the light under which a shadow is not worth drawing
 const FAINT := 0.08
 
 ## how much bigger than him, on the sheet

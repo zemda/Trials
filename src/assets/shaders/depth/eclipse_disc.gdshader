@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// the alpha of the art tells how much of the disc has to be covered before a texel shows, the disc itself always does
 uniform vec2 shadow;
 uniform float radius = 46.0;
 uniform vec3 dark : source_color = vec3(0.05);

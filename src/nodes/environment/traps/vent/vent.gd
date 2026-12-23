@@ -112,7 +112,6 @@ func stage() -> int:
 	return Stage.IDLE
 
 
-## a slam that lands on the grate while it hisses
 func slammed(feet: Vector2) -> void:
 	var offset := feet - global_position
 	if state == Stage.WARN and absf(offset.x) <= width * TILE * 0.5 and absf(offset.y) <= SLAM_REACH:

@@ -1,6 +1,5 @@
 class_name Web
 extends Node2D
-## Heavy cloth without an end, it comes over a drum and runs down in folds.
 
 const BENDS := 5
 const COLUMNS := 44

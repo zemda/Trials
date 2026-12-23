@@ -1,6 +1,5 @@
 class_name AssassinLegs
 extends LegSet
-## two short legs: quick steps, knees up in a leap, and they reach for the ground when it comes down
 
 const REST: PackedFloat32Array = [1.9, -1.9]
 const STEPS: PackedFloat32Array = [0.0, 0.5]
@@ -9,7 +8,6 @@ const FALLS := 180.0
 const RISING: PackedVector2Array = [Vector2(5.0, 2.0), Vector2(2.6, 4.2)]
 const FALLING: PackedVector2Array = [Vector2(5.2, 7.0), Vector2(0.4, 8.4)]
 
-## how far in front of it they stand (px)
 var ahead := 0.0
 
 var _ways: PackedFloat32Array = [1.0, 1.0]

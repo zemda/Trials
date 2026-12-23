@@ -1,9 +1,7 @@
 class_name ShadeView
 extends Node2D
-## the player's own figure turned against them, as a mirror would show it
 
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
-## so far outside of the view it is still drawn (px)
 const MARGIN := 64.0
 
 var _group: TintedRig
@@ -37,7 +35,6 @@ func follow(player: Player) -> void:
 
 func mirror(flip: Transform2D) -> void:
 	transform = flip
-	# the rig group is top level, it takes the flip itself
 	_group.transform = flip
 
 
@@ -55,7 +52,6 @@ func _physics_process(delta: float) -> void:
 		_shown = false
 		_group.visible = false
 		return
-	# the classic player has no rig running, then this one is stepped from what the echo is stepped from
 	if _source != null and _source.is_physics_processing():
 		_copy_pose()
 	else:

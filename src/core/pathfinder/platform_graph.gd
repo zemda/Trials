@@ -1,6 +1,5 @@
 class_name PlatformGraph
 extends RefCounted
-## build() can run on a worker thread as it only reads the snapshot and the profile, queries are main thread only
 
 var profile: MovementProfile
 var snapshot: TileSnapshot
@@ -10,11 +9,9 @@ var version := 0
 
 var node_count := 0
 var node_cell: Array[Vector2i] = []
-## -1 for no node, -node - 2 for a node that went away and keeps its number for when it comes back
 var node_index := PackedInt32Array()
 var node_support := PackedByteArray()
 
-## edges of node n are edge_first[n] to edge_first[n + 1] - 1
 var edge_first := PackedInt32Array()
 var edge_from := PackedInt32Array()
 var edge_to := PackedInt32Array()
@@ -41,7 +38,6 @@ func build() -> void:
 	build_usec = Time.get_ticks_usec() - started
 
 
-## Redoes only the nodes and edges that the snapshot cells changed since the build can affect
 func update(changed: Array[Vector2i]) -> void:
 	var started := Time.get_ticks_usec()
 	_reachable_cache.clear()
@@ -50,7 +46,6 @@ func update(changed: Array[Vector2i]) -> void:
 	update_usec = Time.get_ticks_usec() - started
 
 
-## How many of the sorted changed cells are near enough to the first one to be updated together
 func cluster_size(sorted: Array[Vector2i]) -> int:
 	return _updater.cluster_size(sorted)
 

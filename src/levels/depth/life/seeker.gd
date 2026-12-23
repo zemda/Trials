@@ -1,6 +1,5 @@
 class_name Seeker
 extends Node2D
-## Turns a thing on a sheet, drawn pointing right, to something in the world by clockwork: waits until it has drifted off, runs after it and brakes in time.
 
 @export var target: Node2D
 ## degrees between which it can turn, 0 is right and -90 up

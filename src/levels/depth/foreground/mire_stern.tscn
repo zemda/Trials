@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="2_s"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_stern.svg" id="3_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/front_stern.png" id="3_t"]
 
 [node name="MireStern" type="Node2D"]
 script = ExtResource("1_f")

@@ -1,6 +1,5 @@
 class_name WhenSwitched
 extends Node
-## Its parent goes along with a plate or an eye: a beam sinks, a chain runs, a wheel turns. It swings into its place.
 
 @export var channel := ""
 ## which of several plates or eyes on this channel, counted from the left, -1 goes with any of them
@@ -57,7 +56,6 @@ func _on_changed(on: bool) -> void:
 
 
 func _on_strained() -> void:
-	# a push that carries it about as far as dips
 	_swing.velocity += dips * TAU * hz * 1.6
 	set_process(true)
 	_say(knocks)

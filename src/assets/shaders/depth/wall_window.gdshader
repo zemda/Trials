@@ -4,7 +4,6 @@ render_mode blend_disabled;
 #define NOTHING_IN_FRONT
 #include "res://assets/shaders/depth/vista_plane.gdshaderinc"
 
-// solid texels are the frame, faint ones the opening, the wall stays under empty ones
 uniform sampler2D picture : filter_nearest;
 uniform vec2 corner;
 

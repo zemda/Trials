@@ -60,12 +60,12 @@ autowrap_mode = 2
 [node name="NewGameButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 script = ExtResource("20_fmb")
-label = "New game"
+label = "New Game"
 
 [node name="LevelSelectButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2
 script = ExtResource("20_fmb")
-label = "Level select"
+label = "Level Select"
 
 [node name="SettingsButton" type="Button" parent="Control/CenterContainer/VBoxContainer"]
 layout_mode = 2

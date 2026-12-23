@@ -1,6 +1,5 @@
 class_name MusicLead
 extends Node
-## what a level has to say about its music
 
 const GROUP := &"music_lead"
 
@@ -11,7 +10,6 @@ const GROUP := &"music_lead"
 ## s of the piece where it takes over, below 0 the piece only falls into step
 @export var enters := -1.0
 
-## nothing is heard while it is
 var silent := false
 
 
@@ -19,7 +17,6 @@ static func of(node: Node) -> MusicLead:
 	return node.get_tree().get_first_node_in_group(GROUP) as MusicLead
 
 
-## the music, if this level says anything about it, stops for so many s
 static func hush(node: Node, seconds: float) -> void:
 	var lead := of(node)
 	if lead == null:
@@ -34,6 +31,5 @@ func _enter_tree() -> void:
 	add_to_group(GROUP)
 
 
-## s since the bar began
 func place() -> float:
 	return 0.0

@@ -1,6 +1,5 @@
 class_name Crumbs
 extends RefCounted
-## loose bits of the ground that fall from a body or fly from under its feet, and dust in the air
 
 const MOST := 40
 const WEIGHT := 620.0

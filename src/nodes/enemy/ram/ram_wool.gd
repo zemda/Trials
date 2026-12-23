@@ -1,15 +1,11 @@
 class_name RamWool
 extends RefCounted
-## the wool of its back stands up, gives way under him and passes on every blow
 
 const Weight := RamBody.Weight
-## so far over what carries him, and more when the body rises over RISES. it gives way under him by no more than MOST
 const STANDS: PackedFloat32Array = [1.2, 1.9, 1.0, 1.7, 1.1, 1.6]
 const RISES := -22.5
 const MOST := 2.0
-## half of him and half of a lock
 const PRESSES := 9.0
-## how much of a blow is left a pixel further
 const FADES := 0.08
 
 var _weights: Weights
@@ -34,7 +30,6 @@ func ruffle(hard: float, from: float) -> void:
 		_weights.rate[Weight.WOOL + (i >> 1)] += Vector2(0.0, strong) if i & 1 else Vector2(strong, 0.0)
 
 
-## he comes down there: it goes down under him and jumps up beside him
 func press(hard: float, from: float) -> void:
 	ruffle(hard, from)
 	for i in STANDS.size():

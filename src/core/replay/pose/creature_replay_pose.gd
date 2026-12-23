@@ -1,16 +1,12 @@
 class_name CreatureReplayPose
 extends ReplayPose
-## keeps what a body knew of its creature, a second body moves by that again
 
 enum { STATE, PROGRESS, LOOK_X, LOOK_Y, FIELDS }
 
 const SHARES := 1000.0
-## below the number of the state: kind, ridden, noticed, on the floor
 const KIND_BITS := 3
 const STATE_BITS := 19
-## it does not catch up with more than so many ticks
 const GAP := 30.0
-## the clock of the picture may be off by so many ticks, it still takes one step a tick
 const LOOSE := 1.2
 
 var _live: CreatureView
@@ -19,7 +15,6 @@ var _copy: CreatureView
 var _part: RecordingPart
 var _track: RecordedTrack
 var _at := 0.0
-## of its last step, on the clock of the level. it goes on when the next part begins
 var _time := -INF
 
 
@@ -57,7 +52,6 @@ func play(part: RecordingPart, track: RecordedTrack, at: float) -> bool:
 	return true
 
 
-## on the ticks of the engine, so it blends this body like any other
 func _tick() -> void:
 	var delta := 1.0 / Engine.physics_ticks_per_second
 	var time := _part.start + (_track.first + _at) * _part.interval

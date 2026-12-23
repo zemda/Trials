@@ -1,4 +1,3 @@
-// https://godotshaders.com/shader/ring-of-power/
 shader_type canvas_item;
 render_mode blend_add;
 

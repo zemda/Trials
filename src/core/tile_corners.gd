@@ -1,5 +1,4 @@
 class_name TileCorners
-# convex tile corners a straight line bends around, used by the hook and held ropes
 
 const MAX_EDGE_WALK := 64
 const PARTIAL_PENALTY := 100000.0

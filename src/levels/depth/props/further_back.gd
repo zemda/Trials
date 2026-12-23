@@ -1,6 +1,5 @@
 class_name FurtherBack
 extends DepthPlane
-## the part of a piece that stands behind the play plane, its children lie in px of the piece
 
 @onready var _home := (get_parent() as Node2D).global_position
 

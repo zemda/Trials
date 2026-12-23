@@ -39,7 +39,6 @@ func sample_at(time: float) -> int:
 	return int(part().sample_at(time))
 
 
-## the end of the wait he is in at `time`
 func moves_again_at(time: float) -> float:
 	var track := player()
 	var i := sample_at(time)
@@ -52,7 +51,6 @@ func moves_again_at(time: float) -> float:
 	return until
 
 
-## the shot whose aim is shown at `time`, from `lead` seconds before it is fired until the hook lets go
 func shot_at(time: float, lead: float) -> int:
 	for i in shot_times.size():
 		if time >= shot_times[i] - lead and time <= shot_ends[i]:

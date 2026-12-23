@@ -1,6 +1,5 @@
 class_name TideReplayTrack
 extends ReplayTrack
-## of the water in a recording only the line of its surface is shown
 
 const LINE := 1.0
 

@@ -2,7 +2,6 @@ shader_type canvas_item;
 
 #include "res://ui/title_word/word_light.gdshaderinc"
 
-// red: when the light gets there, green: how much of it an edge carries
 uniform sampler2D ways : filter_nearest;
 uniform vec3 night = vec3(0.36, 0.4, 0.52);
 uniform vec3 faint : source_color = vec3(0.29, 0.44, 0.84);

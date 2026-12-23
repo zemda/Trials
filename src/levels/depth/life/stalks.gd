@@ -1,6 +1,5 @@
 class_name Stalks
 extends Sprite2D
-## Grass or reeds that stand on the ground: the wind leans them, whoever runs through bends them.
 
 signal brushed(force: float)
 

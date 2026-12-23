@@ -1,20 +1,14 @@
 class_name RamFall
 extends RefCounted
-## it dies by its own weight: the chest gives way, the rump comes after it, the horns rock until they lie
 
 const Weight := RamBody.Weight
-## how fast a last jolt throws up chest, rump and head (px/s)
 const JOLT: PackedFloat32Array = [-25.0, 0.0, -110.0]
-## the falling chest tips up the rump (px/s) and so many seconds later that gives way too, when they stand LONG apart
 const TIPS := Vector2(16.0, -14.0)
 const COMES_AFTER := 0.24
 const LONG := 18.5
-## what is left of its height when it lies
 const SAGS := 0.8
-## what comes down faster than this is heard to
 const THUD := 60.0
 
-## its chest is down
 var lies := false
 
 var _weights: Weights
@@ -24,7 +18,6 @@ var _crumbs: Crumbs
 var _dice: RandomNumberGenerator
 var _roll := RigSpring.new(2.3, 0.16)
 var _apart := 1.0
-## seconds until chest, rump and head give way
 var _gives := PackedFloat32Array([0.0, COMES_AFTER, 0.0])
 
 
@@ -36,7 +29,6 @@ func _init(weights: Weights, body: RamBody, wool: RamWool, crumbs: Crumbs, dice:
 	_dice = dice
 
 
-## it shows up alive, or it lay there before
 func rest(dead: bool) -> void:
 	lies = dead
 	_roll.snap(0.0)
@@ -52,7 +44,6 @@ func begin() -> void:
 		_weights.rate[i].y = JOLT[i]
 
 
-## room is how far its head can go
 func step(now: CreatureInput, since: float, room: float, delta: float) -> void:
 	var rate := _weights.rate
 	var was := Vector3(rate[0].y, rate[1].y, rate[2].y)

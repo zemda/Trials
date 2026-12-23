@@ -1,11 +1,9 @@
 class_name Crowd
 extends Node
-## The people of stone on the terraces far behind. Every time he looks away each of them comes one place nearer.
 
 const LOOK := &"look"
 const EYES := &"eyes"
 const THERE := &"there"
-## longer in the dark than anybody needs
 const LONG_AGO := 60.0
 
 ## from the farthest to the nearest, everybody has one child in each of them
@@ -18,7 +16,6 @@ const LONG_AGO := 60.0
 var _gaze: PlayerGaze
 var _at := PackedByteArray()
 var _dark := PackedFloat32Array()
-# 1 when it is not at the front yet
 var _goes := PackedByteArray()
 
 

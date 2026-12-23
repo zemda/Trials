@@ -4,7 +4,6 @@ var _rope: Climbable = null
 
 
 func _enter() -> void:
-	# entered only when attach_rope was pressed with a rope in reach
 	_rope = Climbable.find_in_reach(player)
 	if _rope:
 		_rope.grab(player)

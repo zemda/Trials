@@ -12,7 +12,7 @@ extends Node
 var host: Node : set = set_host
 var current_state: FSMState : set = change_state
 var state_history: Array[FSMState]
-## indexed by state_index, a state that left leaves its slot empty so the other indices hold
+## a state that leaves keeps its slot, the other indices must hold
 var state_list: Array[FSMState]
 var states: Dictionary = {"NONE" = -1, "LAST" = -2}
 var default_state: FSMState

@@ -71,7 +71,6 @@ vec4 over(vec4 back, vec4 front) {
 	return front + back * (1.0 - front.a);
 }
 
-// what is behind a layer that already covers the pixel is never looked up
 vec4 behind(vec4 front, sampler2D tex, int i, vec2 o, vec2 step_size, float flash) {
 	if (i >= layer_count || front.a >= 1.0) {
 		return front;

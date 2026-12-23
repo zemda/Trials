@@ -73,7 +73,6 @@ func _turn_to(part: RecordingPart) -> void:
 		return
 	for track in part.tracks:
 		var copy: Copy = _copies.get(track.path)
-		# another number of columns is a thing that was drawn in another way then
 		if copy != null and track.columns == RecordedTrack.POSE + (copy.pose.stride() if copy.pose != null else 0):
 			copy.track = track
 			copy.row = -1

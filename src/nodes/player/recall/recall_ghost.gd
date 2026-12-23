@@ -1,6 +1,5 @@
 class_name RecallGhost
 extends Node2D
-## the afterimage that trails the player and shows where recall will land
 
 const KIT_KEY: StringName = &"recall_mark"
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")

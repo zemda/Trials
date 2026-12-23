@@ -1,6 +1,5 @@
 class_name Diorama
 extends Node2D
-## a map without its level
 
 signal dressed
 
@@ -18,9 +17,7 @@ class Parts:
 
 var level: LevelInfo
 var is_dressed := false
-## null where the name of the game does not stand
 var word: TitleWord
-## px of the view that near things leave free
 var calm := Rect2():
 	set(value):
 		calm = value
@@ -64,7 +61,6 @@ func setup(of: LevelInfo, parts: Parts) -> void:
 		add_child(word)
 
 
-# the layers ask it like a level
 func kit() -> MapKit:
 	return _parts.theme.kit if GameOptions.depth_quality() != DepthQuality.OFF else null
 
@@ -83,7 +79,6 @@ func _ready() -> void:
 	add_child(_depth)
 
 
-# each one reads its picture back from the gpu
 func _leave_far_windows(depth: Node) -> void:
 	var ground: TileMapLayer = $Map/base
 	var near := ground.get_used_rect().grow(GRID_MARGIN)

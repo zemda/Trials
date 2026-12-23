@@ -1,9 +1,7 @@
 shader_type canvas_item;
-// fresh paint, its light lines shine where the lamp is mirrored in them
 
 #include "res://assets/shaders/lamp/lamp.gdshaderinc"
 
-// px round the lamp in which it is mirrored, and how bright
 uniform vec2 mirrors = vec2(90.0, 170.0);
 uniform float shine = 0.75;
 

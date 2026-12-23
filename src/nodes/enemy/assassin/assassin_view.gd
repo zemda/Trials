@@ -9,34 +9,23 @@ const PAUSES: PackedVector2Array = [Vector2(1.6, 5.0), Vector2(5.0, 11.0), Vecto
 const BLINKS := 0.09
 const LISTENS := 1.9
 const LOOKS := 0.8
-## its feet are that far below the middle of its hit shape (px)
 const SOLE := 5.0
-## a step of kind for the reach of its blast (px)
 const REACH_STEP := 16.0
-## how far he is when it begins to hold the heart out to him, and when its arms are straight (px)
 const NEAR := Vector2(120.0, 52.0)
 const ARMS := 13.0
-## from its chest to where they begin
 const HOLDS := Vector2(0.0, 1.4)
-## the pull of one beat (px/s), and how much of it gets through
 const TUG := Vector2(85.0, -30.0)
 const PULLS: Dictionary[StringName, float] = {&"IDLE": 0.12, &"WANDER": 0.3, &"RUN": 1.0}
 const PULL := 0.45
 const WAKES := Vector2(260.0, -120.0)
 const STARTLED := 0.35
-## its eyes are wide again when he is that close (px)
 const LONGS := 72.0
-## from the middle of its head: half its face, and as low as its eyes go (px)
 const FACE := Vector2(4.0, 2.2)
-## so far before its face a heart begins to go under it (px)
 const DUCKS := 5.0
-## sideways room heart, head and chest need (px)
 const ROOM: PackedFloat32Array = [5.5, 6.0, 3.5]
 const FEELS := 22.0
 const REACHES := 12.5
-## seconds the heart is still there, only light
 const FLASH := 0.045
-## seconds on the floor until its eyes sink, shut, and it goes dark
 const ENDS: PackedFloat32Array = [0.3, 0.9, 1.1]
 
 var _body: AssassinBody
@@ -52,7 +41,6 @@ var _shut := 0.0
 var _listens := 0.0
 var _looks_up := 0.0
 var _gives := false
-## seconds since it noticed him
 var _knows := 0.0
 
 
@@ -100,7 +88,6 @@ func _distance() -> float:
 
 
 func _begin() -> void:
-	# out of sight and back, it does not burst twice
 	if now.state == DEAD and _fall != null:
 		return
 	var way := now.facing
@@ -266,7 +253,6 @@ func _hold(which: int, long: float) -> void:
 	weights.at[which] = chest + (weights.at[which] - chest).limit_length(long)
 
 
-## what passes before its face passes under the eyes
 func _clear_face() -> void:
 	var half := _heart.half()
 	var away := weights.at[Weight.HEART] - weights.at[Weight.HEAD]
@@ -297,7 +283,6 @@ func _lie(delta: float) -> void:
 	var eyes := Part.EYES_WIDE if _fall.down < ENDS[0] else Part.EYES_LOW if _fall.down < ENDS[1] else Part.EYES_SHUT
 	_open(eyes if _body.crown == 0.0 else (eyes + AssassinBody.LYING) as Part)
 	if not _fall.lies:
-		# it may slide off an edge late, it is not left hanging in the air
 		since = minf(since, SETTLES * 0.9)
 	elif _fall.down > ENDS[2]:
 		figure.fade(true)

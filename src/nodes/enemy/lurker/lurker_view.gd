@@ -8,15 +8,12 @@ const GROWN := LurkerChain.GROWN
 const FREE := LurkerChain.FREE
 const HANGING: Array[StringName] = [&"LURKING", &"WINDUP", &"SPENT"]
 const PAUSES: PackedVector2Array = [Vector2(4.0, 9.0), Vector2(1.4, 5.0), Vector2(5.0, 11.0)]
-## from its place to each hand, the one that has grown in is on either side
 const HANDS := 4.75
 const HAND_WIDE: PackedFloat32Array = [4.0, 3.0]
 const CARRIED := 14.0
 const NOTICES := 300.0
 const TURNS := 10.0
-## share of the warning after which it does not turn any more
 const DECIDED := 0.6
-## how fast a shot falls once it is seen (px/s)
 const FALLS := 100.0
 const SPITS := 0.06
 const LUNGE := 3.0
@@ -25,9 +22,7 @@ const CROWN := 4.2
 const STIRS := 0.2
 const DEEP := 300.0
 const PUSHED := 70.0
-## caught harder than this its hands feel it (px/s)
 const JOLTS := 40.0
-## share of its shots after which the tired hand tears off
 const TEARS := 0.5
 
 var _hands: Array[Grip] = []
@@ -37,7 +32,6 @@ var _whims: Whims
 var _side := 1.0
 var _drift := Vector2.ZERO
 var _shot := 0.0
-## seconds by one hand
 var _hangs := 0.0
 var _gropes_at := 0.4
 var _tears := false
@@ -128,7 +122,6 @@ func _aim(delta: float) -> void:
 				goals[Weight.HEAD] += Vector2.from_angle(_shot) * LUNGE
 
 
-## its mouth goes to where the shot starts
 func _press_mouth(goals: PackedVector2Array, share: float) -> void:
 	var mouth := LurkerBody.MOUTH.rotated(goals[Weight.FACE].x) * Vector2(now.facing, 1.0)
 	goals[Weight.HEAD] = goals[Weight.HEAD].lerp(now.place - mouth - _chain.points[LurkerChain.CHEST], share)
@@ -179,7 +172,6 @@ func _follow(delta: float) -> void:
 	_stir(delta)
 
 
-## it hides while it waits, and stands out from the moment it stirs
 func _stir(delta: float) -> void:
 	var stirred := move_toward(_stirred, 0.0 if _mood() == &"LURKING" else 1.0, delta / STIRS)
 	if stirred != _stirred:

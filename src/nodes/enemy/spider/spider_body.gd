@@ -1,6 +1,5 @@
 class_name SpiderBody
 extends RefCounted
-## Its pose, the springs it sways on and where its free feet reach.
 
 const TURN_TIME := 0.24
 const FOLDED: Array[Vector2] = [Vector2(9, 7), Vector2(4, 9), Vector2(-3, 9), Vector2(-8, 7), Vector2(8, -4), Vector2(3, -6), Vector2(-2, -6), Vector2(-7, -4)]
@@ -125,7 +124,6 @@ func spring(delta: float, lag_target := 0.0, pitch_target := 0.0) -> void:
 	_pitch += _pitch_speed * delta
 
 
-## Tips the head away from the surface by `rear` radians, turning about the abdomen.
 func _apply_rear() -> void:
 	if rear <= 0.0:
 		return
@@ -151,12 +149,11 @@ func plant_on_targets() -> void:
 		_legs.foot[i] = targets[i]
 
 
-## Which leg's pose a leg takes: poses are drawn for a spider facing +s, so one facing back uses the mirrored leg's.
+## poses are drawn facing +s, a leg facing back takes the mirrored leg's
 func _pose_index(i: int) -> int:
 	return i if facing >= 0.0 else MIRROR[i]
 
 
-## 0 for the front pair, 3 for the rear pair.
 func _rank(i: int) -> int:
 	return _pose_index(i) % 4
 
@@ -188,7 +185,6 @@ func _reach_raised() -> void:
 		targets[i] = xf * (RAISED if i < 4 else RAISED * Vector2(0.9, 0.85))
 
 
-## Feet reach for the places they will stand on when it gets there.
 func reach_rest_places(outline: SpiderSurface, at_s: float, at_angle: float) -> void:
 	var lift := Vector2.from_angle(at_angle).orthogonal() * 2.0
 	for i in SpiderLegs.COUNT:
@@ -196,7 +192,6 @@ func reach_rest_places(outline: SpiderSurface, at_s: float, at_angle: float) -> 
 		targets[i] = outline.point_at(u, outline.edge_at(u)) + lift
 
 
-## Front legs take the thread hand over hand, each gripping a point that stays put while the body climbs past it; the rear legs trail. Near and far legs straddle the thread, and each comes round to the side its place at the top is on before it gets there.
 func reach_climbing(anchor: Vector2, climbed: float, top_angle: float, travel: float) -> void:
 	var up := (anchor - hub).normalized()
 	var across := up.orthogonal()
@@ -223,7 +218,6 @@ func reach_climbing(anchor: Vector2, climbed: float, top_angle: float, travel: f
 			targets[i] = hub - up * (6.0 + (rank - 2) * 8.0) + across * side * (10.0 - (rank - 2) * 6.0)
 
 
-## Legs spread and trail against the swing; the front pair reaches into it where the swing gets its push.
 func reach_swinging(velocity: Vector2, swing_angle: float, amplitude: float) -> void:
 	var xf := transform()
 	var drag := (-velocity * 0.03).limit_length(6.0)

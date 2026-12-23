@@ -1,16 +1,13 @@
 class_name SpiderReplayPose
 extends CreatureReplayPose
-## a spider cannot find its feet again by itself, so they are kept too, and where its silk is
 
 enum { LEGS = FIELDS, ANCHOR_X, ANCHOR_Y, PROBE, FEET }
 
-## of a foot, in the place it stands on or as it hangs from the body
 const FOOT_SCALE := 2.0
 const SIDES := 8
 const HANGS := 1 << 16
 const PROBES := 1 << 17
 const BUMPED := 1 << 18
-## a line that ends further from where it is stuck was let go
 const SHORT := 14.0
 
 var _silk := SpiderSilk.new()
@@ -50,7 +47,6 @@ func build_copy(root: Node2D) -> void:
 
 
 func _step(at: float, delta: float) -> void:
-	# when the recording starts over nothing may hang there from its end
 	var jumps := _time != _stepped + delta
 	_stepped = _time
 	if jumps:
@@ -71,7 +67,6 @@ func _step(at: float, delta: float) -> void:
 	for i in SpiderLegs.COUNT:
 		var foot := from + FEET + 2 * i
 		var then := next + FEET + 2 * i
-		# a foot that lets go or takes hold in between is told in another way there
 		if (rows[from + LEGS] ^ rows[next + LEGS]) & 1 << i:
 			then = foot
 		var stands := Vector2(rows[foot], rows[foot + 1]).lerp(Vector2(rows[then], rows[then + 1]), at - row) / FOOT_SCALE

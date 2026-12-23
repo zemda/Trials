@@ -3,7 +3,6 @@ extends Node
 
 signal changed
 signal gained(def: AbilityDef)
-## he needs it now
 signal pointed_at(def: AbilityDef)
 signal used(id: StringName)
 signal dash_charge_changed(charged: bool)
@@ -14,11 +13,9 @@ const SLAM: StringName = &"slam"
 const RECALL: StringName = &"recall"
 const WARD: StringName = &"ward"
 
-## what he wears is too heavy to jump with
 var is_laden := false
 
 var _flags: int = 0
-# what he wears lends them, no save keeps them
 var _lent: int = 0
 var _suppressed: int = 0
 var _dash_charged: bool = true
@@ -82,7 +79,6 @@ func lend(flags: int, on: bool) -> void:
 	changed.emit()
 
 
-## what he wore or was handed stays in its level
 func return_lent() -> void:
 	_lent = 0
 	is_laden = false
@@ -93,7 +89,6 @@ func has(id: StringName) -> bool:
 	return _suppressed == 0 and ((_flags | _lent) & AbilityCatalog.flag(id)) != 0
 
 
-## zones that switch every ability off count in and out, the hook, ropes and jumps are not abilities
 func suppress(on: bool) -> void:
 	var was := _suppressed > 0
 	_suppressed = maxi(_suppressed + (1 if on else -1), 0)
@@ -165,7 +160,6 @@ func wants_glide() -> bool:
 			and _player.velocity.y >= 0.0 and Input.is_action_pressed("move_up")
 
 
-# a jump pressed just before landing fires, a key held through the glide waits for a release
 func land_from_glide() -> bool:
 	if _jump_pressed_ago <= _player.movement_data.jump_buffer:
 		return true

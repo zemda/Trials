@@ -1,6 +1,5 @@
 shader_type canvas_item;
 
-// a dark pixel either side of a thin line sprite, inside its own transparent margin
 uniform vec4 edge : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 void fragment() {

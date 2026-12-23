@@ -1,6 +1,6 @@
 class_name WebPage
 extends RefCounted
-## the browser page around the web build, files written while it closes are lost but its own storage is not
+## files written while the page closes are lost, its own storage is not
 
 signal hidden
 signal shown
@@ -26,7 +26,6 @@ func store(files: PackedStringArray) -> void:
 	JavaScriptBridge.eval("localStorage.setItem('%s', '%s')" % [KEY, JSON.stringify(copies)])
 
 
-## path to bytes, only once
 func take() -> Dictionary:
 	var text: Variant = JavaScriptBridge.eval("localStorage.getItem('%s')" % KEY)
 	forget()

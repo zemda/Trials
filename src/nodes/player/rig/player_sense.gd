@@ -1,16 +1,12 @@
 class_name PlayerSense
 extends RefCounted
-## reads a live player, its hook and the rope it holds into a MotionInput, once per physics tick after they moved
 
 const ABILITIES: Array[StringName] = [&"DASH", &"GLIDE", &"SLAM_WINDUP", &"SLAM", &"SLAM_LAND", &"HAULED"]
 const PUSH_FROM_HAZARD := 140.0
 const PUSH_KEEP := 0.5
-## as much of a rope as hands get to, the rest is a straight line to where it hangs
 const LINKS_NEAR := 7
-## px from the end of what hauls him, from there on he only goes past it
 const PAST := 24.0
 
-## Returns where the player aims, in world space; the mouse unless a script steers it.
 var aim: Callable
 
 var _player: Player
@@ -90,7 +86,6 @@ func _read_rope(into: MotionInput) -> void:
 	_rope_held = _rope.held_length()
 
 
-## his hands stay where they are on it
 func _read_haul(into: MotionInput) -> void:
 	var hauler := Hauler.of(_player)
 	var from := hauler.comes_from() if hauler != null else Vector2.INF
@@ -108,7 +103,6 @@ func _trace_rope(grip: Vector2) -> void:
 	var link := _rope.held_link()
 	var near := mini(link + 1, LINKS_NEAR)
 	_rope_line.resize(near + 2)
-	# past its end the fists stay on that
 	_rope_line[0] = grip if _rope.held_length() > 0.0 else _rope.point_at(0)
 	for i in near:
 		_rope_line[i + 1] = _rope.point_at(link - i)

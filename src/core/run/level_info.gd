@@ -17,6 +17,8 @@ extends Resource
 @export_file_path("*.ogg", "*.tres") var music: String
 ## what killed him stays in the picture until it is black, only then all goes back
 @export var hit_stays := false
+## the view begins on him, else it glides there from outside the map
+@export var view_begins_on_him := false
 
 
 func scenes() -> PackedStringArray:

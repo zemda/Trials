@@ -5,8 +5,8 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="3_motes"]
 [ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="4_cloth"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="5_flock"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/tower_sky.svg" id="6_sky"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/tower_wall.svg" id="7_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/tower_sky.png" id="6_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/structure/tower_wall.png" id="7_wall"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/flag.svg" id="8_flag"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dusk/life/pennant.svg" id="9_pennant"]
 

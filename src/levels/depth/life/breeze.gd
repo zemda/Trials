@@ -1,6 +1,5 @@
 class_name Breeze
 extends RefCounted
-## The wind of a level from -1 to 1: gusts that travel, so neighbours lean one after the other.
 
 
 static func at(x: float) -> float:

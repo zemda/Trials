@@ -1,18 +1,14 @@
 class_name RigHabits
 extends RefCounted
-## what a body does on its own while it stands, counted from the moment it came to rest
 
 const FLINCH := 0.1
 
 enum { SHIFTS, BLINKS, GLANCES }
 
-## lift of the breath (px)
 var chest := 0.0
 var head := 0.0
-## how far the hips are off the middle (px)
 var weight := 0.0
 var eyes_shut := false
-## -1 looks back, 1 further ahead
 var glance := 0.0
 var calm := 0.0
 
@@ -20,9 +16,7 @@ var _settings: HabitSettings
 var _rested := 0.0
 var _breath := 0.0
 var _tired := 0.0
-## another one every time he stops
 var _seed := 0
-## how each habit turned out this time round
 var _round := PackedInt32Array([-1, -1, -1])
 var _luck := PackedFloat32Array([0.0, 0.0, 0.0])
 
@@ -75,7 +69,6 @@ func _look_round(time: float) -> void:
 	glance = (-1.0 if turn < 0.7 else 1.0) * calm if looks else 0.0
 
 
-## in fast, out slow, and a short rest before the next one
 static func _lift(breath: float) -> float:
 	var at := fposmod(breath, 1.0) if breath > 0.0 else 0.0
 	return smoothstep(0.0, 0.26, at) - smoothstep(0.36, 0.84, at)

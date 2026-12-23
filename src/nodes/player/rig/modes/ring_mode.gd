@@ -1,6 +1,5 @@
 class_name RingMode
 extends RigMode
-## hangs from what the hook bit, right under it on long arms or beside it when his body is up there
 
 @export_range(0.0, 1.5) var max_tilt := 0.6
 ## how far he may get from his body, at rest a little less (px)
@@ -21,33 +20,24 @@ extends RigMode
 ## cells from the hips
 @export var legs: Array[Vector2] = [Vector2(-0.9, 9.4), Vector2(0.9, 9.0)]
 
-## he takes hold of a ring this near to his chest and lets go of it this far away (px)
 const TAKES := 24.0
 const LEAVES := 85.0
-## a corner of the line will do as well with the hook at most this far behind it (px)
 const BEHIND := 48.0
-## and still does while the line runs past it this near (px)
 const PASSES := 8.0
-## where the ring has to be over his soles for long arms (px)
 const LOW := 10.0
 const HIGH := 24.0
-## how fast he gives in to where his body mostly is (1/s)
 const SETTLES := 1.6
-## a pendulum about the fists (px)
 const SWING := 23.0
 const NEAR := 22.0
 const FAR := 44.0
-## up to here he gets away from his body freely, from there on it takes him along (px)
 const SLACK := 9.0
 const CALM := 7.0
 const CALM_TIME := 0.15
 
 var _weight := RigSpringVector.new(2.4, 0.4)
 var _pull := RigSpringVector.new(5.0, 1.0)
-## what his hands go for, the hook's bite or the corner its line leads round just before
 var _ring := Vector2.ZERO
 var _ring_speed := Vector2.ZERO
-## that corner from the bite
 var _corner := Vector2.ZERO
 var _height := 0.0
 var _facing := 1.0
@@ -104,7 +94,6 @@ func _follow(input: MotionInput, body: RigBody, delta: float) -> void:
 	var ring := _find_hold(input)
 	var by := ring - _ring
 	_ring = ring
-	# he stays and only his hands go over
 	if corner.distance_squared_to(_corner) > 1.0:
 		_weight.value -= by
 		_height -= by.y
@@ -163,7 +152,6 @@ func _take_hold(intent: RigIntent, body: RigBody) -> void:
 	var way := chest.direction_to(_ring)
 	var reach := lerpf(fists_side, fists_down if way.y > 0.0 else fists_up, way.y * way.y)
 	var fist := chest + way * minf(reach, chest.distance_to(_ring))
-	# one behind the other on a line to the side, next to each other under a ring
 	var apart := Vector2(1.0, way.y * clampf(way.x * 3.0, -1.0, 1.0)) * fists_apart * 0.5
 	for i in 2:
 		intent.hands[i] = fist + (apart if intent.side_of(i) == 1 else -apart)

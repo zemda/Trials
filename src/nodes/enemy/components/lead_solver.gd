@@ -11,7 +11,6 @@ const CHEST_OFFSET: Vector2 = Vector2(0.0, -16.0)
 var _query := PhysicsShapeQueryParameters2D.new()
 
 
-## where to aim so a shot with this arc meets the player's chest if they keep going
 func target(from: Vector2, player: Player, lead: float, arc: float, pull: float, mask: int, space: PhysicsDirectSpaceState2D, tick: float) -> Vector2:
 	var chest := player.global_position + CHEST_OFFSET
 	if lead <= 0.0:

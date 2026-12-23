@@ -1,9 +1,7 @@
 class_name GhostLines
 extends Node2D
-## the hook of a recorded player and the chains he swings on, those worked out from where he was
 
 const MAX_GAP := 0.25
-## a chain he already hung on when first looked at is unseen while it finds its swing
 const WARM_UP := 1.5
 
 var _player: Player

@@ -6,28 +6,20 @@ enum Whim { SHIFT, SHIVER }
 
 const Weight := QuillerBody.Weight
 const Part := QuillerBody.Part
-## from this bit of kind on it counts what its board has stopped
 const STOPS := 3
 const STOPS_COUNTED := 8
-## seconds between two of the same whim
 const PAUSES: PackedVector2Array = [Vector2(5.0, 11.0), Vector2(1.2, 4.0)]
 const STANCE: PackedFloat32Array = [5.0, -5.0]
 const STEPS: PackedFloat32Array = [0.0, 0.5]
-## its feet stand the same whichever way it looks
 const WAYS: PackedFloat32Array = [1.0, 1.0]
 const FAR := 400.0
-## it sees a bolt come back from here on (px)
 const WARY := 120.0
-## share of the aim until the bow is drawn
 const DRAWN := 0.64
-## seconds in which a bolt it does not shoot goes back
 const PUTS_BACK := 0.5
-## hips, chest and head for a shot straight up and straight down
 const UP: PackedVector2Array = [Vector2(0.4, 1.4), Vector2(-1.4, 2.4), Vector2(-5.2, 4.0)]
 const DOWN: PackedVector2Array = [Vector2(-1.4, -0.4), Vector2(1.6, -0.8), Vector2(3.2, -0.8)]
 const FACE_LATE := 0.12
 const DOZES := Vector2(4.0, 8.0)
-## how far the board is lifted against a bolt (px)
 const LIFTED := 9.0
 
 var _body: QuillerBody
@@ -38,7 +30,6 @@ var _whims: Whims
 var _fall: QuillerFall
 var _kind := -1
 var _stops := 0
-## seconds since it noticed him
 var _knows := 0.0
 var _doze := 0.0
 var _doze_long := 6.0
@@ -187,7 +178,6 @@ func _heed(goals: PackedVector2Array) -> void:
 	goals[Weight.STRING].x += up * 0.7
 
 
-## it leans on its bow and nods off, until its head slips and it starts
 func _sleep(goals: PackedVector2Array, delta: float) -> void:
 	_doze += delta / _doze_long
 	if _doze >= 1.0:
@@ -207,13 +197,11 @@ func _sleep(goals: PackedVector2Array, delta: float) -> void:
 		_shiver(dice.randf_range(0.8, 2.0))
 
 
-## all bolts in its back, each by itself
 func _shiver(hard: float) -> void:
 	for i: int in [Weight.BOLTS, Weight.MORE_BOLTS]:
 		weights.rate[i] += Vector2(dice.randf_range(-hard, hard), dice.randf_range(-hard, hard))
 
 
-## the string goes and all of the hunch shakes
 func _let_go() -> void:
 	_bow.leaves = 1
 	_bow.work = 0.0
@@ -253,7 +241,6 @@ func _follow(delta: float) -> void:
 	_bow.lay()
 
 
-## the bolt on its way from its back to the string, and the next one that comes out
 func _work(delta: float) -> void:
 	if now.state == &"AIM":
 		var was := _bow.work
@@ -291,7 +278,6 @@ func _stop_bolt() -> void:
 				Vector2(now.facing * dice.randf_range(10.0, 60.0), dice.randf_range(-80.0, 10.0)), 0.6, now.place.y)
 
 
-## its host is freed in this tick
 func _on_died() -> void:
 	if skin == null:
 		return

@@ -1,33 +1,23 @@
 class_name Links
 extends RefCounted
-## points in a row that hang on the first, none further from the one before than a link: a rope, a tail, a neck that fell
 
 const WEIGHT := 900.0
-## share of what a link was pulled back that slows the one it hangs on, without it a rope whips itself up
 const HEAVY := 0.8
-## how far it may be under the shelf and still lie on it (px)
 const SHELF_DEEP := 5.0
-## a link pulled this many times its length comes loose from what it is caught on
 const TEARS := 1.6
 const OFF_GROUND := 0.5
-## a slide shorter than this holds (px)
 const GRIPS := 0.3
-## it feels the floor this much earlier, so what lies there does not fall and rise again
+## feels the floor this early, else what lies there falls and rises again
 const SKIN := Vector2(0.0, 0.6)
-## moved less than this it is still (px²), after so many ticks it is not stepped until its root moves further than slack
 const STILL := 0.015
 const CALM := 12
 const SLACK := 1.0
-## a pull that changed less is the same (px/s²)
 const EASES := 10.0
 
 var at := PackedVector2Array()
-## share of its speed a point keeps in a tick in the air, and along the ground
 var keep := 0.95
 var slides := 0.75
-## what else pulls at all of them (px/s²)
 var pull := Vector2.ZERO
-## a line from left to right that carries them from above, the back it hangs on
 var shelf := PackedVector2Array()
 
 var _was := PackedVector2Array()
@@ -44,7 +34,6 @@ func _init(count: int, long: float, probe: TerrainProbe) -> void:
 	_was.resize(count + 1)
 
 
-## put down along a line, as far as there is room, on what is no deeper below than falls
 func lay(root: Vector2, along: Vector2, falls: float) -> void:
 	_calm = 0
 	at[0] = root
@@ -63,7 +52,6 @@ func lay(root: Vector2, along: Vector2, falls: float) -> void:
 	_was = at.duplicate()
 
 
-## the further from its root the more
 func throw(speed: Vector2, delta: float) -> void:
 	_calm = 0
 	for i in at.size():
@@ -74,7 +62,6 @@ func hush() -> void:
 	_was = at.duplicate()
 
 
-## false if it lay still and nothing has changed
 func step(root: Vector2, delta: float) -> bool:
 	if pull.distance_squared_to(_pulled) > EASES * EASES:
 		_pulled = pull
@@ -123,7 +110,6 @@ func _slide(i: int, to: Vector2, hit: TerrainProbe.Contact, before: Vector2) -> 
 	return held
 
 
-## it goes on where the one before it can see it
 func _come_loose(before: Vector2, to: Vector2) -> Vector2:
 	var hit := _probe.cast(before, to)
 	return to if hit == null else hit.point + hit.normal * OFF_GROUND

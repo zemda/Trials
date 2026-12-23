@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_fade"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/folds.svg" id="2_folds"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/folds.png" id="2_folds"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/front/folds_seam.svg" id="3_folds_seam"]
 
 [sub_resource type="Animation" id="Breath"]

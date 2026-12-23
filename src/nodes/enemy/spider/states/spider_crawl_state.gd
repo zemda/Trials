@@ -1,6 +1,5 @@
 class_name SpiderCrawlState
 extends SpiderState
-## Standing, walking or pausing on the outline, where the thread mode decides when it comes down.
 
 var _wanted: StringName = &"NONE"
 

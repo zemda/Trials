@@ -1,6 +1,5 @@
 class_name WispRoom
 extends RefCounted
-## walls, floor and ceiling around it, no part of it goes through them
 
 const FAR := 34.0
 const OFF := 0.5
@@ -14,7 +13,6 @@ func clear() -> void:
 	high = Vector2.INF
 
 
-## it swims home through walls: what stands between it and there does not count
 func feel(probe: TerrainProbe, place: Vector2, home: Vector2) -> void:
 	clear()
 	for axis in 2:

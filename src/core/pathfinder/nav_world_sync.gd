@@ -1,7 +1,5 @@
 class_name NavWorldSync
 extends RefCounted
-## The map plus the cells of nav blockers. Blocker changes wait until the world has been still for
-## SETTLE_TICKS, then each graph is updated one cluster of nearby cells per tick
 
 const SETTLE_TICKS := 8
 const HOLD_LIMIT_TICKS := 20
@@ -46,8 +44,7 @@ func set_blocked(wanted: Dictionary[Vector2i, bool]) -> bool:
 	return true
 
 
-## Once per physics tick, returns the graph it updated if any. can_apply must be false while a graph
-## is being built from the snapshot
+## can_apply must be false while a graph is being built from the snapshot
 func step(graphs: Dictionary[String, PlatformGraph], can_apply: bool) -> PlatformGraph:
 	if not _pending.is_empty() and can_apply:
 		var now := Engine.get_physics_frames()

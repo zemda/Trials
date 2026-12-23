@@ -1,6 +1,5 @@
 class_name SpiderBraceState
 extends SpiderState
-## The tell before every trip on the thread: it braces with its front legs raised while a strand reaches out.
 
 const PROBE_SPEED := 900.0
 

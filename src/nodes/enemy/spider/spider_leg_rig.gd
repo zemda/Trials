@@ -1,6 +1,5 @@
 class_name SpiderLegRig
 extends RefCounted
-## Hips, feet and knees of eight legs, 0-3 near and 4-7 far, each from the +s end, and which way each knee bends.
 
 enum Mode { PLANTED, STEPPING, FREE }
 
@@ -66,12 +65,10 @@ static func hip_at(leg: int, hub: Vector2, along: Vector2, up: Vector2) -> Vecto
 	return hub + along * HIP_ALONG[leg] + up * HIP_UP[leg]
 
 
-## How far the knee bends out from the hip-foot line and to which side, -1 to 1.
 func bend(i: int) -> float:
 	return _bend[i]
 
 
-## Picks the way every knee bends: free ones away from the head, or up while bracing, and planted ones clear of the outline below `ground`.
 func pick_sides(head: Vector2, hub: Vector2, up: Vector2, bracing: bool, ground: Vector2, ground_up: Vector2, force: bool, delta: float) -> void:
 	for i in COUNT:
 		if mode[i] == Mode.FREE:
@@ -84,7 +81,6 @@ func pick_sides(head: Vector2, hub: Vector2, up: Vector2, bracing: bool, ground:
 	_update_bends(force, delta)
 
 
-## Bends each free knee towards its pole, keeping the old side near the switch line.
 func _choose_free_sides() -> void:
 	for i in COUNT:
 		if mode[i] != Mode.FREE:
@@ -99,7 +95,6 @@ func _choose_free_sides() -> void:
 			side[i] = -side[i]
 
 
-## Bends front knees forward and rear ones back unless that nears the ground or a tile; a leg that fits neither way folds out of the screen.
 func _choose_surface_sides(ground: Vector2, up: Vector2, force: bool) -> void:
 	var forward := Vector2(-up.y, up.x)
 	for i in COUNT:
@@ -142,7 +137,6 @@ func _open_fold(i: int, toward: float) -> float:
 	return 0.0
 
 
-## Swings each knee to its side through the hip-foot line instead of popping across, unless the swing would pass through a tile.
 func _update_bends(force: bool, delta: float) -> void:
 	for i in COUNT:
 		var target := side[i] * _open[i]

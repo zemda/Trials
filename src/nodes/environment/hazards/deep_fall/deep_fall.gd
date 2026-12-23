@@ -1,6 +1,5 @@
 class_name DeepFall
 extends Marker2D
-## Whoever falls below it is dead once one of its flags is his. Till then the ground down there still belongs to his way.
 
 @export var flags: Array[Checkpoint] = []
 ## px to its right
@@ -10,7 +9,6 @@ extends Marker2D
 
 
 func _physics_process(_delta: float) -> void:
-	# a restart frees him while the level is still up
 	if not is_instance_valid(_player):
 		return
 	var fallen := _player.global_position - global_position

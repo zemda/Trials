@@ -1,11 +1,9 @@
 class_name TryBook
 extends RefCounted
-## Where he fell most in this level, and from when to when that took him.
 
 
 class Scene:
 	var path := ""
-	## level time
 	var from := 0.0
 	var to := 0.0
 	var falls := 0
@@ -22,9 +20,7 @@ class Scene:
 		return scene
 
 
-## null before the first one is over
 var dearest: Scene
-## how often in each act
 var falls_in: Dictionary[String, int] = {}
 var _open: Scene
 
@@ -41,7 +37,6 @@ func to_save() -> Array:
 	return [dearest.to_save() if dearest != null else [], _open.to_save() if _open != null else [], falls_in]
 
 
-## goes on with the open one when the run was left in it
 func enter(path: String, time: float) -> void:
 	if _open == null or _open.path != path:
 		open(path, time)
@@ -60,7 +55,6 @@ func fall() -> void:
 		falls_in[_open.path] = falls_in.get(_open.path, 0) + 1
 
 
-## the first of two that cost him the same stays, the longest while none has cost him anything
 func close(time: float) -> void:
 	if _open == null:
 		return

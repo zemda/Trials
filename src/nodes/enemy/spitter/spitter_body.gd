@@ -1,9 +1,6 @@
 class_name SpitterBody
 extends RefCounted
-## its parts, hung on its weights, its neck and its feet
 
-## places of the body, the four joints of the neck and the belly, then pairs: look and gape, turn of head and body,
-## how far the chest is down and the wing up, how full the belly is and how flat it is pressed, how far the stones in it have slid
 enum Weight { BODY, BELLY, LOW, MID, HIGH, HEAD, FACE, TURN, LEAN, GUT, STONES }
 enum Part { FAR_LEG, LEG = 3, TAIL = 6, BELLY, STONE, SPLINTER, TRUNK, WING, NECK, LUMP = 16, RUFF, CORE, JAW, SKULL }
 
@@ -14,27 +11,20 @@ const LEG := Vector2(6.2, 7.6)
 const ANKLE := Vector2(0.0, -2.0)
 const TAIL := Vector2(-6.4, -1.4)
 const WING := Vector2(1.0, -3.0)
-## where the jaw hangs on the skull
 const HINGE := Vector2(-0.6, 1.4)
-## how much of a gape the upper beak does
 const CROWN := 0.34
-## the belly when nothing is left in it, share of its size
 const SLACK := 0.6
-## the least and the most it hangs from the body, and how it drags that with it (px, 1/s)
 const HANGS: PackedVector2Array = [Vector2(-5.0, 0.6), Vector2(5.0, 6.8)]
 const DRAGS := 14.0
-## from its middle to its lowest point, and how flat the ground can press it
 const SAGS := 8.6
 const FLAT := 0.42
 const STONES: PackedVector2Array = [Vector2(5.8, 3.4), Vector2(-4.4, 5.2)]
-## how full the belly is when each of them is in there
 const STONES_FROM: PackedFloat32Array = [0.42, 0.74]
 const SLIDES := 2.4
 
 var body := Vector2.ZERO
 var belly := Vector2.ZERO
 var chest := Vector2.ZERO
-## y of the ground it stands on
 var ground := INF
 
 var _figure: CreatureFigure
@@ -105,7 +95,6 @@ func _on_body(seat: Vector2, lean: float, turned: float) -> Vector2:
 	return body + Vector2(out.x * turned, out.y)
 
 
-## its knees point backwards
 func _leg(first: int, near: float, turned: float, lean: float, foot: Vector2) -> void:
 	var hip := _on_body(HIP, lean, turned) + Vector2(HIPS_APART * near * turned, 0.0)
 	var ankle := hip + (foot + ANKLE - hip).limit_length(LEG.x + LEG.y - 0.1)

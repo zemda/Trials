@@ -1,5 +1,4 @@
 extends PlayerState
-## a thread or a line carries him, it says when he is free again
 
 var hauler: Hauler
 

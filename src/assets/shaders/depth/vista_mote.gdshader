@@ -2,7 +2,6 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/depth/vista_plane.gdshaderinc"
 
-// dust is only seen where light falls on it
 varying vec2 texel;
 
 void vertex() {

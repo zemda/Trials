@@ -1,15 +1,12 @@
 class_name LurkerChain
 extends VerletBody
-## its body hangs from its hands like a chain, only the arms pull
 
 enum { GROWN, FREE, CHEST, HIPS, KNEE_FORE, KNEE_HIND, FOOT_FORE, FOOT_HIND }
 
 const GRAVITY := Vector2(0.0, 900.0)
-## from the chest, for hanging limp
 const REST: PackedVector2Array = [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2(-0.4, 9.6), Vector2(1.6, 15.3), Vector2(-1.8, 15.4), Vector2(1.0, 21.3),
 		Vector2(-3.0, 21.3)]
 const STILL := 0.6
-## he reaches this far around his middle (px)
 const HIS_HALF := 17.0
 const SHOVED := 0.5
 
@@ -29,7 +26,6 @@ func _init() -> void:
 	iterations = 3
 
 
-## at once, as if it had hung there for long. arms has a length for each hand
 func hang(hands: Array[Grip], arms: Vector2) -> void:
 	var half := (hands[FREE].position - hands[GROWN].position) * 0.5
 	var chest := hands[GROWN].position + half + Vector2(0.0, sqrt(maxf(minf(arms.x, arms.y) ** 2 - half.x * half.x, 0.0)))
@@ -38,7 +34,6 @@ func hang(hands: Array[Grip], arms: Vector2) -> void:
 	previous = points.duplicate()
 
 
-## braced arms hold it up as well. how hard they catch it in this tick (px/s)
 func swing(hands: Array[Grip], arms: Vector2, braced: bool, legs: Vector2, delta: float) -> float:
 	for i in 2:
 		pinned[i] = 1 if hands[i].holds or hands[i].found > 0.0 else 0

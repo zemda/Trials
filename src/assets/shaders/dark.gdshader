@@ -3,7 +3,6 @@ render_mode skip_vertex_transform, blend_mix;
 
 uniform vec4 shade : source_color = vec4(0.004, 0.006, 0.01, 1.0);
 uniform vec2 light_from = vec2(0.0);
-// how far the light reaches, px
 uniform float reach = 4000.0;
 
 varying vec2 world;

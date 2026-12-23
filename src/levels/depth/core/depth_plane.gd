@@ -32,7 +32,6 @@ func _follow_view() -> void:
 	global_transform = Transform2D(0.0, Vector2.ONE * depth_scale, 0.0, center * (1.0 - depth_scale)) * _picture
 
 
-## see DepthDressing.hang
 func hang(picture: Transform2D) -> void:
 	_picture = picture
 	_follow_view()

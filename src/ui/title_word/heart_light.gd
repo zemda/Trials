@@ -1,6 +1,5 @@
 class_name HeartLight
 extends Node2D
-## fills the heart of a figure with light
 
 @export var rig: PlayerRig
 

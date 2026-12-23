@@ -1,12 +1,10 @@
 class_name Shade
 extends Node2D
-## the player's figure that moves where a mirror through this node would show them
 
 const KIT_KEY: StringName = &"shade_mark"
 const TILE := 16.0
 const BODY := Vector2(14.0, 31.0)
 const BODY_CENTRE := Vector2(0.0, -13.0)
-# spikes and pits lie that far outside of the room
 const SUNK := 48.0
 const PRESSERS: StringName = &"plate_pressers"
 const SILVER: ShaderMaterial = preload("res://assets/shaders/silver_material.tres")

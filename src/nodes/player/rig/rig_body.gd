@@ -1,21 +1,16 @@
 class_name RigBody
 extends RefCounted
-## all rest places are those of the old idle frame, so standing still he looks just like it
 
 const PIXEL := RigPose.PIXEL
 const FLOOR := Vector2(0.0, 3.0)
-## limb roots on the right, from the chest and from the hips
 const SHOULDER := Vector2(6.0, 2.0) * RigPose.CELL
 const HIP := Vector2(3.5, -3.0) * RigPose.CELL
 const GRAVITY := 980.0
 const GROUND_SEARCH := 64.0
 const GROUND_SEARCH_FROM := Vector2(0.0, -9.0) * RigPose.CELL
 const SLOPE_FLAT := 0.999
-## half the hitbox, a corner of it rests on a slope
 const HALF_WIDTH := 7.0
-## from standing to a run or back (1/s)
 const RUN_RATE := 10.0
-## how he gets back to where his body is, and how gently after a hold he let go of (Hz)
 const SHIFT_HZ := 6.0
 const LET_DOWN_HZ := 2.0
 const THERE := 0.5
@@ -28,18 +23,15 @@ var room: RigRoom
 var pose := RigPose.new()
 var facing := 1.0
 var root := Vector2.ZERO
-## INF when there is none in reach (px)
 var ground_distance := INF
 ## a tick ago, the landing has already taken it from the input (px/s)
 var fall_speed := 0.0
-## how far he is from where his body is (px)
 var shift: Vector2:
 	get:
 		return _shift.value
 
 var _probe: TerrainProbe
 var _shift := RigSpringVector.new(SHIFT_HZ, 0.9)
-## on a slope the body rests on its uphill corner, the figure sinks onto the ground under its middle
 var _slope := RigSpring.new(15.0, 1.0)
 var _slope_below := 0.0
 var _looked_from := Vector2.INF

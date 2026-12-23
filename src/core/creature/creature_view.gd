@@ -1,19 +1,16 @@
 class_name CreatureView
 extends Node2D
-## the one node a creature adds to its scene. it only looks at its host, nothing it does changes how that plays
+## a view only looks at its host, it never changes how the level plays
 
 const DEAD := &"DEAD"
-## further than this in a tick it was put there (px)
 const JUMP := 80.0
-## seconds a dead body needs until it lies
 const SETTLES := 2.0
 
 @export var sheet: CreatureSheet
 @export var moments: Moments
 
-## what it stands on
 var ground := TerrainProbe.DEFAULT_MASK
-## it has no host, somebody else fills now and calls step()
+## without a host somebody else fills now and calls step()
 var told := false
 var now := CreatureInput.new()
 var weights: Weights
@@ -36,17 +33,14 @@ var _wanted := 0.0
 var _beat := 0.0
 
 
-## what it needs to know of its host goes to now
 func _sense() -> void:
 	pass
 
 
-## it shows up somewhere and stands there as if it always had
 func _begin() -> void:
 	pass
 
 
-## the name its moments go by, the state unless the creature tells them apart further
 func _mood() -> StringName:
 	return now.state
 
@@ -59,17 +53,14 @@ func _moment_changed() -> void:
 	pass
 
 
-## the goals of the weights are set, the creature turns them its way and adds what only it does
 func _aim(_delta: float) -> void:
 	pass
 
 
-## the weights have moved: feet and all parts to their places
 func _follow(_delta: float) -> void:
 	pass
 
 
-## how far through its cycle of steps it is
 func _step_phase() -> float:
 	return 0.0
 
@@ -79,7 +70,6 @@ func _ready() -> void:
 	if _host is CollisionObject2D:
 		ground = (_host as CollisionObject2D).collision_mask
 	set_physics_process(not told)
-	# two beside each other differ, and so does one from itself after a respawn
 	dice.seed = hash(get_path()) + Engine.get_physics_frames()
 	weights = Weights.new(moments.springs, moments.feels)
 	_want.resize(moments.springs.size())
@@ -106,14 +96,12 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 
 
-## for a recording, also while it sleeps
 func report() -> CreatureInput:
 	if not _awake and is_instance_valid(_host):
 		_sense()
 	return now
 
 
-## a second body that is told what to know
 func twin() -> CreatureView:
 	var copy: CreatureView = get_script().new()
 	copy.sheet = sheet
@@ -206,7 +194,6 @@ func _wish(delta: float) -> void:
 		weights.goals[i] = _want[i] + Vector2(0.0, moment.swing[i].x * sin(beat - moment.swing[i].y))
 
 
-## its host is freed soon, the body belongs to the place now and goes with the next respawn
 func _stay_here() -> void:
 	_stays = true
 	# a checkpoint looks at every variable, a freed one breaks it

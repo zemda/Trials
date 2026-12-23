@@ -2,7 +2,6 @@ shader_type canvas_item;
 render_mode unshaded;
 
 instance uniform float amount = 1.0;
-// 1 rises from the lower edge, -1 hangs from the upper one
 instance uniform float side = 1.0;
 uniform vec3 tone : source_color = vec3(0.46, 0.31, 0.15);
 uniform float dense = 0.5;

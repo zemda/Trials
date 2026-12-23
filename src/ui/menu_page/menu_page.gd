@@ -1,6 +1,5 @@
 class_name MenuPage
 extends Control
-## stands in the calm column beside the world
 
 signal back_pressed
 

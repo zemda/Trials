@@ -3,52 +3,40 @@ extends CreatureView
 
 const Does := MothFlock.Does
 
-## pairs: how wide the mass is and how much longer the way it flies, how fast it rolls and how fast light runs over it, where it turns to, how far it is closed
 enum Weight { MASS, ROLL, HEAD, CLOSED }
 enum Whim { BREATHES }
 
 const PAUSES: PackedVector2Array = [Vector2(0.9, 1.7)]
-## the clumps fill the mass, the single ones are its shell: px, share that is hollow
 const FILLED := 16.5
 const SHELL := 21.0
 const HOLLOW := 0.7
-## the mass has closed before he can be there, also when he runs: px/s, seconds of flight
 const CLOSING := 290.0
 const FLIES := 0.17
 const KILLS := 20.0
-## they do not go further ahead to a light than this (px)
 const LEASH := 110.0
-## so many go round him, and from how far off (px)
 const ARMS := 12
 const ROUND_HIM := Vector2(115.0, 40.0)
 const FEET := 14.0
-## how long the tail is (ticks)
 const TAIL := 52
-## seconds they stay over him, and until the last one has left the mass
 const STAYS := 0.55
 const FALLS_APART := 1.5
-## they feel for the ground so far off, and keep off it, but the mass is never flatter than twice the last (px)
 const FEELS := 70.0
 const OFF := 4.0
 const FLAT := 10.0
-## pictures of their wings a second, at home and when they fly for him
 const FLAPS := Vector2(24.0, 60.0)
 
 var _swarm: Swarm
 var _flock: MothFlock
 var _picture: SwarmPicture
 var _air := OpenAir.new(FEELS, OFF, FLAT)
-## round the flame
 var _lit := OpenAir.new(FEELS, OFF, FLAT)
 var _whims: Whims
-## where the middle was, a tick apart
 var _path := PackedVector2Array()
 var _tick := 0
 var _inner := Basis.IDENTITY
 var _outer := Basis.IDENTITY
 var _ran := 0.0
 var _flaps := 0.0
-## the last it saw of him, and where he fell
 var _seen := Vector2.ZERO
 var _spot := Vector2.ZERO
 var _over := 0.0
@@ -116,7 +104,6 @@ func _begin() -> void:
 
 func _moment_changed() -> void:
 	if moment.state == &"LOOSE":
-		# he was so near that it was they
 		_over = STAYS if _seen.length() < KILLS + 10.0 else 0.0
 		_spot = now.place + _seen
 		_flock.fall_apart(_over, FALLS_APART)
@@ -180,7 +167,6 @@ func _move(delta: float) -> void:
 	_swarm.land(_flock.who(Does.LANDS))
 
 
-## those on this side of it go his way, those behind come back
 func _roll(head: Vector2, angle: float) -> void:
 	var sways := sin(_tick * 0.013) * 0.5
 	var axis := Vector3(-head.y + head.x * sways, head.x + head.y * sways, 0.5 * cos(_tick * 0.017)).normalized()

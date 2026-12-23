@@ -1,6 +1,5 @@
 class_name SoundLoop
 extends VisibleOnScreenNotifier2D
-## sounds as long as what makes it, on a voice the level lends while it can be heard
 
 const GROUP := &"sound_loops"
 const EASE_TIME := 0.12

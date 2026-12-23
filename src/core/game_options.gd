@@ -55,7 +55,7 @@ static func vsync() -> bool:
 	return bool(_read(VIDEO, "vsync", true))
 
 
-# 0 is the default size, -1 comes from files saved before the dropdown had it
+# -1 comes from files saved before the dropdown had it
 static func resolution_index() -> int:
 	return maxi(int(_read(VIDEO, "resolution_index", 0)), 0)
 
@@ -64,7 +64,7 @@ static func has_bindings(action: String) -> bool:
 	return not bindings(action).is_empty()
 
 
-# a single binding used to be saved as a dictionary instead of an array
+# old saves hold a single binding as a dictionary
 static func bindings(action: String) -> Array:
 	var saved: Variant = _read(CONTROLS, action, [])
 	var list: Array = [saved] if saved is Dictionary else (saved if saved is Array else [])
@@ -112,7 +112,6 @@ static func set_bindings(action: String, value: Array) -> void:
 	_write(CONTROLS, action, value)
 
 
-# changes made inside are written to disk once at the end
 static func batch(changes: Callable) -> void:
 	_batch_depth += 1
 	changes.call()
@@ -132,7 +131,7 @@ static func reset() -> void:
 	events.changed.emit("", "")
 
 
-# what the physics_interpolation project setting does at startup, which also turns the jitter fix off
+# the jitter fix goes off with it, as with the project setting
 static func apply_smooth_motion(tree: SceneTree, enabled: bool) -> void:
 	tree.physics_interpolation = enabled
 	Engine.physics_jitter_fix = 0.0 if enabled else ProjectSettings.get_setting("physics/common/physics_jitter_fix")

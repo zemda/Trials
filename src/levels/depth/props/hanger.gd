@@ -1,6 +1,5 @@
 class_name Hanger
 extends Dangle
-## A chain, a root or a vine in pieces.
 
 @export var segment: Texture2D
 @export var tip: Texture2D

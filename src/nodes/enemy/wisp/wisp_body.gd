@@ -1,39 +1,26 @@
 class_name WispBody
 extends RefCounted
-## a bell of glass, the water that is left in it and two eyes that float there
 
-## sizes of the bell and its skirt (across, along), then numbers and places: turn, place, where the water goes, where the eyes look
 enum Weight { SIZE, SKIRT, TURN, OFF, WATER, FACE }
 enum Part { ARMS, SKIRT = 25, BELL, WATER, BUBBLE, EYE, STING = 31 }
 
-## bell, skirt, water, eyes and sting are drawn that much larger
 const FINE := 3.0
-## the pictures of the water begin here, one for each drop
 const WATERS := 32
-## the skirt hangs that far below the middle of the bell, and is that long (px)
 const HANGS := 1.0
 const SKIRT := 5.4
 const TOP := 7.0
-## half of the rim (px)
 const WIDE := 9.0
-## where the water ends below the middle, empty and full, as its pictures have it (px)
 const LEVEL := Vector2(6.6, -1.4)
-## an eye floats that far aside and that far under it, but no lower than this (px)
 const EYES := Vector2(2.6, 2.8)
 const LOWEST := 3.0
-## a bubble begins that far below the middle (px)
 const BOTTOM := 5.0
 
 var middle := Vector2.ZERO
 var crown := Vector2.UP
-## the middle of the rim, x along it
 var rim := Transform2D.IDENTITY
 
-## how far its sting is out, 0 to 1
 var sting := 0.0
-## how far its eyes are open, 0 to 1
 var awake := 1.0
-## how far up a bubble is, 1 when there is none
 var bubble := 1.0
 
 var _figure: CreatureFigure
@@ -55,7 +42,6 @@ func take(place: Vector2, at: PackedVector2Array) -> void:
 	rim.origin -= crown * (SKIRT * at[Weight.SKIRT].y)
 
 
-## no corner of its rim goes through a wall
 func keep_in(room: WispRoom) -> void:
 	var one := rim * Vector2(-WIDE, 0.0)
 	var other := rim * Vector2(WIDE, 0.0)
@@ -65,7 +51,6 @@ func keep_in(room: WispRoom) -> void:
 	_bell.origin += by
 
 
-## drops: how many are in it
 func lay(at: PackedVector2Array, arms: PackedVector2Array, drops: int) -> void:
 	for arm in WispArms.ARMS:
 		var i := arm * (WispArms.LINKS + 1)
@@ -84,7 +69,6 @@ func lay(at: PackedVector2Array, arms: PackedVector2Array, drops: int) -> void:
 	_figure.show_part(Part.BUBBLE, bubble < 1.0)
 	_figure.lay(Part.BUBBLE, _bell * Transform2D(0.0, (pull * lerpf(BOTTOM, minf(level + 1.0, BOTTOM), bubble) + side).rotated(-turn) * FINE))
 	var face := at[Weight.FACE] + pull * minf(level + EYES.y, LOWEST)
-	# only upright or on its side, and between two pixels, an eye keeps its corners
 	var straight := snappedf(at[Weight.WATER].x, PI * 0.5)
 	var half := Vector2(0.0, 0.5) if absf(sin(straight)) < 0.5 else Vector2(0.5, 0.0)
 	var size := at[Weight.SIZE]

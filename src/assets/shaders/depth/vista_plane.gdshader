@@ -5,7 +5,6 @@ render_mode blend_disabled;
 
 uniform sampler2D structure : filter_nearest, hint_default_transparent;
 uniform vec4 lay;
-// the colours its red names, the first is a hole
 uniform vec4 tones[64] : source_color;
 
 bool stands(vec2 q) {

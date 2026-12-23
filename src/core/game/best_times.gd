@@ -27,7 +27,6 @@ func reload() -> void:
 	_config = loaded
 
 
-## 0.0 when the level has no time yet
 func level(path: String) -> float:
 	return _time(LEVELS, path)
 
@@ -60,7 +59,6 @@ func forget() -> void:
 			DirAccess.remove_absolute(file)
 
 
-# older saves also hold an "initialized" flag in each section
 func _time(section: String, key: String) -> float:
 	if key == "":
 		return 0.0

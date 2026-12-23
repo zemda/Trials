@@ -1,18 +1,14 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 
-// a sheet of named tones, those half see-through are vessels that glimmer on a beat
 uniform vec4 tones[64] : source_color;
 uniform sampler2D heat : filter_linear, repeat_disable, hint_default_black;
-// texel the light comes from
 uniform vec2 deep;
 uniform float speed = 900.0;
 uniform float strength : hint_range(0.0, 1.0) = 0.0;
-// texel the flesh is drawn to on a beat, how far that is felt
 uniform vec2 core;
 uniform float reach = 600.0;
 uniform float squeeze : hint_range(0.0, 0.2) = 0.0;
-// s since the beat
 uniform float age = 9.0;
 
 const float RISE = 0.05;
@@ -31,7 +27,6 @@ void fragment() {
 	vec2 arm = at - core;
 	float away = length(arm);
 	float pull = squeeze * drawn_in(age - away / WAVE) * exp(-away * away / (reach * reach));
-	// the next drawing goes on where this one ends
 	vec2 from = clamp(at + arm * pull + vec2(-arm.y, arm.x) * pull * 0.6, vec2(0.5), size - 0.5);
 	vec4 own = tones[int(texelFetch(TEXTURE, ivec2(from), 0).r * 255.0 + 0.5)];
 	if (own.a < 0.5) {

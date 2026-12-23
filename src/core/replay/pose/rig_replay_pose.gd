@@ -39,7 +39,6 @@ func build_copy(root: Node2D) -> void:
 
 
 func apply(rows: PackedInt32Array, at: int, names: NameTable) -> void:
-	# the numbers of its textures are other ones in the next part
 	if names != _names:
 		_names = names
 		_shown = PackedInt32Array()

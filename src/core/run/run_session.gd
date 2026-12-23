@@ -10,13 +10,9 @@ var route: PackedStringArray
 var record := RunRecord.new()
 var clock := RunClock.new()
 var tries := TryBook.new()
-## ability flags the player brings into the next act
 var carried := 0
-## what an act leaves for a later one of its level
 var keepsakes := {}
-## what is left of the epilogue is left out
 var leaves_epilogue := false
-## every level of the run draws its luck from this
 var _dice := randi()
 var _unranked_reason := ""
 
@@ -102,7 +98,6 @@ func mark_unranked(reason: String) -> void:
 		_unranked_reason = reason
 
 
-## a single level has no whole-run time and ends back in the menu
 func has_run_time() -> bool:
 	return mode != Mode.SINGLE_LEVEL
 
@@ -119,7 +114,6 @@ func is_finished() -> bool:
 	return has_finished(route[-1])
 
 
-## whether the level of this scene has its result, only its epilogue is still walked then
 func has_finished(scene: String) -> bool:
 	return not record.levels.is_empty() and record.levels[-1].path == LevelCatalog.level_of(scene)
 

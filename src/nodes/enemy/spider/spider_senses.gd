@@ -43,12 +43,10 @@ func line_clear(from: Vector2, to: Vector2) -> bool:
 	return _space().intersect_ray(ray).is_empty()
 
 
-## How far below `from` the body can drop through the world, at most `most` px.
 func reach_below(from: Vector2, most: float) -> float:
 	return maxf(most * cast_fraction(from, Vector2(0.0, most)) - 0.5, 0.0)
 
 
-## Whether the body can move straight from one surface place to another without hitting anything in the world on the way.
 func path_clear(from: Vector2, to: Vector2) -> bool:
 	var span := from.distance_to(to)
 	return span >= 1.0 and cast_fraction(from, to - from) * span >= span - 1.0
@@ -63,7 +61,6 @@ func cast_fraction(from: Vector2, motion: Vector2) -> float:
 	return fractions[0] if not fractions.is_empty() else 1.0
 
 
-## How far the body hanging `hang_length` px below its anchor at `at` may swing, in radians, without touching the terrain.
 func sway_room(at: Vector2, hang_length: float) -> float:
 	var room := minf(0.08, 3.0 / hang_length)
 	_space_query.shape = _hit_shape
@@ -78,14 +75,12 @@ func sway_room(at: Vector2, hang_length: float) -> float:
 	return room
 
 
-## Whether any terrain is within a leg's reach of `at`.
 func near_tiles(at: Vector2) -> bool:
 	_space_query.shape = _reach_shape
 	_space_query.transform = Transform2D(0.0, at)
 	return not _space().intersect_shape(_space_query, 1).is_empty()
 
 
-## Px a body `half_width` px to each side of its centre line can travel from `from` along `way` before touching a tile, at most `most`.
 func clear_run(from: Vector2, way: Vector2, most: float, half_width := Spider.HIT_RADIUS - 0.5) -> float:
 	var surface := _spider.surface
 	var across := way.orthogonal() * half_width
@@ -107,7 +102,6 @@ func clear_run(from: Vector2, way: Vector2, most: float, half_width := Spider.HI
 	return most
 
 
-## Whether the drawn body at `hub` turned by `angle` keeps out of the tiles.
 func body_clear(hub: Vector2, angle: float, face: float) -> bool:
 	var surface := _spider.surface
 	var xf := Transform2D(angle, Vector2(face, 1.0), 0.0, hub)

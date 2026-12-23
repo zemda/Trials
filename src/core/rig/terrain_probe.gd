@@ -1,8 +1,7 @@
 class_name TerrainProbe
 extends RefCounted
-## what feet and hands can touch, contacts ride along with moving colliders
 
-## World, Plank and Moving_platforms; ropes and hook targets are not ground.
+## World, Plank and Moving_platforms, ropes and hook targets are not ground
 const DEFAULT_MASK := 1 | 64 | 1024
 
 
@@ -17,7 +16,6 @@ class Contact:
 			point = carrier.global_transform * _local
 		return point
 
-	## a cast only lends its contact, this one stays and rides along
 	func keep(found: Contact) -> void:
 		point = found.point
 		normal = found.normal
@@ -36,7 +34,7 @@ func _init(world: World2D, mask := DEFAULT_MASK) -> void:
 	_ray.hit_from_inside = false
 
 
-## good until the next cast, see keep()
+## the contact is reused, good until the next cast, see keep()
 func cast(from: Vector2, to: Vector2) -> Contact:
 	_ray.from = from
 	_ray.to = to
@@ -49,7 +47,6 @@ func cast(from: Vector2, to: Vector2) -> Contact:
 	return _found
 
 
-## x of the wall in reach, or INF that way
 func wall_at(from: Vector2, reach: float) -> float:
 	_ray.from = from
 	_ray.to = from + Vector2(reach, 0.0)

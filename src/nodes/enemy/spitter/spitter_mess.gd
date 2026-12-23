@@ -1,8 +1,6 @@
 class_name SpitterMess
 extends RefCounted
-## what falls from it: drips after a shot, what it pecks up, dust when it comes down
 
-## it drips between these times after a shot, about so often (s)
 const DRIPS := Vector2(0.09, 0.95)
 const DRIP := 0.11
 const DEEP := 300.0

@@ -1,7 +1,6 @@
 class_name RecordingPart
 extends RefCounted
 
-## goes up with every change to what is packed, other versions are thrown away
 const VERSION := 1
 
 enum Header { VERSION = 0, START = 1, INTERVAL = 9, SAMPLES = 13, BODY_SIZE = 15, SIZE = 19 }

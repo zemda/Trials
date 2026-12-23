@@ -14,7 +14,6 @@ func paint(theme: BackgroundTheme, sky_parallax: float) -> void:
 	_paint_layers(theme, theme.layers_at(GameOptions.depth_quality()), sky_parallax)
 
 
-## the rain and the lightning alone, for what hides the backdrop
 func paint_weather(theme: BackgroundTheme, backdrop_height: float) -> void:
 	_paint_layers(theme, [], 0.0)
 	shader_material().set_shader_parameter(&"backdrop_height", backdrop_height)

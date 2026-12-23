@@ -1,9 +1,7 @@
 class_name Whims
 extends RefCounted
-## small things a body does for no reason, each after a while of its own
 
 var _dice: RandomNumberGenerator
-## for each the least and the most seconds in between
 var _pauses: PackedVector2Array
 var _left := PackedFloat32Array()
 

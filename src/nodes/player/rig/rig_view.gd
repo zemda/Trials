@@ -1,6 +1,5 @@
 class_name RigView
 extends TickView
-## The player's figure, with an overlay of bones, targets and footholds for debugging.
 
 
 const BONE := Color(0.3, 1.0, 0.5)
@@ -15,15 +14,12 @@ const BONES: Array[Vector2i] = [Vector2i(RigPose.HIPS, RigPose.CHEST), Vector2i(
 const Z := 1
 
 var debug := false
-## puts the figure on a grid fixed in the world, see the layout
 var world_grid := false:
 	set(value):
 		world_grid = value
 		layout.world_grid = value
 var layout := RigLayout.new()
-## Points the debug overlay marks this tick: hand targets, step targets and ground contacts.
 var marks := {}
-## Above the ropes, chains and hook lines, so the hands that hold them show in front.
 var grip := GripLayer.new()
 
 
@@ -34,12 +30,10 @@ func _ready() -> void:
 	setup(RigPose, RigPainter.paint.bind(layout))
 
 
-## whether the drawn figure has a fist on something
 func holds() -> bool:
 	return _captured and not _current.hidden and _current.holds()
 
 
-## where the line of the hook ends in his fists part of the way through this tick, INF while it runs on to his chest
 func line_held_at(fraction: float) -> Vector2:
 	if not _captured or _current.hidden or not _current.line_in_hand:
 		return Vector2.INF
@@ -48,7 +42,6 @@ func line_held_at(fraction: float) -> Vector2:
 	return (from[RigPose.HAND_L].lerp(to[RigPose.HAND_L], fraction) + from[RigPose.HAND_R].lerp(to[RigPose.HAND_R], fraction)) * 0.5
 
 
-## a joint of the drawn figure part of the way through this tick, INF without one
 func joint_at(joint: int, fraction: float) -> Vector2:
 	if not _captured or _current.hidden:
 		return Vector2.INF

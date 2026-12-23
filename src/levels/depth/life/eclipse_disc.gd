@@ -1,6 +1,5 @@
 class_name EclipseDisc
 extends Sprite2D
-## A sun that another disc slides over, the higher the view is the more of it.
 
 ## heights of the view between which it goes on
 @export var span := Vector2(0.0, -4000.0)

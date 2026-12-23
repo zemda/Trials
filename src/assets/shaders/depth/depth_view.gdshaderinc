@@ -7,7 +7,7 @@ mat4 view_to_world(mat4 screen_matrix, mat4 canvas_matrix) {
 	return inverse(screen_matrix * canvas_matrix);
 }
 
-// world offset of this fragment from the view centre, exact even far from the origin
+// from the view centre, so it stays exact far from the origin
 vec2 view_offset(vec4 frag_coord, vec2 screen_pixel_size) {
 	vec2 per_fragment = view_scale * 2.0 * screen_pixel_size;
 	vec2 dir = sign(vec2(dFdx(view_world.x), dFdy(view_world.y)));

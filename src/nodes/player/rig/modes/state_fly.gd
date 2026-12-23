@@ -1,5 +1,4 @@
 extends RigMode
-## moved by hand he stands in the air and leans a little where he goes
 
 @export var lean := 1.05
 @export var top_speed := 220.0

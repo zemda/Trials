@@ -1,25 +1,18 @@
 class_name SpiderCatch
 extends RefCounted
-## what it carries, somebody wrapped in silk. he turns round himself, kicks against it and has one hand out
 
 const TURNS := 36
-## how he lies when nothing turns him, the heavy side down
 const LIES := TAU * 2.0 / TURNS
 const ROLLS := 62.0
-## a thread he hangs on is twisted and turns his face back to the front
 const TWISTS := 30.0
-## what stops the turning, on a thread and on its back
 const DRAG := Vector2(2.0, 5.0)
-## of him, from his middle: along, across and out of the picture
 const SHOULDER := Vector3(1.0, 0.8, 5.2)
 const ARM := 5.2
 const HAND := 3.4
 const WEIGHT := 900.0
 const LIMP := 0.965
 const REACHES := 1500.0
-## every step shakes him, so he never stays lying on his head
 const SHAKES := 0.002
-## share of its way an arm keeps when it drags over the ground, and how fast it comes to lie past his head (px/s)
 const DRAGS := 0.4
 const LAYS := 14.0
 const BLOW := 0.2
@@ -31,7 +24,6 @@ var shoulder := Vector2.ZERO
 var wrist := Vector2.ZERO
 var fingers := Vector2.ZERO
 var behind := false
-## how far a blow pushes the silk out, and where
 var bulge := 0.0
 var bulge_at := Vector2.ZERO
 var open := false
@@ -63,7 +55,6 @@ func struggle(blows: int) -> void:
 	_blow = INF
 
 
-## true in the tick a blow lands
 func step(seat: Transform2D, pull: Vector2, ground: float, dice: RandomNumberGenerator, delta: float) -> bool:
 	var across := seat.y.y
 	var flat := absf(across)
@@ -91,7 +82,6 @@ func _find_shoulder(seat: Transform2D) -> void:
 	behind = SHOULDER.z * c - SHOULDER.y * s < 0.0
 
 
-## ground is how far under his middle something lies he cannot reach through
 func _hang(at: Vector2, was: Vector2, from: Vector2, long: float, pull: Vector2, seat: Transform2D, ground: float, delta: float) -> Vector2:
 	var to := at + (at - was) * LIMP + pull * delta * delta
 	var deep := (to - seat.origin).dot(seat.y) - ground

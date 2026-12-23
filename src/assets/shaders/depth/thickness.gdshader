@@ -4,21 +4,17 @@ render_mode skip_vertex_transform, blend_mix;
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
 #include "res://assets/shaders/depth/place_light.gdshaderinc"
 
-// red are the solid cells, green those that carry other_detail, blue is how many cells away the nearest solid one is
 uniform sampler2D solid_mask : filter_nearest;
 uniform vec2 grid_origin;
 uniform float cell_size = 16.0;
 uniform float back_scale = 0.88;
-// columns run from the front edge to the back, rows are shadow, side, top and lit
 uniform sampler2D palette : filter_nearest;
-// alpha marks a detail pixel, red below half shades it darker and above half lighter
 uniform sampler2D face_detail : filter_nearest, repeat_enable, hint_default_transparent;
 uniform sampler2D other_detail : filter_nearest, repeat_enable, hint_default_transparent;
 uniform float seam_every = 0.0;
 uniform vec2 light_pos = vec2(1e9);
 uniform float light_radius = 96.0;
 uniform float light_depth = 40.0;
-// faces turned to the light of the place shine by this much
 uniform float place_gain = 0.0;
 
 const int MAX_CELLS = 24;
@@ -32,7 +28,6 @@ void vertex() {
 	view_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
 }
 
-// the outermost cells are free, so past them it stays free
 vec3 cell_at(ivec2 cell, ivec2 last) {
 	return texelFetch(solid_mask, clamp(cell, ivec2(0), last), 0).rgb;
 }
@@ -125,7 +120,7 @@ void fragment() {
 
 	vec3 color = texelFetch(palette, ivec2(band, min(row, ramp.y - 1)), 0).rgb;
 	if (place_gain > 0.0 && dot(normal, light_slope) < 0.0) {
-		// q lies right on the edge of a block, half a px out of it rounding cannot tip over
+		// q lies on a block edge, half a px out rounding cannot tip it over
 		vec2 spot = floor(q + 0.5 * normal) + 0.5;
 		float reached = light_at(spot + normal, t * front_depth);
 		color += light_tint * daylight * place_gain * stepped(reached, 3.0, dither(spot)) * (detail.a > 0.5 ? detail.r : 0.7);

@@ -5,10 +5,8 @@ enum Kind { BLINKERS = 1, KILLS = 2, HASTY = 4 }
 enum Whim { SHIFT, TWITCH, FLICK, SHAKE }
 
 const Weight := RamBody.Weight
-## seconds between two of the same whim
 const PAUSES: PackedVector2Array = [Vector2(3.6, 6.4), Vector2(2.6, 5.4), Vector2(1.6, 5.0), Vector2(9.0, 18.0)]
 const SKULL_LONG := 16.4
-## its breath goes out when the flank falls faster than this
 const BLOWS := -0.9
 const SHORT_WARNING := 0.35
 const SENSES := 1.5
@@ -31,7 +29,6 @@ var _kind := -1
 var _room := INF
 var _room_behind := INF
 var _tick := 0
-## seconds since a shake began
 var _shakes := INF
 var _shake_long := 0.0
 

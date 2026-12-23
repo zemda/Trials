@@ -1,6 +1,5 @@
 class_name SpiderDescent
 extends RefCounted
-## One trip down a thread and back up: the straight line the body travels, how far along it is, and how it turns on the way.
 
 const ROTATE_DISTANCE := 20.0
 const CLIMB_TURN := 18.0
@@ -82,17 +81,14 @@ func climbing_angle(down: float, face: float) -> float:
 	return lerp_angle(angle, top_angle, 1.0 - smoothstep(0.0, ROTATE_DISTANCE, travel))
 
 
-## Whether its legs take the thread hand over hand, which it does once it climbs head-up.
 func gripping() -> bool:
 	return travel > ROTATE_DISTANCE and (from_floor or (turn != 0.0 and climbed >= CLIMB_TURN * 0.6))
 
 
-## Whether the feet already reach for the places at the top.
 func near_top() -> bool:
 	return travel <= ROTATE_DISTANCE and (from_floor or turn != 0.0)
 
 
-## The way to turn head-up for the climb that keeps the body out of the tiles, 0 to climb head-down.
 func plan_turn(senses: SpiderSenses, face: float, down: float) -> float:
 	if length < ROTATE_DISTANCE * 2.0 + CLIMB_TURN:
 		return 0.0

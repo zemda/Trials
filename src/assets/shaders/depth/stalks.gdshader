@@ -1,8 +1,7 @@
 shader_type canvas_item;
 
-// how far the tips lean to the right, over the height
 instance uniform float lean = 0.0;
-// plants are drawn light, their colour counts twice, that of things once
+// plants are drawn light, so their colour counts twice
 uniform bool plant = true;
 
 // steeper and the blades would break into dots
@@ -13,7 +12,6 @@ varying vec4 tint;
 
 void vertex() {
 	tint = COLOR;
-	// tips lean out of the picture
 	float side = sign(UV.x - 0.5);
 	float room = ceil(min(abs(lean) + TREMBLE, MOST) / TEXTURE_PIXEL_SIZE.y);
 	VERTEX.x += side * room;

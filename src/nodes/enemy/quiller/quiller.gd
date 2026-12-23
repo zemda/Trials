@@ -5,7 +5,6 @@ extends Enemy
 signal died
 
 const MUZZLE := Vector2(0.0, -14.0)
-## how far ahead of the muzzle the tip of a bolt lies on the bow (px)
 const TIP := 12.0
 
 @export var bolt_scene: PackedScene
@@ -19,9 +18,7 @@ const TIP := 12.0
 @export var shielded: bool = false
 
 var aim_direction := Vector2.RIGHT
-## 1 or -1
 var facing := 1.0
-## so many shots its board has stopped
 var stopped := 0
 
 @onready var aim_line: QuillerAimLine = $AimLine

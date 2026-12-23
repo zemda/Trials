@@ -5,7 +5,6 @@ signal part_closed(part: RecordingPart)
 
 const SAMPLE_RATE := 30.0
 const PART_SAMPLES := 450
-## a part starts before the last one ends, a figure steps back that far
 const OVERLAP := 3
 
 var _open: PartRecorder

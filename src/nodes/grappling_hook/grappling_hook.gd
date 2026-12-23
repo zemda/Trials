@@ -3,7 +3,6 @@ extends Node2D
 
 signal thrown
 signal bit(at: Vector2, target: Node2D)
-## normal is zero when the rope was too short
 signal missed(at: Vector2, normal: Vector2)
 signal released
 
@@ -21,7 +20,7 @@ const PULLABLE := &"hook_pullable"
 const RIDE := &"ride_hook"
 # hits this close to a ray end are the ray's own surface, not an obstruction
 const HOOK_SURFACE_REACH := 12.0
-# sideways swing kept per tick on a ride hook so the rider hangs under it instead of circling
+# sideways swing kept per tick on a ride hook, so the rider hangs under it and does not circle
 const RIDE_SWING_KEEP := 0.8
 const REEL_SPEED := 400.0
 const REEL_ACCEL := 0.9
@@ -62,7 +61,6 @@ func _exit_tree() -> void:
 	cleanup_current_hook()
 
 
-## the one point the marker lights and the shot flies at
 func aim_point() -> Vector2:
 	return (_player as Player).camera.mouse_world()
 
@@ -112,7 +110,6 @@ func get_rope_points() -> PackedVector2Array:
 	return _rope_points
 
 
-## fists says where they hold it part of the way through a tick, or INF
 func end_line_at(fists: Callable) -> void:
 	_line.fists = fists
 
@@ -251,7 +248,7 @@ func _on_anchor_bit(_at: Vector2, target: Node2D) -> void:
 	bit.emit(_hook_position, target)
 
 
-# the anchor can stop a few px inside the surface, the first surface met from the hand is where the rope ends
+# the anchor can stop a few px inside, the rope ends at the first surface from the hand
 func _surface_offset(anchor_pos: Vector2) -> Vector2:
 	var direction := (anchor_pos - global_position).normalized()
 	var hit := TileCorners.cast(get_world_2d().direct_space_state, wrap_mask, global_position, anchor_pos + direction * HOOK_SURFACE_REACH)

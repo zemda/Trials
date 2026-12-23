@@ -159,7 +159,6 @@ func _fall_slack(hands: Vector2, pivot: Vector2, gravity: Vector2, wind: Vector2
 	var offset := target - pivot
 	var length := free_length()
 	if offset.length() > length:
-		# hands past the held length get pulled in at grab_pull_speed, not snapped
 		var radius := maxf(length, (hands - pivot).length() - settings.grab_pull_speed * delta)
 		_set_taut(hands - pivot, _slack_velocity, radius)
 		target = pivot + offset.normalized() * minf(offset.length(), radius)

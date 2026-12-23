@@ -1,19 +1,14 @@
 class_name LegPair
 extends RefCounted
-## on the ground the stepper has the feet, in the air they are weights that swing after the mode's targets
 
 const LENGTH := 9.0 * RigPose.CELL
 const FREE_LENGTH := 10.3 * RigPose.CELL
-## a foot behind him that the leg pulls this far off the ground steps (px)
 const TAUT := 1.0
 const LOOSE := 4.0
-## the most speed a foot takes along when it leaves the ground (px/s)
 const FASTEST := 500.0
 const THICK := 5.0 * RigPose.CELL
-## facing us the knees also give way to their own side
 const KNEE_OUT := 0.35
 const KNEE_FORWARD := 1.6
-## feet at rest check this often if the ground is still the same (ticks)
 const LOOK_AGAIN := 10
 
 var stepper: GaitStepper
@@ -23,7 +18,6 @@ var grounded := false
 
 var _free: Array[RigSpringVector] = [RigSpringVector.new(), RigSpringVector.new()]
 var _hips_were := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
-## standing here like this moved nothing last tick, so it will not now
 var _at_rest := false
 var _waited := 0
 var _stand := Vector2.ZERO
@@ -91,7 +85,6 @@ func swing(intent: RigIntent, hips: PackedVector2Array, ground_y: float, room: R
 		feet[side] = Vector2(room.fit(foot.x, THICK * 0.5), minf(foot.y, ground_y))
 
 
-## whatever holds a foot, the leg gets no longer than it is
 func bend(hips: PackedVector2Array, yaw: float, floor_y: float) -> void:
 	for side in 2:
 		var hip := hips[side]

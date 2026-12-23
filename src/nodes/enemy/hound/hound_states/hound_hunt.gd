@@ -10,7 +10,6 @@ const SKID_SPEED := 90.0
 const SKID_DECEL := 1500.0
 const SPACING := 14.0
 const SPACING_SLOWDOWN := 0.8
-## a jump that starts no further behind it than this is no reason to turn (px)
 const STEPS_BACK := 36.0
 
 var unreachable := false
@@ -293,7 +292,6 @@ func destination() -> Vector2:
 	return _destination
 
 
-## the jump it is in the middle of, gathers for, or only steps back for while it faces its way. null without one
 func jump_at_hand(faces: float) -> NavStep:
 	if route == null or skidding:
 		return null

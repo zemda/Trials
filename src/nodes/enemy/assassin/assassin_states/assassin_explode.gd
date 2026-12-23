@@ -33,7 +33,6 @@ func _detonate() -> void:
 		host.explo_sound.play()
 	var player: Player = host.get_player()
 	var offset := Vector2.INF
-	# who is thrown is decided now, getting out during the fuse is the counterplay
 	if player != null:
 		offset = player.global_position - host.global_position
 		if offset.length() <= host.blast_radius:

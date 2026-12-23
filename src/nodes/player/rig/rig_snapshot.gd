@@ -3,7 +3,6 @@ extends RigGroup
 
 
 var pose := RigPose.new()
-## draws it onto a canvas
 var painter := RigPainter.paint
 var _canvas: _DrawCanvas
 
@@ -19,7 +18,6 @@ func set_pose(from: RefCounted) -> void:
 	_canvas.queue_redraw()
 
 
-## between two ticks of a figure that moves
 func show_between(from: RigPose, to: RigPose) -> void:
 	pose.blend(from, to, Engine.get_physics_interpolation_fraction() if get_tree().physics_interpolation else 1.0)
 	_canvas.queue_redraw()

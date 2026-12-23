@@ -1,6 +1,5 @@
 class_name ClimbHint
 extends Node2D
-## The keys for climbing, where he needs them first. Gone for good once he has climbed.
 
 const DIM := 0.35
 const FLARE := 5.0

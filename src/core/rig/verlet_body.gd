@@ -1,23 +1,18 @@
 class_name VerletBody
 extends RefCounted
-## Points joined by sticks, integrated with position Verlet. A chain is a body whose sticks run point to point.
 
-## share of its length a tie that is too long keeps each tick
 const REEL_IN := 0.86
 
 var points := PackedVector2Array()
 var previous := PackedVector2Array()
 var pinned := PackedByteArray()
-## Share of velocity kept per tick.
 var keep := 0.98
 var iterations := 4
-## Share of sideways velocity a point keeps when it slides on a surface.
 var friction := 0.6
 
 var _from := PackedInt32Array()
 var _to := PackedInt32Array()
 var _length := PackedFloat32Array()
-## the length a tie gets down to, 0 for a stick
 var _tie := PackedFloat32Array()
 
 
@@ -32,17 +27,14 @@ func link(a: int, b: int) -> void:
 	_join(a, b, points[a].distance_to(points[b]), 0.0)
 
 
-## a tie only pulls, points closer than that are free
 func tie(a: int, b: int, length: float) -> void:
 	_join(a, b, maxf(points[a].distance_to(points[b]), length), length)
 
 
-## a line that is paid out or reeled in
 func set_stick_length(length: float) -> void:
 	_length.fill(length)
 
 
-## which counts links and ties in the order they were made. a stiff one does not only pull
 func stretch(which: int, length: float, stiff: bool) -> void:
 	_tie[which] = 0.0 if stiff else length
 	if stiff:
@@ -53,7 +45,6 @@ func push(i: int, velocity: Vector2, delta: float) -> void:
 	previous[i] -= velocity * delta
 
 
-## Moves points out of a circle, they keep a share of the speed this gives them.
 func push_out(center: Vector2, radius: float, share: float) -> void:
 	for i in points.size():
 		var away := points[i] - center
@@ -83,7 +74,6 @@ func step(acceleration: Vector2, delta: float) -> void:
 		_solve()
 
 
-## Pulls points that entered terrain back along their own motion and lets them slide.
 func collide(probe: TerrainProbe) -> void:
 	for i in points.size():
 		if pinned[i] == 1 or previous[i].is_equal_approx(points[i]):
@@ -97,7 +87,6 @@ func collide(probe: TerrainProbe) -> void:
 		previous[i] = points[i] - along * friction
 
 
-## keeps a point this high over the floor
 func hold_up(i: int, height: float, probe: TerrainProbe) -> void:
 	var hit := probe.cast(points[i], points[i] + Vector2(0.0, height))
 	if hit == null:

@@ -33,6 +33,8 @@ func _process(delta: float) -> void:
 
 func show_loading_screen(show_progress: bool = true, title: String = "") -> void:
 	_stop_fade()
+	if _progress_tween:
+		_progress_tween.kill()
 	visible = true
 	layer = 128
 	_progress_box.visible = show_progress
@@ -53,9 +55,6 @@ func show_loading_screen(show_progress: bool = true, title: String = "") -> void
 func hide_loading_screen() -> void:
 	_dot_timer.stop()
 	
-	if _progress_tween and _progress_tween.is_valid():
-		_progress_tween.kill()
-	
 	_stop_fade()
 	_fade_tween = create_tween()
 	_fade_tween.tween_property(_control_node, "modulate:a", 0.0, 0.3)
@@ -67,10 +66,13 @@ func _stop_fade() -> void:
 		_fade_tween.kill()
 
 
-func show_arrival(share: float) -> void:
-	_dot_timer.stop()
-	_loading_text.text = "Loading %d %%" % int(share * 100.0)
-	update_progress(share)
+func is_telling() -> bool:
+	return visible and _progress_box.visible
+
+
+## share of the bar asked for so far, 0 where none is shown
+func told() -> float:
+	return _target_progress / 100.0 if is_telling() else 0.0
 
 
 func update_progress(value: float) -> void:
@@ -78,7 +80,7 @@ func update_progress(value: float) -> void:
 	if value <= 1.0:
 		percent = value * 100
 	
-	_target_progress = percent
+	_target_progress = maxf(percent, _target_progress)
 	
 	if abs(_target_progress - _current_progress) > 5.0:
 		if _progress_tween and _progress_tween.is_valid():

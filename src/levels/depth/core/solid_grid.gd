@@ -49,7 +49,6 @@ func cells() -> Rect2i:
 	return Rect2i(first_cell, size)
 
 
-## the solid cells with none above them or none below, row by row
 func edge(away: Vector2i) -> Array[Vector2i]:
 	if not _edges.has(away):
 		var found: Array[Vector2i] = []
@@ -62,7 +61,6 @@ func edge(away: Vector2i) -> Array[Vector2i]:
 	return _edges[away]
 
 
-## free cells from one on before the next solid one, -1 when there is none within limit
 func free_cells(from: Vector2i, step: Vector2i, limit: int) -> int:
 	for d in limit + 1:
 		if is_solid(from + step * d):
@@ -70,7 +68,6 @@ func free_cells(from: Vector2i, step: Vector2i, limit: int) -> int:
 	return -1
 
 
-## height of the underside above a point, or of the rock the point is in, INF when there is none within limit
 func ceiling_over(point: Vector2, limit: float) -> float:
 	var cell := cell_at(point)
 	var step := Vector2i.DOWN if is_solid(cell) else Vector2i.UP
@@ -81,7 +78,6 @@ func ceiling_over(point: Vector2, limit: float) -> float:
 	return INF
 
 
-## height of the ground under a point, INF when there is none within limit
 func floor_under(point: Vector2, limit: float) -> float:
 	var cell := cell_at(point)
 	var free := free_cells(cell, Vector2i.DOWN, ceili(limit / TILE))
@@ -94,7 +90,6 @@ func to_texture() -> ImageTexture:
 	return _texture
 
 
-## red are the solid cells, green and blue two more things to know of every cell
 func to_texture_with(green: PackedByteArray, blue: PackedByteArray) -> ImageTexture:
 	var bytes := PackedByteArray()
 	bytes.resize(_solid.size() * 3)
@@ -109,7 +104,6 @@ func to_image(bytes: PackedByteArray) -> Image:
 	return Image.create_from_data(size.x, size.y, false, Image.FORMAT_R8, bytes)
 
 
-## steps to the nearest solid (or open) cell, capped at limit, the ground goes on below its lowest row
 func steps_from(solid: bool, limit: int) -> PackedInt32Array:
 	var count := size.x * size.y
 	var steps := PackedInt32Array()
@@ -144,7 +138,6 @@ func steps_from(solid: bool, limit: int) -> PackedInt32Array:
 	return steps
 
 
-## 255 next to the seed cells, fading to 0 over reach steps
 func fade_bytes(steps: PackedInt32Array, reach: int) -> PackedByteArray:
 	var bytes := PackedByteArray()
 	bytes.resize(steps.size())

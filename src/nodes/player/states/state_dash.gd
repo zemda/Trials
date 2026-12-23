@@ -49,7 +49,6 @@ func _transition() -> int:
 	return states.JUMP
 
 
-## what breaks under him does not stop him
 func _break_ahead(delta: float) -> void:
 	for i in MOST_AT_ONCE:
 		if not player.test_move(player.global_transform, player.velocity * delta, _ahead):

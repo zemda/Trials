@@ -1,11 +1,8 @@
 class_name PlayShapes
 extends SubViewport
-## The player, creatures and things as the light sees them, it lays their shadows on the world behind.
-## What should throw none (a glow, a fog, a ghost) gets visibility layer 2.
 
 const LAYER := 1
 const SHADOWLESS := 2
-## how deep the shadows of what is just outside the view still count
 const REACH_DEPTH := 0.2
 const FADE := 24.0
 
@@ -24,7 +21,6 @@ func _init() -> void:
 	render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 
-## the ground is left out, its shadows come from the grid
 func setup(context: DepthContext, shadowless: Array[Node]) -> void:
 	_level = context.level
 	_slope = context.light.slope
@@ -34,7 +30,6 @@ func setup(context: DepthContext, shadowless: Array[Node]) -> void:
 			node.visibility_layer = SHADOWLESS
 
 
-## see DepthDressing.hang
 func hang(picture: Transform2D) -> void:
 	_picture = picture
 

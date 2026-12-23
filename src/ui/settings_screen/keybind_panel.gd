@@ -87,7 +87,6 @@ func save() -> void:
 		GameOptions.set_bindings(action, InputBinding.of_action(action))
 
 
-# an index of -1 adds a binding
 func rebind(action: String, event: InputEvent, index: int) -> void:
 	if InputBinding.from_event(event).is_empty():
 		return

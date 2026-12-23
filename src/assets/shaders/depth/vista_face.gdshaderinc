@@ -1,5 +1,3 @@
-// a sheet has a thickness, where it is open one looks past it or at its side
-// comes after bool stands(vec2 q), false where a texel of the sheet is open, and vec4 art(vec2 q), its colour, alpha below 0.9 shines by itself
 uniform float far_scale = 0.74;
 uniform int max_steps = 32;
 uniform vec3 side_tone : source_color;
@@ -10,7 +8,6 @@ void vertex() {
 	texel = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
-// the way out of the sheet near its edge, over a few texels so that the steps of a round edge do not count
 vec2 open_side(vec2 q, vec2 reach) {
 	vec2 way = -normalize(reach);
 	for (float turn = 0.0; turn < TAU; turn += TAU / 12.0) {

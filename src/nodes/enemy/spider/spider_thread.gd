@@ -1,6 +1,5 @@
 class_name SpiderSilk
 extends RefCounted
-## The spider's silk: the line it hangs on, the strand it lets fall or shoots up first, and a line it has let go of; each bows and sags like a light elastic line.
 
 const MAIN := 0
 const PROBE := 1
@@ -25,7 +24,6 @@ var from := PackedVector2Array()
 var to := PackedVector2Array()
 var mid := PackedVector2Array()
 var alpha := PackedFloat32Array()
-## Outward normal of the surface each strand is stuck to at `from`, zero where it is not stuck to one.
 var blob := PackedVector2Array()
 
 var _mid_speed := PackedVector2Array()
@@ -65,7 +63,6 @@ func cut(k: int) -> void:
 	alpha[k] = 0.0
 
 
-## The spider lets go of the line it hung on: the line springs back towards its anchor and hangs there until it fades.
 func release(kick: Vector2) -> void:
 	if not is_on(MAIN):
 		return
@@ -121,7 +118,6 @@ func _step_middle(k: int, delta: float, solid: Callable) -> void:
 		_mid_speed[k] = Vector2.ZERO
 
 
-## The point `t` of the way along the quadratic curve from `start` through `middle` to `end`.
 static func point_at(start: Vector2, middle: Vector2, end: Vector2, t: float) -> Vector2:
 	var control := middle * 2.0 - (start + end) * 0.5
 	var u := 1.0 - t

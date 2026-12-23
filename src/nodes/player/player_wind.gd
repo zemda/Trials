@@ -7,7 +7,6 @@ const ACCEL_PER_LEAN := 2400.0
 const MAX_LEAN := 0.2
 const LEAN_SPEED := 1.2
 
-## sideways speed the wind has built up in the air
 var air_speed := 0.0
 
 var _player: Player

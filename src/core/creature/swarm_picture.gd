@@ -1,6 +1,5 @@
 class_name SwarmPicture
 extends RefCounted
-## all bodies of a swarm in one mesh that never changes, creature_swarm.gdshader puts each where it is
 
 const SHADER := preload("res://assets/shaders/creature_swarm.gdshader")
 const CORNERS: PackedVector2Array = [Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0), Vector2(0.0, 1.0)]
@@ -31,7 +30,6 @@ func _init(figure: CreatureFigure, sheet: SwarmSheet) -> void:
 	RenderingServer.canvas_item_add_triangle_array(_item, _order, _points, _what, _from, PackedInt32Array(), PackedFloat32Array(), sheet.picture.get_rid())
 
 
-## once a tick. core is where it kills, middle, moved and closed tell of the mass, head where it turns to, ran how far light has run over it, room what they may fill
 func lay(swarm: Swarm, core: Vector2, middle: Vector2, moved: Vector2, closed: float, head: Vector2, beat: float, ran: float, room: Rect2) -> void:
 	_look.set_shader_parameter(&"core", core)
 	_look.set_shader_parameter(&"closed", closed)
@@ -45,7 +43,6 @@ func lay(swarm: Swarm, core: Vector2, middle: Vector2, moved: Vector2, closed: f
 	RenderingServer.canvas_item_set_custom_rect(_item, true, room)
 
 
-## up from what each sits on, twice as long when it opens its wings, nothing for those that fly
 func seat(up: PackedVector2Array) -> void:
 	_look.set_shader_parameter(&"up", up)
 

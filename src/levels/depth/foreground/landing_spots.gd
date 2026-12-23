@@ -1,10 +1,8 @@
 class_name LandingSpots
 extends RefCounted
 
-## how far the strip along a walkable edge reaches to both sides of it
 const EDGE := 8.0
 
-# first and last column of every walkable run, by row
 var _runs: Dictionary[int, Array] = {}
 
 

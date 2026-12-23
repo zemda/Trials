@@ -65,7 +65,6 @@ static func evaluate(sources: Array, all: bool, invert: bool, use_snapshot: bool
 	return on != invert
 
 
-# a channel takes the symbol set on any of its switches, the rest are numbered left to right skipping taken looks
 static func index(node: Node, symbol: int, channel: String) -> int:
 	if symbol >= 0:
 		return symbol % GLYPHS.size()

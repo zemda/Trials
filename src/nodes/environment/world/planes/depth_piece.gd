@@ -1,11 +1,8 @@
 class_name DepthPiece
 extends WreckPiece
-## flies out of the planes behind, can be touched only while it crosses yours, then leaves past the viewer
 
-## seconds of air the white takes to go out before it stops counting
 const EDGE_FADE := 0.3
 const LEAVE := 0.45
-## a longer step of time than this is another round, not a flight
 const SKIP := 0.2
 
 ## seconds of air until it is on your plane

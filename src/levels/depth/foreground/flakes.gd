@@ -1,6 +1,5 @@
 class_name Flakes
 extends MultiMeshInstance2D
-## Ash or embers between the eye and the level, further forward than the play plane by depth_scale.
 
 @export_range(1.0, 3.0) var depth_scale := 1.7
 @export var count := 9

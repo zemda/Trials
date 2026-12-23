@@ -1,8 +1,6 @@
 class_name LurkerBody
 extends RefCounted
-## its parts, hung on its hands, its chain and its weights
 
-## place of the head from the chest, then pairs: look and jaw, how long the arms are, mint and breath, pull of the legs, turn of the head and sway of the hair
 enum Weight { HEAD, FACE, ARMS, LATE, LEGS, TURN }
 enum Part {
 	GROWN_TUFT, GROWN_UP, GROWN_LOW, ROOTS, HIND_THIGH, HIND_SHIN, HIND_FOOT, TORSO, FORE_THIGH, FORE_SHIN, FORE_FOOT,
@@ -15,11 +13,9 @@ const SHIN := 6.0
 const TORSO := 9.6
 const NECK := 5.0
 const WRIST := Vector2(0.0, 2.4)
-## from where its skull sits on the neck
 const MOUTH := Vector2(9.0, 2.6)
 const HINGE := Vector2(-0.6, 0.6)
 const SOCKET := Vector2(2.5, -2.0)
-## how far a shoulder gives (px)
 const GIVES := 4.0
 
 var _figure: CreatureFigure

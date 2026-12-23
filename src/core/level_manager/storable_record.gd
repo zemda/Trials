@@ -1,6 +1,6 @@
 class_name StorableRecord
 extends RefCounted
-## a storable that walks off the spot it was placed on can define respawn_position() -> Vector2
+## a storable that walks off its spot can define respawn_position() -> Vector2
 
 var _scene: PackedScene
 var _parent_path: NodePath

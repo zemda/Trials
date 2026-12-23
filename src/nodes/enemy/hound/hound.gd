@@ -93,7 +93,6 @@ func has_bitten() -> bool:
 	return is_harmful() and (fsm.current_state as HoundLunge).hit
 
 
-## the first of its pack to notice him, the others get up after it
 func calls() -> bool:
 	return pack != &"" and not alerted
 

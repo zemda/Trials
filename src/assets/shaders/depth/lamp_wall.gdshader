@@ -3,7 +3,6 @@ render_mode unshaded;
 
 #include "res://assets/shaders/depth/candle.gdshaderinc"
 
-// a wall all light on comes from one lamp, px from its upper left corner
 uniform vec2 lamp = vec2(0.0);
 uniform float reach = 160.0;
 uniform vec3 glow : source_color = vec3(1.0, 0.6, 0.35);

@@ -1,8 +1,6 @@
 class_name HoundBody
 extends RefCounted
-## its parts, hung on its weights, its feet and its rope
 
-## places of three, then pairs: look and jaw, ears and hackles, arch of the back and tail, turn of head and chest, turn of the hips and breath, pull at the rope
 enum Weight { CHEST, HIPS, HEAD, FACE, EARS, BACK, TURN, LATE, ROPE }
 enum Part { FAR_FORE, FAR_HIND = 3, TAIL = 6, HACKLES, HIPS, WAIST, RIBS, CHEST, HIND, FORE = 15, NECK = 18, STRAP, FRAY, ROPE, EAR_FAR = 28, JAW, SKULL, EAR, EYE }
 
@@ -10,7 +8,6 @@ const LEGS: PackedInt32Array = [Part.FAR_FORE, Part.FAR_HIND, Part.FORE, Part.HI
 const JOINTS: PackedVector2Array = [Vector2(2.0, 2.4), Vector2(0.6, 1.4), Vector2(-0.4, 2.6), Vector2(-1.2, 1.6)]
 const PAW := Vector2(0.0, -1.7)
 const HEEL := 4.6
-## a leg stretched far ahead bends up, and any leg whose joint is less than folds over its foot, else the knee goes through the floor
 const KNEE := -0.5
 const FOLDED := -2.0
 const FOLDS := 3.6
@@ -18,7 +15,6 @@ const LINKS := 7
 const LINK := 7.0
 const HALF_BACK := 7.5
 const NECK_LONG := 9.0
-## where the rope is tied
 const KNOT := Vector2(-1.6, -6.6)
 const BREATH := 0.14
 
@@ -49,7 +45,6 @@ func loin(at: PackedVector2Array) -> Vector2:
 	return at[Weight.HIPS] + half - Vector2(0.0, bent * at[Weight.BACK].x)
 
 
-## its back carries the rope
 func lift_rope(seat: Vector2, at: PackedVector2Array) -> void:
 	var hips := seat + at[Weight.HIPS] + Vector2(-4.0 * at[Weight.LATE].x, -4.4)
 	var chest := seat + at[Weight.CHEST] + Vector2(0.0, -6.4)

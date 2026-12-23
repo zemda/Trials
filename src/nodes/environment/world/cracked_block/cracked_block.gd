@@ -54,7 +54,6 @@ func break_block() -> void:
 	queue_free()
 
 
-## he goes on through it in the same tick
 func hit_by_dash(_place: Vector2, _way: float) -> bool:
 	if not breaks_from_his_dash:
 		return false

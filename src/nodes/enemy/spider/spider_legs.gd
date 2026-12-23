@@ -1,6 +1,5 @@
 class_name SpiderLegs
 extends SpiderLegRig
-## Where the feet plant and when they step.
 
 const GROUP: Array[int] = [0, 1, 0, 1, 1, 0, 1, 0]
 const LEAD := 6.0
@@ -43,7 +42,6 @@ func plant_all(s_body: float) -> void:
 		_plant(i, surface.rest_u(s_body, i))
 
 
-## Advances steps and starts the next group's; s_ahead is where the body will be when a step started now lands.
 func update_surface(body: Vector2, s_body: float, s_ahead: float, direction: int, moving: bool, duration: float, delta: float) -> void:
 	var stepping := false
 	for i in COUNT:
@@ -114,7 +112,6 @@ func _begin_step(i: int, target: float, duration: float) -> void:
 	mode[i] = Mode.STEPPING
 
 
-## Whether the step crosses an inside corner, where the foot swings through the air on a curve instead of into the corner.
 func _cuts_inside_corner(i: int) -> bool:
 	var middle_u: float = surface.wrap_u(from_u[i] + surface.u_delta(from_u[i], to_u[i]) * 0.5)
 	var edge: int = surface.edge_at(middle_u, hint[i])
@@ -142,12 +139,10 @@ func _step_position(i: int) -> Vector2:
 	return surface.point_at(u, hint[i]) + surface.lift_normal_at(u, hint[i], LIFT_BLEND) * lift
 
 
-## The rear pair on the side it walks to leads the next step.
 func lead(direction: int) -> void:
 	turn = GROUP[3 if direction > 0 else 0]
 
 
-## How far the stepping feet lift the body.
 func bob() -> float:
 	var lift := 0.0
 	for i in COUNT:
@@ -160,7 +155,6 @@ func release(i: int) -> void:
 	mode[i] = Mode.FREE
 
 
-## Lifts the front pair off the ground.
 func raise_front(forward: bool) -> void:
 	var front := 0 if forward else 3
 	release(front)
@@ -172,7 +166,6 @@ func release_all() -> void:
 		mode[i] = Mode.FREE
 
 
-## Free feet ease towards their targets, each drawn in towards `anchor` while it, or near tiles the leg to it, is inside a tile.
 func update_free(targets: PackedVector2Array, anchor: Vector2, rate: float, delta: float, near_tiles: bool) -> void:
 	var follow := 1.0 - exp(-rate * delta)
 	for i in COUNT:
@@ -204,7 +197,6 @@ func _crosses(from: Vector2, to: Vector2, toward: float) -> bool:
 	return false
 
 
-## Free feet step back onto their rest places, near group first.
 func replant(s_body: float, duration: float) -> void:
 	for i in COUNT:
 		if mode[i] == Mode.FREE:

@@ -129,7 +129,6 @@ func find_route(profile: MovementProfile, from: Vector2, to: Vector2, allow_part
 	return route
 
 
-## False once the graph changed under the route so that a step from from_step on is gone, or a partial route might now get further
 func route_holds(route: NavRoute, from_step := 0) -> bool:
 	var graph := graph_for(route.profile)
 	if graph == null or route.checked_version == graph.version:
@@ -295,14 +294,12 @@ func is_settled() -> bool:
 	return _world == null or _world.is_settled()
 
 
-## Asks every pathfinder to re-read the nav_blockers group once at the end of this tick, however many nodes ask
 static func refresh_world(asker: Node) -> void:
 	if asker.is_inside_tree():
 		asker.get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED | SceneTree.GROUP_CALL_UNIQUE,
 				PathfinderManager.GROUP, "refresh_blockers")
 
 
-## The map cells a rectangle in global coordinates overlaps
 static func cells_in_rect(map: TileMapLayer, rect: Rect2) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	var inner := rect.grow(-CELL_INSET)
@@ -314,7 +311,6 @@ static func cells_in_rect(map: TileMapLayer, rect: Rect2) -> Array[Vector2i]:
 	return out
 
 
-## Re-reads nav_cells(tile_map) of the nav_blockers group, solid cells bodies cannot pass and can stand on
 func refresh_blockers() -> void:
 	if _world != null and _world.set_blocked(_blocker_cells(_world.snapshot)):
 		set_physics_process(true)

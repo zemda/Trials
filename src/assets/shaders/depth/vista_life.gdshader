@@ -2,7 +2,6 @@ shader_type canvas_item;
 
 #include "res://assets/shaders/depth/vista_plane.gdshaderinc"
 
-// 1 has taken the last texel away
 instance uniform float gone : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 texel;

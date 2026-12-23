@@ -2,7 +2,6 @@ class_name MapKit
 extends Resource
 
 const BLACK_FILL := preload("res://assets/shaders/depth/black_fill.gdshader")
-## what the player can use, the same blue as the slit of a hook
 const USE_LIGHT := Color("4a7dff")
 const DOUBLE_EDGE := Color(1.0, 0.165, 0.24)
 
@@ -39,14 +38,12 @@ var textures: Dictionary[StringName, Texture2D] = {}
 var _fill_material: ShaderMaterial
 
 
-## the kit of the level a node is in, null for classic looks
 static func of(node: Node) -> MapKit:
 	while node != null and not node.has_method(&"kit"):
 		node = node.get_parent()
 	return null if node == null else node.call(&"kit")
 
 
-## the light line round the ground, what is drawn in ink takes it too
 func edge_color() -> Color:
 	return Color.WHITE if block_skin == null else block_skin.outline
 
@@ -56,7 +53,6 @@ static func edge_of(node: Node) -> Color:
 	return Color.WHITE if kit == null else kit.edge_color()
 
 
-## art drawn in black gets the kit's block fill behind its colours, classic when the level has no block skin
 static func dress_fill(item: CanvasItem) -> void:
 	var kit := of(item)
 	if kit != null and kit.block_skin != null and kit.block_skin.fill != null:
@@ -74,7 +70,6 @@ static func dust_of(node: Node) -> Color:
 	return kit.dust if kit != null else Color.WHITE
 
 
-## the kit's own picture for the key, else the black of the classic one is filled
 static func dress(sprite: Sprite2D, key: StringName) -> void:
 	var kit := of(sprite)
 	if kit != null and kit.has(key):
@@ -83,7 +78,6 @@ static func dress(sprite: Sprite2D, key: StringName) -> void:
 		dress_fill(sprite)
 
 
-## the kit's art for the key of a node in a level, the classic one when the level has no kit or the kit no such art
 static func texture_for(node: Node, key: StringName, classic: Texture2D) -> Texture2D:
 	var kit := of(node)
 	return classic if kit == null else kit.textures.get(key, classic)

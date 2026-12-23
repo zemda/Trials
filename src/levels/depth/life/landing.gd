@@ -1,6 +1,5 @@
 class_name Landing
 extends CPUParticles2D
-## A burst of what the map is made of where the player lands hard. Its place in the scene is how far from his feet, on a plane of the vista from where his feet are seen.
 
 ## px/s he has to fall
 @export var hard := 240.0
@@ -21,7 +20,6 @@ func _ready() -> void:
 		_player.landed.connect(_on_landed)
 
 
-# the twin takes over while the first burst still flies
 func _on_landed(speed: float) -> void:
 	var plane := get_viewport() as VistaPlane
 	var feet := _player.global_position if plane == null else plane.behind(_player.global_position)

@@ -1,13 +1,9 @@
 class_name RecordedSwing
 extends RopeSwing
-## moves a rope by where the hands were in a recording, which knows where they go next
 
 const LOOK_AHEAD := 24
-## so many ticks in a row tell a tight rope from the top of a fall
 const TIGHT_FOR := 4
-## what the recording rounds off (px)
 const ROUNDED := 0.2
-## how far off his place between two samples can be (px)
 const GUESSED := 2.0
 
 var _grip: RecordedGrip
@@ -33,7 +29,6 @@ func take(length: float) -> void:
 	_hands = _grip.hands_in(0)
 	_last_hands = _hands
 	bends.clear()
-	# a part of a recording can begin while he hangs there
 	held_length = _reach(_hands) if _grip.is_held_in(-1) else length
 	var moves_inward := (_hands - _grip.hands_in(-1)).dot(_hands - _pivot()) < 0.0
 	taut = _reach(_hands) >= held_length - TAUT_TOLERANCE and not moves_inward
@@ -55,7 +50,6 @@ func let_go() -> void:
 	_on = false
 
 
-# on a tight rope the hands get no nearer to its top than by climbing
 func _coming_length(delta: float) -> float:
 	var climb := _rope.settings.climb_speed * delta
 	var reach := _reach(_hands)

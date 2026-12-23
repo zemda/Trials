@@ -1,6 +1,5 @@
 class_name QuillerFall
 extends RefCounted
-## its own bolt throws it on its back, and the others in there hold it a hand above the ground
 
 const Weight := QuillerBody.Weight
 const LATE: PackedFloat32Array = [0.0, 0.0, 0.0]
@@ -8,12 +7,9 @@ const THROWN: PackedVector2Array = [Vector2(0.0, -56.0), Vector2(0.0, -96.0), Ve
 const FEET: PackedFloat32Array = [11.5, 7.0]
 const HOP := 0.24
 const LEDGE := 24
-## it needs that much floor behind its feet to lie on (px)
 const LIES_ON := 14.0
-## its bow lies on both ends, the grip so high above them
 const ARCH := 4.8
 const FLAT := 1.0
-## the bow and a bolt it still held leave its hand that fast, and come down after so many seconds
 const BOW_FLIES := Vector2(20.0, -100.0)
 const BOLT_FLIES := Vector2(44.0, -80.0)
 const FLIES_FOR := 0.32
@@ -28,7 +24,6 @@ var _bolt: QuillerLoose
 var _way := 1.0
 var _ground := 0.0
 var _shift := 0.0
-## in its chest, seen from there
 var _wound := Vector2.ZERO
 var _wound_turn := 0.0
 var _crumbs: Crumbs
@@ -66,11 +61,9 @@ func aim(weights: Weights, body: QuillerBody, delta: float) -> void:
 	_rock.step(0.0, delta)
 	for i in 3:
 		goals[i] = under + (goals[i] - under).rotated(_rock.value)
-	# its hand goes to the bolt that hit it
 	goals[Weight.HAND] = weights.at[Weight.CHEST] + _wound.rotated(body.lean)
 
 
-## true in the tick it comes down
 func step(weights: Weights, legs: LegSet, now: CreatureInput, since: float, delta: float) -> bool:
 	var fell := lies
 	if since == 0.0 and not lies:
@@ -111,7 +104,6 @@ func _land(weights: Weights, now: CreatureInput) -> void:
 				Vector2(_dice.randf_range(-50.0, 50.0), _dice.randf_range(-60.0, -10.0)), 0.6, now.place.y)
 
 
-## level is where it lies on this floor, it may come down on a lower one
 func _let_go(probe: TerrainProbe, level: float, place: Vector2, way: Vector2, flies: Vector2, rests: float) -> QuillerLoose:
 	var speed := flies * Vector2(_way, 1.0)
 	var x := place.x + speed.x * FLIES_FOR
@@ -119,7 +111,6 @@ func _let_go(probe: TerrainProbe, level: float, place: Vector2, way: Vector2, fl
 	return QuillerLoose.new(place, way, speed, rests, level + (under.point.y - _ground if under != null else DEPTH))
 
 
-## how far the floor goes to both sides
 func _floor_ends(probe: TerrainProbe, place: Vector2) -> Vector2:
 	var ends := Vector2(place.x, place.x)
 	for way: float in [-1.0, 1.0]:

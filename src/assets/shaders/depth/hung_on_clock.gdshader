@@ -1,17 +1,12 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 
-// the drawing holds names of tones, see Sheet
 uniform vec4 tones[64] : source_color;
 uniform bool named = false;
-// s the world has gone on
 uniform float clock = 0.0;
-// texel it hangs from or rocks about
 uniform vec2 pivot = vec2(0.0);
 uniform float swings = 0.05;
-// px it goes to the side and down
 uniform vec2 moves = vec2(0.0);
-// one swing there and back, and how much of it is over at the start
 uniform float seconds = 3.4;
 uniform float ahead = 0.0;
 

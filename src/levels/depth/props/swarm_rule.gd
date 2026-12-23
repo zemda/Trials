@@ -1,6 +1,5 @@
 class_name SwarmRule
 extends PropRule
-## one swarm for all the ground it finds, its things start on the surface
 
 
 func place(context: DepthContext, into: PropLayer) -> void:

@@ -1,6 +1,5 @@
 class_name VistaTile
 extends Node2D
-## Its children come again with every tile of the sheet: each one moves on to the tile the view is at.
 
 ## zero takes the size of the art of the sheet
 @export var tile := Vector2.ZERO

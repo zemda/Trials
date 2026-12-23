@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" path="res://levels/depth/themes/ossuary.tscn" id="1_theme"]
 [ext_resource type="Script" path="res://levels/depth/back_wall/wall_window.gd" id="2_window"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/hall.svg" id="3_hall"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/pit.svg" id="4_pit"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/rotunda.svg" id="5_rotunda"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/hall.png" id="3_hall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/pit.png" id="4_pit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/rotunda.png" id="5_rotunda"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_rat.tscn" id="6_rat"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/ossuary_foreground.tscn" id="7_front"]
 

@@ -1,5 +1,4 @@
 extends RigMode
-## he turns to where he steers at once while the feet still brake the old way
 
 @export var run_lean := 1.3
 @export var turn_lean := 6.0

@@ -1,5 +1,4 @@
 extends RigMode
-## pulled up by the back, head and limbs hang from it
 
 @export var tilt := 0.75
 @export var hands: Array[Vector2] = [Vector2(4.6, 7.4), Vector2(1.6, 8.6)]

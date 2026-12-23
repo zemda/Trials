@@ -4,7 +4,6 @@ extends RefCounted
 enum { SAME, STEPS, CHANGES }
 
 const MOST_BYTES := 5
-## every so many rows are enough to choose between steps and changes of the step
 const SPARSE := 4
 
 var bytes: PackedByteArray
@@ -130,7 +129,6 @@ func _take_column(rows: PackedInt32Array, column: int, columns: int) -> void:
 	_at = at
 
 
-# small negative numbers have to be small too
 static func _folded(number: int) -> int:
 	return (number << 1) ^ (number >> 63)
 

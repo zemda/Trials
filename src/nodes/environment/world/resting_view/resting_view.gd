@@ -1,7 +1,6 @@
 class_name RestingView
 extends Node2D
 
-# share of the picture and px that it goes in a second, to another place in it and higher
 const PANS := 0.25
 const RISES := 60.0
 
@@ -36,10 +35,8 @@ const RISES := 60.0
 const LOOKS := 2.0
 
 var _holds := false
-# where he last stood
 var _stood := 0.0
 var _aloft := 0.0
-# after a respawn it is there at once
 var _back := true
 var _place := 0.0
 var _raised := 0.0
@@ -51,7 +48,6 @@ func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
 
 
-# the picture stays as it is while he dies in it
 func reset() -> void:
 	_back = true
 	_looks = false

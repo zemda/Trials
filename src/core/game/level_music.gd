@@ -2,13 +2,9 @@ class_name LevelMusic
 extends AudioStreamPlayer
 
 const USUAL := preload("res://assets/effects_sounds/suno_level_looped.ogg")
-## s it may be off the bar of the level
 const OFF := 0.04
-## s into a bar, when a level has begun to run smoothly
 const BEGUN := 0.1
-## s it would rather go back than skip the rest of a bar
 const BACK := 0.25
-## s until it is gone where a level wants silence, and until it is back
 const HUSHES := 0.4
 const RETURNS := 2.0
 
@@ -65,12 +61,11 @@ func _hush(silent: bool, delta: float) -> void:
 func _ask_law() -> void:
 	var law := WorldLaw.of(self)
 	var flow := law.flow if law != null else 0
-	# time going back leaves the music as it is
 	if flow >= 0:
 		_goes_on = flow > 0
 
 
-# only where a bar begins, a slow machine would make it stutter
+# seeks only where a bar begins, a slow machine would stutter
 func _follow(lead: MusicLead) -> void:
 	var place := lead.place()
 	if lead.get_instance_id() != _led_by:

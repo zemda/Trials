@@ -9,7 +9,6 @@ class Result:
 	var flip_sprite: Sprite2D
 	var flip_anim: AnimatedSprite2D
 	var base_scale_x: float = 1.0
-	## how the live one looked when this was built
 	var flipped := false
 
 	func place(pos: Vector2, rot: float, flip: bool) -> void:

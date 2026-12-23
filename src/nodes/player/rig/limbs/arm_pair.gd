@@ -1,25 +1,18 @@
 class_name ArmPair
 extends RefCounted
-## a free hand is a weight on a spring, one that grips closes in on its hold and then stays exactly there
 
 const LENGTH := 7.0 * RigPose.CELL
 const REACH := 8.0 * RigPose.CELL
-## a hand this far from hanging has its elbow fully free (px)
 const LOOSE := 4.0
-## which way the elbow gives, left and right
 const ELBOWS: Array[Vector2] = [Vector2(-1.0, 0.6), Vector2(1.0, 0.6)]
 const GRAB_TICKS := 6
-## how fast an arm that held on to something further away gets back to its reach, per tick
 const LET_GO := 0.86
-## until then arms that hold nothing at all sink this much slower
 const SLACK := 0.4
 const FIST := 4.0 * RigPose.CELL
 
 var hands := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var elbows := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
-## 1 once a hand has closed in on what it holds
 var gripping := PackedByteArray([0, 0])
-## where a hanging hand is from its shoulder
 var rests := PackedVector2Array([
 		RigLayout.HAND_REST * Vector2(-RigPose.CELL, RigPose.CELL), RigLayout.HAND_REST * RigPose.CELL])
 
@@ -40,7 +33,6 @@ func reset(shoulders: PackedVector2Array) -> void:
 		gripping[side] = 0
 
 
-## for hands that change to another hold, they close in on it as on the first one
 func regrip() -> void:
 	_grab_left.fill(GRAB_TICKS)
 

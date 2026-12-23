@@ -1,6 +1,5 @@
 class_name AnchorRule
 extends PropRule
-## Ropes, chains and planks that hang from nothing but their own holder get an arm on a mast that stands on the ground.
 
 ## how far down the ground may be, in px
 @export var max_drop := 960.0

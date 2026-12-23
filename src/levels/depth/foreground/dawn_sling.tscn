@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/front/sling.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/front/sling.png" id="2_t"]
 [ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="3_s"]
 
 [node name="DawnSling" type="Node2D"]

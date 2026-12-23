@@ -1,9 +1,7 @@
 shader_type canvas_item;
-// a thing in the light of the lamp, its normal texture says where it looks
 
 #include "res://assets/shaders/lamp/lamp.gdshaderinc"
 
-// px it is in front of the player, less than nothing behind him
 uniform float depth = -60.0;
 
 varying vec2 place;

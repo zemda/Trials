@@ -3,7 +3,6 @@ render_mode unshaded, blend_disabled;
 
 #include "res://assets/shaders/depth/coil_hide.gdshaderinc"
 
-// radius of the hole against that of the wheel: as drawn, at rest, right after a beat
 uniform float drawn = 0.3;
 uniform float wide = 0.44;
 uniform float tight = 0.33;

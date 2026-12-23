@@ -5,7 +5,6 @@ extends ForceSource
 @export var lift: float = 3500.0
 
 var blowing: bool = false
-## column size in px, centred on the node
 var size: Vector2 = Vector2.ZERO
 
 

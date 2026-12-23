@@ -1,6 +1,5 @@
 class_name SoundKit
 extends Resource
-## what a map sounds like: its own folder comes first, then the material, then what all maps share
 
 const SHARED := "res://assets/effects_sounds/shared"
 
@@ -49,7 +48,6 @@ func gain(key: StringName) -> float:
 	return db_to_linear(trims.get(key, 0.0))
 
 
-# step_1 and step_2 are takes of step
 static func _shelf(path: String) -> Dictionary[StringName, Array]:
 	var found: Dictionary[StringName, Array] = {}
 	for file in ResourceLoader.list_directory(path):

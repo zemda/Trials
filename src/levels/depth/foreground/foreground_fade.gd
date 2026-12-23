@@ -2,7 +2,7 @@ class_name ForegroundFade
 extends Node2D
 
 const VIEW_MARGIN := 64.0
-# the tile a piece is anchored to touches its area without being covered
+# a piece touches the tile it is anchored to without covering it
 const GROUND_SLACK := 3.0
 
 ## What this piece covers, in its own space.
@@ -34,7 +34,6 @@ func _process(delta: float) -> void:
 	modulate.a = lerpf(modulate.a, target, 1.0 - exp(-(fade_speed if target < modulate.a else return_speed) * delta))
 
 
-## anywhere in the level, for the moment it is placed
 func is_covered() -> bool:
 	return watch.covers(_screen_area()) or watch.covers_ground((global_transform * area).grow(-GROUND_SLACK))
 

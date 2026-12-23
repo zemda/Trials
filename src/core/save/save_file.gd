@@ -1,10 +1,8 @@
 class_name SaveFile
 extends RefCounted
-## one value on disk, there whole or not at all
 
 const TEMP := ".tmp"
 const SIZE_BYTES := 4
-## what encryption puts in front of the data, which it pads to whole blocks
 const HEADER_BYTES := 44
 const BLOCK_BYTES := 16
 
@@ -14,12 +12,10 @@ static func write(path: String, value: Variant) -> bool:
 	return replace(path, _store.bind(var_to_bytes(value)))
 
 
-## save writes beside the file, which gives way only to a complete one
 static func replace(path: String, save: Callable) -> bool:
 	return save.call(path + TEMP) == OK and DirAccess.rename_absolute(path + TEMP, path) == OK
 
 
-## the file, or the one that was about to take its place
 static func newest(path: String) -> String:
 	return path if FileAccess.file_exists(path) else path + TEMP
 
@@ -39,7 +35,6 @@ static func _store(path: String, raw: PackedByteArray) -> Error:
 	return OK
 
 
-## null when neither the file nor one that was about to replace it can be read
 static func read(path: String) -> Variant:
 	for candidate: String in [path, path + TEMP]:
 		if not FileAccess.file_exists(candidate):

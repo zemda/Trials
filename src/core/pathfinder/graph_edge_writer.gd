@@ -1,6 +1,5 @@
 class_name GraphEdgeWriter
 extends RefCounted
-## fills fresh edge arrays node by node and swaps them into the graph at the end
 
 var _first := PackedInt32Array()
 var _from := PackedInt32Array()
@@ -31,7 +30,6 @@ func add(from: int, to: int, move: NavStep.Type, cost: float, velocity: Vector2,
 	_landing_x.append(landing_x)
 
 
-## keeps the graph's edges of nodes from_node to to_node - 1 as they are
 func copy_from(graph: PlatformGraph, from_node: int, to_node: int) -> void:
 	if from_node >= to_node:
 		return

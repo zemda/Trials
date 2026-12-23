@@ -7,7 +7,7 @@ var _player: Player
 var _controls_on := false
 
 
-## makes a player when there is none, a level's nodes ask before the level itself is ready
+## a level's nodes ask before the level is ready, so it is made on demand
 func get_player() -> Player:
 	if not has_player():
 		_spawn()
@@ -25,7 +25,6 @@ func discard() -> void:
 	_controls_on = false
 
 
-## a new one, there before the next scene looks for him
 func renew() -> void:
 	if has_player():
 		for group in _player.get_groups():
@@ -77,7 +76,7 @@ func park() -> void:
 		_apply_controls.call_deferred()
 
 
-# a kinematic body moved while switched off keeps its old place for a tick, areas there would see it
+# a body moved while switched off keeps its old place for a tick, areas see it
 func _move_body_now(player: Player) -> void:
 	var body := player.get_rid()
 	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_STATIC)
@@ -85,7 +84,7 @@ func _move_body_now(player: Player) -> void:
 	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_KINEMATIC)
 
 
-# zero smoothing, the camera's interpolation reset would otherwise carry it a tick past the player
+# zero smoothing, else the interpolation reset carries the camera a tick past him
 func without_camera_smoothing(action: Callable) -> void:
 	var camera: Camera2D = _player.get_node_or_null("Camera2D") if has_player() else null
 	if camera == null:
@@ -106,7 +105,7 @@ func _spawn() -> void:
 	get_tree().root.add_child.call_deferred(_player)
 
 
-# deferred since a body callback may be mid physics flush, applies the last request
+# deferred, a body callback may be mid physics flush
 func _apply_controls() -> void:
 	if not has_player():
 		return

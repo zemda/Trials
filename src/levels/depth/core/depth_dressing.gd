@@ -14,10 +14,8 @@ const REVEAL_TIME := 0.5
 ## cells round the ground
 @export var grid_margin := 24
 
-## with one the layers share its frames and show together at the end
 var pacer: FramePacer
 var context: DepthContext
-## px of the view that near things leave free, as where a list stands
 var calm := Rect2():
 	set(value):
 		calm = value
@@ -25,7 +23,6 @@ var calm := Rect2():
 			context.watch.calm = value
 
 
-## builds one layer per frame, a big level takes a hundred milliseconds of rules and masks
 func _ready() -> void:
 	var quality := GameOptions.depth_quality() if quality_override < 0 else quality_override
 	var ground := get_parent().get_node_or_null("Map/base") as TileMapLayer
@@ -88,7 +85,6 @@ func _leave_stills() -> void:
 			get_parent().add_child.call_deferred(still)
 
 
-## sheets of world behind the play plane cannot do without a light, everything else looks as drawn when there is none
 func _let_light_in(layers: Array[Node]) -> void:
 	context.light = light
 	if light == null and layers.any(func(layer: Node) -> bool: return layer is Vista):
@@ -102,7 +98,6 @@ func _let_light_in(layers: Array[Node]) -> void:
 	add_child(context.shapes)
 
 
-## shows the same dressing through a mirror, for a hall that hangs upside down
 func hang(picture: Transform2D) -> void:
 	context.watch.hang(picture)
 	if context.shapes != null:
@@ -111,7 +106,6 @@ func hang(picture: Transform2D) -> void:
 		plane.hang(picture)
 
 
-# the loading screen is gone while layers still build
 func _reveal(layer: DepthLayer) -> void:
 	var alpha := layer.modulate.a
 	layer.modulate.a = 0.0

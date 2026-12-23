@@ -1,6 +1,5 @@
 class_name Wanderer
 extends Node2D
-## runs on a plain of his own, the node itself waits where he will stop
 
 signal arrived
 
@@ -10,14 +9,12 @@ const BRAKE := 1300.0
 const RUN_IN := 64.0
 const ABOVE_GROUND := 3.0
 const GRAVITY := 980.0
-## a short hop, and how far before the stop it starts
 const HOP := 185.0
 const HOP_RUN := 44.0
 
 ## under his feet where he stops on a stump
 @export var step: CollisionShape2D
 
-## of the plain, in the world shown
 var origin := Vector2.ZERO:
 	set(value):
 		origin = value
@@ -29,7 +26,6 @@ var _goal := 0.0
 var _x := 0.0
 var _last_x := 0.0
 var _speed := 0.0
-## half the width and the height of what he stops on
 var _stump := Vector2.ZERO
 var _height := 0.0
 var _rise := 0.0
@@ -50,7 +46,6 @@ func run(way: float) -> void:
 	is_there = false
 
 
-## returns how far the view has to jump with him
 func arrive(at: Vector2, stump := Vector2.ZERO) -> Vector2:
 	if _way != 0.0:
 		_goal = _x + _way * RUN_IN
@@ -67,7 +62,6 @@ func arrive(at: Vector2, stump := Vector2.ZERO) -> Vector2:
 	return by
 
 
-## stays this far on the left of where he will stop until he may enter
 func wait_outside(away: float) -> void:
 	_x = _goal - away
 	_last_x = _x
@@ -80,7 +74,6 @@ func enter() -> void:
 	_speed = SPEED
 
 
-## there at once
 func settle() -> void:
 	_waits = false
 	_x = _goal
@@ -123,7 +116,6 @@ func _physics_process(delta: float) -> void:
 		arrived.emit()
 
 
-# onto the stump and off it
 func _climb(delta: float) -> void:
 	var ground := _stump.y if absf(_x - _goal) <= _stump.x else 0.0
 	if not _in_air:

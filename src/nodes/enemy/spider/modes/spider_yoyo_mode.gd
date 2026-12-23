@@ -10,7 +10,6 @@ func sense(spider: Spider, _walking: bool) -> StringName:
 	return &"TENSE" if _due(spider) else &"NONE"
 
 
-## On the tick its rhythm starts the tell, warn_time before each descent.
 func _due(spider: Spider) -> bool:
 	var period := spider._yoyo_ticks
 	return (spider._tick + spider._yoyo_offset) % period == posmod(period - spider._ticks(spider.warn_time), period)

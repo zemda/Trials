@@ -1,9 +1,7 @@
 class_name GaitStance
 extends RefCounted
 
-## both feet are in place or hang over a drop there
 var settled := false
-## how far the front foot goes to stop him, signed (px)
 var brace := 0.0
 
 var _settings: GaitSettings
@@ -31,8 +29,6 @@ func brake(stop: float, stand: Vector2, rests: PackedFloat32Array, carried: Vect
 		_step_to(side, _place(stop, rests[side]), stand, _settings.brace_tolerance, _settings.brake_time, carried, delta)
 
 
-## one foot at a time, the further one first, the other only if that one has nowhere better to go
-## a foot out of reach does not wait, one in the air already is led to its place
 func keep(stand: Vector2, rests: PackedFloat32Array, velocity: float, carried: Vector2, delta: float) -> void:
 	_brace_left -= delta
 	var braced := _brace_left > 0.0
@@ -75,7 +71,6 @@ func _off(side: int, x: float, rests: PackedFloat32Array) -> float:
 	return absf(_feet[side].position.x - x - rests[side])
 
 
-## true when it is off its place but already on the ground nearest to that
 func _step_to(side: int, x: float, stand: Vector2, tolerance: float, time: float, carried: Vector2, delta: float) -> bool:
 	var foot := _feet[side]
 	if foot.stands and absf(foot.position.x - x) <= tolerance:

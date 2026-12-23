@@ -3,7 +3,6 @@ extends Node2D
 
 signal changed(on: bool)
 signal strained
-## people of stone or shades on it, never more than it needs
 signal weighed(count: int)
 
 const HOUSING: Texture2D = preload("res://assets/sprites/switch/plate_housing.svg")
@@ -14,7 +13,6 @@ const SENSOR := Vector2(12.0, 5.0)
 const SENSOR_OFFSET := Vector2(0.0, -1.5)
 const BUTTON_STONE: Texture2D = preload("res://assets/sprites/switch/plate_button_stone.svg")
 const PRESSERS: StringName = &"plate_pressers"
-## people of stone, seen or not, they have a press_rect()
 const STONES: StringName = &"stone_weights"
 const TILE := 16.0
 
@@ -44,7 +42,6 @@ var _slammed: bool = false
 var _linger_ticks: int = 0
 var _weight := 0
 var _sensor := SENSOR
-## he stands on one that is too stiff for him
 var _strained: bool = false
 var _presser_groups: Array[StringName] = []
 var _shape := RectangleShape2D.new()

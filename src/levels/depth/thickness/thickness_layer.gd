@@ -52,7 +52,6 @@ func _mask(grid: SolidGrid) -> Texture2D:
 	return ImageTexture.create_from_image(_with_distance(image))
 
 
-## blue becomes how many cells away the nearest solid one is, slanted steps count as one
 func _with_distance(image: Image) -> Image:
 	var bytes := image.get_data()
 	var width := image.get_width()

@@ -1,6 +1,5 @@
 class_name HungFloor
 extends Node
-## a body that is drawn as a string between two ends, a recording keeps those and not its box
 
 @export var cord: Line2D
 

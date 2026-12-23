@@ -1,40 +1,31 @@
 class_name QuillerBody
 extends RefCounted
-## its parts, hung on its weights and its feet
 
-## places of three, then pairs: look, turn of head and chest, rags, places of the free hand and the bow, turn and bend of the bow,
-## how far the bolts in its back are turned, turn of the board and how high it is lifted
 enum Weight { HIPS, CHEST, HEAD, FACE, TURN, RAGS, HAND, BOW, STRING, BOLTS, MORE_BOLTS, BOARD }
 enum Part {
 	FAR_LEG, FAR_FOOT = 2, BOLT, FATAL = 8, FAR_ARM, LEG = 11, FOOT = 13, TRUNK, RAG, HIPS = 17, HUNCH, COWL, ARM,
 	STRING = 22, FACE, LIMB, LOW_STRING = 26, BOARD, FIST, HELD, POINT, HAND,
 }
 
-## those that are places
 const PLACES: PackedInt32Array = [Weight.HIPS, Weight.CHEST, Weight.HEAD, Weight.HAND, Weight.BOW]
 const LEG := Vector2(6.6, 6.4)
 const ANKLE := Vector2(0.0, -1.4)
 const ARM := 7.2
 const TRUNK := 7.5
 const COWL := 5.0
-## elbows hang down in front, point back when it draws and up when it reaches over its shoulder
 const ELBOW := -0.95
 const BOARD := 13.0
-## the board stands that far before it, and hangs from its arm where there is no floor
 const BEFORE := 10.4
 const HANGS := 3.0
 
 var hips := Vector2.ZERO
 var chest := Vector2.ZERO
 var head := Vector2.ZERO
-## 1 or -1
 var side := 1.0
-## how far its back is bent from upright
 var lean := 0.0
 
 var _figure: CreatureFigure
 var _base := Vector2.ZERO
-## how far the board hangs below its feet, on its left and on its right
 var _hangs := Vector2.ZERO
 
 
@@ -84,7 +75,6 @@ func lay(at: PackedVector2Array, feet: Array[GaitFoot], hand: Vector2, fist: Vec
 
 
 func _leg(first: int, hip: Vector2, foot: Vector2, turned: float) -> void:
-	# a foot in the air goes no further than its leg
 	var ankle := hip + (foot + ANKLE - hip).limit_length(LEG.x + LEG.y - 0.1)
 	var way := 1.0 if turned >= 0.0 else -1.0
 	var knee := TwoBone.joint(hip, ankle, LEG.x, LEG.y, Vector2(way, 0.0))

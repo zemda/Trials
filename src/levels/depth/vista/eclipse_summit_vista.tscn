@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
 [ext_resource type="Script" path="res://levels/depth/life/circler.gd" id="3_circler"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/mist.svg" id="4_mist"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/crown.svg" id="5_crown"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/crown.png" id="5_crown"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/skull.svg" id="6_skull"]
 
 [node name="EclipseSummitVista" type="Node2D"]

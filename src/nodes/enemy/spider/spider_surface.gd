@@ -1,6 +1,5 @@
 class_name SpiderSurface
 extends SpiderOutline
-## The smooth path the body follows over the outline, measured along it as s, and where each leg rests along it.
 
 const STEP := 1.0
 const SMOOTH_RADIUS := 2.0
@@ -81,7 +80,6 @@ func build_body_path(body_height: float) -> void:
 		previous_angle = angle
 
 
-## Each leg's rest place per body sample, `along` px of outline from the body's u and held at an outside corner hiding the face beyond.
 func build_rest_offsets(along: Array[float]) -> void:
 	_legs = along.size()
 	var count := body_points.size()
@@ -153,7 +151,6 @@ func _resample(source: PackedVector2Array, source_u: PackedFloat64Array) -> Arra
 	return [out_points, out_u, total]
 
 
-## Wider smoothing around the sharp turns that inside corners leave, so the body rounds them as gently as outside ones.
 func _smoothing_radii(source: PackedVector2Array) -> PackedInt32Array:
 	var count := source.size()
 	var corners: Array[int] = []

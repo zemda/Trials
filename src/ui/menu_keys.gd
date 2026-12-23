@@ -1,14 +1,12 @@
 class_name MenuKeys
 extends Node
 
-## back and tab-switch keys for a menu screen, active while the screen is visible, B on a pad goes back too
 signal back_requested
 signal tab_stepped(direction: int)
 
 const TAB_KEYS := {KEY_TAB: 1, KEY_E: 1, KEY_Q: -1}
 const MOVE_KEYS := {&"ui_up": KEY_W, &"ui_down": KEY_S, &"ui_left": KEY_A, &"ui_right": KEY_D}
 
-## return true to let something else take the keys, e.g. while a key is being rebound
 var is_blocked: Callable
 
 var _screen: Control

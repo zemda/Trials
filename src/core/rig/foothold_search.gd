@@ -1,6 +1,5 @@
 class_name FootholdSearch
 extends RefCounted
-## ground where a step should land, or else the nearest edge on the way back to the body
 
 const EDGE_STEPS := 10
 const EDGE_STEP := 4.0

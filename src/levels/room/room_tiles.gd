@@ -1,6 +1,5 @@
 class_name RoomTiles
 extends TileMapLayer
-## the ground of a room that is a scene of its own, in a level it becomes part of the one map there
 
 
 func _enter_tree() -> void:

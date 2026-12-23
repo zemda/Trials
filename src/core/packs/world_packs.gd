@@ -1,6 +1,6 @@
 class_name WorldPacks
 extends Node
-## brings the worlds the web build starts without, one after the other, each needs those before it
+## a pack needs those before it in the list
 
 const LIST := "res://world_packs.json"
 
@@ -42,7 +42,6 @@ func has_failed(scene: String) -> bool:
 	return _needed_for(scene).any(func(pack: WorldPack) -> bool: return pack.state == WorldPack.State.FAILED)
 
 
-## how much of all it waits for has come
 func share(scene: String) -> float:
 	var loaded := 0
 	var bytes := 0
@@ -52,7 +51,6 @@ func share(scene: String) -> float:
 	return float(loaded) / maxi(bytes, 1)
 
 
-## from the list, or empty for a scene that is there from the start
 func hash_of(scene: String) -> String:
 	return _scene_hashes.get(scene, "")
 

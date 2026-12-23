@@ -15,11 +15,8 @@ uniform float levels = 3.0;
 uniform float core = 0.0;
 uniform sampler2D foot : filter_nearest, repeat_enable;
 uniform float foot_top = 1.0e6;
-// how far a loose piece is from its place
 uniform vec2 gone = vec2(0.0);
-// y of the surface it can sink under
 uniform float water = 1.0e6;
-// how much redder than blue lamplight is
 uniform float glow = 1.0;
 
 varying vec2 world;

@@ -1,9 +1,7 @@
 class_name ThreadLadder
 extends Climbable
-## A steep thread in his hands.
 
 const LINK := 6.0
-## px his hands go on over the top until his feet are over the edge, then in over it
 const UP := 25.0
 const IN := 13.0
 
@@ -59,7 +57,6 @@ func grab(player: Player) -> void:
 
 func swing(_input_axis: float, climb_axis: float, delta: float) -> Vector2:
 	var hands := hands_of(_holder)
-	# the last bit over the edge goes by itself
 	var way := -1.0 if _held < 0.0 and climb_axis <= 0.0 else climb_axis
 	var lowest := _length - GRIP_HEIGHT
 	_held = clampf(_held + way * climb_speed * delta, -UP - IN, lowest)
@@ -92,7 +89,6 @@ func point_at(link: int) -> Vector2:
 	return _at(minf(link * LINK, _length))
 
 
-## over the top he still leans the way it leads
 func corner_above() -> Vector2:
 	return hands_of(_holder) - _down * UP if _held < 0.0 else Vector2.INF
 

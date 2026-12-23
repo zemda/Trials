@@ -21,7 +21,7 @@ var _warn_ticks: int = 1
 var _delay_ticks: int = 1
 var _dropped: int = 0
 var _warning_particles: CPUParticles2D = null
-# drawn per frame, the shared dice would run ahead on a fast display
+# own dice, drawn per frame the shared ones would run ahead on a fast display
 var _shake_rng := RandomNumberGenerator.new()
 
 @onready var _base: TileMapLayer = $base

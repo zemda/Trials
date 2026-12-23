@@ -1,6 +1,5 @@
 class_name GaitSettings
 extends Resource
-## between walk and run everything grows with the speed
 
 @export var walk_speed := 50.0
 @export var run_speed := 220.0

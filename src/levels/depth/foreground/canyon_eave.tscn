@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/depth/foreground/foreground_fade.gd" id="1_f"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_eave.svg" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_eave.png" id="2_t"]
 [ext_resource type="Script" path="res://levels/depth/life/stalks.gd" id="3_s"]
 [ext_resource type="Shader" path="res://assets/shaders/depth/stalks.gdshader" id="4_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/canyon/front_bush.svg" id="5_t"]

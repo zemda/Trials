@@ -1,15 +1,12 @@
 class_name RecallTrail
 extends Node
-## remembers the last second of the player so recall can put them back where they were
 
 signal sampled
 signal charge_changed(charged: bool)
-## he goes back in this tick and still stands where he leaves
 signal leaving
 
 ## a floor in this group does not give the charge back
 const NO_GROUND := &"no_ground"
-## get_depth() for half a px, it only tells what is left after he was pushed out
 const TOUCHING := 0.01
 
 ## how far back recall goes
@@ -78,13 +75,11 @@ func past_velocity() -> Vector2:
 	return _velocities[past_tick() % tape.size]
 
 
-## true when the spot is inside a solid, a closed gate for one
 func past_is_blocked() -> bool:
 	var hit := KinematicCollision2D.new()
 	return _player.test_move(Transform2D(0.0, past_position()), Vector2.ZERO, hit, 0.0, true) and hit.get_depth() > TOUCHING
 
 
-## the press is used up but the charge is not
 func fizzle() -> void:
 	_buffer_left = 0.0
 	_player.ability_visuals.recall_fizzle(_player.global_position)
@@ -94,7 +89,6 @@ func past_flip() -> bool:
 	return tape.flip_at(past_tick())
 
 
-## the charge is back once the player stands on the ground after the blink
 func spend(blink_ticks: int) -> void:
 	leaving.emit()
 	charged = false

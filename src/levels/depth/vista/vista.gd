@@ -1,6 +1,5 @@
 class_name Vista
 extends ScreenQuad
-## The world behind the play plane, sheet behind sheet. The sheets are drawn one texel per world pixel, so a bigger screen costs next to nothing.
 
 const SHADER := preload("res://assets/shaders/depth/vista.gdshader")
 const PLANES: Array[StringName] = [&"plane_0", &"plane_1", &"plane_2", &"plane_3", &"plane_4"]
@@ -21,13 +20,11 @@ const PLACES: Array[StringName] = [&"place_0", &"place_1", &"place_2", &"place_3
 ## how much lower that picture lies, so something of the level can darken it
 @export var still_under := 0
 
-## from the nearest to the farthest
 var planes: Array[VistaPlane] = []
 
 var _light: PlaceLight
 var _awake := false
 var _background: Background
-# how much of the view it fills
 var _share := 0.0
 
 
@@ -85,7 +82,7 @@ func _cover(share: float) -> void:
 	_share = share
 
 
-## the engine draws viewports in the order they were switched on, a shadow of this frame needs its caster drawn first
+## viewports draw in the order they were switched on, a shadow needs its caster drawn first
 func _draw_after_the_others(plane: VistaPlane) -> void:
 	RenderingServer.viewport_set_active(plane.get_viewport_rid(), false)
 	RenderingServer.viewport_set_active(plane.get_viewport_rid(), true)

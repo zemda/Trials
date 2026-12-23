@@ -38,7 +38,6 @@ func _transition() -> int:
 	return states.NONE
 
 
-# -1 left of home, 0 home, 1 right of home, never the same twice in a row
 func _pick_target() -> void:
 	var sides: Array[int] = [-1, 0, 1]
 	sides.erase(_last_side)

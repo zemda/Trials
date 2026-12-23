@@ -1,16 +1,12 @@
 class_name CreatureLight
 extends RefCounted
-## the light a body carries and the dark it stands in. they hang on parts of it, behind the blocks and before the walls
 
 const SHADER := preload("res://assets/shaders/creature_light.gdshader")
 const BEHIND := -1
-## how much brighter it gets with a breath and with a beat of the heart, and how fast that beat fades (1/s)
 const BREATH := 0.3
 const FLARE := 0.8
 const FADES := 9.0
-## share of it that comes or goes in a second
 const CHANGES := 4.0
-## a part may be drawn that much finer than the map
 const FINEST := 3.0
 
 static var _look: ShaderMaterial
@@ -22,7 +18,6 @@ var _share := 1.0
 var _wanted := 1.0
 
 
-## parts in the order of the sheet, what names none hangs on the whole body
 func _init(skin: CreatureSkin, sheet: CreatureSheet, whole: RID, parts: Array[RID]) -> void:
 	if not skin.lit:
 		return
@@ -35,7 +30,6 @@ func _init(skin: CreatureSkin, sheet: CreatureSheet, whole: RID, parts: Array[RI
 		_glow = _pool(parts[glow_from] if glow_from >= 0 else whole, Vector2(sheet.glow_reach, sheet.glow_reach), Color(tint * sheet.glow, 0.0))
 
 
-## breath from -1 to 1
 func step(breath: float, delta: float) -> void:
 	if _share != _wanted:
 		_share = move_toward(_share, _wanted, CHANGES * delta)
@@ -46,7 +40,6 @@ func step(breath: float, delta: float) -> void:
 		RenderingServer.canvas_item_set_modulate(_glow, Color(bright, bright, bright))
 
 
-## for one that hangs on no part
 func move(at: Vector2) -> void:
 	var place := Transform2D(0.0, at)
 	if _dark.is_valid():
@@ -59,12 +52,10 @@ func flare() -> void:
 	_flare = FLARE
 
 
-## 0 for one that hides or is dead
 func shine(share: float) -> void:
 	_wanted = share
 
 
-## as it should be at once
 func cut() -> void:
 	_share = _wanted
 	_dim()

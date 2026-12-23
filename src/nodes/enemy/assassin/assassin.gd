@@ -14,6 +14,5 @@ func state_name() -> StringName:
 	return fsm.current_state.state_name if fsm.current_state != null else &""
 
 
-## it is still there for a moment after that
 func has_burst() -> bool:
 	return fsm.current_state is AssassinExplode and (fsm.current_state as AssassinExplode).detonated

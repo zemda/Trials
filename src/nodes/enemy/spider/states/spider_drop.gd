@@ -47,7 +47,6 @@ func _drop(delta: float) -> void:
 			silk.hold(SpiderSilk.PROBE, body.hub, descent.probe_end)
 
 
-## Lets go of the thread on the floor and walks off the short way first.
 func _land(delta: float) -> void:
 	_landed = true
 	var descent := spider.descent

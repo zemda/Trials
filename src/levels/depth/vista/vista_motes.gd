@@ -1,6 +1,5 @@
 class_name VistaMotes
 extends CPUParticles2D
-## Dust that hangs in the light of its plane, new motes come where the view is.
 
 const MOTE := preload("res://assets/shaders/depth/vista_mote.gdshader")
 

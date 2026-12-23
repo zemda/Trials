@@ -35,7 +35,6 @@ func _init(rope: Rope, swing: RopeSwing) -> void:
 @abstract func step(delta: float) -> void
 
 
-# per_tick[i] is added to the velocity of point i, px per tick
 @abstract func nudge(per_tick: PackedVector2Array) -> void
 
 
@@ -97,7 +96,6 @@ func _held_links() -> int:
 	return mini(int(floor(_swing.held_length / _spacing)), _count)
 
 
-# x and y are the end nodes (-1 is the grip), z the rest length
 func _links() -> Array[Vector3]:
 	var links: Array[Vector3] = []
 	var held := _held()

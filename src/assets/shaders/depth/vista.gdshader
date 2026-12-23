@@ -3,7 +3,6 @@ render_mode skip_vertex_transform, blend_mix;
 
 #include "res://assets/shaders/depth/depth_view.gdshaderinc"
 
-// the planes from the nearest to the farthest, place is their upper left texel and the one in the middle of the view
 uniform sampler2D plane_0 : filter_nearest, repeat_disable, hint_default_transparent;
 uniform sampler2D plane_1 : filter_nearest, repeat_disable, hint_default_transparent;
 uniform sampler2D plane_2 : filter_nearest, repeat_disable, hint_default_transparent;
@@ -18,7 +17,6 @@ uniform vec4 region = vec4(-1e6, -1e6, 1e6, 1e6);
 uniform sampler2D solid_mask : filter_nearest;
 uniform vec2 grid_origin;
 uniform float cell_size = 16.0;
-// takes light away where the player has to see something
 uniform sampler2D calm_mask : filter_linear, repeat_disable, hint_default_black;
 uniform float calm = 0.0;
 
@@ -30,7 +28,7 @@ void vertex() {
 	view_scale = vec2(length(to_world[0].xy), length(to_world[1].xy));
 }
 
-// moves by whole pixels of the screen, so its texels never change their width, and never samples right between two of them
+// moves by whole screen pixels and never samples between two texels
 vec4 seen(sampler2D plane, vec4 place, vec2 o, vec2 pixel) {
 	ivec2 at = ivec2(floor(floor(place.zw / pixel + 0.5) * pixel - place.xy + o + 0.01));
 	ivec2 size = textureSize(plane, 0);

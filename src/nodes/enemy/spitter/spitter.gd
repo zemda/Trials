@@ -1,7 +1,6 @@
 class_name Spitter
 extends Enemy
 
-## it is freed in the same tick
 signal died
 
 

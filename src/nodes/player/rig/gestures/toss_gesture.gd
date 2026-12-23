@@ -1,6 +1,5 @@
 class_name TossGesture
 extends Node
-## the ground jolts under him, only the figure leaves it
 
 ## of the speed he comes down with
 @export var knees_give := 1.7

@@ -11,7 +11,6 @@ const FAILED_TEXT := "try again"
 
 var _picked_path := ""
 var _picked_button: Button
-## what is not there yet, and what is written beside it
 var _coming: Dictionary[LevelInfo, Label] = {}
 
 @onready var _column: Control = $VBoxContainer

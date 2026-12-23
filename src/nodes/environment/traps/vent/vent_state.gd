@@ -6,7 +6,6 @@ var vent: Vent:
 		return host as Vent
 
 
-## how hot the grate glows, 0 cold to 1 erupting
 func heat() -> float:
 	return 0.0
 

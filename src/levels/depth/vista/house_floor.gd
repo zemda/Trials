@@ -1,6 +1,5 @@
 class_name HouseFloor
 extends DepthLayer
-## Polished ground: before the play plane it goes on with the floor of the house, and who stands on it stands on his head in it.
 
 const VIEW := &"view_center"
 const BASE := &"base"
@@ -34,7 +33,6 @@ func _follow_view() -> void:
 	_paint.set_shader_parameter(VIEW, view.get_center())
 
 
-## the lowest floor the eye looks down on
 func _level_in(view: Rect2) -> float:
 	var found := INF
 	for each in floors:

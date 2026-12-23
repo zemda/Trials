@@ -1,8 +1,6 @@
 class_name FloorRecorder
 extends RefCounted
-## keeps the floors he uses for as long as he uses them
 
-## px of what carries him and was gone before anybody saw it
 const HELD := 40.0
 
 
@@ -10,7 +8,6 @@ class Stint:
 	extends RefCounted
 	var edge: FloorEdge
 	var track := RecordedFloor.new()
-	## samples since he left it
 	var since := 0
 	var from_feet := Vector2.ZERO
 	var run := Vector2(HELD, 0.0)
@@ -88,7 +85,6 @@ func _stands_on(part: RecordingPart, feet: Vector2) -> Stint:
 	return _begin(part, edge, feet)
 
 
-# he hangs on it and touches nothing
 func _carried_by(part: RecordingPart, feet: Vector2) -> Stint:
 	if _on == null:
 		if not _player.is_on_floor():

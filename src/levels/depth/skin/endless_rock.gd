@@ -1,6 +1,5 @@
 class_name EndlessRock
 extends DepthLayer
-## Rock where the level has none, as far as one sees. The background rests for good.
 
 const FAR := 32768.0
 

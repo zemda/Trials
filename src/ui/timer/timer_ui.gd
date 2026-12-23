@@ -4,7 +4,6 @@ var covered := false:
 	set(value):
 		covered = value
 		visible = not covered
-## something behind it has to be seen
 var dimmed := false
 
 @onready var run_time_label = $Right/Panel/VBoxContainer/RunTimeLabel

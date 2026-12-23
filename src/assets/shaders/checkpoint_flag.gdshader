@@ -34,7 +34,6 @@ void fragment() {
     float flag_start_x = pole_center_x;
     float flag_top_y = pole_top_y;
     
-    // POLE RENDERING
     if (uv.y >= pole_top_y && uv.y <= pole_bottom_y) {
         float left_edge_x = pole_center_x - pole_outer_width;
         float right_edge_x = pole_center_x + pole_inner_width;
@@ -59,7 +58,6 @@ void fragment() {
         }
     }
     
-    // FLAG RENDERING
     float flag_x_norm = (uv.x - flag_start_x) / flag_width;
     
     float time_val = TIME * wave_speed;

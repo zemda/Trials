@@ -1,6 +1,5 @@
 class_name QuillerLoose
 extends RefCounted
-## a thing it lets go of flies on, turns the way it will lie, and lies
 
 var _place := Burden.new(Vector2.ONE, Vector2.ONE, Rect2())
 var _turn: RigSpring

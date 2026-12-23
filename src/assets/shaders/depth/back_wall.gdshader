@@ -5,7 +5,6 @@ render_mode skip_vertex_transform, blend_mix;
 
 uniform sampler2D wall_mask : filter_linear;
 uniform sampler2D wall_tex : filter_nearest, repeat_enable;
-// grey is neutral, darker breaks the wall open first, lighter holds it longer
 uniform sampler2D erosion : filter_nearest, repeat_enable, hint_default_black;
 uniform vec2 grid_origin;
 uniform float cell_size = 16.0;

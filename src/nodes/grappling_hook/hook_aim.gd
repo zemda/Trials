@@ -28,7 +28,6 @@ func _physics_process(_delta: float) -> void:
 		_light(null)
 
 
-# a shot in the air keeps its point lit until it lands
 func is_flying() -> bool:
 	var anchor := _hook.get_anchor()
 	return anchor != null and not _hook.hooked and not anchor.is_fading()
@@ -47,7 +46,6 @@ func aim_from(from: Vector2, target: Vector2) -> void:
 	_light(hit.collider if _shows_aim(hit) else null, hit.get("position", Vector2.ZERO))
 
 
-# same ray the anchor's flight casts
 func predict(from: Vector2, target: Vector2) -> Dictionary:
 	var direction := (target - from).normalized()
 	if direction == Vector2.ZERO:
@@ -85,7 +83,6 @@ func _aim_at(point: HookPoint, state: HookPoint.Aim, spot := Vector2.ZERO) -> vo
 		point.set_aim(state, spot)
 
 
-# a crate it holds on to, a bell it only strikes
 func _shows_aim(hit: Dictionary) -> bool:
 	return not hit.is_empty() and not hit.collider is HookPoint and hit.collider.has_method("set_aim")
 

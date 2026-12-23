@@ -1,11 +1,11 @@
 extends Node
 
 signal level_loaded
-## a level begins or the run goes on in it
 signal level_started
 signal run_completed(run_time: float)
 
-## its first scene, whatever act is being played
+const QUIT_PATIENCE_MSEC := 900
+
 var current_level := ""
 var session: RunSession
 var progress := LevelProgress.new()
@@ -26,7 +26,6 @@ func _init() -> void:
 func _ready() -> void:
 	MenuKeys.register()
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# a level listed after one that was finished opens too
 	for level in _results.best.level_times():
 		progress.mark_finished(level)
 	GameOptions.apply_smooth_motion(get_tree(), GameOptions.smooth_motion_enabled())
@@ -98,7 +97,6 @@ func load_level(scene: String) -> void:
 	_change_scene(scene)
 
 
-## a level that shows up without load_level was started on its own, F6 in the editor
 func enter_level(scene: String) -> void:
 	if not is_loading():
 		prepare_for_new_game()
@@ -114,7 +112,7 @@ func enter_level(scene: String) -> void:
 	if session.unlocks_levels():
 		progress.mark_reached(level)
 	if session.stays_in_level(scene):
-		# once the level has its player, godot locks up for good when two threads load the same new scripts
+		# only once the level has its player, godot locks up when two threads load the same new scripts
 		SceneChanger.load_ahead.call_deferred(session.next_scene(scene))
 
 
@@ -164,7 +162,6 @@ func restart_game() -> void:
 	start_session(session.restarted())
 
 
-## the run stays saved
 func go_to_main_menu() -> void:
 	saves.leave()
 	_leave_pause()
@@ -174,10 +171,12 @@ func go_to_main_menu() -> void:
 	_change_scene(SceneManager.StartScreenPath)
 
 
-## the only way out, the window's close button included
 func quit_game() -> void:
 	saves.leave()
-	await SceneChanger.stop_loading()
+	await SceneChanger.stop_loading(QUIT_PATIENCE_MSEC)
+	# the engine crashes when it clears up under a running thread
+	if SceneChanger.is_thread_busy():
+		OS.kill(OS.get_process_id())
 	get_tree().quit()
 
 
@@ -198,7 +197,7 @@ func _change_scene(path: String) -> void:
 func _on_scene_loaded() -> void:
 	if not is_in_gameplay_level():
 		_music.stop()
-		# not before, the leaving level still asks for the player until the menu replaces it
+		# not before, the leaving level asks for the player until the menu replaces it
 		if get_tree().current_scene.scene_file_path == SceneManager.StartScreenPath:
 			delete_player()
 		return
@@ -229,7 +228,6 @@ func is_clock_running() -> bool:
 	return is_in_gameplay_level()
 
 
-## still the finished run's time on the end screen
 func get_current_run_time() -> float:
 	return session.clock.time if session != null else 0.0
 

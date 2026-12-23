@@ -43,7 +43,6 @@ func reach(_spider: Spider) -> float:
 	return _span
 
 
-## Lowers itself to the floor it planned to change to.
 func launch(spider: Spider) -> bool:
 	var from := spider.body_center
 	var span := from.distance_to(_to_hub)
@@ -59,7 +58,6 @@ func launch(spider: Spider) -> bool:
 	return true
 
 
-## Hangs from the strand it shot up to the ceiling and starts the climb to it.
 func rise(spider: Spider) -> bool:
 	var from := spider.body_center
 	var span := from.distance_to(_to_hub)
@@ -83,13 +81,11 @@ func rise(spider: Spider) -> bool:
 	return true
 
 
-## Where the strand it shoots up from the floor sticks to the ceiling.
 func anchor_above(spider: Spider) -> Vector2:
 	var along := Vector2.from_angle(spider.perches[_to_perch].surface.body_angle(_to_s))
 	return _to_hub - Vector2(along.y, -along.x) * Spider.BODY_HEIGHT
 
 
-## The point straight above a floor place or below a ceiling place where the other surface is, or INF.
 func _other_perch_point(spider: Spider) -> Vector2:
 	var way := Vector2.DOWN if spider.surface_normal.y >= Spider.CEILING else Vector2.UP
 	var most := spider.drop_range + Spider.BODY_HEIGHT
@@ -99,7 +95,6 @@ func _other_perch_point(spider: Spider) -> Vector2:
 	return spider.body_center + way * reach_to
 
 
-## Finds where it can change to the other surface from here, straight above or below.
 func _plan_switch(spider: Spider) -> bool:
 	var normal := spider.surface_normal
 	var way := Vector2.DOWN if normal.y >= Spider.CEILING else Vector2.UP

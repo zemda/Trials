@@ -4,14 +4,12 @@ extends Node2D
 const SIDE := 150.0
 const SIGHT := 420.0
 const LOOKS: Array[Vector2] = [Vector2.UP, Vector2(-0.7, -0.7), Vector2.UP, Vector2(0.7, -0.7)]
-# the ground and what carries him
 const WORLD_LAYER := 1 | 1 << 10
 const LOOK_EVERY := 4
 const CHEST := Vector2(0.0, -14.0)
 const CHANGE_TIME := 0.8
 const FAR := Vector2(160.0, 400.0)
 const CARRY := 900.0
-# rad/s, two that never meet, and dB for a drift of 1
 const DRIFTS: Array[Vector2] = [Vector2(0.31, 0.13), Vector2(0.23, 0.17)]
 const SWELLS := 40.0
 
@@ -51,7 +49,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# a restart frees him before the level goes
 	if not is_instance_valid(_player):
 		return
 	_tick = (_tick + 1) % (LOOK_EVERY * LOOKS.size())

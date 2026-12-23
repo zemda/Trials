@@ -5,10 +5,10 @@
 [ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="4_motes"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/observatory_planets.tscn" id="6_planets"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/observatory_drip.tscn" id="7_drip"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/cellar.svg" id="8_cellar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/instruments.svg" id="9_instruments"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/deep_sea.svg" id="10_sea"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/deep_town.svg" id="11_town"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/cellar.png" id="8_cellar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/structure/instruments.png" id="9_instruments"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/deep_sea.png" id="10_sea"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/observatory/life/deep_town.png" id="11_town"]
 
 [sub_resource type="Animation" id="Drift"]
 resource_name = "drift"

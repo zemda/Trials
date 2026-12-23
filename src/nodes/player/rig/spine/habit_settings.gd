@@ -1,6 +1,5 @@
 class_name HabitSettings
 extends Resource
-## what he does while he stands around
 
 @export_group("Breath", "breath_")
 @export var breath_time := 2.3

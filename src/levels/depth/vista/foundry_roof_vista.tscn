@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_sky.svg" id="3_roof_sky"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_stacks.svg" id="4_roof_stacks"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/smoke.svg" id="5_smoke"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_head.svg" id="6_roof_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_sky.png" id="3_roof_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_stacks.png" id="4_roof_stacks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/smoke.png" id="5_smoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_head.png" id="6_roof_head"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/skip.svg" id="7_skip"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/flame.svg" id="8_flame"]
-[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_top.svg" id="9_roof_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/roof_top.png" id="9_roof_top"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/sheave.svg" id="10_sheave"]
 
 [sub_resource type="CanvasItemMaterial" id="Puffs"]

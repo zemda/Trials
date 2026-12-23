@@ -10,7 +10,6 @@ const WALKING := 20.0
 const WEARS_OFF := 0.7
 
 var offset := Vector2.ZERO
-## of the ground that carries him, whoever moves it says so every tick
 var ride := Vector2.ZERO
 
 var _player: Player
@@ -33,7 +32,6 @@ func stop() -> void:
 	_target = Vector2.ZERO
 
 
-## the offset is in the picture, where a hall that hangs upside down has its down on top
 func update(delta: float, view: Vector2, picture := Transform2D.IDENTITY) -> void:
 	var carry := picture.basis_xform(_hook.carry_velocity() + ride)
 	_rode = ride != Vector2.ZERO or _rode and carry == Vector2.ZERO

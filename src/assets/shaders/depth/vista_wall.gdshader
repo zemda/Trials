@@ -5,12 +5,10 @@ render_mode blend_disabled;
 #include "res://assets/shaders/depth/vista_plane.gdshaderinc"
 
 uniform sampler2D wall_tex : filter_nearest, repeat_enable;
-// grey is neutral, darker breaks the wall open first, lighter holds it longer
 uniform sampler2D erosion : filter_nearest, repeat_enable, hint_default_black;
 uniform float ragged = 0.35;
 uniform float brightness = 0.62;
 uniform vec3 rim_color : source_color = vec3(0.13, 0.125, 0.23);
-// how dark the corners get where the wall meets the rock
 uniform float contact_shadow = 0.3;
 
 bool stands(vec2 q) {

@@ -1,5 +1,4 @@
 extends RigMode
-## the front hand holds on until it slid too far and grips anew, the front foot braces, the other arm and leg hang off
 
 @export var hand_reach := 14.0
 ## the grip over the shoulder, and how far he slides before he takes a new one (px)

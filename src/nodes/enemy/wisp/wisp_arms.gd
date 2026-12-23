@@ -1,29 +1,19 @@
 class_name WispArms
 extends RefCounted
-## they hang in water that is not there: it carries them, brakes them and lets them sink
 
 const ARMS := 5
 const LINKS := 5
-## a link of each (px)
 const LONG: PackedFloat32Array = [2.7, 2.7, 2.3, 2.3, 3.0]
-## where each hangs from the rim, seen from its middle (px)
 const SEATS: PackedFloat32Array = [-3.4, 3.4, -6.8, 6.8, 0.0]
-## share of its speed a point keeps in a tick
 const KEEPS := 0.9
-## how they sink where the water carries them, and how they fall when it is gone (px/s²)
 const SINKS := 420.0
 const FALLS := 1200.0
-## a wave runs down each of them (px/s², how fast, and how much later each link has it)
 const SWAYS := 240.0
 const BEATS := Vector2(1.6, 3.4)
 const LATER := 1.05
-## how far apart they are when they hang and when they are folded, share of their seats
 const APART := Vector2(1.0, 0.16)
-## how they spread (px/s² for each px of a seat)
 const OPENS := 7.0
-## share of its way back behind the rim a point goes in a tick, held and slack
 const TRAILS := Vector2(0.8, 0.3)
-## share of its way to lie along a floor it goes in a tick, and how much of its length that takes
 const SLIDES := 0.2
 const LOOSE := 0.62
 
@@ -42,7 +32,6 @@ func _init(dice: RandomNumberGenerator) -> void:
 		_beats.append(dice.randf_range(BEATS.x, BEATS.y))
 
 
-## straight down from the rim
 func hang(rim: Transform2D, room: WispRoom) -> void:
 	for arm in ARMS:
 		for link in LINKS + 1:
@@ -50,13 +39,11 @@ func hang(rim: Transform2D, room: WispRoom) -> void:
 	_was = at.duplicate()
 
 
-## they go on with that share of their speed
 func slow(share: float) -> void:
 	for i in at.size():
 		_was[i] = at[i].lerp(_was[i], share)
 
 
-## x of the rim goes along it, y away from the bell. folds pulls them straight and together
 func step(rim: Transform2D, room: WispRoom, folds: float, sinks: float, delta: float) -> void:
 	_time += delta
 	var side := rim.x.normalized()

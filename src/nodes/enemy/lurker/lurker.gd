@@ -2,7 +2,6 @@ class_name LurkingEnemy
 extends Enemy
 
 const CEILING_REACH := 112.0
-# drop odds were tuned as chances per tick at 60 ticks/s
 const TUNED_TICKS_PER_SECOND := 60.0
 
 ## Lets go of its ceiling to chase a player it sees

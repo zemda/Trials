@@ -59,7 +59,6 @@ func take() -> RecordingPart:
 func _collect(level: Node) -> Array[ReplayTrack]:
 	var tracks: Array[ReplayTrack] = []
 	for track: ReplayTrack in level.get_tree().get_nodes_in_group(ReplayTrack.GROUP):
-		# nodes made in play have no lasting name to find them by
 		if level.is_ancestor_of(track) and not String(level.get_path_to(track.target())).contains("@") and not track.is_rooted():
 			tracks.append(track)
 	tracks.sort_custom(func(a: ReplayTrack, b: ReplayTrack) -> bool: return b.is_greater_than(a))

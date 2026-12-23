@@ -1,6 +1,5 @@
 class_name RecordedGrip
 extends RefCounted
-## his hands on a rope at each tick, between the samples of a recording too
 
 var part: RecordingPart
 
@@ -41,8 +40,6 @@ func hands_in(ticks: int) -> Vector2:
 	return _hands_at(row_in(ticks))
 
 
-## round the point the rope hangs from, a straight way from sample to sample would cut the arc
-## `pulled` is how far a tight rope pulls him in a tick, 0 on a slack one
 func hands_round(pivot: Vector2, ticks: int, pulled: float, climb: float) -> Vector2:
 	var at := row_in(ticks)
 	var row := int(at)

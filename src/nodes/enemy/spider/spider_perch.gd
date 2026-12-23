@@ -1,6 +1,5 @@
 class_name SpiderPerch
 extends RefCounted
-## A stretch of outline the spider walks, and the bounds of its patrol there.
 
 var surface: SpiderSurface
 var start_s := 0.0
@@ -9,7 +8,6 @@ var s_max := 0.0
 var circling := false
 
 
-## Bounds `reach` px of outline to either side of `at_s`, or just `at_s` for a reach of 0.
 func _init(outline: SpiderSurface, at_s: float, reach: float) -> void:
 	surface = outline
 	start_s = at_s

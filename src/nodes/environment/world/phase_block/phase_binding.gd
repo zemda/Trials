@@ -1,6 +1,5 @@
 class_name PhaseBinding
 extends Node
-## decides which phase blocks are solid, a block asks for the binding of its binding_script
 
 const GROUP := &"phase_bindings"
 

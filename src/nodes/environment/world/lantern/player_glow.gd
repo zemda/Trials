@@ -1,6 +1,5 @@
 class_name PlayerGlow
 extends PointLight2D
-## the small light that keeps the player readable in a dark level
 
 const RADIUS := 44.0
 

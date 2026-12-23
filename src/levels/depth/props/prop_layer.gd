@@ -17,7 +17,6 @@ func build(context: DepthContext) -> void:
 			await get_tree().process_frame
 
 
-## false when another prop of this layer already took one of the spots, otherwise they are taken now
 func claim(spots: Array[Vector3i]) -> bool:
 	if spots.any(func(spot: Vector3i) -> bool: return _claimed.has(spot)):
 		return false

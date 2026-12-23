@@ -1,9 +1,7 @@
 class_name TryCutter
 extends RefCounted
-## Cuts what was recorded of a scene into his tries, one track for each.
 
 const MOST := 60
-## samples he stands still at most
 const RESTS := 15
 const SHORTEST := 8
 
@@ -20,7 +18,6 @@ func _init(from: float, to: float) -> void:
 	_to = to
 
 
-## the last ones, the one that made it is the last of them. Reads files, so in the background
 func cut(files: PackedStringArray, recording: int) -> Array[RecordedPlayer]:
 	for file in files:
 		var saved: Variant = SaveFile.read(file)
@@ -37,7 +34,6 @@ func _add(part: RecordingPart) -> void:
 	var track := part.player
 	for row in part.samples:
 		var time := part.start + row * part.interval
-		# parts lie over each other a little
 		if time < _time + part.interval * 0.5 or time < _from:
 			continue
 		if time > _to:

@@ -1,6 +1,5 @@
 class_name SpiderParts
 extends RefCounted
-## its parts, laid on its weights, its feet and its silk
 
 enum Part {
 	MAIN, LOOSE = 4, PROBE = 8, MAIN_BLOB, LOOSE_BLOB, BEAD, BEAD_MINT, FAR,
@@ -14,9 +13,7 @@ const LINE := 16.0
 const TAIL := 12.0
 const FANGS := Vector2(2.4, 1.3)
 const EYES := Vector2(1.6, -0.9)
-## the head of him it carries: from there, half as wide, and as high
 const FACE := Vector3(-6.0, 4.0, 2.4)
-## each strand: its first part, how many it is made of, its blob
 const STRANDS: Array[Vector3i] = [Vector3i(Part.MAIN, 4, Part.MAIN_BLOB), Vector3i(Part.PROBE, 1, -1), Vector3i(Part.LOOSE, 4, Part.LOOSE_BLOB)]
 
 var _figure: CreatureFigure
@@ -39,7 +36,6 @@ func _init(figure: CreatureFigure, lethal: bool) -> void:
 		_show_strand(k, false)
 
 
-## lifted is one foot that does something of its own, and how far it is from where it stands
 func lay_legs(now: SpiderInput, body: Vector2, along: Vector2, up: Vector2, seat: Transform2D, lifted: int, lift: Vector2) -> void:
 	var carried := body - now.place
 	var unseated := seat.affine_inverse()
@@ -50,7 +46,7 @@ func lay_legs(now: SpiderInput, body: Vector2, along: Vector2, up: Vector2, seat
 			foot += carried
 		if i == lifted:
 			foot += lift
-		# a knee behind his head would look like an ear of his, there it comes towards us instead
+		# a knee behind his head would look like an ear, so it bends towards us
 		var knee := unseated * SpiderLegRig.knee(hip, foot, now.bends[i])
 		knee.y = maxf(knee.y, -FACE.z - 2.0 * maxf(absf(knee.x - FACE.x) - FACE.y, 0.0))
 		knee = seat * knee
@@ -64,7 +60,6 @@ func lay_body(body: Vector2, angle: float, tail: Vector2) -> void:
 	_figure.span(Part.TAIL, body, tail, TAIL)
 
 
-## bite is how far the fangs are open, look goes to its eyes
 func lay_head(head: Transform2D, bite: float, look: Vector2) -> void:
 	_figure.lay(Part.HEAD, head)
 	_figure.lay(Part.EYES_MINT if _lethal else Part.EYES, head.translated_local(EYES + look))
@@ -97,7 +92,6 @@ func lay_catch(seat: Transform2D, catch: SpiderCatch) -> void:
 	_dress_arm(int(catch.behind), int(catch.open))
 
 
-## tail is where the line leaves its body, that may lag behind where the silk has it
 func lay_silk(silk: SpiderSilk, tail: Vector2) -> void:
 	for k in STRANDS.size():
 		var out := silk.is_on(k)
@@ -113,7 +107,6 @@ func lay_silk(silk: SpiderSilk, tail: Vector2) -> void:
 func _lay_strand(silk: SpiderSilk, k: int, shift: Vector2) -> void:
 	var strand := STRANDS[k]
 	var from := silk.from[k]
-	# a line that was let go withers up to where it is stuck
 	var long := silk.alpha[k]
 	var last := from
 	for i in strand.y:

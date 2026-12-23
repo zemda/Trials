@@ -22,7 +22,6 @@ var _fade_tween: Tween
 var _current_button_index: int = 0
 var _is_paused: bool = false
 var _in_pause_screen_context: bool = false
-## leaving was held back once because the run cannot be saved
 var _leave_warned := false
 
 
@@ -115,7 +114,6 @@ func _show_what_leaving_does() -> void:
 	_saved_note.theme_type_variation = &"HudWarning" if failed else &"HudCaption"
 
 
-# a run that cannot be saved is left only on the second press
 func _may_leave() -> bool:
 	if _leave_warned or GameManager.saves.keep():
 		return true

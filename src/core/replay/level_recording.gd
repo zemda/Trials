@@ -5,13 +5,11 @@ const PART := "part"
 
 var folder := ""
 
-## marks its parts, leftovers of another try at the level never get in
 var _id := randi()
 var _parts: Dictionary[String, int] = {}
 var _recorder: GhostRecorder
 var _packing := BackgroundJob.new()
 var _packed_scene := ""
-# the newest parts, one flush writes two at most
 var _newest := PackedStringArray()
 
 
@@ -75,7 +73,6 @@ func finish() -> Dictionary[String, Array]:
 	return scenes
 
 
-## in the background, a scene can have many parts
 func cut_tries(scene: TryBook.Scene) -> BackgroundJob:
 	flush()
 	var files := PackedStringArray()

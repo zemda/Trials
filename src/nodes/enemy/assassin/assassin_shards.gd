@@ -1,21 +1,17 @@
 class_name AssassinShards
 extends RefCounted
-## what is left of the heart: two halves and its chips, they fly as far as the blast reaches
 
 const COUNT := 10
 const HALVES := 2
 const DROPS: PackedVector2Array = [Vector2(0.9, 1.3), Vector2(2.1, 1.9)]
-## angles and speeds, half a turn is straight ahead and speeds are shares of the reach a second
 const FAN := Vector2(-0.35, 3.5)
 const SPEEDS := Vector2(5.2, 9.0)
 const GRAVITY := 700.0
-## share of its speed a half and a chip keep in a second
 const DRAG := Vector2(0.6, 0.02)
 const BOUNCE := 0.35
 const SLIDES := 0.55
 const RESTS := 40.0
 const ROLLS := 0.3
-## a chip faster than this is drawn as a streak (px/s), so much longer and at most so long
 const FAST := 110.0
 const LONGER := 0.012
 const LONGEST := 4.0
@@ -26,7 +22,6 @@ const WAVE_STEP := 9.0
 
 var _figure: CreatureFigure
 var _at := PackedVector2Array()
-## a shard at rest has none
 var _rate := PackedVector2Array()
 var _turns := PackedFloat32Array()
 var _from := Vector2.ZERO

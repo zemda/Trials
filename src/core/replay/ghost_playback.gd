@@ -88,7 +88,6 @@ func _add_sprite(source: AnimatedSprite2D) -> void:
 	add_child(_sprite)
 
 
-## the figure and its lines only, the copies of the level stay where they belong
 func draw_at(z: int) -> void:
 	for part: CanvasItem in [_rig_group, _sprite, _lines]:
 		if part != null and part.get_parent() == self:
@@ -102,7 +101,6 @@ func _add_lines(player: Player, level: Node) -> void:
 		_lines.modulate = TINT
 		add_child(_lines)
 		return
-	# in front of his body and behind his fists
 	_rig.view.add_child(_lines)
 	_rig.view.move_child(_lines, 0)
 

@@ -12,13 +12,11 @@ const REPEAT_TICKS := 3
 const SETTLING_TICKS := 12
 const TIME_TO_DIE := 0.12
 const TIME_TO_WAKE := 0.7
-# takes for him who is in a room, where there are any
 const INDOORS := "%s_indoors"
 
 var kit: SoundKit
 var openness := 1.0
 var awake := 0.0
-## everything that lasts is still
 var hushed := false
 var indoors := false
 
@@ -49,7 +47,6 @@ static func of(node: Node) -> LevelSound:
 	return node.get_tree().get_first_node_in_group(GROUP) as LevelSound
 
 
-# vistas live on sheets of their own, far from where they are seen
 static func seen_at(thing: Node2D, at: Vector2) -> Vector2:
 	var sheet := thing.get_viewport()
 	return sheet.in_front(at) if sheet.has_method(&"in_front") else at
@@ -66,7 +63,6 @@ func _ready() -> void:
 		_shots.append(new_voice())
 	for i in STEADY:
 		_idle.append(new_voice())
-	# the player's loops stay on the screen from one level to the next
 	get_tree().call_group(SoundLoop.GROUP, &"wake")
 
 
@@ -95,7 +91,6 @@ func new_voice() -> AudioStreamPlayer2D:
 	return voice
 
 
-# objects that go back to their places report that too
 func listens() -> bool:
 	return _age > SETTLING_TICKS and not _player.is_dead and not hushed
 
@@ -130,7 +125,6 @@ func echo(at: Vector2, force: float, reach: float) -> void:
 	play(&"tail_open" if openness > 0.5 else &"tail_room", at.lerp(_player.global_position, 0.6), force * kit.answer, reach)
 
 
-# of many that say the same at once the nearest is heard
 func _bring_near(i: int, at: Vector2, force: float, reach: float, loudness: float) -> void:
 	if loudness <= _loudness[i]:
 		return

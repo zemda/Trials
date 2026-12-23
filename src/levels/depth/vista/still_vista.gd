@@ -1,22 +1,17 @@
 class_name StillVista
 extends ViewQuad
-## The farthest sheets of a vista as one flat picture in its light, what is left of it with depth off.
 
 const PICTURE: Shader = preload("res://assets/shaders/depth/still_vista.gdshader")
 const MOST_SHEETS := 3
-## how much of the calm of the vista darkens the whole picture, there is no mask to do it locally
 const CALM_SHARE := 0.25
 
 var _light: PlaceLight
 var _region: Rect2
-## rests while the picture fills the view, null when the walls of the level show through it
 var _background: Background
 var _share := 0.0
-## the weather of the backdrop it hides
 var _weather: LayerPainter
 
 
-## null when no sheet of the vista is marked as still
 static func of(vista: Vista, light: PlaceLight, background: Background) -> StillVista:
 	var planes := vista.get_children().filter(func(child: Node) -> bool: return child is VistaPlane)
 	var sheets: Array[VistaPlane] = []
@@ -25,7 +20,6 @@ static func of(vista: Vista, light: PlaceLight, background: Background) -> Still
 			sheets.push_front(plane)
 	if sheets.is_empty():
 		return null
-	# nothing shows through the farthest sheet of a closed vista
 	return StillVista.new(vista, sheets, light, background if vista.closed and sheets.back() == planes.front() else null)
 
 

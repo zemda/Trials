@@ -55,7 +55,6 @@ func point_at(distance: float) -> Vector2:
 	return corners[0] if not corners.is_empty() else Vector2.ZERO
 
 
-## how far along the route its nearest point is
 func nearest(point: Vector2) -> float:
 	var best := INF
 	var found := 0.0

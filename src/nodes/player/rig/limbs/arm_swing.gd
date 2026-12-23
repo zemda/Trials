@@ -1,6 +1,5 @@
 class_name ArmSwing
 extends Resource
-## degrees from hanging down, forward positive. the arm on the side he faces leads
 
 @export var walk_lead := Vector2(-14.0, 34.0)
 @export var walk_trail := Vector2(-38.0, 4.0)

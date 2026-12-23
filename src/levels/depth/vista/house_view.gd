@@ -1,10 +1,7 @@
 class_name HouseView
 extends ColorRect
-## Her whole house, which its shader draws as one room. Hands it his look, her eyes and the morning that comes when she is gone.
 
-## a second, how fast the hall fills with hers
 const FLARES := 12.0
-## px she may be behind the middle of the view
 const BEHIND := 100.0
 const VIEW := &"view_center"
 const EYES := &"eyes"
@@ -41,7 +38,6 @@ var _stirs := 0.0
 var _wound := 0.0
 var _coil := Vector3.ZERO
 var _greeted := 0.0
-## s since he moved
 var _flown := 0.0
 var _birds := PackedVector4Array()
 
@@ -83,7 +79,6 @@ func _find_them() -> bool:
 	return _gaze != null
 
 
-## the nearest of hers that looks to the left
 func _meet_her(delta: float) -> void:
 	var middle := _plane.view_center()
 	var nearest := INF

@@ -1,6 +1,5 @@
 class_name RopePainter
 
-## a dark edge either side of the links, so the rope reads over the white player it hangs in front of
 const EDGE_OFFSETS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT]
 
 

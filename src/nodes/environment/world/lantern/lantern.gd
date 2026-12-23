@@ -13,7 +13,6 @@ const GLOW_REACH := 1.1
 const FLAME_HEIGHT := 14.0
 const FLICKER_SPEED := 9.0
 const FLICKER_DEPTH := 0.06
-## pixels the halo round a lit flame reaches, it shows against the unlit backdrop
 const HALO_RADIUS := 60.0
 const HALO_ALPHA := 0.55
 

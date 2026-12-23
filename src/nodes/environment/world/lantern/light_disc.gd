@@ -1,6 +1,5 @@
 class_name LightDisc
 extends RefCounted
-## the soft round texture every light in a level uses
 
 const SIZE := 256.0
 

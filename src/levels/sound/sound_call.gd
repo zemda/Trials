@@ -1,6 +1,5 @@
 class_name SoundCall
 extends SoundCue
-## calls by itself every now and then
 
 @export var key: StringName
 ## seconds from one to the next, at least and at most

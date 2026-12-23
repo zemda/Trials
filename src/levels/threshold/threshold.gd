@@ -1,12 +1,9 @@
 class_name Threshold
 extends Node2D
-## between two acts: the light goes out around the player and he goes on in the next one as he came
-## with a way out he goes on elsewhere in the same act
 
 signal area_level_completed
 
 const TILE := 16.0
-## nobody comes out faster than an eye can follow (px/s)
 const FASTEST := 480.0
 
 ## in tiles
@@ -19,7 +16,6 @@ const FASTEST := 480.0
 @export var fastest := FASTEST
 
 var _opening: Rect2
-# the one of a run that starts over is gone before its level is
 var _player: Player:
 	get:
 		return GameManager.get_player()
@@ -36,7 +32,6 @@ func _physics_process(_delta: float) -> void:
 		take()
 
 
-## takes him from wherever he is
 func take() -> void:
 	_player.hook.let_go()
 	_player.untouchable = true
@@ -65,7 +60,6 @@ func _go_dark() -> Dark:
 	return await LoadingScreen.go_dark()
 
 
-## the next act is still on its way, he is alone in the dark until it is there
 func _fall_on(dark: Dark) -> void:
 	LevelManager.of(self).hide()
 	_player.camera.limit_enabled = false

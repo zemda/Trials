@@ -43,17 +43,14 @@ func is_winding_up() -> bool:
 	return _winding_up
 
 
-## share of the windup that is over
 func windup_progress() -> float:
 	return 1.0 - _windup_left / _host.shoot_windup if _winding_up else 0.0
 
 
-## seconds until the shot it winds up for
 func windup_left() -> float:
 	return _windup_left if _winding_up else 0.0
 
 
-## share of the cooldown that is over
 func cooldown_progress() -> float:
 	return minf(_since_shot / _host._shoot_cooldown, 1.0)
 
@@ -93,7 +90,6 @@ func fire(target: Vector2, arc: float = -1.0) -> void:
 	_since_shot = 0.0
 
 
-## the target and arc of a shot that reaches the player along the projectile's own path, or empty
 func plan_shot() -> Dictionary:
 	var player := _host.get_player()
 	if _host.projectile_scene == null or player == null:
@@ -115,7 +111,6 @@ func plan_shot() -> Dictionary:
 	return {}
 
 
-## the speed the shot it winds up for will leave with, if he goes on like this
 func expected_launch() -> Vector2:
 	var player := _host.get_player()
 	if player == null or not _winding_up:
@@ -159,7 +154,6 @@ func _hold_fire() -> void:
 func _start_windup() -> void:
 	_winding_up = true
 	_windup_left = _host.shoot_windup
-	# a body that warns by itself has no sprite
 	if _host.sprite == null:
 		return
 	if _cue == null:
