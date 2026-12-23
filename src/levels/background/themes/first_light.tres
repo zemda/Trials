@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BackgroundTheme" format=3]
+
+[ext_resource type="Script" path="res://levels/background/background_theme.gd" id="1_theme"]
+[ext_resource type="Script" path="res://levels/background/background_layer.gd" id="2_layer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/moon.svg" id="3_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/downs.svg" id="4_downs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/moonlit/mist.svg" id="5_mist"]
+[ext_resource type="Resource" path="res://levels/kit/kits/moonlit.tres" id="kit_res"]
+[ext_resource type="PackedScene" path="res://levels/level26/epilogue/first_light_depth.tscn" id="depth_res"]
+[ext_resource type="Resource" path="res://levels/sound/kits/first_light.tres" id="sound_res"]
+
+[sub_resource type="Resource" id="Resource_moon"]
+script = ExtResource("2_layer")
+texture = ExtResource("3_moon")
+pinned_to_sky = true
+offset = Vector2(-364, -284)
+repeat = false
+
+[sub_resource type="Resource" id="Resource_downs"]
+script = ExtResource("2_layer")
+texture = ExtResource("4_downs")
+scroll = Vector2(0.1, 0.08)
+offset = Vector2(-420, 2)
+
+[sub_resource type="Resource" id="Resource_mist"]
+script = ExtResource("2_layer")
+texture = ExtResource("5_mist")
+scroll = Vector2(0.16, 0.13)
+offset = Vector2(-300, 47)
+drift = 4.0
+
+[resource]
+script = ExtResource("1_theme")
+kit = ExtResource("kit_res")
+params = Dictionary[StringName, Variant]({
+&"aurora_intensity": 0.0,
+&"horizon_color": Color(0.35, 0.365, 0.4, 1),
+&"horizon_depth": 300.0,
+&"horizon_top": -260.0,
+&"milkyway_intensity": 0.0,
+&"parallax_strength": 0.985,
+&"scale_factor": 600.0,
+&"shooting_star_chance": 0.0,
+&"star_color": Color(0.8, 0.85, 1, 1),
+&"star_density": 0.02,
+&"time_scale": 0.3,
+&"zenith_color": Color(0.028, 0.04, 0.068, 1)
+})
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_moon"), SubResource("Resource_downs"), SubResource("Resource_mist")])
+depth_scene = ExtResource("depth_res")
+sound = ExtResource("sound_res")

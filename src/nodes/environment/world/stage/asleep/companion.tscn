@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/companion.gd" id="companion"]
+[ext_resource type="PackedScene" path="res://nodes/player/rig/player_rig.tscn" id="player_rig"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/state_sit.gd" id="sit"]
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/state_rise.gd" id="rise"]
+[ext_resource type="Script" path="res://nodes/player/rig/spine/spine_settings.gd" id="spine_settings"]
+[ext_resource type="PackedScene" path="res://nodes/player/rig/tinted_rig.tscn" id="tinted_rig"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+
+[sub_resource type="CanvasItemMaterial" id="Adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fades"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.5, 0.44, 0.86, 1, 0.15, 0.13, 0.27, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("Fades")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Resource" id="Supple"]
+script = ExtResource("spine_settings")
+hips_lowest = 1.4
+
+[node name="Companion" type="Node2D"]
+script = ExtResource("companion")
+
+[node name="Own" parent="." instance=ExtResource("player_rig")]
+spine = SubResource("Supple")
+
+[node name="state_sit" type="Node" parent="Own/Modes" index="13"]
+script = ExtResource("sit")
+
+[node name="state_rise" type="Node" parent="Own/Modes" index="14"]
+script = ExtResource("rise")
+
+[node name="View" parent="Own" index="2"]
+visible = false
+
+[node name="Figure" parent="." instance=ExtResource("tinted_rig")]
+
+[node name="Glow" type="Sprite2D" parent="."]
+visible = false
+z_index = 2
+material = SubResource("Adds")
+texture = SubResource("Glow")
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 900.0
+
+[connection signal="became_one" from="." to="Sound" method="say" binds=[&"one"]]
+[connection signal="got_up" from="." to="Sound" method="say" binds=[&"rises"]]
+
+[editable path="Own"]

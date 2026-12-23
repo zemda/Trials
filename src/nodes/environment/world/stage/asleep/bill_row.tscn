@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/bill_row.gd" id="bill_row"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/stage/asleep/bill.tscn" id="bill"]
+[ext_resource type="Shader" path="res://assets/shaders/stage/bills.gdshader" id="bills"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_1.svg" id="wall_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_1_n.svg" id="wall_1_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_2.svg" id="wall_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_2_n.svg" id="wall_2_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_3.svg" id="wall_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_3_n.svg" id="wall_3_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_4.svg" id="wall_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asleep/wall_4_n.svg" id="wall_4_n"]
+
+[sub_resource type="ShaderMaterial" id="Light"]
+shader = ExtResource("bills")
+shader_parameter/lamp = Vector3(0, 0, 70)
+shader_parameter/lamp_color = Color(1, 0.8, 0.54, 1)
+shader_parameter/lamp_power = 0.0
+shader_parameter/deep_power = 0.0
+shader_parameter/night = Color(0.2, 0.2, 0.26, 1)
+
+[sub_resource type="CanvasTexture" id="Wall1"]
+diffuse_texture = ExtResource("wall_1")
+normal_texture = ExtResource("wall_1_n")
+
+[sub_resource type="CanvasTexture" id="Wall2"]
+diffuse_texture = ExtResource("wall_2")
+normal_texture = ExtResource("wall_2_n")
+
+[sub_resource type="CanvasTexture" id="Wall3"]
+diffuse_texture = ExtResource("wall_3")
+normal_texture = ExtResource("wall_3_n")
+
+[sub_resource type="CanvasTexture" id="Wall4"]
+diffuse_texture = ExtResource("wall_4")
+normal_texture = ExtResource("wall_4_n")
+
+[node name="BillRow" type="Node2D"]
+z_index = -4
+texture_filter = 1
+material = SubResource("Light")
+script = ExtResource("bill_row")
+bill = ExtResource("bill")
+
+[node name="Wall1" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(-60, -30)
+texture = SubResource("Wall1")
+centered = false
+
+[node name="Wall2" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(372, -30)
+texture = SubResource("Wall2")
+centered = false
+
+[node name="Wall3" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(804, -30)
+texture = SubResource("Wall3")
+centered = false
+
+[node name="Wall4" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(1236, -30)
+texture = SubResource("Wall4")
+centered = false
+
+[node name="Wall5" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(1668, -30)
+texture = SubResource("Wall1")
+centered = false

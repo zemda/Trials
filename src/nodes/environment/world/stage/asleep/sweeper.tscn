@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nodes/environment/world/stage/asleep/sweeper.gd" id="sweeper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/sweeper.svg" id="figure"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/asleep/lantern.svg" id="lantern"]
+
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="sound_cue"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="CanvasItemMaterial" id="Adds"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fades"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(0.5, 0.33, 0.14, 1, 0.16, 0.09, 0.035, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("Fades")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Sweeper" type="Node2D"]
+script = ExtResource("sweeper")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("Adds")
+position = Vector2(0, -8)
+scale = Vector2(1.5, 1)
+texture = SubResource("Glow")
+
+[node name="Lantern" type="Sprite2D" parent="."]
+material = SubResource("Plain")
+position = Vector2(0, -8)
+texture = ExtResource("lantern")
+
+[node name="Figure" type="Sprite2D" parent="."]
+material = SubResource("Plain")
+position = Vector2(-19, -18)
+texture = ExtResource("figure")
+hframes = 8
+
+[node name="Broom" type="Node2D" parent="."]
+script = ExtResource("sound_cue")
+reach = 1000.0
+echo = 0.3
+
+[connection signal="swept" from="." to="Broom" method="say" binds= [&"sweep"]]

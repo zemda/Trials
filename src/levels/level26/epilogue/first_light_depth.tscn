@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/moonlit.tscn" id="moonlit"]
+[ext_resource type="Resource" path="res://levels/level26/epilogue/first_light_light.tres" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/valley.svg" id="valley"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/roofs.svg" id="roofs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/meadow.svg" id="meadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/first_light/houses.svg" id="houses"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/breath.svg" id="breath"]
+
+[sub_resource type="CanvasItemMaterial" id="Plain"]
+
+[sub_resource type="CanvasItemMaterial" id="Puffs"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Widens"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Depth" instance=ExtResource("moonlit")]
+light = ExtResource("light")
+
+[node name="Vista" parent="." index="4"]
+home = Vector2(704, 0)
+
+[node name="CloudA" parent="Vista/Sky" index="0"]
+modulate = Color(1.45, 1.12, 0.82, 1)
+
+[node name="CloudB" parent="Vista/Sky" index="1"]
+modulate = Color(1.45, 1.12, 0.82, 1)
+
+[node name="Valley" parent="Vista" index="1"]
+structure = ExtResource("valley")
+art_offset = Vector2(-242, -500)
+
+[node name="SpineA" parent="Vista/Valley" index="0"]
+visible = false
+
+[node name="SpineB" parent="Vista/Valley" index="1"]
+visible = false
+
+[node name="SpineC" parent="Vista/Valley" index="2"]
+visible = false
+
+[node name="Meadow" parent="Vista" index="2"]
+structure = ExtResource("meadow")
+art_offset = Vector2(-164, -745)
+
+[node name="MistA" parent="Vista/Meadow" index="0"]
+modulate = Color(1.7, 1.4, 0.95, 1)
+
+[node name="MistB" parent="Vista/Meadow" index="1"]
+modulate = Color(1.7, 1.4, 0.95, 1)
+
+[node name="Barrow" parent="Vista/Valley" index="3"]
+modulate = Color(1.16, 1.03, 0.88, 1)
+
+[node name="Roofs" type="Sprite2D" parent="Vista/Valley"]
+material = SubResource("Plain")
+position = Vector2(-637, -177)
+texture = ExtResource("roofs")
+centered = false
+
+[node name="Stones" parent="Vista" index="3"]
+still = true
+still_drawing = "res://assets/sprites/depth/first_light/houses.svg"
+still_offset = Vector2(-6, -325)
+
+[node name="Crag" parent="Vista/Stones" index="0"]
+visible = false
+
+[node name="ThornOverTheDrop" parent="Vista/Stones" index="1"]
+visible = false
+
+[node name="Houses" type="Sprite2D" parent="Vista/Stones"]
+material = SubResource("Plain")
+position = Vector2(-626, -325)
+texture = ExtResource("houses")
+centered = false
+
+[node name="Smoke" type="CPUParticles2D" parent="Vista/Stones" groups=["depth_full"]]
+material = SubResource("Puffs")
+position = Vector2(-226, -238)
+amount = 12
+lifetime = 7.0
+preprocess = 7.0
+texture = ExtResource("breath")
+direction = Vector2(0.35, -1)
+spread = 9.0
+gravity = Vector2(1.6, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 10.0
+scale_amount_max = 1.3
+scale_amount_curve = SubResource("Widens")
+color = Color(2.5, 1.85, 1.2, 1)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Growth" parent="." index="5"]
+rules = Array[Resource]([])
+
+[editable path="Vista"]

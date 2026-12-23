@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/bases/outdoor_depth.tscn" id="outdoor_depth"]
+[ext_resource type="Resource" path="res://levels/level26/epilogue/asleep_light.tres" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/palette.svg" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/encore/face_boards.svg" id="face_boards"]
+[ext_resource type="PackedScene" path="res://levels/level26/epilogue/house_asleep.tscn" id="house_asleep"]
+
+[node name="Depth" instance=ExtResource("outdoor_depth")]
+light = ExtResource("light")
+
+[node name="HouseAsleep" parent="." instance=ExtResource("house_asleep")]
+
+[node name="Thickness" parent="." index="0"]
+palette = ExtResource("palette")
+face_detail = ExtResource("face_boards")
+
+[node name="Structure" parent="." index="1"]
+rules = Array[Resource]([])
+
+[node name="Dust" parent="Air" index="0"]
+color = Color(0.95, 0.8, 0.6, 0.2)
