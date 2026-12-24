@@ -1,0 +1,139 @@
+; He shoots up through floors of ore, out into the light
+origin: 133,-500
+map:
+#########################################       
+#########################################       
+#########################################       
+#########################################       
+#########################################       
+#########################################       
+#########################################       
+#########################################       
+########.........................########       
+########.........................########       
+########.........................########       
+########.........................########       
+########.........................########       
+########.........................########       
+########.........................########       
+########....................o....########       
+########.........................########       
+########.........................########       
+########################BBBBBBBBB########       
+########################.........########       
+########################.........########       
+########################....o....########       
+########################.........########       
+########################.........########       
+########################BBBBBBBBB########       
+########################.........########       
+                ########.........########       
+                ########....o....########       
+                ########.........########       
+                ########.........########       
+                ########BBBBBBBBB########       
+                ########.........########       
+                ########.........########       
+                ########....o....########       
+                ########.........########       
+                ########.........########       
+                ########BBBBBBBBB########       
+                ########.........########       
+                ########.........########       
+                ########....o....########       
+                ########.........########       
+                ########.........########       
+                ########BBBBBBBBB########       
+                ########.........########       
+                ########.........#######        
+                ########....o....######         
+                ########.........#####          
+                ########.........####           
+                ########BBBBBBBBB###            
+                ########.........###            
+                ########.........###            
+                ########....o....###            
+                ########.........###            
+                ########.........###            
+                ########.........###            
+                ########BBBBBBBBB###            
+                ########.........####           
+                ########.........#####          
+                ########........................
+                ########........................
+                ########........................
+                ########........................
+                ########........................
+                ########........................
+                ################################
+                ################################
+                ############################### 
+                ##############################  
+                #############################   
+                ############################    
+                ###########################     
+                ##########################      
+objects:
+@157,-482 breaks_from_his_dash=true
+@158,-482 breaks_from_his_dash=true
+@159,-482 breaks_from_his_dash=true
+@160,-482 breaks_from_his_dash=true
+@161,-482 breaks_from_his_dash=true
+@162,-482 breaks_from_his_dash=true
+@163,-482 breaks_from_his_dash=true
+@164,-482 breaks_from_his_dash=true
+@165,-482 breaks_from_his_dash=true
+@157,-476 breaks_from_his_dash=true
+@158,-476 breaks_from_his_dash=true
+@159,-476 breaks_from_his_dash=true
+@160,-476 breaks_from_his_dash=true
+@161,-476 breaks_from_his_dash=true
+@162,-476 breaks_from_his_dash=true
+@163,-476 breaks_from_his_dash=true
+@164,-476 breaks_from_his_dash=true
+@165,-476 breaks_from_his_dash=true
+@157,-470 breaks_from_his_dash=true
+@158,-470 breaks_from_his_dash=true
+@159,-470 breaks_from_his_dash=true
+@160,-470 breaks_from_his_dash=true
+@161,-470 breaks_from_his_dash=true
+@162,-470 breaks_from_his_dash=true
+@163,-470 breaks_from_his_dash=true
+@164,-470 breaks_from_his_dash=true
+@165,-470 breaks_from_his_dash=true
+@157,-464 breaks_from_his_dash=true
+@158,-464 breaks_from_his_dash=true
+@159,-464 breaks_from_his_dash=true
+@160,-464 breaks_from_his_dash=true
+@161,-464 breaks_from_his_dash=true
+@162,-464 breaks_from_his_dash=true
+@163,-464 breaks_from_his_dash=true
+@164,-464 breaks_from_his_dash=true
+@165,-464 breaks_from_his_dash=true
+@157,-458 breaks_from_his_dash=true
+@158,-458 breaks_from_his_dash=true
+@159,-458 breaks_from_his_dash=true
+@160,-458 breaks_from_his_dash=true
+@161,-458 breaks_from_his_dash=true
+@162,-458 breaks_from_his_dash=true
+@163,-458 breaks_from_his_dash=true
+@164,-458 breaks_from_his_dash=true
+@165,-458 breaks_from_his_dash=true
+@157,-452 breaks_from_his_dash=true
+@158,-452 breaks_from_his_dash=true
+@159,-452 breaks_from_his_dash=true
+@160,-452 breaks_from_his_dash=true
+@161,-452 breaks_from_his_dash=true
+@162,-452 breaks_from_his_dash=true
+@163,-452 breaks_from_his_dash=true
+@164,-452 breaks_from_his_dash=true
+@165,-452 breaks_from_his_dash=true
+@157,-445 breaks_from_his_dash=true
+@158,-445 breaks_from_his_dash=true
+@159,-445 breaks_from_his_dash=true
+@160,-445 breaks_from_his_dash=true
+@161,-445 breaks_from_his_dash=true
+@162,-445 breaks_from_his_dash=true
+@163,-445 breaks_from_his_dash=true
+@164,-445 breaks_from_his_dash=true
+@165,-445 breaks_from_his_dash=true

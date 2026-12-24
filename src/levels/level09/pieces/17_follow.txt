@@ -1,0 +1,168 @@
+; He digs, it follows
+origin: 32,-340
+map:
+         #################                                                                                     
+        ##################                                                                                     
+       ###################                                                                                     
+      ####################                                                                                     
+     #####################                                                                                     
+    ######################                               ###########################################           
+   #######################                               ###########################################           
+  ########################                     #####################################################           
+..................########                     #####################################################           
+..................########              ############################################################           
+..................########              ############################################################           
+..................##################################################################################           
+  ############...###################################################################################           
+   ###########...################################################............BB.............########           
+    ##########...################################################............BB.............##############     
+     #########...######################################..BB..................BB.............##############     
+ #############...######################################..BB..................BB.............###################
+##############...###############################..BB.....BB..................BB.............###################
+##############...###############################..BB.....BB..................BB.............###################
+#......................BBB......BBB......BBB......BB.....BB..................BB.............##############     
+#......................BBB......BBB......BBB......BB...##########............########BBBBB###############      
+#......................BBB......BBB......BBB......BB...##########............########BBBBB##############       
+#......................BBB......BBB......BBB....#################............##...................#####        
+#.......D..............BBB......BBB......BBB....#################............##...................####         
+#################################################################............##...................###          
+#################################################################.................................##           
+ ################################################################^^^^^^^^^^^^.....................##           
+  ###########################################################################################BBBB###           
+   ##########################################################################################BBBB###           
+    ###########################################################################...................##           
+     ##########################################################################...................##           
+      #########################################################################...................##           
+                                                         ######################...................##           
+                                                         ######################...................##           
+                                                         ########################BBBB###############           
+                                                                       ##########BBBB############              
+                                                                       ########..................              
+                                                                       ########..................              
+                                                                       ########..................              
+                                                                       ########..................              
+                                                                       ########..................              
+                                                                       ########.................#              
+                                                                       ########.................##             
+                                                                       ########.................###            
+                                                                       ########.................####           
+                                                                       #############################           
+                                                                       #############################           
+                                                                       #############################           
+                                                                       #############################           
+                                                                       #############################           
+                                                                       ############################            
+                                                                       ###########################             
+                                                                       ##########################              
+                                                                       #########################               
+                                                                       #########################               
+                                                                       #########################               
+                                                                       #########################               
+                                                                       #########################               
+objects:
+@109,-327 breaks_from_his_dash=true
+@110,-327 breaks_from_his_dash=true
+@109,-326 breaks_from_his_dash=true
+@110,-326 breaks_from_his_dash=true
+@89,-325 breaks_from_his_dash=true
+@90,-325 breaks_from_his_dash=true
+@109,-325 breaks_from_his_dash=true
+@110,-325 breaks_from_his_dash=true
+@89,-324 breaks_from_his_dash=true
+@90,-324 breaks_from_his_dash=true
+@109,-324 breaks_from_his_dash=true
+@110,-324 breaks_from_his_dash=true
+@82,-323 breaks_from_his_dash=true
+@83,-323 breaks_from_his_dash=true
+@89,-323 breaks_from_his_dash=true
+@90,-323 breaks_from_his_dash=true
+@109,-323 breaks_from_his_dash=true
+@110,-323 breaks_from_his_dash=true
+@82,-322 breaks_from_his_dash=true
+@83,-322 breaks_from_his_dash=true
+@89,-322 breaks_from_his_dash=true
+@90,-322 breaks_from_his_dash=true
+@109,-322 breaks_from_his_dash=true
+@110,-322 breaks_from_his_dash=true
+@55,-321 breaks_from_his_dash=true
+@56,-321 breaks_from_his_dash=true
+@57,-321 breaks_from_his_dash=true
+@64,-321 breaks_from_his_dash=true
+@65,-321 breaks_from_his_dash=true
+@66,-321 breaks_from_his_dash=true
+@73,-321 breaks_from_his_dash=true
+@74,-321 breaks_from_his_dash=true
+@75,-321 breaks_from_his_dash=true
+@82,-321 breaks_from_his_dash=true
+@83,-321 breaks_from_his_dash=true
+@89,-321 breaks_from_his_dash=true
+@90,-321 breaks_from_his_dash=true
+@109,-321 breaks_from_his_dash=true
+@110,-321 breaks_from_his_dash=true
+@55,-320 breaks_from_his_dash=true
+@56,-320 breaks_from_his_dash=true
+@57,-320 breaks_from_his_dash=true
+@64,-320 breaks_from_his_dash=true
+@65,-320 breaks_from_his_dash=true
+@66,-320 breaks_from_his_dash=true
+@73,-320 breaks_from_his_dash=true
+@74,-320 breaks_from_his_dash=true
+@75,-320 breaks_from_his_dash=true
+@82,-320 breaks_from_his_dash=true
+@83,-320 breaks_from_his_dash=true
+@117,-320 breaks_from_his_dash=true
+@118,-320 breaks_from_his_dash=true
+@119,-320 breaks_from_his_dash=true
+@120,-320 breaks_from_his_dash=true
+@121,-320 breaks_from_his_dash=true
+@55,-319 breaks_from_his_dash=true
+@56,-319 breaks_from_his_dash=true
+@57,-319 breaks_from_his_dash=true
+@64,-319 breaks_from_his_dash=true
+@65,-319 breaks_from_his_dash=true
+@66,-319 breaks_from_his_dash=true
+@73,-319 breaks_from_his_dash=true
+@74,-319 breaks_from_his_dash=true
+@75,-319 breaks_from_his_dash=true
+@82,-319 breaks_from_his_dash=true
+@83,-319 breaks_from_his_dash=true
+@117,-319 breaks_from_his_dash=true
+@118,-319 breaks_from_his_dash=true
+@119,-319 breaks_from_his_dash=true
+@120,-319 breaks_from_his_dash=true
+@121,-319 breaks_from_his_dash=true
+@55,-318 breaks_from_his_dash=true
+@56,-318 breaks_from_his_dash=true
+@57,-318 breaks_from_his_dash=true
+@64,-318 breaks_from_his_dash=true
+@65,-318 breaks_from_his_dash=true
+@66,-318 breaks_from_his_dash=true
+@73,-318 breaks_from_his_dash=true
+@74,-318 breaks_from_his_dash=true
+@75,-318 breaks_from_his_dash=true
+@40,-317 preset=runner move_speed=290.0
+@55,-317 breaks_from_his_dash=true
+@56,-317 breaks_from_his_dash=true
+@57,-317 breaks_from_his_dash=true
+@64,-317 breaks_from_his_dash=true
+@65,-317 breaks_from_his_dash=true
+@66,-317 breaks_from_his_dash=true
+@73,-317 breaks_from_his_dash=true
+@74,-317 breaks_from_his_dash=true
+@75,-317 breaks_from_his_dash=true
+@125,-313 breaks_from_his_dash=true
+@126,-313 breaks_from_his_dash=true
+@127,-313 breaks_from_his_dash=true
+@128,-313 breaks_from_his_dash=true
+@125,-312 breaks_from_his_dash=true
+@126,-312 breaks_from_his_dash=true
+@127,-312 breaks_from_his_dash=true
+@128,-312 breaks_from_his_dash=true
+@113,-306 breaks_from_his_dash=true
+@114,-306 breaks_from_his_dash=true
+@115,-306 breaks_from_his_dash=true
+@116,-306 breaks_from_his_dash=true
+@113,-305 breaks_from_his_dash=true
+@114,-305 breaks_from_his_dash=true
+@115,-305 breaks_from_his_dash=true
+@116,-305 breaks_from_his_dash=true

@@ -20,6 +20,26 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/life/shackle.svg" id="13_shackle"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/mine_dust.tscn" id="14_dust"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/crystal_grotto_foreground.tscn" id="98_fg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/structure/heart.png" id="heart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/structure/vein.svg" id="vein"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/crystal_grotto/front/stumps.svg" id="stumps"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/mine_cart.tscn" id="cart"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mine_lamp.tscn" id="lamp"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.28, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow_tex"]
+gradient = SubResource("fade")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
@@ -39,34 +59,411 @@ texture = ExtResource("27_window")
 script = ExtResource("5_window")
 
 [node name="Room4" type="Sprite2D" parent="."]
-position = Vector2(6188.6, -1256)
+position = Vector2(6188.6, -2392)
 texture = ExtResource("23_window")
 script = ExtResource("5_window")
 
 [node name="Room3" type="Sprite2D" parent="."]
-position = Vector2(6186.4, -2044)
+position = Vector2(6186.4, -3180)
 texture = ExtResource("24_window")
 script = ExtResource("5_window")
 
 [node name="Room3Upper" type="Sprite2D" parent="."]
-position = Vector2(6161.4, -2376)
+position = Vector2(6161.4, -3512)
 texture = ExtResource("28_window")
 script = ExtResource("5_window")
 
 [node name="Room2" type="Sprite2D" parent="."]
-position = Vector2(6179.5, -2856)
+position = Vector2(6179.5, -5192)
 texture = ExtResource("25_window")
 script = ExtResource("5_window")
 
 [node name="Room1" type="Sprite2D" parent="."]
-position = Vector2(6188.6, -3660)
+position = Vector2(6188.6, -5996)
 texture = ExtResource("26_window")
 script = ExtResource("5_window")
 
 [node name="Room1Upper" type="Sprite2D" parent="."]
-position = Vector2(6161.4, -3984)
+position = Vector2(6161.4, -6320)
 texture = ExtResource("27_window")
 script = ExtResource("5_window")
+
+[node name="Veins" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("6_plane")
+depth_scale = 0.94
+
+[node name="Glow101" type="Sprite2D" parent="Veins"]
+position = Vector2(5824.0, -656.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.75)
+scale = Vector2(3.3, 1.6)
+
+[node name="Glow102" type="Sprite2D" parent="Veins"]
+position = Vector2(5344.0, -688.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.75)
+scale = Vector2(3.3, 1.6)
+
+[node name="Glow103" type="Sprite2D" parent="Veins"]
+position = Vector2(4736.0, -656.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.75)
+scale = Vector2(3.3, 1.6)
+
+[node name="Glow104" type="Sprite2D" parent="Veins"]
+position = Vector2(3680.0, -736.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.5)
+scale = Vector2(4.1, 1.2)
+
+[node name="Glow105" type="Sprite2D" parent="Veins"]
+position = Vector2(2432.0, -1008.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(3.0, 1.2)
+
+[node name="Glow106" type="Sprite2D" parent="Veins"]
+position = Vector2(1728.0, -1008.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(3.0, 1.2)
+
+[node name="Glow107" type="Sprite2D" parent="Veins"]
+position = Vector2(176.0, -1936.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.75, 0.2, 0.6, 0.8)
+scale = Vector2(4.1, 3.3)
+
+[node name="Glow108" type="Sprite2D" parent="Veins"]
+position = Vector2(3488.0, -1904.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.5)
+scale = Vector2(4.4, 1.6)
+
+[node name="Glow109" type="Sprite2D" parent="Veins"]
+position = Vector2(5680.0, -3744.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(2.8, 1.4)
+
+[node name="Glow110" type="Sprite2D" parent="Veins"]
+position = Vector2(4800.0, -3648.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(2.8, 1.4)
+
+[node name="Glow111" type="Sprite2D" parent="Veins"]
+position = Vector2(3520.0, -3872.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(2.8, 1.4)
+
+[node name="Glow112" type="Sprite2D" parent="Veins"]
+position = Vector2(2640.0, -3840.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(2.8, 1.4)
+
+[node name="Glow113" type="Sprite2D" parent="Veins"]
+position = Vector2(1680.0, -3840.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.55)
+scale = Vector2(2.8, 1.4)
+
+[node name="Glow114" type="Sprite2D" parent="Veins"]
+position = Vector2(1280.0, -3824.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.85, 0.35, 0.6, 0.75)
+scale = Vector2(1.9, 1.2)
+
+[node name="Glow115" type="Sprite2D" parent="Veins"]
+position = Vector2(992.0, -4048.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.45)
+scale = Vector2(4.7, 1.6)
+
+[node name="Glow116" type="Sprite2D" parent="Veins"]
+position = Vector2(2656.0, -4752.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.5)
+scale = Vector2(3.6, 1.6)
+
+[node name="Glow117" type="Sprite2D" parent="Veins"]
+position = Vector2(3712.0, -4800.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.5)
+scale = Vector2(3.6, 1.6)
+
+[node name="Glow118" type="Sprite2D" parent="Veins"]
+position = Vector2(5280.0, -4880.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.55, 0.08, 0.45, 0.5)
+scale = Vector2(3.6, 1.6)
+
+[node name="Glow119" type="Sprite2D" parent="Veins"]
+position = Vector2(5512.0, -6064.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.75, 0.2, 0.6, 0.95)
+scale = Vector2(7.0, 6.7)
+
+[node name="Glow120" type="Sprite2D" parent="Veins"]
+position = Vector2(5512.0, -6096.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.9, 0.45, 0.8, 0.55)
+scale = Vector2(3.3, 3.6)
+
+[node name="Glow121" type="Sprite2D" parent="Veins"]
+position = Vector2(6064.0, -6224.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.75, 0.2, 0.6, 0.8)
+scale = Vector2(3.6, 2.3)
+
+[node name="Glow122" type="Sprite2D" parent="Veins"]
+position = Vector2(3408.0, -6992.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.45, 0.25, 0.7, 0.45)
+scale = Vector2(5.9, 2.3)
+
+[node name="Glow123" type="Sprite2D" parent="Veins"]
+position = Vector2(2576.0, -7440.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.25, 0.35, 0.75, 0.55)
+scale = Vector2(1.7, 6.2)
+
+[node name="Glow124" type="Sprite2D" parent="Veins"]
+position = Vector2(2432.0, -7808.0)
+texture = SubResource("glow_tex")
+material = SubResource("add")
+modulate = Color(0.45, 0.6, 1, 0.85)
+scale = Vector2(4.1, 1.9)
+
+[node name="Growth" type="Node2D" parent="."]
+modulate = Color(0.9, 0.86, 0.92, 1)
+z_index = -2
+script = ExtResource("6_plane")
+depth_scale = 0.94
+
+[node name="Crystal101" type="Sprite2D" parent="Growth"]
+position = Vector2(6074.0, -840.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 1.571
+scale = Vector2(0.5, 0.5)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal102" type="Sprite2D" parent="Growth"]
+position = Vector2(32.0, -1776.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -290.0)
+rotation = 0.620
+scale = Vector2(1.1, 1.1)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal103" type="Sprite2D" parent="Growth"]
+position = Vector2(256.0, -1776.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -290.0)
+rotation = -0.620
+scale = Vector2(1.0, 1.0)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal104" type="Sprite2D" parent="Growth"]
+position = Vector2(648.0, -2086.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 3.142
+scale = Vector2(0.6, 0.6)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal105" type="Sprite2D" parent="Growth"]
+position = Vector2(1000.0, -2086.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 3.142
+scale = Vector2(0.4, 0.4)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal106" type="Sprite2D" parent="Growth"]
+position = Vector2(4890.0, -3640.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 1.571
+scale = Vector2(0.3, 0.3)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal107" type="Sprite2D" parent="Growth"]
+position = Vector2(4536.0, -3578.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.5, 0.5)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal108" type="Sprite2D" parent="Growth"]
+position = Vector2(4232.0, -3578.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.3, 0.3)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Crystal109" type="Sprite2D" parent="Growth"]
+position = Vector2(5158.0, -6264.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = -1.571
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.8, 0.85, 1, 1)
+
+[node name="Crystal110" type="Sprite2D" parent="Growth"]
+position = Vector2(4826.0, -6456.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 1.571
+scale = Vector2(0.4, 0.4)
+modulate = Color(0.8, 0.85, 1, 1)
+
+[node name="Crystal111" type="Sprite2D" parent="Growth"]
+position = Vector2(4982.0, -6680.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = -1.571
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.8, 0.85, 1, 1)
+
+[node name="Crystal112" type="Sprite2D" parent="Growth"]
+position = Vector2(4826.0, -6840.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 1.571
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.8, 0.85, 1, 1)
+
+[node name="Crystal113" type="Sprite2D" parent="Growth"]
+position = Vector2(4982.0, -6920.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = -1.571
+scale = Vector2(0.4, 0.4)
+modulate = Color(0.8, 0.85, 1, 1)
+
+[node name="Crystal114" type="Sprite2D" parent="Growth"]
+position = Vector2(4200.0, -6874.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.85, 0.85, 1, 1)
+
+[node name="Crystal115" type="Sprite2D" parent="Growth"]
+position = Vector2(3896.0, -6826.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.8, 0.8)
+modulate = Color(0.85, 0.85, 1, 1)
+
+[node name="Crystal116" type="Sprite2D" parent="Growth"]
+position = Vector2(3016.0, -5178.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.85, 0.85, 1, 1)
+
+[node name="Crystal117" type="Sprite2D" parent="Growth"]
+position = Vector2(3352.0, -7238.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 3.142
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.85, 0.85, 1, 1)
+
+[node name="Crystal118" type="Sprite2D" parent="Growth"]
+position = Vector2(3720.0, -7238.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 3.142
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.85, 0.85, 1, 1)
+
+[node name="Crystal119" type="Sprite2D" parent="Growth"]
+position = Vector2(2856.0, -7174.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 3.142
+scale = Vector2(0.4, 0.4)
+modulate = Color(0.85, 0.85, 1, 1)
+
+[node name="Crystal120" type="Sprite2D" parent="Growth"]
+position = Vector2(2344.0, -7706.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.85, 0.9, 1.1, 1)
+
+[node name="Crystal121" type="Sprite2D" parent="Growth"]
+position = Vector2(2616.0, -6970.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 0.000
+scale = Vector2(0.4, 0.4)
+modulate = Color(0.85, 0.9, 1.1, 1)
+
+[node name="Crystal122" type="Sprite2D" parent="Growth"]
+position = Vector2(2408.0, -7878.0)
+texture = ExtResource("9_pillar")
+centered = false
+offset = Vector2(-130.0, -296.0)
+rotation = 3.142
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.85, 0.9, 1.1, 1)
 
 [node name="Carriers" type="Node2D" parent="."]
 modulate = Color(0.84, 0.8, 0.85, 1)
@@ -162,53 +559,238 @@ texture = ExtResource("9_pillar")
 centered = false
 offset = Vector2(-130, -58)
 
+[node name="Trestle101" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(5920.0, -804.0)
+length = 190.0
+
+[node name="Trestle102" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(5744.0, -764.0)
+length = 150.0
+
+[node name="Trestle103" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(5376.0, -860.0)
+length = 230.0
+
+[node name="Trestle104" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(5088.0, -752.0)
+length = 170.0
+
+[node name="Trestle105" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(4848.0, -782.0)
+length = 200.0
+
+[node name="Trestle106" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(4560.0, -822.0)
+length = 240.0
+
+[node name="Trestle107" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3936.0, -898.0)
+length = 220.0
+
+[node name="Trestle108" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3424.0, -854.0)
+length = 160.0
+
+[node name="Trestle109" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(2544.0, -1168.0)
+length = 170.0
+
+[node name="Trestle110" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(2336.0, -1112.0)
+length = 130.0
+
+[node name="Trestle111" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(1808.0, -1198.0)
+length = 200.0
+
+[node name="Trestle112" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(1600.0, -1142.0)
+length = 160.0
+
+[node name="Prop101" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(3040.0, -1334.0)
+length = 380.0
+
+[node name="Prop102" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(2928.0, -1334.0)
+length = 380.0
+
+[node name="Trestle113" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3280.0, -2286.0)
+length = 200.0
+
+[node name="Trestle114" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3712.0, -2090.0)
+length = 260.0
+
+[node name="Trestle115" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3984.0, -2000.0)
+length = 170.0
+
+[node name="Prop103" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(6144.0, -3814.0)
+length = 92.0
+
+[node name="Prop104" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(5952.0, -3798.0)
+length = 76.0
+
+[node name="Prop105" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(3840.0, -3910.0)
+length = 156.0
+
+[node name="Prop106" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(3648.0, -3910.0)
+length = 156.0
+
+[node name="Prop107" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(3104.0, -3846.0)
+length = 60.0
+
+[node name="Prop108" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(2816.0, -3846.0)
+length = 60.0
+
+[node name="Prop109" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(2560.0, -3846.0)
+length = 60.0
+
+[node name="Prop110" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(2272.0, -3846.0)
+length = 60.0
+
+[node name="Prop111" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(1536.0, -3894.0)
+length = 92.0
+
+[node name="Prop112" parent="Carriers" instance=ExtResource("8_prop")]
+position = Vector2(1280.0, -3894.0)
+length = 92.0
+
+[node name="Cart101" parent="Carriers" instance=ExtResource("cart")]
+position = Vector2(1280.0, -3802.0)
+scale = Vector2(0.6, 0.6)
+
+[node name="Lamp101" parent="Carriers" instance=ExtResource("lamp")]
+position = Vector2(1352.0, -3888.0)
+
+[node name="Fallen101" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(845.5, -5093.0)
+rotation = 1.150
+length = 120.0
+
+[node name="Fallen102" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(2269.9, -4670.6)
+rotation = -1.050
+length = 150.0
+
+[node name="Fallen103" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(2841.2, -4643.1)
+rotation = 1.200
+length = 130.0
+
+[node name="Fallen104" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3301.2, -4861.7)
+rotation = 0.900
+length = 170.0
+
+[node name="Fallen105" parent="Carriers" instance=ExtResource("7_trestle")]
+position = Vector2(3709.5, -4678.7)
+rotation = -1.200
+length = 140.0
+
+[node name="Stumps101" type="Sprite2D" parent="Carriers"]
+position = Vector2(1776.0, -5000.0)
+texture = ExtResource("stumps")
+centered = false
+offset = Vector2(-89.0, -214.0)
+scale = Vector2(0.3, 0.3)
+
+[node name="Stumps102" type="Sprite2D" parent="Carriers"]
+position = Vector2(3248.0, -4760.0)
+texture = ExtResource("stumps")
+centered = false
+offset = Vector2(-89.0, -214.0)
+scale = Vector2(0.5, 0.5)
+
+[node name="Stumps103" type="Sprite2D" parent="Carriers"]
+position = Vector2(3648.0, -4632.0)
+texture = ExtResource("stumps")
+centered = false
+offset = Vector2(-89.0, -214.0)
+scale = Vector2(0.6, 0.6)
+
+[node name="Stumps104" type="Sprite2D" parent="Carriers"]
+position = Vector2(4352.0, -4104.0)
+texture = ExtResource("stumps")
+centered = false
+offset = Vector2(-89.0, -214.0)
+scale = Vector2(0.4, 0.4)
+
+[node name="Stumps105" type="Sprite2D" parent="Carriers"]
+position = Vector2(4848.0, -4856.0)
+texture = ExtResource("stumps")
+centered = false
+offset = Vector2(-89.0, -214.0)
+scale = Vector2(0.3, 0.3)
+
+[node name="Stumps106" type="Sprite2D" parent="Carriers"]
+position = Vector2(5600.0, -4712.0)
+texture = ExtResource("stumps")
+centered = false
+offset = Vector2(-89.0, -214.0)
+scale = Vector2(0.5, 0.5)
+
+[node name="Lamp102" parent="Carriers" instance=ExtResource("lamp")]
+position = Vector2(4008.0, -4976.0)
+
 [node name="Irons" type="Node2D" parent="."]
 z_index = -1
 
 [node name="Hanger1" type="Sprite2D" parent="Irons"]
-position = Vector2(6264, -3952)
+position = Vector2(6264, -6288)
 texture = ExtResource("11_hanger")
 centered = false
 offset = Vector2(-9, -112)
 
 [node name="Bracket1" type="Sprite2D" parent="Irons"]
-position = Vector2(6080, -3864)
+position = Vector2(6080, -6200)
 texture = ExtResource("10_bracket")
 centered = false
 offset = Vector2(0, -15)
 
 [node name="Hanger2" type="Sprite2D" parent="Irons"]
-position = Vector2(6264, -3152)
+position = Vector2(6264, -5488)
 texture = ExtResource("11_hanger")
 centered = false
 offset = Vector2(-9, -112)
 
 [node name="Bracket2" type="Sprite2D" parent="Irons"]
-position = Vector2(6080, -3064)
+position = Vector2(6080, -5400)
 texture = ExtResource("10_bracket")
 centered = false
 offset = Vector2(0, -15)
 
 [node name="Hanger3" type="Sprite2D" parent="Irons"]
-position = Vector2(6264, -2352)
+position = Vector2(6264, -3488)
 texture = ExtResource("11_hanger")
 centered = false
 offset = Vector2(-9, -112)
 
 [node name="Bracket3" type="Sprite2D" parent="Irons"]
-position = Vector2(6080, -2264)
+position = Vector2(6080, -3400)
 texture = ExtResource("10_bracket")
 centered = false
 offset = Vector2(0, -15)
 
 [node name="Hanger4" type="Sprite2D" parent="Irons"]
-position = Vector2(6264, -1552)
+position = Vector2(6264, -2688)
 texture = ExtResource("11_hanger")
 centered = false
 offset = Vector2(-9, -112)
 
 [node name="Bracket4" type="Sprite2D" parent="Irons"]
-position = Vector2(6080, -1464)
+position = Vector2(6080, -2600)
 texture = ExtResource("10_bracket")
 centered = false
 offset = Vector2(0, -15)
@@ -314,5 +896,2351 @@ position = Vector2(5232, 595)
 
 [node name="Dust6" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
 position = Vector2(5622, 595)
+
+[node name="Chain101" type="Sprite2D" parent="Irons"]
+position = Vector2(4104.0, -964.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -128.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 128)
+
+[node name="Shackle101" type="Sprite2D" parent="Irons"]
+position = Vector2(4104.0, -968.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain102" type="Sprite2D" parent="Irons"]
+position = Vector2(3848.0, -1038.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -150.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 150)
+
+[node name="Shackle102" type="Sprite2D" parent="Irons"]
+position = Vector2(3848.0, -1042.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain103" type="Sprite2D" parent="Irons"]
+position = Vector2(3544.0, -1068.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -120.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 120)
+
+[node name="Shackle103" type="Sprite2D" parent="Irons"]
+position = Vector2(3544.0, -1072.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain104" type="Sprite2D" parent="Irons"]
+position = Vector2(3304.0, -1048.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -140.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 140)
+
+[node name="Shackle104" type="Sprite2D" parent="Irons"]
+position = Vector2(3304.0, -1052.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Bracket101" type="Sprite2D" parent="Irons"]
+position = Vector2(1344.0, -1712.0)
+texture = ExtResource("10_bracket")
+centered = false
+offset = Vector2(-46.0, -15.0)
+flip_h = true
+
+[node name="Bracket102" type="Sprite2D" parent="Irons"]
+position = Vector2(1120.0, -1600.0)
+texture = ExtResource("10_bracket")
+centered = false
+offset = Vector2(0.0, -15.0)
+flip_h = false
+
+[node name="Bracket103" type="Sprite2D" parent="Irons"]
+position = Vector2(1344.0, -1488.0)
+texture = ExtResource("10_bracket")
+centered = false
+offset = Vector2(-46.0, -15.0)
+flip_h = true
+
+[node name="Bracket104" type="Sprite2D" parent="Irons"]
+position = Vector2(1120.0, -1376.0)
+texture = ExtResource("10_bracket")
+centered = false
+offset = Vector2(0.0, -15.0)
+flip_h = false
+
+[node name="Chain105" type="Sprite2D" parent="Irons"]
+position = Vector2(1512.0, -2196.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -96.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 96)
+
+[node name="Shackle105" type="Sprite2D" parent="Irons"]
+position = Vector2(1512.0, -2200.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain106" type="Sprite2D" parent="Irons"]
+position = Vector2(1832.0, -1988.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -64.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 64)
+
+[node name="Shackle106" type="Sprite2D" parent="Irons"]
+position = Vector2(1832.0, -1992.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain107" type="Sprite2D" parent="Irons"]
+position = Vector2(2680.0, -2220.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -72.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 72)
+
+[node name="Shackle107" type="Sprite2D" parent="Irons"]
+position = Vector2(2680.0, -2224.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain108" type="Sprite2D" parent="Irons"]
+position = Vector2(4344.0, -2218.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -90.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 90)
+
+[node name="Shackle108" type="Sprite2D" parent="Irons"]
+position = Vector2(4344.0, -2222.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain109" type="Sprite2D" parent="Irons"]
+position = Vector2(5000.0, -2238.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -70.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 70)
+
+[node name="Shackle109" type="Sprite2D" parent="Irons"]
+position = Vector2(5000.0, -2242.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain110" type="Sprite2D" parent="Irons"]
+position = Vector2(5960.0, -2084.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -80.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 80)
+
+[node name="Shackle110" type="Sprite2D" parent="Irons"]
+position = Vector2(5960.0, -2088.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain111" type="Sprite2D" parent="Irons"]
+position = Vector2(1592.0, -4268.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -120.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 120)
+
+[node name="Shackle111" type="Sprite2D" parent="Irons"]
+position = Vector2(1592.0, -4272.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain112" type="Sprite2D" parent="Irons"]
+position = Vector2(1320.0, -4198.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -190.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 190)
+
+[node name="Shackle112" type="Sprite2D" parent="Irons"]
+position = Vector2(1320.0, -4202.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain113" type="Sprite2D" parent="Irons"]
+position = Vector2(1096.0, -4298.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -90.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 90)
+
+[node name="Shackle113" type="Sprite2D" parent="Irons"]
+position = Vector2(1096.0, -4302.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain114" type="Sprite2D" parent="Irons"]
+position = Vector2(888.0, -4228.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -160.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 160)
+
+[node name="Shackle114" type="Sprite2D" parent="Irons"]
+position = Vector2(888.0, -4232.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain115" type="Sprite2D" parent="Irons"]
+position = Vector2(680.0, -4014.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -230.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 230)
+
+[node name="Shackle115" type="Sprite2D" parent="Irons"]
+position = Vector2(680.0, -4018.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain116" type="Sprite2D" parent="Irons"]
+position = Vector2(248.0, -4764.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -200.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 200)
+
+[node name="Shackle116" type="Sprite2D" parent="Irons"]
+position = Vector2(248.0, -4768.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain117" type="Sprite2D" parent="Irons"]
+position = Vector2(472.0, -4542.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -150.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 150)
+
+[node name="Shackle117" type="Sprite2D" parent="Irons"]
+position = Vector2(472.0, -4546.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Chain118" type="Sprite2D" parent="Irons"]
+position = Vector2(264.0, -4310.0)
+texture = ExtResource("12_chain")
+texture_repeat = 2
+centered = false
+offset = Vector2(-3.5, -110.0)
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 110)
+
+[node name="Shackle118" type="Sprite2D" parent="Irons"]
+position = Vector2(264.0, -4314.0)
+texture = ExtResource("13_shackle")
+centered = false
+offset = Vector2(-6.5, 0.0)
+
+[node name="Dust101" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(1440.0, -4382.0)
+
+[node name="Dust102" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(896.0, -4142.0)
+
+[node name="Dust103" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(320.0, -5310.0)
+
+[node name="Dust104" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(384.0, -5230.0)
+
+[node name="Dust105" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(4224.0, -5054.0)
+
+[node name="Dust106" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(4608.0, -5054.0)
+
+[node name="Dust107" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(5088.0, -5054.0)
+
+[node name="Dust108" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(5536.0, -4974.0)
+
+[node name="Dust109" parent="Irons" groups=["depth_full"] instance=ExtResource("14_dust")]
+position = Vector2(5856.0, -4942.0)
+
+[node name="Vein101" type="Sprite2D" parent="."]
+position = Vector2(1176.0, -2040.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.6224
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(144, 0, 131, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein102" type="Sprite2D" parent="."]
+position = Vector2(1064.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(96, 0, 146, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein103" type="Sprite2D" parent="."]
+position = Vector2(920.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(208, 0, 18, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein104" type="Sprite2D" parent="."]
+position = Vector2(904.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(192, 0, 146, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein105" type="Sprite2D" parent="."]
+position = Vector2(760.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(48, 0, 114, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein106" type="Sprite2D" parent="."]
+position = Vector2(648.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(192, 0, 146, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein107" type="Sprite2D" parent="."]
+position = Vector2(504.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(48, 0, 114, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein108" type="Sprite2D" parent="."]
+position = Vector2(392.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(192, 0, 146, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein109" type="Sprite2D" parent="."]
+position = Vector2(248.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(48, 0, 114, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein110" type="Sprite2D" parent="."]
+position = Vector2(136.0, -2104.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.6)
+region_enabled = true
+region_rect = Rect2(192, 0, 114, 48)
+modulate = Color(0.64, 0.592, 0.672, 1)
+
+[node name="Vein111" type="Sprite2D" parent="."]
+position = Vector2(6280.0, -3832.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(128, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein112" type="Sprite2D" parent="."]
+position = Vector2(6136.0, -3832.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(240, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein113" type="Sprite2D" parent="."]
+position = Vector2(5992.0, -3832.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.6779
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(96, 0, 38, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein114" type="Sprite2D" parent="."]
+position = Vector2(4488.0, -3560.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(176, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein115" type="Sprite2D" parent="."]
+position = Vector2(4344.0, -3560.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(32, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein116" type="Sprite2D" parent="."]
+position = Vector2(4200.0, -3560.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.8198
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(144, 0, 53, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein117" type="Sprite2D" parent="."]
+position = Vector2(4152.0, -3576.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(48, 0, 25, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein118" type="Sprite2D" parent="."]
+position = Vector2(4136.0, -3592.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(240, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein119" type="Sprite2D" parent="."]
+position = Vector2(4008.0, -3880.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(16, 0, 70, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein120" type="Sprite2D" parent="."]
+position = Vector2(3960.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(80, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein121" type="Sprite2D" parent="."]
+position = Vector2(3816.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(192, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein122" type="Sprite2D" parent="."]
+position = Vector2(3672.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(48, 0, 18, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein123" type="Sprite2D" parent="."]
+position = Vector2(3256.0, -3832.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.7367
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(176, 0, 124, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein124" type="Sprite2D" parent="."]
+position = Vector2(3144.0, -3880.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(176, 0, 130, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein125" type="Sprite2D" parent="."]
+position = Vector2(2696.0, -3864.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(32, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein126" type="Sprite2D" parent="."]
+position = Vector2(2552.0, -3864.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(144, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein127" type="Sprite2D" parent="."]
+position = Vector2(2408.0, -3864.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(0, 0, 34, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein128" type="Sprite2D" parent="."]
+position = Vector2(2376.0, -3864.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(224, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein129" type="Sprite2D" parent="."]
+position = Vector2(2232.0, -3864.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(80, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein130" type="Sprite2D" parent="."]
+position = Vector2(2088.0, -3864.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.3562
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(192, 0, 93, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein131" type="Sprite2D" parent="."]
+position = Vector2(1512.0, -3784.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(112, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein132" type="Sprite2D" parent="."]
+position = Vector2(1368.0, -3784.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(224, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein133" type="Sprite2D" parent="."]
+position = Vector2(1224.0, -3784.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(80, 0, 34, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein134" type="Sprite2D" parent="."]
+position = Vector2(1192.0, -3784.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(48, 0, 50, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein135" type="Sprite2D" parent="."]
+position = Vector2(1144.0, -3784.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(0, 0, 25, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein136" type="Sprite2D" parent="."]
+position = Vector2(1128.0, -3800.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.8)
+region_enabled = true
+region_rect = Rect2(192, 0, 82, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein137" type="Sprite2D" parent="."]
+position = Vector2(1704.0, -4024.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.5213
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(96, 0, 140, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein138" type="Sprite2D" parent="."]
+position = Vector2(1592.0, -3944.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.3562
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(224, 0, 25, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein139" type="Sprite2D" parent="."]
+position = Vector2(1576.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(0, 0, 146, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein140" type="Sprite2D" parent="."]
+position = Vector2(1432.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(112, 0, 50, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein141" type="Sprite2D" parent="."]
+position = Vector2(1384.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(64, 0, 146, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein142" type="Sprite2D" parent="."]
+position = Vector2(1240.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(176, 0, 146, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein143" type="Sprite2D" parent="."]
+position = Vector2(1096.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(32, 0, 130, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein144" type="Sprite2D" parent="."]
+position = Vector2(968.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(160, 0, 146, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein145" type="Sprite2D" parent="."]
+position = Vector2(824.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(16, 0, 98, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein146" type="Sprite2D" parent="."]
+position = Vector2(728.0, -3928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.6779
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(176, 0, 38, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein147" type="Sprite2D" parent="."]
+position = Vector2(696.0, -3944.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(96, 0, 25, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein148" type="Sprite2D" parent="."]
+position = Vector2(680.0, -3960.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(32, 0, 114, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein149" type="Sprite2D" parent="."]
+position = Vector2(488.0, -4264.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.0344
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(208, 0, 145, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein150" type="Sprite2D" parent="."]
+position = Vector2(424.0, -4392.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(16, 0, 18, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein151" type="Sprite2D" parent="."]
+position = Vector2(424.0, -4408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.6747
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(224, 0, 104, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein152" type="Sprite2D" parent="."]
+position = Vector2(504.0, -4472.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(112, 0, 146, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein153" type="Sprite2D" parent="."]
+position = Vector2(504.0, -4616.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(192, 0, 50, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein154" type="Sprite2D" parent="."]
+position = Vector2(152.0, -4920.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.4289
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(208, 0, 115, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein155" type="Sprite2D" parent="."]
+position = Vector2(168.0, -5032.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.0517
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(144, 0, 131, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein156" type="Sprite2D" parent="."]
+position = Vector2(232.0, -5144.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(128, 0, 146, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein157" type="Sprite2D" parent="."]
+position = Vector2(232.0, -5288.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 0.9)
+region_enabled = true
+region_rect = Rect2(208, 0, 50, 48)
+modulate = Color(0.72, 0.666, 0.756, 1)
+
+[node name="Vein158" type="Sprite2D" parent="."]
+position = Vector2(1608.0, -5256.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(144, 0, 146, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein159" type="Sprite2D" parent="."]
+position = Vector2(1752.0, -5256.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(32, 0, 146, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein160" type="Sprite2D" parent="."]
+position = Vector2(1896.0, -5256.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(176, 0, 98, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein161" type="Sprite2D" parent="."]
+position = Vector2(1992.0, -5256.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(16, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein162" type="Sprite2D" parent="."]
+position = Vector2(2008.0, -5240.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(80, 0, 130, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein163" type="Sprite2D" parent="."]
+position = Vector2(2008.0, -5112.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(208, 0, 98, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein164" type="Sprite2D" parent="."]
+position = Vector2(2104.0, -5112.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.4636
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(48, 0, 145, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein165" type="Sprite2D" parent="."]
+position = Vector2(2232.0, -5048.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(112, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein166" type="Sprite2D" parent="."]
+position = Vector2(4936.0, -4840.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.4464
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(112, 0, 131, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein167" type="Sprite2D" parent="."]
+position = Vector2(4952.0, -4712.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(0, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein168" type="Sprite2D" parent="."]
+position = Vector2(4968.0, -4696.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(64, 0, 146, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein169" type="Sprite2D" parent="."]
+position = Vector2(5112.0, -4696.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(208, 0, 34, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein170" type="Sprite2D" parent="."]
+position = Vector2(5144.0, -4696.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(240, 0, 138, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein171" type="Sprite2D" parent="."]
+position = Vector2(5240.0, -4792.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.3218
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(48, 0, 103, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein172" type="Sprite2D" parent="."]
+position = Vector2(5336.0, -4824.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(48, 0, 114, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein173" type="Sprite2D" parent="."]
+position = Vector2(5336.0, -4712.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(128, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein174" type="Sprite2D" parent="."]
+position = Vector2(5352.0, -4696.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(192, 0, 146, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein175" type="Sprite2D" parent="."]
+position = Vector2(5496.0, -4696.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(80, 0, 130, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein176" type="Sprite2D" parent="."]
+position = Vector2(5624.0, -4696.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(208, 0, 138, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein177" type="Sprite2D" parent="."]
+position = Vector2(5720.0, -4792.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(16, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein178" type="Sprite2D" parent="."]
+position = Vector2(5736.0, -4808.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.1244
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(240, 0, 131, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein179" type="Sprite2D" parent="."]
+position = Vector2(5864.0, -4824.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(64, 0, 146, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein180" type="Sprite2D" parent="."]
+position = Vector2(6008.0, -4824.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(208, 0, 146, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein181" type="Sprite2D" parent="."]
+position = Vector2(6152.0, -4824.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(96, 0, 114, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein182" type="Sprite2D" parent="."]
+position = Vector2(6264.0, -4824.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(208, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein183" type="Sprite2D" parent="."]
+position = Vector2(6280.0, -4840.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(176, 0, 82, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein184" type="Sprite2D" parent="."]
+position = Vector2(6280.0, -4920.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.8761
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(192, 0, 127, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Vein185" type="Sprite2D" parent="."]
+position = Vector2(6360.0, -5016.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.1)
+region_enabled = true
+region_rect = Rect2(240, 0, 25, 48)
+modulate = Color(0.76, 0.703, 0.798, 1)
+
+[node name="Heart101" type="Sprite2D" parent="."]
+position = Vector2(5360.0, -6384.0)
+texture = ExtResource("heart")
+z_index = 1
+centered = false
+
+[node name="Vein186" type="Sprite2D" parent="."]
+position = Vector2(5000.0, -6392.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.4636
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(128, 0, 145, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein187" type="Sprite2D" parent="."]
+position = Vector2(5128.0, -6328.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.7854
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(192, 0, 70, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein188" type="Sprite2D" parent="."]
+position = Vector2(5176.0, -6280.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(128, 0, 18, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein189" type="Sprite2D" parent="."]
+position = Vector2(5176.0, -6264.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(176, 0, 130, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein190" type="Sprite2D" parent="."]
+position = Vector2(5176.0, -6392.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(48, 0, 25, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein191" type="Sprite2D" parent="."]
+position = Vector2(5192.0, -6408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(16, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein192" type="Sprite2D" parent="."]
+position = Vector2(5336.0, -6408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(160, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein193" type="Sprite2D" parent="."]
+position = Vector2(5480.0, -6408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.7854
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(48, 0, 25, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein194" type="Sprite2D" parent="."]
+position = Vector2(5496.0, -6392.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(112, 0, 114, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein195" type="Sprite2D" parent="."]
+position = Vector2(5496.0, -6280.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.3562
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(192, 0, 138, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein196" type="Sprite2D" parent="."]
+position = Vector2(5400.0, -6184.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.3562
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(128, 0, 25, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein197" type="Sprite2D" parent="."]
+position = Vector2(5384.0, -6168.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.3805
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(160, 0, 88, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein198" type="Sprite2D" parent="."]
+position = Vector2(4936.0, -5976.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(32, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein199" type="Sprite2D" parent="."]
+position = Vector2(5080.0, -5976.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(176, 0, 50, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein200" type="Sprite2D" parent="."]
+position = Vector2(5384.0, -6040.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(32, 0, 98, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein201" type="Sprite2D" parent="."]
+position = Vector2(5160.0, -5496.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(160, 0, 70, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein202" type="Sprite2D" parent="."]
+position = Vector2(5112.0, -5544.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.4056
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(224, 0, 99, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein203" type="Sprite2D" parent="."]
+position = Vector2(5128.0, -5640.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(208, 0, 70, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein204" type="Sprite2D" parent="."]
+position = Vector2(5512.0, -5848.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.7359
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(224, 0, 99, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein205" type="Sprite2D" parent="."]
+position = Vector2(5640.0, -6168.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.6779
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(160, 0, 74, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein206" type="Sprite2D" parent="."]
+position = Vector2(6136.0, -5832.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(128, 0, 66, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein207" type="Sprite2D" parent="."]
+position = Vector2(6072.0, -5832.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(64, 0, 138, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein208" type="Sprite2D" parent="."]
+position = Vector2(5976.0, -5928.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.8966
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(192, 0, 68, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein209" type="Sprite2D" parent="."]
+position = Vector2(5640.0, -6040.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.9442
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(32, 0, 84, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein210" type="Sprite2D" parent="."]
+position = Vector2(5864.0, -5496.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.4636
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(96, 0, 38, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein211" type="Sprite2D" parent="."]
+position = Vector2(5896.0, -5512.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(80, 0, 25, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein212" type="Sprite2D" parent="."]
+position = Vector2(5912.0, -5528.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(48, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein213" type="Sprite2D" parent="."]
+position = Vector2(5912.0, -5672.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(128, 0, 50, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein214" type="Sprite2D" parent="."]
+position = Vector2(5544.0, -5912.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.4)
+region_enabled = true
+region_rect = Rect2(64, 0, 34, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein215" type="Sprite2D" parent="."]
+position = Vector2(6424.0, -5272.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(48, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein216" type="Sprite2D" parent="."]
+position = Vector2(6424.0, -5416.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(128, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein217" type="Sprite2D" parent="."]
+position = Vector2(6424.0, -5560.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(208, 0, 34, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein218" type="Sprite2D" parent="."]
+position = Vector2(6424.0, -5592.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(112, 0, 25, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein219" type="Sprite2D" parent="."]
+position = Vector2(6408.0, -5608.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(48, 0, 130, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein220" type="Sprite2D" parent="."]
+position = Vector2(6280.0, -5608.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.2120
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(176, 0, 139, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein221" type="Sprite2D" parent="."]
+position = Vector2(6328.0, -5736.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.2490
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(96, 0, 53, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein222" type="Sprite2D" parent="."]
+position = Vector2(6056.0, -6024.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(240, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein223" type="Sprite2D" parent="."]
+position = Vector2(5800.0, -6408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(112, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein224" type="Sprite2D" parent="."]
+position = Vector2(5656.0, -6408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(224, 0, 114, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein225" type="Sprite2D" parent="."]
+position = Vector2(5544.0, -6408.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.3562
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(112, 0, 25, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein226" type="Sprite2D" parent="."]
+position = Vector2(5528.0, -6392.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(144, 0, 146, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein227" type="Sprite2D" parent="."]
+position = Vector2(5528.0, -6248.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.0304
+scale = Vector2(1.0, 1.3)
+region_enabled = true
+region_rect = Rect2(64, 0, 95, 48)
+modulate = Color(1.08, 0.999, 1.134, 1)
+
+[node name="Vein228" type="Sprite2D" parent="."]
+position = Vector2(4808.0, -6616.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.9296
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(32, 0, 139, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein229" type="Sprite2D" parent="."]
+position = Vector2(4760.0, -6744.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(112, 0, 114, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein230" type="Sprite2D" parent="."]
+position = Vector2(4200.0, -6856.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(240, 0, 98, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein231" type="Sprite2D" parent="."]
+position = Vector2(4104.0, -6856.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(144, 0, 138, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein232" type="Sprite2D" parent="."]
+position = Vector2(4008.0, -6952.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.0344
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(16, 0, 40, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein233" type="Sprite2D" parent="."]
+position = Vector2(3976.0, -6988.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(76, 0, 118, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein234" type="Sprite2D" parent="."]
+position = Vector2(3976.0, -6872.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(224, 0, 50, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein235" type="Sprite2D" parent="."]
+position = Vector2(3976.0, -6824.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 2.3562
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(112, 0, 25, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein236" type="Sprite2D" parent="."]
+position = Vector2(3960.0, -6808.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(144, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein237" type="Sprite2D" parent="."]
+position = Vector2(3816.0, -6808.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(0, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein238" type="Sprite2D" parent="."]
+position = Vector2(3672.0, -6808.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(112, 0, 114, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein239" type="Sprite2D" parent="."]
+position = Vector2(2760.0, -6952.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(48, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein240" type="Sprite2D" parent="."]
+position = Vector2(2616.0, -6952.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(160, 0, 114, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein241" type="Sprite2D" parent="."]
+position = Vector2(2504.0, -6952.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(48, 0, 25, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein242" type="Sprite2D" parent="."]
+position = Vector2(2488.0, -6968.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(240, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein243" type="Sprite2D" parent="."]
+position = Vector2(2488.0, -7112.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(64, 0, 50, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein244" type="Sprite2D" parent="."]
+position = Vector2(2488.0, -7160.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(176, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein245" type="Sprite2D" parent="."]
+position = Vector2(2488.0, -7304.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(0, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein246" type="Sprite2D" parent="."]
+position = Vector2(2488.0, -7448.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(80, 0, 66, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein247" type="Sprite2D" parent="."]
+position = Vector2(2488.0, -7512.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(144, 0, 138, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein248" type="Sprite2D" parent="."]
+position = Vector2(2392.0, -7608.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.5213
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(16, 0, 140, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein249" type="Sprite2D" parent="."]
+position = Vector2(2280.0, -7688.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 3.1416
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(176, 0, 34, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein250" type="Sprite2D" parent="."]
+position = Vector2(2248.0, -7688.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -2.3562
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(144, 0, 25, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein251" type="Sprite2D" parent="."]
+position = Vector2(2232.0, -7704.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(80, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein252" type="Sprite2D" parent="."]
+position = Vector2(2232.0, -7848.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -1.5708
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(160, 0, 34, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein253" type="Sprite2D" parent="."]
+position = Vector2(2232.0, -7880.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = -0.7854
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(64, 0, 25, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein254" type="Sprite2D" parent="."]
+position = Vector2(2248.0, -7896.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(32, 0, 146, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
+
+[node name="Vein255" type="Sprite2D" parent="."]
+position = Vector2(2392.0, -7896.0)
+texture = ExtResource("vein")
+z_index = 1
+texture_repeat = 2
+centered = false
+offset = Vector2(0.0, -24.0)
+rotation = 0.0000
+scale = Vector2(1.0, 1.2)
+region_enabled = true
+region_rect = Rect2(176, 0, 114, 48)
+modulate = Color(0.68, 0.629, 0.714, 1)
 
 [node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]

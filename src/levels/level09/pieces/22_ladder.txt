@@ -1,0 +1,123 @@
+; The pillar is his ladder and his door: every hole he makes is a rung less
+origin: 294,-444
+map:
+######################### 
+ ######################## 
+  ####################### 
+   ###################### 
+    ##################### 
+     #################### 
+     #################### 
+    ##################### 
+  ...............######## 
+  ...............######## 
+  ...............######## 
+  ...............######## 
+  ...............######## 
+  ..........B....######## 
+    ####....B....######## 
+     ###....B....######## 
+     ###^...B....######## 
+    ####^...B....######## 
+   #####^...B....######## 
+  ######^...B....######## 
+ #######^...B....######## 
+########^...B....######## 
+########^...B....######## 
+########^...B....######## 
+########^...B....######## 
+########^...B.o..######## 
+########^...B....######## 
+########^...B....######## 
+########....B....######## 
+########....B....######## 
+########....B....######## 
+########....B....######## 
+########....B....######## 
+########....B....######## 
+########....B....######## 
+########....B...^######## 
+########....B...^######## 
+########....B...^#######  
+########....B...^#######  
+########....B...^#######  
+########....B...^#######  
+########....B...^#######  
+########....B...^#######  
+########.o..B...^#######  
+########....B...^#######  
+########....B...^######   
+########....B...^#####    
+########....B....####     
+########....B....###      
+########....B....##       
+########....B....#        
+########....B....         
+########....B.....        
+########....B.....        
+########....B.............
+########....B.............
+########....B.............
+########....B.............
+########....B.............
+########....B.............
+########....##############
+########....############# 
+########....############  
+########^^^^###########   
+######################    
+#####################     
+####################      
+###################       
+#######################   
+#######################   
+#######################   
+#######################   
+objects:
+@306,-431 breaks_from_his_dash=true
+@306,-430 breaks_from_his_dash=true
+@306,-429 breaks_from_his_dash=true
+@306,-428 breaks_from_his_dash=true
+@306,-427 breaks_from_his_dash=true
+@306,-426 breaks_from_his_dash=true
+@306,-425 breaks_from_his_dash=true
+@306,-424 breaks_from_his_dash=true
+@306,-423 breaks_from_his_dash=true
+@306,-422 breaks_from_his_dash=true
+@306,-421 breaks_from_his_dash=true
+@306,-420 breaks_from_his_dash=true
+@306,-419 breaks_from_his_dash=true
+@306,-418 breaks_from_his_dash=true
+@306,-417 breaks_from_his_dash=true
+@306,-416 breaks_from_his_dash=true
+@306,-415 breaks_from_his_dash=true
+@306,-414 breaks_from_his_dash=true
+@306,-413 breaks_from_his_dash=true
+@306,-412 breaks_from_his_dash=true
+@306,-411 breaks_from_his_dash=true
+@306,-410 breaks_from_his_dash=true
+@306,-409 breaks_from_his_dash=true
+@306,-408 breaks_from_his_dash=true
+@306,-407 breaks_from_his_dash=true
+@306,-406 breaks_from_his_dash=true
+@306,-405 breaks_from_his_dash=true
+@306,-404 breaks_from_his_dash=true
+@306,-403 breaks_from_his_dash=true
+@306,-402 breaks_from_his_dash=true
+@306,-401 breaks_from_his_dash=true
+@306,-400 breaks_from_his_dash=true
+@306,-399 breaks_from_his_dash=true
+@306,-398 breaks_from_his_dash=true
+@306,-397 breaks_from_his_dash=true
+@306,-396 breaks_from_his_dash=true
+@306,-395 breaks_from_his_dash=true
+@306,-394 breaks_from_his_dash=true
+@306,-393 breaks_from_his_dash=true
+@306,-392 breaks_from_his_dash=true
+@306,-391 breaks_from_his_dash=true
+@306,-390 breaks_from_his_dash=true
+@306,-389 breaks_from_his_dash=true
+@306,-388 breaks_from_his_dash=true
+@306,-387 breaks_from_his_dash=true
+@306,-386 breaks_from_his_dash=true
+@306,-385 breaks_from_his_dash=true

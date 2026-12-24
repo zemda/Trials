@@ -1,0 +1,35 @@
+; Level 9, longer: two galleries through the slots of the old shaft and a finale beside its top
+shift: above=-162 by=0,-75 fill=yes
+shift: above=-62 by=0,-71 fill=yes
+piece: pieces/01_sump.txt
+piece: pieces/02_rail.txt
+piece: pieces/03_drawers.txt
+piece: pieces/04_fork.txt
+piece: pieces/05_pick.txt
+piece: pieces/06_keeper.txt
+piece: pieces/07_plug.txt
+piece: pieces/08_beat.txt
+piece: pieces/09_order.txt
+piece: pieces/10_first.txt
+piece: pieces/11_burst.txt
+piece: pieces/12_den.txt
+piece: pieces/13_posts.txt
+piece: pieces/14_hub.txt
+piece: pieces/15_train.txt
+piece: pieces/16_jaws.txt
+piece: pieces/17_follow.txt
+piece: pieces/18_brake.txt
+piece: pieces/19_props.txt
+piece: pieces/20_run.txt
+piece: pieces/21_heart.txt
+piece: pieces/22_ladder.txt
+piece: pieces/23_lode.txt
+piece: pieces/24_home.txt
+piece: pieces/25_inner.txt
+piece: pieces/26_roof.txt
+remove: Checkpoint12
+remove: Checkpoint16
+remove: Checkpoint7
+remove: Checkpoint3
+exit: 145,-483
+camera.top: -8000
