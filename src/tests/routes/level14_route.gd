@@ -15,6 +15,15 @@ const CHECKPOINT_CELLS: Array[Vector2] = [
 	Vector2(668.5, 44.75), Vector2(715.5, 11.75), Vector2(842.5, 33.75),
 	Vector2(934.5, 25.75), Vector2(1168.5, 43.75),
 ]
+const BEFORE_THE_SHUTTERS := Vector2(1300.5, 40.75)
+const ON_THE_ROOFS := Vector2(1484.5, 22.75)
+const ON_THE_PIER := Vector2(1784.5, 58.75)
+const IN_THE_LANTERN_HOUSE := Vector2(1921.5, 57.75)
+## cells from the middle of a flag at which it was taken
+const FLAG_REACH := 1.25
+## x of the pier the raft leaves from, and of the house with the great lantern
+const FERRY := 1797.0
+const HOUSE := 1915.0
 const BANK := 42.0
 const GALLOWS_ROPES: Array[float] = [1188.5, 1199.5, 1212.5, 1221.5, 1232.5, 1246.5, 1256.5]
 const GALLOWS_TURNS: Array[int] = [1, 1, 1, 1, 1, 1, 1]
@@ -38,76 +47,67 @@ const TOWER_CLIMB: Array = [
 
 func _init() -> void:
 	super("res://levels/level14/Level14.tscn")
-	leg("causeway", _causeway)
-	leg("bait and bridge", _bait_and_bridge, CHECKPOINT_CELLS[0])
-	leg("the long bridge", _long_bridge, CHECKPOINT_CELLS[1])
-	leg("planks", _planks, CHECKPOINT_CELLS[2])
-	leg("reeds", _reeds, CHECKPOINT_CELLS[3])
-	leg("lights one", _lights_one, CHECKPOINT_CELLS[4])
-	leg("lights two", _lights_two, CHECKPOINT_CELLS[5])
-	leg("lights three", _lights_three, CHECKPOINT_CELLS[6])
-	leg("the drowned hall", _hall, CHECKPOINT_CELLS[7])
-	leg("the tower", _tower, CHECKPOINT_CELLS[8])
-	leg("the long glide", _long_glide, CHECKPOINT_CELLS[9])
-	leg("the burrow", _burrow, CHECKPOINT_CELLS[10])
-	leg("the nest", _nest, CHECKPOINT_CELLS[11])
-	leg("the gallows", _gallows, CHECKPOINT_CELLS[12])
+	leg("causeway to planks", _causeway_to_planks)
+	leg("reeds and lights", _reeds_and_lights, CHECKPOINT_CELLS[3])
+	leg("hall to burrow", _hall_to_burrow, CHECKPOINT_CELLS[7])
+	leg("nest and gallows", _nest_and_gallows, CHECKPOINT_CELLS[11])
+	new_leg("shutters, chimney", _up_to_the_roofs, BEFORE_THE_SHUTTERS)
+	new_leg("roofs, cellar, dam, weir", _down_the_water, ON_THE_ROOFS)
+	new_leg("ferry", _over_the_ferry, ON_THE_PIER)
+	new_leg("great lantern", _great_lantern, IN_THE_LANTERN_HOUSE)
 
 
-func _causeway() -> bool:
-	return await play_causeway() and await play_two_swarms() and await play_posts() and await walk_to_the_checkpoint()
+func _causeway_to_planks() -> bool:
+	return await play_causeway() and await play_two_swarms() and await play_posts() and await walk_over(CHECKPOINT_CELLS[0]) \
+			and await play_bait_and_bridge() and await walk_over(CHECKPOINT_CELLS[1]) \
+			and await play_follow() and await play_long_bridge() and await walk_over(CHECKPOINT_CELLS[2]) \
+			and await play_planks() and await walk_to_the_checkpoint()
 
 
-func _bait_and_bridge() -> bool:
-	return await play_bait_and_bridge() and await walk_to_the_checkpoint()
+func _reeds_and_lights() -> bool:
+	return await play_reeds() and await walk_over(CHECKPOINT_CELLS[4]) \
+			and await play_lights(468.4, 482.5, 495.0) and await walk_over(CHECKPOINT_CELLS[5]) \
+			and await play_relay() and await walk_over(CHECKPOINT_CELLS[6]) \
+			and await play_bait_off_the_bridge() and await play_descent() and await walk_to_the_checkpoint()
 
 
-func _long_bridge() -> bool:
-	return await play_follow() and await play_long_bridge() and await walk_to_the_checkpoint()
+func _hall_to_burrow() -> bool:
+	return await play_hall() and await walk_over(CHECKPOINT_CELLS[8]) \
+			and await play_tower() and await walk_over(CHECKPOINT_CELLS[9]) \
+			and await play_long_glide() and await walk_over(CHECKPOINT_CELLS[10]) \
+			and await play_burrow()
 
 
-func _planks() -> bool:
-	return await play_planks() and await walk_to_the_checkpoint()
+func _nest_and_gallows() -> bool:
+	return await play_nest() and await walk_over(CHECKPOINT_CELLS[12]) and await play_gallows()
 
 
-func _reeds() -> bool:
-	return await play_reeds() and await walk_to_the_checkpoint()
+func _up_to_the_roofs() -> bool:
+	return await play_shutters() and await play_chimney() and await until_taken()
 
 
-func _lights_one() -> bool:
-	return await play_lights(468.4, 482.5, 495.0) and await walk_to_the_checkpoint()
+func _down_the_water() -> bool:
+	return await play_roofs() and await play_cellar() and await play_dam() and await play_weir(1722) \
+			and await play_weir(1757, true) and await run_on_to_the_checkpoint(1)
 
 
-func _lights_two() -> bool:
-	return await play_relay() and await walk_to_the_checkpoint()
+func _over_the_ferry() -> bool:
+	return await play_ferry() and await run_on_to_the_checkpoint(1)
 
 
-func _lights_three() -> bool:
-	return await play_bait_off_the_bridge() and await play_descent() and await walk_to_the_checkpoint()
+func _great_lantern() -> bool:
+	return await play_great_lantern() and await play_release()
 
 
-func _hall() -> bool:
-	return await play_hall()
-
-
-func _tower() -> bool:
-	return await play_tower() and await walk_to_the_checkpoint()
-
-
-func _long_glide() -> bool:
-	return await play_long_glide() and await walk_to_the_checkpoint()
-
-
-func _burrow() -> bool:
-	return await play_burrow()
-
-
-func _nest() -> bool:
-	return await play_nest() and await walk_to_the_checkpoint()
-
-
-func _gallows() -> bool:
-	return await play_gallows()
+## runs to where a flag stood that the leg now goes past
+func walk_over(flag: Vector2) -> bool:
+	var walk := func() -> bool:
+		var away := flag.x - cell().x
+		hold(signi(roundi(away * T)))
+		return absf(away) <= FLAG_REACH
+	var reached := await until(walk, 240)
+	await stop()
+	return reached or fail("missed the old place of a flag")
 
 
 func light(lantern: Node2D) -> bool:
@@ -349,7 +349,7 @@ func play_hall(delay := 0) -> bool:
 	for step in [[637.6, 639.6, 643.0, 55.0], [642.4, 644.6, 648.0, 52.0], [647.4, 649.6, 653.0, 49.0], [652.4, 654.6, 659.0, 46.0]]:
 		if not await leap(step[0], step[1], step[2], step[3]):
 			return fail("missed the stair at %s %s" % [step[2], where()])
-	return await run_on_to_the_checkpoint(1)
+	return true
 
 
 func play_tower(delay := 0) -> bool:
@@ -497,3 +497,446 @@ func pump_and_let_go(rope: Rope, turns: int, release_deg: float, direction := 1,
 		if interrupted():
 			return false
 	return false
+
+
+## steps until `done` and leaves a held jump held, false on a death or a timeout
+func till(done: Callable, max_frames := 240) -> bool:
+	for i in max_frames:
+		if interrupted():
+			return false
+		if done.call():
+			return true
+		await step()
+	return not interrupted() and done.call()
+
+
+func past(cell_x: float, max_frames := 240) -> bool:
+	return await till(func() -> bool: return cell().x > cell_x, max_frames)
+
+
+func grounded(max_frames := 90) -> bool:
+	return await till(func() -> bool: return player().is_on_floor(), max_frames)
+
+
+func press_jump(frames: int) -> void:
+	press("move_up")
+	await wait(frames)
+	release("move_up")
+
+
+func tap_dash() -> void:
+	press("dash")
+	await wait(2)
+	release("dash")
+
+
+func lamp_at(column: int, row: int) -> Lantern:
+	return nearest("Lantern", Vector2(column + 0.5, row + 1.0))
+
+
+func burns(lantern: Lantern) -> int:
+	return lantern._left
+
+
+func just_lit(lantern: Lantern) -> bool:
+	return lantern._left > lantern._total - 2
+
+
+## how far toward `point` from `from` the screen reaches, 1 if the point is on it
+func seen_share(from: Vector2, point: Vector2) -> float:
+	var seen := screen_rect().grow(-4.0)
+	var along := point - from
+	var share := 1.0
+	if along.x != 0.0:
+		share = minf(share, ((seen.end.x if along.x > 0.0 else seen.position.x) - from.x) / along.x)
+	if along.y != 0.0:
+		share = minf(share, ((seen.end.y if along.y > 0.0 else seen.position.y) - from.y) / along.y)
+	return share
+
+
+## clicks at a lamp, or toward it at the edge of the screen when it is off it, from where he will be by then
+func throw_at(lantern: Lantern) -> void:
+	var target := lantern.light_position()
+	if seen_share(grappling_hook().global_position, target) >= 1.0:
+		point_mouse_at(target)
+		_click(true)
+		return
+	var from := grappling_hook().global_position + player().velocity * get_physics_process_delta_time()
+	point_mouse_at(from + (target - from) * seen_share(from, target))
+	_click(true)
+
+
+## shoots the lamp and lets go once it burns anew
+func kindle(lantern: Lantern, max_frames := 60) -> bool:
+	throw_at(lantern)
+	var lit := await till(func() -> bool: return just_lit(lantern), max_frames)
+	await let_go()
+	return lit
+
+
+func play_shutters() -> bool:
+	hold(1)
+	await past(1336.0)
+	await till(func() -> bool: return cell().y > 45.0, 300)
+	await grounded(120)
+	await past(1351.4)
+	hold(0)
+	var far := lamp_at(1372, 54)
+	await kindle(far)
+	hold(1)
+	await past(1390.5)
+	await till(func() -> bool: return burns(far) <= 4, 300)
+	press("move_up")
+	await till(func() -> bool: return player().is_on_floor() and cell().x > 1393.2, 90)
+	release("move_up")
+	await past(1396.0)
+	await press_jump(12)
+	await past(1407.6)
+	hold(0)
+	await kindle(lamp_at(1400, 57))
+	hold(1)
+	await past(1430.5)
+	await past(1436.0)
+	hold(0)
+	await kindle(lamp_at(1437, 44))
+	await wait(30)
+	hold(1)
+	await past(1467.0, 300)
+	return not interrupted() or fail("died between the shutters")
+
+
+## up through six floors of light, each gone through as it dies and lit again from above
+func play_chimney() -> bool:
+	var rows := [58, 52, 45, 35, 31, 27, 23]
+	var lamps := [Vector2i(1481, 48), Vector2i(1481, 48), Vector2i(1466, 38), Vector2i(1481, 28), Vector2i(1481, 28), Vector2i(1481, 28)]
+	await past(1472.5)
+	hold(0)
+	await grounded(60)
+	for k in 6:
+		if k > 0:
+			var under := lamp_at(lamps[k - 1].x, lamps[k - 1].y)
+			await till(func() -> bool: return burns(under) <= 2, 300)
+		press("move_up")
+		if rows[k] - rows[k + 1] > 4:
+			await wait(18)
+			await tap_dash()
+		await till(func() -> bool: return cell().y < rows[k + 1] - 0.1, 40)
+		await kindle(lamp_at(lamps[k].x, lamps[k].y), 30)
+		release("move_up")
+		await till(func() -> bool: return player().is_on_floor() or cell().y > rows[k + 1] + 1.0, 60)
+	if not landed_on(23.0):
+		return fail("fell down the chimney")
+	hold(1)
+	await past(1487.4)
+	hold(0)
+	return not interrupted() or fail("died leaving the chimney")
+
+
+func play_roofs() -> bool:
+	await wait(20)
+	kindle(lamp_at(1509, 15))
+	hold(1)
+	await past(1494.4)
+	await press_jump(24)
+	await till(func() -> bool: return player().is_on_floor() and cell().x > 1504.6)
+	await past(1522.6)
+	await press_jump(10)
+	await past(1527.0)
+	kindle(lamp_at(1523, 15))
+	await past(1538.5)
+	await press_jump(24)
+	await till(func() -> bool: return player().is_on_floor() and cell().x > 1548.6)
+	await past(1551.0)
+	kindle(lamp_at(1570, 42))
+	await past(1551.8)
+	press("move_up")
+	await past(1572.0)
+	await till(func() -> bool: return player().is_on_floor() and cell().x > 1588.6)
+	release("move_up")
+	await past(1598.4)
+	press("move_up")
+	await past(1601.3)
+	release("move_up")
+	hold(0)
+	await slam()
+	await wait(2)
+	await till(func() -> bool: return cell().y > 40.0, 90)
+	return not interrupted() or fail("died on the roofs")
+
+
+func play_cellar() -> bool:
+	hold(1)
+	await past(1603.5)
+	hold(0)
+	var upper := lamp_at(1624, 43)
+	await kindle(upper)
+	hold(1)
+	await till(func() -> bool: return burns(upper) <= 2, 90)
+	press("move_up")
+	await wait(2)
+	await kindle(upper, 30)
+	release("move_up")
+	await till(func() -> bool: return cell().x > 1639.5 or cell().y > 46.5)
+	hold(0)
+	await till(func() -> bool: return burns(upper) <= 0, 200)
+	await till(func() -> bool: return cell().y > 47.5, 60)
+	press("move_up")
+	await till(func() -> bool: return cell().y > 53.2, 160)
+	await wait(12)
+	await kindle(lamp_at(1651, 54))
+	release("move_up")
+	hold(1)
+	await grounded()
+	await past(1693.5)
+	return not interrupted() or fail("died in the cellar")
+
+
+## wall jumps between the dam and the wall of light, hanging on the dam while the wall is out
+func play_dam(delay := 6, spare := 24) -> bool:
+	var wall := lamp_at(1684, 45)
+	await kindle(wall)
+	var side := 1
+	hold(1)
+	await press_jump(10)
+	var out_for := 0
+	for i in 1200:
+		await step()
+		if interrupted():
+			return fail("died at the dam")
+		if burns(wall) <= 0:
+			out_for += 1
+			if out_for == delay + 1:
+				await kindle(wall, 40)
+		else:
+			out_for = 0
+		if player().is_on_wall() and not player().is_on_floor() and (side < 0 or burns(wall) > spare):
+			release("move_up")
+			await step()
+			press("move_up")
+			side = -side
+			hold(side)
+			await wait(5)
+		if cell().y < 36.0 and player().is_on_floor():
+			break
+		if player().is_on_floor() and i > 40:
+			return fail("fell back down the dam")
+	release("move_up")
+	hold(1)
+	await till(func() -> bool: return cell().y > 36.3, 200)
+	await grounded(300)
+	return not interrupted() or fail("died in the chute")
+
+
+## whether no swarm on its ring is in the way out when the light dies `burn` seconds from now
+func ring_is_clear(centre: int, burn: float) -> bool:
+	for swarm: MothSwarm in all_of("MothSwarm"):
+		var arm := swarm.global_position / T - Vector2(centre + 0.5, 58.1)
+		if arm.length() < 7.0 and absf(rad_to_deg(wrapf(arm.angle() + swarm.orbit_speed * burn, -PI, PI))) < 70.0:
+			return false
+	return true
+
+
+## light the post, wait in the eye of the ring until the gate is dark
+func play_weir(centre: int, touch_again := false) -> bool:
+	var post := lamp_at(centre, 58)
+	var edge := 1710.4 if centre == 1722 else centre - 13.4
+	hold(1)
+	await past(edge - 1.5, 300)
+	hold(0)
+	await wait(10)
+	await kindle(post)
+	await wait(30 if touch_again else 20)
+	hold(1)
+	await past(edge, 60)
+	await press_jump(16)
+	await past(centre - 1.6, 90)
+	await till(func() -> bool: return burns(post) > 141, 30)
+	hold(0)
+	if touch_again:
+		hold(-1)
+		await till(func() -> bool: return cell().x < centre - 1.4, 30)
+		hold(0)
+		await till(func() -> bool: return ring_is_clear(centre, 2.5), 130)
+		hold(1)
+		await till(func() -> bool: return burns(post) > 141, 30)
+		hold(0)
+	await till(func() -> bool: return burns(post) <= 14, 400)
+	hold(1)
+	await till(func() -> bool: return burns(post) <= 3, 60)
+	await press_jump(14)
+	await past(centre + 11.7, 90)
+	return not interrupted() or fail("died at the weir")
+
+
+func ferry_at(node: Node2D) -> float:
+	return node.global_position.x / T - FERRY
+
+
+func deck_of(raft: Node2D) -> float:
+	return ferry_at(raft) + 2.5
+
+
+func rafts() -> Array[Node]:
+	return level.find_children("MovingPlatform*", "Path2D", true, false).map(func(path: Node) -> Node: return path.get_node("PathFollow2D"))
+
+
+## a raft in the upper run of the chain whose deck is between the two
+func raft_between(low: float, high: float) -> Node2D:
+	for raft: Node2D in rafts():
+		if absf(raft.global_position.y / T - 61.0) < 1.5 and deck_of(raft) > low and deck_of(raft) < high:
+			return raft
+	return null
+
+
+## stays over the middle of the raft until done
+func ride(raft: Node2D, done: Callable, max_frames := 900) -> void:
+	for i in max_frames:
+		if interrupted() or done.call():
+			break
+		var off := deck_of(raft) - ferry_at(player())
+		hold(1 if off > 0.5 else (-1 if off < -0.5 else 0))
+		await step()
+	hold(0)
+
+
+func ride_past(raft: Node2D, at: float) -> void:
+	await ride(raft, func() -> bool: return ferry_at(player()) > at)
+
+
+func kindle_on_the_raft(raft: Node2D, lantern: Lantern) -> void:
+	throw_at(lantern)
+	await ride(raft, func() -> bool: return just_lit(lantern), 40)
+	await let_go()
+
+
+func play_ferry() -> bool:
+	hold(1)
+	await till(func() -> bool: return ferry_at(player()) > -8.0, 600)
+	hold(0)
+	var first := lamp_at(1807, 50)
+	var raft: Node2D = null
+	var shot := false
+	for i in 1400:
+		raft = raft_between(-1.0, 0.0) if i < 700 else raft_between(-4.3, -3.7)
+		if raft != null or interrupted():
+			shot = i < 700
+			break
+		await step()
+	if raft == null:
+		return fail("no raft came")
+	if shot:
+		throw_at(first)
+	hold(1)
+	await till(func() -> bool: return ferry_at(player()) > -1.2)
+	hold(0)
+	await till(func() -> bool: return deck_of(raft) > 0.6, 200)
+	if shot:
+		await let_go()
+	await press_jump(6)
+	await ride(raft, func() -> bool: return player().is_on_floor() and cell().y > 60.0, 90)
+	await ride_past(raft, 33.2)
+	press("move_up")
+	await ride_past(raft, 37.6)
+	release("move_up")
+	await ride(raft, func() -> bool: return player().is_on_floor())
+	await ride_past(raft, 46.0)
+	await kindle_on_the_raft(raft, lamp_at(1866, 49))
+	await ride_past(raft, 77.0)
+	await kindle_on_the_raft(raft, lamp_at(1898, 50))
+	await ride_past(raft, 88.5)
+	hold(1)
+	press("move_up")
+	await till(func() -> bool: return player().is_on_floor() and ferry_at(player()) > 92.6, 90)
+	release("move_up")
+	await till(func() -> bool: return ferry_at(player()) > 108.0, 200)
+	return not interrupted() or fail("died on the ferry")
+
+
+func house_x() -> float:
+	return cell().x - HOUSE
+
+
+func cross_to(at: float) -> void:
+	var side := 1 if at > house_x() else -1
+	hold(side)
+	await till(func() -> bool: return (house_x() - at) * side >= -0.4)
+	hold(0)
+
+
+## up through a dark lid by jump and dash, lights the lantern with the feet above `at` and lands on `row`
+func through_the_lid(great: Lantern, row: int, at: float) -> bool:
+	press("move_up")
+	await wait(18)
+	await tap_dash()
+	if not await till(func() -> bool: return cell().y < at and player().fsm.current_state.state_name != "DASH", 40):
+		release("move_up")
+		return false
+	await kindle(great, 50)
+	release("move_up")
+	await till(func() -> bool: return player().is_on_floor() or cell().y > row + 1.0, 80)
+	return landed_on(row)
+
+
+## up a dark shaft: jump at the wall on `side`, off it, dash up, light the lantern with the feet above `at`
+func up_the_shaft(great: Lantern, side: int, row: int, at: float) -> bool:
+	hold(side)
+	press("move_up")
+	await till(func() -> bool: return player().is_on_wall() and player().velocity.y > -150.0, 60)
+	release("move_up")
+	await step()
+	press("move_up")
+	hold(-side)
+	await wait(5)
+	hold(side)
+	await wait(9)
+	hold(0)
+	await tap_dash()
+	if not await till(func() -> bool: return cell().y < at and player().fsm.current_state.state_name != "DASH", 40):
+		release("move_up")
+		return false
+	await kindle(great, 50)
+	release("move_up")
+	await till(func() -> bool: return player().is_on_floor() or cell().y > row + 1.0, 80)
+	return landed_on(row)
+
+
+## three times round the great lantern and out through the roof
+func play_great_lantern() -> bool:
+	var great := lamp_at(1938, 31)
+	await cross_to(41.5)
+	if not await through_the_lid(great, 49, 50.5):
+		return fail("did not get onto the first floor")
+	await cross_to(11.6)
+	hold(-1)
+	await till(func() -> bool: return house_x() < 9.0, 200)
+	hold(0)
+	if not await up_the_shaft(great, -1, 36, 37.5):
+		return fail("did not get up the left shaft")
+	await cross_to(35.3)
+	hold(1)
+	await till(func() -> bool: return house_x() > 38.0, 200)
+	hold(0)
+	if not await up_the_shaft(great, 1, 23, 24.5):
+		return fail("did not get up the right shaft")
+	await cross_to(25.0)
+	await till(func() -> bool: return burns(great) <= 6, 200)
+	press("move_up")
+	await wait(18)
+	await tap_dash()
+	await till(func() -> bool: return cell().y < 12.8, 60)
+	hold(1)
+	await grounded()
+	release("move_up")
+	return landed_on(13.0) or fail("missed the roof")
+
+
+## off the roof and over the whole marsh to the island
+func play_release() -> bool:
+	hold(1)
+	await till(func() -> bool: return house_x() > 46.0, 200)
+	if not await glide_until(func() -> bool: return cell().x > 2036.0):
+		return fail("the glide came down short")
+	hold(0)
+	await grounded(200)
+	hold(1)
+	return await until(func() -> bool: return level.is_completed(), 120) or fail("missed the exit")

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/lantern_house_far.png" id="lantern_house"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_vista"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_vista_plane"]
 [ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="3_vista_tile"]
@@ -80,6 +81,17 @@ art_offset = Vector2(0, 120)
 stacked = false
 near_scale = 0.6
 far_scale = 0.57
+
+[node name="LanternHouseGorge" type="Sprite2D" parent="Houses"]
+position = Vector2(14916, 183)
+texture = ExtResource("lantern_house")
+centered = false
+
+[node name="LanternHousePier" type="Sprite2D" parent="Houses"]
+modulate = Color(1.4, 1.4, 1.4, 1)
+position = Vector2(17058, 380)
+texture = ExtResource("lantern_house")
+centered = false
 
 [node name="Tile" type="Node2D" parent="Houses"]
 script = ExtResource("3_vista_tile")

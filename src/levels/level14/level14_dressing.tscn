@@ -1,0 +1,442 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/chain_anchor.svg" id="anchor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/lamp_arm.svg" id="arm"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mire_bollard.tscn" id="bollard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/gate_head.svg" id="gatehead"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/great_lantern.png" id="great"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/mast_arm.svg" id="jib"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/chain_link.svg" id="link"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/mast.svg" id="mast"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/mire_post.tscn" id="post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/raft.svg" id="raft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/blackwater/rail_wheel.svg" id="wheel"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/camera_rest/camera_rest.tscn" id="rest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/dam.png" id="boards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/blackwater/lantern_house_far.png" id="house"]
+
+[node name="Dressing" type="Node2D"]
+z_index = -1
+
+[node name="Arms" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 1)
+
+[node name="A2" type="Sprite2D" parent="Arms"]
+position = Vector2(21952, 880)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+
+[node name="L1" type="Sprite2D" parent="Arms"]
+position = Vector2(23696, 784)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+
+[node name="L2" type="Sprite2D" parent="Arms"]
+position = Vector2(23472, 624)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+scale = Vector2(-1, 1)
+
+[node name="L3" type="Sprite2D" parent="Arms"]
+position = Vector2(23696, 464)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+
+[node name="Z2" type="Sprite2D" parent="Arms"]
+position = Vector2(24384, 256)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+scale = Vector2(-1, 1)
+
+[node name="Z5" type="Sprite2D" parent="Arms"]
+position = Vector2(25632, 608)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+scale = Vector2(-1, 1)
+
+[node name="C2" type="Sprite2D" parent="Arms"]
+position = Vector2(26416, 880)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 24)
+
+[node name="Dam" type="Sprite2D" parent="Arms"]
+position = Vector2(26960, 736)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 24)
+scale = Vector2(-1, 1)
+
+[node name="L4" type="Sprite2D" parent="Arms"]
+position = Vector2(30368, 816)
+texture = ExtResource("arm")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 24)
+
+[node name="Stands" type="Node2D" parent="."]
+modulate = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Z1" parent="Stands" instance=ExtResource("post")]
+position = Vector2(24152, 256)
+length = 146
+
+[node name="L1Water" parent="Stands" instance=ExtResource("post")]
+position = Vector2(28920, 816)
+length = 178
+
+[node name="L3Water" parent="Stands" instance=ExtResource("post")]
+position = Vector2(29864, 800)
+length = 194
+
+[node name="L2Pile" parent="Stands" instance=ExtResource("bollard")]
+position = Vector2(29336, 992)
+
+[node name="Hung" type="Node2D" parent="."]
+modulate = Color(0.45, 0.45, 0.45, 1)
+
+[node name="A4" type="Sprite2D" parent="Hung"]
+position = Vector2(23000, 672)
+texture = ExtResource("link")
+rotation = 0.0000
+centered = false
+offset = Vector2(-3.5, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 21)
+
+[node name="A4Anchor" type="Sprite2D" parent="Hung"]
+position = Vector2(23000, 676)
+texture = ExtResource("anchor")
+
+[node name="C1Anchor" type="Sprite2D" parent="Hung"]
+position = Vector2(25992, 692)
+texture = ExtResource("anchor")
+
+[node name="Great0" type="Sprite2D" parent="Hung"]
+position = Vector2(30936, 240)
+texture = ExtResource("link")
+rotation = -0.4023
+centered = false
+offset = Vector2(-3.5, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 204)
+
+[node name="Great0Anchor" type="Sprite2D" parent="Hung"]
+position = Vector2(30936, 244)
+texture = ExtResource("anchor")
+
+[node name="Great1" type="Sprite2D" parent="Hung"]
+position = Vector2(31096, 240)
+texture = ExtResource("link")
+rotation = 0.4023
+centered = false
+offset = Vector2(-3.5, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 204)
+
+[node name="Great1Anchor" type="Sprite2D" parent="Hung"]
+position = Vector2(31096, 244)
+texture = ExtResource("anchor")
+
+[node name="Lantern" type="Node2D" parent="."]
+modulate = Color(0.9, 0.9, 0.9, 1)
+
+[node name="GreatLantern" type="Sprite2D" parent="Lantern"]
+position = Vector2(31016, 498)
+texture = ExtResource("great")
+
+[node name="Stilts" type="Node2D" parent="."]
+modulate = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Weir" type="Sprite2D" parent="Stilts"]
+position = Vector2(27264, 976)
+texture = ExtResource("raft")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(3, 40, 112, 56)
+
+[node name="Pier1" type="Sprite2D" parent="Stilts"]
+position = Vector2(27744, 976)
+texture = ExtResource("raft")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(3, 40, 160, 56)
+
+[node name="Pier2" type="Sprite2D" parent="Stilts"]
+position = Vector2(28304, 976)
+texture = ExtResource("raft")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(3, 40, 448, 56)
+
+[node name="Pier3" type="Sprite2D" parent="Stilts"]
+position = Vector2(30240, 976)
+texture = ExtResource("raft")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(3, 40, 400, 56)
+
+[node name="Ferry" type="Node2D" parent="."]
+modulate = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Run" type="Sprite2D" parent="Ferry"]
+position = Vector2(28752, 982)
+texture = ExtResource("link")
+rotation = -1.5708
+centered = false
+offset = Vector2(-3.5, 0)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 1488)
+
+[node name="Wheel0" type="Sprite2D" parent="Ferry"]
+position = Vector2(28752, 982)
+texture = ExtResource("wheel")
+
+[node name="Wheel1" type="Sprite2D" parent="Ferry"]
+position = Vector2(30240, 982)
+texture = ExtResource("wheel")
+
+[node name="Porch" type="Node2D" parent="."]
+modulate = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Hoist" type="Sprite2D" parent="Porch"]
+position = Vector2(21054, 496)
+texture = ExtResource("jib")
+centered = false
+
+[node name="Awning" type="Sprite2D" parent="Porch"]
+position = Vector2(21054, 592)
+texture = ExtResource("jib")
+centered = false
+
+[node name="Post0" type="Sprite2D" parent="Porch"]
+position = Vector2(21052, 598)
+texture = ExtResource("mast")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 13, 74)
+
+[node name="Post1" type="Sprite2D" parent="Porch"]
+position = Vector2(21110, 598)
+texture = ExtResource("mast")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 13, 74)
+
+[node name="Gates" type="Node2D" parent="."]
+modulate = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Post00" parent="Gates" instance=ExtResource("post")]
+position = Vector2(27734, 832)
+length = 162
+
+[node name="Post01" parent="Gates" instance=ExtResource("post")]
+position = Vector2(27786, 832)
+length = 162
+
+[node name="Head0" type="Sprite2D" parent="Gates"]
+position = Vector2(27704, 802)
+texture = ExtResource("gatehead")
+centered = false
+
+[node name="Post10" parent="Gates" instance=ExtResource("post")]
+position = Vector2(28294, 832)
+length = 162
+
+[node name="Post11" parent="Gates" instance=ExtResource("post")]
+position = Vector2(28346, 832)
+length = 162
+
+[node name="Head1" type="Sprite2D" parent="Gates"]
+position = Vector2(28264, 802)
+texture = ExtResource("gatehead")
+centered = false
+
+[node name="Rests" type="Node2D" parent="."]
+
+[node name="Gorge" parent="Rests" instance=ExtResource("rest")]
+position = Vector2(24880, 392)
+size = Vector2i(16, 21)
+look = Vector2(12, 5)
+
+[node name="LanternHall" parent="Rests" instance=ExtResource("rest")]
+position = Vector2(31096, 784)
+size = Vector2i(35, 24)
+look = Vector2(2.5, -4.5)
+
+[node name="Walls" type="Node2D" parent="."]
+z_index = -1
+modulate = Color(0.3, 0.32, 0.28, 1)
+
+[node name="Back0" type="Sprite2D" parent="Walls"]
+position = Vector2(21136, 560)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(16, 0, 544, 432)
+
+[node name="Back1" type="Sprite2D" parent="Walls"]
+position = Vector2(21680, 800)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(240, 0, 512, 192)
+
+[node name="Back2" type="Sprite2D" parent="Walls"]
+position = Vector2(22240, 800)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(160, 0, 656, 192)
+
+[node name="Back3" type="Sprite2D" parent="Walls"]
+position = Vector2(22896, 640)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(176, 0, 224, 352)
+
+[node name="Back4" type="Sprite2D" parent="Walls"]
+position = Vector2(23120, 800)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(80, 0, 256, 192)
+
+[node name="Back5" type="Sprite2D" parent="Walls"]
+position = Vector2(25552, 576)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(272, 0, 208, 416)
+
+[node name="Back6" type="Sprite2D" parent="Walls"]
+position = Vector2(25760, 608)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(160, 0, 560, 384)
+
+[node name="Back7" type="Sprite2D" parent="Walls"]
+position = Vector2(26320, 800)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(80, 0, 224, 192)
+
+[node name="Back8" type="Sprite2D" parent="Walls"]
+position = Vector2(26592, 800)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(32, 0, 256, 192)
+
+[node name="Back9" type="Sprite2D" parent="Walls"]
+position = Vector2(26864, 560)
+texture = ExtResource("boards")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(304, 0, 48, 432)
+
+[node name="Sunk" type="Node2D" parent="."]
+modulate = Color(0.62, 0.66, 0.58, 1)
+
+[node name="Roof0" type="Sprite2D" parent="Sunk"]
+position = Vector2(28896, 904)
+texture = ExtResource("house")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 88)
+
+[node name="Roof1" type="Sprite2D" parent="Sunk"]
+position = Vector2(29712, 920)
+texture = ExtResource("house")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 72)
+
+[node name="Roof2" type="Sprite2D" parent="Sunk"]
+position = Vector2(30080, 896)
+texture = ExtResource("house")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 96)
+
+[node name="Pile0" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(28800, 928)
+length = 66
+
+[node name="Pile1" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(28819, 952)
+length = 42
+
+[node name="Pile2" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(29142, 944)
+length = 50
+
+[node name="Pile3" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(29273, 916)
+length = 78
+
+[node name="Pile4" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(29489, 960)
+length = 34
+
+[node name="Pile5" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(29524, 936)
+length = 58
+
+[node name="Pile6" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(29943, 920)
+length = 74
+
+[node name="Pile7" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(29978, 956)
+length = 38
+
+[node name="Pile8" parent="Sunk" instance=ExtResource("post")]
+position = Vector2(30290, 940)
+length = 54
+
+[node name="Boat" type="Sprite2D" parent="Sunk"]
+position = Vector2(29376, 976)
+texture = ExtResource("raft")
+centered = false
+rotation = 0.16

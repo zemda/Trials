@@ -1,0 +1,26 @@
+; Level 14 goes on behind its old exit. No old room moves.
+piece: pieces/01_shutters.txt
+piece: pieces/02_chimney.txt
+piece: pieces/03_roofs.txt
+piece: pieces/04_cellar.txt
+piece: pieces/05_dam.txt
+piece: pieces/06_weir.txt
+piece: pieces/07_ferry.txt
+piece: pieces/08_great_lantern.txt
+piece: pieces/09_release.txt
+piece: pieces/10_wall_over_the_well.txt
+piece: pieces/11_wall_on_the_burrow.txt
+piece: pieces/12_wall_on_the_nest.txt
+piece: pieces/13_flag_at_the_old_end.txt
+remove: Checkpoint
+remove: Checkpoint3
+remove: Checkpoint4
+remove: Checkpoint5
+remove: Checkpoint6
+remove: Checkpoint7
+remove: Checkpoint8
+remove: Checkpoint10
+remove: Checkpoint11
+remove: Checkpoint12
+exit: 2045,56
+camera.right: 32912
