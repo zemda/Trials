@@ -1,4 +1,4 @@
-extends LevelRoute
+extends "res://tests/routes/level02_ruin.gd"
 ## Level 2
 
 const ASSASSIN := "Enemies/Assassin"
@@ -37,9 +37,25 @@ const BLOCK_TO_PAIR := [266.15, 266.9, 270.0, -80.0, 268.6, 271.4]
 func _init() -> void:
 	super("res://levels/level02/Level02.tscn")
 	retry_limit = 4
-	leg("spawn", _first, SPAWN, _walk_into_spikes.bind(81.0))
-	leg("checkpoint one", _second, Vector2(166.25, -56.25))
+	leg("spawn", _to_the_tower, SPAWN, _walk_into_spikes.bind(81.0))
 	leg("checkpoint two", _third, Vector2(260.5, -52.2), _walk_into_spikes.bind(283.0))
+	new_leg("down the shaft and over a wave", _rooms.bind([_change_places, _let_go, _not_yet, _with_the_wave]), Vector2(290, -134))
+	new_leg("back and up through the middle", _rooms.bind([_against_the_wave, _relay, _here_and_there, _wrong_doors, _clear_the_table]), Vector2(446, -27))
+	new_leg("fetch it", _rooms.bind([_fetch_it]), Vector2(364, -69))
+	new_leg("over the roofs", _rooms.bind([_the_lid, _hold_on, _on_its_head, _through_the_wall, _the_well, _sinking_stairs]), Vector2(358, -77))
+	new_leg("the powder trail", _rooms.bind([_powder_trail]), Vector2(543, -128))
+
+
+## every room in turn, the last leg ends at the exit, the others run on to their flag
+func _rooms(rooms: Array) -> bool:
+	for room: Callable in rooms:
+		if not (await room.call() and (level.is_completed() or not interrupted())):
+			return fail(room.get_method().trim_prefix("_").replace("_", " "))
+	return level.is_completed() or await walk_to_the_checkpoint()
+
+
+func _to_the_tower() -> bool:
+	return await _first() and await _second()
 
 
 func _first() -> bool:
@@ -207,8 +223,6 @@ func _wall_jump_to_the_flag() -> bool:
 		return fail("never touched the column")
 	hold(1)
 	await _steer_down(167.4, -55.0, 166.0, 169.0)
-	if not await until_taken():
-		return false
 	await stop(10)
 	return landed_on(-55.0, 166.0, 169.0) or fail("off the flag ledge")
 
@@ -327,7 +341,7 @@ func _third() -> bool:
 		if not (await _onto_lift_two() and await _lift_two_to_the_ledge() and await _ledge_to_the_teleport()):
 			return false
 		if cell().y < -120.0:
-			return await _happy_ledge_to_the_exit()
+			return await _happy_ledge_to_the_doorway()
 		await until(func() -> bool: return player().is_on_floor() and cell().y > -101.0, 120)
 	return fail("unlucky at the teleport %d times running" % TELEPORT_ROUNDS)
 
@@ -442,8 +456,8 @@ func _ledge_to_the_teleport() -> bool:
 	return await until(func() -> bool: return absf(cell().y + 112.0) > 5.0, 120) or fail("the teleport never fired %s" % where())
 
 
-## jumping off lift five's top end enters the exit higher up, nearer its middle, than walking in along the ledge
-func _happy_ledge_to_the_exit() -> bool:
+## off lift five's top end through the doorway to the flag on the loft
+func _happy_ledge_to_the_doorway() -> bool:
 	if not await until_landed(-125.0, 257.0, 263.0, 120):
 		return fail("onto the happy ledge %s" % where())
 	await stand_at(261.8)
@@ -454,4 +468,4 @@ func _happy_ledge_to_the_exit() -> bool:
 	await jump()
 	await wait(3)
 	hold(1)
-	return await until(func() -> bool: return level.is_completed(), 120) or fail("off lift five to the exit %s" % where())
+	return await until_taken(240)

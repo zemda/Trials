@@ -1,0 +1,22 @@
+; Level 02, the longer version: 288 columns between the tower and its old outer wall
+; solid rock first, then the rooms cut into it in the order one plays them
+shift: right_of=288 by=288,0
+piece: pieces/00_rock.txt
+piece: pieces/01_change_places.txt
+piece: pieces/03_let_go.txt
+piece: pieces/04_not_yet.txt
+piece: pieces/05_the_wave.txt
+piece: pieces/07_the_relay.txt
+piece: pieces/08_here_and_there.txt
+piece: pieces/09_the_wrong_doors.txt
+piece: pieces/10_clear_the_table.txt
+piece: pieces/11_fetch_it.txt
+piece: pieces/12_the_lid.txt
+piece: pieces/13_hold_on.txt
+piece: pieces/14_on_its_head.txt
+piece: pieces/15_through_the_wall.txt
+piece: pieces/16_the_well.txt
+piece: pieces/17_sinking_stairs.txt
+piece: pieces/18_the_powder_trail.txt
+remove: Checkpoint
+exit: 361,-133
