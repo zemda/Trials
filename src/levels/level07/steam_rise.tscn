@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/steam.png" id="steam"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/vessels.png" id="vessels"]
+
+[sub_resource type="Animation" id="hiss"]
+length = 9.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("JetA:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.31, 0.42, 0.53, 0.64, 0.75, 0.86, 0.97, 1.08, 1.19, 1.3, 1.41, 1.52, 1.63, 1.74, 1.85, 1.96, 2.07, 2.18, 2.29, 2.4, 2.51, 2.62, 2.73, 2.84, 2.95, 3.06, 3.17, 3.28, 3.39, 3.5, 3.61, 3.72, 3.83, 3.94, 4.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("JetA:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 4.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("JetA:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 4, 9.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -34), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("JetB:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.7, 2.81, 2.92, 3.03, 3.14, 3.25, 3.36, 3.47, 3.58, 3.69, 3.8, 3.91, 4.02, 4.13, 4.24, 4.35, 4.46, 4.57, 4.68, 4.79, 4.9, 5.01, 5.12, 5.23, 5.34, 5.45, 5.56, 5.67, 5.78, 5.89, 6, 6.11, 6.22, 6.33, 6.44, 6.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("JetB:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.7, 6.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("JetB:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.7, 6.5, 9.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-38, 0), Vector2(-38, 0), Vector2(-38, -34), Vector2(-38, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("JetC:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 5, 5.11, 5.22, 5.33, 5.44, 5.55, 5.66, 5.77, 5.88, 5.99, 6.1, 6.21, 6.32, 6.43, 6.54, 6.65, 6.76, 6.87, 6.98, 7.09, 7.2, 7.31, 7.42, 7.53, 7.64, 7.75, 7.86, 7.97, 8.08, 8.19, 8.3, 8.41, 8.52, 8.63, 8.74, 8.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("JetC:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5, 8.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("JetC:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5, 8.8, 9.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(34, 0), Vector2(34, 0), Vector2(34, -34), Vector2(34, 0)]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sound")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"steam"],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="hiss_clips"]
+_data = {
+&"hiss": SubResource("hiss")
+}
+
+[node name="SteamRise" type="Node2D"]
+
+[node name="Boiler" type="Sprite2D" parent="."]
+texture = ExtResource("vessels")
+centered = false
+offset = Vector2(-47, -6)
+region_enabled = true
+region_rect = Rect2(112, 8, 95, 502)
+
+[node name="JetA" type="Sprite2D" parent="." groups=["depth_full"]]
+texture = ExtResource("steam")
+visible = false
+modulate = Color(1.7, 1.65, 1.6, 0.85)
+position = Vector2(0, 0)
+rotation = -1.570796
+scale = Vector2(1.7, 1.7)
+offset = Vector2(48, 0)
+hframes = 7
+vframes = 3
+
+[node name="JetB" type="Sprite2D" parent="." groups=["depth_full"]]
+texture = ExtResource("steam")
+visible = false
+modulate = Color(1.7, 1.65, 1.6, 0.85)
+position = Vector2(-38, 0)
+rotation = -1.570796
+scale = Vector2(1.3, 1.3)
+offset = Vector2(48, 0)
+hframes = 7
+vframes = 3
+
+[node name="JetC" type="Sprite2D" parent="." groups=["depth_full"]]
+texture = ExtResource("steam")
+visible = false
+modulate = Color(1.7, 1.65, 1.6, 0.85)
+position = Vector2(34, 0)
+rotation = -1.570796
+scale = Vector2(1.5, 1.5)
+offset = Vector2(48, 0)
+hframes = 7
+vframes = 3
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 600.0
+
+[node name="Hiss" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("hiss_clips")
+}
+autoplay = &"hiss"
+

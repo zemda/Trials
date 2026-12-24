@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/axle.svg" id="axle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/belt.svg" id="belt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/wheel_arms.svg" id="wheel_arms"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/flywheel.png" id="flywheel"]
+
+[sub_resource type="Animation" id="turn"]
+length = 4.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wheel1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.047198]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wheel2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.047198]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wheel3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.047198]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wheel4:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.047198]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wheel5:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.047198]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Belt1:region_rect")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(48, 0, 640, 6), Rect2(0, 0, 640, 6)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Belt2:region_rect")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 640, 6), Rect2(48, 0, 640, 6)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Crown:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.047198]
+}
+
+[sub_resource type="AnimationLibrary" id="turn_clips"]
+_data = {
+&"turn": SubResource("turn")
+}
+
+[node name="Axle" type="Node2D"]
+
+[node name="Shaft" type="Sprite2D" parent="."]
+texture = ExtResource("axle")
+texture_repeat = 2
+position = Vector2(-24, 0)
+modulate = Color(1.3, 1.15, 1.05, 1)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 960)
+
+[node name="Belt1" type="Sprite2D" parent="."]
+texture = ExtResource("belt")
+texture_repeat = 2
+position = Vector2(-17, 0)
+rotation = 1.570796
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 6)
+
+[node name="Belt2" type="Sprite2D" parent="."]
+texture = ExtResource("belt")
+texture_repeat = 2
+position = Vector2(23, 0)
+rotation = 1.570796
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 6)
+
+[node name="Wheel1" type="Sprite2D" parent="."]
+texture = ExtResource("wheel_arms")
+position = Vector2(0, 110)
+modulate = Color(1.3, 1.15, 1.05, 1)
+
+[node name="Wheel2" type="Sprite2D" parent="."]
+texture = ExtResource("flywheel")
+position = Vector2(0, 216)
+modulate = Color(1.3, 1.15, 1.05, 1)
+
+[node name="Wheel3" type="Sprite2D" parent="."]
+texture = ExtResource("wheel_arms")
+position = Vector2(0, 322)
+modulate = Color(1.3, 1.15, 1.05, 1)
+
+[node name="Wheel4" type="Sprite2D" parent="."]
+texture = ExtResource("flywheel")
+position = Vector2(0, 428)
+modulate = Color(1.3, 1.15, 1.05, 1)
+
+[node name="Wheel5" type="Sprite2D" parent="."]
+texture = ExtResource("wheel_arms")
+position = Vector2(0, 534)
+modulate = Color(1.3, 1.15, 1.05, 1)
+
+[node name="Crown" type="Sprite2D" parent="."]
+texture = ExtResource("flywheel")
+modulate = Color(1.4, 1.25, 1.15, 1)
+
+[node name="Turn" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("turn_clips")
+}
+autoplay = &"turn"
+

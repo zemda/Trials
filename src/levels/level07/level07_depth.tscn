@@ -3,6 +3,19 @@
 [ext_resource type="PackedScene" path="res://levels/depth/themes/foundry.tscn" id="1_foundry"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/foundry_foreground.tscn" id="2_foundry_foreground"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/leather_curtain.tscn" id="3_leather_curtain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/structure/far_full.png" id="4_far_full"]
+
+[ext_resource type="PackedScene" path="res://levels/level07/flywheel.tscn" id="flywheel"]
+[ext_resource type="PackedScene" path="res://levels/level07/ladle.tscn" id="ladle"]
+[ext_resource type="PackedScene" path="res://levels/level07/furnace_mouth.tscn" id="furnace"]
+[ext_resource type="PackedScene" path="res://levels/level07/steam_rise.tscn" id="steam"]
+[ext_resource type="PackedScene" path="res://levels/level07/hoist_hook.tscn" id="hook"]
+[ext_resource type="PackedScene" path="res://levels/level07/axle.tscn" id="axle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/vessels.png" id="vessels"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/pour_glow.svg" id="pour_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
 
 [node name="Depth" instance=ExtResource("1_foundry")]
 
@@ -13,3 +26,431 @@ position = Vector2(214, 48)
 
 [node name="CurtainHammer" parent="." instance=ExtResource("3_leather_curtain")]
 position = Vector2(1646, 608)
+
+[node name="Far" parent="Vista"]
+structure = ExtResource("4_far_full")
+stacked = true
+storey_shift = 700.0
+
+[node name="Hall" parent="Vista"]
+stacked = true
+storey_shift = 900.0
+
+[node name="Yard" parent="Vista"]
+stacked = true
+storey_shift = 1100.0
+
+[node name="Wall" parent="Vista"]
+stacked = true
+storey_shift = 1300.0
+
+[node name="Roof" parent="."]
+region = Rect2(2960, -2000, 7920, 2128)
+
+[node name="GreatWheelLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4508, 370)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="GreatWheel" parent="Vista/Far" instance=ExtResource("flywheel")]
+position = Vector2(4508, 360)
+
+[node name="FurnaceAhead" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6326, 124)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="FurnaceAheadCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6326, 156)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="LadleLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(3027, 346)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="StampLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(3690, 427)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="SnakeLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5807, 374)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="SnakeLightCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5807, 390)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="PitLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6391, 181)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="PitLightCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6391, 197)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="TowerEmber" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4162, 431)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="TowerWarm" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4162, 291)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.75)
+
+[node name="TowerBright" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4162, 195)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.9)
+
+[node name="TowerCrown" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4162, 78)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="TowerCrownCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4162, 78)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="CellarFuses" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4059, 514)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="CellarFusesCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4059, 514)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="CellarHurdles" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4582, 523)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="CellarHurdlesCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4582, 523)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="CellarAlarmWest" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4876, 514)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="CellarAlarmWestCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4876, 514)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="CellarAlarmEast" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5302, 514)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="CellarAlarmEastCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5302, 514)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="CellarStep" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5639, 507)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="CellarStepCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5639, 507)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="StallTrack" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5802, 174)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="StallFoot" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5257, 216)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="StallAlong" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(5013, 293)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="StallStable" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(4586, 344)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="ChimneyFoot" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6536, 348)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.4)
+
+[node name="ChimneyMiddle" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6536, 220)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.7)
+
+[node name="ChimneyTop" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(6520, 106)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="SteamShots" parent="Vista/Hall" instance=ExtResource("steam")]
+position = Vector2(8878, 602)
+
+[node name="SteamFlipLow" parent="Vista/Hall" instance=ExtResource("steam")]
+position = Vector2(9424, 589)
+
+[node name="SteamFlipHigh" parent="Vista/Hall" instance=ExtResource("steam")]
+position = Vector2(9392, 398)
+
+[node name="CastingLadle" parent="Vista/Yard" instance=ExtResource("ladle")]
+position = Vector2(5260, 619)
+
+[node name="StampWheel" parent="Vista/Yard" instance=ExtResource("flywheel")]
+position = Vector2(6408, 734)
+
+[node name="SnakeWheel" parent="Vista/Yard" instance=ExtResource("flywheel")]
+position = Vector2(10028, 667)
+
+[node name="PitMouth" parent="Vista/Hall" instance=ExtResource("furnace")]
+position = Vector2(9173, 227)
+
+[node name="TowerAxle" parent="Vista/Yard" instance=ExtResource("axle")]
+position = Vector2(7163, 170)
+
+[node name="Hoist01" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(4249, 304)
+period = 4.6
+
+[node name="Hoist02" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(4537, 272)
+period = 4.9
+
+[node name="Hoist03" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(6826, 458)
+period = 5.2
+
+[node name="Hoist04" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(7178, 442)
+period = 5.5
+
+[node name="Hoist05" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(7547, 446)
+period = 4.6
+
+[node name="Hoist06" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(8011, 446)
+period = 4.9
+
+[node name="Hoist07" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(8405, 458)
+period = 5.2
+
+[node name="Hoist08" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(8817, 442)
+period = 5.5
+
+[node name="Hoist09" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(9165, 458)
+period = 4.6
+
+[node name="Hoist10" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(9506, 446)
+period = 4.9
+
+[node name="Hoist11" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(8313, 12)
+period = 5.2
+
+[node name="Hoist12" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(8681, -4)
+period = 5.5
+
+[node name="Hoist13" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(7867, 154)
+period = 4.6
+
+[node name="CurtainMeet" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(4648, 560)
+
+[node name="CurtainTrack" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(14312, 240)
+
+[node name="CurtainFoot" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(12104, 496)
+
+[node name="CurtainWatch" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(12408, 624)
+
+[node name="CurtainAlong" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(11112, 640)
+
+[node name="CurtainStable" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(10840, 656)
+
+[node name="CurtainStableFar" parent="." instance=ExtResource("3_leather_curtain")]
+position = Vector2(10184, 752)
+
+[node name="MeetLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2066, 245)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="MeetLightCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2066, 245)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="PlanLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2041, 356)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="PlanLightCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2041, 356)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="BenchLightWest" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2158, 523)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="BenchLightWestCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2158, 523)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="BenchLightEast" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2275, 511)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="BenchLightEastCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2275, 511)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="PortLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2552, 450)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="PortLightCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2552, 450)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="LayLight" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2865, 436)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 1)
+
+[node name="LayLightCore" parent="Vista/Far" groups=["depth_full"] type="Sprite2D"]
+position = Vector2(2865, 436)
+texture = ExtResource("pour_glow")
+material = SubResource("Add")
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="MeetVessel" parent="Vista/Hall" type="Sprite2D"]
+position = Vector2(2967, 381)
+texture = ExtResource("vessels")
+region_enabled = true
+region_rect = Rect2(217, 293, 168, 217)
+
+[node name="PlanTowers" parent="Vista/Hall" type="Sprite2D"]
+position = Vector2(2865, 441)
+texture = ExtResource("vessels")
+region_enabled = true
+region_rect = Rect2(0, 0, 215, 510)
+
+[node name="BenchHammer" parent="Vista/Hall" type="Sprite2D"]
+position = Vector2(3056, 756)
+texture = ExtResource("vessels")
+region_enabled = true
+region_rect = Rect2(387, 250, 151, 260)
+
+[node name="BenchVessel" parent="Vista/Hall" type="Sprite2D"]
+position = Vector2(3242, 702)
+texture = ExtResource("vessels")
+region_enabled = true
+region_rect = Rect2(217, 293, 168, 217)
+
+[node name="PortTowers" parent="Vista/Hall" type="Sprite2D"]
+position = Vector2(3728, 599)
+texture = ExtResource("vessels")
+region_enabled = true
+region_rect = Rect2(0, 0, 215, 510)
+
+[node name="LayVessel" parent="Vista/Hall" type="Sprite2D"]
+position = Vector2(4218, 698)
+texture = ExtResource("vessels")
+region_enabled = true
+region_rect = Rect2(217, 293, 168, 217)
+
+[node name="Hoist14" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(3317, 4)
+period = 4.9
+
+[node name="Hoist15" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(3840, 390)
+period = 5.2
+
+[node name="Hoist16" parent="Vista/Yard" instance=ExtResource("hook")]
+position = Vector2(5154, 303)
+period = 4.6
+
+[editable path="Vista"]

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/chain.svg" id="chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/hook.svg" id="hook"]
+
+[node name="HoistHook" type="Node2D"]
+script = ExtResource("swing")
+reach = 0.035
+period = 5.2
+
+[node name="Chain" type="Sprite2D" parent="."]
+texture = ExtResource("chain")
+texture_repeat = 2
+modulate = Color(1.6, 1.45, 1.35, 1)
+position = Vector2(-7, 0)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 336)
+
+[node name="Hook" type="Sprite2D" parent="."]
+texture = ExtResource("hook")
+modulate = Color(1.6, 1.45, 1.35, 1)
+position = Vector2(0, 330)
+offset = Vector2(0, 75)
+

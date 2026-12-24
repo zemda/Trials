@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/ladle.png" id="ladle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/ladle_gear.svg" id="ladle_gear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/chain.svg" id="chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/girder.svg" id="girder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/trolley.svg" id="trolley"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/foundry/life/spill.svg" id="spill"]
+[ext_resource type="Script" path="res://levels/sound/sound_cue.gd" id="cue"]
+
+[sub_resource type="Animation" id="pour"]
+length = 12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pot:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 7.6, 7.85, 8.1, 8.35, 8.6, 8.85, 9.1, 9.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spill:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.9, 7.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spill:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4.9, 4.99, 5.08, 5.17, 5.26, 5.35, 5.44, 5.53, 5.62, 5.71, 5.8, 5.89, 5.98, 6.07, 6.16, 6.25, 6.34, 6.43, 6.52, 6.61, 6.7, 6.79, 6.88, 6.97, 7.06, 7.15, 7.24, 7.33, 7.42, 7.51),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Splash:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.1, 7.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sound")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"pour"],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="pour_clips"]
+_data = {
+&"pour": SubResource("pour")
+}
+
+[node name="Ladle" type="Node2D"]
+
+[node name="Girder" type="Sprite2D" parent="."]
+texture = ExtResource("girder")
+position = Vector2(-490, -138)
+centered = false
+
+[node name="Chain" type="Sprite2D" parent="."]
+texture = ExtResource("chain")
+texture_repeat = 2
+position = Vector2(-7, -516)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 384)
+
+[node name="Trolley" type="Sprite2D" parent="."]
+texture = ExtResource("trolley")
+position = Vector2(0, -114)
+offset = Vector2(0, 16)
+
+[node name="Pot" type="Sprite2D" parent="."]
+texture = ExtResource("ladle")
+modulate = Color(1.25, 1.18, 1.12, 1)
+hframes = 8
+
+[node name="Gear" type="Sprite2D" parent="."]
+texture = ExtResource("ladle_gear")
+position = Vector2(-34, -142)
+centered = false
+
+[node name="Spill" type="Sprite2D" parent="."]
+texture = ExtResource("spill")
+visible = false
+position = Vector2(-96, 37)
+centered = false
+hframes = 4
+
+[node name="Splash" type="CPUParticles2D" parent="." groups=["depth_full"]]
+position = Vector2(-84, 104)
+emitting = false
+amount = 30
+lifetime = 1.0
+lifetime_randomness = 0.4
+direction = Vector2(0, -1)
+spread = 64.0
+gravity = Vector2(0, 190)
+initial_velocity_min = 40.0
+initial_velocity_max = 130.0
+scale_amount_max = 2.0
+color = Color(0.75, 0.45, 0.14, 0.85)
+
+[node name="Sound" type="Node2D" parent="."]
+script = ExtResource("cue")
+reach = 900.0
+
+[node name="Pour" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("pour_clips")
+}
+autoplay = &"pour"
+

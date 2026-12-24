@@ -6,9 +6,6 @@ const SHAFT_HOPS := [[1, 244.3, 39, 246.0, 248.0], [-1, 246.2, 36, 242.0, 244.5]
 const SURFACE_HOPS := [[-1, 200.5, 23, 196.0, 199.0], [1, 198.3, 20, 202.0, 205.0], [-1, 202.2, 17, 196.0, 199.0],
 		[1, 198.3, 14, 202.0, 205.0], [-1, 202.2, 11, 196.0, 199.0], [1, 198.3, 8, 202.0, 215.0]]
 
-const ROOM_CHECKPOINTS: Array[int] = [0, 0, 1, 1, 2, 2, 3, 3, 4]
-const ROOM_FLAGS: Array[Vector2] = [Vector2.ZERO, Vector2(968, 156), Vector2.ZERO, Vector2(1640, 652), Vector2.ZERO, Vector2(2488, 652), Vector2.ZERO, Vector2(3896, 652), Vector2.ZERO]
-
 var step_slack := -1
 var stun_slack := -1
 var ferry_margin := -1
@@ -17,51 +14,59 @@ var gate_early := -1
 var gate_late := -1
 var echo_gap := INF
 var _crusher_log := {}
+## top left cell of the room being played, the rooms past the old roof count from it
+var _o := Vector2.ZERO
 
 
 func _init() -> void:
 	super("res://levels/level07/Level07.tscn")
-	leg("step and weigh-in", _step_and_weigh_in)
-	leg("ferry and shrine", _ferry_and_shrine, Vector2(48.5, 44))
-	leg("two at once and relay", _two_at_once_and_relay, Vector2(131.5, 42), _back_from_the_pair)
-	leg("fuse and shaft", _fuse_and_shaft, Vector2(204.5, 42))
-	leg("pen and climb out", _pen_and_climb_out, Vector2(236.5, 26))
-
-
-## the first room of each leg stands on the checkpoint, the others on a flag the level no longer has
-func enter_room(room: int) -> void:
-	await respawn_at(ROOM_CHECKPOINTS[room])
-	if ROOM_FLAGS[room] != Vector2.ZERO:
-		player().teleport(ROOM_FLAGS[room])
-		await until(func() -> bool: return player().is_on_floor(), 60)
+	leg("step to relay", _step_to_relay)
+	leg("fuse to the timetable", _fuse_to_the_timetable, Vector2(204.5, 42))
+	new_leg("bait to the hammer stair", _bait_to_the_hammer_stair, Vector2(272.5, 74))
+	new_leg("bombers to the tail", _bombers_to_the_tail, Vector2(557.5, 80))
+	new_leg("shots to the beast", _shots_to_the_beast, Vector2(861.5, 53))
+	new_leg("door and stables", _door_and_stables, Vector2(811.5, 28))
+	new_leg("the whole machine", _the_whole_machine, Vector2(634.5, 64))
 
 
 func walk_on_to(cell_x: float) -> bool:
 	return await stand_at(cell_x, 240)
 
 
-func _step_and_weigh_in() -> bool:
-	return await play_step() and await walk_on_to(60.5) and await play_weigh_in() and await walk_to_the_checkpoint()
+func _step_to_relay() -> bool:
+	return await play_step() and await walk_on_to(60.5) and await play_weigh_in() \
+			and await walk_on_to(48.5) and await play_ferry() and await walk_on_to(102.5) and await play_shrine() \
+			and await play_two_at_once() and await walk_on_to(155.5) and await play_relay() and await run_on_to_the_checkpoint(1)
 
 
-func _ferry_and_shrine() -> bool:
-	return await play_ferry() and await walk_on_to(102.5) and await play_shrine() and await run_on_to_the_checkpoint(1)
+func _fuse_to_the_timetable() -> bool:
+	return await play_fuse() and await walk_on_to(243.5) and await play_shaft() and await walk_on_to(236.5) \
+			and await play_pen() and await play_surface() and await _mill() and await _meet() and await _plan() \
+			and await _room("bench", 1.0, 9) and await until_taken()
 
 
-func _two_at_once_and_relay() -> bool:
-	return await play_two_at_once() and await walk_on_to(155.5) and await play_relay() and await run_on_to_the_checkpoint(1)
+func _bait_to_the_hammer_stair() -> bool:
+	return await _bench() and await _port() and await _lay() and await _three() and await _lift() \
+			and await _room("fuses", -2.0, 11) and await until_taken()
 
 
-func _fuse_and_shaft() -> bool:
-	return await play_fuse() and await walk_on_to(243.5) and await play_shaft()
+func _bombers_to_the_tail() -> bool:
+	return await _fuses() and await _hurdles() and await _alarm() and await _step_up() and await _snake() \
+			and await _room("shots", -4.5, 10) and await until_taken()
 
 
-func _pen_and_climb_out() -> bool:
-	return await play_pen() and await play_surface() and await run_on_to_the_checkpoint(1, 300)
+func _shots_to_the_beast() -> bool:
+	return await _shots() and await _flip() and await _anvil() and await _yard() and await _track() \
+			and await _room("foot", 58.0, 9) and await until_taken()
 
 
-func _back_from_the_pair() -> bool:
-	return await run_to(131.5, -1, 1200)
+func _door_and_stables() -> bool:
+	return await _foot() and await _watch() and await _along() and await _stable() \
+			and await _room("tower", _tower_x(1, 0.6), 57) and await until_taken()
+
+
+func _the_whole_machine() -> bool:
+	return await _tower() and await _out()
 
 
 func ram_near(near: Vector2) -> Ram:
@@ -562,3 +567,726 @@ func play_pen() -> bool:
 		return fail("pen: climb the dazed ram onto the block")
 	stun_slack = crashed_at + ram.stun_ticks() + 27 - Engine.get_physics_frames()
 	return gate_gap(door) >= 32.0 or fail("pen: the door is not open while the ram is off its plate (gap %.0f)" % gate_gap(door))
+
+
+# the rooms past the old roof, cells local to the room
+
+const ORIGINS := {"mill": Vector2(250, -8), "meet": Vector2(268, 32), "plan": Vector2(270, 44), "bench": Vector2(274, 65),
+		"port": Vector2(340, 53), "lay": Vector2(402, 39), "three": Vector2(458, 72), "lift": Vector2(532, 44),
+		"fuses": Vector2(560, 69), "hurdles": Vector2(626, 69), "alarm": Vector2(692, 69), "step": Vector2(792, 66),
+		"snake": Vector2(816, 43), "shots": Vector2(866, 43), "flip": Vector2(940, 9), "anvil": Vector2(960, 6),
+		"yard": Vector2(884, -8), "track": Vector2(814, 14), "foot": Vector2(752, 19), "watch": Vector2(746, 36),
+		"along": Vector2(689, 26), "stable": Vector2(633, 38), "tower": Vector2(577, 7), "out": Vector2.ZERO}
+
+
+## walks and drops from wherever the last room ended to a standing spot in the named one
+func _room(room: String, x: float, row: float) -> bool:
+	_o = ORIGINS[room]
+	for i in 900:
+		if absf(cell().y - _o.y - row) < 1.4 and player().is_on_floor() and absf(cell().x - _o.x - x) < 0.5:
+			break
+		steer(_o.x + x)
+		await step()
+		if interrupted():
+			return false
+	return await _at(x) or fail("walk into %s" % room)
+
+
+func _go(x: float, direction := 0, frames := 600) -> bool:
+	return await run_to(_o.x + x, direction, frames)
+
+
+func _jump_from(x: float, direction := 0) -> bool:
+	return await run_and_jump_at(_o.x + x, direction)
+
+
+func _land(row: float, a := -INF, b := INF, frames := 240) -> bool:
+	return await until_landed(_o.y + row, _o.x + a, _o.x + b, frames) or fail("not on row %s" % row)
+
+
+func _at(x: float) -> bool:
+	return await stand_at(_o.x + x)
+
+
+func _hop(x: float, row: float) -> bool:
+	if not await hop_to(_o.x + x):
+		return fail("hop %s" % x)
+	return absf(cell().y - _o.y - row) < 0.3 or fail("hop missed row %s" % row)
+
+
+## falls while steering, no jump
+func _drop_toward(x: float) -> void:
+	for i in 60:
+		steer(_o.x + x)
+		await step()
+		if player().is_on_floor():
+			break
+	hold(0)
+
+
+func _tap_jump(x: float, direction: int, held: int) -> void:
+	await _go(x, direction)
+	press("move_up")
+	await wait(held)
+	release("move_up")
+
+
+func _thing(type: String, x: float, y: float) -> Node2D:
+	return nearest(type, _o + Vector2(x, y))
+
+
+func _gate_open(x: float, y: float, frames := 400) -> bool:
+	var gate := _thing("SwitchBarrier", x, y) as SwitchBarrier
+	return await until(func() -> bool: return gate.is_open(), frames) or fail("gate %s,%s shut" % [x, y])
+
+
+func _below(row: float, frames := 200) -> bool:
+	return await until(func() -> bool: return cell().y - _o.y > row, frames) or fail("no way down past row %s" % row)
+
+
+func _on_floor(frames := 90) -> bool:
+	return await until(func() -> bool: return player().is_on_floor(), frames)
+
+
+## local cell of an echo, far off while there is none
+func _echo_at(index: int) -> Vector2:
+	if not level.has_meta(EchoDirector.META):
+		return Vector2(-999, -999)
+	var echoes := (level.get_meta(EchoDirector.META) as EchoDirector).echoes()
+	return echoes[index].global_position / T - _o if index < echoes.size() else Vector2(-999, -999)
+
+
+## runs to x and jumps over every echo that comes the other way
+func _thread(x: float, frames := 400) -> bool:
+	var direction := 1 if _o.x + x > cell().x else -1
+	hold(direction)
+	for i in frames:
+		if (cell().x - _o.x - x) * direction >= 0.0:
+			return true
+		for e in 6:
+			var spot := _echo_at(e) + _o
+			var ahead := (spot.x - cell().x) * direction
+			if player().is_on_floor() and ahead > 0.5 and ahead < 5.5 and absf(spot.y + 1.0 - cell().y) < 1.5 and spot.x > 0:
+				press("move_up")
+		await step()
+		release_jump_after_the_peak()
+		if interrupted():
+			return false
+	return fail("thread %s" % x)
+
+
+func _swing(x: float, y: float, release_x: float, direction := 1, frames := 200) -> bool:
+	if not await shoot((_o + Vector2(x + 0.5, y + 0.5)) * T):
+		return false
+	if not await hooked_within(40):
+		return fail("no grip on %s" % x)
+	hold(direction)
+	if not await until(func() -> bool: return (cell().x - _o.x - release_x) * direction > 0.0, frames):
+		return fail("no swing past %s" % release_x)
+	await let_go()
+	return true
+
+
+func _mill() -> bool:
+	_o = ORIGINS["mill"]
+	await run_and_jump_at(248.4, 1)
+	if not await _room("mill", 2.0, 13):
+		return false
+	await _jump_from(2.6, 1)
+	if not await _land(10, 4, 9):
+		return false
+	await _at(19.2)
+	await _go(20.0, 1)
+	await _drop_toward(22.0)
+	if not await _land(16, 18, 26):
+		return false
+	await _at(22)
+	var ram := _thing("Ram", 13, 15) as Ram
+	if not await until(func() -> bool: return absf(ram.global_position.x / T - cell().x) < 5.5, 120):
+		return fail("mill: no ram")
+	await jump()
+	await _on_floor()
+	if not await _below(17):
+		return false
+	await _drop_toward(21.5)
+	await _go(15.0, -1)
+	await _drop_toward(14.0)
+	if not await _land(30, 12, 18, 30) and cell().y - _o.y < 25:
+		return fail("mill: second hatch")
+	failure = ""
+	await _go(20.6, 1)
+	await _drop_toward(21.5)
+	return cell().y - _o.y > 38 or fail("mill: third hatch")
+
+
+func _meet() -> bool:
+	if not await _room("meet", 3.0, 9):
+		return false
+	await _go(33.6, 1)
+	await _at(34.5)
+	await wait(20)
+	await _go(24.0, -1)
+	await stop()
+	var close := func() -> bool:
+		for i in 6:
+			var echo := _echo_at(i)
+			if echo.x > -90 and absf(echo.x + _o.x - cell().x) < 5.0 and absf(echo.y + _o.y + 1.0 - cell().y) < 2.5:
+				return true
+		return false
+	if not await until(close, 300):
+		return fail("meet: no echo came")
+	await jump()
+	await _on_floor()
+	await _go(4.0, -1)
+	await stop()
+	return await _below(11.5)
+
+
+func _plan() -> bool:
+	if not await _room("plan", 1.0, 6):
+		return false
+	for x: float in [19.5, 13.5, 25.5]:
+		await _at(x)
+		await wait(70)
+	await _go(38.5, 1)
+	await stop()
+	await _land(14)
+	await _at(36.6)
+	for x: float in [28.0, 18.0, 8.0]:
+		if not await until(func() -> bool: return _thing("SwitchBarrier", x, 14).length_px() > 63.0, 300):
+			return fail("plan: lid %s" % x)
+		await _go(x - 1.0, -1)
+		if x > 8.0:
+			await _at(x - 1.0)
+	return await _go(2.0, -1)
+
+
+func _bench() -> bool:
+	if not await _room("bench", 1.0, 9):
+		return false
+	await _go(7.5, 1)
+	await stop()
+	if not await _below(13):
+		return false
+	await _land(22)
+	await _go(46.0, 1)
+	if not await wall_climb(func() -> bool: return cell().y - _o.y < 12.2, 400):
+		return fail("bench: shaft")
+	await _go(49.5, 1)
+	if not await _land(12, 48, 53):
+		return false
+	await _at(52.0)
+	if not await _hop(54.0, 9):
+		return false
+	await jump()
+	hold(-1)
+	if not await _land(6, 40, 50) or not await _gate_open(28, 2, 200):
+		return false
+	await _go(7.4, -1)
+	await _drop_toward(5.4)
+	if not await _land(12, 3.5, 8):
+		return false
+	await wait(2)
+	if not await _hop(2.0, 9):
+		return false
+	await _go(3.5, 1)
+	await jump()
+	if not await _land(6, 6.5, 14):
+		return false
+	await _jump_from(51.4, 1)
+	if not await _land(6, 55, 60) or not await _gate_open(60, 2, 5):
+		return false
+	return await _go(63.0, 1, 60)
+
+
+func _port() -> bool:
+	if not await _room("port", 8.0, 18):
+		return false
+	await _at(2.5)
+	if not await _gate_open(50, 1, 200):
+		return false
+	for x: float in [17.1, 29.1, 41.1]:
+		await _go(x - 3.6, 1, 120)
+		await _jump_from(x, 1)
+	await _go(49.5, 1, 120)
+	return await _go(58.0, 1, 100)
+
+
+func _lay() -> bool:
+	if not await _room("lay", 2.0, 32):
+		return false
+	await _at(43.4)
+	for i in 6:
+		var row := 28.0 - 4 * i
+		var side := 1 if i % 2 == 0 else -1
+		if i > 0:
+			await _go(39.8 if side < 0 else 46.2, side, 40)
+			await _go(41.4 if side < 0 else 44.6, -side, 40)
+		press("move_up")
+		for k in 70:
+			steer(_o.x + (38.6 if side > 0 else 47.2))
+			await step()
+			if player().velocity.y > 0:
+				release("move_up")
+			if player().is_on_floor() and k > 5:
+				break
+		if absf(cell().y - _o.y - row) > 0.3:
+			return fail("lay: stair %d" % i)
+	return await _go(50.0, 1, 100)
+
+
+## the three plates of each half have to carry three bodies at once, so he stands on each to the beat of the echoes
+func _three() -> bool:
+	if not await _room("three", 4.0, 11):
+		return false
+	var beat := 96
+	var clock := [0]
+	var beat_at := func(ticks_in: int) -> void:
+		while Engine.get_physics_frames() - clock[0] < ticks_in and not interrupted():
+			await step()
+	await _go(13.5, 1)
+	clock[0] = Engine.get_physics_frames()
+	await _at(14.5)
+	await beat_at.call(beat - 40)
+	await _go(19.5, 1)
+	await _at(20.5)
+	await beat_at.call(2 * beat - 58)
+	await _go(32.0, 1)
+	await _at(33.5)
+	if not await _gate_open(36, 8, 120):
+		return false
+	await _go(40.5, 1)
+	clock[0] = Engine.get_physics_frames()
+	await _at(41.5)
+	await beat_at.call(beat - 44)
+	await _go(43.6, 1)
+	await jump()
+	await _go(48.6, 1)
+	await _land(7, 46, 54)
+	await _at(50.0)
+	await beat_at.call(2 * beat - 58)
+	await _jump_from(53.2, 1)
+	await _go(66.5, 1)
+	await _at(66.5)
+	if not await _gate_open(70, 8, 100):
+		return false
+	return await _go(72.0, 1, 60)
+
+
+func _lift() -> bool:
+	if not await _room("lift", 3.0, 39):
+		return false
+	var hammers: Array = [28, 19, 10].map(func(y: int) -> Node2D: return _thing("Crusher", 9, y))
+	await _go(9.6, 1)
+	await _go(6.6, -1)
+	await stop()
+	for i in 3:
+		var hammer: Crusher = hammers[i]
+		var side := 1 if i % 2 == 0 else -1
+		if not await until(func() -> bool: return hammer.state >= Crusher.State.REST, 150):
+			return fail("lift: no slam %d" % i)
+		if not await _hop(11.0, [37.0, 26.0, 17.0][i]):
+			return false
+		await _at(11.0 + side * 1.0)
+		var row: float = [29.0, 20.0, 11.0][i]
+		if not await until(func() -> bool: return cell().y - _o.y < row + 0.1, 300):
+			return fail("lift: no ride %d" % i)
+		await _go(11.0 + side * 3.4, side)
+		if not await _land(row, -INF, INF, 60):
+			return false
+		if i < 2:
+			await _at(11.0 + side * 3.2)
+	return await _go(20.0, 1, 100)
+
+
+func _fuses() -> bool:
+	if not await _room("fuses", -2.0, 11):
+		return false
+	await _jump_from(1.5, 1)
+	var gone := func(who: Assasin) -> bool: return not is_instance_valid(who) or who.has_burst()
+	for k in 2:
+		var keg := _thing("Assasin", [25, 45][k], 10) as Assasin
+		var lured := func() -> bool:
+			var ahead := keg.global_position.x / T - cell().x
+			hold(1 if ahead > 8.0 or keg.velocity.x < -20.0 else 0)
+			return ahead < 6.6 and keg.velocity.x < -20.0
+		if not await until(lured, 500):
+			return fail("fuses: no bomber %d" % k)
+		await jump()
+		hold(1)
+		await wait(6)
+		await _on_floor(60)
+		if gone.call(keg):
+			return fail("fuses: lit too early %d" % k)
+		await _at([31.4, 57.4][k])
+		if not await until(func() -> bool: return gone.call(keg), 400):
+			return fail("fuses: no blast %d" % k)
+		await wait(8)
+		await _on_floor()
+	return await _go(63.0, 1, 200)
+
+
+func _hurdles() -> bool:
+	if not await _room("hurdles", 1.6, 11):
+		return false
+	hold(1)
+	for x: int in [16, 27, 38, 49]:
+		await _jump_from(x - (2.6 if x < 30 else 3.6), 1)
+		await until(func() -> bool: return cell().x - _o.x > x + 0.5, 60)
+		if cell().x - _o.x < x:
+			return fail("hurdle %d" % x)
+		await _on_floor(60)
+		hold(1)
+	return await _go(63.0, 1, 100)
+
+
+func _alarm() -> bool:
+	if not await _room("alarm", 3.0, 11):
+		return false
+	for x: float in [11.8, 27.0, 49.4, 62.6]:
+		await _jump_from(x, 1)
+	await _land(8, 65, 77)
+	await _jump_from(83.6, 1)
+	await _go(94.0, 1)
+	await stop()
+	if not await _gate_open(95, 8, 100):
+		return false
+	return await _go(97.0, 1, 40)
+
+
+func _step_up() -> bool:
+	if not await _room("step", 5.0, 14):
+		return false
+	var ram := _thing("Ram", 41, 13) as Ram
+	if not await until(func() -> bool: return ram.global_position.x / T - _o.x < 34.0, 200):
+		return fail("step up: no charge")
+	await _at(9.0)
+	if not await until(func() -> bool: return ram.global_position.x / T - _o.x < 25.0, 100):
+		return fail("step up: the ram passed")
+	await _go(19.6, 1)
+	await jump()
+	hold(1)
+	if not await until(func() -> bool: return player().is_on_floor() and cell().y - _o.y < 12.0, 60):
+		return fail("step up: not on its back")
+	await _go(24.6, 1)
+	await jump()
+	hold(1)
+	return await until(func() -> bool: return cell().y - _o.y < 8.1 and player().is_on_floor(), 90)
+
+
+func _snake() -> bool:
+	var a := 31.0
+	var e := 38.0
+	if not await _room("snake", e + 1.0, 31):
+		return false
+	for k in 4:
+		var row: float = [31, 25, 19, 13][k]
+		var right := k % 2 == 0
+		if not await _thread(e + 28.3 if right else 3.7) or not await _thread(e + 6.0 if right else a - 5.0):
+			return false
+		await _on_floor(60)
+		if k == 3:
+			break
+		await _go(e + 1.2 if right else a - 0.2, -1 if right else 1, 60)
+		if not await _hop(a + 2.4 if right else a + 5.6, row - 3) or not await _hop(a - 1.4 if right else e + 2.4, row - 6):
+			return false
+	await _jump_from(a - 0.6, 1)
+	if not await _land(10) or not await _gate_open(e + 1, 7, 60):
+		return false
+	return await _go(e + 4.0, 1, 60)
+
+
+func _shots() -> bool:
+	if not await _room("shots", 3.0, 10):
+		return false
+	var aim := [Vector2(14, 3), Vector2(26, 8), Vector2(32, 3), Vector2(50, 3), Vector2(56, 3)]
+	var from := [8.0, 17.5, 28.6, 41.0, 52.5]
+	for i in 5:
+		await _go(from[i], 1, 200)
+		await shoot((_o + aim[i] + Vector2(0.5, 0.5)) * T)
+		if i == 1 or i == 3:
+			await _go(19.4 if i == 1 else 43.4, 1)
+			await jump()
+		if not await _go([17.0, 28.6, 41.0, 52.5, 66.0][i], 1, 150):
+			return fail("shots: gate %d" % i)
+	return true
+
+
+func _flip() -> bool:
+	if not await _room("flip", 5.0, 44):
+		return false
+	await _at(9.4)
+	for i in 8:
+		var row := 40.0 - 4.0 * i
+		var left := i % 2 == 0
+		var third: int = [0, 0, 0, 1, 1, 1, 2, 2][i]
+		var target := _thing("SwitchTarget", [15, 15, 2][third], [34, 26, 14][third]) as SwitchTarget
+		var shot := i in [1, 3, 6]
+		if i > 0:
+			await _go(11.2 if left else 6.8, 1 if left else -1, 40)
+			if not shot:
+				await stop()
+				await until(func() -> bool: return target._left <= 24, 100)
+			await _go(10.2 if left else 7.8, -1 if left else 1, 40)
+		press("move_up")
+		hold(-1 if left else 1)
+		await wait(8)
+		if shot and not await shoot(target.global_position):
+			return false
+		for k in 70:
+			steer(_o.x + (5.4 if left else 12.6))
+			await step()
+			if player().velocity.y > 0:
+				release("move_up")
+			if player().is_on_floor():
+				break
+		await let_go()
+		if absf(cell().y - _o.y - row) > 0.3:
+			return fail("flip: hop %d missed" % i)
+	return await _go(17.0, 1, 100)
+
+
+func _anvil() -> bool:
+	_o = ORIGINS["anvil"]
+	await run_and_jump_at(956.3, 1)
+	if not await _room("anvil", 3.0, 12):
+		return false
+	var third := _thing("Crusher", 30, 3) as Crusher
+	await _tap_jump(14.3, 1, 6)
+	await _tap_jump(24.3, 1, 6)
+	await _go(36.0, 1)
+	await stop()
+	if not await until(func() -> bool: return third.state == Crusher.State.REST, 90):
+		return fail("anvil: third hammer")
+	if not await _hop(32.0, 10):
+		return false
+	await _jump_from(30.4, -1)
+	await _jump_from(20.4, -1)
+	if not await _land(10, 9, 15):
+		return false
+	await _jump_from(10.6, -1)
+	if not await _land(7, 0, 8):
+		return false
+	return await _go(2.0, -1, 40)
+
+
+func _yard() -> bool:
+	if not await _room("yard", 74.0, 21):
+		return false
+	await _jump_from(50.4, -1)
+	await wait(5)
+	if not await _swing(42, 13, 37.6, -1) or not await _land(21):
+		return false
+	return await _go(8.0, -1, 200)
+
+
+func _track() -> bool:
+	var width := 90.0
+	if not await _room("track", width - 14.5, 6):
+		return false
+	var ram := _thing("Ram", width - 6, 5) as Ram
+	if not await until(func() -> bool: return ram.global_position.x / T - cell().x < 6.0, 200):
+		return fail("track: no charge")
+	await jump()
+	await _drop_toward(width - 13.0)
+	if not await _below(13.5):
+		return false
+	hold(-1)
+	for i in 6:
+		await _go(width - 27 - 11 * i - 0.6, -1, 200)
+		if interrupted() or cell().y - _o.y > 14.5:
+			return fail("track: pit %d" % i)
+	return await _go(3.0, -1, 200)
+
+
+func _foot() -> bool:
+	if not await _room("foot", 58.0, 9):
+		return false
+	await _at(40.5)
+	await wait(70)
+	await _at(31.0)
+	if not await until(func() -> bool: return absf(_echo_at(0).x - 40.5) < 0.6, 200):
+		return fail("foot: no echo")
+	await _go(29.8, -1)
+	await _go(37.0, 1)
+	await jump()
+	await _go(46.5, 1)
+	await stop()
+	if not await _below(17.5):
+		return false
+	await _at(22.5)
+	await wait(50)
+	await _at(16.5)
+	await wait(72)
+	await _go(11.9, -1)
+	await _go(13.6, 1)
+	await jump()
+	await _go(29.2, 1)
+	await stop()
+	return await _below(19)
+
+
+func _watch() -> bool:
+	if not await _room("watch", 35.4, 8):
+		return false
+	var ram := _thing("Ram", 29, 12) as Ram
+	var ram_x := func() -> float: return ram.global_position.x / T - _o.x
+	await _jump_from(34.6, -1)
+	await _at(30.6)
+	if not await until(func() -> bool: return ram_x.call() < 25.5, 300):
+		return fail("watch: the ram stays in")
+	await _go(32.4, 1)
+	await _drop_toward(32.8)
+	if not await _land(13):
+		return false
+	for i in 900:
+		var gap: float = cell().x - _o.x - ram_x.call()
+		hold(-1 if gap > 3.4 else 0)
+		await step()
+		if ram_x.call() < 9.6 or interrupted():
+			break
+	await _go(ram_x.call() + 2.6, -1, 60)
+	await jump()
+	for i in 60:
+		steer(ram.global_position.x / T)
+		await step()
+		if player().is_on_floor():
+			break
+	if cell().y - _o.y > 11.5:
+		return fail("watch: not on its back")
+	if not await until(func() -> bool: return ram_x.call() < 6.6, 200):
+		return fail("watch: it turned")
+	return await _hop(1.4, 7)
+
+
+## starts where watch ends
+func _along() -> bool:
+	_o = ORIGINS["along"]
+	await _jump_from(52.4, -1)
+	if not await _land(17, 46, 50) or not await _hop(43.4, 14) or not await _hop(40.5, 12):
+		return false
+	await _go(31.8, -1)
+	await _drop_toward(31.0)
+	if not await _land(20):
+		return false
+	await _tap_jump(26.5, -1, 8)
+	await _go(12.4, -1)
+	await _at(11.5)
+	await wait(45)
+	await _jump_from(8.6, -1)
+	if not await _gate_open(2, 17, 200):
+		return false
+	return await _go(1.8, -1, 60)
+
+
+func _stable() -> bool:
+	if not await _room("stable", 50.4, 8):
+		return false
+	var ram := _thing("Ram", 51, 14) as Ram
+	await _at(41.5)
+	await wait(75)
+	await _go(29.0, -1)
+	await _land(15)
+	await _at(16.5)
+	if not await until(func() -> bool: return ram.global_position.x / T - cell().x < 6.0, 300):
+		return fail("stable: no charge")
+	await jump()
+	await _on_floor(60)
+	await _go(8.6, -1)
+	await stop()
+	return await _below(17, 140)
+
+
+## storeys run to and fro, `along` counts from the end a storey is entered at
+func _tower_x(storey: int, along: float) -> float:
+	return 1.0 + along if (storey + 1) % 2 else 55.0 - along
+
+
+func _ram_coming(near := 5.6) -> bool:
+	for ram: Ram in all_of("Ram"):
+		var ahead := ram.global_position.x / T - cell().x
+		if absf(ram.global_position.y / T - cell().y) < 3.0 and absf(ahead) < near and absf(ram.velocity.x) > 150.0 and ahead * ram.velocity.x < 0.0:
+			return true
+	return false
+
+
+func _tower() -> bool:
+	var row_of := func(storey: int) -> float: return 57.0 - 9 * (storey - 1)
+	if not await _room("tower", _tower_x(1, 0.6), row_of.call(1)):
+		return false
+	for storey in range(1, 6):
+		var back := -1 if storey % 2 else 1
+		for k in 2:
+			var stop_along: float = [7.5, 28.5][k]
+			var hold_for: int = [45, 25, 0, 0, 45][storey - 1]
+			if storey == 1 and k == 1:
+				await _jump_from(_tower_x(storey, 14.2), back)
+			await _at(_tower_x(storey, stop_along))
+			var since := Engine.get_physics_frames()
+			var lid_moved := func() -> bool: return true
+			if storey > 1:
+				var lid_x: float = _tower_x(storey, [[11, 32], [16, 40], [11, 32], [13, 34]][storey - 2][k]) - (0.0 if back > 0 else 1.0)
+				var lid := _thing("SwitchBarrier", lid_x, row_of.call(storey) - [0, 5, 0, 3][storey - 2]) as SwitchBarrier
+				var below: float = _tower_x(storey - 1, stop_along)
+				lid_moved = func() -> bool:
+					if storey == 3:
+						return lid.is_open()
+					if storey == 4:
+						return lid.length_px() > lid.tiles * T - 1 and (_echo_at(0).x - below) * -back > 2.0
+					return lid.length_px() > lid.tiles * T - 1
+			while Engine.get_physics_frames() - since < 500:
+				if lid_moved.call() and Engine.get_physics_frames() - since >= hold_for:
+					break
+				if player().is_on_floor() and _ram_coming():
+					await jump()
+				await step()
+				release_jump_after_the_peak()
+				if interrupted():
+					return false
+			if not lid_moved.call():
+				return fail("tower: storey %d lid %d" % [storey, k])
+			if storey == 3 and k == 0:
+				hold(back)
+				if not await until(func() -> bool: return _ram_coming(6.4), 200):
+					return fail("tower: no ram")
+				await jump()
+				await wait(6)
+				await _on_floor(60)
+		if storey == 1:
+			await _jump_from(_tower_x(storey, 37.2), back)
+		await _at(_tower_x(storey, 50.9))
+		for up: Array in [[52.9, 3], [49.3, 6], [46.9, 9]]:
+			if not await _hop(_tower_x(storey, up[0]), row_of.call(storey) - up[1]):
+				return false
+			if up[1] == 3:
+				await _go(_tower_x(storey, 52.5), -back, 30)
+	return await _tower_top(row_of.call(6))
+
+
+func _tower_top(row: float) -> bool:
+	if not await _hop(_tower_x(6, 9.5), row - 2):
+		return false
+	await _at(_tower_x(6, 9.9))
+	await wait(45)
+	await _at(_tower_x(6, 12.6))
+	if not await until(func() -> bool: return _ram_coming(6.0), 200):
+		return fail("tower: last ram")
+	await jump()
+	hold(1)
+	await wait(6)
+	await _on_floor(60)
+	await _at(_tower_x(6, 23.5))
+	if not await _gate_open(_tower_x(6, 28), row - 3, 300):
+		return false
+	return await _go(_tower_x(6, 52.0), 1, 200)
+
+
+func _out() -> bool:
+	_o = ORIGINS["out"]
+	for up: Array in [[634.4, 16, 636], [637.4, 13, 639], [640.4, 10, 642], [643.4, 8, 645]]:
+		await run_and_jump_at(up[0], 1)
+		if not await until_landed(up[1], up[2] - 0.5, up[2] + 4.0, 90):
+			return fail("out: step %s" % up[1])
+	await run_to(666.0, 1)
+	hold(1)
+	return await until(next_checkpoint_taken, 240)
