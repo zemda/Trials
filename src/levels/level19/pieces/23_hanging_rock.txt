@@ -1,0 +1,12 @@
+; closes skip A from above: rock that hangs down in front of the veil
+origin: 19,50
+map:
+#########
+#########
+#########
+######   
+######   
+######   
+######   
+######   
+objects:

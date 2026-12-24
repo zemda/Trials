@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/pale_chapel/life/glass.svg" id="glass"]
+
+[sub_resource type="Shader" id="Tiled"]
+code = "shader_type canvas_item;
+
+varying float along;
+
+void vertex() {
+	along = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).x;
+}
+
+void fragment() {
+	COLOR = texture(TEXTURE, vec2(fract(along / 64.0), UV.y));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Material"]
+shader = SubResource("Tiled")
+
+[node name="MirrorGlass" type="Sprite2D"]
+z_index = 3
+material = SubResource("Material")
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("glass")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)

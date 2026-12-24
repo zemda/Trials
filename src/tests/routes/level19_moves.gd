@@ -254,8 +254,9 @@ func play_ward_glide(reach := 64.0, use_ward := true) -> bool:
 	if use_ward:
 		if not await until(func() -> bool: return incoming_bolt(reach), 300):
 			return fail("the quiller never shoots %s" % where())
+		var quillers := all_of("Quiller").size()
 		press("ward")
-		await until(func() -> bool: return all_of("Quiller").is_empty(), 90)
+		await until(func() -> bool: return all_of("Quiller").size() < quillers, 90)
 		release("ward")
 	if not await stand_at(54.0) or not await run_to(50.3, -1):
 		return false
@@ -417,7 +418,7 @@ func play_crypt_well(gap := 2.6) -> bool:
 	if not await until(func() -> bool: return not player().is_on_floor(), 120):
 		return fail("never dropped into the well %s" % where())
 	hold(0)
-	for k in 10:
+	for k in 9:
 		var row := 190.0 + 10.0 * k
 		if not await until_landed(row, 62.0, 70.0, 300):
 			return fail("missed the floor at row %d %s" % [row, where()])
@@ -437,4 +438,738 @@ func play_crypt_well(gap := 2.6) -> bool:
 		hold(-int(side))
 		await until(func() -> bool: return absf(cell().x - hole) < 0.4, 40)
 		hold(0)
-	return await until(func() -> bool: return level.is_completed(), 300) or fail("never reached the way out %s" % where())
+	return await until_landed(280.0, 62.0, 70.0, 300) or fail("missed the crypt floor %s" % where())
+
+
+## the last saw of the crypt is waited out, then the old way out is a portal
+func play_crypt_portal() -> bool:
+	var saw := saw_column(Vector2(62, 284))
+	await until(func() -> bool: return saw.call() > 66.0, 400)
+	await until(func() -> bool: return saw.call() < 63.6, 400)
+	hold(1)
+	await until(func() -> bool: return cell().x > 67.6, 60)
+	hold(0)
+	await until_landed(286.0)
+	hold(-1)
+	if not await until(func() -> bool: return cell().x < 61.0, 200):
+		return fail("no portal %s" % where())
+	await wait(6)
+	return await run_to(57.0, -1)
+
+
+func leap(x: float, direction := 0) -> bool:
+	if not await run_and_jump_at(x, direction):
+		return false
+	await wait(4)
+	return true
+
+
+func step_to(x: float, row: float) -> bool:
+	if not await hop_to(x):
+		return fail("hop to row %s %s" % [row, where()])
+	if absf(cell().y - row) > 0.3:
+		return fail("missed row %s %s" % [row, where()])
+	return true if absf(cell().x - x) < 0.7 else await stand_at(x)
+
+
+func glide(direction: int, done: Callable, max_frames := 300) -> bool:
+	press("move_up")
+	hold(direction)
+	for i in max_frames:
+		if done.call():
+			return true
+		await step()
+		if interrupted():
+			return false
+	return false
+
+
+func jump_dash_up(at := -40.0) -> void:
+	await jump()
+	await until(func() -> bool: return player().velocity.y > at, 60)
+	press("move_up")
+	await dash(0)
+
+
+func barrier(x: float, y: float) -> SwitchBarrier:
+	return nearest("SwitchBarrier", Vector2(x, y)) as SwitchBarrier
+
+
+func plate(x: float, y: float) -> SwitchPlate:
+	return nearest("SwitchPlate", Vector2(x, y)) as SwitchPlate
+
+
+func opened(gate: SwitchBarrier, max_frames := 200) -> bool:
+	return await until(func() -> bool: return gate.is_open(), max_frames) or fail("never opened %s" % where())
+
+
+func saw_column(near: Vector2) -> Callable:
+	var saw: RailSaw = nearest("RailSaw", near)
+	return func() -> float: return saw.blade_position().x / T
+
+
+func saw_row(near: Vector2) -> Callable:
+	var saw: RailSaw = nearest("RailSaw", near)
+	return func() -> float: return saw.blade_position().y / T
+
+
+## right after the blow of the crusher near the cell
+func after_blow(x: float, y: float) -> bool:
+	var crusher := crusher_at(x, y)
+	if not await until(func() -> bool: return crusher.state != Crusher.State.IDLE, 400):
+		return fail("the crusher never slams %s" % where())
+	return await until(func() -> bool: return crusher.state == Crusher.State.REST or crusher.state == Crusher.State.IDLE, 400)
+
+
+func play_high_and_deep() -> bool:
+	if not await leap(52.9, -1) or not await until_landed(286.0):
+		return fail("the first jump %s" % where())
+	if not plate(48, 293).is_on():
+		return fail("first pillar %s" % where())
+	if not await stand_at(32.0):
+		return false
+	var saw := saw_column(Vector2(31, 292.5))
+	await until(func() -> bool: return absf(saw.call() - 32.0) < 1.5, 300)
+	await until(func() -> bool: return absf(saw.call() - 32.0) > 1.6, 300)
+	await jump_dash_up()
+	if not await until_landed(286.0) or not plate(32, 298).is_on():
+		return fail("second pillar %s" % where())
+	if not await run_to(23.0, -1):
+		return false
+	hold(0)
+	await jump_dash_up()
+	if not await until(func() -> bool: return player().velocity.y > 0.0 and cell().y > 275.5, 100):
+		return fail("over the veil %s" % where())
+	if not await glide(-1, func() -> bool: return cell().x < 11.0):
+		return fail("the glide in the veil %s" % where())
+	release("move_up")
+	if not plate(13, 295).is_on():
+		return fail("third pillar %s" % where())
+	if not await run_to(3.0, -1):
+		return false
+	hold(0)
+	return await until(func() -> bool: return cell().y > 343.8, 300) or fail("the shaft %s" % where())
+
+
+## steps that are there only while the shade stands on the holder of the next one
+func play_stair_he_holds() -> bool:
+	if not await stand_at(9.4):
+		return false
+	# step row, its bridge cell, take-off x, stand x
+	var steps := [[341, 15, 9.4, 13.0], [338, 6, 12.7, 8.2], [334, 15, 9.4, 14.4], [331, 6, 14.2, 12.2], [327, 15, 10.7, 13.6], [324, 6, 12.8, 8.2]]
+	for row: Array in steps:
+		if not await opened(barrier(row[1], row[0] + 0.5)):
+			return false
+		if row[0] == 327 and not await after_blow(19, 323):
+			return false
+		if row[0] == 331:
+			if not await stand_at(13.6) or not await jump_and_drift(-1, 331.0, 12.3):
+				return false
+		elif not await stand_at(row[2]) or not await step_to(row[3], row[0]):
+			return false
+	return await leap(9.8, 1) and await until_landed(321.0, 15.5) or fail("over the wall %s" % where())
+
+
+func play_place_for_two() -> bool:
+	if not await stand_at(46.3):
+		return false
+	if not await opened(barrier(47, 308)) or not await after_blow(56, 306):
+		return false
+	await wait(24)
+	if not await leap(42.6, -1) or not await until_landed(317.0):
+		return fail("the low ledge %s" % where())
+	if not await stand_at(37.6):
+		return false
+	hold(1)
+	await jump()
+	await until(func() -> bool: return player().velocity.y > -60.0, 60)
+	press("move_up")
+	await dash(1)
+	await wait(6)
+	release("move_up")
+	if not await until_landed(311.0, 40.5):
+		return fail("the beam %s" % where())
+	if not await run_to(53.6, 1) or not await until_landed(321.0):
+		return fail("through the gate %s" % where())
+	return await run_to(66.5, 1)
+
+
+func play_moth_holes(let_go_for := 21) -> bool:
+	if not await stand_at(68.0) or not await run_and_jump_at(71.6, 1):
+		return false
+	if not await glide(1, func() -> bool: return cell().x > 90.4):
+		return fail("before the first cloth %s" % where())
+	release("move_up")
+	await wait(let_go_for)
+	if not await glide(1, func() -> bool: return player().is_on_floor()):
+		return fail("the second cloth %s" % where())
+	release("move_up")
+	if absf(cell().y - 331.0) > 0.3:
+		return fail("the middle ledge %s" % where())
+	if not await run_and_jump_at(113.2, 1):
+		return false
+	if not await until(func() -> bool: return cell().x > 122.7, 90):
+		return fail("the third cloth %s" % where())
+	press("move_up")
+	await dash(0)
+	hold(1)
+	var down := await until_landed(326.0, 125.6)
+	release("move_up")
+	return down or fail("the far ledge %s" % where())
+
+
+## down on the left so the shade takes the traps, then up through the same traps
+func play_where_he_walked() -> bool:
+	if not await stand_at(127.0) or not await stand_at(130.0) or not await run_to(134.6, 1):
+		return fail("the way in %s" % where())
+	hold(0)
+	if not await until(func() -> bool: return player().is_on_floor() and cell().y > 331.0, 100):
+		return fail("first floor %s" % where())
+	if not await stand_at(136.6) or not await after_blow(152, 327):
+		return false
+	await wait(20)
+	if not await run_to(142.0, 1):
+		return fail("under the crusher %s" % where())
+	hold(0)
+	if not await until_landed(340.0):
+		return fail("second floor %s" % where())
+	var saw := saw_row(Vector2(151.5, 340))
+	if not await stand_at(142.6):
+		return false
+	await until(func() -> bool: return saw.call() < 341.0, 300)
+	await until(func() -> bool: return saw.call() > 342.0, 300)
+	if not await leap(141.0, -1) or not await until_landed(348.0):
+		return fail("third floor %s" % where())
+	if not await leap(135.4, 1):
+		return false
+	hold(1)
+	if not await until_landed(356.0):
+		return fail("the passage %s" % where())
+	if not await run_to(153.6, 1) or not await step_to(157.6, 352.0) or not await stand_at(157.1):
+		return false
+	hold(-1)
+	if not await step_to(155.0, 348.0) or not await stand_at(155.8) or not await leap(155.0, -1) or not await until_landed(344.0):
+		return fail("first floor up %s" % where())
+	if not await stand_at(146.7):
+		return false
+	await until(func() -> bool: return saw.call() < 341.0, 300)
+	await until(func() -> bool: return saw.call() > 342.4, 300)
+	if not await leap(148.4, 1) or not await until_landed(340.0):
+		return fail("past the saw %s" % where())
+	if not await stand_at(155.6) or not await step_to(157.6, 336.0) or not await stand_at(157.4) or not await step_to(154.2, 332.0):
+		return false
+	if not await after_blow(152, 327) or not await stand_at(150.1):
+		return false
+	if not await step_to(147.6, 328.0) or not await stand_at(148.4) or not await step_to(150.9, 324.0):
+		return false
+	var top := saw_column(Vector2(134, 322))
+	if not await stand_at(150.6):
+		return false
+	await until(func() -> bool: return top.call() > 137.0, 300)
+	await until(func() -> bool: return top.call() < 135.4, 300)
+	if not await leap(151.6, 1) or not await until_landed(320.0) or not await stand_at(156.4):
+		return fail("the top %s" % where())
+	return await run_to(159.2, 1)
+
+
+func bolts_in_walls() -> Array[Node]:
+	return get_tree().root.find_children("*", "Bolt", true, false).filter(func(node: Node) -> bool: return (node as Bolt).is_stuck())
+
+
+## jumps `before` ticks ahead of the lock so that the bolt sticks high enough, returns its cell
+func be_shot(at: Vector2, before := 8) -> Vector2:
+	var quiller: Quiller = nearest("Quiller", at)
+	await until(func() -> bool: return not quiller.is_aiming(), 120)
+	if not await until(func() -> bool: return quiller.is_aiming(), 300):
+		fail("the quiller never aims %s" % where())
+		return Vector2.ZERO
+	var had := bolts_in_walls()
+	var from_x := cell().x
+	await wait(24 - before)
+	await jump()
+	var found: Array[Node] = []
+	for i in 130:
+		steer(from_x)
+		await step()
+		if player().velocity.y > 0.0:
+			release("move_up")
+		found = bolts_in_walls().filter(func(node: Node) -> bool: return node not in had)
+		if not found.is_empty():
+			break
+	hold(0)
+	if found.is_empty():
+		fail("no nail %s" % where())
+		return Vector2.ZERO
+	return (found[0].get_node("Peg") as Node2D).global_position / T
+
+
+func onto_nail(nail: Vector2) -> bool:
+	if nail == Vector2.ZERO:
+		return false
+	await jump()
+	for i in 70:
+		steer(nail.x)
+		await step()
+		if player().velocity.y > 0.0:
+			release("move_up")
+		if i > 6 and player().is_on_floor():
+			break
+	hold(0)
+	release("move_up")
+	return absf(cell().y - nail.y) < 0.7 or fail("not on the nail %s" % where())
+
+
+## jump, then wall jump from the wall beside the nail onto the floor above
+func off_the_nail(wall: int, row: float) -> bool:
+	hold(wall)
+	await jump()
+	await until(func() -> bool: return player().velocity.y > -40.0, 60)
+	release("move_up")
+	await step()
+	press("move_up")
+	await step()
+	hold(-wall)
+	await wait(14)
+	release("move_up")
+	return await until_landed(row, -INF, INF, 120) or fail("missed the floor above %s" % where())
+
+
+func play_nails() -> bool:
+	if not await run_to(162.2, 1):
+		return false
+	hold(0)
+	if not await until_landed(336.0) or not await stand_at(170.3):
+		return fail("into the tower %s" % where())
+	if not await onto_nail(await be_shot(Vector2(182, 335))) or not await off_the_nail(-1, 326.0):
+		return false
+	if not await stand_at(178.7) or not await onto_nail(await be_shot(Vector2(166, 325))) or not await off_the_nail(1, 316.0):
+		return false
+	if not await stand_at(170.3) or not await onto_nail(await be_shot(Vector2(182, 315))) \
+			or not await onto_nail(await be_shot(Vector2(182, 315), 10)):
+		return false
+	await jump()
+	await wait(12)
+	hold(-1)
+	if not await until_landed(305.0, -INF, 168.0, 120):
+		return fail("over the sill %s" % where())
+	return await run_to(156.0, -1)
+
+
+## a jump held for `held` ticks while running on
+func cut_jump(x: float, direction: int, held: int) -> bool:
+	if not await run_to(x, direction):
+		return false
+	press("move_up")
+	await wait(held)
+	release("move_up")
+	await wait(3)
+	return not interrupted()
+
+
+func play_two_mirrors() -> bool:
+	var roof := saw_column(Vector2(128, 298))
+	if not await step_to(150.2, 305.0):
+		return false
+	for x: float in [148.4, 123.6, 100.6]:
+		if not await cut_jump(x, -1, 8) or not await until_landed(305.0):
+			return fail("the thorns under the glass at %s %s" % [x, where()])
+	if not await stand_at(85.8) or not await step_to(84.5, 302.0) or not await step_to(87.2, 298.0) or not await stand_at(86.8) \
+			or not await step_to(88.6, 295.0):
+		return false
+	for jump_at: Array in [[92.2, 7], [111.4, 9]]:
+		if not await cut_jump(jump_at[0], 1, jump_at[1]) or not await until_landed(295.0):
+			return fail("the thorns on the ceiling at %s %s" % [jump_at[0], where()])
+	if not await stand_at(120.6):
+		return false
+	await until(func() -> bool: return roof.call() > 130.0, 400)
+	await until(func() -> bool: return roof.call() < 128.4, 400)
+	if not await leap(cell().x, 1) or not await until_landed(295.0):
+		return fail("the saw on the ceiling %s" % where())
+	if not await cut_jump(134.4, 1, 9):
+		return fail("the hole %s" % where())
+	return await until_landed(295.0, 141.0)
+
+
+func recall() -> void:
+	press("recall")
+	await step()
+	release("recall")
+
+
+func play_one_second() -> bool:
+	if not await run_to(154.0, 1) or not await step_to(158.6, 291.0) or not await stand_at(158.4) or not await step_to(155.0, 288.0) \
+			or not await stand_at(153.8) or not await step_to(151.5, 285.0) or not await stand_at(134.5):
+		return false
+	var crusher := crusher_at(122.0, 278.0)
+	await until(func() -> bool: return crusher.state == Crusher.State.REST, 300)
+	await wait(40)
+	if not await run_to(122.6, -1):
+		return fail("into the pocket %s" % where())
+	hold(0)
+	await wait(12)
+	await recall()
+	await wait(40)
+	if cell().x < 125.0:
+		return fail("still in the pocket %s" % where())
+	if not await stand_at(150.2) or not await step_to(151.6, 281.0) or not await step_to(148.2, 278.0):
+		return false
+	if not await opened(barrier(147, 275)) or not await stand_at(147.8) or not await step_to(145.6, 275.0):
+		return false
+	if not await leap(143.4, -1) or not await until_landed(275.0, -INF, 134.6):
+		return fail("over the pit %s" % where())
+	if not await stand_at(130.6):
+		return false
+	var from := Engine.get_physics_frames()
+	if not await leap(133.6, 1):
+		return fail("back over the pit %s" % where())
+	await wait(4)
+	release("move_up")
+	await step()
+	await dash(1)
+	if not await until(func() -> bool: return plate(145, 275).is_on(), 90):
+		return fail("the far plate %s" % where())
+	hold(0)
+	await wait(maxi(0, 56 - (Engine.get_physics_frames() - from)))
+	await recall()
+	await wait(20)
+	return await run_to(125.0, -1) or fail("the gate of two times %s" % where())
+
+
+func jump_and_drift(direction: int, row: float, enough: float) -> bool:
+	hold(0)
+	await jump()
+	hold(direction)
+	await until(func() -> bool: return (cell().x - enough) * direction > 0.0, 60)
+	hold(0)
+	return await until_landed(row) or fail("drift onto row %s %s" % [row, where()])
+
+
+# the ring of saws measured from its lower left corner, clockwise, in cells
+func ring_spot(along: float) -> Vector2:
+	along = fposmod(along, 142.0)
+	if along < 57.0:
+		return Vector2(129.5, 261.5 - along)
+	if along < 71.0:
+		return Vector2(129.5 + along - 57.0, 204.5)
+	if along < 128.0:
+		return Vector2(143.5, 204.5 + along - 71.0)
+	return Vector2(143.5 - along + 128.0, 261.5)
+
+
+func ring_place(blade: Vector2) -> float:
+	if absf(blade.x - 129.5) < 0.05:
+		return 261.5 - blade.y
+	if absf(blade.y - 204.5) < 0.05:
+		return 57.0 + blade.x - 129.5
+	if absf(blade.x - 143.5) < 0.05:
+		return 71.0 + blade.y - 204.5
+	return 128.0 + 143.5 - blade.x
+
+
+## true when no saw comes near him or the shade during a hop from here over `edge` to `end`
+func hop_is_free(row: float, edge: float, end: float) -> bool:
+	var places: Array[float] = []
+	for saw: RailSaw in all_of("RailSaw"):
+		var blade := saw.blade_position() / T
+		if blade.x > 129.0 and blade.x < 144.0 and blade.y > 204.0 and blade.y < 262.0:
+			places.append(ring_place(blade))
+	var x := cell().x
+	var way := signf(end - edge)
+	var pace := 0.0
+	var air := -1
+	var gone := false
+	for tick in range(1, 75):
+		pace = minf(pace + 125.0 / 60.0, 13.75)
+		x += way * pace / 60.0
+		if (x - edge) * way > 0.0 and not gone:
+			gone = true
+			air = -2
+			pace = 13.75
+		var height := 0.0
+		if air != -1 or (x - edge) * way > 0.0:
+			air += 1
+			var t := maxf(air, 0.0) / 60.0
+			height = (370.0 * t - 490.0 * t * t) / T
+			if (x - end) * way > 0.0 or t > 0.5:
+				return true
+		var mine := Rect2(x - 0.55, row - height - 2.05, 1.1, 2.1)
+		var mirrored := Rect2(273.0 - x - 0.55, row - height - 2.05, 1.1, 2.1)
+		for place in places:
+			var blade := ring_spot(place + 5.0 * tick / 60.0)
+			if blade.clamp(mine.position, mine.end).distance_to(blade) < 0.75 \
+					or blade.clamp(mirrored.position, mirrored.end).distance_to(blade) < 0.75:
+				return false
+	return true
+
+
+## each hop: stand x, take-off x, landing x, row landed on
+func bead_hops(hops: Array) -> bool:
+	for h: Array in hops:
+		if not await stand_at(h[0]):
+			return false
+		var here := cell().y
+		if not await until(func() -> bool: return hop_is_free(here, h[1], h[2]), 900):
+			return fail("the saws never leave a gap %s" % where())
+		if not await leap(h[1], 1 if h[2] > h[0] else -1) or not await until_landed(h[3]):
+			return fail("hop onto row %s %s" % [h[3], where()])
+	return true
+
+
+func play_rosary() -> bool:
+	if not await stand_at(124.6) or not await step_to(123.2, 271.0) or not await stand_at(123.3) or not await step_to(125.6, 267.0) \
+			or not await stand_at(124.8) or not await jump_and_drift(1, 263.0, 126.0) or not await stand_at(126.6):
+		return false
+	if not await bead_hops([[126.6, 127.6, 134.0, 259.0], [134.6, 133.2, 125.0, 255.0], [124.4, 126.6, 133.5, 251.0],
+			[134.6, 133.2, 125.0, 247.0], [124.4, 126.6, 133.5, 243.0], [134.6, 133.2, 125.0, 239.0]]):
+		return false
+	if not await stand_at(124.6) or not await jump_and_drift(1, 235.0, 126.0):
+		return false
+	if not await bead_hops([[126.4, 127.6, 134.0, 235.0]]) or not await run_to(139.0, 1):
+		return false
+	return await bead_hops([[139.6, 141.6, 147.0, 231.0], [148.4, 146.4, 139.0, 227.0], [138.6, 140.6, 147.0, 223.0],
+			[148.4, 146.4, 139.0, 219.0], [138.6, 140.6, 147.0, 215.0], [148.4, 146.4, 139.0, 211.0], [138.6, 140.6, 147.0, 207.0]])
+
+
+func play_up_to_the_slabs() -> bool:
+	if not await stand_at(147.6):
+		return false
+	hold(0)
+	await jump()
+	await until(func() -> bool: return player().velocity.y > -60.0, 60)
+	press("move_up")
+	await dash(0)
+	await until(func() -> bool: return cell().y < 199.4, 40)
+	hold(1)
+	if not await until_landed(200.0, 149.6):
+		return fail("the last ledge %s" % where())
+	if not await stand_at(150.4) or not await step_to(151.8, 197.0):
+		return false
+	return await run_to(153.0, 1)
+
+
+## runs the glass from stone to stone while the saw below is away, then the lift
+func play_stone(start_after := 92) -> bool:
+	var saw := saw_column(Vector2(175, 199))
+	if not await stand_at(160.2):
+		return false
+	await until(func() -> bool: return saw.call() > 163.0, 600)
+	await until(func() -> bool: return saw.call() < 160.62, 600)
+	await wait(start_after)
+	if not await run_to(188.0, 1) or not await stand_at(188.8):
+		return fail("over the slabs %s" % where())
+	var lift := crusher_at(191.0, 188.0)
+	if not await until(func() -> bool: return lift.state == Crusher.State.REST, 400):
+		return fail("the lift never comes down")
+	hold(1)
+	await jump()
+	await until(func() -> bool: return cell().x > 191.0, 60)
+	release("move_up")
+	await stand_at(191.6, 30)
+	if not await until(func() -> bool: return cell().y < 187.2, 300):
+		return fail("the lift %s" % where())
+	return await run_to(150.6, -1)
+
+
+## lets go before each blade, falls for 10 ticks and hooks again
+func play_ride() -> bool:
+	if not await stand_at(148.4):
+		return false
+	var rail: RailHook = nearest("RailHook", Vector2(146.5, 181.5))
+	await wait(100)
+	if not await stand_at(148.4) or not await shoot(bite(rail)) or not await hooked_within(60):
+		return fail("the rail was not hooked %s" % where())
+	hold(0)
+	for x: float in [133.6, 125.6, 113.6, 104.6]:
+		if not await until(func() -> bool: return cell().x < x, 900):
+			return fail("the rail did not carry %s" % where())
+		_click(false)
+		hold(-1)
+		await wait(10)
+		point_mouse_at(bite(rail))
+		_click(true)
+		if not await hooked_within(40):
+			return fail("no hook after the blade at %s %s" % [x, where()])
+		await wait(20)
+		hold(0)
+	if not await until(func() -> bool: return cell().x < 95.8, 900):
+		return fail("the end of the ride %s" % where())
+	await let_go()
+	# the door at the foot of the wall may take him before he lands
+	var down := func() -> bool: return cell().y < 130.0 or landed_on(183.0)
+	return await until(down, 400) or fail("off the rail %s" % where())
+
+
+## steps off the plate and slams before the trapdoor far below shuts, when the saws are aside
+func play_blow() -> bool:
+	var saw := saw_column(Vector2(95, 188))
+	# edge x, row landed on, ticks after the top saw has turned at its left end
+	for stage: Array in [[90.4, 205.0, 10], [87.4, 226.0, 80]]:
+		if not await stand_at(stage[0]):
+			return false
+		await until(func() -> bool: return saw.call() < 90.8, 130)
+		await until(func() -> bool: return saw.call() >= 90.8, 130)
+		await wait(stage[2])
+		hold(-1)
+		if not await until(func() -> bool: return not player().is_on_floor(), 120):
+			return fail("no edge %s" % where())
+		hold(0)
+		await wait(1)
+		await slam()
+		await until(func() -> bool: return player().is_on_floor(), 120)
+		if absf(cell().y - stage[1]) > 0.3:
+			return fail("the trapdoor was shut %s" % where())
+		await wait(8)
+	return true
+
+
+## `ticks_after` the top left hammer starts to shake
+func on_the_beat(ticks_after: int) -> bool:
+	var hammer := crusher_at(106.0, 227.0)
+	await until(func() -> bool: return hammer.state == Crusher.State.IDLE, 300)
+	if not await until(func() -> bool: return hammer.state != Crusher.State.IDLE, 300):
+		return fail("the hammer never strikes")
+	await wait(ticks_after)
+	return true
+
+
+## up through the hole in the middle wall
+func over_the_wall(direction: int, clear: float) -> bool:
+	hold(0)
+	await jump()
+	await until(func() -> bool: return player().velocity.y > -60.0, 60)
+	press("move_up")
+	await dash(0)
+	hold(direction)
+	return await until(func() -> bool: return (cell().x - clear) * direction > 0.0, 90) or fail("the hole in the wall %s" % where())
+
+
+func play_four_panes(first := 6, second := 63) -> bool:
+	if cell().x < 97.0 and not await run_to(98.4, 1):
+		return false
+	hold(0)
+	if not await until_landed(244.0) or not await stand_at(102.0) or not await on_the_beat(first):
+		return fail("the top left pane %s" % where())
+	if not await run_to(107.6, 1) or not await stand_at(108.0) or not await over_the_wall(1, 110.4):
+		return fail("first crossing %s" % where())
+	if not await until_landed(244.0) or not await stand_at(116.0) or not await run_to(120.4, 1):
+		return fail("the top right pane %s" % where())
+	hold(0)
+	if not await until_landed(259.0) or not await stand_at(116.0) or not await on_the_beat(second):
+		return fail("the bottom right pane %s" % where())
+	if not await run_to(111.4, -1) or not await stand_at(111.0) or not await over_the_wall(-1, 108.6):
+		return fail("second crossing %s" % where())
+	if not await until_landed(259.0) or not await stand_at(102.0):
+		return fail("the bottom left pane %s" % where())
+	return await run_to(94.6, -1)
+
+
+func play_door() -> bool:
+	if not await run_to(82.6, -1):
+		return fail("to the shaft %s" % where())
+	hold(0)
+	if not await until_landed(286.0) or not await stand_at(79.6):
+		return fail("down the shaft %s" % where())
+	var saw := saw_column(Vector2(62, 284))
+	await until(func() -> bool: return saw.call() < 64.0, 400)
+	await until(func() -> bool: return saw.call() > 66.6, 400)
+	hold(-1)
+	return await until(func() -> bool: return level.is_completed(), 120) or fail("missed the exit %s" % where())
+
+
+## a jump on the run, let go of after `held` ticks, followed until he lands
+func hop_over(x: float, held: int) -> bool:
+	if not await run_to(x, 1):
+		return false
+	press("move_up")
+	for i in 90:
+		await step()
+		if i == held or player().velocity.y > 0.0:
+			release("move_up")
+		if interrupted() or (i > 6 and player().is_on_floor()):
+			break
+	release("move_up")
+	return not interrupted()
+
+
+## every ledge: waits for the saw ahead, then crosses the floor that gives way without a stop
+func play_giving_floor() -> bool:
+	# ledge x, saw column, its turn, ticks after it, jumps as x and ticks held, next ledge x
+	var spans: Array[Array] = [
+		[102.5, 113.0, false, 24, [], 120.8],
+		[121.5, 134.0, false, 99, [[126.4, 90]], 138.8],
+		[139.5, 146.0, false, 87, [], 156.8],
+		[157.5, 167.0, true, 12, [[162.0, 90]], 174.8],
+		[175.5, 190.0, false, 36, [[179.3, 3]], 192.8],
+	]
+	if cell().y > 150.0:
+		hold(-1 if cell().x > 94.0 else 1)
+		if not await until(func() -> bool: return cell().y < 130.0, 300):
+			return fail("the door at the wall %s" % where())
+		await stop()
+	for span: Array in spans:
+		if not await stand_at(span[0]):
+			return fail("no ledge %s" % where())
+		var near := Vector2(span[1], 122.0)
+		var along: bool = span[2]
+		var saw := saw_column(near) if along else saw_row(near)
+		var mark := 171.0 if along else 125.5
+		await until(func() -> bool: return saw.call() > mark, 600)
+		await until(func() -> bool: return saw.call() <= mark, 600)
+		await wait(span[3])
+		hold(1)
+		for jumping: Array in span[4]:
+			if not await hop_over(jumping[0], jumping[1]):
+				return fail("the jump over the floor %s" % where())
+		if not await run_to(span[5], 1) or not landed_on(120.0):
+			return fail("fell through the floor %s" % where())
+	hold(1)
+	return await until_landed(146.0) or fail("down the shaft %s" % where())
+
+
+## jumps off to the left and glides from the peak on
+func fly_off(x: float) -> bool:
+	if not await run_to(x, -1):
+		return false
+	await jump()
+	await until(func() -> bool: return player().velocity.y > -10.0, 60)
+	release("move_up")
+	await wait(1)
+	return not interrupted()
+
+
+## the one dash of a flight, upwards, and the glide goes on
+func climb_in_flight() -> void:
+	release("move_up")
+	await wait(1)
+	press("move_up")
+	await dash(0)
+	await wait(9)
+
+
+## sinks under what waits for his reflection, climbs, and on the second flight climbs only behind the blade
+func play_one_breath(sink_at := 178.0, sink_to := 146.4, first := 164.0, second := 115.6) -> bool:
+	if not await stand_at(189.0) or not await fly_off(186.0):
+		return fail("no first flight")
+	if not await glide(-1, func() -> bool: return cell().x < sink_at):
+		return fail("before the blades")
+	release("move_up")
+	await until(func() -> bool: return cell().y > sink_to, 60)
+	if not await glide(-1, func() -> bool: return cell().x < first):
+		return fail("over the first blades")
+	await climb_in_flight()
+	if not await glide(-1, func() -> bool: return cell().x < 151.0) :
+		return fail("the first flight")
+	release("move_up")
+	if not await until_landed(149.0) or not await stand_at(149.0) or not await fly_off(146.0):
+		return fail("the rock in the middle")
+	if not await glide(-1, func() -> bool: return cell().x < second):
+		return fail("the long flight")
+	await climb_in_flight()
+	if not await glide(-1, func() -> bool: return cell().x < 102.6):
+		return fail("the end of the long flight")
+	release("move_up")
+	hold(-1)
+	if not await until(func() -> bool: return cell().y > 170.0, 300):
+		return fail("the door at the far end")
+	hold(0)
+	return await until_landed(183.0) or fail("off the ride ledge %s" % where())

@@ -154,7 +154,7 @@ particles_anim_loop = false
 [node name="PaleChapelVista" type="Node2D"]
 z_index = -5
 script = ExtResource("view")
-region = Rect2(-8, -8, 1296, 4624)
+region = Rect2(-8, -8, 1296, 4592)
 closed = true
 calm = 0.62
 

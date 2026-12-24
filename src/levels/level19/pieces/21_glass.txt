@@ -1,0 +1,18 @@
+; A pale line with glints on every glass floor, so that glass can be told from stone
+origin: 0,0
+map:
+ 
+objects:
+@32,286 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(55,1)
+@60,286 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(1,1)
+@128,295 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(81,-1)
+@125,305 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(85,1)
+@164,197 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(7,1)
+@174,197 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(7,1)
+@184,197 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(7,1)
+@107,244 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(21,1)
+@118,244 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(1,1)
+@6,286 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(3,-1)
+@34,286 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(53,-1)
+@98,244 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(3,-1)
+@109,244 scene=res://levels/level19/glass/mirror_glass.tscn scale=Vector2(19,-1)

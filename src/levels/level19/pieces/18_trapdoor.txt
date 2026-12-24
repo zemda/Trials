@@ -1,0 +1,16 @@
+; closes skip B: trapdoor over the early hole
+origin: 18,160
+map:
+p         
+          
+          
+         .
+          
+          
+          
+          
+          
+        G 
+objects:
+@18,160 channel="hall" latch=true
+@26,169 tiles=2 direction=1 channel="hall"
