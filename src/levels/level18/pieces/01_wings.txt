@@ -1,0 +1,76 @@
+; 01_wings: the crossing behind the old exit, then five great stars over four towers
+origin: 877,0
+map:
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                     Y                     Y                     Y                     Y                     Y                                        
+                                                                                                                                                      
+                                           ####                     ####                     ####                                                     
+                                           ####                     ####                     ####                                                     
+                                           ####                     ####                     ####                                                     
+                                           ####                     ####                     ####                                                     
+                                           ####                     ####                     ####                                                     
+                                           ####                     ####                     ####                                                     
+                                           ####                     ####                     ####                                                     
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                         ###                      Y                                                                   
+                               ###                       ###                      #                         Y                                         
+                               ###                       ###                     ###                        #                                         
+                               ###                       ###                     ###                       ###                                        
+                               ###                       ###                     ###                       ###             ####################       
+#########                      ###                       ###                     ###                       ###             ####################       
+#########                      ###                       ###                     ###                       ###             ####################       
+#########                      ###                       ###                     ###                       ###             ####################       
+                               ###                       ###                     ###                       ###             ####################   Y   
+                               ###                       ###                     ###                       ###                                        
+                               ###                       ###                     ###                       ###                                        
+                               ###                                               ###                       ###                                        
+                                                                                                           ###                                        
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+                                                                                                                                                      
+objects:
+@898,18 radius=336 strength=900 core_radius=10
+@920,18 radius=336 strength=900 core_radius=10
+@942,18 radius=336 strength=900 core_radius=10
+@964,18 radius=336 strength=900 core_radius=10
+@986,18 radius=336 strength=600 core_radius=10
+@959,30 radius=48 strength=150 core_radius=10
+@985,31 radius=48 strength=150 core_radius=10
+@1023,38 radius=112 strength=1500 core_radius=8

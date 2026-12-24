@@ -1,0 +1,96 @@
+; 04_lift: stars climb in a pipe, one every 11.2 s; the next flag on top
+origin: 1216,0
+map:
+                                
+                                
+                                
+                                
+           ************         
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                      C         
+ ###             ###############
+ ###             ###############
+ ###             ###############
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###   Y         ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###         Y   ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###   Y         ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+ ###             ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+####             ###            
+####             ###            
+####             ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+                 ###            
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+objects:
+@1227,4 path=1227,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.896081
+@1228,4 path=1228,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.977431
+@1229,4 path=1229,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.05878
+@1230,4 path=1230,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.140129
+@1231,4 path=1231,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.221478
+@1232,4 path=1232,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.302827
+@1233,4 path=1233,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.384177
+@1234,4 path=1234,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.465526
+@1235,4 path=1235,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.546875
+@1236,4 path=1236,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.628224
+@1237,4 path=1237,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.709573
+@1238,4 path=1238,4;1396,4;1396,86;1226,86;1226,4 loop=true speed=60 blade_radius=10 phase=0.790923
+@1223,28 radius=48 strength=150 core_radius=14
+@1229,37 radius=48 strength=150 core_radius=14
+@1223,46 radius=48 strength=150 core_radius=14

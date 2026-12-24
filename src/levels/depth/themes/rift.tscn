@@ -227,6 +227,45 @@ position = Vector2(6584, 232)
 [node name="Anchor6" parent="Rails" instance=ExtResource("10_anchor")]
 position = Vector2(6584, 456)
 
+[node name="Anchor7" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(19624, 72)
+
+[node name="Anchor8" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(22344, 72)
+
+[node name="Anchor9" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(25480, 200)
+
+[node name="Anchor10" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(25736, 264)
+
+[node name="Anchor11" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(26536, 264)
+
+[node name="Anchor12" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(26792, 328)
+
+[node name="Anchor13" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(27608, 328)
+
+[node name="Anchor14" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(28232, 72)
+
+[node name="Anchor15" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(29928, 72)
+
+[node name="Anchor16" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(29928, 664)
+
+[node name="Anchor17" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(29128, 664)
+
+[node name="Anchor18" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(29128, 312)
+
+[node name="Anchor19" parent="Rails" instance=ExtResource("10_anchor")]
+position = Vector2(29576, 312)
+
 [node name="Loose" type="Node2D" parent="." groups=["depth_full"]]
 z_index = -2
 script = ExtResource("6_plane")
@@ -300,6 +339,105 @@ position = Vector2(13132, 641)
 
 [node name="Stones23" parent="Loose" instance=ExtResource("7_stones")]
 position = Vector2(13721, 458)
+
+[node name="Stones24" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(14100, 664)
+
+[node name="Stones25" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(14557, 344)
+
+[node name="Stones26" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(15028, 597)
+
+[node name="Stones27" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(15490, 626)
+
+[node name="Stones28" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(15971, 351)
+
+[node name="Stones29" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(16439, 390)
+
+[node name="Stones30" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(16905, 259)
+
+[node name="Stones31" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(17388, 275)
+
+[node name="Stones32" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(17853, 798)
+
+[node name="Stones33" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(18318, 889)
+
+[node name="Stones34" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(18804, 906)
+
+[node name="Stones35" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(19266, 699)
+
+[node name="Stones36" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(20204, 407)
+
+[node name="Stones37" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(20687, 366)
+
+[node name="Stones38" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(21154, 343)
+
+[node name="Stones39" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(21639, 356)
+
+[node name="Stones40" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(22107, 128)
+
+[node name="Stones41" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(22593, 464)
+
+[node name="Stones42" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(23052, 214)
+
+[node name="Stones43" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(23545, 557)
+
+[node name="Stones44" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(24045, 256)
+
+[node name="Stones45" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(24536, 588)
+
+[node name="Stones46" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(24994, 554)
+
+[node name="Stones47" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(25474, 501)
+
+[node name="Stones48" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(25930, 323)
+
+[node name="Stones49" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(26417, 511)
+
+[node name="Stones50" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(26901, 378)
+
+[node name="Stones51" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(27401, 593)
+
+[node name="Stones52" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(27881, 173)
+
+[node name="Stones53" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(28362, 412)
+
+[node name="Stones54" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(28842, 97)
+
+[node name="Stones55" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(29323, 645)
+
+[node name="Stones56" parent="Loose" instance=ExtResource("7_stones")]
+position = Vector2(29788, 695)
 
 [node name="Crumbs" parent="." instance=ExtResource("landing")]
 texture = ExtResource("pieces")

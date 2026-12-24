@@ -20,6 +20,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/rag_b.svg" id="rag_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/rag_c.svg" id="rag_c"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/round_ruin.png" id="round_ruin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/bell_tower.png" id="bell_tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/viaduct.png" id="viaduct"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/rose_frame.png" id="rose_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rift/life/eye_glow.png" id="eye_glow"]
+
 [sub_resource type="Animation" id="Creak"]
 resource_name = "creak"
 length = 11.0
@@ -90,6 +96,16 @@ fold_shade = 0.25
 sway = 0.15
 push_radius = 0.0
 
+[node name="Beyond" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+distant = true
+near_scale = 0.12
+far_scale = 0.12
+
+[node name="RoundRuin" type="Sprite2D" parent="Beyond"]
+position = Vector2(3533, 72)
+texture = ExtResource("round_ruin")
+
 [node name="Far" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
 structure = ExtResource("11_far")
@@ -119,6 +135,14 @@ period = 110.0
 texture = ExtResource("15_minster")
 centered = false
 offset = Vector2(-345, -32)
+
+[node name="BellTower" type="Sprite2D" parent="Far"]
+position = Vector2(8260, 300)
+texture = ExtResource("bell_tower")
+
+[node name="Viaduct" type="Sprite2D" parent="Far"]
+position = Vector2(9120, 150)
+texture = ExtResource("viaduct")
 
 [node name="Middle" type="SubViewport" parent="."]
 script = ExtResource("2_plane")
@@ -277,6 +301,14 @@ libraries = {
 &"": SubResource("Door")
 }
 autoplay = "creak"
+
+[node name="RoseFrame" type="Sprite2D" parent="Near"]
+position = Vector2(19523, 300)
+texture = ExtResource("rose_frame")
+
+[node name="EyeGlow" type="Sprite2D" parent="Near"]
+position = Vector2(24090, 394)
+texture = ExtResource("eye_glow")
 
 [node name="Dust" type="CPUParticles2D" parent="Near" groups=["depth_full"]]
 amount = 26

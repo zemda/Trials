@@ -1,0 +1,20 @@
+; 00_sink_wall: the wall behind the sink goes on upwards, nobody flies over it any more
+origin: 465,-6
+map:
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+###
+objects:

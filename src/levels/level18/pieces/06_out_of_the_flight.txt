@@ -1,0 +1,96 @@
+; 06_out_of_the_flight: slam out of the flight onto the plate, recall back into it
+origin: 1420,-20
+map:
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+               Y        ###           
+                        ###           
+                        ###           
+                        G             
+                                      
+                                      
+                                      
+                                      
+                                      
+                        ############# 
+                        ############# 
+                        ############# 
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+              ppppp     ###           
+            #########   ###           
+            #########   ###           
+            #########   ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                        ###           
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+objects:
+@1435,12 radius=208 strength=600 core_radius=8
+@1444,15 channel="door" tiles=6 direction=0 hurry=8
+@1434,36 channel="door" heavy=true tiles=1 linger=1.6
+@1435,36 channel="door" heavy=true tiles=1 linger=1.6
+@1436,36 channel="door" heavy=true tiles=1 linger=1.6
+@1437,36 channel="door" heavy=true tiles=1 linger=1.6
+@1438,36 channel="door" heavy=true tiles=1 linger=1.6
+@1431,23 scene=res://nodes/environment/world/camera_rest/camera_rest.tscn size=Vector2i(26,30) look=Vector2(0,1)

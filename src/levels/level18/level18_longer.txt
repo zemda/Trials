@@ -1,0 +1,20 @@
+; Level 18 longer: goes to src/levels/level18/level18_longer.txt, the maps to src/levels/level18/pieces/
+; Nothing old moves, the new part hangs behind the old exit slab (columns 812-826).
+piece: pieces/00_sink_wall.txt
+piece: pieces/00_recall_column.txt
+piece: pieces/01_wings.txt
+piece: pieces/02_heavy_street.txt
+piece: pieces/03_underside.txt
+piece: pieces/04_lift.txt
+piece: pieces/05_comet.txt
+piece: pieces/06_out_of_the_flight.txt
+piece: pieces/07_broken_rose.txt
+piece: pieces/08_changing_lights.txt
+piece: pieces/09_into_the_eye.txt
+remove: Checkpoint
+remove: Checkpoint2
+remove: Checkpoint4
+remove: Checkpoint6
+remove: Checkpoint7
+exit: 1853,34
+camera.right: 30096

@@ -34,6 +34,7 @@ reach = 0.6
 size_range = Vector2(0.9, 1.1)
 mirrors = false
 drift = 0.0
+bounds = Array[Rect2]([Rect2(-4096, -4096, 26576, 8192), Rect2(24576, -4096, 4144, 8192), Rect2(30080, -4096, 4096, 8192)])
 seed_value = 10
 
 [node name="Lamps" type="Node2D" parent="."]
@@ -51,6 +52,7 @@ reach = 0.72
 size_range = Vector2(0.88, 1.02)
 mirrors = false
 drift = 0.0
+bounds = Array[Rect2]([Rect2(-4096, -4096, 26576, 8192), Rect2(24576, -4096, 4144, 8192), Rect2(30080, -4096, 4096, 8192)])
 seed_value = 5
 
 [node name="Chimneys" type="Node2D" parent="."]
@@ -68,6 +70,7 @@ reach = 0.72
 size_range = Vector2(0.88, 1.02)
 mirrors = false
 drift = 0.0
+bounds = Array[Rect2]([Rect2(-4096, -4096, 26576, 8192), Rect2(24576, -4096, 4144, 8192), Rect2(30080, -4096, 4096, 8192)])
 seed_value = 8
 
 [node name="Pavements" type="Node2D" parent="." groups=["depth_full"]]
@@ -85,6 +88,7 @@ reach = 0.6
 size_range = Vector2(0.9, 1.1)
 mirrors = false
 drift = 0.0
+bounds = Array[Rect2]([Rect2(-4096, -4096, 26576, 8192), Rect2(24576, -4096, 4144, 8192), Rect2(30080, -4096, 4096, 8192)])
 seed_value = 187
 
 [node name="Flakes" type="MultiMeshInstance2D" parent="." groups=["depth_full"]]
