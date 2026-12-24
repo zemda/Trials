@@ -8,10 +8,23 @@
 [ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/life/powder.svg" id="pieces"]
 
+[ext_resource type="PackedScene" path="res://levels/depth/vista/ice_cavern_under_vista.tscn" id="under_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/ice_cavern_den_vista.tscn" id="den_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/ice_cavern_stampede_vista.tscn" id="stampede_vista"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/ice_cavern_hoist_vista.tscn" id="hoist_vista"]
+
 [node name="Depth" instance=ExtResource("1_theme")]
 light = ExtResource("3_light")
 
 [node name="Vista" parent="." instance=ExtResource("4_vista")]
+
+[node name="UnderVista" parent="." instance=ExtResource("under_vista")]
+
+[node name="DenVista" parent="." instance=ExtResource("den_vista")]
+
+[node name="StampedeVista" parent="." instance=ExtResource("stampede_vista")]
+
+[node name="HoistVista" parent="." instance=ExtResource("hoist_vista")]
 
 [node name="Thickness" parent="." index="0"]
 palette = ExtResource("2_pal")

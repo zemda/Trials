@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/structure/hoist.png" id="boards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ice_cavern/structure/headframe.png" id="head"]
+
+[node name="IceCavernHoistVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+region = Rect2(5488, -224, 128, 2192)
+calm = 0.5
+
+[node name="Boards" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("boards")
+art_offset = Vector2(0, 0)
+stacked = true
+near_scale = 0.92
+far_scale = 0.91
+
+[node name="Head" type="SubViewport" parent="."]
+script = ExtResource("plane")
+structure = ExtResource("head")
+art_offset = Vector2(5072, -221)
+stacked = false
+near_scale = 0.93
+far_scale = 0.92

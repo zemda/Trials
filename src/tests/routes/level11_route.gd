@@ -1,38 +1,81 @@
-extends LevelRoute
+extends "res://tests/routes/level11_deep_moves.gd"
 ## Level 11 "Rime"
 
 const HOOK_BODY := Vector2(8, 2.5)
 const PIT_SPACING := 20.0
 const FLOOR_ROWS: Array[int] = [-8, -1, 6, 13, 20]
+## plate that stays down and opens lids of the shaft, by the leg that presses it
+const LID_PLATES := {3: Vector2(358.8, 56), 4: Vector2(228.8, 108)}
 
 var door_margin := -1
 
 
 func _init() -> void:
 	super("res://levels/level11/Level11.tscn")
-	leg("shrine", _shrine)
-	leg("bridge, plate and chasm", _bridge_plate_and_chasm, Vector2(18.5, 30))
-	leg("launches", _launches, Vector2(110.5, 44))
-	leg("steps, bounce and icefall", _steps_bounce_and_icefall, Vector2(146.5, -16))
-	leg("echo", _echo, Vector2(260.5, -8))
-	leg("floors", _floors, Vector2(293.5, -8))
+	leg("shrine to the echo", _old_way)
+	new_leg("floors, matador and press", _down, Vector2(293.5, -8))
+	new_leg("backs, dive, mount and ride", _backs, Vector2(481.5, 10))
+	new_leg("plumb line, echoes and pits", _ice, Vector2(364.5, 56))
+	new_leg("hunt, pack and drum", _hunt, Vector2(324.5, 91))
+	new_leg("sleepers, cull and two weights", _herd, Vector2(396.5, 72))
+	new_leg("pair and shot", _pair, Vector2(446.5, 109))
 
 
-func _shrine() -> bool:
-	return await play_shrine() and await walk_to_the_checkpoint()
+func _old_way() -> bool:
+	return await play_shrine() and await _bridge_plate_and_chasm() and await _launches() and await _steps_bounce_and_icefall() and await _echo()
 
 
-## a checkpoint after the shrine is only ever reached with the slam in hand
+func _down() -> bool:
+	if not await _floors() or not await play_three_floors():
+		return false
+	return await play_matador() and await play_press() and await walk_to_the_checkpoint()
+
+
+func _backs() -> bool:
+	return await play_backs() and await play_dive() and await play_mount() and await play_ride()
+
+
+## the ride ends on the far side of the flag, the plate behind it opens the lids
+func _ice() -> bool:
+	if not await stand_at(358.8) or not await smash(5):
+		return fail("plumb: the plate behind the ride")
+	if not (await play_plumb_line() and await play_against_myself() and await play_fetch_the_step()):
+		return false
+	# the flag is passed on the way, the leg ends on it
+	return await stand_at(324.5)
+
+
+func _hunt() -> bool:
+	return await play_hunt() and await play_pack_ladder() and await play_drum() and await walk_to_the_checkpoint()
+
+
+func _herd() -> bool:
+	if not await play_sleepers() or not await play_way_in() or not await play_cull():
+		return false
+	return await play_two_weights() and await walk_to_the_checkpoint()
+
+
+func _pair() -> bool:
+	return await play_pair() and await play_shot()
+
+
+## a checkpoint after the shrine is only ever reached with the slam in hand and the plates on the way down
 func respawn_at(index: int) -> void:
 	if index > 0:
 		player().abilities.grant(AbilityCatalog.flag(PlayerAbilities.SLAM))
+		await release_inputs()
+		for leg_index: int in LID_PLATES:
+			if index > leg_index:
+				player().teleport(LID_PLATES[leg_index] * T)
+				player().velocity = Vector2.ZERO
+				await physics_frames(30)
 	await super(index)
 
 
 func _bridge_plate_and_chasm() -> bool:
 	if not await play_bridge() or not await walk_on_to(48.5) or not await play_plate():
 		return false
-	return await walk_on_to(79.5) and await play_chasm() and await walk_to_the_checkpoint()
+	return await walk_on_to(79.5) and await play_chasm() and await walk_on_to(110.5)
 
 
 func _launches() -> bool:
@@ -40,7 +83,7 @@ func _launches() -> bool:
 		return false
 	if not await play_launch(133.5, 1, 4, 125.0) or not await walk_on_to(126.5):
 		return false
-	return await play_launch(122.5, -1, -16, 131.0) and await run_on_to_the_checkpoint(1)
+	return await play_launch(122.5, -1, -16, 131.0) and await walk_on_to(146.5)
 
 
 func _steps_bounce_and_icefall() -> bool:
@@ -48,7 +91,7 @@ func _steps_bounce_and_icefall() -> bool:
 		return false
 	if not await walk_on_to(193.5) or not await play_bounce() or not await walk_on_to(210.5):
 		return false
-	return await play_icefall() and await walk_to_the_checkpoint()
+	return await play_icefall() and await walk_on_to(260.5)
 
 
 func _echo() -> bool:
@@ -56,9 +99,10 @@ func _echo() -> bool:
 
 
 func _floors() -> bool:
-	if not await play_floors(4) or not await walk_on_to(306.5):
+	if not await play_floors(4):
 		return false
-	return await play_launch(319.5, 1, -2, 322.5) and await walk_on_to(325.5) and await run_on_to_the_checkpoint(1)
+	# no walking back, the hound comes down the same slot
+	return await play_launch(319.5, 1, -2, 322.5) and await walk_on_to(325.5)
 
 
 func walk_on_to(cell_x: float) -> bool:
@@ -249,6 +293,12 @@ func play_floors(last: int, late := 0) -> bool:
 	return true
 
 
+## the hounds catch up while he waits, he hops over the lunge
+func hound_about_to_lunge() -> bool:
+	return all_of("Hound").any(func(hound: Hound) -> bool:
+		return is_in(hound, &"CROUCH") and hound.global_position.distance_to(player().global_position) < 4.0 * T)
+
+
 func play_floor(index: int, late := 0) -> bool:
 	var floor_row := FLOOR_ROWS[index]
 	var slot_x := 310.5 if index % 2 == 0 else 301.5
@@ -257,7 +307,11 @@ func play_floor(index: int, late := 0) -> bool:
 	if not await run_to(slot_x - 3.0 * direction, direction, 150):
 		return fail("floor %d: run to the slot" % index)
 	hold(0)
-	if not await until(func() -> bool: return crusher_up(crusher), 300):
+	var lifted := func() -> bool:
+		if player().is_on_floor() and hound_about_to_lunge():
+			press("move_up")
+		return crusher_up(crusher) and player().is_on_floor()
+	if not await until(lifted, 300):
 		return fail("floor %d: the crusher never lifts" % index)
 	await wait(late)
 	if not await run_to(slot_x, direction, 60):

@@ -113,6 +113,7 @@ particles_anim_loop = false
 [node name="IceCavernVista" type="Node2D"]
 z_index = -5
 script = ExtResource("view")
+region = Rect2(-160, -480, 5328, 1280)
 closed = true
 calm = 0.7
 
