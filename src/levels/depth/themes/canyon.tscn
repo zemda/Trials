@@ -27,12 +27,14 @@
 script = ExtResource("5_support")
 scene = ExtResource("6_column")
 min_length = 12
+max_length = 44
 max_thickness = 45
 max_drop = 1
 min_drop = -1
 spacing = 20
 centred = true
 keep_clear = 40.0
+caves = false
 
 [sub_resource type="Resource" id="Spires"]
 script = ExtResource("5_support")
@@ -43,6 +45,7 @@ max_thickness = 17
 max_drop = 1
 min_drop = -1
 centred = true
+caves = false
 
 [sub_resource type="Resource" id="Needles"]
 script = ExtResource("5_support")
@@ -52,6 +55,7 @@ max_length = 3
 max_drop = 1
 min_drop = -1
 centred = true
+caves = false
 
 [sub_resource type="Resource" id="Jars"]
 script = ExtResource("15_surface")
