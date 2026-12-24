@@ -1,0 +1,28 @@
+; Level 08, the longer version
+; rock first, then the rooms cut into it
+piece: pieces/00_mountain.txt
+piece: pieces/01_ballast.txt
+piece: pieces/02_plunge.txt
+piece: pieces/03_drop_forge.txt
+piece: pieces/04_yard.txt
+piece: pieces/05_two_lanes.txt
+piece: pieces/06_borrowed_seconds.txt
+piece: pieces/07_two_hammers.txt
+piece: pieces/08_three_doors.txt
+piece: pieces/08b_right_ledge.txt
+piece: pieces/09_coasting.txt
+piece: pieces/10_gear_train.txt
+piece: pieces/11_timetable.txt
+piece: pieces/12_man_engine.txt
+piece: pieces/13_convoy.txt
+piece: pieces/14_against_the_belt.txt
+piece: pieces/15_long_shift.txt
+remove: Checkpoint
+remove: Checkpoint2
+remove: Checkpoint3
+remove: Checkpoint4
+remove: Checkpoint6
+remove: Checkpoint7
+remove: Checkpoint8
+exit: 983,-61
+camera.right: 15968

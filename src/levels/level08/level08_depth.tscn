@@ -9,13 +9,33 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/shelf_bracket.svg" id="7_shelf_bracket"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/crate_shelf.svg" id="8_crate_shelf"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/sky_dawn_foreground.tscn" id="98_fg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/hammer_frame.png" id="n_hammer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/wheel_hub.png" id="n_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/strut.svg" id="n_strut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/conveyor_side.png" id="n_belt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/pier_truss.png" id="n_truss"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/end_lamp.svg" id="n_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/forge_glow.png" id="n_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sky_dawn/props/broken_window.png" id="n_window"]
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
 [node name="ForegroundSet" parent="." instance=ExtResource("98_fg")]
 
+[node name="Winches" parent="ForegroundSet" index="0"]
+bounds = Array[Rect2]([Rect2(-4000, -4000, 18600, 8000), Rect2(15520, -4000, 4000, 8000)])
+
+[node name="Stacks" parent="ForegroundSet" index="1"]
+bounds = Array[Rect2]([Rect2(-4000, -4000, 18600, 8000), Rect2(15520, -4000, 4000, 8000)])
+
+[node name="Stagings" parent="ForegroundSet" index="2"]
+bounds = Array[Rect2]([Rect2(-4000, -4000, 18600, 8000), Rect2(15520, -4000, 4000, 8000)])
+
 [node name="Clouds" parent="ForegroundSet" index="3"]
-bounds = Array[Rect2]([Rect2(2400, -1500, 3700, 1150)])
+bounds = Array[Rect2]([Rect2(2400, -1500, 3700, 1150), Rect2(8000, -1500, 8000, 1100)])
 
 [node name="Slings" parent="ForegroundSet" index="4"]
 bounds = Array[Rect2]([Rect2(2400, -1500, 3700, 1150)])
@@ -88,6 +108,927 @@ centered = false
 [node name="CrateShelf" type="Sprite2D" parent="Carriers"]
 position = Vector2(2512, 261)
 texture = ExtResource("8_crate_shelf")
+centered = false
+
+[node name="SeamRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(5894, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 296)
+
+[node name="SeamHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(5889, -844)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="ChuteOneRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(6134, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 256)
+
+[node name="ChuteOneHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(6129, -884)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="ChuteTwoRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(6486, -728)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 56)
+
+[node name="ChuteTwoHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(6481, -676)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="ChuteThreeRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(6214, -488)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 72)
+
+[node name="ChuteThreeHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(6209, -420)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="ForgeUpper1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(7288, 896)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="ForgeUpper2" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(7416, 896)
+scale = Vector2(0.742188, 0.742188)
+texture = ExtResource("n_glow")
+
+[node name="ForgeUpper3" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(7544, 896)
+scale = Vector2(0.742188, 0.742188)
+texture = ExtResource("n_glow")
+
+[node name="ForgeUpper4" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(7672, 896)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="ForgeLower1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(7864, 1024)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="ForgeLower2" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(7992, 1024)
+scale = Vector2(0.742188, 0.742188)
+texture = ExtResource("n_glow")
+
+[node name="ForgeLower3" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(8120, 1024)
+scale = Vector2(0.742188, 0.742188)
+texture = ExtResource("n_glow")
+
+[node name="ForgeLower4" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(8248, 1024)
+scale = Vector2(0.742188, 0.742188)
+texture = ExtResource("n_glow")
+
+[node name="ForgeLower5" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.45, 0.16, 0.5)
+position = Vector2(8376, 1024)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="CraneMast1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8862, 536)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 80)
+
+[node name="CraneJib1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8816, 562)
+rotation = -1.5707964
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 128)
+
+[node name="CraneMast2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9150, 536)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="CraneJib2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9104, 562)
+rotation = -1.5707964
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 128)
+
+[node name="CraneMast3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9742, 536)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 80)
+
+[node name="CraneJib3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9696, 562)
+rotation = -1.5707964
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 288)
+
+[node name="LaneHanger1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10302, 488)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="LaneHanger2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10638, 488)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="LaneHanger3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10974, 488)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="LaneHanger4" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11310, 488)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="LaneHanger5" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11646, 488)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="LaneHanger6" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11982, 488)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 96)
+
+[node name="LoanHanger1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(12606, 536)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 112)
+
+[node name="LoanHanger2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13278, 568)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 80)
+
+[node name="LoanHanger3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13534, 568)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 80)
+
+[node name="LoanHanger4" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14014, 408)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 240)
+
+[node name="HammerRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14174, 408)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 68)
+
+[node name="HammerRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14286, 408)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 68)
+
+[node name="HammerFrame1" type="Sprite2D" parent="Carriers"]
+position = Vector2(14232, 616)
+texture = ExtResource("n_hammer")
+
+[node name="HammerLight1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(14232, 616)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="HammerRope3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14622, 24)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 100)
+
+[node name="HammerRope4" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14734, 24)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 100)
+
+[node name="HammerFrame2" type="Sprite2D" parent="Carriers"]
+position = Vector2(14680, 264)
+texture = ExtResource("n_hammer")
+
+[node name="HammerLight2" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(14680, 264)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="HammerRope5" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13662, -152)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 132)
+
+[node name="HammerRope6" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13774, -152)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 132)
+
+[node name="HammerFrame3" type="Sprite2D" parent="Carriers"]
+position = Vector2(13720, 120)
+texture = ExtResource("n_hammer")
+
+[node name="HammerLight3" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(13720, 120)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="HammerRope7" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10894, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 268)
+
+[node name="HammerRope8" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11006, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 268)
+
+[node name="HammerFrame4" type="Sprite2D" parent="Carriers"]
+position = Vector2(10952, -728)
+texture = ExtResource("n_hammer")
+
+[node name="HammerLight4" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(10952, -728)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="HammerRope9" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13582, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 332)
+
+[node name="HammerRope10" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13694, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 332)
+
+[node name="HammerFrame5" type="Sprite2D" parent="Carriers"]
+position = Vector2(13640, -664)
+texture = ExtResource("n_hammer")
+
+[node name="HammerLight5" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(13640, -664)
+scale = Vector2(0.585938, 0.585938)
+texture = ExtResource("n_glow")
+
+[node name="RightLedgeRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13910, -152)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 396)
+
+[node name="RightLedgeRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14086, -152)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 396)
+
+[node name="CoastHanger1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11230, -248)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 64)
+
+[node name="CoastHanger2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11710, -248)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 64)
+
+[node name="CoastHanger3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(12190, -248)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 64)
+
+[node name="CoastHanger4" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(12670, -248)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 64)
+
+[node name="WheelMast1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10782, -184)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 160)
+
+[node name="WheelHub1" type="Sprite2D" parent="Carriers"]
+position = Vector2(10792, -24)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(10792, -24)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10510, -184)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 160)
+
+[node name="WheelHub2" type="Sprite2D" parent="Carriers"]
+rotation = 0.5235988
+position = Vector2(10520, -24)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight2" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(10520, -24)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(10238, -184)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 160)
+
+[node name="WheelHub3" type="Sprite2D" parent="Carriers"]
+position = Vector2(10248, -24)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight3" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(10248, -24)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast4" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9966, -184)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 160)
+
+[node name="WheelHub4" type="Sprite2D" parent="Carriers"]
+rotation = 0.5235988
+position = Vector2(9976, -24)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight4" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(9976, -24)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast5" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9694, -184)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 160)
+
+[node name="WheelHub5" type="Sprite2D" parent="Carriers"]
+position = Vector2(9704, -24)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight5" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(9704, -24)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast6" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9422, -184)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 160)
+
+[node name="WheelHub6" type="Sprite2D" parent="Carriers"]
+rotation = 0.5235988
+position = Vector2(9432, -24)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight6" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(9432, -24)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast7" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13006, -1136)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 440)
+
+[node name="WheelHub7" type="Sprite2D" parent="Carriers"]
+position = Vector2(13016, -696)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight7" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(13016, -696)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="WheelMast8" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13278, -1136)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 440)
+
+[node name="WheelHub8" type="Sprite2D" parent="Carriers"]
+rotation = 0.5235988
+position = Vector2(13288, -696)
+texture = ExtResource("n_wheel")
+
+[node name="WheelLight8" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.72, 0.45, 0.3)
+position = Vector2(13288, -696)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("n_glow")
+
+[node name="BeamStub1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8126, -216)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 24)
+
+[node name="BeamStub2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8366, -216)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 24)
+
+[node name="BeamStub3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8606, -216)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 24)
+
+[node name="BeamStub4" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8846, -216)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 24)
+
+[node name="BeamStub5" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9070, -216)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 24)
+
+[node name="EngineMast1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(7822, -800)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 1248)
+
+[node name="ShaftDusk1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(0.62, 0.5, 0.66, 0.07)
+position = Vector2(7832, 224)
+scale = Vector2(1.09375, 1.09375)
+texture = ExtResource("n_glow")
+
+[node name="ShaftDusk2" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(0.62, 0.5, 0.66, 0.14)
+position = Vector2(7832, 0)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("n_glow")
+
+[node name="ShaftDusk3" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(0.62, 0.5, 0.66, 0.21)
+position = Vector2(7832, -256)
+scale = Vector2(1.40625, 1.40625)
+texture = ExtResource("n_glow")
+
+[node name="ShaftDusk4" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(0.62, 0.5, 0.66, 0.28)
+position = Vector2(7832, -512)
+scale = Vector2(1.5625, 1.5625)
+texture = ExtResource("n_glow")
+
+[node name="ShaftDusk5" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(0.62, 0.5, 0.66, 0.35)
+position = Vector2(7832, -768)
+scale = Vector2(1.71875, 1.71875)
+texture = ExtResource("n_glow")
+
+[node name="ConvoyMast1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8302, -912)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 324)
+
+[node name="ConvoyMast2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8782, -912)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 324)
+
+[node name="ConvoyMast3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9262, -912)
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 324)
+
+[node name="ConvoyGantry1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8224, -908)
+rotation = -1.5707964
+texture = ExtResource("n_strut")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 1120)
+
+[node name="BeltSide1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(9728, -960)
+texture = ExtResource("n_belt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 976, 64)
+
+[node name="BeltSling1" type="Sprite2D" parent="Carriers"]
+position = Vector2(9691, -1122)
+texture = ExtResource("4_island_sling")
+centered = false
+
+[node name="BeltSling2" type="Sprite2D" parent="Carriers"]
+position = Vector2(10059, -1122)
+texture = ExtResource("4_island_sling")
+centered = false
+
+[node name="BeltSling3" type="Sprite2D" parent="Carriers"]
+position = Vector2(10427, -1122)
+texture = ExtResource("4_island_sling")
+centered = false
+
+[node name="GirderRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14582, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 450)
+
+[node name="GirderHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(14577, -690)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="GirderRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14758, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 450)
+
+[node name="GirderHook2" type="Sprite2D" parent="Carriers"]
+position = Vector2(14753, -690)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="ShiftLaneRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(13942, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 240)
+
+[node name="ShiftLaneRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14422, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 240)
+
+[node name="LaneWindow1" type="Sprite2D" parent="Carriers"]
+position = Vector2(11120, 576)
+texture = ExtResource("n_window")
+centered = false
+
+[node name="SignalDropRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8870, -232)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 134)
+
+[node name="SignalLight1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.6, 0.24, 0.6)
+position = Vector2(8872, -82)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("n_glow")
+
+[node name="SignalLamp1" type="Sprite2D" parent="Carriers"]
+position = Vector2(8862, -102)
+texture = ExtResource("n_lamp")
+centered = false
+
+[node name="SignalDropRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8550, -232)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 134)
+
+[node name="SignalLight2" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.6, 0.24, 0.6)
+position = Vector2(8552, -82)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("n_glow")
+
+[node name="SignalLamp2" type="Sprite2D" parent="Carriers"]
+position = Vector2(8542, -102)
+texture = ExtResource("n_lamp")
+centered = false
+
+[node name="SignalDropRope3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(8230, -232)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 134)
+
+[node name="SignalLight3" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.6, 0.24, 0.6)
+position = Vector2(8232, -82)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("n_glow")
+
+[node name="SignalLamp3" type="Sprite2D" parent="Carriers"]
+position = Vector2(8222, -102)
+texture = ExtResource("n_lamp")
+centered = false
+
+[node name="CoastingRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(11686, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 176)
+
+[node name="CoastingHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(11681, -964)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="CoastingRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(12166, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 176)
+
+[node name="CoastingHook2" type="Sprite2D" parent="Carriers"]
+position = Vector2(12161, -964)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="CoastingRope3" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(12646, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 176)
+
+[node name="CoastingHook3" type="Sprite2D" parent="Carriers"]
+position = Vector2(12641, -964)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="BendRope1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14838, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 320)
+
+[node name="BendHook1" type="Sprite2D" parent="Carriers"]
+position = Vector2(14833, -820)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="BendRope2" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14998, -1136)
+texture = ExtResource("2_rope")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 320)
+
+[node name="BendHook2" type="Sprite2D" parent="Carriers"]
+position = Vector2(14993, -820)
+texture = ExtResource("3_hook_block")
+centered = false
+
+[node name="PierTruss1" type="Sprite2D" parent="Carriers"]
+texture_repeat = 2
+position = Vector2(14976, -256)
+texture = ExtResource("n_truss")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 992, 96)
+
+[node name="ExitBracket1" type="Sprite2D" parent="Carriers"]
+position = Vector2(15683, -944)
+texture = ExtResource("7_shelf_bracket")
+centered = false
+
+[node name="ExitGlow1" type="Sprite2D" parent="Carriers"]
+material = SubResource("Additive")
+modulate = Color(1, 0.66, 0.3, 0.45)
+position = Vector2(15782, -1000)
+scale = Vector2(0.429688, 0.429688)
+texture = ExtResource("n_glow")
+
+[node name="ExitLamp1" type="Sprite2D" parent="Carriers"]
+position = Vector2(15772, -1018)
+texture = ExtResource("n_lamp")
 centered = false
 
 [editable path="ForegroundSet"]
