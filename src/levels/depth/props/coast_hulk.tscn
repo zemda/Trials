@@ -1,0 +1,2279 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/hull_ribs.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/beam.svg" id="r1"]
+[ext_resource type="Script" path="res://levels/depth/life/strand.gd" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/figurehead.png" id="r3"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_pile.tscn" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/hounds.svg" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/nest.svg" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/lantern.svg" id="r7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/cask.svg" id="r8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/net_a.png" id="r9"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_trestle.tscn" id="r10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/bow.png" id="r11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/glints.svg" id="r12"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/coast_gulls.tscn" id="r13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/porthole_ring.png" id="r14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/weed_a.svg" id="r15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/weed_b.svg" id="r16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/weed_c.svg" id="r17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/front/net_b.svg" id="r18"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="r19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/rag_giant1b.svg" id="r20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/rag_giant1c.svg" id="r21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/rag_giant2a.svg" id="r22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/rag_giant2b.svg" id="r23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/props/bracket.svg" id="r24"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_mast.tscn" id="r25"]
+[ext_resource type="Script" path="res://levels/depth/life/turner.gd" id="r26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/lift_wheel.png" id="r27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/cannon.svg" id="r28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/rag_giant1a.svg" id="r29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/rag_giant1d.svg" id="r30"]
+[ext_resource type="Script" path="res://levels/depth/props/prop_layer.gd" id="r31"]
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Radial"]
+gradient = SubResource("Fade")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="CoastHulk" type="Node2D"]
+z_index = -2
+script = ExtResource("r31")
+depth_scale = 0.94
+
+[node name="BowRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(3664, -1344, 3960, -1344, 3960, -304, 3664, -304)
+modulate = Color(1, 1, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(0, 0)
+
+[node name="LiftRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(3960, -1424, 4800, -1424, 4800, -304, 3960, -304)
+modulate = Color(0.95, 0.95, 0.95, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(0, 0)
+
+[node name="BulkheadRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(6448, -976, 7968, -976, 7968, -336, 6448, -336)
+modulate = Color(0.8, 0.8, 0.8, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(60, 0)
+
+[node name="BilgeRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7968, -832, 9680, -832, 9680, -256, 7968, -256)
+modulate = Color(0.65, 0.65, 0.65, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(200, 90)
+
+[node name="LoftRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8016, -1440, 9680, -1440, 9680, -864, 8016, -864)
+modulate = Color(0.6, 0.6, 0.6, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(30, 40)
+
+[node name="KeelRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9792, -832, 11200, -832, 11200, -192, 9792, -192)
+modulate = Color(0.9, 0.9, 0.9, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(96, 0)
+
+[node name="KeelRibs2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12000, -832, 13744, -832, 13744, -192, 12000, -192)
+modulate = Color(0.9, 0.9, 0.9, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(20, 0)
+
+[node name="ShaftRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9728, -2816, 10192, -2816, 10192, -928, 9728, -928)
+modulate = Color(0.85, 0.85, 0.85, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(70, 0)
+
+[node name="GunRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7136, -1888, 9648, -1888, 9648, -1472, 7136, -1472)
+modulate = Color(0.9, 0.9, 0.9, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(110, 100)
+
+[node name="TopDeckRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4096, -2816, 7328, -2816, 7328, -2368, 4096, -2368)
+modulate = Color(0.95, 0.95, 0.95, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(0, 30)
+
+[node name="MidDeckRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4128, -2352, 6880, -2352, 6880, -1904, 4128, -1904)
+modulate = Color(0.75, 0.75, 0.75, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(64, 0)
+
+[node name="LowDeckRibs" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(3936, -1872, 6880, -1872, 6880, -1440, 3936, -1440)
+modulate = Color(0.55, 0.55, 0.55, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(130, 70)
+
+[node name="Bowsprit" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(3664, -1337.6, 3400, -1459.2, 3408, -1472, 3664, -1379.2)
+modulate = Color(1.25, 0.95, 0.75, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="BowspritEdge" type="Line2D" parent="."]
+points = PackedVector2Array(3664, -1337.6, 3400, -1459.2)
+width = 2.0
+default_color = Color(0.525, 0.3125, 0.1125, 1)
+
+[node name="Forestay" type="Node2D" parent="."]
+position = Vector2(3408, -1465.6)
+script = ExtResource("r2")
+tied_to = Vector2(256, -118.4)
+length = 290.5
+links = 11
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Bobstay" type="Node2D" parent="."]
+position = Vector2(3440, -1446.4)
+script = ExtResource("r2")
+tied_to = Vector2(208, 326.4)
+length = 406.4
+links = 16
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Figurehead" type="Sprite2D" parent="."]
+position = Vector2(3566.4, -1216)
+scale = Vector2(1.4, 1.4)
+modulate = Color(1.15, 1.08, 1, 1)
+texture = ExtResource("r3")
+
+[node name="UpperMast" parent="." instance=ExtResource("r4")]
+position = Vector2(3784, -1488)
+modulate = Color(1.5, 1.3, 1.2, 1)
+length = 496
+
+[node name="Hounds" type="Sprite2D" parent="."]
+position = Vector2(3784, -1488)
+scale = Vector2(3, 3)
+modulate = Color(1.7, 1.45, 1.3, 1)
+texture = ExtResource("r5")
+
+[node name="UpperNest" type="Sprite2D" parent="."]
+position = Vector2(3784, -1513.6)
+scale = Vector2(3, 3)
+modulate = Color(2.2, 1.8, 1.5, 1)
+texture = ExtResource("r6")
+
+[node name="NestLampChain" type="Line2D" parent="."]
+points = PackedVector2Array(3840, -1520, 3840, -1512)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="NestLampGlow" type="Sprite2D" parent="."]
+position = Vector2(3840, -1480)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="NestLamp" type="Sprite2D" parent="."]
+position = Vector2(3840, -1496)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="HoleLight1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4196.8, -1328, 4280, -1328, 4523.2, -1024, 4440, -1024)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="HoleLight2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4432, -992, 4508.8, -992, 4700.8, -752, 4624, -752)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="HoleLight3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4224, -784, 4294.4, -784, 4460.8, -576, 4390.4, -576)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="HoleLight4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4496, -576, 4572.8, -576, 4739.2, -368, 4662.4, -368)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0.15, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="LiftCask1" type="Sprite2D" parent="."]
+position = Vector2(4024, -1022.2)
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.6, 0.6, 0.66, 1)
+texture = ExtResource("r8")
+
+[node name="LiftCask2" type="Sprite2D" parent="."]
+position = Vector2(4264, -811.5)
+scale = Vector2(-0.5, 0.5)
+modulate = Color(0.6, 0.6, 0.66, 1)
+texture = ExtResource("r8")
+
+[node name="LiftCask3" type="Sprite2D" parent="."]
+position = Vector2(4016, -606.2)
+scale = Vector2(-0.6, 0.6)
+modulate = Color(0.6, 0.6, 0.66, 1)
+texture = ExtResource("r8")
+
+[node name="LiftCask4" type="Sprite2D" parent="."]
+position = Vector2(4656, -403.8)
+scale = Vector2(0.7, 0.7)
+modulate = Color(0.6, 0.6, 0.66, 1)
+texture = ExtResource("r8")
+
+[node name="LiftCask5" type="Sprite2D" parent="."]
+position = Vector2(4772.8, -1088.5)
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.6, 0.6, 0.66, 1)
+texture = ExtResource("r8")
+
+[node name="LiftNet1" type="Sprite2D" parent="."]
+position = Vector2(4672, -1144)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r9")
+
+[node name="LiftNet2" type="Sprite2D" parent="."]
+position = Vector2(4096, -857.6)
+scale = Vector2(-0.8, 0.8)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r9")
+
+[node name="LiftNet3" type="Sprite2D" parent="."]
+position = Vector2(4384, -649.6)
+scale = Vector2(0.8, 0.8)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r9")
+
+[node name="LiftLampChain" type="Line2D" parent="."]
+points = PackedVector2Array(4736, -1200, 4736, -1040)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="LiftLampGlow" type="Sprite2D" parent="."]
+position = Vector2(4736, -1008)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="LiftLamp" type="Sprite2D" parent="."]
+position = Vector2(4736, -1024)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="PierPile1" parent="." instance=ExtResource("r4")]
+position = Vector2(5344, -704)
+length = 336
+
+[node name="PierPile2" parent="." instance=ExtResource("r4")]
+position = Vector2(5696, -704)
+length = 336
+
+[node name="PierPile3" parent="." instance=ExtResource("r4")]
+position = Vector2(6048, -704)
+length = 336
+
+[node name="PierTrestle" parent="." instance=ExtResource("r10")]
+position = Vector2(6288, -512)
+length = 144.0
+
+[node name="PierTrestle2" parent="." instance=ExtResource("r10")]
+position = Vector2(4928, -544)
+length = 176.0
+
+[node name="MooredBow" type="Sprite2D" parent="."]
+position = Vector2(5824, -496)
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.62, 0.6, 0.62, 1)
+texture = ExtResource("r11")
+
+[node name="PierGlints" type="Sprite2D" parent="."]
+position = Vector2(4816, -432)
+modulate = Color(1, 0.85, 0.7, 0.8)
+texture = ExtResource("r12")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 420, 64)
+
+[node name="PierGlints2" type="Sprite2D" parent="."]
+position = Vector2(5568, -416)
+modulate = Color(1, 0.85, 0.7, 0.8)
+texture = ExtResource("r12")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 200, 420, 64)
+
+[node name="PierGulls" parent="." instance=ExtResource("r13")]
+position = Vector2(4904, -1028.8)
+
+[node name="PierRope1" type="Node2D" parent="."]
+position = Vector2(5344, -704)
+script = ExtResource("r2")
+tied_to = Vector2(352, 0)
+length = 387.2
+links = 14
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="PierRope2" type="Node2D" parent="."]
+position = Vector2(5696, -704)
+script = ExtResource("r2")
+tied_to = Vector2(352, 0)
+length = 387.2
+links = 14
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="PierRope3" type="Node2D" parent="."]
+position = Vector2(6048, -704)
+script = ExtResource("r2")
+tied_to = Vector2(384, -224)
+length = 471.2
+links = 18
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="PortGlow1" type="Sprite2D" parent="."]
+position = Vector2(6576, -528)
+scale = Vector2(1, 0.9)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.34)
+texture = SubResource("Radial")
+
+[node name="Porthole1" type="Sprite2D" parent="."]
+position = Vector2(6576, -528)
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.9, 0.86, 0.84, 1)
+texture = ExtResource("r14")
+
+[node name="PortGlow2" type="Sprite2D" parent="."]
+position = Vector2(6832, -624)
+scale = Vector2(1, 0.9)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.34)
+texture = SubResource("Radial")
+
+[node name="Porthole2" type="Sprite2D" parent="."]
+position = Vector2(6832, -624)
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.9, 0.86, 0.84, 1)
+texture = ExtResource("r14")
+
+[node name="PortGlow3" type="Sprite2D" parent="."]
+position = Vector2(7088, -528)
+scale = Vector2(1, 0.9)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.34)
+texture = SubResource("Radial")
+
+[node name="Porthole3" type="Sprite2D" parent="."]
+position = Vector2(7088, -528)
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.9, 0.86, 0.84, 1)
+texture = ExtResource("r14")
+
+[node name="PortGlow4" type="Sprite2D" parent="."]
+position = Vector2(7344, -704)
+scale = Vector2(1, 0.9)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.34)
+texture = SubResource("Radial")
+
+[node name="Porthole4" type="Sprite2D" parent="."]
+position = Vector2(7344, -704)
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.9, 0.86, 0.84, 1)
+texture = ExtResource("r14")
+
+[node name="PortGlow5" type="Sprite2D" parent="."]
+position = Vector2(7600, -800)
+scale = Vector2(1, 0.9)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.34)
+texture = SubResource("Radial")
+
+[node name="Porthole5" type="Sprite2D" parent="."]
+position = Vector2(7600, -800)
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.9, 0.86, 0.84, 1)
+texture = ExtResource("r14")
+
+[node name="Drip1" type="Sprite2D" parent="."]
+position = Vector2(8032, -825.6)
+scale = Vector2(2, 2)
+texture = ExtResource("r15")
+centered = false
+
+[node name="Drip2" type="Sprite2D" parent="."]
+position = Vector2(8144, -820.8)
+scale = Vector2(2, 2)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Drip3" type="Sprite2D" parent="."]
+position = Vector2(8336, -825.6)
+scale = Vector2(2, 2)
+texture = ExtResource("r17")
+centered = false
+
+[node name="Drip4" type="Sprite2D" parent="."]
+position = Vector2(8528, -820.8)
+scale = Vector2(2, 2)
+texture = ExtResource("r15")
+centered = false
+
+[node name="Drip5" type="Sprite2D" parent="."]
+position = Vector2(8720, -825.6)
+scale = Vector2(2, 2)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Drip6" type="Sprite2D" parent="."]
+position = Vector2(8832, -820.8)
+scale = Vector2(2, 2)
+texture = ExtResource("r17")
+centered = false
+
+[node name="Drip7" type="Sprite2D" parent="."]
+position = Vector2(9056, -825.6)
+scale = Vector2(2, 2)
+texture = ExtResource("r15")
+centered = false
+
+[node name="Drip8" type="Sprite2D" parent="."]
+position = Vector2(9264, -820.8)
+scale = Vector2(2, 2)
+texture = ExtResource("r16")
+centered = false
+
+[node name="Drip9" type="Sprite2D" parent="."]
+position = Vector2(9440, -825.6)
+scale = Vector2(2, 2)
+texture = ExtResource("r17")
+centered = false
+
+[node name="Drip10" type="Sprite2D" parent="."]
+position = Vector2(9568, -820.8)
+scale = Vector2(2, 2)
+texture = ExtResource("r15")
+centered = false
+
+[node name="BilgeGlints" type="Sprite2D" parent="."]
+position = Vector2(8000, -416)
+modulate = Color(0.7, 0.8, 0.9, 0.5)
+texture = ExtResource("r12")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 420, 96)
+
+[node name="BilgeGlints2" type="Sprite2D" parent="."]
+position = Vector2(8768, -400)
+modulate = Color(0.7, 0.8, 0.9, 0.5)
+texture = ExtResource("r12")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 300, 420, 96)
+
+[node name="BilgeNet" type="Sprite2D" parent="."]
+position = Vector2(8896, -752)
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.6, 0.62, 0.66, 1)
+texture = ExtResource("r18")
+
+[node name="FallenTimber1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8240, -352, 8256, -368, 8592, -832, 8604.8, -822.4)
+color = Color(0.12, 0.09, 0.07, 1)
+
+[node name="FallenTimber2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9200, -352, 9216, -368, 9552, -832, 9564.8, -822.4)
+color = Color(0.12, 0.09, 0.07, 1)
+
+[node name="LoftWest1" type="Node2D" parent="."]
+position = Vector2(8376, -1328)
+modulate = Color(0.95, 0.8, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r20")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="LoftWest2" type="Node2D" parent="."]
+position = Vector2(8491.2, -1328)
+modulate = Color(0.95, 0.8, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r21")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="LoftWestBoom" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8288, -1340.8, 8576, -1340.8, 8576, -1328, 8288, -1328)
+modulate = Color(1.3, 1, 0.8, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="LoftWestBoomEdge" type="Line2D" parent="."]
+points = PackedVector2Array(8288, -1340.8, 8576, -1340.8)
+width = 2.0
+default_color = Color(0.546, 0.325, 0.12, 1)
+
+[node name="LoftWestLift1" type="Node2D" parent="."]
+position = Vector2(8288, -1340.8)
+script = ExtResource("r2")
+tied_to = Vector2(96, -99.2)
+length = 138.0
+links = 5
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="LoftWestLift2" type="Node2D" parent="."]
+position = Vector2(8576, -1340.8)
+script = ExtResource("r2")
+tied_to = Vector2(-96, -99.2)
+length = 138.0
+links = 5
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="LoftEast1" type="Node2D" parent="."]
+position = Vector2(9320, -1360)
+modulate = Color(0.95, 0.8, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r22")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="LoftEast2" type="Node2D" parent="."]
+position = Vector2(9435.2, -1360)
+modulate = Color(0.95, 0.8, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r23")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="LoftEastBoom" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9232, -1372.8, 9520, -1372.8, 9520, -1360, 9232, -1360)
+modulate = Color(1.3, 1, 0.8, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="LoftEastBoomEdge" type="Line2D" parent="."]
+points = PackedVector2Array(9232, -1372.8, 9520, -1372.8)
+width = 2.0
+default_color = Color(0.546, 0.325, 0.12, 1)
+
+[node name="LoftEastLift1" type="Node2D" parent="."]
+position = Vector2(9232, -1372.8)
+script = ExtResource("r2")
+tied_to = Vector2(96, -67.2)
+length = 117.2
+links = 4
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="LoftEastLift2" type="Node2D" parent="."]
+position = Vector2(9520, -1372.8)
+script = ExtResource("r2")
+tied_to = Vector2(-96, -67.2)
+length = 117.2
+links = 4
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="LoftLampChain" type="Line2D" parent="."]
+points = PackedVector2Array(8928, -1392, 8928, -1408)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="LoftLampGlow" type="Sprite2D" parent="."]
+position = Vector2(8928, -1376)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="LoftLamp" type="Sprite2D" parent="."]
+position = Vector2(8928, -1392)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="Keel" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9712, -832, 13760, -832, 13760, -748.8, 9712, -748.8)
+modulate = Color(0.74, 0.6, 0.54, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="KeelEdge" type="Line2D" parent="."]
+points = PackedVector2Array(9712, -832, 13760, -832)
+width = 2.0
+default_color = Color(0.3108, 0.185, 0.081, 1)
+
+[node name="KeelShade" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9712, -758.4, 13760, -758.4, 13760, -748.8, 9712, -748.8)
+color = Color(0.03, 0.03, 0.035, 1)
+
+[node name="KeelStrap1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9984, -832, 9995.2, -832, 9995.2, -748.8, 9984, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt1_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9987.2, -812.8, 9992, -812.8, 9992, -808, 9987.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt1_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9987.2, -774.4, 9992, -774.4, 9992, -769.6, 9987.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10192, -832, 10203.2, -832, 10203.2, -748.8, 10192, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt2_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10195.2, -812.8, 10200, -812.8, 10200, -808, 10195.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt2_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10195.2, -774.4, 10200, -774.4, 10200, -769.6, 10195.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10400, -832, 10411.2, -832, 10411.2, -748.8, 10400, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt3_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10403.2, -812.8, 10408, -812.8, 10408, -808, 10403.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt3_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10403.2, -774.4, 10408, -774.4, 10408, -769.6, 10403.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10608, -832, 10619.2, -832, 10619.2, -748.8, 10608, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt4_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10611.2, -812.8, 10616, -812.8, 10616, -808, 10611.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt4_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10611.2, -774.4, 10616, -774.4, 10616, -769.6, 10611.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap5" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10816, -832, 10827.2, -832, 10827.2, -748.8, 10816, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt5_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10819.2, -812.8, 10824, -812.8, 10824, -808, 10819.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt5_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10819.2, -774.4, 10824, -774.4, 10824, -769.6, 10819.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap6" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11024, -832, 11035.2, -832, 11035.2, -748.8, 11024, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt6_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11027.2, -812.8, 11032, -812.8, 11032, -808, 11027.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt6_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11027.2, -774.4, 11032, -774.4, 11032, -769.6, 11027.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap7" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11232, -832, 11243.2, -832, 11243.2, -748.8, 11232, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt7_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11235.2, -812.8, 11240, -812.8, 11240, -808, 11235.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt7_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11235.2, -774.4, 11240, -774.4, 11240, -769.6, 11235.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap8" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11440, -832, 11451.2, -832, 11451.2, -748.8, 11440, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt8_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11443.2, -812.8, 11448, -812.8, 11448, -808, 11443.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt8_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11443.2, -774.4, 11448, -774.4, 11448, -769.6, 11443.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap9" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11648, -832, 11659.2, -832, 11659.2, -748.8, 11648, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt9_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11651.2, -812.8, 11656, -812.8, 11656, -808, 11651.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt9_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11651.2, -774.4, 11656, -774.4, 11656, -769.6, 11651.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap10" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11856, -832, 11867.2, -832, 11867.2, -748.8, 11856, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt10_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11859.2, -812.8, 11864, -812.8, 11864, -808, 11859.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt10_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(11859.2, -774.4, 11864, -774.4, 11864, -769.6, 11859.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap11" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12064, -832, 12075.2, -832, 12075.2, -748.8, 12064, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt11_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12067.2, -812.8, 12072, -812.8, 12072, -808, 12067.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt11_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12067.2, -774.4, 12072, -774.4, 12072, -769.6, 12067.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap12" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12272, -832, 12283.2, -832, 12283.2, -748.8, 12272, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt12_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12275.2, -812.8, 12280, -812.8, 12280, -808, 12275.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt12_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12275.2, -774.4, 12280, -774.4, 12280, -769.6, 12275.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap13" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12480, -832, 12491.2, -832, 12491.2, -748.8, 12480, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt13_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12483.2, -812.8, 12488, -812.8, 12488, -808, 12483.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt13_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12483.2, -774.4, 12488, -774.4, 12488, -769.6, 12483.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap14" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12688, -832, 12699.2, -832, 12699.2, -748.8, 12688, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt14_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12691.2, -812.8, 12696, -812.8, 12696, -808, 12691.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt14_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12691.2, -774.4, 12696, -774.4, 12696, -769.6, 12691.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap15" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12896, -832, 12907.2, -832, 12907.2, -748.8, 12896, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt15_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12899.2, -812.8, 12904, -812.8, 12904, -808, 12899.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt15_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12899.2, -774.4, 12904, -774.4, 12904, -769.6, 12899.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap16" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13104, -832, 13115.2, -832, 13115.2, -748.8, 13104, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt16_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13107.2, -812.8, 13112, -812.8, 13112, -808, 13107.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt16_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13107.2, -774.4, 13112, -774.4, 13112, -769.6, 13107.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap17" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13312, -832, 13323.2, -832, 13323.2, -748.8, 13312, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt17_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13315.2, -812.8, 13320, -812.8, 13320, -808, 13315.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt17_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13315.2, -774.4, 13320, -774.4, 13320, -769.6, 13315.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelStrap18" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13520, -832, 13531.2, -832, 13531.2, -748.8, 13520, -748.8)
+color = Color(0.11, 0.13, 0.14, 1)
+
+[node name="KeelBolt18_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13523.2, -812.8, 13528, -812.8, 13528, -808, 13523.2, -808)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBolt18_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(13523.2, -774.4, 13528, -774.4, 13528, -769.6, 13523.2, -769.6)
+color = Color(0.5, 0.35, 0.24, 1)
+
+[node name="KeelBrace1" type="Sprite2D" parent="."]
+position = Vector2(9888, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace2" type="Sprite2D" parent="."]
+position = Vector2(10192, -748.8)
+scale = Vector2(-1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace3" type="Sprite2D" parent="."]
+position = Vector2(10496, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace4" type="Sprite2D" parent="."]
+position = Vector2(10800, -748.8)
+scale = Vector2(-1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace5" type="Sprite2D" parent="."]
+position = Vector2(11104, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace6" type="Sprite2D" parent="."]
+position = Vector2(11408, -748.8)
+scale = Vector2(-1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace7" type="Sprite2D" parent="."]
+position = Vector2(11712, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace8" type="Sprite2D" parent="."]
+position = Vector2(12016, -748.8)
+scale = Vector2(-1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace9" type="Sprite2D" parent="."]
+position = Vector2(12320, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace10" type="Sprite2D" parent="."]
+position = Vector2(12624, -748.8)
+scale = Vector2(-1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace11" type="Sprite2D" parent="."]
+position = Vector2(12928, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace12" type="Sprite2D" parent="."]
+position = Vector2(13232, -748.8)
+scale = Vector2(-1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="KeelBrace13" type="Sprite2D" parent="."]
+position = Vector2(13536, -748.8)
+texture = ExtResource("r24")
+centered = false
+
+[node name="HallTower1" parent="." instance=ExtResource("r10")]
+position = Vector2(11120, -748.8)
+length = 556
+modulate = Color(1.6, 1.35, 1.2, 1)
+
+[node name="HallTower2" parent="." instance=ExtResource("r10")]
+position = Vector2(12768, -748.8)
+length = 556
+modulate = Color(1.6, 1.35, 1.2, 1)
+
+[node name="HallRope1" type="Node2D" parent="."]
+position = Vector2(10976, -496)
+script = ExtResource("r2")
+tied_to = Vector2(656, -252.8)
+length = 745.2
+links = 29
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="HallRope2" type="Node2D" parent="."]
+position = Vector2(11632, -748.8)
+script = ExtResource("r2")
+tied_to = Vector2(656, 252.8)
+length = 745.2
+links = 29
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="HallRope3" type="Node2D" parent="."]
+position = Vector2(12288, -496)
+script = ExtResource("r2")
+tied_to = Vector2(656, -252.8)
+length = 745.2
+links = 29
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="HallRope4" type="Node2D" parent="."]
+position = Vector2(12944, -748.8)
+script = ExtResource("r2")
+tied_to = Vector2(592, 364.8)
+length = 737.1
+links = 28
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="HallLamp1Chain" type="Line2D" parent="."]
+points = PackedVector2Array(10512, -784, 10512, -752)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="HallLamp1Glow" type="Sprite2D" parent="."]
+position = Vector2(10512, -720)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="HallLamp1" type="Sprite2D" parent="."]
+position = Vector2(10512, -736)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="HallLamp2Chain" type="Line2D" parent="."]
+points = PackedVector2Array(12640, -784, 12640, -752)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="HallLamp2Glow" type="Sprite2D" parent="."]
+position = Vector2(12640, -720)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="HallLamp2" type="Sprite2D" parent="."]
+position = Vector2(12640, -736)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="GalleryGlow" type="Sprite2D" parent="."]
+position = Vector2(11760, -992)
+scale = Vector2(13.3, 1.8)
+material = SubResource("Add")
+modulate = Color(1, 0.5, 0.2, 0.24)
+texture = SubResource("Radial")
+
+[node name="TornAbove" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10336, -1248, 13728, -1248, 13728, -1176, 13664, -1124.8, 13600, -1163.2, 13536, -1102.4, 13472, -1150.4, 13408, -1137.6, 13344, -1176, 13280, -1124.8, 13216, -1163.2, 13152, -1102.4, 13088, -1150.4, 13024, -1137.6, 12960, -1176, 12896, -1124.8, 12832, -1163.2, 12768, -1102.4, 12704, -1150.4, 12640, -1137.6, 12576, -1176, 12512, -1124.8, 12448, -1163.2, 12384, -1102.4, 12320, -1150.4, 12256, -1137.6, 12192, -1176, 12128, -1124.8, 12064, -1163.2, 12000, -1102.4, 11936, -1150.4, 11872, -1137.6, 11808, -1176, 11744, -1124.8, 11680, -1163.2, 11616, -1102.4, 11552, -1150.4, 11488, -1137.6, 11424, -1176, 11360, -1124.8, 11296, -1163.2, 11232, -1102.4, 11168, -1150.4, 11104, -1137.6, 11040, -1176, 10976, -1124.8, 10912, -1163.2, 10848, -1102.4, 10784, -1150.4, 10720, -1137.6, 10656, -1176, 10592, -1124.8, 10528, -1163.2, 10464, -1102.4, 10400, -1150.4, 10336, -1137.6)
+modulate = Color(1, 1, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(40, 120)
+
+[node name="TornBelow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10560, -880, 13504, -880, 13504, -952, 13440, -1003.2, 13376, -964.8, 13312, -1025.6, 13248, -977.6, 13184, -990.4, 13120, -952, 13056, -1003.2, 12992, -964.8, 12928, -1025.6, 12864, -977.6, 12800, -990.4, 12736, -952, 12672, -1003.2, 12608, -964.8, 12544, -1025.6, 12480, -977.6, 12416, -990.4, 12352, -952, 12288, -1003.2, 12224, -964.8, 12160, -1025.6, 12096, -977.6, 12032, -990.4, 11968, -952, 11904, -1003.2, 11840, -964.8, 11776, -1025.6, 11712, -977.6, 11648, -990.4, 11584, -952, 11520, -1003.2, 11456, -964.8, 11392, -1025.6, 11328, -977.6, 11264, -990.4, 11200, -952, 11136, -1003.2, 11072, -964.8, 11008, -1025.6, 10944, -977.6, 10880, -990.4, 10816, -952, 10752, -1003.2, 10688, -964.8, 10624, -1025.6, 10560, -977.6)
+modulate = Color(1, 1, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r0")
+texture_offset = Vector2(130, 40)
+
+[node name="GalleryMast1" parent="." instance=ExtResource("r25")]
+position = Vector2(10688, -1104)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 224
+
+[node name="GalleryMast2" parent="." instance=ExtResource("r25")]
+position = Vector2(11264, -1168)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 288
+
+[node name="GalleryMast3" parent="." instance=ExtResource("r25")]
+position = Vector2(11824, -1056)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 176
+
+[node name="GalleryMast4" parent="." instance=ExtResource("r25")]
+position = Vector2(12416, -1152)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 272
+
+[node name="GalleryMast5" parent="." instance=ExtResource("r25")]
+position = Vector2(13040, -1088)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 208
+
+[node name="GalleryRope1" type="Node2D" parent="."]
+position = Vector2(10688, -1104)
+script = ExtResource("r2")
+tied_to = Vector2(576, -64)
+length = 649.1
+links = 24
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="GalleryRope2" type="Node2D" parent="."]
+position = Vector2(11264, -1168)
+script = ExtResource("r2")
+tied_to = Vector2(560, 112)
+length = 639.6
+links = 23
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="GalleryRope3" type="Node2D" parent="."]
+position = Vector2(11824, -1056)
+script = ExtResource("r2")
+tied_to = Vector2(592, -96)
+length = 671.7
+links = 24
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="GalleryRope4" type="Node2D" parent="."]
+position = Vector2(12416, -1152)
+script = ExtResource("r2")
+tied_to = Vector2(624, 64)
+length = 702.5
+links = 26
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="GalleryRope5" type="Node2D" parent="."]
+position = Vector2(13040, -1088)
+script = ExtResource("r2")
+tied_to = Vector2(560, -144)
+length = 647.6
+links = 24
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="GalleryGulls" parent="." instance=ExtResource("r13")]
+position = Vector2(11824, -1062.4)
+
+[node name="Axle" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9934.4, -2576, 9953.6, -2576, 9953.6, -2448, 9934.4, -2448)
+modulate = Color(0.9, 0.75, 0.65, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="AxleEdge" type="Line2D" parent="."]
+points = PackedVector2Array(9934.4, -2576, 9953.6, -2576)
+width = 2.0
+default_color = Color(0.378, 0.225, 0.0975, 1)
+
+[node name="LeftFall" type="Line2D" parent="."]
+points = PackedVector2Array(9785.6, -2448, 9785.6, -912)
+width = 3.0
+default_color = Color(0.3, 0.21, 0.14, 1)
+
+[node name="RightFall" type="Line2D" parent="."]
+points = PackedVector2Array(10102.4, -2448, 10102.4, -912)
+width = 3.0
+default_color = Color(0.3, 0.21, 0.14, 1)
+
+[node name="Wheel" type="Node2D" parent="."]
+position = Vector2(9944, -2448)
+script = ExtResource("r26")
+
+[node name="Spokes" type="Sprite2D" parent="Wheel"]
+scale = Vector2(1.8, 1.8)
+modulate = Color(1.25, 1.1, 1, 1)
+texture = ExtResource("r27")
+
+[node name="ShaftLamp1Chain" type="Line2D" parent="."]
+points = PackedVector2Array(9760, -1232, 9760, -992)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftLamp1Glow" type="Sprite2D" parent="."]
+position = Vector2(9760, -960)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLamp1" type="Sprite2D" parent="."]
+position = Vector2(9760, -976)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="ShaftLamp2Chain" type="Line2D" parent="."]
+points = PackedVector2Array(10144, -1936, 10144, -1344)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftLamp2Glow" type="Sprite2D" parent="."]
+position = Vector2(10144, -1312)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLamp2" type="Sprite2D" parent="."]
+position = Vector2(10144, -1328)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="ShaftLamp3Chain" type="Line2D" parent="."]
+points = PackedVector2Array(9760, -1936, 9760, -1696)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftLamp3Glow" type="Sprite2D" parent="."]
+position = Vector2(9760, -1664)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLamp3" type="Sprite2D" parent="."]
+position = Vector2(9760, -1680)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="ShaftLamp4Chain" type="Line2D" parent="."]
+points = PackedVector2Array(9760, -2352, 9760, -2064)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftLamp4Glow" type="Sprite2D" parent="."]
+position = Vector2(9760, -2032)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLamp4" type="Sprite2D" parent="."]
+position = Vector2(9760, -2048)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="ShaftLamp5Chain" type="Line2D" parent="."]
+points = PackedVector2Array(10144, -2560, 10144, -2336)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftLamp5Glow" type="Sprite2D" parent="."]
+position = Vector2(10144, -2304)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLamp5" type="Sprite2D" parent="."]
+position = Vector2(10144, -2320)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="GunSide" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7136, -1801.6, 9648, -1801.6, 9648, -1686.4, 7136, -1686.4)
+modulate = Color(0.5, 0.44, 0.44, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="GunSideEdge" type="Line2D" parent="."]
+points = PackedVector2Array(7136, -1801.6, 9648, -1801.6)
+width = 2.0
+default_color = Color(0.21, 0.125, 0.066, 1)
+
+[node name="GunWale" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7136, -1686.4, 9648, -1686.4, 9648, -1673.6, 7136, -1673.6)
+modulate = Color(0.9, 0.72, 0.6, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="GunWaleEdge" type="Line2D" parent="."]
+points = PackedVector2Array(7136, -1686.4, 9648, -1686.4)
+width = 2.0
+default_color = Color(0.378, 0.225, 0.09, 1)
+
+[node name="GunGlow1" type="Sprite2D" parent="."]
+position = Vector2(7312, -1744)
+scale = Vector2(1.2, 1)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.3)
+texture = SubResource("Radial")
+
+[node name="GunPort1" type="Sprite2D" parent="."]
+position = Vector2(7312, -1744)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.9, 0.86, 1)
+texture = ExtResource("r14")
+
+[node name="GunLight1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7288, -1728, 7336, -1728, 7438.4, -1600, 7390.4, -1600)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="Gun1" type="Sprite2D" parent="."]
+position = Vector2(7224, -1646.4)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r28")
+
+[node name="GunGlow2" type="Sprite2D" parent="."]
+position = Vector2(7680, -1744)
+scale = Vector2(1.2, 1)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.3)
+texture = SubResource("Radial")
+
+[node name="GunPort2" type="Sprite2D" parent="."]
+position = Vector2(7680, -1744)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.9, 0.86, 1)
+texture = ExtResource("r14")
+
+[node name="GunLight2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7656, -1728, 7704, -1728, 7806.4, -1600, 7758.4, -1600)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="Gun2" type="Sprite2D" parent="."]
+position = Vector2(7680, -1646.4)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r28")
+
+[node name="GunGlow3" type="Sprite2D" parent="."]
+position = Vector2(8056, -1744)
+scale = Vector2(1.2, 1)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.3)
+texture = SubResource("Radial")
+
+[node name="GunPort3" type="Sprite2D" parent="."]
+position = Vector2(8056, -1744)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.9, 0.86, 1)
+texture = ExtResource("r14")
+
+[node name="GunLight3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8032, -1728, 8080, -1728, 8182.4, -1600, 8134.4, -1600)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="Gun3" type="Sprite2D" parent="."]
+position = Vector2(8016, -1646.4)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r28")
+
+[node name="GunGlow4" type="Sprite2D" parent="."]
+position = Vector2(8456, -1744)
+scale = Vector2(1.2, 1)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.3)
+texture = SubResource("Radial")
+
+[node name="GunPort4" type="Sprite2D" parent="."]
+position = Vector2(8456, -1744)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.9, 0.86, 1)
+texture = ExtResource("r14")
+
+[node name="GunLight4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8432, -1728, 8480, -1728, 8582.4, -1600, 8534.4, -1600)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="Gun4" type="Sprite2D" parent="."]
+position = Vector2(8408, -1646.4)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r28")
+
+[node name="GunGlow5" type="Sprite2D" parent="."]
+position = Vector2(8832, -1744)
+scale = Vector2(1.2, 1)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.3)
+texture = SubResource("Radial")
+
+[node name="GunPort5" type="Sprite2D" parent="."]
+position = Vector2(8832, -1744)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.9, 0.86, 1)
+texture = ExtResource("r14")
+
+[node name="GunLight5" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8808, -1728, 8856, -1728, 8958.4, -1600, 8910.4, -1600)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="Gun5" type="Sprite2D" parent="."]
+position = Vector2(8824, -1646.4)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r28")
+
+[node name="GunGlow6" type="Sprite2D" parent="."]
+position = Vector2(9208, -1744)
+scale = Vector2(1.2, 1)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.25, 0.3)
+texture = SubResource("Radial")
+
+[node name="GunPort6" type="Sprite2D" parent="."]
+position = Vector2(9208, -1744)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.9, 0.86, 1)
+texture = ExtResource("r14")
+
+[node name="GunLight6" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9184, -1728, 9232, -1728, 9334.4, -1600, 9286.4, -1600)
+color = Color(1, 1, 1, 1)
+vertex_colors = PackedColorArray(1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0.24, 1, 0.56, 0.3, 0, 1, 0.56, 0.3, 0)
+
+[node name="Gun6" type="Sprite2D" parent="."]
+position = Vector2(9168, -1646.4)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r28")
+
+[node name="GunCask1" type="Sprite2D" parent="."]
+position = Vector2(7152, -1643.2)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r8")
+
+[node name="GunCask2" type="Sprite2D" parent="."]
+position = Vector2(7968, -1643.2)
+scale = Vector2(-0.5, 0.5)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r8")
+
+[node name="GunCask3" type="Sprite2D" parent="."]
+position = Vector2(8896, -1643.2)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r8")
+
+[node name="GunCask4" type="Sprite2D" parent="."]
+position = Vector2(9584, -1643.2)
+scale = Vector2(-0.5, 0.5)
+modulate = Color(0.55, 0.55, 0.6, 1)
+texture = ExtResource("r8")
+
+[node name="GreatMast" parent="." instance=ExtResource("r25")]
+position = Vector2(8720, -2672)
+modulate = Color(1.45, 1.2, 1.05, 1)
+length = 704
+
+[node name="ForeMast" parent="." instance=ExtResource("r25")]
+position = Vector2(7776, -2496)
+modulate = Color(1.15, 1.05, 1, 1)
+length = 528
+
+[node name="AftMast" parent="." instance=ExtResource("r25")]
+position = Vector2(9344, -2400)
+modulate = Color(1.15, 1.05, 1, 1)
+length = 432
+
+[node name="GreatSail1" type="Node2D" parent="."]
+position = Vector2(8581.5, -2576)
+modulate = Color(1, 0.82, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r29")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="GreatSail2" type="Node2D" parent="."]
+position = Vector2(8681, -2576)
+modulate = Color(1, 0.82, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r20")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="GreatSail3" type="Node2D" parent="."]
+position = Vector2(8782.5, -2576)
+modulate = Color(1, 0.82, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r21")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="GreatSail4" type="Node2D" parent="."]
+position = Vector2(8863, -2576)
+modulate = Color(1, 0.82, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r30")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="TopSail1" type="Node2D" parent="."]
+position = Vector2(8720, -2736)
+modulate = Color(1, 0.82, 0.72, 1)
+script = ExtResource("r19")
+texture = ExtResource("r22")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="ForeSail1" type="Node2D" parent="."]
+position = Vector2(7776, -2400)
+modulate = Color(0.85, 0.72, 0.66, 1)
+script = ExtResource("r19")
+texture = ExtResource("r23")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="GreatYard" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8512, -2579.2, 8720, -2590.4, 8928, -2579.2, 8928, -2572.8, 8720, -2574.4, 8512, -2572.8)
+modulate = Color(1.5, 1.2, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="GreatYardEdge" type="Line2D" parent="."]
+points = PackedVector2Array(8512, -2579.2, 8720, -2590.4)
+width = 2.0
+default_color = Color(0.63, 0.375, 0.15, 1)
+
+[node name="TopYard" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8624, -2739.2, 8720, -2750.4, 8816, -2739.2, 8816, -2732.8, 8720, -2734.4, 8624, -2732.8)
+modulate = Color(1.5, 1.2, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="TopYardEdge" type="Line2D" parent="."]
+points = PackedVector2Array(8624, -2739.2, 8720, -2750.4)
+width = 2.0
+default_color = Color(0.63, 0.375, 0.15, 1)
+
+[node name="ForeYard" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7664, -2403.2, 7776, -2414.4, 7888, -2403.2, 7888, -2396.8, 7776, -2398.4, 7664, -2396.8)
+modulate = Color(1.5, 1.2, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="ForeYardEdge" type="Line2D" parent="."]
+points = PackedVector2Array(7664, -2403.2, 7776, -2414.4)
+width = 2.0
+default_color = Color(0.63, 0.375, 0.15, 1)
+
+[node name="AftYard" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9232, -2291.2, 9344, -2302.4, 9456, -2291.2, 9456, -2284.8, 9344, -2286.4, 9232, -2284.8)
+modulate = Color(1.2, 1, 0.9, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="AftYardEdge" type="Line2D" parent="."]
+points = PackedVector2Array(9232, -2291.2, 9344, -2302.4)
+width = 2.0
+default_color = Color(0.504, 0.3, 0.135, 1)
+
+[node name="Shroud1" type="Node2D" parent="."]
+position = Vector2(8720, -2800)
+script = ExtResource("r2")
+tied_to = Vector2(-944, 304)
+length = 1011.6
+links = 41
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Shroud2" type="Node2D" parent="."]
+position = Vector2(8720, -2800)
+script = ExtResource("r2")
+tied_to = Vector2(624, 400)
+length = 756.0
+links = 30
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Shroud3" type="Node2D" parent="."]
+position = Vector2(7776, -2496)
+script = ExtResource("r2")
+tied_to = Vector2(-400, 448)
+length = 612.6
+links = 25
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Shroud4" type="Node2D" parent="."]
+position = Vector2(9344, -2400)
+script = ExtResource("r2")
+tied_to = Vector2(288, 352)
+length = 463.9
+links = 18
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Shroud5" type="Node2D" parent="."]
+position = Vector2(8512, -2576)
+script = ExtResource("r2")
+tied_to = Vector2(-192, 592)
+length = 634.8
+links = 25
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Shroud6" type="Node2D" parent="."]
+position = Vector2(8928, -2576)
+script = ExtResource("r2")
+tied_to = Vector2(192, 592)
+length = 634.8
+links = 25
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="Shroud7" type="Node2D" parent="."]
+position = Vector2(7776, -2400)
+script = ExtResource("r2")
+tied_to = Vector2(304, 416)
+length = 525.5
+links = 21
+color = Color(0.2, 0.15, 0.11, 1)
+width = 2.0
+sway = 0.05
+push_radius = 10.0
+
+[node name="MastGulls" parent="." instance=ExtResource("r13")]
+position = Vector2(8880, -2590.4)
+
+[node name="ForeGulls" parent="." instance=ExtResource("r13")]
+position = Vector2(7680, -2414.4)
+
+[node name="RingMast1" parent="." instance=ExtResource("r25")]
+position = Vector2(9168, -2648)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 680.0
+
+[node name="RingYard1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9088, -2609.6, 9168, -2620.8, 9248, -2609.6, 9248, -2603.2, 9168, -2604.8, 9088, -2603.2)
+modulate = Color(1.5, 1.2, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="RingYard1Edge" type="Line2D" parent="."]
+points = PackedVector2Array(9088, -2609.6, 9168, -2620.8)
+width = 2.0
+default_color = Color(0.63, 0.375, 0.15, 1)
+
+[node name="RingMast2" parent="." instance=ExtResource("r25")]
+position = Vector2(8080, -2488)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 520.0
+
+[node name="RingYard2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8000, -2449.6, 8080, -2460.8, 8160, -2449.6, 8160, -2443.2, 8080, -2444.8, 8000, -2443.2)
+modulate = Color(1.5, 1.2, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="RingYard2Edge" type="Line2D" parent="."]
+points = PackedVector2Array(8000, -2449.6, 8080, -2460.8)
+width = 2.0
+default_color = Color(0.63, 0.375, 0.15, 1)
+
+[node name="RingMast3" parent="." instance=ExtResource("r25")]
+position = Vector2(7664, -2568)
+modulate = Color(1.3, 1.1, 1, 1)
+length = 600.0
+
+[node name="RingYard3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7584, -2529.6, 7664, -2540.8, 7744, -2529.6, 7744, -2523.2, 7664, -2524.8, 7584, -2523.2)
+modulate = Color(1.5, 1.2, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="RingYard3Edge" type="Line2D" parent="."]
+points = PackedVector2Array(7584, -2529.6, 7664, -2540.8)
+width = 2.0
+default_color = Color(0.63, 0.375, 0.15, 1)
+
+[node name="PlankMast1" parent="." instance=ExtResource("r25")]
+position = Vector2(8936, -2374.4)
+modulate = Color(1.2, 1.05, 0.95, 1)
+length = 406.4000000000001
+
+[node name="PlankBraceW1" type="Sprite2D" parent="."]
+position = Vector2(8936, -2369.6)
+scale = Vector2(-1, 1)
+modulate = Color(1.3, 1.15, 1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PlankBraceE1" type="Sprite2D" parent="."]
+position = Vector2(8936, -2369.6)
+modulate = Color(1.3, 1.15, 1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PlankMast2" parent="." instance=ExtResource("r25")]
+position = Vector2(8344, -2374.4)
+modulate = Color(1.2, 1.05, 0.95, 1)
+length = 406.4000000000001
+
+[node name="PlankBraceW2" type="Sprite2D" parent="."]
+position = Vector2(8344, -2369.6)
+scale = Vector2(-1, 1)
+modulate = Color(1.3, 1.15, 1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PlankBraceE2" type="Sprite2D" parent="."]
+position = Vector2(8344, -2369.6)
+modulate = Color(1.3, 1.15, 1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PlankMast3" parent="." instance=ExtResource("r25")]
+position = Vector2(8024, -2294.4)
+modulate = Color(1.2, 1.05, 0.95, 1)
+length = 326.4000000000001
+
+[node name="PlankBraceW3" type="Sprite2D" parent="."]
+position = Vector2(8024, -2289.6)
+scale = Vector2(-1, 1)
+modulate = Color(1.3, 1.15, 1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PlankBraceE3" type="Sprite2D" parent="."]
+position = Vector2(8024, -2289.6)
+modulate = Color(1.3, 1.15, 1, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PlankPile1" parent="." instance=ExtResource("r4")]
+position = Vector2(5352, -1059.2)
+length = 83
+
+[node name="PlankPile2" parent="." instance=ExtResource("r4")]
+position = Vector2(5680, -1059.2)
+length = 83
+
+[node name="PlankPile3" parent="." instance=ExtResource("r4")]
+position = Vector2(6008, -1059.2)
+length = 83
+
+[node name="PlankPile4" parent="." instance=ExtResource("r4")]
+position = Vector2(5192, -755.2)
+length = 35
+
+[node name="PlankPile5" parent="." instance=ExtResource("r4")]
+position = Vector2(5536, -755.2)
+length = 35
+
+[node name="PlankPile6" parent="." instance=ExtResource("r4")]
+position = Vector2(5864, -755.2)
+length = 35
+
+[node name="PortBraceW1" type="Sprite2D" parent="."]
+position = Vector2(7273.6, -1715.2)
+scale = Vector2(-1, 1)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceE1" type="Sprite2D" parent="."]
+position = Vector2(7318.4, -1715.2)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceW2" type="Sprite2D" parent="."]
+position = Vector2(8025.6, -1715.2)
+scale = Vector2(-1, 1)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceE2" type="Sprite2D" parent="."]
+position = Vector2(8070.4, -1715.2)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceW3" type="Sprite2D" parent="."]
+position = Vector2(8425.6, -1715.2)
+scale = Vector2(-1, 1)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceE3" type="Sprite2D" parent="."]
+position = Vector2(8470.4, -1715.2)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceW4" type="Sprite2D" parent="."]
+position = Vector2(9177.6, -1715.2)
+scale = Vector2(-1, 1)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="PortBraceE4" type="Sprite2D" parent="."]
+position = Vector2(9222.4, -1715.2)
+modulate = Color(1.2, 1, 0.9, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="RingGlow" type="Sprite2D" parent="."]
+position = Vector2(4192, -1952)
+scale = Vector2(7, 5.5)
+material = SubResource("Add")
+modulate = Color(1, 0.5, 0.2, 0.3)
+texture = SubResource("Radial")
+
+[node name="RingHeart" type="Sprite2D" parent="."]
+position = Vector2(3808, -1648)
+scale = Vector2(2, 1.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="TopWest1" type="Sprite2D" parent="."]
+position = Vector2(4720, -2784)
+scale = Vector2(-1, 1)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopEast1" type="Sprite2D" parent="."]
+position = Vector2(4800, -2784)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopWest2" type="Sprite2D" parent="."]
+position = Vector2(5168, -2784)
+scale = Vector2(-1, 1)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopEast2" type="Sprite2D" parent="."]
+position = Vector2(5248, -2784)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopWest3" type="Sprite2D" parent="."]
+position = Vector2(5616, -2784)
+scale = Vector2(-1, 1)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopEast3" type="Sprite2D" parent="."]
+position = Vector2(5696, -2784)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopWest4" type="Sprite2D" parent="."]
+position = Vector2(6048, -2784)
+scale = Vector2(-1, 1)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopEast4" type="Sprite2D" parent="."]
+position = Vector2(6096, -2784)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopWest5" type="Sprite2D" parent="."]
+position = Vector2(6464, -2784)
+scale = Vector2(-1, 1)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopEast5" type="Sprite2D" parent="."]
+position = Vector2(6528, -2784)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopWest6" type="Sprite2D" parent="."]
+position = Vector2(6896, -2784)
+scale = Vector2(-1, 1)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="TopEast6" type="Sprite2D" parent="."]
+position = Vector2(6944, -2784)
+modulate = Color(1.4, 1.2, 1.05, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="MidWest1" type="Sprite2D" parent="."]
+position = Vector2(4592, -2320)
+scale = Vector2(-1, 1)
+modulate = Color(1.2, 1.05, 0.95, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="MidEast1" type="Sprite2D" parent="."]
+position = Vector2(4672, -2320)
+modulate = Color(1.2, 1.05, 0.95, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="MidWest2" type="Sprite2D" parent="."]
+position = Vector2(6160, -2320)
+scale = Vector2(-1, 1)
+modulate = Color(1.2, 1.05, 0.95, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="MidEast2" type="Sprite2D" parent="."]
+position = Vector2(6240, -2320)
+modulate = Color(1.2, 1.05, 0.95, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowWest1" type="Sprite2D" parent="."]
+position = Vector2(4416, -1840)
+scale = Vector2(-1, 1)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowEast1" type="Sprite2D" parent="."]
+position = Vector2(4560, -1840)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowWest2" type="Sprite2D" parent="."]
+position = Vector2(5056, -1840)
+scale = Vector2(-1, 1)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowEast2" type="Sprite2D" parent="."]
+position = Vector2(5200, -1840)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowWest3" type="Sprite2D" parent="."]
+position = Vector2(5632, -1840)
+scale = Vector2(-1, 1)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowEast3" type="Sprite2D" parent="."]
+position = Vector2(5760, -1840)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowWest4" type="Sprite2D" parent="."]
+position = Vector2(6208, -1840)
+scale = Vector2(-1, 1)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="LowEast4" type="Sprite2D" parent="."]
+position = Vector2(6336, -1840)
+modulate = Color(1, 0.9, 0.85, 1)
+texture = ExtResource("r24")
+centered = false
+
+[node name="HallSail1" type="Node2D" parent="."]
+position = Vector2(5717.5, -2768)
+modulate = Color(1, 0.8, 0.7, 1)
+script = ExtResource("r19")
+texture = ExtResource("r29")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="HallSail2" type="Node2D" parent="."]
+position = Vector2(5817, -2768)
+modulate = Color(1, 0.8, 0.7, 1)
+script = ExtResource("r19")
+texture = ExtResource("r20")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="HallSail3" type="Node2D" parent="."]
+position = Vector2(5918.5, -2768)
+modulate = Color(1, 0.8, 0.7, 1)
+script = ExtResource("r19")
+texture = ExtResource("r21")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="HallSail4" type="Node2D" parent="."]
+position = Vector2(5999, -2768)
+modulate = Color(1, 0.8, 0.7, 1)
+script = ExtResource("r19")
+texture = ExtResource("r30")
+links = 7
+fold_shade = 0.3
+sway = 0.09
+push_radius = 0.0
+
+[node name="HallSailYard" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(5648, -2771.2, 5856, -2782.4, 6064, -2771.2, 6064, -2764.8, 5856, -2766.4, 5648, -2764.8)
+modulate = Color(1.3, 1.1, 1, 1)
+texture_repeat = 2
+texture = ExtResource("r1")
+
+[node name="HallSailYardEdge" type="Line2D" parent="."]
+points = PackedVector2Array(5648, -2771.2, 5856, -2782.4)
+width = 2.0
+default_color = Color(0.546, 0.325, 0.15, 1)
+
+[node name="GreatWheel" type="Node2D" parent="."]
+position = Vector2(5712, -2192)
+script = ExtResource("r26")
+
+[node name="Spokes" type="Sprite2D" parent="GreatWheel"]
+scale = Vector2(3.2, 3.2)
+modulate = Color(0.8, 0.7, 0.66, 1)
+texture = ExtResource("r27")
+
+[node name="HallFigure" type="Sprite2D" parent="."]
+position = Vector2(5376, -1648)
+scale = Vector2(-3, 3)
+modulate = Color(0.85, 0.74, 0.68, 1)
+texture = ExtResource("r3")
+
+[node name="ShaftChain1" type="Line2D" parent="."]
+points = PackedVector2Array(4192, -2624, 4192, -2016)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftGlow1_1" type="Sprite2D" parent="."]
+position = Vector2(4192, -2560)
+scale = Vector2(0.5, 0.5)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLantern1_1" type="Sprite2D" parent="."]
+position = Vector2(4192, -2560)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("r7")
+
+[node name="ShaftGlow1_2" type="Sprite2D" parent="."]
+position = Vector2(4192, -2288)
+scale = Vector2(0.5, 0.5)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLantern1_2" type="Sprite2D" parent="."]
+position = Vector2(4192, -2288)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("r7")
+
+[node name="ShaftGlow1_3" type="Sprite2D" parent="."]
+position = Vector2(4192, -2016)
+scale = Vector2(0.5, 0.5)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLantern1_3" type="Sprite2D" parent="."]
+position = Vector2(4192, -2016)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("r7")
+
+[node name="ShaftChain2" type="Line2D" parent="."]
+points = PackedVector2Array(6816, -2096, 6816, -1536)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="ShaftGlow2_1" type="Sprite2D" parent="."]
+position = Vector2(6816, -2032)
+scale = Vector2(0.5, 0.5)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLantern2_1" type="Sprite2D" parent="."]
+position = Vector2(6816, -2032)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("r7")
+
+[node name="ShaftGlow2_2" type="Sprite2D" parent="."]
+position = Vector2(6816, -1784)
+scale = Vector2(0.5, 0.5)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLantern2_2" type="Sprite2D" parent="."]
+position = Vector2(6816, -1784)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("r7")
+
+[node name="ShaftGlow2_3" type="Sprite2D" parent="."]
+position = Vector2(6816, -1536)
+scale = Vector2(0.5, 0.5)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="ShaftLantern2_3" type="Sprite2D" parent="."]
+position = Vector2(6816, -1536)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("r7")
+
+[node name="DeckFallen1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4352, -2352, 4672, -2800, 4684.8, -2793.6, 4364.8, -2345.6)
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="DeckFallen2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(6192, -2352, 5904, -2800, 5916.8, -2793.6, 6204.8, -2345.6)
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="DeckFallen3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4880, -1904, 4640, -2320, 4652.8, -2313.6, 4892.8, -1897.6)
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="DeckFallen4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(6272, -1904, 6608, -2320, 6620.8, -2313.6, 6284.8, -1897.6)
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="DeckFallen5" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4192, -1472, 4432, -1840, 4444.8, -1833.6, 4204.8, -1465.6)
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="DeckFallen6" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(5456, -1472, 5168, -1840, 5180.8, -1833.6, 5468.8, -1465.6)
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="DeckNet1" type="Sprite2D" parent="."]
+position = Vector2(4512, -2712)
+modulate = Color(0.45, 0.44, 0.48, 1)
+texture = ExtResource("r9")
+
+[node name="DeckNet2" type="Sprite2D" parent="."]
+position = Vector2(5808, -2712)
+scale = Vector2(-1, 1)
+modulate = Color(0.45, 0.44, 0.48, 1)
+texture = ExtResource("r9")
+
+[node name="DeckNet3" type="Sprite2D" parent="."]
+position = Vector2(6784, -2248)
+modulate = Color(0.45, 0.44, 0.48, 1)
+texture = ExtResource("r9")
+
+[node name="DeckNet4" type="Sprite2D" parent="."]
+position = Vector2(5328, -1768)
+scale = Vector2(-1, 1)
+modulate = Color(0.45, 0.44, 0.48, 1)
+texture = ExtResource("r9")
+
+[node name="DeckLamp1Chain" type="Line2D" parent="."]
+points = PackedVector2Array(7072, -2784, 7072, -2704)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="DeckLamp1Glow" type="Sprite2D" parent="."]
+position = Vector2(7072, -2672)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="DeckLamp1" type="Sprite2D" parent="."]
+position = Vector2(7072, -2688)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="DeckLamp2Chain" type="Line2D" parent="."]
+points = PackedVector2Array(5408, -2784, 5408, -2704)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="DeckLamp2Glow" type="Sprite2D" parent="."]
+position = Vector2(5408, -2672)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="DeckLamp2" type="Sprite2D" parent="."]
+position = Vector2(5408, -2688)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="DeckLamp3Chain" type="Line2D" parent="."]
+points = PackedVector2Array(4800, -2288, 4800, -2224)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="DeckLamp3Glow" type="Sprite2D" parent="."]
+position = Vector2(4800, -2192)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="DeckLamp3" type="Sprite2D" parent="."]
+position = Vector2(4800, -2208)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="DeckLamp4Chain" type="Line2D" parent="."]
+points = PackedVector2Array(6464, -2288, 6464, -2224)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="DeckLamp4Glow" type="Sprite2D" parent="."]
+position = Vector2(6464, -2192)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="DeckLamp4" type="Sprite2D" parent="."]
+position = Vector2(6464, -2208)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")
+
+[node name="DeckLamp5Chain" type="Line2D" parent="."]
+points = PackedVector2Array(5952, -1808, 5952, -1760)
+width = 2.0
+default_color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="DeckLamp5Glow" type="Sprite2D" parent="."]
+position = Vector2(5952, -1728)
+scale = Vector2(0.8, 0.8)
+material = SubResource("Add")
+modulate = Color(1, 0.55, 0.22, 0.3)
+texture = SubResource("Radial")
+
+[node name="DeckLamp5" type="Sprite2D" parent="."]
+position = Vector2(5952, -1744)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("r7")

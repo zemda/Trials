@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dhyq7gfu318op" path="res://nodes/environment/world/destructible_platform/DestructiblePlatform.tscn" id="1_plank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/hulk/rotten_plank.svg" id="2_tiles"]
+
+[sub_resource type="TileSetAtlasSource" id="Tiles"]
+texture = ExtResource("2_tiles")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="Set"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/1 = SubResource("Tiles")
+
+[node name="RottenPlank" instance=ExtResource("1_plank")]
+destruction_time = 0.3
+
+[node name="base" parent="." index="1"]
+tile_set = SubResource("Set")

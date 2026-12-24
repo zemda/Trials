@@ -1,0 +1,15 @@
+piece: pieces/01_bow.txt
+piece: pieces/02_storeys.txt
+piece: pieces/03_pier.txt
+piece: pieces/04_portholes.txt
+piece: pieces/05_planks.txt
+piece: pieces/06_hold_on.txt
+piece: pieces/07_relay.txt
+piece: pieces/08_gallery.txt
+piece: pieces/09_paternoster.txt
+piece: pieces/10_shutters.txt
+piece: pieces/11_shrouds.txt
+piece: pieces/12_three_trams.txt
+remove: Checkpoint
+exit: 236,-100
+camera.right: 13728

@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/sunset_coast/life/splinters.svg" id="pieces"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/coast_crab.tscn" id="crab"]
+[ext_resource type="PackedScene" path="res://levels/depth/props/coast_hulk.tscn" id="hulk"]
 
 [sub_resource type="Resource" id="Piles"]
 script = ExtResource("support")
@@ -72,7 +73,9 @@ light = ExtResource("light")
 palette = ExtResource("palette")
 face_detail = ExtResource("planks")
 
-[node name="Structure" parent="." index="1"]
+[node name="Hulk" parent="." index="1" instance=ExtResource("hulk")]
+
+[node name="Structure" parent="." index="2"]
 rules = Array[Resource]([SubResource("Piles"), SubResource("Trestles")])
 
 [node name="Spar1" parent="Structure" instance=ExtResource("spar")]
