@@ -1,0 +1,415 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/summit.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/summit_foreground.tscn" id="front"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="vista"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/gate.png" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/mast.png" id="mast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/moon.png" id="moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/structure/peaks.png" id="peaks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/cloud_sea.png" id="cloud_sea"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/pillars.png" id="pillars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/beam.png" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/bell.png" id="bell"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/doors.png" id="doors"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/ice.png" id="ice"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/summit/inner/holes.png" id="holes"]
+
+[node name="Depth" instance=ExtResource("base")]
+
+[node name="Lee" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(9312, -224, 2800, 1120)
+home = Vector2(9400, 300)
+calm = 0.7
+
+[node name="Summit" type="SubViewport" parent="Lee"]
+script = ExtResource("plane")
+near_scale = 0.1
+far_scale = 0.1
+distant = true
+level_shadows = false
+
+[node name="Gate1" type="Sprite2D" parent="Lee/Summit"]
+position = Vector2(100, 100)
+texture = ExtResource("gate")
+scale = Vector2(0.7, 0.7)
+
+[node name="Things" type="SubViewport" parent="Lee"]
+script = ExtResource("plane")
+near_scale = 0.85
+far_scale = 0.85
+
+[node name="Mast1" type="Sprite2D" parent="Lee/Things"]
+position = Vector2(-52, -563)
+texture = ExtResource("mast")
+
+[node name="Mast2" type="Sprite2D" parent="Lee/Things"]
+position = Vector2(467, -588)
+texture = ExtResource("mast")
+
+[node name="Mast3" type="Sprite2D" parent="Lee/Things"]
+position = Vector2(986, -554)
+texture = ExtResource("mast")
+
+[node name="Masts" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(8544, -880, 3568, 656)
+home = Vector2(9400, 300)
+calm = 0.7
+
+[node name="Summit" type="SubViewport" parent="Masts"]
+script = ExtResource("plane")
+near_scale = 0.1
+far_scale = 0.1
+distant = true
+level_shadows = false
+
+[node name="Gate1" type="Sprite2D" parent="Masts/Summit"]
+position = Vector2(100, 100)
+texture = ExtResource("gate")
+scale = Vector2(0.7, 0.7)
+
+[node name="Things" type="SubViewport" parent="Masts"]
+script = ExtResource("plane")
+near_scale = 0.85
+far_scale = 0.85
+
+[node name="Mast1" type="Sprite2D" parent="Masts/Things"]
+position = Vector2(-52, -563)
+texture = ExtResource("mast")
+
+[node name="Mast2" type="Sprite2D" parent="Masts/Things"]
+position = Vector2(467, -588)
+texture = ExtResource("mast")
+
+[node name="Mast3" type="Sprite2D" parent="Masts/Things"]
+position = Vector2(986, -554)
+texture = ExtResource("mast")
+
+[node name="Sky" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(9600, -6208, 4256, 2912)
+home = Vector2(11600, -4400)
+calm = 0.7
+
+[node name="Moon" type="SubViewport" parent="Sky"]
+script = ExtResource("plane")
+near_scale = 0.02
+far_scale = 0.02
+distant = true
+level_shadows = false
+
+[node name="Moon1" type="Sprite2D" parent="Sky/Moon"]
+position = Vector2(20, -70)
+texture = ExtResource("moon")
+
+[node name="Peaks" type="SubViewport" parent="Sky"]
+script = ExtResource("plane")
+structure = ExtResource("peaks")
+near_scale = 0.04
+far_scale = 0.04
+art_offset = Vector2(0, -277)
+stacked = false
+distant = true
+level_shadows = false
+
+[node name="Summit" type="SubViewport" parent="Sky"]
+script = ExtResource("plane")
+near_scale = 0.03
+far_scale = 0.03
+distant = true
+level_shadows = false
+
+[node name="Gate1" type="Sprite2D" parent="Sky/Summit"]
+position = Vector2(173, 157)
+texture = ExtResource("gate")
+
+[node name="Clouds" type="SubViewport" parent="Sky"]
+script = ExtResource("plane")
+structure = ExtResource("cloud_sea")
+near_scale = 0.06
+far_scale = 0.06
+art_offset = Vector2(0, -233)
+stacked = false
+distant = true
+level_shadows = false
+
+[node name="Things" type="SubViewport" parent="Sky"]
+script = ExtResource("plane")
+near_scale = 0.85
+far_scale = 0.85
+
+[node name="Mast1" type="Sprite2D" parent="Sky/Things"]
+position = Vector2(484, 1069)
+texture = ExtResource("mast")
+
+[node name="Mast2" type="Sprite2D" parent="Sky/Things"]
+position = Vector2(1224, 1001)
+texture = ExtResource("mast")
+
+[node name="BellShaft" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(7968, -2832, 640, 2544)
+home = Vector2(8288, -1520)
+closed = true
+calm = 0.7
+
+[node name="Wall" type="SubViewport" parent="BellShaft"]
+script = ExtResource("plane")
+structure = ExtResource("wall")
+near_scale = 0.5
+far_scale = 0.5
+side_steps = 1
+
+[node name="Pillars" type="SubViewport" parent="BellShaft"]
+script = ExtResource("plane")
+structure = ExtResource("pillars")
+near_scale = 0.7
+far_scale = 0.67
+side_steps = 12
+
+[node name="Things" type="SubViewport" parent="BellShaft"]
+script = ExtResource("plane")
+near_scale = 0.82
+far_scale = 0.82
+
+[node name="Beam1" type="Sprite2D" parent="BellShaft/Things"]
+position = Vector2(-48, -902)
+texture = ExtResource("beam")
+scale = Vector2(2.0, 2.0)
+modulate = Color(0.62, 0.16, 0.16, 1)
+
+[node name="Beam2" type="Sprite2D" parent="BellShaft/Things"]
+position = Vector2(67, -443)
+texture = ExtResource("beam")
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.7, 0.2, 0.18, 1)
+
+[node name="Bell3" type="Sprite2D" parent="BellShaft/Things"]
+position = Vector2(0, -130)
+texture = ExtResource("bell")
+modulate = Color(0.72, 0.68, 0.72, 1)
+
+[node name="Lamp4" type="Sprite2D" parent="BellShaft/Things"]
+position = Vector2(-113, 476)
+texture = ExtResource("lamp")
+
+[node name="Lamp5" type="Sprite2D" parent="BellShaft/Things"]
+position = Vector2(108, -836)
+texture = ExtResource("lamp")
+
+[node name="Temple" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(8592, -3408, 1648, 928)
+home = Vector2(9560, -3000)
+closed = true
+calm = 0.7
+
+[node name="Wall" type="SubViewport" parent="Temple"]
+script = ExtResource("plane")
+structure = ExtResource("wall")
+near_scale = 0.5
+far_scale = 0.5
+side_steps = 1
+
+[node name="Pillars" type="SubViewport" parent="Temple"]
+script = ExtResource("plane")
+structure = ExtResource("pillars")
+near_scale = 0.7
+far_scale = 0.67
+side_steps = 12
+
+[node name="Things" type="SubViewport" parent="Temple"]
+script = ExtResource("plane")
+near_scale = 0.85
+far_scale = 0.85
+
+[node name="Doors1" type="Sprite2D" parent="Temple/Things"]
+position = Vector2(204, 11)
+texture = ExtResource("doors")
+
+[node name="Doors2" type="Sprite2D" parent="Temple/Things"]
+position = Vector2(-88, 36)
+texture = ExtResource("doors")
+
+[node name="Doors3" type="Sprite2D" parent="Temple/Things"]
+position = Vector2(-184, 314)
+texture = ExtResource("doors")
+
+[node name="Lamp4" type="Sprite2D" parent="Temple/Things"]
+position = Vector2(-425, -298)
+texture = ExtResource("lamp")
+
+[node name="Lamp5" type="Sprite2D" parent="Temple/Things"]
+position = Vector2(340, 8)
+texture = ExtResource("lamp")
+
+[node name="Crevasse" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(10208, -3408, 784, 2416)
+home = Vector2(10600, -2200)
+closed = true
+calm = 0.7
+
+[node name="Wall" type="SubViewport" parent="Crevasse"]
+script = ExtResource("plane")
+structure = ExtResource("ice")
+near_scale = 0.5
+far_scale = 0.5
+side_steps = 1
+
+[node name="Things" type="SubViewport" parent="Crevasse"]
+script = ExtResource("plane")
+near_scale = 0.8
+far_scale = 0.8
+
+[node name="Beam1" type="Sprite2D" parent="Crevasse/Things"]
+position = Vector2(-48, -800)
+texture = ExtResource("beam")
+scale = Vector2(2.5, 2.5)
+modulate = Color(0.42, 0.48, 0.72, 1)
+
+[node name="Beam2" type="Sprite2D" parent="Crevasse/Things"]
+position = Vector2(80, -448)
+texture = ExtResource("beam")
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.42, 0.48, 0.72, 1)
+
+[node name="Beam3" type="Sprite2D" parent="Crevasse/Things"]
+position = Vector2(-64, 0)
+texture = ExtResource("beam")
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.2, 0.32, 0.52, 1)
+
+[node name="Lamp4" type="Sprite2D" parent="Crevasse/Things"]
+position = Vector2(-96, 644)
+texture = ExtResource("lamp")
+
+[node name="Lamp5" type="Sprite2D" parent="Crevasse/Things"]
+position = Vector2(104, 532)
+texture = ExtResource("lamp")
+
+[node name="Lamp6" type="Sprite2D" parent="Crevasse/Things"]
+position = Vector2(240, 684)
+texture = ExtResource("lamp")
+
+[node name="Eye" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(11008, -1568, 2208, 544)
+home = Vector2(12100, -1300)
+closed = true
+calm = 0.7
+
+[node name="Wall" type="SubViewport" parent="Eye"]
+script = ExtResource("plane")
+structure = ExtResource("wall")
+near_scale = 0.5
+far_scale = 0.5
+side_steps = 1
+
+[node name="Pillars" type="SubViewport" parent="Eye"]
+script = ExtResource("plane")
+structure = ExtResource("pillars")
+near_scale = 0.7
+far_scale = 0.67
+side_steps = 12
+
+[node name="Things" type="SubViewport" parent="Eye"]
+script = ExtResource("plane")
+near_scale = 0.9
+far_scale = 0.9
+
+[node name="Lamp1" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(-828, -196)
+texture = ExtResource("lamp")
+
+[node name="Lamp2" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(-612, -223)
+texture = ExtResource("lamp")
+
+[node name="Lamp3" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(-234, -232)
+texture = ExtResource("lamp")
+
+[node name="Lamp4" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(-54, -232)
+texture = ExtResource("lamp")
+
+[node name="Lamp5" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(216, -214)
+texture = ExtResource("lamp")
+
+[node name="Lamp6" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(594, -223)
+texture = ExtResource("lamp")
+
+[node name="Lamp7" type="Sprite2D" parent="Eye/Things"]
+position = Vector2(864, -214)
+texture = ExtResource("lamp")
+
+[node name="WindHoles" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(11136, -3296, 2144, 1088)
+home = Vector2(12200, -2700)
+closed = true
+calm = 0.7
+
+[node name="Wall" type="SubViewport" parent="WindHoles"]
+script = ExtResource("plane")
+structure = ExtResource("holes")
+near_scale = 0.5
+far_scale = 0.5
+side_steps = 1
+
+[node name="Pillars" type="SubViewport" parent="WindHoles"]
+script = ExtResource("plane")
+structure = ExtResource("pillars")
+near_scale = 0.7
+far_scale = 0.67
+side_steps = 12
+
+[node name="Breath" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("vista")
+region = Rect2(13248, -3552, 464, 2496)
+home = Vector2(13472, -2300)
+closed = true
+calm = 0.7
+
+[node name="Wall" type="SubViewport" parent="Breath"]
+script = ExtResource("plane")
+structure = ExtResource("holes")
+near_scale = 0.5
+far_scale = 0.5
+side_steps = 1
+
+[node name="Things" type="SubViewport" parent="Breath"]
+script = ExtResource("plane")
+near_scale = 0.8
+far_scale = 0.8
+
+[node name="Beam1" type="Sprite2D" parent="Breath/Things"]
+position = Vector2(-26, -824)
+texture = ExtResource("beam")
+scale = Vector2(2.0, 2.0)
+modulate = Color(0.42, 0.48, 0.72, 1)
+
+[node name="Beam2" type="Sprite2D" parent="Breath/Things"]
+position = Vector2(70, -160)
+texture = ExtResource("beam")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.42, 0.48, 0.72, 1)
+
+[node name="ForegroundSet" parent="." instance=ExtResource("front")]

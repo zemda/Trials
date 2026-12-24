@@ -1,4 +1,4 @@
-extends "res://tests/routes/level12_moves.gd"
+extends "res://tests/routes/level12_summit.gd"
 ## Level 12 "Summit"
 
 const DASH_DELAY := 4
@@ -10,36 +10,28 @@ const RELAY_STAND := 60
 
 func _init() -> void:
 	super("res://levels/level12/Level12.tscn")
-	leg("dash and glide", _dash_and_glide)
-	leg("spring and rail", _spring_and_rail, Vector2(52.5, 99))
-	leg("crate and plate", _crate_and_plate, Vector2(134.5, 87))
-	leg("storm room", _storm_room, Vector2(172.5, 87))
-	leg("bull pit and hound", _bull_pit_and_hound, Vector2(244.5, 71))
-	leg("relay", _relay, Vector2(322.5, 71))
+	leg("to the last flag", _to_the_last_flag)
 	leg("last climb", _last_climb, Vector2(414.5, 79))
+	new_leg("masts and ball", _masts_and_ball, Vector2(676.5, -15))
+	new_leg("door and leaf", _door_and_leaf, Vector2(544.5, -171))
+	new_leg("eye and breath", _eye_and_breath, Vector2(692.5, -70))
+	new_leg("flute and nest", _flute_and_nest, Vector2(822.5, -140))
+	new_leg("gale", play_gale, Vector2(851.5, -226))
+	new_leg("crown", _crown, Vector2(680.5, -230))
+	new_leg("shadow", play_shadow, Vector2(662.5, -338))
 
 
-func _dash_and_glide() -> bool:
-	return await play_dash_and_glide() and await walk_to_the_checkpoint()
-
-
-func _spring_and_rail() -> bool:
-	return await play_spring_and_rail() and await walk_to_the_checkpoint()
-
-
-func _crate_and_plate() -> bool:
-	return await play_crate_and_plate() and await walk_to_the_checkpoint()
-
-
-func _storm_room() -> bool:
-	return await play_storm_room() and await walk_to_the_checkpoint()
-
-
-func _bull_pit_and_hound() -> bool:
-	return await play_bull_pit_and_hound() and await walk_to_the_checkpoint()
-
-
-func _relay() -> bool:
+func _to_the_last_flag() -> bool:
+	if not await play_dash_and_glide() or not await walk_on_to(52.5):
+		return false
+	if not await play_spring_and_rail() or not await walk_on_to(134.5):
+		return false
+	if not await play_crate_and_plate() or not await walk_on_to(172.5):
+		return false
+	if not await play_storm_room() or not await walk_on_to(244.5):
+		return false
+	if not await play_bull_pit_and_hound() or not await walk_on_to(322.5):
+		return false
 	return await play_relay() and await walk_to_the_checkpoint()
 
 
@@ -50,7 +42,29 @@ func _last_climb() -> bool:
 		return false
 	if not await walk_on_to(470.5) or not await play_updraft(475.5, 479.5, 51.0, 45.0, 484.0):
 		return false
-	return await walk_on_to(490.5) and await play_rail_and_column() and await run_on_to_the_checkpoint(1)
+	return await walk_on_to(490.5) and await play_rail_and_column() and await play_lee() and await climb_out_of_the_chamber() \
+			and await fly_through_the_window() and await ride_home_on_the_left_gust() and await climb_to_the_masts() and await run_to(676.5)
+
+
+func _masts_and_ball() -> bool:
+	return await play_masts() and await play_ball() and await walk_to_the_checkpoint()
+
+
+func _door_and_leaf() -> bool:
+	return await play_door() and await play_leaf() and await run_to(692.5)
+
+
+func _eye_and_breath() -> bool:
+	return await play_eye() and await play_breath() and await walk_to_the_checkpoint()
+
+
+func _flute_and_nest() -> bool:
+	return await play_flute() and await play_upper_flute() and await play_nest() and await play_upper_breath() and await walk_to_the_checkpoint()
+
+
+func _crown() -> bool:
+	return await play_lower_crown() and await play_storey_floor() and await play_upper_crown() \
+			and await stand_at(662.5)
 
 
 func play_storm_room() -> bool:
