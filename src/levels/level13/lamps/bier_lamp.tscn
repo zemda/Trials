@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/hook_crate/HookCrate.tscn" id="1_crate"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/lantern/lantern.tscn" id="2_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level13/bier.svg" id="3_bier"]
+
+[node name="BierLamp" instance=ExtResource("1_crate")]
+
+[node name="Lantern" parent="." instance=ExtResource("2_lamp")]
+position = Vector2(0, -16)
+burn_time = 3.2
+radius = 128.0
+
+[node name="Sprite" parent="."]
+texture = ExtResource("3_bier")

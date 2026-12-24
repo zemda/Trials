@@ -1,4 +1,4 @@
-extends DashRoute
+extends "res://tests/routes/level13_rooms.gd"
 ## Level 13 "Ossuary"
 
 const HOOK_AIM := Vector2(0.0, -14.0)
@@ -34,23 +34,47 @@ var swings: Array[Dictionary] = [
 
 func _init() -> void:
 	super("res://levels/level13/Level13.tscn")
-	leg("threshold", _threshold)
-	leg("gallery", _gallery, Vector2(146.5, 29))
-	leg("well", _well, Vector2(201.5, 29))
-	leg("pit", _pit, Vector2(224.5, 8))
-	leg("press", _press, Vector2(264.5, 51))
-	leg("rotunda", _rotunda, Vector2(462.5, 51))
-	leg("reliquary", _reliquary, Vector2(494.5, 25))
-	leg("tower", _tower, Vector2(552.5, 73))
-	leg("candle", _candle, Vector2(582.5, -5))
+	leg("threshold to well", _threshold_to_well)
+	leg("pit and press", _pit_and_press, Vector2(224.5, 8))
+	leg("rotunda to candle", _rotunda_to_candle, Vector2(462.5, 51))
+	new_leg("procession to watch", _cross_all.bind([procession, stones_on_light, the_watch]), Vector2(612.5, -4))
+	new_leg("scythe to runaway light", _cross_all.bind([the_scythe, the_bier, runaway_light]), Vector2(1003.5, -10))
+	new_leg("out and home to two lights", _cross_all.bind([out_and_home, parked_light, crypt_lamp, two_lights, between_two_lights]), Vector2(1175.5, 42))
+	new_leg("three roses and nave", _cross_all.bind([three_roses, nave]), Vector2(921.5, 35))
+
+
+func _cross_all(rooms: Array) -> bool:
+	for room: Callable in rooms:
+		forget_lamps()
+		await room.call()
+		if deaths > 0:
+			return fail("%s: died" % room.get_method())
+		if interrupted():
+			break
+	forget_lamps()
+	if _leg == leg_count() - 1:
+		return await until_taken(300)
+	return await walk_to_the_checkpoint(300)
+
+
+func _threshold_to_well() -> bool:
+	return await _threshold() and await _gallery() and await _well()
+
+
+func _pit_and_press() -> bool:
+	return await _pit() and await _press()
+
+
+func _rotunda_to_candle() -> bool:
+	return await _rotunda() and await _reliquary() and await _tower() and await _candle()
 
 
 func _threshold() -> bool:
-	return await play_hook() and await play_relay() and await run_on_to_the_checkpoint(1)
+	return await play_hook() and await play_relay() and await run_to(146.5, 1)
 
 
 func _gallery() -> bool:
-	return await play_gallery() and await walk_to_the_checkpoint()
+	return await play_gallery() and await walk_on_to(201.5)
 
 
 func _well() -> bool:
@@ -58,7 +82,7 @@ func _well() -> bool:
 
 
 func _pit() -> bool:
-	return await play_pit() and await run_on_to_the_checkpoint(1)
+	return await play_pit() and await run_to(264.5, 1)
 
 
 func fly_until(done: Callable, steer_to_x: Callable, max_frames := 500) -> bool:
@@ -154,7 +178,7 @@ func _rotunda() -> bool:
 			await stand_at(swings[i].stand)
 		if (swings[i].get("relight", true) and not await light_from_afar(476.5, 50.5)) or not await play_swing(swings[i]):
 			return false
-	return await walk_to_the_checkpoint()
+	return await walk_on_to(494.5)
 
 
 func play_swing(s: Dictionary) -> bool:
@@ -212,7 +236,7 @@ func _reliquary() -> bool:
 		return false
 	if not await drop_through(540.5, 3.0, 58.0, Vector2(540.5, 73.5)):
 		return false
-	return await walk_to_the_checkpoint(400)
+	return await walk_on_to(552.5)
 
 
 func _tower() -> bool:
@@ -230,7 +254,7 @@ func _tower() -> bool:
 	hold(0)
 	if not await play_shaft(Vector2(571.5, 4.5), 575.4, 580.5):
 		return false
-	return await walk_to_the_checkpoint(240)
+	return await walk_on_to(582.5)
 
 
 func play_chimney() -> bool:
@@ -356,14 +380,14 @@ func play_relay() -> bool:
 	return await until(func() -> bool: return cell().x > 138.0, 300)
 
 
-func leap(runway_x: float, jump_x: float, target_x: float, row: float, min_x: float, max_x: float) -> bool:
+func leap(runway_x: float, jump_x: float, target_x: float, row: float, min_x: float, max_x: float, max_frames := 150) -> bool:
 	var direction := 1 if jump_x > runway_x else -1
 	if not await run_to(runway_x, 0, 300):
 		return false
 	if not await run_to(jump_x, direction, 300):
 		return false
 	await jump()
-	var landed := await steer_to(target_x, row, min_x, max_x)
+	var landed := await steer_to(target_x, row, min_x, max_x, max_frames)
 	release("move_up")
 	return landed or fail("missed the ledge at row %s" % row)
 
@@ -432,16 +456,11 @@ func play_gallery() -> bool:
 	await until_rising_through(saw2, saw_level)
 	if not await leap(189.5, 191.3, 196.5, 26.0, 195.5, 198.0):
 			return false
-	return await leap(196.5, 197.2, 201.0, 30.0, 199.0, 207.0)
+	return await leap(196.5, 197.2, 201.0, 30.0, 199.0, 207.0, 240)
 
 
 func _candle() -> bool:
-	return await cross_the_candles() and await run_to(615.5) and hold_still()
-
-
-func hold_still() -> bool:
-	hold(0)
-	return true
+	return await cross_the_candles() and await run_on_to_the_checkpoint(1)
 
 
 func cross_the_candles() -> bool:

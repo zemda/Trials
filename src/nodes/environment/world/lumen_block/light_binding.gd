@@ -35,12 +35,15 @@ func register(block: PhaseBlock) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var lanterns := get_tree().get_nodes_in_group(Lantern.GROUP)
+	var burning: Array[Lantern] = []
+	for lantern: Lantern in get_tree().get_nodes_in_group(Lantern.GROUP):
+		if lantern.is_lit():
+			burning.append(lantern)
 	for block in _blocks:
 		var lit := false
 		var steady := false
-		for lantern: Lantern in lanterns:
-			if lantern.is_lit() and block.global_position.distance_to(lantern.light_position()) <= lantern.radius:
+		for lantern in burning:
+			if block.global_position.distance_to(lantern.light_position()) <= lantern.radius:
 				lit = true
 				steady = steady or not lantern.is_dying()
 		if lit != _blocks[block]:

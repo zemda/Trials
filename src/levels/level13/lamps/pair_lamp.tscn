@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="1_rail"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/lantern/lantern.tscn" id="2_lamp"]
+
+[node name="PairLamp" instance=ExtResource("1_rail")]
+ease_ends = false
+speed = 104.0
+
+[node name="HookPoint" parent="Carriage"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Lantern" parent="Carriage" instance=ExtResource("2_lamp")]
+position = Vector2(0, 36)
+burn_time = 3.0
+radius = 99.0

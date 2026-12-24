@@ -7,6 +7,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/rotunda.png" id="5_rotunda"]
 [ext_resource type="PackedScene" path="res://levels/depth/props/ossuary_rat.tscn" id="6_rat"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/ossuary_foreground.tscn" id="7_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/rose.png" id="8_rose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/rose_small.png" id="9_small"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/niche.png" id="10_niche"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/windows/door.png" id="11_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level13/great_lantern.svg" id="12_lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/ossuary/life/chandelier_bone.svg" id="13_bone"]
 
 [node name="Depth" instance=ExtResource("1_theme")]
 
@@ -25,6 +31,216 @@ position = Vector2(7632, 664)
 texture = ExtResource("5_rotunda")
 script = ExtResource("2_window")
 
+[node name="RoseSmall1" type="Sprite2D" parent="."]
+position = Vector2(12520, -44)
+texture = ExtResource("9_small")
+script = ExtResource("2_window")
+
+[node name="Vaults" type="Sprite2D" parent="."]
+position = Vector2(13520, -48)
+texture = ExtResource("3_hall")
+script = ExtResource("2_window")
+
+[node name="Hall2" type="Sprite2D" parent="."]
+position = Vector2(14640, -40)
+texture = ExtResource("5_rotunda")
+script = ExtResource("2_window")
+
+[node name="RoseHall" type="Sprite2D" parent="."]
+position = Vector2(15280, -90)
+texture = ExtResource("8_rose")
+script = ExtResource("2_window")
+
+[node name="Hall3" type="Sprite2D" parent="."]
+position = Vector2(15920, -40)
+texture = ExtResource("5_rotunda")
+script = ExtResource("2_window")
+
+[node name="Niche1" type="Sprite2D" parent="."]
+position = Vector2(16192, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche2" type="Sprite2D" parent="."]
+position = Vector2(16384, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche3" type="Sprite2D" parent="."]
+position = Vector2(16704, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche4" type="Sprite2D" parent="."]
+position = Vector2(16992, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche5" type="Sprite2D" parent="."]
+position = Vector2(17440, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche6" type="Sprite2D" parent="."]
+position = Vector2(17664, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche7" type="Sprite2D" parent="."]
+position = Vector2(17888, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Niche8" type="Sprite2D" parent="."]
+position = Vector2(18112, -205)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Stair" type="Sprite2D" parent="."]
+position = Vector2(18540, 250)
+texture = ExtResource("4_pit")
+script = ExtResource("2_window")
+
+[node name="Shaft" type="Sprite2D" parent="."]
+position = Vector2(15728, 800)
+texture = ExtResource("5_rotunda")
+script = ExtResource("2_window")
+
+[node name="Between" type="Sprite2D" parent="."]
+position = Vector2(15180, 540)
+texture = ExtResource("5_rotunda")
+script = ExtResource("2_window")
+
+[node name="CryptNiche1" type="Sprite2D" parent="."]
+position = Vector2(17568, 986)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="CryptNiche2" type="Sprite2D" parent="."]
+position = Vector2(17856, 986)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="CryptNiche3" type="Sprite2D" parent="."]
+position = Vector2(18144, 986)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="Rose1" type="Sprite2D" parent="."]
+position = Vector2(14288, 870)
+texture = ExtResource("8_rose")
+script = ExtResource("2_window")
+
+[node name="Rose2" type="Sprite2D" parent="."]
+position = Vector2(14062, 648)
+texture = ExtResource("8_rose")
+script = ExtResource("2_window")
+
+[node name="Rose3" type="Sprite2D" parent="."]
+position = Vector2(13678, 648)
+texture = ExtResource("8_rose")
+script = ExtResource("2_window")
+
+[node name="Arcade" type="Sprite2D" parent="."]
+position = Vector2(13472, 345)
+texture = ExtResource("3_hall")
+script = ExtResource("2_window")
+
+[node name="Door" type="Sprite2D" parent="."]
+position = Vector2(12544, 352)
+texture = ExtResource("11_door")
+script = ExtResource("2_window")
+
+[node name="AisleNiche1" type="Sprite2D" parent="."]
+position = Vector2(10304, -104)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="AisleNiche2" type="Sprite2D" parent="."]
+position = Vector2(10496, -104)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="AisleNiche3" type="Sprite2D" parent="."]
+position = Vector2(11152, -104)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="AisleNiche4" type="Sprite2D" parent="."]
+position = Vector2(11392, -104)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="AisleNiche5" type="Sprite2D" parent="."]
+position = Vector2(11936, -104)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="AisleNiche6" type="Sprite2D" parent="."]
+position = Vector2(12336, -104)
+texture = ExtResource("10_niche")
+script = ExtResource("2_window")
+
+[node name="GreatLantern1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(13096, 383)
+texture = ExtResource("12_lantern")
+
+[node name="GreatLantern2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(13496, 383)
+texture = ExtResource("12_lantern")
+
+[node name="SlabChains" type="Node2D" parent="."]
+z_index = -1
+texture_repeat = 2
+
+[node name="Chain1" type="Sprite2D" parent="SlabChains"]
+position = Vector2(15592, 496)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 128)
+
+[node name="Chain2" type="Sprite2D" parent="SlabChains"]
+position = Vector2(15656, 496)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 128)
+
+[node name="Chain3" type="Sprite2D" parent="SlabChains"]
+position = Vector2(13928, 496)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 160)
+
+[node name="Chain4" type="Sprite2D" parent="SlabChains"]
+position = Vector2(13960, 496)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 160)
+
+[node name="VaultChains" type="Node2D" parent="."]
+z_index = -1
+texture_repeat = 2
+
+[node name="Chain1" type="Sprite2D" parent="VaultChains"]
+position = Vector2(12920, -98)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 92)
+
+[node name="Chain2" type="Sprite2D" parent="VaultChains"]
+position = Vector2(13616, -75)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 138)
+
+[node name="Chain3" type="Sprite2D" parent="VaultChains"]
+position = Vector2(14104, -98)
+texture = ExtResource("13_bone")
+region_enabled = true
+region_rect = Rect2(0, 0, 9, 92)
+
 [node name="Rats" type="Node2D" parent="." groups=["depth_full"]]
 z_index = -1
 
@@ -36,5 +252,11 @@ position = Vector2(7452, 992)
 
 [node name="Rat3" parent="Rats" instance=ExtResource("6_rat")]
 position = Vector2(9704, -64)
+
+[node name="Rat4" parent="Rats" instance=ExtResource("6_rat")]
+position = Vector2(12530, 64)
+
+[node name="Rat5" parent="Rats" instance=ExtResource("6_rat")]
+position = Vector2(12420, 416)
 
 [node name="ForegroundSet" parent="." instance=ExtResource("7_front")]

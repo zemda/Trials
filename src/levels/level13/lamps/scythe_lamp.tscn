@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level13/lamps/rail_lamp.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/hazard_area.tscn" id="2_hazard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/saw_blade.svg" id="3_blade"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/level13/scythe_arms.svg" id="4_arms"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blade"]
+radius = 11.0
+
+[sub_resource type="Animation" id="Animation_spin"]
+length = 0.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Left:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Right:rotation")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_spin"]
+_data = {
+&"spin": SubResource("Animation_spin")
+}
+
+[node name="ScytheLamp" instance=ExtResource("1_base")]
+speed = 112.0
+
+[node name="Lantern" parent="Carriage"]
+burn_time = 30.0
+radius = 100.0
+
+[node name="Arms" type="Sprite2D" parent="Carriage"]
+show_behind_parent = true
+position = Vector2(0, 30)
+texture = ExtResource("4_arms")
+
+[node name="Left" type="Sprite2D" parent="Carriage"]
+position = Vector2(-76, 58)
+texture = ExtResource("3_blade")
+
+[node name="Right" type="Sprite2D" parent="Carriage"]
+position = Vector2(76, 58)
+texture = ExtResource("3_blade")
+
+[node name="Spin" type="AnimationPlayer" parent="Carriage"]
+libraries = {
+&"": SubResource("AnimationLibrary_spin")
+}
+autoplay = "spin"
+
+[node name="LeftHazard" parent="Carriage" instance=ExtResource("2_hazard")]
+position = Vector2(-76, 58)
+
+[node name="Shape" type="CollisionShape2D" parent="Carriage/LeftHazard"]
+shape = SubResource("CircleShape2D_blade")
+
+[node name="RightHazard" parent="Carriage" instance=ExtResource("2_hazard")]
+position = Vector2(76, 58)
+
+[node name="Shape" type="CollisionShape2D" parent="Carriage/RightHazard"]
+shape = SubResource("CircleShape2D_blade")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level13/lamps/rail_lamp.tscn" id="1_base"]
+
+[node name="ParkedLamp" instance=ExtResource("1_base")]
+speed = 128.0
+
+[node name="Lantern" parent="Carriage"]
+burn_time = 30.0
+radius = 88.0

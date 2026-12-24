@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/world/rail_hook/RailHook.tscn" id="1_rail"]
+[ext_resource type="PackedScene" path="res://nodes/environment/world/lantern/lantern.tscn" id="2_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level13/great_lantern.svg" id="3_great"]
+
+[node name="RiddenLamp" instance=ExtResource("1_rail")]
+mode = 1
+speed = 130.0
+return_speed = 90.0
+
+[node name="Lantern" parent="Carriage" instance=ExtResource("2_lamp")]
+position = Vector2(0, -8)
+burn_time = 30.0
+radius = 320.0
+
+[node name="Great" type="Sprite2D" parent="Carriage/Lantern"]
+show_behind_parent = true
+position = Vector2(0, -20)
+texture = ExtResource("3_great")
+
+[connection signal="area_entered" from="Carriage/HookPoint" to="Carriage/Lantern" method="hit_by_hook" unbinds=1]

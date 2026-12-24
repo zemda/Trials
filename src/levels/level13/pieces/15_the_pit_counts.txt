@@ -1,0 +1,56 @@
+; old pit: a plate on every ledge, a rib in the way out for each
+origin: 230,13
+map:
+                                       
+                              p        
+                                       
+                                       
+                                       
+                                       
+                                       
+ p                                     
+                                       
+                                       
+                                       
+                                       
+                                       
+                              p        
+                                       
+                                       
+                                       
+                                       
+                                       
+ p                                     
+                                       
+                                       
+                                       
+                                       
+                                       
+                              p        
+                                       
+                                       
+                                       
+                                       
+                                       
+ p                                     
+                                       
+                                       
+                                       
+                                GGGGGG 
+                                       
+                                       
+                                       
+                                       
+objects:
+@260,14 tiles=3 channel="rib1" latch=true
+@231,20 tiles=3 channel="rib2" latch=true cable=false
+@260,26 tiles=3 channel="rib3" latch=true
+@231,32 tiles=3 channel="rib4" latch=true cable=false
+@260,38 tiles=3 channel="rib5" latch=true
+@231,44 tiles=3 channel="rib6" latch=true cable=false
+@262,48 tiles=4 direction=0 step_ticks=4 channel="rib1"
+@263,48 tiles=4 direction=0 step_ticks=4 channel="rib2"
+@264,48 tiles=4 direction=0 step_ticks=4 channel="rib3"
+@265,48 tiles=4 direction=0 step_ticks=4 channel="rib4"
+@266,48 tiles=4 direction=0 step_ticks=4 channel="rib5"
+@267,48 tiles=4 direction=0 step_ticks=4 channel="rib6"

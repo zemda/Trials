@@ -1,0 +1,25 @@
+; Level 13 goes on behind its old exit. No old room moves.
+piece: pieces/00_rock.txt
+piece: pieces/01_procession.txt
+piece: pieces/02_stones_on_light.txt
+piece: pieces/03_the_watch.txt
+piece: pieces/04_the_scythe.txt
+piece: pieces/05_the_bier.txt
+piece: pieces/06_runaway_light.txt
+piece: pieces/07_out_and_home.txt
+piece: pieces/08_parked_light.txt
+piece: pieces/09_crypt_lamp.txt
+piece: pieces/10_two_lights.txt
+piece: pieces/11_between_two_lights.txt
+piece: pieces/12_three_roses.txt
+piece: pieces/13_nave.txt
+piece: pieces/14_flag_at_the_old_end.txt
+piece: pieces/15_the_pit_counts.txt
+remove: Checkpoint4
+remove: Checkpoint5
+remove: Checkpoint6
+remove: Checkpoint3
+remove: Checkpoint8
+remove: Checkpoint
+exit: 784,25
+camera.right: 18880
