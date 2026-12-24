@@ -1,0 +1,32 @@
+; ropes over the crown gap, birds under them
+origin: 240,-150
+map:
+                                                                                        #
+                                             R                       R                  #
+                      R                                                                 #
+                                                                                        #
+                                                                                        #
+                                                                                        #
+                                                                                        #
+      R                                                                                 #
+                                                                                        #
+                                                                                        #
+                                                                                        #
+                                                                                        .
+                                                          P                             .
+                                  P                      ###                            .
+                                 ###                                                    .
+                                                                                        .
+                                                                            #############
+              P                                                             #############
+             ###                                                            #############
+                                                                                        #
+                                                                                        #
+objects:
+@246,-143 segment_count=14
+@254,-133 stay_in_place=true _shoot_cooldown=2.5
+@262,-148 segment_count=24
+@274,-137 stay_in_place=true _shoot_cooldown=2.5
+@285,-149 segment_count=24
+@298,-138 stay_in_place=true _shoot_cooldown=2.5
+@309,-149 segment_count=24

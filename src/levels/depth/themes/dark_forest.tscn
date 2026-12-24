@@ -11,6 +11,10 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/dark_forest_fern.tscn" id="10_fern"]
 [ext_resource type="PackedScene" path="res://levels/depth/life/landing.tscn" id="landing"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/leaves.svg" id="pieces"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/nest_back.png" id="nest_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/nest_front.png" id="nest_f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/life/nest_small.svg" id="nest_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/dark_forest/structure/oak_bark.png" id="bark"]
 
 [sub_resource type="Resource" id="Ferns"]
 script = ExtResource("9_surface")
@@ -50,3 +54,225 @@ initial_velocity_min = 35.0
 initial_velocity_max = 90.0
 damping_min = 45.0
 damping_max = 60.0
+
+[node name="NestBack" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(6184, -3230)
+texture = ExtResource("nest_b")
+centered = false
+
+[node name="NestFront" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(6176, -3168)
+texture = ExtResource("nest_f")
+centered = false
+
+[node name="Twigs0" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(5580, -3077)
+texture = ExtResource("nest_s")
+centered = false
+
+[node name="Twigs1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(5732, -2901)
+texture = ExtResource("nest_s")
+centered = false
+
+[node name="Twigs2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(5836, -2709)
+texture = ExtResource("nest_s")
+centered = false
+
+[node name="Twigs3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(5356, -2581)
+texture = ExtResource("nest_s")
+centered = false
+
+[node name="Twigs4" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(5564, -2453)
+texture = ExtResource("nest_s")
+centered = false
+
+[node name="RootToHook" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.55, 1.55, 1.3, 1)
+position = Vector2(8927, -1937)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 501)
+
+[node name="BurlStem" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.5, 1.5, 1.3, 1)
+position = Vector2(7722, -1281)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(159, 503, 27, 110)
+
+[node name="Burl" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.25, 1.2, 1.05, 1)
+position = Vector2(7707, -1189)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(269, 503, 55, 102)
+
+[node name="Branch0" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(7977, -1152)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 617, 92, 83)
+
+[node name="Branch1" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(7209, -1152)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(326, 503, 92, 88)
+
+[node name="Branch2" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(7081, -1200)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(170, 617, 172, 64)
+
+[node name="Branch3" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(6585, -1152)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 702, 236, 64)
+
+[node name="Branch4" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(6313, -1136)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(238, 702, 108, 64)
+
+[node name="Knot0" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.95, 0.95, 0.85, 1)
+position = Vector2(5228, -2804)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(349, 768, 59, 29)
+
+[node name="Knot1" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.95, 0.95, 0.85, 1)
+position = Vector2(5224, -2717)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(72, 768, 64, 51)
+
+[node name="Knot2" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.95, 0.95, 0.85, 1)
+position = Vector2(5219, -2607)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(138, 768, 72, 51)
+
+[node name="Knot3" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.95, 0.95, 0.85, 1)
+position = Vector2(5225, -2521)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(284, 768, 63, 43)
+
+[node name="Knot4" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.95, 0.95, 0.85, 1)
+position = Vector2(5218, -2441)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(94, 617, 74, 75)
+
+[node name="Knot5" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.95, 0.95, 0.85, 1)
+position = Vector2(5223, -2281)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(212, 768, 70, 44)
+
+[node name="Bough0" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.9, 0.9, 0.8, 1)
+position = Vector2(5150, -2732)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 503, 157, 112)
+
+[node name="Bough1" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.9, 0.9, 0.8, 1)
+position = Vector2(5128, -2435)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(190, 0, 177, 131)
+
+[node name="Flare" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.05, 1.0, 0.85, 1)
+position = Vector2(5143, -2280)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(50, 0, 138, 155)
+
+[node name="Rim" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.25, 1.15, 0.95, 1)
+position = Vector2(5227, -2237)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(188, 503, 79, 105)
+
+[node name="BreakLog" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(8474, -1298)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(348, 702, 69, 57)
+
+[node name="BreakTower" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1.0, 0.95, 0.8, 1)
+position = Vector2(5681, -1778)
+texture = ExtResource("bark")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 768, 70, 56)

@@ -1,0 +1,42 @@
+; two great ropes, planks, the leap over three birds
+origin: 372,-160
+map:
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                             R                                     
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                               w                                                                                                   
+#                                                                                                                                                                           R       
+.                                                                                                                                                                                   
+.                                                                                                                                                                                   
+.                                  ###############          #####                                                                                                                   
+.                                  ###############          #####                                                                                                                   
+#                                                                                      ####################                                                                         
+#                                P                                          P          ####################                                                                         
+##                              ###                                        ###                                                                                                      
+##                    P                                                                                                                                                             
+##                  ^^^^^                                                                                                                                                           
+####      P         #####                                                                                                                                                           
+####     ###                                                                                                                                                                        
+#########                                                                                                                                                                           
+#########                                                                                                                                                                           
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+#                                                                                                                                                                                   
+objects:
+@382,-138 stay_in_place=true _shoot_cooldown=2.5
+@394,-140 stay_in_place=true _shoot_cooldown=2.5
+@405,-142 stay_in_place=true _shoot_cooldown=2.5
+@448,-142 stay_in_place=true _shoot_cooldown=2.5 shoot_windup=0.6
+@452,-149 segment_count=10
+@514,-153 segment_count=60
+@544,-148 segment_count=60

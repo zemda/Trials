@@ -1,0 +1,15 @@
+; Level 04, the longer version: everything new hangs behind the old exit ledge, nothing old is moved
+piece: pieces/01_lee.txt
+piece: pieces/02_well.txt
+piece: pieces/03_shots.txt
+piece: pieces/04_raft.txt
+piece: pieces/05_plugs.txt
+piece: pieces/06_windows.txt
+piece: pieces/07_tower.txt
+piece: pieces/08_crown.txt
+piece: pieces/09_rookery.txt
+piece: pieces/10_foot.txt
+piece: pieces/11_cameras.txt
+exit: 395,-200
+camera.right: 9712
+camera.top: -3552

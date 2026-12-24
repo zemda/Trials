@@ -1,0 +1,12 @@
+; what has to be in the picture where he commits
+origin: 355,-205
+map:
+ 
+objects:
+@405,-97 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(14,10) middle=Vector2(176,48)
+@478,-96 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(16,10) middle=Vector2(304,-48)
+@456,-149 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(28,14) middle=Vector2(-96,48)
+@401,-144 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(42,26) middle=Vector2(-64,16)
+@510,-147 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(32,40) middle=Vector2(-160,0)
+@541,-142 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(30,40) middle=Vector2(-176,-80)
+@367,-202 scene=res://nodes/environment/world/loom/camera_frame.tscn size=Vector2i(14,8) middle=Vector2(160,16)
