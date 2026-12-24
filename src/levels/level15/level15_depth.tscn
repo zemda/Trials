@@ -20,6 +20,19 @@
 [ext_resource type="PackedScene" path="res://levels/depth/props/belfry_corbel.tscn" id="18_belfry_corbel"]
 [ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/belfry_foreground.tscn" id="19_belfry_foreground"]
 
+[ext_resource type="PackedScene" path="res://levels/depth/vista/belfry_loft_vista.tscn" id="26_loft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/dial_back.png" id="20_dial"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/breach_sky.png" id="21_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/windows/moonbeam.png" id="22_beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/yoke.png" id="23_yoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/rope_end.png" id="24_rope"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/carry/drum_face.png" id="25_drum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_great.png" id="26_great"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/belfry/life/wheel_low.png" id="27_low"]
+
+[sub_resource type="CanvasItemMaterial" id="Moonlight"]
+blend_mode = 1
+
 [sub_resource type="Animation" id="clear"]
 resource_name = "clear"
 length = 0.6
@@ -41,7 +54,65 @@ _data = {
 &"clear": SubResource("clear")
 }
 
+[sub_resource type="Animation" id="Against"]
+resource_name = "turn"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AgainstLibrary"]
+_data = {
+&"turn": SubResource("Against")
+}
+
+[sub_resource type="Animation" id="Along"]
+resource_name = "turn"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AlongLibrary"]
+_data = {
+&"turn": SubResource("Along")
+}
+
 [node name="Depth" instance=ExtResource("1_belfry")]
+
+[node name="FaceVista" parent="." index="1"]
+region = Rect2(3872, 784, 2928, 1088)
+
+[node name="NaveVista" parent="." index="2"]
+region = Rect2(6800, 1152, 3136, 720)
+
+[node name="ClockVista" parent="." instance=ExtResource("26_loft")]
+region = Rect2(5392, 0, 4544, 784)
+home = Vector2(5600, -150)
+
+[node name="ClockVistaLow" parent="." instance=ExtResource("26_loft")]
+region = Rect2(6800, 784, 3136, 368)
+home = Vector2(5600, -150)
 
 [node name="ArchVault" type="Sprite2D" parent="."]
 position = Vector2(560, 819)
@@ -163,6 +234,56 @@ position = Vector2(9590.91, 1594.89)
 texture = ExtResource("13_breach")
 script = ExtResource("2_wall_window")
 
+[node name="WeightsNave" type="Sprite2D" parent="."]
+position = Vector2(9536, 800)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="TrainShaft" type="Sprite2D" parent="."]
+position = Vector2(8760, 900)
+texture = ExtResource("4_arch_shaft")
+script = ExtResource("2_wall_window")
+
+[node name="PlumbFrame" type="Sprite2D" parent="."]
+position = Vector2(7104, 912)
+texture = ExtResource("6_arch_frame")
+script = ExtResource("2_wall_window")
+
+[node name="ChainFloor" type="Sprite2D" parent="."]
+position = Vector2(5936, 400)
+texture = ExtResource("8_floor_low")
+script = ExtResource("2_wall_window")
+
+[node name="BellsHour" type="Sprite2D" parent="."]
+position = Vector2(6272, 84)
+texture = ExtResource("11_hour_low")
+script = ExtResource("2_wall_window")
+
+[node name="BellsHour2" type="Sprite2D" parent="."]
+position = Vector2(6600, 84)
+texture = ExtResource("11_hour_low")
+script = ExtResource("2_wall_window")
+
+[node name="TowerNave" type="Sprite2D" parent="."]
+position = Vector2(7040, 328)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="TowerNave2" type="Sprite2D" parent="."]
+position = Vector2(7312, 296)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="ChainNave" type="Sprite2D" parent="."]
+position = Vector2(5832, 616)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
+[node name="BladeNave" type="Sprite2D" parent="."]
+position = Vector2(8776, 360)
+texture = ExtResource("12_nave")
+script = ExtResource("2_wall_window")
+
 [node name="Carriers" type="Node2D" parent="."]
 z_index = -2
 
@@ -269,7 +390,188 @@ position = Vector2(9408, 1440)
 [node name="Corbel2" parent="Carriers" instance=ExtResource("18_belfry_corbel")]
 position = Vector2(9548, 1440)
 
+[node name="Rod10" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(9808, 992)
+length = 96
+
+[node name="Rod11" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(9536, 608)
+length = 64
+
+[node name="Rod12" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(8760, 608)
+length = 336
+
+[node name="Rod13" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(7752, 32)
+length = 200
+
+[node name="Rod14" parent="Carriers" instance=ExtResource("14_belfry_rod")]
+position = Vector2(8056, 32)
+length = 200
+
+[node name="Corbel3" parent="Carriers" instance=ExtResource("18_belfry_corbel")]
+position = Vector2(9280, 1360)
+
+[node name="Corbel4" parent="Carriers" instance=ExtResource("18_belfry_corbel")]
+position = Vector2(9352, 1360)
+
+[node name="GreatDial" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(9224, 288)
+texture = ExtResource("20_dial")
+
+[node name="ChainWheel" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(6088, 600)
+texture = ExtResource("26_great")
+
+[node name="Spin" type="AnimationPlayer" parent="ChainWheel"]
+libraries = {
+&"": SubResource("AgainstLibrary")
+}
+autoplay = "turn"
+callback_mode_process = 0
+speed_scale = 0.3
+
+[node name="Awake" type="VisibleOnScreenEnabler2D" parent="ChainWheel"]
+rect = Rect2(-184, -184, 368, 368)
+enable_node_path = NodePath("../Spin")
+
+[node name="ChainPinion" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(5914, 668)
+texture = ExtResource("27_low")
+
+[node name="Spin" type="AnimationPlayer" parent="ChainPinion"]
+libraries = {
+&"": SubResource("AlongLibrary")
+}
+autoplay = "turn"
+callback_mode_process = 0
+speed_scale = 0.69
+
+[node name="Awake" type="VisibleOnScreenEnabler2D" parent="ChainPinion"]
+rect = Rect2(-80, -80, 160, 160)
+enable_node_path = NodePath("../Spin")
+
+[node name="BladeWheel" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(8840, 356)
+texture = ExtResource("27_low")
+
+[node name="Spin" type="AnimationPlayer" parent="BladeWheel"]
+libraries = {
+&"": SubResource("AlongLibrary")
+}
+autoplay = "turn"
+callback_mode_process = 0
+speed_scale = 0.5
+
+[node name="Awake" type="VisibleOnScreenEnabler2D" parent="BladeWheel"]
+rect = Rect2(-80, -80, 160, 160)
+enable_node_path = NodePath("../Spin")
+
+[node name="GoingWheel" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(8760, 904)
+texture = ExtResource("26_great")
+
+[node name="Spin" type="AnimationPlayer" parent="GoingWheel"]
+libraries = {
+&"": SubResource("AlongLibrary")
+}
+autoplay = "turn"
+callback_mode_process = 0
+speed_scale = 0.25
+
+[node name="Awake" type="VisibleOnScreenEnabler2D" parent="GoingWheel"]
+rect = Rect2(-184, -184, 368, 368)
+enable_node_path = NodePath("../Spin")
+
+[node name="MoonBreach" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(7872, 250)
+texture = ExtResource("21_sky")
+
+[node name="Yoke" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(7888, 56)
+texture = ExtResource("23_yoke")
+
+[node name="RopeEnd" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(9320, 1255)
+texture = ExtResource("24_rope")
+
+[node name="Moonlight" type="Node2D" parent="."]
+z_index = -1
+material = SubResource("Moonlight")
+
+[node name="Beam1" type="Sprite2D" parent="Moonlight"]
+z_index = 0
+use_parent_material = true
+position = Vector2(9184, 610)
+texture = ExtResource("22_beam")
+
+[node name="Beam2" type="Sprite2D" parent="Moonlight"]
+z_index = 0
+use_parent_material = true
+position = Vector2(8960, 190)
+texture = ExtResource("22_beam")
+
+[node name="Beam3" type="Sprite2D" parent="Moonlight"]
+z_index = 0
+use_parent_material = true
+position = Vector2(9330, 200)
+texture = ExtResource("22_beam")
+
+[node name="Beam6" type="Sprite2D" parent="Moonlight"]
+z_index = 0
+use_parent_material = true
+position = Vector2(7640, 260)
+texture = ExtResource("22_beam")
+
+[node name="Beam7" type="Sprite2D" parent="Moonlight"]
+z_index = 0
+use_parent_material = true
+position = Vector2(8120, 230)
+texture = ExtResource("22_beam")
+
+[node name="DrumAgainst" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(7816, 952)
+texture = ExtResource("25_drum")
+
+[node name="Spin" type="AnimationPlayer" parent="DrumAgainst"]
+libraries = {
+&"": SubResource("AgainstLibrary")
+}
+autoplay = "turn"
+callback_mode_process = 0
+
+[node name="DrumAlong" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(8232, 952)
+texture = ExtResource("25_drum")
+
+[node name="Spin" type="AnimationPlayer" parent="DrumAlong"]
+libraries = {
+&"": SubResource("AlongLibrary")
+}
+autoplay = "turn"
+callback_mode_process = 0
+
 [node name="ForegroundSet" parent="." instance=ExtResource("19_belfry_foreground")]
+
+[node name="Dials" parent="ForegroundSet" index="0"]
+bounds = Array[Rect2]([Rect2(-1000, -1000, 6280, 4000), Rect2(-1000, 1200, 12000, 2000), Rect2(6820, 0, 600, 600), Rect2(8448, 540, 1500, 760)])
+
+[node name="Frames" parent="ForegroundSet" index="1"]
+bounds = Array[Rect2]([Rect2(-1000, -1000, 6280, 4000), Rect2(-1000, 1200, 12000, 2000), Rect2(6820, 0, 600, 600), Rect2(8448, 540, 1500, 760)])
+
+[node name="Wheels" parent="ForegroundSet" index="2"]
+bounds = Array[Rect2]([Rect2(-1000, -1000, 6280, 4000), Rect2(-1000, 1200, 12000, 2000), Rect2(6820, 0, 600, 600), Rect2(8448, 540, 1500, 760)])
 
 [node name="PendulumHall" type="VisibleOnScreenNotifier2D" parent="." groups=["depth_full"]]
 position = Vector2(5805, 1100)
@@ -282,3 +584,5 @@ libraries = {
 
 [connection signal="screen_entered" from="PendulumHall" to="BeamFade" method="play" binds= [&"clear"]]
 [connection signal="screen_exited" from="PendulumHall" to="BeamFade" method="play_backwards" binds= [&"clear"]]
+
+[editable path="ForegroundSet"]

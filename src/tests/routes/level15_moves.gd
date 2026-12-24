@@ -3,6 +3,19 @@ extends LevelRoute
 
 
 const ROPE_SYNC := 90
+const KEYS := {"R": "move_right", "L": "move_left", "J": "move_up", "N": "move_down", "D": "dash", "S": "slam", "C": "recall"}
+## rail saws that run round a closed way: its corners, the blades on it and their cells a second
+const LOOPS := {
+	&"chain": {"corners": [Vector2(394, 20), Vector2(352, 20), Vector2(352, 44), Vector2(339, 44), Vector2(339, 9), Vector2(394, 9)],
+			"blades": 18, "speed": 10.0},
+	&"tunnels": {"corners": [Vector2(556, 26), Vector2(524, 26), Vector2(524, 16), Vector2(551, 16), Vector2(551, 8),
+			Vector2(521, 8), Vector2(521, 1), Vector2(556, 1)], "blades": 6, "speed": 9.6667},
+}
+
+var _held := {}
+var _loop: Dictionary
+var _zig_ticks := 0
+var _zig_way := ""
 
 
 func recall() -> void:
@@ -356,3 +369,174 @@ func nave_glide(launch_x: float, saw: RailSaw, delay: int, landing_min: float, l
 func _delayed_leap(delay: int, landing_min: float, landing_max: float) -> bool:
 	await wait(delay)
 	return await leap(null, landing_min, landing_max, false, true)
+
+
+## A room on its beat: "keys | condition | most ticks" steps apart by ";", played from `at` once the clock shows `beat` of `cycle`.
+func play_room(at: Vector2, beat: int, script: String, cycle := 180, loop := &"") -> bool:
+	_loop = LOOPS.get(loop, {})
+	var done := await _join(at.x, beat, cycle)
+	var steps := script.replace("\n", "").split(";", false)
+	for i in steps.size():
+		if not done or level.is_completed():
+			break
+		var fields := steps[i].split("|")
+		var most := int(fields[2]) if fields.size() > 2 else 240
+		done = await _play_step(fields[0].strip_edges(), fields[1].strip_edges(), most) or level.is_completed()
+		if not done:
+			fail("%s, step %d of the room %s" % [failure, i, at])
+	for action: String in _held.keys():
+		_key(action, false)
+	return done
+
+
+func _join(cell_x: float, beat: int, cycle: int) -> bool:
+	await until(func() -> bool: return player().is_on_floor(), 200)
+	if absf(cell_x - _feet().x) >= 0.35:
+		await stand_at(cell_x, 90)
+		hold(0)
+	for i in cycle + 5:
+		if _beat() % cycle == beat:
+			break
+		await step()
+	return not interrupted() or fail("lost on the way to the room at %.0f" % cell_x)
+
+
+func _play_step(keys: String, condition: String, most: int) -> bool:
+	for key: String in KEYS:
+		_key(KEYS[key], key in keys)
+	_zig_way = "move_left" if "L" in keys else "move_right"
+	_zig_ticks = 0
+	for t in range(1, most + 1):
+		_play_reflexes(keys)
+		await step()
+		if interrupted():
+			return fail("died")
+		if _holds(condition, t):
+			return true
+	return fail("timed out")
+
+
+## the keys a step leaves to the eyes: Z climbs from wall to wall, Q jumps off a wall met on the ground,
+## H jumps a blade close behind, F and A walk only while the blade or the hand ahead is far enough
+func _play_reflexes(keys: String) -> void:
+	var way := "move_left" if "L" in keys else "move_right"
+	if "Z" in keys:
+		_zigzag()
+	if "H" in keys:
+		_key("move_up", _gaps().y < 4.8)
+	if "Q" in keys:
+		_zig_ticks += 1
+		if player().is_on_floor() and player().is_on_wall() and _zig_ticks > 3:
+			_key("move_up", true)
+			_zig_ticks = -16
+		elif _zig_ticks == 0:
+			_key("move_up", false)
+	if "A" in keys and (_hand() < 32.0 or _hand() > 38.0):
+		_key(way, _hand() > 38.0)
+	if "F" in keys and (_gaps().y < 3.4 or _gaps().y > 4.2):
+		_key(way, _gaps().y > 4.2)
+
+
+func _zigzag() -> void:
+	var other := "move_left" if _zig_way == "move_right" else "move_right"
+	_zig_ticks += 1
+	if _zig_ticks == 1:
+		release("move_up")
+	elif player().is_on_wall() and _zig_ticks > 6:
+		if not player().is_on_floor():
+			release(_zig_way)
+			press(other)
+			_zig_way = other
+		press("move_up")
+		_zig_ticks = -14 if player().is_on_floor() else -9
+	for action: String in ["move_left", "move_right", "move_up"]:
+		_held[action] = true
+
+
+func _key(action: String, down: bool) -> void:
+	if down and not _held.has(action):
+		press(action)
+		_held[action] = true
+	elif not down and _held.has(action):
+		release(action)
+		_held.erase(action)
+
+
+func _holds(condition: String, t: int) -> bool:
+	for token in condition.split(" ", false):
+		if not _is_true(token, t):
+			return false
+	return true
+
+
+## g, air and fall are his own state, tN ticks into the step, bN the tick of the beat, the rest compare a reading
+func _is_true(token: String, t: int) -> bool:
+	match token:
+		"g":
+			return player().is_on_floor()
+		"air":
+			return not player().is_on_floor()
+		"fall":
+			return player().velocity.y >= 0.0
+	if token.begins_with("t"):
+		return t >= int(token.substr(1))
+	if token.begins_with("b"):
+		return _beat() % 180 == int(token.substr(1))
+	var more := ">" in token
+	var parts := token.split(">" if more else "<")
+	var value := _reading(parts[0])
+	return value > float(parts[1]) if more else value < float(parts[1])
+
+
+func _reading(of: String) -> float:
+	match of:
+		"x":
+			return _feet().x
+		"y":
+			return _feet().y
+		"ha":
+			return _hand()
+		"pb":
+			return _gaps().x
+		"pa":
+			return _gaps().y
+		"rl":
+			return fposmod(394.5 - _beat() / 6.0 - _feet().x, 10.0)
+	push_error("unknown reading %s" % of)
+	return 0.0
+
+
+## where the rooms were measured from, a little under cell()
+func _feet() -> Vector2:
+	return (player().global_position + Vector2(0.0, 4.0)) / T
+
+
+## ticks the traps have run since the level started or he last died, any cog counts them
+func _beat() -> int:
+	return int(nearest("Cog", _feet()).get("_ticks"))
+
+
+## degrees to the next hand of the dial ahead of him
+func _hand() -> float:
+	var from_pivot := _feet() - Vector2(576.5, 19.0)
+	return fposmod(0.5 * _beat() - rad_to_deg(atan2(from_pivot.x, from_pivot.y)), 90.0)
+
+
+## cells along the loop to the blade behind him and to the one ahead
+func _gaps() -> Vector2:
+	var corners: Array = _loop["corners"]
+	var chest := _feet() - Vector2(0.0, 1.0)
+	var best := INF
+	var at := 0.0
+	var length := 0.0
+	for i in corners.size():
+		var from: Vector2 = corners[i] + Vector2(0.5, 0.5)
+		var to: Vector2 = corners[(i + 1) % corners.size()] + Vector2(0.5, 0.5)
+		var near := Geometry2D.get_closest_point_to_segment(chest, from, to)
+		if near.distance_to(chest) < best:
+			best = near.distance_to(chest)
+			at = length + from.distance_to(near)
+		length += from.distance_to(to)
+	var pitch: float = length / _loop["blades"]
+	var behind := fposmod(at - _loop["speed"] * _beat() / 60.0, pitch)
+	return Vector2(behind, pitch - behind)

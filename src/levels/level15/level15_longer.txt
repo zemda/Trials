@@ -1,0 +1,20 @@
+; Level 15 longer: goes to src/levels/level15/level15_longer.txt, the maps to src/levels/level15/pieces/
+piece: pieces/01_grille.txt
+piece: pieces/02_weights.txt
+piece: pieces/03_crossing.txt
+piece: pieces/04_going_train.txt
+piece: pieces/05_drums.txt
+piece: pieces/06_plumb_line.txt
+piece: pieces/07_struck_hours.txt
+piece: pieces/08_chain.txt
+piece: pieces/09_two_bells.txt
+piece: pieces/10_borrowed_height.txt
+piece: pieces/11_striking_train.txt
+piece: pieces/12_against_the_blade.txt
+piece: pieces/13_behind_the_dial.txt
+remove: Checkpoint
+remove: Checkpoint2
+remove: Checkpoint3
+remove: Checkpoint5
+remove: Checkpoint7
+remove: Checkpoint8
