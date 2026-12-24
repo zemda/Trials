@@ -1,0 +1,232 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/moonlit.tscn" id="1_moonlit"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/moonlit_foreground.tscn" id="2_foreground"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/moonlit_vista.tscn" id="3_vista"]
+[ext_resource type="Script" path="res://levels/depth/core/depth_plane.gd" id="4_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/leg_tall.svg" id="leg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/lifting_frame.svg" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/sling.svg" id="sling"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/wedge_row.svg" id="wedges"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/winch_drum.svg" id="drum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/giant_a.png" id="giant_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/giant_b.png" id="giant_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/table_leg_b.svg" id="table_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/pillar_a.svg" id="pillar_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/oak.png" id="oak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/structure/thorn_cliff.png" id="thorns"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/mist_a.png" id="mist_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/moonlit/life/mist_b.svg" id="mist_b"]
+
+[node name="Depth" instance=ExtResource("1_moonlit")]
+
+[node name="Vista" parent="." index="3"]
+region = Rect2(-10000, -10000, 13136, 20000)
+
+[node name="VistaOutside" parent="." instance=ExtResource("3_vista")]
+region = Rect2(5360, -10000, 10000, 20000)
+home = Vector2(5700, -400)
+
+[node name="Valley" parent="VistaOutside" index="1"]
+art_offset = Vector2(305, -500)
+
+[node name="Meadow" parent="VistaOutside" index="2"]
+art_offset = Vector2(982, -745)
+
+[node name="ForegroundSet" parent="." instance=ExtResource("2_foreground")]
+
+[node name="Crosses" parent="ForegroundSet" index="0"]
+bounds = Array[Rect2]([Rect2(-10000, -10000, 16150, 20000), Rect2(6900, -10000, 10000, 20000)])
+
+[node name="Tussocks" parent="ForegroundSet" index="1"]
+bounds = Array[Rect2]([Rect2(-10000, -10000, 16150, 20000), Rect2(6900, -10000, 10000, 20000)])
+
+[node name="HillFar" type="Node2D" parent="."]
+z_index = -4
+modulate = Color(0.4, 0.5, 0.82, 1)
+script = ExtResource("4_plane")
+depth_scale = 0.86
+
+[node name="GateGiant" type="Sprite2D" parent="HillFar"]
+region_enabled = true
+region_rect = Rect2(0, 0, 236, 472)
+position = Vector2(3002, -2272)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="GateGiantB" type="Sprite2D" parent="HillFar"]
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 456)
+position = Vector2(3713, -2256)
+texture = ExtResource("giant_b")
+centered = false
+
+[node name="TowerGiant" type="Sprite2D" parent="HillFar"]
+position = Vector2(5530, -734)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="LedgeGiant" type="Sprite2D" parent="HillFar"]
+position = Vector2(4186, -2334)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="MerlonGiant" type="Sprite2D" parent="HillFar"]
+position = Vector2(5121, -2320)
+texture = ExtResource("giant_b")
+centered = false
+
+[node name="GateCrownFoot" type="Sprite2D" parent="HillFar"]
+region_enabled = true
+region_rect = Rect2(0, 100, 236, 506)
+position = Vector2(3514, -2240)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="GateCrown" type="Sprite2D" parent="HillFar"]
+region_enabled = true
+region_rect = Rect2(0, 0, 236, 560)
+position = Vector2(3514, -2752)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="HillStones" type="Node2D" parent="."]
+z_index = -3
+modulate = Color(0.55, 0.68, 1.08, 1)
+script = ExtResource("4_plane")
+depth_scale = 0.93
+
+[node name="MastGiant" type="Sprite2D" parent="HillStones"]
+position = Vector2(7146, -2160)
+texture = ExtResource("giant_a")
+centered = false
+
+[node name="LurkerRoots" type="Sprite2D" parent="HillStones"]
+flip_v = true
+position = Vector2(4544, -912)
+texture = ExtResource("oak")
+centered = false
+
+[node name="PitThorns" type="Sprite2D" parent="HillStones"]
+position = Vector2(4346, -976)
+texture = ExtResource("thorns")
+centered = false
+
+[node name="SpringRoots" type="Sprite2D" parent="HillStones"]
+flip_v = true
+flip_h = true
+position = Vector2(3760, -544)
+texture = ExtResource("oak")
+centered = false
+
+[node name="HillStanding" type="Node2D" parent="."]
+z_index = -3
+modulate = Color(0.55, 0.68, 1.08, 1)
+script = ExtResource("4_plane")
+depth_scale = 1.0
+
+[node name="SeamStone" type="Sprite2D" parent="HillStanding"]
+position = Vector2(2572, -1504)
+texture = ExtResource("leg")
+centered = false
+
+[node name="TowerLeg" type="Sprite2D" parent="HillStanding"]
+position = Vector2(5487, -1406)
+texture = ExtResource("table_b")
+centered = false
+
+[node name="CrestLegB" type="Sprite2D" parent="HillStanding"]
+region_enabled = true
+region_rect = Rect2(0, 0, 72, 272)
+position = Vector2(4428, -2768)
+texture = ExtResource("leg")
+centered = false
+
+[node name="CrestLegC" type="Sprite2D" parent="HillStanding"]
+region_enabled = true
+region_rect = Rect2(0, 0, 72, 272)
+position = Vector2(4876, -2768)
+texture = ExtResource("leg")
+centered = false
+
+[node name="CrestLegD" type="Sprite2D" parent="HillStanding"]
+region_enabled = true
+region_rect = Rect2(0, 0, 72, 272)
+position = Vector2(5308, -2768)
+texture = ExtResource("leg")
+centered = false
+
+[node name="LedgePillar" type="Sprite2D" parent="HillStanding"]
+position = Vector2(5727, -2416)
+texture = ExtResource("pillar_a")
+centered = false
+
+[node name="HillYard" type="Node2D" parent="."]
+z_index = -4
+modulate = Color(0.4, 0.5, 0.82, 1)
+script = ExtResource("4_plane")
+depth_scale = 1.0
+
+[node name="GateFrame" type="Sprite2D" parent="HillYard"]
+position = Vector2(3376, -1936)
+texture = ExtResource("frame")
+centered = false
+
+[node name="HillGear" type="Node2D" parent="."]
+z_index = -2
+modulate = Color(0.52, 0.64, 1.02, 1)
+script = ExtResource("4_plane")
+depth_scale = 1.0
+
+[node name="HalfCutFrame" type="Sprite2D" parent="HillGear"]
+position = Vector2(6560, -912)
+texture = ExtResource("frame")
+centered = false
+
+[node name="LintelWinch" type="Sprite2D" parent="HillGear"]
+position = Vector2(2640, -1584)
+texture = ExtResource("drum")
+centered = false
+
+[node name="CliffWinch" type="Sprite2D" parent="HillGear"]
+position = Vector2(7072, -1936)
+texture = ExtResource("drum")
+centered = false
+
+[node name="HillFace" type="Node2D" parent="."]
+z_index = 1
+modulate = Color(0.52, 0.64, 1.02, 1)
+script = ExtResource("4_plane")
+depth_scale = 1.0
+
+[node name="StoneSling" type="Sprite2D" parent="HillFace"]
+position = Vector2(6552, -800)
+texture = ExtResource("sling")
+centered = false
+
+[node name="StoneWedges" type="Sprite2D" parent="HillFace"]
+position = Vector2(6592, -688)
+texture = ExtResource("wedges")
+centered = false
+
+[node name="GateSling" type="Sprite2D" parent="HillFace"]
+position = Vector2(3640, -2272)
+texture = ExtResource("sling")
+centered = false
+
+[node name="HillMist" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("4_plane")
+depth_scale = 1.0
+
+[node name="BedMist" type="Sprite2D" parent="HillMist"]
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(3770, -206)
+texture = ExtResource("mist_a")
+centered = false
+
+[node name="TunnelMist" type="Sprite2D" parent="HillMist"]
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(4544, -42)
+texture = ExtResource("mist_b")
+centered = false
