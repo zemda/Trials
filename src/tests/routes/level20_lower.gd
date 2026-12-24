@@ -125,7 +125,7 @@ func play_ram(lead := 3.0) -> bool:
 			return false
 	if not plug_open():
 		return fail("the plug still stands")
-	return await walk_to_the_checkpoint()
+	return true
 
 
 func plug_open() -> bool:

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/tower_wall.png" id="3_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/structure/tower_frame.png" id="4_frame"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="5_cloth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/banner.svg" id="6_banner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/rag.svg" id="7_rag"]
+[ext_resource type="Script" path="res://levels/depth/life/circler.gd" id="8_circler"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/skull.svg" id="9_skull"]
+
+[node name="EclipseTowerVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(8, -3216, 1136, 3648)
+calm = 0.7
+still_light = 0.6
+
+[node name="Wall" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+still = true
+structure = ExtResource("3_wall")
+art_offset = Vector2(-192, -1600)
+stacked = false
+near_scale = 0.48
+far_scale = 0.465
+
+[node name="Circler" type="Node2D" parent="Wall" groups=["depth_full"]]
+script = ExtResource("8_circler")
+head = ExtResource("9_skull")
+
+[node name="Frame" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+still = true
+structure = ExtResource("4_frame")
+art_offset = Vector2(-80, -2240)
+stacked = false
+near_scale = 0.7
+far_scale = 0.665
+
+[node name="Hung1" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(190, -835)
+script = ExtResource("5_cloth")
+texture = ExtResource("6_banner")
+sway = 0.08
+push_radius = 0.0
+
+[node name="Hung2" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(336, -835)
+script = ExtResource("5_cloth")
+texture = ExtResource("7_rag")
+sway = 0.12
+push_radius = 0.0
+
+[node name="Hung3" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(638, -835)
+script = ExtResource("5_cloth")
+texture = ExtResource("7_rag")
+sway = 0.14
+push_radius = 0.0
+
+[node name="Hung4" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(437, -678)
+script = ExtResource("5_cloth")
+texture = ExtResource("6_banner")
+sway = 0.1
+push_radius = 0.0
+
+[node name="Hung5" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(795, -678)
+script = ExtResource("5_cloth")
+texture = ExtResource("7_rag")
+sway = 0.12
+push_radius = 0.0
+
+[node name="Hung6" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(101, -1451)
+script = ExtResource("5_cloth")
+texture = ExtResource("7_rag")
+sway = 0.12
+push_radius = 0.0
+
+[node name="Hung7" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(549, -1317)
+script = ExtResource("5_cloth")
+texture = ExtResource("6_banner")
+sway = 0.08
+push_radius = 0.0
+
+[node name="Hung8" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(157, -1115)
+script = ExtResource("5_cloth")
+texture = ExtResource("7_rag")
+sway = 0.14
+push_radius = 0.0
+
+[node name="Hung9" type="Node2D" parent="Frame" groups=["depth_full"]]
+position = Vector2(650, -970)
+script = ExtResource("5_cloth")
+texture = ExtResource("7_rag")
+sway = 0.12
+push_radius = 0.0

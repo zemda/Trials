@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="1_view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="2_plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/tower/corona_full.png" id="3_art"]
+
+[sub_resource type="CanvasItemMaterial" id="Own"]
+
+[node name="EclipseBurstVista" type="Node2D"]
+z_index = -5
+script = ExtResource("1_view")
+region = Rect2(8, -3216, 1136, 1008)
+
+[node name="Sun" type="SubViewport" parent="."]
+script = ExtResource("2_plane")
+distant = true
+level_shadows = false
+near_scale = 0.03
+far_scale = 0.03
+
+[node name="Disc" type="Sprite2D" parent="Sun"]
+material = SubResource("Own")
+position = Vector2(0, -119)
+texture = ExtResource("3_art")

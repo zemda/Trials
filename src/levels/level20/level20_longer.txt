@@ -1,0 +1,17 @@
+; Level 20, the longer way: over the old exit, through the black sun, up to the wheel
+piece: pieces/01_siphons.txt
+piece: pieces/02_breath.txt
+piece: pieces/03_beat_run.txt
+piece: pieces/04_winch_and_ceiling.txt
+piece: pieces/05_crossing_low.txt
+piece: pieces/06_crossing_high.txt
+piece: pieces/07_herd.txt
+piece: pieces/08_wheel.txt
+piece: pieces/09_crown_gate.txt
+remove: Checkpoint3
+remove: Checkpoint4
+remove: Checkpoint6
+remove: Checkpoint7
+remove: Checkpoint8
+exit: 35,-157
+camera.top: -3136

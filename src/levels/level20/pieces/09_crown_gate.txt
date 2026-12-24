@@ -1,0 +1,6 @@
+; the old sea stood still under the old exit; now it creeps, so nobody can stand between the pillars for ever
+origin: 22,53
+map:
+g
+objects:
+@22,53 mode=0 value=3.0 size=Vector2(32,448)

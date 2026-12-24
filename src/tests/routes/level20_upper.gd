@@ -231,8 +231,6 @@ func play_crown(takeoff := CROWN_TAKEOFF) -> bool:
 	hold(1)
 	await glide_until(func() -> bool: return cell().x > 39.0 and player().is_on_floor(), 300)
 	hold(0)
-	if not level.is_completed() and not landed_on(58.0, 63.0, 70.0):
+	if not landed_on(58.0, 63.0, 70.0):
 		return fail("the glide fell short %s" % where())
-	if not level.is_completed():
-		hold(1 if cell().x < 66.5 else -1)
-	return await until(func() -> bool: return level.is_completed(), 120) or fail("missed the exit %s" % where())
+	return await walk_to_the_checkpoint()

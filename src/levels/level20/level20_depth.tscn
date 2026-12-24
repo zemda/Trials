@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/eclipse.tscn" id="1_theme"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/eclipse_corona_vista.tscn" id="2_corona"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/eclipse_burst_vista.tscn" id="3_burst"]
+[ext_resource type="PackedScene" path="res://levels/depth/vista/eclipse_tower_vista.tscn" id="4_tower"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/eclipse_foreground.tscn" id="5_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/tower/wheel_rim.png" id="6_rim"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/tower/wheel_arm.png" id="7_arm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/tower/bracket.svg" id="8_bracket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/eclipse/life/link.svg" id="9_link"]
+
+[node name="Depth" instance=ExtResource("1_theme")]
+
+[node name="Corona" parent="." instance=ExtResource("2_corona")]
+
+[node name="Burst" parent="." instance=ExtResource("3_burst")]
+
+[node name="Tower" parent="." instance=ExtResource("4_tower")]
+
+[node name="Hung" type="Node2D" parent="."]
+z_index = -4
+
+[node name="LampChain1" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(852, -1568)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 297)
+
+[node name="LampChain2" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(404, -1568)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 329)
+
+[node name="LampChain3" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(196, -2032)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 345)
+
+[node name="LampChain4" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(644, -2032)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 393)
+
+[node name="LampChain5" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(292, -2176)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 25)
+
+[node name="LampChain6" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(484, -2176)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 25)
+
+[node name="LampChain7" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(676, -2176)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 25)
+
+[node name="LampChain8" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(868, -2176)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 25)
+
+[node name="LampChain9" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(196, -2880)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 457)
+
+[node name="LampChain10" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(1012, -2464)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 265)
+
+[node name="HookChain1" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(1004, -1120)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 44)
+
+[node name="Bracket1" type="Sprite2D" parent="Hung"]
+position = Vector2(984, -1077)
+texture = ExtResource("8_bracket")
+centered = false
+
+[node name="HookChain2" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(1052, -1120)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 252)
+
+[node name="Bracket2" type="Sprite2D" parent="Hung"]
+position = Vector2(1032, -869)
+texture = ExtResource("8_bracket")
+centered = false
+
+[node name="HookChain3" type="Sprite2D" parent="Hung"]
+modulate = Color(0.62, 0.48, 0.26, 1)
+texture_repeat = 2
+position = Vector2(956, -912)
+texture = ExtResource("9_link")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 172)
+
+[node name="Bracket3" type="Sprite2D" parent="Hung"]
+position = Vector2(936, -741)
+texture = ExtResource("8_bracket")
+centered = false
+
+[node name="Arm" type="Sprite2D" parent="Hung"]
+position = Vector2(536, -2880)
+texture = ExtResource("7_arm")
+centered = false
+
+[node name="Rim" type="Sprite2D" parent="Hung"]
+position = Vector2(568, -2536)
+texture = ExtResource("6_rim")
+
+[node name="ForegroundSet" parent="." instance=ExtResource("5_front")]
