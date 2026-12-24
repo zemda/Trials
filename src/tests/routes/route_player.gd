@@ -15,7 +15,16 @@ var _mouse_down := false
 
 
 func cell() -> Vector2:
-	return Vector2(player().global_position.x / T, (player().global_position.y + FEET) / T)
+	return cells_of(player().global_position) + Vector2(0.0, FEET / T)
+
+
+## between the world and the cells a route is written in
+func cells_of(world: Vector2) -> Vector2:
+	return world / T
+
+
+func world_of(at: Vector2) -> Vector2:
+	return at * T
 
 
 func where() -> String:
@@ -34,8 +43,9 @@ func fail(reason: String) -> bool:
 
 func nearest(type: String, near: Vector2) -> Node2D:
 	var best: Node2D = null
+	var spot := world_of(near)
 	for node: Node2D in all_of(type):
-		if best == null or node.global_position.distance_to(near * T) < best.global_position.distance_to(near * T):
+		if best == null or node.global_position.distance_to(spot) < best.global_position.distance_to(spot):
 			best = node
 	return best
 

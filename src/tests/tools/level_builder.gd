@@ -2,6 +2,8 @@ class_name LevelBuilder
 extends RefCounted
 ## Builds a level scene from a text description with the node layout of the hand-made levels. Command line: tests/tools/build_level.tscn.
 ##
+## A piece for a finished level is the same text without S, F and ~, see LevelRecipe. There a blank leaves a cell as it is, '.' and objects empty it.
+##
 ## Header, one `key: value` per line; lines starting with ';' and blank lines outside the map are ignored:
 ##   name: Level 05              level name (required), also names the root node
 ##   origin: -5,-24              cell of the map's top-left character; a cell is 16x16 px
@@ -160,12 +162,35 @@ var _objects := {}
 var _entities: Array[Dictionary] = []
 var _halls: LevelHalls
 var _counters := {}
+## for a piece: the rock around it, the cells it empties and the names that are in use
+var _ground := {}
+var _cleared: Array[Vector2i] = []
+var _taken := {}
 
 
 static func build(text: String, script_path: String = "") -> Dictionary:
 	var builder := LevelBuilder.new()
 	var scene := builder._run(text, script_path)
 	return {"scene": scene, "errors": builder.errors}
+
+
+## {"root", "solid", "cleared", "area", "errors"}, the root holds the containers of a level with the piece's objects at their world positions
+static func build_piece(text: String, ground: Dictionary, taken: Dictionary) -> Dictionary:
+	var builder := LevelBuilder.new()
+	builder._ground = ground
+	builder._taken = taken
+	builder._header["name"] = ["Piece", 0]
+	builder._parse(text)
+	builder._check_piece()
+	if builder.errors.is_empty():
+		builder._collect_entities()
+		builder._attach_object_lines()
+	var root := Node2D.new()
+	root.name = "Piece"
+	if builder.errors.is_empty():
+		builder._place_things(root, null)
+	return {"root": root, "solid": builder._cells_of("#"), "cleared": builder._cleared,
+			"area": Rect2i(builder._origin, builder._map_size), "errors": builder.errors}
 
 
 func _run(text: String, script_path: String) -> PackedScene:
@@ -262,9 +287,11 @@ func _read_map(rows: Array[String]) -> void:
 		_map_size.x = maxi(_map_size.x, rows[y].length())
 		for x in rows[y].length():
 			var ch := rows[y][x]
+			var cell := _origin + Vector2i(x, y)
+			if ch != " " and ch != "#":
+				_cleared.append(cell)
 			if ch == " " or ch == ".":
 				continue
-			var cell := _origin + Vector2i(x, y)
 			if ch == "\t" or VALID_CHARS.find(ch) == -1:
 				_cell_err(cell, "unknown map character '%s'" % ch)
 				continue
@@ -293,7 +320,25 @@ func _parse_object_line(stripped: String, line: int) -> void:
 
 
 func _is_solid(cell: Vector2i) -> bool:
-	return _grid.get(cell, "") == "#"
+	return _grid.get(cell, "") == "#" or (_ground.has(cell) and not _cleared.has(cell))
+
+
+func _cells_of(ch: String) -> Array[Vector2i]:
+	return _sorted_cells().filter(func(cell: Vector2i) -> bool: return _grid[cell] == ch)
+
+
+func _check_piece() -> void:
+	if not _header.has("origin"):
+		errors.append("a piece needs 'origin:'")
+	for key: String in _header:
+		if not key in ["name", "origin"] and not key.begins_with("phase."):
+			_err(_header[key][1], "'%s' belongs to a whole level, not to a piece" % key)
+		elif key.begins_with("phase.") and _taken.has("PhaseController"):
+			_err(_header[key][1], "'%s' is set already, the phase blocks run on the clock the level has" % key)
+	for cell: Vector2i in _grid:
+		if "SF~".contains(_grid[cell]):
+			_cell_err(cell, "'%s' belongs to a whole level, not to a piece" % _grid[cell])
+	_check_room()
 
 
 func _check_map() -> void:
@@ -309,7 +354,13 @@ func _check_map() -> void:
 		_cell_err(starts[1], "second player start 'S' (first at (%d,%d))" % [starts[0].x, starts[0].y])
 	if ends == 0 and not _objects.values().any(func(object: Dictionary) -> bool: return object["params"].get("scene") in OTHER_ENDS):
 		errors.append("the map has no level end 'F'")
-	var tides: Array[Vector2i] = []
+	var tides := _cells_of("~")
+	if tides.size() > 1:
+		_cell_err(tides[1], "second tide '~' (a level has at most one)")
+	_check_room()
+
+
+func _check_room() -> void:
 	for cell: Vector2i in _grid:
 		if NEEDS_HEADROOM.contains(_grid[cell]) and _is_solid(cell + Vector2i.UP):
 			_cell_err(cell, "object '%s' is inside solid tiles (the cell above it is solid)" % _grid[cell])
@@ -317,10 +368,6 @@ func _check_map() -> void:
 			_cell_err(cell, "a ram is 40 px tall and needs the two cells above it free")
 		if _grid[cell] == "v" and not _is_solid(cell + Vector2i.UP):
 			_cell_err(cell, "a stalactite needs a solid tile above it to hang from")
-		if _grid[cell] == "~":
-			tides.append(cell)
-	if tides.size() > 1:
-		_cell_err(tides[1], "second tide '~' (a level has at most one)")
 
 
 func _sorted_cells() -> Array[Vector2i]:
@@ -469,15 +516,21 @@ func _construct(script_path: String) -> Node2D:
 	var base: TileMapLayer = load(TILE_MAP_SCENE).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_add(map, base, root, "base")
 	base.add_to_group("Wrappable", true)
-	var solid: Array[Vector2i] = []
-	for cell: Vector2i in _grid:
-		if _grid[cell] == "#":
-			solid.append(cell)
-	base.set_cells_terrain_connect(solid, 0, 0)
+	base.set_cells_terrain_connect(_cells_of("#"), 0, 0)
 	pathfinder.set("tile_map", base)
 	if _header.has("depth"):
 		_add(root, load(_header["depth"][0]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE), root, "Depth")
 
+	_place_things(root, start)
+	root.set("player_start_point", start)
+	if not _halls.is_empty():
+		_halls.errors.clear()
+		_halls.write(root, base, _camera_rect(root))
+		errors.append_array(_halls.errors)
+	return root
+
+
+func _place_things(root: Node2D, start: Marker2D) -> void:
 	var containers := {}
 	for container_name in CONTAINERS:
 		if OPTIONAL_CONTAINERS.has(container_name) and not _entities.any(func(e: Dictionary) -> bool: return OPTIONAL_CONTAINERS[container_name].contains(e["char"])):
@@ -505,12 +558,6 @@ func _construct(script_path: String) -> Node2D:
 			_place_scene(root, containers[SCENE_CONTAINER], entity)
 		else:
 			_place_object(root, containers, entity)
-	root.set("player_start_point", start)
-	if not _halls.is_empty():
-		_halls.errors.clear()
-		_halls.write(root, base, _camera_rect(root))
-		errors.append_array(_halls.errors)
-	return root
 
 
 func _camera_rect(root: Node2D) -> Rect2:
@@ -615,9 +662,12 @@ func _centre(cell: Vector2i) -> Vector2:
 
 
 func _unique_name(base_name: String) -> String:
-	var n: int = _counters.get(base_name, 0) + 1
-	_counters[base_name] = n
-	return base_name if n == 1 else "%s%d" % [base_name, n]
+	var unique := ""
+	while unique == "" or _taken.has(unique):
+		var n: int = _counters.get(base_name, 0) + 1
+		_counters[base_name] = n
+		unique = base_name if n == 1 else "%s%d" % [base_name, n]
+	return unique
 
 
 func _style_exit(area: Area2D) -> void:

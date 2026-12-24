@@ -1,6 +1,7 @@
 class_name LevelRoute
 extends RoutePlayer
 ## A level played as legs from checkpoint to checkpoint, each leg retried from its checkpoint the way a player retries.
+## A level grown by the recipe levelNN_longer.txt beside it keeps its old legs in the cells it had before, `new_leg` counts in the cells it has now.
 
 const DIR := "res://tests/routes"
 const SPAWN := Vector2.INF
@@ -12,6 +13,7 @@ var entered_at := 0
 var _leg := 0
 var _legs: Array[Leg] = []
 var _taken: Array[Checkpoint] = []
+var _recipe: LevelRecipe
 
 
 class Leg:
@@ -19,6 +21,7 @@ class Leg:
 	var play: Callable
 	var from: Vector2
 	var recover: Callable
+	var is_new := false
 
 	func _init(leg_name: String, leg_play: Callable, from_cell: Vector2, leg_recover: Callable) -> void:
 		name = leg_name
@@ -38,11 +41,33 @@ static func for_level(level_scene: String) -> LevelRoute:
 
 func _init(scene := "") -> void:
 	level_path = scene
+	var recipe := scene.get_base_dir().path_join(scene.get_file().get_basename().to_lower() + "_longer.txt")
+	if FileAccess.file_exists(recipe):
+		_recipe = LevelRecipe.read(recipe)
 
 
 ## `from` is the cell of the flag the leg starts at, `recover` gets a stranded but living player back to it
 func leg(leg_name: String, play_leg_once: Callable, from := SPAWN, recover := Callable()) -> void:
+	var flag := from if from == SPAWN or _recipe == null else _recipe.point(from * T) / T
+	_legs.append(Leg.new(leg_name, play_leg_once, flag, recover))
+
+
+## a leg through rooms the level did not have, also `from` is a cell of the longer level
+func new_leg(leg_name: String, play_leg_once: Callable, from := SPAWN, recover := Callable()) -> void:
 	_legs.append(Leg.new(leg_name, play_leg_once, from, recover))
+	_legs[-1].is_new = true
+
+
+func cells_of(world: Vector2) -> Vector2:
+	return super(world) if _counts_as_it_is() else _recipe.back(world) / T
+
+
+func world_of(at: Vector2) -> Vector2:
+	return super(at) if _counts_as_it_is() else _recipe.point(at * T)
+
+
+func _counts_as_it_is() -> bool:
+	return _recipe == null or _legs.is_empty() or _legs[_leg].is_new
 
 
 func leg_count() -> int:

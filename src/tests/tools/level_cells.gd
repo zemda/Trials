@@ -13,14 +13,7 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 
 	var symbol := symbol_for(node, level)
 	if symbol != "":
-		var anchor: String = LevelBuilder.ANCHORS.get(symbol, "")
-		# a standing object's origin is on the edge it stands on, so step along its own up
-		var stands := anchor == "bottom" or symbol == LevelBuilder.SCENE_CHAR
-		var cell := to_cell(xform * Vector2.UP if stands else xform.origin)
-		if symbol in ["K", "%"] or anchor == "area":
-			cell = to_cell(xform.origin - Vector2(node.get("size")) * TILE / 2.0)
-		elif symbol == "x":
-			cell = to_cell(xform.origin + Vector2(-TILE, TILE) / 2.0)
+		var cell := anchor_cell(node, symbol, xform)
 		if grid.get(cell, " ") != "#":
 			grid[cell] = symbol
 		if symbol != "^":
@@ -35,6 +28,17 @@ static func collect(node: Node, level: Node, parent_xform: Transform2D, grid: Di
 
 	for child in node.get_children():
 		collect(child, level, xform, grid, objects)
+
+
+## the map cell of an object, for spikes the one their sprite starts from
+static func anchor_cell(node: Node, symbol: String, xform: Transform2D) -> Vector2i:
+	var anchor: String = LevelBuilder.ANCHORS.get(symbol, "")
+	if symbol in ["K", "%"] or anchor == "area":
+		return to_cell(xform.origin - Vector2(node.get("size")) * TILE / 2.0)
+	if symbol == "x":
+		return to_cell(xform.origin + Vector2(-TILE, TILE) / 2.0)
+	# a standing object's origin is on the edge it stands on, so step along its own up
+	return to_cell(xform * Vector2.UP if anchor == "bottom" or symbol == LevelBuilder.SCENE_CHAR else xform.origin)
 
 
 static func symbol_for(node: Node, level: Node) -> String:
