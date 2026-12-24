@@ -7,6 +7,131 @@ const AIR_DRAG := 300.0
 const RUN := 220.0
 const JUMP := -370.0
 const START_TICKS := 420
+const KEYS := {"L": "move_left", "R": "move_right", "U": "move_up", "D": "move_down", "E": "attach_rope", "J": "jump_off_rope", "C": "climb_rope_up", "V": "climb_rope_down"}
+## the three balls of the wind gauge pass one spot once in a third of their swing
+const BALLS := 456.9 / 3.0
+## the new rooms as keys: [column he starts from, clock tick it starts on, colour, period of the clocks it needs, goal cells, keys]
+const LINK := [
+	[47.50, 0, 0, 252, Rect2i(38, -249, 7, 0), "R36 L48 _11"],
+]
+const OVER_NOTHING := [
+	[45.77, 96, 0, 0, Rect2i(6, -247, 7, 0), "L164 _11"],
+	[8.67, 272, 0, 0, Rect2i(6, -261, 9, 0), "L12 LU20 RU32 L4 _11"],
+	[10.35, 352, 0, 0, Rect2i(22, -266, 9, 0), "R30 _18 LU30 L6 _11"],
+	[22.82, 448, 0, 0, Rect2i(43, -279, 8, 0), "R36 RU36 L12 R12 L54 RU24 L6 _11"],
+	[50.70, 640, 0, 0, Rect2i(12, -279, 5, 0), "L8 LU48 L24 RU4 _20 L32 LU4 _20 L32 LU4 _20 L40 _11"],
+	[16.80, 908, 0, 0, Rect2i(6, -297, 5, 0), "L24 LU20 L12 LU12 _4 LU32 U4 LU8 _16 LU8 L20 R8 _11"],
+	[6.45, 1088, 1, 0, Rect2i(44, -298, 7, 0), "R8 RU8 L4 R16 L4 RU12 L12 LU4 L4 RD4 L32 RU24 _32 _11"],
+	[44.74, 1264, 0, 0, Rect2i(37, -310, 8, 0), "U6 RU18 LU6 L36 _11"],
+	[45.62, 1342, 1, 0, Rect2i(35, -337, 2, 0), "L42 RU12 LU6 RU6 LU6 RU6 LU6 RU6 L6 RU6 LU6 RU6 LU6 RU6 LU6 RU6 LU6 RU6 LU6 RD6 LD12 _11"],
+	[36.34, 1528, 0, 0, Rect2i(6, -310, 10, 0), "L4 LU4 _28 RU36 LU32 U36 LU36 L4 _11"],
+	[16.24, 1720, 1, 0, Rect2i(2, -318, 4, 0), "L20 LU44 L4 RU16 L4 _11"],
+	[6.32, 1820, 0, 0, Rect2i(2, -323, 4, 0), "L16 U8 L4 RU16 L4 _11"],
+	[6.32, 1880, 0, 0, Rect2i(2, -328, 4, 0), "L16 U8 L4 RU16 L4 _11"],
+	[6.32, 1940, 0, 0, Rect2i(2, -333, 4, 0), "L16 U8 L4 RU16 L4 _11"],
+	[6.32, 2000, 0, 0, Rect2i(2, -338, 4, 0), "L16 U8 L4 RU16 L4 _11"],
+	[6.32, 2060, 0, 0, Rect2i(7, -342, 4, 0), "U4 RU28 L4 _11"],
+	[7.47, 2108, 1, 192, Rect2i(41, -350, 10, 0), "R18 LU6 R138 _11"],
+	[43.66, 2282, 0, 0, Rect2i(38, -355, 6, 0), "R20 RU20 LU28 L8 _11"],
+	[43.72, 2370, 0, 192, Rect2i(21, -358, 1, 0), "L6 R6 U12 R24 L6 LU138 L6 _11"],
+	[22.26, 2580, 1, 192, Rect2i(3, -355, 7, 0), "R24 L36 LU50 _11"],
+	[8.59, 2702, 0, 192, Rect2i(10, -375, 3, 0), "_12 _102 R6 L6 _6 LU18 U24 RU18 R18 _12 _11"],
+]
+const GAUGE := [
+	[13.23, 2936, 1, BALLS, Rect2i(27, -390, 2, 0), "R6 RU6 R18 LU12 R30 _6 LU60 L6 _11"],
+	[28.45, 3092, 0, BALLS, Rect2i(8, -392, 5, 0), "L12 LU12 _30 _11"],
+	[12.13, 3158, 1, 0, Rect2i(9, -407, 4, 0), "L12 R6 L6 R6 LU6 U12 RU12 R18 _11"],
+	[9.46, 3248, 0, 120, Rect2i(43, -418, 3, 0), "_99 RU30 L6 R108 L30 R6 L24 R12 L12 RU6 L24 _11"],
+	[46.47, 3617, 0, 120, Rect2i(38, -427, 4, 0), "RU6 LU18 L24 _11"],
+	[41.98, 3677, 0, 102, Rect2i(8, -446, 3, 0), "_37 RU4 L24 LU52 _20 L36 _20 LU40 U4 L32 RU4 LU8 RU8 LU8 L4 R12 _11"],
+	[9.11, 4002, 0, 264, Rect2i(41, -446, 10, 0), "R8 RU8 R32 LU8 R32 LU4 L4 R32 L4 R8 _11"],
+	[42.05, 4154, 1, 312, Rect2i(40, -455, 5, 0), "R6 RU24 LU6 R18 L6 LU30 L6 _11"],
+	[44.98, 4262, 0, 312, Rect2i(8, -467, 36, 0), "_74 L68 LU4 L92 _11"],
+	[43.17, 4512, 1, 312, Rect2i(23, -469, 7, 0), "L18 LU6 L24 _11"],
+	[30.32, 4572, 0, 312, Rect2i(38, -481, 5, 0), "L8 R48 L24 RU4 R72 _11"],
+	[39.49, 4740, 1, 204, Rect2i(38, -487, 4, 0), "R?x>42 RU?x>46.5 LU20 L4 _11"],
+	[41.15, 4812, 1, 204, Rect2i(39, -491, 2, 0), "L24 LU6 RU6 L18 _11"],
+	[39.19, 4878, 1, 204, Rect2i(45, -495, 1, 0), "R6 RU30 L6 _11"],
+	[46.82, 4932, 0, 204, Rect2i(39, -499, 2, 0), "L12 RU24 L18 RU18 L6 _11"],
+	[39.77, 5022, 0, 204, Rect2i(45, -503, 1, 0), "R6 RU12 L24 _11"],
+	[46.73, 5076, 1, 204, Rect2i(39, -507, 2, 0), "U6 _30 RU18 L18 _11"],
+	[41.25, 5160, 1, 204, Rect2i(45, -511, 1, 0), "L6 R24 RU30 L6 _11"],
+	[45.36, 5238, 0, 204, Rect2i(39, -515, 2, 0), "U6 _24 L6 LU30 L6 _11"],
+	[40.57, 5322, 0, 204, Rect2i(29, -517, 8, 0), "LU6 L24 _11"],
+	[35.87, 5364, 1, 0, Rect2i(20, -515, 5, 0), "L24 LU30 L6 _12 _11"],
+	[22.06, 5448, 0, 0, Rect2i(20, -496, 5, 0), "R8 LU4 R36 L28 _11"],
+	[25.38, 5536, 1, 0, Rect2i(3, -487, 15, 0), "R24 LU18 L36 _11"],
+	[17.95, 5626, 1, 0, Rect2i(8, -523, 5, 0), "L6 LU6 U12 LU54 RU72 LD6 L66 RU30 LU30 RU24 L6 _11"],
+]
+const QUIET_HOUSE := [
+	[8.70, 5950, 0, 0, Rect2i(44, -547, 5, 0), "R66 L24 R42 R41 _58"],
+	[44.28, 6182, 0, 0, Rect2i(20, -548, 7, 0), "at?43.6 _6 L?x<43 LE?rope C60 L?x<33.6&vx<-150 J2 L?floor _10"],
+	[25.25, 6393, 0, 0, Rect2i(8, -553, 5, 0), "L30 U36 L6 _11"],
+	[13.66, 6477, 0, 0, Rect2i(14, -582, 13, 0), "L6 LU30 L6 U12 R66 _11"],
+	[15.58, 6609, 1, 0, Rect2i(16, -570, 11, 0), "R90 RU6 L48 _11"],
+	[23.98, 6765, 1, 240, Rect2i(28, -557, 2, 0), "LU18 U60 R66 _11"],
+	[30.16, 6921, 0, 240, Rect2i(43, -593, 2, 0), "U42 R60 L6 RU12 LU42 L18 _11"],
+	[45.07, 7113, 0, 120, Rect2i(36, -593, 3, 0), "L30 LU25 _23"],
+	[38.02, 7192, 1, 120, Rect2i(26, -593, 5, 0), "RU8 L8 LU86 _23"],
+	[28.70, 7318, 0, 120, Rect2i(8, -593, 10, 0), "LU23 L1 U42 L23 LU36 L10 _15"],
+	[17.99, 7469, 1, 240, Rect2i(6, -597, 5, 0), "L12 LU25 L4 _15"],
+	[9.38, 7526, 0, 240, Rect2i(8, -601, 5, 0), "U17 _23"],
+	[9.38, 7567, 1, 240, Rect2i(13, -605, 5, 0), "R23 RU16 _31"],
+	[16.86, 7638, 0, 240, Rect2i(18, -609, 5, 0), "RU18 R12 _15"],
+	[18.30, 7684, 1, 240, Rect2i(16, -613, 5, 0), "U21 _23"],
+	[20.65, 7729, 0, 240, Rect2i(12, -617, 5, 0), "LU62 U43 _23"],
+	[14.37, 7858, 1, 240, Rect2i(8, -621, 5, 0), "U13 _15"],
+	[13.46, 7887, 0, 960, Rect2i(14, -625, 4, 0), "RU20 R11 _15"],
+	[15.17, 7934, 1, 192, Rect2i(4, -629, 3, 0), "RU7 L74 LU16 RU2 _39"],
+	[4.68, 8073, 0, 192, Rect2i(11, -633, 3, 0), "L51 LU17 RU38 _23"],
+	[13.32, 8203, 1, 192, Rect2i(4, -637, 3, 0), "L6 LU22 _23"],
+	[5.30, 8255, 0, 192, Rect2i(11, -641, 3, 0), "_13 R9 L17 LU27 RU42 R16 _15"],
+	[11.35, 8395, 1, 192, Rect2i(4, -645, 3, 0), "LU29 _15"],
+	[7.68, 8440, 0, 192, Rect2i(11, -649, 3, 0), "_126 RU29 R1 _15"],
+	[11.43, 8612, 1, 192, Rect2i(3, -653, 5, 0), "LU25 _23"],
+	[8.19, 8661, 0, 192, Rect2i(12, -655, 6, 0), "R12 RU28 _15"],
+	[12.16, 8717, 1, 240, Rect2i(19, -652, 14, 0), "R36 LU12 _23"],
+	[23.38, 8789, 0, 240, Rect2i(19, -647, 7, 0), "U18 _31"],
+	[19.44, 8839, 1, 240, Rect2i(26, -642, 7, 0), "_27 L29 RU31 _15"],
+	[27.35, 8942, 0, 240, Rect2i(19, -637, 7, 0), "LU29 _15"],
+	[26.44, 8987, 1, 240, Rect2i(26, -632, 7, 0), "U20 R14 _15"],
+	[26.50, 9037, 0, 240, Rect2i(34, -625, 11, 0), "RU88 _23"],
+	[34.66, 9149, 1, 240, Rect2i(38, -634, 11, 2), "R9 U75 _15"],
+	[41.54, 9249, 0, 240, Rect2i(38, -643, 11, 2), "U23 RU42 _31"],
+	[40.47, 9346, 1, 240, Rect2i(38, -652, 11, 2), "U55 LU23 _31"],
+	[48.71, 9456, 0, 240, Rect2i(40, -663, 3, 0), "R7 RU15 L18 LU25 RU20 L25 LU26 _23"],
+	[42.17, 9616, 0, 0, Rect2i(20, -666, 4, 0), "at?41.5 _6 LU12 aim?31,-675 L?x<30 free L?floor _12"],
+	[22.83, 9751, 1, 0, Rect2i(4, -664, 4, 0), "at?20.8 _6 LU12 aim?12,-675 L?x<11 free S?6.5 _12"],
+	[6.27, 9881, 0, 0, Rect2i(8, -689, 1, 0), "L46 R22 _23"],
+]
+const BEATS := [
+	[9.52, 9973, 0, 0, Rect2i(15, -714, 7, 0), "RU92 LU36 RU39 LU39 RU19 _15"],
+	[15.56, 10214, 1, 144, Rect2i(35, -689, 10, 0), "R40 L179 RU181 _15"],
+	[42.56, 10630, 1, 0, Rect2i(38, -718, 5, 0), "R34 L93 R11 _39"],
+	[40.50, 10808, 1, 0, Rect2i(34, -745, 4, 0), "R11 U43 LU28 L10 _39"],
+	[37.01, 10940, 0, 0, Rect2i(8, -754, 4, 0), "L33 LU295 RU19 _31"],
+	[9.10, 11319, 1, 0, Rect2i(24, -754, 7, 0), "U23 R155 _23"],
+	[26.11, 11521, 0, 0, Rect2i(44, -762, 7, 0), "R15 RU6 R84 _27"],
+	[51.04, 11654, 1, 0, Rect2i(38, -787, 5, 0), "RU56 LU25 _31"],
+	[42.91, 11767, 1, 0, Rect2i(4, -790, 4, 0), "at?41.5 _6 aim?50.5,-789.85 _?hooked L?x<29.6 free _2 aim?30.5,-802.9 _?hooked L?x<14.6 free S?6.6 _12"],
+	[6.62, 12139, 1, 0, Rect2i(9, -810, 5, 0), "L12 R38 _49"],
+	[12.32, 12239, 1, 0, Rect2i(19, -810, 3, 0), "R15 RU4 R8 _27"],
+	[21.45, 12294, 0, 0, Rect2i(27, -810, 3, 0), "R11 RU4 R8 _27"],
+	[29.66, 12345, 1, 0, Rect2i(35, -810, 3, 0), "R10 RU4 R8 _27"],
+	[37.63, 12395, 0, 0, Rect2i(43, -810, 5, 0), "R10 RU4 R8 _27"],
+	[45.61, 12445, 1, 0, Rect2i(44, -818, 3, 0), "RU24 _19 LU24 _23"],
+	[45.61, 12536, 1, 0, Rect2i(9, -832, 8, 0), "LU66 L29 R47 _31"],
+	[12.98, 12710, 1, 0, Rect2i(17, -834, 6, 0), "RU12 R?floor _30"],
+]
+const LAST_WALL := [
+	[40.71, 12861, 0, 0, Rect2i(40, -850, 5, 0), "R38 L43 _23"],
+	[45.56, 12966, 0, 0, Rect2i(2, -853, 5, 0), "U10 _44 L4 LU14 L34 _2 LU5 L35 _2 LU5 L27 _2 LU5 L34 _2 LU5 L27 _2 LU5 L35 _2 LU5 L27 _2 LU5 L34 _2 LU5 L35 _2 LU5 L13 _31"],
+	[5.74, 13434, 1, 0, Rect2i(9, -863, 5, 0), "L7 LU54 RD4 R18 U16 R18 _15"],
+	[9.97, 13567, 0, 0, Rect2i(44, -866, 7, 0), "R4 RU14 R25 _2 RU5 R34 _2 RU5 R27 _2 RU5 R35 _2 RU5 R27 _2 RU5 R35 _2 RU5 R27 _2 RU5 R35 _2 RU5 R10 _39"],
+	[44.56, 13936, 1, 0, Rect2i(37, -878, 5, 0), "RU84 LU20 U35 LU34 _39"],
+	[41.03, 14149, 1, 0, Rect2i(8, -898, 5, 0), "L14 LU4 L15 _2 LU5 L29 _2 LU5 L29 _2 LU5 L29 _2 LU5 L29 _2 LU5 L29 _2 LU5 L30 _2 LU5 L29 _2 LU5 L35 _2 LU5 U6 R6 L30 RU24 L24 _23"],
+	[12.81, 14598, 0, 0, Rect2i(42, -907, 9, 0), "RU22 R16 RU54 _39"],
+]
 const RUNGS := [[19.4, 22.6, 35.5, -70, 1.0], [37.6, 34.4, 22.3, -73, -1.0], [22.6, 20.8, 5.5, -76, -1.0], [4.4, 7.6, 20.5, -79, 1.0], [19.4, 22.6, 35.5, -82, 1.0]]
 const CLIMBS := [[12.0, 16.5, -125, 14.0, 20.0], [14.6, 5.5, -132, 2.0, 9.8], [9.4, 16.5, -139, 14.0, 20.0], [14.6, 5.5, -146, 2.0, 9.8], [9.4, 16.5, -153, 14.0, 20.0]]
 
@@ -19,14 +144,12 @@ var longest_wait := 0
 func _init() -> void:
 	super("res://levels/level06/Level06.tscn")
 	leg("breath", _breath)
-	leg("two colours", _two_colours, Vector2(42.5, -16))
-	leg("silk gate", _silk_gate, Vector2(6.5, -31))
-	leg("weathervane", _weathervane, Vector2(40.5, -64))
 	leg("lock", _lock, Vector2(48.5, -85))
-	leg("thermal", _thermal, Vector2(30.5, -118))
-	leg("two lids", _two_lids, Vector2(40.5, -182))
-	leg("summit", _summit, Vector2(17.5, -201))
-
+	new_leg("over nothing", play_keys.bind(OVER_NOTHING), Vector2(43.5, -249))
+	new_leg("wind gauge", play_keys.bind(GAUGE), Vector2(12.5, -375))
+	new_leg("quiet house", play_keys.bind(QUIET_HOUSE), Vector2(9.5, -523))
+	new_leg("three beats", play_keys.bind(BEATS), Vector2(8.5, -689))
+	new_leg("last wall", _last_wall, Vector2(19.5, -834))
 
 func enter(loaded: Node) -> void:
 	await super(loaded)
@@ -48,35 +171,23 @@ func _count_jump() -> void:
 
 func _breath() -> bool:
 	await wait_at_the_start(START_TICKS)
-	return await play_breath() and await walk_to_the_checkpoint()
-
-
-func _two_colours() -> bool:
-	return await play_two_colours() and await walk_to_the_checkpoint()
-
-
-func _silk_gate() -> bool:
-	return await play_silk_gate() and await walk_to_the_checkpoint()
-
-
-func _weathervane() -> bool:
+	if not (await play_breath() and await play_two_colours()):
+		return false
+	if not (await stand_at(6.5) and await play_silk_gate()):
+		return false
 	return await play_weathervane() and await run_on_to_the_checkpoint(1)
 
 
 func _lock() -> bool:
-	return await play_lock() and await play_lock_exit() and await walk_to_the_checkpoint()
+	if not (await play_lock() and await play_lock_exit() and await stand_at(30.5)):
+		return false
+	if not (await play_thermal() and await play_kite() and await play_kite_exit()):
+		return false
+	return await play_two_lids() and await play_summit() and await play_keys(LINK)
 
 
-func _thermal() -> bool:
-	return await play_thermal() and await play_kite() and await play_kite_exit() and await walk_to_the_checkpoint()
-
-
-func _two_lids() -> bool:
-	return await play_two_lids() and await walk_to_the_checkpoint()
-
-
-func _summit() -> bool:
-	return await play_summit() and await run_to_the_exit()
+func _last_wall() -> bool:
+	return await play_keys(LAST_WALL) and await run_to_the_exit()
 
 
 func until_dead(max_frames := 400) -> bool:
@@ -315,11 +426,11 @@ func ride_to(rope: Rope, direction: int, min_x: float, max_row: float, max_frame
 func run_to_the_exit() -> bool:
 	hold(1)
 	var done := await until(func() -> bool: return level.is_completed(), 240)
-	return done or fail("summit: the exit is not reached %s" % where())
+	return done or fail("the exit is not reached %s" % where())
 
 
 func hook_point_body() -> Vector2:
-	var hook_point: Node2D = level.find_children("*", "HookPoint", true, false).back()
+	var hook_point := nearest("HookPoint", Vector2(39, -229))
 	var body: Vector2 = hook_point.get_node("CollisionShape2D").global_position
 	var from := player().global_position
 	var view := screen_rect().grow(-8.0)
@@ -563,4 +674,131 @@ func swing_over_the_summit() -> bool:
 		await let_go()
 		return fail("summit: the swing does not carry over %s" % where())
 	await let_go()
-	return await glide(48.5, -223, 47.0, 52.0) or fail("summit: land on the summit %s" % where())
+	return await glide(47.3, -223, 45.5, 48.4) or fail("summit: land on the summit %s" % where())
+
+
+## every job starts from rest where and when it was found, then plays its keys
+func play_keys(jobs: Array) -> bool:
+	for job: Array in jobs:
+		if not await _start_job(job[0], job[1], job[2], job[3]):
+			return false
+		var tick := 0
+		for token: String in (job[5] as String).split(" "):
+			tick = await _play_token(token, tick)
+			if tick < 0:
+				break
+		_hold_keys("", 0)
+		var goal := Rect2(job[4]).grow_individual(0.0, 0.5, 1.0, 0.5)
+		if tick < 0 or not goal.has_point(cell() + Vector2.UP):
+			return fail("keys %s missed %s" % [job[5], job[4]])
+	return next_checkpoint_taken() or _leg == leg_count() - 1 or await walk_to_the_checkpoint()
+
+
+func _start_job(column: float, tick: int, colour: int, period: float) -> bool:
+	_hold_keys("", 0)
+	if _mouse_down:
+		_click(false)
+	await _key_tick()
+	if absf(cell().x - column) * T > 1.5 and await _walk_keys(column, 0) < 0:
+		return fail("walk to column %.1f" % column)
+	_hold_keys("", 0)
+	if ctl.group != colour and not await set_colour(colour):
+		return fail("colour %d" % colour)
+	if period == 0.0:
+		return true
+	var zone: WindZone = level.find_children("*", "WindZone", true, false)[0]
+	while fposmod(Engine.get_physics_frames() + 1 - zone._base - tick, period) >= 1.0:
+		await _key_tick()
+	return true
+
+
+## letters held for a count of ticks (RU12) or until a condition (RU?x>30.5&floor), at? walks, S? steers in the air, aim? hooks
+func _play_token(token: String, tick: int) -> int:
+	if token == "free":
+		_click(false)
+		return tick
+	if not token.contains("?"):
+		var letters := token.rstrip("0123456789")
+		for i in int(token.substr(letters.length())):
+			tick = await _key_step(letters, tick)
+			if tick < 0:
+				break
+		return tick
+	var what := token.get_slice("?", 0)
+	var rest := token.get_slice("?", 1)
+	if what == "at":
+		return await _walk_keys(float(rest), tick)
+	if what == "aim":
+		return tick if await shoot(Vector2(float(rest.get_slice(",", 0)), float(rest.get_slice(",", 1))) * T) else -1
+	if what.begins_with("S"):
+		return await _steer_keys(what.substr(1), float(rest), tick)
+	for i in 900:
+		if Array(rest.split("&")).all(_holds):
+			return tick
+		tick = await _key_step(what, tick)
+		if tick < 0:
+			break
+	return -1
+
+
+func _walk_keys(column: float, tick: int) -> int:
+	for i in 900:
+		var dx := (column - cell().x) * T
+		var vx := player().velocity.x
+		if absf(dx) < 1.5 and absf(vx) < 1.0:
+			return tick
+		if absf(dx) < 12.0 and absf(vx) < 1.0:
+			for letters: String in ["R" if dx > 0.0 else "L", "R" if dx > 0.0 else "L", "R" if dx > 0.0 else "L", "", "", "", ""]:
+				tick = await _key_step(letters, tick)
+			continue
+		var want := dx - vx * absf(vx) / 6000.0
+		tick = await _key_step("R" if want > 3.0 else ("L" if want < -3.0 else ""), tick)
+		if tick < 0:
+			break
+	return -1
+
+
+func _steer_keys(letters: String, column: float, tick: int) -> int:
+	for i in 400:
+		var dx := (column - cell().x) * T
+		var vx := player().velocity.x
+		var braking := vx * absf(vx) / 600.0
+		var up := "U" if player().velocity.y < 0.0 or i < 3 else ""
+		tick = await _key_step(letters.replace("U", up) + ("R" if dx - braking > 2.0 else ("L" if dx - braking < -2.0 else "")), tick)
+		if tick < 0 or (i > 3 and player().is_on_floor()):
+			return tick
+	return -1
+
+
+func _holds(condition: String) -> bool:
+	match condition:
+		"floor": return player().is_on_floor()
+		"rope": return player().is_attached_to_rope
+		"hooked": return grappling_hook().is_hooked()
+	var values := {"x": cell().x, "vx": player().velocity.x}
+	var less := condition.contains("<")
+	var sides := condition.split("<" if less else ">")
+	var value: float = values[sides[0]]
+	return value < float(sides[1]) if less else value > float(sides[1])
+
+
+## the next tick of the job, -1 once he has died
+func _key_step(letters: String, tick: int) -> int:
+	_hold_keys(letters, tick)
+	await _key_tick()
+	return -1 if deaths > 0 else tick + 1
+
+
+func _key_tick() -> void:
+	await get_tree().physics_frame
+	await get_tree().process_frame
+
+
+## the two rope keys react to a fresh press, so they are tapped every other tick
+func _hold_keys(letters: String, tick: int) -> void:
+	for letter: String in KEYS:
+		if letters.contains(letter) and not (letter in "EJ" and tick % 2 == 1):
+			if not Input.is_action_pressed(KEYS[letter]):
+				press(KEYS[letter])
+		elif Input.is_action_pressed(KEYS[letter]):
+			release(KEYS[letter])

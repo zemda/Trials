@@ -1,0 +1,676 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/storm.tscn" id="theme"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/storm_foreground.tscn" id="front"]
+[ext_resource type="Script" path="res://levels/depth/foreground/view_edge_layer.gd" id="edge"]
+[ext_resource type="PackedScene" path="res://levels/level06/cloud_rag.tscn" id="rag_piece"]
+[ext_resource type="Script" path="res://levels/depth/life/swing.gd" id="swing"]
+[ext_resource type="Script" path="res://levels/depth/life/cloth.gd" id="cloth"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_motes.gd" id="motes"]
+[ext_resource type="Script" path="res://levels/depth/vista/seen_from.gd" id="seen"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/topmast.png" id="topmast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/gauge.png" id="gauge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/shaft.png" id="shaft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/cloud_wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/cloud_sea.png" id="sea"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/moon.png" id="moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/high_sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/mast_shadow.png" id="masts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/moonlight.png" id="moonlight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/strike.png" id="strike"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/hut.png" id="hut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/hut_lit.png" id="hut_lit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/glow.png" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/pennant.png" id="pennant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/ball.svg" id="ball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/drum.svg" id="drum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/inside.png" id="inside"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/rag.svg" id="rag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/scud_a.svg" id="scud_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/scud_b.svg" id="scud_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/gull.svg" id="gull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/high/cap.png" id="cap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/life/drop.svg" id="drop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/storm/structure/mast.png" id="mast"]
+
+[sub_resource type="Gradient" id="grad_Guy1"]
+colors = PackedColorArray(0.34, 0.37, 0.39, 0.85, 0.07, 0.09, 0.11, 0.85)
+
+[sub_resource type="Gradient" id="grad_Guy2"]
+colors = PackedColorArray(0.34, 0.37, 0.39, 0.85, 0.07, 0.09, 0.11, 0.85)
+
+[sub_resource type="Gradient" id="grad_Guy3"]
+colors = PackedColorArray(0.34, 0.37, 0.39, 0.85, 0.07, 0.09, 0.11, 0.85)
+
+[sub_resource type="Gradient" id="grad_Guy4"]
+colors = PackedColorArray(0.34, 0.37, 0.39, 0.85, 0.07, 0.09, 0.11, 0.85)
+
+[sub_resource type="Animation" id="Blow_run"]
+length = 0.56
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Vista/Mast/HighPennant0:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.385, 0.42, 0.455, 0.49, 0.525),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Vista/Mast/HighPennant1:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.385, 0.42, 0.455, 0.49, 0.525),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Vista/Mast/HighPennant2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.385, 0.42, 0.455, 0.49, 0.525),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Vista/Near/ExitPennant:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.385, 0.42, 0.455, 0.49, 0.525),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="Blow_clips"]
+_data = {
+&"run": SubResource("Blow_run")
+}
+
+[sub_resource type="Animation" id="Turn_run"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Vista/Mast/Gauge:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="Turn_clips"]
+_data = {
+&"run": SubResource("Turn_run")
+}
+
+[sub_resource type="Animation" id="Lightning_run"]
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Vista/Scud/Strike:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0, 3.12, 3.22, 3.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Vista/Scud/Masts:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.0, 3.12, 3.22, 3.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="Lightning_clips"]
+_data = {
+&"run": SubResource("Lightning_run")
+}
+
+[sub_resource type="Animation" id="Race_run"]
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Vista/Scud/Racing0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(690, -5540), Vector2(30, -5740)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Vista/Scud/Racing1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-330, -5670), Vector2(330, -5870)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Vista/Scud/Racing2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(710, -5760), Vector2(50, -5960)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Vista/Scud/Racing3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-290, -5890), Vector2(370, -6090)]
+}
+
+[sub_resource type="AnimationLibrary" id="Race_clips"]
+_data = {
+&"run": SubResource("Race_run")
+}
+
+[sub_resource type="Animation" id="Circle_run"]
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Vista/Mast/EyeGull0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(370.0, -8070.0), Vector2(366.3, -8063.3), Vector2(355.3, -8057.0), Vector2(337.8, -8051.6), Vector2(315.0, -8047.5), Vector2(288.5, -8044.9), Vector2(260.0, -8044.0), Vector2(231.5, -8044.9), Vector2(205.0, -8047.5), Vector2(182.2, -8051.6), Vector2(164.7, -8057.0), Vector2(153.7, -8063.3), Vector2(150.0, -8070.0), Vector2(153.7, -8076.7), Vector2(164.7, -8083.0), Vector2(182.2, -8088.4), Vector2(205.0, -8092.5), Vector2(231.5, -8095.1), Vector2(260.0, -8096.0), Vector2(288.5, -8095.1), Vector2(315.0, -8092.5), Vector2(337.8, -8088.4), Vector2(355.3, -8083.0), Vector2(366.3, -8076.7), Vector2(370.0, -8070.0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Vista/Mast/EyeGull0:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(-1, 1), Vector2(1, 1), Vector2(-1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Vista/Mast/EyeGull0:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.08, 1.2, 1.32, 1.44, 1.56, 1.68, 1.8, 1.92, 2.04, 2.16, 2.28, 2.4, 2.52, 2.64, 2.76, 2.88, 3.0, 3.12, 3.24, 3.36, 3.48, 3.6, 3.72, 3.84, 3.96, 4.08, 4.2, 4.32, 4.44, 4.56, 4.68, 4.8, 4.92, 5.04, 5.16, 5.28, 5.4, 5.52, 5.64, 5.76, 5.88, 6.0, 6.12, 6.24, 6.36, 6.48, 6.6, 6.72, 6.84, 6.96, 7.08, 7.2, 7.32, 7.44, 7.56, 7.68, 7.8, 7.92, 8.04, 8.16, 8.28, 8.4, 8.52, 8.64, 8.76, 8.88, 9.0, 9.12, 9.24, 9.36, 9.48, 9.6, 9.72, 9.84, 9.96, 10.08, 10.2, 10.32, 10.44, 10.56, 10.68, 10.8, 10.92, 11.04, 11.16, 11.28, 11.4, 11.52, 11.64, 11.76, 11.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Vista/Mast/EyeGull1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(150.0, -8040.0), Vector2(153.7, -8046.7), Vector2(164.7, -8053.0), Vector2(182.2, -8058.4), Vector2(205.0, -8062.5), Vector2(231.5, -8065.1), Vector2(260.0, -8066.0), Vector2(288.5, -8065.1), Vector2(315.0, -8062.5), Vector2(337.8, -8058.4), Vector2(355.3, -8053.0), Vector2(366.3, -8046.7), Vector2(370.0, -8040.0), Vector2(366.3, -8033.3), Vector2(355.3, -8027.0), Vector2(337.8, -8021.6), Vector2(315.0, -8017.5), Vector2(288.5, -8014.9), Vector2(260.0, -8014.0), Vector2(231.5, -8014.9), Vector2(205.0, -8017.5), Vector2(182.2, -8021.6), Vector2(164.7, -8027.0), Vector2(153.7, -8033.3), Vector2(150.0, -8040.0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Vista/Mast/EyeGull1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Vista/Mast/EyeGull1:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.96, 1.08, 1.2, 1.32, 1.44, 1.56, 1.68, 1.8, 1.92, 2.04, 2.16, 2.28, 2.4, 2.52, 2.64, 2.76, 2.88, 3.0, 3.12, 3.24, 3.36, 3.48, 3.6, 3.72, 3.84, 3.96, 4.08, 4.2, 4.32, 4.44, 4.56, 4.68, 4.8, 4.92, 5.04, 5.16, 5.28, 5.4, 5.52, 5.64, 5.76, 5.88, 6.0, 6.12, 6.24, 6.36, 6.48, 6.6, 6.72, 6.84, 6.96, 7.08, 7.2, 7.32, 7.44, 7.56, 7.68, 7.8, 7.92, 8.04, 8.16, 8.28, 8.4, 8.52, 8.64, 8.76, 8.88, 9.0, 9.12, 9.24, 9.36, 9.48, 9.6, 9.72, 9.84, 9.96, 10.08, 10.2, 10.32, 10.44, 10.56, 10.68, 10.8, 10.92, 11.04, 11.16, 11.28, 11.4, 11.52, 11.64, 11.76, 11.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 0, 1, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="Circle_clips"]
+_data = {
+&"run": SubResource("Circle_run")
+}
+
+[node name="Depth" instance=ExtResource("theme")]
+
+[node name="HighSky" type="Sprite2D" parent="Vista/Far"]
+position = Vector2(-423, -1057)
+texture = ExtResource("sky")
+centered = false
+
+[node name="AboveCloud" type="Node2D" parent="Vista/Far"]
+script = ExtResource("seen")
+views = Rect2(-2000, -20000, 5000, 9500)
+
+[node name="HiddenGlow" type="Sprite2D" parent="Vista/Far/AboveCloud" groups=["depth_full"]]
+position = Vector2(99, -560)
+texture = ExtResource("glow")
+modulate = Color(0.75, 0.75, 0.75, 1)
+
+[node name="Moon" type="Sprite2D" parent="Vista/Far/AboveCloud"]
+position = Vector2(99, -690)
+texture = ExtResource("moon")
+
+[node name="TopMast" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(11, -3869)
+texture = ExtResource("topmast")
+centered = false
+
+[node name="Guy1" type="Line2D" parent="Vista/Mast" groups=["depth_full"]]
+points = PackedVector2Array(71, -3760, -60, -4500, -150, -5300)
+width = 1
+gradient = SubResource("grad_Guy1")
+
+[node name="Guy2" type="Line2D" parent="Vista/Mast" groups=["depth_full"]]
+points = PackedVector2Array(73, -3760, 330, -4700, 400, -5600)
+width = 1
+gradient = SubResource("grad_Guy2")
+
+[node name="Guy3" type="Line2D" parent="Vista/Mast" groups=["depth_full"]]
+points = PackedVector2Array(71, -3400, -200, -2900)
+width = 1
+gradient = SubResource("grad_Guy3")
+
+[node name="Guy4" type="Line2D" parent="Vista/Mast" groups=["depth_full"]]
+points = PackedVector2Array(73, -3000, 380, -2450)
+width = 1
+gradient = SubResource("grad_Guy4")
+
+[node name="Gauge" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(129, -3789)
+texture = ExtResource("gauge")
+centered = false
+hframes = 8
+modulate = Color(0.55, 0.55, 0.55, 1)
+
+[node name="HighPennant0" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(191, -2449)
+texture = ExtResource("pennant")
+centered = false
+offset = Vector2(-3, -18)
+hframes = 4
+vframes = 4
+script = ExtResource("swing")
+reach = 0.09
+period = 4.3
+
+[node name="HighPennant1" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(167, -2989)
+texture = ExtResource("pennant")
+centered = false
+offset = Vector2(-3, -18)
+hframes = 4
+vframes = 4
+script = ExtResource("swing")
+reach = 0.09
+period = 4.8999999999999995
+
+[node name="HighPennant2" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(129, -3569)
+texture = ExtResource("pennant")
+centered = false
+offset = Vector2(-3, -18)
+hframes = 4
+vframes = 4
+script = ExtResource("swing")
+reach = 0.09
+period = 5.5
+
+[node name="Hung0" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(15, -2448)
+texture = ExtResource("ball")
+centered = false
+offset = Vector2(-11, 0)
+script = ExtResource("swing")
+reach = 0.13
+period = 3.4
+
+[node name="Hung1" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(25, -2988)
+texture = ExtResource("drum")
+centered = false
+offset = Vector2(-11, 0)
+script = ExtResource("swing")
+reach = 0.13
+period = 3.9
+
+[node name="Hung2" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(31, -3568)
+texture = ExtResource("ball")
+centered = false
+offset = Vector2(-11, 0)
+script = ExtResource("swing")
+reach = 0.13
+period = 4.4
+
+[node name="Fog0" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(0, -5380)
+texture = ExtResource("inside")
+modulate = Color(1, 1, 1, 1)
+flip_h = false
+
+[node name="Fog1" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(370, -5900)
+texture = ExtResource("inside")
+modulate = Color(1, 1, 1, 1)
+flip_h = true
+
+[node name="Fog2" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(60, -6460)
+texture = ExtResource("inside")
+modulate = Color(1, 1, 1, 1)
+flip_h = false
+
+[node name="Fog0" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(-40, -4020)
+texture = ExtResource("inside")
+flip_v = false
+
+[node name="Fog1" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(240, -4460)
+texture = ExtResource("inside")
+flip_v = true
+
+[node name="Strike" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(181, -4340)
+texture = ExtResource("strike")
+visible = false
+
+[node name="Masts" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(181, -4305)
+texture = ExtResource("masts")
+visible = false
+
+[node name="WallLeft" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(-157, -5800)
+texture = ExtResource("wall")
+centered = false
+
+[node name="WallRight" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(123, -5860)
+texture = ExtResource("wall")
+centered = false
+flip_h = true
+
+[node name="Moonlight" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(250, -11244)
+texture = ExtResource("moonlight")
+centered = false
+
+[node name="EyeGull0" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(260, -8060)
+texture = ExtResource("gull")
+hframes = 6
+modulate = Color(1.3, 1.4, 1.5, 0.85)
+
+[node name="EyeGull1" type="Sprite2D" parent="Vista/Mast" groups=["depth_full"]]
+position = Vector2(260, -8060)
+texture = ExtResource("gull")
+hframes = 6
+modulate = Color(1.3, 1.4, 1.5, 0.85)
+
+[node name="Racing0" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(360, -5640)
+texture = ExtResource("scud_a")
+rotation = 0.3
+modulate = Color(1.7, 1.9, 2.1, 0.85)
+
+[node name="Racing1" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(0, -5770)
+texture = ExtResource("scud_b")
+rotation = -0.3
+modulate = Color(1.7, 1.9, 2.1, 0.85)
+
+[node name="Racing2" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(380, -5860)
+texture = ExtResource("scud_b")
+rotation = 0.3
+modulate = Color(1.7, 1.9, 2.1, 0.85)
+
+[node name="Racing3" type="Sprite2D" parent="Vista/Scud" groups=["depth_full"]]
+position = Vector2(40, -5990)
+texture = ExtResource("scud_a")
+rotation = -0.3
+modulate = Color(1.7, 1.9, 2.1, 0.85)
+
+[node name="Shaft" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(524, -7300)
+texture = ExtResource("shaft")
+centered = false
+z_index = -1
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 72, 4330)
+
+[node name="ShaftCap" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(500, -7412)
+texture = ExtResource("cap")
+centered = false
+
+[node name="Hut0" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(500, -5650)
+texture = ExtResource("hut")
+
+[node name="HutRag0" type="Node2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(392, -5557)
+rotation = -0.4
+script = ExtResource("cloth")
+texture = ExtResource("rag")
+sway = 0.4
+push_radius = 16
+
+[node name="Hut1" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(500, -6340)
+texture = ExtResource("hut")
+
+[node name="HutRag1" type="Node2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(384, -6247)
+rotation = -0.4
+script = ExtResource("cloth")
+texture = ExtResource("rag")
+sway = 0.4
+push_radius = 16
+
+[node name="Hut2" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(500, -7030)
+texture = ExtResource("hut_lit")
+
+[node name="HutRag2" type="Node2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(392, -6937)
+rotation = -0.4
+script = ExtResource("cloth")
+texture = ExtResource("rag")
+sway = 0.4
+push_radius = 16
+
+[node name="CloudSea" type="Sprite2D" parent="Vista/Near"]
+position = Vector2(-146, -11906)
+texture = ExtResource("sea")
+centered = false
+
+[node name="Spar" type="Line2D" parent="Vista/Near" groups=["depth_full"]]
+points = PackedVector2Array(587, -11962, 587, -11850)
+width = 3
+default_color = Color(0.55, 0.6, 0.64, 0.85)
+
+[node name="ExitPennant" type="Sprite2D" parent="Vista/Near" groups=["depth_full"]]
+position = Vector2(587, -11956)
+texture = ExtResource("pennant")
+centered = false
+offset = Vector2(-3, -18)
+hframes = 4
+vframes = 4
+script = ExtResource("swing")
+reach = 0.09
+period = 4.8
+modulate = Color(1.3, 1.4, 1.45, 0.85)
+
+[node name="Rain" parent="Vista/Mast"]
+visible = false
+emitting = false
+
+[node name="Below" type="Node2D" parent="Vista/Mast"]
+script = ExtResource("seen")
+views = Rect2(-2000, -13150, 5000, 20000)
+
+[node name="Rain" type="CPUParticles2D" parent="Vista/Mast/Below" groups=["depth_full"]]
+texture = ExtResource("drop")
+amount = 190
+lifetime = 1.2
+preprocess = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(520, 320)
+direction = Vector2(0.27, 1)
+spread = 1
+gravity = Vector2(0, 0)
+initial_velocity_min = 340
+initial_velocity_max = 390
+color = Color(1.25, 1.32, 1.34, 1)
+script = ExtResource("motes")
+
+[node name="Rain" parent="Vista/Near"]
+visible = false
+emitting = false
+
+[node name="Below" type="Node2D" parent="Vista/Near"]
+script = ExtResource("seen")
+views = Rect2(-2000, -13150, 5000, 20000)
+
+[node name="Rain" type="CPUParticles2D" parent="Vista/Near/Below" groups=["depth_full"]]
+texture = ExtResource("drop")
+amount = 110
+lifetime = 1
+preprocess = 1
+emission_shape = 3
+emission_rect_extents = Vector2(520, 320)
+direction = Vector2(0.27, 1)
+spread = 1
+gravity = Vector2(0, 0)
+initial_velocity_min = 470
+initial_velocity_max = 540
+color = Color(1.45, 1.52, 1.54, 1)
+script = ExtResource("motes")
+
+[node name="ForegroundSet" parent="." instance=ExtResource("front")]
+
+[node name="Vents" parent="ForegroundSet"]
+bounds = Array[Rect2]([Rect2(-2000, -8900, 5000, 10000)])
+
+[node name="Rails" parent="ForegroundSet"]
+bounds = Array[Rect2]([Rect2(-2000, -8900, 5000, 10000)])
+
+[node name="Spouts" parent="ForegroundSet"]
+bounds = Array[Rect2]([Rect2(-2000, -8900, 5000, 10000)])
+
+[node name="Rags" type="Node2D" parent="ForegroundSet" groups=["depth_full"]]
+z_index = 30
+texture_filter = 2
+script = ExtResource("edge")
+depth_scale = 1.4
+piece_scene = ExtResource("rag_piece")
+count = 3
+period = 900.0
+period_across = 420.0
+grows = 2
+reveal = 90.0
+reach = 0.5
+size_range = Vector2(0.8, 1.1)
+drift = 22.0
+bounds = Array[Rect2]([Rect2(-2000, -16000, 5000, 7100)])
+seed_value = 61
+
+[node name="Blow" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Blow_clips")
+}
+autoplay = &"run"
+
+[node name="Turn" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Turn_clips")
+}
+autoplay = &"run"
+
+[node name="Lightning" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Lightning_clips")
+}
+autoplay = &"run"
+
+[node name="Race" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Race_clips")
+}
+autoplay = &"run"
+
+[node name="Circle" type="AnimationPlayer" parent="." groups=["depth_full"]]
+libraries = {
+&"": SubResource("Circle_clips")
+}
+autoplay = &"run"
+
+[editable path="Vista"]
+[editable path="ForegroundSet"]

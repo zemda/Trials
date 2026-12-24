@@ -1,0 +1,7 @@
+; Level 06, new part: the two springs where the exit stood
+origin: 47,-224
+map:
+  JJ 
+objects:
+@49,-224 launch_speed=900.0 keep_sideways_speed=false
+@50,-224 launch_speed=900.0 keep_sideways_speed=false
