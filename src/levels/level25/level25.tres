@@ -21,3 +21,4 @@ pack = "world25"
 music = "res://levels/level25/level25_music.tres"
 hit_stays = true
 view_begins_on_him = true
+clean_run = 419

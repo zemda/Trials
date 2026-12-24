@@ -31,8 +31,29 @@ func _ready() -> void:
 		var path := Guide.path_for(scene)
 		ResourceSaver.save(guide, path, ResourceSaver.FLAG_COMPRESS)
 		print("GUIDE %s: %d legs" % [path, guide.legs.size()])
+		if store_clean_run(LevelCatalog.find(scene)) != OK:
+			failed += 1
 	_session.free()
 	get_tree().quit(1 if failed > 0 else 0)
+
+
+## zero while one of its guides is missing
+static func clean_run_of(level: LevelInfo) -> int:
+	var total := 0.0
+	for scene in level.timed_scenes():
+		var path := Guide.path_for(scene)
+		if not ResourceLoader.exists(path):
+			return 0
+		# the cache still holds what was there before a recording
+		total += (ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as Guide).duration()
+	return floori(total)
+
+
+static func store_clean_run(level: LevelInfo) -> Error:
+	level.clean_run = clean_run_of(level)
+	print("CLEAN %s: %d s" % [level.title, level.clean_run])
+	var file: Resource = LevelCatalog.LIST if level.resource_path.contains("::") else level
+	return ResourceSaver.save(file)
 
 
 func record(route: LevelRoute) -> Guide:

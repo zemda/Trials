@@ -62,12 +62,20 @@ func _parse_shard(spec: String) -> bool:
 	return true
 
 
+## counts anew, for a test that plays one level after the other
+func restart_watchdog(frames: int) -> void:
+	watchdog_frames = frames
+	_frames_in_test = 0
+
+
 func _physics_process(_delta: float) -> void:
 	if _current_test == "" or watchdog_held:
 		return
 	_frames_in_test += 1
 	if _frames_in_test > watchdog_frames:
-		print("FAIL ", _current_test, ": watchdog, the test did not finish in ", watchdog_frames, " physics frames")
+		var scene := get_tree().current_scene
+		print("FAIL ", _current_test, ": watchdog, the test did not finish in ", watchdog_frames, " physics frames",
+				" in " + scene.scene_file_path if scene != null else "")
 		get_tree().quit(2)
 
 

@@ -4,6 +4,8 @@ extends TrialsTest
 ## TRIALS_SKIP_E2E=1 leaves it out of a run
 
 const SKIP := "TRIALS_SKIP_E2E"
+## on top of twice its clean run a scene has this long before the run counts as hung
+const SPARE_SECONDS := 300
 ## from the side of a door to him, in px
 const BESIDE := 12.0
 ## his origin over the floor he stands on, in px
@@ -25,7 +27,6 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 	if OS.has_environment(SKIP):
 		print("SKIP test_end_to_end: %s is set" % SKIP)
 		return
-	session.watchdog_frames = 240000
 	await load_level(LevelCatalog.first())
 	GameManager.reset_best_times()
 	forget_progress()
@@ -48,6 +49,7 @@ func test_a_new_game_plays_through_to_the_end_screen() -> void:
 		var level := LevelCatalog.find(path)
 		var title := path.get_file().get_basename()
 		var route := LevelRoute.for_level(path)
+		session.restart_watchdog((level.clean_run * 2 + SPARE_SECONDS) * Engine.physics_ticks_per_second)
 		var cleared := false
 		if route == null:
 			if LevelCatalog.is_epilogue(path):

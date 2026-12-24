@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="LevelInfo" format=3]
 
 [ext_resource type="Script" path="res://core/run/level_info.gd" id="1"]
-
 [ext_resource type="Script" path="res://core/run/level_view.gd" id="3"]
 
 [sub_resource type="Resource" id="View"]
@@ -22,3 +21,4 @@ pack = "world26"
 music = "res://assets/effects_sounds/encore_takes.ogg"
 hit_stays = true
 view_begins_on_him = true
+clean_run = 559

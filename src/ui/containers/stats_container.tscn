@@ -23,14 +23,14 @@ theme_override_constants/separation = 6
 [node name="First" type="GridContainer" parent="VBoxContainer/Times"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/v_separation = 2
-columns = 2
+theme_override_constants/v_separation = 0
+columns = 3
 
 [node name="Second" type="GridContainer" parent="VBoxContainer/Times"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/v_separation = 2
-columns = 2
+theme_override_constants/v_separation = 0
+columns = 3
 
 [node name="ResetStatsButton" type="Button" parent="Footer" index="1"]
 layout_mode = 2

@@ -27,6 +27,16 @@ static func respawn_point(level: LevelManager) -> Vector2:
 	return level.player_start_point.global_position
 
 
+## one way through: legs behind the first way out are other ways on from the same flags
+func duration() -> float:
+	var total := 0.0
+	for leg in legs:
+		total += leg.duration()
+		if leg.ends_in_exit:
+			break
+	return total
+
+
 func leg_from(origin: Vector2) -> GuideLeg:
 	for leg in legs:
 		if leg.origin.distance_to(origin) < ORIGIN_SLACK and RecordingPart.is_readable(leg.recording):

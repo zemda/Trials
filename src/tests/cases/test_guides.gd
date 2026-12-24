@@ -62,6 +62,12 @@ func test_every_routed_level_has_a_guide_that_fits_it() -> void:
 		route.free()
 
 
+func test_every_level_states_the_clean_run_of_its_guides() -> void:
+	for level in LevelCatalog.levels:
+		var guides := GuideRecorder.clean_run_of(level)
+		check(level.clean_run == guides, "%s says %d s, its guides take %d, run record_guides.tscn -- times" % [level.title, level.clean_run, guides])
+
+
 func test_show_me_the_way_plays_the_leg_and_hands_back_on_a_key() -> void:
 	var level: LevelManager = await load_level(GUIDED)
 	var camera: Camera2D = player().get_node("Camera2D")

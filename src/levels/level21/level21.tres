@@ -20,3 +20,4 @@ pack = "world21"
 music = "res://levels/level21/level21_music.tres"
 hit_stays = true
 view_begins_on_him = true
+clean_run = 454

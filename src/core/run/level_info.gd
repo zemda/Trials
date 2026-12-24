@@ -19,7 +19,13 @@ extends Resource
 @export var hit_stays := false
 ## the view begins on him, else it glides there from outside the map
 @export var view_begins_on_him := false
+## whole seconds of the recorded guide, written by the guide recorder and never by hand
+@export var clean_run := 0
+
+
+func timed_scenes() -> PackedStringArray:
+	return PackedStringArray([path]) + acts
 
 
 func scenes() -> PackedStringArray:
-	return PackedStringArray([path]) + acts + epilogue
+	return timed_scenes() + epilogue
