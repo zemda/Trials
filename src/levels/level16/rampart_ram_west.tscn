@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nodes/environment/traps/crusher/crusher.tscn" id="crusher"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/ram.svg" id="ram"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/stone_teeth.svg" id="teeth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kits/rampart/chain_link.svg" id="chain"]
+
+[node name="Crusher" instance=ExtResource("crusher")]
+
+[node name="Shell" parent="Body/Art" index="0"]
+texture = ExtResource("ram")
+patch_margin_left = 0
+patch_margin_top = 16
+patch_margin_right = 0
+patch_margin_bottom = 32
+axis_stretch_horizontal = 0
+axis_stretch_vertical = 1
+
+[node name="Teeth" parent="Body/Art" index="1"]
+texture = ExtResource("teeth")
+visible = false
+
+[node name="KitDress" parent="."]
+key = &""
+
+[node name="Hangers" type="Node2D" parent="Body"]
+rotation = -1.5707964
+
+[node name="ChainLeft" type="TextureRect" parent="Body/Hangers"]
+modulate = Color(0.86, 0.74, 0.74, 1)
+z_index = -1
+texture_repeat = 2
+offset_left = -27.0
+offset_top = -264.0
+offset_right = -20.0
+offset_bottom = -144.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("chain")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="ChainRight" type="TextureRect" parent="Body/Hangers"]
+modulate = Color(0.86, 0.74, 0.74, 1)
+z_index = -1
+texture_repeat = 2
+offset_left = 20.0
+offset_top = -264.0
+offset_right = 27.0
+offset_bottom = -144.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("chain")
+expand_mode = 1
+stretch_mode = 1

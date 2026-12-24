@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/depth/vista/vista.gd" id="view"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_plane.gd" id="plane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/rampart/structure/camp.png" id="art"]
+[ext_resource type="PackedScene" path="res://levels/depth/life/rooks.tscn" id="rooks"]
+[ext_resource type="Script" path="res://levels/depth/vista/vista_tile.gd" id="tile"]
+
+[node name="RampartCampVista" type="Node2D"]
+z_index = -5
+script = ExtResource("view")
+
+[node name="Sheet" type="SubViewport" parent="."]
+script = ExtResource("plane")
+still = true
+structure = ExtResource("art")
+art_offset = Vector2(14300, -102)
+stacked = false
+near_scale = 0.62
+far_scale = 0.61
+level_shadows = false

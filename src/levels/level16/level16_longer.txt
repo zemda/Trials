@@ -1,0 +1,33 @@
+; Level 16 longer. Copy to src/levels/level16/level16_longer.txt, the pieces beside it in pieces/.
+; The end wall (column 441) moves to column 1619: camera and background grow with it.
+shift: right_of=441 by=1178,0
+piece: pieces/00_rock_over_the_corridor.txt
+piece: pieces/00_wind_left.txt
+piece: pieces/00_wind_right.txt
+piece: pieces/01_breach.txt
+piece: pieces/02_four_bells.txt
+piece: pieces/03_send_one_let_one_pass.txt
+piece: pieces/04_growing_bridge.txt
+piece: pieces/05_burning_floors.txt
+piece: pieces/06_pinned_stones.txt
+piece: pieces/07_the_chimney.txt
+piece: pieces/08_both_at_once.txt
+piece: pieces/09_with_the_wind.txt
+piece: pieces/10_the_three_shutters.txt
+piece: pieces/11_race_the_gate.txt
+piece: pieces/12_under_the_pounding_stone.txt
+piece: pieces/13_air_duel.txt
+piece: pieces/14_the_porters_lock.txt
+piece: pieces/15_before_the_ram.txt
+piece: pieces/16_rams_shadow.txt
+piece: pieces/17_on_the_ram.txt
+piece: pieces/18_the_well.txt
+piece: pieces/19_the_bailey.txt
+piece: pieces/20_the_keep.txt
+piece: pieces/21_over_the_camp.txt
+remove: Checkpoint2
+remove: Checkpoint3
+remove: Checkpoint4
+remove: Checkpoint5
+remove: Checkpoint6
+exit: 1613,29

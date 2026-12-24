@@ -1,0 +1,65 @@
+origin: 636,0
+
+map:
+######################
+######################
+######################
+######################
+######################
+######################
+######################
+######################
+######################
+######################
+##                  ##
+##                  ##
+##                  ##
+##                  ##
+##                 Q##
+##                 ###
+##                  ##
+                    ##
+                    ##
+####BBBBBBBBBBBBBB####
+##         #        ##
+##Q        #        ##
+###        #        ##
+##         #        ##
+##         #^^^^^^^^##
+####BBBBBB############
+##    #             ##
+##    #             ##
+##    #             ##
+##    #               
+##    #               
+##    #               
+##^^^^#       C       
+######################
+######################
+######################
+######################
+######################
+
+objects:
+@655,14 shielded=true sight_range=400.0
+@640,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@641,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@642,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@643,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@644,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@645,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@646,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@647,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@648,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@649,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@650,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@651,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@652,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@653,19 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@638,21 shielded=true sight_range=400.0
+@640,25 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@641,25 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@642,25 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@643,25 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@644,25 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false
+@645,25 breaks_from_dash=false breaks_from_slam=false breaks_from_blast=false

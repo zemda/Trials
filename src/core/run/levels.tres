@@ -241,6 +241,7 @@ clean_run = 165
 [sub_resource type="Resource" id="view_16"]
 script = ExtResource("3")
 theme = "res://levels/background/themes/rampart.tres"
+depth = "res://levels/level16/level16_depth.tscn"
 spot = Vector2(233, 393)
 
 [sub_resource type="Resource" id="info_16"]

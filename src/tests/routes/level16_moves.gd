@@ -8,6 +8,7 @@ const CHEST := Vector2(0.0, -16.0)
 const CRUSHER_HEADROOM := 14.0
 const PEG_LOWEST := 1.8
 const PEG_HIGHEST := 4.3
+const HOP_RANGE := 64.0
 
 
 func ward() -> void:
@@ -299,3 +300,203 @@ func bait_by_recall(archer: Quiller, edge_x: float, delay: int) -> Bolt:
 		stuck.assign(bolts().filter(func(bolt: Bolt) -> bool: return bolt.is_stuck() and bolt not in older))
 		return not stuck.is_empty(), 120)
 	return stuck[0] if not stuck.is_empty() else null
+
+
+## hops over the next bolt so it flies on into `beyond`, true once the block there is gone
+func let_one_pass(archer_at: Vector2, stand_x: float, beyond: Vector2) -> bool:
+	var block := nearest("CrackedBlock", beyond).get_instance_id()
+	var broken := func() -> bool: return not is_instance_id_valid(block)
+	if not await stand_at(stand_x):
+		return false
+	for i in 4:
+		var near := func() -> bool: return is_shot_close(HOP_RANGE)
+		if not await until(near, 400):
+			return fail("no bolt from the quiller at %s" % archer_at)
+		await jump()
+		await until(func() -> bool: return player().is_on_floor(), 90)
+		if await until(broken, 40):
+			return true
+		if interrupted() or not await stand_at(stand_x):
+			return false
+	return fail("the block at %s is whole" % beyond)
+
+
+## jumps `lead` ticks into an aim, so it locks on him in the air and the bolt flies high
+func jump_into_the_aim(archer: Quiller, block: int, lead: int) -> bool:
+	if not await until(func() -> bool: return not archer.is_aiming(), 200) or not await until(archer.is_aiming, 400):
+		return false
+	await wait(lead)
+	await jump()
+	var broke := await until(func() -> bool: return not is_instance_id_valid(block), 120)
+	await until(func() -> bool: return player().is_on_floor(), 90)
+	return broke
+
+
+## wards what comes until the bell rings
+func answer(bell_at: Vector2) -> bool:
+	var bell := nearest("SwitchTarget", bell_at) as SwitchTarget
+	return await until_warding(bell.is_on, 900) or fail("the bell at %s is silent" % bell_at)
+
+
+func passage(gate_at: Vector2) -> bool:
+	var gate := nearest("SwitchBarrier", gate_at) as SwitchBarrier
+	return await until_warding(gate.is_open, 300) or fail("the gate at %s is shut" % gate_at)
+
+
+## a jump with a dash up at its top, then over the edge to `side`
+func climb_by_dash(side: int, row: float, min_x: float, max_x: float) -> bool:
+	hold(0)
+	await jump()
+	await until(func() -> bool: return player().velocity.y >= -20.0, 60)
+	await dash_up()
+	await until(func() -> bool: return cell().y < row - 0.2, 30)
+	hold(side)
+	var middle := clampf(cell().x + side * 1.2, min_x + 0.5, max_x - 0.5)
+	release("move_up")
+	for i in 150:
+		steer(middle)
+		await step()
+		if interrupted() or (i > 3 and player().is_on_floor()):
+			break
+	hold(0)
+	return landed_on(row, min_x, max_x) or fail("missed the ledge at row %d" % row)
+
+
+func hop_at_the_shot(archer: Quiller) -> bool:
+	if not await until(func() -> bool: return not archer.is_locked(), 200) or not await until(archer.is_locked, 400):
+		return fail("the quiller does not aim")
+	if not await until(func() -> bool: return is_shot_close(HOP_RANGE), 90):
+		return fail("the shot does not come")
+	await jump()
+	await until(func() -> bool: return player().is_on_floor(), 90)
+	release("move_up")
+	return true
+
+
+## the column of the first cracked block missing from a row, -1 if it is whole
+func gap_in(row: int, from_x: int, to_x: int) -> int:
+	for x in range(from_x, to_x + 1):
+		var at := Vector2(x + 0.5, row + 0.5) * T
+		if nearest("CrackedBlock", at / T).global_position.distance_to(at) > 4.0:
+			return x
+	return -1
+
+
+## lets shots pass until one has broken a cell of the floor under him
+func burn_a_cell(archer_at: Vector2, row: int, from_x: int, to_x: int) -> int:
+	var archer := quiller_near(archer_at)
+	for i in 4:
+		if gap_in(row, from_x, to_x) >= 0:
+			break
+		if not await hop_at_the_shot(archer):
+			return -1
+		await until(func() -> bool: return gap_in(row, from_x, to_x) >= 0, 40)
+	return gap_in(row, from_x, to_x)
+
+
+func fired(archer: Quiller) -> bool:
+	if not await until(archer.is_locked, 400) or not await until(func() -> bool: return not archer.is_aiming(), 40):
+		return fail("the quiller does not shoot")
+	return true
+
+
+func fresh_draw(archer: Quiller) -> bool:
+	if not await until(func() -> bool: return not archer.is_aiming(), 100) or not await until(archer.is_aiming, 300):
+		return fail("the quiller does not draw")
+	return true
+
+
+func tap_jump(ticks: int) -> void:
+	press("move_up")
+	await wait(ticks)
+	release("move_up")
+
+
+func stuck_in(wall_x: float) -> bool:
+	return bolts().any(func(bolt: Bolt) -> bool: return bolt.is_stuck() and absf(bolt.global_position.x / T - wall_x) < 1.5)
+
+
+func when_stuck_in(wall_x: float, ticks := 8) -> bool:
+	if not await until(func() -> bool: return stuck_in(wall_x), 260):
+		return fail("no shot in the wall at %d" % roundi(wall_x))
+	await wait(ticks)
+	return true
+
+
+func onto_the_step(face: float, target: float, row: float) -> bool:
+	if not await run_to(face - 0.5, 1):
+		return false
+	await wait(6)
+	await tap_jump(8)
+	if not await run_to(face + 0.2, 1) or not await steer_to(target, row, face, face + 3.0):
+		return fail("did not get onto the step at %d" % roundi(face))
+	return await stand_at(target)
+
+
+## jumps again off the wall he reaches next and leans the other way
+func kick_off_the_next_wall(lean: int) -> bool:
+	await wait(8)
+	if not await until(player().is_on_wall_only, 120):
+		return fail("no wall to kick off %s" % where())
+	release("move_up")
+	await step()
+	press("move_up")
+	await wait(2)
+	hold(lean)
+	return true
+
+
+## hops over the shots of `kept`, so they fly on, and sends the others back
+func let_through(kept: Quiller, done: Callable, max_frames := 1800) -> bool:
+	for i in max_frames:
+		if done.call():
+			release("move_up")
+			return true
+		var his := is_shot_close(HOP_RANGE) and flying_shots().any(func(shot: Projectile) -> bool:
+			return shot.shooter_position.distance_to(kept.global_position) < 2.0 * T)
+		if his and player().is_on_floor():
+			await jump()
+		elif not his and is_shot_close():
+			await ward()
+		else:
+			await step()
+		release_jump_after_the_peak()
+		if interrupted():
+			return false
+	return false
+
+
+## jumps at from_x holding for up_ticks, with a dash after the jump if asked, and lands
+func leap(from_x: float, up_ticks: int, dash_after := -1) -> bool:
+	if not await run_to(from_x, 1):
+		return false
+	await tap_jump(up_ticks)
+	if dash_after >= 0:
+		await wait(dash_after)
+		await dash(1)
+	await wait(6)
+	return await until(player().is_on_floor, 90) and not interrupted() or fail("did not land after %.0f" % from_x)
+
+
+## answers until the bell changes, the bars of a lock turn on every ring
+func ring(bell_at: Vector2) -> bool:
+	var bell := nearest("SwitchTarget", bell_at) as SwitchTarget
+	var was := bell.is_on()
+	return await until_warding(func() -> bool: return bell.is_on() != was, 900) \
+			or fail("the bell at %s is silent" % bell_at)
+
+
+## edges over a gap one cell wide until he falls through it
+func drop_through(x: float, row: float) -> bool:
+	if absf(cell().x - x) > 1.0 and not await run_to(x + signf(cell().x - x)):
+		return false
+	for i in 600:
+		if cell().y > row + 0.3:
+			hold(0)
+			return true
+		var off := (x - cell().x) * T
+		hold(signi(int(off)) if i % 2 == 0 and absf(off) >= 1.0 else 0)
+		await step()
+		if interrupted():
+			return false
+	return fail("did not fall through at %.1f" % x)
