@@ -1,4 +1,4 @@
-extends LevelRoute
+extends "res://tests/routes/level05_flood_moves.gd"
 ## Level 5 "Breach"
 
 const START_TICKS := 420
@@ -15,65 +15,54 @@ const SPIDER_DROP := 6.0
 
 func _init() -> void:
 	super("res://levels/level05/Level05.tscn")
-	leg("lockout", _lockout)
-	leg("kennel", _kennel, Vector2(40.5, -12))
-	leg("demolition", _demolition, Vector2(140.5, -3))
-	leg("gallery", _gallery, Vector2(163.5, 16))
-	leg("press", play_press, Vector2(230.5, 16))
-	leg("clockwork", _clockwork, Vector2(268.5, 16))
-	leg("rising", play_rising, Vector2(316.5, -18))
-	leg("breach", _breach, Vector2(300.5, -45))
-	leg("skyhooks", _skyhooks, Vector2(331.5, -92))
-	leg("spider islands", play_spider_islands, Vector2(400.5, -112))
+	leg("low halls", _low_halls)
+	leg("old flood", _old_flood, Vector2(230.5, 16))
+	new_leg("breakwater", _breakwater, Vector2(400.5, -112))
+	new_leg("dry halls", _dry_halls, Vector2(695.5, -94))
+	new_leg("first flood", _first_flood, Vector2(749.5, -163))
+	new_leg("second flood", _second_flood, Vector2(791.5, -176))
+	new_leg("great eye", _great_eye, Vector2(753.5, -312))
 
 
-func _lockout() -> bool:
+func _low_halls() -> bool:
 	await wait_at_the_start(START_TICKS)
-	return await play_lockout() and await run_on_to_the_checkpoint(1)
+	return await play_lockout() and await run_to(40.5, 1) \
+			and await play_kennel() and await run_to(140.5, 1) \
+			and await play_demolition() and await run_to(163.5, 1) \
+			and await play_gallery_low() and await run_on_to_the_checkpoint(1)
 
 
-func _kennel() -> bool:
-	return await play_kennel() and await run_on_to_the_checkpoint(1)
+func _old_flood() -> bool:
+	return await play_press() \
+			and await play_clockwork() and await run_to(316.5) \
+			and await play_rising() \
+			and await play_breach_climb() and await play_breach_crusher() and await run_to(331.5) \
+			and await play_skyhooks() and await walk_to_the_checkpoint()
 
 
-func _demolition() -> bool:
-	return await play_demolition() and await run_on_to_the_checkpoint(1)
+func _breakwater() -> bool:
+	return await play_spider_islands() \
+			and await play_avenue() and await play_clock() and await play_causeway() and await play_bell() \
+			and await walk_to_the_checkpoint()
 
 
-func _gallery() -> bool:
-	return await play_gallery_low() and await run_on_to_the_checkpoint(1)
+func _dry_halls() -> bool:
+	return await play_pen() and await play_library() and await play_weight() and await play_stair() \
+			and await walk_to_the_checkpoint()
 
 
-func _clockwork() -> bool:
-	return await play_clockwork() and await walk_to_the_checkpoint()
+func _first_flood() -> bool:
+	return await play_house_door() and await play_house() and await play_wet_pen() \
+			and await play_wing() and await play_loft() and await walk_to_the_checkpoint()
 
 
-func _skyhooks() -> bool:
-	return await play_skyhooks() and await walk_to_the_checkpoint()
+func _second_flood() -> bool:
+	return await play_springs() and await play_wave() and await play_ladder() and await play_chandeliers() \
+			and await play_breath() and await play_grinder() and await walk_to_the_checkpoint()
 
 
-func _breach() -> bool:
-	return await play_breach_climb() and await play_breach_crusher()
-
-
-func wisp_near(near: Vector2) -> Wisp:
-	var best: Wisp = null
-	for wisp: Wisp in all_of("Wisp"):
-		if best == null or wisp.home.distance_to(near * T) < best.home.distance_to(near * T):
-			best = wisp
-	return best
-
-
-func wisp_state(wisp: Wisp) -> StringName:
-	return wisp.fsm.current_state.state_name if is_instance_valid(wisp) else &""
-
-
-func blocks_left(cells: Array) -> int:
-	var left := 0
-	for block in get_tree().get_nodes_in_group("cracked_blocks"):
-		if not block.is_queued_for_deletion() and Vector2i((block.global_position / T).floor()) in cells:
-			left += 1
-	return left
+func _great_eye() -> bool:
+	return await play_eye() and await play_roof()
 
 
 ## jump pit A, hop over the Wisp's first dash on the middle floor, cross pit B, wait at the door and hop when its aim locks
@@ -138,35 +127,6 @@ func play_kennel() -> bool:
 	if not await pump_and_let_go(rope, 0, 30.0):
 		return fail("kennel: let go of the rope")
 	return await until_landed(-3, 116.0, 130.0, 200)
-
-
-func swing_angle(rope: Rope) -> float:
-	var offset: Vector2 = Rope.hands_of(player()) - rope.global_position
-	return rad_to_deg(atan2(offset.x, offset.y))
-
-
-## pumps with the swing and jumps off moving `direction` past release_deg, after `turns` reversals
-func pump_and_let_go(rope: Rope, turns: int, release_deg: float, direction := 1, max_frames := 900, clear := func() -> bool: return true) -> bool:
-	var turned := 0
-	var last_sign := 0
-	var previous := INF
-	for i in max_frames:
-		var moving := signi(roundi(player().velocity.x / 5.0))
-		if moving != 0:
-			if last_sign != 0 and moving != last_sign:
-				turned += 1
-			last_sign = moving
-		hold(moving if moving != 0 else direction)
-		var angle := swing_angle(rope) * direction
-		var below := absf(angle) < 90.0 and absf(previous) < 90.0
-		if turned >= turns and moving == direction and below and previous < release_deg and angle >= release_deg and clear.call():
-			await jump_off_rope(direction)
-			return true
-		previous = angle
-		await step()
-		if interrupted():
-			return false
-	return false
 
 
 func demolition_floor() -> Array:
@@ -463,6 +423,4 @@ func play_spider_islands() -> bool:
 		if not landed_on(island[1], island[0], island[0] + 4.9):
 			return fail("spider islands: land on the island at %.0f" % island[0])
 		edge = island[0] + 4.4
-	if not await run_to(edge, 1) or not await hop_to(444.0):
-		return fail("spider islands: leap to the exit platform")
-	return await run_on_to_the_checkpoint(1, 200)
+	return await run_to(edge, 1) and await hop_to(444.0) or fail("spider islands: leap to the old exit platform")
