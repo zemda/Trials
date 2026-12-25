@@ -256,6 +256,7 @@ clean_run = 79
 [sub_resource type="Resource" id="view_17"]
 script = ExtResource("3")
 theme = "res://levels/background/themes/cinderdeep.tres"
+depth = "res://levels/level17/level17_depth.tscn"
 spot = Vector2(2800, 500)
 
 [sub_resource type="Resource" id="info_17"]

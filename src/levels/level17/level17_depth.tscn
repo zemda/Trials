@@ -1,0 +1,688 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/depth/themes/cinderdeep.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://levels/depth/foreground/sets/cinderdeep_foreground.tscn" id="front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/punch.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/window_wall.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/window_organ.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/window_pillars.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/pipe_mid.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/pipe_great.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/pipe_small.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/rose.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/daylight.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/bellows.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/life/streaks.svg" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/depth/cinderdeep/deep/key_lip.svg" id="t11"]
+
+[sub_resource type="Animation" id="Flow_run"]
+resource_name = "run"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("../Lake/Stream10:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 96, 11, 146), Rect2(0, 0, 11, 146)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../Lake/Stream11:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(6, 96, 4, 124), Rect2(6, 0, 4, 124)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../Lake/Stream12:region_rect")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(2, 96, 5, 157), Rect2(2, 0, 5, 157)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../Lake/Stream13:region_rect")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(4, 96, 6, 127), Rect2(4, 0, 6, 127)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("../Lake/Stream20:region_rect")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 96, 11, 146), Rect2(0, 0, 11, 146)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("../Lake/Stream21:region_rect")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(6, 96, 4, 124), Rect2(6, 0, 4, 124)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../Lake/Stream22:region_rect")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(2, 96, 5, 157), Rect2(2, 0, 5, 157)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("../Lake/Stream23:region_rect")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(4, 96, 6, 127), Rect2(4, 0, 6, 127)]
+}
+
+[sub_resource type="AnimationLibrary" id="Flow"]
+_data = {
+&"run": SubResource("Flow_run")
+}
+
+[sub_resource type="Animation" id="Blow_run"]
+resource_name = "run"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Bellows1130:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 0.74), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Bellows1148:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 0.74), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Bellows1163:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 0.74), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Bellows1194:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.2, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 0.74), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Bellows1232:scale")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.2, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 0.74), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Blow"]
+_data = {
+&"run": SubResource("Blow_run")
+}
+
+[sub_resource type="CanvasItemMaterial" id="Punch"]
+blend_mode = 2
+
+[node name="Depth" instance=ExtResource("base")]
+
+[node name="Hole600" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(8058, -4)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(97.5, 93.0)
+
+[node name="Window600" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(8058, -4)
+texture = ExtResource("t1")
+centered = false
+
+[node name="Hole600" type="Sprite2D" parent="Vista/Columns" groups=["depth_full"]]
+position = Vector2(7330, -54)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(87.5, 90.0)
+
+[node name="Hole600" type="Sprite2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(5502, -80)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(112.5, 75.0)
+
+[node name="Window600" type="Sprite2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(5502, -80)
+texture = ExtResource("t2")
+centered = false
+
+[node name="Hole600" type="Sprite2D" parent="Vista/Pillars" groups=["depth_full"]]
+position = Vector2(3748, -136)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(95.0, 70.0)
+
+[node name="Window600" type="Sprite2D" parent="Vista/Pillars" groups=["depth_full"]]
+position = Vector2(3748, -136)
+texture = ExtResource("t3")
+centered = false
+
+[node name="Hole700" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(9466, 24)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(97.5, 93.0)
+
+[node name="Window700" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(9466, 24)
+texture = ExtResource("t1")
+centered = false
+
+[node name="Hole700" type="Sprite2D" parent="Vista/Columns" groups=["depth_full"]]
+position = Vector2(8610, -29)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(87.5, 90.0)
+
+[node name="Hole700" type="Sprite2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(6494, -60)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(112.5, 75.0)
+
+[node name="Window700" type="Sprite2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(6494, -60)
+texture = ExtResource("t2")
+centered = false
+
+[node name="Hole700" type="Sprite2D" parent="Vista/Pillars" groups=["depth_full"]]
+position = Vector2(4436, -122)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(95.0, 70.0)
+
+[node name="Window700" type="Sprite2D" parent="Vista/Pillars" groups=["depth_full"]]
+position = Vector2(4436, -122)
+texture = ExtResource("t3")
+centered = false
+
+[node name="Hole1445" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19956, -4)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(97.5, 93.0)
+
+[node name="Window1445" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19956, -4)
+texture = ExtResource("t1")
+centered = false
+
+[node name="Hole1445" type="Sprite2D" parent="Vista/Columns" groups=["depth_full"]]
+position = Vector2(18146, -54)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(87.5, 90.0)
+
+[node name="Hole1445" type="Sprite2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(13884, -80)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(112.5, 75.0)
+
+[node name="Window1445" type="Sprite2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(13884, -80)
+texture = ExtResource("t2")
+centered = false
+
+[node name="Hole1445" type="Sprite2D" parent="Vista/Pillars" groups=["depth_full"]]
+position = Vector2(9562, -136)
+texture = ExtResource("t0")
+centered = false
+material = SubResource("Punch")
+scale = Vector2(95.0, 70.0)
+
+[node name="Window1445" type="Sprite2D" parent="Vista/Pillars" groups=["depth_full"]]
+position = Vector2(9562, -136)
+texture = ExtResource("t3")
+centered = false
+
+[node name="Pipe366" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(5119, 377)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Pipe404" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(5654, 180)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Pipe431" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(6034, 208)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Pipe452" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(6330, 292)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key467" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(6541, 152)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key480" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(6724, 166)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key493" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(6907, 180)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key506" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(7090, 194)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key519" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(7274, 208)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key532" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(7457, 222)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key545" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(7640, 236)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Key558" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(7823, 250)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Great775" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(10840, 165)
+texture = ExtResource("t5")
+centered = false
+
+[node name="Great851" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(11910, 122)
+texture = ExtResource("t5")
+centered = false
+
+[node name="Reed926" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(13015, 147)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Reed963" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(13536, 147)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Reed1000" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(14057, 274)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Reed1038" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(14592, 330)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Reed1062" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(14930, 218)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Rank1322" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(18591, 246)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Rank1334" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(18760, 232)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Rank1347" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(18943, 218)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Rank1362" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19154, 330)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Rank1372" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19295, 288)
+texture = ExtResource("t6")
+centered = false
+
+[node name="Choir1388" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19509, 222)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Choir1401" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19692, 194)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Choir1414" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(19875, 166)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Choir1440" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(20241, 292)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Choir1457" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(20481, 236)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Choir1475" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(20734, 180)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Choir1493" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(20987, 138)
+texture = ExtResource("t4")
+centered = false
+
+[node name="Chord1511" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(21203, 52)
+texture = ExtResource("t5")
+centered = false
+
+[node name="Rose0" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(12409, 230)
+texture = ExtResource("t7")
+centered = false
+
+[node name="Rose1" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(15113, 202)
+texture = ExtResource("t7")
+centered = false
+
+[node name="Daylight" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(21536, 59)
+texture = ExtResource("t8")
+centered = false
+
+[node name="Bellows1130" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(15910, 591)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(-78, -200)
+
+[node name="Bellows1148" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(16164, 465)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(-78, -200)
+
+[node name="Bellows1163" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(16375, 465)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(-78, -200)
+
+[node name="Bellows1194" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(16812, 296)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(-78, -200)
+
+[node name="Bellows1232" type="Sprite2D" parent="Vista/Wall" groups=["depth_full"]]
+position = Vector2(17347, 296)
+texture = ExtResource("t9")
+centered = false
+offset = Vector2(-78, -200)
+
+[node name="Stream10" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(2217, -38)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 11, 146)
+
+[node name="Stream11" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(2258, -12)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(6, 0, 4, 124)
+
+[node name="Stream12" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(2014, -50)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(2, 0, 5, 157)
+
+[node name="Stream13" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(1569, -18)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(4, 0, 6, 127)
+
+[node name="Stream20" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(3697, -38)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 11, 146)
+
+[node name="Stream21" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(3738, -12)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(6, 0, 4, 124)
+
+[node name="Stream22" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(3494, -50)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(2, 0, 5, 157)
+
+[node name="Stream23" type="Sprite2D" parent="Vista/Lake" groups=["depth_full"]]
+position = Vector2(3049, -18)
+texture = ExtResource("t10")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(4, 0, 6, 127)
+
+[node name="Embers0" type="CPUParticles2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(6547, 440)
+amount = 14
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(190, 14)
+direction = Vector2(0.25, -1)
+spread = 24.0
+gravity = Vector2(2, -3)
+initial_velocity_min = 9.0
+initial_velocity_max = 26.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.78, 0.33, 0.12, 0.75)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Vista/Organ/Embers0"]
+rect = Rect2(-230, -260, 460, 320)
+
+[node name="Embers1" type="CPUParticles2D" parent="Vista/Organ" groups=["depth_full"]]
+position = Vector2(13888, 440)
+amount = 14
+lifetime = 8.0
+preprocess = 8.0
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(190, 14)
+direction = Vector2(0.25, -1)
+spread = 24.0
+gravity = Vector2(2, -3)
+initial_velocity_min = 9.0
+initial_velocity_max = 26.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.78, 0.33, 0.12, 0.75)
+
+[node name="Sleep" type="VisibleOnScreenEnabler2D" parent="Vista/Organ/Embers1"]
+rect = Rect2(-230, -260, 460, 320)
+
+[node name="Flow" type="AnimationPlayer" parent="Vista/Wall" groups=["depth_full"]]
+libraries = {
+&"": SubResource("Flow")
+}
+autoplay = &"run"
+
+[node name="Blow" type="AnimationPlayer" parent="Vista/Wall" groups=["depth_full"]]
+libraries = {
+&"": SubResource("Blow")
+}
+autoplay = &"run"
+
+[node name="KeyLips" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Lip467" type="Sprite2D" parent="KeyLips"]
+position = Vector2(7472, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip480" type="Sprite2D" parent="KeyLips"]
+position = Vector2(7680, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip493" type="Sprite2D" parent="KeyLips"]
+position = Vector2(7888, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip506" type="Sprite2D" parent="KeyLips"]
+position = Vector2(8096, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip519" type="Sprite2D" parent="KeyLips"]
+position = Vector2(8304, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip532" type="Sprite2D" parent="KeyLips"]
+position = Vector2(8512, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip545" type="Sprite2D" parent="KeyLips"]
+position = Vector2(8720, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip558" type="Sprite2D" parent="KeyLips"]
+position = Vector2(8928, 528)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip1176" type="Sprite2D" parent="KeyLips"]
+position = Vector2(18816, 688)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip1275" type="Sprite2D" parent="KeyLips"]
+position = Vector2(20400, 688)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip1368" type="Sprite2D" parent="KeyLips"]
+position = Vector2(21888, 688)
+texture = ExtResource("t11")
+centered = false
+
+[node name="Lip1511" type="Sprite2D" parent="KeyLips"]
+position = Vector2(24176, 640)
+texture = ExtResource("t11")
+centered = false
+
+[node name="ForegroundSet" parent="." instance=ExtResource("front")]
+
+[editable path="Vista"]
