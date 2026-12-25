@@ -5,6 +5,7 @@ const DEFAULT_FILE := "user://game_times.cfg"
 const LEVELS := "level_times"
 const RUNS := "run_times"
 const RUN := "best_time"
+const COURSES := "level_courses"
 const KEY := "VeLiCeTaJne h3sl0, n1k0mu h0 nerik3jte pls..."
 
 var _file: String
@@ -25,6 +26,7 @@ func reload() -> void:
 		push_error("BestTimes: cannot read " + _file)
 		return
 	_config = loaded
+	_raise_older_courses()
 
 
 func level(path: String) -> float:
@@ -71,6 +73,34 @@ func _offer(section: String, key: String, time: float) -> bool:
 	if best > 0.0 and time >= best:
 		return false
 	_config.set_value(section, key, time)
+	if section == LEVELS:
+		_mark_course(key)
+	_save()
+	return true
+
+
+# time and course go into one write, a kill cannot raise it twice
+func _raise_older_courses() -> void:
+	var changed := false
+	for path: String in level_times():
+		var info := LevelCatalog.find(path)
+		if info == null:
+			continue
+		var ran_on := str(_config.get_value(COURSES, path, ""))
+		if ran_on != info.course:
+			_config.set_value(LEVELS, path, level(path) + info.older_courses.get(ran_on, 0.0))
+			_mark_course(path)
+			changed = true
+	if changed:
+		_save()
+
+
+func _mark_course(path: String) -> void:
+	var info := LevelCatalog.find(path)
+	if info != null:
+		_config.set_value(COURSES, path, info.course)
+
+
+func _save() -> void:
 	if not SaveFile.replace(_file, _config.save_encrypted_pass.bind(KEY)):
 		push_error("BestTimes: cannot save " + _file)
-	return true
