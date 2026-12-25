@@ -206,7 +206,7 @@ func _blocked(next_length: int) -> bool:
 			strip = Rect2(0, whole.position.y, whole.size.x, old.position.y - whole.position.y)
 		Dir.LEFT:
 			strip = Rect2(whole.position.x, 0, old.position.x - whole.position.x, whole.size.y)
-	strip = strip.grow(-0.25)
+	strip = strip.grow(-minf(0.25, minf(strip.size.x, strip.size.y) * 0.25))
 	_query_shape.size = strip.size
 	_query.transform = Transform2D(0.0, to_global(strip.get_center()))
 	return not get_world_2d().direct_space_state.intersect_shape(_query, 1).is_empty()
