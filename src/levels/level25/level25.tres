@@ -22,3 +22,4 @@ music = "res://levels/level25/level25_music.tres"
 hit_stays = true
 view_begins_on_him = true
 clean_run = 419
+course = "6391f8ce8213"

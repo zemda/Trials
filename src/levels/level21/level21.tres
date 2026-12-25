@@ -21,3 +21,4 @@ music = "res://levels/level21/level21_music.tres"
 hit_stays = true
 view_begins_on_him = true
 clean_run = 454
+course = "f2c33d99147c"

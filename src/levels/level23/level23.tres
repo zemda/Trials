@@ -20,3 +20,4 @@ pack = "world23"
 music = "res://assets/effects_sounds/bellwether_walking.ogg"
 view_begins_on_him = true
 clean_run = 446
+course = "b07a8fbc9794"

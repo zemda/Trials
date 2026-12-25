@@ -21,6 +21,10 @@ extends Resource
 @export var view_begins_on_him := false
 ## whole seconds of the recorded guide, written by the guide recorder and never by hand
 @export var clean_run := 0
+## hash of the way through it, written by the guide recorder and never by hand
+@export var course := ""
+## an older course -> seconds a time run on it is raised by, "" is what was saved without one
+@export var older_courses: Dictionary[String, float] = {}
 
 
 func timed_scenes() -> PackedStringArray:
@@ -29,3 +33,7 @@ func timed_scenes() -> PackedStringArray:
 
 func scenes() -> PackedStringArray:
 	return timed_scenes() + epilogue
+
+
+func fits_ghost(ran_on: String) -> bool:
+	return ran_on == course or (ran_on == "" and not older_courses.has(""))

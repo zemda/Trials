@@ -22,3 +22,4 @@ music = "res://assets/effects_sounds/encore_takes.ogg"
 hit_stays = true
 view_begins_on_him = true
 clean_run = 559
+course = "f6e34e5a2141"

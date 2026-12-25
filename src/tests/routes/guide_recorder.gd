@@ -31,7 +31,7 @@ func _ready() -> void:
 		var path := Guide.path_for(scene)
 		ResourceSaver.save(guide, path, ResourceSaver.FLAG_COMPRESS)
 		print("GUIDE %s: %d legs" % [path, guide.legs.size()])
-		if store_clean_run(LevelCatalog.find(scene)) != OK:
+		if store_level_facts(LevelCatalog.find(scene)) != OK:
 			failed += 1
 	_session.free()
 	get_tree().quit(1 if failed > 0 else 0)
@@ -49,9 +49,13 @@ static func clean_run_of(level: LevelInfo) -> int:
 	return floori(total)
 
 
-static func store_clean_run(level: LevelInfo) -> Error:
+static func store_level_facts(level: LevelInfo) -> Error:
 	level.clean_run = clean_run_of(level)
-	print("CLEAN %s: %d s" % [level.title, level.clean_run])
+	var course := LevelCourse.of(level)
+	if level.course != "" and level.course != course:
+		print("COURSE %s: %s replaces %s. Add the seconds to older_courses for \"%s\", for \"\" and for every older one" % [level.title, course, level.course, level.course])
+	level.course = course
+	print("CLEAN %s: %d s, course %s" % [level.title, level.clean_run, level.course])
 	var file: Resource = LevelCatalog.LIST if level.resource_path.contains("::") else level
 	return ResourceSaver.save(file)
 

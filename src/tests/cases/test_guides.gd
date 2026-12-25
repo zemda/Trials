@@ -68,6 +68,12 @@ func test_every_level_states_the_clean_run_of_its_guides() -> void:
 		check(level.clean_run == guides, "%s says %d s, its guides take %d, run record_guides.tscn -- times" % [level.title, level.clean_run, guides])
 
 
+func test_every_level_is_marked_with_its_course() -> void:
+	for level in LevelCatalog.levels:
+		var course := LevelCourse.of(level)
+		check(level.course == course, "%s is marked %s, its way is %s, run record_guides.tscn -- times" % [level.title, level.course, course])
+
+
 func test_show_me_the_way_plays_the_leg_and_hands_back_on_a_key() -> void:
 	var level: LevelManager = await load_level(GUIDED)
 	var camera: Camera2D = player().get_node("Camera2D")

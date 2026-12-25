@@ -21,9 +21,23 @@ static func offer(level: String, time: float, recording: LevelRecording) -> void
 		return
 	var scenes := recording.finish()
 	if not scenes.is_empty():
-		SaveFile.write(path_for(level), {"version": RecordingPart.VERSION, "time": time, "scenes": scenes})
+		var info := LevelCatalog.find(level)
+		var course := info.course if info != null else ""
+		SaveFile.write(path_for(level), {"version": RecordingPart.VERSION, "course": course, "time": time, "scenes": scenes})
 
 
 static func _read(level: String) -> Dictionary:
 	var saved: Variant = SaveFile.read(path_for(level))
-	return saved if saved is Dictionary and saved.version == RecordingPart.VERSION else {}
+	if not saved is Dictionary or not is_same(saved.get("version"), RecordingPart.VERSION):
+		return {}
+	var info := LevelCatalog.find(level)
+	if info != null and not info.fits_ghost(str(saved.get("course", ""))):
+		_drop(level)
+		return {}
+	return saved
+
+
+static func _drop(level: String) -> void:
+	for file: String in [path_for(level), path_for(level) + SaveFile.TEMP]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)

@@ -27,6 +27,10 @@ place = "Grave Moon"
 view = SubResource("view_01")
 board = "level_time_Level01"
 clean_run = 349
+course = "7d350e5b5dec"
+older_courses = Dictionary[String, float]({
+"": 357.6
+})
 
 [sub_resource type="Resource" id="view_02"]
 script = ExtResource("3")
@@ -42,6 +46,10 @@ place = "The Broken Viaduct"
 view = SubResource("view_02")
 board = "level_time_Level02"
 clean_run = 326
+course = "5db54e5acaaa"
+older_courses = Dictionary[String, float]({
+"": 225.6
+})
 
 [sub_resource type="Resource" id="view_03"]
 script = ExtResource("3")
@@ -57,6 +65,10 @@ place = "Ship Graveyard"
 view = SubResource("view_03")
 board = "level_time_Level03"
 clean_run = 317
+course = "b04d8116d649"
+older_courses = Dictionary[String, float]({
+"": 339.6
+})
 
 [sub_resource type="Resource" id="view_04"]
 script = ExtResource("3")
@@ -72,6 +84,10 @@ place = "The Watching Wood"
 view = SubResource("view_04")
 board = "level_time_Level04"
 clean_run = 329
+course = "0740f61c6dd7"
+older_courses = Dictionary[String, float]({
+"": 284.4
+})
 
 [sub_resource type="Resource" id="view_05"]
 script = ExtResource("3")
@@ -88,6 +104,10 @@ place = "Drowned Observatory"
 view = SubResource("view_05")
 board = "level_time_Level05"
 clean_run = 328
+course = "a6c6e5ff6592"
+older_courses = Dictionary[String, float]({
+"": 289.2
+})
 
 [sub_resource type="Resource" id="view_06"]
 script = ExtResource("3")
@@ -103,6 +123,10 @@ place = "The Iron Light"
 view = SubResource("view_06")
 board = "level_time_Level06"
 clean_run = 367
+course = "d947f782e446"
+older_courses = Dictionary[String, float]({
+"": 327.6
+})
 
 [sub_resource type="Resource" id="view_07"]
 script = ExtResource("3")
@@ -119,6 +143,10 @@ place = "The Works"
 view = SubResource("view_07")
 board = "level_time_Level07"
 clean_run = 346
+course = "8f47a41433d6"
+older_courses = Dictionary[String, float]({
+"": 330.0
+})
 
 [sub_resource type="Resource" id="view_08"]
 script = ExtResource("3")
@@ -135,6 +163,10 @@ place = "Quarry of Clouds"
 view = SubResource("view_08")
 board = "level_time_Level08"
 clean_run = 314
+course = "5398a9c1cee0"
+older_courses = Dictionary[String, float]({
+"": 283.2
+})
 
 [sub_resource type="Resource" id="view_09"]
 script = ExtResource("3")
@@ -150,6 +182,10 @@ place = "Crystal Mine"
 view = SubResource("view_09")
 board = "level_time_Level09"
 clean_run = 333
+course = "b0d4c724843a"
+older_courses = Dictionary[String, float]({
+"": 300.0
+})
 
 [sub_resource type="Resource" id="view_10"]
 script = ExtResource("3")
@@ -164,6 +200,10 @@ place = "Carved Canyon"
 view = SubResource("view_10")
 board = "level_time_Level10"
 clean_run = 336
+course = "51f584b25d83"
+older_courses = Dictionary[String, float]({
+"": 292.8
+})
 
 [sub_resource type="Resource" id="view_11"]
 script = ExtResource("3")
@@ -179,6 +219,10 @@ place = "The Frozen Beast"
 view = SubResource("view_11")
 board = "level_time_Level11"
 clean_run = 325
+course = "4085bc18cbb6"
+older_courses = Dictionary[String, float]({
+"": 325.2
+})
 
 [sub_resource type="Resource" id="view_12"]
 script = ExtResource("3")
@@ -193,6 +237,10 @@ place = "Pilgrims' Peak"
 view = SubResource("view_12")
 board = "level_time_Level12"
 clean_run = 405
+course = "00e592ec4c12"
+older_courses = Dictionary[String, float]({
+"": 416.4
+})
 
 [sub_resource type="Resource" id="view_13"]
 script = ExtResource("3")
@@ -208,6 +256,10 @@ place = "The Bone Cellar"
 view = SubResource("view_13")
 board = "level_time_Level13"
 clean_run = 349
+course = "aaad399353dd"
+older_courses = Dictionary[String, float]({
+"": 234.0
+})
 
 [sub_resource type="Resource" id="view_14"]
 script = ExtResource("3")
@@ -222,6 +274,10 @@ place = "The Sunken Village"
 view = SubResource("view_14")
 board = "level_time_Level14"
 clean_run = 304
+course = "bd03c580363b"
+older_courses = Dictionary[String, float]({
+"": 144.0
+})
 
 [sub_resource type="Resource" id="view_15"]
 script = ExtResource("3")
@@ -237,6 +293,10 @@ place = "The Last Bell"
 view = SubResource("view_15")
 board = "level_time_Level15"
 clean_run = 357
+course = "9acff35a1532"
+older_courses = Dictionary[String, float]({
+"": 230.4
+})
 
 [sub_resource type="Resource" id="view_16"]
 script = ExtResource("3")
@@ -252,6 +312,10 @@ place = "The Fallen Wall"
 view = SubResource("view_16")
 board = "level_time_Level16"
 clean_run = 349
+course = "7da1ed803edf"
+older_courses = Dictionary[String, float]({
+"": 324.0
+})
 
 [sub_resource type="Resource" id="view_17"]
 script = ExtResource("3")
@@ -267,6 +331,10 @@ place = "Mountain's Lungs"
 view = SubResource("view_17")
 board = "level_time_Level17"
 clean_run = 372
+course = "2798ee4df91d"
+older_courses = Dictionary[String, float]({
+"": 295.2
+})
 
 [sub_resource type="Resource" id="view_18"]
 script = ExtResource("3")
@@ -281,6 +349,10 @@ place = "Violet Rift"
 view = SubResource("view_18")
 board = "level_time_Level18"
 clean_run = 329
+course = "c4a51eaf241f"
+older_courses = Dictionary[String, float]({
+"": 255.6
+})
 
 [sub_resource type="Resource" id="view_19"]
 script = ExtResource("3")
@@ -295,6 +367,10 @@ place = "Mirror Chapel"
 view = SubResource("view_19")
 board = "level_time_Level19"
 clean_run = 335
+course = "b10fb728b049"
+older_courses = Dictionary[String, float]({
+"": 277.2
+})
 
 [sub_resource type="Resource" id="view_20"]
 script = ExtResource("3")
@@ -309,6 +385,10 @@ place = "Black Sun Keep"
 view = SubResource("view_20")
 board = "level_time_Level20"
 clean_run = 349
+course = "6ec5af890f5f"
+older_courses = Dictionary[String, float]({
+"": 123.6
+})
 
 [resource]
 script = ExtResource("1")
