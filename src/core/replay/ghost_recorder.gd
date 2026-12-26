@@ -16,7 +16,7 @@ var _clock := -1.0
 
 func setup(player: Player, level: Node = null) -> void:
 	_open = PartRecorder.new(player, level)
-	_next = PartRecorder.new(player, level)
+	_next = _open.twin()
 
 
 func _physics_process(delta: float) -> void:

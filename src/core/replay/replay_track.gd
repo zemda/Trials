@@ -17,11 +17,13 @@ var _flip_source: Node
 var _flip_resolved: bool = false
 
 
-static func find(target: Node) -> ReplayTrack:
-	for node in target.get_tree().get_nodes_in_group(GROUP):
-		if node is ReplayTrack and (node as ReplayTrack).target() == target:
-			return node as ReplayTrack
-	return null
+static func by_target(tree: SceneTree) -> Dictionary[Node, ReplayTrack]:
+	var tracks: Dictionary[Node, ReplayTrack] = {}
+	for track: ReplayTrack in tree.get_nodes_in_group(GROUP):
+		var moved := track.target()
+		if not tracks.has(moved):
+			tracks[moved] = track
+	return tracks
 
 
 func _enter_tree() -> void:
@@ -39,6 +41,11 @@ func make_pose() -> ReplayPose:
 func is_near(point: Vector2, slack: float) -> bool:
 	var away := (target().global_position - point).abs()
 	return everywhere or (away.x < REACH.x + slack and away.y < REACH.y + slack)
+
+
+# whether near only means within REACH of the parent
+func is_near_parent() -> bool:
+	return part.is_empty() and not everywhere
 
 
 func is_rooted() -> bool:
@@ -67,7 +74,7 @@ func read_flip() -> bool:
 		return (source as Sprite2D).flip_h
 	if source is AnimatedSprite2D:
 		return (source as AnimatedSprite2D).flip_h
-	var rig := target().get_node_or_null("Rig") as Node2D
+	var rig := target().get_node_or_null(^"Rig") as Node2D
 	if rig != null:
 		return rig.scale.x < 0.0
 	return target().scale.x < 0.0
@@ -77,7 +84,7 @@ func flip_source() -> Node:
 	if not _flip_resolved:
 		_flip_resolved = true
 		var node := target()
-		var sprite: Node = node if node is Sprite2D or node is AnimatedSprite2D else node.get_node_or_null("Sprite2D")
+		var sprite: Node = node if node is Sprite2D or node is AnimatedSprite2D else node.get_node_or_null(^"Sprite2D")
 		if sprite is Sprite2D or sprite is AnimatedSprite2D:
 			_flip_source = sprite
 	return _flip_source

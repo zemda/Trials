@@ -6,6 +6,7 @@ enum Phase { ARMED, AWAKE, ENDING, ENDED }
 const TRIGGER := Rect2(-8.0, -96.0, 16.0, 96.0)
 const PIP_SPACING := 3.0
 const PULSE_RATE := 1.0 / 0.3
+const FIRST_LOOK := DoubleLook.SHADER
 
 ## Seconds the first echo stays behind the player
 @export_range(0.25, 10.0, 0.05) var delay: float = 1.5

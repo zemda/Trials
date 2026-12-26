@@ -1,6 +1,8 @@
 class_name TideMask
 extends RefCounted
 
+static var _last: WeakRef
+
 
 static func bake(level: Node, material: ShaderMaterial) -> void:
 	var layers: Array[TileMapLayer] = []
@@ -12,26 +14,41 @@ static func bake(level: Node, material: ShaderMaterial) -> void:
 	var rect := Rect2i()
 	for layer in layers:
 		rect = layer.get_used_rect() if rect.size == Vector2i.ZERO else rect.merge(layer.get_used_rect())
-	var bytes := PackedByteArray()
-	bytes.resize(maxi(rect.size.x * rect.size.y, 1))
-	for layer in layers:
-		for cell in _solid_cells(layer):
-			var at := cell - rect.position
-			bytes[at.y * rect.size.x + at.x] = 255
-	var image := Image.create_from_data(maxi(rect.size.x, 1), maxi(rect.size.y, 1), false, Image.FORMAT_R8, bytes)
 	var cell_size := 16.0
 	var origin := Vector2.ZERO
+	var drawn_from: Array = []
 	if not layers.is_empty():
 		cell_size = layers[0].tile_set.tile_size.x
 		origin = layers[0].global_position + Vector2(rect.position) * cell_size
-	material.set_shader_parameter("solid_mask", ImageTexture.create_from_image(image))
+	for layer in layers:
+		drawn_from.append_array([layer.tile_set, layer.global_position, layer.tile_map_data])
+	var key := drawn_from.hash()
+	var mask: ImageTexture = _last.get_ref() if _last else null
+	if mask == null or mask.get_meta(&"key") != key:
+		mask = _draw(layers, rect)
+		mask.set_meta(&"key", key)
+		_last = weakref(mask)
+	material.set_shader_parameter("solid_mask", mask)
 	material.set_shader_parameter("mask_origin", origin)
 	material.set_shader_parameter("cell_size", cell_size)
 
 
-static func _solid_cells(layer: TileMapLayer) -> Array[Vector2i]:
-	var cells: Array[Vector2i] = []
-	var tile_set := layer.tile_set
+static func _draw(layers: Array[TileMapLayer], rect: Rect2i) -> ImageTexture:
+	var bytes := PackedByteArray()
+	bytes.resize(maxi(rect.size.x * rect.size.y, 1))
+	for layer in layers:
+		var solid := _solid_tiles(layer.tile_set)
+		# x y source atlas_x atlas_y alternative per cell, u16 each
+		var cells := layer.tile_map_data.slice(2).to_int32_array()
+		for i in range(0, cells.size(), 3):
+			if solid.has(Vector2i(cells[i + 1], cells[i + 2] & 0xFFFF)):
+				bytes[((cells[i] >> 16) - rect.position.y) * rect.size.x + ((cells[i] - rect.position.x) & 0xFFFF)] = 255
+	var image := Image.create_from_data(maxi(rect.size.x, 1), maxi(rect.size.y, 1), false, Image.FORMAT_R8, bytes)
+	return ImageTexture.create_from_image(image)
+
+
+static func _solid_tiles(tile_set: TileSet) -> Dictionary[Vector2i, bool]:
+	var tiles: Dictionary[Vector2i, bool] = {}
 	var full := Vector2(tile_set.tile_size)
 	for index in tile_set.get_source_count():
 		var source_id := tile_set.get_source_id(index)
@@ -48,5 +65,5 @@ static func _solid_cells(layer: TileMapLayer) -> Array[Vector2i]:
 			for point in points:
 				box = box.expand(point)
 			if points.size() == 4 and box.size.is_equal_approx(full):
-				cells.append_array(layer.get_used_cells_by_id(source_id, coords))
-	return cells
+				tiles[Vector2i(source_id | coords.x << 16, coords.y)] = true
+	return tiles

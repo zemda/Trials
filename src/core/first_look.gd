@@ -137,6 +137,7 @@ func _walk(value: Variant, grouped := false) -> void:
 			_walk_resource(value as Resource, grouped)
 
 
+# a FIRST_LOOK constant names a shader that only code uses
 func _walk_script(script: Script, grouped: bool) -> void:
 	_walk(script.get_script_constant_map().values(), grouped)
 	for property in script.get_script_property_list():

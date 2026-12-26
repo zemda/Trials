@@ -50,10 +50,22 @@ static func wind_at(point: Vector2, frame: int = -1) -> Vector2:
 		return Vector2.ZERO
 	if frame < 0:
 		frame = Engine.get_physics_frames()
+	return sum(_zones, point, frame)
+
+
+static func sum(zones: Array[WindZone], point: Vector2, frame: int) -> Vector2:
 	var total := Vector2.ZERO
-	for zone in _zones:
+	for zone in zones:
 		total += zone.force_at(point, frame)
 	return total
+
+
+static func reaching(area: Rect2) -> Array[WindZone]:
+	var reached: Array[WindZone] = []
+	for zone in _zones:
+		if zone.rect.intersects(area):
+			reached.append(zone)
+	return reached
 
 
 static func ground_drift(point: Vector2, moving: bool) -> float:

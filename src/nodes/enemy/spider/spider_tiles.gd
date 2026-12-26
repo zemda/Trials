@@ -8,10 +8,14 @@ const EMPTY := 0
 const FULL := 1
 const PARTIAL := 2
 
+# all spiders of a level look for their map in the same tick
+static var _layers: Array[Node] = []
+
 var _map: TileMapLayer
 var _edge_cache := {}
 var _shape_cache := {}
 var _cell_kinds := {}
+var _read: Dictionary[Vector2i, TileData] = {}
 var _tile := Vector2.ONE
 var _from_global := Transform2D.IDENTITY
 
@@ -25,9 +29,12 @@ func _use_map(map: TileMapLayer) -> void:
 static func find_tile_map(from: Node2D, preferred: TileMapLayer = null) -> TileMapLayer:
 	if preferred != null and is_instance_valid(preferred):
 		return preferred
+	if _layers.is_empty():
+		_layers = from.get_tree().root.find_children("*", "TileMapLayer", true, false)
+		_forget_layers.call_deferred()
 	var ancestor := from.get_parent()
 	while ancestor != null:
-		var best := _closest_layer(ancestor.find_children("*", "TileMapLayer", true, false), from)
+		var best := _closest_layer(_layers.filter(ancestor.is_ancestor_of), from)
 		if best != null:
 			return best
 		ancestor = ancestor.get_parent()
@@ -36,6 +43,10 @@ static func find_tile_map(from: Node2D, preferred: TileMapLayer = null) -> TileM
 		if layer is TileMapLayer:
 			return layer
 	return null
+
+
+static func _forget_layers() -> void:
+	_layers = []
 
 
 static func _closest_layer(layers: Array, from: Node2D) -> TileMapLayer:
@@ -56,6 +67,22 @@ static func _closest_layer(layers: Array, from: Node2D) -> TileMapLayer:
 						best_distance = distance
 						best = layer
 	return best
+
+
+func _is_map_unchanged() -> bool:
+	for cell in _read:
+		if _map.get_cell_tile_data(cell) != _read[cell]:
+			return false
+	return _from_global == _map.global_transform.affine_inverse()
+
+
+# a kept surface must not answer with what its last life saw
+func forget_asked() -> void:
+	_cell_kinds.clear()
+	for cell: Vector2i in _shape_cache.keys():
+		if not _edge_cache.has(cell):
+			_shape_cache.erase(cell)
+			_read.erase(cell)
 
 
 func _to_px(q: Vector2i) -> Vector2:
@@ -168,6 +195,7 @@ func _shapes_of(cell: Vector2i) -> Array:
 		return _shape_cache[cell]
 	var shapes := []
 	var data := _map.get_cell_tile_data(cell)
+	_read[cell] = data
 	if data != null:
 		var center := _map.map_to_local(cell)
 		for polygon in data.get_collision_polygons_count(0):

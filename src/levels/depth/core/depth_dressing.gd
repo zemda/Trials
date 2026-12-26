@@ -49,6 +49,7 @@ func _ready() -> void:
 	var layers := find_children("*", "DepthLayer", true, false).filter(func(node: Node) -> bool: return not node.is_queued_for_deletion())
 	for layer: DepthLayer in layers:
 		layer.hide()
+		layer.begin(context)
 	if not context.level.is_node_ready():
 		await context.level.ready
 	await _breathe()

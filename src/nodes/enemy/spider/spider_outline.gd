@@ -10,9 +10,14 @@ var lengths := PackedFloat64Array()
 var length := 0.0
 var start_u := 0.0
 
+var _near := Vector2.ZERO
+var _reach := 0.0
+
 
 func trace(map: TileMapLayer, near: Vector2, reach: float, snap_distance: float) -> bool:
 	_use_map(map)
+	_near = near
+	_reach = reach
 	var local_near := map.to_local(near)
 	var start := _nearest_edge(local_near, snap_distance)
 	if start == NO_EDGE:
@@ -93,6 +98,10 @@ func trace(map: TileMapLayer, near: Vector2, reach: float, snap_distance: float)
 	length = lengths[edges]
 	start_u = lengths[start_vertex] + start_length * along
 	return true
+
+
+func still_fits(map: TileMapLayer, near: Vector2, reach: float) -> bool:
+	return _map == map and _near == near and _reach == reach and _is_map_unchanged()
 
 
 func wrap_u(u: float) -> float:

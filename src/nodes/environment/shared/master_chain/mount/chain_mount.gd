@@ -41,19 +41,21 @@ func _ready() -> void:
 		level = get_tree().root
 	var length := INF
 	var held := false
-	for layer: TileMapLayer in level.find_children("*", "TileMapLayer", true, false):
+	var around := MountSurroundings.of(level, blocking_groups)
+	for layer in around.layers:
 		var gap := _gap_to_tile(layer)
 		if gap < length:
 			length = gap
 			held = true
-	for body: CollisionObject2D in level.find_children("*", "CollisionObject2D", true, false):
-		var solid := body is StaticBody2D or body is AnimatableBody2D
-		if hung.is_ancestor_of(body) or body == hung.get_parent() or not (solid or _blocks(body)):
+	for index in around.bodies.size():
+		var gap := _gap_to(around.bounds[index])
+		if gap >= length:
 			continue
-		var gap := _gap_to(ShapeBounds.of(body))
-		if gap < length:
-			length = gap
-			held = solid
+		var body := around.bodies[index]
+		if hung.is_ancestor_of(body) or body == hung.get_parent():
+			continue
+		length = gap
+		held = MountSurroundings.is_solid(body)
 	var to_ceiling := length <= _holder_room() or (held and length <= max_hang and not _on_route(level, length))
 	if holder_only and to_ceiling:
 		queue_free()
@@ -100,10 +102,6 @@ static func _level_guide(level: Node) -> Guide:
 	return _guide
 
 
-func _blocks(body: CollisionObject2D) -> bool:
-	return blocking_groups.any(func(group: StringName) -> bool: return body.is_in_group(group))
-
-
 func _gap_to(bounds: Rect2) -> float:
 	var gap := global_position.y - bounds.end.y
 	if gap < 0.0 or global_position.x < bounds.position.x or global_position.x > bounds.end.x:
@@ -115,8 +113,14 @@ func _gap_to_tile(layer: TileMapLayer) -> float:
 	if layer.tile_set == null or not layer.is_visible_in_tree():
 		return INF
 	var tile := Vector2(layer.tile_set.tile_size) * layer.global_scale.abs()
+	var into := layer.global_transform.affine_inverse()
+	var used := layer.get_used_rect()
+	# unturned, the walk up stays in one column and can end with the painted cells
+	var straight := into.x.y == 0.0 and into.y.x == 0.0 and layer.tile_set.tile_shape == TileSet.TILE_SHAPE_SQUARE
 	for step in ceili(reach / tile.y) + 1:
-		var cell := layer.local_to_map(layer.to_local(global_position + Vector2.UP * (tile.y * step + 0.5)))
+		var cell := layer.local_to_map(into * (global_position + Vector2.UP * (tile.y * step + 0.5)))
+		if straight and (cell.x < used.position.x or cell.x >= used.end.x or (into.y.y > 0.0 and cell.y < used.position.y)):
+			break
 		if layer.get_cell_source_id(cell) != -1:
 			var underside := layer.to_global(layer.map_to_local(cell)).y + tile.y * 0.5
 			return maxf(global_position.y - underside, 0.0)

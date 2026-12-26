@@ -3,6 +3,7 @@ extends Node2D
 
 const TINTED_RIG := preload("res://nodes/player/rig/tinted_rig.tscn")
 const MARGIN := 64.0
+const FIRST_LOOK := DoubleLook.SHADER
 
 var _group: TintedRig
 var _player: Player

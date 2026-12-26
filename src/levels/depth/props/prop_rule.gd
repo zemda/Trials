@@ -20,9 +20,9 @@ func picked(cell: Vector2i) -> bool:
 
 
 func allowed(context: DepthContext, world: Vector2) -> bool:
-	if keep_clear > 0.0 and context.watch.covers(Rect2(world, Vector2.ZERO).grow(keep_clear)):
+	if not (caves if context.is_walled(world) else outdoors):
 		return false
-	return caves if context.is_walled(world) else outdoors
+	return keep_clear <= 0.0 or not context.watch.covers(Rect2(world, Vector2.ZERO).grow(keep_clear))
 
 
 func _hash(cell: Vector2i) -> float:

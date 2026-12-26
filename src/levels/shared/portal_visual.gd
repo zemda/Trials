@@ -4,6 +4,8 @@ extends RefCounted
 const GLOW := preload("res://assets/shaders/background_glow.gdshader")
 const SURFACE := preload("res://assets/shaders/portal_surface.gdshader")
 
+static var _noises: Dictionary[float, NoiseTexture2D] = {}
+
 
 static func square(rect_name: String, size: float, color: Color, layer: int, shader: Shader, params: Dictionary) -> ColorRect:
 	return panel(rect_name, Vector2(size, size), color, layer, shader, params)
@@ -37,6 +39,12 @@ static func surface(color: Color) -> ShaderMaterial:
 
 
 static func noise(frequency: float) -> NoiseTexture2D:
+	if not _noises.has(frequency):
+		_noises[frequency] = _new_noise(frequency)
+	return _noises[frequency]
+
+
+static func _new_noise(frequency: float) -> NoiseTexture2D:
 	var texture := NoiseTexture2D.new()
 	texture.width = 256
 	texture.height = 256

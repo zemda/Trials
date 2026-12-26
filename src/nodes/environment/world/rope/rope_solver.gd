@@ -114,31 +114,36 @@ func _node_position(node: int) -> Vector2:
 	return _swing.grip_position() if node < 0 else points[node]
 
 
+func _pinned_links() -> int:
+	return _held_links() if _held() and _swing.taut else 0
+
+
 func _is_free(node: int) -> bool:
-	if node <= 0:
-		return false
-	return not (_held() and _swing.taut and node <= _held_links())
+	return node > _pinned_links()
 
 
 func _tick_damping(delta: float) -> float:
 	return pow(_rope.settings.free_damping, delta / DAMPING_STEP)
 
 
-func _collide(current: PackedVector2Array, previous: PackedVector2Array, from: PackedVector2Array, offset: Vector2) -> void:
+func _collide(current: PackedVector2Array, previous: PackedVector2Array, from: PackedVector2Array, offset: Vector2) -> bool:
+	var struck := false
 	var space := _rope.get_world_2d().direct_space_state
-	for i in range(1, current.size()):
-		if not _is_free(i) or from[i].distance_squared_to(current[i]) < 0.0001:
+	for i in range(_pinned_links() + 1, current.size()):
+		if from[i].distance_squared_to(current[i]) < 0.0001:
 			continue
 		_ray_query.from = offset + from[i]
 		_ray_query.to = offset + current[i]
 		var hit := space.intersect_ray(_ray_query)
 		if hit.is_empty():
 			continue
+		struck = true
 		var normal: Vector2 = hit.normal
 		current[i] = (hit.position as Vector2) - offset + normal * 0.5
 		var velocity := current[i] - previous[i]
 		velocity -= normal * minf(velocity.dot(normal), 0.0)
 		previous[i] = current[i] - velocity
+	return struck
 
 
 func _nearest_link(point: Vector2) -> int:

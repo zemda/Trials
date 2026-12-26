@@ -7,6 +7,7 @@ const FILLET_RADIUS := 12.0
 const FILLET_REACH := 18.0
 const SHARP_TURN := 0.35
 const SMOOTH_PASSES := 3
+const KEPT := &"spider_surfaces"
 
 var body_points := PackedVector2Array()
 var body_angles := PackedFloat64Array()
@@ -15,6 +16,14 @@ var body_length := 0.0
 var rest_offsets := PackedFloat64Array()
 
 var _legs := 0
+
+
+# a respawn makes the spiders new, their tiles stay
+static func kept_on(map: TileMapLayer) -> Dictionary[String, SpiderSurface]:
+	if not map.has_meta(KEPT):
+		var surfaces: Dictionary[String, SpiderSurface] = {}
+		map.set_meta(KEPT, surfaces)
+	return map.get_meta(KEPT)
 
 
 func build_body_path(body_height: float) -> void:
@@ -88,13 +97,14 @@ func build_rest_offsets(along: Array[float]) -> void:
 	for i in count:
 		hint = edge_at(wrap_u(body_u[i]), hint)
 		for leg in _legs:
-			var u := _visible_u(body_points[i], body_u[i] + along[leg], 1 if along[leg] > 0.0 else -1, hint)
+			var u := wrap_u(body_u[i] + along[leg])
+			if u < lengths[hint] or u >= lengths[hint + 1]:
+				u = _visible_u(body_points[i], u, 1 if along[leg] > 0.0 else -1, hint)
 			rest_offsets[i * _legs + leg] = u_delta(body_u[i], u) if closed else u - body_u[i]
 
 
-func _visible_u(seen_from: Vector2, wanted: float, side: int, body_edge: int) -> float:
+func _visible_u(seen_from: Vector2, u: float, side: int, body_edge: int) -> float:
 	var count := normals.size()
-	var u := wrap_u(wanted)
 	var edge := edge_at(u, body_edge)
 	for n in count:
 		if edge == body_edge or (seen_from - point_at(u, edge)).dot(normals[edge]) >= 1.0:

@@ -3,6 +3,7 @@ extends ScreenQuad
 
 const SHADER := preload("res://assets/shaders/depth/back_wall.gdshader")
 const THICKNESS := 0.965
+const FIRST_LOOK: Array[Shader] = [WallPlane.WALL, WallPlane.WINDOW]
 
 @export var wall_texture: Texture2D
 @export var erosion: Texture2D
@@ -28,13 +29,14 @@ func prepare(context: DepthContext) -> void:
 	if not _lit:
 		return
 	var painted := _coverage(context)
+	var read: Dictionary[Texture2D, Image] = {}
 	for window in context.windows:
 		if window.texture == null:
-			window.cut(painted, context.grid, context.back_scale)
+			window.cut(painted, context.grid, context.back_scale, read)
 	var open: Image = painted.duplicate()
 	for window in context.windows:
 		if window.texture != null:
-			window.cut(open, context.grid, context.back_scale)
+			window.cut(open, context.grid, context.back_scale, read)
 	context.wall_scale = context.back_scale * THICKNESS
 	context.front_mask = context.grid.to_texture_with(open.get_data(), painted.get_data())
 

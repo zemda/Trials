@@ -2,7 +2,8 @@ class_name Background
 extends ColorRect
 
 const PLAIN_SKY: BackgroundTheme = preload("res://levels/background/themes/sky.tres")
-const PLAIN_CAVE: BackgroundTheme = preload("res://levels/background/themes/cave.tres")
+const PLAIN_CAVE_PATH := "res://levels/background/themes/cave.tres"
+const FIRST_LOOK := WallPainter.SHADER
 
 static var _sky_clock: float = 0.0
 static var _sky_clock_frame: int = -1
@@ -130,8 +131,8 @@ static var _sky_clock_frame: int = -1
 		map_theme = value
 		_update_scenery()
 
-## theme inside the zones, walls can open onto a sky but two skies do not mix
-@export var zone_theme: BackgroundTheme = PLAIN_CAVE:
+## theme inside the zones, empty is the plain cave, walls can open onto a sky but two skies do not mix
+@export var zone_theme: BackgroundTheme:
 	set(value):
 		zone_theme = value
 		_update_scenery()
@@ -219,6 +220,13 @@ func zones() -> Array[Rect2]:
 	return list
 
 
+## the plain cave is only loaded for a map that has zones and names no theme
+func inside_theme() -> BackgroundTheme:
+	if zone_theme != null or zones().is_empty():
+		return zone_theme
+	return load(PLAIN_CAVE_PATH) as BackgroundTheme
+
+
 func bounded_zones() -> Array[Rect2]:
 	if zone_bounds.is_empty():
 		return ZoneArea.merged(zones())
@@ -242,7 +250,9 @@ func _update_scenery() -> void:
 	if not is_node_ready():
 		return
 	var outside := map_theme
-	var inside := zone_theme
+	var inside := inside_theme()
+	if inside == null:
+		inside = outside
 	var list := zones() if inside != outside else ([] as Array[Rect2])
 	var outer: BackgroundTheme = outside if outside.draws_walls() else null
 	var inner: BackgroundTheme = inside if inside.draws_walls() and not list.is_empty() else null
@@ -250,7 +260,7 @@ func _update_scenery() -> void:
 	if outer != null:
 		sky = inside if inner == null and not list.is_empty() else PLAIN_SKY
 	elif inner == null and not list.is_empty():
-		push_warning("two skies do not mix, %s is left out" % zone_theme.resource_path.get_file())
+		push_warning("two skies do not mix, %s is left out" % inside.resource_path.get_file())
 	_painters.use_sky(sky, _sky_overrides, _resolved_seed())
 	_painters.use_height(backdrop_height)
 	_painters.use_walls(outer, inner, list, zone_bounds, fmod(_resolved_scenery_seed() * 613.0, 4096.0))

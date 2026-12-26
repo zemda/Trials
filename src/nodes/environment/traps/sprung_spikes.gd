@@ -41,16 +41,27 @@ func measure() -> void:
 	if not _heights.is_empty():
 		return
 	_region = Rect2i(art.region_rect) if art.region_enabled else Rect2i(Vector2i.ZERO, Vector2i(art.texture.get_size()))
-	var image := art.texture.get_image()
-	if image.is_compressed():
-		image.decompress()
-	_heights.resize(_region.size.x)
-	for x in _region.size.x:
-		var y := 0
-		while y < _region.size.y and image.get_pixel(_region.position.x + x, _region.position.y + y).a < 0.5:
-			y += 1
-		_heights[x] = _region.size.y - y
+	_heights = _heights_of(art.texture, _region)
 	teeth = clampi(roundi(_region.size.x * texel() / TOOTH_PITCH), 1, 4)
+
+
+# get_image reads back from the video card
+static func _heights_of(texture: Texture2D, region: Rect2i) -> PackedInt32Array:
+	var read: Dictionary = texture.get_meta(&"tooth_heights", {})
+	if not read.has(region):
+		var image := texture.get_image()
+		if image.is_compressed():
+			image.decompress()
+		var heights := PackedInt32Array()
+		heights.resize(region.size.x)
+		for x in region.size.x:
+			var y := 0
+			while y < region.size.y and image.get_pixel(region.position.x + x, region.position.y + y).a < 0.5:
+				y += 1
+			heights[x] = region.size.y - y
+		read[region] = heights
+		texture.set_meta(&"tooth_heights", read)
+	return read[region]
 
 
 func height_between(tooth: int, from: Vector2, to: Vector2) -> float:

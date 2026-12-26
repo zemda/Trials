@@ -36,6 +36,9 @@ func load_ahead(path: String) -> void:
 func _load_act(path: String, oversampling: float) -> PackedScene:
 	_drop_look()
 	var scene := ResourceLoader.load(path) as PackedScene
+	# without depth most drawings are never shown
+	if scene != null and GameOptions.depth_quality() != DepthQuality.OFF:
+		Sheet.shrink_all(scene, true)
 	if scene != null and FirstLook.is_needed():
 		_look = FirstLook.of([load(SceneManager.PlayerPath), scene, load(SceneManager.LoadingScreenPath)], oversampling)
 	return scene

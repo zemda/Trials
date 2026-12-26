@@ -53,7 +53,10 @@ func _collect_builds() -> void:
 func _exit_tree() -> void:
 	for key in _building:
 		WorkerThreadPool.wait_for_task_completion(_building[key].task)
+		_building[key].graph.release()
 	_building.clear()
+	for graph: PlatformGraph in _graphs.values():
+		graph.release()
 
 
 func request_graph(profile: MovementProfile) -> void:

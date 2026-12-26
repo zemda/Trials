@@ -32,7 +32,7 @@ func build(context: DepthContext) -> void:
 	_material.shader = SHADER
 	set_physics_process(true)
 	_material.set_shader_parameter("fill", _skin.fill)
-	_material.set_shader_parameter("edge_mask", ImageTexture.create_from_image(_grid.to_image(_grid.fade_bytes(_grid.steps_from(false, _skin.reach + 2), _skin.reach))))
+	_material.set_shader_parameter("edge_mask", ImageTexture.create_from_image(_grid.to_image(_grid.fade_from(false, _skin.reach))))
 	_material.set_shader_parameter("grid_origin", _grid.world_origin)
 	_material.set_shader_parameter("cell_size", float(SolidGrid.TILE))
 	_material.set_shader_parameter("tint", _skin.tint)
@@ -56,12 +56,16 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	set_physics_process(false)
 	var space := get_world_2d().direct_space_state
-	for cell in _ground.get_used_cells():
-		if _ground.get_cell_source_id(cell) != MAIN_ATLAS:
-			continue
-		if not _grid.is_solid(cell + Vector2i.UP) and not _hazard_at(space, cell + Vector2i.UP):
+	var hazards := PhysicsPointQueryParameters2D.new()
+	hazards.collision_mask = PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
+	hazards.collide_with_areas = true
+	hazards.collide_with_bodies = false
+	var open_above := _set_of(_grid.edge(Vector2i.UP))
+	var open_below := _set_of(_grid.edge(Vector2i.DOWN))
+	for cell in _ground.get_used_cells_by_id(MAIN_ATLAS):
+		if open_above.has(cell) and not _hazard_at(space, hazards, cell + Vector2i.UP):
 			_lips.append(cell)
-		if not _grid.is_solid(cell + Vector2i.DOWN):
+		if open_below.has(cell):
 			_unders.append(cell)
 	queue_redraw()
 
@@ -78,24 +82,27 @@ func _draw() -> void:
 	if _skin == null:
 		return
 	if _skin.lip != null:
-		for cell in _lips:
-			_piece(_skin.lip, cell, Vector2(0.0, -_skin.lip_above))
+		_pieces(_skin.lip, _lips, Vector2(0.0, -_skin.lip_above))
 	if _skin.under != null:
-		for cell in _unders:
-			_piece(_skin.under, cell, Vector2(0.0, SolidGrid.TILE - _skin.under_inside))
+		_pieces(_skin.under, _unders, Vector2(0.0, SolidGrid.TILE - _skin.under_inside))
 
 
-func _piece(sheet: Texture2D, cell: Vector2i, shift: Vector2) -> void:
+func _pieces(sheet: Texture2D, cells: Array[Vector2i], shift: Vector2) -> void:
 	var variants := maxi(1, floori(sheet.get_width() / float(PIECE)))
-	var pick := absi(hash(cell)) % variants
-	var at := _grid.cell_rect(cell).position + shift
-	draw_texture_rect_region(sheet, Rect2(at, Vector2(PIECE, sheet.get_height())), Rect2(pick * PIECE, 0, PIECE, sheet.get_height()))
+	var height := sheet.get_height()
+	var size := Vector2(PIECE, height)
+	for cell in cells:
+		var pick := absi(hash(cell)) % variants
+		draw_texture_rect_region(sheet, Rect2(_grid.cell_rect(cell).position + shift, size), Rect2(pick * PIECE, 0, PIECE, height))
 
 
-func _hazard_at(space: PhysicsDirectSpaceState2D, cell: Vector2i) -> bool:
-	var query := PhysicsPointQueryParameters2D.new()
-	query.position = _grid.cell_rect(cell).get_center()
-	query.collision_mask = PhysicsLayers.mask_of(PhysicsLayers.HAZARDS)
-	query.collide_with_areas = true
-	query.collide_with_bodies = false
-	return not space.intersect_point(query, 1).is_empty()
+func _set_of(cells: Array[Vector2i]) -> Dictionary[Vector2i, bool]:
+	var found: Dictionary[Vector2i, bool] = {}
+	for cell in cells:
+		found[cell] = true
+	return found
+
+
+func _hazard_at(space: PhysicsDirectSpaceState2D, hazards: PhysicsPointQueryParameters2D, cell: Vector2i) -> bool:
+	hazards.position = _grid.cell_rect(cell).get_center()
+	return not space.intersect_point(hazards, 1).is_empty()

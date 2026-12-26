@@ -17,12 +17,28 @@ const SHADER := preload("res://assets/shaders/depth/thickness.gdshader")
 @export var other_detail: Texture2D
 
 var _light: PlaceLight
+var _mask := BackgroundJob.new()
+
+
+# red is block, green the second material, blue the cells to the nearest block
+func begin(context: DepthContext) -> void:
+	var grid := context.grid
+	var block := grid.solid_image()
+	var other := Image.create_empty(grid.size.x, grid.size.y, false, Image.FORMAT_R8)
+	for cells in other_cells:
+		if cells.has_area():
+			other.fill_rect(Rect2i(cells.position - grid.first_cell, cells.size), Color.WHITE)
+	for cells in bare:
+		var local := Rect2i(cells.position - grid.first_cell, cells.size)
+		block.fill_rect(local, Color.BLACK)
+		other.fill_rect(local, Color.BLACK)
+	_mask.start(_paint_mask.bind(block, other), true)
 
 
 func build(context: DepthContext) -> void:
 	light_source = context.player
 	shader_material.shader = SHADER
-	shader_material.set_shader_parameter("solid_mask", _mask(context.grid))
+	shader_material.set_shader_parameter("solid_mask", ImageTexture.create_from_image(_mask.finish()))
 	shader_material.set_shader_parameter("grid_origin", context.grid.world_origin)
 	shader_material.set_shader_parameter("cell_size", float(SolidGrid.TILE))
 	shader_material.set_shader_parameter("back_scale", context.back_scale)
@@ -39,36 +55,29 @@ func build(context: DepthContext) -> void:
 		shader_material.set_shader_parameter("max_cells", simple_cells)
 
 
-func _mask(grid: SolidGrid) -> Texture2D:
-	var image := grid.to_texture().get_image()
-	image.convert(Image.FORMAT_RGB8)
-	for cells in other_cells:
-		var marked := Rect2i(cells.position - grid.first_cell, cells.size).intersection(Rect2i(Vector2i.ZERO, grid.size))
-		for y in range(marked.position.y, marked.end.y):
-			for x in range(marked.position.x, marked.end.x):
-				image.set_pixel(x, y, image.get_pixel(x, y) + Color(0.0, 1.0, 0.0))
-	for cells in bare:
-		image.fill_rect(Rect2i(cells.position - grid.first_cell, cells.size), Color.BLACK)
-	return ImageTexture.create_from_image(_with_distance(image))
+# runs on a worker thread
+static func _paint_mask(block: Image, other: Image) -> Image:
+	var width := block.get_width()
+	var far := Image.create_from_data(width, block.get_height(), false, Image.FORMAT_R8, _distances(block.get_data(), width))
+	return SolidGrid.woven(block, other, far)
 
 
-func _with_distance(image: Image) -> Image:
-	var bytes := image.get_data()
-	var width := image.get_width()
-	var count := width * image.get_height()
+# the two sweeps read across the ends of the rows
+static func _distances(block: PackedByteArray, width: int) -> PackedByteArray:
+	var count := block.size()
 	var far := PackedByteArray()
 	far.resize(count)
 	far.fill(255)
-	for i in count:
-		if bytes[3 * i] > 127:
+	for i in mini(width + 1, count):
+		if block[i] != 0:
 			far[i] = 0
-		elif i > width:
-			far[i] = mini(254, mini(mini(far[i - 1], far[i - width]), mini(far[i - width - 1], far[i - width + 1]))) + 1
-	for i in range(count - 1, -1, -1):
-		if far[i] > 0 and i < count - width - 1:
-			far[i] = mini(far[i], mini(254, mini(mini(far[i + 1], far[i + width]), mini(far[i + width - 1], far[i + width + 1]))) + 1)
-		bytes[3 * i + 2] = far[i]
-	return Image.create_from_data(width, image.get_height(), false, Image.FORMAT_RGB8, bytes)
+	for i in range(width + 1, count):
+		far[i] = 0 if block[i] != 0 else mini(254, mini(mini(far[i - 1], far[i - width]), mini(far[i - width - 1], far[i - width + 1]))) + 1
+	for i in range(count - width - 2, -1, -1):
+		var here := far[i]
+		if here > 1:
+			far[i] = mini(here, mini(254, mini(mini(far[i + 1], far[i + width]), mini(far[i + width - 1], far[i + width + 1]))) + 1)
+	return far
 
 
 func _follow_view() -> void:

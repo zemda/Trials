@@ -2,6 +2,8 @@ class_name ShortRopeSolver
 extends RopeSolver
 
 var _previous := PackedVector2Array()
+var _solved_from := PackedByteArray()
+var _solved := PackedVector2Array()
 
 
 func _init(rope: Rope, swing: RopeSwing) -> void:
@@ -31,10 +33,17 @@ func step(delta: float) -> void:
 			points[i] = anchor + direction * (i * _spacing)
 
 	_collide(points, _previous, before, Vector2.ZERO)
-	var links := _links()
-	for _iteration in _rope.settings.solver_iterations:
-		_solve_links(links)
-	_straighten_free_end(held_links)
+	if _held():
+		_solve(held_links)
+		return
+	# at rest the input repeats to the bit
+	var input := points.to_byte_array()
+	if input == _solved_from:
+		points = _solved.duplicate()
+		return
+	_solve(held_links)
+	_solved_from = input
+	_solved = points.duplicate()
 
 
 func nudge(per_tick: PackedVector2Array) -> void:
@@ -54,12 +63,20 @@ func _settle() -> void:
 	_previous = points.duplicate()
 
 
+func _solve(held_links: int) -> void:
+	var links := _links()
+	for _iteration in _rope.settings.solver_iterations:
+		_solve_links(links)
+	_straighten_free_end(held_links)
+
+
 func _solve_links(links: Array[Vector3]) -> void:
+	var pinned := _pinned_links()
 	for link in links:
 		var a := int(link.x)
 		var b := int(link.y)
-		var free_a := _is_free(a)
-		var free_b := _is_free(b)
+		var free_a := a > pinned
+		var free_b := b > pinned
 		if not free_a and not free_b:
 			continue
 		var span := _node_position(b) - _node_position(a)

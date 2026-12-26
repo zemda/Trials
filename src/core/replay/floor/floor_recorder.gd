@@ -31,6 +31,12 @@ func _init(player: Player, copied: Array[ReplayTrack]) -> void:
 	_feet = Vector2(0.0, player.body_rect().end.y - player.global_position.y)
 
 
+func twin() -> FloorRecorder:
+	var other := FloorRecorder.new(_player, [])
+	other._drawn = _drawn
+	return other
+
+
 func begin_part() -> void:
 	_on = null
 	_left.clear()

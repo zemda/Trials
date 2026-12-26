@@ -86,64 +86,102 @@ func floor_under(point: Vector2, limit: float) -> float:
 
 func to_texture() -> ImageTexture:
 	if _texture == null:
-		_texture = ImageTexture.create_from_image(to_image(_solid))
+		_texture = ImageTexture.create_from_image(solid_image())
 	return _texture
 
 
 func to_texture_with(green: PackedByteArray, blue: PackedByteArray) -> ImageTexture:
-	var bytes := PackedByteArray()
-	bytes.resize(_solid.size() * 3)
-	for i in _solid.size():
-		bytes[3 * i] = _solid[i]
-		bytes[3 * i + 1] = green[i]
-		bytes[3 * i + 2] = blue[i]
-	return ImageTexture.create_from_image(Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGB8, bytes))
+	return ImageTexture.create_from_image(woven(solid_image(), to_image(green), to_image(blue)))
+
+
+## three R8 pictures of one size as the channels of an RGB8 one
+static func woven(red: Image, green: Image, blue: Image) -> Image:
+	var width := red.get_width()
+	var height := red.get_height()
+	var rows := Image.create_empty(width * 3, height, false, Image.FORMAT_R8)
+	var channels: Array[Image] = [red, green, blue]
+	for channel in 3:
+		for x in width:
+			rows.blit_rect(channels[channel], Rect2i(x, 0, 1, height), Vector2i(x * 3 + channel, 0))
+	return Image.create_from_data(width, height, false, Image.FORMAT_RGB8, rows.get_data())
+
+
+func solid_image() -> Image:
+	return to_image(_solid)
 
 
 func to_image(bytes: PackedByteArray) -> Image:
 	return Image.create_from_data(size.x, size.y, false, Image.FORMAT_R8, bytes)
 
 
-func steps_from(solid: bool, limit: int) -> PackedInt32Array:
-	var count := size.x * size.y
-	var steps := PackedInt32Array()
-	steps.resize(count)
-	steps.fill(limit)
-	var queue := PackedInt32Array()
-	for i in count - size.x * _margin:
-		if (_solid[i] != 0) == solid:
-			steps[i] = 0
-			queue.append(i)
-	var head := 0
-	while head < queue.size():
-		var at := queue[head]
-		head += 1
-		var next := steps[at] + 1
-		if next >= limit:
-			continue
-		var column := at % size.x
-		var around: Array[int] = []
-		if column > 0:
-			around.append(at - 1)
-		if column < size.x - 1:
-			around.append(at + 1)
-		if at >= size.x:
-			around.append(at - size.x)
-		if at < count - size.x:
-			around.append(at + size.x)
-		for to in around:
-			if steps[to] > next:
-				steps[to] = next
-				queue.append(to)
-	return steps
-
-
-func fade_bytes(steps: PackedInt32Array, reach: int) -> PackedByteArray:
-	var bytes := PackedByteArray()
-	bytes.resize(steps.size())
-	for i in steps.size():
-		bytes[i] = roundi(clampf(1.0 - float(steps[i] - 1) / reach, 0.0, 1.0) * 255.0)
+## 255 on and next to the cells that are `solid`, fading to 0 more than `reach` steps away, the bottom margin is no source
+func fade_from(solid: bool, reach: int) -> PackedByteArray:
+	var bytes := _sources(solid)
+	var front := _rim(bytes)
+	var count := bytes.size()
+	var width := size.x
+	for step in range(1, reach + 1):
+		var value := roundi(clampf(1.0 - float(step - 1) / reach, 0.0, 1.0) * 255.0)
+		var next := PackedInt32Array()
+		for at in front:
+			var column := at % width
+			if column > 0 and bytes[at - 1] == 0:
+				bytes[at - 1] = value
+				next.append(at - 1)
+			if column < width - 1 and bytes[at + 1] == 0:
+				bytes[at + 1] = value
+				next.append(at + 1)
+			if at >= width and bytes[at - width] == 0:
+				bytes[at - width] = value
+				next.append(at - width)
+			if at < count - width and bytes[at + width] == 0:
+				bytes[at + width] = value
+				next.append(at + width)
+		front = next
 	return bytes
+
+
+func _sources(solid: bool) -> PackedByteArray:
+	var rows := size.y - _margin
+	var bytes := _solid.slice(0, rows * size.x)
+	if not solid:
+		bytes.fill(255)
+		var at := _solid.find(255)
+		while at >= 0 and at < bytes.size():
+			bytes[at] = 0
+			at = _solid.find(255, at + 1)
+	var below := PackedByteArray()
+	below.resize(_margin * size.x)
+	below.fill(0)
+	bytes.append_array(below)
+	return bytes
+
+
+func _rim(bytes: PackedByteArray) -> PackedInt32Array:
+	var rim := PackedInt32Array()
+	var width := size.x
+	for y in size.y - _margin:
+		var start := y * width
+		var row := bytes.slice(start, start + width)
+		var from := row.find(255)
+		while from >= 0:
+			var to := row.find(0, from)
+			if to < 0:
+				to = width
+			if from > 0:
+				rim.append(start + from)
+			if to < width:
+				rim.append(start + to - 1)
+			for beside: int in [start - width, start + width]:
+				if beside < 0 or beside >= bytes.size():
+					continue
+				var line := bytes.slice(beside, beside + width)
+				var open := line.find(0, from)
+				while open >= 0 and open < to:
+					rim.append(start + open)
+					open = line.find(0, open + 1)
+			from = row.find(255, to)
+	return rim
 
 
 func _index(cell: Vector2i) -> int:

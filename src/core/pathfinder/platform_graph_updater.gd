@@ -17,7 +17,7 @@ func _init(graph: PlatformGraph, builder: PlatformGraphBuilder) -> void:
 	var body := graph.profile.body_size
 	var across := ceili(body.x / size.x) + 2
 	var tall := ceili(body.y / size.y) + 1
-	var far := builder.flights.farthest_reach()
+	var far := builder.flights.farthest
 	var rise := builder.flights.max_rise
 	_influence = Rect2i(-far - across, -rise - tall - 2, (far + across) * 2 + 1,
 			rise + tall + FlightTemplates.MAX_DROP_CELLS + 5)
@@ -68,8 +68,7 @@ func _refresh_node(grid: Vector2i, touched: Array[int], rows: Dictionary[int, bo
 	if node >= 0:
 		if support < 0:
 			node_index[index] = -node - 2
-			var row := _builder.row_nodes[grid.y]
-			row.remove_at(row.find(node))
+			_builder.standing.remove_at(_builder.standing.bsearch(index))
 		elif support != node_support[node]:
 			node_support[node] = support
 		else:
@@ -84,8 +83,7 @@ func _refresh_node(grid: Vector2i, touched: Array[int], rows: Dictionary[int, bo
 			node_support.append(support)
 			_graph.node_count += 1
 		node_index[index] = node
-		var row := _builder.row_nodes[grid.y]
-		row.insert(_builder.lower_bound(row, grid.x + snapshot.origin.x), node)
+		_builder.standing.insert(_builder.standing.bsearch(index), index)
 	else:
 		return
 	touched.append(node)
@@ -94,16 +92,17 @@ func _refresh_node(grid: Vector2i, touched: Array[int], rows: Dictionary[int, bo
 
 func _mark_sources(cell: Vector2i, affected: PackedByteArray) -> void:
 	var snapshot := _graph.snapshot
-	var node_cell := _graph.node_cell
-	var low := cell.y - _influence.end.y + 1 - snapshot.origin.y
-	var high := cell.y - _influence.position.y - snapshot.origin.y
-	for row in range(maxi(low, 1), mini(high, snapshot.height - 2) + 1):
-		var ids := _builder.row_nodes[row]
-		for k in range(_builder.lower_bound(ids, cell.x - _influence.end.x + 1), ids.size()):
-			var node := ids[k]
-			if node_cell[node].x > cell.x - _influence.position.x:
+	var node_index := _graph.node_index
+	var standing := _builder.standing
+	var grid := cell - snapshot.origin
+	var left := maxi(grid.x - _influence.end.x + 1, 0)
+	var right := mini(grid.x - _influence.position.x, snapshot.width - 1)
+	for y in range(maxi(grid.y - _influence.end.y + 1, 1), mini(grid.y - _influence.position.y, snapshot.height - 2) + 1):
+		var row := y * snapshot.width
+		for k in range(standing.bsearch(row + left), standing.size()):
+			if standing[k] > row + right:
 				break
-			affected[node] = 1
+			affected[node_index[standing[k]]] = 1
 
 
 func _rebuild_edges(affected: PackedByteArray, old_count: int) -> void:

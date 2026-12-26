@@ -38,6 +38,11 @@ func build() -> void:
 	build_usec = Time.get_ticks_usec() - started
 
 
+# the graph and its updater hold each other, the graph cannot be updated after this
+func release() -> void:
+	_updater = null
+
+
 func update(changed: Array[Vector2i]) -> void:
 	var started := Time.get_ticks_usec()
 	_reachable_cache.clear()

@@ -426,6 +426,8 @@ climb_rope_down={
 
 [rendering]
 
+rendering_device/staging_buffer/block_size_kb=1024
+rendering_device/staging_buffer/texture_upload_region_size_px=256
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true
 limits/global_shader_variables/buffer_size=300000

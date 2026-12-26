@@ -34,7 +34,7 @@ func _prop_run(context: DepthContext, into: PropLayer, first: int, last: int, ro
 		var cell := Vector2i(floori(spot), row)
 		var drop := context.grid.free_cells(cell + Vector2i.DOWN, Vector2i.DOWN, max_drop - 1)
 		var under := context.grid.cell_rect(cell)
-		if drop < min_drop or not allowed(context, under.end) or not picked(cell):
+		if drop < min_drop or not picked(cell) or not allowed(context, under.end):
 			continue
 		var support := into.spawn(scene, Vector2(under.position.x + (spot - cell.x) * SolidGrid.TILE, under.end.y))
 		support.set("length", float(drop * SolidGrid.TILE))

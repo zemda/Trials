@@ -41,11 +41,11 @@ var _first: bool = true
 var _nav_last: bool = false
 var _shape := RectangleShape2D.new()
 var _collision: CollisionShape2D
-var _body := Sprite2D.new()
+@onready var _body := Sprite2D.new()
 @onready var _tile_dress: KitDress = $TileDress
 @onready var _housing_dress: KitDress = $HousingDress
-var _lip := Sprite2D.new()
-var _glyph := Sprite2D.new()
+@onready var _lip := Sprite2D.new()
+@onready var _glyph := Sprite2D.new()
 var _look: int = -1
 var _query := PhysicsShapeQueryParameters2D.new()
 var _query_shape := RectangleShape2D.new()

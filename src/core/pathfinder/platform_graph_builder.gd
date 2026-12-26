@@ -3,29 +3,46 @@ extends RefCounted
 
 var flights: FlightTemplates
 var footprint: Array[Vector2i] = []
-var row_nodes: Array[PackedInt32Array] = []
+# tile indices of the nodes, sorted
+var standing := PackedInt32Array()
 var segment := PackedInt32Array()
 
 var _graph: PlatformGraph
 var _profile: MovementProfile
 var _snapshot: TileSnapshot
+var _origin: Vector2i
+var _kinds: PackedByteArray
+var _width: int
+var _height: int
 var _node_cell: Array[Vector2i] = []
+var _node_index := PackedInt32Array()
 var _node_support := PackedByteArray()
 var _next_segment := 0
+var _walk_cost: float
+var _ramp_cost: float
+# x y offset, z target node, w allowed move bits
+var _landings: Array[Vector4i] = []
 
 
 func _init(graph: PlatformGraph) -> void:
 	_graph = graph
 	_profile = graph.profile
 	_snapshot = graph.snapshot
+	_origin = _snapshot.origin
+	_kinds = _snapshot.kinds
+	_width = _snapshot.width
+	_height = _snapshot.height
+	_walk_cost = _snapshot.cell_size.x / _profile.run_speed
+	_ramp_cost = _snapshot.cell_size.length() / _profile.run_speed
 
 
 func build() -> void:
 	flights = FlightTemplates.new(_profile, _snapshot)
+	_landings.resize(flights.reach.size() * (flights.farthest * 2 + 1))
 	_find_nodes()
 	var node_count := _graph.node_count
 	segment.resize(node_count)
-	for row in row_nodes.size():
+	for row in _height:
 		segment_row(row)
 	var edges := GraphEdgeWriter.new(node_count)
 	for node in node_count:
@@ -35,18 +52,24 @@ func build() -> void:
 
 
 func support_at(x: int, y: int) -> int:
-	if x < 1 or y < 1 or x >= _snapshot.width - 1 or y >= _snapshot.height - 1:
+	if x < 1 or y < 1 or x >= _width - 1 or y >= _height - 1:
 		return -1
-	var index := y * _snapshot.width + x
-	var below: int = _snapshot.kinds[index + _snapshot.width]
-	if _snapshot.kinds[index] != TileSnapshot.Kind.EMPTY or below == TileSnapshot.Kind.EMPTY or not _fits(x, y):
+	var index := y * _width + x
+	var below := _kinds[index + _width]
+	if _kinds[index] != TileSnapshot.Kind.EMPTY or below == TileSnapshot.Kind.EMPTY:
 		return -1
+	for offset in footprint:
+		var fx := x + offset.x
+		var fy := y + offset.y
+		if fx < 0 or fy < 0 or fx >= _width or _kinds[fy * _width + fx] != TileSnapshot.Kind.EMPTY:
+			return -1
 	return below
 
 
 func segment_row(row: int) -> void:
-	for node in row_nodes[row]:
-		var left := _graph.node_at(_node_cell[node] + Vector2i.LEFT)
+	for k in range(standing.bsearch(row * _width), standing.bsearch((row + 1) * _width)):
+		var node := _node_index[standing[k]]
+		var left := _node_index[standing[k] - 1]
 		if left >= 0 and _can_walk_between(left, node):
 			segment[node] = segment[left]
 		else:
@@ -55,74 +78,49 @@ func segment_row(row: int) -> void:
 
 
 func node_edges(node: int, edges: GraphEdgeWriter) -> void:
-	var cell := _node_cell[node]
-	for direction: int in [-1, 1]:
-		var side := _graph.node_at(cell + Vector2i(direction, 0))
-		if side >= 0 and (_can_walk_between(side, node) if direction < 0 else _can_walk_between(node, side)):
-			edges.add(node, side, NavStep.Type.WALK, _snapshot.cell_size.x / _profile.run_speed, Vector2.ZERO, 0, 0.0)
-		var ramp := _ramp_neighbour(node, direction)
+	var grid := _node_cell[node] - _origin
+	var index := grid.y * _width + grid.x
+	for direction in range(-1, 2, 2):
+		var side := _node_index[index + direction]
+		if side >= 0 and segment[side] == segment[node]:
+			edges.add(node, side, NavStep.Type.WALK, _walk_cost, Vector2.ZERO, 0, 0.0)
+		# no ramp without a slope under the node or beside it
+		if _kinds[index + direction] == TileSnapshot.Kind.EMPTY and _kinds[index + _width] == TileSnapshot.Kind.SOLID:
+			continue
+		var ramp := _ramp_neighbour(node, index, direction)
 		if ramp >= 0:
-			edges.add(node, ramp, NavStep.Type.WALK, _snapshot.cell_size.length() / _profile.run_speed, Vector2.ZERO, 0, 0.0)
+			edges.add(node, ramp, NavStep.Type.WALK, _ramp_cost, Vector2.ZERO, 0, 0.0)
 	if not _graph.is_walk_only(node):
-		_add_flights(node, edges)
-
-
-func lower_bound(ids: PackedInt32Array, x: int) -> int:
-	var low := 0
-	var high := ids.size()
-	while low < high:
-		var middle := (low + high) >> 1
-		if _node_cell[ids[middle]].x < x:
-			low = middle + 1
-		else:
-			high = middle
-	return low
+		_add_flights(node, grid, index, edges)
 
 
 func _find_nodes() -> void:
-	var kinds := _snapshot.kinds
-	var width := _snapshot.width
 	var size := _snapshot.cell_size
 	var half_width := _profile.body_size.x * 0.5
 	var first_column := floori((size.x * 0.5 - half_width + FlightTemplates.CONTACT_EPSILON) / size.x)
 	var last_column := floori((size.x * 0.5 + half_width - FlightTemplates.CONTACT_EPSILON) / size.x)
 	var first_row := floori((size.y - _profile.body_size.y + FlightTemplates.CONTACT_EPSILON) / size.y)
-	footprint.clear()
 	for row in range(first_row, 1):
 		for column in range(first_column, last_column + 1):
 			footprint.append(Vector2i(column, row))
 
-	var node_index := PackedInt32Array()
-	node_index.resize(kinds.size())
-	node_index.fill(-1)
-	row_nodes.resize(_snapshot.height)
-	for y in range(1, _snapshot.height - 1):
-		var row := PackedInt32Array()
-		for x in range(1, width - 1):
-			var index := y * width + x
-			var below: int = kinds[index + width]
-			if kinds[index] != TileSnapshot.Kind.EMPTY or below == TileSnapshot.Kind.EMPTY or not _fits(x, y):
+	_node_index.resize(_kinds.size())
+	_node_index.fill(-1)
+	for y in range(1, _height - 1):
+		var row := y * _width
+		for index in range(row + 1, row + _width - 1):
+			if _kinds[index + _width] == TileSnapshot.Kind.EMPTY or _kinds[index] != TileSnapshot.Kind.EMPTY:
 				continue
-			node_index[index] = _node_cell.size()
-			row.append(_node_cell.size())
-			_node_cell.append(Vector2i(x, y) + _snapshot.origin)
-			_node_support.append(below)
-		row_nodes[y] = row
-	_graph.node_index = node_index
+			var support := support_at(index - row, y)
+			if support >= 0:
+				_node_index[index] = _node_cell.size()
+				standing.append(index)
+				_node_cell.append(Vector2i(index - row, y) + _origin)
+				_node_support.append(support)
+	_graph.node_index = _node_index
 	_graph.node_cell = _node_cell
 	_graph.node_support = _node_support
 	_graph.node_count = _node_cell.size()
-
-
-func _fits(x: int, y: int) -> bool:
-	var kinds := _snapshot.kinds
-	var width := _snapshot.width
-	for offset in footprint:
-		var fx := x + offset.x
-		var fy := y + offset.y
-		if fx < 0 or fy < 0 or fx >= width or kinds[fy * width + fx] != TileSnapshot.Kind.EMPTY:
-			return false
-	return true
 
 
 static func _surface_height(kind: int, side: int) -> float:
@@ -142,58 +140,57 @@ func _can_walk_between(left: int, right: int) -> bool:
 	return a < 0.0 or b < 0.0 or is_equal_approx(a, b)
 
 
-func _ramp_neighbour(node: int, direction: int) -> int:
-	var cell := _node_cell[node]
+func _ramp_neighbour(node: int, index: int, direction: int) -> int:
 	var slope := TileSnapshot.Kind.SLOPE_UP_RIGHT if direction > 0 else TileSnapshot.Kind.SLOPE_UP_LEFT
-	if _snapshot.kind_at(cell + Vector2i(direction, 0)) == slope \
-			and _surface_height(_node_support[node], direction) == 1.0:
-		return _graph.node_at(cell + Vector2i(direction, -1))
+	if _kinds[index + direction] == slope and _surface_height(_node_support[node], direction) == 1.0:
+		return _node_index[index + direction - _width]
 	var down_slope := TileSnapshot.Kind.SLOPE_UP_LEFT if direction > 0 else TileSnapshot.Kind.SLOPE_UP_RIGHT
-	if _snapshot.kind_at(cell + Vector2i(0, 1)) == down_slope:
-		var lower := _graph.node_at(cell + Vector2i(direction, 1))
+	if _kinds[index + _width] == down_slope:
+		var lower := _node_index[index + direction + _width]
 		if lower >= 0 and _surface_height(_node_support[lower], -direction) == 1.0:
 			return lower
 	return -1
 
 
-func _add_flights(node: int, edges: GraphEdgeWriter) -> void:
-	var cell := _node_cell[node]
-	var grid := cell - _snapshot.origin
-	var kinds := _snapshot.kinds
-	var width := _snapshot.width
-	var base := grid.y * width + grid.x
-	var can_jump := kinds[base - width] == TileSnapshot.Kind.EMPTY
-	var ledge_left := kinds[base - 1] == TileSnapshot.Kind.EMPTY and kinds[base - 1 + width] == TileSnapshot.Kind.EMPTY
-	var ledge_right := kinds[base + 1] == TileSnapshot.Kind.EMPTY and kinds[base + 1 + width] == TileSnapshot.Kind.EMPTY
-	if not can_jump and not ledge_left and not ledge_right:
+func _add_flights(node: int, grid: Vector2i, index: int, edges: GraphEdgeWriter) -> void:
+	var below := index + _width
+	var up := 1 << NavStep.Type.JUMP if _kinds[index - _width] == TileSnapshot.Kind.EMPTY else 0
+	var left := up
+	var right := up
+	if _kinds[index - 1] == TileSnapshot.Kind.EMPTY and _kinds[below - 1] == TileSnapshot.Kind.EMPTY:
+		left |= 1 << NavStep.Type.DROP
+	if _kinds[index + 1] == TileSnapshot.Kind.EMPTY and _kinds[below + 1] == TileSnapshot.Kind.EMPTY:
+		right |= 1 << NavStep.Type.DROP
+	if left | right == 0:
 		return
 
+	# every way down crosses the row of the floor underfoot
+	var floor_left := below - _kinds.rfind(TileSnapshot.Kind.EMPTY, below)
+	var floor_right := _kinds.find(TileSnapshot.Kind.EMPTY, below) - below
+	var found := 0
+	var rise := flights.max_rise
 	var reach := flights.reach
-	var max_rise := flights.max_rise
-	for dy in range(-max_rise, FlightTemplates.MAX_DROP_CELLS + 1):
-		var row := grid.y + dy
-		if row < 1 or row >= _snapshot.height - 1 or row_nodes[row].is_empty():
+	for dy in range(maxi(-rise, 1 - grid.y), mini(FlightTemplates.MAX_DROP_CELLS, _height - 2 - grid.y) + 1):
+		var span := reach[dy + rise]
+		if dy > 0 and span < floor_left and span < floor_right:
 			continue
-		var span := reach[dy + max_rise]
-		if span <= 0:
-			continue
-		var ids := row_nodes[row]
-		for k in range(lower_bound(ids, cell.x - span), ids.size()):
-			var target := ids[k]
-			var dx := _node_cell[target].x - cell.x
-			if dx > span:
+		var above := index + dy * _width
+		var last := above + mini(span, _width - 1 - grid.x)
+		for k in range(standing.bsearch(above - mini(span, grid.x)), standing.size()):
+			var landing := standing[k]
+			if landing > last:
 				break
-			if dx == 0 or _graph.is_walk_only(target):
+			var dx := landing - above
+			if dx == 0 or (dy > 0 and dx < floor_right and dx > -floor_left):
 				continue
-			if kinds[base + dy * width + dx - width] != TileSnapshot.Kind.EMPTY:
+			var target := _node_index[landing]
+			if _node_support[target] != TileSnapshot.Kind.SOLID or _kinds[landing - _width] != TileSnapshot.Kind.EMPTY:
 				continue
 			if dy == 0 and segment[target] == segment[node]:
 				continue
-			var can_drop := ledge_left if dx < 0 else ledge_right
-			if not can_jump and not (dy > 0 and can_drop):
-				continue
-			for template: FlightTemplates.Template in flights.templates_for(dx, dy):
-				if (can_drop if template.move == NavStep.Type.DROP else can_jump) and flights.is_clear(grid, template):
-					edges.add(node, target, template.move, template.cost, template.velocity, template.ticks,
-							template.landing_x)
-					break
+			var moves := up if dy <= 0 else (left if dx < 0 else right)
+			if moves != 0:
+				_landings[found] = Vector4i(dx, dy, target, moves)
+				found += 1
+	if found > 0:
+		flights.add_clear(edges, node, grid, _landings, found)

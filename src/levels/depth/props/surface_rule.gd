@@ -20,14 +20,16 @@ func place(context: DepthContext, into: PropLayer) -> void:
 	var grid := context.grid
 	var away := Vector2i.DOWN if side == Side.UNDER_CEILING else Vector2i.UP
 	for cell in grid.edge(away):
-		if not picked(cell) or not _fits(grid, cell, away):
+		if posmod(cell.x, half_span * 2 + 1) != 0 or not picked(cell) or not _fits(grid, cell, away):
 			continue
 		if not await into.pacer.pace():
 			return
 		var rect := grid.cell_rect(cell)
 		var anchor := Vector2(rect.get_center().x, rect.end.y if away == Vector2i.DOWN else rect.position.y)
-		if not context.is_seen(anchor, away) or not allowed(context, anchor + Vector2(away)) or not into.claim(_footprint(cell)):
+		var footprint := _footprint(cell)
+		if not context.is_seen(anchor, away) or into.has_claimed(footprint) or not allowed(context, anchor + Vector2(away)):
 			continue
+		into.claim(footprint)
 		var prop := into.spawn(scene, anchor)
 		if span_max > 0:
 			prop.set("length", float(grid.free_cells(cell + away, away, span_max) * SolidGrid.TILE))
@@ -47,8 +49,6 @@ func _clear(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
 
 
 func _spans(grid: SolidGrid, cell: Vector2i, away: Vector2i) -> bool:
-	if posmod(cell.x, half_span * 2 + 1) != 0:
-		return false
 	var across := grid.free_cells(cell + away, away, span_max) if span_max > 0 else 0
 	if across < 0:
 		return false

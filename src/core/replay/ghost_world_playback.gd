@@ -23,6 +23,7 @@ var _copies: Dictionary[String, Copy] = {}
 var _active: Array[Copy] = []
 var _part: RecordingPart
 var _floors: GhostFloors
+var _sources: Dictionary[Node, ReplayTrack] = {}
 
 
 ## built at once, a live one may be gone later
@@ -40,6 +41,7 @@ func _init(level: Node, owner: Node2D, player: Player, paths: PackedStringArray)
 		var source := _find_source(path)
 		if source != null:
 			_add_copy(path, source)
+	_sources.clear()
 
 
 func container() -> Node2D:
@@ -62,6 +64,7 @@ func show_at(part: RecordingPart, at: float, fade: float) -> void:
 			copy.strength = move_toward(copy.strength, 1.0 if there else 0.0, fade)
 		copy.root.visible = copy.strength > 0.0
 		copy.root.modulate.a = GhostPlayback.TINT.a * copy.strength
+	_sources.clear()
 
 
 func _turn_to(part: RecordingPart) -> void:
@@ -105,7 +108,11 @@ func _place(copy: Copy, at: float) -> bool:
 
 func _find_source(path: String) -> ReplayTrack:
 	var node := _level.get_node_or_null(path)
-	return ReplayTrack.find(node) if node != null and not node.is_queued_for_deletion() else null
+	if node == null or node.is_queued_for_deletion():
+		return null
+	if _sources.is_empty():
+		_sources = ReplayTrack.by_target(node.get_tree())
+	return _sources.get(node)
 
 
 func _add_copy(path: String, source: ReplayTrack) -> void:

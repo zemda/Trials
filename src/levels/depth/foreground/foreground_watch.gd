@@ -12,6 +12,7 @@ const JUMP := 32.0
 var level: Node
 var calm := Rect2()
 var _homes: Array[Rect2] = []
+var _home_buckets := RectBuckets.new()
 var _things: Array[SeenThing] = []
 var _awake: Array[SeenThing] = []
 var _turn := 0
@@ -43,7 +44,7 @@ func _ready() -> void:
 
 
 func covers(area: Rect2) -> bool:
-	return _homes.any(area.intersects)
+	return _home_buckets.intersects(area)
 
 
 func must_see() -> Array[Rect2]:
@@ -116,6 +117,8 @@ func _note_homes() -> void:
 		for step in ceili(rail.route_length() / SolidGrid.TILE) + 1:
 			var point := rail.to_global(rail.point_at(step * SolidGrid.TILE))
 			_homes.append(Rect2(point, Vector2.ZERO).grow(SolidGrid.TILE * 0.5))
+	for home in _homes:
+		_home_buckets.add(home)
 
 
 func _look() -> void:
@@ -193,8 +196,20 @@ func _forget(thing: SeenThing) -> void:
 func _track_ground(layer: TileMapLayer) -> void:
 	if not layer.collision_enabled or layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
 		return
+	if _has_one_shift(layer):
+		var shift := _cell_of(layer.to_global(layer.map_to_local(Vector2i.ZERO)))
+		for cell in layer.get_used_cells():
+			_solid_cells[cell + shift] = true
+		return
 	for cell in layer.get_used_cells():
 		_solid_cells[_cell_of(layer.to_global(layer.map_to_local(cell)))] = true
+
+
+# moved by whole pixels only, so one shift fits all its cells
+func _has_one_shift(layer: TileMapLayer) -> bool:
+	var at := layer.global_transform
+	var tiles := layer.tile_set
+	return at.x == Vector2.RIGHT and at.y == Vector2.DOWN and at.origin == at.origin.round() and tiles.tile_shape == TileSet.TILE_SHAPE_SQUARE and tiles.tile_size == Vector2i.ONE * SolidGrid.TILE
 
 
 func _middle_of(node: Node2D) -> Vector2:

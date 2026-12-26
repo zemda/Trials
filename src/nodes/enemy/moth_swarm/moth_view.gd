@@ -24,6 +24,7 @@ const FEELS := 70.0
 const OFF := 4.0
 const FLAT := 10.0
 const FLAPS := Vector2(24.0, 60.0)
+const SWARM_FIRST_LOOK := SwarmPicture.SHADER
 
 var _swarm: Swarm
 var _flock: MothFlock

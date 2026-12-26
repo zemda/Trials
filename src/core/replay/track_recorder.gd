@@ -15,16 +15,36 @@ var _near := false
 var _since := -1
 var _track: RecordedTrack
 var _missed := 0
+var _due := 0
+var _sources: Dictionary[Node, ReplayTrack]
 
 
-func _init(level: Node, source: ReplayTrack, names: NameTable) -> void:
+# sources is shared by the recorders and emptied after each sample
+func _init(level: Node, path: String, source: ReplayTrack, pose: ReplayPose, at_rest: PackedInt32Array,
+		changed: bool, sources: Dictionary[Node, ReplayTrack]) -> void:
 	_level = level
-	_names = names
-	_path = String(level.get_path_to(source.target()))
-	_bind(source)
-	_read()
-	_at_rest = _row.duplicate()
-	_changed = _pose != null or source.always
+	_path = path
+	_source = source
+	_pose = pose
+	_at_rest = at_rest
+	_row = at_rest.duplicate()
+	_changed = changed
+	_sources = sources
+
+
+static func width(pose: ReplayPose) -> int:
+	return RecordedTrack.POSE + (pose.stride() if pose != null else 0)
+
+
+static func read(source: ReplayTrack, pose: ReplayPose, row: PackedInt32Array, names: NameTable) -> void:
+	var place := source.read_pos()
+	row[RecordedTrack.X] = roundi(place.x * RecordedTrack.GRAIN)
+	row[RecordedTrack.Y] = roundi(place.y * RecordedTrack.GRAIN)
+	row[RecordedTrack.TURN] = roundi(source.read_rot() * RecordedTrack.TURN_GRAIN)
+	row[RecordedTrack.LOOK] = (RecordedTrack.SHOWN if source.read_visible() else 0) \
+			| (RecordedTrack.FLIPPED if source.read_flip() else 0)
+	if pose != null:
+		pose.write(row, RecordedTrack.POSE, names)
 
 
 func begin_part(names: NameTable) -> void:
@@ -32,28 +52,34 @@ func begin_part(names: NameTable) -> void:
 	_track = null
 	_since = -1
 	_missed = 0
+	_due = 0
 
 
-func sample(part: RecordingPart, around: Vector2) -> void:
+# gives back the source of a far thing
+func sample(part: RecordingPart, around: Vector2) -> ReplayTrack:
+	# samples left out while it was far
+	_missed += part.samples - _due
+	_due = part.samples + 1
 	var is_there := _find_source()
 	if is_there:
 		_near = _source.is_near(around, SLACK if _near else 0.0)
 	if not _near:
 		_since = -1
 		_missed += 1
-		return
+		return _source if is_there and _source.is_near_parent() else null
 	if _since < 0:
 		_since = part.samples
 	if is_there:
-		_read()
+		read(_source, _pose, _row, _names)
 	else:
 		_row[RecordedTrack.LOOK] = 0
 	if _track == null and not _begins(part):
-		return
+		return null
 	if _missed > 0:
 		_repeat(_hidden(), _missed)
 		_missed = 0
 	_track.rows.append_array(_row)
+	return null
 
 
 func _begins(part: RecordingPart) -> bool:
@@ -73,17 +99,6 @@ func _begins(part: RecordingPart) -> bool:
 	_missed = 0
 	_repeat(_at_rest, part.samples - first)
 	return true
-
-
-func _read() -> void:
-	var place := _source.read_pos()
-	_row[RecordedTrack.X] = roundi(place.x * RecordedTrack.GRAIN)
-	_row[RecordedTrack.Y] = roundi(place.y * RecordedTrack.GRAIN)
-	_row[RecordedTrack.TURN] = roundi(_source.read_rot() * RecordedTrack.TURN_GRAIN)
-	_row[RecordedTrack.LOOK] = (RecordedTrack.SHOWN if _source.read_visible() else 0) \
-			| (RecordedTrack.FLIPPED if _source.read_flip() else 0)
-	if _pose != null:
-		_pose.write(_row, RecordedTrack.POSE, _names)
 
 
 func _differs() -> bool:
@@ -110,7 +125,9 @@ func _find_source() -> bool:
 	var node := _level.get_node_or_null(_path)
 	if node == null or node.is_queued_for_deletion():
 		return false
-	var source := ReplayTrack.find(node)
+	if _sources.is_empty():
+		_sources.assign(ReplayTrack.by_target(node.get_tree()))
+	var source: ReplayTrack = _sources.get(node)
 	if source != null:
 		_bind(source)
 	return source != null
@@ -119,4 +136,4 @@ func _find_source() -> bool:
 func _bind(source: ReplayTrack) -> void:
 	_source = source
 	_pose = source.make_pose()
-	_row.resize(RecordedTrack.POSE + (_pose.stride() if _pose != null else 0))
+	_row.resize(width(_pose))

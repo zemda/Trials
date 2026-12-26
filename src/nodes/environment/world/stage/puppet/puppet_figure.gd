@@ -44,9 +44,9 @@ var _wants_to := false
 var _will := 0.0
 var _last_place := Vector2.ZERO
 var _last_velocity := Vector2.ZERO
-var _climbed := TiedString.new()
-var _figure := PosePicture.new()
-var _fists := PosePicture.new()
+@onready var _climbed := TiedString.new()
+@onready var _figure := PosePicture.new()
+@onready var _fists := PosePicture.new()
 var _moved_in := 0
 var _costume: Costume
 var _look: CostumeLook

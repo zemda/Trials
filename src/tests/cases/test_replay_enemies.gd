@@ -26,10 +26,11 @@ func test_every_enemy_and_hazard_is_recorded() -> void:
 		var untracked := PackedStringArray()
 		var shades := 0
 		var part := await _record(level)
+		var tracks := ReplayTrack.by_target(level.get_tree())
 		for node in level.find_children("*", "Node2D", true, true):
 			var scene := node.scene_file_path
 			if scene.begins_with("res://nodes/enemy/") or scene.begins_with("res://nodes/hazard/"):
-				if ReplayTrack.find(node) == null:
+				if not tracks.has(node):
 					untracked.append(str(level.get_path_to(node)))
 		for track in part.tracks:
 			if level.get_node_or_null(track.path) is Shade:

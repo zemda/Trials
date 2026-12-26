@@ -5,6 +5,7 @@ extends Node2D
 const DEAD := &"DEAD"
 const JUMP := 80.0
 const SETTLES := 2.0
+const FIRST_LOOK: Array[Shader] = [CreatureSkin.SHADER, CreatureLight.SHADER]
 
 @export var sheet: CreatureSheet
 @export var moments: Moments

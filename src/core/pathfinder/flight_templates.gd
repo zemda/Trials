@@ -11,253 +11,270 @@ const CONTACT_EPSILON := 0.02
 
 var max_rise := 0
 var reach := PackedInt32Array()
+var farthest := 0
 
 var _profile: MovementProfile
-var _snapshot: TileSnapshot
-var _templates: Dictionary[int, Array] = {}
-var _vertical_ticks: Dictionary[Vector2, int] = {}
+var _dt: float
+var _size: Vector2
+var _tiles: Rect2i
+var _width: int
+var _kinds: PackedByteArray
+var _start: Vector2
+var _inner := Rect2i()
 
+# flights of a slot are _first up to _end, cheapest first
+var _first := PackedInt32Array()
+var _end := PackedInt32Array()
+var _move := PackedByteArray()
+var _velocity := PackedVector2Array()
+var _ticks := PackedInt32Array()
+var _cost := PackedFloat32Array()
+var _landing_x := PackedFloat32Array()
+var _bounds: Array[Rect2i] = []
+# swept cells as index offsets from the start cell
+var _cell_first := PackedInt32Array()
+var _cell_end := PackedInt32Array()
+var _cells := PackedInt32Array()
 
-class Template:
-	var dx: int
-	var dy: int
-	var move: NavStep.Type
-	var velocity: Vector2
-	var ticks: int
-	var cost: float
-	var landing_x: float
-	var flight: JumpTrajectory
-	var swept := false
-	var relative: Array[Vector2i] = []
-	var cells := PackedInt32Array()
-	var min_cell := Vector2i.ZERO
-	var max_cell := Vector2i.ZERO
+var _climbs: Array[PackedVector2Array] = []
+var _apexes := PackedInt32Array()
+var _lands := PackedInt32Array()
+var _overhang := 0
+var _top := PackedFloat64Array()
+var _bottom := PackedFloat64Array()
 
 
 func _init(profile: MovementProfile, snapshot: TileSnapshot) -> void:
 	_profile = profile
-	_snapshot = snapshot
-	_compute_reach()
+	_dt = profile.delta_time()
+	_size = snapshot.cell_size
+	_tiles = Rect2i(0, 0, snapshot.width, snapshot.height)
+	_width = snapshot.width
+	_kinds = snapshot.kinds
+	_start = Vector2(_size.x * 0.5, _size.y - profile.body_size.y * 0.5)
+	_climb()
+	_overhang = ceili(profile.body_size.x / _size.x) + 1
+	_top.resize(farthest + 1 + _overhang * 2)
+	_bottom.resize(_top.size())
+	_first.resize(reach.size() * (farthest * 2 + 1))
+	_end.resize(_first.size())
+	_lands.resize(JUMP_FRACTIONS.size())
+	var walks: Dictionary[float, JumpTrajectory] = {}
+	for dy in range(-max_rise, MAX_DROP_CELLS + 1):
+		for jump in _lands.size():
+			_lands[jump] = _landing_tick(jump, dy)
+		var middle := (dy + max_rise) * (farthest * 2 + 1) + farthest
+		for dx in range(1, reach[dy + max_rise] + 1):
+			var flight := _ticks.size()
+			_add_flights(dx, dy, 0.0, walks)
+			if _ticks.size() == flight:
+				_add_flights(dx, dy, -NEAR_LANDING, walks)
+			var mirrored := _ticks.size()
+			_add_mirrored(flight, mirrored)
+			_first[middle + dx] = flight
+			_end[middle + dx] = mirrored
+			_first[middle - dx] = mirrored
+			_end[middle - dx] = _ticks.size()
+	var all := Rect2i()
+	for box in _bounds:
+		all = all.merge(box)
+	_inner = Rect2i(-all.position, (_tiles.size + Vector2i.ONE - all.size).max(Vector2i.ZERO))
 
 
-func farthest_reach() -> int:
-	var far := 0
-	for cells in reach:
-		far = maxi(far, cells)
-	return far
+func add_clear(edges: GraphEdgeWriter, node: int, grid: Vector2i, landings: Array[Vector4i], count: int) -> void:
+	var base := grid.y * _width + grid.x
+	var inner := _inner.has_point(grid)
+	for k in count:
+		var landing := landings[k]
+		var slot := (landing.y + max_rise) * (farthest * 2 + 1) + farthest + landing.x
+		for flight in range(_first[slot], _end[slot]):
+			if landing.w & (1 << _move[flight]) == 0 or not (inner or _stays_inside(grid, flight)):
+				continue
+			var from := _cell_first[flight]
+			var blocked := -1
+			for i in range(from, _cell_end[flight]):
+				if _kinds[base + _cells[i]] != TileSnapshot.Kind.EMPTY:
+					blocked = i
+					break
+			if blocked < 0:
+				edges.add(node, landing.z, _move[flight] as NavStep.Type, _cost[flight], _velocity[flight],
+						_ticks[flight], _landing_x[flight])
+				break
+			# what blocks here often blocks from the next cell too
+			var cell := _cells[blocked]
+			_cells[blocked] = _cells[from]
+			_cells[from] = cell
 
 
-func _compute_reach() -> void:
-	var size := _snapshot.cell_size
-	max_rise = 0
-	while max_rise < 32:
-		var flight := JumpTrajectory.simulate(_profile, Vector2(0.0, -_profile.jump_speed), 0.0,
-				JumpTrajectory.MAX_TICKS, -(max_rise + 1) * size.y)
-		if flight.landing_tick <= 0:
-			break
-		max_rise += 1
-	reach.resize(max_rise + MAX_DROP_CELLS + 1)
-	for i in reach.size():
-		var dy := i - max_rise
-		var flight := JumpTrajectory.simulate(_profile, Vector2(0.0, -_profile.jump_speed), 0.0,
-				JumpTrajectory.MAX_TICKS, dy * size.y)
-		var ticks := maxi(flight.landing_tick, 0)
-		var distance := _profile.run_speed * ticks * _profile.delta_time() + NEAR_LANDING
-		reach[i] = ceili(distance / size.x)
+func _stays_inside(grid: Vector2i, flight: int) -> bool:
+	var box := _bounds[flight]
+	return _tiles.encloses(Rect2i(grid + box.position, box.size))
 
 
-func is_clear(grid: Vector2i, template: Template) -> bool:
-	if not template.swept:
-		_sweep(template)
-	if grid.x + template.min_cell.x < 0 or grid.y + template.min_cell.y < 0 \
-			or grid.x + template.max_cell.x >= _snapshot.width or grid.y + template.max_cell.y >= _snapshot.height:
-		return false
-	var kinds := _snapshot.kinds
-	var base := grid.y * _snapshot.width + grid.x
-	for offset in template.cells:
-		if kinds[base + offset] != TileSnapshot.Kind.EMPTY:
-			return false
-	return true
-
-
-func templates_for(dx: int, dy: int) -> Array:
-	var key := _template_key(dx, dy)
-	if _templates.has(key):
-		return _templates[key]
-	var size := _snapshot.cell_size
-	var direction := signf(dx)
-	var speeds: Array[float] = []
-	if dy > 0:
-		speeds.append(0.0)
+# height over time does not depend on the distance
+func _climb() -> void:
 	for fraction in JUMP_FRACTIONS:
-		speeds.append(fraction * _profile.jump_speed)
-
-	var list: Array[Template] = []
-	var dt := _profile.delta_time()
-	for landing_x: float in [0.0, -direction * NEAR_LANDING]:
-		var offset := Vector2(dx * size.x + landing_x, dy * size.y)
-		for speed in speeds:
-			var flight: JumpTrajectory = null
-			var velocity: Vector2
-			var ticks: int
-			if speed == 0.0:
-				flight = JumpTrajectory.solve(_profile, offset, size.x * 0.5)
-				if flight == null:
-					continue
-				velocity = flight.launch_velocity
-				ticks = flight.landing_tick
-			else:
-				ticks = _jump_landing_tick(speed, dy)
-				if ticks <= 0:
-					continue
-				var horizontal := absf(offset.x) / (ticks * dt)
-				if horizontal > _profile.run_speed + 0.001:
-					continue
-				velocity = Vector2(direction * horizontal, -speed)
-			var template := Template.new()
-			template.dx = dx
-			template.dy = dy
-			template.move = NavStep.Type.DROP if speed == 0.0 else NavStep.Type.JUMP
-			template.velocity = velocity
-			template.ticks = ticks
-			template.cost = ticks * dt + (DROP_PENALTY if speed == 0.0 else JUMP_PENALTY)
-			template.landing_x = landing_x
-			template.flight = flight
-			list.append(template)
-		if not list.is_empty():
-			break
-	list.sort_custom(func(a: Template, b: Template) -> bool: return a.cost < b.cost)
-	_templates[key] = list
-	return list
+		var climb := JumpTrajectory.simulate(_profile, Vector2(0.0, -fraction * _profile.jump_speed), 0.0,
+				JumpTrajectory.MAX_TICKS, MAX_DROP_CELLS * _size.y).positions
+		var apex := 0
+		while apex + 1 < climb.size() and climb[apex + 1].y < climb[apex].y:
+			apex += 1
+		_climbs.append(climb)
+		_apexes.append(apex)
+	var full := _climbs.size() - 1
+	while max_rise < 32 and _climbs[full][_apexes[full]].y < -(max_rise + 1) * _size.y:
+		max_rise += 1
+	for dy in range(-max_rise, MAX_DROP_CELLS + 1):
+		var distance := _profile.run_speed * _landing_tick(full, dy) * _dt + NEAR_LANDING
+		reach.append(ceili(distance / _size.x))
+		farthest = maxi(farthest, reach[-1])
 
 
-func _jump_landing_tick(speed: float, dy: int) -> int:
-	var key := Vector2(speed, dy)
-	if not _vertical_ticks.has(key):
-		var flight := JumpTrajectory.simulate(_profile, Vector2(0.0, -speed), 0.0, JumpTrajectory.MAX_TICKS,
-				dy * _snapshot.cell_size.y)
-		_vertical_ticks[key] = flight.landing_tick
-	return _vertical_ticks[key]
+func _landing_tick(jump: int, dy: int) -> int:
+	var climb := _climbs[jump]
+	for tick in range(_apexes[jump] + 1, climb.size()):
+		if climb[tick].y >= dy * _size.y:
+			return tick if climb[tick - 1].y < dy * _size.y else 0
+	return 0
 
 
-static func _template_key(dx: int, dy: int) -> int:
-	return (dy + 512) * 1024 + dx + 512
+func _add_flights(dx: int, dy: int, short: float, walks: Dictionary[float, JumpTrajectory]) -> void:
+	var offset := Vector2(dx * _size.x + short, dy * _size.y)
+	var drop := JumpTrajectory.solve(_profile, offset, _size.x * 0.5, walks)
+	for jump in _lands.size():
+		var tick := _lands[jump]
+		if tick == 0:
+			continue
+		var speed := offset.x / (tick * _dt)
+		if speed > _profile.run_speed + 0.001:
+			continue
+		if drop != null and drop.landing_tick * _dt + DROP_PENALTY <= tick * _dt + JUMP_PENALTY:
+			_add_drop(drop, short)
+			drop = null
+		var launch := Vector2(speed, -JUMP_FRACTIONS[jump] * _profile.jump_speed)
+		_sweep(_jump_path(jump, launch, tick, offset.y), 1, _apexes[jump])
+		_add(NavStep.Type.JUMP, launch, tick, tick * _dt + JUMP_PENALTY, short)
+	if drop != null:
+		_add_drop(drop, short)
 
 
-func _sweep(template: Template) -> void:
-	template.swept = true
-	var mirror := _mirror_of(template)
-	if mirror != null:
-		for cell in mirror.relative:
-			_add_swept_cell(template, Vector2i(-cell.x, cell.y))
-		template.flight = null
+func _add_drop(drop: JumpTrajectory, short: float) -> void:
+	var path := drop.positions
+	for tick in path.size():
+		path[tick] += _start
+	_sweep(path, drop.leave_tick, 0)
+	_add(NavStep.Type.DROP, drop.launch_velocity, drop.landing_tick, drop.landing_tick * _dt + DROP_PENALTY, short)
+
+
+func _jump_path(jump: int, launch: Vector2, tick: int, drop: float) -> PackedVector2Array:
+	var path := _climbs[jump].slice(0, tick + 1)
+	path[tick].y = drop
+	var step := Vector2(launch.x, 0.0) * _dt
+	var along := Vector2.ZERO
+	for i in tick + 1:
+		path[i] = _start + (path[i] + along)
+		along += step
+	return path
+
+
+func _add(type: NavStep.Type, launch: Vector2, tick: int, seconds: float, short: float) -> void:
+	_move.append(type)
+	_velocity.append(launch)
+	_ticks.append(tick)
+	_cost.append(seconds)
+	_landing_x.append(short)
+	_cell_first.append(_cells.size())
+	var mirrored := PackedInt32Array()
+	var low := Vector2i.MAX
+	var high := Vector2i.MIN
+	for i in _top.size():
+		if _top[i] == INF:
+			continue
+		var column := i - _overhang
+		var from := floori(_top[i] / _size.y)
+		var to := ceili(_bottom[i] / _size.y)
+		for row in range(from, to):
+			_cells.append(row * _width + column)
+			mirrored.append(row * _width - column)
+		low = low.min(Vector2i(column, from))
+		high = high.max(Vector2i(column + 1, to))
+	_cell_end.append(_cells.size())
+	_cells.append_array(mirrored)
+	_bounds.append(Rect2i(low, high - low))
+
+
+func _add_mirrored(from: int, to: int) -> void:
+	for flight in range(from, to):
+		_move.append(_move[flight])
+		_velocity.append(Vector2(-_velocity[flight].x, _velocity[flight].y))
+		_ticks.append(_ticks[flight])
+		_cost.append(_cost[flight])
+		_landing_x.append(absf(_landing_x[flight]))
+		_cell_first.append(_cell_end[flight])
+		_cell_end.append(_cell_end[flight] * 2 - _cell_first[flight])
+		var box := _bounds[flight]
+		_bounds.append(Rect2i(1 - box.end.x, box.position.y, box.size.x, box.size.y))
+
+
+func _sweep(path: PackedVector2Array, leave_tick: int, apex: int) -> void:
+	_top.fill(INF)
+	_bottom.fill(-INF)
+	var last := path.size() - 1
+	if _profile.shape == MovementProfile.Shape.CIRCLE:
+		var radius := _profile.radius()
+		_cover_circles(path, 1, leave_tick - 1, 1, radius - CONTACT_EPSILON)
+		_roll(path, leave_tick, last - 1, apex, radius + FLIGHT_MARGIN)
+		_roll(path, last - 1, last, apex, radius - CONTACT_EPSILON)
+	else:
+		_slide(path, 0, leave_tick, -CONTACT_EPSILON)
+		_slide(path, leave_tick, last - 1, FLIGHT_MARGIN)
+		_slide(path, last - 1, last, -CONTACT_EPSILON)
+
+
+func _slide(path: PackedVector2Array, from: int, to: int, margin: float) -> void:
+	var extent := _profile.body_size * 0.5 + Vector2(margin, margin)
+	for i in range(from, to):
+		var low := path[i].min(path[i + 1]) - extent
+		var high := path[i].max(path[i + 1]) + extent
+		for column in range(floori(low.x / _size.x) + _overhang, ceili(high.x / _size.x) + _overhang):
+			_top[column] = minf(_top[column], low.y)
+			_bottom[column] = maxf(_bottom[column], high.y)
+
+
+# column extremes are at the ends, the apex or over an edge
+func _roll(path: PackedVector2Array, from: int, to: int, apex: int, radius: float) -> void:
+	if from >= to:
 		return
-	var flight := template.flight
-	template.flight = null
-	var size := _snapshot.cell_size
-	if flight == null:
-		flight = JumpTrajectory.simulate(_profile, template.velocity, size.x * 0.5, template.ticks + 1,
-				template.dy * size.y + 0.0)
-		if flight.landing_tick != template.ticks:
-			_add_swept_cell(template, Vector2i(0, 1))
-			return
-	var start := Vector2(size.x * 0.5, size.y - _profile.body_size.y * 0.5)
-	var half := _profile.body_size * 0.5
-	var radius := _profile.radius()
-	var circle := _profile.shape == MovementProfile.Shape.CIRCLE
-	var on_floor_until := flight.leave_tick if flight.launch_velocity.y >= 0.0 else 1
-	var last := flight.positions.size() - 1
-	var seen: Dictionary[int, bool] = {}
+	_cover_circles(path, from, to, to - from, radius)
+	var peak := path[clampi(apex, from, to)]
+	var column := floori(peak.x / _size.x) + _overhang
+	_top[column] = minf(_top[column], peak.y - radius)
 
-	for tick in range(1, last + 1):
-		var b := start + flight.positions[tick]
-		var touching := tick <= on_floor_until or tick == last
-		var rolling := circle and tick <= on_floor_until
-		var a := b if rolling else start + flight.positions[tick - 1]
-		var margin := (radius if circle else 0.0) + (-CONTACT_EPSILON if touching else FLIGHT_MARGIN)
-		var extent := Vector2(margin, margin) if circle else half + Vector2(margin, margin)
-		var low := a.min(b) - extent
-		var high := a.max(b) + extent
-		for row in range(floori(low.y / size.y), floori(high.y / size.y) + 1):
-			for column in range(floori(low.x / size.x), floori(high.x / size.x) + 1):
-				var key := row * 4096 + column
-				if seen.has(key):
-					continue
-				var cell_min := Vector2(column * size.x, row * size.y)
-				var cell_max := cell_min + size
-				var hit: bool
-				if circle:
-					hit = _segment_rect_distance(a, b, cell_min, cell_max) < margin
-				else:
-					hit = high.x - cell_min.x > 0.0 and cell_max.x - low.x > 0.0 \
-							and high.y - cell_min.y > 0.0 and cell_max.y - low.y > 0.0
-				if not hit:
-					continue
-				seen[key] = true
-				_add_swept_cell(template, Vector2i(column, row))
+	var over := ceili((path[from].x - radius) / _size.x)
+	for i in range(from, to):
+		var a := path[i]
+		var along := path[i + 1] - a
+		var lean := radius * along.y / along.length()
+		while over * _size.x <= a.x + along.x + lean:
+			var x := over * _size.x
+			var at := maxf(x - lean - a.x, 0.0)
+			var gap := a.x + at - x
+			column = over + _overhang - (1 if x <= peak.x else 0)
+			_top[column] = minf(_top[column], a.y + at * along.y / along.x - sqrt(radius * radius - gap * gap))
+			over += 1
+		var under := ceili((a.x - lean) / _size.x)
+		while under * _size.x <= a.x + along.x - lean:
+			column = under + _overhang - (0 if along.y < 0.0 else 1)
+			var at := under * _size.x + lean - a.x
+			_bottom[column] = maxf(_bottom[column], a.y + at * along.y / along.x + sqrt(radius * radius - lean * lean))
+			under += 1
 
 
-func _mirror_of(template: Template) -> Template:
-	var key := _template_key(-template.dx, template.dy)
-	if not _templates.has(key):
-		return null
-	for other: Template in _templates[key]:
-		if other.swept and other.flight == null and other.move == template.move \
-				and is_equal_approx(other.velocity.y, template.velocity.y) \
-				and is_equal_approx(other.landing_x, -template.landing_x) and not other.relative.is_empty():
-			return other
-	return null
-
-
-func _add_swept_cell(template: Template, cell: Vector2i) -> void:
-	if template.relative.is_empty():
-		template.min_cell = cell
-		template.max_cell = cell
-	template.relative.append(cell)
-	template.cells.append(cell.y * _snapshot.width + cell.x)
-	template.min_cell = template.min_cell.min(cell)
-	template.max_cell = template.max_cell.max(cell)
-
-
-static func _segment_rect_distance(a: Vector2, b: Vector2, rect_min: Vector2, rect_max: Vector2) -> float:
-	var best := minf(_point_rect_distance(a, rect_min, rect_max), _point_rect_distance(b, rect_min, rect_max))
-	if best == 0.0:
-		return 0.0
-	var d := b - a
-	var t0 := 0.0
-	var t1 := 1.0
-	if absf(d.x) > 0.000001:
-		var ta := (rect_min.x - a.x) / d.x
-		var tb := (rect_max.x - a.x) / d.x
-		t0 = maxf(t0, minf(ta, tb))
-		t1 = minf(t1, maxf(ta, tb))
-	elif a.x < rect_min.x or a.x > rect_max.x:
-		t1 = -1.0
-	if absf(d.y) > 0.000001:
-		var ta := (rect_min.y - a.y) / d.y
-		var tb := (rect_max.y - a.y) / d.y
-		t0 = maxf(t0, minf(ta, tb))
-		t1 = minf(t1, maxf(ta, tb))
-	elif a.y < rect_min.y or a.y > rect_max.y:
-		t1 = -1.0
-	if t0 <= t1:
-		return 0.0
-	best = minf(best, _point_segment_distance(rect_min, a, b))
-	best = minf(best, _point_segment_distance(rect_max, a, b))
-	best = minf(best, _point_segment_distance(Vector2(rect_max.x, rect_min.y), a, b))
-	return minf(best, _point_segment_distance(Vector2(rect_min.x, rect_max.y), a, b))
-
-
-static func _point_rect_distance(point: Vector2, rect_min: Vector2, rect_max: Vector2) -> float:
-	var dx := maxf(maxf(rect_min.x - point.x, 0.0), point.x - rect_max.x)
-	var dy := maxf(maxf(rect_min.y - point.y, 0.0), point.y - rect_max.y)
-	return sqrt(dx * dx + dy * dy)
-
-
-static func _point_segment_distance(point: Vector2, a: Vector2, b: Vector2) -> float:
-	var d := b - a
-	var length_squared := d.length_squared()
-	if length_squared <= 0.0:
-		return point.distance_to(a)
-	var t := clampf((point - a).dot(d) / length_squared, 0.0, 1.0)
-	return point.distance_to(a + d * t)
+func _cover_circles(path: PackedVector2Array, from: int, to: int, step: int, radius: float) -> void:
+	for tick in range(from, to + 1, step):
+		var centre := path[tick]
+		for column in range(floori((centre.x - radius) / _size.x), ceili((centre.x + radius) / _size.x)):
+			var gap := maxf(maxf(column * _size.x - centre.x, centre.x - (column + 1) * _size.x), 0.0)
+			var half := sqrt(radius * radius - gap * gap)
+			_top[column + _overhang] = minf(_top[column + _overhang], centre.y - half)
+			_bottom[column + _overhang] = maxf(_bottom[column + _overhang], centre.y + half)

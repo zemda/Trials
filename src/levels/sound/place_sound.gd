@@ -40,7 +40,8 @@ func _ready() -> void:
 	_player = GameManager.get_player()
 	_look.collision_mask = WORLD_LAYER
 	_outside = _level.kit
-	_inside = _background.zone_theme.sound
+	var inside := _background.inside_theme()
+	_inside = inside.sound if inside != null else null
 	if _inside != null:
 		_zones = _background.zones()
 	for side: float in [-SIDE, SIDE]:

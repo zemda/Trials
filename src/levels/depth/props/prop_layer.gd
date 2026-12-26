@@ -17,12 +17,13 @@ func build(context: DepthContext) -> void:
 			await get_tree().process_frame
 
 
-func claim(spots: Array[Vector3i]) -> bool:
-	if spots.any(func(spot: Vector3i) -> bool: return _claimed.has(spot)):
-		return false
+func has_claimed(spots: Array[Vector3i]) -> bool:
+	return spots.any(func(spot: Vector3i) -> bool: return _claimed.has(spot))
+
+
+func claim(spots: Array[Vector3i]) -> void:
 	for spot in spots:
 		_claimed[spot] = true
-	return true
 
 
 func spawn(scene: PackedScene, at: Vector2) -> Node2D:

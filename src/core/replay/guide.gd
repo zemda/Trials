@@ -2,8 +2,11 @@ class_name Guide
 extends Resource
 
 const ORIGIN_SLACK := 8.0
+const BLOCK := 64
 
 @export var legs: Array[GuideLeg] = []
+
+var _spans: Dictionary[GuideLeg, PackedVector4Array] = {}
 
 
 static func path_for(level_scene: String) -> String:
@@ -47,7 +50,29 @@ func leg_from(origin: Vector2) -> GuideLeg:
 func passes(area: Rect2) -> bool:
 	for leg in legs:
 		var player := leg.player()
-		for i in player.size():
-			if area.has_point(player.place_at(i)):
-				return true
+		var spans := _spans_of(leg, player)
+		for block in spans.size():
+			var span := spans[block]
+			if span.z < area.position.x or span.x >= area.end.x or span.w < area.position.y or span.y >= area.end.y:
+				continue
+			for i in range(block * BLOCK, mini((block + 1) * BLOCK, player.size())):
+				if area.has_point(player.place_at(i)):
+					return true
 	return false
+
+
+# corners around each block of samples, a block away from the area is skipped whole
+func _spans_of(leg: GuideLeg, player: RecordedTrack) -> PackedVector4Array:
+	if _spans.has(leg):
+		return _spans[leg]
+	var spans := PackedVector4Array()
+	for from in range(0, player.size(), BLOCK):
+		var low := player.place_at(from)
+		var high := low
+		for i in range(from + 1, mini(from + BLOCK, player.size())):
+			var place := player.place_at(i)
+			low = low.min(place)
+			high = high.max(place)
+		spans.append(Vector4(low.x, low.y, high.x, high.y))
+	_spans[leg] = spans
+	return spans

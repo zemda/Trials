@@ -31,6 +31,10 @@ func read_flip() -> bool:
 	return false
 
 
+func is_near_parent() -> bool:
+	return false
+
+
 func is_near(point: Vector2, slack: float) -> bool:
 	return hand.place_now() != null and super(point, slack)
 

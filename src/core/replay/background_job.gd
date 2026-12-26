@@ -15,10 +15,10 @@ func _notification(what: int) -> void:
 		WorkerThreadPool.wait_for_task_completion(_task)
 
 
-func start(job: Callable) -> void:
+func start(job: Callable, urgent := false) -> void:
 	finish()
 	_worker = job.get_object()
-	_task = WorkerThreadPool.add_task(_work.bind(job))
+	_task = WorkerThreadPool.add_task(_work.bind(job), urgent)
 
 
 func is_running() -> bool:

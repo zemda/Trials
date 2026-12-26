@@ -6,7 +6,7 @@ const MAX_ZONES := 4
 const MAX_BOUNDS := 4
 const VIEW_MARGIN := 32.0
 
-static var _mouth_rows: Dictionary[Texture2D, Vector2i] = {}
+static var _mouth_rows: Dictionary[String, Vector2i] = {}
 
 var _zones: Array[Rect2] = []
 var _outside := false
@@ -79,6 +79,10 @@ static func _packed(rects: Array[Rect2], count: int) -> PackedVector4Array:
 
 
 static func _rows_of(mouth: Texture2D) -> Vector2i:
-	if not _mouth_rows.has(mouth):
-		_mouth_rows[mouth] = Vector2i(mouth.get_image().get_used_rect().position.y, mouth.get_height())
-	return _mouth_rows[mouth]
+	var path := mouth.resource_path
+	if _mouth_rows.has(path):
+		return _mouth_rows[path]
+	var rows := Vector2i(mouth.get_image().get_used_rect().position.y, mouth.get_height())
+	if not path.is_empty():
+		_mouth_rows[path] = rows
+	return rows

@@ -189,11 +189,18 @@ func _go(named: StringName) -> void:
 
 
 func trace_surface(map: TileMapLayer, near: Vector2) -> SpiderSurface:
+	var reach := patrol_distance + TRACE_MARGIN
+	var kept := SpiderSurface.kept_on(map)
+	var place := "%s %d" % [get_path(), perches.size()]
+	if kept.has(place) and kept[place].still_fits(map, near, reach):
+		kept[place].forget_asked()
+		return kept[place]
 	var traced := SpiderSurface.new()
-	if not traced.trace(map, near, patrol_distance + TRACE_MARGIN, SNAP_DISTANCE):
+	if not traced.trace(map, near, reach, SNAP_DISTANCE):
 		return null
 	traced.build_body_path(BODY_HEIGHT)
 	traced.build_rest_offsets(SpiderLegs.REST)
+	kept[place] = traced
 	return traced
 
 

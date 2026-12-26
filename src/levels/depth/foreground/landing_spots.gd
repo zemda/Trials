@@ -9,7 +9,8 @@ var _runs: Dictionary[int, Array] = {}
 static func from_cells(solid: Dictionary) -> LandingSpots:
 	var spots := LandingSpots.new()
 	for cell: Vector2i in solid:
-		if not _is_top(solid, cell) or _is_top(solid, cell + Vector2i.LEFT):
+		# most cells are buried and leave here without a call
+		if solid.has(cell + Vector2i.UP) or _is_top(solid, cell + Vector2i.LEFT):
 			continue
 		var last := cell.x
 		while _is_top(solid, Vector2i(last + 1, cell.y)):

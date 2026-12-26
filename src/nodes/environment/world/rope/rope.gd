@@ -29,7 +29,9 @@ func _ready() -> void:
 		settings = RopeSettings.new()
 	_swing = RopeSwing.new(self)
 	if is_long():
-		_solver = LongRopeSolver.new(self, _swing)
+		var long_solver := LongRopeSolver.new(self, _swing)
+		long_solver.settle_ahead(1.0 / Engine.physics_ticks_per_second)
+		_solver = long_solver
 	else:
 		_solver = ShortRopeSolver.new(self, _swing)
 

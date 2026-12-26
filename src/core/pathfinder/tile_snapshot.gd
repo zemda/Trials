@@ -21,17 +21,32 @@ static func from_tile_map(tile_map: TileMapLayer) -> TileSnapshot:
 	snapshot.width = used.size.x + MARGIN * 2
 	snapshot.height = used.size.y + MARGIN * 2
 	snapshot.kinds.resize(snapshot.width * snapshot.height)
-	if not tile_map.collision_enabled:
-		return snapshot
-
-	for cell in tile_map.get_used_cells():
-		var data := tile_map.get_cell_tile_data(cell)
-		if data == null:
-			continue
-		var kind := _classify(data, tile_map.get_cell_alternative_tile(cell), snapshot.cell_size)
-		if kind != Kind.EMPTY:
-			snapshot.kinds[snapshot.index(cell)] = kind
+	if tile_map.collision_enabled:
+		snapshot._read_cells(tile_map)
 	return snapshot
+
+
+# tile_map_data: version, then x y source atlas_x atlas_y alternative per cell, u16 each
+func _read_cells(tile_map: TileMapLayer) -> void:
+	var cells := tile_map.tile_map_data.slice(2).to_int32_array()
+	var kind_of: Dictionary[Vector2i, int] = {}
+	var tile := Vector2i(-1, -1)
+	var kind: int = Kind.EMPTY
+	for i in range(0, cells.size(), 3):
+		var x := (cells[i] - origin.x) & 0xFFFF
+		var y := (cells[i] >> 16) - origin.y
+		if cells[i + 1] != tile.x or cells[i + 2] != tile.y:
+			tile = Vector2i(cells[i + 1], cells[i + 2])
+			if not kind_of.has(tile):
+				kind_of[tile] = _tile_kind(tile_map, origin + Vector2i(x, y))
+			kind = kind_of[tile]
+		if kind != Kind.EMPTY:
+			kinds[y * width + x] = kind
+
+
+func _tile_kind(tile_map: TileMapLayer, cell: Vector2i) -> int:
+	var data := tile_map.get_cell_tile_data(cell)
+	return Kind.EMPTY if data == null else _classify(data, tile_map.get_cell_alternative_tile(cell), cell_size)
 
 
 func duplicate_snapshot() -> TileSnapshot:

@@ -5,6 +5,7 @@ signal area_level_completed
 
 const TILE := 16.0
 const FASTEST := 480.0
+const FIRST_LOOK := Dark.SHADER
 
 ## in tiles
 @export var size := Vector2i(4, 2)
