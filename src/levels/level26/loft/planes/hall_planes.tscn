@@ -78,15 +78,14 @@ shader_parameter/span = Vector2(1, 8.5)
 shader_parameter/night = Color(0.15, 0.14, 0.19, 1)
 
 [node name="Hall" type="Node2D"]
-z_index = -5
 
 [node name="House" type="Node2D" parent="."]
+z_index = -5
 script = ExtResource("vista")
 region = Rect2(1040, -560, 904, 576)
 hidden_edge = 110.0
 home = Vector2(1440, -56)
 closed = true
-still_under = 2
 
 [node name="Tiers" type="SubViewport" parent="House"]
 script = ExtResource("vista_plane")
@@ -209,6 +208,7 @@ texture = ExtResource("side")
 centered = false
 
 [node name="Quay" type="Node2D" parent="."]
+z_index = -5
 script = ExtResource("vista")
 region = Rect2(1944, -560, 120, 576)
 hidden_edge = 8.0

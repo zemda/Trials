@@ -22,7 +22,7 @@ const LAYS: Array[StringName] = [&"lay_0", &"lay_1"]
 @export var distant := false
 ## part of the picture that stays with depth off
 @export var still := false
-## what stands for it then, one with things on it needs a drawing of them. Its tones shine by themselves below 0.9 of alpha
+## what stands for it then, one with things on it needs a drawing of them. It shows as painted, its light is in it
 @export_file("*.png", "*.svg") var still_drawing := ""
 @export var still_offset := Vector2.ZERO
 ## the blocks and things of the level shadow it, off for a hillside too far for that
@@ -159,7 +159,7 @@ func draw_into(paint: ShaderMaterial, suffix := "") -> void:
 
 func draw_still(paint: ShaderMaterial, suffix: String) -> void:
 	if still_drawing != "":
-		structure = load(still_drawing)
+		structure = ResourceLoader.load(still_drawing, "", ResourceLoader.CACHE_MODE_IGNORE)
 		art_offset = still_offset
 		stacked = false
 	draw_into(paint, suffix)

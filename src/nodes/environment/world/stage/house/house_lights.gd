@@ -13,6 +13,8 @@ signal went_out
 @export var dimmed := 0.3
 ## what lies over the house until then
 @export var dark: CanvasItem
+## what lies over its still picture, which has no lamps of its own
+@export var dusk: CanvasItem
 
 var level := 1.0:
 	set(value):
@@ -30,6 +32,8 @@ var _dims: Tween
 
 func _ready() -> void:
 	add_to_group(LevelManager.RESETS)
+	if dusk != null:
+		dusk.visible = GameOptions.depth_quality() == DepthQuality.OFF
 	for lamp in _lamps:
 		_lights.append(lamp.get_node(^"Light"))
 	reset()
@@ -76,8 +80,11 @@ func _go_to(brightness: float) -> void:
 
 
 func _show() -> void:
+	var risen := smoothstep(waits, waits + step * _lamps.size() + warms_in, _time)
 	if dark != null:
-		dark.modulate.a = 1.0 - smoothstep(waits, waits + step * _lamps.size() + warms_in, _time)
+		dark.modulate.a = 1.0 - risen
+	if dusk != null:
+		dusk.modulate.a = 1.0 - risen * level
 	for i in _lights.size():
 		_lights[i].modulate.a = smoothstep(0.0, warms_in, _time - waits - step * i) * level
 		_lights[i].visible = _lights[i].modulate.a > 0.0

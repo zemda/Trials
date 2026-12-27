@@ -65,6 +65,6 @@ void fragment() {
 	if (paint.a < 0.5 && !closed) {
 		discard;
 	}
-	vec3 color = paint.a < 0.9 ? paint.rgb : paint.rgb * lights[sheet] + hazes[sheet];
+	vec3 color = alone[sheet] || paint.a < 0.9 ? paint.rgb : paint.rgb * lights[sheet] + hazes[sheet];
 	COLOR = vec4((paint.a < 0.5 ? beyond : color) * daylight * dim, 1.0);
 }

@@ -58,9 +58,19 @@ offset_bottom = 300.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.72)
 
-[node name="Lights" parent="House" node_paths=PackedStringArray("dark") instance=ExtResource("lights")]
+[node name="Dusk" type="ColorRect" parent="House"]
+z_index = -4
+offset_left = -16.0
+offset_top = -560.0
+offset_right = 888.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Lights" parent="House" node_paths=PackedStringArray("dark", "dusk") instance=ExtResource("lights")]
 position = Vector2(48, -240)
 dark = NodePath("../Dark")
+dusk = NodePath("../Dusk")
 
 [node name="Audience" parent="House" instance=ExtResource("audience")]
 position = Vector2(0, -320)
