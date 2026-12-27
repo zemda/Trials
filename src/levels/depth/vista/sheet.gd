@@ -35,6 +35,13 @@ static func shrink(drawing: Texture2D) -> PackedColorArray:
 	return sheet.tones
 
 
+# a copy to show as it is, shrink changes the loaded one for everybody
+static func whole(drawing: Texture2D) -> Texture2D:
+	if drawing == null or not ResourceLoader.exists(_place(drawing.resource_path)):
+		return drawing
+	return ResourceLoader.load(drawing.resource_path, "", ResourceLoader.CACHE_MODE_IGNORE)
+
+
 # unseen_only leaves a drawing whole that some node shows as it is
 static func shrink_all(scene: PackedScene, unseen_only := false) -> void:
 	var state := scene.get_state()

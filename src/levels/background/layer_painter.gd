@@ -32,7 +32,7 @@ func _paint_layers(theme: BackgroundTheme, layers: Array[BackgroundLayer], sky_p
 	var flash_light := PackedFloat32Array()
 	for i in MAX_LAYERS:
 		var layer: BackgroundLayer = layers[i] if i < count else BackgroundLayer.new()
-		painted.set_shader_parameter(StringName("layer_%d" % i), layer.texture)
+		painted.set_shader_parameter(StringName("layer_%d" % i), Sheet.whole(layer.texture))
 		rates.append(Vector2.ONE * (1.0 - sky_parallax) if layer.pinned_to_sky else layer.scroll)
 		offsets.append(layer.offset)
 		drifts.append(layer.drift)
