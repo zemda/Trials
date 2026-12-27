@@ -21,13 +21,15 @@ func _ready() -> void:
 	texture_offset = texture.get_size() / 2.0
 	if _skin == null:
 		return
-	_heart = Heartbeat.of(self)
 	_skin.set_shader_parameter(&"tones", Sheet.shrink(texture))
-	_skin.set_shader_parameter(&"thin_tones", Sheet.shrink(_skin.get_shader_parameter(&"thin") as Texture2D))
+	var thin := _skin.get_shader_parameter(&"thin") as Texture2D
+	if thin != null:
+		_skin.set_shader_parameter(&"thin_tones", Sheet.shrink(thin))
+		_heart = Heartbeat.of(self)
 
 
 func _process(_delta: float) -> void:
-	if _skin != null:
+	if _heart != null:
 		_skin.set_shader_parameter(AGE, minf(_heart.age, OVER))
 	var view := get_viewport().get_camera_2d()
 	if view != null:

@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/hall/far_thin.png" id="h_hall_thin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/gullet/far_thin.png" id="h_gullet_thin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/depth/gullet_up/well/far_thin.png" id="h_skin_thin"]
+[ext_resource type="Shader" path="res://assets/shaders/depth/sheet.gdshader" id="h_sheet"]
 
 [sub_resource type="ShaderMaterial" id="h_ribs_lit"]
 shader = ExtResource("h_shader")
@@ -51,6 +52,9 @@ shader_parameter/power = 1.0
 shader_parameter/reach = 150.0
 shader_parameter/from = Vector2(185, 315)
 shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="h_heart_drawn"]
+shader = ExtResource("h_sheet")
 
 [sub_resource type="ShaderMaterial" id="h_ship_lit"]
 shader = ExtResource("h_shader")
@@ -318,6 +322,7 @@ by = 0.12
 
 [node name="Heart" type="Polygon2D" parent="HoleHeart/Mouth"]
 modulate = Color(0.5, 0.36, 0.42, 1)
+material = SubResource("h_heart_drawn")
 position = Vector2(86, -6)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("h_heart")
