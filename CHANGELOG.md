@@ -1,5 +1,47 @@
 # Changelog
 
+## [1.4.0](https://github.com/zemda/Trials/compare/v1.3.0...v1.4.0) (2026-12-27)
+
+
+### Features
+
+* **level01:** a rope where the exit stood leads under the hill, up the tower and back along the crest ([1da7c81](https://github.com/zemda/Trials/commit/1da7c81e18cba95c459700e6a5ad6a52474244fc))
+* **level02:** a ruin behind the tower where bombs, lifts, ropes and doors carry the way on ([e0b9988](https://github.com/zemda/Trials/commit/e0b9988c693a4d87c2fc88457874180a71e1c94f))
+* **level03:** a longer voyage through the great hulk with trams, rotting planks and the shrouds ([a04bf86](https://github.com/zemda/Trials/commit/a04bf86cd91150cd98b2aae3b5be915a8593039f))
+* **level04:** the way goes on through the birds' oak, their shots carry you across it to the nest ([b95366e](https://github.com/zemda/Trials/commit/b95366e3da3f6ddc94bf49fd6bcd7e8d363ec193))
+* **level05:** a second flood through the house over the sea, up to the Great Eye ([8d609a7](https://github.com/zemda/Trials/commit/8d609a7afd6ece6fe37b42468b005b10b338911a))
+* **level06:** climb past the lighthouse through wind and shifting floors to a door above the clouds ([dbefe75](https://github.com/zemda/Trials/commit/dbefe75ae81452d049c643cb8864ff404bb64c3b))
+* **level07:** twenty-four new rooms past the old roof ([53e835b](https://github.com/zemda/Trials/commit/53e835bc7ea0a350638c4dcd718d5a1da4b32d6f))
+* **level08:** fifteen new rooms of presses, hammers, wheels and chains past the old exit deck ([bbde6b9](https://github.com/zemda/Trials/commit/bbde6b9ea0cad09fc3165f23786d7281c11d0f40))
+* **level09:** the shaft opens into two galleries of ore and stamps, then climbs past the old exit ([935df77](https://github.com/zemda/Trials/commit/935df77f609157bf9151b383715450bdbbcb5880))
+* **level10:** the thermals loop back over two rivers and a saw convoy to a long flight home ([0d4df95](https://github.com/zemda/Trials/commit/0d4df9596a9cc1132dee8a25f7c89e0343ba250e))
+* **level11:** the way down under the old exit past a frozen herd to the sleeping young beast ([c00d1d0](https://github.com/zemda/Trials/commit/c00d1d0fde6685abfb86253840c190eef2f2d577))
+* **level12:** the storm climbs on past the old summit to a new gate ([ec525ad](https://github.com/zemda/Trials/commit/ec525ad99c5915e4057d4e76157ac22573bb0a15))
+* **level13:** thirteen rooms of travelling light behind the old door ([b138d93](https://github.com/zemda/Trials/commit/b138d9309dfd1ad0e39fc083636b2e3069e30aad))
+* **level14:** the drowned village beyond the old exit, where your own light shuts the way ([7c128b4](https://github.com/zemda/Trials/commit/7c128b49a9f555a386ba4370595db5d38a894816))
+* **level15:** a loop through the clock above the bells to the hands of the great dial ([d2a5108](https://github.com/zemda/Trials/commit/d2a51084ce5cf5b946c36f6010f5c7d5e3c30679))
+* **level16:** a long siege from the breach through the keep, with shots that stop stones ([e6b84db](https://github.com/zemda/Trials/commit/e6b84db3ee5a565f07a684a9bb383b6226ae21bc))
+* **level17:** twenty rooms of breaths, keys and bellows past the old exit ([9a587fa](https://github.com/zemda/Trials/commit/9a587fa32179cc4c52fccc1f937eae4d1d620d64))
+* **level18:** moving stars carry a comet ride, changing lights and a flight into the eye ([eb4695e](https://github.com/zemda/Trials/commit/eb4695e2c17b277a5e6df606a960ca59e336a59a))
+* **level19:** graves under the chapel, a tower of mirrors and four panes before a rose window ([be66ae1](https://github.com/zemda/Trials/commit/be66ae19652213d58f6f497322147c5244c4aa28))
+* **level20:** the tower goes on into the sun, past a rising sea and the wheel of four seals ([35548bb](https://github.com/zemda/Trials/commit/35548bbdd767ef9da35b37e206ae57bfce9699a7))
+* **stats:** clean run time beside the best time ([7b9f617](https://github.com/zemda/Trials/commit/7b9f61753a02128d5c0c542ac1bfb8624eaaa8ef))
+
+
+### Bug Fixes
+
+* **ghosts:** a ghost of an older way through its level is dropped ([105a378](https://github.com/zemda/Trials/commit/105a378920a1637760c62f2e7ad823592eff8ba9))
+* **level07:** with depth off the chimneys and tanks behind the roofs show again instead of black shapes ([aba2d60](https://github.com/zemda/Trials/commit/aba2d609900fe3c08700d1d0c8fde780b9b19a42))
+* **level22:** the heart behind the hole in the last act glows again instead of staying black ([da85cbb](https://github.com/zemda/Trials/commit/da85cbb8240d6e6941326b97bc56b2e8008461a2))
+* **level26:** with depth off the loft, the theatre and the street of the ending show their far pictures again ([f2e4350](https://github.com/zemda/Trials/commit/f2e4350f77c393d69adbc3f063a3aacfb3264157))
+* **stats:** best times grow with a level that got longer ([4f1993c](https://github.com/zemda/Trials/commit/4f1993cf375818bd1fe2de4c3b1076b45386835b))
+* **switch:** low barriers no longer probe an empty box ([dc407e7](https://github.com/zemda/Trials/commit/dc407e793351159045ad32a175912dae62ccb373))
+
+
+### Performance Improvements
+
+* **levels:** levels load faster and start without stutters ([9cacaf5](https://github.com/zemda/Trials/commit/9cacaf52704800741a6960f4ccbc57a556cd3626))
+
 ## [1.3.0](https://github.com/zemda/Trials/compare/v1.2.0...v1.3.0) (2026-12-23)
 
 
